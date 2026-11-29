@@ -1,0 +1,95 @@
+app pids seen: ['3911', '14056', '14651', '15221', '15791']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 46
+   skipped-frames events=46 max=137 total=2020
+   11-29 19:56:55.913  3911  3911 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:00.884  3911  3911 I Choreographer: Skipped 137 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:01.899  3911  3911 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:02.914  3911  3911 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:03.570  3911  3911 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:04.293  3911  3911 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:04.885  3911  3911 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:05.428  3911  3911 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:09.085  3911  3911 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:12.354  3911  3911 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:13.033  3911  3911 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:14.813  3911  3911 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 177
+   davey events=177 max=3841ms median=856ms
+   11-29 19:56:58.548  3911  3931 I HWUI    : Davey! duration=1508ms; Flags=1, FrameTimelineVsyncId=5970, IntendedVsync=115632712122, Vsync=115632712122, InputEventId=0, HandleInputStart=115638123513, AnimationStart=115638123773, PerformTraver
+   11-29 19:57:00.804  3911  4000 I HWUI    : Davey! duration=2271ms; Flags=0, FrameTimelineVsyncId=6041, IntendedVsync=117166045394, Vsync=117232712058, InputEventId=0, HandleInputStart=117246337191, AnimationStart=117246337572, PerformTraver
+   11-29 19:57:01.809  3911  4000 I HWUI    : Davey! duration=1012ms; Flags=0, FrameTimelineVsyncId=6062, IntendedVsync=117249378724, Vsync=117266045390, InputEventId=0, HandleInputStart=117274201516, AnimationStart=117274202037, PerformTraver
+   11-29 19:57:02.672  3911  3919 I HWUI    : Davey! duration=3841ms; Flags=0, FrameTimelineVsyncId=6069, IntendedVsync=117282712056, Vsync=119566045298, InputEventId=0, HandleInputStart=119569789958, AnimationStart=119569790760, PerformTraver
+   11-29 19:57:03.556  3911  3931 I HWUI    : Davey! duration=1850ms; Flags=0, FrameTimelineVsyncId=6316, IntendedVsync=119582711964, Vsync=119782711956, InputEventId=0, HandleInputStart=119797492876, AnimationStart=119797493617, PerformTraver
+   11-29 19:57:04.192  3911  4000 I HWUI    : Davey! duration=2110ms; Flags=0, FrameTimelineVsyncId=6347, IntendedVsync=119799378622, Vsync=120582711924, InputEventId=0, HandleInputStart=120583760012, AnimationStart=120583760643, PerformTraver
+   11-29 19:57:04.829  3911  3931 I HWUI    : Davey! duration=2339ms; Flags=0, FrameTimelineVsyncId=6363, IntendedVsync=120599378590, Vsync=121582711884, InputEventId=0, HandleInputStart=121598601290, AnimationStart=121598601640, PerformTraver
+   11-29 19:57:05.147  3911  4054 I HWUI    : Davey! duration=1459ms; Flags=0, FrameTimelineVsyncId=6416, IntendedVsync=121599378550, Vsync=122249378524, InputEventId=0, HandleInputStart=122260162209, AnimationStart=122260162710, PerformTraver
+   11-29 19:57:05.390  3911  4054 I HWUI    : Davey! duration=1153ms; Flags=0, FrameTimelineVsyncId=6432, IntendedVsync=122266045190, Vsync=122966045162, InputEventId=0, HandleInputStart=122977008599, AnimationStart=122977008940, PerformTraver
+   11-29 19:57:05.846  3911  3920 I HWUI    : Davey! duration=860ms; Flags=0, FrameTimelineVsyncId=6491, IntendedVsync=123582711804, Vsync=124099378450, InputEventId=0, HandleInputStart=124112949303, AnimationStart=124112950035, PerformTravers
+   11-29 19:57:07.720  3911  3920 I HWUI    : Davey! duration=793ms; Flags=0, FrameTimelineVsyncId=6687, IntendedVsync=125332711734, Vsync=125749378384, InputEventId=0, HandleInputStart=125765000428, AnimationStart=125765000859, PerformTravers
+   11-29 19:57:09.650  3911  4054 I HWUI    : Davey! duration=984ms; Flags=0, FrameTimelineVsyncId=6801, IntendedVsync=127199378326, Vsync=127766044970, InputEventId=0, HandleInputStart=127768987953, AnimationStart=127768988394, PerformTravers
+== NativeLink: 5
+   11-29 19:57:17.704  3911  4313 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 20:19:37.580 14056 14101 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 20:21:12.467 14651 14692 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 20:22:50.758 15221 15270 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 20:24:27.285 15791 15836 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 19:56:51.757  3871  3871 I PERFCHECK: fn
+   11-29 19:56:52.346  3899  3899 I PERFCHECK: section: W. First launch and warm-up
+   11-29 19:58:09.284  5142  5142 I PERFCHECK: section: F1. Crawl: every tappable target on Начало, Моето guest and Още — where it leads, then back to the tab
+   11-29 19:58:28.459  5463  5463 I PERFCHECK: cr
+   11-29 19:59:08.758  5805  5805 I PERFCHECK: cr
+   11-29 19:59:43.370  6354  6354 I PERFCHECK: cr
+   11-29 20:00:07.591  6531  6531 I PERFCHECK: cr
+   11-29 20:00:39.176  6784  6784 I PERFCHECK: cr
+   11-29 20:01:03.292  6950  6950 I PERFCHECK: cr
+   11-29 20:01:30.027  7138  7138 I PERFCHECK: cr
+   11-29 20:01:54.055  7313  7313 I PERFCHECK: cr
+   11-29 20:02:18.757  7483  7483 I PERFCHECK: cr
+   11-29 20:02:45.309  7649  7649 I PERFCHECK: cr
+   11-29 20:03:11.543  7815  7815 I PERFCHECK: cr
+   11-29 20:03:34.036  7959  7959 I PERFCHECK: cr
+   11-29 20:04:00.320  8136  8136 I PERFCHECK: cr
+   11-29 20:04:26.408  8299  8299 I PERFCHECK: cr
+   11-29 20:04:53.216  8472  8472 I PERFCHECK: cr
+   11-29 20:05:20.776  8636  8636 I PERFCHECK: cr
+   11-29 20:05:49.831  8804  8804 I PERFCHECK: cr
+   11-29 20:06:23.545  9035  9035 I PERFCHECK: cr
+   11-29 20:06:54.897  9228  9228 I PERFCHECK: cr
+   11-29 20:07:25.538  9404  9404 I PERFCHECK: cr
+   11-29 20:08:16.569  9703  9703 I PERFCHECK: cr
+   11-29 20:08:41.086  9865  9865 I PERFCHECK: cr
+   11-29 20:09:04.758 10021 10021 I PERFCHECK: cr
+   11-29 20:09:28.827 10172 10172 I PERFCHECK: cr
+   11-29 20:09:53.625 10363 10363 I PERFCHECK: cr
+   11-29 20:10:20.194 10516 10516 I PERFCHECK: cr
+   11-29 20:10:49.083 10697 10697 I PERFCHECK: cr
+   11-29 20:11:15.203 10871 10871 I PERFCHECK: cr
+   11-29 20:11:42.323 11038 11038 I PERFCHECK: cr
+   11-29 20:12:02.913 11176 11176 I PERFCHECK: cr
+   11-29 20:12:26.675 11331 11331 I PERFCHECK: cr
+   11-29 20:12:50.354 11500 11500 I PERFCHECK: cr
+   11-29 20:13:15.169 11705 11705 I PERFCHECK: cr
+   11-29 20:13:38.850 11862 11862 I PERFCHECK: cr
+   11-29 20:14:02.929 12025 12025 I PERFCHECK: cr
+   11-29 20:14:27.071 12179 12179 I PERFCHECK: cr
+   11-29 20:14:55.069 12356 12356 I PERFCHECK: cr
+   11-29 20:15:21.215 12516 12516 I PERFCHECK: cr
+   11-29 20:15:47.017 12679 12679 I PERFCHECK: cr
+   11-29 20:16:13.113 12846 12846 I PERFCHECK: cr
+   11-29 20:16:42.764 13028 13028 I PERFCHECK: cr
+   11-29 20:17:10.366 13197 13197 I PERFCHECK: cr
+   11-29 20:17:38.032 13364 13364 I PERFCHECK: cr
+   11-29 20:18:06.254 13579 13579 I PERFCHECK: cr
+   11-29 20:18:34.115 13747 13747 I PERFCHECK: cr
+   11-29 20:19:01.508 13929 13929 I PERFCHECK: cr
+   11-29 20:19:13.661 14005 14005 I PERFCHECK: section: G. From the runner: the photos of two gallery pages original and the 384 px variant the app asks for
+   11-29 20:19:23.973 14016 14016 I PERFCHECK: section: DN. „Дари спомен“ in light / dark, Bulgarian / English the tile was not reached in round 1: „Още“ was left scrolled
+   11-29 20:20:38.352 14438 14438 I PERFCHECK: dn-bg-light-x
+   11-29 20:22:17.371 15027 15027 I PERFCHECK: dn-bg-dark-x
+   11-29 20:23:54.807 15608 15608 I PERFCHECK: dn-en-dark-x
+   11-29 20:25:30.627 16166 16166 I PERFCHECK: dn-en-light-x
+   11-29 20:26:03.409 16334 16334 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

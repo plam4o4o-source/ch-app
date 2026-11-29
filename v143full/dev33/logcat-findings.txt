@@ -1,0 +1,18 @@
+app pids seen: []
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 19:57:28.767  4845  4845 I PERFCHECK: section: W. First launch and warm-up
+   11-29 19:58:42.843  6370  6370 I PERFCHECK: dv
+   11-29 19:58:43.429  6393  6393 I PERFCHECK: section: D1. Sign-in with the BUTTON; „Картата е издадена“ recorded from the host 10 frames/s
+   11-29 19:59:58.189  7947  7947 I PERFCHECK: login-fly
+   11-29 20:00:32.917  8284  8284 I PERFCHECK: section: D2. Loans: „Удължи срока“ on demo-1 debug branch: accepted at once, new due date → „Нов лист“, host recording
+   11-29 20:00:43.883  8309  8309 I PERFCHECK: renew-leaf
+   11-29 20:01:05.132  8392  8392 I PERFCHECK: section: D3. Diary: 5 rosettes on the first book, then the year story with no taps slides change by themselves
+   11-29 20:03:10.371  9126  9126 I PERFCHECK: section: D4. Tablet landscape 1280x800 dp, signed in: two panes in Моето uiautomator, the card pane is FLAG_SECURE
+   11-29 20:05:24.931 10105 10105 I PERFCHECK: section: D5. The card: 14 November no band, 15 December and 15 January the „Твоята шевица“ band
+   11-29 20:09:54.402 13045 13045 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

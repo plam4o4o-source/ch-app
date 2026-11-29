@@ -11,119 +11,152 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 installed: devDebug 1.2.43 474be27 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.43-dev 
 ## D0. Time zone Europe/Sofia, device date Thursday 3 December 2026 12:00: the demo loan „demo-2“ is due in 2 days (Saturday, closed)
-timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-11-29 20:34 EET
-device date now: Thu Dec  3 12:00:42 EET 2026
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-11-29 21:57 EET
+device date now: Thu Dec  3 12:00:16 EET 2026
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 5092 ms
+first-install catalogue results after 5654 ms
 ## D1. Demo sign-in (DEMO-0001 / demo)
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[494,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
 ## D2. Loan reminder two days before (Thursday → due Saturday, a closed day): the notification text
-LOANS (Thursday): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" 
+LOANS (Thursday): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: Преди 0 минути" text="Демо заглавие (просрочено)" text="Демо автор" text="Взета на 24.10.2026" text="Срокът изтече на 30.11.2026" text="просрочена с 3 дни" text="Удължавана 2 пъти" text="Удължаването е отказано: Книгата е заявена от друг читател." text="Демо заглавие (наближава срок)" text="Демо автор" text="Взета на 05.11.2026" text="Връщане: 05.12.2026" text="остават 2 дни" text="Удължавана 1 път" text="Удължи срока" text="Под игото" text="Иван Вазов" text="Взета на 19.11.2026" text="Връщане: 10.12.2026" text="остават 7 дни" text="Удължи срока" content-desc="Назад" text="Моите книги" 
 jobscheduler run -f 0: Running job [FORCED]
 jobscheduler run -f 3: Running job [FORCED]
-[thu-1200] NOTIF total for org.chyavorec.app.dev: 0
+jobscheduler run -f 4: Running job [FORCED]
+jobscheduler run -f 5: Running job [FORCED]
+jobscheduler run -f 7: Running job [FORCED]
+[thu-1200] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 05.12] bigText=[Демо заглавие (наближава срок) — до 05.12] actions=['Удължи']
+[thu-1200] NOTIF total for org.chyavorec.app.dev: 1
 ## D3. The signed-in screens (light)
-MY tile 'Моето членство|My membership' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" 
+MY tile 'Моят профил|My profile' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Читателски номер" text="DEMO-0001" text="Категория" text="възрастен" text="Дата на регистрация" text="3 декември 2024" text="Активно" text="Последна синхронизаци
+MY tile 'Моето членство|My membership' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="3 декември 2024" text="Валидно до" text="31 декември 2026" content-desc="QR код на картата" 
 MY tile 'Известия|Notifications' (light): text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събит
 ## D4. Renew
-RENEW: no „Удължи срока“: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" 
+RENEW: Удължаването е отказано: Книгата е заявена от друг читател.|Заявено удължаване · чака библиотеката|
 ## D5. Diary: 5 rosettes and a note on the first book
-DIARY: no rating row: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените книги, само на телефона." content-desc="Назад" text="Прочетени книги" 
+DIARY before: rating [content-desc="Оценка на книгата" content-desc="Оценка на книгата" ] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
+DIARY after 5 rosettes and a note: rating [content-desc="Оценка на книгата" ] note PRESENT; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
 ## D6. Sign-out: cancel; then keep the diary (checkbox unticked, rotated while open) → sign in → the diary is back
-SIGNOUT c1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
-SIGNOUT k1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
+SIGNOUT c1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT c1 cancelled: „Изход“ still on the screen yes; text="МОЕТО ЧЕТЕНЕ" text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="По раздели" 
+SIGNOUT k1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT k1 after a tap on the checkbox: [checked=false]; the note „остават само на този телефон“ SHOWN
+SIGNOUT k1 in landscape: dialog shown; checkbox [checked=false]; buttons visible
+SIGNOUT k1 back in portrait: dialog shown; checkbox [checked=false]
+SIGNOUT k1 confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
 DIARY as a guest after the sign-out (kept): rating row not found
 DIARY as a guest after the sign-out (kept): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
-DIARY after the next sign-in (kept → expected PRESENT): rating row not found
-DIARY after the next sign-in (kept → expected PRESENT): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[494,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+DIARY after the next sign-in (kept → expected PRESENT): rating [content-desc="Оценка на книгата" ] note PRESENT; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
 ## D7. Sign-out with the default (delete the diary) → sign in → the diary is empty; a sign-out with an empty diary has no checkbox
-SIGNOUT d1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
-DIARY after the next sign-in (deleted → expected absent): rating row not found
-DIARY after the next sign-in (deleted → expected absent): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
-SIGNOUT c2: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
+SIGNOUT d1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT d1 confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[494,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+DIARY after the next sign-in (deleted → expected absent): rating [content-desc="Оценка на книгата" content-desc="Оценка на книгата" ] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
+SIGNOUT c2 dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Отказ" text="Изход" 
+SIGNOUT c2 cancelled: „Изход“ still on the screen yes; text="МОЕТО ЧЕТЕНЕ" text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="По раздели" 
 ## D8. Reminder texts by weekday (each: new date, restart, loans, 80 s, jobs forced)
 device date now: Mon Nov 30 11:00:05 EET 2026
-LOANS on Mon 2026-11-30 11:00: 
-jobscheduler run -f 4: Running job [FORCED]
-jobscheduler run -f 7: Running job [FORCED]
-[mon-1100] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Fri Dec  4 12:00:03 EET 2026
-LOANS on Fri 2026-12-04 12:00: 
-jobscheduler run -f 11: Running job [FORCED]
-jobscheduler run -f 12: Running job [FORCED]
-[fri-1200] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Fri Dec  4 17:30:04 EET 2026
-LOANS on Fri 2026-12-04 17:30: 
-jobscheduler run -f 14: Running job [FORCED]
-jobscheduler run -f 16: Running job [FORCED]
-[fri-1730] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Sat Dec  5 11:00:03 EET 2026
-LOANS on Sat 2026-12-05 11:00: 
-jobscheduler run -f 20: Running job [FORCED]
-jobscheduler run -f 21: Running job [FORCED]
-[sat-1100] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Wed Dec  2 20:30:04 EET 2026
-LOANS on Wed 2026-12-02 20:30: 
+LOANS on Mon 2026-11-30 11:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 27.11.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 8: Running job [FORCED]
+jobscheduler run -f 22: Running job [FORCED]
 jobscheduler run -f 23: Running job [FORCED]
 jobscheduler run -f 25: Running job [FORCED]
+jobscheduler run -f 26: Running job [FORCED]
+[mon-1100] NOTIF id=600 tag=null channel=loans title=[Известия за заетите книги] text=[null] bigText=[-] actions=[]
+[mon-1100] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 02.12] bigText=[Демо заглавие (наближава срок) — до 02.12] actions=['Удължи']
+[mon-1100] NOTIF id=55832 tag=null channel=loans title=[Срокът е удължен] text=[Срокът на „Демо заглавие (наближава срок)“ е удължен до 02.12.2026] bigText=[Срокът на „Демо заглавие (наближава срок)“ е удължен до 02.12.2026] actions=[]
+[mon-1100] NOTIF total for org.chyavorec.app.dev: 3
+device date now: Fri Dec  4 12:00:02 EET 2026
+LOANS on Fri 2026-12-04 12:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 01.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 27: Running job [FORCED]
+jobscheduler run -f 30: Running job [FORCED]
+jobscheduler run -f 31: Running job [FORCED]
+jobscheduler run -f 33: Running job [FORCED]
+jobscheduler run -f 34: Running job [FORCED]
+[fri-1200] NOTIF id=600 tag=null channel=loans title=[Известия за заетите книги] text=[null] bigText=[-] actions=[]
+[fri-1200] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 06.12] bigText=[Демо заглавие (наближава срок) — до 06.12] actions=['Удължи']
+[fri-1200] NOTIF id=25833 tag=null channel=loans title=[Просрочена книга] text=[Демо заглавие (просрочено] bigText=[Демо заглавие (просрочено] actions=[]
+[fri-1200] NOTIF total for org.chyavorec.app.dev: 3
+device date now: Fri Dec  4 17:30:04 EET 2026
+LOANS on Fri 2026-12-04 17:30: text="Демо заглавие (просрочено)" text="Срокът изтече на 01.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 35: Running job [FORCED]
+jobscheduler run -f 38: Running job [FORCED]
+[fri-1730] NOTIF total for org.chyavorec.app.dev: 0
+device date now: Sat Dec  5 11:00:03 EET 2026
+LOANS on Sat 2026-12-05 11:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 02.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 42: Running job [FORCED]
+jobscheduler run -f 43: Running job [FORCED]
+jobscheduler run -f 45: Running job [FORCED]
+jobscheduler run -f 46: Running job [FORCED]
+jobscheduler run -f 47: Running job [FORCED]
+[sat-1100] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 07.12] bigText=[Демо заглавие (наближава срок) — до 07.12] actions=['Удължи']
+[sat-1100] NOTIF total for org.chyavorec.app.dev: 1
+device date now: Wed Dec  2 20:30:04 EET 2026
+LOANS on Wed 2026-12-02 20:30: text="Демо заглавие (просрочено)" text="Срокът изтече на 29.11.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 49: Running job [FORCED]
+jobscheduler run -f 51: Running job [FORCED]
+jobscheduler run -f 52: Running job [FORCED]
+jobscheduler run -f 53: Running job [FORCED]
+jobscheduler run -f 54: Running job [FORCED]
 [wed-2030-quiet-expect-none] NOTIF total for org.chyavorec.app.dev: 0
 ## D9. The signed-in screens in dark, and in English + dark
-MY tile 'Моето членство|My membership' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" 
+MY tile 'Моят профил|My profile' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Читателски номер" text="DEMO-0001" text="Категория" text="възрастен" text="Дата на регистрация" text="2 декември 2024" text="Активно" text="Последна синхронизаци
+MY tile 'Моето членство|My membership' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="2 декември 2024" text="Валидно до" text="31 декември 2026" content-desc="QR код на картата" 
 MY tile 'Известия|Notifications' (dark): text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събит
-MY tile 'Моето членство|My membership' (en-dark): text="DEMO DATA — development only, not real" text="Something went wrong" text="Your session has expired. Please sign in again." text="Sign in" content-desc="Back" text="My membership" 
+MY tile 'Моят профил|My profile' (en-dark): text="DEMO DATA — development only, not real" text="Демо Читател" text="Reader number" text="DEMO-0001" text="Category" text="възрастен" text="Registration date" text="December 2, 2024" text="Active" text="Last synced: 1 minute ago" 
+MY tile 'Моето членство|My membership' (en-dark): text="DEMO DATA — development only, not real" text="Демо Читател" text="Active" text="Member number" text="DEMO-0001" text="Member since" text="December 2, 2024" text="Valid until" text="December 31, 2026" content-desc="Card QR code" 
 MY tile 'Известия|Notifications' (en-dark): text="Notifications are prepared on the device itself — no advertising or tracking services." text="Messages" text="Messages the centre sends to app users" text="News" text="A new post on the website" text="Events" text="Event reminders" te
-SIGNOUT en: no „Изход“ in Моето: content-desc="Sample library card with name, number and barcode" text="This is how your card will look" text="Sign in" text="Add library card" text="LIBRARY" text="Library card" text="Add the number from your card" text="My books" text="Borrowed books and due dates" text="Want to read" text="Books you’d like to borrow" text="My membership" text="Status and validity" text="Notifications" text="Choose which: due dates, events, news" text="My library" content-desc="Search" text="Home" text="Catalog
+SIGNOUT en dialog: checkbox [label not found]; text="Sign out?" text="Your session and all reader data stored on this device will be deleted." text="Cancel" text="Sign out" 
+SIGNOUT en cancelled: „Изход“ still on the screen yes; text="MY READING" text="Books per month" text="Full history" content-desc="30 books in the last 12 months, most in October" text="By section" 
 ## D10. StrictMode and errors of the debug build
-STRICT pids of org.chyavorec.app.dev: ['7681', '13411', '14162', '15538', '16237', '17231', '17550', '18458']; StrictMode/CloseGuard messages: 0
+STRICT pids of org.chyavorec.app.dev: ['6653', '13559', '14227', '15538', '16242', '17028', '17375', '18518']; StrictMode/CloseGuard messages: 0
 STACKS (one example per kind):
-timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 18:39 UTC
-device date now: Sun Nov 29 19:07:26 UTC 2026
-DV dv33 (API 33): FATAL(any process)=2 of the app=0 ANR=0; FATAL lines 2, ANR 0; StrictMode lines 2177
-contact sheets: 6 in sheets/
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 18:40 UTC
+device date now: Sun Nov 29 20:31:51 UTC 2026
+DV dv33 (API 33): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR 0; StrictMode lines 1373
+contact sheets: 7 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43-dev (1) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 3533 мс, последен 2531 мс | Пълно показване: медиана 4230 мс, последно 3609 мс | Топъл старт · 1 | Първи кадър: медиана 200 мс, последен 200 мс | Насечени кадри по екрани | my: 2,2
-DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43-dev (1)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 3533 мс, последен 2531 мс" text="Пълно показване: медиана 4230 мс, последно 3609 мс" text="Топъл старт · 1" text="Първи кадър: медиана 200 мс, последен 200 мс" text="Насечени кадри по екрани" text="my: 2,2 % от 507 кадъра · най-бавен 509 мс" text="CPU време на кадъра (без видеокартата): средно 395 мс, най-бавен 797 мс" text="home: 0,8 % от 394 кадъра · най-бавен 1299 мс" text="CPU време на кадъра (без видеокартата): средно 296 мс, най-бавен 1432
-APP W/E lines (pids ['7681', '13411', '14162', '15538', '16237', '17231', '17550', '18458']): 1342 in 113 groups
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43-dev (1) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 3682 мс, последен 2096 мс | Пълно показване: медиана 4344 мс, последно 2826 мс | Топъл старт · 3 | Първи кадър: медиана 452 мс, последен 359 мс | Насечени кадри по екрани | my: 4,3
+DIAG SCREEN (scrolled): text="Версия 1.2.43-dev (1)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 3682 мс, последен 2096 мс" text="Пълно показване: медиана 4344 мс, последно 2826 мс" text="Топъл старт · 3" text="Първи кадър: медиана 452 мс, последен 359 мс" text="Насечени кадри по екрани" text="my: 4,3 % от 513 кадъра · най-бавен 694 мс" text="CPU време на кадъра (без видеокартата): средно 318 мс, най-бавен 866 мс" text="login: 3,1 % от 97 кадъра · най-бавен 505 мс" text="CPU време на кадъра (без видеокартата): средно 217 мс, най-бавен 721 мс" text="card/full: 1,7 % от 59 кадъра · най-бавен 536 мс" text="CPU време на кадъра (без видеокартата): средно 538 мс, най-бавен 979 мс" text="home: 1
+APP W/E lines (pids ['6653', '13559', '14227', '15538', '16242', '17028', '17375', '18518']): 1472 in 118 groups
+      46  E/OpenGLRenderer: Unable to match the desired swap behavior.
       36  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       36  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      26  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      32  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      32  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      30  W/Parcel: Expecting binder but got null!
+      28  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
       24  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$OutlinedSecureTextField$#.invoke(SecureTextField.kt:#)
-      24  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-      24  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
       24  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-      22  E/OpenGLRenderer: Unable to match the desired swap behavior.
-      20  W/Parcel: Expecting binder but got null!
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$ui(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$ui(LayoutNodeLayoutDeleg
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      18  W/ziparchive: Unable to open '/data/app/~~bYRF#m#ZctT#P#VZSB#Uw==/org.chyavorec.app.dev-TtYHEhsLslsEyRCv#BhGDQ==/base.dm': N
       16  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
       16  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, kabylake, default
-      16  W/ziparchive: Unable to open '/data/app/~~pRHpLNaeuHCeoUPSXVdDKw==/org.chyavorec.app.dev-#zpuewl#-HEEcAlca#fWCg==/base.dm': 
       16  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
       16  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
       16  W/yavorec.app.dev: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, 
       16  W/Gralloc4: allocator #.x is not supported
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$ui(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$ui(LayoutNodeLayoutDeleg
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      16  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+      16  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
       12  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
       12  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-      12  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-      12  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-contact sheets: 7 in sheets/
+contact sheets: 8 in sheets/
 ## COMPLETE
 ## logcat findings
 app pids seen: []
@@ -134,4 +167,4 @@ app pids seen: []
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 5 block(s) {'FATAL': 3, 'SIGNAL': 2} → crashes.txt
+CRASHES: 2 block(s) {'SIGNAL': 2} → crashes.txt

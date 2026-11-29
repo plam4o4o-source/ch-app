@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3911', '14056', '14651', '15221', '15791']): 705 in 118 groups
+     156  W/Codec2Client: query -- param skipped: index = #.
+     116  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      47  W/HWUI: Image decoding logging dropped!
+      40  E/MediaCodec: Media Quality Service not found.
+      40  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      40  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      18  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@d#d#c
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       5  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/HWUI: Unknown dataspace #
+       5  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       5  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       4  W/BasicSecureTextField: 	at br#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#f#
+       3  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#aff#
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at cd#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at w#.b(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at w#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at f#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at cq#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at cq#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at o#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)

@@ -29,12 +29,15 @@ TEMPORARY test on debug/full-test-143: main 474be27 (release v1.2.43 + two depen
 
 ## Runs and parts
 
-debug/full-test-143 (runs in runs.txt, latest 46294022782 @ 50e1324). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x or is c36 (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets. The previous full test: [../v135full/index.md](../v135full/index.md); the last frame-time A/B: [../v142perf/index.md](../v142perf/index.md).
+debug/full-test-143 (runs in runs.txt, latest 46302795607 @ 422eb5c). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x or is c36 (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets. The previous full test: [../v135full/index.md](../v135full/index.md); the last frame-time A/B: [../v142perf/index.md](../v142perf/index.md).
 
 | part | status |
 |---|---|
 | big33 | COMPLETE; part=big33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
 | c36 | COMPLETE; part=c36 target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| cr33 | COMPLETE; part=cr33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
+| cr36x | COMPLETE; part=cr36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| dev33 | COMPLETE; part=dev33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
 | dev38 | COMPLETE; part=dev38 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
 | dm33 | COMPLETE; part=dm33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
 | dv33 | COMPLETE; part=dv33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
@@ -725,6 +728,555 @@ app pids seen: ['4187', '5198', '10633', '15306', '17629', '18067', '18352', '18
 CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
 ```
 
+## cr33
+
+```
+part cr33; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 3693 ms
+## F1. Crawl: every tappable target on Начало, Моето (guest) and Още — where it leads, then back to the tab
+CRAWL home page 0: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL home/0 'Лента за търсене' @ 540 477 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай баркод' @ 966 478 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак сл; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'БИБЛИОТЕКА' @ 449 1103 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдрост; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай' @ 166 1704 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак сл; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Читателска карта' @ 415 1725 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Искам да прочета' @ 664 1725 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Контакти' @ 913 1704 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Всички' @ 970 2031 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 1: 12 targets: БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|1|3|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
+CRAWL home/1 '1' @ 409 1408 → app; back arrow yes; tabs hidden; content-desc="Вторник, 1 декември 2026, след 2 дни" text="Световен ден за борба срещу СПИН" text="Събитие от годишния календар на читалището — повтаря се всяка година на ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '3' @ 944 1408 → app; back arrow yes; tabs hidden; content-desc="Четвъртък, 3 декември 2026, след 4 дни" text="Международен ден на инвалида" text="Събитие от годишния календар на читалището — повтаря се всяка година на та; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Към каталога' @ 901 1710 → app; back arrow no; tabs visible; content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Дъхът на спомените — том 3' @ 194 2000 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Гласът на реката' @ 536 2000 → app; back arrow no; tabs visible; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="29 ноември 2026 · + 13 Неделя след Неделя подир Въздвижение. Св.; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Забравеният морето — том 3' @ 878 2000 → app; back arrow yes; tabs hidden; text="Забравеният морето — том 3" text="Анета Георгиева" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 10 targets: Всички|1|3|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
+CRAWL home/2 'Пътят на пътя' @ 194 1973 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Огънят на здрача' @ 536 1973 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на любовта' @ 878 1973 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 09.11.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 10 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|Всички|
+CRAWL home/3 'Далечният морето' @ 194 1666 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дългият пътя' @ 536 1666 → app; back arrow no; tabs visible; text="Сканирай" text="Читателска карта" text="Искам да прочета" text="Контакти" text="КАЛЕНДАР" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дъхът на планините' @ 878 1666 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 09.11.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 4: 9 targets: Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|Всички|СЪБИТИЕ  ·  16 октомври 2026|СЪБИТИЕ  ·  27 септември 2026|
+CRAWL home/4 'СЪБИТИЕ  ·  16 октомври 2026' @ 540 1685 → app; back arrow yes; tabs hidden; content-desc="Световен ден на хляба! &#127838;&#129747;&#129366;" text="СЪБИТИЕ  ·  16 октомври 2026" text="Световен ден на хляба! &#127838;&#129747;&#129366;" text="Хляб; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'СЪБИТИЕ  ·  27 септември 2026' @ 540 1970 → app; back arrow yes; tabs hidden; content-desc="Празника „38 читалища. Един ден. Една общност.“, който се проведе в парк „Градище“." text="СЪБИТИЕ  ·  27 септември 2026" text="Празника „38 читалища. Един ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
+CRAWL my/0 'Вход' @ 541 1000 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Добави читателска карта' @ 540 1126 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Читателска карта' @ 283 1473 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моите книги' @ 797 1473 → app; back arrow yes; tabs hidden; text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Искам да прочета' @ 283 1857 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моето членство' @ 797 1857 → app; back arrow yes; tabs hidden; text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 7 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|
+CRAWL my/1 'Известия' @ 540 1880 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 0: 9 targets: Съобщения|Събития|Дейности|За читалището|Галерия|Дари спомен|Документи и архив|Контакти|(no label 482x126)|
+CRAWL more/0 'Съобщения' @ 283 559 → app; back arrow yes; tabs hidden; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" te; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Събития' @ 797 559 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дейности' @ 283 920 → app; back arrow yes; tabs hidden; text="Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org." text="За нас" text="Клубове и Кръжоци" text="Клуб за ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'За читалището' @ 797 920 → app; back arrow yes; tabs hidden; text="Народно читалище · с. Яворец" text="„Васил Левски – 1922“ За нас" text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Галерия' @ 283 1282 → app; back arrow yes; tabs hidden; text="30 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="6 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дари спомен' @ 797 1282 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Документи и архив' @ 283 1666 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 4.1 MB" text="Декларация за частни интереси" text="Декларацията за частни интереси по чл. 1; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Контакти' @ 797 1666 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 '(no label 482x126)' @ 283 2045 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 1: 9 targets: Галерия|Дари спомен|Документи и архив|Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|(no label 1080x72)|
+CRAWL more/1 'Извези шевица' @ 283 1376 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Старият вестник' @ 797 1376 → app; back arrow yes; tabs hidden; text="Старият вестник" text="Юбилеен вестник · 1959" text="Двадесет статии от юбилейния вестник — докосни, за да прочетеш. След първото отваряне се четат и без връзка." t; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Лента на времето' @ 283 1760 → app; back arrow no; tabs visible; text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 797 1760 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="Какво се случва в читалището през 1922 г.?" text="Театрален кръжец и зараждане на идеята" text="Възстановяване и официално учредяване" text="Пр; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 '(no label 1080x72)' @ 540 2091 → app; back arrow no; tabs visible; text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 2: 10 targets: Устав, отчети, юбилейният вестник|Адрес, телефон, местоположение|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
+CRAWL more/2 'Устав, отчети, юбилейният вестник' @ 283 357 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 4.1 MB" text="Декларация за частни интереси" text="Декларацията за частни интереси по чл. 1; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Адрес, телефон, местоположение' @ 797 357 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Настройки' @ 540 1486 → app; back arrow yes; tabs hidden; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Политика за поверителност' @ 540 1633 → app; back arrow yes; tabs hidden; text="Виж и: Политика за поверителност" text="Последна актуализация: 22 ноември 2026 г." text="Кой обработва данните" text="Приложението „Читалище Яворец“ е официалното м; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Добави на началния екран' @ 540 1780 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'За приложението' @ 540 1927 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.43 (2000300)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL total: 49 targets opened; left the app: 0; FATAL lines 0
+## G. From the runner: the photos of two gallery pages (original and the 384 px variant the app asks for)
+PROBE /fotodokumentalna-izlozhba: PAGE /fotodokumentalna-izlozhba: 200 0.23s 100618 bytes;img tags: 36;; originals: 200 × 15, 404 × 21, other × 0; w384 variant: 200 × 0, 404 × 0
+#01 '' original 200 0.14s 118KB text/html; charset=utf-8 | w384: not optimizable
+#02 'НЧ Васил Левски – 1922' original 200 0.04s 11KB image/webp | w384 200 0.24s 8KB image/jpeg
+#03 'НЧ Васил Левски – 1922' original 200 0.11s 11KB image/webp | w384 200 0.22s 8KB image/jpeg
+#04 '' original 200 0.23s 106KB image/webp | w384 200 0.04s 26KB image/jpeg
+#05 'Сградата на читалището в Яворец' original 200 0.07s 114KB image/webp | w384 200 0.23s 19KB image/jpeg
+#06 'Фолклорен състав при читалището' original 200 0.06s 65KB image/webp | w384 200 0.06s 20KB image/jpeg
+#07 'Самодейци' original 200 0.08s 75KB image/webp | w384 200 0.22s 20KB image/jpeg
+#08 'Сградата през 70-те години' original 200 0.09s 139KB image/webp | w384 200 0.05s 18KB image/jpeg
+#09 'Сценичен ансамбъл Яворски хлапета' original 200 0.07s 50KB image/webp | w384 200 0.08s 18KB image/jpeg
+#10 'Фолклорна група Явор' original 200 0.08s 151KB image/webp | w384 200 0.04s 32KB image/jpeg
+#11 'Клуб за народни танци' original 200 0.08s 120KB image/webp | w384 200 0.04s 20KB image/jpeg
+#12 'Стопанският двор на ТКЗС в Яворец' original 404 0.24s 0KB  | w384: not optimizable
+#13 'Селскостопанска техника' original 404 0.04s 0KB  | w384: not optimizable
+#14 'Трудов ден' original 404 0.21s 0KB  | w384: not optimizable
+#15 'Животновъдна ферма' original 404 0.07s 0KB  | w384: not optimizable
+#16 'Овчари и стада' original 404 0.06s 0KB  | w384: not optimizable
+#17 'Жътва' original 404 0.28s 0KB  | w384: not optimizable
+#18 'Харман' original 404 0.04s 0KB  | w384: not optimizable
+#19 'Бригада' original 404 0.04s 0KB  | w384: not optimizable
+#20 'Складове' original 404 0.04s 0KB  | w384: not optimizable
+#21 'Възпоменателна табела на основоположници' original 200 0.06s 137KB image/webp | w384 200 0.05s 27KB image/jpeg
+#22 'Панорама на село Яворец' original 404 0.04s 0KB  | w384: not optimizable
+#23 'Улиците на Яворец' original 404 0.05s 0KB  | w384: not optimizable
+#24 'Жителите на Яворец' original 404 0.05s 0KB  | w384: not optimizable
+#25 'Селски празник' original 404 0.05s 0KB  | w384: not optimizable
+#26 'Църквата в Яворец' original 404 0.04s 0KB  | w384: not optimizable
+#27 'Площадът' original 404 0.04s 0KB  | w384: not optimizable
+#28 'Чешмата' original 404 0.03s 0KB  | w384: not optimizable
+#29 'Природата около Яворец' original 404 0.08s 0KB  | w384: not optimizable
+#30 'Стари занаяти' original 404 0.09s 0KB  | w384: not optimizable
+#31 'Училището в Яворец' original 404 0.04s 0KB  | w384: not optimizable
+#32 'Класна снимка' original 404 0.04s 0KB  | w384: not optimizable
+#33 'Учителите' original 404 0.03s 0KB  | w384: not optimizable
+#34 '' original 200 0.07s 118KB text/html; charset=utf-8 | w384: not optimizable
+#35 'НЧ Васил Левски – 1922' original 200 0.05s 11KB image/webp | w384 200 0.05s 8KB image/jpeg
+#36 '' original 200 0.22s 15KB image/webp | w384 200 0.08s 6KB image/jpeg
+PROBE /tancov-klub: PAGE /tancov-klub: 200 0.06s 95073 bytes;img tags: 14;; originals: 200 × 12, 404 × 2, other × 0; w384 variant: 200 × 0, 404 × 0
+#01 '' original 200 0.07s 118KB text/html; charset=utf-8 | w384: not optimizable
+#02 'НЧ Васил Левски – 1922' original 200 0.03s 11KB image/webp | w384 200 0.05s 8KB image/jpeg
+#03 'НЧ Васил Левски – 1922' original 200 0.22s 11KB image/webp | w384 200 0.04s 8KB image/jpeg
+#04 '' original 200 0.08s 268KB image/webp | w384 200 0.06s 32KB image/jpeg
+#05 'Клуб народни танци — групова снимка' original 200 0.05s 126KB image/webp | w384 200 0.05s 19KB image/jpeg
+#06 'Ради Мирчев — ръководител' original 200 0.05s 144KB image/webp | w384 200 0.04s 49KB image/jpeg
+#07 'Изпълнение на сцена' original 200 0.26s 268KB image/webp | w384 200 0.04s 32KB image/jpeg
+#08 'Репетиция' original 200 0.34s 112KB image/webp | w384 200 0.04s 17KB image/jpeg
+#09 'Детска група' original 404 0.04s 0KB  | w384 400 0.08s 0KB 
+#10 'Фестивал' original 200 0.06s 120KB image/webp | w384 200 0.04s 20KB image/jpeg
+#11 'Народни носии' original 404 0.04s 0KB  | w384 400 0.05s 0KB 
+#12 '' original 200 0.07s 118KB text/html; charset=utf-8 | w384: not optimizable
+#13 'НЧ Васил Левски – 1922' original 200 0.04s 11KB image/webp | w384 200 0.05s 8KB image/jpeg
+#14 '' original 200 0.04s 15KB image/webp | w384 200 0.22s 6KB image/jpeg
+## DN. „Дари спомен“ in light / dark, Bulgarian / English (the tile was not reached in round 1: „Още“ was left scrolled)
+CAP bg-light-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-light-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+CAP bg-light-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+DONATE bg-light-x: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE bg-light-x picker: fg com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; text="This app can only access the photos you select" text="Recent" content-desc="Photo taken on Nov 29, 2026, 7:58:54 PM" content-desc="Cancel" content-desc="Photos" text="Photos" 
+DONATE bg-light-x after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP bg-light-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-dark-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-dark-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+CAP bg-dark-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+DONATE bg-dark-x: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE bg-dark-x picker: fg com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; text="This app can only access the photos you select" text="Recent" content-desc="Photo taken on Nov 29, 2026, 8:21:59 PM" content-desc="Cancel" content-desc="Photos" text="Photos" 
+DONATE bg-dark-x after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP bg-dark-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP en-dark-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-dark-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+CAP en-dark-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+DONATE en-dark-x: text="Do you keep old photos of Yavorets — people, feasts, houses, streets? Send them to the community centre and they will stay in the village’s photo archive." text="PHOTOS" text="Up to 10 photos from your phone’s gallery." text="Choose photos" text="ABOUT THE PHOTOS" text="Who is in the photo" text="When (roughly)" text="Where" text="HOW TO REACH YOU" text="Your name and phone (optional)" text="I agree that the community centre may show the photos in its archive and on its website." content-d
+DONATE en-dark-x picker: fg com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; text="This app can only access the photos you select" text="Recent" content-desc="Photo taken on Nov 29, 2026, 8:21:59 PM" content-desc="Cancel" content-desc="Photos" text="Photos" 
+DONATE en-dark-x after cancelling the picker: front app; donate screen no; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP en-dark-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-light-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-light-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+CAP en-light-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+DONATE en-light-x: text="Do you keep old photos of Yavorets — people, feasts, houses, streets? Send them to the community centre and they will stay in the village’s photo archive." text="PHOTOS" text="Up to 10 photos from your phone’s gallery." text="Choose photos" text="ABOUT THE PHOTOS" text="Who is in the photo" text="When (roughly)" text="Where" text="HOW TO REACH YOU" text="Your name and phone (optional)" text="I agree that the community centre may show the photos in its archive and on its website." content-d
+DONATE en-light-x picker: fg com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity; text="This app can only access the photos you select" text="Recent" content-desc="Photo taken on Nov 29, 2026, 8:21:59 PM" content-desc="Cancel" content-desc="Photos" text="Photos" 
+DONATE en-light-x after cancelling the picker: front app; donate screen no; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP en-light-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CR cr33 (API 33): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR 0
+contact sheets: 10 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2385 мс, последен 2405 мс | Пълно показване: медиана 2385 мс, последно 2608 мс | Насечени кадри по екрани | donate: 0,8 % от 133 кадъра · най-бавен 300 мс | CPU време на кадъра (
+DIAG SCREEN (scrolled): text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43 (2000300)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2385 мс, последен 2405 мс" text="Пълно показване: медиана 2385 мс, последно 2608 мс" text="Насечени кадри по екрани" text="donate: 0,8 % от 133 кадъра · най-бавен 300 мс" text="CPU време на кадъра (без видеокартата): средно 342 мс, най-бавен 719 мс" text="home: 0,0 % от 390 кадъра · най-бавен 1415 мс" text="CPU време на кадъра (без видеокартата): средно 307 мс, най-бавен 1538 мс" text="more: 0,0 % от 46 кадъра · н
+APP W/E lines (pids ['5529', '17543', '18170', '18734', '19323']): 129 in 88 groups
+       9  W/Parcel: Expecting binder but got null!
+       9  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       5  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/Gralloc4: allocator #.x is not supported
+       2  W/BasicSecureTextField: 	at w#.b(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at br#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void de#.b(sd#, boolean)(r#-map-id-aca#ea
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at cd#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at cd#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at w#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at f#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at cq#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at cq#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at o#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at g#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       1  W/BasicSecureTextField: 	at n#.f(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+contact sheets: 11 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5529', '17543', '18170', '18734', '19323']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 18
+   skipped-frames events=18 max=80 total=899
+== Davey: 41
+   davey events=41 max=2837ms median=961ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## cr36x
+
+```
+part cr36x; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5798 ms
+## F1. Crawl: every tappable target on Начало, Моето (guest) and Още — where it leads, then back to the tab
+CRAWL home page 0: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL home/0 'Лента за търсене' @ 540 477 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай баркод' @ 966 478 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак сл; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'БИБЛИОТЕКА' @ 449 1103 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдрост; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай' @ 166 1704 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак сл; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Читателска карта' @ 415 1725 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Искам да прочета' @ 664 1725 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Контакти' @ 913 1704 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Всички' @ 970 2031 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 1: 12 targets: БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|1|3|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
+CRAWL home/1 '1' @ 409 1338 → app; back arrow yes; tabs hidden; content-desc="Вторник, 1 декември 2026, след 2 дни" text="Световен ден за борба срещу СПИН" text="Събитие от годишния календар на читалището — повтаря се всяка година на ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '3' @ 944 1338 → app; back arrow yes; tabs hidden; content-desc="Четвъртък, 3 декември 2026, след 4 дни" text="Международен ден на инвалида" text="Събитие от годишния календар на читалището — повтаря се всяка година на та; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Към каталога' @ 902 1640 → app; back arrow no; tabs visible; content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Дъхът на спомените — том 3' @ 194 1965 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Гласът на реката' @ 536 1965 → app; back arrow yes; tabs hidden; text="Гласът на реката" text="Петър Георгиев" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Забравеният морето — том 3' @ 878 1965 → app; back arrow no; tabs visible; content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 10 targets: Всички|1|3|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
+CRAWL home/2 'Пътят на пътя' @ 194 1924 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Огънят на здрача' @ 536 1924 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на любовта' @ 878 1924 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 09.11.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|
+CRAWL home/3 'Далечният морето' @ 194 1769 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дългият пътя' @ 536 1769 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дъхът на планините' @ 878 1769 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 09.11.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 4: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|
+CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
+CRAWL my/0 'Вход' @ 540 1000 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Добави читателска карта' @ 540 1126 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Читателска карта' @ 283 1473 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моите книги' @ 797 1473 → app; back arrow yes; tabs hidden; text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Искам да прочета' @ 283 1857 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моето членство' @ 797 1857 → app; back arrow yes; tabs hidden; text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 7 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|
+CRAWL my/1 'Известия' @ 540 1880 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 0: 9 targets: Съобщения|Събития|Дейности|За читалището|Галерия|Дари спомен|Документи и архив|Контакти|(no label 482x126)|
+CRAWL more/0 'Съобщения' @ 283 559 → app; back arrow yes; tabs hidden; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" te; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Събития' @ 797 559 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дейности' @ 283 920 → app; back arrow yes; tabs hidden; text="Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org." text="За нас" text="Клубове и Кръжоци" text="Клуб за ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'За читалището' @ 797 920 → app; back arrow yes; tabs hidden; text="Народно читалище · с. Яворец" text="„Васил Левски – 1922“ За нас" text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Галерия' @ 283 1282 → app; back arrow yes; tabs hidden; text="30 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="6 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дари спомен' @ 797 1282 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Документи и архив' @ 283 1666 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 4.1 MB" text="Декларация за частни интереси" text="Декларацията за частни интереси по чл. 1; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Контакти' @ 797 1666 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 '(no label 482x126)' @ 283 2045 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 1: 8 targets: Галерия|Дари спомен|Документи и архив|Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|
+CRAWL more/1 'Извези шевица' @ 283 1379 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Старият вестник' @ 797 1379 → app; back arrow yes; tabs hidden; text="Старият вестник" text="Юбилеен вестник · 1959" text="Двадесет статии от юбилейния вестник — докосни, за да прочетеш. След първото отваряне се четат и без връзка." t; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Лента на времето' @ 283 1763 → app; back arrow yes; tabs hidden; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 797 1763 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="Какво се случва в читалището през 1922 г.?" text="Театрален кръжец и зараждане на идеята" text="Възстановяване и официално учредяване" text="Пр; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 2: 10 targets: Устав, отчети, юбилейният вестник|Адрес, телефон, местоположение|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
+CRAWL more/2 'Устав, отчети, юбилейният вестник' @ 283 357 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 4.1 MB" text="Декларация за частни интереси" text="Декларацията за частни интереси по чл. 1; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Адрес, телефон, местоположение' @ 797 357 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Настройки' @ 540 1486 → app; back arrow yes; tabs hidden; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Политика за поверителност' @ 540 1633 → app; back arrow yes; tabs hidden; text="Виж и: Политика за поверителност" text="Последна актуализация: 22 ноември 2026 г." text="Кой обработва данните" text="Приложението „Читалище Яворец“ е официалното м; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Добави на началния екран' @ 540 1780 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'За приложението' @ 540 1927 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.43 (2000300)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL total: 46 targets opened; left the app: 0; FATAL lines 0
+## G. From the runner: the photos of two gallery pages (original and the 384 px variant the app asks for)
+PROBE /fotodokumentalna-izlozhba: PAGE /fotodokumentalna-izlozhba: 200 0.22s 100618 bytes;img tags: 36;; originals: 200 × 15, 404 × 21, other × 0; w384 variant: 200 × 0, 404 × 0
+#01 '' original 200 0.41s 118KB text/html; charset=utf-8 | w384: not optimizable
+#02 'НЧ Васил Левски – 1922' original 200 0.26s 11KB image/webp | w384 200 0.14s 6KB image/jpeg
+#03 'НЧ Васил Левски – 1922' original 200 0.23s 11KB image/webp | w384 200 0.26s 6KB image/jpeg
+#04 '' original 200 0.13s 106KB image/webp | w384 200 0.44s 26KB image/jpeg
+#05 'Сградата на читалището в Яворец' original 200 0.25s 114KB image/webp | w384 200 0.28s 19KB image/jpeg
+#06 'Фолклорен състав при читалището' original 200 0.13s 65KB image/webp | w384 200 0.68s 20KB image/jpeg
+#07 'Самодейци' original 200 0.10s 75KB image/webp | w384 200 0.29s 20KB image/jpeg
+#08 'Сградата през 70-те години' original 200 0.08s 139KB image/webp | w384 200 0.46s 18KB image/jpeg
+#09 'Сценичен ансамбъл Яворски хлапета' original 200 0.08s 50KB image/webp | w384 200 0.14s 18KB image/jpeg
+#10 'Фолклорна група Явор' original 200 0.44s 151KB image/webp | w384 200 0.13s 32KB image/jpeg
+#11 'Клуб за народни танци' original 200 0.09s 120KB image/webp | w384 200 0.31s 20KB image/jpeg
+#12 'Стопанският двор на ТКЗС в Яворец' original 404 0.22s 0KB  | w384: not optimizable
+#13 'Селскостопанска техника' original 404 0.08s 0KB  | w384: not optimizable
+#14 'Трудов ден' original 404 0.29s 0KB  | w384: not optimizable
+#15 'Животновъдна ферма' original 404 0.04s 0KB  | w384: not optimizable
+#16 'Овчари и стада' original 404 0.04s 0KB  | w384: not optimizable
+#17 'Жътва' original 404 0.03s 0KB  | w384: not optimizable
+#18 'Харман' original 404 0.04s 0KB  | w384: not optimizable
+#19 'Бригада' original 404 0.04s 0KB  | w384: not optimizable
+#20 'Складове' original 404 0.04s 0KB  | w384: not optimizable
+#21 'Възпоменателна табела на основоположници' original 200 0.11s 137KB image/webp | w384 200 0.18s 27KB image/jpeg
+#22 'Панорама на село Яворец' original 404 0.22s 0KB  | w384: not optimizable
+#23 'Улиците на Яворец' original 404 0.04s 0KB  | w384: not optimizable
+#24 'Жителите на Яворец' original 404 0.09s 0KB  | w384: not optimizable
+#25 'Селски празник' original 404 0.05s 0KB  | w384: not optimizable
+#26 'Църквата в Яворец' original 404 0.22s 0KB  | w384: not optimizable
+#27 'Площадът' original 404 0.04s 0KB  | w384: not optimizable
+#28 'Чешмата' original 404 0.07s 0KB  | w384: not optimizable
+#29 'Природата около Яворец' original 404 0.03s 0KB  | w384: not optimizable
+#30 'Стари занаяти' original 404 0.04s 0KB  | w384: not optimizable
+#31 'Училището в Яворец' original 404 0.21s 0KB  | w384: not optimizable
+#32 'Класна снимка' original 404 0.05s 0KB  | w384: not optimizable
+#33 'Учителите' original 404 0.03s 0KB  | w384: not optimizable
+#34 '' original 200 0.07s 118KB text/html; charset=utf-8 | w384: not optimizable
+#35 'НЧ Васил Левски – 1922' original 200 0.05s 11KB image/webp | w384 200 0.05s 6KB image/jpeg
+#36 '' original 200 0.05s 15KB image/webp | w384 200 0.07s 5KB image/jpeg
+PROBE /tancov-klub: PAGE /tancov-klub: 200 0.07s 95073 bytes;img tags: 14;; originals: 200 × 12, 404 × 2, other × 0; w384 variant: 200 × 0, 404 × 0
+#01 '' original 200 0.06s 118KB text/html; charset=utf-8 | w384: not optimizable
+#02 'НЧ Васил Левски – 1922' original 200 0.03s 11KB image/webp | w384 200 0.06s 8KB image/jpeg
+#03 'НЧ Васил Левски – 1922' original 200 0.04s 11KB image/webp | w384 200 0.06s 8KB image/jpeg
+#04 '' original 200 0.11s 268KB image/webp | w384 200 0.11s 32KB image/jpeg
+#05 'Клуб народни танци — групова снимка' original 200 0.09s 126KB image/webp | w384 200 0.30s 19KB image/jpeg
+#06 'Ради Мирчев — ръководител' original 200 0.09s 144KB image/webp | w384 200 0.10s 49KB image/jpeg
+#07 'Изпълнение на сцена' original 200 0.08s 268KB image/webp | w384 200 0.08s 32KB image/jpeg
+#08 'Репетиция' original 200 0.08s 112KB image/webp | w384 200 0.12s 17KB image/jpeg
+#09 'Детска група' original 404 0.03s 0KB  | w384 400 0.07s 0KB 
+#10 'Фестивал' original 200 0.06s 120KB image/webp | w384 200 0.05s 20KB image/jpeg
+#11 'Народни носии' original 404 0.05s 0KB  | w384 400 0.06s 0KB 
+#12 '' original 200 0.06s 118KB text/html; charset=utf-8 | w384: not optimizable
+#13 'НЧ Васил Левски – 1922' original 200 0.08s 11KB image/webp | w384 200 0.04s 8KB image/jpeg
+#14 '' original 200 0.04s 15KB image/webp | w384 200 0.05s 5KB image/jpeg
+## DN. „Дари спомен“ in light / dark, Bulgarian / English (the tile was not reached in round 1: „Още“ was left scrolled)
+CAP bg-light-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-light-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+CAP bg-light-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+DONATE bg-light-x: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE bg-light-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE bg-light-x after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP bg-light-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-dark-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-dark-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+CAP bg-dark-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+DONATE bg-dark-x: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE bg-dark-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE bg-dark-x after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP bg-dark-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP en-dark-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-dark-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+CAP en-dark-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+DONATE en-dark-x: text="Do you keep old photos of Yavorets — people, feasts, houses, streets? Send them to the community centre and they will stay in the village’s photo archive." text="PHOTOS" text="Up to 10 photos from your phone’s gallery." text="Choose photos" text="ABOUT THE PHOTOS" text="Who is in the photo" text="When (roughly)" text="Where" text="HOW TO REACH YOU" text="Your name and phone (optional)" text="I agree that the community centre may show the photos in its archive and on its website." content-d
+DONATE en-dark-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE en-dark-x after cancelling the picker: front app; donate screen no; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP en-dark-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-light-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-light-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+CAP en-light-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+DONATE en-light-x: text="Do you keep old photos of Yavorets — people, feasts, houses, streets? Send them to the community centre and they will stay in the village’s photo archive." text="PHOTOS" text="Up to 10 photos from your phone’s gallery." text="Choose photos" text="ABOUT THE PHOTOS" text="Who is in the photo" text="When (roughly)" text="Where" text="HOW TO REACH YOU" text="Your name and phone (optional)" text="I agree that the community centre may show the photos in its archive and on its website." content-d
+DONATE en-light-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE en-light-x after cancelling the picker: front app; donate screen no; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP en-light-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CR cr36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR 0
+contact sheets: 10 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2906 мс, последен 2972 мс | Пълно показване: медиана 3027 мс, последно 3601 мс | Насечени кадри по екрани | more: 4,7 % от 43 кадъра · най-бавен 479 мс | CPU време на кадъра (без
+DIAG SCREEN (scrolled): text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43 (2000300)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2906 мс, последен 2972 мс" text="Пълно показване: медиана 3027 мс, последно 3601 мс" text="Насечени кадри по екрани" text="more: 4,7 % от 43 кадъра · най-бавен 479 мс" text="CPU време на кадъра (без видеокартата): средно 393 мс, най-бавен 873 мс" text="donate: 3,2 % от 126 кадъра · най-бавен 427 мс" text="CPU време на кадъра (без видеокартата): средно 409 мс, най-бавен 942 мс" text="home: 0,0 % от 281 кадъра · най
+APP W/E lines (pids ['3911', '14056', '14651', '15221', '15791']): 705 in 118 groups
+     156  W/Codec2Client: query -- param skipped: index = #.
+     116  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      47  W/HWUI: Image decoding logging dropped!
+      40  E/MediaCodec: Media Quality Service not found.
+      40  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      40  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      18  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@d#d#c
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       5  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/HWUI: Unknown dataspace #
+       5  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       5  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       4  W/BasicSecureTextField: 	at br#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#f#
+       3  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#aff#
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+contact sheets: 11 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3911', '14056', '14651', '15221', '15791']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 46
+   skipped-frames events=46 max=137 total=2020
+== Davey: 177
+   davey events=177 max=3841ms median=856ms
+== NativeLink: 5
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## dev33
+
+```
+part dev33; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+installed: devDebug 1.2.43 474be27 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.43-dev 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4251 ms
+## D1. Sign-in with the BUTTON; „Картата е издадена“ recorded from the host (10 frames/s)
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[494,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+REC login-fly (emu): marker 1675 ms after the recording start; 65 frames at 10/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="БИБЛИОТЕКА" text="Читателска карта" text="Покажи картата на гишето" text="Моите книги" text="1 книга е просрочена" text="Искам да прочета" text="Книги, които искаш да
+FRAMES login-fly: frames 65; frames that differ from the previous one (>0.35): 3, first #14, last #65; diffs: 0.0 0.1 0.2 0.0 0.1 0.1 0.1 0.1 0.3 0.3 0.1 0.0 6.6 0.0 0.2 0.0 0.0 0.0 0.0 0.2 0.2 0.0 0.1 0.0 0.0 0.1 0.1 0.0 0.0 0.1 0.0 0.0 0.2 0.0 0.1 0.1 0.0 0.0 0.1 0.1 0.0 0.0 0.1 0.0 0.1 0.0 0.0 0.0 0.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.1 27.9 0.0 0.0 0.0 0.1 15.1
+## D2. Loans: „Удължи срока“ on demo-1 (debug branch: accepted at once, new due date) → „Нов лист“, host recording
+LOANS: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: Преди 0 минути" text="Демо заглавие (просрочено)" text="Демо автор" text="Взета на 20.10.2026" text="Срокът изтече на 26.11.2026" text="просрочена с 3 дни" text="Удължавана 2 пъти" text="Удължаването е отказано: Книгата е заявена от друг читател." text="Демо заглавие (наближава срок)" text="Демо автор" text="Взета на 01.11.2026" text="Връщане: 01.12.2026" text="остават 2 дни" text="Удължавана 1 път" text="Удължи с
+REC renew-leaf (emu): marker 1550 ms after the recording start; 55 frames at 10/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+RENEW: leaf node absent; Удължаването е отказано: Книгата е заявена от друг читател.|Заявено удължаване · чака библиотеката|
+FRAMES renew-leaf: frames 55; frames that differ from the previous one (>0.35): 2, first #22, last #35; diffs: 0.1 0.1 0.1 0.2 0.0 0.0 0.0 0.2 0.1 0.0 0.1 0.0 0.1 0.1 0.0 0.0 0.0 0.1 0.0 0.0 2.6 0.0 0.0 0.1 0.0 0.0 0.0 0.1 0.0 0.0 0.0 0.0 0.0 18.7 0.0 0.0 0.3 0.0 0.0 0.0 0.3 0.1 0.0 0.0 0.0 0.1 0.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0
+RENEW second loan (pending): leaf nodes 0; Заявено удължаване · чака библиотеката|Заявено удължаване · чака библиотеката|
+## D3. Diary: 5 rosettes on the first book, then the year story with no taps (slides change by themselves)
+DIARY rated: content-desc="Оценка на книгата" 
+YEAR slide #1 at +4 s: През 2026 г. взе 30 книги от библиотеката. в 10 различни месеца
+YEAR slide #2 at +10 s: Любим автор: Иван Вазов — 6 книги през годината.
+YEAR slide #3 at +15 s: (no slide description)
+YEAR slide #4 at +21 s: Най-харесана книга: Немили-недраги, Иван Вазов — 5 от 5 розетки в дневника.
+YEAR: the favourite-book slide is #4
+YEAR slide #5 at +28 s: Най-четен раздел: Език. Литература — 2 книги.
+YEAR slide #6 at +34 s: Рекорден месец: Октомври — 5 книги.
+YEAR slide #7 at +39 s: Най-дълга поредица: 10 месеца подред с поне една книга.
+YEAR slide #8 at +46 s: Твоят читателски тип: Книжен дракон. Поглъщаш книга след книга — рафтовете едва смогват.
+YEAR slide #9 at +51 s: Благодарим ти, че четеш с нас! Библиотеката на читалището те очаква и през 2027 г. Твоята шевица: лента, избродирана от 30 книги през годината.
+YEAR walk: 9 distinct slides in 80 s (23 polls, 0 failed dumps)
+## D4. Tablet landscape (1280x800 dp), signed in: two panes in Моето (uiautomator, the card pane is FLAG_SECURE)
+TABLET Моето (2560 x 1600): signed in
+PANES: left 24 texts, right 2 texts; likely pane border x=696 (27% of 2560)
+  LEFT: Начало | Каталог | Моето | Новини | Още | ДЕМО ДАННИ — само за разработка, не са р | ДЧ | Демо Читател | Читателски № DEMO-0001 | Активно | БИБЛИОТЕКА | Читателска карта | Покажи картата на гишето | Моите книги | 1 книга е просрочена | Искам да прочета | Книги, които искаш да вземеш | Моето членство | Статус и валидност | Прочетени книги | Историята на четенето и подобни книги | Моят профил
+  RIGHT: Търсене | Избери раздел вляво — картата и книгите 
+TABLET Моето › '=Моите книги|=My books' (tapped at 793 797): tabs visible; back arrow yes
+PANES: left 24 texts, right 25 texts; likely pane border x=1376 (53% of 2560)
+  LEFT: Начало | Каталог | Моето | Новини | Още | ДЕМО ДАННИ — само за разработка, не са р | ДЧ | Демо Читател | Читателски № DEMO-0001 | Активно | БИБЛИОТЕКА | Читателска карта | Покажи картата на гишето | Моите книги | 1 книга е просрочена | Искам да прочета | Книги, които искаш да вземеш | Моето членство | Статус и валидност | Прочетени книги | Историята на четенето и подобни книги | Моят профил
+  RIGHT: Търсене | ДЕМО ДАННИ — само за разработка, не са р | Последна синхронизация: Преди 0 минути | Демо заглавие (просрочено) | Демо автор | Взета на 20.10.2026 | Срокът изтече на 26.11.2026 | просрочена с 3 дни | Удължавана 2 пъти | Удължаването е отказано: Книгата е заяве | Демо заглавие (наближава срок) | Демо автор | Взета на 01.11.2026 | Връщане: 01.12.2026 | остават 2 дни | Удължавана 1 път | Удължи срока | Под игото | Иван Вазов | Взета на 15.11.2026 | Връщане: 06.12.2026 | остават 7 дни
+TABLET Моето › '=Читателска карта|=Library card' (tapped at 360 797): tabs visible; back arrow yes
+PANES: left 24 texts, right 13 texts; likely pane border x=696 (27% of 2560)
+  LEFT: Начало | Каталог | Моето | Новини | Още | ДЕМО ДАННИ — само за разработка, не са р | ДЧ | Демо Читател | Читателски № DEMO-0001 | Активно | БИБЛИОТЕКА | Читателска карта | Покажи картата на гишето | Моите книги | 1 книга е просрочена | Искам да прочета | Книги, които искаш да вземеш | Моето членство | Статус и валидност | Прочетени книги | Историята на четенето и подобни книги | Моят профил
+  RIGHT: Търсене | ДЕМО ДАННИ — само за разработка, не са р | ЧИТАТЕЛСКА КАРТА | НЧ „Васил Левски – 1922“ | Демо Читател | Читателски № DEMO-0001 | Активно | Баркод на карта DEMO-0001 | Покажи картата | Последна синхронизация: Преди 0 минути | Покажи картата на библиотекаря; баркодът | Назад | Читателска карта
+TABLET Моето › '=Моето членство|=My membership' (tapped at 823 1055): tabs visible; back arrow yes
+PANES: left 24 texts, right 14 texts; likely pane border x=696 (27% of 2560)
+  LEFT: Начало | Каталог | Моето | Новини | Още | ДЕМО ДАННИ — само за разработка, не са р | ДЧ | Демо Читател | Читателски № DEMO-0001 | Активно | БИБЛИОТЕКА | Читателска карта | Покажи картата на гишето | Моите книги | 1 книга е просрочена | Искам да прочета | Книги, които искаш да вземеш | Моето членство | Статус и валидност | Прочетени книги | Историята на четенето и подобни книги | Моят профил
+  RIGHT: Търсене | ДЕМО ДАННИ — само за разработка, не са р | Демо Читател | Активно | Членски номер | DEMO-0001 | Член от | 29 ноември 2024 | Валидно до | 31 декември 2026 | QR код на картата | Последна синхронизация: Преди 0 минути | Назад | Моето членство
+TABLET: '=История|=Reading history|История на заемане' not found in Моето: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Читателска карта" text="Покажи картата на гишето" text="Моите книги" text="1 книга е просрочена" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Прочетени книги"
+TABLET Моето › '=Искам да прочета|=Want to read' (tapped at 351 505): tabs hidden; back arrow yes
+PANES: left 2 texts, right 2 texts; likely pane border x=1096 (42% of 2560)
+  LEFT: Назад | Искам да прочета
+  RIGHT: Списъкът е празен | Отбележи книга с „Искам да прочета“ на с
+## D5. The card: 14 November (no band), 15 December and 15 January (the „Твоята шевица“ band)
+CARD nov: Моето: signed in
+CARD nov (2026-11-29): band absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Баркод на карта DEMO-0001" text="Покажи картата" tex
+CARD full nov: band absent
+device date now: Tue Dec 15 10:00:07 UTC 2026
+CARD dec: Моето: signed in
+CARD dec (2026-12-15): band absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Баркод на карта DEMO-0001" text="Покажи картата" tex
+CARD full dec: band PRESENT
+device date now: Fri Jan 15 10:00:04 UTC 2027
+CARD jan: Моето: signed in
+CARD jan (2027-01-15): band absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Баркод на карта DEMO-0001" text="Покажи картата" tex
+CARD full jan: band PRESENT
+device date now: Sun Nov 29 20:05:27 UTC 2026
+DEV part: FATAL(any process)=0 of the app=0 ANR=0
+contact sheets: 14 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43-dev (1) | Профил: чака | Студен старт · 6 | Първи кадър: медиана 5178 мс, последен 6360 мс | Пълно показване: медиана 5855 мс, последно 7552 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43-dev (1)" text="Профил: чака" text="Студен старт · 6" text="Първи кадър: медиана 5178 мс, последен 6360 мс" text="Пълно показване: медиана 5855 мс, последно 7552 мс" text="Няма записани грешки." content-desc="Н
+APP W/E lines (pids ['4855', '9225', '9755', '10122', '11307', '12275']): 284 in 120 groups
+       9  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       7  W/Parcel: Expecting binder but got null!
+       6  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       6  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, kabylake, default
+       6  W/ziparchive: Unable to open '/data/app/~~xMKNkqcHN-v#OmakHJJpnw==/org.chyavorec.app.dev-lnP#TJ#_kbyq#j#OM#bOQ==/base.dm': N
+       6  W/yavorec.app.dev: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, 
+       6  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  W/Gralloc4: allocator #.x is not supported
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$OutlinedSecureTextField$#.invoke(SecureTextField.kt:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$ui(LookaheadPassDelegate.kt:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$ui(LayoutNodeLayoutDeleg
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       3  W/yavorec.app.dev: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, 
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+contact sheets: 15 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: []
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
 ## dev38
 
 ```
@@ -981,119 +1533,152 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 installed: devDebug 1.2.43 474be27 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.43-dev 
 ## D0. Time zone Europe/Sofia, device date Thursday 3 December 2026 12:00: the demo loan „demo-2“ is due in 2 days (Saturday, closed)
-timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-11-29 20:34 EET
-device date now: Thu Dec  3 12:00:42 EET 2026
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-11-29 21:57 EET
+device date now: Thu Dec  3 12:00:16 EET 2026
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 5092 ms
+first-install catalogue results after 5654 ms
 ## D1. Demo sign-in (DEMO-0001 / demo)
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[494,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
 ## D2. Loan reminder two days before (Thursday → due Saturday, a closed day): the notification text
-LOANS (Thursday): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" 
+LOANS (Thursday): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: Преди 0 минути" text="Демо заглавие (просрочено)" text="Демо автор" text="Взета на 24.10.2026" text="Срокът изтече на 30.11.2026" text="просрочена с 3 дни" text="Удължавана 2 пъти" text="Удължаването е отказано: Книгата е заявена от друг читател." text="Демо заглавие (наближава срок)" text="Демо автор" text="Взета на 05.11.2026" text="Връщане: 05.12.2026" text="остават 2 дни" text="Удължавана 1 път" text="Удължи срока" text="Под игото" text="Иван Вазов" text="Взета на 19.11.2026" text="Връщане: 10.12.2026" text="остават 7 дни" text="Удължи срока" content-desc="Назад" text="Моите книги" 
 jobscheduler run -f 0: Running job [FORCED]
 jobscheduler run -f 3: Running job [FORCED]
-[thu-1200] NOTIF total for org.chyavorec.app.dev: 0
+jobscheduler run -f 4: Running job [FORCED]
+jobscheduler run -f 5: Running job [FORCED]
+jobscheduler run -f 7: Running job [FORCED]
+[thu-1200] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 05.12] bigText=[Демо заглавие (наближава срок) — до 05.12] actions=['Удължи']
+[thu-1200] NOTIF total for org.chyavorec.app.dev: 1
 ## D3. The signed-in screens (light)
-MY tile 'Моето членство|My membership' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" 
+MY tile 'Моят профил|My profile' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Читателски номер" text="DEMO-0001" text="Категория" text="възрастен" text="Дата на регистрация" text="3 декември 2024" text="Активно" text="Последна синхронизаци
+MY tile 'Моето членство|My membership' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="3 декември 2024" text="Валидно до" text="31 декември 2026" content-desc="QR код на картата" 
 MY tile 'Известия|Notifications' (light): text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събит
 ## D4. Renew
-RENEW: no „Удължи срока“: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" 
+RENEW: Удължаването е отказано: Книгата е заявена от друг читател.|Заявено удължаване · чака библиотеката|
 ## D5. Diary: 5 rosettes and a note on the first book
-DIARY: no rating row: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените книги, само на телефона." content-desc="Назад" text="Прочетени книги" 
+DIARY before: rating [content-desc="Оценка на книгата" content-desc="Оценка на книгата" ] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
+DIARY after 5 rosettes and a note: rating [content-desc="Оценка на книгата" ] note PRESENT; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
 ## D6. Sign-out: cancel; then keep the diary (checkbox unticked, rotated while open) → sign in → the diary is back
-SIGNOUT c1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
-SIGNOUT k1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
+SIGNOUT c1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT c1 cancelled: „Изход“ still on the screen yes; text="МОЕТО ЧЕТЕНЕ" text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="По раздели" 
+SIGNOUT k1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT k1 after a tap on the checkbox: [checked=false]; the note „остават само на този телефон“ SHOWN
+SIGNOUT k1 in landscape: dialog shown; checkbox [checked=false]; buttons visible
+SIGNOUT k1 back in portrait: dialog shown; checkbox [checked=false]
+SIGNOUT k1 confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
 DIARY as a guest after the sign-out (kept): rating row not found
 DIARY as a guest after the sign-out (kept): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
-DIARY after the next sign-in (kept → expected PRESENT): rating row not found
-DIARY after the next sign-in (kept → expected PRESENT): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[494,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+DIARY after the next sign-in (kept → expected PRESENT): rating [content-desc="Оценка на книгата" ] note PRESENT; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
 ## D7. Sign-out with the default (delete the diary) → sign in → the diary is empty; a sign-out with an empty diary has no checkbox
-SIGNOUT d1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
-DIARY after the next sign-in (deleted → expected absent): rating row not found
-DIARY after the next sign-in (deleted → expected absent): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
-SIGNOUT c2: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
+SIGNOUT d1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT d1 confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[494,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+DIARY after the next sign-in (deleted → expected absent): rating [content-desc="Оценка на книгата" content-desc="Оценка на книгата" ] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
+SIGNOUT c2 dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Отказ" text="Изход" 
+SIGNOUT c2 cancelled: „Изход“ still on the screen yes; text="МОЕТО ЧЕТЕНЕ" text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="По раздели" 
 ## D8. Reminder texts by weekday (each: new date, restart, loans, 80 s, jobs forced)
 device date now: Mon Nov 30 11:00:05 EET 2026
-LOANS on Mon 2026-11-30 11:00: 
-jobscheduler run -f 4: Running job [FORCED]
-jobscheduler run -f 7: Running job [FORCED]
-[mon-1100] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Fri Dec  4 12:00:03 EET 2026
-LOANS on Fri 2026-12-04 12:00: 
-jobscheduler run -f 11: Running job [FORCED]
-jobscheduler run -f 12: Running job [FORCED]
-[fri-1200] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Fri Dec  4 17:30:04 EET 2026
-LOANS on Fri 2026-12-04 17:30: 
-jobscheduler run -f 14: Running job [FORCED]
-jobscheduler run -f 16: Running job [FORCED]
-[fri-1730] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Sat Dec  5 11:00:03 EET 2026
-LOANS on Sat 2026-12-05 11:00: 
-jobscheduler run -f 20: Running job [FORCED]
-jobscheduler run -f 21: Running job [FORCED]
-[sat-1100] NOTIF total for org.chyavorec.app.dev: 0
-device date now: Wed Dec  2 20:30:04 EET 2026
-LOANS on Wed 2026-12-02 20:30: 
+LOANS on Mon 2026-11-30 11:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 27.11.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 8: Running job [FORCED]
+jobscheduler run -f 22: Running job [FORCED]
 jobscheduler run -f 23: Running job [FORCED]
 jobscheduler run -f 25: Running job [FORCED]
+jobscheduler run -f 26: Running job [FORCED]
+[mon-1100] NOTIF id=600 tag=null channel=loans title=[Известия за заетите книги] text=[null] bigText=[-] actions=[]
+[mon-1100] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 02.12] bigText=[Демо заглавие (наближава срок) — до 02.12] actions=['Удължи']
+[mon-1100] NOTIF id=55832 tag=null channel=loans title=[Срокът е удължен] text=[Срокът на „Демо заглавие (наближава срок)“ е удължен до 02.12.2026] bigText=[Срокът на „Демо заглавие (наближава срок)“ е удължен до 02.12.2026] actions=[]
+[mon-1100] NOTIF total for org.chyavorec.app.dev: 3
+device date now: Fri Dec  4 12:00:02 EET 2026
+LOANS on Fri 2026-12-04 12:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 01.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 27: Running job [FORCED]
+jobscheduler run -f 30: Running job [FORCED]
+jobscheduler run -f 31: Running job [FORCED]
+jobscheduler run -f 33: Running job [FORCED]
+jobscheduler run -f 34: Running job [FORCED]
+[fri-1200] NOTIF id=600 tag=null channel=loans title=[Известия за заетите книги] text=[null] bigText=[-] actions=[]
+[fri-1200] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 06.12] bigText=[Демо заглавие (наближава срок) — до 06.12] actions=['Удължи']
+[fri-1200] NOTIF id=25833 tag=null channel=loans title=[Просрочена книга] text=[Демо заглавие (просрочено] bigText=[Демо заглавие (просрочено] actions=[]
+[fri-1200] NOTIF total for org.chyavorec.app.dev: 3
+device date now: Fri Dec  4 17:30:04 EET 2026
+LOANS on Fri 2026-12-04 17:30: text="Демо заглавие (просрочено)" text="Срокът изтече на 01.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 35: Running job [FORCED]
+jobscheduler run -f 38: Running job [FORCED]
+[fri-1730] NOTIF total for org.chyavorec.app.dev: 0
+device date now: Sat Dec  5 11:00:03 EET 2026
+LOANS on Sat 2026-12-05 11:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 02.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 42: Running job [FORCED]
+jobscheduler run -f 43: Running job [FORCED]
+jobscheduler run -f 45: Running job [FORCED]
+jobscheduler run -f 46: Running job [FORCED]
+jobscheduler run -f 47: Running job [FORCED]
+[sat-1100] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 07.12] bigText=[Демо заглавие (наближава срок) — до 07.12] actions=['Удължи']
+[sat-1100] NOTIF total for org.chyavorec.app.dev: 1
+device date now: Wed Dec  2 20:30:04 EET 2026
+LOANS on Wed 2026-12-02 20:30: text="Демо заглавие (просрочено)" text="Срокът изтече на 29.11.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+jobscheduler run -f 49: Running job [FORCED]
+jobscheduler run -f 51: Running job [FORCED]
+jobscheduler run -f 52: Running job [FORCED]
+jobscheduler run -f 53: Running job [FORCED]
+jobscheduler run -f 54: Running job [FORCED]
 [wed-2030-quiet-expect-none] NOTIF total for org.chyavorec.app.dev: 0
 ## D9. The signed-in screens in dark, and in English + dark
-MY tile 'Моето членство|My membership' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" 
+MY tile 'Моят профил|My profile' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Читателски номер" text="DEMO-0001" text="Категория" text="възрастен" text="Дата на регистрация" text="2 декември 2024" text="Активно" text="Последна синхронизаци
+MY tile 'Моето членство|My membership' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="2 декември 2024" text="Валидно до" text="31 декември 2026" content-desc="QR код на картата" 
 MY tile 'Известия|Notifications' (dark): text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събит
-MY tile 'Моето членство|My membership' (en-dark): text="DEMO DATA — development only, not real" text="Something went wrong" text="Your session has expired. Please sign in again." text="Sign in" content-desc="Back" text="My membership" 
+MY tile 'Моят профил|My profile' (en-dark): text="DEMO DATA — development only, not real" text="Демо Читател" text="Reader number" text="DEMO-0001" text="Category" text="възрастен" text="Registration date" text="December 2, 2024" text="Active" text="Last synced: 1 minute ago" 
+MY tile 'Моето членство|My membership' (en-dark): text="DEMO DATA — development only, not real" text="Демо Читател" text="Active" text="Member number" text="DEMO-0001" text="Member since" text="December 2, 2024" text="Valid until" text="December 31, 2026" content-desc="Card QR code" 
 MY tile 'Известия|Notifications' (en-dark): text="Notifications are prepared on the device itself — no advertising or tracking services." text="Messages" text="Messages the centre sends to app users" text="News" text="A new post on the website" text="Events" text="Event reminders" te
-SIGNOUT en: no „Изход“ in Моето: content-desc="Sample library card with name, number and barcode" text="This is how your card will look" text="Sign in" text="Add library card" text="LIBRARY" text="Library card" text="Add the number from your card" text="My books" text="Borrowed books and due dates" text="Want to read" text="Books you’d like to borrow" text="My membership" text="Status and validity" text="Notifications" text="Choose which: due dates, events, news" text="My library" content-desc="Search" text="Home" text="Catalog
+SIGNOUT en dialog: checkbox [label not found]; text="Sign out?" text="Your session and all reader data stored on this device will be deleted." text="Cancel" text="Sign out" 
+SIGNOUT en cancelled: „Изход“ still on the screen yes; text="MY READING" text="Books per month" text="Full history" content-desc="30 books in the last 12 months, most in October" text="By section" 
 ## D10. StrictMode and errors of the debug build
-STRICT pids of org.chyavorec.app.dev: ['7681', '13411', '14162', '15538', '16237', '17231', '17550', '18458']; StrictMode/CloseGuard messages: 0
+STRICT pids of org.chyavorec.app.dev: ['6653', '13559', '14227', '15538', '16242', '17028', '17375', '18518']; StrictMode/CloseGuard messages: 0
 STACKS (one example per kind):
-timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 18:39 UTC
-device date now: Sun Nov 29 19:07:26 UTC 2026
-DV dv33 (API 33): FATAL(any process)=2 of the app=0 ANR=0; FATAL lines 2, ANR 0; StrictMode lines 2177
-contact sheets: 6 in sheets/
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 18:40 UTC
+device date now: Sun Nov 29 20:31:51 UTC 2026
+DV dv33 (API 33): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR 0; StrictMode lines 1373
+contact sheets: 7 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43-dev (1) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 3533 мс, последен 2531 мс | Пълно показване: медиана 4230 мс, последно 3609 мс | Топъл старт · 1 | Първи кадър: медиана 200 мс, последен 200 мс | Насечени кадри по екрани | my: 2,2
-DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43-dev (1)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 3533 мс, последен 2531 мс" text="Пълно показване: медиана 4230 мс, последно 3609 мс" text="Топъл старт · 1" text="Първи кадър: медиана 200 мс, последен 200 мс" text="Насечени кадри по екрани" text="my: 2,2 % от 507 кадъра · най-бавен 509 мс" text="CPU време на кадъра (без видеокартата): средно 395 мс, най-бавен 797 мс" text="home: 0,8 % от 394 кадъра · най-бавен 1299 мс" text="CPU време на кадъра (без видеокартата): средно 296 мс, най-бавен 1432
-APP W/E lines (pids ['7681', '13411', '14162', '15538', '16237', '17231', '17550', '18458']): 1342 in 113 groups
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43-dev (1) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 3682 мс, последен 2096 мс | Пълно показване: медиана 4344 мс, последно 2826 мс | Топъл старт · 3 | Първи кадър: медиана 452 мс, последен 359 мс | Насечени кадри по екрани | my: 4,3
+DIAG SCREEN (scrolled): text="Версия 1.2.43-dev (1)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 3682 мс, последен 2096 мс" text="Пълно показване: медиана 4344 мс, последно 2826 мс" text="Топъл старт · 3" text="Първи кадър: медиана 452 мс, последен 359 мс" text="Насечени кадри по екрани" text="my: 4,3 % от 513 кадъра · най-бавен 694 мс" text="CPU време на кадъра (без видеокартата): средно 318 мс, най-бавен 866 мс" text="login: 3,1 % от 97 кадъра · най-бавен 505 мс" text="CPU време на кадъра (без видеокартата): средно 217 мс, най-бавен 721 мс" text="card/full: 1,7 % от 59 кадъра · най-бавен 536 мс" text="CPU време на кадъра (без видеокартата): средно 538 мс, най-бавен 979 мс" text="home: 1
+APP W/E lines (pids ['6653', '13559', '14227', '15538', '16242', '17028', '17375', '18518']): 1472 in 118 groups
+      46  E/OpenGLRenderer: Unable to match the desired swap behavior.
       36  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       36  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      26  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      32  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      32  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      30  W/Parcel: Expecting binder but got null!
+      28  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
       24  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$OutlinedSecureTextField$#.invoke(SecureTextField.kt:#)
-      24  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-      24  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
       24  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-      22  E/OpenGLRenderer: Unable to match the desired swap behavior.
-      20  W/Parcel: Expecting binder but got null!
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$ui(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$ui(LayoutNodeLayoutDeleg
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+      20  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      18  W/ziparchive: Unable to open '/data/app/~~bYRF#m#ZctT#P#VZSB#Uw==/org.chyavorec.app.dev-TtYHEhsLslsEyRCv#BhGDQ==/base.dm': N
       16  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
       16  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, kabylake, default
-      16  W/ziparchive: Unable to open '/data/app/~~pRHpLNaeuHCeoUPSXVdDKw==/org.chyavorec.app.dev-#zpuewl#-HEEcAlca#fWCg==/base.dm': 
       16  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
       16  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
       16  W/yavorec.app.dev: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, 
       16  W/Gralloc4: allocator #.x is not supported
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$ui(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$ui(LayoutNodeLayoutDeleg
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      16  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+      16  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
       12  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
       12  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-      12  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-      12  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-contact sheets: 7 in sheets/
+contact sheets: 8 in sheets/
 ## COMPLETE
 ## logcat findings
 app pids seen: []
@@ -1104,7 +1689,7 @@ app pids seen: []
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 5 block(s) {'FATAL': 3, 'SIGNAL': 2} → crashes.txt
+CRASHES: 2 block(s) {'SIGNAL': 2} → crashes.txt
 ```
 
 ## dv36x
@@ -1123,107 +1708,125 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 installed: devDebug 1.2.43 474be27 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.43-dev 
 ## D0. Time zone Europe/Sofia, device date Thursday 3 December 2026 12:00: the demo loan „demo-2“ is due in 2 days (Saturday, closed)
-timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-11-29 20:24 EET
-device date now: Thu Dec  3 12:00:14 EET 2026
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-11-29 21:57 EET
+device date now: Thu Dec  3 12:00:02 EET 2026
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 13852 ms
+first-install catalogue results after 10887 ms
 ## D1. Demo sign-in (DEMO-0001 / demo)
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
 ## D2. Loan reminder two days before (Thursday → due Saturday, a closed day): the notification text
-LOANS (Thursday): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" 
-[thu-1200] NOTIF total for org.chyavorec.app.dev: 0
+LOANS (Thursday): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: Преди 0 минути" text="Демо заглавие (просрочено)" text="Демо автор" text="Взета на 24.10.2026" text="Срокът изтече на 30.11.2026" text="просрочена с 3 дни" text="Удължавана 2 пъти" text="Удължаването е отказано: Книгата е заявена от друг читател." text="Демо заглавие (наближава срок)" text="Демо автор" text="Взета на 05.11.2026" text="Връщане: 05.12.2026" text="остават 2 дни" text="Удължавана 1 път" text="Удължи срока" text="Под игото" text="Иван Вазов" text="Взета на 19.11.2026" text="Връщане: 10.12.2026" text="остават 7 дни" text="Удължи срока" content-desc="Назад" text="Моите книги" 
+[thu-1200] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 05.12] bigText=[Демо заглавие (наближава срок) — до 05.12] actions=['Удължи']
+[thu-1200] NOTIF total for org.chyavorec.app.dev: 1
 ## D3. The signed-in screens (light)
-MY tile 'Моето членство|My membership' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" 
+MY tile 'Моят профил|My profile' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Читателски номер" text="DEMO-0001" text="Категория" text="възрастен" text="Дата на регистрация" text="3 декември 2024" text="Активно" text="Последна синхронизаци
+MY tile 'Моето членство|My membership' (light): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="3 декември 2024" text="Валидно до" text="31 декември 2026" content-desc="QR код на картата" 
 MY tile 'Известия|Notifications' (light): text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събит
 ## D4. Renew
-RENEW: no „Удължи срока“: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" 
+RENEW: Удължаването е отказано: Книгата е заявена от друг читател.|Заявено удължаване · чака библиотеката|
 ## D5. Diary: 5 rosettes and a note on the first book
-DIARY: no rating row: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените книги, само на телефона." content-desc="Назад" text="Прочетени книги" 
+DIARY before: rating [content-desc="Оценка на книгата" content-desc="Оценка на книгата" ] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
+DIARY after 5 rosettes and a note: rating [content-desc="Оценка на книгата" ] note PRESENT; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
 ## D6. Sign-out: cancel; then keep the diary (checkbox unticked, rotated while open) → sign in → the diary is back
-SIGNOUT c1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
-SIGNOUT k1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
+SIGNOUT c1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT c1 cancelled: „Изход“ still on the screen yes; text="МОЕТО ЧЕТЕНЕ" text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="По раздели" 
+SIGNOUT k1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT k1 after a tap on the checkbox: [checked=false]; the note „остават само на този телефон“ SHOWN
+SIGNOUT k1 in landscape: dialog shown; checkbox [checked=false]; buttons visible
+SIGNOUT k1 back in portrait: dialog shown; checkbox [checked=false]
+SIGNOUT k1 confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
 DIARY as a guest after the sign-out (kept): rating row not found
 DIARY as a guest after the sign-out (kept): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
-DIARY after the next sign-in (kept → expected PRESENT): rating row not found
-DIARY after the next sign-in (kept → expected PRESENT): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+DIARY after the next sign-in (kept → expected PRESENT): rating [content-desc="Оценка на книгата" ] note PRESENT; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
 ## D7. Sign-out with the default (delete the diary) → sign in → the diary is empty; a sign-out with an empty diary has no checkbox
-SIGNOUT d1: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
-Запомни ме before: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-Запомни ме now: CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true)
-MY after the demo sign-in: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text
-DIARY after the next sign-in (deleted → expected absent): rating row not found
-DIARY after the next sign-in (deleted → expected absent): rating [] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" text="Влез, за да водиш читателски дневник — оценки на прочетените к
-SIGNOUT c2: no „Изход“ in Моето: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Заети книги и срокове за връщане" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="Моето" content-desc="Търсене" text="Начал
+SIGNOUT d1 dialog: checkbox [checked=true]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Изтрий и бележките от читателския дневник" text="Отказ" text="Изход" 
+SIGNOUT d1 confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1880 enabled=true class=android.view.View bounds=(63, 1812, 1017, 1949); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1854][586,1907]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+DIARY after the next sign-in (deleted → expected absent): rating [content-desc="Оценка на книгата" content-desc="Оценка на книгата" ] note absent; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" text="Под игото" text="Иван Вазов" 
+SIGNOUT c2 dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на устройството читателски данни ще бъдат изтрити." text="Отказ" text="Изход" 
+SIGNOUT c2 cancelled: „Изход“ still on the screen yes; text="МОЕТО ЧЕТЕНЕ" text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="По раздели" 
 ## D8. Reminder texts by weekday (each: new date, restart, loans, 80 s, jobs forced)
 device date now: Mon Nov 30 11:00:02 EET 2026
-LOANS on Mon 2026-11-30 11:00: 
-[mon-1100] NOTIF total for org.chyavorec.app.dev: 0
+LOANS on Mon 2026-11-30 11:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 27.11.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+[mon-1100] NOTIF id=600 tag=null channel=loans title=[Известия за заетите книги] text=[null] bigText=[-] actions=[]
+[mon-1100] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 02.12] bigText=[Демо заглавие (наближава срок) — до 02.12] actions=['Удължи']
+[mon-1100] NOTIF id=55832 tag=null channel=loans title=[Срокът е удължен] text=[Срокът на „Демо заглавие (наближава срок)“ е удължен до 02.12.2026] bigText=[Срокът на „Демо заглавие (наближава срок)“ е удължен до 02.12.2026] actions=[]
+[mon-1100] NOTIF total for org.chyavorec.app.dev: 3
 device date now: Fri Dec  4 12:00:02 EET 2026
-LOANS on Fri 2026-12-04 12:00: 
-[fri-1200] NOTIF total for org.chyavorec.app.dev: 0
+LOANS on Fri 2026-12-04 12:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 01.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+[fri-1200] NOTIF id=600 tag=null channel=loans title=[Известия за заетите книги] text=[null] bigText=[-] actions=[]
+[fri-1200] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 06.12] bigText=[Демо заглавие (наближава срок) — до 06.12] actions=['Удължи']
+[fri-1200] NOTIF id=25833 tag=null channel=loans title=[Просрочена книга] text=[Демо заглавие (просрочено] bigText=[Демо заглавие (просрочено] actions=[]
+[fri-1200] NOTIF total for org.chyavorec.app.dev: 3
 device date now: Fri Dec  4 17:30:02 EET 2026
-LOANS on Fri 2026-12-04 17:30: 
+LOANS on Fri 2026-12-04 17:30: text="Демо заглавие (просрочено)" text="Срокът изтече на 01.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
 [fri-1730] NOTIF total for org.chyavorec.app.dev: 0
 device date now: Sat Dec  5 11:00:02 EET 2026
-LOANS on Sat 2026-12-05 11:00: 
-[sat-1100] NOTIF total for org.chyavorec.app.dev: 0
+LOANS on Sat 2026-12-05 11:00: text="Демо заглавие (просрочено)" text="Срокът изтече на 02.12.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+[sat-1100] NOTIF id=15832 tag=null channel=loans title=[Наближава срок за връщане] text=[Демо заглавие (наближава срок) — до 07.12] bigText=[Демо заглавие (наближава срок) — до 07.12] actions=['Удължи']
+[sat-1100] NOTIF total for org.chyavorec.app.dev: 1
 device date now: Wed Dec  2 20:30:02 EET 2026
-LOANS on Wed 2026-12-02 20:30: 
+LOANS on Wed 2026-12-02 20:30: text="Демо заглавие (просрочено)" text="Срокът изтече на 29.11.2026" text="просрочена с 3 дни" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
 [wed-2030-quiet-expect-none] NOTIF total for org.chyavorec.app.dev: 0
 ## D9. The signed-in screens in dark, and in English + dark
-MY tile 'Моето членство|My membership' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" 
+MY tile 'Моят профил|My profile' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Читателски номер" text="DEMO-0001" text="Категория" text="възрастен" text="Дата на регистрация" text="2 декември 2024" text="Активно" text="Последна синхронизаци
+MY tile 'Моето членство|My membership' (dark): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="2 декември 2024" text="Валидно до" text="31 декември 2026" content-desc="QR код на картата" 
 MY tile 'Известия|Notifications' (dark): text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събит
-MY tile 'Моето членство|My membership' (en-dark): text="DEMO DATA — development only, not real" text="Something went wrong" text="Your session has expired. Please sign in again." text="Sign in" content-desc="Back" text="My membership" 
+MY tile 'Моят профил|My profile' (en-dark): text="DEMO DATA — development only, not real" text="Демо Читател" text="Reader number" text="DEMO-0001" text="Category" text="възрастен" text="Registration date" text="December 2, 2024" text="Active" text="Last synced: 1 minute ago" 
+MY tile 'Моето членство|My membership' (en-dark): text="DEMO DATA — development only, not real" text="Демо Читател" text="Active" text="Member number" text="DEMO-0001" text="Member since" text="December 2, 2024" text="Valid until" text="December 31, 2026" content-desc="Card QR code" 
 MY tile 'Известия|Notifications' (en-dark): text="Notifications are prepared on the device itself — no advertising or tracking services." text="Messages" text="Messages the centre sends to app users" text="News" text="A new post on the website" text="Events" text="Event reminders" te
-SIGNOUT en: no „Изход“ in Моето: content-desc="Sample library card with name, number and barcode" text="This is how your card will look" text="Sign in" text="Add library card" text="LIBRARY" text="Library card" text="Add the number from your card" text="My books" text="Borrowed books and due dates" text="Want to read" text="Books you’d like to borrow" text="My membership" text="Status and validity" text="Notifications" text="Choose which: due dates, events, news" text="My library" content-desc="Search" text="Home" text="Catalog
+SIGNOUT en dialog: checkbox [label not found]; text="Sign out?" text="Your session and all reader data stored on this device will be deleted." text="Cancel" text="Sign out" 
+SIGNOUT en cancelled: „Изход“ still on the screen yes; text="MY READING" text="Books per month" text="Full history" content-desc="30 books in the last 12 months, most in October" text="By section" 
 ## D10. StrictMode and errors of the debug build
-STRICT pids of org.chyavorec.app.dev: ['4603', '10009', '10317', '10636', '11038', '11328', '11596', '12466']; StrictMode/CloseGuard messages: 0
+STRICT pids of org.chyavorec.app.dev: ['4412', '9947', '10320', '10805', '11163', '11485', '11784', '12894']; StrictMode/CloseGuard messages: 0
 STACKS (one example per kind):
-timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 18:39 UTC
-device date now: Sun Nov 29 18:57:53 UTC 2026
-DV dv36x (API 36): FATAL(any process)=2 of the app=0 ANR=0; FATAL lines 2, ANR 1; StrictMode lines 297
-contact sheets: 6 in sheets/
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 18:41 UTC
+device date now: Sun Nov 29 20:32:29 UTC 2026
+DV dv36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR 0; StrictMode lines 612
+contact sheets: 7 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43-dev (1) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 3893 мс, последен 3800 мс | Пълно показване: медиана 5699 мс, последно 6078 мс | Топъл старт · 1 | Първи кадър: медиана 165 мс, последен 165 мс | Насечени кадри по екрани | my: 5,1
-DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43-dev (1)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 3893 мс, последен 3800 мс" text="Пълно показване: медиана 5699 мс, последно 6078 мс" text="Топъл старт · 1" text="Първи кадър: медиана 165 мс, последен 165 мс" text="Насечени кадри по екрани" text="my: 5,1 % от 475 кадъра · най-бавен 1116 мс" text="CPU време на кадъра (без видеокартата): средно 460 мс, най-бавен 1132 мс" text="home: 1,8 % от 332 кадъра · най-бавен 2519 мс" text="CPU време на кадъра (без видеокартата): средно 382 мс, най-бавен 26
-APP W/E lines (pids ['4603', '10009', '10317', '10636', '11038', '11328', '11596', '12466']): 2401 in 156 groups
-     342  W/Codec2Client: query -- param skipped: index = #.
-     246  W/ColorUtils: expected specified color aspects (#:#:#:#)
-     102  W/HWUI: Image decoding logging dropped!
-      86  E/MediaCodec: Media Quality Service not found.
-      86  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      86  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43-dev (1) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 2935 мс, последен 2047 мс | Пълно показване: медиана 4224 мс, последно 3763 мс | Топъл старт · 3 | Първи кадър: медиана 1715 мс, последен 1715 мс | Пълно показване: медиана 2268 мс
+DIAG SCREEN (scrolled): text="Студен старт · 8" text="Първи кадър: медиана 2935 мс, последен 2047 мс" text="Пълно показване: медиана 4224 мс, последно 3763 мс" text="Топъл старт · 3" text="Първи кадър: медиана 1715 мс, последен 1715 мс" text="Пълно показване: медиана 2268 мс, последно 2268 мс" text="Насечени кадри по екрани" text="catalog: 74,4 % от 39 кадъра · най-бавен 3113 мс" text="CPU време на кадъра (без видеокартата): средно 429 мс, най-бавен 3338 мс" text="card/full: 8,2 % от 61 кадъра · най-бавен 1654 мс" text="CPU време на кадъра (без видеокартата): средно 532 мс, най-бавен 2075 мс" text="my: 6,9 % от 537 кадъра · най-бавен 719 мс" text="CPU време на кадъра (без видеокартата): средно 324 мс, най-бавен 119
+APP W/E lines (pids ['4412', '9947', '10320', '10805', '11163', '11485', '11784', '12894']): 2780 in 139 groups
+     456  W/Codec2Client: query -- param skipped: index = #.
+     318  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     132  W/HWUI: Image decoding logging dropped!
+     114  E/MediaCodec: Media Quality Service not found.
+     114  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     114  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      46  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      44  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
       36  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       36  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      32  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-      28  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-      26  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      24  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      28  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      28  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      26  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      26  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
       24  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$OutlinedSecureTextField$#.invoke(SecureTextField.kt:#)
       24  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      22  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      22  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      22  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
       16  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
       16  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
       16  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-      16  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-      16  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
       16  W/HWUI: Unknown dataspace #
-      16  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-      16  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$ui(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$ui(LayoutNodeLayoutDeleg
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-      14  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-contact sheets: 7 in sheets/
+      16  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      16  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      16  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      16  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$ui(LookaheadPassDelegate.kt:#)
+      16  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$ui(LayoutNodeLayoutDeleg
+      16  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+contact sheets: 8 in sheets/
 ## COMPLETE
 ## logcat findings
 app pids seen: []
@@ -1234,7 +1837,7 @@ app pids seen: []
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 4 block(s) {'ANR': 1, 'FATAL': 3} → crashes.txt
+CRASHES: 0 block(s)  → crashes.txt
 ```
 
 ## fbk33

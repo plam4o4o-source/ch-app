@@ -1,0 +1,31 @@
+PAGE /tancov-klub: 200 0.06s 95073 bytes
+img tags: 14
+#01 '' original 200 0.07s 118KB text/html; charset=utf-8 | w384: not optimizable
+     src=https://chyavorec.org/  thumb=
+#02 'НЧ Васил Левски – 1922' original 200 0.03s 11KB image/webp | w384 200 0.05s 8KB image/jpeg
+     src=https://chyavorec.org/assets/images/logo-256.webp  thumb=/assets/images/logo-256.webp
+#03 'НЧ Васил Левски – 1922' original 200 0.22s 11KB image/webp | w384 200 0.04s 8KB image/jpeg
+     src=https://chyavorec.org/assets/images/logo-256.webp  thumb=/assets/images/logo-256.webp
+#04 '' original 200 0.08s 268KB image/webp | w384 200 0.06s 32KB image/jpeg
+     src=https://chyavorec.org/assets/images/dance-performance.webp  thumb=/assets/images/dance-performance.webp
+#05 'Клуб народни танци — групова снимка' original 200 0.05s 126KB image/webp | w384 200 0.05s 19KB image/jpeg
+     src=https://chyavorec.org/assets/images/folk-klub.webp  thumb=/assets/images/folk-klub.webp
+#06 'Ради Мирчев — ръководител' original 200 0.05s 144KB image/webp | w384 200 0.04s 49KB image/jpeg
+     src=https://chyavorec.org/assets/images/radi-mirchev-s.webp  thumb=/assets/images/radi-mirchev-s.webp
+#07 'Изпълнение на сцена' original 200 0.26s 268KB image/webp | w384 200 0.04s 32KB image/jpeg
+     src=https://chyavorec.org/assets/images/dance-performance.webp  thumb=/assets/images/dance-performance.webp
+#08 'Репетиция' original 200 0.34s 112KB image/webp | w384 200 0.04s 17KB image/jpeg
+     src=https://chyavorec.org/assets/images/dance-rehearsal.webp  thumb=/assets/images/dance-rehearsal.webp
+#09 'Детска група' original 404 0.04s 0KB  | w384 400 0.08s 0KB 
+     src=https://chyavorec.org/assets/images/dance-kids.jpg  thumb=/assets/images/dance-kids.jpg
+#10 'Фестивал' original 200 0.06s 120KB image/webp | w384 200 0.04s 20KB image/jpeg
+     src=https://chyavorec.org/assets/images/dance-festival.webp  thumb=/assets/images/dance-festival.webp
+#11 'Народни носии' original 404 0.04s 0KB  | w384 400 0.05s 0KB 
+     src=https://chyavorec.org/assets/images/dance-costumes.jpg  thumb=/assets/images/dance-costumes.jpg
+#12 '' original 200 0.07s 118KB text/html; charset=utf-8 | w384: not optimizable
+     src=https://chyavorec.org/  thumb=
+#13 'НЧ Васил Левски – 1922' original 200 0.04s 11KB image/webp | w384 200 0.05s 8KB image/jpeg
+     src=https://chyavorec.org/assets/images/logo-256.webp  thumb=/assets/images/logo-256.webp
+#14 '' original 200 0.04s 15KB image/webp | w384 200 0.22s 6KB image/jpeg
+     src=https://chyavorec.org/assets/images/ph-signature.webp  thumb=/assets/images/ph-signature.webp
+PROBE /tancov-klub: 14 images, optimizer non-200: 2

@@ -1,0 +1,204 @@
+part cr36x; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5798 ms
+## F1. Crawl: every tappable target on Начало, Моето (guest) and Още — where it leads, then back to the tab
+CRAWL home page 0: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL home/0 'Лента за търсене' @ 540 477 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай баркод' @ 966 478 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак сл; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'БИБЛИОТЕКА' @ 449 1103 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдрост; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай' @ 166 1704 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак сл; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Читателска карта' @ 415 1725 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Искам да прочета' @ 664 1725 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Контакти' @ 913 1704 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Всички' @ 970 2031 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 1: 12 targets: БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|1|3|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
+CRAWL home/1 '1' @ 409 1338 → app; back arrow yes; tabs hidden; content-desc="Вторник, 1 декември 2026, след 2 дни" text="Световен ден за борба срещу СПИН" text="Събитие от годишния календар на читалището — повтаря се всяка година на ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '3' @ 944 1338 → app; back arrow yes; tabs hidden; content-desc="Четвъртък, 3 декември 2026, след 4 дни" text="Международен ден на инвалида" text="Събитие от годишния календар на читалището — повтаря се всяка година на та; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Към каталога' @ 902 1640 → app; back arrow no; tabs visible; content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Дъхът на спомените — том 3' @ 194 1965 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Гласът на реката' @ 536 1965 → app; back arrow yes; tabs hidden; text="Гласът на реката" text="Петър Георгиев" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Забравеният морето — том 3' @ 878 1965 → app; back arrow no; tabs visible; content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026" text="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 10 targets: Всички|1|3|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
+CRAWL home/2 'Пътят на пътя' @ 194 1924 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Огънят на здрача' @ 536 1924 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на любовта' @ 878 1924 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 09.11.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|
+CRAWL home/3 'Далечният морето' @ 194 1769 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дългият пътя' @ 536 1769 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дъхът на планините' @ 878 1769 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 09.11.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 4: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|
+CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
+CRAWL my/0 'Вход' @ 540 1000 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Добави читателска карта' @ 540 1126 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Читателска карта' @ 283 1473 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моите книги' @ 797 1473 → app; back arrow yes; tabs hidden; text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моите книги" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Искам да прочета' @ 283 1857 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моето членство' @ 797 1857 → app; back arrow yes; tabs hidden; text="Нещо се обърка" text="Сесията е изтекла. Моля, влез отново." text="Вход" content-desc="Назад" text="Моето членство" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 7 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|
+CRAWL my/1 'Известия' @ 540 1880 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 0: 9 targets: Съобщения|Събития|Дейности|За читалището|Галерия|Дари спомен|Документи и архив|Контакти|(no label 482x126)|
+CRAWL more/0 'Съобщения' @ 283 559 → app; back arrow yes; tabs hidden; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" te; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Събития' @ 797 559 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дейности' @ 283 920 → app; back arrow yes; tabs hidden; text="Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org." text="За нас" text="Клубове и Кръжоци" text="Клуб за ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'За читалището' @ 797 920 → app; back arrow yes; tabs hidden; text="Народно читалище · с. Яворец" text="„Васил Левски – 1922“ За нас" text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Галерия' @ 283 1282 → app; back arrow yes; tabs hidden; text="30 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="6 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дари спомен' @ 797 1282 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Документи и архив' @ 283 1666 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 4.1 MB" text="Декларация за частни интереси" text="Декларацията за частни интереси по чл. 1; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Контакти' @ 797 1666 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 '(no label 482x126)' @ 283 2045 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 1: 8 targets: Галерия|Дари спомен|Документи и архив|Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|
+CRAWL more/1 'Извези шевица' @ 283 1379 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Старият вестник' @ 797 1379 → app; back arrow yes; tabs hidden; text="Старият вестник" text="Юбилеен вестник · 1959" text="Двадесет статии от юбилейния вестник — докосни, за да прочетеш. След първото отваряне се четат и без връзка." t; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Лента на времето' @ 283 1763 → app; back arrow yes; tabs hidden; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 797 1763 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="Какво се случва в читалището през 1922 г.?" text="Театрален кръжец и зараждане на идеята" text="Възстановяване и официално учредяване" text="Пр; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 2: 10 targets: Устав, отчети, юбилейният вестник|Адрес, телефон, местоположение|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
+CRAWL more/2 'Устав, отчети, юбилейният вестник' @ 283 357 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 4.1 MB" text="Декларация за частни интереси" text="Декларацията за частни интереси по чл. 1; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Адрес, телефон, местоположение' @ 797 357 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Настройки' @ 540 1486 → app; back arrow yes; tabs hidden; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Политика за поверителност' @ 540 1633 → app; back arrow yes; tabs hidden; text="Виж и: Политика за поверителност" text="Последна актуализация: 22 ноември 2026 г." text="Кой обработва данните" text="Приложението „Читалище Яворец“ е официалното м; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Добави на началния екран' @ 540 1780 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'За приложението' @ 540 1927 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.43 (2000300)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL total: 46 targets opened; left the app: 0; FATAL lines 0
+## G. From the runner: the photos of two gallery pages (original and the 384 px variant the app asks for)
+PROBE /fotodokumentalna-izlozhba: PAGE /fotodokumentalna-izlozhba: 200 0.22s 100618 bytes;img tags: 36;; originals: 200 × 15, 404 × 21, other × 0; w384 variant: 200 × 0, 404 × 0
+#01 '' original 200 0.41s 118KB text/html; charset=utf-8 | w384: not optimizable
+#02 'НЧ Васил Левски – 1922' original 200 0.26s 11KB image/webp | w384 200 0.14s 6KB image/jpeg
+#03 'НЧ Васил Левски – 1922' original 200 0.23s 11KB image/webp | w384 200 0.26s 6KB image/jpeg
+#04 '' original 200 0.13s 106KB image/webp | w384 200 0.44s 26KB image/jpeg
+#05 'Сградата на читалището в Яворец' original 200 0.25s 114KB image/webp | w384 200 0.28s 19KB image/jpeg
+#06 'Фолклорен състав при читалището' original 200 0.13s 65KB image/webp | w384 200 0.68s 20KB image/jpeg
+#07 'Самодейци' original 200 0.10s 75KB image/webp | w384 200 0.29s 20KB image/jpeg
+#08 'Сградата през 70-те години' original 200 0.08s 139KB image/webp | w384 200 0.46s 18KB image/jpeg
+#09 'Сценичен ансамбъл Яворски хлапета' original 200 0.08s 50KB image/webp | w384 200 0.14s 18KB image/jpeg
+#10 'Фолклорна група Явор' original 200 0.44s 151KB image/webp | w384 200 0.13s 32KB image/jpeg
+#11 'Клуб за народни танци' original 200 0.09s 120KB image/webp | w384 200 0.31s 20KB image/jpeg
+#12 'Стопанският двор на ТКЗС в Яворец' original 404 0.22s 0KB  | w384: not optimizable
+#13 'Селскостопанска техника' original 404 0.08s 0KB  | w384: not optimizable
+#14 'Трудов ден' original 404 0.29s 0KB  | w384: not optimizable
+#15 'Животновъдна ферма' original 404 0.04s 0KB  | w384: not optimizable
+#16 'Овчари и стада' original 404 0.04s 0KB  | w384: not optimizable
+#17 'Жътва' original 404 0.03s 0KB  | w384: not optimizable
+#18 'Харман' original 404 0.04s 0KB  | w384: not optimizable
+#19 'Бригада' original 404 0.04s 0KB  | w384: not optimizable
+#20 'Складове' original 404 0.04s 0KB  | w384: not optimizable
+#21 'Възпоменателна табела на основоположници' original 200 0.11s 137KB image/webp | w384 200 0.18s 27KB image/jpeg
+#22 'Панорама на село Яворец' original 404 0.22s 0KB  | w384: not optimizable
+#23 'Улиците на Яворец' original 404 0.04s 0KB  | w384: not optimizable
+#24 'Жителите на Яворец' original 404 0.09s 0KB  | w384: not optimizable
+#25 'Селски празник' original 404 0.05s 0KB  | w384: not optimizable
+#26 'Църквата в Яворец' original 404 0.22s 0KB  | w384: not optimizable
+#27 'Площадът' original 404 0.04s 0KB  | w384: not optimizable
+#28 'Чешмата' original 404 0.07s 0KB  | w384: not optimizable
+#29 'Природата около Яворец' original 404 0.03s 0KB  | w384: not optimizable
+#30 'Стари занаяти' original 404 0.04s 0KB  | w384: not optimizable
+#31 'Училището в Яворец' original 404 0.21s 0KB  | w384: not optimizable
+#32 'Класна снимка' original 404 0.05s 0KB  | w384: not optimizable
+#33 'Учителите' original 404 0.03s 0KB  | w384: not optimizable
+#34 '' original 200 0.07s 118KB text/html; charset=utf-8 | w384: not optimizable
+#35 'НЧ Васил Левски – 1922' original 200 0.05s 11KB image/webp | w384 200 0.05s 6KB image/jpeg
+#36 '' original 200 0.05s 15KB image/webp | w384 200 0.07s 5KB image/jpeg
+PROBE /tancov-klub: PAGE /tancov-klub: 200 0.07s 95073 bytes;img tags: 14;; originals: 200 × 12, 404 × 2, other × 0; w384 variant: 200 × 0, 404 × 0
+#01 '' original 200 0.06s 118KB text/html; charset=utf-8 | w384: not optimizable
+#02 'НЧ Васил Левски – 1922' original 200 0.03s 11KB image/webp | w384 200 0.06s 8KB image/jpeg
+#03 'НЧ Васил Левски – 1922' original 200 0.04s 11KB image/webp | w384 200 0.06s 8KB image/jpeg
+#04 '' original 200 0.11s 268KB image/webp | w384 200 0.11s 32KB image/jpeg
+#05 'Клуб народни танци — групова снимка' original 200 0.09s 126KB image/webp | w384 200 0.30s 19KB image/jpeg
+#06 'Ради Мирчев — ръководител' original 200 0.09s 144KB image/webp | w384 200 0.10s 49KB image/jpeg
+#07 'Изпълнение на сцена' original 200 0.08s 268KB image/webp | w384 200 0.08s 32KB image/jpeg
+#08 'Репетиция' original 200 0.08s 112KB image/webp | w384 200 0.12s 17KB image/jpeg
+#09 'Детска група' original 404 0.03s 0KB  | w384 400 0.07s 0KB 
+#10 'Фестивал' original 200 0.06s 120KB image/webp | w384 200 0.05s 20KB image/jpeg
+#11 'Народни носии' original 404 0.05s 0KB  | w384 400 0.06s 0KB 
+#12 '' original 200 0.06s 118KB text/html; charset=utf-8 | w384: not optimizable
+#13 'НЧ Васил Левски – 1922' original 200 0.08s 11KB image/webp | w384 200 0.04s 8KB image/jpeg
+#14 '' original 200 0.04s 15KB image/webp | w384 200 0.05s 5KB image/jpeg
+## DN. „Дари спомен“ in light / dark, Bulgarian / English (the tile was not reached in round 1: „Още“ was left scrolled)
+CAP bg-light-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-light-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+CAP bg-light-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+DONATE bg-light-x: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE bg-light-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE bg-light-x after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP bg-light-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-dark-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP bg-dark-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+CAP bg-dark-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+DONATE bg-dark-x: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE bg-dark-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE bg-dark-x after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP bg-dark-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP en-dark-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-dark-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+CAP en-dark-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+DONATE en-dark-x: text="Do you keep old photos of Yavorets — people, feasts, houses, streets? Send them to the community centre and they will stay in the village’s photo archive." text="PHOTOS" text="Up to 10 photos from your phone’s gallery." text="Choose photos" text="ABOUT THE PHOTOS" text="Who is in the photo" text="When (roughly)" text="Where" text="HOW TO REACH YOU" text="Your name and phone (optional)" text="I agree that the community centre may show the photos in its archive and on its website." content-d
+DONATE en-dark-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE en-dark-x after cancelling the picker: front app; donate screen no; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP en-dark-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-light-x/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CAP en-light-x/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+CAP en-light-x/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo · When (roughly) · Where
+DONATE en-light-x: text="Do you keep old photos of Yavorets — people, feasts, houses, streets? Send them to the community centre and they will stay in the village’s photo archive." text="PHOTOS" text="Up to 10 photos from your phone’s gallery." text="Choose photos" text="ABOUT THE PHOTOS" text="Who is in the photo" text="When (roughly)" text="Where" text="HOW TO REACH YOU" text="Your name and phone (optional)" text="I agree that the community centre may show the photos in its archive and on its website." content-d
+DONATE en-light-x picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE en-light-x after cancelling the picker: front app; donate screen no; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP en-light-x/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Do you keep old photos of Ya · PHOTOS · Up to 10 photos from your ph · Choose photos · ABOUT THE PHOTOS · Who is in the photo
+CR cr36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR 0
+contact sheets: 10 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2906 мс, последен 2972 мс | Пълно показване: медиана 3027 мс, последно 3601 мс | Насечени кадри по екрани | more: 4,7 % от 43 кадъра · най-бавен 479 мс | CPU време на кадъра (без
+DIAG SCREEN (scrolled): text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43 (2000300)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2906 мс, последен 2972 мс" text="Пълно показване: медиана 3027 мс, последно 3601 мс" text="Насечени кадри по екрани" text="more: 4,7 % от 43 кадъра · най-бавен 479 мс" text="CPU време на кадъра (без видеокартата): средно 393 мс, най-бавен 873 мс" text="donate: 3,2 % от 126 кадъра · най-бавен 427 мс" text="CPU време на кадъра (без видеокартата): средно 409 мс, най-бавен 942 мс" text="home: 0,0 % от 281 кадъра · най
+APP W/E lines (pids ['3911', '14056', '14651', '15221', '15791']): 705 in 118 groups
+     156  W/Codec2Client: query -- param skipped: index = #.
+     116  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      47  W/HWUI: Image decoding logging dropped!
+      40  E/MediaCodec: Media Quality Service not found.
+      40  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      40  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      18  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@d#d#c
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       5  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/HWUI: Unknown dataspace #
+       5  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       5  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       4  W/BasicSecureTextField: 	at br#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#f#
+       3  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#aff#
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+contact sheets: 11 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3911', '14056', '14651', '15221', '15791']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 46
+   skipped-frames events=46 max=137 total=2020
+== Davey: 177
+   davey events=177 max=3841ms median=856ms
+== NativeLink: 5
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

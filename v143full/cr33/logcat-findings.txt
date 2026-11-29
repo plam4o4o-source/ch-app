@@ -1,0 +1,93 @@
+app pids seen: ['5529', '17543', '18170', '18734', '19323']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 18
+   skipped-frames events=18 max=80 total=899
+   11-29 19:57:21.042  5529  5529 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:24.544  5529  5529 I Choreographer: Skipped 68 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:26.558  5529  5529 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:27.922  5529  5529 I Choreographer: Skipped 71 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:37.329  5529  5529 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+   11-29 19:57:39.174  5529  5529 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 19:58:06.711  5529  5529 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   11-29 19:58:07.305  5529  5529 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-29 19:58:45.694  5529  5529 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 20:19:40.336 17543 17543 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
+   11-29 20:19:41.390 17543 17543 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+   11-29 20:19:42.187 17543 17543 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 41
+   davey events=41 max=2837ms median=961ms
+   11-29 19:57:24.530  5529  5541 I OpenGLRenderer: Davey! duration=2837ms; Flags=1, FrameTimelineVsyncId=7398, IntendedVsync=100506384996, Vsync=101139718304, InputEventId=0, HandleInputStart=101146521152, AnimationStart=101146522023, Perform
+   11-29 19:57:24.825  5529  5541 I OpenGLRenderer: Davey! duration=1444ms; Flags=0, FrameTimelineVsyncId=7770, IntendedVsync=103189718222, Vsync=103256384886, InputEventId=0, HandleInputStart=103260366169, AnimationStart=103260367050, Perform
+   11-29 19:57:25.136  5529  5606 I OpenGLRenderer: Davey! duration=740ms; Flags=0, FrameTimelineVsyncId=7785, IntendedVsync=103306384884, Vsync=103489718210, InputEventId=0, HandleInputStart=103503263248, AnimationStart=103503263448, PerformT
+   11-29 19:57:25.516  5529  5606 I OpenGLRenderer: Davey! duration=1638ms; Flags=0, FrameTimelineVsyncId=7826, IntendedVsync=103506384876, Vsync=104639718164, InputEventId=0, HandleInputStart=104648310943, AnimationStart=104648311254, Perform
+   11-29 19:57:26.556  5529  5606 I OpenGLRenderer: Davey! duration=1349ms; Flags=0, FrameTimelineVsyncId=8008, IntendedVsync=104656384830, Vsync=104956384818, InputEventId=0, HandleInputStart=104963701437, AnimationStart=104963702158, Perform
+   11-29 19:57:26.691  5529  5543 I OpenGLRenderer: Davey! duration=1332ms; Flags=0, FrameTimelineVsyncId=8047, IntendedVsync=104973051484, Vsync=105273051472, InputEventId=0, HandleInputStart=105273396695, AnimationStart=105273397606, Perform
+   11-29 19:57:27.528  5529  5543 I OpenGLRenderer: Davey! duration=922ms; Flags=0, FrameTimelineVsyncId=8069, IntendedVsync=105289718138, Vsync=105623051458, InputEventId=0, HandleInputStart=105637571204, AnimationStart=105637571605, PerformT
+   11-29 19:57:27.960  5529  5606 I OpenGLRenderer: Davey! duration=1831ms; Flags=0, FrameTimelineVsyncId=8087, IntendedVsync=105639723670, Vsync=106656390235, InputEventId=0, HandleInputStart=106662697923, AnimationStart=106662698554, Perform
+   11-29 19:57:28.207  5529  5606 I OpenGLRenderer: Davey! duration=827ms; Flags=0, FrameTimelineVsyncId=8099, IntendedVsync=106673051416, Vsync=106823051410, InputEventId=0, HandleInputStart=106832349240, AnimationStart=106832349590, PerformT
+   11-29 19:57:28.524  5529  5606 I OpenGLRenderer: Davey! duration=1666ms; Flags=0, FrameTimelineVsyncId=8110, IntendedVsync=106839718076, Vsync=108023051362, InputEventId=0, HandleInputStart=108026712490, AnimationStart=108026713331, Perform
+   11-29 19:57:29.097  5529  5606 I OpenGLRenderer: Davey! duration=784ms; Flags=0, FrameTimelineVsyncId=8155, IntendedVsync=108089718026, Vsync=108356384682, InputEventId=0, HandleInputStart=108366126389, AnimationStart=108366126699, PerformT
+   11-29 19:57:37.725  5529  5606 I OpenGLRenderer: Davey! duration=1294ms; Flags=0, FrameTimelineVsyncId=8940, IntendedVsync=116456384358, Vsync=116456384358, InputEventId=0, HandleInputStart=116465451902, AnimationStart=116465452172, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 19:57:18.184  5511  5511 I PERFCHECK: fn
+   11-29 19:57:18.733  5520  5520 I PERFCHECK: section: W. First launch and warm-up
+   11-29 19:58:25.694  6972  6972 I PERFCHECK: section: F1. Crawl: every tappable target on Начало, Моето guest and Още — where it leads, then back to the tab
+   11-29 19:58:44.357  7564  7564 I PERFCHECK: cr
+   11-29 19:59:18.162  8261  8261 I PERFCHECK: cr
+   11-29 19:59:48.668  8535  8535 I PERFCHECK: cr
+   11-29 20:00:11.637  8721  8721 I PERFCHECK: cr
+   11-29 20:00:41.024  8953  8953 I PERFCHECK: cr
+   11-29 20:01:04.733  9161  9161 I PERFCHECK: cr
+   11-29 20:01:29.557  9345  9345 I PERFCHECK: cr
+   11-29 20:01:52.445  9519  9519 I PERFCHECK: cr
+   11-29 20:02:16.552  9730  9730 I PERFCHECK: cr
+   11-29 20:02:41.594  9915  9915 I PERFCHECK: cr
+   11-29 20:03:06.691 10106 10106 I PERFCHECK: cr
+   11-29 20:03:28.720 10263 10263 I PERFCHECK: cr
+   11-29 20:03:54.296 10682 10682 I PERFCHECK: cr
+   11-29 20:04:16.392 10842 10842 I PERFCHECK: cr
+   11-29 20:04:45.211 11066 11066 I PERFCHECK: cr
+   11-29 20:05:12.946 11254 11254 I PERFCHECK: cr
+   11-29 20:05:40.290 11448 11448 I PERFCHECK: cr
+   11-29 20:06:11.740 11659 11659 I PERFCHECK: cr
+   11-29 20:06:41.157 11859 11859 I PERFCHECK: cr
+   11-29 20:07:08.136 12090 12090 I PERFCHECK: cr
+   11-29 20:07:42.208 12353 12353 I PERFCHECK: cr
+   11-29 20:08:13.843 12554 12554 I PERFCHECK: cr
+   11-29 20:08:40.059 12744 12744 I PERFCHECK: cr
+   11-29 20:09:03.271 12914 12914 I PERFCHECK: cr
+   11-29 20:09:26.262 13081 13081 I PERFCHECK: cr
+   11-29 20:09:49.638 13249 13249 I PERFCHECK: cr
+   11-29 20:10:12.448 13414 13414 I PERFCHECK: cr
+   11-29 20:10:37.589 13583 13583 I PERFCHECK: cr
+   11-29 20:11:04.704 13771 13771 I PERFCHECK: cr
+   11-29 20:11:29.855 13960 13960 I PERFCHECK: cr
+   11-29 20:11:54.850 14132 14132 I PERFCHECK: cr
+   11-29 20:12:14.316 14278 14278 I PERFCHECK: cr
+   11-29 20:12:37.052 14448 14448 I PERFCHECK: cr
+   11-29 20:12:59.894 14618 14618 I PERFCHECK: cr
+   11-29 20:13:22.942 14802 14802 I PERFCHECK: cr
+   11-29 20:13:45.640 14972 14972 I PERFCHECK: cr
+   11-29 20:14:08.847 15136 15136 I PERFCHECK: cr
+   11-29 20:14:31.597 15306 15306 I PERFCHECK: cr
+   11-29 20:14:58.422 15599 15599 I PERFCHECK: cr
+   11-29 20:15:23.011 15775 15775 I PERFCHECK: cr
+   11-29 20:15:47.991 15949 15949 I PERFCHECK: cr
+   11-29 20:16:09.570 16099 16099 I PERFCHECK: cr
+   11-29 20:16:34.132 16275 16275 I PERFCHECK: cr
+   11-29 20:16:59.527 16451 16451 I PERFCHECK: cr
+   11-29 20:17:25.992 16634 16634 I PERFCHECK: cr
+   11-29 20:17:52.615 16815 16815 I PERFCHECK: cr
+   11-29 20:18:19.192 16995 16995 I PERFCHECK: cr
+   11-29 20:18:45.941 17177 17177 I PERFCHECK: cr
+   11-29 20:19:12.835 17395 17395 I PERFCHECK: cr
+   11-29 20:19:24.747 17493 17493 I PERFCHECK: section: G. From the runner: the photos of two gallery pages original and the 384 px variant the app asks for
+   11-29 20:19:31.825 17499 17499 I PERFCHECK: section: DN. „Дари спомен“ in light / dark, Bulgarian / English the tile was not reached in round 1: „Още“ was left scrolled
+   11-29 20:20:40.433 17930 17930 I PERFCHECK: dn-bg-light-x
+   11-29 20:22:09.185 18545 18545 I PERFCHECK: dn-bg-dark-x
+   11-29 20:23:36.496 19116 19116 I PERFCHECK: dn-en-dark-x
+   11-29 20:25:03.642 19698 19698 I PERFCHECK: dn-en-light-x
+   11-29 20:25:35.008 19854 19854 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
