@@ -1,0 +1,347 @@
+name: Full emulator test of main (temporary)
+# TEMPORARY (branch debug/full-test-143): a full emulator test of main 474be27 (release v1.2.43 + two dependency bumps).
+# No app code is changed. Results go to the emulator-results branch, folder $V (a new commit on top of the tip, no
+# force). The parts are in .github/perf-check/ft.sh (new) and in the older files loaded by run.sh.
+# Runs ONLY on a push to debug/full-test-143 (or by hand). The jobs never fail the run: every step that can fail is
+# continue-on-error and a part that stops still uploads what it has.
+#   app.apk               — prodRelease (minified) x86_64 of NEW_REF, org.chyavorec.app, throwaway key
+#   app-base.apk          — prodRelease of BASE_REF (v1.2.42) as org.chyavorec.app.b (A/B in one emulator run)
+#   app-base-upd.apk      — prodRelease of BASE_REF as org.chyavorec.app, lower versionCode (update, cold start A/B)
+#   app-new-upd-local.apk — as app.apk with versionCode-1 and the update manifest on the runner (in-app update)
+#   app-dev.apk           — devDebug of NEW_REF (demo sign-in)
+# Which parts run: .github/perf-check/ft-parts.txt (empty — only the notes are published).
+on:
+  push:
+    branches: [debug/full-test-143]
+    paths: [.github/workflows/perf-check.yml, .github/perf-check/**]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  NEW_REF: 474be274b3869c0daf85c66586bd45556bf2b606
+  BASE_REF: 5a145786be4860151a4345077f12b304ac3ca2b8
+  VN_NEW: "1.2.43"
+  VC_NEW: "2000300"
+  V: v143full
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+      any: ${{ steps.p.outputs.any }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        name: Parts of this run (from ft-parts.txt)
+        run: |
+          P=$( (grep -v '^#' .github/perf-check/ft-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
+          echo "parts=$J" >> "$GITHUB_OUTPUT"
+          if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
+          echo "parts: $J"
+
+  key:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    steps:
+      - name: Throwaway signing keys (release + a shared debug keystore), used by all built test APKs
+        run: |
+          mkdir key; PASS=$(openssl rand -hex 16); echo "$PASS" > key/pass
+          keytool -genkeypair -noprompt -keystore key/t.jks -storepass "$PASS" -keypass "$PASS" \
+            -alias t -keyalg RSA -keysize 2048 -validity 3 -dname "CN=emulator test, O=not for release"
+          keytool -genkeypair -noprompt -keystore key/debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 3 -dname "CN=Android Debug, O=Android, C=US"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: key
+          path: key/
+          retention-days: 1
+
+  helper:
+    needs: plan
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the emulator helper APK (intent/share/calendar catcher, test accessibility service, test IME)
+        run: |
+          mkdir -p dist
+          bash .github/perf-check/helper/build.sh dist/helper.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk-helper
+          path: dist/
+
+  build:
+    needs: [plan, key]
+    if: needs.plan.outputs.any == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { app: new, vname: "1.2.43", vc: "2000300", suffix: "" }
+          - { app: dev, vname: "1.2.43", vc: "1", suffix: "" }
+          - { app: base, vname: "1.2.42", vc: "2000200", suffix: ".b" }
+          - { app: baseupd, vname: "1.2.42", vc: "2000200", suffix: "" }
+          - { app: local, vname: "1.2.43", vc: "2000299", suffix: "" }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ (matrix.app == 'base' || matrix.app == 'baseupd') && env.BASE_REF || env.NEW_REF }}
+      - uses: actions/checkout@v7
+        with:
+          path: harness
+          sparse-checkout: |
+            .github/perf-check
+            .github/scripts
+      - uses: actions/download-artifact@v8
+        with:
+          name: key
+          path: ${{ runner.temp }}/key
+      - name: versionName of the release (as release.yml does; not committed)
+        run: |
+          sed -i 's/versionName = ".*"/versionName = "${{ matrix.vname }}"/' app/build.gradle.kts
+          grep -nE '^val releaseAbis|versionName = ' app/build.gradle.kts
+          git log --oneline -1
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@v6
+      - name: prodRelease with x86_64 added, optional applicationId suffix (emulator only, not committed)
+        if: matrix.app != 'dev'
+        run: |
+          sed -i 's|^val releaseAbis = listOf("arm64-v8a", "armeabi-v7a")$|val releaseAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64") // TEMPORARY|' app/build.gradle.kts
+          grep -nE '^val releaseAbis' app/build.gradle.kts
+          if [ -n "${{ matrix.suffix }}" ]; then
+            sed -i 's|create("prod") {|create("prod") {\n            applicationIdSuffix = "${{ matrix.suffix }}" // TEMPORARY|' app/build.gradle.kts
+            grep -n -A2 'create("prod")' app/build.gradle.kts
+          fi
+          K="$RUNNER_TEMP/key"; P=$(cat "$K/pass")
+          export SIGNING_STORE_FILE="$K/t.jks" SIGNING_STORE_PASSWORD="$P" SIGNING_KEY_ALIAS=t SIGNING_KEY_PASSWORD="$P" VERSION_CODE=${{ matrix.vc }}
+          M="the real one (releases/latest)"
+          if [ ${{ matrix.app }} = local ]; then export UPDATE_MANIFEST_URL=https://10.0.2.2:8443/update.json; M="$UPDATE_MANIFEST_URL (local test server)"; fi
+          ./gradlew --no-daemon assembleProdRelease || { echo "first attempt failed; once more"; sleep 60; ./gradlew --no-daemon assembleProdRelease; }
+          mkdir -p dist
+          case ${{ matrix.app }} in
+            new) O=app.apk; R=apk-ref.txt; MP=app-mapping.txt;;
+            base) O=app-base.apk; R=apk-base-ref.txt; MP=app-base-mapping.txt;;
+            baseupd) O=app-base-upd.apk; R=apk-base-upd-ref.txt; MP=app-base-upd-mapping.txt;;
+            local) O=app-new-upd-local.apk; R=apk-new-upd-local-ref.txt; MP=app-new-upd-local-mapping.txt;;
+          esac
+          cp app/build/outputs/apk/prod/release/app-prod-release.apk dist/$O
+          cp app/build/outputs/mapping/prodRelease/mapping.txt dist/$MP || true
+          echo "${{ matrix.vname }} $(git rev-parse --short HEAD) built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app${{ matrix.suffix }}, throwaway key; versionCode ${{ matrix.vc }}; update manifest: $M" > dist/$R
+          cat dist/*.txt | cut -c1-300 | head -5; ls -l dist
+      - name: Dex metadata (.dm) with the release script
+        if: matrix.app == 'new' || matrix.app == 'baseupd'
+        continue-on-error: true
+        run: |
+          case ${{ matrix.app }} in new) A=dist/app.apk; D=dist/dm; N=app;; baseupd) A=dist/app-base-upd.apk; D=dist/dm-base; N=app-base;; esac
+          bash harness/.github/scripts/dex-metadata.sh "$A" "$D" "$N" 2>&1 | tail -30
+          ls -l "$D" || true
+      - name: APK content by group (new only)
+        if: matrix.app == 'new'
+        continue-on-error: true
+        run: |
+          python3 - dist/app.apk > dist/apk-content.txt <<'EOF'
+          import collections, sys, zipfile
+          z = zipfile.ZipFile(sys.argv[1]); g = collections.Counter(); u = collections.Counter()
+          for i in z.infolist():
+              n = i.filename
+              k = ('dex' if n.endswith('.dex') else 'lib/' + n.split('/')[1] if n.startswith('lib/') else 'res' if n.startswith('res/') else
+                   'resources.arsc' if n == 'resources.arsc' else 'assets/' + (n.split('/')[1] if n.count('/') > 1 else '') if n.startswith('assets/') else
+                   'META-INF' if n.startswith('META-INF/') else 'other')
+              g[k] += i.compress_size; u[k] += i.file_size
+          print("group | compressed bytes | uncompressed bytes"); print("---|---|---")
+          for k, v in g.most_common():
+              print(f"{k} | {v} | {u[k]}")
+          print(f"TOTAL (entries) | {sum(g.values())} | {sum(u.values())}")
+          EOF
+          cat dist/apk-content.txt
+      - name: devDebug (demo data, shared debug keystore)
+        if: matrix.app == 'dev'
+        run: |
+          mkdir -p ~/.android; cp "$RUNNER_TEMP/key/debug.keystore" ~/.android/debug.keystore
+          ./gradlew --no-daemon assembleDevDebug || { echo "first attempt failed; once more"; sleep 60; ./gradlew --no-daemon assembleDevDebug; }
+          mkdir -p dist
+          cp app/build/outputs/apk/dev/debug/app-dev-debug.apk dist/app-dev.apk
+          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key)" > dist/apk-dev-ref.txt
+          ls -l dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: apk-${{ matrix.app }}
+          path: dist/
+
+  emulator:
+    needs: [plan, build, helper]
+    if: ${{ !cancelled() && needs.plan.outputs.any == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    continue-on-error: true
+    strategy:
+      fail-fast: false
+      matrix:
+        # API 33 google_apis x86_64, -gpu swangle_indirect; part names ending in 36x and c36 — API 36; in 28 / 26 — API 28 / 26.
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: apk-*
+          merge-multiple: true
+      - name: API level of the part
+        id: api
+        run: |
+          case "${{ matrix.part }}" in *28) A=28;; *26) A=26;; *36x|c36) A=36;; *) A=33;; esac
+          echo "level=$A" >> "$GITHUB_OUTPUT"; echo "API $A"
+      - name: Enable KVM
+        continue-on-error: true
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          ls -l *.apk || true; cat apk-*.txt | cut -c1-200 || true; ls -l dm dm-base 2>&1 | head || true
+          python3 -c "import PIL, numpy, cv2" 2>/dev/null && command -v ffmpeg || { sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq python3-pil python3-numpy python3-opencv ffmpeg >/dev/null 2>&1; }
+          python3 -c "import PIL; print('PIL', PIL.__version__)"; command -v ffmpeg
+          case "${{ matrix.part }}" in pf*|gtb*|fbk*|fty*)
+            python3 -m pip install --user --break-system-packages -q perfetto==0.59.1 2>&1 | tail -2 || python3 -m pip install --user -q perfetto==0.59.1 2>&1 | tail -2 || true
+            python3 .github/perf-check/w27.py warm || echo "trace_processor_shell: download failed";;
+          esac
+      - name: Run on emulator (${{ matrix.part }}, swangle_indirect)
+        id: run
+        continue-on-error: true
+        timeout-minutes: 125
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ steps.api.outputs.level }}
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: bash .github/perf-check/run.sh ${{ matrix.part }}
+      - name: Record the step outcome, shrink the output
+        if: always()
+        continue-on-error: true
+        run: |
+          O=out/${{ matrix.part }}; mkdir -p $O
+          echo "part=${{ matrix.part }} target=google_apis api=${{ steps.api.outputs.level }} gpu=swangle_indirect emulator-step=${{ steps.run.outcome }}" > $O/job-status.txt
+          cat $O/job-status.txt
+          rm -rf $O/rec $O/yr $O/fs
+          { echo "== free"; free -m; echo "== host kernel: oom / kvm / segfault"; sudo dmesg -T | grep -iE "oom|killed process|segfault" | tail -20; } > $O/host-after-run.txt 2>&1 || true
+          [ -f $O/logcat-all.txt ] || cat $O/logcat-live.txt $O/logcat-dump.txt 2>/dev/null | awk '!seen[$0]++' > $O/logcat-all.txt
+          python3 .github/perf-check/a6.py crashes $O/logcat-all.txt $O/crashes.txt | tee -a $O/summary.txt || true
+          RT=$(ls $ANDROID_HOME/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
+          if [ -n "$RT" ] && [ -s app-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-mapping.txt $O/crashes.txt > $O/crashes-retraced.txt 2>&1 || true; fi
+          grep -E ' StrictMode| ANR in |FATAL EXCEPTION|Process: org\.chyavorec' $O/logcat-all.txt | cut -c1-300 | head -200 > $O/logcat-strict-anr-fatal.txt || true
+          python3 .github/perf-check/a6post.py $O || true
+          du -sh $O; find $O -type f | wc -l
+      - uses: actions/upload-artifact@v7
+        if: always()
+        continue-on-error: true
+        with:
+          name: out-${{ matrix.part }}
+          path: out/
+
+  # The emulator-results branch is large: fetch without file contents (blob:none), the index from its tip; only the
+  # folders of this run are replaced; a new commit ON TOP of the tip (parent — the tip that was read), push without
+  # force; if the branch has moved — again from the new tip.
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    continue-on-error: true
+    permissions:
+      contents: write
+      actions: read
+    needs: [plan, build, emulator]
+    if: always()
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: out-*
+          path: results
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        continue-on-error: true
+        with:
+          pattern: apk-*
+          path: apks
+          merge-multiple: true
+      - name: Push results to emulator-results/${{ env.V }} (a new commit on top; the rest of the branch is kept)
+        continue-on-error: true
+        run: |
+          set -x
+          SRC=$(git rev-parse --short HEAD)
+          W=$GITHUB_WORKSPACE
+          RUN=${{ github.run_id }}
+          mkdir -p "$W/results" "$W/apks"
+          ls "$W/results" | head -60; du -sh "$W/results" || true
+          P="$RUNNER_TEMP/pub"; mkdir -p "$P"; cd "$P"
+          git init -q -b scratch
+          git remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4 5; do
+            git fetch --filter=blob:none --depth 1 origin emulator-results || { sleep $((try * 7)); continue; }
+            TIP=$(git rev-parse FETCH_HEAD)
+            git read-tree FETCH_HEAD
+            rm -rf "$V"
+            for p in $(ls "$W/results"); do git rm -r -q --cached --ignore-unmatch "$V/$p"; done
+            mkdir -p "$V"; cp -r "$W/results/." "$V/"
+            mkdir -p "$V/size"
+            git show "FETCH_HEAD:$V/size/apks.txt" > "$V/size/apks.txt" 2>/dev/null || : > "$V/size/apks.txt"
+            git show "FETCH_HEAD:$V/size/apk-content.txt" > "$V/size/apk-content.txt" 2>/dev/null || : > "$V/size/apk-content.txt"
+            if ls "$W"/apks/apk-*ref.txt >/dev/null 2>&1; then
+              { cat "$W"/apks/apk-*ref.txt; for a in "$W"/apks/*.apk; do echo "$(basename $a) $(stat -c %s "$a") bytes"; done; } > "$V/size/apks.txt" || true
+              [ -s "$W/apks/apk-content.txt" ] && cp "$W/apks/apk-content.txt" "$V/size/apk-content.txt"
+            fi
+            git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
+            echo "run $RUN @ $SRC (NEW ${NEW_REF:0:8}, BASE ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
+            for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
+              [ -d "$W/results/$p" ] && continue
+              git cat-file -e "FETCH_HEAD:$V/$p/summary.txt" 2>/dev/null || continue
+              mkdir -p "$V/$p"; git show "FETCH_HEAD:$V/$p/summary.txt" > "$V/$p/summary.txt" || true
+              git show "FETCH_HEAD:$V/$p/job-status.txt" > "$V/$p/job-status.txt" 2>/dev/null || true
+            done
+            (
+              cd "$V"
+              echo "# Full emulator test of main ${NEW_REF:0:7} (release v1.2.43 + two dependency bumps); A/B parts against v1.2.42 (${BASE_REF:0:7})"
+              echo
+              cat "$W/.github/perf-check/ft-notes.md" 2>/dev/null || true
+              echo
+              echo "## Runs and parts"
+              echo
+              echo "debug/full-test-143 (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x or is c36 (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets. The previous full test: [../v135full/index.md](../v135full/index.md); the last frame-time A/B: [../v142perf/index.md](../v142perf/index.md)."
+              echo; echo "| part | status |"; echo "|---|---|"
+              for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
+              echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
+              echo; cat size/apk-content.txt 2>/dev/null
+              echo
+              for p in $(ls -d */ | tr -d /); do
+                [ -f "$p/summary.txt" ] || continue
+                echo "## $p"; echo; echo '```'; cut -c1-1500 "$p/summary.txt"; echo '```'; echo
+              done
+            ) > "$RUNNER_TEMP/v-index.md"
+            mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
+            git show FETCH_HEAD:index.md > index.md
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Full test of main ${NEW_REF:0:7} (v1.2.43 + dependency bumps): every screen in light/dark and bg/en, function, the 1.2.43 features, demo sign-in, frame CPU against v1.2.42, API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
+            git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" index.md
+            C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }
+            git push origin "$C:refs/heads/emulator-results" && break
+            echo "emulator-results moved; retrying on the new tip"; sleep $((try * 7))
+          done

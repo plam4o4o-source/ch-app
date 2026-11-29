@@ -1,0 +1,2 @@
+# Parts of the next run (one emulator job each); empty = publish the notes only.
+fx33 fx36x
