@@ -1,0 +1,33 @@
+app pids seen: []
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:34:25.326  5370  5370 I PERFCHECK: dv
+   11-29 18:34:25.966  5389  5389 I PERFCHECK: section: D0. Time zone Europe/Sofia, device date Thursday 3 December 2026 12:00: the demo loan „demo-2“ is due in 2 days Saturday, closed
+   12-03 12:00:42.152  7650  7650 I PERFCHECK: section: W. First launch and warm-up
+   12-03 12:01:53.524  8861  8861 I PERFCHECK: section: D1. Demo sign-in DEMO-0001 / demo
+   12-03 12:03:04.521  9328  9328 I PERFCHECK: section: D2. Loan reminder two days before Thursday → due Saturday, a closed day: the notification text
+   12-03 12:04:55.050  9457  9457 I PERFCHECK: section: D3. The signed-in screens light
+   12-03 12:07:24.059 10298 10298 I PERFCHECK: section: D4. Renew
+   12-03 12:07:33.644 10331 10331 I PERFCHECK: section: D5. Diary: 5 rosettes and a note on the first book
+   12-03 12:07:55.944 10452 10452 I PERFCHECK: section: D6. Sign-out: cancel; then keep the diary checkbox unticked, rotated while open → sign in → the diary is back
+   12-03 12:10:54.636 11681 11681 I PERFCHECK: section: D7. Sign-out with the default delete the diary → sign in → the diary is empty; a sign-out with an empty diary has no checkbox
+   12-03 12:13:29.506 12673 12673 I PERFCHECK: section: D8. Reminder texts by weekday each: new date, restart, loans, 80 s, jobs forced
+   12-02 20:32:28.230 17511 17511 I PERFCHECK: section: D9. The signed-in screens in dark, and in English + dark
+   12-02 20:39:13.740 19767 19767 I PERFCHECK: section: D10. StrictMode and errors of the debug build
+   11-29 19:07:28.702 20236 20236 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-03 10:00:42.152  7650  7650 I PERFCHECK: section: W. First launch and warm-up
+   12-03 10:01:53.524  8861  8861 I PERFCHECK: section: D1. Demo sign-in DEMO-0001 / demo
+   12-03 10:03:04.521  9328  9328 I PERFCHECK: section: D2. Loan reminder two days before Thursday → due Saturday, a closed day: the notification text
+   12-03 10:04:55.050  9457  9457 I PERFCHECK: section: D3. The signed-in screens light
+   12-03 10:07:24.059 10298 10298 I PERFCHECK: section: D4. Renew
+   12-03 10:07:33.644 10331 10331 I PERFCHECK: section: D5. Diary: 5 rosettes and a note on the first book
+   12-03 10:07:55.944 10452 10452 I PERFCHECK: section: D6. Sign-out: cancel; then keep the diary checkbox unticked, rotated while open → sign in → the diary is back
+   12-03 10:10:54.636 11681 11681 I PERFCHECK: section: D7. Sign-out with the default delete the diary → sign in → the diary is empty; a sign-out with an empty diary has no checkbox
+   12-03 10:13:29.506 12673 12673 I PERFCHECK: section: D8. Reminder texts by weekday each: new date, restart, loans, 80 s, jobs forced
+   12-02 18:32:28.230 17511 17511 I PERFCHECK: section: D9. The signed-in screens in dark, and in English + dark
+   12-02 18:39:13.740 19767 19767 I PERFCHECK: section: D10. StrictMode and errors of the debug build

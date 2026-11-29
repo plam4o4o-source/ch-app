@@ -1,0 +1,36 @@
+kind | variant | n | worst frame CPU ms: median / mean / max | entry frame median | next frame median | frames >25 ms (total) | frames >30 ms (total) | rows composed in the worst frame (median) | CPU of all frames, median
+---|---|---|---|---|---|---|---|---|---
+home-fling | base | 3 | 27.9 / 28.9 / 49.6 | 9.3 | 1.1 | 2 | 1 | 0 | 144
+home-fling | x | 3 | 14.4 / 12.8 / 14.7 | 10.7 | 1.5 | 0 | 0 | 0 | 97
+book-open | base | 3 | 12.8 / 16.8 / 30.0 | 12.8 | 4.7 | 1 | 0 | 0 | 54
+book-open | x | 1 | 16.8 / 16.8 / 16.8 | 16.8 | 5.8 | 0 | 0 | 0 | 44
+book-scroll | base | 3 | 0.3 / 0.3 / 0.4 | 0.0 | 0.0 | 0 | 0 | 0 | 4
+book-scroll | x | 1 | 0.9 / 0.9 / 0.9 | 0.0 | 0.0 | 0 | 0 | 0 | 5
+article-open | base | 3 | 22.0 / 22.6 / 28.1 | 22.0 | 3.4 | 1 | 0 | 0 | 56
+article-open | x | 1 | 23.4 / 23.4 / 23.4 | 23.4 | 3.0 | 0 | 0 | 0 | 53
+news-fling | base | 3 | 22.0 / 22.7 / 25.1 | 18.3 | 0.8 | 1 | 0 | 0 | 137
+news-fling | x | 3 | 0.3 / 6.7 / 19.6 | 0.0 | 0.0 | 0 | 0 | 0 | 7
+timeline-open | base | 3 | 15.0 / 20.4 / 34.0 | 13.4 | 2.3 | 1 | 1 | 0 | 49
+timeline-open | x | 3 | 17.3 / 16.6 / 18.2 | 14.3 | 1.6 | 0 | 0 | 0 | 51
+timeline-fling | base | 3 | 12.2 / 12.1 / 14.0 | 12.2 | 7.0 | 0 | 0 | 0 | 130
+timeline-fling | x | 3 | 10.9 / 11.2 / 16.0 | 10.9 | 2.1 | 0 | 0 | 0 | 123
+quiz-open | base | 3 | 11.4 / 11.9 / 14.1 | 11.4 | 5.3 | 0 | 0 | 0 | 36
+quiz-open | x | 3 | 9.5 / 9.3 / 10.1 | 9.5 | 0.9 | 0 | 0 | 0 | 26
+quiz-answer | base | 3 | 3.4 / 3.4 / 3.6 | 0.0 | 0.0 | 0 | 0 | 0 | 6
+quiz-answer | x | 3 | 3.3 / 3.3 / 3.3 | 0.0 | 0.0 | 0 | 0 | 0 | 6
+donate-open | base | 3 | 17.2 / 23.6 / 41.7 | 17.2 | 2.2 | 1 | 1 | 0 | 33
+donate-open | x | 3 | 18.7 / 21.2 / 31.4 | 18.7 | 2.4 | 1 | 1 | 0 | 38
+settings-open | base | 3 | 23.4 / 33.6 / 54.4 | 23.4 | 1.4 | 1 | 1 | 0 | 46
+settings-open | x | 3 | 26.7 / 27.8 / 35.8 | 26.7 | 1.1 | 2 | 1 | 0 | 50
+settings-fling | base | 3 | 39.0 / 38.5 / 39.4 | 39.0 | 1.1 | 3 | 3 | 0 | 80
+settings-fling | x | 3 | 22.0 / 18.8 / 24.1 | 22.0 | 1.2 | 0 | 0 | 0 | 69
+my-fling | base | 3 | 3.2 / 3.7 / 7.0 | 0.0 | 0.0 | 0 | 0 | 0 | 27
+my-fling | x | 3 | 1.0 / 1.8 / 3.8 | 0.0 | 0.0 | 0 | 0 | 0 | 24
+more-fling | base | 3 | 5.3 / 7.1 / 16.0 | 0.0 | 0.0 | 0 | 0 | 0 | 38
+more-fling | x | 3 | 15.4 / 12.9 / 21.5 | 15.4 | 3.4 | 0 | 0 | 0 | 50
+calendar-open | x | 1 | 9.0 / 9.0 / 9.0 | 9.0 | 0.8 | 0 | 0 | 0 | 25
+event-open | x | 1 | 28.4 / 28.4 / 28.4 | 28.4 | 4.7 | 1 | 0 | 0 | 48
+gallery-open | x | 1 | 16.6 / 16.6 / 16.6 | 16.6 | 0.9 | 0 | 0 | 0 | 44
+album-open | x | 1 | 23.2 / 23.2 / 23.2 | 22.5 | 2.5 | 0 | 0 | 0 | 75
+photo-open | x | 1 | 9.5 / 9.5 / 9.5 | 9.5 | 5.0 | 0 | 0 | 0 | 24
+photo-swipe | x | 1 | 3.8 / 3.8 / 3.8 | 0.0 | 0.0 | 0 | 0 | 0 | 11

@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3511', '4917', '6404', '7334', '7817', '8336', '8905', '9399', '9809', '10166', '10546', '10966', '11354', '11686', '12074', '12681', '13233', '15793', '16951']): 2788 in 75 groups
+     832  W/Codec2Client: query -- param skipped: index = #.
+     630  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     230  W/HWUI: Image decoding logging dropped!
+     212  E/MediaCodec: Media Quality Service not found.
+     212  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     212  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      50  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      36  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      36  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      33  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      33  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      33  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      33  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      33  W/HWUI: Unknown dataspace #
+      16  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void de#.k()(r#-map-id-aca#eab#aedba#ac#b
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       9  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       7  W/AMessage: failed to deliver message as target handler # is gone.
+       6  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#e#
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#a
+       4  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void j#.c(d#, long)(r#-map-id-aca#e
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#d#
+       3  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       3  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#aa#d#
+       3  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#ed#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#d
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@bbab#c#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#b#b
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@d#bf#c
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@de#b#b
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#f#-fa#-#b#-b#f-c#fd#b#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@f#be#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#b#fc#d
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bbf#e#-#b-#-#c-cc#beefdf#, generation=#)

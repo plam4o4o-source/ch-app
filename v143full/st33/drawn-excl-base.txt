@@ -1,0 +1,8 @@
+Status: ok LaunchState: COLD TotalTime: 3222 WaitTime: 3228  | Fully drawn org.chyavorec.app/.MainActivity: +3s840ms
+Status: ok LaunchState: COLD TotalTime: 2775 WaitTime: 2895  | Fully drawn org.chyavorec.app/.MainActivity: +3s282ms
+Status: ok LaunchState: COLD TotalTime: 3179 WaitTime: 3180  | Fully drawn org.chyavorec.app/.MainActivity: +3s555ms
+Status: ok LaunchState: COLD TotalTime: 3103 WaitTime: 3106  | Fully drawn org.chyavorec.app/.MainActivity: +3s384ms
+Status: ok LaunchState: COLD TotalTime: 3222 WaitTime: 3227  | Fully drawn org.chyavorec.app/.MainActivity: +3s609ms
+Status: ok LaunchState: COLD TotalTime: 2878 WaitTime: 2886  | Fully drawn org.chyavorec.app/.MainActivity: +3s466ms
+Status: ok LaunchState: COLD TotalTime: 3584 WaitTime: 3592  | Fully drawn org.chyavorec.app/.MainActivity: +3s740ms
+Status: ok LaunchState: COLD TotalTime: 2697 WaitTime: 2699  | Fully drawn org.chyavorec.app/.MainActivity: +3s142ms

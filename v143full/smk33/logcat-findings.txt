@@ -1,0 +1,61 @@
+app pids seen: ['6134', '7459', '9143', '9919', '11848', '12829', '14967', '16786', '17570', '18155']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 26
+   skipped-frames events=26 max=112 total=1370
+   11-29 18:44:24.291  6134  6134 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-29 18:44:26.150  6134  6134 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+   11-29 18:44:27.324  6134  6134 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
+   11-29 18:44:28.822  6134  6134 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 18:44:39.353  6134  6134 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   11-29 18:44:59.910  6134  6134 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   11-29 18:45:21.296  7459  7459 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+   11-29 18:45:23.237  7459  7459 I Choreographer: Skipped 112 frames!  The application may be doing too much work on its main thread.
+   11-29 18:45:24.391  7459  7459 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:48:11.110  9143  9143 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+   11-29 18:48:12.229  9143  9143 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:54.085  9919  9919 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+== Davey: 44
+   davey events=44 max=2868ms median=1060ms
+   11-29 18:44:27.186  6134  6146 I OpenGLRenderer: Davey! duration=1933ms; Flags=1, FrameTimelineVsyncId=6308, IntendedVsync=85252578467, Vsync=85735911781, InputEventId=0, HandleInputStart=85749766794, AnimationStart=85749767165, PerformTrav
+   11-29 18:44:27.641  6134  6146 I OpenGLRenderer: Davey! duration=1324ms; Flags=0, FrameTimelineVsyncId=6622, IntendedVsync=87085911727, Vsync=87085911727, InputEventId=0, HandleInputStart=87087580933, AnimationStart=87087581363, PerformTrav
+   11-29 18:44:28.153  6134  6146 I OpenGLRenderer: Davey! duration=1408ms; Flags=0, FrameTimelineVsyncId=6645, IntendedVsync=87119245059, Vsync=88235911681, InputEventId=0, HandleInputStart=88247575371, AnimationStart=88247575631, PerformTrav
+   11-29 18:44:28.817  6134  6148 I OpenGLRenderer: Davey! duration=1108ms; Flags=0, FrameTimelineVsyncId=6897, IntendedVsync=88269245013, Vsync=88619244999, InputEventId=0, HandleInputStart=88628606882, AnimationStart=88628607493, PerformTrav
+   11-29 18:44:28.913  6134  6146 I OpenGLRenderer: Davey! duration=724ms; Flags=0, FrameTimelineVsyncId=6913, IntendedVsync=88635911665, Vsync=88702578329, InputEventId=0, HandleInputStart=88709625407, AnimationStart=88709625757, PerformTrave
+   11-29 18:44:29.268  6134  6146 I OpenGLRenderer: Davey! duration=822ms; Flags=0, FrameTimelineVsyncId=6939, IntendedVsync=88719244995, Vsync=89119244979, InputEventId=0, HandleInputStart=89132522471, AnimationStart=89132523132, PerformTrave
+   11-29 18:44:29.641  6134  6146 I OpenGLRenderer: Davey! duration=1195ms; Flags=0, FrameTimelineVsyncId=6980, IntendedVsync=89152578311, Vsync=89735911621, InputEventId=0, HandleInputStart=89745582224, AnimationStart=89745582555, PerformTrav
+   11-29 18:44:30.059  6134  6146 I OpenGLRenderer: Davey! duration=755ms; Flags=0, FrameTimelineVsyncId=6994, IntendedVsync=89785911619, Vsync=89852578283, InputEventId=0, HandleInputStart=89856264177, AnimationStart=89856264478, PerformTrave
+   11-29 18:44:30.348  6134  6146 I OpenGLRenderer: Davey! duration=941ms; Flags=0, FrameTimelineVsyncId=7002, IntendedVsync=89869244949, Vsync=90185911603, InputEventId=0, HandleInputStart=90195876460, AnimationStart=90195877031, PerformTrave
+   11-29 18:44:39.515  6134  6147 I OpenGLRenderer: Davey! duration=931ms; Flags=0, FrameTimelineVsyncId=8223, IntendedVsync=99302577905, Vsync=99452577899, InputEventId=0, HandleInputStart=99462730896, AnimationStart=99462731106, PerformTrave
+   11-29 18:44:39.811  6134  6147 I OpenGLRenderer: Davey! duration=984ms; Flags=0, FrameTimelineVsyncId=8252, IntendedVsync=99485911231, Vsync=100269244533, InputEventId=0, HandleInputStart=100277008134, AnimationStart=100277008475, PerformTr
+   11-29 18:44:40.740  6134  6147 I OpenGLRenderer: Davey! duration=873ms; Flags=0, FrameTimelineVsyncId=8431, IntendedVsync=100585911187, Vsync=100769244513, InputEventId=0, HandleInputStart=100781493248, AnimationStart=100781493569, PerformT
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:44:22.093  6085  6085 I PERFCHECK: smk
+   11-29 18:44:22.649  6128  6128 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:45:17.429  7368  7368 I PERFCHECK: sm-light
+   11-29 18:45:47.176  7949  7949 I PERFCHECK: section: S1-light. Main screens, timeline scroll + scrubber drag, quiz to 5/5, event, „Дари спомен“, share, settings 1080x2400 px, density 420, font_scale 1.0, night no, app lo
+   11-29 18:51:22.672 10722 10722 I PERFCHECK: q5-r5-light
+   11-29 18:52:08.407 10968 10968 I PERFCHECK: ev-open-light
+   11-29 18:52:43.776 11188 11188 I PERFCHECK: ev-cal-light
+   11-29 18:53:40.319 11630 11630 I PERFCHECK: dn-light
+   11-29 18:54:01.925 11827 11827 I PERFCHECK: section: SH-light. Sharing a photo to the app ACTION_SEND image/jpeg, EXTRA_STREAM content://media/external/images/media/1000000020
+   11-29 18:54:02.976 11842 11842 I PERFCHECK: sh-light-am
+   11-29 18:54:47.637 12205 12205 I PERFCHECK: sh-light-helper
+   11-29 18:55:08.751 12415 12415 I PERFCHECK: sh-light-nogrant
+   11-29 18:55:56.497 12781 12781 I PERFCHECK: sm-dark
+   11-29 18:56:15.484 12958 12958 I PERFCHECK: section: S2-dark. Dark theme 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0
+   11-29 18:59:27.108 14447 14447 I PERFCHECK: dn-dark
+   11-29 19:00:24.040 14913 14913 I PERFCHECK: sm-font200
+   11-29 19:00:44.025 15086 15086 I PERFCHECK: section: S3-font200. Font scale 2.0 1080x2400 px, density 420, font_scale 2.0, night no, app locale [bg-BG], rotation 0
+   11-29 19:03:52.108 16613 16613 I PERFCHECK: dn-font200
+   11-29 19:04:12.266 16766 16766 I PERFCHECK: section: SH-font200. Sharing a photo to the app ACTION_SEND image/jpeg, EXTRA_STREAM content://media/external/images/media/1000000020
+   11-29 19:04:13.358 16780 16780 I PERFCHECK: sh-font200-am
+   11-29 19:04:56.940 17080 17080 I PERFCHECK: sh-font200-helper
+   11-29 19:05:54.388 17533 17533 I PERFCHECK: sm-font130
+   11-29 19:06:15.121 17693 17693 I PERFCHECK: section: S3b-font130. Font scale 1.3: the timeline medallions 1080x2400 px, density 420, font_scale 1.3, night no, app locale [bg-BG], rotation 0
+   11-29 19:07:16.150 18133 18133 I PERFCHECK: sm-tablet-landscape
+   11-29 19:07:29.765 18298 18298 I PERFCHECK: section: TB-tablet-landscape. Tablet two-pane 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   11-29 19:08:43.127 18861 18861 I PERFCHECK: sm-tablet-landscape-b
+   11-29 19:09:41.587 19339 19339 I PERFCHECK: section: S9. Crashes and ANRs of the whole part

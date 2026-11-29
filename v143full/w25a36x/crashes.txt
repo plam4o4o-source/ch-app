@@ -1,0 +1,167 @@
+11-29 18:42:11.394   589  3668 E ActivityManager: ANR in com.google.android.gms.persistent
+11-29 18:42:11.394   589  3668 E ActivityManager: PID: 2220
+11-29 18:42:11.394   589  3668 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+11-29 18:42:11.394   589  3668 E ActivityManager: ErrorId: 688010f1-37d8-414a-8172-1111af901774
+11-29 18:42:11.394   589  3668 E ActivityManager: Frozen: false
+11-29 18:42:11.394   589  3668 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-29 18:42:11.394   589  3668 E ActivityManager: ----- Output from /proc/pressure/memory -----
+11-29 18:42:11.394   589  3668 E ActivityManager: some avg10=13.94 avg60=10.45 avg300=3.42 total=12297330
+11-29 18:42:11.394   589  3668 E ActivityManager: full avg10=0.62 avg60=0.33 avg300=0.10 total=835258
+11-29 18:42:11.394   589  3668 E ActivityManager: ----- End output from /proc/pressure/memory -----
+11-29 18:42:11.394   589  3668 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+11-29 18:42:11.394   589  3668 E ActivityManager: some avg10=93.42 avg60=74.69 avg300=26.91 total=94612070
+11-29 18:42:11.394   589  3668 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+11-29 18:42:11.394   589  3668 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+11-29 18:42:11.394   589  3668 E ActivityManager: ----- Output from /proc/pressure/io -----
+11-29 18:42:11.394   589  3668 E ActivityManager: some avg10=19.26 avg60=18.02 avg300=7.49 total=27894108
+11-29 18:42:11.394   589  3668 E ActivityManager: full avg10=0.00 avg60=1.00 avg300=0.92 total=4235531
+11-29 18:42:11.394   589  3668 E ActivityManager: ----- End output from /proc/pressure/io -----
+11-29 18:42:11.394   589  3668 E ActivityManager: 
+11-29 18:42:11.394   589  3668 E ActivityManager: CPU usage from 32ms to 7851ms later (2026-11-29 18:42:03.007 to 2026-11-29 18:42:10.826):
+11-29 18:42:11.394   589  3668 E ActivityManager:   21% 522/surfaceflinger: 0.2% user + 21% kernel / faults: 1 minor 1 major
+11-29 18:42:11.394   589  3668 E ActivityManager:   21% 3511/org.chyavorec.app: 1.6% user + 19% kernel / faults: 589 minor 1 major
+11-29 18:42:11.394   589  3668 E ActivityManager:   18% 589/system_server: 13% user + 5.3% kernel / faults: 7763 minor 37 major
+11-29 18:42:11.394   589  3668 E ActivityManager:   12% 486/android.hardware.graphics.composer3-service.ranchu: 0.2% user + 12% kernel
+11-29 18:42:11.394   589  3668 E ActivityManager:   10% 2220/com.google.android.gms.persistent: 7.8% user + 2.2% kernel / faults: 13643 minor 186 major
+11-29 18:42:11.394   589  3668 E ActivityManager:   7.4% 1510/com.google.android.inputmethod.latin: 6.5% user + 0.9% kernel / faults: 2869 minor 39 major
+11-29 18:42:11.394   589  3668 E ActivityManager:   5.7% 2811/com.google.android.dialer: 4.5% user + 1.1% kernel / faults: 9839 minor 3 major
+11-29 18:42:11.394   589  3668 E ActivityManager:   4.1% 43/kswapd0: 0% user + 4.1% kernel
+11-29 18:42:11.394   589  3668 E ActivityManager:   3.9% 1014/com.android.systemui: 0.6% user + 3.3% kernel / faults: 347 minor
+11-29 18:42:11.394   589  3668 E ActivityManager:   3.5% 1285/com.google.android.apps.nexuslauncher: 2.3% user + 1.1% kernel / faults: 10034 minor 1 major
+11-29 18:42:11.394   589  3668 E ActivityManager: 99% TOTAL: 33% user + 63% kernel + 1.6% irq + 0.4% softirq
+11-29 18:42:11.394   589  3668 E ActivityManager: CPU usage from 134323ms to 134323ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+11-29 18:42:11.394   589  3668 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+
+11-29 18:42:51.678   589  4278 E ActivityManager: ANR in com.google.android.gms.persistent
+11-29 18:42:51.678   589  4278 E ActivityManager: PID: 3800
+11-29 18:42:51.678   589  4278 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+11-29 18:42:51.678   589  4278 E ActivityManager: ErrorId: a6db71a1-fb15-4dd6-995f-9b2730436502
+11-29 18:42:51.678   589  4278 E ActivityManager: Frozen: false
+11-29 18:42:51.678   589  4278 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-29 18:42:51.678   589  4278 E ActivityManager: ----- Output from /proc/pressure/memory -----
+11-29 18:42:51.678   589  4278 E ActivityManager: some avg10=15.30 avg60=11.90 avg300=4.75 total=17957714
+11-29 18:42:51.678   589  4278 E ActivityManager: full avg10=1.23 avg60=0.71 avg300=0.23 total=1392945
+11-29 18:42:51.678   589  4278 E ActivityManager: ----- End output from /proc/pressure/memory -----
+11-29 18:42:51.678   589  4278 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+11-29 18:42:51.678   589  4278 E ActivityManager: some avg10=92.38 avg60=83.22 avg300=35.59 total=133169282
+11-29 18:42:51.678   589  4278 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+11-29 18:42:51.678   589  4278 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+11-29 18:42:51.678   589  4278 E ActivityManager: ----- Output from /proc/pressure/io -----
+11-29 18:42:51.678   589  4278 E ActivityManager: some avg10=18.98 avg60=18.48 avg300=9.02 total=36009973
+11-29 18:42:51.678   589  4278 E ActivityManager: full avg10=0.00 avg60=0.49 avg300=0.79 total=4301432
+11-29 18:42:51.678   589  4278 E ActivityManager: ----- End output from /proc/pressure/io -----
+11-29 18:42:51.678   589  4278 E ActivityManager: 
+11-29 18:42:51.678   589  4278 E ActivityManager: CPU usage from 8ms to 6345ms later (2026-11-29 18:42:45.275 to 2026-11-29 18:42:51.612):
+11-29 18:42:51.678   589  4278 E ActivityManager:   18% 3511/org.chyavorec.app: 4.7% user + 13% kernel / faults: 3120 minor 11 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   17% 486/android.hardware.graphics.composer3-service.ranchu: 0.3% user + 17% kernel / faults: 42 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   17% 522/surfaceflinger: 0.8% user + 17% kernel / faults: 1 minor 8 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   11% 589/system_server: 6.7% user + 4.4% kernel / faults: 2672 minor 52 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   8% 3800/com.google.android.gms.persistent: 6.2% user + 1.8% kernel / faults: 5292 minor 279 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   7.3% 3977/com.google.android.googlequicksearchbox:googleapp: 2.7% user + 4.5% kernel / faults: 5782 minor 110 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   6.9% 1267/com.android.settings: 5.7% user + 1.1% kernel / faults: 4246 minor 96 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   5.2% 1285/com.google.android.apps.nexuslauncher: 3.7% user + 1.4% kernel / faults: 16128 minor 68 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   5.2% 1510/com.google.android.inputmethod.latin: 3.4% user + 1.8% kernel / faults: 1609 minor 17 major
+11-29 18:42:51.678   589  4278 E ActivityManager:   3.6% 43/kswapd0: 0% user + 3.6% kernel
+11-29 18:42:51.678   589  4278 E ActivityManager: 99% TOTAL: 35% user + 59% kernel + 0.2% iowait + 2% irq + 1.2% softirq
+11-29 18:42:51.678   589  4278 E ActivityManager: CPU usage from 176615ms to 176615ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+11-29 18:42:51.678   589  4278 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+
+11-29 18:43:39.526   589  5106 E ActivityManager: ANR in com.google.android.gms.persistent
+11-29 18:43:39.526   589  5106 E ActivityManager: PID: 4417
+11-29 18:43:39.526   589  5106 E ActivityManager: Reason: executing service com.google.android.gms/.geotimezone.GeoTimeZoneService, waited 23511ms
+11-29 18:43:39.526   589  5106 E ActivityManager: ErrorId: 6d970a2c-78c9-4c2d-9377-15bd05845291
+11-29 18:43:39.526   589  5106 E ActivityManager: Frozen: false
+11-29 18:43:39.526   589  5106 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-29 18:43:39.526   589  5106 E ActivityManager: ----- Output from /proc/pressure/memory -----
+11-29 18:43:39.526   589  5106 E ActivityManager: some avg10=18.44 avg60=16.41 avg300=7.07 total=27601231
+11-29 18:43:39.526   589  5106 E ActivityManager: full avg10=0.88 avg60=1.09 avg300=0.43 total=2295743
+11-29 18:43:39.526   589  5106 E ActivityManager: ----- End output from /proc/pressure/memory -----
+11-29 18:43:39.526   589  5106 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+11-29 18:43:39.526   589  5106 E ActivityManager: some avg10=89.82 avg60=87.42 avg300=43.72 total=175725234
+11-29 18:43:39.526   589  5106 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+11-29 18:43:39.526   589  5106 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+11-29 18:43:39.526   589  5106 E ActivityManager: ----- Output from /proc/pressure/io -----
+11-29 18:43:39.526   589  5106 E ActivityManager: some avg10=22.27 avg60=19.92 avg300=10.73 total=45822477
+11-29 18:43:39.526   589  5106 E ActivityManager: full avg10=0.00 avg60=0.22 avg300=0.67 total=4326259
+11-29 18:43:39.526   589  5106 E ActivityManager: ----- End output from /proc/pressure/io -----
+11-29 18:43:39.526   589  5106 E ActivityManager: 
+11-29 18:43:39.526   589  5106 E ActivityManager: CPU usage from 1ms to 8441ms later (2026-11-29 18:43:30.972 to 2026-11-29 18:43:39.412):
+11-29 18:43:39.526   589  5106 E ActivityManager:   31% 522/surfaceflinger: 1% user + 30% kernel / faults: 2 minor
+11-29 18:43:39.526   589  5106 E ActivityManager:   28% 4917/org.chyavorec.app: 4% user + 24% kernel / faults: 4501 minor 3 major
+11-29 18:43:39.526   589  5106 E ActivityManager:   17% 589/system_server: 12% user + 4.8% kernel / faults: 9450 minor 95 major
+11-29 18:43:39.526   589  5106 E ActivityManager:   9.5% 486/android.hardware.graphics.composer3-service.ranchu: 0.2% user + 9.2% kernel
+11-29 18:43:39.526   589  5106 E ActivityManager:   9.7% 4417/com.google.android.gms.persistent: 7.8% user + 1.9% kernel / faults: 10037 minor 258 major
+11-29 18:43:39.526   589  5106 E ActivityManager:   10% 4491/com.google.android.apps.messaging: 8.4% user + 1.5% kernel / faults: 7796 minor 33 major
+11-29 18:43:39.526   589  5106 E ActivityManager:   3.5% 4995/com.google.android.gms.ui: 2.9% user + 0.6% kernel / faults: 4184 minor 45 major
+11-29 18:43:39.526   589  5106 E ActivityManager:   3.1% 1510/com.google.android.inputmethod.latin: 2.5% user + 0.6% kernel / faults: 4565 minor 76 major
+11-29 18:43:39.526   589  5106 E ActivityManager:   3% 1285/com.google.android.apps.nexuslauncher: 1.5% user + 1.4% kernel / faults: 5963 minor 282 major
+11-29 18:43:39.526   589  5106 E ActivityManager:   2.4% 588/logcat: 0.1% user + 2.2% kernel
+11-29 18:43:39.526   589  5106 E ActivityManager: 100% TOTAL: 33% user + 64% kernel + 1.5% irq + 0.4% softirq
+11-29 18:43:39.526   589  5106 E ActivityManager: CPU usage from 222319ms to 222319ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+11-29 18:43:39.526   589  5106 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: FATAL EXCEPTION: main
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: Process: com.android.systemui, PID: 1014
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: java.lang.NullPointerException: id == null
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at java.util.TimeZone.getTimeZone(TimeZone.java:618)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at com.android.keyguard.KeyguardUpdateMonitor$13.handleMessage(go/retraceme 5ef7505f3172d45c77e95a8eba788f1ba3487bafbb4dd5bf3a1ad9be0371fc04:328)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-29 20:44:46.580  1014  1014 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: FATAL EXCEPTION: main
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: Process: com.android.systemui, PID: 6206
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: java.lang.NullPointerException: id == null
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at java.util.TimeZone.getTimeZone(TimeZone.java:618)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at com.android.keyguard.KeyguardUpdateMonitor$13.handleMessage(go/retraceme 5ef7505f3172d45c77e95a8eba788f1ba3487bafbb4dd5bf3a1ad9be0371fc04:328)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-04 10:01:15.888  6206  6206 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: Process: com.android.systemui, PID: 12474
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: java.lang.NullPointerException: id == null
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at java.util.TimeZone.getTimeZone(TimeZone.java:618)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at com.android.keyguard.KeyguardUpdateMonitor$13.handleMessage(go/retraceme 5ef7505f3172d45c77e95a8eba788f1ba3487bafbb4dd5bf3a1ad9be0371fc04:328)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-30 08:01:16.704 12474 12474 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: FATAL EXCEPTION: main
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: Process: com.android.systemui, PID: 1014
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: java.lang.NullPointerException: id == null
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at java.util.TimeZone.getTimeZone(TimeZone.java:618)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at com.android.keyguard.KeyguardUpdateMonitor$13.handleMessage(go/retraceme 5ef7505f3172d45c77e95a8eba788f1ba3487bafbb4dd5bf3a1ad9be0371fc04:328)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+11-29 18:44:46.580  1014  1014 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: FATAL EXCEPTION: main
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: Process: com.android.systemui, PID: 6206
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: java.lang.NullPointerException: id == null
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at java.util.TimeZone.getTimeZone(TimeZone.java:618)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at com.android.keyguard.KeyguardUpdateMonitor$13.handleMessage(go/retraceme 5ef7505f3172d45c77e95a8eba788f1ba3487bafbb4dd5bf3a1ad9be0371fc04:328)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:9067)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:593)
+12-04 15:01:15.888  6206  6206 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:932)
+

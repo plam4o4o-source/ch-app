@@ -1,0 +1,191 @@
+part smk33; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 3169 ms
+## S1-light. Main screens, timeline (scroll + scrubber drag), quiz to 5/5, event, „Дари спомен“, share, settings (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
+CAP light/01-home: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+CAP light/01b-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Последни новини · БИБЛИОТЕКА · · 25 ноември 2026 · Ден на четенето 2026 – „Чете · Сканирай · Читателска карта
+CAP light/01c-home-3: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=36 ellipsized=0 | Сканирай · Читателска карта · Искам да прочета · Контакти · КАЛЕНДАР · Предстоящи събития
+CAP light/02-catalog: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP light/03-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP light/04-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP light/05-more: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | ЧИТАЛИЩЕТО · Съобщения · Съобщения и покани от читали · Събития · Календар на читалището · Дейности
+CAP light/05b-more-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=25 ellipsized=0 | Снимки от сайта · Стари снимки за фотоархива · Документи и архив · Устав, отчети, юбилейният ве · Контакти · Адрес, телефон, местоположен
+CAP light/10-timeline: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Лента на времето · От 1900 г. до днес · 1900. Театрален кръжец и зар · Театрален кръжец и зараждане · 1900. Театрален кръжец и зар · Ученици от Севлиевската гимн
+TIMELINE light top: first=1900 min=1900 max=1922 n=13; text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. Успехът на пиесата „Левски“ ги навежда на мисълта да основат читалище „Васил Левски“. Петко Владов дарява първите книги." content-desc="1900. Театрален кръжец и зараждане на идеята" content-desc="1909. Организирано читалищно дело. Влади Илиев, Христо Лалев и Недко Станчев поставят по-трайно начало. Дарени 50–60 тома, по-късно още 25–30. Библиотеката е в дома на Хр. Лалев." content-desc="1909. Организирано читалищно дело" content-desc="1912–1918. Прек
+CAP light/10b-timeline-scrolled: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | 1923–1924. Устав и държавно  · Устав и държавно признание · Уставът е приет на 22 януари · 1927. Въздържателно дружеств · Въздържателно дружество „Бор · 1927. Въздържателно дружеств
+TIMELINE light after 3 swipes: first=1923 min=1920 max=1947 n=15; content-desc="1923–1924. Устав и държавно признание. Уставът е приет на 22 януари 1923 г. Министерството на просветата го утвърждава на 1 май 1924 г. Читалището става член на национален читалищен съюз." text="Уставът е приет на 22 януари 1923 г. Министерството на просветата го утвърждава на 1 май 1924 г. Читалището става член на национален читалищен съюз." content-desc="1927. Въздържателно дружество „Борба“. Основано от активни читалищни дейци с председател Илия Христов. Беседи, реферати и театрални постановки." content-desc="1927. Въздържателно дружество „Борба“" content-desc="1934. Първият р
+TL-DRAG light thumb at 44 dp below the list top (x=68 y=411, list 296..2337): before [first=1900 min=1900 max=1922 n=13] after [first=1922 min=1920 max=1936 n=16]
+TL-DRAG light: scrubber CAUGHT (list jumped 1900 → 1922) ; FATAL(any process)=0 of the app=0 ANR=0
+QUIZ learn-light q1: WRONG	Първият радиоапарат в селото; content-desc="Избродирай отговорите. 0 верни от 1 отговорени, общо 5 въпроса" 
+QUIZ learn-light q2: WRONG	Июн Ли; content-desc="Избродирай отговорите. 0 верни от 2 отговорени, общо 5 въпроса" 
+QUIZ learn-light q3: WRONG	Възстановяване и официално учредяване; content-desc="Избродирай отговорите. 0 верни от 3 отговорени, общо 5 въпроса" 
+QUIZ learn-light q4: RIGHT; content-desc="Избродирай отговорите. 1 верни от 4 отговорени, общо 5 въпроса" 
+QUIZ learn-light q5: WRONG	Театрален кръжец и зараждане на идеята; content-desc="Избродирай отговорите. 1 верни от 5 отговорени, общо 5 въпроса" 
+QUIZ learn-light result: text="Утре ще е по-добре — Яворец има още какво да разкаже." text="1/5" text="1 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден поред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" content-desc="Назад" text="Познай Яворец" 
+QUIZ answers learned: Първият радиоапарат в селото|Июн Ли|Възстановяване и официално учредяване|Дъщерята на пеперудите|Театрален кръжец и зараждане на идеята|
+QUIZ r5-light q1: RIGHT; content-desc="Избродирай отговорите. 1 верни от 1 отговорени, общо 5 въпроса" 
+QUIZ r5-light q2: RIGHT; content-desc="Избродирай отговорите. 2 верни от 2 отговорени, общо 5 въпроса" 
+QUIZ r5-light q3: RIGHT; content-desc="Избродирай отговорите. 3 верни от 3 отговорени, общо 5 въпроса" 
+QUIZ r5-light q4: RIGHT; content-desc="Избродирай отговорите. 4 верни от 4 отговорени, общо 5 въпроса" 
+QUIZ r5-light q5: answer at [540 1050]; band label bounds []; next button y 2226; animator_duration_scale=1 transition=1 window=1
+REC q5-r5-light (emu): marker 1535 ms after the recording start; 131 frames at 20/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+W25 log after the 5th answer (r5-light; times from the marker just before 'input tap'):
+CFTIME q5-r5-light: cftime: 131 frames at 20/s; band 75-91% of the height; transient saturated points outside the band per frame: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 31, 31, 31, 31, 31, 31, 31, 138, 137, 136, 76, 77, 77, 79, 41, 39, 39, 0, 0, 0, 0, 3, 3, 3, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] cftime: tap response at frame #15; first confetti frame #47 = 1600 ms after it (±50 ms); peak #55 (138 points, 2000 ms); last #64 (2450 ms); frames with confetti 18 cftime: first confetti frame spans 71-72% of the height (band top 75%); highest point in the first 4 confetti frames 71%; starts ABOVE the band 
+FRAMES q5-r5-light: confetti-like new saturated points outside the band, per frame (level at the end 5167; peak #62 = 5347; frames with >=6: 117, first #15, last #131): [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5053, 5055, 5055, 5055, 5053, 5053, 5059, 5063, 5063, 5061, 5061, 5061, 5104, 5106, 5104, 5138, 5139, 5139, 5138, 5150, 5148, 5149, 5150, 5156, 5157, 5157, 5156, 5158, 5159, 5161, 5161, 5161, 5195, 5195, 5191, 5191, 5194, 5196, 5194, 5191, 5301, 5301, 5300, 5248, 5249, 5249, 5256, 5347, 5343, 5342, 5122, 51 vertical span of those points: 43-95% 43-95% 43-95% 43-95% 43-95% 43-95% 43-95% 43-95% 43-95% 43-95% 43-95% 43-95% 
+QUIZ r5-light q5: RIGHT; content-desc="Шевицата е цяла!. 5 верни от 5 отговорени, общо 5 въпроса" 
+QUIZ r5-light result: text="Отлично! Познаваш Яворец!" text="5/5" text="5 верни от 5" text="Шевицата е цяла!" text="Серия: 1 ден поред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" content-desc="Назад" text="Познай Яворец" 
+QUIZ light after the 5/5 pass: text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="Контакти" text="Адрес, телефон, местоположение" text="ЗАНИМАНИЯ" text="Извези шевица" 
+REC ev-open-light (emu): marker 1530 ms after the recording start; 51 frames at 20/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+CAP light/20-event: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Вторник, 1 декември 2026, сл · Световен ден за борба срещу  · Събитие от годишния календар · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Добави в календара
+EVENT light back from the leaf: text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" text="Библиотека" 
+CALENDAR light: fg android/com.android.internal.app.ResolverActivity; helper: 
+CAP light/20c-event-after-calendar: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Вторник, 1 декември 2026, сл · Световен ден за борба срещу  · Събитие от годишния календар · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Добави в календара
+EVENT light after the calendar: ''; content-desc="Вторник, 1 декември 2026, след 2 дни, Отворено в календара" text="Световен ден за борба срещу СПИН" text="Събитие от годишния календар на читалището — повтаря се всяка година на тази дата." text="НЧ „Васил Левски – 1922“, пл. 
+CAP light/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP light/30b-donate-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+CAP light/30c-donate-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката · Кога (приблизително) · Къде
+DONATE light: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE light picker: fg com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerActivity; text="This app can only access the photos you select" text="Recent" content-desc="Photo taken on Nov 29, 2026, 6:53:31 PM" content-desc="Photo taken on Nov 29, 2026, 6:47:59 PM" content-desc="Cancel" 
+DONATE light after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP light/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+SHARE: test photo 190442 B → content://media/external/images/media/1000000020
+## SH-light. Sharing a photo to the app (ACTION_SEND image/jpeg, EXTRA_STREAM content://media/external/images/media/1000000020)
+SHARE am start (cold, --grant-read-uri-permission): Status: ok TotalTime: 2056 
+CAP light/31-shared-light-am: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · 1 снимка не се прочете · ЗА СНИМКИТЕ
+SHARE light-am: front app; donate screen yes; PHOTO none; count ''; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="1 снимка не се прочете" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="С; FATAL(any process)=0 of the app=0 ANR=0
+SHARE helper: uri=content://media/external/images/media/1000000020 pkg=org.chyavorec.app helper-read=190442 started
+CAP light/31-shared-light-helper: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=15 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · Снимка 1 · Махни снимка 1 · Добави още · 1 от 10
+SHARE light-helper: front app; donate screen yes; PHOTO SHOWN; count 'text="1 от 10"'; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" content-desc="Снимка 1" content-desc="Махни снимка 1" content-desc="Добави още" text="1 от 10" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" ; FATAL(any process)=0 of the app=0 ANR=0
+CAP light/31b-shared-scrolled: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=15 ellipsized=0 | Снимка 1 · Махни снимка 1 · Добави още · 1 от 10 · ЗА СНИМКИТЕ · Кой е на снимката
+SHARE am start WITHOUT a read grant (warm): Status: ok 
+CAP light/31-shared-light-nogrant: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=15 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · Снимка 1 · Махни снимка 1 · Добави още · 1 от 10
+SHARE light-nogrant: front app; donate screen yes; PHOTO SHOWN; count 'text="1 от 10"'; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" content-desc="Снимка 1" content-desc="Махни снимка 1" content-desc="Добави още" text="1 от 10" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" ; FATAL(any process)=0 of the app=0 ANR=0
+CAP light/40-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP light/40b-settings-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Черно (OLED) · Чисто черен фон в тъмната те · Цветове от тапета · Цветовете на телефона, взети · Език · Български
+CAP light/40c-settings-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Разклащане за „Изненадай ме“ · Разклати телефона в каталога · УИДЖЕТИ · Добави уиджета „Читалище Яво · Срокове за връщане, следващо · Добави „Книга на деня“
+SMOKE light: FATAL(any process)=0 of the app=0 ANR=0; app process 11848
+## S2-dark. Dark theme (1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0)
+CAP dark/01-home: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+CAP dark/01b-home-2: targets=17 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=32 ellipsized=0 | Последни новини · Сканирай · Читателска карта · Искам да прочета · Контакти · КАЛЕНДАР
+CAP dark/02-catalog: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP dark/03-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP dark/04-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP dark/05-more: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | ЧИТАЛИЩЕТО · Съобщения · Съобщения и покани от читали · Събития · Календар на читалището · Дейности
+CAP dark/05b-more-2: targets=16 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=24 ellipsized=0 | Стари снимки за фотоархива · Документи и архив · Устав, отчети, юбилейният ве · Контакти · Адрес, телефон, местоположен · ЗАНИМАНИЯ
+CAP dark/10-timeline: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Лента на времето · От 1900 г. до днес · 1900. Театрален кръжец и зар · Театрален кръжец и зараждане · 1900. Театрален кръжец и зар · Ученици от Севлиевската гимн
+TIMELINE dark top: first=1900 min=1900 max=1922 n=13; text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. Успехът на пиесата „Левски“ ги навежда на мисълта да основат читалище „Васил Левски“. Петко Владов дарява първите книги." content-desc="1900. Театрален кръжец и зараждане на идеята" content-desc="1909. Организирано читалищно дело. Влади Илиев, Христо Лалев и Недко Станчев поставят по-трайно начало. Дарени 50–60 тома, по-късно още 25–30. Библиотеката е в дома на Хр. Лалев." content-desc="1909. Организирано читалищно дело" content-desc="1912–1918. Прек
+CAP dark/10b-timeline-scrolled: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | 17 дек. 1922. Възстановяване · 1923–1924. Устав и държавно  · 1923–1924 · Устав и държавно признание · Уставът е приет на 22 януари · 1927. Въздържателно дружеств
+TIMELINE dark after 3 swipes: first=1922 min=1920 max=1947 n=18; content-desc="17 дек. 1922. Възстановяване и официално учредяване. Дейността се възобновява под името НЧ „Васил Левски“. По инициатива на Христо Лалев читалището се отделя в самостоятелна институция, настанена в Общината." content-desc="1923–1924. Устав и държавно признание. Уставът е приет на 22 януари 1923 г. Министерството на просветата го утвърждава на 1 май 1924 г. Читалището става член на национален читалищен съюз." text="1923–1924" text="Уставът е приет на 22 януари 1923 г. Министерството на просветата го утвърждава на 1 май 1924 г. Читалището става член на национален читалищен съюз." c
+TL-DRAG dark thumb at 44 dp below the list top (x=68 y=411, list 296..2337): before [first=1900 min=1900 max=1922 n=13] after [first=1923 min=1920 max=1947 n=17]
+TL-DRAG dark: scrubber CAUGHT (list jumped 1900 → 1923) ; FATAL(any process)=0 of the app=0 ANR=0
+QUIZ: no question: text="Отлично! Познаваш Яворец!" text="5/5" text="5 верни от 5" text="Шевицата е цяла!" text="Серия: 1 ден поред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" content-desc="Назад" text="Познай Яворец" 
+CAP dark/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+DONATE dark: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE dark picker: fg com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerActivity; text="This app can only access the photos you select" text="Recent" content-desc="Photo taken on Nov 29, 2026, 6:59:21 PM" content-desc="Photo taken on Nov 29, 2026, 6:58:32 PM" content-desc="Photo ta
+DONATE dark after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP dark/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+CAP dark/40-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP dark/40b-settings-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Черно (OLED) · Чисто черен фон в тъмната те · Цветове от тапета · Цветовете на телефона, взети · Език · Български
+CAP dark/40c-settings-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Разклащане за „Изненадай ме“ · Разклати телефона в каталога · УИДЖЕТИ · Добави уиджета „Читалище Яво · Срокове за връщане, следващо · Добави „Книга на деня“
+SMOKE dark: FATAL(any process)=0 of the app=0 ANR=0; app process 12829
+## S3-font200. Font scale 2.0 (1080x2400 px, density 420, font_scale 2.0, night no, app locale [bg-BG], rotation 0)
+CAP font200/01-home: targets=10 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=16 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+CAP font200/01b-home-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=16 ellipsized=0 | Последни новини · СЪБИТИЕ · · 16 октомври 2026 · Фолклорно пътешествие из Пир · Сканирай · Читателска карта
+CAP font200/02-catalog: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · 2446 резултата  ·  данни от 
+CAP font200/03-my: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=15 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP font200/04-news: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=15 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP font200/05-more: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=19 ellipsized=0 | ЧИТАЛИЩЕТО · Съобщения · Съобщения и покани от читали · Събития · Календар на читалището · Дейности
+CAP font200/05b-more-2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=19 ellipsized=0 | Групи, клубове, проекти · За читалището · История и мисия · Галерия · Снимки от сайта · Дари спомен
+CAP font200/10-timeline: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Лента на времето · От 1900 г. до днес · 1900. Театрален кръжец и зар · Театрален кръжец и зараждане · 1900. Театрален кръжец и зар · Ученици от Севлиевската гимн
+TIMELINE font200 top: first=1900 min=1900 max=1900 n=3; text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. Успехът на пиесата „Левски“ ги навежда на мисълта да основат читалище „Васил Левски“. Петко Владов дарява първите книги." content-desc="1900. Театрален кръжец и зараждане на идеята" 
+CAP font200/10b-timeline-scrolled: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | 1909. Организирано читалищно · Влади Илиев, Христо Лалев и  · 1912–1918. Прекъсване от вой · 1912–1918 · Прекъсване от войните · Балканската война (1912) пре
+TIMELINE font200 after 3 swipes: first=1909 min=1900 max=1918 n=8; content-desc="1909. Организирано читалищно дело. Влади Илиев, Христо Лалев и Недко Станчев поставят по-трайно начало. Дарени 50–60 тома, по-късно още 25–30. Библиотеката е в дома на Хр. Лалев." content-desc="1912–1918. Прекъсване от войните. Балканската война (1912) прекъсва дейността. Читалището не функционира и по времето на Първата световна война." text="1912–1918" text="Балканската война (1912) прекъсва дейността. Читалището не функционира и по времето на Първата световна война." content-desc="Лента на времето, 1900-те години" 
+TL-DRAG font200 thumb at 44 dp below the list top (x=68 y=411, list 296..2337): before [first=1900 min=1900 max=1900 n=3] after [first=1927 min=1920 max=1934 n=5]
+TL-DRAG font200: scrubber CAUGHT (list jumped 1900 → 1927) ; FATAL(any process)=0 of the app=0 ANR=0
+QUIZ: no question: text="Отлично! Познаваш Яворец!" text="5/5" text="5 верни от 5" text="Шевицата е цяла!" text="Серия: 1 ден поред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" content-desc="Назад" text="Познай Яворец" 
+CAP font200/30-donate: targets=4 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+DONATE font200: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" content-desc="Назад" text="Дари спомен" 
+DONATE font200 picker: fg com.google.android.providers.media.module/com.android.providers.media.photopicker.PhotoPickerActivity; text="This app can only access the photos you select" text="Recent" content-desc="Photo taken on Nov 29, 2026, 7:03:46 PM" content-desc="Photo taken on Nov 29, 2026, 7:02:50 PM" content-desc="Photo ta
+DONATE font200 after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP font200/30e-after-cancel: targets=4 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+## SH-font200. Sharing a photo to the app (ACTION_SEND image/jpeg, EXTRA_STREAM content://media/external/images/media/1000000020)
+SHARE am start (cold, --grant-read-uri-permission): Status: ok TotalTime: 2205 
+CAP font200/31-shared-font200-am: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · 1 снимка не се прочете · ЗА СНИМКИТЕ
+SHARE font200-am: front app; donate screen yes; PHOTO none; count ''; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="1 снимка не се прочете" text="ЗА СНИМКИТЕ" text="Кой е на снимката" content-desc="Назад" text="Дари спомен" ; FATAL(any process)=0 of the app=0 ANR=0
+SHARE helper: uri=content://media/external/images/media/1000000020 pkg=org.chyavorec.app helper-read=190442 started
+CAP font200/31-shared-font200-helper: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · Снимка 1 · Махни снимка 1 · Добави още · 1 от 10
+SHARE font200-helper: front app; donate screen yes; PHOTO SHOWN; count 'text="1 от 10"'; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" content-desc="Снимка 1" content-desc="Махни снимка 1" content-desc="Добави още" text="1 от 10" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" content-desc="Назад" text="Дари спомен" ; FATAL(any process)=0 of the app=0 ANR=0
+CAP font200/40-settings: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP font200/40b-settings-2: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Злато и жито · Левски · Зелено и сребро · Шевица · Червено, черно и слонова кос · Черно (OLED)
+CAP font200/40c-settings-3: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Чисто черен фон в тъмната те · Цветове от тапета · Цветовете на телефона, взети · Език · Български · Сезонни украси
+SMOKE font200: FATAL(any process)=0 of the app=0 ANR=0; app process 16786
+## S3b-font130. Font scale 1.3: the timeline medallions (1080x2400 px, density 420, font_scale 1.3, night no, app locale [bg-BG], rotation 0)
+CAP font130/10-timeline: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Лента на времето · От 1900 г. до днес · 1900. Театрален кръжец и зар · Театрален кръжец и зараждане · 1900. Театрален кръжец и зар · Ученици от Севлиевската гимн
+CAP font130/10b-timeline-scrolled: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | 1912–1918. Прекъсване от вой · 17 дек. 1922. Възстановяване · 17 дек. 1922 · Възстановяване и официално у · Дейността се възобновява под · 1923–1924. Устав и държавно 
+SMOKE font130: FATAL(any process)=1 of the app=0 ANR=0; app process 17570
+## TB-tablet-landscape. Tablet two-pane (2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
+CAP tablet-landscape/tab-l-more: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · ЧИТАЛИЩЕТО
+CAP tablet-landscape/tab-l-more-Gallery: targets=25 MISSING=5 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=39 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · ЧИТАЛИЩЕТО
+HUB tab-l after '=Галерия|=Gallery': back arrow yes; tabs visible
+CAP tablet-landscape/tab-l-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
+CAP tablet-landscape/tab-l-my-Wanttoread: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Списъкът е празен · Отбележи книга с „Искам да п · Назад · Искам да прочета
+CAP tablet-landscape-b/50-tablet-donate: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+TABLET donate pane: back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" tex
+MORE: tile 'Лента на времето|Timeline' not found: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ЧИТАЛИЩЕТО" text="Съобщения" text="Съобщения и покани от читалището" text="Събития" text="Календар на читалището" text="Дейности" text="Групи, клубове, проекти" text="За читалището" text="История и мисия" text="Галерия" text="С
+SMOKE tablet-landscape-b: FATAL(any process)=0 of the app=0 ANR=0; app process 18155
+## S9. Crashes and ANRs of the whole part
+SMOKE TOTAL (smk33, API 33): FATAL(any process)=1 of the app=0 ANR=0; FATAL lines 1, app FATAL 0, ANR 0
+A11Y AGG: 60 screens analysed, 0 dumps failed; totals MISSING=22 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=13
+== MISSING: 15 distinct
+   EditText@[84,2262][996,2388]  [2 screens: 30-donate, 30e-after-cancel]
+   View@[192,1461][647,1557]  [2 screens: tab-l-more, tab-l-more-Gallery]
+   View@[671,1461][1127,1557]  [2 screens: tab-l-more, tab-l-more-Gallery]
+   View@[42,2115][777,2127]  [1 screens: 01-home]
+   View@[809,2115][1080,2127]  [1 screens: 01-home]
+   View@[0,0][726,343]  [1 screens: 01b-home-2]
+   View@[42,1982][524,2108]  [1 screens: 05-more]
+   View@[556,1982][1038,2108]  [1 screens: 05-more]
+   View@[42,296][524,344]  [1 screens: 05b-more-2]
+   View@[0,2017][1080,2127]  [1 screens: 05b-more-2]
+   View@[42,2075][540,2127]  [1 screens: 01-home]
+   View@[540,2075][1038,2127]  [1 screens: 01-home]
+   View@[1193,1385][1622,1481]  [1 screens: tab-l-more-Gallery]
+   View@[1646,1385][2075,1481]  [1 screens: tab-l-more-Gallery]
+   View@[2099,1385][2528,1481]  [1 screens: tab-l-more-Gallery]
+== SMALL: 8 distinct
+   ''  [2 screens: 01-home, 05b-more-2]
+   'Стари снимки за фотоархива'  [1 screens: 05b-more-2]
+   'Всички'  [1 screens: 01b-home-2]
+   'Дари спомен'  [1 screens: 05-more]
+   'Групи, клубове, проекти'  [1 screens: 05b-more-2]
+   'Злато и жито'  [1 screens: 40b-settings-2]
+   'Снимки от сайта'  [1 screens: 05b-more-2]
+   'Махни снимка 1'  [1 screens: 31b-shared-scrolled]
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 30 in sheets/
+contact sheets: 30 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6134', '7459', '9143', '9919', '11848', '12829', '14967', '16786', '17570', '18155']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 26
+   skipped-frames events=26 max=112 total=1370
+== Davey: 44
+   davey events=44 max=2868ms median=1060ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'FATAL': 1} → crashes.txt

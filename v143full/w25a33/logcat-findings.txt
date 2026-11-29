@@ -1,0 +1,54 @@
+app pids seen: ['5308', '6884', '7649', '8218', '8620', '9049', '9436', '9799', '10217', '10615', '11321', '11944', '12627', '12924', '13316', '14101', '14655', '18467', '19659']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 77
+   skipped-frames events=77 max=97 total=3782
+   11-29 18:24:02.792  5308  5308 I Choreographer: Skipped 89 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:03.749  5308  5308 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:04.891  5308  5308 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:06.470  5308  5308 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:16.879  5308  5308 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:34.323  5308  5308 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:48.600  5308  5308 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:57.056  6884  6884 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:58.839  6884  6884 I Choreographer: Skipped 91 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:59.994  6884  6884 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-30 10:00:05.845  7649  7649 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   11-30 10:00:06.963  7649  7649 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+== Davey: 132
+   davey events=132 max=2615ms median=1124ms
+   11-29 18:24:03.162  5308  5321 I OpenGLRenderer: Davey! duration=1914ms; Flags=1, FrameTimelineVsyncId=7550, IntendedVsync=89025241508, Vsync=89241908166, InputEventId=0, HandleInputStart=89255885023, AnimationStart=89255885795, PerformTrav
+   11-29 18:24:05.029  5308  5354 I OpenGLRenderer: Davey! duration=1722ms; Flags=0, FrameTimelineVsyncId=7929, IntendedVsync=91275246968, Vsync=91808580248, InputEventId=0, HandleInputStart=91819583906, AnimationStart=91819584758, PerformTrav
+   11-29 18:24:05.787  5308  5354 I OpenGLRenderer: Davey! duration=1474ms; Flags=0, FrameTimelineVsyncId=7966, IntendedVsync=92025241388, Vsync=92958574684, InputEventId=0, HandleInputStart=92962067743, AnimationStart=92962068264, PerformTrav
+   11-29 18:24:06.465  5308  5354 I OpenGLRenderer: Davey! duration=1001ms; Flags=0, FrameTimelineVsyncId=8134, IntendedVsync=92975241350, Vsync=93241908006, InputEventId=0, HandleInputStart=93256479877, AnimationStart=93256480137, PerformTrav
+   11-29 18:24:06.495  5308  5354 I OpenGLRenderer: Davey! duration=785ms; Flags=0, FrameTimelineVsyncId=8159, IntendedVsync=93341908002, Vsync=93458574664, InputEventId=0, HandleInputStart=93465411517, AnimationStart=93465411908, PerformTrave
+   11-29 18:24:06.956  5308  5354 I OpenGLRenderer: Davey! duration=775ms; Flags=0, FrameTimelineVsyncId=8175, IntendedVsync=93491907996, Vsync=93875241314, InputEventId=0, HandleInputStart=93877035867, AnimationStart=93877036448, PerformTrave
+   11-29 18:24:07.110  5308  5354 I OpenGLRenderer: Davey! duration=1154ms; Flags=0, FrameTimelineVsyncId=8202, IntendedVsync=93891907980, Vsync=94525241288, InputEventId=0, HandleInputStart=94540766507, AnimationStart=94540766998, PerformTrav
+   11-29 18:24:15.702  5308  5321 I OpenGLRenderer: Davey! duration=753ms; Flags=0, FrameTimelineVsyncId=9179, IntendedVsync=102991913100, Vsync=102991913100, InputEventId=-198630838, HandleInputStart=102992226147, AnimationStart=102992226568,
+   11-29 18:24:17.007  5308  5321 I OpenGLRenderer: Davey! duration=938ms; Flags=0, FrameTimelineVsyncId=9295, IntendedVsync=103841907582, Vsync=103941907578, InputEventId=0, HandleInputStart=103949892360, AnimationStart=103949892651, PerformT
+   11-29 18:24:17.469  5308  5321 I OpenGLRenderer: Davey! duration=955ms; Flags=0, FrameTimelineVsyncId=9360, IntendedVsync=104225240900, Vsync=104941907538, InputEventId=0, HandleInputStart=104950488052, AnimationStart=104950488513, PerformT
+   11-29 18:24:34.460  5308  5409 I OpenGLRenderer: Davey! duration=779ms; Flags=0, FrameTimelineVsyncId=12476, IntendedVsync=121591906872, Vsync=121758573532, InputEventId=0, HandleInputStart=121761669116, AnimationStart=121761670098, Perform
+   11-29 18:24:34.613  5308  5536 I OpenGLRenderer: Davey! duration=779ms; Flags=0, FrameTimelineVsyncId=12501, IntendedVsync=121775240198, Vsync=122391906840, InputEventId=0, HandleInputStart=122395920199, AnimationStart=122395921231, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:23:58.458  5267  5267 I PERFCHECK: w25
+   11-29 18:23:59.016  5301  5301 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:24:53.481  6860  6860 I PERFCHECK: section: A1. „Отворено сега“ on a fresh install, the devices own date and time zone
+   11-29 18:26:05.499  7375  7375 I PERFCHECK: section: A2. The badge by device time time zone Europe/Sofia. With Mon–Thu 08:00–16:30, Fri 08:00–16:00, Sat–Sun closed:
+   12-06 12:00:59.012 12567 12567 I PERFCHECK: section: A2b. The badge changes by itself: Monday, from before 16:00 to after 16:00, on the Contacts screen no restart
+   11-30 16:00:38.722 12844 12844 I PERFCHECK: section: A2c. English and dark Monday 10:00
+   12-04 17:00:59.703 13679 13679 I PERFCHECK: section: A2d. Another device time zone: America/New_York, Monday 03:00 there = 10:00 in Bulgaria
+   11-29 18:42:04.196 15049 15049 I PERFCHECK: section: E-empty-light. Empty states: catalogue without results, search start, no results, „Искам да прочета“ 1080x2400 px, density 420, font_scale 1.0, night no, app locale [b
+   11-29 18:46:23.543 16882 16882 I PERFCHECK: section: E-empty-dark. Empty states: catalogue without results, search start, no results, „Искам да прочета“ 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [b
+   11-29 18:48:22.666 17732 17732 I PERFCHECK: section: E-empty-landscape. Empty states: catalogue without results, search start, no results, „Искам да прочета“ 2400x1080 px, density 420, font_scale 1.0, night no, app local
+   11-29 18:50:11.122 18449 18449 I PERFCHECK: section: A4. Tab switch: three screencaps right after the tap and the settled frame; the scroll position over a switch; Back from a book
+   11-29 18:53:31.061 19624 19624 I PERFCHECK: section: A6. Animations off the three animation scales 0: tabs, quiz answer, event, „Дари спомен“
+   11-29 18:53:45.576 19791 19791 I PERFCHECK: sm-anim0
+   11-29 18:56:11.801 20939 20939 I PERFCHECK: ev-cal-anim0
+   11-29 18:56:51.050 21252 21252 I PERFCHECK: dn-anim0
+   11-29 18:57:11.639 21485 21485 I PERFCHECK: section: A9. Crashes and ANRs of the whole part
+   11-29 18:57:17.152 21491 21491 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-06 10:00:59.012 12567 12567 I PERFCHECK: section: A2b. The badge changes by itself: Monday, from before 16:00 to after 16:00, on the Contacts screen no restart
+   11-30 14:00:38.722 12844 12844 I PERFCHECK: section: A2c. English and dark Monday 10:00
+   12-04 15:00:59.703 13679 13679 I PERFCHECK: section: A2d. Another device time zone: America/New_York, Monday 03:00 there = 10:00 in Bulgaria

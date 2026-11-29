@@ -1,0 +1,75 @@
+app pids seen: ['6049', '6757', '6959', '7075', '7427', '7700', '7842', '7915', '8089', '8320', '8487', '8560', '8617', '8805', '8989', '9199', '9256', '9317', '9509', '9801', '9964', '10023', '10085', '10277', '10466', '10743', '10866', '10925', '11123', '11303', '11483', '11538', '11599']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 26
+   skipped-frames events=26 max=59 total=925
+   11-29 18:24:30.632  6049  6049 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:51.500  6757  6757 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:00.393  6959  6959 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:09.082  7075  7075 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:19.989  7427  7427 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:21.250  7427  7427 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:06.635  8089  8089 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:27.800  8320  8320 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:38.818  8487  8487 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:46.851  8560  8560 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:55.324  8617  8617 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 18:27:24.032  8989  8989 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+== Davey: 37
+   davey events=37 max=1341ms median=826ms
+   11-29 18:24:32.185  6049  6062 I OpenGLRenderer: Davey! duration=1141ms; Flags=1, FrameTimelineVsyncId=6470, IntendedVsync=100904183607, Vsync=101354183589, InputEventId=0, HandleInputStart=101354884345, AnimationStart=101354884996, Perform
+   11-29 18:24:32.188  6049  6062 I OpenGLRenderer: Davey! duration=867ms; Flags=0, FrameTimelineVsyncId=6506, IntendedVsync=101387516921, Vsync=101737516907, InputEventId=0, HandleInputStart=101741669515, AnimationStart=101741669905, PerformT
+   11-29 18:25:01.575  6959  6973 I OpenGLRenderer: Davey! duration=716ms; Flags=0, FrameTimelineVsyncId=9214, IntendedVsync=130970849071, Vsync=131254182393, InputEventId=0, HandleInputStart=131270425433, AnimationStart=131270426164, PerformT
+   11-29 18:25:10.015  7075  7086 I OpenGLRenderer: Davey! duration=826ms; Flags=1, FrameTimelineVsyncId=9965, IntendedVsync=139337515403, Vsync=139804182051, InputEventId=0, HandleInputStart=139816456244, AnimationStart=139816457115, PerformT
+   11-29 18:25:21.640  7427  7438 I OpenGLRenderer: Davey! duration=1341ms; Flags=1, FrameTimelineVsyncId=11026, IntendedVsync=150270848299, Vsync=150737514947, InputEventId=0, HandleInputStart=150746348242, AnimationStart=150746348923, Perfor
+   11-29 18:25:21.714  7427  7440 I OpenGLRenderer: Davey! duration=1005ms; Flags=0, FrameTimelineVsyncId=11064, IntendedVsync=150837514943, Vsync=151487514917, InputEventId=0, HandleInputStart=151497696609, AnimationStart=151497697491, Perfor
+   11-29 18:26:07.354  8089  8103 I OpenGLRenderer: Davey! duration=1087ms; Flags=1, FrameTimelineVsyncId=14940, IntendedVsync=196220846461, Vsync=196870846435, InputEventId=0, HandleInputStart=196877743988, AnimationStart=196877744700, Perfor
+   11-29 18:26:28.046  8320  8360 I OpenGLRenderer: Davey! duration=741ms; Flags=1, FrameTimelineVsyncId=16501, IntendedVsync=217220845621, Vsync=217320845617, InputEventId=0, HandleInputStart=217328529944, AnimationStart=217328530244, Perform
+   11-29 18:26:28.158  8320  8360 I OpenGLRenderer: Davey! duration=908ms; Flags=0, FrameTimelineVsyncId=16619, IntendedVsync=217404178947, Vsync=218037512255, InputEventId=0, HandleInputStart=218043062058, AnimationStart=218043062529, Perform
+   11-29 18:26:28.167  8320  8360 I OpenGLRenderer: Davey! duration=996ms; Flags=1, FrameTimelineVsyncId=16619, IntendedVsync=217404178947, Vsync=218037512255, InputEventId=0, HandleInputStart=218043062058, AnimationStart=218043062529, Perform
+   11-29 18:26:47.138  8560  8573 I OpenGLRenderer: Davey! duration=763ms; Flags=1, FrameTimelineVsyncId=18178, IntendedVsync=236487511517, Vsync=237087511493, InputEventId=0, HandleInputStart=237093979316, AnimationStart=237093980078, Perform
+   11-29 18:26:55.672  8617  8631 I OpenGLRenderer: Davey! duration=714ms; Flags=1, FrameTimelineVsyncId=19057, IntendedVsync=245037511175, Vsync=245554177821, InputEventId=0, HandleInputStart=245567508462, AnimationStart=245567509214, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:24:18.502  5555  5555 I PERFCHECK: section: DM0. Files and the local HTTPS server runner 10.0.2.2:8443, test CA in the system store
+   11-29 18:24:21.055  5670  5670 I PERFCHECK: section: DM1. Control: pm install session with base.apk + base.dm no app code, then the same without .dm
+   11-29 18:24:21.842  5740  5740 I PERFCHECK: ctl-with-dm
+   11-29 18:24:49.963  6748  6748 I PERFCHECK: fd-ctl-with-dm-32344
+   11-29 18:24:58.367  6945  6945 I PERFCHECK: fd-ctl-with-dm-16273
+   11-29 18:25:07.380  7069  7069 I PERFCHECK: fd-ctl-with-dm-7502
+   11-29 18:25:14.470  7253  7253 I PERFCHECK: ctl-without-dm
+   11-29 18:25:38.103  7694  7694 I PERFCHECK: fd-ctl-without-dm-26757
+   11-29 18:25:46.754  7836  7836 I PERFCHECK: fd-ctl-without-dm-12400
+   11-29 18:25:55.373  7903  7903 I PERFCHECK: fd-ctl-without-dm-19453
+   11-29 18:26:01.181  7960  7960 I PERFCHECK: section: DM-good. In-app update 1.2.43-local vc 2000299 → 1.2.43 vc 2000300 from https://10.0.2.2:8443; dm: 28:30:dm/app.v0_1_0_p.dm 31::dm/app.v0_1_5_s.dm
+   11-29 18:26:04.653  8084  8084 I PERFCHECK: dm-good
+   11-29 18:26:19.003   482   515 I ActivityManager: Killing 8089:org.chyavorec.app/u0a177 (adj 0): stop org.chyavorec.app due to installPackageLI
+   11-29 18:26:37.434  8481  8481 I PERFCHECK: fd-dm-good-3082
+   11-29 18:26:45.335  8554  8554 I PERFCHECK: fd-dm-good-31817
+   11-29 18:26:53.711  8611  8611 I PERFCHECK: fd-dm-good-31601
+   11-29 18:26:58.558  8662  8662 I PERFCHECK: section: DM-badsha. In-app update 1.2.43-local vc 2000299 → 1.2.43 vc 2000300 from https://10.0.2.2:8443; dm: 28:30:dm/app.v0_1_0_p.dm:00000000000000000000000000000000000000000
+   11-29 18:27:01.560  8799  8799 I PERFCHECK: dm-badsha
+   11-29 18:27:15.408   482   515 I ActivityManager: Killing 8805:org.chyavorec.app/u0a178 (adj 0): stop org.chyavorec.app due to installPackageLI
+   11-29 18:27:33.901  9193  9193 I PERFCHECK: fd-dm-badsha-1162
+   11-29 18:27:42.278  9250  9250 I PERFCHECK: fd-dm-badsha-29570
+   11-29 18:27:50.846  9311  9311 I PERFCHECK: fd-dm-badsha-3912
+   11-29 18:27:56.529  9375  9375 I PERFCHECK: section: DM-junk. In-app update 1.2.43-local vc 2000299 → 1.2.43 vc 2000300 from https://10.0.2.2:8443; dm: 28:30:/home/runner/upc-srv/junk.v0_1_0_p.dm 31::/home/runner/upc-srv
+   11-29 18:27:58.974  9503  9503 I PERFCHECK: dm-junk
+   11-29 18:28:18.975   482   515 I ActivityManager: Killing 9509:org.chyavorec.app/u0a179 (adj 102): stop org.chyavorec.app due to installPackageLI
+   11-29 18:28:36.547  9958  9958 I PERFCHECK: fd-dm-junk-21752
+   11-29 18:28:44.980 10017 10017 I PERFCHECK: fd-dm-junk-12362
+   11-29 18:28:53.605 10079 10079 I PERFCHECK: fd-dm-junk-7215
+   11-29 18:28:59.306 10129 10129 I PERFCHECK: section: DM-old137. In-app update 1.2.43-local vc 2000299 → 1.2.43 vc 2000300 from https://10.0.2.2:8443; dm: 31::dm-base/app-base.v0_1_5_s.dm
+   11-29 18:29:02.047 10271 10271 I PERFCHECK: dm-old137
+   11-29 18:29:15.587   482   515 I ActivityManager: Killing 10277:org.chyavorec.app/u0a180 (adj 0): stop org.chyavorec.app due to installPackageLI
+   11-29 18:29:34.126 10729 10729 I PERFCHECK: fd-dm-old137-1377
+   11-29 18:29:43.306 10860 10860 I PERFCHECK: fd-dm-old137-1814
+   11-29 18:29:51.932 10919 10919 I PERFCHECK: fd-dm-old137-18623
+   11-29 18:29:57.350 10993 10993 I PERFCHECK: section: DM-none. In-app update 1.2.43-local vc 2000299 → 1.2.43 vc 2000300 from https://10.0.2.2:8443; dm: none
+   11-29 18:30:00.859 11117 11117 I PERFCHECK: dm-none
+   11-29 18:30:14.385   482   515 I ActivityManager: Killing 11123:org.chyavorec.app/u0a181 (adj 0): stop org.chyavorec.app due to installPackageLI
+   11-29 18:30:32.729 11477 11477 I PERFCHECK: fd-dm-none-7855
+   11-29 18:30:41.327 11532 11532 I PERFCHECK: fd-dm-none-9382
+   11-29 18:30:49.960 11593 11593 I PERFCHECK: fd-dm-none-10370
+   11-29 18:30:55.441 11642 11642 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

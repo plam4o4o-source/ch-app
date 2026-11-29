@@ -1,0 +1,111 @@
+app pids seen: ['5353', '6012', '6405', '6580', '6686', '6878', '7319', '7782', '7905', '8093', '8281', '8361', '8580', '8905', '8967', '9027', '9089', '9150', '9212', '9274', '9464', '10047', '10108', '10166', '10226', '10286', '10365', '10425', '10598', '10921', '10983', '11044', '11166', '11234', '11294', '11355', '11709', '12040', '12099', '12159', '12218', '12281', '12341', '12401', '12582', '12881', '12941', '13000', '13060', '13119', '13185', '13244', '13417', '13814', '13873', '13932', '13992', '14052', '14118', '14178', '14353', '14647', '14707', '14766', '14824', '14884', '14943', '15007', '15182', '15501', '15561', '15620', '15680', '15740', '15802', '15862']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 291
+   skipped-frames events=291 max=118 total=15968
+   11-29 18:49:13.578  5353  5353 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:14.655  5353  5353 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:18.488  5353  5353 I Choreographer: Skipped 94 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:19.243  5353  5353 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:20.022  5353  5353 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:20.673  5353  5353 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:21.716  5353  5353 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:30.881  5353  5353 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 18:49:32.043  5353  5353 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+   11-29 18:50:01.156  5353  5353 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-29 18:50:11.092  6012  6012 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   11-29 18:50:12.203  6012  6012 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+== Davey: 395
+   davey events=395 max=3291ms median=1309ms
+   11-29 18:49:18.469  5353  5366 I OpenGLRenderer: Davey! duration=3291ms; Flags=1, FrameTimelineVsyncId=6223, IntendedVsync=106968551927, Vsync=108018551885, InputEventId=0, HandleInputStart=108020688880, AnimationStart=108020690284, Perform
+   11-29 18:49:19.226  5353  5366 I OpenGLRenderer: Davey! duration=1922ms; Flags=0, FrameTimelineVsyncId=6636, IntendedVsync=110218551797, Vsync=110235218463, InputEventId=0, HandleInputStart=110242119064, AnimationStart=110242119486, Perform
+   11-29 18:49:19.416  5353  5366 I OpenGLRenderer: Davey! duration=791ms; Flags=0, FrameTimelineVsyncId=6643, IntendedVsync=110251885129, Vsync=110268551795, InputEventId=0, HandleInputStart=110279373412, AnimationStart=110279373788, PerformT
+   11-29 18:49:20.010  5353  5366 I OpenGLRenderer: Davey! duration=2253ms; Flags=0, FrameTimelineVsyncId=6658, IntendedVsync=110285218461, Vsync=111851885065, InputEventId=0, HandleInputStart=111854748631, AnimationStart=111854749332, Perform
+   11-29 18:49:20.548  5353  5368 I OpenGLRenderer: Davey! duration=1769ms; Flags=0, FrameTimelineVsyncId=6894, IntendedVsync=111868562824, Vsync=112601896040, InputEventId=0, HandleInputStart=112607865224, AnimationStart=112607865914, Perform
+   11-29 18:49:21.111  5353  5365 I OpenGLRenderer: Davey! duration=1206ms; Flags=0, FrameTimelineVsyncId=6948, IntendedVsync=112618551701, Vsync=112801885027, InputEventId=0, HandleInputStart=112816936403, AnimationStart=112816936865, Perform
+   11-29 18:49:21.712  5353  5365 I OpenGLRenderer: Davey! duration=1548ms; Flags=0, FrameTimelineVsyncId=6973, IntendedVsync=112818551693, Vsync=113385218337, InputEventId=0, HandleInputStart=113388103452, AnimationStart=113388104200, Perform
+   11-29 18:49:21.923  5353  5365 I OpenGLRenderer: Davey! duration=1274ms; Flags=0, FrameTimelineVsyncId=7009, IntendedVsync=113435218335, Vsync=114035218311, InputEventId=0, HandleInputStart=114039324312, AnimationStart=114039324964, Perform
+   11-29 18:49:30.872  5353  5365 I OpenGLRenderer: Davey! duration=784ms; Flags=0, FrameTimelineVsyncId=7870, IntendedVsync=123051884617, Vsync=123285217941, InputEventId=0, HandleInputStart=123287756093, AnimationStart=123287756675, PerformT
+   11-29 18:49:32.327  5353  5365 I OpenGLRenderer: Davey! duration=1453ms; Flags=0, FrameTimelineVsyncId=7957, IntendedVsync=123385229040, Vsync=123701895675, InputEventId=0, HandleInputStart=123709598523, AnimationStart=123709598828, Perform
+   11-29 18:49:32.719  5353  5572 I OpenGLRenderer: Davey! duration=1099ms; Flags=0, FrameTimelineVsyncId=8020, IntendedVsync=123718551257, Vsync=124235217903, InputEventId=0, HandleInputStart=124246527977, AnimationStart=124246528397, Perform
+   11-29 18:49:32.790  5353  5572 I OpenGLRenderer: Davey! duration=1535ms; Flags=0, FrameTimelineVsyncId=8091, IntendedVsync=124251884569, Vsync=125401884523, InputEventId=0, HandleInputStart=125412377807, AnimationStart=125412378536, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:49:07.610  5164  5164 I PERFCHECK: section: S0. Emulator warm-up block not counted: both apps, 2 installs × 5 cold starts
+   11-29 18:50:07.809  5964  5964 I PERFCHECK: fd-warm-base-11940
+   11-29 18:50:20.176  6376  6376 I PERFCHECK: fd-warm-base-27060
+   11-29 18:50:31.380  6571  6571 I PERFCHECK: fd-warm-base-26496
+   11-29 18:50:43.059  6674  6674 I PERFCHECK: fd-warm-base-23477
+   11-29 18:50:54.310  6866  6866 I PERFCHECK: fd-warm-base-10284
+   11-29 18:52:02.058  7776  7776 I PERFCHECK: fd-warm-new-3399
+   11-29 18:52:12.875  7898  7898 I PERFCHECK: fd-warm-new-18268
+   11-29 18:52:24.207  8077  8077 I PERFCHECK: fd-warm-new-119
+   11-29 18:52:36.327  8269  8269 I PERFCHECK: fd-warm-new-11856
+   11-29 18:52:46.985  8348  8348 I PERFCHECK: fd-warm-new-4196
+   11-29 18:52:54.531  8416  8416 I PERFCHECK: section: S new-1: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 18:53:57.220  8899  8899 I PERFCHECK: fd-excl-new-20965
+   11-29 18:54:08.202  8961  8961 I PERFCHECK: fd-excl-new-16925
+   11-29 18:54:19.033  9021  9021 I PERFCHECK: fd-new-15218
+   11-29 18:54:29.736  9083  9083 I PERFCHECK: fd-new-23474
+   11-29 18:54:40.491  9144  9144 I PERFCHECK: fd-new-26144
+   11-29 18:54:51.013  9206  9206 I PERFCHECK: fd-new-15374
+   11-29 18:55:01.928  9268  9268 I PERFCHECK: fd-new-7766
+   11-29 18:55:09.614  9321  9321 I PERFCHECK: section: S base-2: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 18:56:17.426 10041 10041 I PERFCHECK: fd-excl-base-27308
+   11-29 18:56:28.041 10102 10102 I PERFCHECK: fd-excl-base-13137
+   11-29 18:56:38.252 10160 10160 I PERFCHECK: fd-base-15417
+   11-29 18:56:47.917 10220 10220 I PERFCHECK: fd-base-14470
+   11-29 18:56:58.707 10280 10280 I PERFCHECK: fd-base-14451
+   11-29 18:57:09.041 10359 10359 I PERFCHECK: fd-base-659
+   11-29 18:57:19.447 10419 10419 I PERFCHECK: fd-base-18268
+   11-29 18:57:26.896 10471 10471 I PERFCHECK: section: S base-3: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 18:58:35.650 10915 10915 I PERFCHECK: fd-excl-base-22662
+   11-29 18:58:46.334 10977 10977 I PERFCHECK: fd-excl-base-30124
+   11-29 18:58:56.863 11038 11038 I PERFCHECK: fd-base-23311
+   11-29 18:59:07.669 11160 11160 I PERFCHECK: fd-base-28864
+   11-29 18:59:18.394 11228 11228 I PERFCHECK: fd-base-22343
+   11-29 18:59:28.824 11288 11288 I PERFCHECK: fd-base-15350
+   11-29 18:59:39.784 11349 11349 I PERFCHECK: fd-base-15255
+   11-29 18:59:47.166 11400 11400 I PERFCHECK: section: S new-4: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 19:00:51.188 12034 12034 I PERFCHECK: fd-excl-new-6376
+   11-29 19:01:01.150 12093 12093 I PERFCHECK: fd-excl-new-13756
+   11-29 19:01:11.550 12153 12153 I PERFCHECK: fd-new-24517
+   11-29 19:01:22.448 12212 12212 I PERFCHECK: fd-new-6480
+   11-29 19:01:32.859 12271 12271 I PERFCHECK: fd-new-23212
+   11-29 19:01:43.728 12335 12335 I PERFCHECK: fd-new-3707
+   11-29 19:01:54.694 12395 12395 I PERFCHECK: fd-new-29402
+   11-29 19:02:02.296 12447 12447 I PERFCHECK: section: S new-5: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 19:03:09.004 12875 12875 I PERFCHECK: fd-excl-new-1
+   11-29 19:03:18.577 12935 12935 I PERFCHECK: fd-excl-new-9205
+   11-29 19:03:29.051 12994 12994 I PERFCHECK: fd-new-29588
+   11-29 19:03:39.534 13054 13054 I PERFCHECK: fd-new-13220
+   11-29 19:03:50.212 13113 13113 I PERFCHECK: fd-new-19397
+   11-29 19:04:00.403 13179 13179 I PERFCHECK: fd-new-23729
+   11-29 19:04:11.083 13238 13238 I PERFCHECK: fd-new-17089
+   11-29 19:04:18.649 13288 13288 I PERFCHECK: section: S base-6: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 19:05:15.528 13808 13808 I PERFCHECK: fd-excl-base-27024
+   11-29 19:05:26.149 13867 13867 I PERFCHECK: fd-excl-base-6843
+   11-29 19:05:36.387 13926 13926 I PERFCHECK: fd-base-26931
+   11-29 19:05:47.292 13986 13986 I PERFCHECK: fd-base-22895
+   11-29 19:05:57.812 14046 14046 I PERFCHECK: fd-base-18809
+   11-29 19:06:08.203 14112 14112 I PERFCHECK: fd-base-27125
+   11-29 19:06:19.190 14172 14172 I PERFCHECK: fd-base-14275
+   11-29 19:06:26.392 14223 14223 I PERFCHECK: section: S base-7: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 19:07:28.184 14641 14641 I PERFCHECK: fd-excl-base-31512
+   11-29 19:07:39.052 14701 14701 I PERFCHECK: fd-excl-base-5046
+   11-29 19:07:49.246 14760 14760 I PERFCHECK: fd-base-28814
+   11-29 19:07:59.319 14818 14818 I PERFCHECK: fd-base-20753
+   11-29 19:08:09.843 14878 14878 I PERFCHECK: fd-base-8700
+   11-29 19:08:20.003 14937 14937 I PERFCHECK: fd-base-15915
+   11-29 19:08:30.494 15001 15001 I PERFCHECK: fd-base-3042
+   11-29 19:08:37.966 15053 15053 I PERFCHECK: section: S new-8: fresh install, first launch + catalogue, 2 excluded + 5 cold starts TotalTime, Fully drawn
+   11-29 19:09:40.473 15495 15495 I PERFCHECK: fd-excl-new-16009
+   11-29 19:09:51.134 15555 15555 I PERFCHECK: fd-excl-new-11455
+   11-29 19:10:01.958 15614 15614 I PERFCHECK: fd-new-26479
+   11-29 19:10:12.446 15674 15674 I PERFCHECK: fd-new-147
+   11-29 19:10:22.396 15734 15734 I PERFCHECK: fd-new-1409
+   11-29 19:10:32.625 15796 15796 I PERFCHECK: fd-new-11430
+   11-29 19:10:43.617 15856 15856 I PERFCHECK: fd-new-24195
+   11-29 19:10:50.583 15906 15906 I PERFCHECK: section: S totals n=20 per app
+   11-29 19:10:50.940 15912 15912 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

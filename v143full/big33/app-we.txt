@@ -1,0 +1,41 @@
+APP W/E lines (pids ['5467', '6843', '12886', '17924', '24266']): 601 in 94 groups
+      44  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      42  W/Parcel: Expecting binder but got null!
+      13  W/BasicSecureTextField: 	at br#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+      12  W/RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      10  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       9  W/RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+       8  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/BasicSecureTextField: 	at pq#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       8  W/BasicSecureTextField: 	at gf#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       8  W/BasicSecureTextField: 	at s#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       8  W/BasicSecureTextField: 	at hf#.I#(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       8  W/BasicSecureTextField: 	at hf#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       8  W/BasicSecureTextField: 	at dz.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       8  W/BasicSecureTextField: 	at h#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       6  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       6  W/BasicSecureTextField: 	at cd#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at w#.b(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at w#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at f#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at cq#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at cq#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at o#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at g#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at n#.f(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at cq#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at cq#.f(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at n#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at o#.w(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at v#.o(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at ps#.j(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at it#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       6  W/BasicSecureTextField: 	at t#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)

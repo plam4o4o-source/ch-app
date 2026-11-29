@@ -1,0 +1,2 @@
+12-10 10:00:08.593  1761  1761 F libc    : Fatal signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x7b4379af0769 in tid 1761 (earchbox:search), pid 1761 (earchbox:search)
+

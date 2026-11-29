@@ -1,0 +1,41 @@
+app pids seen: ['5799', '7837', '8291']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 15
+   skipped-frames events=15 max=89 total=681
+   11-29 18:23:57.114  5799  5799 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-29 18:23:57.701  5799  5799 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:23:59.395  5799  5799 I Choreographer: Skipped 89 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:01.189  5799  5799 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:02.629  5799  5799 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:12.446  5799  5799 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:49.432  5799  5799 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:36.127  7837  7837 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:37.528  7837  7837 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:40.091  8291  8291 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:40.787  8291  8291 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:41.845  8291  8291 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 24
+   davey events=24 max=2319ms median=940ms
+   11-29 18:23:59.873  5799  5814 I OpenGLRenderer: Davey! duration=2319ms; Flags=1, FrameTimelineVsyncId=5944, IntendedVsync=83393909842, Vsync=83943909787, InputEventId=0, HandleInputStart=83967383177, AnimationStart=83967383968, PerformTrav
+   11-29 18:24:00.269  5799  5814 I OpenGLRenderer: Davey! duration=719ms; Flags=0, FrameTimelineVsyncId=6432, IntendedVsync=85660570875, Vsync=85710570873, InputEventId=0, HandleInputStart=85721288661, AnimationStart=85721289532, PerformTrave
+   11-29 18:24:01.549  5799  5814 I OpenGLRenderer: Davey! duration=1511ms; Flags=0, FrameTimelineVsyncId=6492, IntendedVsync=85827237535, Vsync=86127237523, InputEventId=0, HandleInputStart=86137723183, AnimationStart=86137723414, PerformTrav
+   11-29 18:24:01.925  5799  5814 I OpenGLRenderer: Davey! duration=1089ms; Flags=0, FrameTimelineVsyncId=6561, IntendedVsync=86143904189, Vsync=86527237507, InputEventId=0, HandleInputStart=86535363286, AnimationStart=86535363957, PerformTrav
+   11-29 18:24:02.583  5799  5814 I OpenGLRenderer: Davey! duration=1622ms; Flags=0, FrameTimelineVsyncId=6606, IntendedVsync=86543904173, Vsync=87443904137, InputEventId=0, HandleInputStart=87447014744, AnimationStart=87447014934, PerformTrav
+   11-29 18:24:02.913  5799  5814 I OpenGLRenderer: Davey! duration=1027ms; Flags=0, FrameTimelineVsyncId=6805, IntendedVsync=87460570803, Vsync=87827237455, InputEventId=0, HandleInputStart=87828366934, AnimationStart=87828367174, PerformTrav
+   11-29 18:24:03.088  5799  5816 I OpenGLRenderer: Davey! duration=847ms; Flags=0, FrameTimelineVsyncId=6938, IntendedVsync=88193904107, Vsync=88877237413, InputEventId=0, HandleInputStart=88887089676, AnimationStart=88887090667, PerformTrave
+   11-29 18:24:11.866  5799  5815 I OpenGLRenderer: Davey! duration=705ms; Flags=0, FrameTimelineVsyncId=8159, IntendedVsync=97343903741, Vsync=97727237059, InputEventId=0, HandleInputStart=97737399138, AnimationStart=97737400590, PerformTrave
+   11-29 18:24:12.579  5799  5815 I OpenGLRenderer: Davey! duration=875ms; Flags=0, FrameTimelineVsyncId=8302, IntendedVsync=97760570391, Vsync=97993903715, InputEventId=0, HandleInputStart=98003367899, AnimationStart=98003368189, PerformTrave
+   11-29 18:24:12.881  5799  5815 I OpenGLRenderer: Davey! duration=766ms; Flags=0, FrameTimelineVsyncId=8347, IntendedVsync=98143903709, Vsync=98693903687, InputEventId=0, HandleInputStart=98705190949, AnimationStart=98705191430, PerformTrave
+   11-29 18:24:36.949  5799  6108 I OpenGLRenderer: Davey! duration=880ms; Flags=0, FrameTimelineVsyncId=11054, IntendedVsync=122210569413, Vsync=122310569409, InputEventId=0, HandleInputStart=122314409428, AnimationStart=122314410260, Perform
+   11-29 18:24:37.101  5799  6108 I OpenGLRenderer: Davey! duration=782ms; Flags=0, FrameTimelineVsyncId=11073, IntendedVsync=122327236075, Vsync=122760569391, InputEventId=0, HandleInputStart=122775701731, AnimationStart=122775702943, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:23:55.753  5792  5792 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:25:32.430  7808  7808 I PERFCHECK: wd
+   11-29 18:25:32.980  7817  7817 I PERFCHECK: section: WD1. Both widgets pinned from Settings › Уиджети the launchers pin dialog
+   11-29 18:28:40.431  9052  9052 I PERFCHECK: section: WD2. App theme → „Тъмна“ Settings › Тема, system still light: 5 s, 40 s
+   11-29 18:30:13.158  9699  9699 I PERFCHECK: section: WD3. System dark mode on as well: 10 s, 40 s, 90 s
+   11-29 18:31:55.673 10002 10002 I PERFCHECK: section: WD4. Launcher restarted in dark force-stop of the launcher, then system light and app theme „Както системата“
+   11-29 18:33:30.470 10676 10676 I PERFCHECK: section: WD5. Does a widget tap still open the app if the widgets are there

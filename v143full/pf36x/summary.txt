@@ -1,0 +1,184 @@
+part pf36x; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+host cpu:  AMD EPYC 9V74 80-Core Processor
+## S0. NEW (org.chyavorec.app) and BASE (org.chyavorec.app.b) side by side; first launch to the catalogue, speed-profile
+S x:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S x: catalogue after 5243 ms
+X compile org.chyavorec.app: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~TVLDswfzT8aH7ujF-glUNA==/org.chyavorec.app-TOq2UydVI4G7hAPqDgxDwQ==/base.apk| x86_64: [status=speed-profile] [reason=cmdline] [primary-abi]| path: /data/app/~~Q5zOOiS3bZinRkGiO3nwdQ==/org.chyavorec.app.b-m0FxhvCmjlBDquMHeAN1KA==/base.apk| x86_64: [status=verify] [reason=install] [primary-abi]|
+S base:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.42 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S base: catalogue after 3291 ms
+X compile org.chyavorec.app.b: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~Q5zOOiS3bZinRkGiO3nwdQ==/org.chyavorec.app.b-m0FxhvCmjlBDquMHeAN1KA==/base.apk| x86_64: [status=speed-profile] [reason=cmdline] [primary-abi]|
+tabs: catalog [320 2274] home [100 2274] news [760 2274] more [980 2274]
+tab my [540 2274]
+gestures: 6 flings up (540,1800 → 540,600 in 60 ms, 0.9 s apart), then 4 down; one shell script on the device
+## P1. Round 1: per build a new process; Home fling, book, article, News fling, calendar, event, gallery → album → photo, timeline, quiz, „Дари спомен“, settings, Моето, Още
+MEM pf-base-start (raw) PSS=65325KB  Java=7544KB  Native=20016KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=64)  RSS=167884KB  Views=8 Activities=1
+MEM pf-base-start (trimmed) PSS=72275KB  Java=9380KB  Native=19968KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=64)  RSS=175328KB  Views=8 Activities=1
+M home-fling@base@r1: worst 23.7 ms CPU (rows composed in it 0); frames >16 4, >25 0, >30 0 of 172 (27 with >= 3 ms); entry frame 11.7 + next 4.6 (from the entry: 11.7, 4.6, 4.0, 1.2); rows composed per frame max 0
+  (no catalogue results: content-desc="Снимка 1 от 1 – 45-ти общински фолклорен събор на народното творчество „От Тимок до Вита“, село Черни Вит." content-desc="Затвори" text="1 / 1" co)
+SKIP book-open@base@r1: no position
+SKIP article-open@base@r1: no position
+M news-fling@base@r1: worst 7.7 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 134 (2 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+SKIP calendar-open@base@r1: no position
+SKIP event-open@base@r1: no position
+SKIP gallery-open@base@r1: no position
+M timeline-open@base@r1: worst 15.7 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 67 (8 with >= 3 ms); entry frame 15.7 + next 15.6 (from the entry: 15.7, 15.6, 1.3, 1.2); rows composed per frame max 0
+M timeline-fling@base@r1: worst 6.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 199 (16 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M quiz-open@base@r1: worst 6.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 34 (4 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M quiz-answer@base@r1: worst 3.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M donate-open@base@r1: worst 15.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 15.9 + next 2.4 (from the entry: 15.9, 2.4, 2.3, 1.5); rows composed per frame max 0
+M settings-open@base@r1: worst 31.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 17 (4 with >= 3 ms); entry frame 31.3 + next 1.4 (from the entry: 31.3, 1.4, 1.3, 1.2); rows composed per frame max 0
+M settings-fling@base@r1: worst 11.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 149 (4 with >= 3 ms); entry frame 11.2 + next 11.1 (from the entry: 11.2, 11.1, 3.7, 3.6); rows composed per frame max 0
+M my-fling@base@r1: worst 4.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 147 (4 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M more-fling@base@r1: worst 13.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 136 (5 with >= 3 ms); entry frame 13.9 + next 2.7 (from the entry: 13.9, 2.7, 2.6, 1.4); rows composed per frame max 0
+MEM pf-x-start (raw) PSS=67966KB  Java=9072KB  Native=20836KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=65)  RSS=175468KB  Views=8 Activities=1
+MEM pf-x-start (trimmed) PSS=74370KB  Java=10460KB  Native=20808KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=64)  RSS=182420KB  Views=8 Activities=1
+M home-fling@x@r1: worst 14.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 146 (22 with >= 3 ms); entry frame 8.2 + next 5.2 (from the entry: 8.2, 5.2, 4.0, 3.9); rows composed per frame max 0
+  (no catalogue results: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Режим за четене" text="Размер на шрифта" text="Аа" content-desc)
+M book-open@x@r1: worst 3.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 12 (1 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M book-scroll@x@r1: worst 1.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 36 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+SKIP article-open@x@r1: no position
+M news-fling@x@r1: worst 0.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 0 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0 [no input slice: from the trace start]
+SKIP calendar-open@x@r1: no position
+SKIP event-open@x@r1: no position
+SKIP gallery-open@x@r1: no position
+M timeline-open@x@r1: worst 11.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 61 (7 with >= 3 ms); entry frame 11.4 + next 1.8 (from the entry: 11.4, 1.8, 1.7, 0.7); rows composed per frame max 0
+M timeline-fling@x@r1: worst 12.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 198 (15 with >= 3 ms); entry frame 12.1 + next 12.0 (from the entry: 12.1, 12.0, 2.9, 2.8); rows composed per frame max 0
+M quiz-open@x@r1: worst 6.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 38 (7 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M quiz-answer@x@r1: worst 3.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (1 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M donate-open@x@r1: worst 24.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 20 (3 with >= 3 ms); entry frame 24.6 + next 2.3 (from the entry: 24.6, 2.3, 2.2, 0.8); rows composed per frame max 0
+M settings-open@x@r1: worst 25.0 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 18 (3 with >= 3 ms); entry frame 25.0 + next 1.7 (from the entry: 25.0, 1.7, 1.6, 1.2); rows composed per frame max 0
+M settings-fling@x@r1: worst 10.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 115 (6 with >= 3 ms); entry frame 10.8 + next 1.6 (from the entry: 10.8, 1.6, 1.5, 0.5); rows composed per frame max 0
+M my-fling@x@r1: worst 4.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 138 (3 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M more-fling@x@r1: worst 17.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 97 (10 with >= 3 ms); entry frame 14.1 + next 3.6 (from the entry: 14.1, 3.6, 3.5, 1.5); rows composed per frame max 0
+## P2. Round 2: per build a new process; Home fling, book, article, News fling, calendar, event, gallery → album → photo, timeline, quiz, „Дари спомен“, settings, Моето, Още
+M home-fling@x@r2: worst 13.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 126 (15 with >= 3 ms); entry frame 10.9 + next 4.9 (from the entry: 10.9, 4.9, 1.8, 0.4); rows composed per frame max 0
+M book-open@x@r2: worst 29.9 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 0 of 33 (4 with >= 3 ms); entry frame 29.9 + next 29.8 (from the entry: 29.9, 29.8, 2.6, 2.5); rows composed per frame max 0
+M book-scroll@x@r2: worst 1.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 18 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M article-open@x@r2: worst 43.0 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (10 with >= 3 ms); entry frame 43.0 + next 10.8 (from the entry: 43.0, 10.8, 10.3, 7.9); rows composed per frame max 0
+M news-fling@x@r2: worst 17.8 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 173 (19 with >= 3 ms); entry frame 14.5 + next 12.1 (from the entry: 14.5, 12.1, 12.1, 1.5); rows composed per frame max 0
+SKIP calendar-open@x@r2: no position
+SKIP event-open@x@r2: no position
+SKIP gallery-open@x@r2: no position
+M timeline-open@x@r2: worst 16.2 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 38 (6 with >= 3 ms); entry frame 15.0 + next 1.6 (from the entry: 15.0, 1.6, 1.5, 16.2); rows composed per frame max 0
+M timeline-fling@x@r2: worst 12.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 186 (16 with >= 3 ms); entry frame 8.8 + next 0.8 (from the entry: 8.8, 0.8, 0.7, 1.4); rows composed per frame max 0
+M quiz-open@x@r2: worst 10.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (5 with >= 3 ms); entry frame 10.3 + next 1.6 (from the entry: 10.3, 1.6, 1.6, 9.8); rows composed per frame max 0
+M quiz-answer@x@r2: worst 3.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M donate-open@x@r2: worst 19.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 20 (5 with >= 3 ms); entry frame 19.9 + next 5.3 (from the entry: 19.9, 5.3, 5.2, 1.2); rows composed per frame max 0
+M settings-open@x@r2: worst 29.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 19 (6 with >= 3 ms); entry frame 29.6 + next 1.7 (from the entry: 29.6, 1.7, 1.6, 1.4); rows composed per frame max 0
+M settings-fling@x@r2: worst 9.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 96 (8 with >= 3 ms); entry frame 9.5 + next 3.2 (from the entry: 9.5, 3.2, 3.1, 0.2); rows composed per frame max 0
+M my-fling@x@r2: worst 16.3 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 159 (10 with >= 3 ms); entry frame 16.3 + next 16.3 (from the entry: 16.3, 16.3, 1.8, 1.7); rows composed per frame max 0
+M more-fling@x@r2: worst 0.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 0 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0 [no input slice: from the trace start]
+M home-fling@base@r2: worst 10.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 190 (5 with >= 3 ms); entry frame 8.7 + next 10.9 (from the entry: 8.7, 10.9, 10.8, 1.7); rows composed per frame max 0
+  (no catalogue results: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам)
+SKIP book-open@base@r2: no position
+SKIP article-open@base@r2: no position
+M news-fling@base@r2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 50 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+SKIP calendar-open@base@r2: no position
+SKIP event-open@base@r2: no position
+SKIP gallery-open@base@r2: no position
+M timeline-open@base@r2: worst 10.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 37 (5 with >= 3 ms); entry frame 8.8 + next 8.7 (from the entry: 8.8, 8.7, 2.5, 2.4); rows composed per frame max 0
+M timeline-fling@base@r2: worst 10.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 192 (21 with >= 3 ms); entry frame 10.8 + next 10.7 (from the entry: 10.8, 10.7, 3.5, 3.5); rows composed per frame max 0
+M quiz-open@base@r2: worst 7.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 14 (7 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M quiz-answer@base@r2: worst 3.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 14 (1 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M donate-open@base@r2: worst 22.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 18 (4 with >= 3 ms); entry frame 22.4 + next 2.6 (from the entry: 22.4, 2.6, 2.4, 1.9); rows composed per frame max 0
+M settings-open@base@r2: worst 34.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 19 (5 with >= 3 ms); entry frame 34.7 + next 2.2 (from the entry: 34.7, 2.2, 2.1, 1.0); rows composed per frame max 0
+M settings-fling@base@r2: worst 24.9 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 117 (4 with >= 3 ms); entry frame 24.9 + next 24.9 (from the entry: 24.9, 24.9, 0.9, 0.9); rows composed per frame max 0
+M my-fling@base@r2: worst 4.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 134 (5 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M more-fling@base@r2: worst 18.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 99 (4 with >= 3 ms); entry frame 18.3 + next 2.8 (from the entry: 18.3, 2.8, 2.7, 1.6); rows composed per frame max 0
+## P3. Round 3: per build a new process; Home fling, book, article, News fling, calendar, event, gallery → album → photo, timeline, quiz, „Дари спомен“, settings, Моето, Още
+M home-fling@base@r3: worst 14.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 185 (10 with >= 3 ms); entry frame 14.3 + next 14.2 (from the entry: 14.3, 14.2, 5.4, 5.2); rows composed per frame max 0
+  (no catalogue results: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам)
+SKIP book-open@base@r3: no position
+SKIP article-open@base@r3: no position
+M news-fling@base@r3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 50 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+SKIP calendar-open@base@r3: no position
+SKIP event-open@base@r3: no position
+SKIP gallery-open@base@r3: no position
+M timeline-open@base@r3: worst 10.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 37 (5 with >= 3 ms); entry frame 9.7 + next 2.6 (from the entry: 9.7, 2.6, 2.5, 10.3); rows composed per frame max 0
+M timeline-fling@base@r3: worst 10.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 197 (17 with >= 3 ms); entry frame 10.1 + next 9.9 (from the entry: 10.1, 9.9, 3.2, 3.1); rows composed per frame max 0
+M quiz-open@base@r3: worst 22.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 22.2 + next 1.8 (from the entry: 22.2, 1.8, 1.7, 1.1); rows composed per frame max 0
+M quiz-answer@base@r3: worst 3.7 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 14 (1 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M donate-open@base@r3: worst 26.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 17 (3 with >= 3 ms); entry frame 26.9 + next 2.8 (from the entry: 26.9, 2.8, 2.8, 1.4); rows composed per frame max 0
+M settings-open@base@r3: worst 28.9 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 0 of 21 (6 with >= 3 ms); entry frame 28.9 + next 28.8 (from the entry: 28.9, 28.8, 1.6, 1.5); rows composed per frame max 0
+M settings-fling@base@r3: worst 9.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 148 (4 with >= 3 ms); entry frame 9.6 + next 9.5 (from the entry: 9.6, 9.5, 1.2, 1.0); rows composed per frame max 0
+M my-fling@base@r3: worst 16.4 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 160 (9 with >= 3 ms); entry frame 16.4 + next 16.3 (from the entry: 16.4, 16.3, 1.6, 1.5); rows composed per frame max 0
+M more-fling@base@r3: worst 0.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 0 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0 [no input slice: from the trace start]
+MEM pf-base-after-walk (raw) PSS=69391KB  Java=7612KB  Native=23348KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=75)  RSS=180952KB  Views=11 Activities=1
+MEM pf-base-after-walk (trimmed) PSS=76930KB  Java=10092KB  Native=23340KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=75)  RSS=189068KB  Views=11 Activities=1
+M home-fling@x@r3: worst 19.8 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 152 (15 with >= 3 ms); entry frame 13.9 + next 0.3 (from the entry: 13.9, 0.3, 0.2, 0.7); rows composed per frame max 0
+  (no catalogue results: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Режим за четене" text="Размер на шрифта" text="Аа" content-desc)
+M book-open@x@r3: worst 3.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 13 (1 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M book-scroll@x@r3: worst 4.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 35 (2 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+SKIP article-open@x@r3: no position
+M news-fling@x@r3: worst 0.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 0 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0 [no input slice: from the trace start]
+SKIP calendar-open@x@r3: no position
+SKIP event-open@x@r3: no position
+SKIP gallery-open@x@r3: no position
+M timeline-open@x@r3: worst 9.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 37 (7 with >= 3 ms); entry frame 9.5 + next 1.7 (from the entry: 9.5, 1.7, 1.6, 8.4); rows composed per frame max 0
+M timeline-fling@x@r3: worst 12.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 187 (13 with >= 3 ms); entry frame 10.8 + next 10.7 (from the entry: 10.8, 10.7, 12.3, 12.2); rows composed per frame max 0
+M quiz-open@x@r3: worst 4.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (5 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M quiz-answer@x@r3: worst 3.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 14 (1 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0
+M donate-open@x@r3: worst 15.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 19 (3 with >= 3 ms); entry frame 15.3 + next 5.0 (from the entry: 15.3, 5.0, 4.9, 1.6); rows composed per frame max 0
+M settings-open@x@r3: worst 47.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 17 (3 with >= 3 ms); entry frame 47.4 + next 1.5 (from the entry: 47.4, 1.5, 1.4, 1.0); rows composed per frame max 0
+M settings-fling@x@r3: worst 18.3 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 129 (3 with >= 3 ms); entry frame 18.3 + next 18.2 (from the entry: 18.3, 18.2, 1.3, 1.2); rows composed per frame max 0
+M my-fling@x@r3: worst 15.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 161 (6 with >= 3 ms); entry frame 15.4 + next 15.3 (from the entry: 15.4, 15.3, 1.5, 1.4); rows composed per frame max 0
+M more-fling@x@r3: worst 0.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 0 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); rows composed per frame max 0 [no input slice: from the trace start]
+MEM pf-x-after-walk (raw) PSS=77083KB  Java=7448KB  Native=29936KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=75)  RSS=188592KB  Views=11 Activities=1
+MEM pf-x-after-walk (trimmed) PSS=84616KB  Java=9932KB  Native=29940KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=75)  RSS=196644KB  Views=11 Activities=1
+## Z. The table: main-thread CPU (Running) per doFrame, by interaction and variant
+kind | variant | n | worst frame CPU ms: median / mean / max | entry frame median | next frame median | frames >25 ms (total) | frames >30 ms (total) | rows composed in the worst frame (median) | CPU of all frames, median
+---|---|---|---|---|---|---|---|---|---
+home-fling | base | 3 | 14.3 / 16.3 / 23.7 | 11.7 | 10.9 | 0 | 0 | 0 | 203
+home-fling | x | 3 | 14.1 / 15.8 / 19.8 | 10.9 | 4.9 | 0 | 0 | 0 | 201
+news-fling | base | 3 | 0.4 / 2.8 / 7.7 | 0.0 | 0.0 | 0 | 0 | 0 | 10
+news-fling | x | 3 | 0.0 / 5.9 / 17.8 | 0.0 | 0.0 | 0 | 0 | 0 | 0
+timeline-open | base | 3 | 10.8 / 12.3 / 15.7 | 9.7 | 8.7 | 0 | 0 | 0 | 77
+timeline-open | x | 3 | 11.4 / 12.4 / 16.2 | 11.4 | 1.7 | 0 | 0 | 0 | 95
+timeline-fling | base | 3 | 10.1 / 9.1 / 10.8 | 10.1 | 9.9 | 0 | 0 | 0 | 212
+timeline-fling | x | 3 | 12.3 / 12.3 / 12.5 | 10.8 | 10.7 | 0 | 0 | 0 | 228
+quiz-open | base | 3 | 7.8 / 12.2 / 22.2 | 0.0 | 0.0 | 0 | 0 | 0 | 47
+quiz-open | x | 3 | 6.9 / 7.3 / 10.3 | 0.0 | 0.0 | 0 | 0 | 0 | 50
+quiz-answer | base | 3 | 3.5 / 3.5 / 3.7 | 0.0 | 0.0 | 0 | 0 | 0 | 9
+quiz-answer | x | 3 | 3.2 / 3.3 / 3.4 | 0.0 | 0.0 | 0 | 0 | 0 | 8
+donate-open | base | 3 | 22.4 / 21.7 / 26.9 | 22.4 | 2.6 | 1 | 0 | 0 | 51
+donate-open | x | 3 | 19.9 / 19.9 / 24.6 | 19.9 | 5.0 | 0 | 0 | 0 | 52
+settings-open | base | 3 | 31.3 / 31.6 / 34.7 | 31.3 | 2.2 | 4 | 2 | 0 | 72
+settings-open | x | 3 | 29.6 / 34.0 / 47.4 | 29.6 | 1.7 | 2 | 1 | 0 | 63
+settings-fling | base | 3 | 11.2 / 15.2 / 24.9 | 11.2 | 11.1 | 0 | 0 | 0 | 95
+settings-fling | x | 3 | 10.8 / 12.9 / 18.3 | 10.8 | 3.2 | 0 | 0 | 0 | 82
+my-fling | base | 3 | 4.4 / 8.3 / 16.4 | 0.0 | 0.0 | 0 | 0 | 0 | 75
+my-fling | x | 3 | 15.4 / 12.1 / 16.3 | 15.4 | 15.3 | 0 | 0 | 0 | 107
+more-fling | base | 3 | 13.9 / 10.7 / 18.3 | 13.9 | 2.7 | 0 | 0 | 0 | 107
+more-fling | x | 3 | 0.0 / 5.7 / 17.2 | 0.0 | 0.0 | 0 | 0 | 0 | 0
+book-open | x | 3 | 3.0 / 12.0 / 29.9 | 0.0 | 0.0 | 2 | 0 | 0 | 18
+book-scroll | x | 3 | 1.1 / 2.0 / 4.0 | 0.0 | 0.0 | 0 | 0 | 0 | 20
+article-open | x | 1 | 43.0 / 43.0 / 43.0 | 43.0 | 10.8 | 1 | 1 | 0 | 114
+CRASH new: FATAL 0, base: FATAL 0; ANR 0; traces kept: 8
+contact sheets: 2 in sheets/
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4254', '6007', '8280', '10098', '14970']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 27
+   skipped-frames events=27 max=140 total=1199
+== Davey: 60
+   davey events=60 max=2567ms median=921ms
+== NativeLink: 5
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

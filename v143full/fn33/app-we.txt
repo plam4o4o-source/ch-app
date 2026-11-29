@@ -1,0 +1,12 @@
+APP W/E lines (pids ['6039', '20269']): 84 in 11 groups
+      27  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      21  W/Parcel: Expecting binder but got null!
+      13  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       2  W/Gralloc4: allocator #.x is not supported
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#ef#f#-c#d#-#c#-a#f-baa#, generation=#)
+       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void de#.k()(r#-map-id-aca#eab#aedba#ac#b

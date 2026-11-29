@@ -1,0 +1,193 @@
+part fn36x; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5290 ms
+## F1. Crawl: every tappable target on Начало, Моето (guest) and Още — where it leads, then back to the tab
+CRAWL home page 0: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL home/0 'Лента за търсене' @ 540 477 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай баркод' @ 966 478 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'БИБЛИОТЕКА' @ 449 1103 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай' @ 166 1704 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Читателска карта' @ 415 1725 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Искам да прочета' @ 664 1725 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Контакти' @ 913 1704 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Всички' @ 970 2031 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 1: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL home page 2: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL home page 3: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL home page 4: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL my page 0: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL my/0 'Лента за търсене' @ 540 477 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Сканирай баркод' @ 966 478 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'БИБЛИОТЕКА' @ 449 1103 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Сканирай' @ 166 1704 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Читателска карта' @ 415 1725 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Искам да прочета' @ 664 1725 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Контакти' @ 913 1704 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Всички' @ 970 2031 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL more page 0: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL more/0 'Лента за търсене' @ 540 477 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Сканирай баркод' @ 966 478 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'БИБЛИОТЕКА' @ 449 1103 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Сканирай' @ 166 1704 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Читателска карта' @ 415 1725 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Искам да прочета' @ 664 1725 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Контакти' @ 913 1704 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Всички' @ 970 2031 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 1: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL more page 2: 8 targets: Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
+CRAWL total: 24 targets opened; left the app: 0; FATAL lines 0
+## F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+CAT all: 2446 results
+IME now: org.pc.helper/.Ime
+CAT search 'вазов':  results; rows: 
+CAT after the clear button: 2446 results (all: 2446)
+CAT search 'щъркел':  results; text="щъркел" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" 
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## C1. Catalogue: search, filter 'Само налични', sort, shelf view
+search '12': 108 results
+FILTERS sheet: content-desc="Манипулатор за преместване с плъзгане" text="Филтри" text="Без филтри" text="Само налични" text="Вид документ" text="книга" text="видеодокумент" text="картографско издание" text="друго" text="електронен документ" text="графично издание" text="аудиодокумент" text="продължаващо издание" text="патент/стандарт" text="нотно издание" text="Раздел (жанр)" text="Общ отдел" text="Философия. П
+FILTER 'Само налични': 108 → 98 results; chips: 
+SORT options: 
+after sort by year: text="12" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="12 -те вятъра" text="98 резултата  ·  данни от InvLib към 09.11.2026" text="Дъхът на любовта" 
+GFX shelf-scroll frames=   48  janky=48 (100.00%)  p50=400ms p90=600ms p95=600ms p99=650ms  slowUI=22 slowDraw=48 highInput=0
+SORT options found: Заглавие (А–Я)|Автор (А–Я)|Година (нови първо)  ✓|Година (стари първо)|Нови постъпления|
+SORT 'Заглавие (А–Я)': 98 results; top rows: 12 -те вятъра|Белият дома|Белият здрача|
+SORT 'Автор (А–Я)': 98 results; top rows: Гласът на детството|Дъхът на любовта|Гласът на мечтите — том 1|
+SORT 'Година (нови първо)  ✓': 98 results; top rows: Дъхът на любовта|Огънят на здрача|Сянката на горите — том 1|
+SORT 'Година (стари първо)': 98 results; top rows: Белият дома|Златният дома|Златният реката|
+SORT 'Нови постъпления': 98 results; top rows: Огънят на здрача|Дъхът на любовта|Сянката на горите — том 1|
+FILTERS (state after the checks above): ; 
+CAT after clearing the filters: 98 results; text="12" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="12 -те вятъра" 
+CAT query cleared: 2122 results (all at the start: 2446)
+## F3. Book page and „Искам да прочета“: add, the list, open from the list, remove, undo, remove → empty list
+BOOK: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.11.2026" text="Затворено · отваря утре в 08:00" text="Искам да прочета" text="Библиографски данни" text="Година" text="2011" text="Език" text="български" text="Вид" text="книга" text="Раздел" text="Език. Литература (УДК 8)" text="Сигнатура" text="ЦБ/820(73)/Г 23" text="Инвентарен номер" 
+WANT before: [checked=false selected=false bounds=[426]
+WANT after the tap: [checked=true selected=false bounds=[426,]; text="Добавена в „Искам да прочета“" 
+WANT list: has the book yes; text="Наличност към 09.11.2026" text="Плъзни книга настрани, за да я премахнеш." text="12 -те вятъра" text="Гарфилд, Джудит и др." text="налична" content-desc="Още действия" content-desc="Назад" text="Искам да прочета" content-desc="Изчисти списъка" 
+WANT → book: back arrow yes; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.11.2026" 
+WANT removed: [checked=false selected=false bounds=[426]; undo offered: yes
+WANT after undo: [checked=true selected=false bounds=[426,]
+WANT list after the removal: book gone; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочета" 
+## F4. Gallery: each album on the first screen — grid (are all cells drawn?), the viewer's count against the album's, paging
+GALLERY albums on the first screen: text="30 снимки" text="4 снимки" text="6 снимки" text="7 снимки" text="6 снимки" text="6 снимки" 
+ALBUM 1 (30 photos on the cover): 'text="Имаш стари снимки? Дари спомен" content-desc="Снимка 1" '; visible cells 9; cells checked 9, flat (std < 4, nothing drawn?) 0 ; std min 46.3 median 65.9
+VIEWER album 1: text="1 / 9" — the album cover says 30, the viewer has 9 (DIFFERENT: photos hidden as missing?); middle of the screen: std 84.3 mean 82
+VIEWER album 1 #2: text="2 / 9  ·  Сградата на читалището в Яворец"; middle of the screen: std 79.7 mean 72
+VIEWER album 1 #3: text="3 / 9  ·  Фолклорен състав при читалището"; middle of the screen: std 86.2 mean 61
+VIEWER album 1 #4: text="4 / 9  ·  Хорът на сцена"; middle of the screen: std 94.5 mean 82
+VIEWER album 1 #5: text="5 / 9  ·  70-те години"; middle of the screen: std 79.8 mean 71
+VIEWER album 1 #6: text="6 / 9  ·  Сценичен ансамбъл Яворски хлапета"; middle of the screen: std 67.5 mean 56
+ALBUM 2 (4 photos on the cover): 'content-desc="Снимка 1" content-desc="Станчо Кържин — ръководител" '; visible cells 4; cells checked 4, flat (std < 4, nothing drawn?) 0 ; std min 45.9 median 57.0
+VIEWER album 2: text="1 / 4" — the album cover says 4, the viewer has 4 ; middle of the screen: std 74.8 mean 85
+VIEWER album 2 #2: text="2 / 4  ·  Станчо Кържин — ръководител"; middle of the screen: std 88.6 mean 139
+VIEWER album 2 #3: text="3 / 4  ·  Концертно изпълнение"; middle of the screen: std 67.0 mean 75
+VIEWER album 2 #4: text="4 / 4  ·  Фестивал"; middle of the screen: std 84.5 mean 121
+VIEWER album 2 #5: text="4 / 4  ·  Фестивал"; middle of the screen: std 84.5 mean 121
+VIEWER album 2 #6: text="4 / 4  ·  Фестивал"; middle of the screen: std 84.5 mean 121
+ALBUM 3 (6 photos on the cover): 'content-desc="Снимка 1" content-desc="Клуб народни танци — групова снимка" '; visible cells 4; cells checked 4, flat (std < 4, nothing drawn?) 0 ; std min 55.3 median 62.0
+VIEWER album 3: text="1 / 4" — the album cover says 6, the viewer has 4 (DIFFERENT: photos hidden as missing?); middle of the screen: std 69.0 mean 66
+ALBUM 4 (7 photos on the cover): 'content-desc="Снимка 1" content-desc="Сценичен ансамбъл Яворски хлапета" '; visible cells 7; cells checked 7, flat (std < 4, nothing drawn?) 0 ; std min 51.1 median 73.0
+VIEWER album 4: text="1 / 7" — the album cover says 7, the viewer has 7 ; middle of the screen: std 73.5 mean 57
+ALBUM 5 (6 photos on the cover): 'content-desc="Снимка 1" content-desc="Витата стена с. Яворец" '; visible cells 6; cells checked 6, flat (std < 4, nothing drawn?) 0 ; std min 25.7 median 40.1
+VIEWER album 5: text="1 / 6" — the album cover says 6, the viewer has 6 ; middle of the screen: std 80.8 mean 84
+ALBUM 6 (6 photos on the cover): 'content-desc="Снимка 1" content-desc="Скален феномен Момичките" '; visible cells 6; cells checked 6, flat (std < 4, nothing drawn?) 0 ; std min 31.3 median 41.1
+VIEWER album 6: text="1 / 6" — the album cover says 6, the viewer has 6 ; middle of the screen: std 49.9 mean 118
+## F5. Settings through the UI: theme, text size, language, switches, notifications
+THEME options: text="Тема" text="Както системата" text="Светла" text="Тъмна" text="Затвори" 
+THEME '=Светла|=Light': mean brightness of the settings screen 241 (light ≈ 200+, dark < 80)
+THEME '=Тъмна|=Dark': mean brightness of the settings screen 34 (light ≈ 200+, dark < 80)
+THEME '=Както системата|=System default': mean brightness of the settings screen 241 (light ≈ 200+, dark < 80)
+TEXT SIZE now: text="Голям" 
+TEXT SIZE now: text="Стандартен" 
+APP language chosen in Settings: English; get-app-locales: [en]; pid 3902
+LANGUAGE English from the UI: tabs text="More" text="Home" text="Catalogue" text="My library" text="News" text="More" 
+APP language chosen in Settings: Български; get-app-locales: [bg]; pid 3902
+LANGUAGE Български from the UI: tabs text="Още" text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+SETTING 'Черно (OLED)': checked=false → tap → checked=true → tap → checked=false OK; in front app
+SETTING 'Цветове от тапета': checked=false → tap → checked=true → tap → checked=false OK; in front app
+SETTING 'Сезонни украси': checked=true → tap → checked=false → tap → checked=true OK; in front app
+SETTING 'Корици от интернет': checked=true → tap → checked=false → tap → checked=true OK; in front app
+SETTING 'Корици само по Wi-Fi': checked=false → tap → checked=true → tap → checked=false OK; in front app
+SETTING 'Разклащане за': checked=true → tap → checked=false → tap → checked=true OK; in front app
+NOTIF screen: text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събития" text="Напомняния за събития" text="Срокове за връщане" text="Наближаващ или изтекъл срок на заета книга" text="Отново на рафта" text="Книги от „Искам да прочета“, които отново са на рафта" text="Седмичен преглед" text="Едно тихо известие в неделя вечер: събития, нови книги и новини — само ако има нещо. Изключено по подразбиране." text="Напомняне „Утре“" 
+NOTIF switches: Съобщения=true;Новини=true;Събития=true;Срокове за връщане=true;Отново на рафта=true;Седмичен преглед=false;Напомняне „Утре“=false;
+NOTIF after a tap on the first 4: Съобщения=false;Новини=false;Събития=false;Срокове за връщане=false;Отново на рафта=true;Седмичен преглед=false;Напомняне „Утре“=false;; in front app
+NOTIF after a restart: Съобщения=false;Новини=false;Събития=false;Срокове за връщане=false;Отново на рафта=true;Седмичен преглед=false;Напомняне „Утре“=false;; kept: yes
+NOTIF restored: same as at the start: yes
+NOTIF below: Съобщения=true;Новини=true;Събития=true;Срокове за връщане=true;Отново на рафта=true;Седмичен преглед=false;Напомняне „Утре“=false;; text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събития" text="Напомняния за събития" text="Срокове за връщане" text="Наближаващ или изтекъл срок на заета книга" text="Отново на рафта" text="Книги от „Искам да прочета“, които отново са на рафта" text="Седмичен преглед" text="Едно тихо известие в неделя вечер: събития, нови книги и новини — само ако има нещо. Изключено по подразбиране." text="Напомняне 
+## F6. Documents / PDF, contacts actions
+## DOC. Documents: the list and opening a PDF
+DOCUMENTS: text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 4.1 MB" text="Декларация за частни интереси" text="Декларацията за частни интереси по чл. 19а ЗНЧ е официален документ, който членовете на ръководните органи на читалището подават, за да обявят дали имат частни интереси, които могат да повлияят на тяхната безпристрастност при вземане на решения. Тя е аналог на деклараци
+PDF doc1 +6816 ms: fg com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity; text="Декларация за частни интереси.pdf" 
+PDF doc1 +10780 ms: fg com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity; text="Декларация за частни интереси.pdf" 
+PDF doc1 +13876 ms: fg com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity; text="Декларация за частни интереси.pdf" 
+PDF doc1 +17018 ms: fg com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity; text="Декларация за частни интереси.pdf" 
+PDF doc1 +20068 ms: fg com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity; text="Декларация за частни интереси.pdf" 
+PDF doc1 final +28607 ms: fg com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActivity; content-desc="page 1" content-desc="page 2" content-desc="page 3" content-desc="Back" text="Декларация за частни интереси.pdf" content-desc="Find" 
+PDF doc1 FILE NAME shown: text="Декларация за частни интереси.pdf"; browser URL: text="Декларация за частни интереси.pdf"
+PDF doc1 logcat (toast/download): 11-29 18:59:04.259   638   658 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=content://org.chyavorec.app.files/... typ=application/pdf flg=0x10000001 xflg=0x4 cmp=com.google.andr 11-29 18:59:04.350   638   675 I ActivityManager: Start proc 17977:com.google.android.apps.docs/u0a172 for next-top-activity {com.google.android.apps.docs/com.google.android.apps.viewer.PdfViewerActiv 11-29 18:59:04.356  1008  1056 V WindowManagerShell: Transition requested (#18): android.os.BinderProxy@c10b3bf TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 effective 11-29 18:59:05.011   638   663 V WindowManager: Sent Transition (#18) createdAt=11-29 18:59:04.223 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 effectiveU 
+CONTACTS fn: ROWS: 0 matches in 0 row(s) (tops []); ROWS: 0 matches in 0 row(s) (tops []) 
+## F9. Crashes and ANRs of the whole part
+FN fn36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR 2
+contact sheets: 8 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 3006 мс, последен 2507 мс | Пълно показване: медиана 3608 мс, последно 3710 мс | Топъл старт · 1 | Първи кадър: медиана 937 мс, последен 937 мс | Насечени кадри по екрани | notif
+DIAG SCREEN (scrolled): text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 3006 мс, последен 2507 мс" text="Пълно показване: медиана 3608 мс, последно 3710 мс" text="Топъл старт · 1" text="Първи кадър: медиана 937 мс, последен 937 мс" text="Насечени кадри по екрани" text="notifications: 8,5 % от 82 кадъра · най-бавен 300 мс" text="CPU време на кадъра (без видеокартата): средно 242 мс, най-бавен 507 мс" text="catalog: 7,8 % от 694 кадъра · най-бавен 1647 мс" text="CPU време на кадъра (без видеокартата): средно 367 мс, най-бавен 2072 мс" text="settings: 7,2 % от 388 кадъра · най-бавен 1074 мс" text="CPU време на кадъра (без видеокартата): средно 455 мс, най-бавен 2235 мс" text="more: 4,4 % от 319 
+APP W/E lines (pids ['3902', '17413']): 1043 in 56 groups
+     352  W/Codec2Client: query -- param skipped: index = #.
+     257  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      91  W/HWUI: Image decoding logging dropped!
+      88  E/MediaCodec: Media Quality Service not found.
+      88  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      88  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       9  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@bdfa#a#
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@e#da
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#b#b#d
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#ef-#-#e#-bdab-#fbc#af#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object n#.s(java.lang.Object)
+       1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       1  E/FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#a#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@c#f#aa
+contact sheets: 9 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3902', '17413']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 85
+   skipped-frames events=85 max=99 total=3721
+== Davey: 197
+   davey events=197 max=2803ms median=969ms
+== NativeLink: 2
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 2 block(s) {'ANR': 2} → crashes.txt

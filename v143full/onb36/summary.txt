@@ -1,0 +1,75 @@
+part onb36; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## O1. Fresh install of 1.2.36: BrandIntro (recorded) and onboarding pages
+installed new: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886;  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+REC brandintro: 35 frames @8 fps; motion all: frames=35 moving-frames(>1.0)=3 max-step=168.5 max-vs-first=168.3 steps=[0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.1 0.0 0.0 0.0 0.1 0.0 0.0 0.2 0.0 168.5 0.0 7.6 2.2 0.0 0.0 0.0 0.1 0.0 0.1 0.0 0.1 0.0 0.0 0.0 0.0]
+CAP onb-default/p1-welcome: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Пропусни · Читалище Яворец · НЧ „Васил Левски – 1922“ · Официалното приложение на чи · Новини и събития · Концерти, празници и срещи —
+CAP onb-default/p1b-welcome-scrolled: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Пропусни · Читалище Яворец · НЧ „Васил Левски – 1922“ · Официалното приложение на чи · Новини и събития · Концерти, празници и срещи —
+CAP onb-default/p2-settings: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пропусни · Удобно за теб · Размерът на текста и извести · Размер на текста · Малък · Стандартен
+CAP onb-default/p2b-xlarge: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пропусни · Удобно за теб · Размерът на текста и извести · Размер на текста · Малък · Стандартен
+CAP onb-default/p3-signin: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Пропусни · Примерна читателска карта с  · Така ще изглежда картата ти  · Вход и читателска карта · Влез с данните си от библиот · Страница 3 от 3
+CAP onb-default/p3b-sample-card-tilt: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Пропусни · Примерна читателска карта с  · Така ще изглежда картата ти  · Вход и читателска карта · Влез с данните си от библиот · Страница 3 от 3
+CAP onb-default/p4-home-first: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+ONB default: FATAL/ANR FATAL(any process)=0 of the app=0 ANR=0; main screen after: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="29 ноември 2026 · + 
+catalogue (first install) after 3021 ms
+PERF CARD fresh: Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2276 мс, последен 2276 мс | Пълно показване: медиана 2276 мс, последно 2276 мс | Няма записани грешки. | Диагностика
+PERF CARD fresh (scrolled): Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2276 мс, последен 2276 мс | Пълно показване: медиана 2276 мс, последно 2276 мс | Няма записани грешки. | Диагностика
+## O2. Onboarding again (data cleared): font 1.3 + English; then landscape; then a skip on page 1
+CAP onb-font130-en/p1-welcome: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Skip · Chitalishte Yavorets · Community Centre “Vasil Levs · The centre’s official app —  · News and events · Concerts, celebrations and m
+CAP onb-font130-en/p1b-welcome-scrolled: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Skip · Chitalishte Yavorets · Community Centre “Vasil Levs · The centre’s official app —  · News and events · Concerts, celebrations and m
+CAP onb-font130-en/p2-settings: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Skip · Make it yours · Text size and notifications  · Text size · Small · Standard
+CAP onb-font130-en/p2b-scrolled: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Skip · Make it yours · Text size and notifications  · Text size · Small · Standard
+CAP onb-font130-en/p3-signin: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Skip · Sample library card with nam · This is how your card will l · Sign in and library card · Sign in with your library de · Page 3 of 3
+CAP onb-font130-en/p3b-scrolled: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Skip · Sample library card with nam · This is how your card will l · Sign in and library card · Sign in with your library de · Page 3 of 3
+CAP onb-landscape/p1-welcome: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Пропусни · Читалище Яворец · НЧ „Васил Левски – 1922“ · Официалното приложение на чи · Новини и събития · Концерти, празници и срещи —
+CAP onb-landscape/p1b-welcome-scrolled: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Пропусни · Читалище Яворец · НЧ „Васил Левски – 1922“ · Официалното приложение на чи · Новини и събития · Концерти, празници и срещи —
+CAP onb-landscape/p2-settings: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пропусни · Удобно за теб · Размерът на текста и извести · Размер на текста · Малък · Стандартен
+CAP onb-landscape/p3-signin: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Пропусни · Примерна читателска карта с  · Така ще изглежда картата ти  · Вход и читателска карта · Влез с данните си от библиот · Страница 3 от 3
+after 'Пропусни' on page 1: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="29 ноември 2026 · + 
+ONB part: FATAL/ANR FATAL(any process)=0 of the app=0 ANR=0
+A11Y AGG: 17 screens analysed, 0 dumps failed; totals MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+== MISSING: 2 distinct
+   View@[42,2115][777,2127]  [1 screens: p4-home-first]
+   View@[809,2115][1080,2127]  [1 screens: p4-home-first]
+== SMALL: 1 distinct
+   ''  [1 screens: p4-home-first]
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 6 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1724 мс, последен 1724 мс | Пълно показване: медиана 1724 мс, последно 1724 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43 (2000300)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1724 мс, последен 1724 мс" text="Пълно показване: медиана 1724 мс, последно 1724 мс" text="Няма записани грешки." content-desc=
+APP W/E lines (pids ['5553', '8833', '9254', '9593']): 31 in 9 groups
+       4  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       4  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       4  W/Parcel: Expecting binder but got null!
+       4  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/Gralloc4: allocator #.x is not supported
+       4  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cf#ed#c-e#-#fe-a#fe-#e#c#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#b#a-#ad-#b-b#-#ac#b#d#e#f, generation=#)
+contact sheets: 7 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5553', '8833', '9254', '9593']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 21
+   skipped-frames events=21 max=108 total=1214
+== Davey: 41
+   davey events=41 max=2832ms median=1207ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

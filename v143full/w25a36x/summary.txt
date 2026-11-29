@@ -1,0 +1,169 @@
+part w25a36x; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 7842 ms
+## A1. „Отворено сега“ on a fresh install, the device's own date and time zone
+device: Sun Nov 29 18:43:12 UTC 2026; time zone property 'Etc/UTC'
+BADGE natural (device Sun 2026-11-29 18:44 UTC): home [Затворено · отваря утре в 08:00] book [Затворено · отваря утре в 08:00] contacts [Затворено · отваря утре в 08:00]; expected /./: OK
+CONTACTS hours on the screen: text="Работно време" text="Понеделник: 08:00 – 16:30" text="Петък: 08:00 – 16:00" text="Събота: Почивен ден" 
+## A2. The badge by device time (time zone Europe/Sofia). With Mon–Thu 08:00–16:30, Fri 08:00–16:00, Sat–Sun closed:
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-11-29 20:44 EET
+device date now: Mon Nov 30 10:00:03 EET 2026
+BADGE mon-1000 (device Mon 2026-11-30 10:01 EET): home [Отворено до 16:30] book [Отворено до 16:30] contacts [Отворено до 16:30]; expected /Отворено до 16:30/: OK
+device date now: Mon Nov 30 16:10:02 EET 2026
+BADGE mon-1610 (device Mon 2026-11-30 16:11 EET): home [Затваря скоро — до 16:30] book [Затваря скоро — до 16:30] contacts [Затваря скоро — до 16:30]; expected /Затваря скоро — до 16:30/: OK
+device date now: Mon Nov 30 16:31:02 EET 2026
+BADGE mon-1631 (device Mon 2026-11-30 16:32 EET): home [Затворено · отваря утре в 08:00] book [Затворено · отваря утре в 08:00] contacts [Затворено · отваря утре в 08:00]; expected /отваря утре в 08:00/: OK
+device date now: Tue Dec  1 06:30:02 EET 2026
+BADGE tue-0630 (device Tue 2026-12-01 06:31 EET): home [Затворено · отваря днес в 08:00] book [Затворено · отваря днес в 08:00] contacts [Затворено · отваря днес в 08:00]; expected /отваря днес в 08:00/: OK
+device date now: Tue Dec  1 08:00:32 EET 2026
+BADGE tue-0800 (device Tue 2026-12-01 08:01 EET): home [Отворено до 16:30] book [Отворено до 16:30] contacts [Отворено до 16:30]; expected /Отворено до 16:30/: OK
+device date now: Fri Dec  4 15:29:02 EET 2026
+BADGE fri-1529 (device Fri 2026-12-04 15:30 EET): home [Отворено до 16:00] book [Отворено до 16:00] contacts [Затваря скоро — до 16:00]; expected /Отворено до 16:00/: MISMATCH
+device date now: Fri Dec  4 15:45:02 EET 2026
+BADGE fri-1545 (device Fri 2026-12-04 15:46 EET): home [Затваря скоро — до 16:00] book [Затваря скоро — до 16:00] contacts [Затваря скоро — до 16:00]; expected /Затваря скоро — до 16:00/: OK
+device date now: Fri Dec  4 17:00:02 EET 2026
+BADGE fri-1700 (device Fri 2026-12-04 17:01 EET): home [Затворено · отваря в понеделник в 08:00] book [Затворено · отваря в понеделник в 08:00] contacts [Затворено · отваря в понеделник в 08:00]; expected /отваря в понеделник в 08:00/: OK
+device date now: Sat Dec  5 12:00:02 EET 2026
+BADGE sat-1200 (device Sat 2026-12-05 12:01 EET): home [Затворено · отваря в понеделник в 08:00] book [Затворено · отваря в понеделник в 08:00] contacts [Затворено · отваря в понеделник в 08:00]; expected /отваря в понеделник в 08:00/: OK
+device date now: Sun Dec  6 12:00:02 EET 2026
+BADGE sun-1200 (device Sun 2026-12-06 12:01 EET): home [Затворено · отваря утре в 08:00] book [Затворено · отваря утре в 08:00] contacts [Затворено · отваря утре в 08:00]; expected /отваря утре в 08:00/: OK
+## A2b. The badge changes by itself: Monday, from before 16:00 to after 16:00, on the Contacts screen (no restart)
+device date now: Mon Nov 30 15:58:42 EET 2026
+BADGE live, at 15:59:24: [Отворено до 16:30]
+BADGE live, at 16:00:51: [Затваря скоро — до 16:30] (changed without a restart: OK)
+## A2c. English and dark (Monday 10:00)
+device date now: Mon Nov 30 10:00:02 EET 2026
+BADGE en-dark-mon-1000 (device Mon 2026-11-30 10:01 EET): home [Open until 16:30] book [Open until 16:30] contacts [Open until 16:30]; expected /Open until 16:30/: OK
+device date now: Fri Dec  4 17:00:02 EET 2026
+BADGE en-dark-fri-1700 (device Fri 2026-12-04 17:01 EET): home [Closed · opens on Monday at 08:00] book [Closed · opens on Monday at 08:00] contacts [Closed · opens on Monday at 08:00]; expected /opens on Monday at 08:00/: OK
+## A2d. Another device time zone: America/New_York, Monday 03:00 there = 10:00 in Bulgaria
+timezone → America/New_York: prop America/New_York; device Fri 2026-12-04 10:01 EST
+device date now: Mon Nov 30 03:00:03 EST 2026
+BADGE ny-mon-0300 (device Mon 2026-11-30 03:01 EST): home [Отворено до 16:30] book [Отворено до 16:30] contacts [Отворено до 16:30]; expected /Отворено до 16:30/: OK
+timezone → Etc/UTC: prop Etc/UTC; device Mon 2026-11-30 08:01 UTC
+device date now: Sun Nov 29 19:03:11 UTC 2026
+device date restored: Sun Nov 29 19:03:44 UTC 2026
+## E-empty-light. Empty states: catalogue without results, search (start, no results), „Искам да прочета“ (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
+CAP empty-light/60-empty-catalog: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | qqzzxxqq · Изчисти · Всичко · Заглавие · Автор · ISBN
+EMPTY catalogue empty-light: text="qqzzxxqq" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" content-desc="Изненадай ме" content-desc="Полица" content-de
+CAP empty-light/61-search-start: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
+CAP empty-light/61b-empty-search: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | qqzzxxqq · Лента за търсене · Назад · Изчисти · Всички · Книги
+EMPTY search empty-light: text="qqzzxxqq" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." 
+CAP empty-light/62-want: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Списъкът е празен · Отбележи книга с „Искам да п · Назад · Искам да прочета
+WANT list empty-light: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочета" 
+## E-empty-dark. Empty states: catalogue without results, search (start, no results), „Искам да прочета“ (1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0)
+CAP empty-dark/60-empty-catalog: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | qqzzxxqq · Изчисти · Всичко · Заглавие · Автор · ISBN
+EMPTY catalogue empty-dark: text="qqzzxxqq" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" content-desc="Изненадай ме" content-desc="Полица" content-de
+CAP empty-dark/61-search-start: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
+CAP empty-dark/61b-empty-search: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | qqzzxxqq · Лента за търсене · Назад · Изчисти · Всички · Книги
+EMPTY search empty-dark: text="qqzzxxqq" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." 
+CAP empty-dark/62-want: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Списъкът е празен · Отбележи книга с „Искам да п · Назад · Искам да прочета
+WANT list empty-dark: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочета" 
+## E-empty-landscape. Empty states: catalogue without results, search (start, no results), „Искам да прочета“ (2400x1080 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 1)
+CAP empty-landscape/60-empty-catalog: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · qqzzxxqq
+EMPTY catalogue empty-landscape: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="qqzzxxqq" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" 
+CAP empty-landscape/61-search-start: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
+CAP empty-landscape/61b-empty-search: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | qqzzxxqq · Лента за търсене · Назад · Изчисти · Всички · Книги
+EMPTY search empty-landscape: text="qqzzxxqq" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." 
+CAP empty-landscape/62-want: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Списъкът е празен · Отбележи книга с „Искам да п · Назад · Искам да прочета
+WANT list empty-landscape: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочета" 
+## A4. Tab switch: three screencaps right after the tap and the settled frame; the scroll position over a switch; Back from a book
+tabs: catalog [320 2274] home [100 2274] news [760 2274] more [980 2274]
+TAB-ENTRY 01-news: content area against the settled frame (shots 1, 2, 3 → 4): 58.80 48.54 0.00 
+TAB-ENTRY 02-more: content area against the settled frame (shots 1, 2, 3 → 4): 65.18 0.19 0.00 
+TAB-ENTRY 03-catalog: content area against the settled frame (shots 1, 2, 3 → 4): 26.10 19.87 0.25 
+TAB-ENTRY 04-home: content area against the settled frame (shots 1, 2, 3 → 4): 81.89 0.00 0.00 
+TAB-ENTRY 05-my: content area against the settled frame (shots 1, 2, 3 → 4): 98.13 1.76 0.13 
+TAB-ENTRY 06-news: content area against the settled frame (shots 1, 2, 3 → 4): 82.94 0.00 0.00 
+TAB-ENTRY 07-home: content area against the settled frame (shots 1, 2, 3 → 4): 52.20 0.00 0.00 
+TAB-ENTRY 08-more: content area against the settled frame (shots 1, 2, 3 → 4): 87.18 0.00 0.00 
+TAB-ENTRY 09-catalog: content area against the settled frame (shots 1, 2, 3 → 4): 26.10 0.00 0.00 
+TAB-STATE home (scrolled, → more → back): texts kept 100% of 32 texts; picture difference 0.00
+TAB-STATE news (scrolled, → more → back): texts kept 100% of 27 texts; picture difference 0.00
+TAB-STATE more (scrolled, → home → back): texts kept 100% of 24 texts; picture difference 0.00
+TAB-STATE catalog (scrolled, → more → back): texts kept 100% of 35 texts; picture difference 0.00
+TAB-STATE my (scrolled, → more → back): texts kept 100% of 21 texts; picture difference 0.00
+BACK from a book: against the settled list (shots 1–4 → 5): 33.17 0.00 0.00 0.00 ; the list before against after: 0.00
+## A6. Animations off (the three animation scales 0): tabs, quiz answer, event, „Дари спомен“
+CAP anim0/01-home: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+CAP anim0/01b-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Последни новини · БИБЛИОТЕКА · · 25 ноември 2026 · Ден на четенето 2026 – „Чете · Сканирай · Читателска карта
+CAP anim0/02-catalog: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP anim0/03-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP anim0/04-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP anim0/05-more: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | ЧИТАЛИЩЕТО · Съобщения · Съобщения и покани от читали · Събития · Календар на читалището · Дейности
+CAP anim0/05b-more-2: targets=14 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Галерия · Снимки от сайта · Дари спомен · Стари снимки за фотоархива · Документи и архив · Устав, отчети, юбилейният ве
+CAP anim0/15-quiz: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Въпрос 1 от 5 · Какво се случва в читалището · Първа копка · Проект „Глобални библиотеки“ · Първият радиоапарат в селото · Организирано читалищно дело
+CAP anim0/15b-quiz-answered: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Въпрос 1 от 5 · Какво се случва в читалището · Първа копка · Проект „Глобални библиотеки“ · Първият радиоапарат в селото · Организирано читалищно дело
+CAP anim0/20-event: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Вторник, 1 декември 2026, сл · Световен ден за борба срещу  · Събитие от годишния календар · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Добави в календара
+EVENT anim0 back from the leaf: text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" text="Библиотека" 
+CALENDAR anim0: fg android/com.android.internal.app.ResolverActivity; helper: 
+CAP anim0/20c-event-after-calendar: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Вторник, 1 декември 2026, сл · Световен ден за борба срещу  · Събитие от годишния календар · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Добави в календара
+EVENT anim0 after the calendar: ''; content-desc="Вторник, 1 декември 2026, след 2 дни, Отворено в календара" text="Световен ден за борба срещу СПИН" text="Събитие от годишния календар на читалището — повтаря се всяка година на тази дата." text="НЧ „Васил Левски – 1922“, пл. 
+CAP anim0/30-donate: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+DONATE anim0: text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." text="Избери снимки" text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си." content-desc="Назад" text="Дари спомен" 
+DONATE anim0 picker: fg com.google.android.photopicker/com.android.photopicker.MainActivity; content-desc="Drag handle" text="Photos" text="Albums" content-desc="More" text="Chitalishte Yavorets will only have access to the photos you select" text="Dismiss" 
+DONATE anim0 after cancelling the picker: front app; donate screen yes; photo none; FATAL(any process)=0 of the app=0 ANR=0
+CAP anim0/30e-after-cancel: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Пазиш ли стари снимки от Яво · СНИМКИ · До 10 снимки от галерията на · Избери снимки · ЗА СНИМКИТЕ · Кой е на снимката
+SMOKE anim0: FATAL(any process)=0 of the app=0 ANR=0; app process 16951
+## A9. Crashes and ANRs of the whole part
+W25A w25a36x (API 36): FATAL(any process)=3 of the app=0 ANR=3; FATAL lines 3, ANR 3
+contact sheets: 14 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 19 | Първи кадър: медиана 4305 мс, последен 3076 мс | Пълно показване: медиана 5077 мс, последно 3959 мс | Топъл старт · 6 | Първи кадър: медиана 865 мс, последен 3404 мс | Пълно показване: медиана 4512 
+DIAG SCREEN (scrolled): text="Студен старт · 19" text="Първи кадър: медиана 4305 мс, последен 3076 мс" text="Пълно показване: медиана 5077 мс, последно 3959 мс" text="Топъл старт · 6" text="Първи кадър: медиана 865 мс, последен 3404 мс" text="Пълно показване: медиана 4512 мс, последно 4512 мс" text="Насечени кадри по екрани" text="my: 5,1 % от 78 кадъра · най-бавен 795 мс" text="CPU време на кадъра (без видеокартата): средно 566 мс, най-бавен 1353 мс" text="home: 2,9 % от 951 кадъра · най-бавен 2485 мс" text="CPU време на кадъра (без видеокартата): средно 621 мс, най-бавен 3274 мс" text="catalog: 1,6 % от 381 кадъра · най-бавен 722 мс" text="CPU време на кадъра (без видеокартата): средно 443 мс, най-бавен 1415 мс" 
+APP W/E lines (pids ['3511', '4917', '6404', '7334', '7817', '8336', '8905', '9399', '9809', '10166', '10546', '10966', '11354', '11686', '12074', '12681', '13233', '15793', '16951']): 2788 in 75 groups
+     832  W/Codec2Client: query -- param skipped: index = #.
+     630  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     230  W/HWUI: Image decoding logging dropped!
+     212  E/MediaCodec: Media Quality Service not found.
+     212  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     212  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      50  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      36  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      36  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      33  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      33  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      33  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      33  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      33  W/HWUI: Unknown dataspace #
+      16  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void de#.k()(r#-map-id-aca#eab#aedba#ac#b
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       9  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       7  W/AMessage: failed to deliver message as target handler # is gone.
+       6  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#e#
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#a
+       4  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void j#.c(d#, long)(r#-map-id-aca#e
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#d#
+       3  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       3  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#aa#d#
+       3  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+contact sheets: 15 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3511', '4917', '6404', '7334', '7817', '8336', '8905', '9399', '9809', '10166', '10546', '10966', '11354', '11686', '12074', '12681', '13233', '15793', '16951']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 268
+   skipped-frames events=268 max=257 total=14845
+== Davey: 829
+   davey events=829 max=4491ms median=851ms
+== NativeLink: 33
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 8 block(s) {'ANR': 3, 'FATAL': 5} → crashes.txt

@@ -1,0 +1,94 @@
+part robust; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4087 ms
+CARD added 'TEST-12345': text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="—" text="Читателски № TEST-12345" content-desc="Баркод на карта TEST-12345" text="Покажи картата" text="Номерът е въведен от теб и не е проверен от библиотеката. Пази се шифрован само на това устрой
+## RB. Rotation (portrait → landscape → portrait) and process death (Home, am kill, launcher) on every tab and the deep screens
+ROT home: pid 5278→5278 (same); landscape: kept 61% of 23 texts; lost e.g. ['Всички', 'КАЛЕНДАР', 'Контакти', 'Моите книги']; back to portrait: kept 87% of 23 texts; lost e.g. ['БИБЛИОТЕКА', '· 11 ноември 2026', 'Четем заедно – мъдростта на по']
+PROCDEATH home: killed yes; new pid 8303; restored: kept 87% of 23 texts; lost e.g. ['БИБЛИОТЕКА', '· 11 ноември 2026', 'Четем заедно – мъдростта на по']; front app
+ROT catalog: pid 8303→8303 (same); landscape: kept 65% of 37 texts; lost e.g. ['Белият пътя', 'Белият дома', 'Ключова дума', 'Елена Русева']; back to portrait: kept 100% of 37 texts
+PROCDEATH catalog: killed yes; new pid 8810; restored: kept 100% of 37 texts; front app
+ROT my: pid 8810→8810 (same); landscape: kept 78% of 18 texts; lost e.g. ['Известия', 'Моето членство', 'Статус и валидност', 'Кои да получаваш: срокове, съб']; back to portrait: kept 100% of 18 texts
+PROCDEATH my: killed yes; new pid 9147; restored: kept 100% of 18 texts; front app
+ROT news: pid 9147→9147 (same); landscape: kept 68% of 19 texts; lost e.g. ['СЪБИТИЕ  ·  20 ноември 2026', 'БИБЛИОТЕКА  ·  25 ноември 2026', 'Деня на християнското семейств', 'Запази: Деня на християнското ']; back to portrait: kept 100% of 19 texts
+PROCDEATH news: killed yes; new pid 9436; restored: kept 100% of 19 texts; front app
+ROT more: pid 9436→9436 (same); landscape: kept 79% of 24 texts; lost e.g. ['Контакти', 'ЗАНИМАНИЯ', 'Документи и архив', 'Адрес, телефон, местоположение']; back to portrait: kept 100% of 24 texts
+PROCDEATH more: killed yes; new pid 9966; restored: kept 100% of 24 texts; front app
+ROT calendar: pid 9966→9966 (same); landscape: kept 74% of 27 texts; lost e.g. ['ЯНУ', 'Игнажден', 'Никулден', 'Богоявление']; back to portrait: kept 100% of 27 texts
+PROCDEATH calendar: killed yes; new pid 10270; restored: kept 100% of 27 texts; front app
+ROT book: pid 10270→10270 (same); landscape: kept 38% of 26 texts; lost e.g. ['Вид', 'Език', 'Отдел', 'книга']; back to portrait: kept 96% of 26 texts; lost e.g. ['Последна синхронизация: Преди ']
+PROCDEATH book: killed yes; new pid 10537; restored: kept 96% of 26 texts; lost e.g. ['Последна синхронизация: Преди ']; front app
+ROT want: pid 10537→10537 (same); landscape: kept 100% of 9 texts; back to portrait: kept 100% of 9 texts
+PROCDEATH want: killed yes; new pid 10955; restored: kept 100% of 9 texts; front app
+ROT article: pid 10955→10955 (same); landscape: kept 78% of 9 texts; lost e.g. ['СЪБИТИЕ  ·  25 юли 2026', 'Групата за народни танци при Н']; back to portrait: kept 100% of 9 texts
+PROCDEATH article: killed yes; new pid 11285; restored: kept 100% of 9 texts; front app
+ROT event: pid 11285→11285 (same); landscape: kept 73% of 11 texts; lost e.g. ['Маршрут', 'Напомни ми', 'Добави в календара']; back to portrait: kept 100% of 11 texts
+PROCDEATH event: killed yes; new pid 11729; restored: kept 100% of 11 texts; front app
+ROT gallery: pid 11729→11729 (same); landscape: kept 83% of 12 texts; lost e.g. ['Село Яворец', 'Природата край Яворец']; back to portrait: kept 100% of 12 texts
+PROCDEATH gallery: killed yes; new pid 12165; restored: kept 100% of 12 texts; front app
+ROT album: pid 12165→12165 (same); landscape: kept 100% of 12 texts; back to portrait: kept 100% of 12 texts
+PROCDEATH album: killed yes; new pid 12643; restored: kept 100% of 12 texts; front app
+ROT viewer: pid 12643→12643 (same); landscape: kept 100% of 5 texts; back to portrait: kept 100% of 5 texts
+PROCDEATH viewer: killed yes; new pid 13142; restored: kept 60% of 5 texts; lost e.g. ['1 / 9', 'Снимка 1 от 9']; front app
+ROT settings: pid 13142→13142 (same); landscape: kept 59% of 17 texts; lost e.g. ['УИДЖЕТИ', 'ИЗВЕСТИЯ', 'Добави „Книга на деня“', 'Добави уиджета „Читалище Яворе']; back to portrait: kept 100% of 17 texts
+PROCDEATH settings: killed yes; new pid 13600; restored: kept 100% of 17 texts; front app
+ROT diagnostics: pid 13600→13600 (same); landscape: kept 52% of 23 texts; lost e.g. ['Насечени кадри по екрани', 'my: 10,2 % от 59 кадъра · най-', 'album: 6,3 % от 48 кадъра · на', 'gallery: 6,8 % от 74 кадъра · ']; back to portrait: kept 100% of 23 texts
+PROCDEATH diagnostics: killed yes; new pid 14341; restored: kept 83% of 23 texts; lost e.g. ['Студен старт · 14', 'more: 10,6 % от 113 кадъра · н', 'Първи кадър: медиана 2407 мс, ', 'CPU време на кадъра (без видео']; front app
+ROT card: pid 14341→14341 (same); landscape: kept 36% of 14 texts; lost e.g. ['Промени', 'Премахни', 'Покажи картата', 'Не предлагай отново']; back to portrait: kept 100% of 14 texts
+PROCDEATH card: killed yes; new pid 14682; restored: kept 100% of 14 texts; front app
+ROT search: pid 14682→14682 (same); landscape: kept 58% of 33 texts; lost e.g. ['НОВИНИ', 'СЪБИТИЯ', 'Белият морето', 'Белият зимата']; back to portrait: kept 100% of 33 texts
+PROCDEATH search: killed yes; new pid 15104; restored: kept 76% of 33 texts; lost e.g. ['НОВИНИ', 'СЪБИТИЯ', 'Белият морето', 'Георги Раковски']; front app
+ROT surprise: pid 15104→15104 (same); landscape: kept 100% of 4 texts; back to portrait: kept 100% of 4 texts
+PROCDEATH surprise: killed yes; new pid 15545; restored: kept 100% of 4 texts; front app
+ROT contacts: pid 15545→15545 (same); landscape: kept 52% of 27 texts; lost e.g. ['В интернет', 'Работно време', 'Неделя: Почивен ден', 'Събота: Почивен ден']; back to portrait: kept 100% of 27 texts
+PROCDEATH contacts: killed yes; new pid 15897; restored: kept 100% of 27 texts; front app
+ROT documents: pid 15897→15897 (same); landscape: kept 75% of 16 texts; lost e.g. ['Устав', 'Отвори с приложение за PDF: Ус', 'Учредителни документи · 30.04.', 'Уставът представлява основният']; back to portrait: kept 100% of 16 texts
+PROCDEATH documents: killed yes; new pid 16210; restored: kept 100% of 16 texts; front app
+## RB2. Process death, back from Recents (article, viewer)
+PD book before: book title kept; back button yes
+PROCDEATH book (recents): killed yes; ; restored: book title kept; back button yes
+## RB3. Totals
+ROT not fully kept (<90%): ROT home 
+PROCDEATH not fully restored (<90%): PROCDEATH home PROCDEATH viewer PROCDEATH diagnostics PROCDEATH search PROCDEATH book (recents) 
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 20 | Първи кадър: медиана 2231 мс, последен 2228 мс | Пълно показване: медиана 8128 мс, последно 12003 мс | Насечени кадри по екрани | more: 9,7 % от 165 кадъра · най-бавен 1450 мс | CPU време на кадъра 
+DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43 (2000300)" text="Профил: чака" text="Студен старт · 20" text="Първи кадър: медиана 2231 мс, последен 2228 мс" text="Пълно показване: медиана 8128 мс, последно 12003 мс" text="Насечени кадри по екрани" text="more: 9,7 % от 165 кадъра · най-бавен 1450 мс" text="CPU време на кадъра (без видеокартата): средно 295 мс, най-бавен 1732 мс" text="my: 9,0 % от 67 кадъра · най-бавен 1495 мс" text="CPU време на кадъра (без видеокартата): средно 406 мс, най-бавен 1849 мс" text="gallery: 6,8 % от 74 кадъра · най-бавен 816 мс" text="CPU време на кадъра (без в
+APP W/E lines (pids ['5278', '8303', '8810', '9147', '9436', '9966', '10270', '10537', '10955', '11285', '11729', '12165', '12643', '13142', '13600', '14341', '14682', '15104', '15545', '15897', '16210', '16421']): 236 in 14 groups
+      67  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      25  W/Parcel: Expecting binder but got null!
+      25  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      25  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+      22  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      22  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+      22  W/Gralloc4: allocator #.x is not supported
+      12  W/RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+      10  W/RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+       2  W/RemoteInputConnectionImpl: clearMetaKeyStates on inactive InputConnection
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#c#aa-#a#-#fa-#-#b#b#, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner arch_disk_io_# (#) at android.database.sqlite.SQLiteConnection android.data
+       1  W/RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void de#.k()(r#-map-id-aca#eab#aedba#ac#b
+contact sheets: 10 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5278', '8303', '8810', '9147', '9436', '9966', '10270', '10537', '10955', '11285', '11729', '12165', '12643', '13142', '13600', '14341', '14682', '15104', '15545', '15897', '16210', '16421']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 102
+   skipped-frames events=102 max=174 total=4885
+== Davey: 217
+   davey events=217 max=3527ms median=966ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

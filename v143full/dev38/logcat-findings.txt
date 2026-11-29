@@ -1,0 +1,18 @@
+app pids seen: []
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:24:42.760  5343  5343 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:25:55.318  6529  6529 I PERFCHECK: dv
+   11-29 18:25:55.909  6561  6561 I PERFCHECK: section: DV1. Моето as a guest and the login screen FLAG_SECURE: emulator screenshots
+   11-29 18:26:54.635  7901  7901 I PERFCHECK: section: DV2. „Картата е издадена“: the sign-in tap recorded from outside the card lifts, then flies to the hub tile
+   11-29 18:27:47.486  8420  8420 I PERFCHECK: section: DV3. Loans and renewal demo: renew → pending, no new due date → no „Нов лист“ expected
+   11-29 18:27:57.620  8456  8456 I PERFCHECK: section: DV4. Messages
+   11-29 18:28:17.826  8629  8629 I PERFCHECK: section: DV5. Diary: 5 rosettes on the first book, then the year story favourite slide
+   11-29 18:29:18.113  9015  9015 I PERFCHECK: section: DV6. The card on 10 December the „Твоята шевица“ strip and in fullscreen; 20 January; 14 November no strip
+   11-29 18:31:18.116 10320 10320 I PERFCHECK: section: DV7. Tablet landscape: two panes in Моето signed in
+   11-29 18:32:29.690 10910 10910 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

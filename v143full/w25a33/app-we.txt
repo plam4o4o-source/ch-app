@@ -1,0 +1,21 @@
+APP W/E lines (pids ['5308', '6884', '7649', '8218', '8620', '9049', '9436', '9799', '10217', '10615', '11321', '11944', '12627', '12924', '13316', '14101', '14655', '18467', '19659']): 294 in 20 groups
+      49  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      41  W/Parcel: Expecting binder but got null!
+      33  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      33  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+      33  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      33  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+      33  W/Gralloc4: allocator #.x is not supported
+      12  W/RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+       4  W/RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+       3  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       3  W/RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#ba-#b#-#-abd#-#f#b#d#a#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#eaf#c-bc#-#ea-#-de#b#c#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#af#bf-#ef#-#eb-#f#b-#fd#d, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#ebd#-#-#-a#dd-#bc#f#a#b, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#df#b#-a#d#-#f#e-a#f-e#f#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#db#b#-#b-#a#-#f#-#b#af#a#e#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#f#cd-#b#-#dac-#c-#f#a#a#, generation=#)
+       2  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at android.security.net.config.Network
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bc#-ee#-#-#db#-edc#ac#, generation=#)

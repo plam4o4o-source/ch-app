@@ -1,0 +1,5 @@
+Fully drawn org.chyavorec.app/.MainActivity: +4s977ms
+Fully drawn org.chyavorec.app/.MainActivity: +3s875ms
+Fully drawn org.chyavorec.app/.MainActivity: +4s35ms
+Fully drawn org.chyavorec.app/.MainActivity: +4s144ms
+Fully drawn org.chyavorec.app/.MainActivity: +4s776ms

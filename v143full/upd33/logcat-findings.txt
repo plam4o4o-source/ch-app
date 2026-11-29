@@ -1,0 +1,50 @@
+app pids seen: ['5421', '9137', '10226', '11362', '11633', '11706', '11771', '12269']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 47
+   skipped-frames events=47 max=120 total=2628
+   11-29 18:24:27.437  5421  5421 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:28.195  5421  5421 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:30.509  5421  5421 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:32.038  5421  5421 I Choreographer: Skipped 82 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:33.342  5421  5421 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:34.245  5421  5421 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:34.818  5421  5421 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:35.523  5421  5421 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:43.523  5421  5421 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:44.093  5421  5421 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:45.811  5421  5421 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:15.634  5421  5421 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+== Davey: 91
+   davey events=91 max=2927ms median=1141ms
+   11-29 18:24:30.506  5421  5434 I OpenGLRenderer: Davey! duration=2927ms; Flags=1, FrameTimelineVsyncId=5894, IntendedVsync=105400920048, Vsync=106084253354, InputEventId=0, HandleInputStart=106099030206, AnimationStart=106099030847, Perform
+   11-29 18:24:32.346  5421  5433 I OpenGLRenderer: Davey! duration=1634ms; Flags=0, FrameTimelineVsyncId=6308, IntendedVsync=108417586594, Vsync=108450919926, InputEventId=0, HandleInputStart=108467019039, AnimationStart=108467019429, Perform
+   11-29 18:24:33.338  5421  5434 I OpenGLRenderer: Davey! duration=2222ms; Flags=0, FrameTimelineVsyncId=6370, IntendedVsync=108567586588, Vsync=109934253200, InputEventId=0, HandleInputStart=109942006518, AnimationStart=109942007029, Perform
+   11-29 18:24:34.234  5421  5434 I OpenGLRenderer: Davey! duration=1397ms; Flags=0, FrameTimelineVsyncId=6618, IntendedVsync=109950919866, Vsync=110267586520, InputEventId=0, HandleInputStart=110277573617, AnimationStart=110277574341, Perform
+   11-29 18:24:34.728  5421  5432 I OpenGLRenderer: Davey! duration=1259ms; Flags=0, FrameTimelineVsyncId=6638, IntendedVsync=110284253186, Vsync=110634253172, InputEventId=0, HandleInputStart=110647913868, AnimationStart=110647914391, Perform
+   11-29 18:24:34.912  5421  5432 I OpenGLRenderer: Davey! duration=1089ms; Flags=0, FrameTimelineVsyncId=6658, IntendedVsync=110650919838, Vsync=111234253148, InputEventId=0, HandleInputStart=111246022574, AnimationStart=111246023147, Perform
+   11-29 18:24:35.462  5421  5432 I OpenGLRenderer: Davey! duration=1617ms; Flags=0, FrameTimelineVsyncId=6672, IntendedVsync=111250919814, Vsync=112134253112, InputEventId=0, HandleInputStart=112148820887, AnimationStart=112148821423, Perform
+   11-29 18:24:35.798  5421  5432 I OpenGLRenderer: Davey! duration=1311ms; Flags=0, FrameTimelineVsyncId=6709, IntendedVsync=112150919778, Vsync=112717586422, InputEventId=0, HandleInputStart=112722423178, AnimationStart=112722424135, Perform
+   11-29 18:24:44.462  5421  5432 I OpenGLRenderer: Davey! duration=1613ms; Flags=0, FrameTimelineVsyncId=7498, IntendedVsync=120184252790, Vsync=121417586074, InputEventId=0, HandleInputStart=121429164309, AnimationStart=121429164937, Perform
+   11-29 18:24:44.860  5421  5432 I OpenGLRenderer: Davey! duration=895ms; Flags=0, FrameTimelineVsyncId=7619, IntendedVsync=121467586072, Vsync=121984252718, InputEventId=0, HandleInputStart=121997513987, AnimationStart=121997514488, PerformT
+   11-29 18:24:46.144  5421  5498 I OpenGLRenderer: Davey! duration=1537ms; Flags=0, FrameTimelineVsyncId=7732, IntendedVsync=122200919376, Vsync=122367586036, InputEventId=0, HandleInputStart=122374319240, AnimationStart=122374319845, Perform
+   11-29 18:24:46.499  5421  5498 I OpenGLRenderer: Davey! duration=1120ms; Flags=0, FrameTimelineVsyncId=7751, IntendedVsync=122384252702, Vsync=122767586020, InputEventId=0, HandleInputStart=122784244409, AnimationStart=122784245127, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:24:19.905  5267  5267 I PERFCHECK: section: U0. Install 1.2.35 1.2.42 5a14578 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app as a fresh install
+   11-29 18:25:24.490  6475  6475 I PERFCHECK: section: U1. State on 1.2.35: books in „Искам да прочета“, a card by hand, text size „Голям“, dark theme, the widget, a few screens
+   11-29 18:31:14.392 10196 10196 I PERFCHECK: section: U2. adb install -r of 1.2.36 over 1.2.35 same signing key
+   11-29 18:31:16.440 10204 10204 I PERFCHECK: upd-pre
+   11-29 18:31:30.391 10334 10334 I PERFCHECK: section: U3. First launch of 1.2.36 on the old data
+   11-29 18:31:30.407 10337 10337 I PERFCHECK: upd-first
+   11-29 18:34:00.011 11290 11290 I PERFCHECK: section: U4. Database and files after the update
+   11-29 18:34:29.121 11477 11477 I PERFCHECK: section: U5. Widget after opening the app; Diagnostics › Бързодействие after the update; new screens on the migrated data
+   11-29 18:35:02.552 11627 11627 I PERFCHECK: fd-upd-3920
+   11-29 18:35:12.827 11700 11700 I PERFCHECK: fd-upd-6248
+   11-29 18:35:23.858 11765 11765 I PERFCHECK: fd-upd-11542
+   11-29 18:37:01.486 12409 12409 I PERFCHECK: section: NP-after-update brief. New screens 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   11-29 18:37:01.541 12412 12412 I PERFCHECK: np-after-update
+   11-29 18:38:49.490 13255 13255 I PERFCHECK: np-read-after-update
+   11-29 18:44:10.644 16194 16194 I PERFCHECK: section: U6. Logcat of the whole part
+   11-29 18:44:13.390 16199 16199 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

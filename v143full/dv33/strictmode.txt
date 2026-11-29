@@ -1,0 +1,2 @@
+STRICT pids of org.chyavorec.app.dev: ['7681', '13411', '14162', '15538', '16237', '17231', '17550', '18458']; StrictMode/CloseGuard messages: 0
+STACKS (one example per kind):

@@ -1,0 +1,60 @@
+app pids seen: ['5278', '8303', '8810', '9147', '9436', '9966', '10270', '10537', '10955', '11285', '11729', '12165', '12643', '13142', '13600', '14341', '14682', '15104', '15545', '15897', '16210', '16421']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 102
+   skipped-frames events=102 max=174 total=4885
+   11-29 18:37:38.750  5278  5278 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:39.528  5278  5278 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:41.052  5278  5278 I Choreographer: Skipped 76 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:42.444  5278  5278 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:43.254  5278  5278 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:44.054  5278  5278 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:45.269  5278  5278 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:46.205  5278  5278 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:47.128  5278  5278 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:56.273  5278  5278 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:57.258  5278  5278 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-29 18:37:58.380  5278  5278 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+== Davey: 217
+   davey events=217 max=3527ms median=966ms
+   11-29 18:37:42.432  5278  5298 I OpenGLRenderer: Davey! duration=2451ms; Flags=1, FrameTimelineVsyncId=6463, IntendedVsync=105879540068, Vsync=106546206708, InputEventId=0, HandleInputStart=106555434694, AnimationStart=106555435255, Perform
+   11-29 18:37:42.660  5278  5298 I OpenGLRenderer: Davey! duration=1516ms; Flags=0, FrameTimelineVsyncId=6655, IntendedVsync=108096206646, Vsync=108112873312, InputEventId=0, HandleInputStart=108116240687, AnimationStart=108116240978, Perform
+   11-29 18:37:43.221  5278  5298 I OpenGLRenderer: Davey! duration=762ms; Flags=0, FrameTimelineVsyncId=6662, IntendedVsync=108129539978, Vsync=108362873302, InputEventId=0, HandleInputStart=108363321368, AnimationStart=108363322059, PerformT
+   11-29 18:37:44.048  5278  5298 I OpenGLRenderer: Davey! duration=2362ms; Flags=0, FrameTimelineVsyncId=6672, IntendedVsync=108379539968, Vsync=109462873258, InputEventId=0, HandleInputStart=109471473636, AnimationStart=109471473906, Perform
+   11-29 18:37:44.850  5278  5386 I OpenGLRenderer: Davey! duration=1679ms; Flags=0, FrameTimelineVsyncId=6945, IntendedVsync=109479539924, Vsync=109712873248, InputEventId=0, HandleInputStart=109717897677, AnimationStart=109717898177, Perform
+   11-29 18:37:46.128  5278  5298 I OpenGLRenderer: Davey! duration=2058ms; Flags=0, FrameTimelineVsyncId=6963, IntendedVsync=109729539914, Vsync=110279539892, InputEventId=0, HandleInputStart=110282248161, AnimationStart=110282248542, Perform
+   11-29 18:37:46.351  5278  5386 I OpenGLRenderer: Davey! duration=2134ms; Flags=0, FrameTimelineVsyncId=7003, IntendedVsync=110296206558, Vsync=111079539860, InputEventId=0, HandleInputStart=111083327050, AnimationStart=111083327521, Perform
+   11-29 18:37:47.123  5278  5298 I OpenGLRenderer: Davey! duration=2012ms; Flags=0, FrameTimelineVsyncId=7049, IntendedVsync=111096206526, Vsync=112296206478, InputEventId=0, HandleInputStart=112296969701, AnimationStart=112296970051, Perform
+   11-29 18:37:47.201  5278  5386 I OpenGLRenderer: Davey! duration=1694ms; Flags=0, FrameTimelineVsyncId=7092, IntendedVsync=112312873144, Vsync=113229539774, InputEventId=0, HandleInputStart=113232474704, AnimationStart=113232475095, Perform
+   11-29 18:37:56.170  5278  5298 I OpenGLRenderer: Davey! duration=833ms; Flags=0, FrameTimelineVsyncId=7873, IntendedVsync=122362872742, Vsync=122362872742, InputEventId=-752824415, HandleInputStart=122363050815, AnimationStart=122363051266,
+   11-29 18:37:56.576  5278  5298 I OpenGLRenderer: Davey! duration=750ms; Flags=0, FrameTimelineVsyncId=7880, IntendedVsync=122379539408, Vsync=122746206060, InputEventId=0, HandleInputStart=122757040898, AnimationStart=122757041850, PerformT
+   11-29 18:37:58.377  5278  5298 I OpenGLRenderer: Davey! duration=839ms; Flags=0, FrameTimelineVsyncId=7901, IntendedVsync=122762872726, Vsync=123296206038, InputEventId=0, HandleInputStart=123301258196, AnimationStart=123301258997, PerformT
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:37:35.847  5266  5266 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:39:38.499  7725  7725 I PERFCHECK: section: RB. Rotation portrait → landscape → portrait and process death Home, am kill, launcher on every tab and the deep screens
+   11-29 18:40:16.377   486  2441 I ActivityManager: Killing 5278:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:41:33.190   486   816 I ActivityManager: Killing 8303:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:42:20.726   486   504 I ActivityManager: Killing 8810:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:43:04.941   486  2312 I ActivityManager: Killing 9147:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:43:52.887   486  1603 I ActivityManager: Killing 9436:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:44:37.405   486  2268 I ActivityManager: Killing 9966:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:45:19.367   486  1467 I ActivityManager: Killing 10270:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:46:16.841   486  2442 I ActivityManager: Killing 10537:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:47:05.627   486   816 I ActivityManager: Killing 10955:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:48:03.108   486  2134 I ActivityManager: Killing 11285:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:49:00.893   486  1633 I ActivityManager: Killing 11729:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:50:03.097   486  1602 I ActivityManager: Killing 12165:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:51:11.382   486  1952 I ActivityManager: Killing 12643:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:52:17.395   486   503 I ActivityManager: Killing 13142:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:53:48.157   486  1641 I ActivityManager: Killing 13600:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:54:47.455   486  1231 I ActivityManager: Killing 14341:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:56:04.486   486  2444 I ActivityManager: Killing 14682:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:57:29.190   486  1641 I ActivityManager: Killing 15104:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:58:14.198   486   564 I ActivityManager: Killing 15545:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:59:03.006   486  2268 I ActivityManager: Killing 15897:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:59:20.714 16331 16331 I PERFCHECK: section: RB2. Process death, back from Recents article, viewer
+   11-29 18:59:30.271   486   858 I ActivityManager: Killing 16210:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-29 18:59:46.246 16502 16502 I PERFCHECK: section: RB3. Totals
+   11-29 18:59:46.298 16507 16507 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

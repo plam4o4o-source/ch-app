@@ -1,0 +1,195 @@
+app pids seen: ['4469', '5652', '6497', '7054', '8665', '9216', '10802', '11484']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 11
+   skipped-frames events=11 max=88 total=627
+   11-29 18:53:33.531  4469  4469 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-29 18:53:35.171  4469  4469 I Choreographer: Skipped 88 frames!  The application may be doing too much work on its main thread.
+   11-29 18:55:37.607  5652  5652 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+   11-29 18:58:18.223  6497  6497 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+   11-29 19:00:26.658  7054  7054 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-29 19:06:55.204  8665  8665 I Choreographer: Skipped 80 frames!  The application may be doing too much work on its main thread.
+   11-29 19:06:56.848  8665  8665 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   11-29 19:09:09.910  9216  9216 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-29 19:15:41.714 10802 10802 I Choreographer: Skipped 68 frames!  The application may be doing too much work on its main thread.
+   11-29 19:15:42.999 10802 10802 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-29 19:18:44.156 11484 11484 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+== Davey: 23
+   davey events=23 max=2043ms median=985ms
+   11-29 18:53:33.530  4469  4481 I HWUI    : Davey! duration=761ms; Flags=1, FrameTimelineVsyncId=8236, IntendedVsync=93148332307, Vsync=93181665639, InputEventId=0, HandleInputStart=93194221621, AnimationStart=93194221831, PerformTraversalsS
+   11-29 18:53:35.978  4469  4479 I HWUI    : Davey! duration=2043ms; Flags=0, FrameTimelineVsyncId=8356, IntendedVsync=94114998935, Vsync=95581665543, InputEventId=0, HandleInputStart=95591143461, AnimationStart=95591144272, PerformTraversals
+   11-29 18:53:36.360  4469  4499 I HWUI    : Davey! duration=1056ms; Flags=0, FrameTimelineVsyncId=8780, IntendedVsync=95598332209, Vsync=95948332195, InputEventId=0, HandleInputStart=95952107198, AnimationStart=95952107678, PerformTraversals
+   11-29 18:53:36.681  4469  4534 I HWUI    : Davey! duration=823ms; Flags=0, FrameTimelineVsyncId=8809, IntendedVsync=95964998861, Vsync=96114998855, InputEventId=0, HandleInputStart=96137636016, AnimationStart=96137636476, PerformTraversalsS
+   11-29 18:53:36.976  4469  4482 I HWUI    : Davey! duration=886ms; Flags=0, FrameTimelineVsyncId=8832, IntendedVsync=96148332187, Vsync=96448332175, InputEventId=0, HandleInputStart=96454204700, AnimationStart=96454205131, PerformTraversalsS
+   11-29 18:53:37.322  4469  4482 I HWUI    : Davey! duration=944ms; Flags=0, FrameTimelineVsyncId=8854, IntendedVsync=96464998841, Vsync=96831665493, InputEventId=0, HandleInputStart=96832810725, AnimationStart=96832811186, PerformTraversalsS
+   11-29 18:53:37.777  4469  4479 I HWUI    : Davey! duration=1046ms; Flags=0, FrameTimelineVsyncId=8884, IntendedVsync=96848332159, Vsync=97131665481, InputEventId=0, HandleInputStart=97145424491, AnimationStart=97145424971, PerformTraversals
+   11-29 18:53:37.896  4469  4479 I HWUI    : Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=8907, IntendedVsync=97148332147, Vsync=97431665469, InputEventId=0, HandleInputStart=97444545481, AnimationStart=97444545741, PerformTraversalsS
+   11-29 18:53:46.742  4469  4479 I HWUI    : Davey! duration=708ms; Flags=0, FrameTimelineVsyncId=9839, IntendedVsync=106364998445, Vsync=106698331765, InputEventId=0, HandleInputStart=106709435578, AnimationStart=106709436259, PerformTravers
+   11-29 18:55:37.653  5652  5661 I HWUI    : Davey! duration=1201ms; Flags=0, FrameTimelineVsyncId=25940, IntendedVsync=216698327365, Vsync=216998327353, InputEventId=0, HandleInputStart=216998550128, AnimationStart=216998550529, PerformTrave
+   11-29 18:55:37.828  5652  5660 I HWUI    : Davey! duration=985ms; Flags=0, FrameTimelineVsyncId=26038, IntendedVsync=217164994013, Vsync=218014993979, InputEventId=0, HandleInputStart=218027199528, AnimationStart=218027199828, PerformTraver
+   11-29 18:58:18.263  6497  6509 I HWUI    : Davey! duration=1194ms; Flags=0, FrameTimelineVsyncId=44348, IntendedVsync=377314987607, Vsync=377414987603, InputEventId=0, HandleInputStart=377432194347, AnimationStart=377432195629, PerformTrave
+== NativeLink: 8
+   11-29 18:53:47.711  4469  4712 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 18:55:37.361  5652  5693 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 18:58:17.222  6497  6574 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:00:25.923  7054  7099 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:06:55.956  8665  8713 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:09:09.142  9216  9262 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:15:41.965 10802 10842 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:18:43.117 11484 11531 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:53:28.218  4425  4425 I PERFCHECK: section: S0. NEW org.chyavorec.app and BASE org.chyavorec.app.b side by side; first launch to the catalogue, speed-profile
+   11-29 18:55:57.855  5778  5778 I PERFCHECK: section: E1. Round 1: per variant a new process on Home; News, Моето, Още, Каталог, Home first entries, then warm entries
+   11-29 18:56:20.277  6002  6002 I PERFCHECK: w28 tab-news-cold@base@r1
+   11-29 18:56:28.105  6038  6038 I PERFCHECK: w28 tab-my-cold@base@r1
+   11-29 18:56:36.184  6064  6064 I PERFCHECK: w28 tab-more-cold@base@r1
+   11-29 18:56:44.067  6088  6088 I PERFCHECK: w28 tab-catalog-cold@base@r1
+   11-29 18:56:52.679  6115  6115 I PERFCHECK: w28 tab-home@base@r1-1
+   11-29 18:57:00.994  6140  6140 I PERFCHECK: w28 tab-more@base@r1-1
+   11-29 18:57:08.770  6219  6219 I PERFCHECK: w28 tab-my@base@r1-1
+   11-29 18:57:16.344  6243  6243 I PERFCHECK: w28 tab-news@base@r1-1
+   11-29 18:57:23.935  6268  6268 I PERFCHECK: w28 tab-home@base@r1-2
+   11-29 18:57:31.989  6293  6293 I PERFCHECK: w28 tab-news@base@r1-2
+   11-29 18:57:39.717  6317  6317 I PERFCHECK: w28 tab-my@base@r1-2
+   11-29 18:57:47.279  6342  6342 I PERFCHECK: w28 tab-more@base@r1-2
+   11-29 18:57:54.838  6366  6366 I PERFCHECK: w28 tab-catalog@base@r1
+   11-29 18:58:08.273  6444  6444 I PERFCHECK: w28 tab-home@base@r1-3
+   11-29 18:58:35.323  6664  6664 I PERFCHECK: w28 tab-news-cold@x@r1
+   11-29 18:58:43.003  6699  6699 I PERFCHECK: w28 tab-my-cold@x@r1
+   11-29 18:58:51.240  6725  6725 I PERFCHECK: w28 tab-more-cold@x@r1
+   11-29 18:58:58.826  6749  6749 I PERFCHECK: w28 tab-catalog-cold@x@r1
+   11-29 18:59:07.390  6775  6775 I PERFCHECK: w28 tab-home@x@r1-1
+   11-29 18:59:15.506  6800  6800 I PERFCHECK: w28 tab-more@x@r1-1
+   11-29 18:59:23.130  6824  6824 I PERFCHECK: w28 tab-my@x@r1-1
+   11-29 18:59:30.691  6849  6849 I PERFCHECK: w28 tab-news@x@r1-1
+   11-29 18:59:38.240  6873  6873 I PERFCHECK: w28 tab-home@x@r1-2
+   11-29 18:59:46.298  6897  6897 I PERFCHECK: w28 tab-news@x@r1-2
+   11-29 18:59:53.896  6921  6921 I PERFCHECK: w28 tab-my@x@r1-2
+   11-29 19:00:01.447  6958  6958 I PERFCHECK: w28 tab-more@x@r1-2
+   11-29 19:00:09.005  6982  6982 I PERFCHECK: w28 tab-catalog@x@r1
+   11-29 19:00:17.558  7006  7006 I PERFCHECK: w28 tab-home@x@r1-3
+   11-29 19:00:22.443  7024  7024 I PERFCHECK: section: E2. Round 2: per variant a new process on Home; News, Моето, Още, Каталог, Home first entries, then warm entries
+   11-29 19:00:43.864  7190  7190 I PERFCHECK: w28 tab-news-cold@x@r2
+   11-29 19:00:51.469  7225  7225 I PERFCHECK: w28 tab-my-cold@x@r2
+   11-29 19:00:59.498  7250  7250 I PERFCHECK: w28 tab-more-cold@x@r2
+   11-29 19:01:07.163  7275  7275 I PERFCHECK: w28 tab-catalog-cold@x@r2
+   11-29 19:01:15.727  7300  7300 I PERFCHECK: w28 tab-home@x@r2-1
+   11-29 19:01:23.851  7325  7325 I PERFCHECK: w28 tab-more@x@r2-1
+   11-29 19:01:31.548  7350  7350 I PERFCHECK: w28 tab-my@x@r2-1
+   11-29 19:01:39.107  7374  7374 I PERFCHECK: w28 tab-news@x@r2-1
+   11-29 19:01:46.656  7425  7425 I PERFCHECK: w28 tab-home@x@r2-2
+   11-29 19:01:54.701  7449  7449 I PERFCHECK: w28 tab-news@x@r2-2
+   11-29 19:02:02.451  7473  7473 I PERFCHECK: w28 tab-my@x@r2-2
+   11-29 19:02:10.056  7498  7498 I PERFCHECK: w28 tab-more@x@r2-2
+   11-29 19:02:17.609  7522  7522 I PERFCHECK: w28 tab-catalog@x@r2
+   11-29 19:02:26.163  7546  7546 I PERFCHECK: w28 tab-home@x@r2-3
+   11-29 19:02:53.888  7789  7789 I PERFCHECK: w28 tab-news-cold@base@r2
+   11-29 19:03:01.516  7824  7824 I PERFCHECK: w28 tab-my-cold@base@r2
+   11-29 19:03:09.853  7852  7852 I PERFCHECK: w28 tab-more-cold@base@r2
+   11-29 19:03:17.454  7876  7876 I PERFCHECK: w28 tab-catalog-cold@base@r2
+   11-29 19:03:26.012  7901  7901 I PERFCHECK: w28 tab-home@base@r2-1
+   11-29 19:03:34.082  7926  7926 I PERFCHECK: w28 tab-more@base@r2-1
+   11-29 19:03:41.743  7952  7952 I PERFCHECK: w28 tab-my@base@r2-1
+   11-29 19:03:49.292  7978  7978 I PERFCHECK: w28 tab-news@base@r2-1
+   11-29 19:03:56.837  8002  8002 I PERFCHECK: w28 tab-home@base@r2-2
+   11-29 19:04:05.059  8026  8026 I PERFCHECK: w28 tab-news@base@r2-2
+   11-29 19:04:12.783  8051  8051 I PERFCHECK: w28 tab-my@base@r2-2
+   11-29 19:04:20.329  8075  8075 I PERFCHECK: w28 tab-more@base@r2-2
+   11-29 19:04:27.878  8099  8099 I PERFCHECK: w28 tab-catalog@base@r2
+   11-29 19:04:36.433  8124  8124 I PERFCHECK: w28 tab-home@base@r2-3
+   11-29 19:04:41.322  8142  8142 I PERFCHECK: section: E3. Round 3: per variant a new process on Home; News, Моето, Още, Каталог, Home first entries, then warm entries
+   11-29 19:05:04.680  8290  8290 I PERFCHECK: w28 tab-news-cold@base@r3
+   11-29 19:05:12.317  8326  8326 I PERFCHECK: w28 tab-my-cold@base@r3
+   11-29 19:05:20.890  8353  8353 I PERFCHECK: w28 tab-more-cold@base@r3
+   11-29 19:05:28.647  8377  8377 I PERFCHECK: w28 tab-catalog-cold@base@r3
+   11-29 19:05:37.200  8402  8402 I PERFCHECK: w28 tab-home@base@r3-1
+   11-29 19:05:45.254  8428  8428 I PERFCHECK: w28 tab-more@base@r3-1
+   11-29 19:05:52.923  8453  8453 I PERFCHECK: w28 tab-my@base@r3-1
+   11-29 19:06:00.476  8477  8477 I PERFCHECK: w28 tab-news@base@r3-1
+   11-29 19:06:08.027  8501  8501 I PERFCHECK: w28 tab-home@base@r3-2
+   11-29 19:06:16.047  8525  8525 I PERFCHECK: w28 tab-news@base@r3-2
+   11-29 19:06:23.754  8549  8549 I PERFCHECK: w28 tab-my@base@r3-2
+   11-29 19:06:31.306  8573  8573 I PERFCHECK: w28 tab-more@base@r3-2
+   11-29 19:06:38.852  8597  8597 I PERFCHECK: w28 tab-catalog@base@r3
+   11-29 19:06:47.402  8622  8622 I PERFCHECK: w28 tab-home@base@r3-3
+   11-29 19:07:13.889  8796  8796 I PERFCHECK: w28 tab-news-cold@x@r3
+   11-29 19:07:21.542  8831  8831 I PERFCHECK: w28 tab-my-cold@x@r3
+   11-29 19:07:29.498  8858  8858 I PERFCHECK: w28 tab-more-cold@x@r3
+   11-29 19:07:37.116  8882  8882 I PERFCHECK: w28 tab-catalog-cold@x@r3
+   11-29 19:07:45.669  8908  8908 I PERFCHECK: w28 tab-home@x@r3-1
+   11-29 19:07:53.643  8947  8947 I PERFCHECK: w28 tab-more@x@r3-1
+   11-29 19:08:06.137  8992  8992 I PERFCHECK: w28 tab-my@x@r3-1
+   11-29 19:08:13.693  9019  9019 I PERFCHECK: w28 tab-news@x@r3-1
+   11-29 19:08:21.242  9043  9043 I PERFCHECK: w28 tab-home@x@r3-2
+   11-29 19:08:29.350  9067  9067 I PERFCHECK: w28 tab-news@x@r3-2
+   11-29 19:08:37.035  9091  9091 I PERFCHECK: w28 tab-my@x@r3-2
+   11-29 19:08:44.586  9115  9115 I PERFCHECK: w28 tab-more@x@r3-2
+   11-29 19:08:52.134  9139  9139 I PERFCHECK: w28 tab-catalog@x@r3
+   11-29 19:09:00.725  9164  9164 I PERFCHECK: w28 tab-home@x@r3-3
+   11-29 19:09:05.542  9182  9182 I PERFCHECK: section: E4. Round 4: per variant a new process on Home; News, Моето, Още, Каталог, Home first entries, then warm entries
+   11-29 19:09:27.146  9332  9332 I PERFCHECK: w28 tab-news-cold@x@r4
+   11-29 19:09:34.932  9367  9367 I PERFCHECK: w28 tab-my-cold@x@r4
+   11-29 19:09:42.157  9394  9394 I PERFCHECK: w28 tab-more-cold@x@r4
+   11-29 19:09:49.989  9418  9418 I PERFCHECK: w28 tab-catalog-cold@x@r4
+   11-29 19:09:58.543  9443  9443 I PERFCHECK: w28 tab-home@x@r4-1
+   11-29 19:10:06.649  9468  9468 I PERFCHECK: w28 tab-more@x@r4-1
+   11-29 19:10:14.243  9492  9492 I PERFCHECK: w28 tab-my@x@r4-1
+   11-29 19:10:21.800  9516  9516 I PERFCHECK: w28 tab-news@x@r4-1
+   11-29 19:10:29.353  9540  9540 I PERFCHECK: w28 tab-home@x@r4-2
+   11-29 19:10:37.507  9564  9564 I PERFCHECK: w28 tab-news@x@r4-2
+   11-29 19:10:45.160  9588  9588 I PERFCHECK: w28 tab-my@x@r4-2
+   11-29 19:10:52.710  9612  9612 I PERFCHECK: w28 tab-more@x@r4-2
+   11-29 19:11:00.279  9636  9636 I PERFCHECK: w28 tab-catalog@x@r4
+   11-29 19:11:08.833  9660  9660 I PERFCHECK: w28 tab-home@x@r4-3
+   11-29 19:11:38.370  9892  9892 I PERFCHECK: w28 tab-news-cold@base@r4
+   11-29 19:11:46.174  9928  9928 I PERFCHECK: w28 tab-my-cold@base@r4
+   11-29 19:11:54.311  9955  9955 I PERFCHECK: w28 tab-more-cold@base@r4
+   11-29 19:12:02.017  9979  9979 I PERFCHECK: w28 tab-catalog-cold@base@r4
+   11-29 19:12:10.574 10004 10004 I PERFCHECK: w28 tab-home@base@r4-1
+   11-29 19:12:18.509 10029 10029 I PERFCHECK: w28 tab-more@base@r4-1
+   11-29 19:12:26.072 10054 10054 I PERFCHECK: w28 tab-my@base@r4-1
+   11-29 19:12:33.663 10080 10080 I PERFCHECK: w28 tab-news@base@r4-1
+   11-29 19:12:41.215 10104 10104 I PERFCHECK: w28 tab-home@base@r4-2
+   11-29 19:12:48.789 10128 10128 I PERFCHECK: w28 tab-news@base@r4-2
+   11-29 19:12:56.658 10152 10152 I PERFCHECK: w28 tab-my@base@r4-2
+   11-29 19:13:04.225 10177 10177 I PERFCHECK: w28 tab-more@base@r4-2
+   11-29 19:13:11.783 10212 10212 I PERFCHECK: w28 tab-catalog@base@r4
+   11-29 19:13:25.161 10256 10256 I PERFCHECK: w28 tab-home@base@r4-3
+   11-29 19:13:29.689 10275 10275 I PERFCHECK: section: E5. Round 5: per variant a new process on Home; News, Моето, Още, Каталог, Home first entries, then warm entries
+   11-29 19:13:51.134 10426 10426 I PERFCHECK: w28 tab-news-cold@base@r5
+   11-29 19:13:58.747 10461 10461 I PERFCHECK: w28 tab-my-cold@base@r5
+   11-29 19:14:07.221 10488 10488 I PERFCHECK: w28 tab-more-cold@base@r5
+   11-29 19:14:14.862 10512 10512 I PERFCHECK: w28 tab-catalog-cold@base@r5
+   11-29 19:14:23.416 10538 10538 I PERFCHECK: w28 tab-home@base@r5-1
+   11-29 19:14:31.593 10563 10563 I PERFCHECK: w28 tab-more@base@r5-1
+   11-29 19:14:39.197 10587 10587 I PERFCHECK: w28 tab-my@base@r5-1
+   11-29 19:14:46.746 10612 10612 I PERFCHECK: w28 tab-news@base@r5-1
+   11-29 19:14:54.294 10636 10636 I PERFCHECK: w28 tab-home@base@r5-2
+   11-29 19:15:02.207 10660 10660 I PERFCHECK: w28 tab-news@base@r5-2
+   11-29 19:15:09.794 10684 10684 I PERFCHECK: w28 tab-my@base@r5-2
+   11-29 19:15:17.343 10708 10708 I PERFCHECK: w28 tab-more@base@r5-2
+   11-29 19:15:24.891 10732 10732 I PERFCHECK: w28 tab-catalog@base@r5
+   11-29 19:15:33.443 10756 10756 I PERFCHECK: w28 tab-home@base@r5-3
+   11-29 19:16:02.025 10923 10923 I PERFCHECK: w28 tab-news-cold@x@r5
+   11-29 19:16:09.690 10958 10958 I PERFCHECK: w28 tab-my-cold@x@r5
+   11-29 19:16:17.767 10984 10984 I PERFCHECK: w28 tab-more-cold@x@r5
+   11-29 19:16:25.461 11008 11008 I PERFCHECK: w28 tab-catalog-cold@x@r5
+   11-29 19:16:34.018 11034 11034 I PERFCHECK: w28 tab-home@x@r5-1
+   11-29 19:16:41.956 11059 11059 I PERFCHECK: w28 tab-more@x@r5-1
+   11-29 19:16:49.748 11085 11085 I PERFCHECK: w28 tab-my@x@r5-1
+   11-29 19:16:57.342 11109 11109 I PERFCHECK: w28 tab-news@x@r5-1
+   11-29 19:17:04.890 11133 11133 I PERFCHECK: w28 tab-home@x@r5-2
+   11-29 19:17:12.917 11157 11157 I PERFCHECK: w28 tab-news@x@r5-2
+   11-29 19:17:20.627 11181 11181 I PERFCHECK: w28 tab-my@x@r5-2
+   11-29 19:17:28.173 11206 11206 I PERFCHECK: w28 tab-more@x@r5-2
+   11-29 19:17:35.725 11231 11231 I PERFCHECK: w28 tab-catalog@x@r5
+   11-29 19:17:44.281 11256 11256 I PERFCHECK: w28 tab-home@x@r5-3
+   11-29 19:17:49.319 11274 11274 I PERFCHECK: section: EV. Visual: the tab entries recorded at 8 frames/s
+   11-29 19:18:09.885 11422 11422 I PERFCHECK: tab-news-base
+   11-29 19:18:20.335 11441 11441 I PERFCHECK: tab-more-base
+   11-29 19:18:30.351 11457 11457 I PERFCHECK: tab-home-base
+   11-29 19:18:59.773 11595 11595 I PERFCHECK: tab-news-x
+   11-29 19:19:10.087 11614 11614 I PERFCHECK: tab-more-x
+   11-29 19:19:20.141 11624 11624 I PERFCHECK: tab-home-x
+   11-29 19:19:29.434 11638 11638 I PERFCHECK: section: Z. The table: main-thread CPU Running per doFrame, by interaction and variant

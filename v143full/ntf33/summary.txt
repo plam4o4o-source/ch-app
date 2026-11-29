@@ -1,0 +1,98 @@
+part ntf33; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+base for this part: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest)
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4143 ms
+## NG1. A quick swipe down that starts on a row at the top of a list: does it open the row? 1.2.36, then 1.2.35
+SWIPE new Settings, down from 25% to 75% of the height in 200 ms: nothing opened
+SWIPE new Settings, down from 25% to 75% of the height in 80 ms: nothing opened
+SWIPE new Settings, down from 25% to 75% of the height in 600 ms: nothing opened
+SWIPE new Settings, down from 30% to 60% of the height in 120 ms: nothing opened
+SWIPE new Settings, down from 22% to 80% of the height in 300 ms: nothing opened
+SWIPE new Още, down from 30% to 75% in 200 ms: nothing opened
+SWIPE new Още, down from 30% to 75% in 80 ms: nothing opened
+SWIPE new Каталог, down from 45% to 85% in 200 ms: nothing opened
+SWIPE new Каталог, down from 45% to 85% in 80 ms: nothing opened
+installed base: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682818;  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.42 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+SWIPE base Settings, down from 25% to 75% of the height in 200 ms: nothing opened
+SWIPE base Settings, down from 25% to 75% of the height in 80 ms: nothing opened
+SWIPE base Settings, down from 25% to 75% of the height in 600 ms: nothing opened
+SWIPE base Settings, down from 30% to 60% of the height in 120 ms: nothing opened
+SWIPE base Settings, down from 22% to 80% of the height in 300 ms: nothing opened
+SWIPE base Още, down from 30% to 75% in 200 ms: nothing opened
+SWIPE base Още, down from 30% to 75% in 80 ms: nothing opened
+SWIPE base Каталог, down from 45% to 85% in 200 ms: nothing opened
+SWIPE base Каталог, down from 45% to 85% in 80 ms: nothing opened
+installed new: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886;  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## NG2. Settings › Избери известията: the weekly digest switch (permission granted)
+NOTIF screen: text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събития" text="Напомняния за събития" text="Срокове за връщане" text="Наближаващ или изтекъл срок на заета книга" text="Отново на рафта" text="Книги от „Искам да прочета“, които отново са на рафта" text="Седмичен преглед" text="Едно тихо известие в неделя вечер: събития, нови книги и новини — само ако има нещо. Изключено по подразбиране." text="Напомняне „Утре“" text="Ден преди събитие на читалището с начален час — едно кратко известие. Изключено по подразбиран
+DIGEST row before: 'Седмичен преглед': checked=false (node itself/ancestor, clickable=true); sections row absent
+DIGEST after the tap: 'Седмичен преглед': checked=true (node itself/ancestor, clickable=true); fg org.chyavorec.app/org.chyavorec.app.MainActivity; texts: text="Седмичен преглед" text="Едно тихо известие в неделя вечер: събития, нови книги и новини — само ако има нещо. Изключено по подразбиране." text="Ограничават реда „Нови на рафта“ в прегледа. Без избор — всички нови книги." 
+below the digest row: text="Събития" text="Напомняния за събития" text="Срокове за връщане" text="Наближаващ или изтекъл срок на заета книга" text="Отново на рафта" text="Книги от „Искам да прочета“, които отново са на рафта" text="Седмичен преглед" text="Едно тихо известие в неделя вечер: събития, нови книги и новини — само ако има нещо. Изключено по подразбиране." text="Любими раздели" text="Ограничават реда „Нови на рафта“ в прегледа. Без избор — всички нови книги." text="Общ отдел" text="Философия. Психология" te
+favourite sections: text="Събития" text="Напомняния за събития" text="Срокове за връщане" text="Наближаващ или изтекъл срок на заета книга" text="Отново на рафта" text="Книги от „Искам да прочета“, които отново са на рафта" text="Седмичен преглед" text="Едно тихо известие в неделя вечер: събития, нови книги и новини — само ако има нещо. Изключено по подразбиране." text="Любими раздели" text="Ограничават реда „Нови на
+## NG3. The same switch without the notification permission (revoked, flags cleared): is the system prompt shown?
+permission now: android.permission.POST_NOTIFICATIONS: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+NOTIF screen without the permission: text="Известията са изключени за приложението — нищо от изброеното долу няма да се показва." text="Отвори настройките" text="Известията се подготвят на самото устройство — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на приложението" text="Новини" text="Нова публикация в сайта" text="Събития" text="Напомняния за събития" text="Ср
+DIGEST row (no permission): 'Седмичен преглед': checked=true (node itself/ancestor, clickable=true)
+DIGEST switched off first: 'Седмичен преглед': checked=false (node itself/ancestor, clickable=true)
+after the tap: fg com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity; text="Allow Chitalishte Yavorets to send you notifications?" text="Allow" text="Don’t allow" 
+system prompt → Allow; permission android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]; DIGEST row: 'Седмичен преглед': checked=true (node itself/ancestor, clickable=true)
+DIGEST row before the clock jump: 'Седмичен преглед': checked=true (node itself/ancestor, clickable=true)
+## NG4. Digest notification: the clock jumps to Sunday 6 Dec 2026 18:30 (also Никулден), the periodic worker runs
+device date before: Sun Nov 29 18:33:51 UTC 2026; tz Etc/UTC
+device date now: Sun Dec  6 18:30:06 UTC 2026
+jobs: 0 4 
+jobscheduler run -f 0: Running job [FORCED]
+jobscheduler run -f 4: Running job [FORCED]
+NOTIF id=510 channel=digest title=String (Тази седмица в Яворец) text=String (1 събитие · 3 нови книги) template=String (android.app.Notification$BigTextStyle) picture=NO largeIcon=yes actions=1 ['Нови книги']
+NOTIF total for org.chyavorec.app: 1
+SHADE digest expanded: buttons []; big picture view no; text="On" content-desc="Internet,AndroidWifi" text="Internet" text="On" content-desc="Bluetooth." text="Bluetooth" text="Flashlight" text="Off" content-desc="Do Not Disturb." text="Do Not Disturb" text="Silent" content-desc="Clear all silent notifications" text="Тази седмица в Яворец" text="•" text="now" text="1 събити
+DIGEST logcat: ; FATAL(any process)=0 of the app=0 ANR=0
+## NG5. Никулден (6 Dec): the greeting on Home, „Честитка“, the composer, share as an image
+HOME on 6 Dec: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Никулден!" text="Ден на рибарите и моряците. Честит имен ден на всички, които празнуват!" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 16 октомври 2026" text="Фолклорно пътешествие из Пиринска, Родопска и Тракийска област в Яворец." 
+GREETING: no „Честитка“ on Home on 6 Dec: content-desc="Снимка 1 от 1 – Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" content-desc="Затвори" text="1 / 1" content-desc="Сподели" content-desc="Отвори в сайта" 
+WARN: tab bar not reached
+NG part: FATAL(any process)=0 of the app=0 ANR=0; FATAL lines in the whole log: 0
+contact sheets: 5 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+WARN: tab bar not reached
+WARN: Settings not found
+APP W/E lines (pids ['5347', '9088', '10102', '11122', '13143']): 41 in 11 groups
+       6  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       5  W/Parcel: Expecting binder but got null!
+       5  W/Gralloc4: allocator #.x is not supported
+       5  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ef#b#a-d#f#-#a-b#c-edf#f#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#a#-#f#c-#d#-#bc-#ea#c#c#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#df#b#ee-#dd#-#a-#b#e-ef#fe#dcf, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void de#.k()(r#-map-id-aca#eab#aedba#ac#b
+contact sheets: 6 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5347', '9088', '10102', '11122', '13143']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 49
+   skipped-frames events=49 max=104 total=2352
+== Davey: 73
+   davey events=73 max=2803ms median=967ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'SIGNAL': 1} → crashes.txt

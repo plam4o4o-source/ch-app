@@ -1,0 +1,5 @@
+Status: ok LaunchState: COLD TotalTime: 3323 WaitTime: 3413  | Fully drawn org.chyavorec.app/.MainActivity: +3s870ms
+Status: ok LaunchState: COLD TotalTime: 3378 WaitTime: 3380  | Fully drawn org.chyavorec.app/.MainActivity: +3s833ms
+Status: ok LaunchState: COLD TotalTime: 2997 WaitTime: 2999  | Fully drawn org.chyavorec.app/.MainActivity: +3s502ms
+Status: ok LaunchState: COLD TotalTime: 3683 WaitTime: 3684  | Fully drawn org.chyavorec.app/.MainActivity: +4s139ms
+Status: ok LaunchState: COLD TotalTime: 2970 WaitTime: 3005  | Fully drawn org.chyavorec.app/.MainActivity: +3s226ms

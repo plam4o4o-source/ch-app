@@ -1,0 +1,51 @@
+app pids seen: ['5334', '6482', '12947', '17206', '22143', '26013', '26669', '29798', '30465', '32222']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 38
+   skipped-frames events=38 max=115 total=1883
+   11-29 18:24:49.924  5334  5334 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:50.922  5334  5334 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:53.137  5334  5334 I Choreographer: Skipped 115 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:55.007  5334  5334 I Choreographer: Skipped 77 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:56.354  5334  5334 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:06.679  5334  5334 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:08.444  5334  5334 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:09.003  5334  5334 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:50.401  6482  6482 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:51.131  6482  6482 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:53.121  6482  6482 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:54.529  6482  6482 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+== Davey: 69
+   davey events=69 max=3284ms median=870ms
+   11-29 18:24:53.670  5334  5374 I OpenGLRenderer: Davey! duration=3284ms; Flags=1, FrameTimelineVsyncId=6725, IntendedVsync=97347653496, Vsync=98314320124, InputEventId=0, HandleInputStart=98320115252, AnimationStart=98320116039, PerformTrav
+   11-29 18:24:54.874  5334  5374 I OpenGLRenderer: Davey! duration=1061ms; Flags=0, FrameTimelineVsyncId=7263, IntendedVsync=100564320034, Vsync=100647653364, InputEventId=0, HandleInputStart=100654500628, AnimationStart=100654500911, Perform
+   11-29 18:24:54.952  5334  5374 I OpenGLRenderer: Davey! duration=963ms; Flags=0, FrameTimelineVsyncId=7287, IntendedVsync=100664320030, Vsync=101097653346, InputEventId=0, HandleInputStart=101107508482, AnimationStart=101107508804, PerformT
+   11-29 18:24:55.711  5334  5345 I OpenGLRenderer: Davey! duration=1836ms; Flags=0, FrameTimelineVsyncId=7354, IntendedVsync=101114320012, Vsync=102397653294, InputEventId=0, HandleInputStart=102405908835, AnimationStart=102405909595, Perform
+   11-29 18:24:56.504  5334  5374 I OpenGLRenderer: Davey! duration=1042ms; Flags=0, FrameTimelineVsyncId=7560, IntendedVsync=102447653292, Vsync=102780986612, InputEventId=0, HandleInputStart=102783801183, AnimationStart=102783801753, Perform
+   11-29 18:24:56.814  5334  5374 I OpenGLRenderer: Davey! duration=803ms; Flags=0, FrameTimelineVsyncId=7639, IntendedVsync=103164319930, Vsync=103747653240, InputEventId=0, HandleInputStart=103752266913, AnimationStart=103752267589, PerformT
+   11-29 18:25:07.364  5334  5472 I OpenGLRenderer: Davey! duration=1540ms; Flags=0, FrameTimelineVsyncId=8670, IntendedVsync=112847652876, Vsync=112964319538, InputEventId=0, HandleInputStart=112980863931, AnimationStart=112980864358, Perform
+   11-29 18:25:07.365  5334  5472 I OpenGLRenderer: Davey! duration=1230ms; Flags=0, FrameTimelineVsyncId=8691, IntendedVsync=112997652870, Vsync=114064319494, InputEventId=0, HandleInputStart=114077831726, AnimationStart=114077832228, Perform
+   11-29 18:25:07.814  5334  5472 I OpenGLRenderer: Davey! duration=782ms; Flags=0, FrameTimelineVsyncId=8802, IntendedVsync=114097663924, Vsync=114580997180, InputEventId=0, HandleInputStart=114593207520, AnimationStart=114593208262, PerformT
+   11-29 18:25:08.829  5334  5472 I OpenGLRenderer: Davey! duration=808ms; Flags=0, FrameTimelineVsyncId=8910, IntendedVsync=114647652804, Vsync=114764319466, InputEventId=0, HandleInputStart=114769614270, AnimationStart=114769614617, PerformT
+   11-29 18:25:09.034  5334  5472 I OpenGLRenderer: Davey! duration=1035ms; Flags=0, FrameTimelineVsyncId=8957, IntendedVsync=114780986132, Vsync=115214319448, InputEventId=0, HandleInputStart=115215816286, AnimationStart=115215816866, Perform
+   11-29 18:25:09.426  5334  5472 I OpenGLRenderer: Davey! duration=769ms; Flags=0, FrameTimelineVsyncId=9119, IntendedVsync=115847652756, Vsync=116397652734, InputEventId=0, HandleInputStart=116404770153, AnimationStart=116404770850, PerformT
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:24:48.373  5316  5316 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:26:13.688  6782  6782 I PERFCHECK: section: T-font130. All screens 1080x2400 px, density 420, font_scale 1.3, night no, app locale [bg-BG], rotation 0
+   11-29 18:39:03.255 13082 13082 I PERFCHECK: section: NP-font130 brief. New screens 1080x2400 px, density 420, font_scale 1.3, night no, app locale [bg-BG], rotation 0
+   11-29 18:39:03.292 13085 13085 I PERFCHECK: np-font130
+   11-29 18:40:45.798 13954 13954 I PERFCHECK: np-read-font130
+   11-29 18:46:21.420 17329 17329 I PERFCHECK: section: T-w320dp. All screens 1080x2400 px, density 540, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   11-29 18:57:57.750 22283 22283 I PERFCHECK: section: NP-w320dp brief. New screens 1080x2400 px, density 540, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   11-29 18:57:57.826 22286 22286 I PERFCHECK: np-w320dp
+   11-29 18:59:38.742 23130 23130 I PERFCHECK: np-read-w320dp
+   11-29 19:06:25.782 26796 26796 I PERFCHECK: section: NP-tablet-portrait brief. New screens 1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   11-29 19:06:25.822 26799 26799 I PERFCHECK: np-tablet-portrait
+   11-29 19:08:05.334 27593 27593 I PERFCHECK: np-read-tablet-portrait
+   11-29 19:14:13.897 30592 30592 I PERFCHECK: section: NP-tablet-landscape brief. New screens 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   11-29 19:14:13.915 30595 30595 I PERFCHECK: np-tablet-landscape
+   11-29 19:15:15.744 31049 31049 I PERFCHECK: np-read-tablet-landscape
+   11-29 19:19:09.396   663   663 I PERFCHECK: section: TA. Accessibility over the tours
+   11-29 19:19:19.806   747   747 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

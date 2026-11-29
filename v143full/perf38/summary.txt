@@ -1,0 +1,155 @@
+part perf38; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15700 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+## P0. Fresh install of new (1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chy), first launch, catalogue, a card by hand
+installed new: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886;  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+CARD added 'TEST-12345': text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="—" text="Читателски № TEST-12345" content-desc="Баркод на карта TEST-12345" text="Покажи картата" text="Номерът е въведен от теб и не е проверен от библиотеката. Пази се шифрован само на това устрой
+## P1. CPU and frames at rest (30 s after opening, then a 15 s window): Home after a cold start (~45 s), the card, fullscreen card, Още, Моето, quiz, timeline
+IDLE home38-new (15 s, no input): frames +0; cpu=0.0% (ticks 0 in 15 s; 100 ticks = 1 cpu-s) threads: none; pid 7361
+IDLE card38-new (15 s, no input): frames +0; cpu=0.2% (ticks 3 in 15 s; 100 ticks = 1 cpu-s) threads: g.chyavorec.app=0.2%; pid 7361
+IDLE cardfull38-new (15 s, no input): frames +0; cpu=0.1% (ticks 2 in 15 s; 100 ticks = 1 cpu-s) threads: g.chyavorec.app=0.1%; pid 7361
+IDLE more38-new (15 s, no input): frames +0; cpu=0.0% (ticks 0 in 15 s; 100 ticks = 1 cpu-s) threads: none; pid 7361
+IDLE my38-new (15 s, no input): frames +0; cpu=0.0% (ticks 0 in 15 s; 100 ticks = 1 cpu-s) threads: none; pid 7361
+IDLE quiz38-new (15 s, no input): frames +0; cpu=0.0% (ticks 0 in 15 s; 100 ticks = 1 cpu-s) threads: none; pid 7361
+IDLE timeline38-new (15 s, no input): frames +0; cpu=0.0% (ticks 0 in 15 s; 100 ticks = 1 cpu-s) threads: none; pid 7361
+## P2. Jank (animations ON, 1080x2400): Home, Още, Моето, timeline, quiz answering
+GFX p38-new-home-scroll frames=   67  janky=66 (98.51%)  p50=250ms p90=400ms p95=400ms p99=500ms  slowUI=40 slowDraw=66 highInput=1
+  GFXMEM p38-new-home-scroll: pipeline: Skia (OpenGL); GPU total: 44211592 bytes, 42.16 MB (35.08 MB is purgeable); textures: 4.76 MB (8 entries) | 5.71 MB (35 entries) | 6.94 MB (27 entries); frames: 67
+  FS p38-new-home-scroll: n=66 slowest=630.9ms (frame #9; ui 189.3 rt 169.3 issue 51.0 flags 0) first5=[132, 386, 417, 523, 506] >32ms=66 >64ms=65 >100ms=64 span=10600ms
+  p38-new-home-scroll HIST: frames=67 slowest-bucket=500ms ≥50ms=67 ≥100ms=64 ≥200ms=46 ≥500ms=1
+GFX p38-new-more frames=   77  janky=77 (100.00%)  p50=200ms p90=300ms p95=550ms p99=650ms  slowUI=40 slowDraw=77 highInput=0
+  GFXMEM p38-new-more: pipeline: Skia (OpenGL); GPU total: 60117512 bytes, 57.33 MB (52.75 MB is purgeable); textures: 1.76 MB (3 entries) | 4.64 MB (60 entries) | 6.94 MB (27 entries); frames: 77
+  FS p38-new-more: n=72 slowest=769.5ms (frame #38; ui 450.9 rt 205.8 issue 66.5 flags 0) first5=[40, 62, 132, 240, 145] >32ms=72 >64ms=69 >100ms=65 span=11033ms
+  p38-new-more HIST: frames=77 slowest-bucket=650ms ≥50ms=75 ≥100ms=67 ≥200ms=41 ≥500ms=6
+GFX p38-new-my   frames=    0  janky=0 (0.00%)  p50=4950ms p90=4950ms p95=4950ms p99=4950ms  slowUI=0 slowDraw=0 highInput=0
+  GFXMEM p38-new-my: pipeline: Skia (OpenGL); GPU total: 40560952 bytes, 38.68 MB (35.31 MB is purgeable); textures: 4.28 MB (50 entries) | 5.56 MB (15 entries); frames: 0
+  FS p38-new-my: no frames
+  p38-new-my HIST: frames=0 slowest-bucket=0ms ≥50ms=0 ≥100ms=0 ≥200ms=0 ≥500ms=0
+GFX p38-new-timeline frames=  113  janky=108 (95.58%)  p50=150ms p90=250ms p95=250ms p99=300ms  slowUI=64 slowDraw=108 highInput=7
+  GFXMEM p38-new-timeline: pipeline: Skia (OpenGL); GPU total: 88055384 bytes, 83.98 MB (80.85 MB is purgeable); textures: 1.01 MB (69 entries) | 5.19 MB (12 entries); frames: 113
+  FS p38-new-timeline: n=113 slowest=428.7ms (frame #78; ui 126.6 rt 178.9 issue 92.6 flags 0) first5=[52, 61, 126, 223, 272] >32ms=112 >64ms=101 >100ms=98 span=11367ms
+  p38-new-timeline HIST: frames=113 slowest-bucket=300ms ≥50ms=104 ≥100ms=92 ≥200ms=37 ≥500ms=0
+GFX p38-new-quizflow frames=  138  janky=136 (98.55%)  p50=89ms p90=150ms p95=200ms p99=200ms  slowUI=43 slowDraw=136 highInput=3
+  GFXMEM p38-new-quizflow: pipeline: Skia (OpenGL); GPU total: 10991605 bytes, 10.48 MB (5.74 MB is purgeable); textures: 637.93 KB (42 entries) | 2.00 MB (2 entries); frames: 138
+## P3. Memory: 12 cycles over Още/Моето/quiz/timeline/card/embroidery, then a full tour
+MEM new-c00 (raw)    PSS=61991KB  Java=8428KB  Native=24252KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=23)  RSS=145420KB  Views=7 Activities=1
+MEM new-c00 (trimmed) PSS=65884KB  Java=8880KB  Native=24204KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=23)  RSS=153272KB  Views=7 Activities=1
+MEM new-c04 (raw)    PSS=75379KB  Java=15004KB  Native=27480KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=21)  RSS=167912KB  Views=10 Activities=1
+MEM new-c04 (trimmed) PSS=67935KB  Java=8736KB  Native=26312KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=21)  RSS=160468KB  Views=10 Activities=1
+MEM new-c08 (raw)    PSS=70237KB  Java=10252KB  Native=25824KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=23)  RSS=163848KB  Views=10 Activities=1
+MEM new-c08 (trimmed) PSS=68652KB  Java=8720KB  Native=25772KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=23)  RSS=162264KB  Views=10 Activities=1
+MEM new-c12 (raw)    PSS=69466KB  Java=9488KB  Native=26108KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=21)  RSS=164440KB  Views=10 Activities=1
+MEM new-c12 (trimmed) PSS=68754KB  Java=8796KB  Native=26096KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=21)  RSS=163728KB  Views=10 Activities=1
+## T-perf-new. All screens (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
+CAP perf-new/01-home: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+CAP perf-new/01b-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Последни новини · БИБЛИОТЕКА · · 25 ноември 2026 · Ден на четенето 2026 – „Чете · Моите книги · Читателска карта
+CAP perf-new/01c-home-3: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=38 ellipsized=0 | Последни новини · Ден на четенето 2026 – „Чете · Моите книги · Читателска карта · Искам да прочета · Контакти
+CAP perf-new/01d-home-4: targets=19 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | БИБЛИОТЕКА · Нови постъпления · Към каталога · Затворено · отваря утре в 08 · Дъхът на спомените — том 3 · Гласът на реката
+CAP perf-new/01e-search-12: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | 12 · Лента за търсене · Назад · Изчисти · Всички · Книги
+CAP perf-new/02-catalog: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Търси книга, новина, събитие · Сканирай баркод · 29 ноември 2026 · + 13 Недел · Последни новини · БИБЛИОТЕКА
+CAP perf-new/02g-search-12: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | 12 · Лента за търсене · Назад · Изчисти · Всички · Книги
+CAP perf-new/03-book: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Спомен за здрача · Веска Пенчева · Не е на рафта · Наличност към 09.11.2026 · Затворено · отваря утре в 08 · Искам да прочета
+CAP perf-new/03b-book-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Попитай библиотеката · Кажи ми, когато е на рафта · Библиографски данни · Издателство · Сиела, Русе · Година
+CAP perf-new/03c-book-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Попитай библиотеката · Кажи ми, когато е на рафта · Библиографски данни · Издателство · Сиела, Русе · Година
+CAP perf-new/04-surprise: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Предложение: Талисманът — Сп · Още една · Към книгата · Затвори
+CAP perf-new/05-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Вход · БИБЛИОТЕКА · Читателска карта · Въведена от теб карта · Моите книги · Заети книги и срокове за връ
+CAP perf-new/05b-my-2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Вход · БИБЛИОТЕКА · Читателска карта · Въведена от теб карта · Моите книги · Заети книги и срокове за връ
+CAP perf-new/06-card: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · — · Читателски № TEST-12345 · Баркод на карта TEST-12345 · Покажи картата
+CAP perf-new/06b-card-full: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · — · Читателски № TEST-12345 · Баркод на карта TEST-12345
+CAP perf-new/07-want: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Списъкът е празен · Отбележи книга с „Искам да п · Назад · Искам да прочета
+CAP perf-new/08-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP perf-new/08b-news-2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=27 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP perf-new/09-article: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Групата за народни танци при · СЪБИТИЕ  ·  25 юли 2026 · Групата за народни танци при · Групата за народни танци при · Режим за четене · Аа
+CAP perf-new/09b-article-2: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Групата за народни танци при · СЪБИТИЕ  ·  25 юли 2026 · Групата за народни танци при · Групата за народни танци при · Режим за четене · Аа
+CAP perf-new/09c-reader-sheet: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=1 | front: app | texts=15 ellipsized=0 | Затваряне на таблицата · Манипулатор за преместване с · Режим за четене · Размер на шрифта · Аа · Малък шрифт
+CAP perf-new/09d-share-sheet: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=1 | front: app | texts=7 ellipsized=1 [Карта с QR код — за Instagram,] | Затваряне на таблицата · Манипулатор за преместване с · Сподели · Сподели като картинка · Карта с QR код — за Instagra · Сподели връзката
+CAP perf-new/10-calendar: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=40 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP perf-new/11-event: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Вторник, 1 декември 2026, сл · Световен ден за борба срещу  · Събитие от годишния календар · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Добави в календара
+CAP perf-new/11b-event-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Вторник, 1 декември 2026, сл · Световен ден за борба срещу  · Събитие от годишния календар · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Добави в календара
+CAP perf-new/11c-event-share: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=1 | front: app | texts=7 ellipsized=1 [Карта с QR код — за Instagram,] | Затваряне на таблицата · Манипулатор за преместване с · Сподели · Сподели като картинка · Карта с QR код — за Instagra · Сподели връзката
+CAP perf-new/12-more: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | ЧИТАЛИЩЕТО · Съобщения · Съобщения и покани от читали · Събития · Календар на читалището · Дейности
+CAP perf-new/12b-more-2: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=25 ellipsized=0 | Снимки от сайта · Стари снимки за фотоархива · Документи и архив · Устав, отчети, юбилейният ве · Контакти · Адрес, телефон, местоположен
+CAP perf-new/13-gallery: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | 30 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 6 снимки · Клуб за народни танци
+CAP perf-new/14-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP perf-new/15-viewer: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP perf-new/16-contacts: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=28 ellipsized=0 | НЧ „Васил Левски – 1922“ · Изпрати имейл на читалището · Имейл · Покажи читалището на картата · Карта · Отвори сайта на читалището
+CAP perf-new/16b-contacts-2: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Лица за контакт · Председател: Пламен Христов · Секретар: Даниела Цвяткова · Имейл · chitalishte_yavorec@abv.bg · Работно време
+CAP perf-new/17-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 4. · Декларация за частни интерес · Декларацията за частни интер · Отвори с приложение за PDF: 
+CAP perf-new/17b-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 4. · Декларация за частни интерес · Декларацията за частни интер · Отвори с приложение за PDF: 
+CAP perf-new/18-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP perf-new/18b-settings-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Чисто черен фон в тъмната те · Цветове от тапета · Цветовете на телефона, взети · Език · Български · Сезонни украси
+CAP perf-new/18c-settings-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Разклащане за „Изненадай ме“ · Разклати телефона в каталога · УИДЖЕТИ · Добави уиджета „Читалище Яво · Срокове за връщане, следващо · Добави „Книга на деня“
+CAP perf-new/18d-settings-4: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=15 ellipsized=0 | Заемания, събития, съобщения · ОБНОВЛЕНИЯ · Автоматично обновяване · Проверка при отваряне и два  · Провери за нова версия · Версия 1.2.43
+CAP perf-new/18e-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Размер на текста · Умножава размера на шрифта о · Малък · Стандартен · Голям · Много голям
+CAP perf-new/18f-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
+CAP perf-new/18g-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
+CAP perf-new/18h-notifications: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
+CAP perf-new/18i-privacy-policy: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Виж и: Политика за поверител · Последна актуализация: 22 но · Кой обработва данните · Приложението „Читалище Яворе · Принцип · Приложението събира възможно
+CAP perf-new/18j-terms: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Предназначение · Приложението предоставя инфо · Съдържание · Новините, събитията, снимкит · Наличност на книгите · Наличността в каталога е инф
+CAP perf-new/18k-about: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Читалище Яворец · НЧ „Васил Левски – 1922“ · Версия 1.2.43 (2000300) · Официалното мобилно приложен · Откъде идват данните · Новини, събития, снимки, док
+CAP perf-new/18l-diagnostics: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Тук приложението записва тех · Сподели · Изчисти · Бързодействие · Времената на стартиране и пл · Версия 1.2.43 (2000300)
+CAP perf-new/18m-diagnostics-2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Тук приложението записва тех · Сподели · Изчисти · Бързодействие · Времената на стартиране и пл · Версия 1.2.43 (2000300)
+CAP perf-new/19-login: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход за читатели · Читателски номер · ПИН (от библиотеката) · Покажи ПИН-а
+CAP perf-new/20-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+CAP perf-new/20b-scan-manual: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+TOUR perf-new: A11Y AGG: 51 screens analysed, 0 dumps failed; totals MISSING=10 DOUBLE=0 SAME-LABEL=3 SMALL(<48dp)=17
+MEM new-after-tour (raw) PSS=123698KB  Java=27544KB  Native=62244KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=17)  RSS=217528KB  Views=12 Activities=1
+MEM new-after-tour (trimmed) PSS=104887KB  Java=12580KB  Native=55724KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=17)  RSS=202288KB  Views=12 Activities=1
+PERF38 new: FATAL=0; pid 19221
+contact sheets: 8 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.43 (2000300) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2243 мс, последен 2243 мс | Пълно показване: медиана 2609 мс, последно 2609 мс | Топъл старт · 1 | Първи кадър: медиана 512 мс, последен 512 мс | Насечени кадри по екрани | home:
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.43 (2000300)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2243 мс, последен 2243 мс" text="Пълно показване: медиана 2609 мс, последно 2609 мс" text="Топъл старт · 1" text="Първи кадър: 
+APP W/E lines (pids ['5938', '7361', '8731', '10065', '19221']): 230 in 89 groups
+      16  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      15  W/Parcel: Expecting binder but got null!
+       6  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  W/RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+       6  W/RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       5  W/Gralloc4: allocator #.x is not supported
+       4  W/BasicSecureTextField: 	at br#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       2  W/RemoteInputConnectionImpl: clearMetaKeyStates on inactive InputConnection
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at cd#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at w#.b(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at w#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at f#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at cq#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at cq#.invoke(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at o#.c(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at g#.a(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at n#.f(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+       2  W/BasicSecureTextField: 	at cq#.d(r#-map-id-aca#eab#aedba#ac#b#e#c#b#fc#b#dac#b#e#ebd#:#)
+contact sheets: 9 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5938', '7361', '8731', '10065', '19221']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 21
+   skipped-frames events=21 max=89 total=1036
+== Davey: 40
+   davey events=40 max=2482ms median=870ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

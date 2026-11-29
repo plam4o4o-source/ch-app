@@ -1,0 +1,19 @@
+APP W/E lines (pids ['5353', '6012', '6405', '6580', '6686', '6878', '7319', '7782', '7905', '8093', '8281', '8361', '8580', '8905', '8967', '9027', '9089', '9150', '9212', '9274', '9464', '10047', '10108', '10166', '10226', '10286', '10365', '10425', '10598', '10921', '10983', '11044', '11166', '11234', '11294', '11355', '11709', '12040', '12099', '12159', '12218', '12281', '12341', '12401', '12582', '12881', '12941', '13000', '13060', '13119', '13185', '13244', '13417', '13814', '13873', '13932', '13992', '14052', '14118', '14178', '14353', '14647', '14707', '14766', '14824', '14884', '14943', '15007', '15182', '15501', '15561', '15620', '15680', '15740', '15802', '15862']): 544 in 18 groups
+      76  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      76  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+      76  W/Parcel: Expecting binder but got null!
+      76  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      76  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+      76  W/Gralloc4: allocator #.x is not supported
+      76  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#e-#-#fb#-#a#e-#d#a#af#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ceb#-#dc-#aff-b#-#cb#c#a#f#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#faabd#-#a#-#-ac#-#ee#d#f, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#e#e#-b#f#-#-#-#c#e#e#, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object iy#.getValue()(r#-map-id
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#df#-#d#a-#b#c-b#-d#c#ac#a#a, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#fcdc#-#c#d-#e#d-#-#bcfda#dcc, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#-#f#-#c#-a#-a#b#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=beb#-a#e#-#dfa-#-#cdd#ec#f, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ec#-#a-#-b#-#c#cda#a#e, generation=#)

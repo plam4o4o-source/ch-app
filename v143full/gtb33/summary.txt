@@ -1,0 +1,214 @@
+part gtb33; APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+base APK: 1.2.42 5a14578 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000200; update manifest: the real one (releases/latest) size 4682814 bytes
+host: 4 cpu, 15982 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+installed:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 33
+host cpu:  INTEL(R) XEON(R) PLATINUM 8573C
+## S0. NEW (org.chyavorec.app) and BASE (org.chyavorec.app.b) side by side; first launch to the catalogue, speed-profile
+S x:  versionCode=2000300 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S x: catalogue after 3220 ms
+X compile org.chyavorec.app: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~kjbtAEo04PUQWX5q-yTgeA==/org.chyavorec.app-0NsdvZI-CgpeWFYj36irEw==/base.apk| x86_64: [status=speed-profile] [reason=cmdline]| path: /system/priv-app/ProxyHandler/ProxyHandler.apk| x86_64: [status=verify] [reason=prebuilt]|
+S base:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.42 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S base: catalogue after 3176 ms
+X compile org.chyavorec.app.b: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~yU-JXIompLLbfsx3-Z1_Og==/org.chyavorec.app.b-YiUJjZiHiEhKjqH0XKylmg==/base.apk| x86_64: [status=speed-profile] [reason=cmdline]| path: /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk| x86_64: [status=verify] [reason=prebuilt]|
+tabs: catalog [320 2274] home [99 2274] news [760 2274] more [980 2274]
+tab my [540 2274]
+gestures: 6 flings up (540,1800 → 540,600 in 60 ms, 0.9 s apart), then 4 down; one shell script on the device
+## E1. Round 1: per variant a new process on Home; News, Моето, Още, Каталог, Home (first entries), then warm entries
+M tab-news-cold@base@r1: worst 29.3 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 13 (4 with >= 3 ms); entry frame 9.3 + next 29.3 (from the entry: 9.3, 29.3, 1.9, 1.4); rows composed per frame max 0
+M tab-my-cold@base@r1: worst 30.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 27 (5 with >= 3 ms); entry frame 30.6 + next 3.9 (from the entry: 30.6, 3.9, 1.5, 4.2); rows composed per frame max 0
+M tab-more-cold@base@r1: worst 22.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 13 (4 with >= 3 ms); entry frame 22.6 + next 2.8 (from the entry: 22.6, 2.8, 4.5, 1.4); rows composed per frame max 0
+M tab-catalog-cold@base@r1: worst 26.1 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 12 (7 with >= 3 ms); entry frame 21.5 + next 7.6 (from the entry: 21.5, 7.6, 26.1, 2.8); rows composed per frame max 0
+M tab-home@base@r1-1: worst 26.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 15 (4 with >= 3 ms); entry frame 26.7 + next 1.8 (from the entry: 26.7, 1.8, 6.2, 5.9); rows composed per frame max 0
+M tab-more@base@r1-1: worst 38.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (3 with >= 3 ms); entry frame 38.9 + next 2.2 (from the entry: 38.9, 2.2, 3.0, 1.4); rows composed per frame max 0
+M tab-my@base@r1-1: worst 14.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (2 with >= 3 ms); entry frame 14.6 + next 2.7 (from the entry: 14.6, 2.7, 0.9, 1.0); rows composed per frame max 0
+M tab-news@base@r1-1: worst 36.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (3 with >= 3 ms); entry frame 36.5 + next 2.4 (from the entry: 36.5, 2.4, 1.1, 1.0); rows composed per frame max 0
+M tab-home@base@r1-2: worst 49.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 11 (4 with >= 3 ms); entry frame 49.7 + next 5.0 (from the entry: 49.7, 5.0, 1.8, 1.2); rows composed per frame max 0
+M tab-news@base@r1-2: worst 31.0 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (5 with >= 3 ms); entry frame 10.2 + next 31.0 (from the entry: 10.2, 31.0, 2.4, 3.5); rows composed per frame max 0
+M tab-my@base@r1-2: worst 26.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 10 (3 with >= 3 ms); entry frame 26.9 + next 2.2 (from the entry: 26.9, 2.2, 1.2, 1.1); rows composed per frame max 0
+M tab-more@base@r1-2: worst 16.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 16.0 + next 2.4 (from the entry: 16.0, 2.4, 1.0, 1.1); rows composed per frame max 0
+M tab-catalog@base@r1: worst 14.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 13.1 + next 2.8 (from the entry: 13.1, 2.8, 14.0, 6.5); rows composed per frame max 0
+M tab-home@base@r1-3: worst 26.0 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 9 (3 with >= 3 ms); entry frame 26.0 + next 2.3 (from the entry: 26.0, 2.3, 0.8, 3.9); rows composed per frame max 0
+M tab-news-cold@x@r1: worst 18.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 13 (7 with >= 3 ms); entry frame 18.4 + next 5.4 (from the entry: 18.4, 5.4, 11.3, 2.0); rows composed per frame max 0
+M tab-my-cold@x@r1: worst 21.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 28 (5 with >= 3 ms); entry frame 21.2 + next 4.1 (from the entry: 21.2, 4.1, 2.0, 4.3); rows composed per frame max 0
+M tab-more-cold@x@r1: worst 15.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (7 with >= 3 ms); entry frame 12.4 + next 2.2 (from the entry: 12.4, 2.2, 15.8, 1.1); rows composed per frame max 0
+M tab-catalog-cold@x@r1: worst 41.0 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 2 of 14 (7 with >= 3 ms); entry frame 31.9 + next 2.1 (from the entry: 31.9, 2.1, 6.0, 4.5); rows composed per frame max 0
+M tab-home@x@r1-1: worst 37.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 29 (3 with >= 3 ms); entry frame 37.7 + next 2.3 (from the entry: 37.7, 2.3, 8.1, 10.2); rows composed per frame max 0
+M tab-more@x@r1-1: worst 22.0 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (5 with >= 3 ms); entry frame 22.0 + next 3.5 (from the entry: 22.0, 3.5, 8.8, 0.8); rows composed per frame max 0
+M tab-my@x@r1-1: worst 24.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 14 (3 with >= 3 ms); entry frame 24.7 + next 1.8 (from the entry: 24.7, 1.8, 1.6, 1.0); rows composed per frame max 0
+M tab-news@x@r1-1: worst 19.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 9 (4 with >= 3 ms); entry frame 19.9 + next 2.4 (from the entry: 19.9, 2.4, 5.9, 3.3); rows composed per frame max 0
+M tab-home@x@r1-2: worst 32.0 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 10 (6 with >= 3 ms); entry frame 32.0 + next 3.1 (from the entry: 32.0, 3.1, 24.2, 1.9); rows composed per frame max 0
+M tab-news@x@r1-2: worst 12.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 12.4 + next 2.2 (from the entry: 12.4, 2.2, 5.2, 0.7); rows composed per frame max 0
+M tab-my@x@r1-2: worst 25.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 10 (3 with >= 3 ms); entry frame 25.3 + next 2.0 (from the entry: 25.3, 2.0, 1.2, 1.0); rows composed per frame max 0
+M tab-more@x@r1-2: worst 17.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 17.3 + next 1.7 (from the entry: 17.3, 1.7, 7.3, 1.2); rows composed per frame max 0
+M tab-catalog@x@r1: worst 15.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 13.9 + next 2.9 (from the entry: 13.9, 2.9, 15.8, 1.1); rows composed per frame max 0
+M tab-home@x@r1-3: worst 21.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 9 (3 with >= 3 ms); entry frame 21.3 + next 2.4 (from the entry: 21.3, 2.4, 10.8, 2.7); rows composed per frame max 0
+## E2. Round 2: per variant a new process on Home; News, Моето, Още, Каталог, Home (first entries), then warm entries
+M tab-news-cold@x@r2: worst 19.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 12 (6 with >= 3 ms); entry frame 8.5 + next 19.4 (from the entry: 8.5, 19.4, 5.7, 2.1); rows composed per frame max 0
+M tab-my-cold@x@r2: worst 26.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 30 (3 with >= 3 ms); entry frame 26.9 + next 4.1 (from the entry: 26.9, 4.1, 1.3, 1.2); rows composed per frame max 0
+M tab-more-cold@x@r2: worst 21.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (7 with >= 3 ms); entry frame 12.4 + next 6.0 (from the entry: 12.4, 6.0, 21.6, 4.0); rows composed per frame max 0
+M tab-catalog-cold@x@r2: worst 37.8 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 2 of 12 (7 with >= 3 ms); entry frame 36.3 + next 6.8 (from the entry: 36.3, 6.8, 37.8, 6.5); rows composed per frame max 0
+M tab-home@x@r2-1: worst 17.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 28 (6 with >= 3 ms); entry frame 17.3 + next 5.6 (from the entry: 17.3, 5.6, 8.5, 1.9); rows composed per frame max 0
+M tab-more@x@r2-1: worst 13.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 9 (4 with >= 3 ms); entry frame 13.2 + next 12.1 (from the entry: 13.2, 12.1, 2.5, 8.8); rows composed per frame max 0
+M tab-my@x@r2-1: worst 13.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 11 (2 with >= 3 ms); entry frame 13.6 + next 1.7 (from the entry: 13.6, 1.7, 0.8, 1.4); rows composed per frame max 0
+M tab-news@x@r2-1: worst 12.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 12.9 + next 2.4 (from the entry: 12.9, 2.4, 6.9, 1.1); rows composed per frame max 0
+M tab-home@x@r2-2: worst 20.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (6 with >= 3 ms); entry frame 20.5 + next 3.1 (from the entry: 20.5, 3.1, 9.7, 1.1); rows composed per frame max 0
+M tab-news@x@r2-2: worst 13.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (6 with >= 3 ms); entry frame 10.9 + next 3.5 (from the entry: 10.9, 3.5, 13.5, 5.5); rows composed per frame max 0
+M tab-my@x@r2-2: worst 22.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 22.4 + next 5.7 (from the entry: 22.4, 5.7, 4.7, 1.0); rows composed per frame max 0
+M tab-more@x@r2-2: worst 26.9 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 10 (3 with >= 3 ms); entry frame 26.9 + next 2.4 (from the entry: 26.9, 2.4, 16.3, 0.9); rows composed per frame max 0
+M tab-catalog@x@r2: worst 21.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (7 with >= 3 ms); entry frame 21.6 + next 5.0 (from the entry: 21.6, 5.0, 14.9, 4.8); rows composed per frame max 0
+M tab-home@x@r2-3: worst 20.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (5 with >= 3 ms); entry frame 20.4 + next 2.5 (from the entry: 20.4, 2.5, 14.5, 1.5); rows composed per frame max 0
+M tab-news-cold@base@r2: worst 16.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 13 (6 with >= 3 ms); entry frame 16.2 + next 13.9 (from the entry: 16.2, 13.9, 4.3, 1.2); rows composed per frame max 0
+M tab-my-cold@base@r2: worst 26.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 27 (4 with >= 3 ms); entry frame 26.9 + next 2.5 (from the entry: 26.9, 2.5, 2.8, 1.1); rows composed per frame max 0
+M tab-more-cold@base@r2: worst 19.1 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 12 (6 with >= 3 ms); entry frame 19.1 + next 1.8 (from the entry: 19.1, 1.8, 9.3, 7.4); rows composed per frame max 0
+M tab-catalog-cold@base@r2: worst 34.5 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 12 (4 with >= 3 ms); entry frame 34.5 + next 2.4 (from the entry: 34.5, 2.4, 18.5, 3.1); rows composed per frame max 0
+M tab-home@base@r2-1: worst 24.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (3 with >= 3 ms); entry frame 24.2 + next 2.7 (from the entry: 24.2, 2.7, 1.1, 1.2); rows composed per frame max 0
+M tab-more@base@r2-1: worst 20.1 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 10 (5 with >= 3 ms); entry frame 17.2 + next 20.1 (from the entry: 17.2, 20.1, 4.5, 4.9); rows composed per frame max 0
+M tab-my@base@r2-1: worst 25.2 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 12 (4 with >= 3 ms); entry frame 18.2 + next 25.2 (from the entry: 18.2, 25.2, 1.6, 3.5); rows composed per frame max 0
+M tab-news@base@r2-1: worst 41.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 9 (4 with >= 3 ms); entry frame 41.2 + next 2.9 (from the entry: 41.2, 2.9, 4.1, 8.5); rows composed per frame max 0
+M tab-home@base@r2-2: worst 42.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 11 (4 with >= 3 ms); entry frame 42.5 + next 2.4 (from the entry: 42.5, 2.4, 1.2, 1.1); rows composed per frame max 0
+M tab-news@base@r2-2: worst 15.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 10.9 + next 15.3 (from the entry: 10.9, 15.3, 2.0, 1.1); rows composed per frame max 0
+M tab-my@base@r2-2: worst 13.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 11 (2 with >= 3 ms); entry frame 13.8 + next 2.4 (from the entry: 13.8, 2.4, 1.4, 1.3); rows composed per frame max 0
+M tab-more@base@r2-2: worst 31.1 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (5 with >= 3 ms); entry frame 31.1 + next 5.0 (from the entry: 31.1, 5.0, 0.9, 0.9); rows composed per frame max 0
+M tab-catalog@base@r2: worst 35.0 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 11 (3 with >= 3 ms); entry frame 13.6 + next 2.3 (from the entry: 13.6, 2.3, 35.0, 1.5); rows composed per frame max 0
+M tab-home@base@r2-3: worst 36.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 9 (5 with >= 3 ms); entry frame 36.4 + next 5.8 (from the entry: 36.4, 5.8, 3.9, 6.0); rows composed per frame max 0
+## E3. Round 3: per variant a new process on Home; News, Моето, Още, Каталог, Home (first entries), then warm entries
+M tab-news-cold@base@r3: worst 21.5 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 13 (6 with >= 3 ms); entry frame 16.6 + next 1.9 (from the entry: 16.6, 1.9, 1.5, 21.5); rows composed per frame max 0
+M tab-my-cold@base@r3: worst 39.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 27 (5 with >= 3 ms); entry frame 39.8 + next 3.4 (from the entry: 39.8, 3.4, 1.0, 1.2); rows composed per frame max 0
+M tab-more-cold@base@r3: worst 19.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 14 (6 with >= 3 ms); entry frame 19.5 + next 6.0 (from the entry: 19.5, 6.0, 1.5, 7.7); rows composed per frame max 0
+M tab-catalog-cold@base@r3: worst 44.1 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 12 (4 with >= 3 ms); entry frame 17.6 + next 2.9 (from the entry: 17.6, 2.9, 44.1, 8.9); rows composed per frame max 0
+M tab-home@base@r3-1: worst 22.8 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (6 with >= 3 ms); entry frame 22.8 + next 4.6 (from the entry: 22.8, 4.6, 1.6, 1.5); rows composed per frame max 0
+M tab-more@base@r3-1: worst 42.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (4 with >= 3 ms); entry frame 42.7 + next 2.4 (from the entry: 42.7, 2.4, 2.2, 1.0); rows composed per frame max 0
+M tab-my@base@r3-1: worst 19.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (7 with >= 3 ms); entry frame 19.7 + next 5.3 (from the entry: 19.7, 5.3, 2.5, 1.0); rows composed per frame max 0
+M tab-news@base@r3-1: worst 40.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 11 (1 with >= 3 ms); entry frame 40.8 + next 2.6 (from the entry: 40.8, 2.6, 2.0, 1.1); rows composed per frame max 0
+M tab-home@base@r3-2: worst 27.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 13 (4 with >= 3 ms); entry frame 27.5 + next 2.2 (from the entry: 27.5, 2.2, 5.2, 1.4); rows composed per frame max 0
+M tab-news@base@r3-2: worst 17.1 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 9 (4 with >= 3 ms); entry frame 17.1 + next 5.5 (from the entry: 17.1, 5.5, 1.5, 7.3); rows composed per frame max 0
+M tab-my@base@r3-2: worst 31.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (4 with >= 3 ms); entry frame 31.3 + next 7.1 (from the entry: 31.3, 7.1, 2.0, 1.4); rows composed per frame max 0
+M tab-more@base@r3-2: worst 29.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 10 (3 with >= 3 ms); entry frame 29.4 + next 2.2 (from the entry: 29.4, 2.2, 3.2, 0.9); rows composed per frame max 0
+M tab-catalog@base@r3: worst 27.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 10 (3 with >= 3 ms); entry frame 27.5 + next 2.7 (from the entry: 27.5, 2.7, 14.6, 0.9); rows composed per frame max 0
+M tab-home@base@r3-3: worst 22.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 12 (5 with >= 3 ms); entry frame 22.5 + next 8.8 (from the entry: 22.5, 8.8, 2.0, 0.8); rows composed per frame max 0
+M tab-news-cold@x@r3: worst 21.5 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 14 (6 with >= 3 ms); entry frame 21.5 + next 3.1 (from the entry: 21.5, 3.1, 6.7, 0.9); rows composed per frame max 0
+M tab-my-cold@x@r3: worst 35.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 25 (4 with >= 3 ms); entry frame 35.2 + next 2.5 (from the entry: 35.2, 2.5, 3.6, 1.3); rows composed per frame max 0
+M tab-more-cold@x@r3: worst 16.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (5 with >= 3 ms); entry frame 16.2 + next 2.3 (from the entry: 16.2, 2.3, 12.0, 2.0); rows composed per frame max 0
+M tab-catalog-cold@x@r3: worst 20.7 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 12 (5 with >= 3 ms); entry frame 16.4 + next 3.8 (from the entry: 16.4, 3.8, 20.7, 3.4); rows composed per frame max 0
+M tab-home@x@r3-1: worst 33.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 9 (4 with >= 3 ms); entry frame 33.9 + next 1.9 (from the entry: 33.9, 1.9, 9.4, 2.4); rows composed per frame max 0
+M tab-more@x@r3-1: worst 20.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 9 (5 with >= 3 ms); entry frame 14.3 + next 12.8 (from the entry: 14.3, 12.8, 2.4, 20.7); rows composed per frame max 0
+M tab-my@x@r3-1: worst 12.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 12 (5 with >= 3 ms); entry frame 12.2 + next 7.0 (from the entry: 12.2, 7.0, 1.9, 1.1); rows composed per frame max 0
+M tab-news@x@r3-1: worst 23.0 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 23.0 + next 4.4 (from the entry: 23.0, 4.4, 15.0, 1.0); rows composed per frame max 0
+M tab-home@x@r3-2: worst 19.9 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 11 (6 with >= 3 ms); entry frame 18.2 + next 15.7 (from the entry: 18.2, 15.7, 19.9, 2.5); rows composed per frame max 0
+M tab-news@x@r3-2: worst 16.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (7 with >= 3 ms); entry frame 10.4 + next 16.6 (from the entry: 10.4, 16.6, 2.6, 6.0); rows composed per frame max 0
+M tab-my@x@r3-2: worst 26.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 10 (5 with >= 3 ms); entry frame 26.2 + next 3.8 (from the entry: 26.2, 3.8, 0.9, 6.2); rows composed per frame max 0
+M tab-more@x@r3-2: worst 35.8 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 10 (4 with >= 3 ms); entry frame 35.8 + next 2.1 (from the entry: 35.8, 2.1, 17.5, 0.8); rows composed per frame max 0
+M tab-catalog@x@r3: worst 25.9 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 11 (6 with >= 3 ms); entry frame 25.9 + next 9.4 (from the entry: 25.9, 9.4, 24.8, 1.6); rows composed per frame max 0
+M tab-home@x@r3-3: worst 16.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (6 with >= 3 ms); entry frame 16.4 + next 3.0 (from the entry: 16.4, 3.0, 12.8, 0.9); rows composed per frame max 0
+## E4. Round 4: per variant a new process on Home; News, Моето, Още, Каталог, Home (first entries), then warm entries
+M tab-news-cold@x@r4: worst 18.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 14 (5 with >= 3 ms); entry frame 13.0 + next 18.6 (from the entry: 13.0, 18.6, 4.5, 2.0); rows composed per frame max 0
+M tab-my-cold@x@r4: worst 36.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 25 (5 with >= 3 ms); entry frame 36.6 + next 8.7 (from the entry: 36.6, 8.7, 1.4, 3.6); rows composed per frame max 0
+M tab-more-cold@x@r4: worst 14.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (4 with >= 3 ms); entry frame 14.8 + next 2.1 (from the entry: 14.8, 2.1, 8.5, 1.4); rows composed per frame max 0
+M tab-catalog-cold@x@r4: worst 21.6 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 12 (5 with >= 3 ms); entry frame 21.6 + next 7.1 (from the entry: 21.6, 7.1, 18.8, 2.8); rows composed per frame max 0
+M tab-home@x@r4-1: worst 21.8 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 33 (7 with >= 3 ms); entry frame 17.2 + next 5.6 (from the entry: 17.2, 5.6, 21.8, 2.0); rows composed per frame max 0
+M tab-more@x@r4-1: worst 15.7 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 15.7 + next 10.7 (from the entry: 15.7, 10.7, 2.1, 12.1); rows composed per frame max 0
+M tab-my@x@r4-1: worst 13.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 11 (6 with >= 3 ms); entry frame 13.3 + next 6.9 (from the entry: 13.3, 6.9, 2.5, 3.1); rows composed per frame max 0
+M tab-news@x@r4-1: worst 19.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (5 with >= 3 ms); entry frame 19.6 + next 2.6 (from the entry: 19.6, 2.6, 5.1, 1.0); rows composed per frame max 0
+M tab-home@x@r4-2: worst 36.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 32 (5 with >= 3 ms); entry frame 36.9 + next 2.7 (from the entry: 36.9, 2.7, 12.1, 0.9); rows composed per frame max 0
+M tab-news@x@r4-2: worst 24.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 10.9 + next 24.9 (from the entry: 10.9, 24.9, 2.3, 12.2); rows composed per frame max 0
+M tab-my@x@r4-2: worst 23.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 23.2 + next 2.9 (from the entry: 23.2, 2.9, 3.8, 1.0); rows composed per frame max 0
+M tab-more@x@r4-2: worst 20.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (4 with >= 3 ms); entry frame 20.5 + next 3.7 (from the entry: 20.5, 3.7, 11.0, 0.8); rows composed per frame max 0
+M tab-catalog@x@r4: worst 14.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 11 (3 with >= 3 ms); entry frame 13.8 + next 2.6 (from the entry: 13.8, 2.6, 14.2, 1.2); rows composed per frame max 0
+M tab-home@x@r4-3: worst 17.3 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 29 (5 with >= 3 ms); entry frame 17.3 + next 4.5 (from the entry: 17.3, 4.5, 16.1, 1.3); rows composed per frame max 0
+M tab-news-cold@base@r4: worst 16.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 13 (4 with >= 3 ms); entry frame 10.9 + next 16.3 (from the entry: 10.9, 16.3, 1.9, 9.5); rows composed per frame max 0
+M tab-my-cold@base@r4: worst 20.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 29 (4 with >= 3 ms); entry frame 20.3 + next 8.4 (from the entry: 20.3, 8.4, 1.9, 1.1); rows composed per frame max 0
+M tab-more-cold@base@r4: worst 23.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 12 (5 with >= 3 ms); entry frame 23.5 + next 2.1 (from the entry: 23.5, 2.1, 2.1, 4.7); rows composed per frame max 0
+M tab-catalog-cold@base@r4: worst 24.1 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 13 (6 with >= 3 ms); entry frame 24.1 + next 5.8 (from the entry: 24.1, 5.8, 9.9, 24.1); rows composed per frame max 0
+M tab-home@base@r4-1: worst 32.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 23 (3 with >= 3 ms); entry frame 32.5 + next 1.9 (from the entry: 32.5, 1.9, 7.2, 2.8); rows composed per frame max 0
+M tab-more@base@r4-1: worst 26.1 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 10 (3 with >= 3 ms); entry frame 26.1 + next 2.6 (from the entry: 26.1, 2.6, 1.6, 1.0); rows composed per frame max 0
+M tab-my@base@r4-1: worst 23.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 14 (3 with >= 3 ms); entry frame 23.6 + next 1.7 (from the entry: 23.6, 1.7, 0.9, 0.9); rows composed per frame max 0
+M tab-news@base@r4-1: worst 16.8 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (4 with >= 3 ms); entry frame 16.8 + next 2.2 (from the entry: 16.8, 2.2, 3.8, 1.0); rows composed per frame max 0
+M tab-home@base@r4-2: worst 53.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 11 (5 with >= 3 ms); entry frame 53.9 + next 2.0 (from the entry: 53.9, 2.0, 2.3, 4.2); rows composed per frame max 0
+M tab-news@base@r4-2: worst 16.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 16.7 + next 11.6 (from the entry: 16.7, 11.6, 2.2, 2.4); rows composed per frame max 0
+M tab-my@base@r4-2: worst 37.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (4 with >= 3 ms); entry frame 37.4 + next 2.1 (from the entry: 37.4, 2.1, 3.6, 1.0); rows composed per frame max 0
+M tab-more@base@r4-2: worst 38.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (3 with >= 3 ms); entry frame 38.3 + next 2.0 (from the entry: 38.3, 2.0, 1.2, 6.1); rows composed per frame max 0
+M tab-catalog@base@r4: worst 14.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 11 (3 with >= 3 ms); entry frame 13.4 + next 2.8 (from the entry: 13.4, 2.8, 14.1, 1.9); rows composed per frame max 0
+M tab-home@base@r4-3: worst 22.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (5 with >= 3 ms); entry frame 22.9 + next 2.0 (from the entry: 22.9, 2.0, 1.0, 4.2); rows composed per frame max 0
+## E5. Round 5: per variant a new process on Home; News, Моето, Още, Каталог, Home (first entries), then warm entries
+M tab-news-cold@base@r5: worst 17.5 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 13 (6 with >= 3 ms); entry frame 17.5 + next 2.5 (from the entry: 17.5, 2.5, 4.6, 16.2); rows composed per frame max 0
+M tab-my-cold@base@r5: worst 33.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 27 (3 with >= 3 ms); entry frame 33.5 + next 8.1 (from the entry: 33.5, 8.1, 1.3, 1.1); rows composed per frame max 0
+M tab-more-cold@base@r5: worst 27.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 13 (4 with >= 3 ms); entry frame 8.1 + next 27.6 (from the entry: 8.1, 27.6, 1.6, 3.5); rows composed per frame max 0
+M tab-catalog-cold@base@r5: worst 18.0 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 13 (6 with >= 3 ms); entry frame 14.8 + next 6.7 (from the entry: 14.8, 6.7, 7.8, 18.0); rows composed per frame max 0
+M tab-home@base@r5-1: worst 32.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 11 (4 with >= 3 ms); entry frame 32.4 + next 2.3 (from the entry: 32.4, 2.3, 3.6, 5.7); rows composed per frame max 0
+M tab-more@base@r5-1: worst 35.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (3 with >= 3 ms); entry frame 35.9 + next 2.2 (from the entry: 35.9, 2.2, 1.1, 1.2); rows composed per frame max 0
+M tab-my@base@r5-1: worst 20.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (2 with >= 3 ms); entry frame 20.3 + next 2.3 (from the entry: 20.3, 2.3, 3.5, 0.8); rows composed per frame max 0
+M tab-news@base@r5-1: worst 43.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (1 with >= 3 ms); entry frame 43.2 + next 2.2 (from the entry: 43.2, 2.2, 0.9, 0.6); rows composed per frame max 0
+M tab-home@base@r5-2: worst 30.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 11 (3 with >= 3 ms); entry frame 30.9 + next 2.0 (from the entry: 30.9, 2.0, 3.6, 1.8); rows composed per frame max 0
+M tab-news@base@r5-2: worst 23.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (6 with >= 3 ms); entry frame 8.3 + next 23.7 (from the entry: 8.3, 23.7, 5.2, 4.9); rows composed per frame max 0
+M tab-my@base@r5-2: worst 20.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (4 with >= 3 ms); entry frame 20.4 + next 4.1 (from the entry: 20.4, 4.1, 7.4, 0.8); rows composed per frame max 0
+M tab-more@base@r5-2: worst 32.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (3 with >= 3 ms); entry frame 32.6 + next 2.2 (from the entry: 32.6, 2.2, 1.2, 0.7); rows composed per frame max 0
+M tab-catalog@base@r5: worst 30.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 10 (5 with >= 3 ms); entry frame 13.7 + next 5.9 (from the entry: 13.7, 5.9, 30.2, 1.2); rows composed per frame max 0
+M tab-home@base@r5-3: worst 24.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 24.2 + next 2.3 (from the entry: 24.2, 2.3, 1.3, 7.2); rows composed per frame max 0
+M tab-news-cold@x@r5: worst 21.6 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 14 (3 with >= 3 ms); entry frame 19.4 + next 2.4 (from the entry: 19.4, 2.4, 2.2, 1.2); rows composed per frame max 0
+M tab-my-cold@x@r5: worst 24.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 27 (5 with >= 3 ms); entry frame 24.7 + next 8.0 (from the entry: 24.7, 8.0, 2.6, 4.3); rows composed per frame max 0
+M tab-more-cold@x@r5: worst 29.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 15 (5 with >= 3 ms); entry frame 29.4 + next 2.1 (from the entry: 29.4, 2.1, 10.5, 3.9); rows composed per frame max 0
+M tab-catalog-cold@x@r5: worst 18.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 13 (8 with >= 3 ms); entry frame 15.3 + next 3.6 (from the entry: 15.3, 3.6, 7.6, 18.5); rows composed per frame max 0
+M tab-home@x@r5-1: worst 19.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 22 (6 with >= 3 ms); entry frame 19.4 + next 8.2 (from the entry: 19.4, 8.2, 14.1, 4.8); rows composed per frame max 0
+M tab-more@x@r5-1: worst 13.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (4 with >= 3 ms); entry frame 10.9 + next 13.9 (from the entry: 10.9, 13.9, 2.4, 11.4); rows composed per frame max 0
+M tab-my@x@r5-1: worst 25.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 14 (2 with >= 3 ms); entry frame 25.2 + next 2.3 (from the entry: 25.2, 2.3, 1.1, 0.8); rows composed per frame max 0
+M tab-news@x@r5-1: worst 21.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (2 with >= 3 ms); entry frame 21.9 + next 2.2 (from the entry: 21.9, 2.2, 7.9, 0.7); rows composed per frame max 0
+M tab-home@x@r5-2: worst 32.1 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 31 (6 with >= 3 ms); entry frame 32.1 + next 6.1 (from the entry: 32.1, 6.1, 17.4, 1.1); rows composed per frame max 0
+M tab-news@x@r5-2: worst 13.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 10 (5 with >= 3 ms); entry frame 13.4 + next 2.4 (from the entry: 13.4, 2.4, 12.6, 4.1); rows composed per frame max 0
+M tab-my@x@r5-2: worst 21.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 11 (3 with >= 3 ms); entry frame 8.5 + next 21.3 (from the entry: 8.5, 21.3, 2.1, 0.9); rows composed per frame max 0
+M tab-more@x@r5-2: worst 18.3 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 10 (3 with >= 3 ms); entry frame 18.3 + next 2.0 (from the entry: 18.3, 2.0, 17.8, 1.4); rows composed per frame max 0
+M tab-catalog@x@r5: worst 27.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 11 (4 with >= 3 ms); entry frame 15.2 + next 2.2 (from the entry: 15.2, 2.2, 27.6, 1.4); rows composed per frame max 0
+M tab-home@x@r5-3: worst 17.4 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 31 (5 with >= 3 ms); entry frame 17.4 + next 2.7 (from the entry: 17.4, 2.7, 16.3, 1.2); rows composed per frame max 0
+## EV. Visual: the tab entries recorded at 8 frames/s
+REC tab-news-base (emu): marker 1692 ms after the recording start; 48 frames at 8/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+REC tab-more-base (emu): marker 1584 ms after the recording start; 44 frames at 8/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+REC tab-home-base (emu): marker 1561 ms after the recording start; 44 frames at 8/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+REC tab-news-x (emu): marker 1595 ms after the recording start; 44 frames at 8/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+REC tab-more-x (emu): marker 1558 ms after the recording start; 44 frames at 8/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+REC tab-home-x (emu): marker 1542 ms after the recording start; 44 frames at 8/s from 0.5 s before the marker (the tap itself needs ~0.3-1 s to arrive)
+## Z. The table: main-thread CPU (Running) per doFrame, by interaction and variant
+kind | variant | n | worst frame CPU ms: median / mean / max | entry frame median | next frame median | frames >25 ms (total) | frames >30 ms (total) | rows composed in the worst frame (median) | CPU of all frames, median
+---|---|---|---|---|---|---|---|---|---
+tab-news-cold | base | 5 | 17.5 / 20.2 / 29.3 | 16.2 | 13.9 | 1 | 0 | 0 | 66
+tab-news-cold | x | 5 | 19.4 / 19.9 / 21.6 | 18.4 | 5.4 | 0 | 0 | 0 | 64
+tab-my-cold | base | 5 | 30.6 / 30.2 / 39.8 | 30.6 | 3.9 | 4 | 3 | 0 | 65
+tab-my-cold | x | 5 | 26.9 / 28.9 / 36.6 | 26.9 | 4.1 | 3 | 2 | 0 | 57
+tab-more-cold | base | 5 | 22.6 / 22.5 / 27.6 | 19.5 | 2.8 | 1 | 0 | 0 | 56
+tab-more-cold | x | 5 | 16.2 / 19.6 / 29.4 | 14.8 | 2.2 | 1 | 0 | 0 | 68
+tab-catalog-cold | base | 5 | 26.1 / 29.4 / 44.1 | 21.5 | 5.8 | 3 | 2 | 0 | 87
+tab-catalog-cold | x | 5 | 21.6 / 27.9 / 41.0 | 21.6 | 3.8 | 4 | 4 | 0 | 76
+tab-home | base | 15 | 27.5 / 31.7 / 53.9 | 27.5 | 2.3 | 10 | 7 | 0 | 51
+tab-home | x | 15 | 20.5 / 24.3 / 37.7 | 20.4 | 3.1 | 5 | 5 | 0 | 61
+tab-more | base | 10 | 31.9 / 31.1 / 42.7 | 31.9 | 2.3 | 8 | 6 | 0 | 53
+tab-more | x | 10 | 19.4 / 20.4 / 35.8 | 17.8 | 3.6 | 2 | 1 | 0 | 51
+tab-my | base | 10 | 22.0 / 23.3 / 37.4 | 20.4 | 2.5 | 4 | 2 | 0 | 45
+tab-my | x | 10 | 22.8 / 20.7 / 26.2 | 22.8 | 3.3 | 3 | 0 | 0 | 41
+tab-news | base | 10 | 27.4 / 28.2 / 43.2 | 17.0 | 4.2 | 5 | 5 | 0 | 53
+tab-news | x | 10 | 18.1 / 17.8 / 24.9 | 13.2 | 2.5 | 0 | 0 | 0 | 47
+tab-catalog | base | 5 | 27.5 / 24.2 / 35.0 | 13.6 | 2.8 | 3 | 2 | 0 | 55
+tab-catalog | x | 5 | 21.6 / 21.0 / 27.6 | 15.2 | 2.9 | 2 | 0 | 0 | 58
+CRASH new: FATAL 0, base: FATAL 0; ANR 0; traces kept: 57
+contact sheets: 19 in sheets/
+contact sheets: 19 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5190', '7583', '8267', '8796', '10295', '10771', '12225', '12982']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 33
+   skipped-frames events=33 max=151 total=2083
+== Davey: 57
+   davey events=57 max=3365ms median=992ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

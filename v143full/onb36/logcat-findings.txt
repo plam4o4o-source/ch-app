@@ -1,0 +1,42 @@
+app pids seen: ['5553', '8833', '9254', '9593']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 21
+   skipped-frames events=21 max=108 total=1214
+   11-29 18:24:21.128  5553  5553 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:21.893  5553  5553 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:23.809  5553  5553 I Choreographer: Skipped 99 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:24.957  5553  5553 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:25.703  5553  5553 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:27.151  5553  5553 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:27.888  5553  5553 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:03.296  5553  5553 I Choreographer: Skipped 90 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:05.016  5553  5553 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+   11-29 18:26:05.577  5553  5553 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:27:33.573  8833  8833 I Choreographer: Skipped 85 frames!  The application may be doing too much work on its main thread.
+   11-29 18:27:34.917  8833  8833 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+== Davey: 41
+   davey events=41 max=2832ms median=1207ms
+   11-29 18:24:23.948  5553  5569 I OpenGLRenderer: Davey! duration=2622ms; Flags=1, FrameTimelineVsyncId=6677, IntendedVsync=98326655800, Vsync=99076655770, InputEventId=0, HandleInputStart=99082138916, AnimationStart=99082139376, PerformTrav
+   11-29 18:24:25.686  5553  5593 I OpenGLRenderer: Davey! duration=1260ms; Flags=0, FrameTimelineVsyncId=6867, IntendedVsync=101009989026, Vsync=101209989018, InputEventId=0, HandleInputStart=101225625689, AnimationStart=101225626421, Perform
+   11-29 18:24:26.187  5553  5593 I OpenGLRenderer: Davey! duration=1426ms; Flags=0, FrameTimelineVsyncId=6897, IntendedVsync=101226655684, Vsync=101343322346, InputEventId=0, HandleInputStart=101358137990, AnimationStart=101358138430, Perform
+   11-29 18:24:27.150  5553  5593 I OpenGLRenderer: Davey! duration=1663ms; Flags=0, FrameTimelineVsyncId=6919, IntendedVsync=101393322344, Vsync=102143322314, InputEventId=0, HandleInputStart=102145781982, AnimationStart=102145782513, Perform
+   11-29 18:24:27.286  5553  5593 I OpenGLRenderer: Davey! duration=1678ms; Flags=0, FrameTimelineVsyncId=6934, IntendedVsync=102176655646, Vsync=102876655618, InputEventId=0, HandleInputStart=102892408335, AnimationStart=102892408626, Perform
+   11-29 18:24:27.860  5553  5593 I OpenGLRenderer: Davey! duration=1053ms; Flags=0, FrameTimelineVsyncId=7099, IntendedVsync=102909988950, Vsync=103376655598, InputEventId=0, HandleInputStart=103384105720, AnimationStart=103384106311, Perform
+   11-29 18:24:28.111  5553  5565 I OpenGLRenderer: Davey! duration=1504ms; Flags=0, FrameTimelineVsyncId=7139, IntendedVsync=103393322264, Vsync=104326655560, InputEventId=0, HandleInputStart=104339862642, AnimationStart=104339863013, Perform
+   11-29 18:25:41.285  5553  5569 I OpenGLRenderer: Davey! duration=711ms; Flags=0, FrameTimelineVsyncId=10348, IntendedVsync=177493319300, Vsync=177693319292, InputEventId=0, HandleInputStart=177696060489, AnimationStart=177696061080, Perform
+   11-29 18:25:41.801  5553  5569 I OpenGLRenderer: Davey! duration=795ms; Flags=0, FrameTimelineVsyncId=10382, IntendedVsync=177926652616, Vsync=178409985930, InputEventId=0, HandleInputStart=178422000377, AnimationStart=178422000648, Perform
+   11-29 18:26:03.634  5553  5564 I OpenGLRenderer: Davey! duration=1586ms; Flags=0, FrameTimelineVsyncId=11700, IntendedVsync=198943318442, Vsync=198943318442, InputEventId=0, HandleInputStart=198958724355, AnimationStart=198958725286, Perfor
+   11-29 18:26:03.894  5553  5564 I OpenGLRenderer: Davey! duration=1690ms; Flags=0, FrameTimelineVsyncId=11716, IntendedVsync=198976651774, Vsync=200476651714, InputEventId=0, HandleInputStart=200485204421, AnimationStart=200485205242, Perfor
+   11-29 18:26:05.547  5553  5564 I OpenGLRenderer: Davey! duration=1223ms; Flags=0, FrameTimelineVsyncId=11902, IntendedVsync=200843318366, Vsync=201093318356, InputEventId=0, HandleInputStart=201096275391, AnimationStart=201096275802, Perfor
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:24:12.470  5358  5358 I PERFCHECK: section: O1. Fresh install of 1.2.36: BrandIntro recorded and onboarding pages
+   11-29 18:24:17.505  5511  5511 I PERFCHECK: onb1
+   11-29 18:27:27.220  8779  8779 I PERFCHECK: section: O2. Onboarding again data cleared: font 1.3 + English; then landscape; then a skip on page 1
+   11-29 18:27:27.466   480  1581 I ActivityManager: Killing 5553:org.chyavorec.app/u0a176 (adj 0): stop org.chyavorec.app due to clear data
+   11-29 18:27:28.574  8837  8837 I PERFCHECK: onb2
+   11-29 18:28:14.359   480  2007 I ActivityManager: Killing 8833:org.chyavorec.app/u0a176 (adj 0): stop org.chyavorec.app due to clear data
+   11-29 18:28:57.063   480  1506 I ActivityManager: Killing 9254:org.chyavorec.app/u0a176 (adj 0): stop org.chyavorec.app due to clear data
+   11-29 18:29:22.366  9725  9725 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

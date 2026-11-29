@@ -1,0 +1,75 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 162513 Realtime: 162513
+
+** MEMINFO in pid 4302 [org.chyavorec.app] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    21454    21304      140    12038    22340    65976    34419    27457
+  Dalvik Heap    13832    13648      172     2550    14512    24068    12034    12034
+ Dalvik Other     3475     2532      128      100     4752                           
+        Stack      996      984       12      736     1000                           
+       Ashmem       14        0        0        0      648                           
+    Other dev       21       12        4        0      256                           
+     .so mmap     7887      188     4384      146    38524                           
+    .jar mmap     1615        0      444        0    37440                           
+    .apk mmap      160        0       72        0     1188                           
+    .ttf mmap       39        0        0        0      252                           
+    .dex mmap     7247        0     7240        0     8084                           
+    .oat mmap      519        0      100        0    11852                           
+    .art mmap     1198      740      168      308    19296                           
+   Other mmap      539       24      104        0     2068                           
+      Unknown      282      268        8      384      764                           
+        TOTAL    75540    39700    12976    16262   162976    90044    46453    39491
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14556                          33808
+         Native Heap:    21304                          22340
+                Code:    12444                          98980
+               Stack:      984                           1000
+            Graphics:        0                              0
+       Private Other:     3388
+              System:    22864
+             Unknown:                                    6848
+ 
+           TOTAL PSS:    75540            TOTAL RSS:   162976       TOTAL SWAP PSS:    16262
+ 
+ Objects
+               Views:       12         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       20        AssetManagers:        0
+       Local Binders:       26        Proxy Binders:       61
+       Parcel memory:       11         Parcel count:       47
+    Death Recipients:        0             WebViews:        0
+ 
+ Native Allocations
+                         Count                       Total(kB)
+                        ------                         ------
+   Bitmap (malloced):       32                           7134
+    Other (malloced):      885                             83
+ Other (nonmalloced):       90                             64
+ 
+ SQL
+         MEMORY_USED:     2977
+  PAGECACHE_OVERFLOW:     2482          MALLOC_SIZE:      128
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4     2064             20  2455    92     1  /data/user/0/org.chyavorec.app/databases/catalog-index.db
+         4        8                    0     0     0    (attached) temp
+         4     2064             15     3    16     1  /data/user/0/org.chyavorec.app/databases/catalog-index.db (3)
+         4     2064             15     2    18     1  /data/user/0/org.chyavorec.app/databases/catalog-index.db (2)
+         4       44             12     5    55     1  /data/user/0/org.chyavorec.app/databases/chitalishte.db
+         4        8                    0     0     0    (attached) temp
+         4       44             32     4    22     1  /data/user/0/org.chyavorec.app/databases/chitalishte.db (1)
+         4      104             14   144   309     1  /data/user/0/org.chyavorec.app/no_backup/androidx.work.workdb
+         4        8                    0     0     0    (attached) temp
+         4      104             22    19    34     1  /data/user/0/org.chyavorec.app/no_backup/androidx.work.workdb (1)
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+           2461           146          2607  /data/user/0/org.chyavorec.app/databases/catalog-index.db
+              9            81            90  /data/user/0/org.chyavorec.app/databases/chitalishte.db
+            163           347           510  /data/user/0/org.chyavorec.app/no_backup/androidx.work.workdb

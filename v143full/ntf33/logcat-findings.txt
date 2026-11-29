@@ -1,0 +1,46 @@
+app pids seen: ['5347', '9088', '10102', '11122', '13143']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 49
+   skipped-frames events=49 max=104 total=2352
+   11-29 18:23:56.022  5347  5347 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+   11-29 18:23:57.031  5347  5347 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-29 18:23:58.215  5347  5347 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   11-29 18:23:59.587  5347  5347 I Choreographer: Skipped 79 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:00.215  5347  5347 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:01.396  5347  5347 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:02.369  5347  5347 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:03.574  5347  5347 I Choreographer: Skipped 71 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:04.256  5347  5347 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:05.129  5347  5347 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:13.130  5347  5347 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:13.872  5347  5347 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+== Davey: 73
+   davey events=73 max=2803ms median=967ms
+   11-29 18:23:59.506  5347  5360 I OpenGLRenderer: Davey! duration=2112ms; Flags=1, FrameTimelineVsyncId=6289, IntendedVsync=107076300493, Vsync=108042967121, InputEventId=0, HandleInputStart=108060627756, AnimationStart=108060628347, Perform
+   11-29 18:24:00.134  5347  5359 I OpenGLRenderer: Davey! duration=1619ms; Flags=0, FrameTimelineVsyncId=6471, IntendedVsync=109259633739, Vsync=109259633739, InputEventId=0, HandleInputStart=109265465959, AnimationStart=109265466229, Perform
+   11-29 18:24:00.581  5347  5359 I OpenGLRenderer: Davey! duration=1758ms; Flags=0, FrameTimelineVsyncId=6487, IntendedVsync=109292967071, Vsync=110609633685, InputEventId=0, HandleInputStart=110614516413, AnimationStart=110614565796, Perform
+   11-29 18:24:02.267  5347  5360 I OpenGLRenderer: Davey! duration=2310ms; Flags=0, FrameTimelineVsyncId=6693, IntendedVsync=110626300351, Vsync=111226300327, InputEventId=0, HandleInputStart=111242848497, AnimationStart=111242849127, Perform
+   11-29 18:24:03.475  5347  5360 I OpenGLRenderer: Davey! duration=1386ms; Flags=0, FrameTimelineVsyncId=6733, IntendedVsync=111592966979, Vsync=111592966979, InputEventId=0, HandleInputStart=111594872969, AnimationStart=111594873149, Perform
+   11-29 18:24:04.191  5347  5359 I OpenGLRenderer: Davey! duration=2008ms; Flags=0, FrameTimelineVsyncId=6740, IntendedVsync=111609633645, Vsync=112409633613, InputEventId=0, HandleInputStart=112423911920, AnimationStart=112423912271, Perform
+   11-29 18:24:04.411  5347  5360 I OpenGLRenderer: Davey! duration=1671ms; Flags=0, FrameTimelineVsyncId=6783, IntendedVsync=112442966945, Vsync=113392966907, InputEventId=0, HandleInputStart=113397229564, AnimationStart=113397230496, Perform
+   11-29 18:24:05.128  5347  5360 I OpenGLRenderer: Davey! duration=1944ms; Flags=0, FrameTimelineVsyncId=6822, IntendedVsync=113409633573, Vsync=114592966859, InputEventId=0, HandleInputStart=114601961744, AnimationStart=114601962295, Perform
+   11-29 18:24:05.185  5347  5500 I OpenGLRenderer: Davey! duration=1405ms; Flags=0, FrameTimelineVsyncId=6856, IntendedVsync=114642966857, Vsync=115276300165, InputEventId=0, HandleInputStart=115285336175, AnimationStart=115285336877, Perform
+   11-29 18:24:13.867  5347  5500 I OpenGLRenderer: Davey! duration=1408ms; Flags=0, FrameTimelineVsyncId=7560, IntendedVsync=123276299845, Vsync=123276299845, InputEventId=0, HandleInputStart=123276692343, AnimationStart=123276692975, Perform
+   11-29 18:24:14.259  5347  5358 I OpenGLRenderer: Davey! duration=1250ms; Flags=0, FrameTimelineVsyncId=7567, IntendedVsync=123292966511, Vsync=124142966477, InputEventId=0, HandleInputStart=124158071232, AnimationStart=124158071473, Perform
+   11-29 18:24:14.611  5347  5360 I OpenGLRenderer: Davey! duration=1122ms; Flags=0, FrameTimelineVsyncId=7655, IntendedVsync=124259638689, Vsync=124892971959, InputEventId=0, HandleInputStart=124899455020, AnimationStart=124899455451, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:23:53.458  5338  5338 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:24:59.857  6539  6539 I PERFCHECK: ng
+   11-29 18:25:00.411  6547  6547 I PERFCHECK: section: NG1. A quick swipe down that starts on a row at the top of a list: does it open the row? 1.2.36, then 1.2.35
+   11-29 18:30:14.891 10383 10383 I PERFCHECK: section: NG2. Settings › Избери известията: the weekly digest switch permission granted
+   11-29 18:30:15.001 10386 10386 I PERFCHECK: ng2
+   11-29 18:31:23.691 11098 11098 I PERFCHECK: section: NG3. The same switch without the notification permission revoked, flags cleared: is the system prompt shown?
+   11-29 18:31:23.724   486   558 I ActivityManager: Killing 10102:org.chyavorec.app/u0a177 (adj 0): permissions revoked
+   11-29 18:33:50.985 12162 12162 I PERFCHECK: section: NG4. Digest notification: the clock jumps to Sunday 6 Dec 2026 18:30 also Никулден, the periodic worker runs
+   12-06 18:30:06.261 12666 12666 I PERFCHECK: ng4
+   12-06 18:31:05.981 13109 13109 I PERFCHECK: section: NG5. Никулден 6 Dec: the greeting on Home, „Честитка“, the composer, share as an image
+   12-06 18:31:06.148 13112 13112 I PERFCHECK: ng5
+   12-06 18:33:05.532 14157 14157 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

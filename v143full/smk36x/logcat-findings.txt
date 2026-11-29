@@ -1,0 +1,66 @@
+app pids seen: ['3923', '5120', '7067', '7776', '9223', '10035', '12127', '13871', '14688']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 42
+   skipped-frames events=42 max=184 total=2592
+   11-29 19:02:50.041  3923  3923 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
+   11-29 19:02:51.831  3923  3923 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   11-29 19:02:52.621  3923  3923 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   11-29 19:02:55.390  3923  3923 I Choreographer: Skipped 165 frames!  The application may be doing too much work on its main thread.
+   11-29 19:02:56.269  3923  3923 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+   11-29 19:02:57.250  3923  3923 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   11-29 19:03:08.748  3923  3923 I Choreographer: Skipped 92 frames!  The application may be doing too much work on its main thread.
+   11-29 19:03:09.301  3923  3923 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 19:03:10.664  3923  3923 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 19:03:24.025  3923  3923 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 19:03:38.270  3923  3923 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+   11-29 19:03:39.160  3923  3923 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+== Davey: 116
+   davey events=116 max=3413ms median=922ms
+   11-29 19:02:49.401  3923  3938 I HWUI    : Davey! duration=1681ms; Flags=1, FrameTimelineVsyncId=6880, IntendedVsync=121308695554, Vsync=121558695544, InputEventId=0, HandleInputStart=121584111598, AnimationStart=121584112369, PerformTraver
+   11-29 19:02:52.481  3923  3972 I HWUI    : Davey! duration=2409ms; Flags=0, FrameTimelineVsyncId=7031, IntendedVsync=123725362124, Vsync=123742028790, InputEventId=0, HandleInputStart=123748608861, AnimationStart=123748609493, PerformTraver
+   11-29 19:02:53.277  3923  3972 I HWUI    : Davey! duration=1387ms; Flags=0, FrameTimelineVsyncId=7038, IntendedVsync=123758695456, Vsync=123758695456, InputEventId=0, HandleInputStart=123773568259, AnimationStart=123773568570, PerformTraver
+   11-29 19:02:54.091  3923  3972 I HWUI    : Davey! duration=3263ms; Flags=0, FrameTimelineVsyncId=7045, IntendedVsync=123775362122, Vsync=125492028720, InputEventId=0, HandleInputStart=125510996801, AnimationStart=125510997372, PerformTraver
+   11-29 19:02:54.909  3923  3972 I HWUI    : Davey! duration=2265ms; Flags=0, FrameTimelineVsyncId=7298, IntendedVsync=125525362052, Vsync=126292028688, InputEventId=0, HandleInputStart=126296712078, AnimationStart=126296712539, PerformTraver
+   11-29 19:02:56.050  3923  3972 I HWUI    : Davey! duration=3413ms; Flags=0, FrameTimelineVsyncId=7322, IntendedVsync=126308695354, Vsync=129058695244, InputEventId=0, HandleInputStart=129081888839, AnimationStart=129081889460, PerformTraver
+   11-29 19:02:57.084  3923  3972 I HWUI    : Davey! duration=1627ms; Flags=0, FrameTimelineVsyncId=7357, IntendedVsync=129092028576, Vsync=129092028576, InputEventId=0, HandleInputStart=129092611662, AnimationStart=129092612033, PerformTraver
+   11-29 19:02:57.549  3923  3938 I HWUI    : Davey! duration=1315ms; Flags=0, FrameTimelineVsyncId=7364, IntendedVsync=129108695242, Vsync=129125361908, InputEventId=0, HandleInputStart=129133655596, AnimationStart=129133655876, PerformTraver
+   11-29 19:02:57.833  3923  3938 I HWUI    : Davey! duration=1495ms; Flags=0, FrameTimelineVsyncId=7372, IntendedVsync=129142028574, Vsync=129942028542, InputEventId=0, HandleInputStart=129976313219, AnimationStart=129976313991, PerformTraver
+   11-29 19:02:58.082  3923  3972 I HWUI    : Davey! duration=1432ms; Flags=0, FrameTimelineVsyncId=7387, IntendedVsync=129992028540, Vsync=130925361836, InputEventId=0, HandleInputStart=130925656461, AnimationStart=130925656952, PerformTraver
+   11-29 19:02:58.409  3923  3938 I HWUI    : Davey! duration=911ms; Flags=0, FrameTimelineVsyncId=7403, IntendedVsync=130942028502, Vsync=131292028488, InputEventId=0, HandleInputStart=131307170542, AnimationStart=131307170952, PerformTravers
+   11-29 19:02:58.652  3923  3938 I HWUI    : Davey! duration=787ms; Flags=0, FrameTimelineVsyncId=7418, IntendedVsync=131308695154, Vsync=131575361810, InputEventId=0, HandleInputStart=131591651329, AnimationStart=131591652041, PerformTravers
+== NativeLink: 9
+   11-29 19:03:15.463  3923  4405 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:04:08.649  5120  5202 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:07:28.176  7067  7123 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:09:26.392  7776  7826 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:13:51.630  9223  9509 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:15:14.953 10035 10089 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:20:20.717 12127 12172 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:25:19.461 13871 14159 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:26:33.939 14688 14782 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 19:02:42.370  3893  3893 I PERFCHECK: smk
+   11-29 19:02:43.119  3911  3911 I PERFCHECK: section: W. First launch and warm-up
+   11-29 19:03:58.717  5089  5089 I PERFCHECK: sm-light
+   11-29 19:04:32.659  5443  5443 I PERFCHECK: section: S1-light. Main screens, timeline scroll + scrubber drag, quiz to 5/5, event, „Дари спомен“, share, settings 1080x2400 px, density 420, font_scale 1.0, night no, app lo
+   11-29 19:10:55.555  8346  8346 I PERFCHECK: q5-r5-light
+   11-29 19:12:04.531  8776  8776 I PERFCHECK: ev-cal-light
+   11-29 19:13:03.383  9200  9200 I PERFCHECK: section: SH-light. Sharing a photo to the app ACTION_SEND image/jpeg, EXTRA_STREAM content://media/external/images/media/21
+   11-29 19:13:04.522  9217  9217 I PERFCHECK: sh-light-am
+   11-29 19:13:53.603  9530  9530 I PERFCHECK: sh-light-helper
+   11-29 19:14:16.005  9669  9669 I PERFCHECK: sh-light-nogrant
+   11-29 19:15:06.308 10011 10011 I PERFCHECK: sm-dark
+   11-29 19:15:28.669 10198 10198 I PERFCHECK: section: S2-dark. Dark theme 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0
+   11-29 19:19:05.055 11603 11603 I PERFCHECK: dn-dark
+   11-29 19:20:09.524 12091 12091 I PERFCHECK: sm-font200
+   11-29 19:20:39.248 12270 12270 I PERFCHECK: section: S3-font200. Font scale 2.0 1080x2400 px, density 420, font_scale 2.0, night no, app locale [bg-BG], rotation 0
+   11-29 19:24:09.991 13672 13672 I PERFCHECK: dn-font200
+   11-29 19:24:31.972 13856 13856 I PERFCHECK: section: SH-font200. Sharing a photo to the app ACTION_SEND image/jpeg, EXTRA_STREAM content://media/external/images/media/21
+   11-29 19:24:33.147 13865 13865 I PERFCHECK: sh-font200-am
+   11-29 19:25:21.374 14180 14180 I PERFCHECK: sh-font200-helper
+   11-29 19:26:27.514 14655 14655 I PERFCHECK: sm-tablet-landscape
+   11-29 19:26:50.593 14902 14902 I PERFCHECK: section: TB-tablet-landscape. Tablet two-pane 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   11-29 19:28:10.039 15462 15462 I PERFCHECK: sm-tablet-landscape-b
+   11-29 19:29:11.214 15940 15940 I PERFCHECK: section: S9. Crashes and ANRs of the whole part

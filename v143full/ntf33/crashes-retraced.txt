@@ -1,0 +1,2 @@
+12-06 18:33:03.337  1801  1801 F libc    : Fatal signal 4 (SIGILL), code 2 (ILL_ILLOPN), fault addr 0x7e760f5a8769 in tid 1801 (earchbox:search), pid 1801 (earchbox:search)
+

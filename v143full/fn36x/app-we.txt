@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3902', '17413']): 1043 in 56 groups
+     352  W/Codec2Client: query -- param skipped: index = #.
+     257  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      91  W/HWUI: Image decoding logging dropped!
+      88  E/MediaCodec: Media Quality Service not found.
+      88  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      88  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       9  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@bdfa#a#
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@e#da
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#b#b#d
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#ef-#-#e#-bdab-#fbc#af#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object n#.s(java.lang.Object)
+       1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       1  E/FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#a#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@c#f#aa
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@d#e#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@#ac#d#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@a#e#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wg@#c#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@cc#c#
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object ao.s(java.lang.Object)
+       1  W/g.chyavorec.app: Missing inline cache for void rq#.u()
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=wz#@#ddd#

@@ -1,0 +1,59 @@
+app pids seen: ['5159']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 47
+   skipped-frames events=47 max=125 total=2072
+   11-29 18:24:42.080  5159  5159 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:43.823  5159  5159 I Choreographer: Skipped 103 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:46.132  5159  5159 I Choreographer: Skipped 125 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:47.576  5159  5159 I Choreographer: Skipped 75 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:48.182  5159  5159 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:49.409  5159  5159 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:50.650  5159  5159 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+   11-29 18:24:52.178  5159  5159 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:01.573  5159  5159 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:02.483  5159  5159 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:03.164  5159  5159 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   11-29 18:25:03.831  5159  5159 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+== Davey: 108
+   davey events=108 max=3966ms median=894ms
+   11-29 18:24:46.276  5159  5173 I OpenGLRenderer: Davey! duration=3966ms; Flags=1, FrameTimelineVsyncId=9989, IntendedVsync=141503333995, Vsync=143220000593, InputEventId=0, HandleInputStart=143221854429, AnimationStart=143221855121, Perform
+   11-29 18:24:48.098  5159  5172 I OpenGLRenderer: Davey! duration=1710ms; Flags=0, FrameTimelineVsyncId=10482, IntendedVsync=145536667167, Vsync=145536667167, InputEventId=0, HandleInputStart=145546016196, AnimationStart=145546016446, Perfor
+   11-29 18:24:48.553  5159  5173 I OpenGLRenderer: Davey! duration=1074ms; Flags=0, FrameTimelineVsyncId=10490, IntendedVsync=145553333833, Vsync=145703333827, InputEventId=0, HandleInputStart=145712507960, AnimationStart=145712508281, Perfor
+   11-29 18:24:49.402  5159  5173 I OpenGLRenderer: Davey! duration=2379ms; Flags=0, FrameTimelineVsyncId=10514, IntendedVsync=145720000493, Vsync=146970000443, InputEventId=0, HandleInputStart=146975101826, AnimationStart=146975102167, Perfor
+   11-29 18:24:50.647  5159  5172 I OpenGLRenderer: Davey! duration=2042ms; Flags=0, FrameTimelineVsyncId=10699, IntendedVsync=146986667109, Vsync=147570000419, InputEventId=0, HandleInputStart=147580860109, AnimationStart=147580860599, Perfor
+   11-29 18:24:50.803  5159  5173 I OpenGLRenderer: Davey! duration=1603ms; Flags=0, FrameTimelineVsyncId=10763, IntendedVsync=147636667083, Vsync=147986667069, InputEventId=0, HandleInputStart=148000875465, AnimationStart=148000875915, Perfor
+   11-29 18:24:51.500  5159  5172 I OpenGLRenderer: Davey! duration=1534ms; Flags=0, FrameTimelineVsyncId=10773, IntendedVsync=148020000401, Vsync=148803333703, InputEventId=0, HandleInputStart=148807683537, AnimationStart=148807683858, Perfor
+   11-29 18:24:52.221  5159  5172 I OpenGLRenderer: Davey! duration=2448ms; Flags=0, FrameTimelineVsyncId=10794, IntendedVsync=148820011462, Vsync=150036677934, InputEventId=0, HandleInputStart=150048897725, AnimationStart=150048898096, Perfor
+   11-29 18:24:52.511  5159  5172 I OpenGLRenderer: Davey! duration=1252ms; Flags=0, FrameTimelineVsyncId=10838, IntendedVsync=150053333653, Vsync=150453333637, InputEventId=0, HandleInputStart=150457926346, AnimationStart=150457926907, Perfor
+   11-29 18:24:52.832  5159  5173 I OpenGLRenderer: Davey! duration=1402ms; Flags=0, FrameTimelineVsyncId=10855, IntendedVsync=150486666969, Vsync=151570000259, InputEventId=0, HandleInputStart=151576915021, AnimationStart=151576916053, Perfor
+   11-29 18:25:01.501  5159  5172 I OpenGLRenderer: Davey! duration=1123ms; Flags=0, FrameTimelineVsyncId=11643, IntendedVsync=159736666599, Vsync=159736666599, InputEventId=-75465179, HandleInputStart=159736845380, AnimationStart=159736846010
+   11-29 18:25:02.481  5159  5172 I OpenGLRenderer: Davey! duration=1114ms; Flags=0, FrameTimelineVsyncId=11657, IntendedVsync=160219999913, Vsync=160969999883, InputEventId=0, HandleInputStart=160971830269, AnimationStart=160971830690, Perfor
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 18:24:40.611  5149  5149 I PERFCHECK: section: W. First launch and warm-up
+   11-29 18:25:47.160  6070  6070 I PERFCHECK: section: PR. Pull-to-refresh rosette: slow 1500 ms pull from the top, screencaps on the device mid-gesture
+   11-29 18:28:36.427  8807  8807 I PERFCHECK: section: PR2. The same pull on News, recorded screenrecord, 8 fps
+   11-29 18:28:49.561  8898  8898 I PERFCHECK: section: C1. Catalogue: search, filter Само налични, sort, shelf view
+   11-29 18:30:12.925  9576  9576 I PERFCHECK: section: B6. Book open: catalogue → book cover rotates around the spine and back recording
+   11-29 18:30:57.358  9852  9852 I PERFCHECK: section: B12. Изненадай ме: the dice button in the catalogue
+   11-29 18:31:44.357 10348 10348 I PERFCHECK: section: B13. Изненадай ме by shaking emulator accelerometer: two peaks > 2.3 g within 0.7 s
+   11-29 18:31:54.823 10437 10437 I PERFCHECK: shake1
+   11-29 18:32:16.526 10562 10562 I PERFCHECK: section: B13b. Shake on another tab catalogue not resumed must not trigger
+   11-29 18:32:32.212 10679 10679 I PERFCHECK: section: B4. Article: stitched progress thread, hero parallax, floating toolbar Аа / bookmark / share / browser
+   11-29 18:33:00.766 10855 10855 I PERFCHECK: section: B3b. Reader text size connected button group in the Аа sheet
+   11-29 18:33:27.276 11092 11092 I PERFCHECK: section: B11c. Article toolbar: share as image
+   11-29 18:33:29.302 11115 11115 I PERFCHECK: sh-article
+   11-29 18:34:15.072 11692 11692 I PERFCHECK: section: B5. Gallery viewer floating toolbar: share / open on site / photo info
+   11-29 18:34:55.424 12071 12071 I PERFCHECK: sh-viewer
+   11-29 18:35:35.262 12610 12610 I PERFCHECK: section: VZ. Gallery viewer: toolbar and zoom double tap, pinch
+   11-29 18:36:20.059 13013 13013 I PERFCHECK: section: B10. Event: reminder set confetti and share as image
+   11-29 18:36:57.384 13244 13244 I PERFCHECK: sh-event
+   11-29 18:37:23.704 13463 13463 I PERFCHECK: section: EV2. Event: „Маршрут“
+   11-29 18:37:43.031 13574 13574 I PERFCHECK: m-route-ev1
+   11-29 18:37:55.350 13797 13797 I PERFCHECK: section: DOC. Documents: the list and opening a PDF
+   11-29 18:38:07.939 14036 14036 I PERFCHECK: pdf doc1 tap
+   11-29 18:38:42.463 14408 14408 I PERFCHECK: section: CT. Contacts: action buttons
+   11-29 18:39:10.617 14583 14583 I PERFCHECK: section: CARD. Self-entered card: foil with tilt
+   11-29 18:40:03.456 14622 14622 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

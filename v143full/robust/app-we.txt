@@ -1,0 +1,15 @@
+APP W/E lines (pids ['5278', '8303', '8810', '9147', '9436', '9966', '10270', '10537', '10955', '11285', '11729', '12165', '12643', '13142', '13600', '14341', '14682', '15104', '15545', '15897', '16210', '16421']): 236 in 14 groups
+      67  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      25  W/Parcel: Expecting binder but got null!
+      25  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      25  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+      22  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      22  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+      22  W/Gralloc4: allocator #.x is not supported
+      12  W/RemoteInputConnectionImpl: getSurroundingText on inactive InputConnection
+      10  W/RemoteInputConnectionImpl: getTextBeforeCursor on inactive InputConnection
+       2  W/RemoteInputConnectionImpl: clearMetaKeyStates on inactive InputConnection
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#c#aa-#a#-#fa-#-#b#b#, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner arch_disk_io_# (#) at android.database.sqlite.SQLiteConnection android.data
+       1  W/RemoteInputConnectionImpl: setComposingRegion on inactive InputConnection
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void de#.k()(r#-map-id-aca#eab#aedba#ac#b

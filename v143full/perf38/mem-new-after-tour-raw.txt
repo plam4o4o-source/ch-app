@@ -1,0 +1,63 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 2893032 Realtime: 2893032
+
+** MEMINFO in pid 19221 [org.chyavorec.app] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    62322    62244       24       56    63504   220656    48246   155810
+  Dalvik Heap    26355    26024       48      234    27828    23703    11852    11851
+ Dalvik Other     8176     3848        4       43    13560                           
+        Stack     1148     1148        0        0     1152                           
+       Ashmem       21        0        0        0      532                           
+    Other dev       17        0       12        0      308                           
+     .so mmap     6272      288     1884       24    35148                           
+    .jar mmap     4010        0      560        0    32240                           
+    .apk mmap      462        0      156        0     1668                           
+    .ttf mmap     1105        0      980        0     1380                           
+    .dex mmap     7682       12     7652        0     8172                           
+    .oat mmap     1164        0       20        0    14128                           
+    .art mmap     2190     1304      216      217    13576                           
+   Other mmap     1651        8     1008        0     3492                           
+      Unknown      549      540        0        0      840                           
+        TOTAL   123698    95416    12564      574   217528   244359    60098   167661
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    27544                          41404
+         Native Heap:    62244                          63504
+                Code:    11572                         101344
+               Stack:     1148                           1152
+            Graphics:        0                              0
+       Private Other:     5472
+              System:    15718
+             Unknown:                                   10124
+ 
+           TOTAL PSS:   123698            TOTAL RSS:   217528       TOTAL SWAP PSS:      574
+ 
+ Objects
+               Views:       12         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       16        AssetManagers:        0
+       Local Binders:       62        Proxy Binders:       60
+       Parcel memory:       13         Parcel count:       48
+    Death Recipients:        2      OpenSSL Sockets:        1
+            WebViews:        0
+ 
+ SQL
+         MEMORY_USED:     2534
+  PAGECACHE_OVERFLOW:     1818          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b)          cache  Dbname
+         4      104             79      113/94/25  /data/user/0/org.chyavorec.app/no_backup/androidx.work.workdb
+         4        8                         0/0/0    (attached) temp
+         4      104             57         9/24/6  /data/user/0/org.chyavorec.app/no_backup/androidx.work.workdb (1)
+         4       44             29         5/73/4  /data/user/0/org.chyavorec.app/databases/chitalishte.db
+         4        8                         0/0/0    (attached) temp
+         4       44            108        28/26/9  /data/user/0/org.chyavorec.app/databases/chitalishte.db (1)
+         4       40             85        34/65/9  /data/user/0/org.chyavorec.app/databases/com.google.android.datatransport.events
+         4     2064             17         0/20/1  /data/user/0/org.chyavorec.app/databases/catalog-index.db
+         4        8                         0/0/0    (attached) temp
+         4     2064            123       31/33/16  /data/user/0/org.chyavorec.app/databases/catalog-index.db (1)

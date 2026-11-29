@@ -1,5 +1,7 @@
 # Emulator results
 
+Full test of main 474be27 (v1.2.43 + dependency bumps): every screen in light/dark and bg/en, function, the 1.2.43 features, demo sign-in, frame CPU against v1.2.42, API 33/36: [v143full/index.md](v143full/index.md)
+
 slow frames after 1.2.40 (back from a book, tab entries, catalogue typing, load more, fling), main-thread CPU per frame, API 33/36: [v142perf/index.md](v142perf/index.md)
 
 catalogue entry-frame fix (ae598c45) vs 1.2.39 (ab175e49), main-thread CPU per entry, API 33/36: [v139fix/index.md](v139fix/index.md)

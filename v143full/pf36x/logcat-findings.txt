@@ -1,0 +1,117 @@
+app pids seen: ['4254', '6007', '8280', '10098', '14970']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 27
+   skipped-frames events=27 max=140 total=1199
+   11-29 19:04:38.431  4254  4254 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:42.697  4254  4254 I Choreographer: Skipped 140 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:43.265  4254  4254 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:44.302  4254  4254 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:44.882  4254  4254 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:45.497  4254  4254 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:54.867  4254  4254 I Choreographer: Skipped 64 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:56.045  4254  4254 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 19:04:56.935  4254  4254 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   11-29 19:05:22.132  4254  4254 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-29 19:05:22.902  4254  4254 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   11-29 19:07:20.184  6007  6007 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+== Davey: 60
+   davey events=60 max=2567ms median=921ms
+   11-29 19:04:40.758  4254  4264 I HWUI    : Davey! duration=770ms; Flags=1, FrameTimelineVsyncId=8478, IntendedVsync=110370172879, Vsync=110386839545, InputEventId=0, HandleInputStart=110392466306, AnimationStart=110392467087, PerformTravers
+   11-29 19:04:42.249  4254  4264 I HWUI    : Davey! duration=1901ms; Flags=0, FrameTimelineVsyncId=8508, IntendedVsync=110886839525, Vsync=110886839525, InputEventId=0, HandleInputStart=110893082825, AnimationStart=110893083125, PerformTraver
+   11-29 19:04:42.932  4254  4265 I HWUI    : Davey! duration=2567ms; Flags=0, FrameTimelineVsyncId=8545, IntendedVsync=110920172857, Vsync=113253506097, InputEventId=0, HandleInputStart=113260252941, AnimationStart=113260253802, PerformTraver
+   11-29 19:04:43.685  4254  4265 I HWUI    : Davey! duration=964ms; Flags=0, FrameTimelineVsyncId=8766, IntendedVsync=113270172763, Vsync=113270172763, InputEventId=0, HandleInputStart=113279046825, AnimationStart=113279047326, PerformTravers
+   11-29 19:04:44.207  4254  4264 I HWUI    : Davey! duration=901ms; Flags=0, FrameTimelineVsyncId=8774, IntendedVsync=113286839429, Vsync=113286839429, InputEventId=0, HandleInputStart=113290548765, AnimationStart=113290549065, PerformTravers
+   11-29 19:04:44.809  4254  4267 I HWUI    : Davey! duration=1520ms; Flags=0, FrameTimelineVsyncId=8781, IntendedVsync=113303506095, Vsync=113820172741, InputEventId=0, HandleInputStart=113828168796, AnimationStart=113828169828, PerformTraver
+   11-29 19:04:45.392  4254  4267 I HWUI    : Davey! duration=1556ms; Flags=0, FrameTimelineVsyncId=8813, IntendedVsync=113836839407, Vsync=114303506055, InputEventId=0, HandleInputStart=114314046376, AnimationStart=114314046877, PerformTraver
+   11-29 19:04:45.673  4254  4265 I HWUI    : Davey! duration=1291ms; Flags=0, FrameTimelineVsyncId=8829, IntendedVsync=114320172721, Vsync=114853506033, InputEventId=0, HandleInputStart=114864819140, AnimationStart=114864820021, PerformTraver
+   11-29 19:04:45.959  4254  4265 I HWUI    : Davey! duration=1132ms; Flags=0, FrameTimelineVsyncId=8851, IntendedVsync=114870172699, Vsync=115436839343, InputEventId=0, HandleInputStart=115528532788, AnimationStart=115528534750, PerformTraver
+   11-29 19:04:46.149  4254  4265 I HWUI    : Davey! duration=928ms; Flags=0, FrameTimelineVsyncId=8887, IntendedVsync=115536839339, Vsync=116053505985, InputEventId=0, HandleInputStart=116067132798, AnimationStart=116067133509, PerformTravers
+   11-29 19:04:55.250  4254  4361 I HWUI    : Davey! duration=1218ms; Flags=0, FrameTimelineVsyncId=9585, IntendedVsync=124303505655, Vsync=124336838987, InputEventId=0, HandleInputStart=124346809461, AnimationStart=124346809761, PerformTraver
+   11-29 19:04:55.439  4254  4361 I HWUI    : Davey! duration=1493ms; Flags=0, FrameTimelineVsyncId=9593, IntendedVsync=124353505653, Vsync=125420172277, InputEventId=0, HandleInputStart=125429325363, AnimationStart=125429326145, PerformTraver
+== NativeLink: 5
+   11-29 19:05:00.037  4254  4551 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:07:19.514  6007  6079 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:13:23.213  8280  8342 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:19:03.650 10098 10150 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-29 19:34:42.582 14970 15017 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-29 19:04:34.338  4167  4167 I PERFCHECK: section: S0. NEW org.chyavorec.app and BASE org.chyavorec.app.b side by side; first launch to the catalogue, speed-profile
+   11-29 19:07:45.226  6170  6170 I PERFCHECK: section: P1. Round 1: per build a new process; Home fling, book, article, News fling, calendar, event, gallery → album → photo, timeline, quiz, „Дари спомен“, settings, Моето, 
+   11-29 19:08:21.754  6426  6426 I PERFCHECK: w28 home-fling@base@r1
+   11-29 19:09:29.318  6924  6924 I PERFCHECK: w28 news-fling@base@r1
+   11-29 19:10:25.793  7477  7477 I PERFCHECK: w28 timeline-open@base@r1
+   11-29 19:10:35.456  7509  7509 I PERFCHECK: w28 timeline-fling@base@r1
+   11-29 19:11:06.764  7667  7667 I PERFCHECK: w28 quiz-open@base@r1
+   11-29 19:11:19.464  7709  7709 I PERFCHECK: w28 quiz-answer@base@r1
+   11-29 19:11:37.579  7802  7802 I PERFCHECK: w28 donate-open@base@r1
+   11-29 19:12:03.054  7934  7934 I PERFCHECK: w28 settings-open@base@r1
+   11-29 19:12:11.747  7961  7961 I PERFCHECK: w28 settings-fling@base@r1
+   11-29 19:12:38.653  8106  8106 I PERFCHECK: w28 my-fling@base@r1
+   11-29 19:13:00.481  8183  8183 I PERFCHECK: w28 more-fling@base@r1
+   11-29 19:13:54.256  8506  8506 I PERFCHECK: w28 home-fling@x@r1
+   11-29 19:14:49.825  8866  8866 I PERFCHECK: w28 book-open@x@r1
+   11-29 19:14:58.985  8894  8894 I PERFCHECK: w28 book-scroll@x@r1
+   11-29 19:15:19.070  9002  9002 I PERFCHECK: w28 news-fling@x@r1
+   11-29 19:16:07.657  9302  9302 I PERFCHECK: w28 timeline-open@x@r1
+   11-29 19:16:17.323  9335  9335 I PERFCHECK: w28 timeline-fling@x@r1
+   11-29 19:16:48.624  9495  9495 I PERFCHECK: w28 quiz-open@x@r1
+   11-29 19:17:01.291  9537  9537 I PERFCHECK: w28 quiz-answer@x@r1
+   11-29 19:17:19.388  9629  9629 I PERFCHECK: w28 donate-open@x@r1
+   11-29 19:17:44.849  9761  9761 I PERFCHECK: w28 settings-open@x@r1
+   11-29 19:17:53.507  9788  9788 I PERFCHECK: w28 settings-fling@x@r1
+   11-29 19:18:20.133  9929  9929 I PERFCHECK: w28 my-fling@x@r1
+   11-29 19:18:42.192 10008 10008 I PERFCHECK: w28 more-fling@x@r1
+   11-29 19:18:57.596 10079 10079 I PERFCHECK: section: P2. Round 2: per build a new process; Home fling, book, article, News fling, calendar, event, gallery → album → photo, timeline, quiz, „Дари спомен“, settings, Моето, 
+   11-29 19:19:29.114 10240 10240 I PERFCHECK: w28 home-fling@x@r2
+   11-29 19:19:57.995 10381 10381 I PERFCHECK: w28 book-open@x@r2
+   11-29 19:20:07.193 10409 10409 I PERFCHECK: w28 book-scroll@x@r2
+   11-29 19:20:25.210 10486 10486 I PERFCHECK: w28 article-open@x@r2
+   11-29 19:20:37.428 10521 10521 I PERFCHECK: w28 news-fling@x@r2
+   11-29 19:21:28.795 10841 10841 I PERFCHECK: w28 timeline-open@x@r2
+   11-29 19:21:38.457 10867 10867 I PERFCHECK: w28 timeline-fling@x@r2
+   11-29 19:22:10.213 11026 11026 I PERFCHECK: w28 quiz-open@x@r2
+   11-29 19:22:22.897 11068 11068 I PERFCHECK: w28 quiz-answer@x@r2
+   11-29 19:22:40.849 11159 11159 I PERFCHECK: w28 donate-open@x@r2
+   11-29 19:23:07.875 11324 11324 I PERFCHECK: w28 settings-open@x@r2
+   11-29 19:23:16.579 11351 11351 I PERFCHECK: w28 settings-fling@x@r2
+   11-29 19:23:42.554 11493 11493 I PERFCHECK: w28 my-fling@x@r2
+   11-29 19:24:03.468 11600 11600 I PERFCHECK: w28 more-fling@x@r2
+   11-29 19:24:43.154 11848 11848 I PERFCHECK: w28 home-fling@base@r2
+   11-29 19:25:47.497 12231 12231 I PERFCHECK: w28 news-fling@base@r2
+   11-29 19:26:34.201 12507 12507 I PERFCHECK: w28 timeline-open@base@r2
+   11-29 19:26:43.886 12533 12533 I PERFCHECK: w28 timeline-fling@base@r2
+   11-29 19:27:15.281 12693 12693 I PERFCHECK: w28 quiz-open@base@r2
+   11-29 19:27:27.996 12735 12735 I PERFCHECK: w28 quiz-answer@base@r2
+   11-29 19:27:46.061 12825 12825 I PERFCHECK: w28 donate-open@base@r2
+   11-29 19:28:08.092 12936 12936 I PERFCHECK: w28 settings-open@base@r2
+   11-29 19:28:16.772 12962 12962 I PERFCHECK: w28 settings-fling@base@r2
+   11-29 19:28:45.952 13106 13106 I PERFCHECK: w28 my-fling@base@r2
+   11-29 19:29:07.425 13185 13185 I PERFCHECK: w28 more-fling@base@r2
+   11-29 19:29:23.683 13273 13273 I PERFCHECK: section: P3. Round 3: per build a new process; Home fling, book, article, News fling, calendar, event, gallery → album → photo, timeline, quiz, „Дари спомен“, settings, Моето, 
+   11-29 19:29:48.937 13419 13419 I PERFCHECK: w28 home-fling@base@r3
+   11-29 19:30:59.825 13844 13844 I PERFCHECK: w28 news-fling@base@r3
+   11-29 19:31:46.584 14116 14116 I PERFCHECK: w28 timeline-open@base@r3
+   11-29 19:31:56.262 14142 14142 I PERFCHECK: w28 timeline-fling@base@r3
+   11-29 19:32:27.339 14302 14302 I PERFCHECK: w28 quiz-open@base@r3
+   11-29 19:32:40.058 14344 14344 I PERFCHECK: w28 quiz-answer@base@r3
+   11-29 19:32:58.109 14436 14436 I PERFCHECK: w28 donate-open@base@r3
+   11-29 19:33:20.070 14545 14545 I PERFCHECK: w28 settings-open@base@r3
+   11-29 19:33:28.773 14572 14572 I PERFCHECK: w28 settings-fling@base@r3
+   11-29 19:33:56.529 14716 14716 I PERFCHECK: w28 my-fling@base@r3
+   11-29 19:34:17.747 14815 14815 I PERFCHECK: w28 more-fling@base@r3
+   11-29 19:35:04.224 15092 15092 I PERFCHECK: w28 home-fling@x@r3
+   11-29 19:35:58.006 15421 15421 I PERFCHECK: w28 book-open@x@r3
+   11-29 19:36:07.140 15448 15448 I PERFCHECK: w28 book-scroll@x@r3
+   11-29 19:36:27.155 15558 15558 I PERFCHECK: w28 news-fling@x@r3
+   11-29 19:37:15.625 15857 15857 I PERFCHECK: w28 timeline-open@x@r3
+   11-29 19:37:25.282 15883 15883 I PERFCHECK: w28 timeline-fling@x@r3
+   11-29 19:37:56.120 16039 16039 I PERFCHECK: w28 quiz-open@x@r3
+   11-29 19:38:08.792 16081 16081 I PERFCHECK: w28 quiz-answer@x@r3
+   11-29 19:38:26.759 16172 16172 I PERFCHECK: w28 donate-open@x@r3
+   11-29 19:38:48.649 16287 16287 I PERFCHECK: w28 settings-open@x@r3
+   11-29 19:38:57.310 16313 16313 I PERFCHECK: w28 settings-fling@x@r3
+   11-29 19:39:26.073 16456 16456 I PERFCHECK: w28 my-fling@x@r3
+   11-29 19:39:47.405 16581 16581 I PERFCHECK: w28 more-fling@x@r3
+   11-29 19:40:09.589 16704 16704 I PERFCHECK: section: Z. The table: main-thread CPU Running per doFrame, by interaction and variant
