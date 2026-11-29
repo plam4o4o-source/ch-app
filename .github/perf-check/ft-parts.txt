@@ -1,4 +1,7 @@
 # Parts of the next run (one emulator job each); empty = publish the notes only.
-vis33a vis33b vis36x big33 fn33 fn36x w25a33 w25a36x dv33 dv36x pf33 pf36x
-smk33 smk36x c36 tour38b robust offline func dev38 st33 perf38 mon38
-upd33 dm33 wd33 ntf33 onb36 gtb33 gtb36x fbk33 fty33
+# Round 1 (run 46294022782): vis33a vis33b vis36x big33 fn33 fn36x w25a33 w25a36x dv33 dv36x pf33 pf36x smk33 smk36x c36
+#   tour38b robust offline func dev38 st33 perf38 mon38 upd33 dm33 wd33 ntf33 onb36 gtb33 gtb36x fbk33 fty33
+# Round 2: the parts whose script failed in round 1 — the crawl (a variable name collided with the adb timeout), the
+#   demo sign-in (the keyboard covered the password field: dev_signin of w25.sh), „Дари спомен“ in four configurations,
+#   the gallery pages probed from the runner; dev33 (w25.sh) for the year story and the tablet panes signed in.
+cr33 cr36x dv33 dv36x dev33

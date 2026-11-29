@@ -18,7 +18,7 @@
 #   ntf33            — notification settings (part_ng36)
 # Parts of the older files run as they are: smk33 smk36x c36 tour38b func robust offline mon38 dev38 perf38 onb36 wd33
 # upd33 dm33 gtb33 gtb36x fbk33 fbk36x fty33.
-FT_PARTS=" vis33a vis33b vis36x big33 fn33 fn36x w25a33 w25a36x dv33 dv36x pf33 pf36x st33 ntf33 "
+FT_PARTS=" vis33a vis33b vis36x big33 fn33 fn36x cr33 cr36x w25a33 w25a36x dv33 dv36x pf33 pf36x st33 ntf33 "
 W20_PARTS="$W20_PARTS $FT_PARTS"
 FT=$H_/ft.py
 RX_BADGE='(Отворено до|Затваря скоро|Затворено · отваря|Open until|Closing soon|Closed · opens)'
@@ -33,7 +33,6 @@ ft_tz() {  # $1 — IANA zone: the property (read by every new process) and the 
   a "setprop persist.sys.timezone $1"
   a cmd alarm set-timezone $1 >/dev/null 2>&1
   a cmd time_zone_detector set_manual_time_zone --zone_id $1 >/dev/null 2>&1
-  a am broadcast -a android.intent.action.TIMEZONE_CHANGED >/dev/null 2>&1
   sleep 2; log "timezone → $1: prop $(a getprop persist.sys.timezone | tr -d '\r'); device $(a "date '+%a %Y-%m-%d %H:%M %Z'" | tr -d '\r')"
 }
 ft_date_restore() {  # the runner's clock (UTC) back on the device
@@ -41,8 +40,21 @@ ft_date_restore() {  # the runner's clock (UTC) back on the device
   [ "${TZ0:-GMT}" = GMT ] || [ "${TZ0:-GMT}" = UTC ] || [ "${TZ0:-GMT}" = Etc/UTC ] || ft_tz GMT
   set_date $(date -u +%m%d%H%M%Y.%S)
   a settings put global auto_time 1; a settings put global auto_time_zone 1
+  sleep 3; ft_sysdlg
 }
-ft_app_restart() { a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 6; dismiss; ready >/dev/null; }
+# A system "… keeps stopping / isn't responding" dialog of ANOTHER app (System UI after a clock change): closed, logged.
+ft_sysdlg() {
+  local i
+  for i in 1 2 3; do
+    dump || return 0
+    has 'keeps stopping|isn.t responding|спира|не отговаря' || return 0
+    log "(system dialog: $(texts 3 | cut -c1-160) → closed)"
+    tap text '=Close app|=Затваряне на приложението|=OK|=Wait|=Изчакване' >/dev/null; sleep 3
+  done
+}
+ft_app_restart() { ft_sysdlg; a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 6; dismiss; ready >/dev/null; }
+# Demo sign-in with the button (dev_signin of w25.sh hides the keyboard between the fields); → 0 when signed in
+dv_login() { dev_signin no || dev_signin no || { log "DEMO sign-in FAILED twice"; return 1; }; }
 
 # ---------------------------------------------------------------- empty states (embroidered medallion)
 ft_empty() {
@@ -122,21 +134,21 @@ part_big() {
 
 # ---------------------------------------------------------------- 2. function
 crawl_page() {  # $1 — tab, $2 — page (swipes from the top): taps every new target, logs where it leads, comes back
-  local T=$1 pg=$2 i=0 k l p lab LINES
-  crawl_goto() { ready >/dev/null; tab $T >/dev/null; sleep 2; top_of; for k in $(seq 1 $pg); do a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*30/100)) 600; sleep 1.2; done; }
+  local TB=$1 pg=$2 i=0 k l p lab LINES
+  crawl_goto() { ready >/dev/null; tab $TB >/dev/null; sleep 2; top_of; for k in $(seq 1 $pg); do a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*30/100)) 600; sleep 1.2; done; }
   crawl_goto; dump
-  python3 $FT crawl $OUT/ui.xml $((H*10/100)) $((H*88/100)) 70 > $OUT/crawl-$T-$pg.txt
-  mapfile -t LINES < $OUT/crawl-$T-$pg.txt
-  log "CRAWL $T page $pg: ${#LINES[@]} targets: $(cut -f2 $OUT/crawl-$T-$pg.txt | tr '\n' '|' | cut -c1-600)"
+  python3 $FT crawl $OUT/ui.xml $((H*10/100)) $((H*88/100)) 70 > $OUT/crawl-$TB-$pg.txt
+  mapfile -t LINES < $OUT/crawl-$TB-$pg.txt
+  log "CRAWL $TB page $pg: ${#LINES[@]} targets: $(cut -f2 $OUT/crawl-$TB-$pg.txt | tr '\n' '|' | cut -c1-600)"
   for l in "${LINES[@]}"; do
     p=${l%%$'\t'*}; lab=${l#*$'\t'}
-    grep -qxF -- "$lab" $OUT/crawl-seen-$T.txt 2>/dev/null && continue
-    echo "$lab" >> $OUT/crawl-seen-$T.txt
-    i=$((i + 1)); [ $i -gt ${CRAWL_MAX:-12} ] && { log "CRAWL $T page $pg: stopped after ${CRAWL_MAX:-12} targets"; break; }
+    grep -qxF -- "$lab" $OUT/crawl-seen-$TB.txt 2>/dev/null && continue
+    echo "$lab" >> $OUT/crawl-seen-$TB.txt
+    i=$((i + 1)); [ $i -gt ${CRAWL_MAX:-12} ] && { log "CRAWL $TB page $pg: stopped after ${CRAWL_MAX:-12} targets"; break; }
     [ $i -gt 1 ] && crawl_goto
     mark cr; a input tap $p; sleep 3.5; dump
-    log "CRAWL $T/$pg '$lab' @ $p → $(has "package=\"$PKG\"" && echo app || echo "OTHER $(fg)"); back arrow $(has "$RX_BACK" && echo yes || echo no); tabs $(has 'text="(Начало|Home)"' && echo visible || echo hidden); $(texts 5 | cut -c1-170); $(since_fatal cr)"
-    shot crawl/$T-$pg-$(printf %02d $i) >/dev/null
+    log "CRAWL $TB/$pg '$lab' @ $p → $(has "package=\"$PKG\"" && echo app || echo "OTHER $(fg)"); back arrow $(has "$RX_BACK" && echo yes || echo no); tabs $(has 'text="(Начало|Home)"' && echo visible || echo hidden); $(texts 5 | cut -c1-170); $(since_fatal cr)"
+    shot crawl/$TB-$pg-$(printf %02d $i) >/dev/null
     leave
   done
 }
@@ -178,7 +190,7 @@ fn_catalog() {
   if tap content-desc "$L_FILTERS" >/dev/null; then
     sleep 2; dump; log "FILTERS (state after the checks above): $(python3 $FT checks $OUT/ui.xml | cut -f2,3 | tr '\t' '=' | tr '\n' ';' | cut -c1-400); $(texts 30 | cut -c1-500)"
     shot fn/cat-03-filters >/dev/null
-    tap text '=Изчисти|=Clear|Изчисти всички|Clear all|=Нулирай|=Reset' >/dev/null && sleep 1.5
+    tap text '=Без филтри|=No filters|=Изчисти|=Clear' >/dev/null && sleep 1.5
     dump; tap text 'Покажи|резултат|Show|result' --last >/dev/null || back 1.5
     sleep 3; dump; log "CAT after clearing the filters: $(rcount) results; $(texts 8 | cut -c1-200)"
   fi
@@ -289,6 +301,33 @@ fn_settings() {
     fi
   fi
   leave
+}
+part_cr() {  # round 2: the crawl alone, and the gallery pages probed from the runner
+  local pth
+  helper_install
+  a am force-stop $PKG
+  anims 1
+  mark fn
+  warmup
+  CFG=cr; DENS=$(dens); dims; : > $OUT/a11y-cr.txt
+  fn_crawl
+  sec "G. From the runner: the photos of two gallery pages (original and the 384 px variant the app asks for)"
+  for pth in fotodokumentalna-izlozhba tancov-klub; do
+    timeout 500 python3 $H_/probe_images.py /$pth 45 384 > $OUT/probe-$pth.txt 2>&1
+    log "PROBE /$pth: $(head -2 $OUT/probe-$pth.txt | tr '\n' ';'); originals: 200 × $(grep -c ' original 200 ' $OUT/probe-$pth.txt), 404 × $(grep -c ' original 404 ' $OUT/probe-$pth.txt), other × $(grep -E '^#' $OUT/probe-$pth.txt | grep -vcE ' original (200|404) '); w384 variant: 200 × $(grep -cE 'w384: 200' $OUT/probe-$pth.txt), 404 × $(grep -cE 'w384: 404' $OUT/probe-$pth.txt)"
+    grep -E '^#' $OUT/probe-$pth.txt | cut -c1-170 | head -45 >> $SUM
+  done
+  sec "DN. „Дари спомен“ in light / dark, Bulgarian / English (the tile was not reached in round 1: „Още“ was left scrolled)"
+  for pth in bg-light:no:bg-BG bg-dark:yes:bg-BG en-dark:yes:en-US en-light:no:en-US; do
+    a cmd uimode night $(echo $pth | cut -d: -f2); ft_lang $(echo $pth | cut -d: -f3)
+    ft_app_restart
+    CFG=$(echo $pth | cut -d: -f1)-x; DENS=$(dens); dims; : > $OUT/a11y-$CFG.txt
+    sm_donate full
+  done
+  ft_lang bg-BG; ft_night no
+  log "CR $PART (API $SDK): $(since_fatal fn); FATAL lines $(grep -c 'FATAL EXCEPTION' $OUT/logcat-live.txt), ANR $(grep -c 'ANR in ' $OUT/logcat-live.txt)"
+  all_sheets
+  diag_end
 }
 part_fn() {
   helper_install
@@ -491,6 +530,7 @@ dv_signout() {  # $1 — cancel | keep | rotate | delete, $2 — label
 }
 dv_remind() {  # $1 — label, $2 — date: the 2-days-before reminder of „demo-2“ (due = that day + 2)
   set_date $2
+  ft_sysdlg
   a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 6; dismiss; ready >/dev/null; tab my >/dev/null; sleep 4
   open_link_dev my/loans; sleep 2; dump
   log "LOANS on $(a "date '+%a %Y-%m-%d %H:%M'" | tr -d '\r'): $(grep -oE 'text="[^"]*(Срок|срок|Due|due|до [0-9]|[0-9]+ (дни|ден)|просроч|verdue)[^"]*"' $OUT/ui.xml | head -6 | tr '\n' ' ' | cut -c1-400)"
@@ -529,7 +569,7 @@ part_dv() {
   CFG=dv; DENS=$(dens); dims; : > $OUT/a11y-dv.txt
   sec "D1. Demo sign-in (DEMO-0001 / demo)"
   ready; tab my; sleep 3; eshot dv/00-my-guest >/dev/null
-  demo_signin_remember
+  dv_login || { log "DV: not signed in — the part stops here"; ft_date_restore; all_sheets; diag_end; use_pkg org.chyavorec.app; return 0; }
   eshot dv/00-after-signin >/dev/null
   sec "D2. Loan reminder two days before (Thursday → due Saturday, a closed day): the notification text"
   open_link_dev my/loans; sleep 2; dump; eshot dv/loans-thu >/dev/null
@@ -552,11 +592,11 @@ part_dv() {
   dv_signout cancel c1
   dv_signout rotate k1
   dv_diary_check "as a guest after the sign-out (kept)" diary-2-guest
-  demo_signin_remember
+  dv_login
   dv_diary_check "after the next sign-in (kept → expected PRESENT)" diary-3-kept
   sec "D7. Sign-out with the default (delete the diary) → sign in → the diary is empty; a sign-out with an empty diary has no checkbox"
   dv_signout delete d1
-  demo_signin_remember
+  dv_login
   dv_diary_check "after the next sign-in (deleted → expected absent)" diary-4-deleted
   dv_signout cancel c2
   sec "D8. Reminder texts by weekday (each: new date, restart, loans, 80 s, jobs forced)"
@@ -650,6 +690,7 @@ part_ft() {
     vis*) part_vis;;
     big33) part_big;;
     fn*) part_fn;;
+    cr*) part_cr;;
     w25a*) part_w25a;;
     dv*) part_dv;;
     pf*) part_pf;;
