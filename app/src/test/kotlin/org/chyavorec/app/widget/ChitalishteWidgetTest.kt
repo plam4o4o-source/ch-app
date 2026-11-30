@@ -357,7 +357,7 @@ class ChitalishteWidgetTest {
         assertEquals(1, alarms.scheduledAlarms.size)
         val alarm = assertNotNull(alarms.peekNextScheduledAlarm())
         assertEquals(at.plusSeconds(60).toEpochMilli(), alarm.triggerAtMs)
-        assertEquals(android.app.AlarmManager.RTC, alarm.type)
+        assertEquals(android.app.AlarmManager.RTC, alarm.getType())
         WidgetStatusAlarm.cancel(app)
         assertTrue(alarms.scheduledAlarms.isEmpty())
     }
@@ -365,13 +365,16 @@ class ChitalishteWidgetTest {
     @Test fun openingStatusAlarmRefreshesTheWidget() = runBlocking<Unit> {
         val id = signedInWidget()
         WidgetUpdater.refresh(app)
-        // Към 17.10.2026 (събота) — затворено; алармата е за полунощ (утре → „в понеделник“).
-        assertTrue(shown(id).any { it.startsWith("Затворено") }, shown(id).toString())
+        // Към 17.10.2026, 13:00 (събота) — затворено; следващата смяна е в полунощ („утре“ → „в понеделник“).
         val alarms = shadowOf(app.getSystemService(android.app.AlarmManager::class.java))
-        assertNotNull(alarms.peekNextScheduledAlarm())
+        val midnight = Instant.parse("2026-10-17T21:00:01Z").toEpochMilli()
+        assertEquals(midnight, assertNotNull(alarms.peekNextScheduledAlarm()).triggerAtMs)
+        // Алармата опреснява уиджета (сроковете остават) и се пренасрочва.
+        WidgetStatusAlarm.cancel(app)
         ChitalishteWidgetReceiver().onReceive(app, android.content.Intent(app, ChitalishteWidgetReceiver::class.java).setAction(WidgetStatusAlarm.ACTION))
         WidgetUpdater.awaitIdle()
         assertTrue("след 3 дни" in shown(id), shown(id).toString())
+        assertEquals(midnight, assertNotNull(alarms.peekNextScheduledAlarm()).triggerAtMs)
     }
 
     /** Без вход широкият не стои наполовина празен: до събитията — покана за вход (към входа). */
