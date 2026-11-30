@@ -141,6 +141,7 @@
     <string name="contacts_fallback_hours">Понеделник – четвъртък: 08:00 – 16:30\nПетък: 08:00 – 16:00\nСъбота и неделя: почивни дни</string>
     <string name="contacts_fallback_note">Контактите от сайта не се заредиха — показваме основните данни, вградени в приложението. Може да не са актуални.</string>
     <string name="contacts_hours">Работно време</string>
+    <string name="contacts_hours_closed">почивен ден</string>
     <string name="contacts_hours_unknown">Не е обявено в сайта</string>
     <string name="contacts_map">Карта</string>
     <string name="contacts_map_cd">Покажи читалището на картата</string>
@@ -422,6 +423,7 @@
     <string name="label_shelf">Витрина</string>
     <string name="language_system">Както системата</string>
     <string name="last_sync">Последна синхронизация: %1$s</string>
+    <string name="legal_site_page">Виж и страницата в сайта</string>
     <string name="legal_site_version">Виж и: %1$s</string>
     <string name="loading">Зареждане…</string>
     <string name="loan_borrowed">Взета на %1$s</string>

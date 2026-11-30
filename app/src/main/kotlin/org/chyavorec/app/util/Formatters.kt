@@ -55,6 +55,14 @@ object Formatters {
     fun millisDate(context: Context, millis: Long?): String? =
         millis?.let { date(context, Instant.ofEpochMilli(it).atZone(sofia).toLocalDate()) }
 
+    /** Като [millisDate], но кратко („25.11.2026 г.“ / „Nov 25, 2026“). */
+    fun millisShortDate(context: Context, millis: Long?): String? =
+        millis?.let { shortDate(context, Instant.ofEpochMilli(it).atZone(sofia).toLocalDate()) }
+
+    /** Само ден и месец („25 ноември“ / „Nov 25“) — когато и кратката дата не се събира. */
+    fun millisDayMonth(context: Context, millis: Long?): String? =
+        millis?.let { dayMonth(context, Instant.ofEpochMilli(it).atZone(sofia).toLocalDate()) }
+
     /** „преди 5 минути“ / „вчера“ — за „Последна синхронизация“. */
     fun relative(context: Context, instant: Instant?, now: Long = System.currentTimeMillis()): String {
         if (instant == null) return context.getString(R.string.sync_never)

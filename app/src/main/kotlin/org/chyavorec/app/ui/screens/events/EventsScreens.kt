@@ -113,6 +113,7 @@ import org.chyavorec.app.ui.screens.settings.showNotificationsBlocked
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import org.chyavorec.app.util.Intents
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.core.AppError
 import org.chyavorec.core.BulgarianDates
 import org.chyavorec.domain.model.Event
@@ -160,7 +161,8 @@ fun EventCard(e: Event, onClick: () -> Unit, modifier: Modifier = Modifier, titl
                     Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 e.category?.let {
-                    Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold, modifier = Modifier.padding(top = 4.dp))
+                    // Разделът е от сайта (на български) — на английски познатите се превеждат.
+                    Text(rememberDataLabels().category(it).uppercase(), style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold, modifier = Modifier.padding(top = 4.dp))
                 }
             }
         }
@@ -268,12 +270,13 @@ fun EventsContent(
                     CalendarLayout(ui, vm, navigate, calendarState, monthScroll)
                 } else {
                     Column {
+                        val labels = rememberDataLabels()
                         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             item {
                                 FilterChip(ui.category == null, onClick = { haptic.performHapticFeedback(HapticFeedbackType.SegmentTick); vm.setCategory(null) }, label = { Text(stringResource(R.string.filter_all)) }, colors = appFilterChipColors())
                             }
                             items(ui.categories) { c ->
-                                FilterChip(ui.category == c, onClick = { haptic.performHapticFeedback(HapticFeedbackType.SegmentTick); vm.setCategory(c) }, label = { Text(c) }, colors = appFilterChipColors())
+                                FilterChip(ui.category == c, onClick = { haptic.performHapticFeedback(HapticFeedbackType.SegmentTick); vm.setCategory(c) }, label = { Text(labels.category(c)) }, colors = appFilterChipColors())
                             }
                         }
                         EventsState(ui, vm) { list ->
@@ -574,7 +577,7 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
             if (date == null) {
                 DetailLine(Icons.Outlined.Event, stringResource(R.string.event_no_date))
                 e.time?.let { DetailLine(Icons.Outlined.AccessTime, it) }
-                e.category?.let { DetailLine(Icons.Outlined.Sell, it) }
+                e.category?.let { DetailLine(Icons.Outlined.Sell, rememberDataLabels().category(it)) }
             }
             if (e.recurring) {
                 Text(stringResource(R.string.event_recurring), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

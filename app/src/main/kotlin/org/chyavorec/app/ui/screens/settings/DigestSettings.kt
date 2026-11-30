@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.appFilterChipColors
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.util.udcSectionName
 import org.chyavorec.domain.model.FavouriteSections
 import org.chyavorec.domain.model.UdcSections
@@ -59,9 +60,10 @@ internal fun DigestSectionChips(selected: Set<String>, departments: List<String>
             val key = FavouriteSections.udc(section)
             FilterChip(key in selected, onClick = { onToggle(key) }, label = { Text(udcSectionName(section)) }, colors = appFilterChipColors())
         }
+        val labels = rememberDataLabels()
         departments.forEach { dep ->
             val key = FavouriteSections.department(dep)
-            FilterChip(key in selected, onClick = { onToggle(key) }, label = { Text(dep) }, colors = appFilterChipColors())
+            FilterChip(key in selected, onClick = { onToggle(key) }, label = { Text(labels.department(dep)) }, colors = appFilterChipColors())
         }
     }
 }

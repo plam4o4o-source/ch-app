@@ -128,6 +128,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.ClipOp
 import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.graphics.Brush
@@ -144,6 +145,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -178,6 +180,7 @@ import org.chyavorec.app.ui.screens.my.rememberLoanSummary
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.NewsArticle
@@ -408,7 +411,9 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             }
             state.shelves.distinctBy { it.first }.forEach { (name, books) ->
                 item("shelf-$name") {
-                    SectionHeader(name.replaceFirstChar { it.uppercase() }, label = stringResource(R.string.label_shelf), modifier = Modifier.padding(top = 24.dp, bottom = 8.dp))
+                    // Името на витрината е от каталога — на английски се превеждат познатите („Най търсени“).
+                    val title = rememberDataLabels().shelf(name)
+                    SectionHeader(title.replaceFirstChar { it.uppercase() }, label = stringResource(R.string.label_shelf), modifier = Modifier.padding(top = 24.dp, bottom = 8.dp))
                     BookRow(books) { navigate(Routes.book(it.inv)) }
                 }
             }
@@ -867,26 +872,55 @@ private fun HomeSidePanel(upcoming: List<org.chyavorec.domain.model.Event>, pend
 @Composable
 private fun HeroCaption(a: NewsArticle, titleLines: Int, harvest: Boolean, visible: () -> Float, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val date = remember(a.publishedAtMillis) { Formatters.millisDate(context, a.publishedAtMillis) }
-    val category = (a.category ?: stringResource(R.string.label_news)).uppercase()
+    // Датата от най-пълната към най-кратката: „November 25, 2026“, „Nov 25, 2026“, „Nov 25“.
+    val dates = remember(a.publishedAtMillis) {
+        listOfNotNull(
+            Formatters.millisDate(context, a.publishedAtMillis),
+            Formatters.millisShortDate(context, a.publishedAtMillis),
+            Formatters.millisDayMonth(context, a.publishedAtMillis),
+        ).distinct()
+    }
+    val labels = rememberDataLabels()
+    val category = (a.category?.let(labels::category) ?: stringResource(R.string.label_news)).uppercase()
     Box(modifier.graphicsLayer { alpha = visible() }) {
         if (harvest) WheatEdge(Modifier.align(Alignment.TopCenter).padding(top = 10.dp))
         Column(Modifier.padding(start = 18.dp, end = 18.dp, top = if (harvest) HeroWheatReserve else 14.dp, bottom = 18.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    category, style = MaterialTheme.typography.labelSmall, color = Brand.GoldLight,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false),
-                )
-                date?.let {
-                    Text(" · $it", style = MaterialTheme.typography.labelMedium, color = Brand.Parchment.copy(alpha = 0.78f), maxLines = 1)
-                }
-            }
+            val dateStyle = MaterialTheme.typography.labelMedium
+            val dateColor = Brand.Parchment.copy(alpha = 0.78f)
+            HeroMetaRow(
+                category = {
+                    Text(category, style = MaterialTheme.typography.labelSmall, color = Brand.GoldLight, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                },
+                dates = dates.map { d -> @Composable { Text(" · $d", style = dateStyle, color = dateColor, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
+            )
             Spacer(Modifier.height(6.dp))
             // Най-едрото заглавие на екрана — над заглавките на разделите (sectionTitle).
             Text(
                 a.title, style = MaterialTheme.typography.headlineMedium, color = Brand.Parchment,
                 minLines = titleLines, maxLines = titleLines, overflow = TextOverflow.Ellipsis,
             )
+        }
+    }
+}
+
+/**
+ * Редът „КАТЕГОРИЯ · дата“ в картата на въртележката. Категорията е с предимство (при едър шрифт
+ * не става „БИБЛ…“); от [dates] (от най-пълната към най-кратката) се взема първата, която се
+ * събира до нея, иначе най-кратката с многоточие. Категорията се реже само ако сама е по-широка от реда.
+ */
+@Composable
+private fun HeroMetaRow(category: @Composable () -> Unit, dates: List<@Composable () -> Unit>) {
+    Layout(contents = listOf(category) + dates) { all, constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val c = all[0].first().measure(loose)
+        val rest = if (loose.hasBoundedWidth) (loose.maxWidth - c.width).coerceAtLeast(0) else Constraints.Infinity
+        val options = all.drop(1).mapNotNull { it.firstOrNull() }
+        val chosen = options.firstOrNull { it.maxIntrinsicWidth(Constraints.Infinity) <= rest } ?: options.lastOrNull()
+        val d = chosen?.measure(Constraints(maxWidth = rest))
+        val h = maxOf(c.height, d?.height ?: 0)
+        layout((c.width + (d?.width ?: 0)).coerceAtMost(loose.maxWidth), h) {
+            c.placeRelative(0, (h - c.height) / 2)
+            d?.placeRelative(c.width, (h - d.height) / 2)
         }
     }
 }

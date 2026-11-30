@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui.screens.site
 
 import org.chyavorec.app.ui.components.PageEndMark
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.appTonalButtonColors
 import org.chyavorec.app.ui.components.AppCard
 import androidx.compose.foundation.layout.Arrangement
@@ -96,8 +97,10 @@ fun ContactsScreen(onBack: () -> Unit) {
                             ActionButton(Icons.Outlined.Language, stringResource(R.string.contacts_site_short), stringResource(R.string.contacts_site_cd)) { Intents.openUrl(context, c.website) }
                         }
                         ContactCard(Icons.Outlined.Place, stringResource(R.string.contacts_address), listOfNotNull(c.address).ifEmpty { listOf(stringResource(R.string.contacts_see_site)) })
+                        // Длъжностите („Председател“) са от сайта — на английски се превеждат познатите.
+                        val labels = rememberDataLabels()
                         if (c.persons.isNotEmpty()) {
-                            ContactCard(Icons.Outlined.Groups, stringResource(R.string.contacts_persons), c.persons.map { "${it.role}: ${it.name}" })
+                            ContactCard(Icons.Outlined.Groups, stringResource(R.string.contacts_persons), c.persons.map { "${labels.role(it.role)}: ${it.name}" })
                         }
                         if (c.phones.isNotEmpty()) ContactCard(Icons.Outlined.Call, stringResource(R.string.contacts_phone), c.phones) { Intents.dial(context, it) }
                         if (c.emails.isNotEmpty()) ContactCard(Icons.Outlined.Email, stringResource(R.string.contacts_email_label), c.emails) { Intents.email(context, it) }
@@ -106,9 +109,16 @@ fun ContactsScreen(onBack: () -> Unit) {
                         val hours = if (c.fromSite) c.workingHours else fallbackHours
                         // „Отворено сега“ — по часовете от сайта; ако не се разчетат — по вградените.
                         val openingHours = remember(hours, fallbackHours) { OpeningHours.resolve(hours, fallbackHours) }
+                        // Часовете от сайта са на български („Понеделник: 08:00 – 16:30“): на английски се показват
+                        // от разчетената седмица с имената на дните от ресурсите; неразчетени — текстът от сайта.
+                        val dayNames = stringResource(R.string.event_weekdays)
+                        val closedDay = stringResource(R.string.contacts_hours_closed)
+                        val shownHours = remember(hours, labels, dayNames, closedDay) {
+                            if (labels.isEnglish) OpeningHours.parse(hours)?.displayLines(dayNames.split(','), closedDay) ?: hours else hours
+                        }
                         ContactCard(
                             Icons.Outlined.Schedule, stringResource(R.string.contacts_hours),
-                            hours.ifEmpty { listOf(stringResource(R.string.contacts_hours_unknown)) },
+                            shownHours.ifEmpty { listOf(stringResource(R.string.contacts_hours_unknown)) },
                             header = { OpenNowBadge(openingHours, Modifier.padding(top = 4.dp, bottom = 2.dp)) },
                         )
                         ContactCard(Icons.Outlined.Public, stringResource(R.string.contacts_web), listOfNotNull(c.website, c.facebook)) { Intents.openUrl(context, it) }

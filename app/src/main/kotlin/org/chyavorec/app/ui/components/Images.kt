@@ -41,16 +41,20 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import android.graphics.Bitmap
@@ -63,6 +67,7 @@ import coil3.request.ImageRequest
 import coil3.request.allowHardware
 import coil3.request.bitmapConfig
 import org.chyavorec.app.network.ConnectivityObserver
+import org.chyavorec.core.TextScripts
 import org.chyavorec.app.network.CoverNetworkPolicy
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.Cormorant
@@ -376,39 +381,55 @@ fun BookCover(
             Box(Modifier.fillMaxSize().background(CoverBottomShade))
             // Корицата е рисунка с твърд размер: шрифтът ѝ расте най-много до 1.15× (иначе заглавието е „Ар-ме…“).
             LimitFontScale(1.15f) {
-                Column(Modifier.fillMaxSize().padding(start = (12 * scale).dp, end = (7 * scale).dp, top = (9 * scale).dp, bottom = (10 * scale).dp)) {
-                    // Малките корици (в списъци) получават по-дребен шрифт. Сричкопренасяне — и в малките:
-                    // без него тясната колона къса думите насред („Армени|я“) без тире.
-                    Text(
-                        book.title,
-                        color = CoverInk,
-                        fontFamily = Cormorant,
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = (13.5f * scale).coerceAtLeast(10.5f).sp,
-                        lineHeight = (14.5f * scale).coerceAtLeast(11.5f).sp,
-                        maxLines = if (width < 72.dp) 3 else 4,
-                        overflow = TextOverflow.Ellipsis,
-                        style = LocalTextStyle.current.copy(
-                            hyphens = Hyphens.Auto,
-                            lineBreak = LineBreak.Heading,
-                        ),
-                    )
-                    Box(Modifier.weight(1f))
-                    ShevitsaStrip(
-                        motif,
-                        CoverStrip,
-                        Modifier.padding(bottom = (5 * scale).dp).fillMaxWidth().height((6 * scale).coerceAtLeast(4f).dp),
-                    )
-                    Text(
-                        book.author,
-                        color = CoverInk.copy(alpha = 0.92f),
-                        fontFamily = Raleway,
-                        fontSize = maxOf(9f, 8.5f * scale).sp,
-                        lineHeight = maxOf(11f, 10f * scale).sp,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                // Заглавието горе, лентата и авторът долу ([CoverText]): авторът винаги се вижда
+                // поне на един ред; заглавието взема останалото място (с многоточие при едър шрифт),
+                // а вторият ред на автора — само ако остане място.
+                // Малките корици (в списъци) получават по-дребен шрифт. Сричкопренасяне — и в малките:
+                // без него тясната колона къса думите насред („Армени|я“) без тире. Правилата са по
+                // писмеността на заглавието, не по езика на интерфейса: българско заглавие и при
+                // английски интерфейс се пренася по българските („Забра-веният“, не „Забрав|еният“).
+                val titleLocales = remember(book.title) { TextScripts.hyphenationLanguage(book.title)?.let { LocaleList(it) } }
+                val base = LocalTextStyle.current
+                val authorLineHeight = maxOf(11f, 10f * scale).sp
+                CoverText(
+                    authorLineHeight = authorLineHeight,
+                    modifier = Modifier.fillMaxSize().padding(start = (12 * scale).dp, end = (7 * scale).dp, top = (9 * scale).dp, bottom = (10 * scale).dp),
+                    title = {
+                        Text(
+                            book.title,
+                            color = CoverInk,
+                            fontFamily = Cormorant,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = (13.5f * scale).coerceAtLeast(10.5f).sp,
+                            lineHeight = (14.5f * scale).coerceAtLeast(11.5f).sp,
+                            maxLines = if (width < 72.dp) 3 else 4,
+                            overflow = TextOverflow.Ellipsis,
+                            style = base.copy(
+                                hyphens = Hyphens.Auto,
+                                lineBreak = LineBreak.Heading,
+                                localeList = titleLocales ?: base.localeList,
+                            ),
+                        )
+                    },
+                    strip = {
+                        ShevitsaStrip(
+                            motif,
+                            CoverStrip,
+                            Modifier.padding(top = (2 * scale).dp, bottom = (5 * scale).dp).fillMaxWidth().height((6 * scale).coerceAtLeast(4f).dp),
+                        )
+                    },
+                    author = {
+                        Text(
+                            book.author,
+                            color = CoverInk.copy(alpha = 0.92f),
+                            fontFamily = Raleway,
+                            fontSize = maxOf(9f, 8.5f * scale).sp,
+                            lineHeight = authorLineHeight,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    },
+                )
             }
         }
         if (url != null) {
@@ -456,6 +477,35 @@ fun BookCover(
                 BookStatus.UNAVAILABLE -> ext.bad
             }
             Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth().height((4 * scale).dp).background(color))
+        }
+    }
+}
+
+/**
+ * Текстът на генерираната корица в твърдия ѝ размер: [title] горе, [strip] и [author] долу.
+ * Първо се пази един ред за автора ([authorLineHeight]) — той никога не излиза под долния ръб;
+ * заглавието се мери в останалото (Text съкращава с многоточие по височината), а авторът
+ * получава каквото остане — втори ред, ако има място, иначе един с многоточие.
+ */
+@Composable
+private fun CoverText(
+    authorLineHeight: TextUnit,
+    modifier: Modifier,
+    title: @Composable () -> Unit,
+    strip: @Composable () -> Unit,
+    author: @Composable () -> Unit,
+) {
+    Layout(contents = listOf(title, strip, author), modifier = modifier) { (t, s, a), constraints ->
+        val w = constraints.maxWidth
+        val h = constraints.maxHeight
+        val stripP = s.first().measure(Constraints(minWidth = w, maxWidth = w))
+        val oneLine = authorLineHeight.roundToPx()
+        val titleP = t.first().measure(Constraints(maxWidth = w, maxHeight = (h - stripP.height - oneLine).coerceAtLeast(0)))
+        val authorP = a.first().measure(Constraints(maxWidth = w, maxHeight = (h - stripP.height - titleP.height).coerceAtLeast(oneLine)))
+        layout(w, h) {
+            titleP.placeRelative(0, 0)
+            authorP.placeRelative(0, h - authorP.height)
+            stripP.placeRelative(0, h - authorP.height - stripP.height)
         }
     }
 }

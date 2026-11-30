@@ -504,7 +504,7 @@ private fun selectedTabTextColor(): Color =
     if (LocalExtendedColors.current.isDark) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary
 
 @Composable
-private fun AppNavigationBar(route: String?, reduced: Boolean, onTab: (TopTab, Boolean) -> Unit) {
+internal fun AppNavigationBar(route: String?, reduced: Boolean, onTab: (TopTab, Boolean) -> Unit) {
     // Избраният раздел — в златно/мастило от фирмената палитра (не розово в тъмна тема).
     val navColors = NavigationBarItemDefaults.colors(
         selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -562,8 +562,10 @@ private fun AppNavigationRail(route: String?, reduced: Boolean, onTab: (TopTab, 
 
 /**
  * Етикетът на раздела — на един ред. При едър шрифт (до [NAV_LABEL_MAX_FONT_SCALE]) по-дългият
- * етикет („Catalogue“, „Каталог“, „Новини“) се смалява до 3/4, за да се събере, вместо да се реже
- * („Catalog…“); многоточие — само ако и така не стига.
+ * етикет („Catalogue“, „My library“, „Каталог“) се смалява до [NAV_LABEL_MIN_SHARE], за да се
+ * събере, вместо да се реже („Catalog…“); многоточие — само ако и така не стига. Отстъпът
+ * [NAV_LABEL_GAP] от двете страни пази въздух между съседните етикети: смалени до ширината на
+ * раздела, „Catalogue“ и „My library“ се допираха и се четяха като едно („Catalogue My library“).
  */
 @Composable
 private fun TabLabel(text: String) {
@@ -573,13 +575,20 @@ private fun TabLabel(text: String) {
     LimitFontScale(NAV_LABEL_MAX_FONT_SCALE) {
         BasicText(
             text,
+            modifier = Modifier.padding(horizontal = NAV_LABEL_GAP),
             style = style.copy(color = color),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            autoSize = TextAutoSize.StepBased(minFontSize = max * 0.75f, maxFontSize = max, stepSize = 0.25.sp),
+            autoSize = TextAutoSize.StepBased(minFontSize = max * NAV_LABEL_MIN_SHARE, maxFontSize = max, stepSize = 0.25.sp),
         )
     }
 }
+
+/** Въздухът от всяка страна на етикета на раздела (между два съседни — двойно плюс 8 dp на лентата). */
+private val NAV_LABEL_GAP = 3.dp
+
+/** До колко се смалява етикетът (от размера при [NAV_LABEL_MAX_FONT_SCALE]) — „Catalogue“ на 320 dp. */
+private const val NAV_LABEL_MIN_SHARE = 0.6f
 
 /** Навигацията — за [screen] (дали екранът е текущият). */
 private val LocalNavController = staticCompositionLocalOf<NavController?> { null }

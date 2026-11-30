@@ -684,6 +684,10 @@ S = {
 # Дните с предлога (понеделник…неделя), разделени със запетая — като event_weekdays.
 "open_days_on": ("в понеделник,във вторник,в сряда,в четвъртък,в петък,в събота,в неделя", "on Monday,on Tuesday,on Wednesday,on Thursday,on Friday,on Saturday,on Sunday"),
 "contacts_hours_unknown": ("Не е обявено в сайта", "Not listed on the website"),
+# Вълна 26 „texts“: почивен ден в работното време, показано от разчетените часове (английски интерфейс).
+"contacts_hours_closed": ("почивен ден", "closed"),
+# Връзката към страницата в сайта под политиката/условията — на английски без българското ѝ заглавие.
+"legal_site_page": ("Виж и страницата в сайта", "See also the page on the website (in Bulgarian)"),
 "contacts_web": ("В интернет", "Online"),
 "contacts_fallback_hours": ("Понеделник – четвъртък: 08:00 – 16:30\nПетък: 08:00 – 16:00\nСъбота и неделя: почивни дни", "Monday – Thursday: 08:00 – 16:30\nFriday: 08:00 – 16:00\nSaturday and Sunday: closed"),
 "contacts_fallback_note": ("Контактите от сайта не се заредиха — показваме основните данни, вградени в приложението. Може да не са актуални.", "Contacts couldn’t be loaded from the website — showing the basic details built into the app. They may be out of date."),
