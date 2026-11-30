@@ -19,6 +19,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.platform.LocalDensity
@@ -31,8 +32,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.domain.model.TextRun
@@ -51,7 +54,7 @@ internal object ArticleText {
     const val PROSE_LINE = 70
 
     /** Буквица — само за първи абзац от поне толкова знака (иначе е „кръпка“ до два реда). */
-    const val DROP_CAP_MIN_CHARS = 150
+    const val DROP_CAP_MIN_CHARS = 110
 
     /** Колко реда заема буквицата обикновено; при едър шрифт — по-малко или без нея. */
     const val DROP_CAP_LINES = 3
@@ -137,7 +140,7 @@ internal fun SiteParagraph(runs: List<TextRun>, onLink: (String) -> Unit, gap: D
 
 /**
  * Абзац с буквица: първата буква — в Cormorant (шрифтът на заглавията), в бродирана рамка
- * (злато и кръстати бодове в ъглите — като шевиците в приложението) на [ArticleText.DROP_CAP_LINES]
+ * (златен кант и ромбчета — като медальоните в приложението) на [ArticleText.DROP_CAP_LINES]
  * реда; редовете до нея са по-къси, а останалото е под нея в цялата ширина. Екранният четец чете
  * абзаца като един текст. Ако мястото не стига (едър шрифт, тясна колона) — обикновен абзац.
  */
@@ -153,7 +156,10 @@ internal fun DropCapParagraph(text: AnnotatedString, style: TextStyle, color: Co
     val field = gold.copy(alpha = if (LocalExtendedColors.current.isDark) 0.10f else 0.08f)
     BoxWithConstraints(modifier.fillMaxWidth().clearAndSetSemantics { this.text = text }) {
         val widthPx = constraints.maxWidth.toFloat()
-        val lineHeightPx = with(density) { bodyStyle.lineHeight.toPx() }
+        // Истинската стъпка на реда (при едър шрифт Android мащабира нелинейно — не lineHeight.toPx()).
+        val lineHeightPx = remember(bodyStyle, density) {
+            measurer.measure("А\nА", bodyStyle).let { it.getLineBottom(1) - it.getLineBottom(0) }
+        }
         val lines = if (constraints.hasBoundedWidth) ArticleText.dropCapLines(lineHeightPx, widthPx) else 0
         if (lines == 0) {
             Text(text, style = bodyStyle)
@@ -171,19 +177,29 @@ internal fun DropCapParagraph(text: AnnotatedString, style: TextStyle, color: Co
         val shown = minOf(lines, beside.lineCount)
         val split = beside.getLineEnd(shown - 1)
         val besideH = beside.getLineBottom(shown - 1)
-        val capStyle = TextStyle(
-            fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, color = capColor,
-            fontSize = with(density) { (capH * 0.86f).toSp() },
-        )
-        val cap = remember(letter, capStyle, density) { measurer.measure(letter, capStyle) }
+        // Буквата — в пиксели, без мащаба на шрифта (размерът ѝ идва от височината на рамката);
+        // широка буква (Ш, Ж, W, М) се смалява, за да не опира в канта.
+        val (cap, capPx) = remember(letter, capColor, capH, capW, density) {
+            val flat = Density(density.density, 1f)
+            fun measureAt(px: Float) = measurer.measure(
+                letter,
+                TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, color = capColor, fontSize = (px / density.density).sp),
+                density = flat,
+            )
+            val px = capH * 0.86f
+            val first = measureAt(px)
+            val room = capW * 0.72f
+            if (first.size.width <= room) first to px
+            else (px * room / first.size.width).let { smaller -> measureAt(smaller) to smaller }
+        }
         Column {
             Row {
                 Spacer(
                     Modifier.size(with(density) { capW.toDp() }, with(density) { capH.toDp() }).drawBehind {
                         drawCapFrame(field, gold, thread)
                         // Главната буква е висока ~0.64 от размера на шрифта: центрира се по нея, не по реда.
-                        val capTop = (size.height - capStyle.fontSize.toPx() * 0.64f) / 2f
-                        val baseline = capTop + capStyle.fontSize.toPx() * 0.64f
+                        val capTop = (size.height - capPx * 0.64f) / 2f
+                        val baseline = capTop + capPx * 0.64f
                         drawText(cap, topLeft = Offset((size.width - cap.size.width) / 2f, baseline - cap.firstBaseline))
                     },
                 )
@@ -204,7 +220,7 @@ internal fun DropCapParagraph(text: AnnotatedString, style: TextStyle, color: Co
     }
 }
 
-/** Рамката на буквицата: поле, тънък златен кант и кръстат бод във всеки ъгъл. */
+/** Рамката на буквицата: поле, тънък златен кант и ромбчета в ъглите (бордо) и по средата (злато). */
 private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCapFrame(field: Color, gold: Color, thread: Color) {
     val r = size.minDimension * 0.08f
     drawRoundRect(field, cornerRadius = CornerRadius(r, r))
@@ -214,9 +230,16 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawCapFrame(field:
         gold, topLeft = Offset(inset, inset), size = Size(size.width - 2 * inset, size.height - 2 * inset),
         cornerRadius = CornerRadius(r * 0.6f, r * 0.6f), style = Stroke(width = stroke),
     )
-    val cell = size.minDimension * 0.13f
-    val pad = cell * CrossStitchSpec.INSET
-    for ((x, y) in listOf(0f to 0f, size.width - cell to 0f, 0f to size.height - cell, size.width - cell to size.height - cell)) {
-        crossStitch(x + pad, y + pad, x + cell - pad, y + cell - pad, thread, cell)
-    }
+    // Ромбче (като по осите на медальона) на всеки ъгъл на канта и по едно по средата на страните.
+    val d = size.minDimension * 0.07f
+    val corners = listOf(
+        Offset(inset, inset), Offset(size.width - inset, inset),
+        Offset(inset, size.height - inset), Offset(size.width - inset, size.height - inset),
+    )
+    for (c in corners) drawPath(rhombus(c, d), thread)
+    for (c in listOf(Offset(size.width / 2f, inset), Offset(size.width / 2f, size.height - inset))) drawPath(rhombus(c, d * 0.6f), gold)
+}
+
+private fun rhombus(c: Offset, r: Float): Path = Path().apply {
+    moveTo(c.x, c.y - r); lineTo(c.x + r, c.y); lineTo(c.x, c.y + r); lineTo(c.x - r, c.y); close()
 }

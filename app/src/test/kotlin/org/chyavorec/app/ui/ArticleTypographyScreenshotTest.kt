@@ -3,7 +3,6 @@ package org.chyavorec.app.ui
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -19,6 +18,7 @@ import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -93,7 +93,8 @@ class ArticleTypographyScreenshotTest {
         val d = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale), LocalReducedMotion provides true) {
             ChitalishteTheme(mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
-                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).testTag("root")) {
+                // Surface — цветът на текста по подразбиране (заглавието, списъкът), както в Scaffold.
+                Surface(Modifier.fillMaxSize().testTag("root"), color = MaterialTheme.colorScheme.background) { Box(Modifier.fillMaxSize()) {
                     Column(Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = ArticleReading.END_PADDING)) {
                         Spacer(Modifier.height(24.dp))
                         Column(Modifier.padding(horizontal = 20.dp)) {
@@ -110,7 +111,7 @@ class ArticleTypographyScreenshotTest {
                         IconButton(onClick = {}) { Icon(Icons.Outlined.Share, null) }
                         IconButton(onClick = {}) { Icon(Icons.AutoMirrored.Outlined.OpenInNew, null) }
                     }
-                }
+                } }
             }
         }
     }
