@@ -26,3 +26,12 @@ TEMPORARY A/B on debug/w29-type: typing in the catalogue search after 1.2.43 (ma
   and „Покажи още“ read before the LazyColumn, not inside its item DSL (a new query with the same results does not
   rebuild the list items); `st` — the field chips capture only the selected field, not the whole query with its text
   (they are not recomposed at every letter).
+- Runs 1–2: the catalogue rows of 1.2.43 are composed again at every state change while typing (marker `row` = `item`:
+  ~55–66 rows per word against ~18–20 with `nr`/`old`): the row's onClick (opening a book with the heights of the
+  visible rows for the return) held the current state and the layout key and was not remembered, so BookListItem was
+  never skipped. `fo` (the fade out) made no consistent difference; `sx` shortened the frames after ×; `st` removed
+  the chip recompositions (25 per word → 0); `hp` alone did nothing (the list DSL still held the same captures).
+- Run 3, the final A/B (parts `za*` typing/×, `zb*` Back from a book; more rounds): BASE 5a145786 (`base`,
+  org.chyavorec.app.b), MAIN 474be274 (`m`, org.chyavorec.app.c) and NEW = wave26/perf (`x`, the fix: the result list
+  as CatalogResultList with remembered callbacks, the chips hold only the field, the suggestions row leaves at once);
+  no patch, no markers.

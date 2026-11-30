@@ -13,9 +13,11 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 474be274b3869c0daf85c66586bd45556bf2b606
-  NEW_PATCH: w29-exp2.patch
+  NEW_REF: 16f6334f9f45c875b03e4ead8a399a74f1dfbfc7
+  NEW_PATCH: ""
   BASE_REF: 5a145786be4860151a4345077f12b304ac3ca2b8
+  # Третата сборка (вариант m, org.chyavorec.app.c) — main 474be274 при финалното A/B
+  MID_REF: 474be274b3869c0daf85c66586bd45556bf2b606
   V: v143type
 jobs:
   plan:
@@ -84,10 +86,11 @@ jobs:
         include:
           - { app: new, vname: "1.2.43", vc: "2000200", suffix: "" }
           - { app: base, vname: "1.2.43", vc: "2000200", suffix: ".b" }
+          - { app: mid, vname: "1.2.43", vc: "2000200", suffix: ".c" }
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ matrix.app == 'new' && env.NEW_REF || env.BASE_REF }}
+          ref: ${{ matrix.app == 'new' && env.NEW_REF || (matrix.app == 'mid' && env.MID_REF || env.BASE_REF) }}
       - uses: actions/checkout@v7
         with:
           path: harness
@@ -129,7 +132,7 @@ jobs:
             ./gradlew --no-daemon assembleProdRelease
           fi
           mkdir -p dist
-          case ${{ matrix.app }} in new) O=app.apk; R=apk-ref.txt; M=app-mapping.txt; D=" (NEW${NEW_PATCH:+ + $NEW_PATCH, DEBUG ONLY: variants behind launch flags})";; base) O=app-base.apk; R=apk-base-ref.txt; M=app-base-mapping.txt; D=" (BASE)";; hook) O=app-hook.apk; R=apk-hook-ref.txt; M=app-hook-mapping.txt; D=" + w27-hook.patch (DEBUG ONLY: looper message trace sections, profileable shell, measure sections in the catalogue row/cover, flag plaincover$NOTE)";; esac
+          case ${{ matrix.app }} in new) O=app.apk; R=apk-ref.txt; M=app-mapping.txt; D=" (NEW${NEW_PATCH:+ + $NEW_PATCH, DEBUG ONLY: variants behind launch flags})";; base) O=app-base.apk; R=apk-base-ref.txt; M=app-base-mapping.txt; D=" (BASE)";; mid) O=app-mid.apk; R=apk-mid-ref.txt; M=app-mid-mapping.txt; D=" (MAIN, variant m)";; hook) O=app-hook.apk; R=apk-hook-ref.txt; M=app-hook-mapping.txt; D=" + w27-hook.patch (DEBUG ONLY: looper message trace sections, profileable shell, measure sections in the catalogue row/cover, flag plaincover$NOTE)";; esac
           cp app/build/outputs/apk/prod/release/app-prod-release.apk dist/$O
           cp app/build/outputs/mapping/prodRelease/mapping.txt dist/$M || true
           echo "${{ matrix.vname }} $(git rev-parse --short HEAD) prodRelease (minified), x86_64 added, applicationId org.chyavorec.app${{ matrix.suffix }}, throwaway key, versionCode ${{ matrix.vc }}$D" > dist/$R
@@ -253,10 +256,10 @@ jobs:
             mkdir -p "$V/size"
             git show "FETCH_HEAD:$V/size/apks.txt" > "$V/size/apks.txt" 2>/dev/null || : > "$V/size/apks.txt"
             if ls "$W"/apks/apk-*ref.txt >/dev/null 2>&1; then
-              { cat "$W"/apks/apk-*ref.txt; for a in app.apk app-base.apk; do [ -f "$W/apks/$a" ] && echo "$a $(stat -c %s "$W/apks/$a") bytes"; done; } > "$V/size/apks.txt" || true
+              { cat "$W"/apks/apk-*ref.txt; for a in app.apk app-base.apk app-mid.apk; do [ -f "$W/apks/$a" ] && echo "$a $(stat -c %s "$W/apks/$a") bytes"; done; } > "$V/size/apks.txt" || true
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (NEW ${NEW_REF:0:8}, BASE ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (NEW ${NEW_REF:0:8}${NEW_PATCH:+ + $NEW_PATCH}, BASE ${BASE_REF:0:8}, MAIN ${MID_REF:0:8} if built): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Частите от по-ранни изпълнения: summary.txt и job-status.txt обратно на диска — за индекса (не се добавят наново).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue

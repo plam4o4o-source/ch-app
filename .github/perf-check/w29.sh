@@ -12,6 +12,47 @@ W29VARS_TY=${W29VARS_TY:-"base x x-old x-fo x-nr x-sx"}
 W29VARS_BK=${W29VARS_BK:-"base x x-fo x-old"}
 [ -f $H_/w29-vars.sh ] && . $H_/w29-vars.sh
 
+# The final A/B: a third build (MAIN 474be274, org.chyavorec.app.c, variant label m) next to BASE and NEW.
+v_use() {  # $1 — variant label → PKG/ACT and VFLAGS (overrides w28.sh: + m)
+  case $1 in
+    base) use_pkg org.chyavorec.app.b; VFLAGS="";;
+    m) use_pkg org.chyavorec.app.c; VFLAGS="";;
+    x) use_pkg org.chyavorec.app; VFLAGS="";;
+    x-*) use_pkg org.chyavorec.app; VFLAGS=$(echo "${1#x-}" | tr '+' ',');;
+  esac
+}
+v_stop() { a am force-stop org.chyavorec.app; a am force-stop org.chyavorec.app.b; a am force-stop org.chyavorec.app.c; }
+w29_setup() {  # w_setup (NEW + BASE), and the MAIN build when app-mid.apk is there
+  if [ -f app-mid.apk ]; then
+    timeout 240 adb install -r app-mid.apk 2>&1 | tail -1
+  fi
+  w_setup
+  if [ -f app-mid.apk ]; then
+    TR_APPS="org.chyavorec.app org.chyavorec.app.b org.chyavorec.app.c"; tr_init; MAPF=""
+    sec "S1. MAIN (org.chyavorec.app.c, variant m): first launch to the catalogue, speed-profile"
+    v_use m
+    a cmd locale set-app-locales $PKG --locales bg-BG >/dev/null 2>&1; a pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+    log "S m: $(ver)"
+    launch >/dev/null; sleep 8; ready >/dev/null
+    tab catalog >/dev/null; waitfor "$RX_RESULTS" 150 && log "S m: catalogue after ${WAITED} ms" || log "S m: NO catalogue results"
+    tab news >/dev/null; sleep 4; tab my >/dev/null; sleep 3; tab more >/dev/null; sleep 3; tab home >/dev/null; sleep 3
+    x_compile
+    v_use x; launch >/dev/null; sleep 6; ready >/dev/null
+  fi
+}
+w29_ime() {  # the test IME enabled and selected (retried: right after the install it is sometimes not listed yet)
+  local i
+  for i in 1 2 3 4 5 6; do
+    a ime list -s 2>/dev/null | tr -d '\r' | grep -q 'org.pc.helper/.Ime' && break
+    sleep 5; a ime enable org.pc.helper/.Ime >/dev/null 2>&1
+  done
+  for i in 1 2 3; do
+    ime_use pc
+    [ "$(a settings get secure default_input_method | tr -d '\r')" = org.pc.helper/.Ime ] && return 0
+    sleep 5
+  done
+  log "WARN: the test IME is not selected — typing will not reach the app"
+}
 v29_launch() {  # a new process of the current variant (v_use of w28.sh: PKG/ACT, VFLAGS), on Home
   v_stop; sleep 1
   a am start -W -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n $ACT ${VFLAGS:+--es w29 $VFLAGS} >/dev/null 2>&1
@@ -35,7 +76,8 @@ wm29() {
 wt29() { if [ -z "$3" ]; then log "SKIP $1: no position"; return 1; fi; wm29 "$1" $2 tapxy $3; }
 w29_speed() {  # both apps fully compiled (-m speed): the code without the differences of the profiles
   local p
-  for p in org.chyavorec.app org.chyavorec.app.b; do
+  for p in org.chyavorec.app org.chyavorec.app.b org.chyavorec.app.c; do
+    a pm path $p >/dev/null 2>&1 || continue
     a am force-stop $p; log "X compile $p (speed): $(T=600 a cmd package compile -m speed -f $p 2>&1 | tr -d '\r' | tail -1)"
   done
 }
@@ -72,9 +114,9 @@ y_round() {  # $1 — variant, $2 — round
 part_y() {
   local r v
   helper_install; ime_init
-  w_setup
+  w29_setup
   case $PART in ys*|zs*) w29_speed;; esac
-  ime_use pc
+  w29_ime
   for r in $(seq 1 ${W29R_TY:-4}); do
     sec "T$r. Round $r: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×"
     for v in $(w_order $r $W29VARS_TY); do y_round $v $r; done
@@ -98,7 +140,7 @@ yb_round() {  # $1 — variant, $2 — round
 }
 part_yb() {
   local r v
-  w_setup
+  w29_setup
   for r in $(seq 1 ${W29R_BK:-4}); do
     sec "B$r. Round $r: per variant a new process, Каталог, then rows 1-3: open, Back (measured)"
     for v in $(w_order $r $W29VARS_BK); do yb_round $v $r; done
@@ -111,7 +153,7 @@ part_w29() {
   # z* — the final A/B: BASE against NEW (the fix, no patch, no flags), more rounds
   # yc* — the cheap wins for typing itself (NEW with w29-exp2.patch: hp, st on top of the flags of w29-exp.patch)
   case $PART in yc*) W29VARS_TY="base x x-hp x-st x-hp+st x-hp+st+sx";; esac
-  case $PART in z*) W29VARS_TY="base x"; W29VARS_BK="base x"; W29R_TY=${W29R_TY:-8}; W29R_BK=${W29R_BK:-6};; esac
+  case $PART in z*) W29VARS_TY="base m x"; W29VARS_BK="base m x"; W29R_TY=${W29R_TY:-8}; W29R_BK=${W29R_BK:-6};; esac
   case $PART in ya*|ys*|yc*|za*|zs*) part_y;; yb*|zb*) part_yb;; esac
   return 0
 }
