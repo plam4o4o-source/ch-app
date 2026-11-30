@@ -1,0 +1,105 @@
+app pids seen: ['3987', '6019', '7451', '7880', '9799', '10196', '12103', '12500']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 26
+   skipped-frames events=26 max=189 total=1833
+   11-30 19:03:44.017  3987  3987 I Choreographer: Skipped 162 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:45.348  3987  3987 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:46.145  3987  3987 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:46.786  3987  3987 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:47.781  3987  3987 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:58.664  3987  3987 I Choreographer: Skipped 85 frames!  The application may be doing too much work on its main thread.
+   11-30 19:04:00.002  3987  3987 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-30 19:04:00.750  3987  3987 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-30 19:04:25.644  3987  3987 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-30 19:04:33.015  3987  3987 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-30 19:06:38.797  6019  6019 I Choreographer: Skipped 83 frames!  The application may be doing too much work on its main thread.
+   11-30 19:11:26.952  7451  7451 I Choreographer: Skipped 189 frames!  The application may be doing too much work on its main thread.
+== Davey: 58
+   davey events=58 max=3515ms median=1114ms
+   11-30 19:03:41.682  3987  3998 I HWUI    : Davey! duration=1540ms; Flags=1, FrameTimelineVsyncId=11263, IntendedVsync=120536866179, Vsync=120886866165, InputEventId=0, HandleInputStart=120903164661, AnimationStart=120903165259, PerformTrave
+   11-30 19:03:43.974  3987  3998 I HWUI    : Davey! duration=2614ms; Flags=0, FrameTimelineVsyncId=11316, IntendedVsync=121836866127, Vsync=121836866127, InputEventId=0, HandleInputStart=121837030357, AnimationStart=121837030883, PerformTrave
+   11-30 19:03:44.925  3987  4046 I HWUI    : Davey! duration=3515ms; Flags=0, FrameTimelineVsyncId=11330, IntendedVsync=121870199459, Vsync=124570199351, InputEventId=0, HandleInputStart=124584146379, AnimationStart=124584147350, PerformTrave
+   11-30 19:03:45.966  3987  3998 I HWUI    : Davey! duration=1561ms; Flags=0, FrameTimelineVsyncId=11508, IntendedVsync=124603532683, Vsync=124603532683, InputEventId=0, HandleInputStart=124616777912, AnimationStart=124616778420, PerformTrave
+   11-30 19:03:46.665  3987  3998 I HWUI    : Davey! duration=1749ms; Flags=0, FrameTimelineVsyncId=11516, IntendedVsync=124620199349, Vsync=125053532665, InputEventId=0, HandleInputStart=125057120974, AnimationStart=125057121206, PerformTrave
+   11-30 19:03:47.429  3987  3998 I HWUI    : Davey! duration=2082ms; Flags=0, FrameTimelineVsyncId=11547, IntendedVsync=125070199331, Vsync=125903532631, InputEventId=0, HandleInputStart=125914956711, AnimationStart=125914957256, PerformTrave
+   11-30 19:03:47.723  3987  3998 I HWUI    : Davey! duration=1699ms; Flags=0, FrameTimelineVsyncId=11639, IntendedVsync=125920199297, Vsync=126703532599, InputEventId=0, HandleInputStart=126712370819, AnimationStart=126712371584, PerformTrave
+   11-30 19:03:48.055  3987  3998 I HWUI    : Davey! duration=1269ms; Flags=0, FrameTimelineVsyncId=11663, IntendedVsync=126720199265, Vsync=127336865907, InputEventId=0, HandleInputStart=127353933816, AnimationStart=127353934529, PerformTrave
+   11-30 19:03:48.276  3987  3998 I HWUI    : Davey! duration=1459ms; Flags=0, FrameTimelineVsyncId=11686, IntendedVsync=127370199239, Vsync=128336865867, InputEventId=0, HandleInputStart=128349610172, AnimationStart=128349611310, PerformTrave
+   11-30 19:03:59.077  3987  4001 I HWUI    : Davey! duration=2019ms; Flags=0, FrameTimelineVsyncId=12399, IntendedVsync=137186865513, Vsync=137553532165, InputEventId=0, HandleInputStart=137560544224, AnimationStart=137560544868, PerformTrave
+   11-30 19:03:59.219  3987  4001 I HWUI    : Davey! duration=1864ms; Flags=0, FrameTimelineVsyncId=12437, IntendedVsync=137803532155, Vsync=139220198765, InputEventId=0, HandleInputStart=139236755936, AnimationStart=139236756800, PerformTrave
+   11-30 19:03:59.548  3987  4001 I HWUI    : Davey! duration=860ms; Flags=0, FrameTimelineVsyncId=12521, IntendedVsync=139253532097, Vsync=139686865413, InputEventId=0, HandleInputStart=139688315143, AnimationStart=139688316233, PerformTraver
+== NativeLink: 8
+   11-30 19:04:06.115  3987  4349 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 19:06:38.097  6019  6065 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 19:11:27.433  7451  7495 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 19:12:50.515  7880  7928 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 19:20:02.691  9799  9851 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 19:21:33.169 10196 10249 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 19:28:33.142 12103 12148 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 19:29:56.451 12500 12546 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-30 19:03:31.413  3825  3825 I PERFCHECK: section: S0. NEW org.chyavorec.app and BASE org.chyavorec.app.b side by side; first launch to the catalogue, speed-profile
+   11-30 19:07:02.362  6157  6157 I PERFCHECK: section: S1. MAIN org.chyavorec.app.c, variant m: first launch to the catalogue, speed-profile
+   11-30 19:08:28.731  6646  6646 I PERFCHECK: section: B1. Round 1: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:09:12.180  6858  6858 I PERFCHECK: w29 book-back@base@r1-1
+   11-30 19:09:29.414  6932  6932 I PERFCHECK: w29 book-back@base@r1-2
+   11-30 19:09:46.639  7027  7027 I PERFCHECK: w29 book-back@base@r1-3
+   11-30 19:10:39.241  7269  7269 I PERFCHECK: w29 book-back@m@r1-1
+   11-30 19:10:56.508  7335  7335 I PERFCHECK: w29 book-back@m@r1-2
+   11-30 19:11:13.683  7399  7399 I PERFCHECK: w29 book-back@m@r1-3
+   11-30 19:12:02.642  7649  7649 I PERFCHECK: w29 book-back@x@r1-1
+   11-30 19:12:19.722  7717  7717 I PERFCHECK: w29 book-back@x@r1-2
+   11-30 19:12:36.843  7788  7788 I PERFCHECK: w29 book-back@x@r1-3
+   11-30 19:12:44.265  7850  7850 I PERFCHECK: section: B2. Round 2: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:13:27.054  8073  8073 I PERFCHECK: w29 book-back@x@r2-1
+   11-30 19:13:44.316  8140  8140 I PERFCHECK: w29 book-back@x@r2-2
+   11-30 19:14:01.459  8204  8204 I PERFCHECK: w29 book-back@x@r2-3
+   11-30 19:14:56.918  8454  8454 I PERFCHECK: w29 book-back@m@r2-1
+   11-30 19:15:14.129  8520  8520 I PERFCHECK: w29 book-back@m@r2-2
+   11-30 19:15:31.359  8585  8585 I PERFCHECK: w29 book-back@m@r2-3
+   11-30 19:16:21.039  8830  8830 I PERFCHECK: w29 book-back@base@r2-1
+   11-30 19:16:38.224  8897  8897 I PERFCHECK: w29 book-back@base@r2-2
+   11-30 19:16:55.338  8963  8963 I PERFCHECK: w29 book-back@base@r2-3
+   11-30 19:17:02.718  8997  8997 I PERFCHECK: section: B3. Round 3: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:17:43.954  9201  9201 I PERFCHECK: w29 book-back@base@r3-1
+   11-30 19:18:01.203  9270  9270 I PERFCHECK: w29 book-back@base@r3-2
+   11-30 19:18:18.412  9336  9336 I PERFCHECK: w29 book-back@base@r3-3
+   11-30 19:19:14.187  9617  9617 I PERFCHECK: w29 book-back@m@r3-1
+   11-30 19:19:31.379  9683  9683 I PERFCHECK: w29 book-back@m@r3-2
+   11-30 19:19:48.538  9748  9748 I PERFCHECK: w29 book-back@m@r3-3
+   11-30 19:20:45.429 10001 10001 I PERFCHECK: w29 book-back@x@r3-1
+   11-30 19:21:02.665 10068 10068 I PERFCHECK: w29 book-back@x@r3-2
+   11-30 19:21:19.952 10134 10134 I PERFCHECK: w29 book-back@x@r3-3
+   11-30 19:21:27.264 10168 10168 I PERFCHECK: section: B4. Round 4: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:22:09.024 10392 10392 I PERFCHECK: w29 book-back@x@r4-1
+   11-30 19:22:26.193 10458 10458 I PERFCHECK: w29 book-back@x@r4-2
+   11-30 19:22:43.320 10524 10524 I PERFCHECK: w29 book-back@x@r4-3
+   11-30 19:23:32.611 10794 10794 I PERFCHECK: w29 book-back@m@r4-1
+   11-30 19:23:49.765 10865 10865 I PERFCHECK: w29 book-back@m@r4-2
+   11-30 19:24:06.924 10931 10931 I PERFCHECK: w29 book-back@m@r4-3
+   11-30 19:24:56.362 11177 11177 I PERFCHECK: w29 book-back@base@r4-1
+   11-30 19:25:13.536 11245 11245 I PERFCHECK: w29 book-back@base@r4-2
+   11-30 19:25:30.664 11311 11311 I PERFCHECK: w29 book-back@base@r4-3
+   11-30 19:25:38.003 11345 11345 I PERFCHECK: section: B5. Round 5: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:26:20.898 11552 11552 I PERFCHECK: w29 book-back@base@r5-1
+   11-30 19:26:38.091 11621 11621 I PERFCHECK: w29 book-back@base@r5-2
+   11-30 19:26:55.242 11687 11687 I PERFCHECK: w29 book-back@base@r5-3
+   11-30 19:27:44.567 11919 11919 I PERFCHECK: w29 book-back@m@r5-1
+   11-30 19:28:01.717 11988 11988 I PERFCHECK: w29 book-back@m@r5-2
+   11-30 19:28:18.856 12052 12052 I PERFCHECK: w29 book-back@m@r5-3
+   11-30 19:29:07.153 12307 12307 I PERFCHECK: w29 book-back@x@r5-1
+   11-30 19:29:24.428 12375 12375 I PERFCHECK: w29 book-back@x@r5-2
+   11-30 19:29:41.607 12442 12442 I PERFCHECK: w29 book-back@x@r5-3
+   11-30 19:29:49.064 12477 12477 I PERFCHECK: section: B6. Round 6: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:30:35.813 12688 12688 I PERFCHECK: w29 book-back@x@r6-1
+   11-30 19:30:53.057 12756 12756 I PERFCHECK: w29 book-back@x@r6-2
+   11-30 19:31:10.263 12821 12821 I PERFCHECK: w29 book-back@x@r6-3
+   11-30 19:32:00.083 13071 13071 I PERFCHECK: w29 book-back@m@r6-1
+   11-30 19:32:17.219 13139 13139 I PERFCHECK: w29 book-back@m@r6-2
+   11-30 19:32:34.341 13204 13204 I PERFCHECK: w29 book-back@m@r6-3
+   11-30 19:33:26.731 13454 13454 I PERFCHECK: w29 book-back@base@r6-1
+   11-30 19:33:43.965 13521 13521 I PERFCHECK: w29 book-back@base@r6-2
+   11-30 19:34:01.059 13587 13587 I PERFCHECK: w29 book-back@base@r6-3
+   11-30 19:34:08.428 13621 13621 I PERFCHECK: section: Z. The table: main-thread CPU Running per doFrame, by interaction and variant

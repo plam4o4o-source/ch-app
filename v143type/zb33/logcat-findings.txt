@@ -1,0 +1,97 @@
+app pids seen: ['5543', '8408', '10006', '10412', '12485', '12917', '14861', '15251']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 32
+   skipped-frames events=32 max=91 total=1656
+   11-30 19:03:42.591  5543  5543 I Choreographer: Skipped 86 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:43.371  5543  5543 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:44.395  5543  5543 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:45.951  5543  5543 I Choreographer: Skipped 74 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:46.809  5543  5543 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:47.656  5543  5543 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:58.315  5543  5543 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-30 19:03:59.692  5543  5543 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-30 19:04:27.256  5543  5543 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   11-30 19:04:33.391  5543  5543 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   11-30 19:06:20.503  8408  8408 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-30 19:06:21.562  8408  8408 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+== Davey: 45
+   davey events=45 max=2300ms median=1090ms
+   11-30 19:03:45.940  5543  5609 I OpenGLRenderer: Davey! duration=2013ms; Flags=1, FrameTimelineVsyncId=6187, IntendedVsync=99136896394, Vsync=99870229698, InputEventId=0, HandleInputStart=99883073366, AnimationStart=99883074067, PerformTrav
+   11-30 19:03:46.187  5543  5609 I OpenGLRenderer: Davey! duration=1623ms; Flags=0, FrameTimelineVsyncId=6507, IntendedVsync=100953568523, Vsync=101186901833, InputEventId=0, HandleInputStart=101190117287, AnimationStart=101190117878, Perform
+   11-30 19:03:47.655  5543  5609 I OpenGLRenderer: Davey! duration=2298ms; Flags=0, FrameTimelineVsyncId=6594, IntendedVsync=101220229644, Vsync=102453562928, InputEventId=0, HandleInputStart=102465195926, AnimationStart=102465196427, Perform
+   11-30 19:03:48.131  5543  5609 I OpenGLRenderer: Davey! duration=1284ms; Flags=0, FrameTimelineVsyncId=6866, IntendedVsync=102470229594, Vsync=102736896250, InputEventId=0, HandleInputStart=102743655284, AnimationStart=102743655855, Perform
+   11-30 19:03:48.259  5543  5555 I OpenGLRenderer: Davey! duration=1054ms; Flags=0, FrameTimelineVsyncId=6919, IntendedVsync=102753574013, Vsync=103320240589, InputEventId=0, HandleInputStart=103321082990, AnimationStart=103321083330, Perform
+   11-30 19:03:48.448  5543  5555 I OpenGLRenderer: Davey! duration=1090ms; Flags=0, FrameTimelineVsyncId=6977, IntendedVsync=103336896226, Vsync=104153562860, InputEventId=0, HandleInputStart=104168903444, AnimationStart=104168903815, Perform
+   11-30 19:03:48.636  5543  5609 I OpenGLRenderer: Davey! duration=799ms; Flags=0, FrameTimelineVsyncId=7042, IntendedVsync=104186896192, Vsync=104670229506, InputEventId=0, HandleInputStart=104672900609, AnimationStart=104672901340, PerformT
+   11-30 19:03:58.331  5543  5555 I OpenGLRenderer: Davey! duration=728ms; Flags=0, FrameTimelineVsyncId=8257, IntendedVsync=113986895800, Vsync=113986895800, InputEventId=-773620947, HandleInputStart=113987092076, AnimationStart=113987092637,
+   11-30 19:03:58.918  5543  5609 I OpenGLRenderer: Davey! duration=807ms; Flags=0, FrameTimelineVsyncId=8271, IntendedVsync=114320229120, Vsync=114820229100, InputEventId=0, HandleInputStart=114827535863, AnimationStart=114827536413, PerformT
+   11-30 19:04:00.002  5543  5609 I OpenGLRenderer: Davey! duration=921ms; Flags=0, FrameTimelineVsyncId=8386, IntendedVsync=114920229096, Vsync=115020229092, InputEventId=0, HandleInputStart=115024552922, AnimationStart=115024553503, PerformT
+   11-30 19:04:00.156  5543  5609 I OpenGLRenderer: Davey! duration=863ms; Flags=0, FrameTimelineVsyncId=8421, IntendedVsync=115036895758, Vsync=115436895742, InputEventId=0, HandleInputStart=115439842729, AnimationStart=115439843200, PerformT
+   11-30 19:04:00.466  5543  6119 I OpenGLRenderer: Davey! duration=985ms; Flags=0, FrameTimelineVsyncId=8481, IntendedVsync=115486895740, Vsync=116203562378, InputEventId=0, HandleInputStart=116206685330, AnimationStart=116206685901, PerformT
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-30 19:03:37.690  5465  5465 I PERFCHECK: section: S0. NEW org.chyavorec.app and BASE org.chyavorec.app.b side by side; first launch to the catalogue, speed-profile
+   11-30 19:06:41.766  8522  8522 I PERFCHECK: section: S1. MAIN org.chyavorec.app.c, variant m: first launch to the catalogue, speed-profile
+   11-30 19:07:58.456  8986  8986 I PERFCHECK: section: B1. Round 1: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:08:38.935  9189  9189 I PERFCHECK: w29 book-back@base@r1-1
+   11-30 19:08:55.766  9264  9264 I PERFCHECK: w29 book-back@base@r1-2
+   11-30 19:09:12.470  9332  9332 I PERFCHECK: w29 book-back@base@r1-3
+   11-30 19:09:56.583  9601  9601 I PERFCHECK: w29 book-back@m@r1-1
+   11-30 19:10:13.462  9680  9680 I PERFCHECK: w29 book-back@m@r1-2
+   11-30 19:10:31.354  9948  9948 I PERFCHECK: w29 book-back@m@r1-3
+   11-30 19:11:25.398 10188 10188 I PERFCHECK: w29 book-back@x@r1-1
+   11-30 19:11:42.106 10257 10257 I PERFCHECK: w29 book-back@x@r1-2
+   11-30 19:11:58.842 10350 10350 I PERFCHECK: w29 book-back@x@r1-3
+   11-30 19:12:06.052 10386 10386 I PERFCHECK: section: B2. Round 2: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:12:42.853 10584 10584 I PERFCHECK: w29 book-back@x@r2-1
+   11-30 19:12:59.646 10653 10653 I PERFCHECK: w29 book-back@x@r2-2
+   11-30 19:13:16.444 10719 10719 I PERFCHECK: w29 book-back@x@r2-3
+   11-30 19:14:09.686 11019 11019 I PERFCHECK: w29 book-back@m@r2-1
+   11-30 19:14:26.384 11087 11087 I PERFCHECK: w29 book-back@m@r2-2
+   11-30 19:14:43.137 11217 11217 I PERFCHECK: w29 book-back@m@r2-3
+   11-30 19:15:30.049 11459 11459 I PERFCHECK: w29 book-back@base@r2-1
+   11-30 19:15:46.789 11531 11531 I PERFCHECK: w29 book-back@base@r2-2
+   11-30 19:16:03.639 11599 11599 I PERFCHECK: w29 book-back@base@r2-3
+   11-30 19:16:10.764 11635 11635 I PERFCHECK: section: B3. Round 3: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:16:47.346 11837 11837 I PERFCHECK: w29 book-back@base@r3-1
+   11-30 19:17:04.221 11907 11907 I PERFCHECK: w29 book-back@base@r3-2
+   11-30 19:17:21.042 11978 11978 I PERFCHECK: w29 book-back@base@r3-3
+   11-30 19:18:16.184 12264 12264 I PERFCHECK: w29 book-back@m@r3-1
+   11-30 19:18:33.004 12336 12336 I PERFCHECK: w29 book-back@m@r3-2
+   11-30 19:18:49.755 12403 12403 I PERFCHECK: w29 book-back@m@r3-3
+   11-30 19:19:32.760 12713 12713 I PERFCHECK: w29 book-back@x@r3-1
+   11-30 19:19:49.494 12785 12785 I PERFCHECK: w29 book-back@x@r3-2
+   11-30 19:20:06.235 12851 12851 I PERFCHECK: w29 book-back@x@r3-3
+   11-30 19:20:13.367 12886 12886 I PERFCHECK: section: B4. Round 4: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:20:54.335 13100 13100 I PERFCHECK: w29 book-back@x@r4-1
+   11-30 19:21:11.087 13170 13170 I PERFCHECK: w29 book-back@x@r4-2
+   11-30 19:21:27.811 13237 13237 I PERFCHECK: w29 book-back@x@r4-3
+   11-30 19:22:14.784 13484 13484 I PERFCHECK: w29 book-back@m@r4-1
+   11-30 19:22:31.564 13554 13554 I PERFCHECK: w29 book-back@m@r4-2
+   11-30 19:22:48.389 13624 13624 I PERFCHECK: w29 book-back@m@r4-3
+   11-30 19:23:36.310 13884 13884 I PERFCHECK: w29 book-back@base@r4-1
+   11-30 19:23:53.119 13953 13953 I PERFCHECK: w29 book-back@base@r4-2
+   11-30 19:24:09.851 14022 14022 I PERFCHECK: w29 book-back@base@r4-3
+   11-30 19:24:17.071 14058 14058 I PERFCHECK: section: B5. Round 5: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:25:01.271 14256 14256 I PERFCHECK: w29 book-back@base@r5-1
+   11-30 19:25:18.049 14326 14326 I PERFCHECK: w29 book-back@base@r5-2
+   11-30 19:25:34.711 14395 14395 I PERFCHECK: w29 book-back@base@r5-3
+   11-30 19:26:30.117 14664 14664 I PERFCHECK: w29 book-back@m@r5-1
+   11-30 19:26:46.874 14733 14733 I PERFCHECK: w29 book-back@m@r5-2
+   11-30 19:27:03.590 14801 14801 I PERFCHECK: w29 book-back@m@r5-3
+   11-30 19:27:53.416 15048 15048 I PERFCHECK: w29 book-back@x@r5-1
+   11-30 19:28:10.142 15117 15117 I PERFCHECK: w29 book-back@x@r5-2
+   11-30 19:28:26.882 15185 15185 I PERFCHECK: w29 book-back@x@r5-3
+   11-30 19:28:34.026 15224 15224 I PERFCHECK: section: B6. Round 6: per variant a new process, Каталог, then rows 1-3: open, Back measured
+   11-30 19:29:10.359 15422 15422 I PERFCHECK: w29 book-back@x@r6-1
+   11-30 19:29:27.149 15490 15490 I PERFCHECK: w29 book-back@x@r6-2
+   11-30 19:29:43.823 15560 15560 I PERFCHECK: w29 book-back@x@r6-3
+   11-30 19:30:32.890 15800 15800 I PERFCHECK: w29 book-back@m@r6-1
+   11-30 19:30:49.792 15869 15869 I PERFCHECK: w29 book-back@m@r6-2
+   11-30 19:31:06.507 15937 15937 I PERFCHECK: w29 book-back@m@r6-3
+   11-30 19:31:51.744 16181 16181 I PERFCHECK: w29 book-back@base@r6-1
+   11-30 19:32:08.592 16253 16253 I PERFCHECK: w29 book-back@base@r6-2
+   11-30 19:32:25.352 16323 16323 I PERFCHECK: w29 book-back@base@r6-3
+   11-30 19:32:32.543 16358 16358 I PERFCHECK: section: Z. The table: main-thread CPU Running per doFrame, by interaction and variant

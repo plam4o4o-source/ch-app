@@ -1,0 +1,555 @@
+part za33; APK: 1.2.43 16f6334 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key, versionCode 2000200 (NEW) size 4702662 bytes
+base APK: 1.2.43 5a14578 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key, versionCode 2000200 (BASE) size 4682814 bytes
+host: 4 cpu, 15982 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 16f6334 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key, versionCode 2000200 (NEW) size 4702662 bytes
+installed:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 33
+host cpu:  INTEL(R) XEON(R) PLATINUM 8573C
+## S0. NEW (org.chyavorec.app) and BASE (org.chyavorec.app.b) side by side; first launch to the catalogue, speed-profile
+S x:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S x: catalogue after 3623 ms
+X compile org.chyavorec.app: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~Fk6pCa-CLyXsrNXITetwqg==/org.chyavorec.app-L4FWFgLj49qLLl-VRP4XLw==/base.apk| x86_64: [status=speed-profile] [reason=cmdline]| path: /system/priv-app/ProxyHandler/ProxyHandler.apk| x86_64: [status=verify] [reason=prebuilt]|
+S base:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S base: catalogue after 3724 ms
+X compile org.chyavorec.app.b: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~-soExvp8lECt98IJ830pGw==/org.chyavorec.app.b-jbt6F7I_hr3boNDhd4o2PQ==/base.apk| x86_64: [status=speed-profile] [reason=cmdline]| path: /data/app/~~6CaSfTYb9zioi9uhNNtrnQ==/org.chyavorec.app.c-yC82GKYemdZBCx8PqWK-HA==/base.apk| x86_64: [status=verify] [reason=install]|
+tabs: catalog [320 2274] home [99 2274] news [760 2274] more [980 2274]
+tab my [540 2274]
+gestures: 6 flings up (540,1800 → 540,600 in 60 ms, 0.9 s apart), then 4 down; one shell script on the device
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 33
+## S1. MAIN (org.chyavorec.app.c, variant m): first launch to the catalogue, speed-profile
+S m:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S m: catalogue after 3304 ms
+X compile org.chyavorec.app.c: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~6CaSfTYb9zioi9uhNNtrnQ==/org.chyavorec.app.c-yC82GKYemdZBCx8PqWK-HA==/base.apk| x86_64: [status=speed-profile] [reason=cmdline]| path: /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk| x86_64: [status=verify] [reason=prebuilt]|
+IME now: org.pc.helper/.Ime
+## T1. Round 1: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@base@r1-1: worst 40.7 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 28 (10 with >= 3 ms); entry frame 40.7 + next 15.9 (from the entry: 40.7, 15.9, 0.9, 0.4); frames 137 ms, main thread 180 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 7.9, Compose:applyChanges 6.6, TextStringSimpleNode::measure 6.6, AndroidOwner:draw 5.1, TextLayout:initLayout 5.0, AndroidOwner:measureAndLayout 5.0
+  after type 'приказ' (base): 250 results
+M clear@base@r1-1: worst 32.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (2 with >= 3 ms); entry frame 32.2 + next 0.4 (from the entry: 32.2, 0.4, 0.5, 0.9); frames 43 ms, main thread 59 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 14.1, Compose:recompose 6.6, AndroidOwner:draw 4.6, Compose:applyChanges 2.3, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.5
+M type@base@r1-2: worst 25.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 25 (7 with >= 3 ms); entry frame 15.9 + next 1.3 (from the entry: 15.9, 1.3, 0.8, 3.1); frames 75 ms, main thread 115 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 5.0, AndroidOwner:measureAndLayout 4.7, TextStringSimpleNode::measure 3.7, AndroidOwner:draw 3.5, Compose:applyChanges 3.1, Record View#draw() 2.3
+  after type 'любов' (base): 196 results
+M clear@base@r1-2: worst 19.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 19.6 + next 1.4 (from the entry: 19.6, 1.4, 1.8, 0.8); frames 39 ms, main thread 54 ms; marks 
+  worst frame self: Compose:recompose 3.5, TextStringSimpleNode::measure 3.5, Compose:applyChanges 3.3, AndroidOwner:measureAndLayout 3.2, Recomposer:recompose 1.9, AndroidOwner:draw 1.8
+M type@base@r1-3: worst 38.2 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 1 of 26 (7 with >= 3 ms); entry frame 20.5 + next 0.3 (from the entry: 20.5, 0.3, 0.6, 9.5); frames 112 ms, main thread 141 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 11.7, Compose:applyChanges 8.4, Compose:recompose 7.4, AndroidOwner:draw 4.9, TextStringSimpleNode::measure 2.9, TextLayout:initLayout 1.5
+  after type 'мария' (base): 44 results
+M clear@base@r1-3: worst 15.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 13 (4 with >= 3 ms); entry frame 15.9 + next 1.6 (from the entry: 15.9, 1.6, 2.1, 0.7); frames 38 ms, main thread 57 ms; marks 
+  worst frame self: Compose:recompose 3.5, AndroidOwner:measureAndLayout 3.3, TextStringSimpleNode::measure 2.4, Compose:applyChanges 2.3, AndroidOwner:draw 1.6, TextLayout:initLayout 1.6
+M typef@base@r1: worst 26.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 31 (7 with >= 3 ms); entry frame 26.2 + next 3.0 (from the entry: 26.2, 3.0, 4.1, 0.5); frames 69 ms, main thread 111 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 9.5, Compose:applyChanges 5.3, Compose:recompose 4.3, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.4, AndroidOwner:draw 1.1
+  after fast type (base):  results
+M clearf@base@r1: worst 21.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 18 (3 with >= 3 ms); entry frame 8.3 + next 3.1 (from the entry: 8.3, 3.1, 0.2, 21.5); frames 39 ms, main thread 56 ms; marks 
+  worst frame self: TextLayout:initLayout 6.8, Compose:applyChanges 3.6, AndroidOwner:measureAndLayout 3.1, Compose:recompose 3.1, TextStringSimpleNode::measure 2.9, AndroidOwner:draw 1.4
+M type@m@r1-1: worst 35.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 39 (11 with >= 3 ms); entry frame 35.9 + next 1.5 (from the entry: 35.9, 1.5, 2.1, 1.4); frames 123 ms, main thread 189 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 9.4, AndroidOwner:measureAndLayout 8.8, Compose:recompose 7.9, Compose:applyChanges 2.5, Record View#draw() 2.3, TextLayout:initLayout 2.0
+  after type 'приказ' (m): 250 results
+M clear@m@r1-1: worst 28.1 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 17 (3 with >= 3 ms); entry frame 28.1 + next 0.5 (from the entry: 28.1, 0.5, 0.5, 1.0); frames 41 ms, main thread 77 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 6.3, Compose:recompose 5.8, TextStringSimpleNode::measure 5.3, TextLayout:initLayout 4.5, AndroidOwner:draw 2.7, Compose:applyChanges 2.4
+M type@m@r1-2: worst 43.3 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 28 (9 with >= 3 ms); entry frame 43.3 + next 0.5 (from the entry: 43.3, 0.5, 5.9, 0.7); frames 122 ms, main thread 172 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 23.8, AndroidOwner:measureAndLayout 7.0, AndroidOwner:draw 4.7, TextStringSimpleNode::measure 2.5, Compose:applyChanges 2.3, TextLayout:initLayout 1.6
+  after type 'любов' (m): 196 results
+M clear@m@r1-2: worst 36.0 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (2 with >= 3 ms); entry frame 36.0 + next 1.6 (from the entry: 36.0, 1.6, 1.0, 1.1); frames 54 ms, main thread 73 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 15.1, Compose:recompose 6.1, AndroidOwner:draw 4.5, Recomposer:recompose 3.1, Compose:applyChanges 2.5, TextStringSimpleNode::measure 2.3
+M type@m@r1-3: worst 24.8 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 30 (9 with >= 3 ms); entry frame 14.2 + next 0.5 (from the entry: 14.2, 0.5, 1.8, 9.5); frames 120 ms, main thread 181 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 5.8, TextStringSimpleNode::measure 5.6, Compose:applyChanges 4.3, AndroidOwner:measureAndLayout 3.2, Compose:onForgotten 2.2, AndroidOwner:draw 1.2
+  after type 'мария' (m): 44 results
+M clear@m@r1-3: worst 16.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 16.6 + next 0.5 (from the entry: 16.6, 0.5, 0.6, 0.5); frames 37 ms, main thread 57 ms; marks 
+  worst frame self: Compose:recompose 3.2, AndroidOwner:measureAndLayout 3.2, Compose:applyChanges 3.0, TextStringSimpleNode::measure 2.4, AndroidOwner:draw 1.7, TextLayout:initLayout 1.6
+M typef@m@r1: worst 21.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 30 (8 with >= 3 ms); entry frame 21.2 + next 5.0 (from the entry: 21.2, 5.0, 12.0, 2.7); frames 82 ms, main thread 119 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 4.2, AndroidOwner:measureAndLayout 4.1, TextStringSimpleNode::measure 4.1, Compose:applyChanges 2.8, AndroidOwner:draw 2.6, TextLayout:initLayout 2.0
+  after fast type (m):  results
+M clearf@m@r1: worst 14.7 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (4 with >= 3 ms); entry frame 14.7 + next 6.8 (from the entry: 14.7, 6.8, 0.7, 0.5); frames 32 ms, main thread 72 ms; marks 
+  worst frame self: Compose:recompose 4.7, AndroidOwner:measureAndLayout 2.9, TextStringSimpleNode::measure 2.3, AndroidOwner:draw 1.5, TextLayout:initLayout 1.4, Compose:applyChanges 1.4
+M type@x@r1-1: worst 30.2 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 1 of 35 (8 with >= 3 ms); entry frame 17.8 + next 2.1 (from the entry: 17.8, 2.1, 1.3, 6.1); frames 124 ms, main thread 177 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 8.6, Compose:recompose 6.9, Compose:applyChanges 4.9, AndroidOwner:draw 4.5, AndroidOwner:measureAndLayout 2.7, TextLayout:initLayout 1.3
+  after type 'приказ' (x): 250 results
+M clear@x@r1-1: worst 19.0 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (2 with >= 3 ms); entry frame 19.0 + next 0.5 (from the entry: 19.0, 0.5, 0.6, 0.5); frames 29 ms, main thread 48 ms; marks 
+  worst frame self: Compose:recompose 6.5, AndroidOwner:measureAndLayout 2.9, Compose:applyChanges 2.3, TextStringSimpleNode::measure 2.3, TextLayout:initLayout 1.7, AndroidOwner:draw 1.6
+M type@x@r1-2: worst 41.9 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 1 of 31 (10 with >= 3 ms); entry frame 29.1 + next 0.5 (from the entry: 29.1, 0.5, 3.9, 0.5); frames 119 ms, main thread 155 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 13.6, Compose:applyChanges 5.7, AndroidOwner:draw 5.0, TextLayout:initLayout 4.9, AndroidOwner:measureAndLayout 4.6, TextStringSimpleNode::measure 3.6
+  after type 'любов' (x): 196 results
+M clear@x@r1-2: worst 14.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 14.1 + next 0.6 (from the entry: 14.1, 0.6, 0.6, 0.5); frames 27 ms, main thread 39 ms; marks 
+  worst frame self: Compose:recompose 3.3, AndroidOwner:measureAndLayout 2.7, Compose:applyChanges 2.2, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.5, AndroidOwner:draw 1.2
+M type@x@r1-3: worst 30.3 ms CPU (rows composed in it 0); frames >16 4, >25 2, >30 1 of 31 (9 with >= 3 ms); entry frame 24.8 + next 0.4 (from the entry: 24.8, 0.4, 0.5, 3.4); frames 143 ms, main thread 204 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 7.1, Compose:recompose 6.0, TextStringSimpleNode::measure 5.0, Compose:applyChanges 4.7, AndroidOwner:draw 3.6, TextLayout:initLayout 1.5
+  after type 'мария' (x): 44 results
+M clear@x@r1-3: worst 15.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 15.6 + next 0.7 (from the entry: 15.6, 0.7, 0.5, 0.5); frames 31 ms, main thread 46 ms; marks 
+  worst frame self: Compose:recompose 4.0, AndroidOwner:measureAndLayout 2.8, Compose:applyChanges 2.2, TextStringSimpleNode::measure 2.0, AndroidOwner:draw 1.7, TextLayout:initLayout 1.5
+M typef@x@r1: worst 16.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 34 (4 with >= 3 ms); entry frame 16.2 + next 2.9 (from the entry: 16.2, 2.9, 2.9, 0.4); frames 56 ms, main thread 89 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 3.8, AndroidOwner:measureAndLayout 3.1, Compose:applyChanges 3.1, TextStringSimpleNode::measure 2.3, TextLayout:initLayout 1.4, AndroidOwner:draw 1.2
+  after fast type (x):  results
+M clearf@x@r1: worst 22.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (2 with >= 3 ms); entry frame 22.3 + next 0.4 (from the entry: 22.3, 0.4, 0.4, 0.6); frames 35 ms, main thread 51 ms; marks 
+  worst frame self: Compose:recompose 7.4, TextStringSimpleNode::measure 5.8, AndroidOwner:measureAndLayout 3.1, TextLayout:initLayout 2.3, Compose:applyChanges 1.5, AndroidOwner:draw 1.5
+## T2. Round 2: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@x@r2-1: worst 41.5 ms CPU (rows composed in it 0); frames >16 4, >25 3, >30 3 of 35 (10 with >= 3 ms); entry frame 14.7 + next 0.6 (from the entry: 14.7, 0.6, 0.8, 5.0); frames 180 ms, main thread 230 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 12.7, AndroidOwner:measureAndLayout 8.6, AndroidOwner:draw 6.1, TextStringSimpleNode::measure 4.2, Recomposer:recompose 3.4, TextLayout:initLayout 2.7
+  after type 'приказ' (x): 250 results
+M clear@x@r2-1: worst 14.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (2 with >= 3 ms); entry frame 14.1 + next 0.7 (from the entry: 14.1, 0.7, 0.5, 0.4); frames 24 ms, main thread 38 ms; marks 
+  worst frame self: Compose:recompose 3.3, AndroidOwner:measureAndLayout 2.8, Compose:applyChanges 2.1, TextStringSimpleNode::measure 2.0, AndroidOwner:draw 1.5, TextLayout:initLayout 1.4
+M type@x@r2-2: worst 22.4 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 29 (7 with >= 3 ms); entry frame 22.4 + next 0.5 (from the entry: 22.4, 0.5, 3.6, 1.8); frames 84 ms, main thread 124 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 6.6, TextStringSimpleNode::measure 4.0, Compose:onForgotten 3.3, AndroidOwner:measureAndLayout 2.6, Compose:applyChanges 2.0, TextLayout:initLayout 1.7
+  after type 'любов' (x): 196 results
+M clear@x@r2-2: worst 30.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 30.6 + next 4.8 (from the entry: 30.6, 4.8, 0.4, 0.4); frames 46 ms, main thread 61 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 9.4, AndroidOwner:measureAndLayout 6.3, TextLayout:initLayout 4.3, Compose:applyChanges 4.3, Compose:recompose 3.6, AndroidOwner:draw 1.7
+M type@x@r2-3: worst 24.1 ms CPU (rows composed in it 0); frames >16 3, >25 0, >30 0 of 29 (10 with >= 3 ms); entry frame 19.1 + next 1.6 (from the entry: 19.1, 1.6, 7.3, 2.8); frames 127 ms, main thread 173 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.0, AndroidOwner:measureAndLayout 4.8, TextStringSimpleNode::measure 3.6, AndroidOwner:draw 3.4, Compose:applyChanges 1.9, TextLayout:initLayout 0.9
+  after type 'мария' (x): 44 results
+M clear@x@r2-3: worst 33.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 33.9 + next 0.6 (from the entry: 33.9, 0.6, 0.5, 0.5); frames 49 ms, main thread 64 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 8.3, AndroidOwner:measureAndLayout 7.2, Compose:recompose 5.5, AndroidOwner:draw 4.7, Compose:onRemembered 3.3, Compose:applyChanges 2.5
+M typef@x@r2: worst 33.0 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 28 (7 with >= 3 ms); entry frame 33.0 + next 2.6 (from the entry: 33.0, 2.6, 5.7, 2.5); frames 87 ms, main thread 128 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 10.6, TextLayout:initLayout 4.8, AndroidOwner:draw 4.8, Recomposer:recompose 3.6, AndroidOwner:measureAndLayout 3.6, Compose:applyChanges 2.5
+  after fast type (x):  results
+M clearf@x@r2: worst 30.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 17 (3 with >= 3 ms); entry frame 30.4 + next 3.5 (from the entry: 30.4, 3.5, 0.8, 0.4); frames 45 ms, main thread 63 ms; marks 
+  worst frame self: Compose:recompose 10.9, TextStringSimpleNode::measure 7.8, AndroidOwner:draw 4.7, AndroidOwner:measureAndLayout 2.9, TextLayout:initLayout 1.6, Compose:applyChanges 1.6
+M type@m@r2-1: worst 42.6 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 1 of 36 (11 with >= 3 ms); entry frame 10.0 + next 0.5 (from the entry: 10.0, 0.5, 0.0, 5.5); frames 148 ms, main thread 199 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 10.4, Compose:applyChanges 9.7, AndroidOwner:measureAndLayout 6.7, TextLayout:initLayout 5.1, AndroidOwner:draw 4.9, Compose:recompose 4.6
+  after type 'приказ' (m): 250 results
+M clear@m@r2-1: worst 34.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 34.3 + next 2.3 (from the entry: 34.3, 2.3, 4.7, 0.5); frames 50 ms, main thread 68 ms; marks 
+  worst frame self: TextLayout:initLayout 8.9, TextStringSimpleNode::measure 5.9, Compose:recompose 5.4, AndroidOwner:draw 4.6, Compose:onForgotten 3.3, AndroidOwner:measureAndLayout 3.0
+M type@m@r2-2: worst 43.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 30 (9 with >= 3 ms); entry frame 13.9 + next 0.4 (from the entry: 13.9, 0.4, 0.0, 15.0); frames 117 ms, main thread 160 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 12.6, Compose:recompose 10.9, AndroidOwner:measureAndLayout 5.8, Compose:applyChanges 5.7, AndroidOwner:draw 5.0, TextLayout:initLayout 1.8
+  after type 'любов' (m): 196 results
+M clear@m@r2-2: worst 33.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 33.9 + next 0.6 (from the entry: 33.9, 0.6, 0.6, 0.5); frames 54 ms, main thread 71 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 7.4, Compose:recompose 7.1, TextStringSimpleNode::measure 6.9, TextLayout:initLayout 5.0, Compose:applyChanges 3.7, AndroidOwner:draw 1.8
+M type@m@r2-3: worst 39.4 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 32 (11 with >= 3 ms); entry frame 39.4 + next 4.0 (from the entry: 39.4, 4.0, 1.7, 3.5); frames 127 ms, main thread 166 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 9.6, TextStringSimpleNode::measure 9.0, Compose:applyChanges 5.9, AndroidOwner:draw 4.7, Compose:recompose 4.3, Compose:onForgotten 3.3
+  after type 'мария' (m): 44 results
+M clear@m@r2-3: worst 14.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (4 with >= 3 ms); entry frame 14.9 + next 3.4 (from the entry: 14.9, 3.4, 0.6, 0.7); frames 35 ms, main thread 50 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 3.0, Compose:recompose 2.9, Compose:applyChanges 2.2, TextStringSimpleNode::measure 2.2, AndroidOwner:draw 1.5, TextLayout:initLayout 1.5
+M typef@m@r2: worst 8.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 33 (7 with >= 3 ms); entry frame 8.4 + next 0.7 (from the entry: 8.4, 0.7, 0.1, 5.4); frames 55 ms, main thread 83 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 2.6, AndroidOwner:draw 2.1, Compose:recompose 1.9, Compose:applyChanges 0.5
+  after fast type (m):  results
+M clearf@m@r2: worst 27.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 17 (2 with >= 3 ms); entry frame 27.6 + next 0.4 (from the entry: 27.6, 0.4, 0.6, 0.5); frames 39 ms, main thread 60 ms; marks 
+  worst frame self: Compose:recompose 11.8, Compose:applyChanges 6.7, AndroidOwner:measureAndLayout 2.9, TextStringSimpleNode::measure 2.2, TextLayout:initLayout 1.6, AndroidOwner:draw 1.5
+M type@base@r2-1: worst 24.0 ms CPU (rows composed in it 0); frames >16 3, >25 0, >30 0 of 28 (8 with >= 3 ms); entry frame 18.1 + next 6.1 (from the entry: 18.1, 6.1, 0.6, 22.9); frames 118 ms, main thread 168 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 7.0, Compose:recompose 4.7, AndroidOwner:measureAndLayout 3.7, Compose:applyChanges 3.4, TextLayout:initLayout 2.2, AndroidOwner:draw 1.5
+  after type 'приказ' (base): 250 results
+M clear@base@r2-1: worst 14.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 14 (2 with >= 3 ms); entry frame 14.2 + next 0.4 (from the entry: 14.2, 0.4, 0.6, 0.6); frames 27 ms, main thread 43 ms; marks 
+  worst frame self: Compose:recompose 3.4, AndroidOwner:measureAndLayout 2.9, TextStringSimpleNode::measure 2.2, Compose:applyChanges 2.2, TextLayout:initLayout 1.5, AndroidOwner:draw 1.2
+M type@base@r2-2: worst 25.5 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 25 (9 with >= 3 ms); entry frame 25.5 + next 3.4 (from the entry: 25.5, 3.4, 3.9, 6.4); frames 88 ms, main thread 127 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.3, AndroidOwner:draw 4.4, AndroidOwner:measureAndLayout 4.2, TextStringSimpleNode::measure 3.8, Compose:applyChanges 2.2, TextLayout:initLayout 1.6
+  after type 'любов' (base): 196 results
+M clear@base@r2-2: worst 15.7 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 15.7 + next 1.3 (from the entry: 15.7, 1.3, 1.3, 1.5); frames 31 ms, main thread 46 ms; marks 
+  worst frame self: Compose:recompose 3.5, AndroidOwner:measureAndLayout 3.2, Compose:applyChanges 2.3, TextStringSimpleNode::measure 2.3, AndroidOwner:draw 1.7, TextLayout:initLayout 1.4
+M type@base@r2-3: worst 30.4 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 1 of 24 (8 with >= 3 ms); entry frame 20.9 + next 0.4 (from the entry: 20.9, 0.4, 3.6, 26.2); frames 121 ms, main thread 162 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.6, TextStringSimpleNode::measure 6.9, AndroidOwner:measureAndLayout 5.9, Compose:applyChanges 5.2, AndroidOwner:draw 1.3, TextLayout:initLayout 0.9
+  after type 'мария' (base): 44 results
+M clear@base@r2-3: worst 31.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 15 (3 with >= 3 ms); entry frame 8.3 + next 2.1 (from the entry: 8.3, 2.1, 1.2, 31.9); frames 54 ms, main thread 70 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 8.1, Compose:recompose 7.8, AndroidOwner:measureAndLayout 5.3, AndroidOwner:draw 4.6, Compose:applyChanges 3.1, TextLayout:initLayout 1.5
+M typef@base@r2: worst 29.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 32 (8 with >= 3 ms); entry frame 29.3 + next 0.5 (from the entry: 29.3, 0.5, 7.2, 0.2); frames 76 ms, main thread 121 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 11.2, Compose:recompose 5.9, Compose:applyChanges 5.3, AndroidOwner:measureAndLayout 3.3, TextLayout:initLayout 1.3, AndroidOwner:draw 1.2
+  after fast type (base):  results
+M clearf@base@r2: worst 12.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 12.8 + next 1.3 (from the entry: 12.8, 1.3, 2.5, 0.5); frames 31 ms, main thread 51 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 3.1, Compose:recompose 2.7, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.7, Compose:applyChanges 1.3, AndroidOwner:draw 1.3
+## T3. Round 3: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@base@r3-1: worst 31.1 ms CPU (rows composed in it 0); frames >16 4, >25 1, >30 1 of 29 (9 with >= 3 ms); entry frame 18.0 + next 0.4 (from the entry: 18.0, 0.4, 6.5, 0.6); frames 128 ms, main thread 173 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 9.7, TextStringSimpleNode::measure 6.1, Compose:applyChanges 5.1, Compose:onForgotten 3.2, AndroidOwner:measureAndLayout 2.9, AndroidOwner:draw 1.6
+  after type 'приказ' (base): 250 results
+M clear@base@r3-1: worst 19.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 19.5 + next 0.4 (from the entry: 19.5, 0.4, 0.5, 0.5); frames 29 ms, main thread 41 ms; marks 
+  worst frame self: Compose:recompose 4.6, AndroidOwner:measureAndLayout 3.8, TextStringSimpleNode::measure 2.9, Compose:applyChanges 2.7, TextLayout:initLayout 1.8, Recomposer:recompose 1.5
+M type@base@r3-2: worst 19.1 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 25 (7 with >= 3 ms); entry frame 14.5 + next 0.5 (from the entry: 14.5, 0.5, 0.7, 13.9); frames 80 ms, main thread 124 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 4.4, AndroidOwner:measureAndLayout 4.2, TextStringSimpleNode::measure 3.1, Compose:applyChanges 2.6, AndroidOwner:draw 1.9, TextLayout:initLayout 1.6
+  after type 'любов' (base): 196 results
+M clear@base@r3-2: worst 34.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 34.8 + next 0.5 (from the entry: 34.8, 0.5, 0.6, 0.7); frames 54 ms, main thread 66 ms; marks 
+  worst frame self: TextLayout:initLayout 8.3, Compose:recompose 7.1, Compose:applyChanges 6.4, AndroidOwner:measureAndLayout 4.4, TextStringSimpleNode::measure 4.3, AndroidOwner:draw 1.8
+M type@base@r3-3: worst 35.3 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 27 (6 with >= 3 ms); entry frame 17.1 + next 0.5 (from the entry: 17.1, 0.5, 0.7, 3.3); frames 97 ms, main thread 129 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 15.4, Compose:recompose 7.6, Compose:applyChanges 5.3, TextStringSimpleNode::measure 2.7, AndroidOwner:draw 1.7, TextLayout:initLayout 1.4
+  after type 'мария' (base): 44 results
+M clear@base@r3-3: worst 16.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (3 with >= 3 ms); entry frame 16.2 + next 1.5 (from the entry: 16.2, 1.5, 1.3, 1.6); frames 38 ms, main thread 58 ms; marks 
+  worst frame self: Compose:recompose 3.4, AndroidOwner:measureAndLayout 3.4, Compose:applyChanges 2.4, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M typef@base@r3: worst 32.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 27 (7 with >= 3 ms); entry frame 8.0 + next 0.3 (from the entry: 8.0, 0.3, 32.8, 4.0); frames 89 ms, main thread 120 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 6.9, AndroidOwner:measureAndLayout 6.2, AndroidOwner:draw 4.9, TextStringSimpleNode::measure 4.2, TextLayout:initLayout 4.2, Recomposer:recompose 3.4
+  after fast type (base):  results
+M clearf@base@r3: worst 30.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 18 (2 with >= 3 ms); entry frame 30.3 + next 0.3 (from the entry: 30.3, 0.3, 0.5, 0.4); frames 43 ms, main thread 67 ms; marks 
+  worst frame self: Compose:applyChanges 6.9, TextStringSimpleNode::measure 6.7, AndroidOwner:measureAndLayout 6.4, Compose:recompose 4.2, AndroidOwner:draw 3.2, TextLayout:initLayout 2.0
+M type@m@r3-1: worst 42.9 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 33 (9 with >= 3 ms); entry frame 42.9 + next 0.5 (from the entry: 42.9, 0.5, 0.5, 10.2); frames 147 ms, main thread 192 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 11.2, Compose:applyChanges 9.7, TextLayout:initLayout 9.2, AndroidOwner:measureAndLayout 6.5, TextStringSimpleNode::measure 3.4, AndroidOwner:draw 1.5
+  after type 'приказ' (m): 250 results
+M clear@m@r3-1: worst 14.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (2 with >= 3 ms); entry frame 14.6 + next 0.5 (from the entry: 14.6, 0.5, 2.3, 0.7); frames 27 ms, main thread 43 ms; marks 
+  worst frame self: Compose:recompose 3.3, AndroidOwner:measureAndLayout 2.9, TextStringSimpleNode::measure 2.2, Compose:applyChanges 2.1, AndroidOwner:draw 1.6, TextLayout:initLayout 1.5
+M type@m@r3-2: worst 30.1 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 31 (8 with >= 3 ms); entry frame 17.2 + next 0.6 (from the entry: 17.2, 0.6, 0.6, 4.7); frames 94 ms, main thread 132 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 9.2, Compose:recompose 8.0, TextStringSimpleNode::measure 4.4, AndroidOwner:measureAndLayout 3.9, AndroidOwner:draw 1.7, TextLayout:initLayout 1.7
+  after type 'любов' (m): 196 results
+M clear@m@r3-2: worst 15.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 19 (2 with >= 3 ms); entry frame 15.6 + next 1.7 (from the entry: 15.6, 1.7, 1.5, 1.0); frames 34 ms, main thread 50 ms; marks 
+  worst frame self: Compose:recompose 3.6, AndroidOwner:measureAndLayout 3.2, Compose:applyChanges 2.3, TextStringSimpleNode::measure 2.3, AndroidOwner:draw 1.5, TextLayout:initLayout 1.4
+M type@m@r3-3: worst 25.3 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 31 (9 with >= 3 ms); entry frame 15.6 + next 1.1 (from the entry: 15.6, 1.1, 12.2, 0.8); frames 116 ms, main thread 157 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 9.0, Compose:recompose 4.9, TextStringSimpleNode::measure 3.9, Compose:applyChanges 3.5, AndroidOwner:draw 1.5, TextLayout:initLayout 1.2
+  after type 'мария' (m): 44 results
+M clear@m@r3-3: worst 30.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 18 (2 with >= 3 ms); entry frame 30.9 + next 1.4 (from the entry: 30.9, 1.4, 1.1, 1.0); frames 48 ms, main thread 66 ms; marks 
+  worst frame self: Compose:applyChanges 10.0, TextStringSimpleNode::measure 7.7, AndroidOwner:measureAndLayout 4.0, Compose:recompose 3.6, TextLayout:initLayout 3.0, AndroidOwner:draw 1.3
+M typef@m@r3: worst 43.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 33 (9 with >= 3 ms); entry frame 43.6 + next 4.2 (from the entry: 43.6, 4.2, 2.8, 10.4); frames 102 ms, main thread 132 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 13.6, Compose:applyChanges 8.3, TextLayout:initLayout 8.0, Compose:recompose 4.5, Choreographer#scheduleVsyncLocked 3.2, TextStringSimpleNode::measure 2.7
+  after fast type (m):  results
+M clearf@m@r3: worst 27.1 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 17 (2 with >= 3 ms); entry frame 27.1 + next 0.5 (from the entry: 27.1, 0.5, 0.7, 0.7); frames 38 ms, main thread 54 ms; marks 
+  worst frame self: Compose:recompose 6.9, TextStringSimpleNode::measure 5.4, Compose:applyChanges 5.0, AndroidOwner:draw 4.6, AndroidOwner:measureAndLayout 2.9, TextLayout:initLayout 1.5
+M type@x@r3-1: worst 39.2 ms CPU (rows composed in it 0); frames >16 4, >25 3, >30 2 of 34 (8 with >= 3 ms); entry frame 26.7 + next 0.5 (from the entry: 26.7, 0.5, 0.5, 3.6); frames 156 ms, main thread 197 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 8.6, Compose:recompose 8.5, Compose:applyChanges 8.1, TextStringSimpleNode::measure 7.5, TextLayout:initLayout 3.1, AndroidOwner:draw 1.8
+  after type 'приказ' (x): 250 results
+M clear@x@r3-1: worst 32.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (1 with >= 3 ms); entry frame 32.5 + next 0.8 (from the entry: 32.5, 0.8, 0.5, 0.5); frames 41 ms, main thread 56 ms; marks 
+  worst frame self: Compose:recompose 7.0, AndroidOwner:measureAndLayout 5.8, Compose:applyChanges 5.4, TextStringSimpleNode::measure 5.1, Recomposer:recompose 3.5, AndroidOwner:draw 3.5
+M type@x@r3-2: worst 33.5 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 28 (6 with >= 3 ms); entry frame 8.1 + next 0.3 (from the entry: 8.1, 0.3, 19.4, 1.3); frames 93 ms, main thread 131 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 10.1, Compose:recompose 7.2, Compose:applyChanges 5.0, AndroidOwner:draw 4.9, TextStringSimpleNode::measure 3.4, TextLayout:initLayout 1.6
+  after type 'любов' (x): 196 results
+M clear@x@r3-2: worst 26.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 16 (3 with >= 3 ms); entry frame 26.7 + next 0.7 (from the entry: 26.7, 0.7, 0.4, 0.4); frames 41 ms, main thread 57 ms; marks 
+  worst frame self: Compose:applyChanges 8.6, Compose:recompose 5.4, AndroidOwner:measureAndLayout 4.4, TextLayout:initLayout 2.7, TextStringSimpleNode::measure 2.5, AndroidOwner:draw 1.8
+M type@x@r3-3: worst 35.8 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 1 of 29 (7 with >= 3 ms); entry frame 16.0 + next 1.1 (from the entry: 16.0, 1.1, 2.2, 3.6); frames 119 ms, main thread 157 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 12.3, Compose:recompose 9.9, Compose:applyChanges 5.1, TextStringSimpleNode::measure 3.0, AndroidOwner:draw 2.4, TextLayout:initLayout 1.5
+  after type 'мария' (x): 44 results
+M clear@x@r3-3: worst 16.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 18 (3 with >= 3 ms); entry frame 16.2 + next 0.5 (from the entry: 16.2, 0.5, 0.5, 0.5); frames 30 ms, main thread 46 ms; marks 
+  worst frame self: Compose:recompose 4.2, AndroidOwner:measureAndLayout 2.8, Compose:applyChanges 2.5, TextStringSimpleNode::measure 2.2, TextLayout:initLayout 1.6, AndroidOwner:draw 1.4
+M typef@x@r3: worst 4.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 32 (3 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 36 ms, main thread 70 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 1.1, Compose:applyChanges 0.7, Compose:onForgotten 0.6
+  after fast type (x):  results
+M clearf@x@r3: worst 23.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 23.7 + next 0.6 (from the entry: 23.7, 0.6, 0.5, 3.5); frames 38 ms, main thread 55 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 11.4, Compose:recompose 3.4, TextStringSimpleNode::measure 2.7, TextLayout:initLayout 1.9, AndroidOwner:draw 1.9, Compose:applyChanges 1.6
+## T4. Round 4: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@x@r4-1: worst 41.6 ms CPU (rows composed in it 0); frames >16 5, >25 2, >30 2 of 33 (8 with >= 3 ms); entry frame 17.7 + next 1.8 (from the entry: 17.7, 1.8, 3.6, 3.8); frames 164 ms, main thread 227 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 12.0, AndroidOwner:measureAndLayout 10.3, Compose:recompose 7.4, TextStringSimpleNode::measure 4.4, AndroidOwner:draw 4.2, TextLayout:initLayout 2.0
+  after type 'приказ' (x): 250 results
+M clear@x@r4-1: worst 15.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (1 with >= 3 ms); entry frame 15.4 + next 0.6 (from the entry: 15.4, 0.6, 0.5, 0.5); frames 24 ms, main thread 37 ms; marks 
+  worst frame self: Compose:recompose 3.8, AndroidOwner:measureAndLayout 2.9, TextStringSimpleNode::measure 2.4, Compose:applyChanges 2.3, TextLayout:initLayout 1.4, AndroidOwner:draw 1.4
+M type@x@r4-2: worst 23.6 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 30 (7 with >= 3 ms); entry frame 20.0 + next 0.5 (from the entry: 20.0, 0.5, 0.4, 1.8); frames 82 ms, main thread 117 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 4.6, AndroidOwner:measureAndLayout 4.2, TextStringSimpleNode::measure 3.5, Compose:onForgotten 3.3, Compose:applyChanges 3.3, AndroidOwner:draw 1.8
+  after type 'любов' (x): 196 results
+M clear@x@r4-2: worst 16.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 16.9 + next 0.5 (from the entry: 16.9, 0.5, 0.4, 0.5); frames 29 ms, main thread 43 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 3.7, Compose:recompose 3.4, Compose:applyChanges 3.4, TextStringSimpleNode::measure 2.4, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M type@x@r4-3: worst 24.6 ms CPU (rows composed in it 0); frames >16 3, >25 0, >30 0 of 31 (7 with >= 3 ms); entry frame 24.0 + next 0.8 (from the entry: 24.0, 0.8, 4.1, 0.5); frames 105 ms, main thread 146 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.3, Compose:applyChanges 5.1, AndroidOwner:measureAndLayout 4.4, TextStringSimpleNode::measure 2.2, AndroidOwner:draw 1.8, TextLayout:initLayout 1.2
+  after type 'мария' (x): 44 results
+M clear@x@r4-3: worst 15.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 15.9 + next 0.7 (from the entry: 15.9, 0.7, 0.5, 0.4); frames 31 ms, main thread 45 ms; marks 
+  worst frame self: Compose:recompose 3.8, AndroidOwner:measureAndLayout 3.2, TextStringSimpleNode::measure 2.3, Compose:applyChanges 2.3, TextLayout:initLayout 1.6, AndroidOwner:draw 1.6
+M typef@x@r4: worst 5.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 34 (4 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 40 ms, main thread 70 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:draw 4.3, Compose:recompose 0.8
+  after fast type (x):  results
+M clearf@x@r4: worst 19.2 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 19.2 + next 6.7 (from the entry: 19.2, 6.7, 0.4, 0.5); frames 36 ms, main thread 52 ms; marks 
+  worst frame self: Compose:applyChanges 4.7, Compose:recompose 4.6, AndroidOwner:measureAndLayout 3.6, TextStringSimpleNode::measure 2.3, TextLayout:initLayout 1.6, AndroidOwner:draw 1.5
+M type@m@r4-1: worst 47.9 ms CPU (rows composed in it 0); frames >16 4, >25 3, >30 2 of 34 (11 with >= 3 ms); entry frame 27.6 + next 0.6 (from the entry: 27.6, 0.6, 0.5, 3.9); frames 179 ms, main thread 236 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 15.7, AndroidOwner:measureAndLayout 10.3, TextStringSimpleNode::measure 8.2, Compose:applyChanges 5.8, AndroidOwner:draw 4.6, TextLayout:initLayout 2.0
+  after type 'приказ' (m): 250 results
+M clear@m@r4-1: worst 17.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (2 with >= 3 ms); entry frame 17.7 + next 0.5 (from the entry: 17.7, 0.5, 0.5, 0.5); frames 30 ms, main thread 46 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 4.9, Compose:recompose 3.6, TextStringSimpleNode::measure 3.2, Compose:applyChanges 2.0, TextLayout:initLayout 1.6, AndroidOwner:draw 1.3
+M type@m@r4-2: worst 49.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 30 (10 with >= 3 ms); entry frame 14.3 + next 0.5 (from the entry: 14.3, 0.5, 0.5, 8.9); frames 124 ms, main thread 169 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 20.0, TextStringSimpleNode::measure 9.4, AndroidOwner:measureAndLayout 6.8, Compose:applyChanges 5.6, AndroidOwner:draw 5.0, TextLayout:initLayout 1.6
+  after type 'любов' (m): 196 results
+M clear@m@r4-2: worst 35.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 17 (4 with >= 3 ms); entry frame 35.9 + next 1.9 (from the entry: 35.9, 1.9, 3.5, 3.9); frames 56 ms, main thread 71 ms; marks 
+  worst frame self: Compose:recompose 11.6, Compose:applyChanges 8.4, AndroidOwner:measureAndLayout 6.3, TextLayout:initLayout 4.8, TextStringSimpleNode::measure 2.2, AndroidOwner:draw 1.4
+M type@m@r4-3: worst 18.5 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 31 (7 with >= 3 ms); entry frame 18.5 + next 1.0 (from the entry: 18.5, 1.0, 3.5, 0.8); frames 95 ms, main thread 130 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 5.8, Compose:recompose 3.4, AndroidOwner:measureAndLayout 3.3, Compose:applyChanges 2.2, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+  after type 'мария' (m): 44 results
+M clear@m@r4-3: worst 15.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (4 with >= 3 ms); entry frame 15.5 + next 6.2 (from the entry: 15.5, 6.2, 3.2, 1.5); frames 40 ms, main thread 53 ms; marks 
+  worst frame self: Compose:recompose 3.6, AndroidOwner:measureAndLayout 3.2, Compose:applyChanges 2.5, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M typef@m@r4: worst 18.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 32 (9 with >= 3 ms); entry frame 8.8 + next 2.3 (from the entry: 8.8, 2.3, 6.8, 0.5); frames 98 ms, main thread 135 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 4.3, AndroidOwner:measureAndLayout 4.1, Compose:applyChanges 2.5, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.7, AndroidOwner:draw 1.6
+  after fast type (m):  results
+M clearf@m@r4: worst 12.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 12.6 + next 0.5 (from the entry: 12.6, 0.5, 5.0, 0.4); frames 27 ms, main thread 43 ms; marks 
+  worst frame self: Compose:recompose 3.0, AndroidOwner:measureAndLayout 2.7, TextStringSimpleNode::measure 2.1, Compose:applyChanges 1.4, TextLayout:initLayout 1.4, AndroidOwner:draw 1.3
+M type@base@r4-1: worst 40.2 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 1 of 27 (9 with >= 3 ms); entry frame 19.4 + next 0.4 (from the entry: 19.4, 0.4, 0.6, 6.5); frames 116 ms, main thread 154 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 11.0, AndroidOwner:draw 6.6, TextStringSimpleNode::measure 6.5, Compose:applyChanges 5.6, AndroidOwner:measureAndLayout 4.7, Recomposer:recompose 3.5
+  after type 'приказ' (base): 250 results
+M clear@base@r4-1: worst 32.1 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (2 with >= 3 ms); entry frame 32.1 + next 0.4 (from the entry: 32.1, 0.4, 0.7, 0.5); frames 43 ms, main thread 55 ms; marks 
+  worst frame self: Compose:recompose 6.9, AndroidOwner:draw 6.4, AndroidOwner:measureAndLayout 5.9, Compose:applyChanges 5.4, Compose:onRemembered 3.2, TextStringSimpleNode::measure 2.1
+M type@base@r4-2: worst 49.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 26 (7 with >= 3 ms); entry frame 11.2 + next 0.4 (from the entry: 11.2, 0.4, 0.6, 3.5); frames 88 ms, main thread 123 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 18.3, Compose:recompose 9.5, Compose:applyChanges 6.9, AndroidOwner:draw 5.8, AndroidOwner:measureAndLayout 4.8, TextLayout:initLayout 2.2
+  after type 'любов' (base): 196 results
+M clear@base@r4-2: worst 34.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 13 (3 with >= 3 ms); entry frame 13.8 + next 1.6 (from the entry: 13.8, 1.6, 1.7, 34.2); frames 60 ms, main thread 71 ms; marks 
+  worst frame self: Compose:recompose 8.5, AndroidOwner:measureAndLayout 6.3, AndroidOwner:draw 5.6, Compose:applyChanges 5.3, TextStringSimpleNode::measure 5.2, TextLayout:initLayout 1.9
+M type@base@r4-3: worst 28.8 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 0 of 25 (7 with >= 3 ms); entry frame 28.8 + next 0.4 (from the entry: 28.8, 0.4, 0.5, 6.3); frames 117 ms, main thread 150 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 8.6, Compose:recompose 5.4, TextStringSimpleNode::measure 4.6, Compose:applyChanges 4.2, AndroidOwner:draw 3.3, TextLayout:initLayout 1.7
+  after type 'мария' (base): 44 results
+M clear@base@r4-3: worst 18.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 18.4 + next 2.0 (from the entry: 18.4, 2.0, 1.1, 1.7); frames 34 ms, main thread 46 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 5.4, Compose:recompose 3.0, Compose:applyChanges 2.3, TextStringSimpleNode::measure 2.2, AndroidOwner:draw 2.2, TextLayout:initLayout 1.5
+M typef@base@r4: worst 44.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 27 (10 with >= 3 ms); entry frame 44.3 + next 5.1 (from the entry: 44.3, 5.1, 1.7, 5.8); frames 101 ms, main thread 140 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 14.1, Compose:applyChanges 8.5, AndroidOwner:measureAndLayout 7.9, TextLayout:initLayout 4.9, AndroidOwner:draw 4.5, TextStringSimpleNode::measure 3.0
+  after fast type (base):  results
+M clearf@base@r4: worst 27.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 17 (3 with >= 3 ms); entry frame 27.3 + next 0.3 (from the entry: 27.3, 0.3, 0.5, 0.4); frames 41 ms, main thread 61 ms; marks 
+  worst frame self: AndroidOwner:draw 6.1, AndroidOwner:measureAndLayout 6.0, TextStringSimpleNode::measure 5.3, TextLayout:initLayout 3.8, Compose:recompose 3.0, Compose:applyChanges 2.5
+## T5. Round 5: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@base@r5-1: worst 37.4 ms CPU (rows composed in it 0); frames >16 4, >25 1, >30 1 of 28 (9 with >= 3 ms); entry frame 19.9 + next 0.3 (from the entry: 19.9, 0.3, 0.5, 5.3); frames 134 ms, main thread 178 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 10.1, Compose:applyChanges 8.7, Compose:recompose 7.5, Record View#draw() 3.3, TextStringSimpleNode::measure 3.2, AndroidOwner:draw 1.7
+  after type 'приказ' (base): 250 results
+M clear@base@r5-1: worst 13.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 14 (2 with >= 3 ms); entry frame 13.9 + next 0.4 (from the entry: 13.9, 0.4, 0.5, 0.4); frames 26 ms, main thread 41 ms; marks 
+  worst frame self: Compose:recompose 3.2, AndroidOwner:measureAndLayout 2.7, Compose:applyChanges 2.1, TextStringSimpleNode::measure 2.0, TextLayout:initLayout 1.6, AndroidOwner:draw 1.5
+M type@base@r5-2: worst 46.1 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 1 of 24 (8 with >= 3 ms); entry frame 30.0 + next 0.5 (from the entry: 30.0, 0.5, 3.4, 46.1); frames 118 ms, main thread 152 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 11.1, Compose:recompose 10.8, TextLayout:initLayout 9.0, Compose:applyChanges 5.7, AndroidOwner:measureAndLayout 4.1, AndroidOwner:draw 4.1
+  after type 'любов' (base): 196 results
+M clear@base@r5-2: worst 15.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (5 with >= 3 ms); entry frame 15.1 + next 6.8 (from the entry: 15.1, 6.8, 4.3, 3.3); frames 41 ms, main thread 54 ms; marks 
+  worst frame self: Compose:recompose 3.6, AndroidOwner:measureAndLayout 3.1, Compose:applyChanges 2.2, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M type@base@r5-3: worst 31.0 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 1 of 26 (8 with >= 3 ms); entry frame 22.3 + next 0.3 (from the entry: 22.3, 0.3, 0.5, 6.6); frames 107 ms, main thread 150 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 10.3, TextStringSimpleNode::measure 5.8, Compose:recompose 5.7, Compose:applyChanges 5.2, AndroidOwner:draw 1.6, TextLayout:initLayout 1.4
+  after type 'мария' (base): 44 results
+M clear@base@r5-3: worst 15.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (3 with >= 3 ms); entry frame 15.1 + next 1.3 (from the entry: 15.1, 1.3, 1.1, 4.9); frames 35 ms, main thread 48 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 3.3, Compose:recompose 3.2, Compose:applyChanges 2.4, TextStringSimpleNode::measure 2.1, AndroidOwner:draw 1.5, TextLayout:initLayout 1.5
+M typef@base@r5: worst 16.8 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 30 (8 with >= 3 ms); entry frame 16.8 + next 6.3 (from the entry: 16.8, 6.3, 3.8, 4.9); frames 69 ms, main thread 96 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 4.0, AndroidOwner:measureAndLayout 3.8, Compose:applyChanges 2.5, TextStringSimpleNode::measure 2.4, TextLayout:initLayout 1.6, AndroidOwner:draw 1.4
+  after fast type (base):  results
+M clearf@base@r5: worst 28.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 18 (2 with >= 3 ms); entry frame 9.0 + next 1.5 (from the entry: 9.0, 1.5, 0.2, 28.5); frames 43 ms, main thread 62 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 11.2, Compose:recompose 6.0, Compose:applyChanges 5.7, TextStringSimpleNode::measure 2.1, AndroidOwner:draw 1.5, TextLayout:initLayout 1.4
+M type@m@r5-1: worst 53.1 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 36 (9 with >= 3 ms); entry frame 22.2 + next 0.5 (from the entry: 22.2, 0.5, 0.4, 7.1); frames 139 ms, main thread 175 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 13.2, Compose:applyChanges 12.9, AndroidOwner:measureAndLayout 10.8, Compose:recompose 9.3, AndroidOwner:draw 2.9, TextLayout:initLayout 2.2
+  after type 'приказ' (m): 250 results
+M clear@m@r5-1: worst 33.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (2 with >= 3 ms); entry frame 33.6 + next 0.9 (from the entry: 33.6, 0.9, 0.6, 0.6); frames 46 ms, main thread 60 ms; marks 
+  worst frame self: Compose:recompose 10.2, Compose:applyChanges 8.1, AndroidOwner:measureAndLayout 6.1, AndroidOwner:draw 4.5, TextStringSimpleNode::measure 2.2, TextLayout:initLayout 1.5
+M type@m@r5-2: worst 35.1 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 29 (8 with >= 3 ms); entry frame 35.1 + next 0.5 (from the entry: 35.1, 0.5, 6.5, 0.6); frames 100 ms, main thread 158 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextLayout:initLayout 11.4, AndroidOwner:measureAndLayout 6.9, TextStringSimpleNode::measure 6.2, Compose:recompose 5.6, Compose:applyChanges 2.3, AndroidOwner:draw 1.7
+  after type 'любов' (m): 196 results
+M clear@m@r5-2: worst 34.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 34.4 + next 4.7 (from the entry: 34.4, 4.7, 1.1, 1.0); frames 56 ms, main thread 70 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 6.9, Compose:recompose 6.5, Compose:applyChanges 5.5, TextLayout:initLayout 5.3, TextStringSimpleNode::measure 3.4, Compose:unobserve 3.1
+M type@m@r5-3: worst 17.2 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 31 (8 with >= 3 ms); entry frame 11.0 + next 0.5 (from the entry: 11.0, 0.5, 0.0, 17.2); frames 104 ms, main thread 152 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 6.6, AndroidOwner:measureAndLayout 2.4, TextStringSimpleNode::measure 2.3, Compose:applyChanges 1.7, TextLayout:initLayout 1.4, AndroidOwner:draw 1.2
+  after type 'мария' (m): 44 results
+M clear@m@r5-3: worst 18.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 18.6 + next 1.4 (from the entry: 18.6, 1.4, 1.6, 0.5); frames 34 ms, main thread 49 ms; marks 
+  worst frame self: Compose:recompose 4.6, AndroidOwner:measureAndLayout 4.1, TextStringSimpleNode::measure 2.5, Compose:applyChanges 2.4, TextLayout:initLayout 2.1, AndroidOwner:draw 1.7
+M typef@m@r5: worst 26.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 31 (9 with >= 3 ms); entry frame 26.8 + next 3.7 (from the entry: 26.8, 3.7, 9.1, 10.3); frames 97 ms, main thread 130 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 6.1, Compose:recompose 5.3, TextStringSimpleNode::measure 4.3, Compose:applyChanges 3.7, TextLayout:initLayout 2.5, AndroidOwner:draw 2.5
+  after fast type (m):  results
+M clearf@m@r5: worst 28.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 17 (4 with >= 3 ms); entry frame 28.4 + next 5.7 (from the entry: 28.4, 5.7, 0.4, 0.3); frames 46 ms, main thread 61 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 9.2, Compose:applyChanges 6.6, Compose:recompose 6.5, TextStringSimpleNode::measure 2.3, AndroidOwner:draw 1.5, TextLayout:initLayout 1.5
+M type@x@r5-1: worst 49.2 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 1 of 33 (9 with >= 3 ms); entry frame 12.9 + next 0.5 (from the entry: 12.9, 0.5, 0.5, 2.0); frames 146 ms, main thread 189 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 15.9, AndroidOwner:measureAndLayout 13.2, TextStringSimpleNode::measure 9.3, AndroidOwner:draw 5.0, Compose:applyChanges 2.6, TextLayout:initLayout 2.0
+  after type 'приказ' (x): 250 results
+M clear@x@r5-1: worst 30.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (2 with >= 3 ms); entry frame 30.9 + next 0.6 (from the entry: 30.9, 0.6, 0.5, 0.5); frames 42 ms, main thread 57 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 14.2, TextStringSimpleNode::measure 6.6, Compose:recompose 3.8, Compose:applyChanges 2.3, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M type@x@r5-2: worst 31.2 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 31 (6 with >= 3 ms); entry frame 31.2 + next 0.5 (from the entry: 31.2, 0.5, 4.8, 2.1); frames 87 ms, main thread 129 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 8.0, AndroidOwner:draw 5.5, TextLayout:initLayout 4.8, Compose:recompose 4.6, TextStringSimpleNode::measure 4.2, Compose:applyChanges 2.9
+  after type 'любов' (x): 196 results
+M clear@x@r5-2: worst 17.1 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 17.1 + next 1.8 (from the entry: 17.1, 1.8, 0.5, 0.4); frames 32 ms, main thread 46 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 4.3, Compose:recompose 3.8, AndroidOwner:measureAndLayout 2.8, Compose:applyChanges 2.1, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M type@x@r5-3: worst 25.4 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 30 (8 with >= 3 ms); entry frame 16.0 + next 6.7 (from the entry: 16.0, 6.7, 0.7, 1.9); frames 107 ms, main thread 148 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.0, AndroidOwner:measureAndLayout 6.3, TextLayout:initLayout 4.4, TextStringSimpleNode::measure 2.4, Compose:applyChanges 1.6, AndroidOwner:draw 1.6
+  after type 'мария' (x): 44 results
+M clear@x@r5-3: worst 16.8 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 16.8 + next 0.6 (from the entry: 16.8, 0.6, 0.4, 0.4); frames 30 ms, main thread 46 ms; marks 
+  worst frame self: Compose:recompose 4.7, AndroidOwner:measureAndLayout 3.1, Compose:applyChanges 2.6, TextStringSimpleNode::measure 2.3, TextLayout:initLayout 1.6, AndroidOwner:draw 1.5
+M typef@x@r5: worst 22.1 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 30 (6 with >= 3 ms); entry frame 22.1 + next 2.6 (from the entry: 22.1, 2.6, 5.9, 5.9); frames 73 ms, main thread 102 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.1, AndroidOwner:measureAndLayout 3.8, TextStringSimpleNode::measure 2.6, Compose:applyChanges 2.5, TextLayout:initLayout 1.9, AndroidOwner:draw 1.6
+  after fast type (x):  results
+M clearf@x@r5: worst 31.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 18 (3 with >= 3 ms); entry frame 31.9 + next 4.9 (from the entry: 31.9, 4.9, 0.4, 0.4); frames 46 ms, main thread 62 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 8.5, AndroidOwner:measureAndLayout 8.1, TextLayout:initLayout 4.7, Compose:applyChanges 4.5, Compose:recompose 3.8, AndroidOwner:draw 1.5
+## T6. Round 6: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@x@r6-1: worst 44.6 ms CPU (rows composed in it 0); frames >16 4, >25 3, >30 3 of 34 (8 with >= 3 ms); entry frame 13.4 + next 3.1 (from the entry: 13.4, 3.1, 0.5, 4.0); frames 173 ms, main thread 219 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 16.5, Compose:recompose 6.4, Compose:onPositionedCallbacks 5.1, TextLayout:initLayout 4.3, Recomposer:recompose 3.4, AndroidOwner:draw 2.8
+  after type 'приказ' (x): 250 results
+M clear@x@r6-1: worst 32.1 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 32.1 + next 1.6 (from the entry: 32.1, 1.6, 3.6, 4.2); frames 48 ms, main thread 65 ms; marks 
+  worst frame self: Compose:recompose 11.2, TextStringSimpleNode::measure 5.5, TextLayout:initLayout 4.8, AndroidOwner:draw 4.7, AndroidOwner:measureAndLayout 2.9, Compose:applyChanges 2.1
+M type@x@r6-2: worst 30.4 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 29 (6 with >= 3 ms); entry frame 30.4 + next 0.5 (from the entry: 30.4, 0.5, 1.8, 0.5); frames 93 ms, main thread 143 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextLayout:initLayout 6.6, AndroidOwner:measureAndLayout 5.9, Compose:recompose 4.7, AndroidOwner:draw 4.6, Record View#draw() 3.2, TextStringSimpleNode::measure 2.4
+  after type 'любов' (x): 196 results
+M clear@x@r6-2: worst 14.9 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 14.9 + next 0.7 (from the entry: 14.9, 0.7, 0.4, 0.4); frames 29 ms, main thread 44 ms; marks 
+  worst frame self: Compose:recompose 3.3, AndroidOwner:measureAndLayout 3.2, TextStringSimpleNode::measure 2.1, Compose:applyChanges 2.1, AndroidOwner:draw 1.6, TextLayout:initLayout 1.3
+M type@x@r6-3: worst 39.4 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 1 of 31 (6 with >= 3 ms); entry frame 26.2 + next 0.4 (from the entry: 26.2, 0.4, 1.3, 1.7); frames 109 ms, main thread 146 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 9.6, Compose:recompose 8.5, AndroidOwner:measureAndLayout 7.4, TextLayout:initLayout 7.0, TextStringSimpleNode::measure 3.3, AndroidOwner:draw 2.1
+  after type 'мария' (x): 44 results
+M clear@x@r6-3: worst 15.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 15.1 + next 0.7 (from the entry: 15.1, 0.7, 0.5, 0.4); frames 27 ms, main thread 40 ms; marks 
+  worst frame self: Compose:recompose 3.6, AndroidOwner:measureAndLayout 2.8, Compose:applyChanges 2.4, TextStringSimpleNode::measure 2.2, TextLayout:initLayout 1.7, AndroidOwner:draw 1.4
+M typef@x@r6: worst 17.0 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 31 (8 with >= 3 ms); entry frame 17.0 + next 5.9 (from the entry: 17.0, 5.9, 3.4, 2.6); frames 67 ms, main thread 100 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 3.9, AndroidOwner:measureAndLayout 3.6, Compose:applyChanges 2.4, TextStringSimpleNode::measure 2.3, TextLayout:initLayout 1.9, AndroidOwner:draw 1.7
+  after fast type (x):  results
+M clearf@x@r6: worst 28.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 18 (2 with >= 3 ms); entry frame 28.8 + next 3.6 (from the entry: 28.8, 3.6, 0.5, 1.3); frames 43 ms, main thread 62 ms; marks 
+  worst frame self: TextLayout:initLayout 9.8, Compose:recompose 5.7, Compose:applyChanges 4.6, AndroidOwner:measureAndLayout 3.0, AndroidOwner:draw 2.6, TextStringSimpleNode::measure 2.3
+M type@m@r6-1: worst 31.4 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 36 (10 with >= 3 ms); entry frame 31.4 + next 0.5 (from the entry: 31.4, 0.5, 0.6, 6.9); frames 124 ms, main thread 164 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 10.9, Compose:recompose 6.6, AndroidOwner:measureAndLayout 5.3, Compose:applyChanges 4.1, TextLayout:initLayout 1.8, AndroidOwner:draw 1.4
+  after type 'приказ' (m): 250 results
+M clear@m@r6-1: worst 24.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (2 with >= 3 ms); entry frame 24.3 + next 0.6 (from the entry: 24.3, 0.6, 0.5, 0.4); frames 34 ms, main thread 57 ms; marks 
+  worst frame self: Compose:recompose 9.5, TextStringSimpleNode::measure 5.3, AndroidOwner:measureAndLayout 3.5, Compose:applyChanges 2.3, TextLayout:initLayout 1.6, AndroidOwner:draw 1.4
+M type@m@r6-2: worst 23.8 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 32 (10 with >= 3 ms); entry frame 23.8 + next 0.6 (from the entry: 23.8, 0.6, 6.9, 0.8); frames 109 ms, main thread 149 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 5.7, TextStringSimpleNode::measure 5.5, Compose:applyChanges 4.6, AndroidOwner:measureAndLayout 4.0, AndroidOwner:draw 1.6, TextLayout:initLayout 1.4
+  after type 'любов' (m): 196 results
+M clear@m@r6-2: worst 21.8 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (4 with >= 3 ms); entry frame 21.8 + next 1.6 (from the entry: 21.8, 1.6, 1.1, 4.2); frames 44 ms, main thread 64 ms; marks 
+  worst frame self: Compose:recompose 5.8, Compose:applyChanges 4.0, TextStringSimpleNode::measure 3.5, AndroidOwner:measureAndLayout 3.2, TextLayout:initLayout 2.5, AndroidOwner:draw 1.4
+M type@m@r6-3: worst 21.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 31 (8 with >= 3 ms); entry frame 14.1 + next 3.1 (from the entry: 14.1, 3.1, 0.6, 4.1); frames 105 ms, main thread 143 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 4.3, AndroidOwner:draw 3.9, AndroidOwner:measureAndLayout 3.8, Compose:recompose 3.6, Recomposer:recompose 3.5, TextStringSimpleNode::measure 1.3
+  after type 'мария' (m): 44 results
+M clear@m@r6-3: worst 14.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (4 with >= 3 ms); entry frame 14.6 + next 4.5 (from the entry: 14.6, 4.5, 1.3, 4.4); frames 37 ms, main thread 53 ms; marks 
+  worst frame self: Compose:recompose 3.2, AndroidOwner:measureAndLayout 2.9, Compose:applyChanges 2.3, TextStringSimpleNode::measure 2.2, TextLayout:initLayout 1.4, AndroidOwner:draw 1.3
+M typef@m@r6: worst 30.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 32 (8 with >= 3 ms); entry frame 30.8 + next 7.1 (from the entry: 30.8, 7.1, 0.6, 0.5); frames 81 ms, main thread 116 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 8.3, Compose:recompose 5.9, AndroidOwner:draw 5.4, TextLayout:initLayout 4.5, AndroidOwner:measureAndLayout 3.2, Compose:applyChanges 2.5
+  after fast type (m):  results
+M clearf@m@r6: worst 22.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (2 with >= 3 ms); entry frame 22.5 + next 0.6 (from the entry: 22.5, 0.6, 0.4, 0.4); frames 34 ms, main thread 50 ms; marks 
+  worst frame self: Compose:applyChanges 7.2, Compose:recompose 5.0, AndroidOwner:measureAndLayout 3.4, TextStringSimpleNode::measure 2.8, TextLayout:initLayout 1.8, AndroidOwner:draw 1.5
+M type@base@r6-1: worst 32.7 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 1 of 27 (9 with >= 3 ms); entry frame 14.3 + next 0.3 (from the entry: 14.3, 0.3, 0.6, 6.4); frames 134 ms, main thread 173 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 9.7, AndroidOwner:draw 6.6, AndroidOwner:measureAndLayout 6.1, TextStringSimpleNode::measure 6.0, Compose:applyChanges 1.7, TextLayout:initLayout 1.6
+  after type 'приказ' (base): 250 results
+M clear@base@r6-1: worst 33.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 15 (2 with >= 3 ms); entry frame 33.7 + next 0.5 (from the entry: 33.7, 0.5, 0.5, 1.2); frames 45 ms, main thread 62 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 9.5, TextLayout:initLayout 8.2, TextStringSimpleNode::measure 5.6, Compose:recompose 4.1, Compose:applyChanges 4.0, AndroidOwner:draw 1.3
+M type@base@r6-2: worst 24.1 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 26 (7 with >= 3 ms); entry frame 24.1 + next 1.2 (from the entry: 24.1, 1.2, 0.5, 7.1); frames 75 ms, main thread 105 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 7.7, AndroidOwner:measureAndLayout 6.6, Compose:recompose 3.5, Compose:applyChanges 2.2, TextLayout:initLayout 1.6, AndroidOwner:draw 1.5
+  after type 'любов' (base): 196 results
+M clear@base@r6-2: worst 13.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 13.8 + next 1.8 (from the entry: 13.8, 1.8, 1.0, 1.7); frames 31 ms, main thread 47 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 3.2, Compose:recompose 2.8, TextStringSimpleNode::measure 2.0, Compose:applyChanges 1.9, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M type@base@r6-3: worst 29.4 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 0 of 26 (9 with >= 3 ms); entry frame 23.2 + next 0.3 (from the entry: 23.2, 0.3, 0.8, 3.1); frames 106 ms, main thread 138 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 9.3, Compose:applyChanges 5.3, TextStringSimpleNode::measure 5.1, Record View#draw() 3.3, AndroidOwner:measureAndLayout 2.7, AndroidOwner:draw 1.2
+  after type 'мария' (base): 44 results
+M clear@base@r6-3: worst 15.2 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 15 (3 with >= 3 ms); entry frame 15.2 + next 1.2 (from the entry: 15.2, 1.2, 1.3, 1.5); frames 34 ms, main thread 47 ms; marks 
+  worst frame self: Compose:recompose 3.1, AndroidOwner:measureAndLayout 3.0, Compose:applyChanges 2.4, TextStringSimpleNode::measure 2.2, AndroidOwner:draw 1.7, TextLayout:initLayout 1.5
+M typef@base@r6: worst 18.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 28 (8 with >= 3 ms); entry frame 18.9 + next 9.9 (from the entry: 18.9, 9.9, 3.6, 7.2); frames 72 ms, main thread 101 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 4.6, Compose:recompose 4.3, Compose:applyChanges 3.1, TextStringSimpleNode::measure 2.3, TextLayout:initLayout 1.8, AndroidOwner:draw 1.6
+  after fast type (base):  results
+M clearf@base@r6: worst 17.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 17.4 + next 0.3 (from the entry: 17.4, 0.3, 0.4, 0.5); frames 31 ms, main thread 48 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 4.2, Compose:recompose 3.6, TextStringSimpleNode::measure 3.1, AndroidOwner:draw 2.0, Compose:applyChanges 1.6, TextLayout:initLayout 1.6
+## T7. Round 7: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@base@r7-1: worst 35.4 ms CPU (rows composed in it 0); frames >16 3, >25 3, >30 1 of 26 (9 with >= 3 ms); entry frame 28.6 + next 0.7 (from the entry: 28.6, 0.7, 10.2, 0.8); frames 152 ms, main thread 184 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 14.8, Compose:recompose 5.6, AndroidOwner:draw 5.0, TextStringSimpleNode::measure 4.1, Compose:applyChanges 2.5, TextLayout:initLayout 2.1
+  after type 'приказ' (base): 250 results
+M clear@base@r7-1: worst 19.1 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (2 with >= 3 ms); entry frame 19.1 + next 0.5 (from the entry: 19.1, 0.5, 0.6, 0.5); frames 29 ms, main thread 45 ms; marks 
+  worst frame self: Compose:recompose 4.3, AndroidOwner:measureAndLayout 3.6, Compose:applyChanges 3.1, TextStringSimpleNode::measure 3.0, AndroidOwner:draw 2.1, TextLayout:initLayout 2.0
+M type@base@r7-2: worst 31.2 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 1 of 24 (8 with >= 3 ms); entry frame 31.2 + next 0.4 (from the entry: 31.2, 0.4, 6.6, 3.4); frames 91 ms, main thread 125 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 8.4, Compose:recompose 7.7, TextStringSimpleNode::measure 5.7, AndroidOwner:measureAndLayout 5.0, AndroidOwner:draw 1.8, TextLayout:initLayout 1.8
+  after type 'любов' (base): 196 results
+M clear@base@r7-2: worst 17.8 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 14 (3 with >= 3 ms); entry frame 17.8 + next 3.7 (from the entry: 17.8, 3.7, 0.4, 0.5); frames 37 ms, main thread 51 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 4.7, Compose:recompose 3.4, TextStringSimpleNode::measure 2.5, Compose:applyChanges 2.3, AndroidOwner:draw 2.2, TextLayout:initLayout 1.3
+M type@base@r7-3: worst 31.6 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 1 of 25 (8 with >= 3 ms); entry frame 20.8 + next 0.3 (from the entry: 20.8, 0.3, 0.6, 6.0); frames 100 ms, main thread 128 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.5, AndroidOwner:measureAndLayout 5.9, Compose:applyChanges 5.5, Recomposer:recompose 3.3, traversal 3.1, TextStringSimpleNode::measure 2.0
+  after type 'мария' (base): 44 results
+M clear@base@r7-3: worst 22.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (2 with >= 3 ms); entry frame 22.6 + next 2.8 (from the entry: 22.6, 2.8, 0.9, 1.8); frames 42 ms, main thread 57 ms; marks 
+  worst frame self: Compose:recompose 5.8, TextStringSimpleNode::measure 4.8, Compose:applyChanges 4.1, AndroidOwner:measureAndLayout 3.5, AndroidOwner:draw 1.6, TextLayout:initLayout 1.5
+M typef@base@r7: worst 20.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 27 (6 with >= 3 ms); entry frame 8.7 + next 0.5 (from the entry: 8.7, 0.5, 3.1, 3.0); frames 80 ms, main thread 116 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 4.7, AndroidOwner:measureAndLayout 4.2, TextStringSimpleNode::measure 3.1, Compose:applyChanges 2.6, TextLayout:initLayout 1.9, AndroidOwner:draw 1.9
+  after fast type (base):  results
+M clearf@base@r7: worst 17.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 18 (2 with >= 3 ms); entry frame 17.6 + next 0.4 (from the entry: 17.6, 0.4, 0.5, 0.5); frames 28 ms, main thread 50 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 4.1, AndroidOwner:draw 3.8, Compose:recompose 3.3, TextStringSimpleNode::measure 2.4, TextLayout:initLayout 1.6, Compose:applyChanges 1.6
+M type@m@r7-1: worst 28.5 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 0 of 34 (12 with >= 3 ms); entry frame 20.1 + next 0.4 (from the entry: 20.1, 0.4, 3.7, 0.8); frames 143 ms, main thread 185 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 8.7, AndroidOwner:draw 5.6, Recomposer:recompose 3.5, Compose:recompose 3.1, AndroidOwner:measureAndLayout 2.8, Compose:applyChanges 2.8
+  after type 'приказ' (m): 250 results
+M clear@m@r7-1: worst 18.1 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 18.1 + next 0.7 (from the entry: 18.1, 0.7, 0.6, 0.5); frames 29 ms, main thread 43 ms; marks 
+  worst frame self: Compose:applyChanges 5.2, Compose:recompose 3.9, AndroidOwner:measureAndLayout 2.7, TextStringSimpleNode::measure 2.1, TextLayout:initLayout 1.8, AndroidOwner:draw 1.2
+M type@m@r7-2: worst 19.0 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 30 (9 with >= 3 ms); entry frame 16.7 + next 0.5 (from the entry: 16.7, 0.5, 0.5, 3.7); frames 88 ms, main thread 128 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 4.3, AndroidOwner:measureAndLayout 3.9, TextStringSimpleNode::measure 3.3, Compose:applyChanges 2.5, AndroidOwner:draw 2.0, TextLayout:initLayout 1.9
+  after type 'любов' (m): 196 results
+M clear@m@r7-2: worst 33.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 18 (2 with >= 3 ms); entry frame 33.3 + next 1.5 (from the entry: 33.3, 1.5, 1.1, 1.0); frames 51 ms, main thread 66 ms; marks 
+  worst frame self: Compose:recompose 9.7, AndroidOwner:measureAndLayout 8.4, Compose:applyChanges 5.7, AndroidOwner:draw 3.5, TextLayout:initLayout 2.5, TextStringSimpleNode::measure 2.1
+M type@m@r7-3: worst 36.8 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 2 of 29 (7 with >= 3 ms); entry frame 11.9 + next 0.5 (from the entry: 11.9, 0.5, 0.0, 36.8); frames 130 ms, main thread 163 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextStringSimpleNode::measure 8.9, AndroidOwner:measureAndLayout 8.3, Compose:applyChanges 5.3, AndroidOwner:draw 4.8, TextLayout:initLayout 4.7, Compose:recompose 3.7
+  after type 'мария' (m): 44 results
+M clear@m@r7-3: worst 19.5 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 19.5 + next 0.6 (from the entry: 19.5, 0.6, 0.5, 0.4); frames 38 ms, main thread 55 ms; marks 
+  worst frame self: AndroidOwner:draw 3.7, AndroidOwner:measureAndLayout 3.4, Compose:recompose 3.2, TextStringSimpleNode::measure 2.8, Compose:applyChanges 2.0, TextLayout:initLayout 1.9
+M typef@m@r7: worst 7.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 36 (11 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 68 ms, main thread 107 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 2.6, Compose:recompose 1.8, AndroidOwner:measureAndLayout 1.7
+  after fast type (m):  results
+M clearf@m@r7: worst 22.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 18 (3 with >= 3 ms); entry frame 22.6 + next 0.4 (from the entry: 22.6, 0.4, 0.5, 0.5); frames 36 ms, main thread 51 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 7.7, TextStringSimpleNode::measure 6.3, Compose:recompose 3.3, AndroidOwner:draw 1.6, TextLayout:initLayout 1.5, Compose:applyChanges 1.4
+M type@x@r7-1: worst 30.1 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 1 of 34 (8 with >= 3 ms); entry frame 27.9 + next 0.5 (from the entry: 27.9, 0.5, 0.4, 5.6); frames 143 ms, main thread 187 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 8.2, TextStringSimpleNode::measure 7.0, Compose:recompose 6.0, Compose:applyChanges 5.3, TextLayout:initLayout 1.2, AndroidOwner:draw 1.1
+  after type 'приказ' (x): 250 results
+M clear@x@r7-1: worst 34.6 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (2 with >= 3 ms); entry frame 34.6 + next 0.5 (from the entry: 34.6, 0.5, 0.5, 2.1); frames 46 ms, main thread 59 ms; marks 
+  worst frame self: TextLayout:initLayout 20.0, Compose:recompose 3.8, AndroidOwner:measureAndLayout 3.0, TextStringSimpleNode::measure 2.8, Compose:applyChanges 2.5, AndroidOwner:draw 1.6
+M type@x@r7-2: worst 36.3 ms CPU (rows composed in it 0); frames >16 2, >25 2, >30 1 of 32 (8 with >= 3 ms); entry frame 9.0 + next 0.4 (from the entry: 9.0, 0.4, 0.0, 25.2); frames 99 ms, main thread 131 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 10.0, AndroidOwner:measureAndLayout 7.6, TextLayout:initLayout 5.4, TextStringSimpleNode::measure 4.4, AndroidOwner:draw 4.3, Compose:applyChanges 3.2
+  after type 'любов' (x): 196 results
+M clear@x@r7-2: worst 25.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 15 (3 with >= 3 ms); entry frame 25.2 + next 0.6 (from the entry: 25.2, 0.6, 0.6, 0.5); frames 38 ms, main thread 59 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 6.1, AndroidOwner:draw 5.9, Compose:recompose 4.9, Compose:applyChanges 3.0, TextStringSimpleNode::measure 2.3, TextLayout:initLayout 1.6
+M type@x@r7-3: worst 17.9 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 30 (8 with >= 3 ms); entry frame 16.1 + next 4.2 (from the entry: 16.1, 4.2, 2.2, 0.4); frames 89 ms, main thread 134 ms; marks  [no input slice: from the trace start]
+  worst frame self: TextLayout:initLayout 3.8, AndroidOwner:measureAndLayout 3.4, animation 3.2, Compose:recompose 3.1, TextStringSimpleNode::measure 1.4, Compose:applyChanges 1.1
+  after type 'мария' (x): 44 results
+M clear@x@r7-3: worst 32.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 18 (3 with >= 3 ms); entry frame 32.5 + next 1.1 (from the entry: 32.5, 1.1, 0.4, 0.4); frames 47 ms, main thread 61 ms; marks 
+  worst frame self: Compose:recompose 12.2, AndroidOwner:measureAndLayout 8.1, TextStringSimpleNode::measure 5.3, Compose:applyChanges 2.3, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4
+M typef@x@r7: worst 14.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 29 (5 with >= 3 ms); entry frame 14.1 + next 2.0 (from the entry: 14.1, 2.0, 5.7, 0.4); frames 50 ms, main thread 74 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 3.8, AndroidOwner:measureAndLayout 2.8, TextStringSimpleNode::measure 2.1, Compose:applyChanges 1.8, AndroidOwner:draw 1.4, TextLayout:initLayout 1.3
+  after fast type (x):  results
+M clearf@x@r7: worst 23.9 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 18 (2 with >= 3 ms); entry frame 23.9 + next 0.4 (from the entry: 23.9, 0.4, 0.5, 2.8); frames 36 ms, main thread 51 ms; marks 
+  worst frame self: Compose:recompose 6.4, TextLayout:initLayout 4.8, AndroidOwner:draw 3.2, AndroidOwner:measureAndLayout 3.1, TextStringSimpleNode::measure 2.2, Recomposer:recompose 2.2
+## T8. Round 8: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@x@r8-1: worst 35.2 ms CPU (rows composed in it 0); frames >16 4, >25 1, >30 1 of 33 (7 with >= 3 ms); entry frame 24.7 + next 0.4 (from the entry: 24.7, 0.4, 0.4, 0.4); frames 132 ms, main thread 171 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 10.7, Compose:applyChanges 7.2, AndroidOwner:draw 4.9, Compose:recompose 3.8, Recomposer:recompose 3.4, TextStringSimpleNode::measure 3.1
+  after type 'приказ' (x): 250 results
+M clear@x@r8-1: worst 13.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (2 with >= 3 ms); entry frame 13.1 + next 0.6 (from the entry: 13.1, 0.6, 0.4, 0.5); frames 23 ms, main thread 40 ms; marks 
+  worst frame self: Compose:recompose 3.2, AndroidOwner:measureAndLayout 2.5, Compose:applyChanges 2.0, TextStringSimpleNode::measure 1.9, TextLayout:initLayout 1.3, AndroidOwner:draw 1.3
+M type@x@r8-2: worst 28.7 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 32 (9 with >= 3 ms); entry frame 28.7 + next 4.0 (from the entry: 28.7, 4.0, 3.6, 0.5); frames 85 ms, main thread 123 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:draw 6.7, Compose:applyChanges 5.5, TextStringSimpleNode::measure 3.8, Compose:recompose 3.8, Compose:onForgotten 3.2, AndroidOwner:measureAndLayout 3.1
+  after type 'любов' (x): 196 results
+M clear@x@r8-2: worst 15.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 15.0 + next 0.5 (from the entry: 15.0, 0.5, 0.5, 0.4); frames 28 ms, main thread 42 ms; marks 
+  worst frame self: Compose:recompose 3.9, AndroidOwner:measureAndLayout 2.8, TextStringSimpleNode::measure 2.1, Compose:applyChanges 2.0, TextLayout:initLayout 1.7, AndroidOwner:draw 1.6
+M type@x@r8-3: worst 29.0 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 0 of 30 (8 with >= 3 ms); entry frame 16.9 + next 0.8 (from the entry: 16.9, 0.8, 3.8, 0.5); frames 118 ms, main thread 156 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 9.0, TextStringSimpleNode::measure 7.7, Compose:recompose 6.4, Compose:applyChanges 1.9, AndroidOwner:draw 1.5, TextLayout:initLayout 1.2
+  after type 'мария' (x): 44 results
+M clear@x@r8-3: worst 42.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 42.7 + next 0.6 (from the entry: 42.7, 0.6, 0.4, 0.5); frames 58 ms, main thread 72 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 14.6, Compose:applyChanges 11.5, Compose:recompose 6.9, AndroidOwner:draw 4.0, TextStringSimpleNode::measure 2.7, TextLayout:initLayout 1.7
+M typef@x@r8: worst 35.8 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 31 (9 with >= 3 ms); entry frame 35.8 + next 10.8 (from the entry: 35.8, 10.8, 5.8, 3.7); frames 99 ms, main thread 125 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 9.4, Compose:applyChanges 8.9, AndroidOwner:measureAndLayout 7.0, TextStringSimpleNode::measure 3.1, Record View#draw() 2.3, TextLayout:initLayout 2.1
+  after fast type (x):  results
+M clearf@x@r8: worst 25.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 17 (2 with >= 3 ms); entry frame 25.3 + next 0.5 (from the entry: 25.3, 0.5, 0.7, 0.4); frames 35 ms, main thread 50 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 6.8, Compose:applyChanges 4.5, Compose:recompose 3.5, Compose:onRemembered 3.2, AndroidOwner:measureAndLayout 2.9, TextLayout:initLayout 2.6
+M type@m@r8-1: worst 42.1 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 2 of 34 (10 with >= 3 ms); entry frame 14.0 + next 0.5 (from the entry: 14.0, 0.5, 0.6, 3.6); frames 154 ms, main thread 211 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:measureAndLayout 9.9, TextStringSimpleNode::measure 9.3, TextLayout:initLayout 8.1, Compose:recompose 5.3, AndroidOwner:draw 4.9, Compose:applyChanges 2.5
+  after type 'приказ' (m): 250 results
+M clear@m@r8-1: worst 25.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 16 (2 with >= 3 ms); entry frame 25.5 + next 0.5 (from the entry: 25.5, 0.5, 0.4, 0.4); frames 36 ms, main thread 52 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 9.1, Compose:recompose 7.1, AndroidOwner:measureAndLayout 2.9, Compose:applyChanges 2.2, TextLayout:initLayout 1.6, AndroidOwner:draw 1.4
+M type@m@r8-2: worst 27.3 ms CPU (rows composed in it 0); frames >16 2, >25 1, >30 0 of 29 (7 with >= 3 ms); entry frame 27.3 + next 0.6 (from the entry: 27.3, 0.6, 10.1, 0.6); frames 89 ms, main thread 127 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 8.6, AndroidOwner:draw 4.5, AndroidOwner:measureAndLayout 3.9, Compose:applyChanges 3.5, TextStringSimpleNode::measure 3.2, TextLayout:initLayout 1.8
+  after type 'любов' (m): 196 results
+M clear@m@r8-2: worst 31.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 16 (3 with >= 3 ms); entry frame 31.2 + next 1.3 (from the entry: 31.2, 1.3, 1.0, 1.0); frames 53 ms, main thread 70 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 10.2, Compose:recompose 6.7, Compose:applyChanges 6.4, TextStringSimpleNode::measure 3.1, TextLayout:initLayout 1.9, AndroidOwner:draw 1.5
+M type@m@r8-3: worst 20.3 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 30 (10 with >= 3 ms); entry frame 20.3 + next 1.2 (from the entry: 20.3, 1.2, 3.7, 6.9); frames 111 ms, main thread 147 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 3.9, Choreographer#scheduleVsyncLocked 3.2, AndroidOwner:measureAndLayout 3.2, TextStringSimpleNode::measure 2.7, Compose:applyChanges 2.7, TextLayout:initLayout 1.6
+  after type 'мария' (m): 44 results
+M clear@m@r8-3: worst 16.0 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 16 (3 with >= 3 ms); entry frame 16.0 + next 4.5 (from the entry: 16.0, 4.5, 1.6, 1.8); frames 35 ms, main thread 49 ms; marks 
+  worst frame self: Compose:recompose 3.6, AndroidOwner:measureAndLayout 3.1, Compose:applyChanges 2.4, TextStringSimpleNode::measure 2.4, AndroidOwner:draw 1.6, TextLayout:initLayout 1.5
+M typef@m@r8: worst 6.7 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 35 (9 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 60 ms, main thread 100 ms; marks  [no input slice: from the trace start]
+  worst frame self: Recomposer:recompose 3.5, Compose:recompose 1.7, AndroidOwner:measureAndLayout 0.7
+  after fast type (m):  results
+M clearf@m@r8: worst 12.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 17 (2 with >= 3 ms); entry frame 12.6 + next 0.5 (from the entry: 12.6, 0.5, 0.5, 0.5); frames 22 ms, main thread 38 ms; marks 
+  worst frame self: Compose:recompose 2.9, AndroidOwner:measureAndLayout 2.8, TextStringSimpleNode::measure 2.0, TextLayout:initLayout 1.5, AndroidOwner:draw 1.4, Compose:applyChanges 1.3
+M type@base@r8-1: worst 26.6 ms CPU (rows composed in it 0); frames >16 3, >25 2, >30 0 of 29 (10 with >= 3 ms); entry frame 25.7 + next 0.4 (from the entry: 25.7, 0.4, 0.5, 7.1); frames 118 ms, main thread 156 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 8.2, AndroidOwner:measureAndLayout 6.4, Compose:recompose 5.6, TextStringSimpleNode::measure 2.4, TextLayout:initLayout 1.3, AndroidOwner:draw 1.2
+  after type 'приказ' (base): 250 results
+M clear@base@r8-1: worst 18.3 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (1 with >= 3 ms); entry frame 18.3 + next 0.4 (from the entry: 18.3, 0.4, 0.6, 0.4); frames 28 ms, main thread 41 ms; marks 
+  worst frame self: TextStringSimpleNode::measure 5.1, Compose:recompose 4.8, AndroidOwner:measureAndLayout 2.7, Compose:applyChanges 2.1, TextLayout:initLayout 1.6, AndroidOwner:draw 1.1
+M type@base@r8-2: worst 24.2 ms CPU (rows composed in it 0); frames >16 2, >25 0, >30 0 of 27 (9 with >= 3 ms); entry frame 23.8 + next 0.3 (from the entry: 23.8, 0.3, 7.4, 0.6); frames 86 ms, main thread 122 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 5.0, AndroidOwner:measureAndLayout 4.9, TextLayout:initLayout 4.9, TextStringSimpleNode::measure 3.6, Compose:applyChanges 2.8, AndroidOwner:draw 1.8
+  after type 'любов' (base): 196 results
+M clear@base@r8-2: worst 38.3 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 15 (2 with >= 3 ms); entry frame 38.3 + next 1.4 (from the entry: 38.3, 1.4, 1.1, 1.6); frames 54 ms, main thread 69 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 12.4, Compose:recompose 11.1, TextLayout:initLayout 5.2, Compose:applyChanges 2.7, TextStringSimpleNode::measure 2.6, AndroidOwner:draw 1.7
+M type@base@r8-3: worst 26.6 ms CPU (rows composed in it 0); frames >16 3, >25 1, >30 0 of 27 (7 with >= 3 ms); entry frame 24.3 + next 0.4 (from the entry: 24.3, 0.4, 0.6, 2.4); frames 110 ms, main thread 144 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:recompose 11.4, AndroidOwner:measureAndLayout 7.9, AndroidOwner:draw 2.9, TextStringSimpleNode::measure 1.4, Compose:applyChanges 1.2, TextLayout:initLayout 0.7
+  after type 'мария' (base): 44 results
+M clear@base@r8-3: worst 22.7 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (3 with >= 3 ms); entry frame 22.7 + next 1.2 (from the entry: 22.7, 1.2, 1.1, 1.7); frames 39 ms, main thread 51 ms; marks 
+  worst frame self: Compose:applyChanges 5.7, TextLayout:initLayout 4.5, AndroidOwner:measureAndLayout 3.6, Compose:recompose 3.4, TextStringSimpleNode::measure 2.2, AndroidOwner:draw 1.7
+M typef@base@r8: worst 33.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 27 (8 with >= 3 ms); entry frame 33.5 + next 6.0 (from the entry: 33.5, 6.0, 15.1, 13.7); frames 104 ms, main thread 136 ms; marks  [no input slice: from the trace start]
+  worst frame self: Compose:applyChanges 9.5, TextStringSimpleNode::measure 8.9, AndroidOwner:draw 4.8, Compose:recompose 3.9, AndroidOwner:measureAndLayout 3.6, TextLayout:initLayout 1.7
+  after fast type (base):  results
+M clearf@base@r8: worst 23.6 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 17 (3 with >= 3 ms); entry frame 23.6 + next 0.4 (from the entry: 23.6, 0.4, 0.5, 0.5); frames 37 ms, main thread 51 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 7.4, Compose:recompose 5.2, AndroidOwner:draw 4.1, TextStringSimpleNode::measure 2.5, Compose:applyChanges 1.9, TextLayout:initLayout 1.9
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## Z. The table: main-thread CPU (Running) per doFrame, by interaction and variant
+kind | variant | n | worst frame CPU ms: median / mean / max | entry frame median | next frame median | frames >25 ms (total) | frames >30 ms (total) | CPU of all frames: median (IQR) | main-thread CPU of the window: median (IQR) | marks per interaction, median: screen / bar / search / chip / sug / item / row / fresh
+---|---|---|---|---|---|---|---|---|---|---
+type | base | 24 | 31.1 / 31.9 / 49.6 | 21.6 | 0.4 | 27 | 14 | 111 (89–120) | 147 (125–166) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+type | x | 24 | 30.8 / 32.8 / 49.2 | 19.6 | 0.5 | 33 | 22 | 118 (93–143) | 155 (132–188) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+type | m | 24 | 33.2 / 33.3 / 53.1 | 19.3 | 0.5 | 22 | 17 | 121 (104–137) | 163 (147–184) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+clear | base | 24 | 18.8 / 22.1 / 38.3 | 18.1 | 1.3 | 7 | 7 | 38 (31–43) | 52 (46–59) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+clear | x | 24 | 17.0 / 22.5 / 42.7 | 17.0 | 0.6 | 10 | 8 | 31 (28–45) | 46 (42–59) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+clear | m | 24 | 23.1 / 24.4 / 36.0 | 23.1 | 1.4 | 11 | 9 | 39 (35–51) | 57 (50–69) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | base | 8 | 27.8 / 27.8 / 44.3 | 22.5 | 4.0 | 5 | 3 | 78 (70–98) | 118 (104–132) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | x | 8 | 16.6 / 18.5 / 35.8 | 16.6 | 2.6 | 2 | 2 | 62 (43–84) | 94 (71–119) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | m | 8 | 19.8 / 20.4 / 43.6 | 15.0 | 3.0 | 3 | 2 | 82 (62–98) | 118 (102–131) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+clearf | base | 8 | 22.6 / 22.4 / 30.3 | 17.5 | 0.4 | 3 | 1 | 38 (31–42) | 54 (50–61) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+clearf | x | 8 | 24.6 / 25.7 / 31.9 | 24.6 | 2.0 | 4 | 2 | 37 (35–45) | 53 (51–62) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+clearf | m | 8 | 22.6 / 21.0 / 28.4 | 22.6 | 0.5 | 3 | 0 | 35 (29–38) | 53 (44–61) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+CRASH new: FATAL 0, base: FATAL 0; ANR 0; traces kept: 104
+contact sheets: 0 in sheets/
+contact sheets: 0 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4523', '7826', '9621', '10226', '12669', '13120', '15438', '15922', '18413', '18871']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 42
+   skipped-frames events=42 max=130 total=2734
+== Davey: 66
+   davey events=66 max=3403ms median=1287ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'FATAL': 1} → crashes.txt
