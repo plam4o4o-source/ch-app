@@ -115,6 +115,7 @@ import org.chyavorec.app.ui.components.StateContent
 import org.chyavorec.app.ui.components.StitchCharts
 import org.chyavorec.app.ui.components.StitchInOrnament
 import org.chyavorec.app.ui.components.StitchSpec
+import org.chyavorec.app.ui.components.stitchBurgundy
 import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
@@ -301,9 +302,13 @@ fun Timeline(
 ) {
     val years = remember(entries, thisYear) { TimelineScrub.years(entries, thisYear) }
     val plates = rememberRosettePlates()
+    // Конецът се „избродира“ с превъртането (при намалено движение — целият, неподвижен).
+    val stitches = remember(listState, entries.size) { ThreadStitches(listState, entries.size) }
+    stitches.all = rememberReducedMotion()
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= WideTimeline
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 32.dp)) {
+            // Вехите започват от реда FIRST_ENTRY_ROW (след заглавката и лентата за синхронизация).
             item("head") { TimelineHeader() }
             item("sync") { SyncBanner(fromCache, syncedAt, refreshError) }
             itemsIndexed(entries, key = { i, e -> "$i-${e.label}" }) { i, e ->
@@ -312,7 +317,10 @@ fun Timeline(
                     i % 2 == 0 -> Side.START
                     else -> Side.END
                 }
-                TimelineItem("$i-${e.label}", e, last = i == entries.lastIndex, staticFrame = staticFrame, side = side, plates = plates)
+                TimelineItem(
+                    "$i-${e.label}", e, last = i == entries.lastIndex, staticFrame = staticFrame, side = side, plates = plates,
+                    stitches = stitches, entry = i,
+                )
             }
         }
         DecadeScrubber(years, listState, plates, showScrubber, showDecadePill, Modifier.align(Alignment.TopStart))
@@ -331,6 +339,9 @@ private fun TimelineHeader() {
     }
 }
 
+/** Редът в списъка на първата веха (преди нея — заглавката и лентата за синхронизация). */
+private const val FIRST_ENTRY_ROW = 2
+
 /** Лявото поле на телефона: там се плъзга дръжката (малка осморъка), без да закрива медалиите. */
 private val ScrubGutter = 28.dp
 /** Медалията: годината е в нея, а цялата дата — в картата. */
@@ -348,7 +359,10 @@ private enum class Side { START, END }
  * избродира веднъж. На широк екран ([side] ≠ null) конецът е по средата, а картите се редуват.
  */
 @Composable
-private fun TimelineItem(key: String, e: TimelineEntry, last: Boolean, staticFrame: Boolean, side: Side?, plates: RosettePlates) {
+private fun TimelineItem(
+    key: String, e: TimelineEntry, last: Boolean, staticFrame: Boolean, side: Side?, plates: RosettePlates,
+    stitches: ThreadStitches, entry: Int,
+) {
     val reduced = rememberReducedMotion()
     // Показана веднъж — оцелява при превъртане и при връщане към екрана (rememberSaveable по ключа на реда).
     var shown by rememberSaveable(key) { mutableStateOf(false) }
@@ -359,6 +373,8 @@ private fun TimelineItem(key: String, e: TimelineEntry, last: Boolean, staticFra
     }
     val ext = LocalExtendedColors.current
     val thread = if (ext.isDark) Brand.Gold.copy(alpha = 0.75f) else Brand.GoldDark.copy(alpha = 0.8f)
+    // Бодчетата по конеца — в бордо (както шевиците: злато и бордо).
+    val cross = stitchBurgundy()
     val d = LocalDensity.current
     // Средата на конеца на телефона и долният край на медалията.
     val railX = with(d) { (ScrubGutter + MedallionRail / 2).toPx() }
@@ -378,7 +394,12 @@ private fun TimelineItem(key: String, e: TimelineEntry, last: Boolean, staticFra
                 val x = if (side == null) railX else size.width / 2f
                 val start = top + StitchSpec.Basting.widthDp * density * 2
                 val end = top + (size.height - top) * progress.value
-                if (end > start) drawStitchRun(StitchSpec.Basting, thread, x, start, end)
+                if (end > start) {
+                    drawStitchRun(StitchSpec.Basting, thread, x, start, end)
+                    // Превъртането се чете тук (при рисуване), не в композицията.
+                    val f = stitches.fraction(entry, FIRST_ENTRY_ROW + entry, start, size.height)
+                    if (f > 0f) drawThreadCrosses(StitchSpec.Basting, cross, x, start, end, start + (size.height - start) * f)
+                }
             },
     ) {
         val medallion = Modifier.graphicsLayer {

@@ -64,9 +64,10 @@ class TimelineScreenshotTest {
         listState: LazyListState,
         scrubber: Boolean = false,
         pill: Boolean = false,
+        reduced: Boolean = true,
     ) {
         val d = LocalDensity.current
-        CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale), LocalReducedMotion provides true) {
+        CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale), LocalReducedMotion provides reduced) {
             ChitalishteTheme(mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
                 Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
                     Scaffold(topBar = { TimelineTopBar(entries, listState, {}, thisYear = 2026) }) { p ->
@@ -108,6 +109,26 @@ class TimelineScreenshotTest {
     @Test fun narrowDarkLargeFontWithPill() {
         compose.setContent { Screen(dark = true, fontScale = 1.3f, listState = rememberLazyListState(5), scrubber = true, pill = true) }
         shot("tl24-05-320-dark-font13-pill")
+    }
+
+    /**
+     * Конецът се „избродира“ с превъртането: над линията на четене (4/5 от височината) — с
+     * кръстати бодчета, под нея — само тропосването; бодът на линията — наполовина.
+     */
+    @Test fun threadGetsEmbroideredWhileScrolling() {
+        compose.setContent { Screen(listState = rememberLazyListState(5), reduced = false) }
+        shot("w26-tl-01-stitching-light")
+    }
+
+    @Test fun threadGetsEmbroideredWhileScrollingDark() {
+        compose.setContent { Screen(dark = true, listState = rememberLazyListState(8), reduced = false) }
+        shot("w26-tl-02-stitching-dark")
+    }
+
+    /** Намалено движение — целият конец е избродиран още отначало, неподвижен. */
+    @Test fun reducedMotionShowsTheWholeThreadStitched() {
+        compose.setContent { Screen(listState = rememberLazyListState(5), reduced = true) }
+        shot("w26-tl-03-stitched-reduced")
     }
 
     @Test fun barIsSilentAtTheTopAndNamesTheDecadeWhenScrolled() {

@@ -119,5 +119,30 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1" />
+
+        <!--
+          Без вход: втората половина не стои празна — покана за вход (докосването — към входа).
+          Отстъпът между колоните — както при сроковете (поравно в двете).
+        -->
+        <LinearLayout
+            android:id="@+id/widget_guest"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/widget_guest_text"
+                style="@style/Widget.Chitalishte.Text"
+                android:maxLines="3"
+                android:text="@string/widget_sign_in_hint" />
+
+            <TextView
+                android:id="@+id/widget_sign_in"
+                style="@style/Widget.Chitalishte.Text.Button.Tonal"
+                android:layout_marginTop="-4dp"
+                android:text="@string/login_title" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

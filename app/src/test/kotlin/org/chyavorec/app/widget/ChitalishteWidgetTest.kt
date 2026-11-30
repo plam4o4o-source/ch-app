@@ -83,14 +83,19 @@ class ChitalishteWidgetTest {
             loan("a", "2026-10-20"), loan("b", "2026-10-20"), loan("c", "2026-10-10"), loan("d", null), loan("e", "2026-10-29"),
         )
         val total = app.resources.getQuantityString(R.plurals.widget_books_to_return, loans.size, loans.size)
-        return WidgetState(listOf(WidgetEvent("Литературна вечер", "18 октомври, 18:00")), total, dueGroups(app, loans, today))
+        return WidgetState(listOf(WidgetEvent("Литературна вечер", "18 октомври, 18:00")), total, dueGroups(app, loans, today), open = openNow)
     }
 
-    /** Без вход: две предстоящи събития. */
+    /** Работното време в заглавката (както „Отворено сега“ в приложението). */
+    private val openNow get() = WidgetOpen("Отворено до 16:30", R.drawable.widget_dot_open)
+
+    /** Без вход: две предстоящи събития (и покана за вход в широкия). */
     private fun signedOutState() = WidgetState(
         listOf(WidgetEvent("Литературна вечер", "18 октомври, 18:00"), WidgetEvent("Бенджамин Франклин", "17 януари 2027")),
         null,
         emptyList(),
+        open = WidgetOpen("Затворено · отваря в понеделник в 08:00", R.drawable.widget_dot_closed),
+        signedOut = true,
     )
 
     private fun apply(views: RemoteViews): View = views.apply(app, FrameLayout(app))
@@ -309,6 +314,100 @@ class ChitalishteWidgetTest {
         // Полето за докосване започва от горния ръб; съдържанието е под него, не върху него.
         assertEquals(0, scan.offsetIn(v).second)
         assertTrue(v.findViewById<View>(R.id.widget_loans).offsetIn(v).second >= scan.height)
+    }
+
+    /** „Отворено до 16:30“ под името — в широките и във високия малък; в ниския малък няма място. */
+    @Test fun openingHoursLineSitsUnderTheName() {
+        val state = signedInState()
+        for (size in listOf(WidgetViews.FullWideSize, SizeF(300f, 100f), WidgetViews.WideSize, WidgetViews.SmallTallSize)) {
+            val v = apply(WidgetViews.build(app, state, size))
+            assertTrue(v.visible(R.id.widget_open), "$size")
+            assertEquals("Отворено до 16:30", v.text(R.id.widget_open_text))
+        }
+        assertFalse(apply(WidgetViews.build(app, state, WidgetViews.SmallSize)).visible(R.id.widget_open))
+        // Без работно време — редът е скрит.
+        assertFalse(apply(WidgetViews.build(app, state.copy(open = null), WidgetViews.FullWideSize)).visible(R.id.widget_open))
+        // До бутоните: не добавя височина — сроковете започват под бутоните, както без него.
+        val with = layOut(WidgetViews.build(app, state, WidgetViews.FullWideSize), 345, 140)
+        val without = layOut(WidgetViews.build(app, state.copy(open = null), WidgetViews.FullWideSize), 345, 140)
+        assertEquals(without.findViewById<View>(R.id.widget_loans).offsetIn(without).second, with.findViewById<View>(R.id.widget_loans).offsetIn(with).second)
+    }
+
+    @Test fun openingStatusTextsAndTheNextRefresh() {
+        val hours = assertNotNull(org.chyavorec.domain.model.OpeningHours.parse(listOf("Понеделник – петък: 08:00 – 16:30")))
+        // Понеделник 19.10.2026, 10:00 българско време (UTC+3) — отворено; събота — затворено.
+        val monday = Instant.parse("2026-10-19T07:00:00Z")
+        val open = assertNotNull(widgetOpen(app, hours, monday))
+        assertEquals("Отворено до 16:30", open.text)
+        assertEquals(R.drawable.widget_dot_open, open.dot)
+        val closed = assertNotNull(widgetOpen(app, hours, Instant.parse("2026-10-17T10:00:00Z")))
+        assertTrue(closed.text.startsWith("Затворено"), closed.text)
+        assertEquals(R.drawable.widget_dot_closed, closed.dot)
+        // Следващата смяна — „затваря скоро“ в 16:00 (и секунда запас); без работно време — няма.
+        assertEquals(Instant.parse("2026-10-19T13:00:01Z"), WidgetStatusAlarm.nextRefresh(hours, monday))
+        assertEquals(null, WidgetStatusAlarm.nextRefresh(null, monday))
+    }
+
+    /** Една аларма (без будене, с прозорец) за следващата смяна — не периодично будене; отменя се. */
+    @Test fun openingStatusAlarmIsScheduledOnceAndCancelled() {
+        val alarms = shadowOf(app.getSystemService(android.app.AlarmManager::class.java))
+        val at = Instant.parse("2026-10-19T13:00:01Z")
+        WidgetStatusAlarm.schedule(app, at)
+        WidgetStatusAlarm.schedule(app, at.plusSeconds(60))
+        assertEquals(1, alarms.scheduledAlarms.size)
+        val alarm = assertNotNull(alarms.peekNextScheduledAlarm())
+        assertEquals(at.plusSeconds(60).toEpochMilli(), alarm.triggerAtMs)
+        assertEquals(android.app.AlarmManager.RTC, alarm.type)
+        WidgetStatusAlarm.cancel(app)
+        assertTrue(alarms.scheduledAlarms.isEmpty())
+    }
+
+    @Test fun openingStatusAlarmRefreshesTheWidget() = runBlocking<Unit> {
+        val id = signedInWidget()
+        WidgetUpdater.refresh(app)
+        // Към 17.10.2026 (събота) — затворено; алармата е за полунощ (утре → „в понеделник“).
+        assertTrue(shown(id).any { it.startsWith("Затворено") }, shown(id).toString())
+        val alarms = shadowOf(app.getSystemService(android.app.AlarmManager::class.java))
+        assertNotNull(alarms.peekNextScheduledAlarm())
+        ChitalishteWidgetReceiver().onReceive(app, android.content.Intent(app, ChitalishteWidgetReceiver::class.java).setAction(WidgetStatusAlarm.ACTION))
+        WidgetUpdater.awaitIdle()
+        assertTrue("след 3 дни" in shown(id), shown(id).toString())
+    }
+
+    /** Без вход широкият не стои наполовина празен: до събитията — покана за вход (към входа). */
+    @Test fun signedOutWideInvitesToSignIn() {
+        val v = apply(WidgetViews.build(app, signedOutState(), WidgetViews.FullWideSize))
+        assertTrue(v.visible(R.id.widget_guest))
+        assertTrue(v.visible(R.id.widget_event))
+        assertEquals(app.getString(R.string.widget_sign_in_hint), v.text(R.id.widget_guest_text))
+        assertEquals("Вход", v.text(R.id.widget_sign_in))
+        assertLink("login", v.click(R.id.widget_guest))
+        // Влязъл без заемания и най-тесният (3×2) — без поканата.
+        assertFalse(apply(WidgetViews.build(app, signedOutState().copy(signedOut = false), WidgetViews.FullWideSize)).visible(R.id.widget_guest))
+        assertFalse(apply(WidgetViews.build(app, signedOutState(), WidgetViews.WideSize)).visible(R.id.widget_guest))
+        // Заключен екран — без покана.
+        assertFalse(signedOutState().forKeyguard().signedOut)
+    }
+
+    /** „Книга на деня“ расте с плочката: по-висока — по-едра корица, по-едро заглавие на повече редове. */
+    @Test fun bookWidgetGrowsWithItsTile() {
+        val compact = bookWidgetLook(BookWidgetViews.CompactSize)
+        val tall = bookWidgetLook(SizeF(250f, 200f))
+        assertEquals(56f, compact.coverWidthDp, 1f)
+        assertTrue(tall.coverHeightDp > compact.coverHeightDp * 1.3f, "$tall")
+        assertTrue(tall.coverHeightDp <= BookWidgetViews.MAX_COVER_HEIGHT_DP + 0.01f)
+        assertTrue(tall.titleSp > compact.titleSp && tall.titleLines > compact.titleLines)
+        // Корицата никога не взима повече от ~40 % от ширината.
+        val narrowTall = bookWidgetLook(SizeF(180f, 240f))
+        assertTrue(narrowTall.coverWidthDp <= 180f * 0.4f + 0.01f, "$narrowTall")
+        assertEquals(BookWidgetViews.CompactSize, BookWidgetViews.pick(SizeF(200f, 120f)))
+        assertEquals(SizeF(250f, 200f), BookWidgetViews.pick(SizeF(270f, 220f)))
+        // Изгледът: корицата е с размера за плочката (смалена от общия битмап), заглавието — по-едро.
+        val density = app.resources.displayMetrics.density
+        val v = layOut(BookWidgetViews.build(app, BookWidgetState(BookPick(42, "Под игото", "Иван Вазов")), SizeF(250f, 200f)), 260, 210)
+        val cover = v.findViewById<View>(R.id.widget_book_cover)
+        assertEquals(tall.coverHeightDp * density, cover.height.toFloat(), 2f)
+        assertEquals(tall.titleSp * app.resources.configuration.fontScale * density, v.findViewById<TextView>(R.id.widget_book_title).textSize, 1f)
     }
 
     @Test fun sizesPickLargestThatFits() {
@@ -693,6 +792,15 @@ class ChitalishteWidgetTest {
     @Test fun shotSmallTallSignedOut() = shot("95-widget-small-tall", WidgetViews.build(app, signedOutState(), WidgetViews.SmallTallSize), 160, 200)
 
     @Test fun shotBook() = shot("97-widget-book", BookWidgetViews.build(app, BookWidgetState(BookPick(42, "Под игото", "Иван Вазов", udcSection = 8))), 200, 110)
+
+    /** Истински 3×2 на телефон (~260 × 200 dp): корицата и заглавието растат с плочката. */
+    @Test fun shotBookLarge() = shot(
+        "97-widget-book-3x2",
+        BookWidgetViews.build(app, BookWidgetState(BookPick(42, "Под игото", "Иван Вазов", udcSection = 8)), SizeF(250f, 200f)), 260, 200,
+    )
+
+    @Config(qualifiers = "+night")
+    @Test fun shotSignedOutDark() = shot("93-widget-wide-signed-out-dark", WidgetViews.build(app, signedOutState(), WidgetViews.FullWideSize), 380, 140)
 
     @Config(qualifiers = "+night")
     @Test fun shotBookDark() = shot("97-widget-book-dark", BookWidgetViews.build(app, BookWidgetState(BookPick(42, "Тютюн", "Димитър Димов", udcSection = 8))), 200, 110)

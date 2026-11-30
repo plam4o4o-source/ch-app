@@ -598,6 +598,7 @@ S = {
 "widget_book_empty": ("Отвори каталога в приложението, за да се зареди книга на деня", "Open the catalogue in the app to load today’s book"),
 "widget_book_preview_title": ("Под игото", "Under the Yoke"),
 "widget_book_preview_author": ("Иван Вазов", "Ivan Vazov"),
+"widget_sign_in_hint": ("Влез с читателската си карта — тук ще виждаш сроковете на книгите си.", "Sign in with your library card to see your due dates here."),
 "shortcut_catalog": ("Каталог", "Catalogue"),
 "shortcut_card": ("Читателска карта", "Library card"),
 "shortcut_scan": ("Сканирай", "Scan"),

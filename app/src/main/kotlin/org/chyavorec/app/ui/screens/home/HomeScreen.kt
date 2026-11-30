@@ -42,6 +42,8 @@ import org.chyavorec.app.ui.components.Season
 import org.chyavorec.app.ui.components.HolidayGreeting
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.windowHeight
+import org.chyavorec.app.ui.components.windowWidth
+import androidx.compose.ui.draw.blur
 import org.chyavorec.app.ui.components.isGreetingShown
 import org.chyavorec.app.ui.components.HolidayOrnament
 import org.chyavorec.app.ui.components.HolidaySky
@@ -238,9 +240,11 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
     val openingHours = org.chyavorec.app.ui.components.rememberOpeningHours()
     // TalkBack обявява раздела при отварянето му (другите раздели — с заглавката си, AppTopBar).
     val paneLabel = stringResource(R.string.tab_home)
+    // Таблет: плакатите във въртележката са цели; широк прозорец — въртележката и до нея събитията и бързите действия.
+    val layout = homeLayout(windowWidth(), windowHeight())
 
     LeafRefreshBox(isRefreshing = state.news.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.fillMaxSize()) {
-        // На таблет/хоризонтално съдържанието е центрирано и не по-широко от 840 dp.
+        // На таблет/хоризонтално съдържанието е центрирано и не по-широко от 840 dp (в две колони — от HomeSplitMaxWidth).
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(bottom = 24.dp),
@@ -248,7 +252,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             // отляво ги поема страничната лента.
             modifier = Modifier.align(Alignment.TopCenter)
                 .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End))
-                .widthIn(max = 840.dp).fillMaxSize()
+                .widthIn(max = if (layout == HomeLayout.SPLIT) HomeSplitMaxWidth else 840.dp).fillMaxSize()
                 .heroList(heroAnchor)
                 .semantics { paneTitle = paneLabel },
         ) {
@@ -320,42 +324,58 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             if (!greetingShown && (state.feast != null || state.feastPending)) item("feast") { FeastLine(state.feast, Modifier.animateItem()) }
             item("sync") { SyncBanner(state.news.fromCache, state.news.syncedAt, state.news.refreshError) }
             item("hero") {
-                val top = state.news.data?.take(5).orEmpty()
-                when {
-                    top.isNotEmpty() -> HeroCarousel(top, heroAnchor, onOpen = { navigate(Routes.article(it.id)) })
-                    state.news.showSkeleton -> {
-                        val windowH = windowHeight()
-                        BoxWithConstraints(Modifier.padding(16.dp).fillMaxWidth()) {
-                            Box(Modifier.fillMaxWidth().height(heroSkeletonHeight(maxWidth, windowH, LocalDensity.current.fontScale)).clip(MaterialTheme.shapes.large).shimmer())
+                val hero = @Composable {
+                    val top = state.news.data?.take(5).orEmpty()
+                    val windowH = windowHeight()
+                    // В две колони картата е с постоянна височина (част от прозореца), иначе — по ширината.
+                    val fixed = if (layout == HomeLayout.SPLIT) heroSplitHeight(windowH) else null
+                    when {
+                        top.isNotEmpty() -> HeroCarousel(
+                            top, heroAnchor, poster = layout != HomeLayout.PHONE, fixedHeight = fixed,
+                            onOpen = { navigate(Routes.article(it.id)) },
+                        )
+                        state.news.showSkeleton -> {
+                            BoxWithConstraints(Modifier.padding(16.dp).fillMaxWidth()) {
+                                val h = fixed ?: heroSkeletonHeight(maxWidth, windowH, LocalDensity.current.fontScale)
+                                Box(Modifier.fillMaxWidth().height(h).clip(MaterialTheme.shapes.large).shimmer())
+                            }
+                        }
+                        state.news.error != null -> ErrorView(state.news.error!!, onRetry = { vm.refresh() }, subject = stringResource(R.string.subject_news))
+                    }
+                }
+                if (layout == HomeLayout.SPLIT) {
+                    // Широк прозорец: дясната третина не стои празна — до въртележката са събитията и бързите действия.
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                        Box(Modifier.weight(HOME_SPLIT_HERO_WEIGHT)) { hero() }
+                        Box(Modifier.weight(1f)) {
+                            if (restReady) HomeSidePanel(state.upcoming, state.eventsPending, navigate)
                         }
                     }
-                    state.news.error != null -> ErrorView(state.news.error!!, onRetry = { vm.refresh() }, subject = stringResource(R.string.subject_news))
+                } else {
+                    hero()
                 }
             }
             if (!restReady) return@LazyColumn
-            item("actions") { QuickActionsGrid(rememberQuickActions(), navigate) }
-            // Докато събитията се зареждат — заглавката и skeleton с височината на картите: щом
-            // дойдат, заемат същото място, вместо да избутат надолу новите книги и „За теб“.
-            if (state.upcoming.isNotEmpty() || state.eventsPending) {
-                item("events-h") {
-                    SectionHeader(
-                        stringResource(R.string.home_upcoming), label = stringResource(R.string.label_calendar),
-                        actionLabel = stringResource(R.string.action_all), onAction = { navigate(Routes.EVENTS) },
-                        modifier = Modifier.padding(top = 20.dp, bottom = 8.dp),
-                    )
-                }
-                item("events") {
-                    // При едър шрифт картата е по-широка и заглавието — до 3 реда (не „Ден на народните буди…“).
-                    val scale = LocalDensity.current.fontScale.coerceIn(1f, 1.3f)
-                    val cardWidth = 280.dp * scale
-                    if (state.upcoming.isEmpty()) {
-                        EventsSkeleton(cardWidth, EventSkeletonHeight * scale)
-                    } else {
-                        // Повторен id (стар кеш) хвърля „Key was already used“ — ключовете са уникални.
-                        val upcoming = remember(state.upcoming) { state.upcoming.distinctBy { it.id } }
-                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                            items(upcoming, key = { it.id }) { e ->
-                                EventCard(e, onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.width(cardWidth), titleMaxLines = 3)
+            // В две колони събитията и бързите действия са до въртележката ([HomeSidePanel]).
+            if (layout != HomeLayout.SPLIT) {
+                item("actions") { QuickActionsGrid(rememberQuickActions(), navigate) }
+                // Докато събитията се зареждат — заглавката и skeleton с височината на картите: щом
+                // дойдат, заемат същото място, вместо да избутат надолу новите книги и „За теб“.
+                if (state.upcoming.isNotEmpty() || state.eventsPending) {
+                    item("events-h") { UpcomingHeader(navigate, Modifier.padding(top = 20.dp, bottom = 8.dp)) }
+                    item("events") {
+                        // При едър шрифт картата е по-широка и заглавието — до 3 реда (не „Ден на народните буди…“).
+                        val scale = LocalDensity.current.fontScale.coerceIn(1f, 1.3f)
+                        val cardWidth = 280.dp * scale
+                        if (state.upcoming.isEmpty()) {
+                            EventsSkeleton(cardWidth, EventSkeletonHeight * scale)
+                        } else {
+                            // Повторен id (стар кеш) хвърля „Key was already used“ — ключовете са уникални.
+                            val upcoming = remember(state.upcoming) { state.upcoming.distinctBy { it.id } }
+                            LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                                items(upcoming, key = { it.id }) { e ->
+                                    EventCard(e, onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.width(cardWidth), titleMaxLines = 3)
+                                }
                             }
                         }
                     }
@@ -512,7 +532,15 @@ internal fun prewarmHomeBand(density: Float, dark: Boolean) {
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun HeroCarousel(items: List<NewsArticle>, anchor: HeroAnchor, onOpen: (NewsArticle) -> Unit) {
+private fun HeroCarousel(
+    items: List<NewsArticle>,
+    anchor: HeroAnchor,
+    /** Таблет: снимката (плакатът с надписите му) е цяла — върху размит фон от самата нея ([HeroPoster]). */
+    poster: Boolean = false,
+    /** Две колони: картата е с тази височина — снимката отгоре, надписът под нея. */
+    fixedHeight: Dp? = null,
+    onOpen: (NewsArticle) -> Unit,
+) {
     val carousel = rememberCarouselState { items.size }
     val reduced = rememberReducedMotion()
     // Пръст върху лентата (и без плъзгане) — следващата смяна изчаква пускането.
@@ -569,7 +597,7 @@ private fun HeroCarousel(items: List<NewsArticle>, anchor: HeroAnchor, onOpen: (
         // височината е като досега; при едър шрифт картата расте, вместо заглавието да се отреже
         // ([heroMinHeight]: хоризонтално — по-ниска).
         BoxWithConstraints {
-        val minHeight = heroMinHeight(maxWidth - 32.dp, windowH)
+        val minHeight = fixedHeight ?: heroMinHeight(maxWidth - 32.dp, windowH)
         HorizontalCenteredHeroCarousel(
             state = carousel,
             contentPadding = PaddingValues(horizontal = 16.dp),
@@ -606,7 +634,7 @@ private fun HeroCarousel(items: List<NewsArticle>, anchor: HeroAnchor, onOpen: (
             val imageWidth = maxWidth.coerceAtMost(720.dp)
             // Снимката 16:9 и надписът под нея — или един до друг, ако двете не се събират в
             // ~половин прозорец (хоризонтално, таблет легнал): тогава картата е с височината отпреди.
-            val sideBySide = heroSideBySide(maxWidth, windowH, LocalDensity.current.fontScale)
+            val sideBySide = fixedHeight == null && heroSideBySide(maxWidth, windowH, LocalDensity.current.fontScale)
             // Хоризонтално: снимката 16:9 по височината на картата, но не по-широка от 60 % от нея.
             val sidePhotoWidth = minOf(minHeight * 16f / 9f, maxWidth * 0.6f)
             Surface(
@@ -614,7 +642,7 @@ private fun HeroCarousel(items: List<NewsArticle>, anchor: HeroAnchor, onOpen: (
                 shape = shape,
                 // Мастило; в тъмна тема — малко по-светло, за да не се слее с фона (и плоскостта с него).
                 color = if (LocalExtendedColors.current.isDark) Brand.InkRaised else Brand.Ink,
-                modifier = Modifier.fillMaxWidth().then(if (sideBySide) Modifier.height(minHeight) else Modifier).maskClip(shape)
+                modifier = Modifier.fillMaxWidth().then(if (sideBySide || fixedHeight != null) Modifier.height(minHeight) else Modifier).maskClip(shape)
                     .heroTrack(anchor, shift, parallax)
                     .darkTopHighlight(shape)
                     .semantics { if (page == current) customActions = pageActions(page) else hideFromAccessibility() },
@@ -628,6 +656,8 @@ private fun HeroCarousel(items: List<NewsArticle>, anchor: HeroAnchor, onOpen: (
                     Box(m.clipToBounds()) {
                         if (branded) {
                             BrandedImageFallback(Modifier.fillMaxSize())
+                        } else if (poster) {
+                            HeroPoster(a.imageUrl, imageWidth, shift, parallax, onFailure = { imageFailed = true })
                         } else {
                             SiteImage(
                                 url = a.imageUrl,
@@ -651,6 +681,12 @@ private fun HeroCarousel(items: List<NewsArticle>, anchor: HeroAnchor, onOpen: (
                         Row(Modifier.fillMaxSize()) {
                             photo(Modifier.fillMaxHeight().width(sidePhotoWidth))
                             caption(Modifier.weight(1f).fillMaxHeight())
+                        }
+                    } else if (fixedHeight != null) {
+                        // Две колони: снимката заема каквото остане над надписа.
+                        Column(Modifier.fillMaxSize()) {
+                            photo(Modifier.fillMaxWidth().weight(1f))
+                            caption(Modifier.fillMaxWidth())
                         }
                     } else {
                         Column {
@@ -713,6 +749,113 @@ internal fun heroSkeletonHeight(width: Dp, windowHeight: Dp, fontScale: Float = 
     val card = width * HERO_LARGE_SHARE
     return if (heroSideBySide(card, windowHeight, fontScale)) heroMinHeight(width, windowHeight)
     else card * 9f / 16f + HeroCaptionHeight * fontScale.coerceAtLeast(1f)
+}
+
+/** Как е подредено „Начало“ според прозореца ([homeLayout]). */
+internal enum class HomeLayout {
+    /** Телефон (и хоризонтално) — както досега: снимката във въртележката е изрязана по картата. */
+    PHONE,
+
+    /** Таблет (по-късата страна ≥ 600 dp): една колона, но плакатите във въртележката са цели. */
+    TABLET,
+
+    /** Широк прозорец (като списък и детайл, [isTwoPaneWindow]): въртележката и до нея събитията и бързите действия. */
+    SPLIT,
+}
+
+/**
+ * Подредбата за прозорец [width] × [height]: две колони — от същия праг като панелите „списък и
+ * детайл“ (≥ 840 × 480 dp); таблет — по-късата страна поне 600 dp (телефонът хоризонтално остава телефон).
+ */
+internal fun homeLayout(width: Dp, height: Dp): HomeLayout = when {
+    width >= 840.dp && height >= 480.dp -> HomeLayout.SPLIT
+    minOf(width, height) >= 600.dp -> HomeLayout.TABLET
+    else -> HomeLayout.PHONE
+}
+
+/** Най-широкото съдържание в две колони (таблет хоризонтално: 1280 dp без страничната лента). */
+private val HomeSplitMaxWidth = 1240.dp
+
+/** Делът на въртележката от реда в две колони (колоната до нея — 1). */
+private const val HOME_SPLIT_HERO_WEIGHT = 1.65f
+
+/** Колко събития има в колоната до въртележката. */
+private const val HOME_SIDE_EVENTS = 3
+
+/**
+ * Височината на картата във въртележката в две колони: ~половин прозорец (снимката и надписът
+ * под нея), за да се виждат над нея търсенето и празникът, а под нея — началото на новите книги.
+ */
+internal fun heroSplitHeight(windowHeight: Dp): Dp = (windowHeight * 0.56f).coerceIn(300.dp, 560.dp)
+
+/**
+ * Снимката на новината на таблет: цялата (ContentScale.Fit) — плакатите са с едри надписи („СЪБОР
+ * 2026 / 30 АВГУСТ“), които изрязването по картата реже. Празното около нея е от същата снимка,
+ * изрязана, размита (Android 12+; по-рано — само притъмнена) и под мастилен воал. Дълбочината
+ * ([heroPhotoLayer]) е само на фона — самият плакат не се мащабира и не се реже. Една заявка:
+ * двата изгледа са с един адрес и ширина (кешът в паметта е по адреса).
+ */
+@Composable
+private fun HeroPoster(url: String?, width: Dp, shift: HeroShift, parallax: Boolean, onFailure: () -> Unit) {
+    val blur = android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
+    Box(Modifier.fillMaxSize()) {
+        SiteImage(
+            url = url, width = width, contentDescription = null, containerColor = Brand.InkSoft, thumbnail = true,
+            modifier = Modifier.fillMaxSize().heroPhotoLayer(shift, parallax)
+                .then(if (blur) Modifier.blur(HeroPosterBlur, androidx.compose.ui.draw.BlurredEdgeTreatment.Rectangle) else Modifier)
+                .drawWithContent {
+                    drawContent()
+                    drawRect(Brand.Ink, alpha = if (blur) 0.42f else 0.62f)
+                },
+        )
+        SiteImage(
+            url = url, width = width, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+            containerColor = Color.Transparent, onFailure = { onFailure() }, thumbnail = true,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+private val HeroPosterBlur = 28.dp
+
+/** „Календар · Предстоящи събития · Всички“ — над събитията на „Начало“ (в реда или в колоната до въртележката). */
+@Composable
+private fun UpcomingHeader(navigate: (String) -> Unit, modifier: Modifier = Modifier) {
+    SectionHeader(
+        stringResource(R.string.home_upcoming), label = stringResource(R.string.label_calendar),
+        actionLabel = stringResource(R.string.action_all), onAction = { navigate(Routes.EVENTS) },
+        modifier = modifier,
+    )
+}
+
+/**
+ * Колоната до въртележката в две колони: предстоящите събития (до [HOME_SIDE_EVENTS], докато се
+ * зареждат — място с височината им) и бързите действия под тях — на телефона те са под въртележката.
+ */
+@Composable
+private fun HomeSidePanel(upcoming: List<org.chyavorec.domain.model.Event>, pending: Boolean, navigate: (String) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(top = 4.dp)) {
+        if (upcoming.isNotEmpty() || pending) {
+            UpcomingHeader(navigate, Modifier.padding(top = 8.dp, bottom = 8.dp))
+            val shown = remember(upcoming) { upcoming.distinctBy { it.id }.take(HOME_SIDE_EVENTS) }
+            Column(Modifier.padding(horizontal = ScreenGutter), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (shown.isEmpty()) {
+                    val desc = stringResource(R.string.loading)
+                    repeat(2) {
+                        Box(
+                            Modifier.fillMaxWidth().height(EventSkeletonHeight * 0.8f).clip(MaterialTheme.shapes.medium).shimmer()
+                                .semantics { contentDescription = desc },
+                        )
+                    }
+                } else {
+                    shown.forEach { e ->
+                        key(e.id) { EventCard(e, onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.fillMaxWidth()) }
+                    }
+                }
+            }
+        }
+        QuickActionsGrid(rememberQuickActions(), navigate)
+    }
 }
 
 /**

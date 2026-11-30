@@ -381,7 +381,8 @@ fun ChitalishteTheme(
 }
 
 /**
- * Всеки цвят от [target] се анимира поотделно (при намалено движение — веднага).
+ * Всеки цвят от [target] се анимира поотделно (при намалено движение и при кръговото разкриване
+ * от Настройки — [org.chyavorec.app.ui.components.ThemeReveal] — веднага).
  * Първата стойност е самата схема — при стартиране няма преход. Щом всички цветове
  * стигнат целта, се връща самият [target] (същата инстанция) — темата не се
  * „сменя“ при всяка рекомпозиция и дървото под нея не се преначертава излишно.
@@ -389,7 +390,9 @@ fun ChitalishteTheme(
 @Composable
 fun animateColorScheme(target: ColorScheme): ColorScheme {
     val reduced = rememberReducedMotion()
-    val spec = remember<AnimationSpec<Color>>(reduced) { if (reduced) snap() else tween(SCHEME_ANIMATION_MS, easing = FastOutSlowInEasing) }
+    // При кръговото разкриване (Настройки) новата тема е под снимката на старата — сменя се наведнъж.
+    val instant = org.chyavorec.app.ui.components.LocalThemeReveal.current?.instant == true
+    val spec = remember<AnimationSpec<Color>>(reduced, instant) { if (reduced || instant) snap() else tween(SCHEME_ANIMATION_MS, easing = FastOutSlowInEasing) }
     val primary = animated(target.primary, spec, "primary")
     val onPrimary = animated(target.onPrimary, spec, "onPrimary")
     val primaryContainer = animated(target.primaryContainer, spec, "primaryContainer")

@@ -81,6 +81,10 @@ import org.chyavorec.app.notifications.Channel
 import org.chyavorec.core.logFailure
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.LocalThemeReveal
+import org.chyavorec.app.ui.components.rememberRevealAnchor
+import org.chyavorec.app.ui.components.revealAnchor
+import androidx.compose.ui.geometry.Offset
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
@@ -136,12 +140,12 @@ private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> 
 internal fun settingsItemColors() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 @Composable
-private fun NavItem(icon: ImageVector, title: String, subtitle: String? = null, onClick: () -> Unit) = ListItem(
+private fun NavItem(icon: ImageVector, title: String, subtitle: String? = null, modifier: Modifier = Modifier, onClick: () -> Unit) = ListItem(
     headlineContent = { Text(title) },
     supportingContent = subtitle?.let { { Text(it) } },
     leadingContent = { Icon(icon, null) },
     trailingContent = { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null) },
-    modifier = Modifier.clickable(onClick = onClick),
+    modifier = modifier.clickable(onClick = onClick),
     colors = settingsItemColors(),
 )
 
@@ -151,13 +155,14 @@ private fun NavItem(icon: ImageVector, title: String, subtitle: String? = null, 
  */
 @Composable
 internal fun SwitchItem(
-    title: String, subtitle: String?, checked: Boolean, enabled: Boolean = true, icon: ImageVector? = null, onChange: (Boolean) -> Unit,
+    title: String, subtitle: String?, checked: Boolean, enabled: Boolean = true, icon: ImageVector? = null,
+    modifier: Modifier = Modifier, onChange: (Boolean) -> Unit,
 ) = ListItem(
     headlineContent = { Text(title) },
     supportingContent = subtitle?.let { { Text(it) } },
     leadingContent = icon?.let { { Icon(it, null) } },
     trailingContent = { Switch(checked, onCheckedChange = null, enabled = enabled) },
-    modifier = Modifier.selectable(checked, enabled = enabled, role = Role.Switch, onClick = { onChange(!checked) }),
+    modifier = modifier.selectable(checked, enabled = enabled, role = Role.Switch, onClick = { onChange(!checked) }),
     colors = settingsItemColors(),
 )
 
@@ -173,13 +178,23 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     var clearDialog by remember { mutableStateOf(false) }
     val clearedMsg = stringResource(R.string.settings_cache_cleared)
     val context = LocalContext.current
+    // Смяната на темата и палитрата се разкрива в кръг от натиснатия контрол (ThemeReveal; без него — веднага).
+    val reveal = LocalThemeReveal.current
+    val themeAnchor = rememberRevealAnchor()
+    val oledAnchor = rememberRevealAnchor()
+    fun changeTheme(from: Offset?, apply: suspend () -> Unit) {
+        scope.launch { if (reveal != null) reveal.change(from, apply) else apply() }
+    }
     val s = settings ?: return
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.settings_title), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).widthIn(max = 720.dp)) {
             SettingsGroup(stringResource(R.string.settings_appearance)) {
                 // Изборът е светла/тъмна/както системата — иконата е „яркост“, не само луната на тъмната.
-                NavItem(Icons.Outlined.BrightnessMedium, stringResource(R.string.settings_theme), themeLabel(s.themeMode)) { themeDialog = true }
+                NavItem(
+                    Icons.Outlined.BrightnessMedium, stringResource(R.string.settings_theme), themeLabel(s.themeMode),
+                    modifier = Modifier.revealAnchor(themeAnchor),
+                ) { themeDialog = true }
                 NavItem(Icons.Outlined.FormatSize, stringResource(R.string.settings_text_size), textScaleLabel(s.textScale)) { textSizeDialog = true }
                 val dynamicOn = s.dynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
                 ListItem(
@@ -188,12 +203,15 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                     leadingContent = { Icon(Icons.Outlined.Palette, null) },
                     colors = settingsItemColors(),
                 )
-                PalettePicker(selected = s.themeStyle.palette, enabled = !dynamicOn) { palette ->
-                    scope.launch { c.settings.setThemeStyle(s.themeStyle.copy(palette = palette)) }
+                PalettePicker(selected = s.themeStyle.palette, enabled = !dynamicOn) { palette, from ->
+                    if (palette != s.themeStyle.palette) changeTheme(from) { c.settings.setThemeStyle(s.themeStyle.copy(palette = palette)) }
                 }
                 if (s.themeMode != ThemeMode.LIGHT) {
-                    SwitchItem(stringResource(R.string.settings_oled), stringResource(R.string.settings_oled_desc), s.themeStyle.oledBlack, icon = Icons.Outlined.DarkMode) {
-                        scope.launch { c.settings.setThemeStyle(s.themeStyle.copy(oledBlack = it)) }
+                    SwitchItem(
+                        stringResource(R.string.settings_oled), stringResource(R.string.settings_oled_desc), s.themeStyle.oledBlack,
+                        icon = Icons.Outlined.DarkMode, modifier = Modifier.revealAnchor(oledAnchor),
+                    ) {
+                        changeTheme(oledAnchor.center()) { c.settings.setThemeStyle(s.themeStyle.copy(oledBlack = it)) }
                     }
                 }
                 if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
@@ -311,7 +329,11 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
             title = stringResource(R.string.settings_theme),
             options = ThemeMode.entries.map { it to themeLabel(it) },
             selected = s.themeMode,
-            onSelect = { mode -> themeDialog = false; scope.launch { c.settings.setTheme(mode) } },
+            onSelect = { mode ->
+                themeDialog = false
+                // Кръгът тръгва от реда „Тема“ (диалогът е отделен прозорец и вече се затваря).
+                if (mode != s.themeMode) changeTheme(themeAnchor.center()) { c.settings.setTheme(mode) }
+            },
             onDismiss = { themeDialog = false },
         )
     }
@@ -447,7 +469,7 @@ private fun paletteDescription(palette: ThemePalette): String = stringResource(
  * („слонов/а кост“). Проверката е измерване на най-дългата дума, не праг на шрифта.
  */
 @Composable
-private fun PalettePicker(selected: ThemePalette, enabled: Boolean, onSelect: (ThemePalette) -> Unit) {
+private fun PalettePicker(selected: ThemePalette, enabled: Boolean, onSelect: (ThemePalette, Offset?) -> Unit) {
     val dark = LocalExtendedColors.current.isDark
     val labels = ThemePalette.entries.map { paletteLabel(it) to paletteDescription(it) }
     val nameStyle = MaterialTheme.typography.labelLarge
@@ -487,9 +509,11 @@ private val SWATCHES_WIDTH = 84.dp
 @Composable
 private fun PaletteSwatch(
     palette: ThemePalette, isSelected: Boolean, enabled: Boolean, dark: Boolean, stacked: Boolean,
-    onSelect: (ThemePalette) -> Unit, modifier: Modifier,
+    onSelect: (ThemePalette, Offset?) -> Unit, modifier: Modifier,
 ) {
     val shape = MaterialTheme.shapes.medium
+    // Оттук тръгва разкриването на новата палитра.
+    val anchor = rememberRevealAnchor()
     val scheme = paletteScheme(palette, dark)
     Surface(
         shape = shape,
@@ -499,8 +523,8 @@ private fun PaletteSwatch(
             if (isSelected) 2.dp else 1.dp,
             if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant,
         ),
-        modifier = modifier.clip(shape)
-            .selectable(selected = isSelected, enabled = enabled, role = Role.RadioButton) { onSelect(palette) }
+        modifier = modifier.revealAnchor(anchor).clip(shape)
+            .selectable(selected = isSelected, enabled = enabled, role = Role.RadioButton) { onSelect(palette, anchor.center()) }
             .alpha(if (enabled) 1f else 0.5f),
     ) {
         val swatches = @Composable {
