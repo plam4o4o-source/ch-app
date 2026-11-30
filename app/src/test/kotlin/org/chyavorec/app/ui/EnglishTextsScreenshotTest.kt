@@ -96,17 +96,25 @@ class EnglishTextsScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Най-широкият възел с текста [label] (във въртележката — голямата карта, не страничните). */
     private fun layoutOf(label: String): Pair<Rect, TextLayoutResult> {
         val node = compose.onAllNodes(hasText(label), useUnmergedTree = true).fetchSemanticsNodes()
-            .firstOrNull { it.config.getOrNull(SemanticsActions.GetTextLayoutResult) != null }
+            .filter { it.config.getOrNull(SemanticsActions.GetTextLayoutResult) != null }
+            .maxByOrNull { it.boundsInRoot.width }
             ?: throw AssertionError("няма текст „$label“")
         val result = mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }.first()
         return node.boundsInRoot to result
     }
 
     private fun assertNotCut(label: String) {
-        val l = layoutOf(label).second
-        if (l.lineCount != 1 || l.isLineEllipsized(0) || l.hasVisualOverflow) throw AssertionError("„$label“ се реже: ${l.lineCount} реда")
+        val (bounds, l) = layoutOf(label)
+        if (l.lineCount != 1 || l.isLineEllipsized(0) || l.hasVisualOverflow) {
+            val d = compose.density.density
+            throw AssertionError(
+                "„$label“ се реже: ${l.lineCount} реда, ширина ${bounds.width / d} dp, " +
+                    "шрифт ${l.layoutInput.style.fontSize}, място ${l.layoutInput.constraints.maxWidth / d} dp",
+            )
+        }
     }
 
     // --- Долната лента ---

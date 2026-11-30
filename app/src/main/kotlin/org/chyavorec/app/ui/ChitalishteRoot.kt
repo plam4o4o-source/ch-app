@@ -585,10 +585,10 @@ private fun TabLabel(text: String) {
 }
 
 /** Въздухът от всяка страна на етикета на раздела (между два съседни — двойно плюс 8 dp на лентата). */
-private val NAV_LABEL_GAP = 4.dp
+private val NAV_LABEL_GAP = 3.dp
 
 /** До колко се смалява етикетът (от размера при [NAV_LABEL_MAX_FONT_SCALE]) — „Catalogue“ на 320 dp. */
-private const val NAV_LABEL_MIN_SHARE = 0.7f
+private const val NAV_LABEL_MIN_SHARE = 0.6f
 
 /** Навигацията — за [screen] (дали екранът е текущият). */
 private val LocalNavController = staticCompositionLocalOf<NavController?> { null }
