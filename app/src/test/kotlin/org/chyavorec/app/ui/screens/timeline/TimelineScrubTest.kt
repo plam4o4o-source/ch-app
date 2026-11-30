@@ -20,6 +20,18 @@ class TimelineScrubTest {
         assertContentEquals(intArrayOf(1900, 1909, 1912, 1912, 2026), TimelineScrub.years(entries, 2026))
     }
 
+    /** Бродирането по конеца: до линията на четене (4/5 от списъка), веднъж избродираното остава. */
+    @Test fun threadIsStitchedDownToTheReadingLine() {
+        assertEquals(800f, ThreadStitches.readingLine(0, 1000))
+        // Конецът е изцяло над линията, пресича я по средата, изцяло под нея.
+        assertEquals(1f, ThreadStitches.stitchedFraction(800f, 100f, 700f))
+        assertEquals(0.5f, ThreadStitches.stitchedFraction(800f, 600f, 1000f))
+        assertEquals(0f, ThreadStitches.stitchedFraction(800f, 900f, 1200f))
+        // Празен конец — според това дали е над линията.
+        assertEquals(1f, ThreadStitches.stitchedFraction(800f, 500f, 500f))
+        assertEquals(0f, ThreadStitches.stitchedFraction(800f, 900f, 900f))
+    }
+
     @Test fun theBuiltInTimelineRunsFrom1900ToToday() {
         val years = TimelineScrub.years(QuizDefaults.timeline, 2026)
         assertEquals(QuizDefaults.timeline.size, years.size)

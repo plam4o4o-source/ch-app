@@ -28,13 +28,19 @@ import org.chyavorec.app.ui.screens.donate.DonateIntake
 import org.chyavorec.app.ui.navigation.KeyCommand
 import org.chyavorec.app.ui.navigation.KeyboardShortcuts
 import org.chyavorec.app.ui.navigation.LaunchIntents
+import org.chyavorec.app.ui.components.ThemeRevealHost
 import org.chyavorec.app.ui.theme.ChitalishteTheme
+import org.chyavorec.app.ui.theme.ThemeMode
+import org.chyavorec.app.ui.theme.ThemeStyle
 import org.chyavorec.app.ui.theme.EdgeToEdge
 import org.chyavorec.app.ui.theme.SystemBarsAppearance
 import org.chyavorec.app.util.AppLanguage
 import org.chyavorec.app.widget.WidgetUpdater
 import org.chyavorec.core.logFailure
 import org.chyavorec.domain.model.MessagePollPolicy
+
+/** Каквото определя цветовете на темата — сменя ли се, разкриването в ThemeRevealHost тръгва. */
+private data class ThemeKey(val mode: ThemeMode, val style: ThemeStyle, val dynamic: Boolean)
 
 class MainActivity : ComponentActivity() {
 
@@ -74,9 +80,12 @@ class MainActivity : ComponentActivity() {
             // (без преход от палитрата по подразбиране); дотогава е splash екранът.
             if (s != null) {
                 ready = true
-                ChitalishteTheme(mode = s.themeMode, dynamicColor = s.dynamicColor, style = s.themeStyle) {
-                    SystemBarsAppearance {
-                        ChitalishteRoot(container = container, settings = s, deepLink = deepLink, keyCommands = keyCommands)
+                // Смяна на темата/палитрата в Настройки — кръгово разкриване от натиснатия контрол (ThemeReveal).
+                ThemeRevealHost(themeKey = ThemeKey(s.themeMode, s.themeStyle, s.dynamicColor)) {
+                    ChitalishteTheme(mode = s.themeMode, dynamicColor = s.dynamicColor, style = s.themeStyle) {
+                        SystemBarsAppearance {
+                            ChitalishteRoot(container = container, settings = s, deepLink = deepLink, keyCommands = keyCommands)
+                        }
                     }
                 }
             }

@@ -46,11 +46,15 @@ internal data class WidgetState(
     val groups: List<DueGroup>,
     /** „Цветове от тапета“ са включени (Android 12+) — динамичните цветове на системата вместо фирмените. */
     val dynamic: Boolean = false,
+    /** Работното време сега („Отворено до 16:30“ / „Затворено · отваря утре в 08:00“); null — не се знае. */
+    val open: WidgetOpen? = null,
+    /** Без вход в профила — широкият уиджет кани към входа до събитията (а не стои наполовина празен). */
+    val signedOut: Boolean = false,
 ) {
     val hasLoans: Boolean get() = loansTotal != null && groups.isNotEmpty()
 
     /** За заключения екран: само събитията — без брой книги и срокове (виж [WidgetViews.forWidget]). */
-    fun forKeyguard() = copy(loansTotal = null, groups = emptyList())
+    fun forKeyguard() = copy(loansTotal = null, groups = emptyList(), signedOut = false)
 }
 
 /** Без вход и без предстоящи събития. */
@@ -85,13 +89,21 @@ internal suspend fun loadWidgetLoans(c: AppContainer): List<Loan>? {
  * „просрочена“; без заглавия) и предстоящите събития. [context] е с езика на приложението
  * ([org.chyavorec.app.util.AppLanguage.localized]) — и надписите, и датите са на него.
  */
-internal fun widgetState(context: Context, events: List<Event>?, loans: List<Loan>, today: LocalDate, dynamic: Boolean = false): WidgetState {
+internal fun widgetState(
+    context: Context,
+    events: List<Event>?,
+    loans: List<Loan>,
+    today: LocalDate,
+    dynamic: Boolean = false,
+    open: WidgetOpen? = null,
+    signedOut: Boolean = false,
+): WidgetState {
     val shown = events?.take(MAX_WIDGET_EVENTS)?.map { e ->
         WidgetEvent(e.title, listOfNotNull(Formatters.date(context, e.date), e.time).joinToString(", ").ifBlank { null })
     }
     val total = loans.size.takeIf { it > 0 }
         ?.let { context.resources.getQuantityString(R.plurals.widget_books_to_return, it, it) }
-    return WidgetState(shown, total, dueGroups(context, loans, today), dynamic)
+    return WidgetState(shown, total, dueGroups(context, loans, today), dynamic, open, signedOut)
 }
 
 /** Примерните данни на прегледа в избора на уиджети — като layout/widget_preview. */
@@ -154,8 +166,17 @@ class ChitalishteWidgetReceiver : AppWidgetProvider() {
      * новия език. Останалите действия — както в AppWidgetProvider.
      */
     override fun onReceive(context: Context, intent: Intent) {
-        if (intent.action == Intent.ACTION_LOCALE_CHANGED) inBackground { WidgetUpdater.refreshForLanguage(context) }
-        else super.onReceive(context, intent)
+        when (intent.action) {
+            Intent.ACTION_LOCALE_CHANGED -> inBackground { WidgetUpdater.refreshForLanguage(context) }
+            // Сменя се надписът за работното време (отваря, затваря скоро, затваря, полунощ) — WidgetStatusAlarm.
+            WidgetStatusAlarm.ACTION -> inBackground { WidgetUpdater.refreshMain(context) }
+            else -> super.onReceive(context, intent)
+        }
+    }
+
+    /** Последното копие е махнато — и алармата за работното време. */
+    override fun onDisabled(context: Context) {
+        WidgetStatusAlarm.cancel(context)
     }
 
     /**

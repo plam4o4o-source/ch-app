@@ -2,6 +2,8 @@
 <!--
   Заглавката на уиджета: емблемата (18 dp, върху бял кръг) и името — цяло, кратко или
   скрито (тогава емблемата получава описание за TalkBack), по ширината (WidgetViews).
+  Под името — „Отворено до 16:30“ / „Затворено · отваря утре в 08:00“ с цветна точка (без
+  работно време — скрито); редът е до бутоните на широкия и не добавя височина.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
@@ -18,9 +20,37 @@
         android:padding="1dp"
         android:src="@drawable/logo_chitalishte_small" />
 
-    <TextView
-        android:id="@+id/widget_title"
-        style="@style/Widget.Chitalishte.Text.Title"
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginStart="6dp"
-        android:text="@string/widget_label" />
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_title"
+            style="@style/Widget.Chitalishte.Text.Title"
+            android:text="@string/widget_label" />
+
+        <LinearLayout
+            android:id="@+id/widget_open"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <ImageView
+                android:id="@+id/widget_open_dot"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/widget_dot_closed" />
+
+            <TextView
+                android:id="@+id/widget_open_text"
+                style="@style/Widget.Chitalishte.Text.Label"
+                android:layout_marginStart="5dp" />
+        </LinearLayout>
+    </LinearLayout>
 </LinearLayout>

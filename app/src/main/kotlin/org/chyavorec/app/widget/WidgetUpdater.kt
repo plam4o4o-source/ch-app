@@ -30,6 +30,7 @@ import org.chyavorec.app.ui.theme.ThemePalette
 import org.chyavorec.app.util.AppLanguage
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.logFailure
+import org.chyavorec.data.repository.AuthState
 import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -98,21 +99,33 @@ object WidgetUpdater {
             val c = (context.applicationContext as? AppContainerOwner)?.appContainer
             // Един контекст с езика на приложението — за надписите и за данните (дати, бройки).
             val text = AppLanguage.localized(context.applicationContext ?: context)
+            // Кога надписът за работното време се сменя — тогава уиджетът се опреснява сам (WidgetStatusAlarm).
+            var refreshAt: java.time.Instant? = null
             val state = if (c == null) {
                 if (fallback) EmptyWidgetState else return@withLock
             } else {
                 val dynamic = dynamicColors(c)
-                val (events, loans) = coroutineScope {
+                val (events, loans, hours) = coroutineScope {
                     val e = async { load(EVENTS_TIMEOUT_MS, "widget.events") { loadWidgetEvents(c) } }
                     val l = async { load(LOANS_TIMEOUT_MS, "widget.loans") { loadWidgetLoans(c) } }
-                    e.await() to l.await()
+                    // Работното време — от запазените контакти или вграденото (без мрежа).
+                    val h = async { load(SETTINGS_TIMEOUT_MS, "widget.hours") { c.openingHours() } }
+                    Triple(e.await(), l.await(), h.await())
                 }
                 if (events == null && fetchEvents) fetchEventsInBackground(context.applicationContext ?: context, c)
                 val today = c.clock.today()
+                val now = c.clock.now()
+                val open = hours?.let { widgetOpen(text, it, now) }
+                refreshAt = WidgetStatusAlarm.nextRefresh(hours, now)
+                val signedOut = c.authRepository.state.value == AuthState.SignedOut
                 when {
-                    loans != null -> widgetState(text, events, loans, today, dynamic)
-                    fallback -> widgetState(text, events, emptyList(), today, dynamic)
-                    else -> return@withLock
+                    loans != null -> widgetState(text, events, loans, today, dynamic, open, signedOut)
+                    fallback -> widgetState(text, events, emptyList(), today, dynamic, open, signedOut)
+                    else -> {
+                        // Показаното остава; надписът за работното време — при следващата смяна (нов опит).
+                        WidgetStatusAlarm.schedule(context.applicationContext ?: context, refreshAt)
+                        return@withLock
+                    }
                 }
             }
             var shown = false
@@ -123,7 +136,14 @@ object WidgetUpdater {
                 }.logFailure("widget.refresh")
             }
             if (shown) runCatching { prefs(context).edit { putString(KEY_LANGUAGE, text.getString(R.string.ui_language)) } }
+            if (shown) WidgetStatusAlarm.schedule(context.applicationContext ?: context, refreshAt)
         }
+    }
+
+    /** Само уиджетът „Читалище Яворец“ (смяна на надписа за работното време — книгата на деня не зависи от него). */
+    suspend fun refreshMain(context: Context) {
+        val ids = ids(context)
+        if (ids.isNotEmpty()) update(context, ids, fallback = false) else WidgetStatusAlarm.cancel(context)
     }
 
     /**
@@ -149,7 +169,7 @@ object WidgetUpdater {
                 }
             }
             ids.forEach { id ->
-                runCatching { manager.updateAppWidget(id, BookWidgetViews.build(text, state)) }.logFailure("widget.book")
+                runCatching { manager.updateAppWidget(id, BookWidgetViews.forWidget(text, state, manager.getAppWidgetOptions(id))) }.logFailure("widget.book")
             }
         }
     }

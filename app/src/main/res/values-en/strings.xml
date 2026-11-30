@@ -1088,6 +1088,11 @@
     <string name="widget_book_label">Book of the day</string>
     <string name="widget_book_preview_author">Ivan Vazov</string>
     <string name="widget_book_preview_title">Under the Yoke</string>
+    <string name="widget_closed_opens_on">Closed · %1$s %2$s</string>
+    <string name="widget_closed_opens_today">Closed · today %1$s</string>
+    <string name="widget_closed_opens_tomorrow">Closed · tomorrow %1$s</string>
+    <string name="widget_closing_at">Closes at %1$s</string>
+    <string name="widget_days_short">Mon,Tue,Wed,Thu,Fri,Sat,Sun</string>
     <string name="widget_description">Due dates, the next event and a quick scan</string>
     <string name="widget_due_today">today</string>
     <string name="widget_due_tomorrow">tomorrow</string>
@@ -1102,6 +1107,7 @@
     <string name="widget_preview_due">in 3 days</string>
     <string name="widget_preview_event">Literary evening</string>
     <string name="widget_preview_event_date">October 18, 18:00</string>
+    <string name="widget_sign_in_hint">Sign in with your library card to see your due dates here.</string>
     <string name="widget_upcoming_events">Upcoming events</string>
     <string name="year_author_cd">Favourite author: %1$s — %2$d books this year.</string>
     <string name="year_author_label">Favourite author</string>

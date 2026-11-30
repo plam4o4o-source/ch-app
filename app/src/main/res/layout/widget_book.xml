@@ -2,6 +2,7 @@
 <!--
   Уиджетът „Книга на деня“: генерираната корица отляво (Bitmap от BookWidgetCover), отдясно —
   заглавката, заглавието и авторът; без каталог в кеша — приятелска бележка вместо тях.
+  Размерите на корицата и текста растат с плочката (BookWidgetViews / bookWidgetLook).
   Само изгледи, разрешени в RemoteViews.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -10,11 +11,15 @@
     android:gravity="center_vertical"
     android:orientation="horizontal">
 
+    <!-- Размерът — по плочката (BookWidgetViews: най-голяма ширина/височина; битмапът се смалява). -->
     <ImageView
         android:id="@+id/widget_book_cover"
-        android:layout_width="56dp"
-        android:layout_height="80dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:adjustViewBounds="true"
         android:contentDescription="@null"
+        android:maxWidth="56dp"
+        android:maxHeight="80dp"
         android:scaleType="fitCenter" />
 
     <LinearLayout

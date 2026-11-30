@@ -23,7 +23,8 @@ import kotlin.math.roundToInt
 /**
  * RemoteViews на уиджета от оформленията layout/widget_small и layout/widget_wide.
  * Размери: малък 2×2 — един главен ред (следващ срок или събитие); широк 4×2 — срокове +
- * събитие + бутони; високите — до 3 реда срокове, а без заемания — 2 събития. Името в
+ * събитие + бутони; високите — до 3 реда срокове, а без заемания — 2 събития. Без вход широкият
+ * кани към входа до събитията. Под името — работното време сега (в малкия — само във високия). Името в
  * заглавката — цяло само където се побира до бутоните; иначе кратко или само емблемата
  * (най-тесният, 3×2, показва при заемания само сроковете — датите не се събират в половин ширина).
  * От Android 12 — карта „размер → изглед“ (системата избира най-големия, който се побира);
@@ -109,6 +110,8 @@ internal object WidgetViews {
     private fun small(context: Context, state: WidgetState, tall: Boolean): RemoteViews {
         val v = RemoteViews(context.packageName, R.layout.widget_small)
         labels(context, v, Title.SHORT)
+        // Работното време — в по-високия (в ниския няма място под краткото име и срока).
+        openStatus(v, state.open.takeIf { tall })
         v.setTextViewText(R.id.widget_next_due_label, context.getString(R.string.widget_next_due))
         v.setOnClickPendingIntent(android.R.id.background, openApp(context))
         val nearest = state.groups.firstOrNull()
@@ -134,6 +137,7 @@ internal object WidgetViews {
     private fun wide(context: Context, state: WidgetState, maxGroups: Int, tall: Boolean, title: Title): RemoteViews {
         val v = RemoteViews(context.packageName, R.layout.widget_wide)
         labels(context, v, title)
+        openStatus(v, state.open)
         v.setTextViewText(R.id.widget_scan, context.getString(R.string.shortcut_scan))
         v.setTextViewText(R.id.widget_catalog, context.getString(R.string.shortcut_catalog))
         v.setOnClickPendingIntent(android.R.id.background, openApp(context))
@@ -144,10 +148,21 @@ internal object WidgetViews {
         // Най-тесният (3×2) със заемания — само сроковете: в половин ширина датите не се събират до етикетите.
         val event = !loans || title != Title.LOGO
         v.setViewVisibility(R.id.widget_event_column, if (event) View.VISIBLE else View.GONE)
-        // Половината от отстъпа между колоните (другата е в колоната на заеманията).
-        val gap = if (loans && event) (6 * context.resources.displayMetrics.density).roundToInt() else 0
-        v.setViewPadding(R.id.widget_event_column, gap, 0, 0, 0)
+        // Без вход — до събитията покана за вход (в най-тесния събитията са на цялата ширина).
+        val guest = state.signedOut && !loans && title != Title.LOGO
+        v.setViewVisibility(R.id.widget_guest, if (guest) View.VISIBLE else View.GONE)
+        // Половината от отстъпа между колоните (другата е в съседната колона).
+        val half = (6 * context.resources.displayMetrics.density).roundToInt()
+        val gap = if (loans && event) half else 0
+        v.setViewPadding(R.id.widget_event_column, gap, 0, if (guest) half else 0, 0)
         v.setViewPadding(R.id.widget_loans, 0, 0, gap, 0)
+        v.setViewPadding(R.id.widget_guest, if (guest) half else 0, 0, 0, 0)
+        if (guest) {
+            v.setTextViewText(R.id.widget_guest_text, context.getString(R.string.widget_sign_in_hint))
+            v.setTextViewText(R.id.widget_sign_in, context.getString(R.string.login_title))
+            // Цялата колона (поне 48 dp с бутона) — към входа в „Моето“.
+            v.setOnClickPendingIntent(R.id.widget_guest, link(context, "login"))
+        }
         if (loans) {
             v.setTextViewText(R.id.widget_loans_total, state.loansTotal)
             val shown = state.groups.take(maxGroups)
@@ -179,6 +194,14 @@ internal object WidgetViews {
         // Само емблемата — тя носи името за TalkBack; иначе името е в текста до нея.
         v.setContentDescription(R.id.widget_logo, if (title == Title.LOGO) name else null)
         v.setTextViewText(R.id.widget_no_events, context.getString(R.string.widget_no_events))
+    }
+
+    /** „Отворено до 16:30“ под името (с цветна точка); [open] `null` — редът е скрит. */
+    private fun openStatus(v: RemoteViews, open: WidgetOpen?) {
+        v.setViewVisibility(R.id.widget_open, if (open != null) View.VISIBLE else View.GONE)
+        if (open == null) return
+        v.setTextViewText(R.id.widget_open_text, open.text)
+        v.setImageViewResource(R.id.widget_open_dot, open.dot)
     }
 
     /**
@@ -254,6 +277,7 @@ internal object WidgetViews {
         v.tone(context, R.id.widget_event2_date, Tone.EVENT_DATE, dynamic)
         v.tone(context, R.id.widget_no_events, Tone.MUTED, dynamic)
         v.tone(context, R.id.widget_loans_total, Tone.MUTED, dynamic)
+        v.tone(context, R.id.widget_open_text, Tone.MUTED, dynamic)
         if (small) {
             v.tone(context, R.id.widget_next_due_label, Tone.MUTED, dynamic)
             v.tone(context, R.id.widget_due_line, Tone.TEXT, dynamic)
@@ -262,13 +286,17 @@ internal object WidgetViews {
         GroupRows.forEach { (_, _, text) -> v.tone(context, text, Tone.TEXT, dynamic) }
         v.setInt(R.id.widget_scan, "setBackgroundResource", if (dynamic) R.drawable.widget_dyn_button_bg else R.drawable.widget_button_bg)
         v.setInt(R.id.widget_catalog, "setBackgroundResource", if (dynamic) R.drawable.widget_dyn_tonal_bg else R.drawable.widget_tonal_bg)
+        v.setInt(R.id.widget_sign_in, "setBackgroundResource", if (dynamic) R.drawable.widget_dyn_tonal_bg else R.drawable.widget_tonal_bg)
         v.tone(context, R.id.widget_scan, Tone.BUTTON_TEXT, dynamic)
         v.tone(context, R.id.widget_catalog, Tone.TONAL_TEXT, dynamic)
+        v.tone(context, R.id.widget_sign_in, Tone.TONAL_TEXT, dynamic)
+        v.tone(context, R.id.widget_guest_text, Tone.TEXT, dynamic)
         // Смяната на фона (drawable с отстъп) нулира вътрешния отстъп на бутона — затова отстъпът СЛЕД фона:
         // 10 dp от всички страни (отгоре и отдолу е отстъпът на фона = видимото хапче 28 dp в поле 48 dp).
         val pad = (10 * context.resources.displayMetrics.density).roundToInt()
         v.setViewPadding(R.id.widget_scan, pad, pad, pad, pad)
         v.setViewPadding(R.id.widget_catalog, pad, pad, pad, pad)
+        v.setViewPadding(R.id.widget_sign_in, pad, pad, pad, pad)
     }
 
     /**
