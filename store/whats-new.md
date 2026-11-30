@@ -13,6 +13,24 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.44
+
+### bg
+- По-удобно четене на статии: лентата отдолу се скрива при превъртане, текстът е на абзаци, а първата буква е украсена.
+- Джаджите на началния екран показват дали читалището е отворено и кога отваря; на таблет началният екран използва цялата ширина.
+- „Моето“ кани гостите да влязат вместо да показва грешка; „Моите книги“ подсказва кога да върнете книга, ако в деня на срока е затворено.
+- Галерията показва верния брой снимки, а „За нас“ показва числата в отделни карти.
+- По-пълен превод на английски, по-добре изглеждащ едър шрифт, плавна смяна на темата и бродирана нишка в хрониката.
+- По-леко писане в търсенето на каталога; „Хареса ли ти?“ пита само за наскоро върнати книги, по една наведнъж.
+
+### en
+- Easier article reading: the bottom bar hides as you scroll, text is split into paragraphs and the first letter is decorated.
+- Home screen widgets show whether the community centre is open and when it opens; on tablets the home screen uses the full width.
+- “My library” invites guests to sign in instead of showing an error; “My books” tells you when to return a book if the centre is closed on the due day.
+- The gallery shows the correct number of photos, and “About us” shows its figures as separate cards.
+- More complete English, better large text, a smooth theme change and an embroidered thread in the timeline.
+- Lighter typing in catalogue search; “Did you like it?” asks only about recently returned books, one at a time.
+
 ## 1.2.43
 
 ### bg
