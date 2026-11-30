@@ -729,8 +729,14 @@ internal fun heroSkeletonHeight(width: Dp, windowHeight: Dp, fontScale: Float = 
 @Composable
 private fun HeroCaption(a: NewsArticle, titleLines: Int, harvest: Boolean, visible: () -> Float, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val date = remember(a.publishedAtMillis) { Formatters.millisDate(context, a.publishedAtMillis) }
-    val shortDate = remember(a.publishedAtMillis) { Formatters.millisShortDate(context, a.publishedAtMillis) }
+    // Датата от най-пълната към най-кратката: „November 25, 2026“, „Nov 25, 2026“, „Nov 25“.
+    val dates = remember(a.publishedAtMillis) {
+        listOfNotNull(
+            Formatters.millisDate(context, a.publishedAtMillis),
+            Formatters.millisShortDate(context, a.publishedAtMillis),
+            Formatters.millisDayMonth(context, a.publishedAtMillis),
+        ).distinct()
+    }
     val labels = rememberDataLabels()
     val category = (a.category?.let(labels::category) ?: stringResource(R.string.label_news)).uppercase()
     Box(modifier.graphicsLayer { alpha = visible() }) {
@@ -742,8 +748,7 @@ private fun HeroCaption(a: NewsArticle, titleLines: Int, harvest: Boolean, visib
                 category = {
                     Text(category, style = MaterialTheme.typography.labelSmall, color = Brand.GoldLight, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 },
-                date = date?.let { { Text(" · $it", style = dateStyle, color = dateColor, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
-                shortDate = shortDate?.let { { Text(" · $it", style = dateStyle, color = dateColor, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
+                dates = dates.map { d -> @Composable { Text(" · $d", style = dateStyle, color = dateColor, maxLines = 1, overflow = TextOverflow.Ellipsis) } },
             )
             Spacer(Modifier.height(6.dp))
             // Най-едрото заглавие на екрана — над заглавките на разделите (sectionTitle).
@@ -757,29 +762,17 @@ private fun HeroCaption(a: NewsArticle, titleLines: Int, harvest: Boolean, visib
 
 /**
  * Редът „КАТЕГОРИЯ · дата“ в картата на въртележката. Категорията е с предимство (при едър шрифт
- * не става „БИБЛ…“): ако пълната дата не се събира до нея — кратката („Nov 25, 2026“), а ако и тя
- * не стига — кратката с многоточие. Категорията се реже само ако сама е по-широка от реда.
+ * не става „БИБЛ…“); от [dates] (от най-пълната към най-кратката) се взема първата, която се
+ * събира до нея, иначе най-кратката с многоточие. Категорията се реже само ако сама е по-широка от реда.
  */
 @Composable
-private fun HeroMetaRow(
-    category: @Composable () -> Unit,
-    date: (@Composable () -> Unit)?,
-    shortDate: (@Composable () -> Unit)?,
-) {
-    val none: @Composable () -> Unit = {}
-    Layout(
-        contents = listOf(category, date ?: none, shortDate ?: none),
-    ) { (cat, long, short), constraints ->
+private fun HeroMetaRow(category: @Composable () -> Unit, dates: List<@Composable () -> Unit>) {
+    Layout(contents = listOf(category) + dates) { all, constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        val c = cat.first().measure(loose)
+        val c = all[0].first().measure(loose)
         val rest = if (loose.hasBoundedWidth) (loose.maxWidth - c.width).coerceAtLeast(0) else Constraints.Infinity
-        val longM = long.firstOrNull()
-        val shortM = short.firstOrNull()
-        val chosen = when {
-            longM != null && longM.maxIntrinsicWidth(Constraints.Infinity) <= rest -> longM
-            shortM != null -> shortM
-            else -> longM
-        }
+        val options = all.drop(1).mapNotNull { it.firstOrNull() }
+        val chosen = options.firstOrNull { it.maxIntrinsicWidth(Constraints.Infinity) <= rest } ?: options.lastOrNull()
         val d = chosen?.measure(Constraints(maxWidth = rest))
         val h = maxOf(c.height, d?.height ?: 0)
         layout((c.width + (d?.width ?: 0)).coerceAtMost(loose.maxWidth), h) {
