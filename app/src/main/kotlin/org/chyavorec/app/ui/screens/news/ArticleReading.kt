@@ -32,9 +32,11 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.Brand
@@ -42,7 +44,7 @@ import org.chyavorec.app.ui.theme.LocalExtendedColors
 
 /*
  * Четенето на статия: „конец“ на прочетеното (кръстат бод по горния ръб), паралакс на
- * снимката и плаваща лента с действията (скрива се при четене надолу, връща се нагоре).
+ * снимката и плаваща лента с действията (скрива се при четене надолу, връща се нагоре и в края).
  * Превъртането се чете само в слоя/при рисуване — без рекомпозиция на кадър.
  */
 
@@ -50,6 +52,19 @@ import org.chyavorec.app.ui.theme.LocalExtendedColors
 internal object ArticleReading {
     /** Снимката се движи с половината от скоростта на текста. */
     const val PARALLAX = 0.5f
+
+    /** Колко да се превърти в една посока, за да се скрие/покаже лентата с действията (~ред текст). */
+    val TOOLBAR_TRAVEL: Dp = 24.dp
+
+    /** Най-малкият отстъп под последния ред (без измерена лента): хапчето 64 dp + 16 dp + въздух. */
+    val END_PADDING: Dp = 104.dp
+
+    /** Въздухът между последния ред и лентата (над нея), когато е измерена. */
+    val END_GAP: Dp = 24.dp
+
+    /** Отстъпът под текста: лентата ([toolbarPx], отстояние [offsetPx] от ръба) и [gapPx] — не по-малко от [minPx]. */
+    fun endPadding(toolbarPx: Int, offsetPx: Float, gapPx: Float, minPx: Float): Float =
+        maxOf(minPx, if (toolbarPx > 0) toolbarPx + offsetPx + gapPx else minPx)
 
     /** Прочетената част: превъртането спрямо цялото превъртане; без превъртане (кратка статия) — 0. */
     fun fraction(scroll: Int, max: Int): Float =
@@ -59,21 +74,37 @@ internal object ArticleReading {
     fun heroProgress(scroll: Float, heroHeight: Float): Float =
         if (heroHeight <= 0f) 0f else (scroll / heroHeight).coerceIn(0f, 1f)
 
-    /** Лентата с действията след превъртане с [consumedDy] (< 0 — към края): над [slop] се скрива/показва. */
-    fun toolbarVisible(current: Boolean, consumedDy: Float, slop: Float): Boolean = when {
-        consumedDy < -slop -> false
-        consumedDy > slop -> true
-        else -> current
+    /**
+     * Лентата с действията и изминатото в една посока [travel] (< 0 — към края на статията).
+     * Бавното четене е много малки стъпки (по няколко пиксела на кадър) — затова се брои
+     * изминатото, а не отделната стъпка.
+     */
+    data class ToolbarState(val visible: Boolean = true, val travel: Float = 0f)
+
+    /**
+     * След превъртане с [consumedDy]: изминатото в същата посока се натрупва (смяната на
+     * посоката започва отначало); над [threshold] към края лентата се скрива, към началото — се връща.
+     */
+    fun toolbarStep(state: ToolbarState, consumedDy: Float, threshold: Float): ToolbarState {
+        if (consumedDy == 0f) return state
+        val travel = if (state.travel == 0f || (state.travel < 0f) == (consumedDy < 0f)) state.travel + consumedDy else consumedDy
+        return when {
+            travel <= -threshold -> ToolbarState(visible = false)
+            travel >= threshold -> ToolbarState(visible = true)
+            else -> state.copy(travel = travel)
+        }
     }
 }
 
 /** Следи превъртането на статията и казва дали лентата с действията да се вижда. */
-internal class ToolbarScrollConnection(private val slopPx: Float) : NestedScrollConnection {
+internal class ToolbarScrollConnection(private val thresholdPx: Float) : NestedScrollConnection {
+    private var state = ArticleReading.ToolbarState()
     var visible by mutableStateOf(true)
         private set
 
     override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
-        visible = ArticleReading.toolbarVisible(visible, consumed.y, slopPx)
+        state = ArticleReading.toolbarStep(state, consumed.y, thresholdPx)
+        if (visible != state.visible) visible = state.visible
         return Offset.Zero
     }
 }
@@ -132,10 +163,15 @@ internal fun ReadingThread(progress: () -> Float, modifier: Modifier = Modifier)
 /**
  * Плаващата лента с действията на статията — по образеца на плаващата лента на Material 3
  * Expressive (хапче 64 dp, бутони 48 dp), с тънък златен кант. [visible] — скрива се надолу
- * (при намалено движение — само избледнява).
+ * (при намалено движение — само избледнява). [onHeight] — височината ѝ (за отстъпа под текста).
  */
 @Composable
-internal fun ArticleToolbar(visible: Boolean, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+internal fun ArticleToolbar(
+    visible: Boolean,
+    modifier: Modifier = Modifier,
+    onHeight: (Int) -> Unit = {},
+    content: @Composable RowScope.() -> Unit,
+) {
     val reduced = rememberReducedMotion()
     AnimatedVisibility(
         visible = visible,
@@ -150,7 +186,7 @@ internal fun ArticleToolbar(visible: Boolean, modifier: Modifier = Modifier, con
             contentColor = MaterialTheme.colorScheme.onSurface,
             shadowElevation = 6.dp,
             border = BorderStroke(1.dp, LocalExtendedColors.current.gold.copy(alpha = 0.35f)),
-            modifier = Modifier.semantics { isTraversalGroup = true },
+            modifier = Modifier.semantics { isTraversalGroup = true }.onSizeChanged { onHeight(it.height) },
         ) {
             Row(
                 Modifier.heightIn(min = 64.dp).padding(horizontal = 8.dp),

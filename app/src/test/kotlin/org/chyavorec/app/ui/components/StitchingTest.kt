@@ -134,9 +134,38 @@ class StitchingTest {
         assertEquals(0.5f, ArticleReading.heroProgress(100f, 200f))
         assertEquals(1f, ArticleReading.heroProgress(900f, 200f))
         // Надолу (към края) — скрива се; нагоре — показва се; дребни движения не я местят.
-        assertFalse(ArticleReading.toolbarVisible(true, -20f, 6f))
-        assertTrue(ArticleReading.toolbarVisible(false, 20f, 6f))
-        assertTrue(ArticleReading.toolbarVisible(true, -3f, 6f))
-        assertFalse(ArticleReading.toolbarVisible(false, 3f, 6f))
+        val shown = ArticleReading.ToolbarState()
+        assertFalse(ArticleReading.toolbarStep(shown, -60f, 48f).visible)
+        assertTrue(ArticleReading.toolbarStep(ArticleReading.ToolbarState(visible = false), 60f, 48f).visible)
+        assertTrue(ArticleReading.toolbarStep(shown, -3f, 48f).visible)
+        assertFalse(ArticleReading.toolbarStep(ArticleReading.ToolbarState(visible = false), 3f, 48f).visible)
+    }
+
+    /** Бавно четене (по 5 px на кадър — под всеки праг поотделно): лентата пак се скрива. */
+    @Test fun slowReadingHidesTheToolbarAndScrollingBackShowsIt() {
+        var s = ArticleReading.ToolbarState()
+        repeat(9) { s = ArticleReading.toolbarStep(s, -5f, 48f) }
+        assertTrue(s.visible, "45 px — още не")
+        s = ArticleReading.toolbarStep(s, -5f, 48f)
+        assertFalse(s.visible, "50 px към края — скрита")
+        // Продължава надолу — остава скрита.
+        repeat(40) { s = ArticleReading.toolbarStep(s, -5f, 48f) }
+        assertFalse(s.visible)
+        // Малко нагоре и пак надолу — посоката се смени, броенето започва отначало.
+        repeat(5) { s = ArticleReading.toolbarStep(s, 5f, 48f) }
+        repeat(2) { s = ArticleReading.toolbarStep(s, -5f, 48f) }
+        repeat(9) { s = ArticleReading.toolbarStep(s, 5f, 48f) }
+        assertFalse(s.visible, "45 px нагоре — още не")
+        s = ArticleReading.toolbarStep(s, 5f, 48f)
+        assertTrue(s.visible, "50 px нагоре — пак се вижда")
+        // Нулевата стъпка (край на списъка) не мени нищо.
+        assertEquals(s, ArticleReading.toolbarStep(s, 0f, 48f))
+    }
+
+    /** Отстъпът под последния ред е по-голям от лентата (и при едър шрифт, когато тя расте). */
+    @Test fun theEndPaddingClearsTheToolbar() {
+        assertEquals(208f, ArticleReading.endPadding(0, 32f, 48f, 208f), "неизмерена — най-малкият отстъп")
+        assertEquals(208f, ArticleReading.endPadding(128, 32f, 48f, 208f))
+        assertEquals(272f, ArticleReading.endPadding(192, 32f, 48f, 208f), "по-висока лента — по-голям отстъп")
     }
 }

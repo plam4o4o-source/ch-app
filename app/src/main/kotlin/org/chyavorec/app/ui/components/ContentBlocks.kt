@@ -35,6 +35,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -54,11 +56,17 @@ fun ContentBlocksView(
     skipImages: Boolean = false,
     /** Описание за екранни четци на снимки без надпис (напр. заглавието на страницата). */
     imageFallbackDescription: String? = null,
+    /** Буквица в първия абзац (статия): само ако текстът започва с обикновен абзац (не списък/цитат). */
+    dropCap: Boolean = false,
 ) {
     val openPhotoLabel = stringResource(R.string.a11y_open_photo)
     val openFileLabel = stringResource(R.string.content_open_file)
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        blocks.forEach { block ->
+    // Въздухът между абзаците расте с шрифта (режимът за четене, „Размер на текста“).
+    val gap = paragraphGap()
+    // Буквицата — в първия текстов блок, ако е абзац (снимките в статията са отделно).
+    val capAt = if (dropCap) blocks.indexOfFirst { it !is ContentBlock.Image }.takeIf { it >= 0 && blocks[it] is ContentBlock.Paragraph } else null
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) {
+        blocks.forEachIndexed { index, block ->
             when (block) {
                 is ContentBlock.Heading -> Text(
                     block.text,
@@ -69,11 +77,7 @@ fun ContentBlocksView(
                     },
                     modifier = Modifier.padding(top = 6.dp).semantics { heading() },
                 )
-                is ContentBlock.Paragraph -> Text(
-                    runsToAnnotated(block.runs, onLink),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                )
+                is ContentBlock.Paragraph -> SiteParagraph(block.runs, onLink, gap, dropCap = index == capAt)
                 is ContentBlock.BulletList -> Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     block.items.forEachIndexed { i, runs ->
                         Row {
@@ -117,6 +121,14 @@ fun ContentBlocksView(
             }
         }
     }
+}
+
+/** Разстоянието между абзаците: ~0.6 от височината на реда, не по-малко от 14 dp. */
+@Composable
+private fun paragraphGap(): Dp {
+    val lineHeight = MaterialTheme.typography.bodyLarge.lineHeight
+    val density = LocalDensity.current
+    return maxOf(14.dp, with(density) { (lineHeight * 0.6f).toDp() })
 }
 
 @Composable
