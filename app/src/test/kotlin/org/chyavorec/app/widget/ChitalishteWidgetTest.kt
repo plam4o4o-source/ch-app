@@ -357,7 +357,8 @@ class ChitalishteWidgetTest {
         val today = LocalDate.parse("2026-10-19")
         val at = { d: LocalDate, h: Int -> d.atTime(h, 0) }
         val bg = app.resources
-        assertEquals("Затворено · отваря в 13:00", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Closed(at(today, 13)), today))
+        assertEquals("Затворено · днес 13:00", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Closed(at(today, 13)), today))
+        assertEquals("Затваря в 16:30", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.ClosingSoon(java.time.LocalTime.of(16, 30)), today))
         assertEquals("Затворено · утре 08:00", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Closed(at(today.plusDays(1), 8)), today))
         assertEquals("Затворено · пет. 08:00", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Closed(at(today.plusDays(4), 8)), today))
         val en = app.createConfigurationContext(android.content.res.Configuration(bg.configuration).apply { setLocale(java.util.Locale.ENGLISH) }).resources
@@ -368,7 +369,9 @@ class ChitalishteWidgetTest {
             org.chyavorec.app.ui.components.openNowText(bg, org.chyavorec.domain.model.OpenStatus.Open(java.time.LocalTime.of(16, 30)), today),
             widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Open(java.time.LocalTime.of(16, 30)), today),
         )
-        // Всеки четвърт час от седмицата, с обедна почивка (отваря пак днес) и вграденото работно време.
+        // Всеки четвърт час от седмицата, с обедна почивка (отваря пак днес) и вграденото работно време:
+        // до WIDGET_OPEN_MAX_CHARS знака и без „…“ до бутоните на 4×2 с цялото име (345 dp).
+        val seen = mutableSetOf<String>()
         val schedules = listOf(
             listOf("Понеделник – петък: 08:00 – 12:00 и 13:00 – 17:00", "Събота: 09:00 – 13:00"),
             app.getString(R.string.contacts_fallback_hours).lines(),
@@ -381,12 +384,13 @@ class ChitalishteWidgetTest {
                     val zoned = t.atZone(org.chyavorec.domain.model.OpeningHours.ZONE)
                     val text = assertNotNull(widgetOpenText(res, hours.status(zoned), zoned.toLocalDate()))
                     assertTrue(text.length <= WIDGET_OPEN_MAX_CHARS, "„$text“ (${text.length}) в $t")
+                    seen += text
                 }
                 t = t.plusSeconds(15 * 60)
             }
         }
-        // Най-дългият (днес, след обедната почивка) се събира до бутоните на 4×2 с цялото име.
-        for (text in listOf("Затворено · отваря в 13:00", "Затваря скоро — до 16:30")) {
+        assertTrue(seen.size >= 10, seen.toString())
+        for (text in seen) {
             val v = layOut(WidgetViews.build(app, signedOutState().copy(open = WidgetOpen(text, R.drawable.widget_dot_closed)), WidgetViews.FullWideSize), 345, 140)
             assertEquals("Читалище Яворец", v.text(R.id.widget_title))
             assertEquals(0, v.findViewById<TextView>(R.id.widget_open_text).layout.getEllipsisCount(0), text)
@@ -847,10 +851,10 @@ class ChitalishteWidgetTest {
         BookWidgetViews.build(app, BookWidgetState(BookPick(42, "Под игото", "Иван Вазов", udcSection = 8)), SizeF(250f, 200f)), 260, 200,
     )
 
-    /** 4×2 с цялото име и най-дългия кратък надпис (затворено, отваря пак днес). */
+    /** 4×2 с цялото име (най-тясната ширина за него, 345 dp) и най-дългия кратък надпис. */
     @Test fun shotSignedOutReopensToday() = shot(
         "93-widget-wide-signed-out-345",
-        WidgetViews.build(app, signedOutState().copy(open = WidgetOpen("Затворено · отваря в 13:00", R.drawable.widget_dot_closed)), WidgetViews.FullWideSize), 345, 140,
+        WidgetViews.build(app, signedOutState().copy(open = WidgetOpen("Затворено · утре 08:00", R.drawable.widget_dot_closed)), WidgetViews.FullWideSize), 345, 140,
     )
 
     @Config(qualifiers = "+night")

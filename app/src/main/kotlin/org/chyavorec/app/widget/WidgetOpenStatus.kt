@@ -38,11 +38,13 @@ internal fun widgetOpen(context: Context, hours: OpeningHours, now: Instant): Wi
 private val HOUR_MINUTE: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
 /**
- * Надписът в уиджета: отворено / затваря скоро — както в приложението ([openNowText]); затворено —
- * кратко, за да се събере до бутоните: „Затворено · отваря в 13:00“ (днес), „Затворено · утре 08:00“,
- * „Затворено · пон. 08:00“ (до [WIDGET_OPEN_MAX_CHARS] знака). `null` при [OpenStatus.Unknown].
+ * Надписът в уиджета — кратък, за да се събере до бутоните на 4×2 с цялото име (до
+ * [WIDGET_OPEN_MAX_CHARS] знака): „Отворено до 16:30“ (както в приложението, [openNowText]),
+ * „Затваря в 16:30“, „Затворено · днес 13:00“ / „· утре 08:00“ / „· пон. 08:00“. В приложението
+ * надписите са пълните. `null` при [OpenStatus.Unknown].
  */
 internal fun widgetOpenText(res: Resources, status: OpenStatus, today: LocalDate): String? {
+    if (status is OpenStatus.ClosingSoon) return res.getString(R.string.widget_closing_at, status.until.format(HOUR_MINUTE))
     if (status !is OpenStatus.Closed) return openNowText(res, status, today)
     val day = status.nextOpen.toLocalDate()
     val time = status.nextOpen.toLocalTime().format(HOUR_MINUTE)
@@ -57,7 +59,7 @@ internal fun widgetOpenText(res: Resources, status: OpenStatus, today: LocalDate
 }
 
 /** Най-дългият надпис за работното време, който се събира до бутоните на 4×2 с цялото име. */
-internal const val WIDGET_OPEN_MAX_CHARS = 26
+internal const val WIDGET_OPEN_MAX_CHARS = 23
 
 /**
  * Опресняването на уиджета, когато надписът за работното време се смени ([OpeningHours.nextChange]):
