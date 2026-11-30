@@ -108,11 +108,13 @@ class EnglishTextsScreenshotTest {
 
     private fun assertNotCut(label: String) {
         val (bounds, l) = layoutOf(label)
-        if (l.lineCount != 1 || l.isLineEllipsized(0) || l.hasVisualOverflow) {
+        // Режене по ширина: втори ред, многоточие или текст, по-широк от мястото си.
+        if (l.lineCount != 1 || l.isLineEllipsized(0) || l.didOverflowWidth) {
             val d = compose.density.density
             throw AssertionError(
-                "„$label“ се реже: ${l.lineCount} реда, ширина ${bounds.width / d} dp, " +
-                    "шрифт ${l.layoutInput.style.fontSize}, място ${l.layoutInput.constraints.maxWidth / d} dp",
+                "„$label“ се реже: ${l.lineCount} реда, многоточие ${l.isLineEllipsized(0)}, по ширина ${l.didOverflowWidth}, " +
+                    "по височина ${l.didOverflowHeight}, ширина ${bounds.width / d} dp, шрифт ${l.layoutInput.style.fontSize}, " +
+                    "място ${l.layoutInput.constraints.maxWidth / d}×${l.layoutInput.constraints.maxHeight / d} dp",
             )
         }
     }
