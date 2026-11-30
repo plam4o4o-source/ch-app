@@ -1088,6 +1088,10 @@
     <string name="widget_book_label">Книга на деня</string>
     <string name="widget_book_preview_author">Иван Вазов</string>
     <string name="widget_book_preview_title">Под игото</string>
+    <string name="widget_closed_opens_on">Затворено · %1$s %2$s</string>
+    <string name="widget_closed_opens_today">Затворено · отваря в %1$s</string>
+    <string name="widget_closed_opens_tomorrow">Затворено · утре %1$s</string>
+    <string name="widget_days_short">пон.,вт.,ср.,чет.,пет.,съб.,нед.</string>
     <string name="widget_description">Срокове за връщане, следващо събитие и бързо сканиране</string>
     <string name="widget_due_today">днес</string>
     <string name="widget_due_tomorrow">утре</string>

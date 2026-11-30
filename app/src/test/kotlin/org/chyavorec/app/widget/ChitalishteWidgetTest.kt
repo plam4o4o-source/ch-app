@@ -94,7 +94,7 @@ class ChitalishteWidgetTest {
         listOf(WidgetEvent("Литературна вечер", "18 октомври, 18:00"), WidgetEvent("Бенджамин Франклин", "17 януари 2027")),
         null,
         emptyList(),
-        open = WidgetOpen("Затворено · отваря в понеделник в 08:00", R.drawable.widget_dot_closed),
+        open = WidgetOpen("Затворено · пон. 08:00", R.drawable.widget_dot_closed),
         signedOut = true,
     )
 
@@ -340,12 +340,57 @@ class ChitalishteWidgetTest {
         val open = assertNotNull(widgetOpen(app, hours, monday))
         assertEquals("Отворено до 16:30", open.text)
         assertEquals(R.drawable.widget_dot_open, open.dot)
+        // Събота — кратко (редът е до бутоните): денят съкратен, без „отваря в … в …“.
         val closed = assertNotNull(widgetOpen(app, hours, Instant.parse("2026-10-17T10:00:00Z")))
-        assertTrue(closed.text.startsWith("Затворено"), closed.text)
+        assertEquals("Затворено · пон. 08:00", closed.text)
         assertEquals(R.drawable.widget_dot_closed, closed.dot)
         // Следващата смяна — „затваря скоро“ в 16:00 (и секунда запас); без работно време — няма.
         assertEquals(Instant.parse("2026-10-19T13:00:01Z"), WidgetStatusAlarm.nextRefresh(hours, monday))
         assertEquals(null, WidgetStatusAlarm.nextRefresh(null, monday))
+    }
+
+    /**
+     * Кратките надписи за затворено в уиджета (в приложението — пълните, без промяна): днес, утре,
+     * друг ден; на двата езика и по всяко време от седмицата — до WIDGET_OPEN_MAX_CHARS знака.
+     */
+    @Test fun widgetOpeningTextsStayShort() {
+        val today = LocalDate.parse("2026-10-19")
+        val at = { d: LocalDate, h: Int -> d.atTime(h, 0) }
+        val bg = app.resources
+        assertEquals("Затворено · отваря в 13:00", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Closed(at(today, 13)), today))
+        assertEquals("Затворено · утре 08:00", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Closed(at(today.plusDays(1), 8)), today))
+        assertEquals("Затворено · пет. 08:00", widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Closed(at(today.plusDays(4), 8)), today))
+        val en = app.createConfigurationContext(android.content.res.Configuration(bg.configuration).apply { setLocale(java.util.Locale.ENGLISH) }).resources
+        assertEquals("Closed · Mon 08:00", widgetOpenText(en, org.chyavorec.domain.model.OpenStatus.Closed(at(today.plusDays(7), 8)), today))
+        assertEquals("Closed · tomorrow 08:00", widgetOpenText(en, org.chyavorec.domain.model.OpenStatus.Closed(at(today.plusDays(1), 8)), today))
+        // Отворено / затваря скоро — същите като в приложението.
+        assertEquals(
+            org.chyavorec.app.ui.components.openNowText(bg, org.chyavorec.domain.model.OpenStatus.Open(java.time.LocalTime.of(16, 30)), today),
+            widgetOpenText(bg, org.chyavorec.domain.model.OpenStatus.Open(java.time.LocalTime.of(16, 30)), today),
+        )
+        // Всеки четвърт час от седмицата, с обедна почивка (отваря пак днес) и вграденото работно време.
+        val schedules = listOf(
+            listOf("Понеделник – петък: 08:00 – 12:00 и 13:00 – 17:00", "Събота: 09:00 – 13:00"),
+            app.getString(R.string.contacts_fallback_hours).lines(),
+        )
+        for (lines in schedules) {
+            val hours = assertNotNull(org.chyavorec.domain.model.OpeningHours.parse(lines))
+            var t = Instant.parse("2026-10-19T00:00:00Z")
+            repeat(7 * 24 * 4) {
+                for (res in listOf(bg, en)) {
+                    val zoned = t.atZone(org.chyavorec.domain.model.OpeningHours.ZONE)
+                    val text = assertNotNull(widgetOpenText(res, hours.status(zoned), zoned.toLocalDate()))
+                    assertTrue(text.length <= WIDGET_OPEN_MAX_CHARS, "„$text“ (${text.length}) в $t")
+                }
+                t = t.plusSeconds(15 * 60)
+            }
+        }
+        // Най-дългият (днес, след обедната почивка) се събира до бутоните на 4×2 с цялото име.
+        for (text in listOf("Затворено · отваря в 13:00", "Затваря скоро — до 16:30")) {
+            val v = layOut(WidgetViews.build(app, signedOutState().copy(open = WidgetOpen(text, R.drawable.widget_dot_closed)), WidgetViews.FullWideSize), 345, 140)
+            assertEquals("Читалище Яворец", v.text(R.id.widget_title))
+            assertEquals(0, v.findViewById<TextView>(R.id.widget_open_text).layout.getEllipsisCount(0), text)
+        }
     }
 
     /** Една аларма (без будене, с прозорец) за следващата смяна — не периодично будене; отменя се. */
@@ -800,6 +845,12 @@ class ChitalishteWidgetTest {
     @Test fun shotBookLarge() = shot(
         "97-widget-book-3x2",
         BookWidgetViews.build(app, BookWidgetState(BookPick(42, "Под игото", "Иван Вазов", udcSection = 8)), SizeF(250f, 200f)), 260, 200,
+    )
+
+    /** 4×2 с цялото име и най-дългия кратък надпис (затворено, отваря пак днес). */
+    @Test fun shotSignedOutReopensToday() = shot(
+        "93-widget-wide-signed-out-345",
+        WidgetViews.build(app, signedOutState().copy(open = WidgetOpen("Затворено · отваря в 13:00", R.drawable.widget_dot_closed)), WidgetViews.FullWideSize), 345, 140,
     )
 
     @Config(qualifiers = "+night")
