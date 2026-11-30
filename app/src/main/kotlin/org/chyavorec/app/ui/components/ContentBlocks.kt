@@ -118,6 +118,7 @@ fun ContentBlocksView(
                     Spacer(Modifier.width(8.dp))
                     Text(block.text.ifBlank { openFileLabel })
                 }
+                is ContentBlock.Stats -> ContentStats(block.items, Modifier.padding(vertical = 4.dp))
             }
         }
     }

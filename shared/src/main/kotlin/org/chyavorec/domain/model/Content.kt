@@ -28,7 +28,18 @@ sealed interface ContentBlock {
     /** Бутон/връзка към файл или външен ресурс (напр. PDF документ). */
     @Serializable
     data class LinkButton(val text: String, val url: String) : ContentBlock
+
+    /**
+     * Броячите от страница на сайта („1922 · Година на основаване“, „7200+ · Тома в библиотеката“):
+     * число и надпис по двойки — рисуват се като малки карти, а не като слепен текст.
+     */
+    @Serializable
+    data class Stats(val items: List<Stat>) : ContentBlock
 }
+
+/** Един брояч: [value] — числото (с наставката от сайта, напр. „7200+“), [label] — надписът под него. */
+@Serializable
+data class Stat(val value: String, val label: String)
 
 @Serializable
 data class TextRun(
@@ -46,5 +57,6 @@ fun List<ContentBlock>.plainText(): String = joinToString("\n") { block ->
         is ContentBlock.Quote -> block.text
         is ContentBlock.LinkButton -> block.text
         is ContentBlock.Image -> block.caption.orEmpty()
+        is ContentBlock.Stats -> block.items.joinToString("\n") { "${it.value} ${it.label}" }
     }
 }

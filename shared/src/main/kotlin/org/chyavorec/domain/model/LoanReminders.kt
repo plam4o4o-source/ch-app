@@ -99,16 +99,25 @@ object LoanReminderPlan {
 
     /**
      * Срокът е в почивен ден на библиотеката: [dueDay] — денят на срока; [returnBy] — последното
-     * затваряне преди него (напр. четвъртък 16:30), ако още не е минало към [now].
+     * затваряне преди него (напр. четвъртък 16:30), ако още не е минало към [now];
+     * [returnByToday] — това затваряне е днес („върни книгата до днес 16:00“).
      */
-    data class ClosedDue(val dueDay: DayOfWeek, val returnBy: LocalDateTime?)
+    data class ClosedDue(val dueDay: DayOfWeek, val returnBy: LocalDateTime?, val returnByToday: Boolean = false)
 
-    /** Бележка за известието, ако [dueOn] е почивен ден (иначе и без работно време — `null`). */
+    /** Бележка за известието (и списъка „Моите книги“), ако [dueOn] е почивен ден (иначе и без работно време — `null`). */
     fun closedDue(dueOn: LocalDate, now: Instant, hours: OpeningHours?, zone: ZoneId = ZONE): ClosedDue? {
         if (hours == null || hours.isOpenOn(dueOn)) return null
         val local = now.atZone(zone).toLocalDateTime()
-        return ClosedDue(dueOn.dayOfWeek, hours.lastClosingBefore(dueOn)?.takeIf { it.isAfter(local) })
+        val by = hours.lastClosingBefore(dueOn)?.takeIf { it.isAfter(local) }
+        return ClosedDue(dueOn.dayOfWeek, by, returnByToday = by?.toLocalDate() == local.toLocalDate())
     }
+
+    /**
+     * Същата бележка за списъка със заети книги: само за срок, който още не е минал към [now]
+     * (просрочената книга няма „върни до …“).
+     */
+    fun closedDueAhead(dueOn: LocalDate, now: Instant, hours: OpeningHours?, zone: ZoneId = ZONE): ClosedDue? =
+        if (dueOn.isBefore(now.atZone(zone).toLocalDate())) null else closedDue(dueOn, now, hours, zone)
 }
 
 /**

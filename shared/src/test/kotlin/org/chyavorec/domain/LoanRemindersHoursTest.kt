@@ -77,6 +77,25 @@ class LoanRemindersHoursTest {
         assertEquals(LoanReminderPlan.ClosedDue(DayOfWeek.SATURDAY, null), LoanReminderPlan.closedDue(d(28), sofia(d(28), 10), fallback, zone))
     }
 
+    @Test fun lastOpenDayTodayIsMarked() {
+        // Петък сутрин, срок в събота: „до днес 16:00“.
+        val today = LoanReminderPlan.closedDue(d(28), sofia(d(27), 10), fallback, zone)
+        assertEquals(LoanReminderPlan.ClosedDue(DayOfWeek.SATURDAY, LocalDateTime.of(2026, 11, 27, 16, 0), returnByToday = true), today)
+        // Четвъртък — петък е утре, не днес.
+        assertEquals(false, LoanReminderPlan.closedDue(d(28), sofia(d(26), 10), fallback, zone)?.returnByToday)
+        // Петък след затварянето — „до днес“ вече е минало.
+        assertEquals(LoanReminderPlan.ClosedDue(DayOfWeek.SATURDAY, null), LoanReminderPlan.closedDue(d(28), sofia(d(27), 17), fallback, zone))
+    }
+
+    @Test fun listNoteOnlyForDueDatesAhead() {
+        // Просрочена книга (срокът в събота е минал) — без „библиотеката не работи“.
+        assertNull(LoanReminderPlan.closedDueAhead(d(28), sofia(d(30), 10), fallback, zone))
+        // Срокът е днес (неделя) — още е в сила.
+        assertEquals(DayOfWeek.SUNDAY, LoanReminderPlan.closedDueAhead(d(29), sofia(d(29), 10), fallback, zone)?.dueDay)
+        assertEquals(LocalDateTime.of(2026, 11, 27, 16, 0), LoanReminderPlan.closedDueAhead(d(28), sofia(d(20), 10), fallback, zone)?.returnBy)
+        assertNull(LoanReminderPlan.closedDueAhead(d(27), sofia(d(20), 10), fallback, zone))
+    }
+
     @Test fun noNoteOnOpenDayOrUnknownHours() {
         assertNull(LoanReminderPlan.closedDue(d(27), sofia(d(25), 10), fallback, zone))
         assertNull(LoanReminderPlan.closedDue(d(28), sofia(d(26), 10), null, zone))

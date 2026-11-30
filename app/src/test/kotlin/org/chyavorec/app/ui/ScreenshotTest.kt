@@ -371,14 +371,16 @@ class ScreenshotTest {
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     SectionLabel("Начало", Modifier.padding(start = 20.dp))
-                    LoanDueCard(LoanSummary.of(list.drop(2) + list.first(), today)!!, onClick = {}, modifier = Modifier.padding(horizontal = 16.dp))
-                    LoanDueCard(LoanSummary.of(list, today)!!, onClick = {}, modifier = Modifier.padding(horizontal = 16.dp))
+                    LoanDueCard(LoanSummary.of(list.drop(2) + list.first(), today)!!, onClick = {}, modifier = Modifier.padding(horizontal = 16.dp), closedNote = null)
+                    LoanDueCard(LoanSummary.of(list, today)!!, onClick = {}, modifier = Modifier.padding(horizontal = 16.dp), closedNote = null)
                     SectionLabel("Моите книги", Modifier.padding(start = 20.dp, top = 8.dp))
                     Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         list.forEachIndexed { i, loan ->
                             LoanCard(
                                 loan, calc, today, stale = false, serverRenews = true,
                                 renewing = i == 2, onRenew = {}, onOpen = {},
+                                // „Бай Ганьо“ е до събота 07.11 — почивен ден (бележката, както в „Моите книги“).
+                                closedNote = if (i == 2) "В събота библиотеката не работи — върни книгата до петък 16:00" else null,
                             )
                         }
                     }

@@ -383,6 +383,13 @@
     <string name="greeting_wish_unification">Unity makes strength. Happy holiday to all Bulgarians!</string>
     <string name="greeting_wish_winter">From today the days grow longer. May light and warmth be with you.</string>
     <string name="guest_card_hint">This is how your card will look</string>
+    <string name="guest_history_text">Once you sign in, your reading history, similar books and reading diary are here — your ratings stay on your phone.</string>
+    <string name="guest_history_title">Sign in to see what you’ve read</string>
+    <string name="guest_loans_text">Once you sign in, your borrowed books and their due dates are here — with a reminder before the due date and one-tap renewal.</string>
+    <string name="guest_loans_title">Sign in to see your books</string>
+    <string name="guest_membership_text">Once you sign in, your membership of the centre is here — number, validity and a QR code for the desk.</string>
+    <string name="guest_membership_title">Sign in to see your membership</string>
+    <string name="guest_pin_note">Your reader number and PIN come from the library.</string>
     <string name="history_empty">No books read yet</string>
     <string name="history_empty_hint">Returned books will appear here after the library’s next update.</string>
     <string name="history_range">borrowed %1$s · returned %2$s</string>
@@ -498,6 +505,7 @@
     <string name="more_timeline_desc">The history of the centre since 1900</string>
     <string name="my_books">My books</string>
     <string name="my_books_desc">Borrowed books and due dates</string>
+    <string name="my_books_guest_desc">Due dates and renewals · after sign-in</string>
     <string name="my_books_next_due">Next due: %1$s</string>
     <string name="my_card">Library card</string>
     <string name="my_card_add_desc">Add the number from your card</string>
@@ -506,6 +514,7 @@
     <string name="my_history_desc">Your reading history and similar books</string>
     <string name="my_membership">My membership</string>
     <string name="my_membership_desc">Status and validity</string>
+    <string name="my_membership_guest_desc">Status and validity · after sign-in</string>
     <string name="my_notifications">Notifications</string>
     <string name="my_notifications_desc">Choose which: due dates, events, news</string>
     <string name="my_profile">My profile</string>
@@ -555,6 +564,7 @@
     <string name="notif_action_route">Directions</string>
     <string name="notif_due_closed_day">%1$s the library is closed</string>
     <string name="notif_due_closed_return_by">%1$s the library is closed — return the book by %2$s %3$s</string>
+    <string name="notif_due_closed_return_today">%1$s the library is closed — return the book by %2$s today</string>
     <string name="notif_due_on">%1$s — due %2$s</string>
     <string name="notif_due_soon">Due date approaching</string>
     <string name="notif_due_today">Due back today</string>

@@ -67,14 +67,24 @@ object ReadingDiary {
     /** Колко дни след връщането „Хареса ли ти?“ се предлага в историята (по-старите — само от страницата на книгата). */
     const val PROMPT_DAYS = 30L
 
-    /** Най-много книги наведнъж с въпрос „Хареса ли ти?“ в историята — не повече, за да не досажда. */
+    /**
+     * Въпросът „Хареса ли ти?“ в историята е само за последните [MAX_PROMPTS] върнати книги (до
+     * [PROMPT_DAYS] дни); по-старите неоценени остават без въпрос — оценяват се от страницата на книгата.
+     */
     const val MAX_PROMPTS = 3
 
     /**
+     * Колко въпроса се виждат наведнъж: един — иначе последните върнати книги, които стоят една под
+     * друга, получават еднакви карти една след друга. След отговор (оценка или „Не сега“) въпросът
+     * минава към следващата от последните [MAX_PROMPTS].
+     */
+    const val PROMPTS_AT_ONCE = 1
+
+    /**
      * Записите от [history] (по `loanId`), при които в историята се показва въпросът „Хареса ли ти?“:
-     * върната книга до [PROMPT_DAYS] дни назад, за която още НЕ е питано ([entries] няма запис — нито
-     * оценка, нито „Не сега“), най-много [MAX_PROMPTS], най-скоро върнатите първи. Една книга
-     * (ключ) — един въпрос, колкото и пъти да е заемана.
+     * сред последните [MAX_PROMPTS] върнати книги (до [PROMPT_DAYS] дни назад, най-скоро върнатите
+     * първи) — тези, за които още НЕ е питано ([entries] няма запис — нито оценка, нито „Не сега“),
+     * най-много [PROMPTS_AT_ONCE]. Една книга (ключ) — едно място и един въпрос, колкото и пъти да е заемана.
      */
     fun promptLoanIds(history: List<HistoryItem>, entries: Collection<DiaryEntry>, today: LocalDate): Set<String> {
         val asked = entries.mapTo(HashSet()) { it.bookKey }
@@ -83,8 +93,10 @@ object ReadingDiary {
             .mapNotNull { h -> returnedOn(h)?.let { h to it } }
             .filter { (_, d) -> !d.isAfter(today) && !d.isBefore(today.minusDays(PROMPT_DAYS)) }
             .sortedWith(compareByDescending<Pair<HistoryItem, LocalDate>> { it.second }.thenBy { it.first.loanId })
-            .filter { (h, _) -> bookKey(h.title, h.author).let { it !in asked && seen.add(it) } }
+            .filter { (h, _) -> seen.add(bookKey(h.title, h.author)) }
             .take(MAX_PROMPTS)
+            .filter { (h, _) -> bookKey(h.title, h.author) !in asked }
+            .take(PROMPTS_AT_ONCE)
             .mapTo(LinkedHashSet()) { it.first.loanId }
     }
 

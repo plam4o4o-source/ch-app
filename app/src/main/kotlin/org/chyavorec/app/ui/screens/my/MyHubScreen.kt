@@ -154,10 +154,13 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                     navigate(Routes.CARD)
                 })
                 // Влязъл читател — следващият срок / просрочените (от кеша); иначе общото описание.
-                add(TileItem(FolkIcons.Books, stringResource(R.string.my_books), booksLine ?: stringResource(R.string.my_books_desc)) { navigate(Routes.LOANS) })
+                // Без вход описанието казва, че плочката иска вход („… · след вход“) — вътре е поканата.
+                val booksDesc = booksLine ?: stringResource(if (signedIn) R.string.my_books_desc else R.string.my_books_guest_desc)
+                add(TileItem(FolkIcons.Books, stringResource(R.string.my_books), booksDesc) { navigate(Routes.LOANS) })
                 // „Искам да прочета“ — и без вход (списъкът е само на устройството).
                 add(TileItem(FolkIcons.Bookmark, stringResource(R.string.want_title), wantToReadTileSubtitle()) { navigate(Routes.WANT_TO_READ) })
-                add(TileItem(FolkIcons.Membership, stringResource(R.string.my_membership), stringResource(R.string.my_membership_desc)) { navigate(Routes.MEMBERSHIP) })
+                add(TileItem(FolkIcons.Membership, stringResource(R.string.my_membership),
+                    stringResource(if (signedIn) R.string.my_membership_desc else R.string.my_membership_guest_desc)) { navigate(Routes.MEMBERSHIP) })
                 if (signedIn) add(TileItem(FolkIcons.History, stringResource(R.string.history_title), stringResource(R.string.my_history_desc)) { navigate(Routes.HISTORY) })
                 if (signedIn) add(TileItem(FolkIcons.Profile, stringResource(R.string.my_profile), stringResource(R.string.my_profile_desc)) { navigate(Routes.PROFILE) })
                 add(TileItem(FolkIcons.Notifications, stringResource(R.string.my_notifications), stringResource(R.string.my_notifications_desc)) { navigate(Routes.NOTIFICATIONS) })

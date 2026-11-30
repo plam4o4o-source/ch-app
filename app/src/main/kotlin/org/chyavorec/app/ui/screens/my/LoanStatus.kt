@@ -48,7 +48,22 @@ import org.chyavorec.app.util.Formatters
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.domain.model.DueStatus
 import org.chyavorec.domain.model.Loan
+import org.chyavorec.domain.model.LoanReminderPlan
+import org.chyavorec.domain.model.OpeningHours
 import org.chyavorec.domain.model.LoanSummary
+import org.chyavorec.app.notifications.LoanReminderWorker
+import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.rememberOpeningHours
+import org.chyavorec.app.ui.theme.LocalExtendedColors
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.outlined.EventBusy
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.delay
+import java.time.Duration
+import java.time.LocalDate
 
 /**
  * Кешираните заемания на влезлия читател — САМО от шифрования кеш, без мрежа
@@ -108,11 +123,52 @@ fun loanSummaryLine(summary: LoanSummary?, loans: List<Loan>?): String? {
 }
 
 /**
- * Картата „Следващ срок / Просрочено“ на „Начало“: една книга и срокът ѝ или броят
- * просрочени. Цялата карта е бутон към „Моите книги“.
+ * Срок в почивен ден на библиотеката: „В събота библиотеката не работи — върни книгата до петък
+ * 16:00“ (същият ред като в напомнянето, [LoanReminderWorker.closedDueNote]); последният работен
+ * ден е днес — „… до днес 16:00“. `null` — денят е работен, срокът е минал или работното време
+ * още се чете. Опреснява се в полунощ и при затварянето в последния работен ден.
  */
 @Composable
-fun LoanDueCard(summary: LoanSummary, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun rememberClosedDueNote(dueOn: LocalDate?, hours: OpeningHours? = rememberOpeningHours()): String? {
+    val c = LocalAppContainer.current
+    val today = rememberToday()
+    val context = LocalContext.current
+    var now by remember(today) { mutableStateOf(c.clock.now()) }
+    val closed = remember(dueOn, hours, now) { dueOn?.let { LoanReminderPlan.closedDueAhead(it, now, hours) } }
+    LaunchedEffect(closed) {
+        val by = closed?.returnBy ?: return@LaunchedEffect
+        val at = by.atZone(LoanReminderPlan.ZONE).toInstant()
+        delay(Duration.between(c.clock.now(), at).toMillis().coerceAtLeast(0L) + 1_000L)
+        now = c.clock.now()
+    }
+    return remember(closed, context) { closed?.let { LoanReminderWorker.closedDueNote(context, it) } }
+}
+
+/**
+ * Редът „библиотеката не работи в деня на срока“ под срока — на картата в „Моите книги“ и на
+ * „Начало“: малка иконка и текст в цвета на предупреждението.
+ */
+@Composable
+internal fun ClosedDueLine(note: String, modifier: Modifier = Modifier, color: Color = LocalExtendedColors.current.warn) {
+    Row(modifier, verticalAlignment = Alignment.Top) {
+        Icon(Icons.Outlined.EventBusy, contentDescription = null, tint = color, modifier = Modifier.padding(top = 1.dp).size(16.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(note, style = MaterialTheme.typography.bodyMedium, color = color)
+    }
+}
+
+/**
+ * Картата „Следващ срок / Просрочено“ на „Начало“: една книга и срокът ѝ или броят
+ * просрочени. Цялата карта е бутон към „Моите книги“. [closedNote] — срокът е в почивен ден
+ * ([rememberClosedDueNote]).
+ */
+@Composable
+fun LoanDueCard(
+    summary: LoanSummary,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    closedNote: String? = rememberClosedDueNote((summary as? LoanSummary.NextDue)?.dueOn),
+) {
     val context = LocalContext.current
     val overdue = summary is LoanSummary.Overdue
     val container = if (overdue) MaterialTheme.colorScheme.errorContainer else MaterialTheme.colorScheme.surfaceContainerHigh
@@ -169,6 +225,7 @@ fun LoanDueCard(summary: LoanSummary, onClick: () -> Unit, modifier: Modifier = 
                                 )
                             }
                         }
+                        closedNote?.let { ClosedDueLine(it, Modifier.padding(top = 4.dp)) }
                     }
                     is LoanSummary.NoDueDate -> Text(
                         pluralStringResource(R.plurals.home_loans_total, summary.total, summary.total),

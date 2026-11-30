@@ -233,6 +233,11 @@ class LoanReminderWorkerTest {
             "Във вторник библиотеката не работи",
             LoanReminderWorker.closedDueNote(bg, LoanReminderPlan.ClosedDue(DayOfWeek.TUESDAY, null)),
         )
+        // Последният работен ден е днес — „до днес“, а не „до петък“.
+        assertEquals(
+            "В събота библиотеката не работи — върни книгата до днес 16:00",
+            LoanReminderWorker.closedDueNote(bg, LoanReminderPlan.ClosedDue(DayOfWeek.SATURDAY, LocalDateTime.of(2026, 10, 23, 16, 0), returnByToday = true)),
+        )
     }
 
     @Test fun disabledLoanNotificationsShowNothing() = runBlocking<Unit> {
