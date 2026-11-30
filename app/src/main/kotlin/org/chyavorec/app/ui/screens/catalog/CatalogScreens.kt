@@ -13,8 +13,6 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import androidx.compose.foundation.clickable
@@ -171,6 +169,9 @@ import org.chyavorec.app.ui.components.LocalEnteringUnseen
 import org.chyavorec.app.ui.components.rememberTabContentReady
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.runtime.IntState
+import androidx.compose.runtime.rememberUpdatedState
 
 @Composable
 fun fieldLabel(f: SearchField): String = stringResource(
@@ -240,12 +241,32 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     val density = LocalDensity.current
     val layoutKey = ListLayoutKey(LocalWindowInfo.current.containerSize.width, density.density, density.fontScale)
     val entering = LocalEnteringUnseen.current
-    var returnStage by remember { mutableIntStateOf(if (entering && rowsReady && vm.returnRows.opened != null) RETURN_FIRST else RETURN_ALL) }
-    if (returnStage != RETURN_ALL) LaunchedEffect(Unit) {
+    val returnStage = remember { mutableIntStateOf(if (entering && rowsReady && vm.returnRows.opened != null) RETURN_FIRST else RETURN_ALL) }
+    if (returnStage.intValue != RETURN_ALL) LaunchedEffect(Unit) {
         // Смяната е в самия кадър (преди композицията му) — редовете са в него, не в следващия.
-        withFrameNanos { returnStage = RETURN_HALF }
-        withFrameNanos { returnStage = RETURN_ALL }
+        withFrameNanos { returnStage.intValue = RETURN_HALF }
+        withFrameNanos { returnStage.intValue = RETURN_ALL }
     }
+    // Отварянето на книга от списъка и празните места при връщане — запомнени функции (най-новите
+    // стойности са в State): ламбдата на реда държи само тях и книгата. Иначе (ламбда с текущото
+    // състояние и подреждането) всяко ново състояние — две на всяка буква в търсенето — строи наново
+    // всички видими редове, вместо да ги прескочи (виж CatalogResultList).
+    val currentLayoutKey = rememberUpdatedState(layoutKey)
+    val currentPage = rememberUpdatedState(state.page)
+    val currentNavigate = rememberUpdatedState(navigate)
+    val openFromList = remember(vm, listState) {
+        { b: CatalogBook ->
+            // Видимите редове сега — за първия кадър при връщане от книгата.
+            val page = currentPage.value
+            val visible = listState.layoutInfo.visibleItemsInfo.mapNotNull { item ->
+                (item.key as? Long)?.let { inv -> page.firstOrNull { it.inv == inv } }?.let { it to item.size }
+            }
+            vm.returnRows.onOpen(b.inv, currentLayoutKey.value, visible)
+            currentNavigate.value(Routes.book(b.inv))
+        }
+    }
+    val standInOf = remember(vm) { { b: CatalogBook -> vm.returnRows.standIn(b, currentLayoutKey.value) } }
+    val loadMore = remember(vm) { { vm.loadMore() } }
     // Заявка от друг екран (скенера): „Търси в каталога“ с предварително попълнен ISBN/заглавие.
     LaunchedEffect(Unit) {
         CatalogSearchRequests.pending.collect { r ->
@@ -381,13 +402,15 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                             modifier = m.focusRequester(searchFocus),
                         )
                     }
+                    // Полетата държат само избраното поле, не цялата заявка: при всяка буква не се строят наново.
+                    val field = q.field
                     val fieldChips: @Composable (Modifier) -> Unit = { m ->
                         LazyRow(m, contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(SearchField.entries) { f ->
                                 FilterChip(
-                                    q.field == f,
+                                    field == f,
                                     onClick = {
-                                        if (q.field != f) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                        if (field != f) haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
                                         vm.setField(f)
                                     },
                                     label = { Text(fieldLabel(f)) },
@@ -409,7 +432,9 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                     AnimatedVisibility(
                         state.suggestions.isNotEmpty() && q.text.length >= 2,
                         enter = if (reduced) EnterTransition.None else fadeIn() + expandVertically(),
-                        exit = if (reduced) ExitTransition.None else fadeOut() + shrinkVertically(),
+                        // Изчезва веднага (напр. „×“): иначе свиването мести списъка няколко кадъра наред, докато
+                        // в него идват новите резултати — всеки кадър го премерва наново.
+                        exit = ExitTransition.None,
                     ) {
                         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(state.suggestions) { s ->
@@ -452,40 +477,17 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                 staggered = staggered,
                             )
                         } else {
-                            LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
-                                item(contentType = "header") { header() }
-                                itemsIndexed(state.page, key = { _, b -> b.inv }, contentType = { _, _ -> "book" }) { i, b ->
-                                    // Махнатите редове (ново търсене при писане, подредба) изчезват веднага, без избледняване:
-                                    // иначе остават в композицията, докато избледнеят, и новите редове не могат да заемат
-                                    // местата им наново (строят се изцяло) — кадърът със сменените резултати е по-дълъг.
-                                    val animation = Modifier.animateItem(fadeOutSpec = null)
-                                    val standIn = if (returnStage == RETURN_FIRST || (returnStage == RETURN_HALF && i % 2 == 1)) vm.returnRows.standIn(b, layoutKey) else null
-                                    if (standIn != null) {
-                                        Spacer(animation.fillMaxWidth().height(with(density) { standIn.toDp() }))
-                                    } else {
-                                        BookListItem(
-                                            b,
-                                            onClick = {
-                                                // Видимите редове сега — за първия кадър при връщане от книгата.
-                                                val page = state.page
-                                                val visible = listState.layoutInfo.visibleItemsInfo.mapNotNull { item ->
-                                                    (item.key as? Long)?.let { inv -> page.firstOrNull { it.inv == inv } }?.let { it to item.size }
-                                                }
-                                                vm.returnRows.onOpen(b.inv, layoutKey, visible)
-                                                navigate(Routes.book(b.inv))
-                                            },
-                                            modifier = animation.animateEntrance(i, maxStaggered = staggered),
-                                        )
-                                    }
-                                }
-                                if (state.canLoadMore) {
-                                    item(contentType = "more") {
-                                        OutlinedButton(onClick = vm::loadMore, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-                                            Text(stringResource(R.string.action_load_more))
-                                        }
-                                    }
-                                }
-                            }
+                            CatalogResultList(
+                                page = state.page,
+                                canLoadMore = state.canLoadMore,
+                                listState = listState,
+                                header = header,
+                                staggered = staggered,
+                                returnStage = returnStage,
+                                standIn = standInOf,
+                                onOpen = openFromList,
+                                onLoadMore = loadMore,
+                            )
                         }
                     }
                 }
@@ -514,9 +516,55 @@ fun CatalogScreen(navigate: (String) -> Unit) {
 }
 
 /** Назад от книга: в първия кадър само редът ѝ, после всеки втори от другите, после всички (виж [CatalogScreen]). */
-private const val RETURN_FIRST = 0
-private const val RETURN_HALF = 1
-private const val RETURN_ALL = 2
+internal const val RETURN_FIRST = 0
+internal const val RETURN_HALF = 1
+internal const val RETURN_ALL = 2
+
+/**
+ * Списъкът с резултатите в каталога. Прескача се цял, когато страницата е същата (нова заявка със
+ * същите резултати — напр. още една буква, преди търсенето да е свършило), а при нова страница —
+ * редовете със същата книга: [onOpen] и [standIn] трябва да са едни и същи (запомнени) функции, а
+ * ламбдата на реда държи само тях и книгата. [returnStage] — етапът при връщане от книга (RETURN_*):
+ * [standIn] дава височината (px) на празното място вместо реда или null. [row] — самият ред (за тестове).
+ */
+@Composable
+internal fun CatalogResultList(
+    page: List<CatalogBook>,
+    canLoadMore: Boolean,
+    listState: LazyListState,
+    header: @Composable () -> Unit,
+    staggered: Int,
+    returnStage: IntState,
+    standIn: (CatalogBook) -> Int?,
+    onOpen: (CatalogBook) -> Unit,
+    onLoadMore: () -> Unit,
+    row: @Composable (CatalogBook, () -> Unit, Modifier) -> Unit = { b, onClick, m -> BookListItem(b, onClick, m) },
+) {
+    val density = LocalDensity.current
+    LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
+        item(contentType = "header") { header() }
+        itemsIndexed(page, key = { _, b -> b.inv }, contentType = { _, _ -> "book" }) { i, b ->
+            // Махнатите редове (ново търсене при писане, подредба) изчезват веднага, без избледняване:
+            // иначе остават в композицията, докато избледнеят, и новите редове не могат да заемат
+            // местата им наново (строят се изцяло) — кадърът със сменените резултати е по-дълъг.
+            val animation = Modifier.animateItem(fadeOutSpec = null)
+            val stage = returnStage.intValue
+            val standInPx = if (stage == RETURN_FIRST || (stage == RETURN_HALF && i % 2 == 1)) standIn(b) else null
+            if (standInPx != null) {
+                Spacer(animation.fillMaxWidth().height(with(density) { standInPx.toDp() }))
+            } else {
+                row(b, { onOpen(b) }, animation.animateEntrance(i, maxStaggered = staggered))
+            }
+        }
+        if (canLoadMore) {
+            item(contentType = "more") {
+                OutlinedButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                    Text(stringResource(R.string.action_load_more))
+                }
+            }
+        }
+    }
+}
 
 /**
  * Ред в каталога (~80 dp). Наличността е тиха: при налична книга — точка и „налична“
