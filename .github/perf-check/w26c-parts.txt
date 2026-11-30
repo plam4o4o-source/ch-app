@@ -1,0 +1,4 @@
+# Parts of the next run (one emulator job each); empty = publish the notes only.
+# w26a* — guest, gallery counts, About, article, timeline, theme reveal, catalogue search (API 33 also A/B on 1.2.43)
+# w26b* — English tour + Cyrillic scan, font 1.5 English, tablet Home; w26w* — widgets and the opening-hours alarm
+w26a33 w26a36x w26b33 w26b36x w26w33 w26w36x
