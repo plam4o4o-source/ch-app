@@ -1,0 +1,127 @@
+diff --git a/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt b/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt
+index 311d439b..ec9b0a16 100644
+--- a/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt
++++ b/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt
+@@ -49,6 +49,7 @@ class MainActivity : ComponentActivity() {
+     }
+ 
+     override fun onCreate(savedInstanceState: Bundle?) {
++        W29.flags = intent?.getStringExtra("w29").orEmpty() // W29 DEBUG ONLY (debug/w29-type)
+         val splash = installSplashScreen()
+         super.onCreate(savedInstanceState)
+         // Кратък splash: държим го само докато настройките се заредят (милисекунди).
+diff --git a/app/src/main/kotlin/org/chyavorec/app/W29.kt b/app/src/main/kotlin/org/chyavorec/app/W29.kt
+new file mode 100644
+index 00000000..91cae5dd
+--- /dev/null
++++ b/app/src/main/kotlin/org/chyavorec/app/W29.kt
+@@ -0,0 +1,17 @@
++package org.chyavorec.app
++
++/**
++ * W29 DEBUG ONLY (branch debug/w29-type, emulator builds, never released): test switches from the launch
++ * intent (`am start --es w29 fo,sx`), read in MainActivity.onCreate; A/B of variants in one APK.
++ */
++object W29 {
++    @Volatile @JvmField var flags: String = ""
++
++    fun has(flag: String): Boolean = flags.split(',').contains(flag)
++
++    /** A zero-length trace marker (counted per interaction on the host). */
++    @JvmStatic fun mark(name: String) {
++        android.os.Trace.beginSection(name)
++        android.os.Trace.endSection()
++    }
++}
+diff --git a/app/src/main/kotlin/org/chyavorec/app/ui/screens/catalog/CatalogScreens.kt b/app/src/main/kotlin/org/chyavorec/app/ui/screens/catalog/CatalogScreens.kt
+index 878f185d..3bd5f27c 100644
+--- a/app/src/main/kotlin/org/chyavorec/app/ui/screens/catalog/CatalogScreens.kt
++++ b/app/src/main/kotlin/org/chyavorec/app/ui/screens/catalog/CatalogScreens.kt
+@@ -236,10 +236,15 @@ fun CatalogScreen(navigate: (String) -> Unit) {
+     // следващите два кадъра (през ред). Иначе и тук целият екран се строи в един кадър от 35–45 ms.
+     // Екранът почти не се вижда в началото на прехода (fadeIn от 0: под 3 % в третия кадър), затова не
+     // се забелязва; при жеста „назад“ (вижда се веднага) — без отлагане.
++    org.chyavorec.app.W29.mark("w29 scr") // W29 DEBUG ONLY
++    // W29 DEBUG ONLY: nr — without the return-rows bookkeeping (no window size read, no stand-ins, onClick only navigates);
++    // old — the list rows exactly as in 1.2.42 (nr + animateItem() with the fade out); fo — only the fade out restored.
++    val w29NoRet = org.chyavorec.app.W29.has("nr") || org.chyavorec.app.W29.has("old")
++    val w29Fade = org.chyavorec.app.W29.has("fo") || org.chyavorec.app.W29.has("old")
+     val density = LocalDensity.current
+-    val layoutKey = ListLayoutKey(LocalWindowInfo.current.containerSize.width, density.density, density.fontScale)
++    val layoutKey = if (w29NoRet) W29_KEY else ListLayoutKey(LocalWindowInfo.current.containerSize.width, density.density, density.fontScale)
+     val entering = LocalEnteringUnseen.current
+-    var returnStage by remember { mutableIntStateOf(if (entering && rowsReady && vm.returnRows.opened != null) RETURN_FIRST else RETURN_ALL) }
++    var returnStage by remember { mutableIntStateOf(if (!w29NoRet && entering && rowsReady && vm.returnRows.opened != null) RETURN_FIRST else RETURN_ALL) }
+     if (returnStage != RETURN_ALL) LaunchedEffect(Unit) {
+         // Смяната е в самия кадър (преди композицията му) — редовете са в него, не в следващия.
+         withFrameNanos { returnStage = RETURN_HALF }
+@@ -323,6 +328,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
+                     scrollBehavior = if (compactHeight) barScroll else null,
+                     expandedHeight = if (compactHeight) 56.dp else TopAppBarDefaults.TopAppBarExpandedHeight,
+                     actions = {
++                        org.chyavorec.app.W29.mark("w29 bar") // W29 DEBUG ONLY
+                         SurpriseButton(onClick = roll)
+                         IconButton(onClick = {
+                             haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+@@ -359,6 +365,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
+             LeafRefreshBox(state.engine.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
+                 Column(Modifier.fillMaxSize()) {
+                     val searchField: @Composable (Modifier) -> Unit = { m ->
++                        org.chyavorec.app.W29.mark("w29 sin") // W29 DEBUG ONLY
+                         SearchInput(
+                             value = q.text,
+                             onValueChange = vm::setText,
+@@ -383,6 +390,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
+                     val fieldChips: @Composable (Modifier) -> Unit = { m ->
+                         LazyRow(m, contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                             items(SearchField.entries) { f ->
++                                org.chyavorec.app.W29.mark("w29 chip") // W29 DEBUG ONLY
+                                 FilterChip(
+                                     q.field == f,
+                                     onClick = {
+@@ -408,8 +416,10 @@ fun CatalogScreen(navigate: (String) -> Unit) {
+                     AnimatedVisibility(
+                         state.suggestions.isNotEmpty() && q.text.length >= 2,
+                         enter = if (reduced) EnterTransition.None else fadeIn() + expandVertically(),
+-                        exit = if (reduced) ExitTransition.None else fadeOut() + shrinkVertically(),
++                        // W29 DEBUG ONLY: sx — the suggestions row leaves without an animation
++                        exit = if (reduced || org.chyavorec.app.W29.has("sx")) ExitTransition.None else fadeOut() + shrinkVertically(),
+                     ) {
++                        org.chyavorec.app.W29.mark("w29 sug") // W29 DEBUG ONLY
+                         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                             items(state.suggestions) { s ->
+                                 SuggestionChip(onClick = { vm.setText(s) }, label = { Text(s, maxLines = 1, overflow = TextOverflow.Ellipsis) })
+@@ -457,9 +467,13 @@ fun CatalogScreen(navigate: (String) -> Unit) {
+                                     // Махнатите редове (ново търсене при писане, подредба) изчезват веднага, без избледняване:
+                                     // иначе остават в композицията, докато избледнеят, и новите редове не могат да заемат
+                                     // местата им наново (строят се изцяло) — кадърът със сменените резултати е по-дълъг.
+-                                    val animation = Modifier.animateItem(fadeOutSpec = null)
++                                    org.chyavorec.app.W29.mark("w29 item") // W29 DEBUG ONLY
++                                    val animation = if (w29Fade) Modifier.animateItem() else Modifier.animateItem(fadeOutSpec = null)
+                                     val standIn = if (returnStage == RETURN_FIRST || (returnStage == RETURN_HALF && i % 2 == 1)) vm.returnRows.standIn(b, layoutKey) else null
+-                                    if (standIn != null) {
++                                    if (w29NoRet) {
++                                        // W29 DEBUG ONLY: the row as in 1.2.42 (onClick only navigates)
++                                        BookListItem(b, onClick = { navigate(Routes.book(b.inv)) }, modifier = animation.animateEntrance(i, maxStaggered = staggered))
++                                    } else if (standIn != null) {
+                                         Spacer(animation.fillMaxWidth().height(with(density) { standIn.toDp() }))
+                                     } else {
+                                         BookListItem(
+@@ -516,6 +530,8 @@ fun CatalogScreen(navigate: (String) -> Unit) {
+ private const val RETURN_FIRST = 0
+ private const val RETURN_HALF = 1
+ private const val RETURN_ALL = 2
++/** W29 DEBUG ONLY: a fixed layout key for the variants without the return-rows bookkeeping. */
++private val W29_KEY = ListLayoutKey(0, 1f, 1f)
+ 
+ /**
+  * Ред в каталога (~80 dp). Наличността е тиха: при налична книга — точка и „налична“
+@@ -524,6 +540,8 @@ private const val RETURN_ALL = 2
+  */
+ @Composable
+ fun BookListItem(b: CatalogBook, onClick: () -> Unit, modifier: Modifier = Modifier) {
++    org.chyavorec.app.W29.mark("w29 row") // W29 DEBUG ONLY: the row composed (not skipped)
++    remember { org.chyavorec.app.W29.mark("w29 fresh"); 0 } // W29 DEBUG ONLY: a new (or reused) row composition
+     val available = b.status == BookStatus.AVAILABLE
+     Row(
+         modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 6.dp),

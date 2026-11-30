@@ -1,23 +1,22 @@
-name: Emulator A/B of the slow frames after 1.2.40 (temporary)
-# ВРЕМЕННО (клон debug/w27-cat): бавните кадри след 1.2.40 — назад от книга, влизането в разделите, писането в
-# търсенето на каталога, „Покажи още“, превъртане. Резултатите — в клона emulator-results, папка $V (нов commit
-# върху върха; без force). Частите са в .github/perf-check/w28.sh, анализът — w28.py (върху w27.py).
-# Пуска се САМО при push в debug/w27-cat.
+name: Emulator A/B of typing in the catalogue search after 1.2.43 (temporary)
+# ВРЕМЕННО (клон debug/w29-type): писането в търсенето на каталога след 1.2.43 (и „×“, назад от книга).
+# Резултатите — в клона emulator-results, папка $V (нов commit върху върха; без force). Частите са в
+# .github/perf-check/w29.sh, анализът — w29.py (върху w27.py). Пуска се САМО при push в debug/w29-type.
 #   app.apk      — prodRelease (minified) x86_64 от NEW_REF (+ NEW_PATCH, ако е зададен: САМО ЗА ОТЛАДКА, вариантите
 #                  зад флагове при пускане), org.chyavorec.app, временен ключ
 #   app-base.apk — prodRelease от BASE_REF, org.chyavorec.app.b
-# Кои части се пускат: .github/perf-check/w28-parts.txt (празен — само публикуване на бележките).
+# Кои части се пускат: .github/perf-check/w29-parts.txt (празен — само публикуване на бележките).
 on:
   push:
-    branches: [debug/w27-cat]
+    branches: [debug/w29-type]
     paths: [.github/workflows/perf-check.yml, .github/perf-check/**]
 permissions:
   contents: read
 env:
-  NEW_REF: 7abd0937096d1370b592cf3ad5155b2990b54ca2
-  NEW_PATCH: ""
+  NEW_REF: 474be274b3869c0daf85c66586bd45556bf2b606
+  NEW_PATCH: w29-exp.patch
   BASE_REF: 5a145786be4860151a4345077f12b304ac3ca2b8
-  V: v142perf
+  V: v143type
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -28,9 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w28-parts.txt)
+        name: Parts of this run (from w29-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w28-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w29-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -83,8 +82,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.40", vc: "2000200", suffix: "" }
-          - { app: base, vname: "1.2.40", vc: "2000200", suffix: ".b" }
+          - { app: new, vname: "1.2.43", vc: "2000200", suffix: "" }
+          - { app: base, vname: "1.2.43", vc: "2000200", suffix: ".b" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -267,13 +266,13 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Slow frames after 1.2.40: NEW (${NEW_REF:0:8}${NEW_PATCH:+ + $NEW_PATCH}) against BASE (${BASE_REF:0:8}), emulator A/B"
+              echo "# Typing in the catalogue search after 1.2.43: NEW (${NEW_REF:0:8}${NEW_PATCH:+ + $NEW_PATCH}) against BASE (${BASE_REF:0:8}), emulator A/B"
               echo
-              cat "$W/.github/perf-check/w28-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w29-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
-              echo "debug/w27-cat (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Per-part table: <part>/table.md; screen recordings as frames in <part>/frames/<name>/ and contact sheets in <part>/sheets/. The previous A/B: [../v139fix/index.md](../v139fix/index.md)."
+              echo "debug/w29-type (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Per-part table: <part>/table.md; screen recordings as frames in <part>/frames/<name>/ and contact sheets in <part>/sheets/. The previous A/B: [../v142perf/index.md](../v142perf/index.md)."
               echo; echo "| part | status |"; echo "|---|---|"
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
@@ -285,7 +284,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "slow frames after 1.2.40 (back from a book, tab entries, catalogue typing, load more, fling), main-thread CPU per frame, API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "typing in the catalogue search after 1.2.43 (and ×, back from a book), main-thread CPU per frame, API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }

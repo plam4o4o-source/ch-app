@@ -1,0 +1,2 @@
+# Parts of the next run (one emulator job each); empty = publish the notes only.
+ya33 ya36x ys33 ys36x yb33 yb36x
