@@ -121,6 +121,7 @@ import org.chyavorec.app.ui.screens.events.eventsViewModel
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.Intents
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.domain.model.NewsArticle
 import org.chyavorec.app.ui.share.ShareImageRequest
 import org.chyavorec.app.ui.share.rememberShareImageState
@@ -218,7 +219,7 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
                             colors = appFilterChipColors())
                     }
                     items(ui.categories) { c ->
-                        FilterChip(ui.filter.category == c, onClick = { tick(); vm.setCategory(if (ui.filter.category == c) null else c) }, label = { Text(c) }, colors = appFilterChipColors())
+                        FilterChip(ui.filter.category == c, onClick = { tick(); vm.setCategory(if (ui.filter.category == c) null else c) }, label = { Text(rememberDataLabels().category(c)) }, colors = appFilterChipColors())
                     }
                 }
                 SyncBanner(ui.state.fromCache, ui.state.syncedAt, ui.state.refreshError)
@@ -339,8 +340,10 @@ private fun FeaturedNews(a: NewsArticle, onClick: () -> Unit) {
 @Composable
 private fun MetaLine(category: String?, publishedAtMillis: Long?) {
     val context = LocalContext.current
-    val text = remember(category, publishedAtMillis, context) {
-        listOfNotNull(category?.uppercase(), Formatters.millisDate(context, publishedAtMillis)).joinToString("  ·  ")
+    // Разделът е от сайта — на английски познатите се превеждат.
+    val labels = rememberDataLabels()
+    val text = remember(category, publishedAtMillis, context, labels) {
+        listOfNotNull(category?.let(labels::category)?.uppercase(), Formatters.millisDate(context, publishedAtMillis)).joinToString("  ·  ")
     }
     if (text.isEmpty()) return
     Text(text, style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold)

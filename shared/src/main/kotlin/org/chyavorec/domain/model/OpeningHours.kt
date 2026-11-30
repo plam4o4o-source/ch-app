@@ -85,6 +85,31 @@ data class OpeningHours(val week: Map<DayOfWeek, List<OpenInterval>>) {
         return next.atZone(ZONE).toInstant()
     }
 
+    /**
+     * Седмицата като редове за показване — „Monday – Thursday: 08:00 – 16:30“: поредните дни с
+     * еднакви часове са в един ред, почивните — с [closed]. [dayNames] — понеделник…неделя на
+     * езика на интерфейса (така английският интерфейс не показва дните от сайта на български).
+     */
+    fun displayLines(dayNames: List<String>, closed: String): List<String> {
+        val days = DayOfWeek.entries
+        fun name(d: DayOfWeek) = dayNames.getOrNull(d.value - 1)?.trim()?.ifEmpty { null } ?: d.name
+        val out = mutableListOf<String>()
+        var i = 0
+        while (i < days.size) {
+            val hours = intervalsOn(days[i])
+            var j = i
+            while (j + 1 < days.size && intervalsOn(days[j + 1]) == hours) j++
+            val label = if (j == i) name(days[i]) else "${name(days[i])} – ${name(days[j])}"
+            val text = if (hours.isEmpty()) closed else hours.joinToString(", ") { "${clock(it.from)} – ${clock(it.until)}" }
+            out += "$label: $text"
+            i = j + 1
+        }
+        return out
+    }
+
+    private fun clock(t: LocalTime): String =
+        if (t == LocalTime.MAX) "24:00" else String.format(java.util.Locale.ROOT, "%02d:%02d", t.hour, t.minute)
+
     companion object {
         /** Работното време на библиотеката е по българско време. */
         val ZONE: ZoneId = ZoneId.of("Europe/Sofia")

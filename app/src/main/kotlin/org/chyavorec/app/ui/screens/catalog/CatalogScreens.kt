@@ -150,6 +150,7 @@ import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.screens.home.BookRow
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.Intents
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.util.UdcLabels
 import org.chyavorec.app.util.udcSectionName
 import org.chyavorec.core.AppError
@@ -536,7 +537,8 @@ fun BookListItem(b: CatalogBook, onClick: () -> Unit, modifier: Modifier = Modif
             if (b.author.isNotBlank()) {
                 Text(b.author, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            val meta = listOf(b.year, b.docType, b.department).filter { it.isNotBlank() }.joinToString(" · ")
+            val labels = rememberDataLabels()
+            val meta = listOf(b.year, labels.docType(b.docType), labels.department(b.department)).filter { it.isNotBlank() }.joinToString(" · ")
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (available) {
                     val ok = LocalExtendedColors.current.ok
@@ -564,12 +566,14 @@ private fun FiltersSheet(state: CatalogUiState, onDismiss: () -> Unit, onChange:
                 TextButton(onClick = onClear, enabled = q.hasFilters) { Text(stringResource(R.string.action_clear_filters)) }
             }
             OnlyAvailableRow(q.onlyAvailable) { v -> onChange { it.copy(onlyAvailable = v) } }
-            FacetGroup(stringResource(R.string.filter_doc_type), facets.docTypes, q.docType) { v -> onChange { it.copy(docType = v) } }
+            // Стойностите са от каталога (на български) — на английски се показват преведени познатите.
+            val labels = rememberDataLabels()
+            FacetGroup(stringResource(R.string.filter_doc_type), facets.docTypes, q.docType, label = labels::docType) { v -> onChange { it.copy(docType = v) } }
             val res = LocalResources.current
             FacetGroup(stringResource(R.string.filter_genre), facets.udcSections.map { it.toString() }, q.udcSection?.toString(),
                 label = { res.getString(UdcLabels.res(it.toInt())) }) { v -> onChange { it.copy(udcSection = v?.toInt()) } }
-            FacetGroup(stringResource(R.string.filter_department), facets.departments, q.department) { v -> onChange { it.copy(department = v) } }
-            FacetGroup(stringResource(R.string.filter_language), facets.languages, q.language) { v -> onChange { it.copy(language = v) } }
+            FacetGroup(stringResource(R.string.filter_department), facets.departments, q.department, label = labels::department) { v -> onChange { it.copy(department = v) } }
+            FacetGroup(stringResource(R.string.filter_language), facets.languages, q.language, label = labels::language) { v -> onChange { it.copy(language = v) } }
             val min = facets.minYear
             val max = facets.maxYear
             if (min != null && max != null && max > min) {
@@ -797,14 +801,15 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                     InfoRow(stringResource(R.string.book_publisher), listOf(b.publisher, b.city).filter { it.isNotBlank() }.joinToString(", "))
                     InfoRow(stringResource(R.string.book_year), b.year)
                     InfoRow(stringResource(R.string.book_isbn), b.isbn)
-                    InfoRow(stringResource(R.string.book_language), b.language)
-                    InfoRow(stringResource(R.string.book_doc_type), b.docType)
+                    val labels = rememberDataLabels()
+                    InfoRow(stringResource(R.string.book_language), labels.language(b.language))
+                    InfoRow(stringResource(R.string.book_doc_type), labels.docType(b.docType))
                     InfoRow(stringResource(R.string.book_genre), b.udcSection?.let { stringResource(R.string.book_genre_udc, udcSectionName(it), b.udc) })
                     InfoRow(stringResource(R.string.book_keywords), b.keywords)
                     // Дълго натискане копира сигнатурата / инвентарния номер (за имейл, бележка, гишето).
                     InfoRow(stringResource(R.string.book_call_number), b.callNumber, copyable = true)
                     InfoRow(stringResource(R.string.book_inventory), b.inv.toString(), copyable = true)
-                    InfoRow(stringResource(R.string.book_department), b.department)
+                    InfoRow(stringResource(R.string.book_department), labels.department(b.department))
                     InfoRow(stringResource(R.string.book_library), stringResource(R.string.org_library_name))
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
                     Text(stringResource(R.string.book_availability_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -75,6 +75,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.appViewModelWithState
 import org.chyavorec.app.ui.components.ChLoadingIndicator
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.components.FolkIcons
@@ -355,7 +356,7 @@ private fun Results(
             items(r.pages.take(limit), key = { "p-" + it.doc.id }) { hit ->
                 val link = SiteLinkClassifier.link(hit.doc.title, hit.doc.url, "")
                 ListItem(
-                    overlineContent = hit.doc.category?.let { { Text(it) } },
+                    overlineContent = hit.doc.category?.let { { Text(rememberDataLabels().category(it)) } },
                     headlineContent = { Text(hit.doc.title) },
                     supportingContent = hit.snippet.takeIf { it.isNotBlank() }?.let { snip -> { Text(snip, maxLines = 2, overflow = TextOverflow.Ellipsis) } },
                     // Страниците на библиотеката — ромб (както книгите); всичко друго от сайта — розетка.

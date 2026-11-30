@@ -141,6 +141,7 @@
     <string name="contacts_fallback_hours">Monday – Thursday: 08:00 – 16:30\nFriday: 08:00 – 16:00\nSaturday and Sunday: closed</string>
     <string name="contacts_fallback_note">Contacts couldn’t be loaded from the website — showing the basic details built into the app. They may be out of date.</string>
     <string name="contacts_hours">Opening hours</string>
+    <string name="contacts_hours_closed">closed</string>
     <string name="contacts_hours_unknown">Not listed on the website</string>
     <string name="contacts_map">Map</string>
     <string name="contacts_map_cd">Show the centre on the map</string>
@@ -422,6 +423,7 @@
     <string name="label_shelf">Showcase</string>
     <string name="language_system">System default</string>
     <string name="last_sync">Last synced: %1$s</string>
+    <string name="legal_site_page">See also the page on the website (in Bulgarian)</string>
     <string name="legal_site_version">See also: %1$s</string>
     <string name="loading">Loading…</string>
     <string name="loan_borrowed">Borrowed on %1$s</string>

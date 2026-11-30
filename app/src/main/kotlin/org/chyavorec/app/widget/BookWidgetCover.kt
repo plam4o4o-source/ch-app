@@ -21,6 +21,8 @@ import androidx.core.graphics.ColorUtils
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.theme.GeneratedCover
 import org.chyavorec.app.ui.theme.ThemePalette
+import org.chyavorec.core.TextScripts
+import java.util.Locale
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -87,10 +89,14 @@ internal object BookWidgetCover {
         stitches(canvas, left, stripTop, wf - 7 * u, 6 * u, u)
 
         // Заглавието заема мястото до лентата (в приложението — Spacer с тегло); и в тесен уиджет не я застъпва.
-        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = ink; typeface = serif; textSize = 13.5f * u }
+        val titlePaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = ink; typeface = serif; textSize = 13.5f * u
+            // Пренасяне по писмеността на заглавието (кирилица → български), не по езика на системата.
+            TextScripts.hyphenationLanguage(book.title)?.let { textLocale = Locale.forLanguageTag(it) }
+        }
         val lineHeight = (titlePaint.descent() - titlePaint.ascent()) * 1.07f
         val titleLines = ((stripTop - 11 * u) / lineHeight).toInt().coerceIn(1, 4)
-        val title = layout(book.title, titlePaint, textWidth, maxLines = titleLines, spacing = 1.07f)
+        val title = layout(book.title, titlePaint, textWidth, maxLines = titleLines, spacing = 1.07f, hyphenate = true)
         canvas.save()
         canvas.translate(left, 9 * u)
         title.draw(canvas)
@@ -133,12 +139,13 @@ internal object BookWidgetCover {
         }
     }
 
-    private fun layout(text: String, paint: TextPaint, width: Int, maxLines: Int, spacing: Float): StaticLayout =
+    private fun layout(text: String, paint: TextPaint, width: Int, maxLines: Int, spacing: Float, hyphenate: Boolean = false): StaticLayout =
         StaticLayout.Builder.obtain(text, 0, text.length, paint, width)
             .setAlignment(Layout.Alignment.ALIGN_NORMAL)
             .setMaxLines(maxLines)
             .setEllipsize(TextUtils.TruncateAt.END)
             .setLineSpacing(0f, spacing)
+            .setHyphenationFrequency(if (hyphenate) Layout.HYPHENATION_FREQUENCY_NORMAL else Layout.HYPHENATION_FREQUENCY_NONE)
             .build()
 
     private fun darken(color: Int, f: Float): Int =

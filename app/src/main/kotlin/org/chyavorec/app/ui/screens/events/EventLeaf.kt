@@ -78,6 +78,7 @@ import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.ShevitsaCalendar
 import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.core.BulgarianDates
 import org.chyavorec.domain.model.Event
 
@@ -244,7 +245,7 @@ internal fun EventLeaf(event: Event, date: LocalDate, today: LocalDate, modifier
                     )
                     event.category?.takeIf { it.isNotBlank() }?.let {
                         Text(
-                            it.uppercase(), color = Brand.GoldLight, style = MaterialTheme.typography.labelSmall,
+                            rememberDataLabels().category(it).uppercase(), color = Brand.GoldLight, style = MaterialTheme.typography.labelSmall,
                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }

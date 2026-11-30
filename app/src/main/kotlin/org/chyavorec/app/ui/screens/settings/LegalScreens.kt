@@ -42,6 +42,7 @@ import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.util.Intents
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.SiteLink
 import org.chyavorec.domain.model.SiteSection
@@ -73,7 +74,9 @@ private fun LegalScreen(title: String, body: String, siteSection: SiteSection, o
             siteLink?.let { l ->
                 OutlinedButton(onClick = { navigate(Routes.page(l.url, l.title)) }) {
                     Icon(Icons.AutoMirrored.Outlined.OpenInNew, null)
-                    Text(stringResource(R.string.legal_site_version, l.title), modifier = Modifier.padding(start = 8.dp))
+                    // Заглавието на страницата е от сайта (на български) — на английски връзката е без него.
+                    val label = if (rememberDataLabels().isEnglish) stringResource(R.string.legal_site_page) else stringResource(R.string.legal_site_version, l.title)
+                    Text(label, modifier = Modifier.padding(start = 8.dp))
                 }
                 Spacer(Modifier.height(16.dp))
             }

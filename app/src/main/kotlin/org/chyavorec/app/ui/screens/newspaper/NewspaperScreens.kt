@@ -64,6 +64,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.ErrorView
 import org.chyavorec.app.ui.components.LeafRefreshBox
@@ -191,7 +192,7 @@ private fun ArticleCard(d: SiteDocument, onClick: () -> Unit, modifier: Modifier
     ) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             d.category?.takeIf { it.isNotBlank() }?.let {
-                Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, color = if (dark) LocalExtendedColors.current.gold else org.chyavorec.app.ui.theme.Brand.GoldText)
+                Text(rememberDataLabels().category(it).uppercase(), style = MaterialTheme.typography.labelSmall, color = if (dark) LocalExtendedColors.current.gold else org.chyavorec.app.ui.theme.Brand.GoldText)
             }
             Text(d.title, style = MaterialTheme.typography.titleLarge.copy(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = MaterialTheme.typography.titleLarge.fontSize * 1.12f))
             if (d.description.isNotBlank()) {
