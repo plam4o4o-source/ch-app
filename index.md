@@ -1,5 +1,7 @@
 # Emulator results
 
+typing in the catalogue search after 1.2.43 (and ×, back from a book), main-thread CPU per frame, API 33/36: [v143type/index.md](v143type/index.md)
+
 Full test of main 474be27 (v1.2.43 + dependency bumps): every screen in light/dark and bg/en, function, the 1.2.43 features, demo sign-in, frame CPU against v1.2.42, API 33/36: [v143full/index.md](v143full/index.md)
 
 slow frames after 1.2.40 (back from a book, tab entries, catalogue typing, load more, fling), main-thread CPU per frame, API 33/36: [v142perf/index.md](v142perf/index.md)

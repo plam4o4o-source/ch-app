@@ -1,0 +1,356 @@
+part ya33; APK: 1.2.43 474be27 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key, versionCode 2000200 (NEW + w29-exp.patch, DEBUG ONLY: variants behind launch flags) size 4701986 bytes
+base APK: 1.2.43 5a14578 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key, versionCode 2000200 (BASE) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key, versionCode 2000200 (NEW + w29-exp.patch, DEBUG ONLY: variants behind launch flags) size 4701986 bytes
+installed:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 33
+host cpu:  AMD EPYC 7763 64-Core Processor
+## S0. NEW (org.chyavorec.app) and BASE (org.chyavorec.app.b) side by side; first launch to the catalogue, speed-profile
+S x:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S x: catalogue after 5974 ms
+X compile org.chyavorec.app: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~VemSsGd1KUf8opKMMsUt9Q==/org.chyavorec.app-dEUvjGrghrDeJ3K_4fTvoA==/base.apk| x86_64: [status=speed-profile] [reason=cmdline]| path: /system/priv-app/ProxyHandler/ProxyHandler.apk| x86_64: [status=verify] [reason=prebuilt]|
+S base:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S base: catalogue after 5809 ms
+X compile org.chyavorec.app.b: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~4fnrMLATpbH5-ek_DTv2Lw==/org.chyavorec.app.b-F-eDE365S_Q-u8Df7DwekA==/base.apk| x86_64: [status=speed-profile] [reason=cmdline]| path: /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk| x86_64: [status=verify] [reason=prebuilt]|
+tabs: catalog [320 2274] home [99 2274] news [760 2274] more [980 2274]
+tab my [540 2274]
+gestures: 6 flings up (540,1800 → 540,600 in 60 ms, 0.9 s apart), then 4 down; one shell script on the device
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## T1. Round 1: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@base@r1-1: worst 3.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (1 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 6 ms, main thread 18 ms; marks  [no input slice: from the trace start]
+  worst frame self: Choreographer#doFrame 30766 3.1
+  after type 'приказ' (base): 2446 results
+SKIP clear@base@r1-1: no position
+M type@base@r1-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (base): 2446 results
+SKIP clear@base@r1-2: no position
+M type@base@r1-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (base): 2446 results
+SKIP clear@base@r1-3: no position
+M typef@base@r1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (base): 2446 results
+SKIP clearf@base@r1: no position
+M type@x@r1-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x): 2446 results
+SKIP clear@x@r1-1: no position
+M type@x@r1-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x): 2446 results
+SKIP clear@x@r1-2: no position
+M type@x@r1-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x): 2446 results
+SKIP clear@x@r1-3: no position
+M typef@x@r1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after fast type (x): 2446 results
+SKIP clearf@x@r1: no position
+M type@x-old@r1-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-old): 2446 results
+SKIP clear@x-old@r1-1: no position
+M type@x-old@r1-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-old): 2446 results
+SKIP clear@x-old@r1-2: no position
+M type@x-old@r1-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-old): 2446 results
+SKIP clear@x-old@r1-3: no position
+M typef@x-old@r1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 12 ms; marks  [no input slice: from the trace start]
+  after fast type (x-old): 2446 results
+SKIP clearf@x-old@r1: no position
+M type@x-fo@r1-1: worst 0.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-fo): 2446 results
+SKIP clear@x-fo@r1-1: no position
+M type@x-fo@r1-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-fo): 2446 results
+SKIP clear@x-fo@r1-2: no position
+M type@x-fo@r1-3: worst 1.1 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 18 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-fo): 2446 results
+SKIP clear@x-fo@r1-3: no position
+M typef@x-fo@r1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 2 ms, main thread 12 ms; marks  [no input slice: from the trace start]
+  after fast type (x-fo): 2446 results
+SKIP clearf@x-fo@r1: no position
+M type@x-nr@r1-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-nr): 2446 results
+SKIP clear@x-nr@r1-1: no position
+M type@x-nr@r1-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-nr): 2446 results
+SKIP clear@x-nr@r1-2: no position
+M type@x-nr@r1-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 17 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-nr): 2446 results
+SKIP clear@x-nr@r1-3: no position
+M typef@x-nr@r1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 12 ms; marks  [no input slice: from the trace start]
+  after fast type (x-nr): 2446 results
+SKIP clearf@x-nr@r1: no position
+M type@x-sx@r1-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 17 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-sx): 2446 results
+SKIP clear@x-sx@r1-1: no position
+M type@x-sx@r1-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-sx): 2446 results
+SKIP clear@x-sx@r1-2: no position
+M type@x-sx@r1-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-sx): 2446 results
+SKIP clear@x-sx@r1-3: no position
+M typef@x-sx@r1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (x-sx): 2446 results
+SKIP clearf@x-sx@r1: no position
+## T2. Round 2: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@x-sx@r2-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-sx): 2446 results
+SKIP clear@x-sx@r2-1: no position
+M type@x-sx@r2-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-sx): 2446 results
+SKIP clear@x-sx@r2-2: no position
+M type@x-sx@r2-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-sx): 2446 results
+SKIP clear@x-sx@r2-3: no position
+M typef@x-sx@r2: worst 0.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  worst frame self: AndroidOwner:draw 0.6
+  after fast type (x-sx): 2446 results
+SKIP clearf@x-sx@r2: no position
+M type@x-nr@r2-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-nr): 2446 results
+SKIP clear@x-nr@r2-1: no position
+M type@x-nr@r2-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-nr): 2446 results
+SKIP clear@x-nr@r2-2: no position
+M type@x-nr@r2-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 20 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-nr): 2446 results
+SKIP clear@x-nr@r2-3: no position
+M typef@x-nr@r2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (x-nr): 2446 results
+SKIP clearf@x-nr@r2: no position
+M type@x-fo@r2-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-fo): 2446 results
+SKIP clear@x-fo@r2-1: no position
+M type@x-fo@r2-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-fo): 2446 results
+SKIP clear@x-fo@r2-2: no position
+M type@x-fo@r2-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-fo): 2446 results
+SKIP clear@x-fo@r2-3: no position
+M typef@x-fo@r2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (x-fo): 2446 results
+SKIP clearf@x-fo@r2: no position
+M type@x-old@r2-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-old): 2446 results
+SKIP clear@x-old@r2-1: no position
+M type@x-old@r2-2: worst 0.6 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-old): 2446 results
+SKIP clear@x-old@r2-2: no position
+M type@x-old@r2-3: worst 0.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-old): 2446 results
+SKIP clear@x-old@r2-3: no position
+M typef@x-old@r2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (x-old): 2446 results
+SKIP clearf@x-old@r2: no position
+M type@x@r2-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 25 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x): 2446 results
+SKIP clear@x@r2-1: no position
+M type@x@r2-2: worst 0.8 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  worst frame self: Choreographer#scheduleVsyncLocked 0.5
+  after type 'любов' (x): 2446 results
+SKIP clear@x@r2-2: no position
+M type@x@r2-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x): 2446 results
+SKIP clear@x@r2-3: no position
+M typef@x@r2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after fast type (x): 2446 results
+SKIP clearf@x@r2: no position
+M type@base@r2-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 18 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (base): 2446 results
+SKIP clear@base@r2-1: no position
+M type@base@r2-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (base): 2446 results
+SKIP clear@base@r2-2: no position
+M type@base@r2-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (base): 2446 results
+SKIP clear@base@r2-3: no position
+M typef@base@r2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 21 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after fast type (base): 2446 results
+SKIP clearf@base@r2: no position
+## T3. Round 3: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@base@r3-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (base): 2446 results
+SKIP clear@base@r3-1: no position
+M type@base@r3-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (base): 2446 results
+SKIP clear@base@r3-2: no position
+M type@base@r3-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (base): 2446 results
+SKIP clear@base@r3-3: no position
+M typef@base@r3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (base): 2446 results
+SKIP clearf@base@r3: no position
+M type@x@r3-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 25 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 17 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x): 2446 results
+SKIP clear@x@r3-1: no position
+M type@x@r3-2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 18 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x): 2446 results
+SKIP clear@x@r3-2: no position
+M type@x@r3-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x): 2446 results
+SKIP clear@x@r3-3: no position
+M typef@x@r3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after fast type (x): 2446 results
+SKIP clearf@x@r3: no position
+M type@x-old@r3-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 19 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-old): 2446 results
+SKIP clear@x-old@r3-1: no position
+M type@x-old@r3-2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-old): 2446 results
+SKIP clear@x-old@r3-2: no position
+M type@x-old@r3-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-old): 2446 results
+SKIP clear@x-old@r3-3: no position
+M typef@x-old@r3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 12 ms; marks  [no input slice: from the trace start]
+  after fast type (x-old): 2446 results
+SKIP clearf@x-old@r3: no position
+M type@x-fo@r3-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 25 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 17 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-fo): 2446 results
+SKIP clear@x-fo@r3-1: no position
+M type@x-fo@r3-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-fo): 2446 results
+SKIP clear@x-fo@r3-2: no position
+M type@x-fo@r3-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-fo): 2446 results
+SKIP clear@x-fo@r3-3: no position
+M typef@x-fo@r3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (x-fo): 2446 results
+SKIP clearf@x-fo@r3: no position
+M type@x-nr@r3-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-nr): 2446 results
+SKIP clear@x-nr@r3-1: no position
+M type@x-nr@r3-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-nr): 2446 results
+SKIP clear@x-nr@r3-2: no position
+M type@x-nr@r3-3: worst 2.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 8 ms, main thread 21 ms; marks  [no input slice: from the trace start]
+  worst frame self: Choreographer#scheduleVsyncLocked 2.2
+  after type 'мария' (x-nr): 2446 results
+SKIP clear@x-nr@r3-3: no position
+M typef@x-nr@r3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (x-nr): 2446 results
+SKIP clearf@x-nr@r3: no position
+M type@x-sx@r3-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 21 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-sx): 2446 results
+SKIP clear@x-sx@r3-1: no position
+M type@x-sx@r3-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 23 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-sx): 2446 results
+SKIP clear@x-sx@r3-2: no position
+M type@x-sx@r3-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-sx): 2446 results
+SKIP clear@x-sx@r3-3: no position
+M typef@x-sx@r3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after fast type (x-sx): 2446 results
+SKIP clearf@x-sx@r3: no position
+## T4. Round 4: per variant a new process; typing 3 words (test IME, a letter every 350 ms) and × after each, then a word at 120 ms per letter and ×
+M type@x-sx@r4-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 25 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-sx): 2446 results
+SKIP clear@x-sx@r4-1: no position
+M type@x-sx@r4-2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-sx): 2446 results
+SKIP clear@x-sx@r4-2: no position
+M type@x-sx@r4-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 20 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-sx): 2446 results
+SKIP clear@x-sx@r4-3: no position
+M typef@x-sx@r4: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after fast type (x-sx): 2446 results
+SKIP clearf@x-sx@r4: no position
+M type@x-nr@r4-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-nr): 2446 results
+SKIP clear@x-nr@r4-1: no position
+M type@x-nr@r4-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-nr): 2446 results
+SKIP clear@x-nr@r4-2: no position
+M type@x-nr@r4-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-nr): 2446 results
+SKIP clear@x-nr@r4-3: no position
+M typef@x-nr@r4: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 12 ms; marks  [no input slice: from the trace start]
+  after fast type (x-nr): 2446 results
+SKIP clearf@x-nr@r4: no position
+M type@x-fo@r4-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-fo): 2446 results
+SKIP clear@x-fo@r4-1: no position
+M type@x-fo@r4-2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-fo): 2446 results
+SKIP clear@x-fo@r4-2: no position
+M type@x-fo@r4-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 17 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-fo): 2446 results
+SKIP clear@x-fo@r4-3: no position
+M typef@x-fo@r4: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after fast type (x-fo): 2446 results
+SKIP clearf@x-fo@r4: no position
+M type@x-old@r4-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 18 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x-old): 2446 results
+SKIP clear@x-old@r4-1: no position
+M type@x-old@r4-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x-old): 2446 results
+SKIP clear@x-old@r4-2: no position
+M type@x-old@r4-3: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x-old): 2446 results
+SKIP clear@x-old@r4-3: no position
+M typef@x-old@r4: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (x-old): 2446 results
+SKIP clearf@x-old@r4: no position
+M type@x@r4-1: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 25 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 17 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (x): 2446 results
+SKIP clear@x@r4-1: no position
+M type@x@r4-2: worst 0.4 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (x): 2446 results
+SKIP clear@x@r4-2: no position
+M type@x@r4-3: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 15 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (x): 2446 results
+SKIP clear@x@r4-3: no position
+M typef@x@r4: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 12 ms; marks  [no input slice: from the trace start]
+  after fast type (x): 2446 results
+SKIP clearf@x@r4: no position
+M type@base@r4-1: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'приказ' (base): 2446 results
+SKIP clear@base@r4-1: no position
+M type@base@r4-2: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 22 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 14 ms; marks  [no input slice: from the trace start]
+  after type 'любов' (base): 2446 results
+SKIP clear@base@r4-2: no position
+M type@base@r4-3: worst 0.5 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 24 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 4 ms, main thread 16 ms; marks  [no input slice: from the trace start]
+  after type 'мария' (base): 2446 results
+SKIP clear@base@r4-3: no position
+M typef@base@r4: worst 0.3 ms CPU (rows composed in it 0); frames >16 0, >25 0, >30 0 of 20 (0 with >= 3 ms); entry frame 0.0 + next 0.0 (from the entry: ); frames 3 ms, main thread 13 ms; marks  [no input slice: from the trace start]
+  after fast type (base): 2446 results
+SKIP clearf@base@r4: no position
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## Z. The table: main-thread CPU (Running) per doFrame, by interaction and variant
+kind | variant | n | worst frame CPU ms: median / mean / max | entry frame median | next frame median | frames >25 ms (total) | frames >30 ms (total) | CPU of all frames: median (IQR) | main-thread CPU of the window: median (IQR) | marks per interaction, median: screen / bar / search / chip / sug / item / row / fresh
+---|---|---|---|---|---|---|---|---|---|---
+type | base | 12 | 0.3 / 0.6 / 3.1 | 0.0 | 0.0 | 0 | 0 | 3 (3–4) | 16 (15–16) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+type | x | 12 | 0.4 / 0.4 / 0.8 | 0.0 | 0.0 | 0 | 0 | 3 (3–4) | 16 (15–17) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+type | x-fo | 12 | 0.3 / 0.4 / 1.1 | 0.0 | 0.0 | 0 | 0 | 3 (3–4) | 15 (15–16) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+type | x-nr | 12 | 0.3 / 0.5 / 2.5 | 0.0 | 0.0 | 0 | 0 | 3 (3–3) | 15 (15–17) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+type | x-old | 12 | 0.3 / 0.4 / 0.6 | 0.0 | 0.0 | 0 | 0 | 3 (3–4) | 16 (15–16) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+type | x-sx | 12 | 0.3 / 0.3 / 0.4 | 0.0 | 0.0 | 0 | 0 | 3 (3–4) | 16 (15–17) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | base | 4 | 0.3 / 0.3 / 0.4 | 0.0 | 0.0 | 0 | 0 | 3 (3–3) | 13 (13–14) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | x | 4 | 0.3 / 0.3 / 0.4 | 0.0 | 0.0 | 0 | 0 | 3 (3–3) | 14 (13–15) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | x-fo | 4 | 0.3 / 0.3 / 0.3 | 0.0 | 0.0 | 0 | 0 | 3 (3–3) | 13 (13–14) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | x-nr | 4 | 0.3 / 0.3 / 0.4 | 0.0 | 0.0 | 0 | 0 | 3 (3–3) | 13 (12–13) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | x-old | 4 | 0.3 / 0.3 / 0.3 | 0.0 | 0.0 | 0 | 0 | 3 (3–3) | 12 (12–13) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+typef | x-sx | 4 | 0.3 / 0.5 / 0.8 | 0.0 | 0.0 | 0 | 0 | 3 (3–3) | 14 (13–14) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+CRASH new: FATAL 0, base: FATAL 0; ANR 0; traces kept: 0
+contact sheets: 0 in sheets/
+contact sheets: 0 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5172', '8376', '8950', '9295', '9766', '10176', '10503', '10897', '11242', '11571', '11899', '12234', '13304', '13656', '14001', '14329', '14658', '14990', '15332', '15661', '16051', '16402']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 82
+   skipped-frames events=82 max=176 total=5340
+== Davey: 127
+   davey events=127 max=3424ms median=1399ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 2 block(s) {'ANR': 1, 'FATAL': 1} → crashes.txt

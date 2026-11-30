@@ -1,0 +1,136 @@
+app pids seen: ['5172', '8376', '8950', '9295', '9766', '10176', '10503', '10897', '11242', '11571', '11899', '12234', '13304', '13656', '14001', '14329', '14658', '14990', '15332', '15661', '16051', '16402']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 82
+   skipped-frames events=82 max=176 total=5340
+   11-30 17:54:10.546  5172  5172 I Choreographer: Skipped 85 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:12.948  5172  5172 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:13.498  5172  5172 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:14.243  5172  5172 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:15.087  5172  5172 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:15.921  5172  5172 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:16.778  5172  5172 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:17.419  5172  5172 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:18.404  5172  5172 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:29.175  5172  5172 I Choreographer: Skipped 88 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:29.985  5172  5172 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-30 17:54:31.689  5172  5172 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+== Davey: 127
+   davey events=127 max=3424ms median=1399ms
+   11-30 17:54:12.214  5172  5184 I OpenGLRenderer: Davey! duration=3002ms; Flags=1, FrameTimelineVsyncId=8144, IntendedVsync=105116989752, Vsync=106533656362, InputEventId=0, HandleInputStart=106548284532, AnimationStart=106548285314, Perform
+   11-30 17:54:14.235  5172  5199 I OpenGLRenderer: Davey! duration=1766ms; Flags=0, FrameTimelineVsyncId=8492, IntendedVsync=107783656312, Vsync=108933656266, InputEventId=0, HandleInputStart=108949186805, AnimationStart=108949187456, Perform
+   11-30 17:54:15.068  5172  5199 I OpenGLRenderer: Davey! duration=1874ms; Flags=0, FrameTimelineVsyncId=8596, IntendedVsync=108950322932, Vsync=108966989598, InputEventId=0, HandleInputStart=108976835115, AnimationStart=108976835415, Perform
+   11-30 17:54:15.872  5172  5199 I OpenGLRenderer: Davey! duration=2055ms; Flags=0, FrameTimelineVsyncId=8603, IntendedVsync=108983656264, Vsync=109483656244, InputEventId=0, HandleInputStart=109514244317, AnimationStart=109514244978, Perform
+   11-30 17:54:16.642  5172  5199 I OpenGLRenderer: Davey! duration=2246ms; Flags=0, FrameTimelineVsyncId=8653, IntendedVsync=109533667342, Vsync=110233667272, InputEventId=0, HandleInputStart=110243730228, AnimationStart=110243730618, Perform
+   11-30 17:54:17.409  5172  5199 I OpenGLRenderer: Davey! duration=2207ms; Flags=0, FrameTimelineVsyncId=8846, IntendedVsync=110250322880, Vsync=111083656180, InputEventId=0, HandleInputStart=111087923387, AnimationStart=111087923887, Perform
+   11-30 17:54:18.232  5172  5199 I OpenGLRenderer: Davey! duration=2189ms; Flags=0, FrameTimelineVsyncId=8861, IntendedVsync=111100322846, Vsync=111916989480, InputEventId=0, HandleInputStart=111922508660, AnimationStart=111922509151, Perform
+   11-30 17:54:18.358  5172  5199 I OpenGLRenderer: Davey! duration=1669ms; Flags=0, FrameTimelineVsyncId=8921, IntendedVsync=111933656146, Vsync=112766989446, InputEventId=0, HandleInputStart=112779324497, AnimationStart=112779324947, Perform
+   11-30 17:54:18.668  5172  5199 I OpenGLRenderer: Davey! duration=942ms; Flags=0, FrameTimelineVsyncId=8991, IntendedVsync=112816989444, Vsync=113416989420, InputEventId=0, HandleInputStart=113421022716, AnimationStart=113421023237, PerformT
+   11-30 17:54:29.966  5172  5200 I OpenGLRenderer: Davey! duration=2460ms; Flags=0, FrameTimelineVsyncId=9905, IntendedVsync=123466989018, Vsync=123683655676, InputEventId=0, HandleInputStart=123687895639, AnimationStart=123687895909, Perform
+   11-30 17:54:30.485  5172  5199 I OpenGLRenderer: Davey! duration=1858ms; Flags=0, FrameTimelineVsyncId=9935, IntendedVsync=123700322342, Vsync=125166988950, InputEventId=0, HandleInputStart=125178068441, AnimationStart=125178069012, Perform
+   11-30 17:54:30.790  5172  5199 I OpenGLRenderer: Davey! duration=1366ms; Flags=0, FrameTimelineVsyncId=10072, IntendedVsync=125233655614, Vsync=125983655584, InputEventId=0, HandleInputStart=125996061363, AnimationStart=125996062334, Perfor
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-30 17:54:04.399  5073  5073 I PERFCHECK: section: S0. NEW org.chyavorec.app and BASE org.chyavorec.app.b side by side; first launch to the catalogue, speed-profile
+   11-30 17:57:59.114  8520  8520 I PERFCHECK: section: T1. Round 1: per variant a new process; typing 3 words test IME, a letter every 350 ms and × after each, then a word at 120 ms per letter and ×
+   11-30 17:58:37.026  8727  8727 I PERFCHECK: w29 type@base@r1-1
+   11-30 17:58:49.372  8806  8806 I PERFCHECK: w29 type@base@r1-2
+   11-30 17:59:00.877  8851  8851 I PERFCHECK: w29 type@base@r1-3
+   11-30 17:59:12.354  8898  8898 I PERFCHECK: w29 typef@base@r1
+   11-30 17:59:54.368  9108  9108 I PERFCHECK: w29 type@x@r1-1
+   11-30 18:00:06.058  9152  9152 I PERFCHECK: w29 type@x@r1-2
+   11-30 18:00:17.474  9196  9196 I PERFCHECK: w29 type@x@r1-3
+   11-30 18:00:28.960  9240  9240 I PERFCHECK: w29 typef@x@r1
+   11-30 18:01:16.663  9555  9555 I PERFCHECK: w29 type@x-old@r1-1
+   11-30 18:01:28.537  9598  9598 I PERFCHECK: w29 type@x-old@r1-2
+   11-30 18:01:40.048  9641  9641 I PERFCHECK: w29 type@x-old@r1-3
+   11-30 18:01:51.545  9685  9685 I PERFCHECK: w29 typef@x-old@r1
+   11-30 18:02:35.849  9978  9978 I PERFCHECK: w29 type@x-fo@r1-1
+   11-30 18:02:47.596 10020 10020 I PERFCHECK: w29 type@x-fo@r1-2
+   11-30 18:02:58.952 10064 10064 I PERFCHECK: w29 type@x-fo@r1-3
+   11-30 18:03:10.431 10123 10123 I PERFCHECK: w29 typef@x-fo@r1
+   11-30 18:03:52.798 10323 10323 I PERFCHECK: w29 type@x-nr@r1-1
+   11-30 18:04:04.449 10364 10364 I PERFCHECK: w29 type@x-nr@r1-2
+   11-30 18:04:15.912 10407 10407 I PERFCHECK: w29 type@x-nr@r1-3
+   11-30 18:04:27.413 10451 10451 I PERFCHECK: w29 typef@x-nr@r1
+   11-30 18:05:11.760 10661 10661 I PERFCHECK: w29 type@x-sx@r1-1
+   11-30 18:05:23.455 10703 10703 I PERFCHECK: w29 type@x-sx@r1-2
+   11-30 18:05:34.912 10746 10746 I PERFCHECK: w29 type@x-sx@r1-3
+   11-30 18:05:46.389 10838 10838 I PERFCHECK: w29 typef@x-sx@r1
+   11-30 18:05:53.923 10877 10877 I PERFCHECK: section: T2. Round 2: per variant a new process; typing 3 words test IME, a letter every 350 ms and × after each, then a word at 120 ms per letter and ×
+   11-30 18:06:31.318 11059 11059 I PERFCHECK: w29 type@x-sx@r2-1
+   11-30 18:06:43.059 11101 11101 I PERFCHECK: w29 type@x-sx@r2-2
+   11-30 18:06:54.516 11144 11144 I PERFCHECK: w29 type@x-sx@r2-3
+   11-30 18:07:05.970 11188 11188 I PERFCHECK: w29 typef@x-sx@r2
+   11-30 18:07:52.052 11387 11387 I PERFCHECK: w29 type@x-nr@r2-1
+   11-30 18:08:03.723 11430 11430 I PERFCHECK: w29 type@x-nr@r2-2
+   11-30 18:08:15.164 11473 11473 I PERFCHECK: w29 type@x-nr@r2-3
+   11-30 18:08:26.658 11519 11519 I PERFCHECK: w29 typef@x-nr@r2
+   11-30 18:09:11.371 11717 11717 I PERFCHECK: w29 type@x-fo@r2-1
+   11-30 18:09:23.284 11760 11760 I PERFCHECK: w29 type@x-fo@r2-2
+   11-30 18:09:34.742 11803 11803 I PERFCHECK: w29 type@x-fo@r2-3
+   11-30 18:09:46.224 11847 11847 I PERFCHECK: w29 typef@x-fo@r2
+   11-30 18:10:27.252 12045 12045 I PERFCHECK: w29 type@x-old@r2-1
+   11-30 18:10:39.066 12087 12087 I PERFCHECK: w29 type@x-old@r2-2
+   11-30 18:10:50.552 12134 12134 I PERFCHECK: w29 type@x-old@r2-3
+   11-30 18:11:01.958 12177 12177 I PERFCHECK: w29 typef@x-old@r2
+   11-30 18:11:43.426 12406 12406 I PERFCHECK: w29 type@x@r2-1
+   11-30 18:11:55.030 12448 12448 I PERFCHECK: w29 type@x@r2-2
+   11-30 18:12:06.482 12491 12491 I PERFCHECK: w29 type@x@r2-3
+   11-30 18:12:17.951 12536 12536 I PERFCHECK: w29 typef@x@r2
+   11-30 18:13:00.994 12749 12749 I PERFCHECK: w29 type@base@r2-1
+   11-30 18:13:12.708 12791 12791 I PERFCHECK: w29 type@base@r2-2
+   11-30 18:13:24.188 12834 12834 I PERFCHECK: w29 type@base@r2-3
+   11-30 18:13:35.781 12879 12879 I PERFCHECK: w29 typef@base@r2
+   11-30 18:13:43.340 12916 12916 I PERFCHECK: section: T3. Round 3: per variant a new process; typing 3 words test IME, a letter every 350 ms and × after each, then a word at 120 ms per letter and ×
+   11-30 18:14:22.805 13122 13122 I PERFCHECK: w29 type@base@r3-1
+   11-30 18:14:34.508 13164 13164 I PERFCHECK: w29 type@base@r3-2
+   11-30 18:14:45.910 13207 13207 I PERFCHECK: w29 type@base@r3-3
+   11-30 18:14:57.399 13250 13250 I PERFCHECK: w29 typef@base@r3
+   11-30 18:15:48.284 13475 13475 I PERFCHECK: w29 type@x@r3-1
+   11-30 18:15:59.928 13517 13517 I PERFCHECK: w29 type@x@r3-2
+   11-30 18:16:11.392 13560 13560 I PERFCHECK: w29 type@x@r3-3
+   11-30 18:16:22.886 13604 13604 I PERFCHECK: w29 typef@x@r3
+   11-30 18:17:08.189 13818 13818 I PERFCHECK: w29 type@x-old@r3-1
+   11-30 18:17:20.078 13860 13860 I PERFCHECK: w29 type@x-old@r3-2
+   11-30 18:17:31.598 13903 13903 I PERFCHECK: w29 type@x-old@r3-3
+   11-30 18:17:43.054 13947 13947 I PERFCHECK: w29 typef@x-old@r3
+   11-30 18:18:33.858 14147 14147 I PERFCHECK: w29 type@x-fo@r3-1
+   11-30 18:18:45.599 14189 14189 I PERFCHECK: w29 type@x-fo@r3-2
+   11-30 18:18:57.143 14232 14232 I PERFCHECK: w29 type@x-fo@r3-3
+   11-30 18:19:08.585 14275 14275 I PERFCHECK: w29 typef@x-fo@r3
+   11-30 18:19:56.048 14476 14476 I PERFCHECK: w29 type@x-nr@r3-1
+   11-30 18:20:07.766 14518 14518 I PERFCHECK: w29 type@x-nr@r3-2
+   11-30 18:20:19.234 14562 14562 I PERFCHECK: w29 type@x-nr@r3-3
+   11-30 18:20:30.657 14605 14605 I PERFCHECK: w29 typef@x-nr@r3
+   11-30 18:21:14.778 14806 14806 I PERFCHECK: w29 type@x-sx@r3-1
+   11-30 18:21:26.462 14848 14848 I PERFCHECK: w29 type@x-sx@r3-2
+   11-30 18:21:37.869 14891 14891 I PERFCHECK: w29 type@x-sx@r3-3
+   11-30 18:21:49.395 14934 14934 I PERFCHECK: w29 typef@x-sx@r3
+   11-30 18:21:57.023 14970 14970 I PERFCHECK: section: T4. Round 4: per variant a new process; typing 3 words test IME, a letter every 350 ms and × after each, then a word at 120 ms per letter and ×
+   11-30 18:22:32.689 15152 15152 I PERFCHECK: w29 type@x-sx@r4-1
+   11-30 18:22:44.568 15194 15194 I PERFCHECK: w29 type@x-sx@r4-2
+   11-30 18:22:56.112 15237 15237 I PERFCHECK: w29 type@x-sx@r4-3
+   11-30 18:23:07.647 15280 15280 I PERFCHECK: w29 typef@x-sx@r4
+   11-30 18:23:54.948 15479 15479 I PERFCHECK: w29 type@x-nr@r4-1
+   11-30 18:24:06.656 15523 15523 I PERFCHECK: w29 type@x-nr@r4-2
+   11-30 18:24:18.184 15566 15566 I PERFCHECK: w29 type@x-nr@r4-3
+   11-30 18:24:29.557 15609 15609 I PERFCHECK: w29 typef@x-nr@r4
+   11-30 18:25:20.879 15817 15817 I PERFCHECK: w29 type@x-fo@r4-1
+   11-30 18:25:32.686 15860 15860 I PERFCHECK: w29 type@x-fo@r4-2
+   11-30 18:25:44.233 15904 15904 I PERFCHECK: w29 type@x-fo@r4-3
+   11-30 18:25:55.729 15997 15997 I PERFCHECK: w29 typef@x-fo@r4
+   11-30 18:26:42.821 16214 16214 I PERFCHECK: w29 type@x-old@r4-1
+   11-30 18:26:54.435 16256 16256 I PERFCHECK: w29 type@x-old@r4-2
+   11-30 18:27:05.906 16299 16299 I PERFCHECK: w29 type@x-old@r4-3
+   11-30 18:27:17.407 16343 16343 I PERFCHECK: w29 typef@x-old@r4
+   11-30 18:28:07.414 16575 16575 I PERFCHECK: w29 type@x@r4-1
+   11-30 18:28:19.250 16617 16617 I PERFCHECK: w29 type@x@r4-2
+   11-30 18:28:30.573 16660 16660 I PERFCHECK: w29 type@x@r4-3
+   11-30 18:28:42.021 16705 16705 I PERFCHECK: w29 typef@x@r4
+   11-30 18:29:34.298 16966 16966 I PERFCHECK: w29 type@base@r4-1
+   11-30 18:29:46.063 17008 17008 I PERFCHECK: w29 type@base@r4-2
+   11-30 18:29:57.411 17050 17050 I PERFCHECK: w29 type@base@r4-3
+   11-30 18:30:08.846 17093 17093 I PERFCHECK: w29 typef@base@r4
+   11-30 18:30:17.952 17139 17139 I PERFCHECK: section: Z. The table: main-thread CPU Running per doFrame, by interaction and variant

@@ -1,0 +1,148 @@
+part yb36x; APK: 1.2.43 474be27 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key, versionCode 2000200 (NEW + w29-exp.patch, DEBUG ONLY: variants behind launch flags) size 4701986 bytes
+base APK: 1.2.43 5a14578 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key, versionCode 2000200 (BASE) size 4682814 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.43 474be27 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key, versionCode 2000200 (NEW + w29-exp.patch, DEBUG ONLY: variants behind launch flags) size 4701986 bytes
+installed:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+host cpu:  AMD EPYC 9V74 80-Core Processor
+## S0. NEW (org.chyavorec.app) and BASE (org.chyavorec.app.b) side by side; first launch to the catalogue, speed-profile
+S x:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S x: catalogue after 4785 ms
+X compile org.chyavorec.app: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~4Ph4i99Bw1WW40SI4XKLcQ==/org.chyavorec.app-7XIX_nD_f2Qg-3zsCYnuCA==/base.apk| x86_64: [status=speed-profile] [reason=cmdline] [primary-abi]| path: /data/app/~~WlLFxxWwJQM3AGBDX9SGyA==/org.chyavorec.app.b-dUwFvT5qpewH0tpchz3Zbg==/base.apk| x86_64: [status=verify] [reason=install] [primary-abi]|
+S base:  versionCode=2000200 minSdk=26 targetSdk=37  versionName=1.2.43 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+S base: catalogue after 3779 ms
+X compile org.chyavorec.app.b: profile broadcast result=1; compile: Success; dexopt:  path: /data/app/~~WlLFxxWwJQM3AGBDX9SGyA==/org.chyavorec.app.b-dUwFvT5qpewH0tpchz3Zbg==/base.apk| x86_64: [status=speed-profile] [reason=cmdline] [primary-abi]|
+tabs: catalog [320 2274] home [100 2274] news [760 2274] more [980 2274]
+tab my [540 2274]
+gestures: 6 flings up (540,1800 → 540,600 in 60 ms, 0.9 s apart), then 4 down; one shell script on the device
+## B1. Round 1: per variant a new process, Каталог, then rows 1-3: open, Back (measured)
+M book-back@base@r1-1: worst 22.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (9 with >= 3 ms); entry frame 22.4 + next 4.4 (from the entry: 22.4, 4.4, 4.4, 5.0); frames 67 ms, main thread 59 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 6.1, Compose:recompose 6.0, AndroidOwner:draw 3.1, Compose:applyChanges 2.0, TextStringSimpleNode::measure 1.8, Constructing StaticLayout 1.5
+M book-back@base@r1-2: worst 28.9 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 15 (9 with >= 3 ms); entry frame 28.9 + next 5.1 (from the entry: 28.9, 5.1, 5.1, 8.2); frames 80 ms, main thread 69 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 10.3, Compose:recompose 8.1, AndroidOwner:draw 2.6, Constructing StaticLayout 2.3, Compose:applyChanges 2.2, TextStringSimpleNode::measure 1.5
+M book-back@base@r1-3: worst 43.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 15 (11 with >= 3 ms); entry frame 43.7 + next 9.0 (from the entry: 43.7, 9.0, 9.0, 3.1); frames 95 ms, main thread 85 ms; marks 
+  worst frame self: Compose:recompose 12.8, AndroidOwner:measureAndLayout 10.9, Compose:applyChanges 7.2, AndroidOwner:draw 4.1, Constructing StaticLayout 2.9, TextStringSimpleNode::measure 2.6
+M book-back@x@r1-1: worst 27.3 ms CPU (rows composed in it 1); frames >16 1, >25 1, >30 0 of 15 (11 with >= 3 ms); entry frame 27.3 + next 9.0 (from the entry: 27.3, 9.0, 9.0, 7.7); frames 92 ms, main thread 75 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 8.0, AndroidOwner:measureAndLayout 6.5, TextLayout:initLayout 3.4, TextStringSimpleNode::measure 3.0, Compose:applyChanges 2.4, AndroidOwner:draw 2.0
+M book-back@x@r1-2: worst 27.4 ms CPU (rows composed in it 1); frames >16 1, >25 1, >30 0 of 15 (11 with >= 3 ms); entry frame 27.4 + next 9.3 (from the entry: 27.4, 9.3, 9.2, 5.7); frames 85 ms, main thread 69 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 6.9, AndroidOwner:draw 6.0, Compose:recompose 4.3, Compose:onRemembered 3.3, TextLayout:initLayout 3.3, Compose:applyChanges 1.3
+M book-back@x@r1-3: worst 20.2 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 17 (11 with >= 3 ms); entry frame 20.2 + next 10.4 (from the entry: 20.2, 10.4, 8.7, 8.7); frames 89 ms, main thread 70 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 6.6, AndroidOwner:draw 4.8, Compose:recompose 4.0, TextAnnotatedStringNode:measure 1.2, Compose:applyChanges 1.2, Constructing StaticLayout 0.7
+M book-back@x-fo@r1-1: worst 15.7 ms CPU (rows composed in it 1); frames >16 0, >25 0, >30 0 of 17 (11 with >= 3 ms); entry frame 15.7 + next 8.9 (from the entry: 15.7, 8.9, 8.9, 8.9); frames 84 ms, main thread 66 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 6.5, AndroidOwner:measureAndLayout 3.5, AndroidOwner:draw 2.0, Compose:applyChanges 1.2, Constructing StaticLayout 0.6, TextStringSimpleNode::measure 0.5
+M book-back@x-fo@r1-2: worst 23.6 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 15 (11 with >= 3 ms); entry frame 23.6 + next 15.7 (from the entry: 23.6, 15.7, 9.1, 9.1); frames 93 ms, main thread 76 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: Compose:recompose 7.2, AndroidOwner:measureAndLayout 6.7, Compose:applyChanges 3.4, AndroidOwner:draw 2.7, TextAnnotatedStringNode:measure 1.5, Constructing StaticLayout 0.7
+M book-back@x-fo@r1-3: worst 24.6 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 17 (7 with >= 3 ms); entry frame 24.6 + next 8.3 (from the entry: 24.6, 8.3, 8.3, 9.5); frames 83 ms, main thread 68 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 8.1, AndroidOwner:measureAndLayout 6.6, AndroidOwner:draw 5.2, Compose:applyChanges 1.2, Compose:onRemembered 0.8, Constructing StaticLayout 0.7
+M book-back@x-old@r1-1: worst 38.0 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 1 of 15 (8 with >= 3 ms); entry frame 38.0 + next 4.2 (from the entry: 38.0, 4.2, 4.1, 2.0); frames 79 ms, main thread 70 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: Compose:recompose 9.2, Compose:applyChanges 8.5, AndroidOwner:measureAndLayout 8.2, TextStringSimpleNode::measure 4.7, AndroidOwner:draw 2.5, Constructing StaticLayout 1.3
+M book-back@x-old@r1-2: worst 27.1 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 0 of 15 (7 with >= 3 ms); entry frame 27.1 + next 4.8 (from the entry: 27.1, 4.8, 4.7, 1.5); frames 62 ms, main thread 54 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 7.1, AndroidOwner:draw 7.1, Compose:recompose 6.4, Constructing StaticLayout 1.8, Compose:applyChanges 1.7, TextStringSimpleNode::measure 1.4
+M book-back@x-old@r1-3: worst 26.9 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 0 of 18 (8 with >= 3 ms); entry frame 26.9 + next 5.3 (from the entry: 26.9, 5.3, 5.3, 2.8); frames 70 ms, main thread 58 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: Compose:recompose 9.8, Compose:applyChanges 6.2, AndroidOwner:measureAndLayout 4.3, AndroidOwner:draw 1.8, TextStringSimpleNode::measure 1.5, Constructing StaticLayout 1.3
+## B2. Round 2: per variant a new process, Каталог, then rows 1-3: open, Back (measured)
+M book-back@x-old@r2-1: worst 43.5 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 1 of 17 (10 with >= 3 ms); entry frame 43.5 + next 3.3 (from the entry: 43.5, 3.3, 3.3, 2.1); frames 84 ms, main thread 77 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 11.4, Compose:recompose 10.2, AndroidOwner:draw 6.8, Compose:applyChanges 6.3, Constructing StaticLayout 4.8, TextStringSimpleNode::measure 1.9
+M book-back@x-old@r2-2: worst 42.1 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 1 of 16 (13 with >= 3 ms); entry frame 42.1 + next 6.8 (from the entry: 42.1, 6.8, 6.8, 3.4); frames 104 ms, main thread 85 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 12.4, Compose:recompose 10.0, AndroidOwner:draw 6.7, TextStringSimpleNode::measure 4.8, Compose:applyChanges 2.7, Recomposer:recompose 1.9
+M book-back@x-old@r2-3: worst 34.0 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 1 of 18 (8 with >= 3 ms); entry frame 34.0 + next 6.2 (from the entry: 34.0, 6.2, 6.2, 3.0); frames 87 ms, main thread 71 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: Compose:recompose 17.7, AndroidOwner:measureAndLayout 6.3, AndroidOwner:draw 2.6, Compose:applyChanges 2.1, TextStringSimpleNode::measure 1.8, Constructing StaticLayout 1.7
+M book-back@x-fo@r2-1: worst 18.8 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 17 (11 with >= 3 ms); entry frame 18.8 + next 8.9 (from the entry: 18.8, 8.9, 8.8, 15.6); frames 96 ms, main thread 77 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 7.9, AndroidOwner:measureAndLayout 4.0, AndroidOwner:draw 2.0, Compose:applyChanges 1.5, Constructing StaticLayout 0.8, TextStringSimpleNode::measure 0.7
+M book-back@x-fo@r2-2: worst 22.4 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 15 (11 with >= 3 ms); entry frame 22.4 + next 11.7 (from the entry: 22.4, 11.7, 11.7, 8.5); frames 92 ms, main thread 73 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: Compose:recompose 8.3, AndroidOwner:measureAndLayout 7.5, AndroidOwner:draw 2.7, Compose:applyChanges 1.3, Constructing StaticLayout 0.7, TextStringSimpleNode::measure 0.6
+M book-back@x-fo@r2-3: worst 23.2 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 17 (11 with >= 3 ms); entry frame 23.2 + next 13.6 (from the entry: 23.2, 13.6, 13.2, 13.1); frames 106 ms, main thread 84 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 8.9, AndroidOwner:measureAndLayout 6.2, AndroidOwner:draw 3.0, TextAnnotatedStringNode:measure 1.3, Compose:applyChanges 1.2, Constructing StaticLayout 0.8
+M book-back@x@r2-1: worst 26.1 ms CPU (rows composed in it 1); frames >16 1, >25 1, >30 0 of 17 (11 with >= 3 ms); entry frame 26.1 + next 8.2 (from the entry: 26.1, 8.2, 8.1, 7.8); frames 85 ms, main thread 71 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 10.0, Compose:recompose 6.9, Compose:applyChanges 4.8, AndroidOwner:draw 1.7, Constructing StaticLayout 0.8, TextStringSimpleNode::measure 0.5
+M book-back@x@r2-2: worst 15.8 ms CPU (rows composed in it 5); frames >16 0, >25 0, >30 0 of 15 (11 with >= 3 ms); entry frame 14.5 + next 15.8 (from the entry: 14.5, 15.8, 12.3, 12.2); frames 89 ms, main thread 72 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: Compose:recompose 5.3, Compose:applyChanges 4.0, AndroidOwner:measureAndLayout 2.0, AndroidOwner:draw 1.7, TextStringSimpleNode::measure 0.8, Constructing StaticLayout 0.7
+M book-back@x@r2-3: worst 26.7 ms CPU (rows composed in it 1); frames >16 1, >25 1, >30 0 of 16 (12 with >= 3 ms); entry frame 26.7 + next 10.2 (from the entry: 26.7, 10.2, 10.2, 8.6); frames 93 ms, main thread 71 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Constructing StaticLayout 8.0, Compose:recompose 5.7, AndroidOwner:measureAndLayout 4.5, AndroidOwner:draw 2.6, Record View#draw() 2.2, Compose:applyChanges 1.5
+M book-back@base@r2-1: worst 34.7 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 17 (10 with >= 3 ms); entry frame 34.7 + next 4.3 (from the entry: 34.7, 4.3, 4.2, 2.5); frames 85 ms, main thread 72 ms; marks 
+  worst frame self: Compose:recompose 16.1, AndroidOwner:measureAndLayout 6.3, AndroidOwner:draw 5.7, Compose:applyChanges 2.0, TextStringSimpleNode::measure 1.6, Constructing StaticLayout 1.3
+M book-back@base@r2-2: worst 39.0 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 15 (10 with >= 3 ms); entry frame 39.0 + next 10.3 (from the entry: 39.0, 10.3, 10.3, 2.8); frames 104 ms, main thread 82 ms; marks 
+  worst frame self: Compose:recompose 12.1, AndroidOwner:measureAndLayout 8.9, AndroidOwner:draw 5.7, Constructing StaticLayout 5.1, TextStringSimpleNode::measure 3.4, Compose:applyChanges 2.0
+M book-back@base@r2-3: worst 32.4 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 18 (10 with >= 3 ms); entry frame 32.4 + next 5.0 (from the entry: 32.4, 5.0, 4.9, 3.3); frames 77 ms, main thread 67 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 9.9, Compose:recompose 9.9, AndroidOwner:draw 3.4, TextStringSimpleNode::measure 2.6, Compose:applyChanges 2.4, Constructing StaticLayout 1.8
+## B3. Round 3: per variant a new process, Каталог, then rows 1-3: open, Back (measured)
+M book-back@base@r3-1: worst 29.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 14 (12 with >= 3 ms); entry frame 29.2 + next 8.1 (from the entry: 29.2, 8.1, 8.0, 2.5); frames 84 ms, main thread 71 ms; marks 
+  worst frame self: Compose:recompose 10.6, AndroidOwner:measureAndLayout 6.0, TextStringSimpleNode::measure 4.9, AndroidOwner:draw 2.2, Compose:applyChanges 1.9, Constructing StaticLayout 1.5
+M book-back@base@r3-2: worst 46.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 17 (11 with >= 3 ms); entry frame 46.5 + next 5.3 (from the entry: 46.5, 5.3, 5.3, 6.7); frames 104 ms, main thread 91 ms; marks 
+  worst frame self: AndroidOwner:measureAndLayout 18.6, Compose:recompose 9.5, AndroidOwner:draw 6.6, Compose:applyChanges 6.2, TextStringSimpleNode::measure 1.8, Constructing StaticLayout 1.8
+M book-back@base@r3-3: worst 28.2 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 16 (12 with >= 3 ms); entry frame 28.2 + next 4.9 (from the entry: 28.2, 4.9, 4.9, 3.6); frames 73 ms, main thread 62 ms; marks 
+  worst frame self: Compose:recompose 10.2, AndroidOwner:measureAndLayout 6.8, AndroidOwner:draw 3.8, Compose:applyChanges 2.1, Constructing StaticLayout 1.8, TextStringSimpleNode::measure 1.6
+M book-back@x@r3-1: worst 19.5 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 17 (11 with >= 3 ms); entry frame 19.5 + next 7.6 (from the entry: 19.5, 7.6, 7.6, 8.0); frames 82 ms, main thread 67 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: AndroidOwner:draw 5.7, Compose:recompose 4.7, AndroidOwner:measureAndLayout 4.1, Compose:applyChanges 1.8, Compose:onRemembered 0.8, Constructing StaticLayout 0.7
+M book-back@x@r3-2: worst 27.0 ms CPU (rows composed in it 1); frames >16 1, >25 1, >30 0 of 17 (11 with >= 3 ms); entry frame 27.0 + next 8.4 (from the entry: 27.0, 8.4, 8.4, 6.6); frames 89 ms, main thread 74 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: Compose:recompose 9.5, AndroidOwner:measureAndLayout 8.3, AndroidOwner:draw 4.6, Compose:applyChanges 1.4, Constructing StaticLayout 0.8, TextStringSimpleNode::measure 0.7
+M book-back@x@r3-3: worst 15.4 ms CPU (rows composed in it 1); frames >16 0, >25 0, >30 0 of 15 (11 with >= 3 ms); entry frame 15.4 + next 12.5 (from the entry: 15.4, 12.5, 14.2, 14.2); frames 99 ms, main thread 75 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 5.4, AndroidOwner:measureAndLayout 3.7, AndroidOwner:draw 1.9, Compose:applyChanges 1.3, Constructing StaticLayout 0.8, TextStringSimpleNode::measure 0.7
+M book-back@x-fo@r3-1: worst 26.7 ms CPU (rows composed in it 1); frames >16 2, >25 1, >30 0 of 17 (11 with >= 3 ms); entry frame 26.7 + next 9.1 (from the entry: 26.7, 9.1, 9.1, 17.5); frames 119 ms, main thread 94 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 9.8, Compose:recompose 9.0, Compose:applyChanges 3.0, AndroidOwner:draw 1.7, Constructing StaticLayout 0.9, TextStringSimpleNode::measure 0.8
+M book-back@x-fo@r3-2: worst 24.4 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 15 (11 with >= 3 ms); entry frame 24.4 + next 14.9 (from the entry: 24.4, 14.9, 7.3, 7.2); frames 83 ms, main thread 72 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: Compose:recompose 5.8, AndroidOwner:measureAndLayout 5.4, AndroidOwner:draw 4.7, Constructing StaticLayout 3.8, TextStringSimpleNode::measure 2.1, Compose:applyChanges 1.3
+M book-back@x-fo@r3-3: worst 21.4 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 17 (7 with >= 3 ms); entry frame 21.4 + next 14.5 (from the entry: 21.4, 14.5, 9.0, 8.9); frames 91 ms, main thread 78 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 6.7, Compose:recompose 5.5, AndroidOwner:draw 5.1, Compose:applyChanges 1.4, Constructing StaticLayout 0.7, TextStringSimpleNode::measure 0.5
+M book-back@x-old@r3-1: worst 30.4 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 1 of 15 (6 with >= 3 ms); entry frame 30.4 + next 4.8 (from the entry: 30.4, 4.8, 4.7, 2.4); frames 84 ms, main thread 72 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: Compose:recompose 9.2, Compose:applyChanges 5.9, AndroidOwner:measureAndLayout 5.3, AndroidOwner:draw 4.4, TextStringSimpleNode::measure 1.7, Constructing StaticLayout 1.6
+M book-back@x-old@r3-2: worst 31.7 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 1 of 17 (10 with >= 3 ms); entry frame 31.7 + next 4.8 (from the entry: 31.7, 4.8, 4.7, 2.8); frames 98 ms, main thread 78 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: Compose:recompose 10.1, Constructing StaticLayout 7.4, AndroidOwner:measureAndLayout 4.7, AndroidOwner:draw 2.8, Compose:onRemembered 2.0, Compose:applyChanges 1.9
+M book-back@x-old@r3-3: worst 26.4 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 0 of 15 (9 with >= 3 ms); entry frame 26.4 + next 5.6 (from the entry: 26.4, 5.6, 3.0, 2.8); frames 75 ms, main thread 64 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 6.1, Compose:recompose 5.3, Compose:applyChanges 4.9, Constructing StaticLayout 4.6, AndroidOwner:draw 2.1, TextStringSimpleNode::measure 1.8
+## B4. Round 4: per variant a new process, Каталог, then rows 1-3: open, Back (measured)
+M book-back@x-old@r4-1: worst 22.8 ms CPU (rows composed in it 7); frames >16 1, >25 0, >30 0 of 15 (8 with >= 3 ms); entry frame 22.8 + next 6.5 (from the entry: 22.8, 6.5, 6.4, 2.5); frames 102 ms, main thread 75 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: Compose:recompose 5.9, AndroidOwner:measureAndLayout 5.5, AndroidOwner:draw 2.7, TextLayout:initLayout 2.5, Compose:applyChanges 1.9, TextStringSimpleNode::measure 1.7
+M book-back@x-old@r4-2: worst 32.1 ms CPU (rows composed in it 7); frames >16 1, >25 1, >30 1 of 17 (11 with >= 3 ms); entry frame 32.1 + next 5.4 (from the entry: 32.1, 5.4, 5.3, 3.4); frames 90 ms, main thread 77 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 11.9, Compose:recompose 9.5, AndroidOwner:draw 3.7, Compose:applyChanges 1.9, TextStringSimpleNode::measure 1.6, Constructing StaticLayout 1.5
+M book-back@x-old@r4-3: worst 24.6 ms CPU (rows composed in it 7); frames >16 1, >25 0, >30 0 of 16 (9 with >= 3 ms); entry frame 24.6 + next 8.4 (from the entry: 24.6, 8.4, 8.3, 2.8); frames 84 ms, main thread 65 ms; marks scr=2 bar=2 sin=2 chip=5 item=7 row=9 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 6.2, Compose:recompose 5.6, Compose:applyChanges 4.0, AndroidOwner:draw 3.2, TextStringSimpleNode::measure 1.8, Constructing StaticLayout 1.7
+M book-back@x-fo@r4-1: worst 23.2 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 15 (11 with >= 3 ms); entry frame 23.2 + next 8.5 (from the entry: 23.2, 8.5, 8.5, 8.0); frames 98 ms, main thread 76 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 8.7, AndroidOwner:measureAndLayout 8.0, AndroidOwner:draw 2.1, Compose:applyChanges 1.3, Recomposer:recompose 0.8, Constructing StaticLayout 0.6
+M book-back@x-fo@r4-2: worst 31.0 ms CPU (rows composed in it 1); frames >16 3, >25 3, >30 1 of 18 (12 with >= 3 ms); entry frame 31.0 + next 27.6 (from the entry: 31.0, 27.6, 27.6, 8.1); frames 150 ms, main thread 101 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 9.8, Compose:applyChanges 8.7, Compose:recompose 8.2, AndroidOwner:draw 1.5, Constructing StaticLayout 0.7, TextStringSimpleNode::measure 0.6
+M book-back@x-fo@r4-3: worst 16.2 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 17 (11 with >= 3 ms); entry frame 16.2 + next 13.4 (from the entry: 16.2, 13.4, 8.4, 8.4); frames 79 ms, main thread 65 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:applyChanges 4.1, Compose:recompose 3.9, AndroidOwner:measureAndLayout 3.4, AndroidOwner:draw 2.3, Constructing StaticLayout 0.6, TextStringSimpleNode::measure 0.5
+M book-back@x@r4-1: worst 41.7 ms CPU (rows composed in it 1); frames >16 1, >25 1, >30 1 of 17 (12 with >= 3 ms); entry frame 41.7 + next 8.9 (from the entry: 41.7, 8.9, 8.9, 8.7); frames 120 ms, main thread 96 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: Compose:recompose 12.2, AndroidOwner:measureAndLayout 10.2, AndroidOwner:draw 9.7, Compose:applyChanges 5.2, Constructing StaticLayout 1.2, TextAnnotatedStringNode:measure 0.8
+M book-back@x@r4-2: worst 19.7 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 15 (9 with >= 3 ms); entry frame 19.7 + next 9.4 (from the entry: 19.7, 9.4, 7.3, 7.2); frames 71 ms, main thread 62 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=14 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 6.9, Compose:recompose 6.5, AndroidOwner:draw 1.9, Compose:applyChanges 1.3, TextStringSimpleNode::measure 1.2, Constructing StaticLayout 0.7
+M book-back@x@r4-3: worst 23.3 ms CPU (rows composed in it 1); frames >16 1, >25 0, >30 0 of 16 (12 with >= 3 ms); entry frame 23.3 + next 13.5 (from the entry: 23.3, 13.5, 13.4, 12.4); frames 112 ms, main thread 80 ms; marks scr=3 bar=3 sin=3 chip=5 item=21 row=13 fresh=7
+  worst frame self: AndroidOwner:measureAndLayout 8.1, Compose:recompose 8.0, AndroidOwner:draw 1.7, Compose:applyChanges 1.4, Compose:sideeffects 1.1, Constructing StaticLayout 0.8
+M book-back@base@r4-1: worst 33.5 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 1 of 17 (11 with >= 3 ms); entry frame 33.5 + next 5.2 (from the entry: 33.5, 5.2, 5.2, 6.9); frames 94 ms, main thread 79 ms; marks 
+  worst frame self: Compose:recompose 11.4, AndroidOwner:measureAndLayout 9.5, TextStringSimpleNode::measure 4.8, AndroidOwner:draw 2.6, Compose:applyChanges 1.9, Constructing StaticLayout 1.5
+M book-back@base@r4-2: worst 27.1 ms CPU (rows composed in it 0); frames >16 1, >25 1, >30 0 of 16 (10 with >= 3 ms); entry frame 27.1 + next 13.8 (from the entry: 27.1, 13.8, 13.7, 3.3); frames 86 ms, main thread 67 ms; marks 
+  worst frame self: Compose:recompose 9.9, AndroidOwner:measureAndLayout 4.9, Constructing StaticLayout 4.5, Compose:applyChanges 2.7, AndroidOwner:draw 2.0, TextStringSimpleNode::measure 1.5
+M book-back@base@r4-3: worst 21.4 ms CPU (rows composed in it 0); frames >16 1, >25 0, >30 0 of 15 (9 with >= 3 ms); entry frame 21.4 + next 5.6 (from the entry: 21.4, 5.6, 2.9, 2.8); frames 66 ms, main thread 56 ms; marks 
+  worst frame self: Compose:recompose 6.6, AndroidOwner:measureAndLayout 5.5, AndroidOwner:draw 2.9, Compose:applyChanges 1.8, Constructing StaticLayout 1.5, TextStringSimpleNode::measure 1.4
+## Z. The table: main-thread CPU (Running) per doFrame, by interaction and variant
+kind | variant | n | worst frame CPU ms: median / mean / max | entry frame median | next frame median | frames >25 ms (total) | frames >30 ms (total) | CPU of all frames: median (IQR) | main-thread CPU of the window: median (IQR) | marks per interaction, median: screen / bar / search / chip / sug / item / row / fresh
+---|---|---|---|---|---|---|---|---|---|---
+book-back | base | 12 | 30.8 / 32.2 / 46.5 | 30.8 | 5.2 | 10 | 6 | 84 (74–95) | 70 (63–82) | 0 / 0 / 0 / 0 / 0 / 0 / 0 / 0
+book-back | x | 12 | 24.7 / 24.2 / 41.7 | 24.7 | 9.4 | 6 | 1 | 89 (85–98) | 72 (69–75) | 3 / 3 / 3 / 5 / 0 / 21 / 13 / 7
+book-back | x-fo | 12 | 23.2 / 22.6 / 31.0 | 23.2 | 12.6 | 4 | 1 | 92 (83–104) | 76 (69–83) | 3 / 3 / 3 / 5 / 0 / 21 / 13 / 7
+book-back | x-old | 12 | 31.0 / 31.6 / 43.5 | 31.0 | 5.3 | 10 | 7 | 84 (76–96) | 71 (64–77) | 2 / 2 / 2 / 5 / 0 / 7 / 9 / 7
+CRASH new: FATAL 0, base: FATAL 0; ANR 0; traces kept: 28
+contact sheets: 0 in sheets/
+contact sheets: 0 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3817', '5997', '6654', '7079', '7458', '7836', '8217', '8596', '9726', '10105', '10503', '10890', '11259', '11620']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 31
+   skipped-frames events=31 max=225 total=2368
+== Davey: 59
+   davey events=59 max=3918ms median=1161ms
+== NativeLink: 14
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt

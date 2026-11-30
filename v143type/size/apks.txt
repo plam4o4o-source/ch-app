@@ -1,0 +1,4 @@
+1.2.43 5a14578 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key, versionCode 2000200 (BASE)
+1.2.43 474be27 prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key, versionCode 2000200 (NEW + w29-exp.patch, DEBUG ONLY: variants behind launch flags)
+app.apk 4701986 bytes
+app-base.apk 4682814 bytes

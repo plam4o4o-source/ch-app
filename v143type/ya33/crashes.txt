@@ -1,0 +1,120 @@
+11-30 17:53:37.184   481  3445 E ActivityManager: ANR in com.google.android.gms.persistent
+11-30 17:53:37.184   481  3445 E ActivityManager: PID: 1047
+11-30 17:53:37.184   481  3445 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+11-30 17:53:37.184   481  3445 E ActivityManager: ErrorId: ad8591e3-0006-4c45-af75-931917ebc269
+11-30 17:53:37.184   481  3445 E ActivityManager: Frozen: false
+11-30 17:53:37.184   481  3445 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+11-30 17:53:37.184   481  3445 E ActivityManager: ----- Output from /proc/pressure/memory -----
+11-30 17:53:37.184   481  3445 E ActivityManager: some avg10=47.51 avg60=14.30 avg300=3.33 total=11201027
+11-30 17:53:37.184   481  3445 E ActivityManager: full avg10=4.41 avg60=1.71 avg300=0.42 total=1647994
+11-30 17:53:37.184   481  3445 E ActivityManager: ----- End output from /proc/pressure/memory -----
+11-30 17:53:37.184   481  3445 E ActivityManager: 
+11-30 17:53:37.184   481  3445 E ActivityManager: CPU usage from 1504ms to -4259ms ago (2026-11-30 17:53:31.293 to 2026-11-30 17:53:37.057):
+11-30 17:53:37.184   481  3445 E ActivityManager:   26% 481/system_server: 17% user + 9.1% kernel / faults: 8998 minor 566 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   16% 1003/com.google.android.apps.nexuslauncher: 13% user + 3.6% kernel / faults: 33113 minor 264 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   14% 2303/com.google.android.apps.wallpaper: 12% user + 1.7% kernel / faults: 18592 minor 79 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   13% 1047/com.google.android.gms.persistent: 10% user + 3.2% kernel / faults: 9612 minor 463 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   10% 364/surfaceflinger: 0.1% user + 10% kernel / faults: 6 minor 3 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   10% 1318/com.google.android.gms: 7.8% user + 2.4% kernel / faults: 4732 minor 274 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   8.3% 43/kswapd0: 0% user + 8.3% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   6.4% 752/com.android.systemui: 3.2% user + 3.1% kernel / faults: 5470 minor 1026 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   4.3% 978/com.android.phone: 3.1% user + 1.2% kernel / faults: 3351 minor 269 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   4.1% 1537/com.google.android.inputmethod.latin: 2.6% user + 1.5% kernel / faults: 2501 minor 107 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   3.6% 68/kworker/1:2H-kverityd: 0% user + 3.6% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   3.6% 2101/com.google.android.apps.messaging: 2.4% user + 1.2% kernel / faults: 2828 minor 235 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   1.7% 27/kworker/1:0H-kblockd: 0% user + 1.7% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   3.4% 414/logcat: 0.1% user + 3.2% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   3.4% 764/com.google.android.permissioncontroller: 2% user + 1.3% kernel / faults: 1740 minor 71 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   2.9% 2304/com.google.android.gm: 2% user + 0.8% kernel / faults: 1256 minor 136 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   2.6% 146/kworker/1:3-virtio_vsock: 0% user + 2.6% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   2.4% 1721/adbd: 0.8% user + 1.5% kernel / faults: 892 minor
+11-30 17:53:37.184   481  3445 E ActivityManager:   2.4% 1763/com.google.android.googlequicksearchbox:search: 1.2% user + 1.2% kernel / faults: 874 minor 130 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.4% 55/kworker/1:2-kdmflush: 0% user + 0.4% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   2% 307/android.hardware.graphics.composer@2.4-service: 0.1% user + 1.9% kernel / faults: 1 minor 1 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   2% 1553/com.google.android.apps.wellbeing: 1.3% user + 0.6% kernel / faults: 2986 minor 199 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   1.9% 50/kworker/0:1H-kverityd: 0% user + 1.9% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   1.7% 123/logd: 0.3% user + 1.3% kernel / faults: 164 minor 24 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.8% 1457/com.google.android.dialer: 0.5% user + 0.3% kernel / faults: 1418 minor 430 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   1.7% 1756/com.google.android.apps.youtube.music: 1.3% user + 0.3% kernel / faults: 345 minor 29 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   1.3% 179/jbd2/dm-34-8: 0% user + 1.3% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   1.2% 25/ksoftirqd/1: 0% user + 1.2% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   1% 2219/com.google.android.ims: 0.6% user + 0.3% kernel / faults: 520 minor 22 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.8% 1761/com.google.process.gservices: 0.5% user + 0.3% kernel / faults: 625 minor 229 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.6% 138/kworker/u4:2-loop29: 0% user + 0.6% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 269/dhcpclient: 0% user + 0% kernel / faults: 10 minor 26 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.6% 283/statsd: 0% user + 0.6% kernel / faults: 36 minor 16 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 288/zygote64: 0% user + 0.3% kernel / faults: 384 minor
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.6% 1658/com.google.android.as: 0.3% user + 0.3% kernel / faults: 351 minor 19 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.5% 20/kworker/0:1-events: 0% user + 0.5% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.5% 1829/com.google.android.youtube: 0.1% user + 0.3% kernel / faults: 138 minor 97 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.5% 2784/com.google.android.apps.messaging:rcs: 0.3% user + 0.1% kernel / faults: 236 minor 7 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 1/init: 0.1% user + 0.1% kernel / faults: 3 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 44/kworker/u5:0-blk_crypto_wq: 0% user + 0.1% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 124/lmkd: 0.1% user + 0.1% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 125/servicemanager: 0.1% user + 0% kernel / faults: 1 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 196/kworker/u4:3-ext4-rsv-conversion: 0% user + 0.3% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 306/android.hardware.graphics.allocator@3.0-service: 0% user + 0.3% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 428/media.extractor: 0% user + 0% kernel / faults: 165 minor 204 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 439/libgoldfish-rild: 0% user + 0% kernel / faults: 20 minor 68 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 1681/com.google.android.providers.media.module: 0.1% user + 0.1% kernel / faults: 76 minor 74 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 1863/com.google.process.gapps: 0% user + 0% kernel / faults: 71 minor 45 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 2938/com.google.android.webview:webview_service: 0.3% user + 0% kernel / faults: 654 minor 17 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.3% 3323/logcat: 0.1% user + 0.1% kernel / faults: 2 minor
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 14/rcu_preempt: 0.1% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 182/kworker/u5:2-hci0: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 284/netd: 0% user + 0.1% kernel / faults: 166 minor 11 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 321/android.hardware.sensors@2.1-service.multihal: 0% user + 0.1% kernel / faults: 1 minor 3 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 409/traced_probes: 0% user + 0% kernel / faults: 5 minor 14 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 417/cameraserver: 0% user + 0% kernel / faults: 18 minor 3 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 928/com.android.networkstack.process: 0% user + 0.1% kernel / faults: 82 minor 18 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 951/com.google.android.bluetooth: 0% user + 0% kernel / faults: 14 minor 37 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 1408/com.google.android.cellbroadcastreceiver: 0% user + 0% kernel / faults: 409 minor 334 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 1615/android.process.acore: 0.1% user + 0% kernel / faults: 147 minor 100 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0% 1726/com.android.emulator.multidisplay: 0% user + 0% kernel / faults: 556 minor 274 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 2140/com.google.android.contacts: 0% user + 0.1% kernel / faults: 7 minor
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 2316/android.process.media: 0.1% user + 0% kernel / faults: 48 minor 10 major
+11-30 17:53:37.184   481  3445 E ActivityManager:   0.1% 3042/com.google.android.deskclock: 0.1% user + 0% kernel / faults: 118 minor 13 major
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3384/com.google.android.partnersetup: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3434/com.android.providers.calendar: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3446/com.google.android.gms.unstable: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3474/sh: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3476/cmd: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3513/com.android.carrierdefaultapp: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3535/com.android.externalstorage: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3574/com.google.android.apps.photos: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3620/com.android.imsserviceentitlement: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager:  +0% 3643/com.google.android.packageinstaller: 0% user + 0% kernel
+11-30 17:53:37.184   481  3445 E ActivityManager: 98% TOTAL: 50% user + 44% kernel + 0.5% iowait + 2.3% softirq
+11-30 17:53:37.184   481  3445 E ActivityManager: CPU usage from 68798ms to 68798ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+11-30 17:53:37.184   481  3445 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: PID: 16839
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.CharSequence android.view.accessibility.AccessibilityNodeInfo.getContentDescription()' on a null object reference
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.childNafCheck(AccessibilityNodeInfoDumper.java:296)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.childNafCheck(AccessibilityNodeInfoDumper.java:300)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.nafCheck(AccessibilityNodeInfoDumper.java:276)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.dumpNodeRec(AccessibilityNodeInfoDumper.java:200)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.dumpNodeRec(AccessibilityNodeInfoDumper.java:225)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.uiautomator.core.AccessibilityNodeInfoDumper.dumpWindowToFile(AccessibilityNodeInfoDumper.java:96)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.commands.uiautomator.DumpCommand.run(DumpCommand.java:111)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.commands.uiautomator.Launcher.main(Launcher.java:83)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.nativeFinishInit(Native Method)
+11-30 18:29:08.194 16839 16839 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit.main(RuntimeInit.java:355)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: Error reporting crash
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.os.IServiceManager$Stub$Proxy.checkService(IServiceManager.java:421)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.os.ServiceManagerProxy.getService(ServiceManagerNative.java:63)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.os.ServiceManager.rawGetService(ServiceManager.java:372)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.os.ServiceManager.getService(ServiceManager.java:147)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4690)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.app.ActivityManager$1.create(ActivityManager.java:4687)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.util.Singleton.get(Singleton.java:43)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at android.app.ActivityManager.getService(ActivityManager.java:4678)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$KillApplicationHandler.uncaughtException(RuntimeInit.java:156)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1073)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at java.lang.ThreadGroup.uncaughtException(ThreadGroup.java:1068)
+11-30 18:29:08.200 16839 16839 E AndroidRuntime: 	at java.lang.Thread.dispatchUncaughtException(Thread.java:2306)
+
