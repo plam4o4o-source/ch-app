@@ -1,5 +1,7 @@
 # Emulator results
 
+Wave 26 check (aa31b92f, 1.2.44 candidate): guest invitation, gallery counts, About counters, article pill, English, tablet Home, widgets and the opening-hours alarm, timeline, theme reveal, catalogue search; API 33/36: [v144check/index.md](v144check/index.md)
+
 typing in the catalogue search after 1.2.43 (and ×, back from a book), main-thread CPU per frame, API 33/36: [v143type/index.md](v143type/index.md)
 
 Full test of main 474be27 (v1.2.43 + dependency bumps): every screen in light/dark and bg/en, function, the 1.2.43 features, demo sign-in, frame CPU against v1.2.42, API 33/36: [v143full/index.md](v143full/index.md)

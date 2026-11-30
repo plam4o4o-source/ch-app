@@ -1,0 +1,154 @@
+part w26w33; APK: 1.2.44 aa31b92 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000400; update manifest: the real one (releases/latest) size 4763554 bytes
+base APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.44 aa31b92 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000400; update manifest: the real one (releases/latest) size 4763554 bytes
+installed:  versionCode=2000400 minSdk=26 targetSdk=37  versionName=1.2.44 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5649 ms
+launcher: com.google.android.apps.nexuslauncher
+## 7a. Both widgets pinned from Settings › Уиджети (guest, device clock as the runner's)
+PIN main dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets" text="Touch &amp; hold the widget to move it around the home screen" content-desc="Chitalishte Yavorets" text="Chitalishte Yavorets" text="Scan" text="Catalogue" text="2 books to return" text="in 3 days" text="Oct 15" text="Next event" text="Literary evening" text="Octobe
+WIDGET 10-main: found after 0 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 10-main: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · утре 08:00|Сканирай|Каталог|Предстоящи събития|Световен ден за борба срещу СПИН|1 декември 2026|Международен ден на ин
+WIDGET 10-main: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WARN: Settings not found
+WIDGET 20-both: found after 0 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 20-both: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · утре 08:00|Сканирай|Каталог|Предстоящи събития|Световен ден за борба срещу СПИН|1 декември 2026|Международен ден на ин
+WIDGET 20-both: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 20-both (device Mon 20:28:51 UTC): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][491,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][491,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затворено · утре 08:00' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+WIDGET line now: ['Затворено · утре 08:00']
+ALARM 20-both:  tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-11-30 22:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| policyWhenElapsed: requester=+1h31m0s679ms app_standby=-1m7s174ms device_idle=-- battery_saver=-1m7s174ms tare=-1m7s174ms| whenElapsed=+1h31m0s679ms maxWhenElapsed=+1h41m0s679ms|
+## 7b. Device clock Monday 30 Nov 16:28:40 Europe/Sofia (Mon–Thu 08:00–16:30): expect „Затваря в 16:30“, then by itself after 16:30:01 (+ alarm window ≤ 2 min) „Затворено · утре 08:00“
+timezone → Europe/Sofia: prop Europe/Sofia; device Mon 2026-11-30 22:29 EET
+device date now: Mon Nov 30 16:28:42 EET 2026
+nudge (the alarm's own broadcast, OPEN_STATUS): Broadcast completed: result=0
+WIDGET 30-mon-1628: found after 1 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 30-mon-1628: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затваря в 16:30|Сканирай|Каталог|Предстоящи събития|Световен ден за борба срещу СПИН|1 декември 2026|Международен ден на инвалида|
+WIDGET 30-mon-1628: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 30-mon-1628 (device Mon 16:29:03 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][400,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][400,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затваря в 16:30' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+WIDGET line at 16:29:12: ['Затваря в 16:30']
+ALARM 30-mon-1628:  tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-11-30 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| policyWhenElapsed: requester=+48s590ms app_standby=-27s417ms device_idle=-- battery_saver=-27s417ms tare=-27s417ms| whenElapsed=+48s590ms maxWhenElapsed=+2m48s590ms|
+WATCH mon 16:29:33: ['Затваря в 16:30']
+WATCH mon 16:29:53: ['Затваря в 16:30']
+WATCH mon 16:30:14: ['Затваря в 16:30']
+WATCH mon 16:30:35: ['Затваря в 16:30']
+WATCH mon 16:30:55: ['Затваря в 16:30']
+WATCH mon 16:31:16: ['Затваря в 16:30']
+WATCH mon 16:31:37: ['Затворено · утре 08:00']  ← CHANGED
+WATCH mon 16:31:58: ['Затворено · утре 08:00']
+WATCH mon 16:32:19: ['Затворено · утре 08:00']
+WATCH mon 16:32:40: ['Затворено · утре 08:00']
+WATCH mon 16:33:01: ['Затворено · утре 08:00']
+WATCH mon 16:33:22: ['Затворено · утре 08:00']
+WATCH mon 16:33:42: ['Затворено · утре 08:00']
+WIDGET 31-mon-after: found after 1 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 31-mon-after: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · утре 08:00|Сканирай|Каталог|Предстоящи събития|Световен ден за борба срещу СПИН|1 декември 2026|Международен ден на ин
+WIDGET 31-mon-after: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 31-mon-after (device Mon 16:33:55 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][491,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][491,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затворено · утре 08:00' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+ALARM 31-mon-after:  tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| policyWhenElapsed: requester=+7h26m5s800ms app_standby=-2m24s294ms device_idle=-- battery_saver=-2m24s294ms tare=-2m24s294ms| whenElapsed=+7h26m5s800ms maxWhenElapsed=+7h36m5s800ms|--| *alarm*:org.chyavorec.app.widget.OPEN_STATUS| | Alarm manager stats:|
+## 7c. Clock jumped forward to Tuesday 1 Dec 07:59:20 (the midnight alarm is now in the past), then 08:00 opening
+device date now: Tue Dec  1 07:59:25 EET 2026
+WIDGET line after the jump at 07:59:44: ['Затворено · утре 08:00']
+WSTATUS 40-tue-0759 (device Tue 07:59:45 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][491,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][491,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затворено · утре 08:00' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+ALARM 40-tue-0759:  tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| policyWhenElapsed: requester=-7h59m44s449ms app_standby=-2m49s853ms device_idle=-- battery_saver=-2m49s853ms tare=-2m49s853ms| whenElapsed=-2m49s853ms maxWhenElapsed=+24855d3h14m7s422ms|--| *alarm*:org.chyavorec.app.widget.OPEN_STATUS| | Alarm manager stats:|
+WATCH tue 08:00:06: ['Затворено · утре 08:00']
+WATCH tue 08:00:27: ['Затворено · утре 08:00']
+WATCH tue 08:00:47: ['Затворено · утре 08:00']
+WATCH tue 08:01:09: ['Затворено · утре 08:00']
+WATCH tue 08:01:30: ['Затворено · утре 08:00']
+WATCH tue 08:01:52: ['Затворено · утре 08:00']
+WATCH tue 08:02:13: ['Затворено · утре 08:00']
+WATCH tue 08:02:35: ['Затворено · утре 08:00']
+WATCH tue 08:02:56: ['Затворено · утре 08:00']
+WATCH tue 08:03:18: ['Затворено · утре 08:00']
+WIDGET 41-tue-after: found after 1 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 41-tue-after: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · утре 08:00|Сканирай|Каталог|Предстоящи събития|Световен ден за борба срещу СПИН|1 декември 2026|Международен ден на ин
+WIDGET 41-tue-after: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 41-tue-after (device Tue 08:03:32 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][491,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][491,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затворено · утре 08:00' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+ALARM 41-tue-after:  tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| policyWhenElapsed: requester=-8h3m31s281ms app_standby=-6m36s685ms device_idle=-- battery_saver=-6m36s685ms tare=-6m36s685ms| whenElapsed=-6m36s685ms maxWhenElapsed=+24855d3h14m7s590ms|--| *alarm*:org.chyavorec.app.widget.OPEN_STATUS| | Alarm manager stats:|
+## 7d. Friday 4 Dec 15:59:20 → 16:00 („Затваря скоро“ on Friday, closes 16:00)
+device date now: Fri Dec  4 15:59:25 EET 2026
+nudge: Broadcast completed: result=0
+WIDGET line at 15:59:42: ['Затваря в 16:00']
+ALARM 50-fri-1559:  tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-04 16:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| policyWhenElapsed: requester=+17s652ms app_standby=-15s507ms device_idle=-- battery_saver=-15s507ms tare=-15s507ms| whenElapsed=+17s652ms maxWhenElapsed=+2m17s652ms|--| *alarm*:org.chyavorec.app.widget.OPEN_STATUS| | Alarm manager stats:|
+WATCH fri 16:00:04: ['Затваря в 16:00']
+WATCH fri 16:00:24: ['Затворено · пон. 08:00']  ← CHANGED
+WATCH fri 16:00:46: ['Затворено · пон. 08:00']
+WATCH fri 16:01:07: ['Затворено · пон. 08:00']
+WATCH fri 16:01:28: ['Затворено · пон. 08:00']
+WATCH fri 16:01:48: ['Затворено · пон. 08:00']
+WATCH fri 16:02:09: ['Затворено · пон. 08:00']
+WATCH fri 16:02:29: ['Затворено · пон. 08:00']
+WATCH fri 16:02:50: ['Затворено · пон. 08:00']
+WATCH fri 16:03:11: ['Затворено · пон. 08:00']
+WIDGET 51-fri-after: found after 1 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 51-fri-after: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · пон. 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игнажден|20 декември 2026|Влез с читателската 
+WIDGET 51-fri-after: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 51-fri-after (device Fri 16:03:23 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][491,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][491,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затворено · пон. 08:00' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+## 7e. English (app language) and dark, Saturday 12:00 (closed, the longest line „Closed · Mon 08:00“)
+device date now: Sat Dec  5 12:00:06 EET 2026
+nudge: Broadcast completed: result=0
+WIDGET 60-en-sat: found after 1 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 60-en-sat: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Chitalishte Yavorets|Closed · Mon 08:00|Scan|Catalogue|Upcoming events|Никулден|December 6, 2026|Игнажден|December 20, 2026|Sign in with your libr
+WIDGET 60-en-sat: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 60-en-sat (device Sat 12:00:30 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][555,297]] resource-id='org.chyavorec.app:id/widget_title' text='Chitalishte Yavorets' id=org.chyavorec.app:id/widget_title|[[157,297][433,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][433,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Closed · Mon 08:00' id=org.chyavorec.app:id/widget_open_text|[[642,223][768,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Scan' id=org.chyavorec.app:id/widget_scan|[[789,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Catalogue' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,435]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Sign in with your library card to see your due dates here.' id=org.chyavorec.app:id/widget_guest_text|[[556,424][706,550]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Sign in' id=org.chyavorec.app:id/widget_sign_in|
+nudge: Broadcast completed: result=0
+WIDGET 61-en-sat-dark: found after 1 page swipe(s) from the first home page; night: Night mode: yes
+WIDGET 61-en-sat-dark: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Chitalishte Yavorets|Closed · Mon 08:00|Scan|Catalogue|Upcoming events|Никулден|December 6, 2026|Игнажден|December 20, 2026|Sign in with your libr
+WIDGET 61-en-sat-dark: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 61-en-sat-dark (device Sat 12:00:54 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][555,297]] resource-id='org.chyavorec.app:id/widget_title' text='Chitalishte Yavorets' id=org.chyavorec.app:id/widget_title|[[157,297][433,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][433,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Closed · Mon 08:00' id=org.chyavorec.app:id/widget_open_text|[[642,223][768,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Scan' id=org.chyavorec.app:id/widget_scan|[[789,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Catalogue' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,435]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Sign in with your library card to see your due dates here.' id=org.chyavorec.app:id/widget_guest_text|[[556,424][706,550]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Sign in' id=org.chyavorec.app:id/widget_sign_in|
+nudge: Broadcast completed: result=0
+WIDGET 62-bg-sat: found after 1 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 62-bg-sat: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · пон. 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игнажден|20 декември 2026|Влез с читателската 
+WIDGET 62-bg-sat: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 62-bg-sat (device Sat 12:01:15 EET): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][491,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][491,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затворено · пон. 08:00' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+timezone → Etc/UTC: prop Etc/UTC; device Sat 2026-12-05 10:01 UTC
+device date now: Mon Nov 30 20:43:55 UTC 2026
+WIDGET 70-restored: found after 1 page swipe(s) from the first home page; night: Night mode: no
+WIDGET 70-restored: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · пон. 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игнажден|20 декември 2026|Влез с читателската 
+WIDGET 70-restored: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WSTATUS 70-restored (device Mon 20:44:13 UTC): [[94,262][141,309]] resource-id='org.chyavorec.app:id/widget_logo' text='' id=org.chyavorec.app:id/widget_logo|[[157,236][541,297]] resource-id='org.chyavorec.app:id/widget_title' text='Читалище Яворец' id=org.chyavorec.app:id/widget_title|[[157,297][491,336]] resource-id='org.chyavorec.app:id/widget_open' text='' id=org.chyavorec.app:id/widget_open|[[157,308][173,324]] resource-id='org.chyavorec.app:id/widget_open_dot' text='' id=org.chyavorec.app:id/widget_open_dot|[[186,297][491,336]] resource-id='org.chyavorec.app:id/widget_open_text' text='Затворено · пон. 08:00' id=org.chyavorec.app:id/widget_open_text|[[596,223][793,349]] resource-id='org.chyavorec.app:id/widget_scan' text='Сканирай' id=org.chyavorec.app:id/widget_scan|[[814,223][986,349]] resource-id='org.chyavorec.app:id/widget_catalog' text='Каталог' id=org.chyavorec.app:id/widget_catalog|[[556,354][986,473]] resource-id='org.chyavorec.app:id/widget_guest_text' text='Влез с читателската си карта — тук ще виждаш сроковете на книгите си.' id=org.chyavorec.app:id/widget_guest_text|[[556,462][682,588]] resource-id='org.chyavorec.app:id/widget_sign_in' text='Вход' id=org.chyavorec.app:id/widget_sign_in|
+## Z0. Crashes and ANRs of the whole part
+W26C w26w33 (API 33): FATAL(any process)=2 of the app=0 ANR=0; FATAL lines 2, ANR lines 0, app process deaths 0
+11-30 20:28:11.158  8135  8135 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 20:28:11.158  8135  8135 E AndroidRuntime: PID: 8135
+11-30 20:28:11.158  8135  8135 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.CharSequence android.view.accessibility.AccessibilityNodeInfo.getContentDescription()' on a null object reference
+--
+11-30 20:28:18.383  8174  8174 E AndroidRuntime: FATAL EXCEPTION: main
+11-30 20:28:18.383  8174  8174 E AndroidRuntime: PID: 8174
+11-30 20:28:18.383  8174  8174 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.CharSequence android.view.accessibility.AccessibilityNodeInfo.getContentDescription()' on a null object reference
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.44 (2000400) | Профил: чака | Студен старт · 3 | Първи кадър: медиана 3601 мс, последен 3601 мс | Пълно показване: медиана 3986 мс, последно 3986 мс | Топъл старт · 1 | Първи кадър: медиана 1479 мс, последен 1479 мс | Насечени кадри по екрани | set
+DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.44 (2000400)" text="Профил: чака" text="Студен старт · 3" text="Първи кадър: медиана 3601 мс, последен 3601 мс" text="Пълно показване: медиана 3986 мс, последно 3986 мс" text="Топъл старт · 1" text="Първи кадър: медиана 1479 мс, последен 1479 мс" text="Насечени кадри по екрани" text="settings: 27,8 % от 36 кадъра · най-бавен 1417 мс" text="CPU време на кадъра (без видеокартата): средно 361 мс, най-бавен 1891 мс" text="more: 9,7 % от 31 кадъра · най-бавен 725 мс" text="CPU време на кадъра (без видеокартата): средно 388 мс, най-
+APP W/E lines (pids ['5197', '6517', '8062']): 23 in 8 groups
+       4  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       3  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       3  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       3  W/Parcel: Expecting binder but got null!
+       3  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/Gralloc4: allocator #.x is not supported
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ed#e-#b#-#f#-a#b-#cc#df#b#, generation=#)
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5197', '6517', '8062']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 26
+   skipped-frames events=26 max=100 total=1421
+== Davey: 51
+   davey events=51 max=2844ms median=1041ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 4 block(s) {'FATAL': 2, 'SIGNAL': 2} → crashes.txt

@@ -1,0 +1,1 @@
+A11Y en-extra/01-contacts-hours: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

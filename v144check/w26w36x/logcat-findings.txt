@@ -1,0 +1,48 @@
+app pids seen: ['4112', '5240', '5990']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 11
+   skipped-frames events=11 max=106 total=628
+   11-30 20:25:14.956  4112  4112 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:15.898  4112  4112 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:17.743  4112  4112 I Choreographer: Skipped 81 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:18.433  4112  4112 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:27.012  4112  4112 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:28.003  4112  4112 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:52.645  4112  4112 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   11-30 20:26:15.217  5240  5240 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   11-30 20:26:16.997  5240  5240 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+   11-30 20:27:30.380  5990  5990 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-30 20:28:19.333  5990  5990 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Davey: 26
+   davey events=26 max=2486ms median=1080ms
+   11-30 20:25:13.028  4112  4129 I HWUI    : Davey! duration=1102ms; Flags=1, FrameTimelineVsyncId=6918, IntendedVsync=95560588198, Vsync=95927254850, InputEventId=0, HandleInputStart=95938625433, AnimationStart=95938626283, PerformTraversals
+   11-30 20:25:14.384  4112  4240 I HWUI    : Davey! duration=1261ms; Flags=0, FrameTimelineVsyncId=6992, IntendedVsync=96793921482, Vsync=96793921482, InputEventId=0, HandleInputStart=96803181685, AnimationStart=96803182276, PerformTraversals
+   11-30 20:25:15.093  4112  4240 I HWUI    : Davey! duration=1059ms; Flags=0, FrameTimelineVsyncId=6999, IntendedVsync=96810588148, Vsync=96910588144, InputEventId=0, HandleInputStart=96912924018, AnimationStart=96912925250, PerformTraversals
+   11-30 20:25:15.758  4112  4129 I HWUI    : Davey! duration=2486ms; Flags=0, FrameTimelineVsyncId=7044, IntendedVsync=96927254810, Vsync=98693921406, InputEventId=0, HandleInputStart=98709051421, AnimationStart=98709052474, PerformTraversals
+   11-30 20:25:16.296  4112  4238 I HWUI    : Davey! duration=1239ms; Flags=0, FrameTimelineVsyncId=7114, IntendedVsync=98710588072, Vsync=98993921394, InputEventId=0, HandleInputStart=99010137625, AnimationStart=99010138086, PerformTraversals
+   11-30 20:25:16.685  4112  4240 I HWUI    : Davey! duration=843ms; Flags=0, FrameTimelineVsyncId=7188, IntendedVsync=99010588060, Vsync=99060588058, InputEventId=0, HandleInputStart=99076625078, AnimationStart=99076625472, PerformTraversalsS
+   11-30 20:25:17.072  4112  4240 I HWUI    : Davey! duration=1352ms; Flags=0, FrameTimelineVsyncId=7223, IntendedVsync=99077254724, Vsync=99643921368, InputEventId=0, HandleInputStart=99663586906, AnimationStart=99663587729, PerformTraversals
+   11-30 20:25:17.246  4112  4240 I HWUI    : Davey! duration=925ms; Flags=0, FrameTimelineVsyncId=7297, IntendedVsync=99677254700, Vsync=100127254682, InputEventId=0, HandleInputStart=100134325308, AnimationStart=100134326414, PerformTraversa
+   11-30 20:25:17.907  4112  4240 I HWUI    : Davey! duration=1513ms; Flags=0, FrameTimelineVsyncId=7341, IntendedVsync=100143921348, Vsync=101493921294, InputEventId=0, HandleInputStart=101498720688, AnimationStart=101498721902, PerformTraver
+   11-30 20:25:27.269  4112  4122 I HWUI    : Davey! duration=1173ms; Flags=0, FrameTimelineVsyncId=8246, IntendedVsync=109643920968, Vsync=109810587628, InputEventId=0, HandleInputStart=109814007267, AnimationStart=109814007707, PerformTraver
+   11-30 20:25:27.465  4112  4122 I HWUI    : Davey! duration=1224ms; Flags=0, FrameTimelineVsyncId=8275, IntendedVsync=109827254294, Vsync=110760587590, InputEventId=0, HandleInputStart=110765565285, AnimationStart=110765566157, PerformTraver
+   11-30 20:25:28.003  4112  4122 I HWUI    : Davey! duration=837ms; Flags=0, FrameTimelineVsyncId=8352, IntendedVsync=110843920920, Vsync=111127254242, InputEventId=0, HandleInputStart=111138343561, AnimationStart=111138344705, PerformTravers
+== NativeLink: 3
+   11-30 20:25:32.119  4112  4487 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 20:26:16.893  5240  5290 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 20:27:30.008  5990  6034 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-30 20:25:07.866  4066  4066 I PERFCHECK: w26c
+   11-30 20:25:08.438  4095  4095 I PERFCHECK: section: W. First launch and warm-up
+   11-30 20:26:10.554  5224  5224 I PERFCHECK: section: 7a. Both widgets pinned from Settings › Уиджети guest, device clock as the runners
+   11-30 20:28:44.619  6495  6495 I PERFCHECK: section: 7b. Device clock Monday 30 Nov 16:28:40 Europe/Sofia Mon–Thu 08:00–16:30: expect „Затваря в 16:30“, then by itself after 16:30:01 + alarm window ≤ 2 min „Затворено · у
+   11-30 16:33:59.831  7547  7547 I PERFCHECK: section: 7c. Clock jumped forward to Tuesday 1 Dec 07:59:20 the midnight alarm is now in the past, then 08:00 opening
+   12-01 08:03:18.701  8297  8297 I PERFCHECK: section: 7d. Friday 4 Dec 15:59:20 → 16:00 „Затваря скоро“ on Friday, closes 16:00
+   12-04 16:03:37.718  9384  9384 I PERFCHECK: section: 7e. English app language and dark, Saturday 12:00 closed, the longest line „Closed · Mon 08:00“
+   11-30 20:43:57.341  9938  9938 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   11-30 20:43:58.498  9943  9943 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   11-30 14:33:59.831  7547  7547 I PERFCHECK: section: 7c. Clock jumped forward to Tuesday 1 Dec 07:59:20 the midnight alarm is now in the past, then 08:00 opening
+   12-01 06:03:18.701  8297  8297 I PERFCHECK: section: 7d. Friday 4 Dec 15:59:20 → 16:00 „Затваря скоро“ on Friday, closes 16:00
+   12-04 14:03:37.718  9384  9384 I PERFCHECK: section: 7e. English app language and dark, Saturday 12:00 closed, the longest line „Closed · Mon 08:00“

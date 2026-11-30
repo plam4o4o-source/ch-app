@@ -1,0 +1,30 @@
+APP W/E lines (pids ['4020', '7533', '8378']): 941 in 29 groups
+     326  W/Codec2Client: query -- param skipped: index = #.
+     236  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      84  W/HWUI: Image decoding logging dropped!
+      82  E/MediaCodec: Media Quality Service not found.
+      82  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      82  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       6  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       3  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       3  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Unknown dataspace #
+       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ga#.run()(r#-map-id-c#fe#b#ae#cc#d#f
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#b#-#ac#-#-#-ff#bb#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object f#.s(java.lang.Object)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#e#ae#d
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ee#.m()(r#-map-id-c#fe#b#ae#cc#d#fbc
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@be#c#d#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#e#f
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#cd#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@be#fe#e
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@f#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#fbf
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@a#f#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@fedcc#

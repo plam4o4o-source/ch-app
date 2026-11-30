@@ -1,0 +1,14 @@
+A11Y font150-en/01-home: targets=12 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[42,2041][540,2127]; View@[540,2041][1038,2127]
+   SMALL: '' 190x33dp; '' 190x33dp
+A11Y font150-en/01b-home-2: targets=12 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[1030,1743][1080,2127]
+A11Y font150-en/01c-home-3: targets=17 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[35,0][863,46]; View@[1030,936][1080,1349]
+A11Y font150-en/01d-home-4: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   MISSING: View@[1030,0][1080,347]
+   SMALL: 'Далечният морето' 116x7dp; 'Дългият пътя' 116x7dp; 'Дъхът на планините' 116x7dp
+A11Y font150-en/02-catalog: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y font150-en/02-news: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y font150-en/02-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y font150-en/02-more: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

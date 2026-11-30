@@ -1,0 +1,60 @@
+app pids seen: ['6240', '9118', '10015']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 9
+   skipped-frames events=9 max=101 total=414
+   11-30 20:29:44.014  6240  6240 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-30 20:29:45.831  6240  6240 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   11-30 20:29:46.577  6240  6240 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-30 20:29:48.931  6240  6240 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   11-30 20:29:58.638  6240  6240 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   11-30 20:34:37.632  9118  9118 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   11-30 20:34:38.382  9118  9118 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   11-30 20:34:39.505  9118  9118 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-30 20:50:40.185 10015 10015 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Davey: 23
+   davey events=23 max=2548ms median=917ms
+   11-30 20:29:46.550  6240  6281 I OpenGLRenderer: Davey! duration=2548ms; Flags=1, FrameTimelineVsyncId=6442, IntendedVsync=85118731514, Vsync=85818731486, InputEventId=0, HandleInputStart=85826211394, AnimationStart=85826211824, PerformTrav
+   11-30 20:29:46.922  6240  6251 I OpenGLRenderer: Davey! duration=811ms; Flags=0, FrameTimelineVsyncId=6919, IntendedVsync=87652070295, Vsync=87652070295, InputEventId=0, HandleInputStart=87662662748, AnimationStart=87662663179, PerformTrave
+   11-30 20:29:47.446  6240  6333 I OpenGLRenderer: Davey! duration=819ms; Flags=0, FrameTimelineVsyncId=6971, IntendedVsync=87785398074, Vsync=88385398050, InputEventId=0, HandleInputStart=88388747101, AnimationStart=88388747532, PerformTrave
+   11-30 20:29:47.861  6240  6333 I OpenGLRenderer: Davey! duration=1193ms; Flags=0, FrameTimelineVsyncId=7051, IntendedVsync=88402064716, Vsync=88852064698, InputEventId=0, HandleInputStart=88852852425, AnimationStart=88852853026, PerformTrav
+   11-30 20:29:48.277  6240  6333 I OpenGLRenderer: Davey! duration=824ms; Flags=0, FrameTimelineVsyncId=7199, IntendedVsync=88868731364, Vsync=88918731362, InputEventId=0, HandleInputStart=88927877216, AnimationStart=88927877436, PerformTrave
+   11-30 20:29:48.930  6240  6333 I OpenGLRenderer: Davey! duration=998ms; Flags=0, FrameTimelineVsyncId=7223, IntendedVsync=89035398024, Vsync=89268731348, InputEventId=0, HandleInputStart=89269744221, AnimationStart=89269744651, PerformTrave
+   11-30 20:29:49.033  6240  6333 I OpenGLRenderer: Davey! duration=1037ms; Flags=0, FrameTimelineVsyncId=7320, IntendedVsync=89285398014, Vsync=89685397998, InputEventId=0, HandleInputStart=89686344991, AnimationStart=89686345742, PerformTrav
+   11-30 20:29:49.497  6240  6333 I OpenGLRenderer: Davey! duration=879ms; Flags=0, FrameTimelineVsyncId=7331, IntendedVsync=89702064664, Vsync=90102064648, InputEventId=0, HandleInputStart=90114794310, AnimationStart=90114794861, PerformTrave
+   11-30 20:29:49.589  6240  6418 I OpenGLRenderer: Davey! duration=1078ms; Flags=0, FrameTimelineVsyncId=7373, IntendedVsync=90118731314, Vsync=90735397956, InputEventId=0, HandleInputStart=90742729306, AnimationStart=90742729726, PerformTrav
+   11-30 20:29:57.855  6240  6418 I OpenGLRenderer: Davey! duration=719ms; Flags=0, FrameTimelineVsyncId=8445, IntendedVsync=98635397640, Vsync=99068730956, InputEventId=0, HandleInputStart=99081527257, AnimationStart=99081527697, PerformTrave
+   11-30 20:29:58.840  6240  6333 I OpenGLRenderer: Davey! duration=1087ms; Flags=0, FrameTimelineVsyncId=8592, IntendedVsync=99168730952, Vsync=99335397612, InputEventId=0, HandleInputStart=99349785126, AnimationStart=99349785567, PerformTrav
+   11-30 20:29:59.152  6240  6418 I OpenGLRenderer: Davey! duration=952ms; Flags=0, FrameTimelineVsyncId=8686, IntendedVsync=99685397598, Vsync=100435397568, InputEventId=0, HandleInputStart=100452001336, AnimationStart=100452001757, PerformTr
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-30 20:29:41.349  6225  6225 I PERFCHECK: w26c
+   11-30 20:29:41.887  6231  6231 I PERFCHECK: section: W. First launch and warm-up
+   11-30 20:30:38.910  7339  7339 I PERFCHECK: section: 1-new. Guest, never signed in: „Моето“, its tiles „Моите книги“ / „Моето членство“ and the history link
+   11-30 20:32:27.514  8257  8257 I PERFCHECK: section: 2-new. Gallery on a fresh install: the album counts while the photos are probed every 2 s for ~25 s, albums 1 and 3, the viewer
+   11-30 20:32:27.526  8260  8260 I PERFCHECK: gal-new
+   11-30 20:34:29.616  9097  9097 I PERFCHECK: section: 2b-new. Force-stop and relaunch: Gallery and album 1 must show the corrected counts at once screen recording 15/s, OCR of the counts
+   11-30 20:35:01.832  9284  9284 I PERFCHECK: gpd-new
+   11-30 20:35:47.473  9594  9594 I PERFCHECK: section: 2c-new. Process killed in the background am kill and the viewer restored: page counter
+   11-30 20:36:22.007   483  1022 I ActivityManager: Killing 9118:org.chyavorec.app/u0a174 (adj 700): kill background
+   11-30 20:36:45.274 10208 10208 I PERFCHECK: section: 3. „За читалището“ About: the counters as separate stat cards
+   11-30 20:36:45.285 10211 10211 I PERFCHECK: about
+   11-30 20:37:25.303 10527 10527 I PERFCHECK: section: 4. Article: the action pill hides on reading down and returns on scroll up and at the end; paragraphs, drop cap, the last line
+   11-30 20:37:25.314 10530 10530 I PERFCHECK: art
+   11-30 20:38:48.213 11153 11153 I PERFCHECK: section: 8. Timeline: the embroidered thread stitches
+   11-30 20:38:48.224 11156 11156 I PERFCHECK: tl
+   11-30 20:39:38.858 11513 11513 I PERFCHECK: section: 9. Settings: palette and theme changes with the circular reveal recordings 20 frames/s, a screencap burst, logcat
+   11-30 20:39:38.961 11546 11546 I PERFCHECK: theme
+   11-30 20:42:00.627 12855 12855 I PERFCHECK: section: 10. Catalogue search: typing through the test IME Cyrillic, the row under the field, „×“ clears, deleting
+   11-30 20:42:00.638 12858 12858 I PERFCHECK: srch
+   11-30 20:43:18.435 13533 13533 I PERFCHECK: section: AB. The same guest and gallery steps on main 474be27 release 1.2.43, org.chyavorec.app.b
+   11-30 20:44:00.926 13911 13911 I PERFCHECK: section: 1-base. Guest, never signed in: „Моето“, its tiles „Моите книги“ / „Моето членство“ and the history link
+   11-30 20:45:42.736 14744 14744 I PERFCHECK: section: 2-base. Gallery on a fresh install: the album counts while the photos are probed every 2 s for ~25 s, albums 1 and 3, the viewer
+   11-30 20:45:42.750 14747 14747 I PERFCHECK: gal-base
+   11-30 20:47:45.617 15599 15599 I PERFCHECK: section: 2b-base. Force-stop and relaunch: Gallery and album 1 must show the corrected counts at once screen recording 15/s, OCR of the counts
+   11-30 20:48:21.484 15785 15785 I PERFCHECK: gpd-base
+   11-30 20:49:08.588 16054 16054 I PERFCHECK: section: 2c-base. Process killed in the background am kill and the viewer restored: page counter
+   11-30 20:49:42.624   483   561 I ActivityManager: Killing 15622:org.chyavorec.app.b/u0a176 (adj 700): kill background
+   11-30 20:50:05.061 16528 16528 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   11-30 20:50:10.153 16533 16533 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

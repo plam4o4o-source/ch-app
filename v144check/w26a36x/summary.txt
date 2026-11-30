@@ -1,0 +1,194 @@
+part w26a36x; APK: 1.2.44 aa31b92 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000400; update manifest: the real one (releases/latest) size 4763554 bytes
+base APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.44 aa31b92 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000400; update manifest: the real one (releases/latest) size 4763554 bytes
+installed:  versionCode=2000400 minSdk=26 targetSdk=37  versionName=1.2.44 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5166 ms
+## 1-new. Guest, never signed in: „Моето“, its tiles „Моите книги“ / „Моето членство“ and the history link
+CAP guest-new/01-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+GUEST new Моето: tiles with '· след вход': text="Срокове и удължаване · след вход" text="Статус и валидност · след вход" 
+GUEST new Моето texts: content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Срокове и удължаване · след вход" text="Искам да прочета" text="Книги, които искаш да вземеш" text="Моето членство" text="Статус и валидност · след вход" text="Моето" content-desc="Търсене" text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+CAP guest-new/01b-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP guest-new/02-loans: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Влез, за да видиш книгите си · След вход тук са заетите ти  · Вход · Читателският номер и ПИН-ът  · Назад · Моите книги
+GUEST new Моите книги: invitation SHOWN; 'session expired' absent; sign-in button yes; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." content-desc="Назад" text="Моите книги" 
+CAP guest-new/02b-loans-2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Влез, за да видиш книгите си · След вход тук са заетите ти  · Вход · Читателският номер и ПИН-ът  · Назад · Моите книги
+CAP guest-new/03-membership: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Влез, за да видиш членството · След вход тук е членството т · Вход · Читателският номер и ПИН-ът  · Назад · Моето членство
+GUEST new Моето членство: invitation SHOWN; 'session expired' absent; sign-in button yes; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." content-desc="Назад" text="Моето членство" 
+CAP guest-new/04-history: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Влез, за да видиш прочетенот · След вход тук е историята на · Вход · Читателският номер и ПИН-ът  · Назад · Прочетени книги
+GUEST new history (deep link my/history): invitation SHOWN; 'session expired' absent; sign-in button yes; text="Влез, за да видиш прочетеното" text="След вход тук е историята на четенето ти, подобни книги и читателският дневник — оценките остават само на телефона." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." content-desc="Назад" text="Прочетени книги" 
+CAP guest-new/05-loans-link: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Влез, за да видиш книгите си · След вход тук са заетите ти  · Вход · Читателският номер и ПИН-ът  · Назад · Моите книги
+GUEST new loans (deep link my/loans): invitation SHOWN; 'session expired' absent; sign-in button yes; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." content-desc="Назад" text="Моите книги" 
+## 2-new. Gallery on a fresh install: the album counts while the photos are probed (every 2 s for ~25 s), albums 1 and 3, the viewer
+GALLERY new first counts (7089 ms after the screen opened): [9 4 4 7 6 6]
+GALLERY new albums: text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" text="Клуб за народни танци" text="7 снимки" text="Ансамбъл „Яворски хлапета“" text="6 снимки" text="Село Яворец" text="6 снимки" text="Природата край Яворец" content-desc="Назад" text="Галерия" 
+GALLERY new counts at +12 s: [9 4 4 7 6 6]
+GALLERY new counts at +16 s: [9 4 4 7 6 6]
+GALLERY new counts at +20 s: [9 4 4 7 6 6]
+GALLERY new counts at +24 s: [9 4 4 7 6 6]
+GALLERY new counts at +28 s: [9 4 4 7 6 6]
+GALLERY new counts at +32 s: [9 4 4 7 6 6]
+GALLERY new counts at +36 s: [9 4 4 7 6 6]
+GALLERY new counts at +40 s: [9 4 4 7 6 6]
+GALLERY new counts at +44 s: [9 4 4 7 6 6]
+GALLERY new counts at +49 s: [9 4 4 7 6 6]
+ALBUM new 1: 'text="Имаш стари снимки? Дари спомен" content-desc="Снимка 1" content-desc="Сградата на читалището в Яворец" '; visible cells 9
+VIEWER new album 1: text="1 / 9"
+GALLERY new counts after album 1: [9 4 4 7 6 6]
+ALBUM new 3: 'content-desc="Снимка 1" content-desc="Клуб народни танци — групова снимка" content-desc="Ради Мирчев — ръководител" '; visible cells 4
+VIEWER new album 3: text="1 / 4"
+GALLERY new counts after album 3: [9 4 4 7 6 6]
+GALLERY new: FATAL(any process)=0 of the app=0 ANR=0
+## 2b-new. Force-stop and relaunch: Gallery and album 1 must show the corrected counts at once (screen recording 15/s, OCR of the counts)
+GALLERY-PD new: app pid 7533 (new process after force-stop)
+REC gal-pd-new: 52 frames at 15/s, frame 1 ≈ 0.3 s before the command (frame k ≈ command + (k-1)/15 s - 0.3 s; a tap lands ~0.3-0.8 s after the command starts)
+GALLERY-PD new counts in the dump after the recording (~5 s): [9 4 4 7 6 6]
+OCR gal-pd-new (frame:counts read, 10 frames/s from 0.3 s before the tap): f001: f002: f003: f004: f005: f006: f007: f008: f009: f010: f011: f012: f013: f014: f015: f016: f017: f018: f019: f020: f021:9 f022:9,4 f023:9,4 f024:9,4,4 f025:9,4,4 f026:4 f027:4,4,6 f028:4,4,6 f029:4,4,6 f030:9,4,4,7,6 f031:9,4,4,7,6 f032:9,4,4,7,6 f033:4,4,6 f034:4,4,6 f035:4,4,7,6 
+REC gal-pd-album-new: 26 frames at 10/s, frame 1 ≈ 0.3 s before the command (frame k ≈ command + (k-1)/10 s - 0.3 s; a tap lands ~0.3-0.8 s after the command starts)
+GALLERY-PD new album 1: visible cells 9; text="Имаш стари снимки? Дари спомен" content-desc="Снимка 1" content-desc="Сградата на читалището в Яворец" 
+GALLERY-PD new viewer album 1: text="1 / 9"
+## 2c-new. Process killed in the background (am kill) and the viewer restored: page counter
+GALLERY-PK new viewer before: text="2 / 9  ·  Сградата на читалището в Яворец"
+GALLERY-PK new: process after am kill: ''
+GALLERY-PK new viewer after the restore: text="2 / 9  ·  Сградата на читалището в Яворец"; content-desc="Сградата на читалището в Яворец" content-desc="Затвори" text="2 / 9  ·  Сградата на читалището в Яворец" c
+GALLERY-PD new: FATAL(any process)=0 of the app=0 ANR=0
+## 3. „За читалището“ (About): the counters as separate stat cards
+CAP about/01-top: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Народно читалище · с. Яворец · „Васил Левски – 1922“ За нас · Народно читалище „Васил Левс · 1922 · Година на основаване · 104
+CAP about/02-counters: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Народно читалище · с. Яворец · „Васил Левски – 1922“ За нас · Народно читалище „Васил Левс · 1922 · Година на основаване · 104
+ABOUT counters (1 swipes): counter-like nodes: 4|  [[53,432][909,521]] text='„Васил Левски – 1922“ За нас' clickable=false|  [[53,560][1027,873]] text='Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител' clickable=false|  [[90,955][221,1044]] text='1922' clickable=false|  [[90,1210][257,1299]] text='7200+' clickable=false|
+CAP about/03-counters-2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Народно читалище „Васил Левс · 1922 · Година на основаване · 104 · Години история · 7200+
+CAP about/04-counters-3: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | 7200+ · Тома в библиотеката · 2 · Активни групи · Нашата мисия · Какво представляваме
+ABOUT: FATAL(any process)=0 of the app=0 ANR=0
+## 4. Article: the action pill hides on reading down and returns on scroll up and at the end; paragraphs, drop cap, the last line
+ARTICLE (the longest in news.json): https://chyavorec.org/news/chetem-zaedno-madrostta-na-pokoleniyata
+CAP article/01-top: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Четем заедно – мъдростта на  · БИБЛИОТЕКА  ·  11 ноември 20 · Четем заедно – мъдростта на  · НЧ „Васил Левски – 1922“ – с · На 25 ноември 2026 г. от 10: · Инициативата е посветена на 
+PILL top: pill SHOWN, buttons box [283 2159 778 2264]; long text nodes (paragraphs) on screen: 4; lowest text node above the pill ends at y=2337 ('ния, разкази и откъси от литературни произведения.'), gap to the pill -178 px; text nodes overlapping the pill: 1 → [2157-2337] В рамките на събитието ще се потопим в с
+CAP article/02-down: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=9 ellipsized=0 | Четем заедно – мъдростта на  · БИБЛИОТЕКА  ·  11 ноември 20 · Четем заедно – мъдростта на  · НЧ „Васил Левски – 1922“ – с · На 25 ноември 2026 г. от 10: · Инициативата е посветена на 
+PILL after a short scroll down: pill HIDDEN (buttons in the dump: 0, on screen: 0); long text nodes (paragraphs) on screen: 5; lowest text node ends at y=2322 of 2400
+CAP article/03-up: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Четем заедно – мъдростта на  · БИБЛИОТЕКА  ·  11 ноември 20 · Четем заедно – мъдростта на  · НЧ „Васил Левски – 1922“ – с · На 25 ноември 2026 г. от 10: · Инициативата е посветена на 
+PILL after a short scroll up: pill SHOWN, buttons box [283 2159 778 2264]; long text nodes (paragraphs) on screen: 4; lowest text node above the pill ends at y=2302 ('ния, разкази и откъси от литературни произведения.'), gap to the pill -143 px; text nodes overlapping the pill: 1 → [1989-2302] В рамките на събитието ще се потопим в с
+CAP article/04-slow-down: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Четем заедно – мъдростта на  · БИБЛИОТЕКА  ·  11 ноември 20 · Четем заедно – мъдростта на  · НЧ „Васил Левски – 1922“ – с · На 25 ноември 2026 г. от 10: · Инициативата е посветена на 
+PILL after a slow drag down (~192 px in 2.5 s): pill HIDDEN (buttons in the dump: 0, on screen: 0); long text nodes (paragraphs) on screen: 5; lowest text node ends at y=2337 of 2400
+PILL after a tiny drag up (72 px): pill HIDDEN (buttons in the dump: 0, on screen: 0); long text nodes (paragraphs) on screen: 5; lowest text node ends at y=2337 of 2400
+CAP article/05-slow-up: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Четем заедно – мъдростта на  · БИБЛИОТЕКА  ·  11 ноември 20 · Четем заедно – мъдростта на  · НЧ „Васил Левски – 1922“ – с · На 25 ноември 2026 г. от 10: · Инициативата е посветена на 
+PILL after a slow drag up (240 px): pill SHOWN, buttons box [283 2159 778 2264]; long text nodes (paragraphs) on screen: 4; lowest text node above the pill ends at y=2337 ('ния, разкази и откъси от литературни произведения.'), gap to the pill -178 px; text nodes overlapping the pill: 1 → [2069-2337] В рамките на събитието ще се потопим в с
+CAP article/06-end: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Участниците ще имат възможно · Специално внимание ще бъде о · Чрез тази среща искаме да по · Вярваме, че хората от третат · Нашето послание е просто: кн · Каним всички участници да се
+PILL at the end (6 flings): pill SHOWN, buttons box [283 2159 778 2264]; long text nodes (paragraphs) on screen: 6; lowest text node above the pill ends at y=2022 (' любовта към книгите остава жива през целия живот.'), gap to the pill 137 px; text nodes overlapping the pill: 0
+CAP article/07-end-up: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | Инициативата е посветена на  · В рамките на събитието ще се · Участниците ще имат възможно · Специално внимание ще бъде о · Чрез тази среща искаме да по · Вярваме, че хората от третат
+PILL a bit above the end: pill SHOWN, buttons box [283 2159 778 2264]; long text nodes (paragraphs) on screen: 7; lowest text node above the pill ends at y=2193 ('заслужават да бъдат споделяни и предавани нататък.'), gap to the pill -34 px; text nodes overlapping the pill: 2 → [1946-2193] Вярваме, че хората от третата възраст но | [2232-2337] Нашето послание е просто: книгите нямат 
+CAP article/08-end-again: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Участниците ще имат възможно · Специално внимание ще бъде о · Чрез тази среща искаме да по · Вярваме, че хората от третат · Нашето послание е просто: кн · Каним всички участници да се
+PILL at the end again: pill SHOWN, buttons box [283 2159 778 2264]; long text nodes (paragraphs) on screen: 6; lowest text node above the pill ends at y=2022 (' любовта към книгите остава жива през целия живот.'), gap to the pill 137 px; text nodes overlapping the pill: 0
+ARTICLE: FATAL(any process)=0 of the app=0 ANR=0
+## 8. Timeline: the embroidered thread stitches
+CAP timeline/01-top: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Лента на времето · От 1900 г. до днес · 1900. Театрален кръжец и зар · Театрален кръжец и зараждане · 1900. Театрален кръжец и зар · Ученици от Севлиевската гимн
+CAP timeline/02: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | 1900. Театрален кръжец и зар · Ученици от Севлиевската гимн · 1909. Организирано читалищно · Организирано читалищно дело · 1909. Организирано читалищно · Влади Илиев, Христо Лалев и 
+CAP timeline/03: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | 1927. Въздържателно дружеств · Въздържателно дружество „Бор · 1927. Въздържателно дружеств · Основано от активни читалищн · 1934. Първият радиоапарат в  · Първият радиоапарат в селото
+CAP timeline/04: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | 17 март 1958. Първа копка. С · 1961. Открита читалищната сг · Открита читалищната сграда · 1961. Открита читалищната сг · Нова сграда с библиотека, го · След 1989. Трудни години — у
+TIMELINE: FATAL(any process)=0 of the app=0 ANR=0
+## 9. Settings: palette and theme changes with the circular reveal (recordings 20 frames/s, a screencap burst), logcat
+animator_duration_scale=1 transition=1 window=1
+CAP theme/01-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+REC palette-shevitsa: 47 frames at 20/s, frame 1 ≈ 0.3 s before the command (frame k ≈ command + (k-1)/20 s - 0.3 s; a tap lands ~0.3-0.8 s after the command starts)
+CAP theme/02-shevitsa: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+PALETTE → Шевица: 241
+BURST yavorets: 241 241 241 241 241  (mean brightness of each screencap)
+CAP theme/03-yavorets: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+REC palette-levski: 48 frames at 20/s, frame 1 ≈ 0.3 s before the command (frame k ≈ command + (k-1)/20 s - 0.3 s; a tap lands ~0.3-0.8 s after the command starts)
+CAP theme/03b-levski: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP theme/04-theme-dialog: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
+REC theme-dark: 64 frames at 20/s, frame 1 ≈ 0.3 s before the command (frame k ≈ command + (k-1)/20 s - 0.3 s; a tap lands ~0.3-0.8 s after the command starts)
+CAP theme/05-dark: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Тъмна · Размер на текста · Стандартен · Палитра
+REC oled-on: 58 frames at 20/s, frame 1 ≈ 0.3 s before the command (frame k ≈ command + (k-1)/20 s - 0.3 s; a tap lands ~0.3-0.8 s after the command starts)
+CAP theme/06-oled: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Тъмна · Размер на текста · Стандартен · Палитра
+REC theme-light: 63 frames at 20/s, frame 1 ≈ 0.3 s before the command (frame k ≈ command + (k-1)/20 s - 0.3 s; a tap lands ~0.3-0.8 s after the command starts)
+CAP theme/07-light: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Светла · Размер на текста · Стандартен · Палитра
+CAP theme/08-system: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+THEME logcat lines (errors / exceptions since the marker): 11-30 20:36:37.565  9901  9901 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<|11-30 20:36:37.568  9901  9901 I AndroidRuntime: Using default boot image|11-30 20:36:37.568  9901  9901 I AndroidRuntime: Leaving lock profiling enabled|11-30 20:36:37.654  9901  9901 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher|11-30 20:36:37.664  9901  9901 E FeatureFlagsImplExport: android.os.flagging.AconfigStorageReadException: ERROR_PACKAGE_NOT_FOUND: package android.xr cannot be found on the device|11-30 20:36:38.702  9901  9901 D AndroidRuntime: Shutting down VM|11-30 20:36:39.811  9921  9921 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<|11-30 20:36:39.814  9921  9921 I AndroidRuntime: Using default boot image|
+THEME: FATAL(any process)=0 of the app=0 ANR=0
+## 10. Catalogue search: typing through the test IME (Cyrillic), the row under the field, „×“ clears, deleting
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+CAP search/01-all: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+SEARCH all: 2446 results
+IME now: org.pc.helper/.Ime
+CAP search/02-focused: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+SEARCH focused: IME mInputShown=true; text="Търси навсякъде" content-desc="Сканирай баркод" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="2446 резултата  ·  данни от InvLib към 09.11.2026" text="Джиан, Филип" text="налична" text="  ·  " text="2016 · книга · за възрастни" text="12 -те вятъра" text="Гарф
+CAP search/03-va: targets=24 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=51 ellipsized=0 | ва · Изчисти · Всичко · Заглавие · Автор · ISBN
+SEARCH 'ва': field [ text="ва"] 174 results; text="ва" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Даниела Василева" text="Симеон Василев" text="Тодор Василев" text="174 резултата  ·  данни от InvLib към 09.11.2026" text="Легенда за изгрева" text="Димитър Василев" text="налична" 
+CAP search/04-vazov: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | вазов · Изчисти · Всичко · Заглавие · Автор · ISBN
+SEARCH 'вазов': field [ text="вазов"]  results; text="вазов" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" content-desc="Изненадай ме" content-desc="Полица" content-desc=
+CAP search/05-cleared: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+SEARCH after „×“: field [ text=""] 2446 results (all: 2446); IME mInputShown=true
+CAP search/06-12: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=48 ellipsized=0 | 12 · Изчисти · Всичко · Заглавие · Автор · ISBN
+SEARCH '12': field [ text="12"] 108 results
+CAP search/07-deleted: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+SEARCH after deleting both: field [ text=""] 2446 results (all: 2446)
+CAP search/08-shtarkel: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | щъркел · Изчисти · Всичко · Заглавие · Автор · ISBN
+SEARCH 'щъркел': field [ text="щъркел"]  results; text="щъркел" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" 
+SEARCH cleared again: field [ text=""] 2446 results
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+SEARCH: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part
+W26C w26a36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 2, app process deaths 0
+11-30 20:24:34.637   645  2722 E ActivityManager: ANR in com.google.android.as
+11-30 20:24:34.637   645  2722 E ActivityManager: PID: 1646
+11-30 20:24:34.637   645  2722 E ActivityManager: Reason: No response to onStartJob
+--
+11-30 20:24:35.945   645  2722 E ActivityManager: ANR in com.google.android.gms.persistent
+11-30 20:24:35.945   645  2722 E ActivityManager: PID: 1381
+11-30 20:24:35.945   645  2722 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+contact sheets: 31 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.44 (2000400) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2827 мс, последен 4022 мс | Пълно показване: медиана 3198 мс, последно 4765 мс | Насечени кадри по екрани | more: 5,9 % от 34 кадъра · най-бавен 445 мс | CPU време на кадъра (без
+DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.44 (2000400)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2827 мс, последен 4022 мс" text="Пълно показване: медиана 3198 мс, последно 4765 мс" text="Насечени кадри по екрани" text="more: 5,9 % от 34 кадъра · най-бавен 445 мс" text="CPU време на кадъра (без видеокартата): средно 343 мс, най-бавен 754 мс" text="home: 0,0 % от 129 кадъра · най-бавен 853 мс" text="CPU време на кадъра (без видеокартата): средно 435 мс, най-бавен 1900 мс" text="gallery: 0,0 % от 37 кадъра · най-бавен 425 мс" text="CPU врем
+APP W/E lines (pids ['4020', '7533', '8378']): 941 in 29 groups
+     326  W/Codec2Client: query -- param skipped: index = #.
+     236  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      84  W/HWUI: Image decoding logging dropped!
+      82  E/MediaCodec: Media Quality Service not found.
+      82  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      82  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       6  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       3  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       3  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Unknown dataspace #
+       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ga#.run()(r#-map-id-c#fe#b#ae#cc#d#f
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#b#-#ac#-#-#-ff#bb#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object f#.s(java.lang.Object)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#e#ae#d
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ee#.m()(r#-map-id-c#fe#b#ae#cc#d#fbc
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@be#c#d#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#e#f
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#cd#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@be#fe#e
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@f#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@#fbf
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@a#f#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nz#@fedcc#
+contact sheets: 32 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4020', '7533', '8378']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 32
+   skipped-frames events=32 max=82 total=1542
+== Davey: 92
+   davey events=92 max=2427ms median=916ms
+== NativeLink: 3
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 2 block(s) {'ANR': 2} → crashes.txt

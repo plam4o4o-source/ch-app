@@ -1,0 +1,46 @@
+app pids seen: ['5197', '6517', '8062']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 26
+   skipped-frames events=26 max=100 total=1421
+   11-30 20:25:12.032  5197  5197 I Choreographer: Skipped 84 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:12.701  5197  5197 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:13.559  5197  5197 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:14.305  5197  5197 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:15.426  5197  5197 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:17.479  5197  5197 I Choreographer: Skipped 81 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:18.195  5197  5197 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:28.603  5197  5197 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:29.315  5197  5197 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:30.573  5197  5197 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:32.823  5197  5197 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:34.714  5197  5197 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+== Davey: 51
+   davey events=51 max=2844ms median=1041ms
+   11-30 20:25:14.284  5197  5226 I OpenGLRenderer: Davey! duration=1911ms; Flags=1, FrameTimelineVsyncId=6589, IntendedVsync=107092780994, Vsync=107742780968, InputEventId=0, HandleInputStart=107743779586, AnimationStart=107743780688, Perform
+   11-30 20:25:15.360  5197  5208 I OpenGLRenderer: Davey! duration=1119ms; Flags=0, FrameTimelineVsyncId=6698, IntendedVsync=108609447600, Vsync=108609447600, InputEventId=0, HandleInputStart=108612308263, AnimationStart=108612309355, Perform
+   11-30 20:25:15.873  5197  5306 I OpenGLRenderer: Davey! duration=1235ms; Flags=0, FrameTimelineVsyncId=6713, IntendedVsync=108626114266, Vsync=108626114266, InputEventId=0, HandleInputStart=108626293849, AnimationStart=108626294680, Perform
+   11-30 20:25:16.102  5197  5306 I OpenGLRenderer: Davey! duration=1216ms; Flags=0, FrameTimelineVsyncId=6720, IntendedVsync=108642780932, Vsync=109342780904, InputEventId=0, HandleInputStart=109352462695, AnimationStart=109352463386, Perform
+   11-30 20:25:17.478  5197  5306 I OpenGLRenderer: Davey! duration=2018ms; Flags=0, FrameTimelineVsyncId=6785, IntendedVsync=109359447570, Vsync=110459447526, InputEventId=0, HandleInputStart=110468469418, AnimationStart=110468470019, Perform
+   11-30 20:25:18.190  5197  5306 I OpenGLRenderer: Davey! duration=1828ms; Flags=0, FrameTimelineVsyncId=6969, IntendedVsync=110476114192, Vsync=110909447508, InputEventId=0, HandleInputStart=110923484278, AnimationStart=110923484648, Perform
+   11-30 20:25:18.369  5197  5306 I OpenGLRenderer: Davey! duration=928ms; Flags=0, FrameTimelineVsyncId=7000, IntendedVsync=110942780840, Vsync=111142780832, InputEventId=0, HandleInputStart=111156259793, AnimationStart=111156260264, PerformT
+   11-30 20:25:18.639  5197  5226 I OpenGLRenderer: Davey! duration=1718ms; Flags=0, FrameTimelineVsyncId=7011, IntendedVsync=111159447498, Vsync=112509447444, InputEventId=0, HandleInputStart=112521433465, AnimationStart=112521433796, Perform
+   11-30 20:25:18.845  5197  5226 I OpenGLRenderer: Davey! duration=1041ms; Flags=0, FrameTimelineVsyncId=7046, IntendedVsync=112626114106, Vsync=113226114082, InputEventId=0, HandleInputStart=113237042946, AnimationStart=113237043377, Perform
+   11-30 20:25:21.926  5197  5226 I OpenGLRenderer: Davey! duration=716ms; Flags=0, FrameTimelineVsyncId=7378, IntendedVsync=115926113974, Vsync=116109447300, InputEventId=0, HandleInputStart=116115169307, AnimationStart=116115169657, PerformT
+   11-30 20:25:25.769  5197  5226 I OpenGLRenderer: Davey! duration=746ms; Flags=0, FrameTimelineVsyncId=7749, IntendedVsync=120026113810, Vsync=120042780476, InputEventId=0, HandleInputStart=120054490004, AnimationStart=120054490896, PerformT
+   11-30 20:25:29.329  5197  5209 I OpenGLRenderer: Davey! duration=1560ms; Flags=0, FrameTimelineVsyncId=7848, IntendedVsync=122692780370, Vsync=122692780370, InputEventId=0, HandleInputStart=122693543910, AnimationStart=122693545063, Perform
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-30 20:25:08.613  5131  5131 I PERFCHECK: w26c
+   11-30 20:25:09.339  5184  5184 I PERFCHECK: section: W. First launch and warm-up
+   11-30 20:26:17.746  6493  6493 I PERFCHECK: section: 7a. Both widgets pinned from Settings › Уиджети guest, device clock as the runners
+   11-30 20:29:00.378  8523  8523 I PERFCHECK: section: 7b. Device clock Monday 30 Nov 16:28:40 Europe/Sofia Mon–Thu 08:00–16:30: expect „Затваря в 16:30“, then by itself after 16:30:01 + alarm window ≤ 2 min „Затворено · у
+   11-30 16:33:55.249  9992  9992 I PERFCHECK: section: 7c. Clock jumped forward to Tuesday 1 Dec 07:59:20 the midnight alarm is now in the past, then 08:00 opening
+   12-01 08:03:32.352 11542 11542 I PERFCHECK: section: 7d. Friday 4 Dec 15:59:20 → 16:00 „Затваря скоро“ on Friday, closes 16:00
+   12-04 16:03:23.740 12952 12952 I PERFCHECK: section: 7e. English app language and dark, Saturday 12:00 closed, the longest line „Closed · Mon 08:00“
+   11-30 20:44:14.674 14997 14997 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   11-30 20:44:16.328 15003 15003 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   11-30 14:33:55.249  9992  9992 I PERFCHECK: section: 7c. Clock jumped forward to Tuesday 1 Dec 07:59:20 the midnight alarm is now in the past, then 08:00 opening
+   12-01 06:03:32.352 11542 11542 I PERFCHECK: section: 7d. Friday 4 Dec 15:59:20 → 16:00 „Затваря скоро“ on Friday, closes 16:00
+   12-04 14:03:23.740 12952 12952 I PERFCHECK: section: 7e. English app language and dark, Saturday 12:00 closed, the longest line „Closed · Mon 08:00“

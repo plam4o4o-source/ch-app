@@ -1,0 +1,225 @@
+part w26b36x; APK: 1.2.44 aa31b92 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000400; update manifest: the real one (releases/latest) size 4763554 bytes
+base APK: 1.2.43 474be27 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000300; update manifest: the real one (releases/latest) size 4701886 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.44 aa31b92 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000400; update manifest: the real one (releases/latest) size 4763554 bytes
+installed:  versionCode=2000400 minSdk=26 targetSdk=37  versionName=1.2.44 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 3853 ms
+## 5a. English (app locale en-US): every screen; texts with Cyrillic letters on each screen
+## T-en-light. All screens (1080x2400 px, density 420, font_scale 1.0, night no, app locale [en-US], rotation 0)
+CAP en-light/01-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=25 ellipsized=1 [Search books, news, events…] | “Vasil Levski – 1922” · Yavorets village · Messages · Search · Search books, news, events… · Scan barcode
+CAP en-light/01b-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Latest news · EVENT · · November 20, 2026 · Деня на християнското семейс · Scan · Library card
+CAP en-light/01c-home-3: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | CALENDAR · Upcoming events · All · 1 · DEC · Световен ден за борба срещу 
+CAP en-light/01d-home-4: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | Дъхът на спомените — том 3 · Гласът на реката · Забравеният морето — том 3 · Черният изгрева · POPULAR AND NEW · For you
+CAP en-light/01e-search-12: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | 12 · Search · Back · Clear · All · Books
+CAP en-light/02-catalog: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Search everything · Scan barcode · Everything · Title · Author · ISBN
+CAP en-light/02b-filters: targets=28 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=0 | Drag handle · Filters · Reset filters · Available only · Document type · book
+CAP en-light/02c-filters-2: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=29 ellipsized=0 | Drag handle · patent/standard · sheet music · Section (genre) · General works · Philosophy. Psychology
+CAP en-light/02d-sort: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Best match  ✓ · Title (A–Z) · Author (A–Z) · Year (newest first) · Year (oldest first) · Recently added
+CAP en-light/02e-shelf: targets=48 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=14 | front: app | texts=51 ellipsized=0 | Search everything · Scan barcode · Everything · Title · Author · ISBN
+CAP en-light/02f-shelf-2: targets=45 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=22 | front: app | texts=47 ellipsized=0 | Search everything · Scan barcode · Everything · Title · Author · ISBN
+CAP en-light/02g-search-12: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=48 ellipsized=0 | 12 · Clear · Everything · Title · Author · ISBN
+CAP en-light/03-book: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Спомен за здрача · Веска Пенчева · Not on the shelf · Availability as of Nov 9, 20 · Closed · opens tomorrow at 0 · Want to read
+CAP en-light/03b-book-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Ask the library · Notify me when it’s on the s · Bibliographic details · Publisher · Сиела, Русе · Year
+CAP en-light/03c-book-3: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Ask the library · Notify me when it’s on the s · Bibliographic details · Publisher · Сиела, Русе · Year
+CAP en-light/04-surprise: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Suggestion: Легенда за детст · Another one · Open the book · Close
+CAP en-light/05-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Sample library card with nam · This is how your card will l · Sign in · Add library card · LIBRARY · Library card
+CAP en-light/05b-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Sample library card with nam · This is how your card will l · Sign in · Add library card · LIBRARY · Library card
+CARD added 'TEST-12345': text="LIBRARY CARD" text="“Vasil Levski – 1922”" text="—" text="Reader no. TEST-12345" content-desc="Barcode for card TEST-12345" text="Show card" text="You entered this number; it hasn’t been verified by the library. It is stored encrypted on this device only
+CAP en-light/06-card: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | LIBRARY CARD · “Vasil Levski – 1922” · — · Reader no. TEST-12345 · Barcode for card TEST-12345 · Show card
+CAP en-light/06b-card-full: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Close · LIBRARY CARD · “Vasil Levski – 1922” · — · Reader no. TEST-12345 · Barcode for card TEST-12345
+CAP en-light/07-want: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Your list is empty · Mark a book with “Want to re · Back · Want to read
+CAP en-light/08-news: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | News · Calendar · Search news · All · Saved · Library
+CAP en-light/08b-news-2: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5 | front: app | texts=29 ellipsized=0 | News · Calendar · Search news · All · Saved · Library
+CAP en-light/09-article: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Групата за народни танци при · EVENT  ·  July 25, 2026 · Групата за народни танци при · Групата за народни танци при · С много настроение, талант и · Нашите танцьори представиха 
+CAP en-light/09b-article-2: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Групата за народни танци при · EVENT  ·  July 25, 2026 · Групата за народни танци при · Групата за народни танци при · С много настроение, талант и · Нашите танцьори представиха 
+CAP en-light/09c-reader-sheet: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=15 ellipsized=0 | Close sheet · Drag handle · Reading mode · Font size · Aa · Small text
+CAP en-light/09d-share-sheet: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=1 [A card with a QR code — for In] | Close sheet · Drag handle · Share · Share as an image · A card with a QR code — for  · Share the link
+CAP en-light/10-calendar: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=41 ellipsized=0 | News · Calendar · Subscribe to the calendar · Calendar view · All · Library
+CAP en-light/11-event: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Tuesday, December 1, 2026, i · Световен ден за борба срещу  · An event from the centre’s a · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Add to calendar
+CAP en-light/11b-event-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Tuesday, December 1, 2026, i · Световен ден за борба срещу  · An event from the centre’s a · НЧ „Васил Левски – 1922“, пл · Информационна инициатива за  · Add to calendar
+CAP en-light/11c-event-share: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=1 [A card with a QR code — for In] | Close sheet · Drag handle · Share · Share as an image · A card with a QR code — for  · Share the link
+CAP en-light/12-more: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | THE CENTRE · Messages · Announcements and invitation · Events · Community centre calendar · Activities
+CAP en-light/12b-more-2: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Documents & archive · Statute, reports, jubilee ne · Contacts · Address, phone, location · PASTIMES · Embroider a pattern
+CAP en-light/13-gallery: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | 10 photos · Фотодокументална изложба · 4 photos · Фолклорна група „Явор“ · 4 photos · Клуб за народни танци
+CAP en-light/14-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Have old photos? Donate a me · Photo 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP en-light/15-viewer: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Photo 1 of 9 · Close · 1 / 9 · Share · Open on the website
+CAP en-light/16-contacts: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Community Centre “Vasil Levs · Email the centre · Email · Show the centre on the map · Map · Open the centre’s website
+CAP en-light/16b-contacts-2: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Address · пл. 9-ти Септември 3, с. Яво · Contact persons · Chair: Пламен Христов · Secretary: Даниела Цвяткова · Email
+CAP en-light/17-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Documents · Historical articles · Declarations · May 14, 2026  · Декларация за частни интерес · Декларацията за частни интер · Open with a PDF app: Деклара
+CAP en-light/17b-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Documents · Historical articles · Declarations · May 14, 2026  · Декларация за частни интерес · Декларацията за частни интер · Open with a PDF app: Деклара
+CAP en-light/18-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | APPEARANCE · Theme · System default · Text size · Standard · Palette
+CAP en-light/18b-settings-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Pure black background in the · Colours from wallpaper · Material You colours from yo · Language · English · Seasonal decorations
+CAP en-light/18c-settings-3: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=19 ellipsized=0 | Shake the phone in the catal · WIDGETS · Add the “Chitalishte Yavoret · Due dates, the next event an · Add “Book of the day” · A different catalogue book o
+CAP en-light/18d-settings-4: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | UPDATES · Automatic updates · Checked on launch and twice  · Check for updates · Version 1.2.44 · DATA
+CAP en-light/18e-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Text size · Multiplies the font size set · Small · Standard · Large · Extra large
+CAP en-light/18f-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Language · System default · Български · English · Close
+CAP en-light/18g-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Theme · System default · Light · Dark · Close
+CAP en-light/18h-notifications: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Notifications are prepared o · Messages · Messages the centre sends to · News · A new post on the website · Events
+CAP en-light/18i-privacy-policy: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | See also the page on the web · Last updated: November 22, 2 · Who processes the data · “Chitalishte Yavorets” is th · Principle · The app collects as little d
+CAP en-light/18j-terms: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Purpose · The app provides information · Content · News, events, photos and tex · Book availability · Catalogue availability is in
+CAP en-light/18k-about: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Chitalishte Yavorets · Community Centre “Vasil Levs · Version 1.2.44 (2000400) · The official mobile app of t · Where the data comes from · News, events, photos, docume
+CAP en-light/18l-diagnostics: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | The app records technical er · Share · Clear · Performance · Start-up times and screen sm · Version 1.2.44 (2000400)
+CAP en-light/18m-diagnostics-2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | The app records technical er · Share · Clear · Performance · Start-up times and screen sm · Version 1.2.44 (2000400)
+CAP en-light/19-login: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Sample library card with nam · This is how your card will l · Reader sign-in · Reader number · PIN (from the library) · Show PIN
+CAP en-light/20-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Enter the number manually · The barcode scanner comes wi · The ISBN (10 or 13 digits un · ISBN or inventory number · Cancel · Search
+CAP en-light/20b-scan-manual: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Enter the number manually · The barcode scanner comes wi · The ISBN (10 or 13 digits un · ISBN or inventory number · Cancel · Search
+TOUR en-light: A11Y AGG: 56 screens analysed, 0 dumps failed; totals MISSING=8 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=50
+en-light/01-home.xml: 4 Cyrillic text(s): November 30, 2026 · *Св. ап. Андрей Първозвани (Андреевден) (Тип. с. 1 | Фолклорно пътешествие из Пиринска, Родопска и Тракийска област в Яворе | Световен ден за борба срещу СПИН | Международен ден на инвалида
+en-light/01b-home-2.xml: 9 Cyrillic text(s): Деня на християнското семейство | Световен ден за борба срещу СПИН | Информационна инициатива за младежи и ученици. | Международен ден на инвалида | Програма с клуба на инвалида към читалището. | Дъхът на спомените — том 3 | Гласът на реката | Забравеният морето — том 3 | Черният изгрева
+en-light/01c-home-3.xml: 12 Cyrillic text(s): Световен ден за борба срещу СПИН | Информационна инициатива за младежи и ученици. | Международен ден на инвалида | Програма с клуба на инвалида към читалището. | Дъхът на спомените — том 3 | Гласът на реката | Забравеният морето — том 3 | Черният изгрева | Пътят на пътя | Огънят на здрача | Дъхът на любовта | Забравеният звездите
+en-light/01d-home-4.xml: 13 Cyrillic text(s): Дъхът на спомените — том 3 | Гласът на реката | Забравеният морето — том 3 | Черният изгрева | Пътят на пътя | Огънят на здрача | Дъхът на любовта | Забравеният звездите | Далечният морето | Дългият пътя | Дъхът на планините | Дъхът на спомените | Световен ден на хляба! 🍞🫓🥖
+en-light/01e-search-12.xml: 12 Cyrillic text(s): Спомен за здрача | Веска Пенчева | 12 -те вятъра | Гарфилд, Джудит и др. | Белият дома | Николай Симеонов | Белият здрача | Мартин Тонев | Белият пътя | Мила Здравкова | ГОФ „Явор“ представи достойно Яворец на Националния фестивал „Песни в  | Световен ден на книгата · Пенчо Славейков
+en-light/02-catalog.xml: 12 Cyrillic text(s): "Ох..." | Джиан, Филип | 12 -те вятъра | Гарфилд, Джудит и др. | 6 дни в Ал Араф | Райт, Мишел | 66 градуса Северна ширина | Ридпат, Майкъл | Аз обичам Ню Йорк | Келк, Линдзи | Аз обичам Париж | Ако върнеш времето назад
+en-light/02b-filters.xml: 0 Cyrillic text(s)
+en-light/02c-filters-2.xml: 0 Cyrillic text(s)
+en-light/02d-sort.xml: 0 Cyrillic text(s)
+en-light/02e-shelf.xml: 33 Cyrillic text(s): "Ох...", Джиан, Филип | 12 -те вятъра, Гарфилд, Джудит и др. | 6 дни в Ал Араф, Райт, Мишел | 66 градуса Северна ширина, Ридпат, Майкъл | Аз обичам Ню Йорк, Келк, Линдзи | Аз обичам Париж, Келк, Линдзи | Ако върнеш времето назад, Потър, Александра | Ако останеш, Коул, Кортни | Алтъна, Никова, Ивелина | Анатомът, Андахази, Федерико | Бал на чувствата Най-доброто парти правено някога, Бакстър, Рода | Бевълстоук : Кн. 1 - 2, Куин, Джулия, copy 1 of 2 | Бевълстоук : Кн. 1 - 2, Куин, Джулия, copy 2 of 2 | Безсрамна добродетел, Робъртс, Нора
+en-light/02f-shelf-2.xml: 29 Cyrillic text(s): Бевълстоук : Кн. 1 - 2, Куин, Джулия, copy 1 of 2 | Бевълстоук : Кн. 1 - 2, Куин, Джулия, copy 2 of 2 | Безсрамна добродетел, Робъртс, Нора | Белият вятъра, Петър Здравков | Белият детството, Симеон Колев | Белият дома, Николай Симеонов, copy 1 of 7 | Белият дома, Николай Симеонов, copy 2 of 7 | Белият дома, Николай Симеонов, copy 3 of 7 | Белият дома, Николай Симеонов, copy 4 of 7 | Белият дома, Николай Симеонов, copy 5 of 7 | Белият дома, Николай Симеонов, copy 6 of 7 | Белият дома, Николай Симеонов, copy 7 of 7 | Белият звездите, Диана Христова
+en-light/02g-search-12.xml: 12 Cyrillic text(s): 12 -те вятъра | Спомен за здрача | Веска Пенчева | Гарфилд, Джудит и др. | Белият дома | Николай Симеонов | Белият здрача | Мартин Тонев | Белият пътя | Мила Здравкова | Времето на войната | Елена Русева
+en-light/03-book.xml: 5 Cyrillic text(s): Спомен за здрача | Веска Пенчева | Сиела, Русе | изкуство | 82-П24
+en-light/03b-book-2.xml: 3 Cyrillic text(s): Сиела, Русе | изкуство | 82-П24
+en-light/03c-book-3.xml: 3 Cyrillic text(s): Сиела, Русе | изкуство | 82-П24
+en-light/04-surprise.xml: 1 Cyrillic text(s): Suggestion: Легенда за детството — Васил Николов
+en-light/05-my.xml: 0 Cyrillic text(s)
+en-light/05b-my-2.xml: 0 Cyrillic text(s)
+en-light/06-card.xml: 0 Cyrillic text(s)
+en-light/06b-card-full.xml: 0 Cyrillic text(s)
+en-light/07-want.xml: 0 Cyrillic text(s)
+en-light/08-news.xml: 4 Cyrillic text(s): Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“ | Днес, 25 ноември 2026 г., Народно читалище „Васил Левски – 1922“ – с.  | Деня на християнското семейство | Save: Деня на християнското семейство
+en-light/08b-news-2.xml: 11 Cyrillic text(s): Днес, 25 ноември 2026 г., Народно читалище „Васил Левски – 1922“ – с.  | Деня на християнското семейство | Save: Деня на християнското семейство | 20 години - Празник на райската ябълка в с. Хрищени | Save: 20 години - Празник на райската ябълка в с. Хрищени | Четем заедно – мъдростта на поколенията | Save: Четем заедно – мъдростта на поколенията | Фолклорно пътешествие из Пиринска, Родопска и Тракийска област в Яворе | Save: Фолклорно пътешествие из Пиринска, Родопска и Тракийска област в | Световен ден на хляба! 🍞🫓🥖 | Save: Световен ден на хляба!
+en-light/09-article.xml: 4 Cyrillic text(s): Групата за народни танци при читалището, ФФ „Врабево в ритми“ 2026 | Групата за народни танци при НЧ „Васил Левски – 1922“ с. Яворец с ръко | С много настроение, талант и любов към българския фолклор Групата за н | Нашите танцьори представиха достойно читалището и село Яворец, като по
+en-light/09b-article-2.xml: 4 Cyrillic text(s): Групата за народни танци при читалището, ФФ „Врабево в ритми“ 2026 | Групата за народни танци при НЧ „Васил Левски – 1922“ с. Яворец с ръко | С много настроение, талант и любов към българския фолклор Групата за н | Нашите танцьори представиха достойно читалището и село Яворец, като по
+en-light/09c-reader-sheet.xml: 0 Cyrillic text(s)
+en-light/09d-share-sheet.xml: 0 Cyrillic text(s)
+en-light/10-calendar.xml: 10 Cyrillic text(s): Световен ден за борба срещу СПИН | Информационна инициатива за младежи и ученици. | Международен ден на инвалида | Програма с клуба на инвалида към читалището. | Никулден | Традиционен народен и религиозен празник. | Игнажден | Традиционен народен обичай — Игнажден. | Богоявление | Ивановден · Стоян Михайловски
+en-light/11-event.xml: 3 Cyrillic text(s): Световен ден за борба срещу СПИН | НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец | Информационна инициатива за младежи и ученици.
+en-light/11b-event-2.xml: 3 Cyrillic text(s): Световен ден за борба срещу СПИН | НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец | Информационна инициатива за младежи и ученици.
+en-light/11c-event-share.xml: 0 Cyrillic text(s)
+en-light/12-more.xml: 0 Cyrillic text(s)
+en-light/12b-more-2.xml: 0 Cyrillic text(s)
+en-light/13-gallery.xml: 6 Cyrillic text(s): Фотодокументална изложба | Фолклорна група „Явор“ | Клуб за народни танци | Ансамбъл „Яворски хлапета“ | Село Яворец | Природата край Яворец
+en-light/14-album.xml: 9 Cyrillic text(s): Сградата на читалището в Яворец | Фолклорен състав при читалището | Хорът на сцена | 70-те години | Сценичен ансамбъл Яворски хлапета | Фолклорна група Явор | Клуб за народни танци | Основоположници на ТКЗС | Фотодокументална изложба
+en-light/15-viewer.xml: 0 Cyrillic text(s)
+en-light/16-contacts.xml: 3 Cyrillic text(s): пл. 9-ти Септември 3, с. Яворец, общ. Габрово, обл. Габрово · ПК 5334 | Chair: Пламен Христов | Secretary: Даниела Цвяткова
+en-light/16b-contacts-2.xml: 3 Cyrillic text(s): пл. 9-ти Септември 3, с. Яворец, общ. Габрово, обл. Габрово · ПК 5334 | Chair: Пламен Христов | Secretary: Даниела Цвяткова
+en-light/17-documents.xml: 9 Cyrillic text(s): Декларация за частни интереси | Декларацията за частни интереси по чл. 19а ЗНЧ е официален документ, к | Open with a PDF app: Декларация за частни интереси | Отчет за дейност 2025 | Отчетът за дейността през 2025 г. представя основните инициативи, пост | Open with a PDF app: Отчет за дейност 2025 | Устав | Уставът представлява основният вътрешен документ, който определя целит | Open with a PDF app: Устав
+en-light/17b-documents-2.xml: 9 Cyrillic text(s): Декларация за частни интереси | Декларацията за частни интереси по чл. 19а ЗНЧ е официален документ, к | Open with a PDF app: Декларация за частни интереси | Отчет за дейност 2025 | Отчетът за дейността през 2025 г. представя основните инициативи, пост | Open with a PDF app: Отчет за дейност 2025 | Устав | Уставът представлява основният вътрешен документ, който определя целит | Open with a PDF app: Устав
+en-light/18-settings.xml: 0 Cyrillic text(s)
+en-light/18b-settings-2.xml: 0 Cyrillic text(s)
+en-light/18c-settings-3.xml: 0 Cyrillic text(s)
+en-light/18d-settings-4.xml: 0 Cyrillic text(s)
+en-light/18e-text-size.xml: 0 Cyrillic text(s)
+en-light/18f-language.xml: 1 Cyrillic text(s): Български
+en-light/18g-theme.xml: 0 Cyrillic text(s)
+en-light/18h-notifications.xml: 0 Cyrillic text(s)
+en-light/18i-privacy-policy.xml: 0 Cyrillic text(s)
+en-light/18j-terms.xml: 0 Cyrillic text(s)
+en-light/18k-about.xml: 0 Cyrillic text(s)
+en-light/18l-diagnostics.xml: 0 Cyrillic text(s)
+en-light/18m-diagnostics-2.xml: 0 Cyrillic text(s)
+en-light/19-login.xml: 0 Cyrillic text(s)
+en-light/20-scanner.xml: 0 Cyrillic text(s)
+en-light/20b-scan-manual.xml: 0 Cyrillic text(s)
+TOTAL Cyrillic texts over 56 screens: 227
+CAP en-extra/01-contacts-hours: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Community Centre “Vasil Levs · Email the centre · Email · Show the centre on the map · Map · Open the centre’s website
+CONTACTS en hours: text="Closed · opens tomorrow at 08:00" text="Monday – Thursday: 08:00 – 16:30" text="Friday: 08:00 – 16:00" text="Saturday – Sunday: closed" 
+en-extra/01-contacts-hours.xml: 3 Cyrillic text(s): пл. 9-ти Септември 3, с. Яворец, общ. Габрово, обл. Габрово · ПК 5334 | Chair: Пламен Христов | Secretary: Даниела Цвяткова
+TOTAL Cyrillic texts over 1 screens: 3
+## 5b. Font scale 1.5, English: tab labels, Home covers, the other tabs
+CAP font150-en/01-home: targets=12 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=18 ellipsized=1 [Search books, news, events…] | “Vasil Levski – 1922” · Yavorets village · Messages · Search · Search books, news, events… · Scan barcode
+    CLIP: cut 0, squeezed 0, overlapping clickables 0
+TABS font150-en: bottom tab labels: 5: Home=[39,2247][160,2302] w121 h55 Catalogue=[232,2247][409,2302] w177 h55 My library=[449,2247][632,2302] w183 h55 News=[704,2247][817,2302] w113 h55 More=[928,2247][1032,2302] w104 h55
+CAP font150-en/01b-home-2: targets=13 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Latest news · EVENT · · October 16, 2026 · Фолклорно пътешествие из Пир · My books · Library card
+    CLIP: cut 0, squeezed 0, overlapping clickables 0
+CAP font150-en/01c-home-3: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=29 ellipsized=0 | Want to read · Contacts · CALENDAR · Upcoming events · All · 1
+    CLIP: cut 0, squeezed 0, overlapping clickables 0
+CAP font150-en/01d-home-4: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | New arrivals · Open catalogue · Closed · opens tomorrow at 0 · Дъхът на спомените — том 3 · Гласът на реката · Забравеният морето — том 3
+    CLIP: cut 0, squeezed 0, overlapping clickables 0
+CAP font150-en/02-catalog: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=43 ellipsized=0 | Search everything · Scan barcode · Everything · Title · Author · ISBN
+    CLIP: cut 1, squeezed 0, overlapping clickables 0: 'ISBN' touches the right edge (1025, 526, 1080, 594)
+CAP font150-en/02-news: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | News · Calendar · Search news · All · Saved · Library
+    CLIP: cut 0, squeezed 0, overlapping clickables 0
+CAP font150-en/02-my: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Sign in · LIBRARY · Library card · Card you entered · My books · Due dates and renewals · aft
+    CLIP: cut 0, squeezed 0, overlapping clickables 0
+CAP font150-en/02-more: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | THE CENTRE · Messages · Announcements and invitation · Events · Community centre calendar · Activities
+    CLIP: cut 0, squeezed 0, overlapping clickables 0
+TABS font150-en (on More): bottom tab labels: 5: Home=[39,2247][160,2302] w121 h55 Catalogue=[232,2247][409,2302] w177 h55 My library=[449,2247][632,2302] w183 h55 News=[704,2247][817,2302] w113 h55 More=[928,2247][1032,2302] w104 h55
+font150-en/01-home.xml: 2 Cyrillic text(s): November 30, 2026 · *Св. ап. Андрей Първозвани (Андреевден) (Тип. с. 1 | Четем заедно – мъдростта на поколенията
+font150-en/01b-home-2.xml: 3 Cyrillic text(s): Фолклорно пътешествие из Пиринска, Родопска и Тракийска област в Яворе | Световен ден за борба срещу СПИН | Информационна инициатива за младежи и ученици.
+font150-en/01c-home-3.xml: 10 Cyrillic text(s): Световен ден за борба срещу СПИН | Информационна инициатива за младежи и ученици. | Дъхът на спомените — том 3 | Гласът на реката | Забравеният морето — том 3 | Черният изгрева | Пътят на пътя | Огънят на здрача | Дъхът на любовта | Забравеният звездите
+font150-en/01d-home-4.xml: 12 Cyrillic text(s): Дъхът на спомените — том 3 | Гласът на реката | Забравеният морето — том 3 | Черният изгрева | Пътят на пътя | Огънят на здрача | Дъхът на любовта | Забравеният звездите | Далечният морето | Дългият пътя | Дъхът на планините | Дъхът на спомените
+font150-en/02-catalog.xml: 11 Cyrillic text(s): "Ох..." | Джиан, Филип | 12 -те вятъра | Гарфилд, Джудит и др. | 6 дни в Ал Араф | Райт, Мишел | 66 градуса Северна ширина | Ридпат, Майкъл | Аз обичам Ню Йорк | Келк, Линдзи | Аз обичам Париж
+font150-en/02-more.xml: 0 Cyrillic text(s)
+font150-en/02-my.xml: 0 Cyrillic text(s)
+font150-en/02-news.xml: 2 Cyrillic text(s): Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“ | Днес, 25 ноември 2026 г., Народно читалище „Васил Левски – 1922“ – с. 
+TOTAL Cyrillic texts over 8 screens: 40
+## 6. Tablet: 1600x2560 px at density 320 (800x1280 dp, Home = TABLET) and landscape (1280x800 dp, Home = SPLIT)
+TABLET: 1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+CAP tablet-portrait/01-home: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=48 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-portrait/01b-home-2: targets=32 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=57 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Последни новини
+CAP tablet-portrait/01c-home-3: targets=30 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · БИБЛИОТЕКА
+TABLET: 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1
+CAP tablet-landscape/01-home: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=41 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-landscape/01b-home-2: targets=23 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=43 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Последни новини
+CAP tablet-landscape/01c-home-3: targets=38 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=50 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Последни новини
+CAP tablet-landscape-en/01-home: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=1 [Search books, news, events…] | Home · Catalogue · My library · News · More · “Vasil Levski – 1922”
+CAP tablet-landscape-en/01b-home-2: targets=31 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=52 ellipsized=0 | Home · Catalogue · My library · News · More · Latest news
+## Z0. Crashes and ANRs of the whole part
+W26C w26b36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+contact sheets: 11 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.44 (2000400) | Профил: чака | Студен старт · 6 | Първи кадър: медиана 2238 мс, последен 1512 мс | Пълно показване: медиана 2484 мс, последно 1711 мс | Топъл старт · 1 | Първи кадър: медиана 1262 мс, последен 1262 мс | Пълно показване: медиана 1676 
+DIAG SCREEN (scrolled): text="Версия 1.2.44 (2000400)" text="Профил: чака" text="Студен старт · 6" text="Първи кадър: медиана 2238 мс, последен 1512 мс" text="Пълно показване: медиана 2484 мс, последно 1711 мс" text="Топъл старт · 1" text="Първи кадър: медиана 1262 мс, последен 1262 мс" text="Пълно показване: медиана 1676 мс, последно 1676 мс" text="Насечени кадри по екрани" text="article: 11,3 % от 71 кадъра · най-бавен 558 мс" text="CPU време на кадъра (без видеокартата): средно 207 мс, най-бавен 795 мс" text="event: 7,2 % от 69 кадъра · най-бавен 575 мс" text="CPU време на кадъра (без видеокартата): средно 241 мс, най-бавен 805 мс" text="catalog: 7,2 % от 236 кадъра · най-бавен 953 мс" text="CPU време на кадъра 
+APP W/E lines (pids ['4318', '5130', '10556', '11266', '11944', '12489']): 1534 in 132 groups
+     448  W/Codec2Client: query -- param skipped: index = #.
+     322  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     122  W/HWUI: Image decoding logging dropped!
+     113  E/MediaCodec: Media Quality Service not found.
+     113  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     113  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      14  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      14  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       6  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       6  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       6  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       6  W/HWUI: Unknown dataspace #
+       6  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       5  W/BasicSecureTextField: 	at cr#.d(r#-map-id-c#fe#b#ae#cc#d#fbc#e#be#ce#dfa#b#de#c#e#d#f#d#dc#:#)
+       5  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ee#.m()(r#-map-id-c#fe#b#ae#cc#d#fbc
+       4  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@b#
+       3  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/BasicSecureTextField: 	at dq#.d(r#-map-id-c#fe#b#ae#cc#d#fbc#e#be#ce#dfa#b#de#c#e#d#f#d#dc#:#)
+       3  W/BasicSecureTextField: 	at ze#.a(r#-map-id-c#fe#b#ae#cc#d#fbc#e#be#ce#dfa#b#de#c#e#d#f#d#dc#:#)
+       3  W/BasicSecureTextField: 	at b#.c(r#-map-id-c#fe#b#ae#cc#d#fbc#e#be#ce#dfa#b#de#c#e#d#f#d#dc#:#)
+contact sheets: 12 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4318', '5130', '10556', '11266', '11944', '12489']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 26
+   skipped-frames events=26 max=93 total=1220
+== Davey: 64
+   davey events=64 max=2266ms median=881ms
+== NativeLink: 6
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

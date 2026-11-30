@@ -1,0 +1,58 @@
+app pids seen: ['4020', '7533', '8378']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 32
+   skipped-frames events=32 max=82 total=1542
+   11-30 20:25:10.769  4020  4020 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:12.213  4020  4020 I Choreographer: Skipped 81 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:13.111  4020  4020 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:14.066  4020  4020 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:15.093  4020  4020 I Choreographer: Skipped 60 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:16.487  4020  4020 I Choreographer: Skipped 82 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:26.890  4020  4020 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   11-30 20:25:27.755  4020  4020 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   11-30 20:26:00.272  4020  4020 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   11-30 20:26:01.524  4020  4020 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+   11-30 20:26:02.329  4020  4020 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   11-30 20:26:30.263  4020  4020 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+== Davey: 92
+   davey events=92 max=2427ms median=916ms
+   11-30 20:25:10.905  4020  4029 I HWUI    : Davey! duration=1423ms; Flags=1, FrameTimelineVsyncId=8225, IntendedVsync=116929346711, Vsync=117212680033, InputEventId=0, HandleInputStart=117226428018, AnimationStart=117226428529, PerformTraver
+   11-30 20:25:12.100  4020  4032 I HWUI    : Davey! duration=1307ms; Flags=0, FrameTimelineVsyncId=8328, IntendedVsync=118412679985, Vsync=118412679985, InputEventId=0, HandleInputStart=118426235404, AnimationStart=118426235965, PerformTraver
+   11-30 20:25:12.574  4020  4032 I HWUI    : Davey! duration=850ms; Flags=0, FrameTimelineVsyncId=8335, IntendedVsync=118429346651, Vsync=118429346651, InputEventId=0, HandleInputStart=118443069860, AnimationStart=118443070150, PerformTravers
+   11-30 20:25:13.245  4020  4110 I HWUI    : Davey! duration=2318ms; Flags=0, FrameTimelineVsyncId=8342, IntendedVsync=118446013317, Vsync=119796013263, InputEventId=0, HandleInputStart=119841172081, AnimationStart=119841172763, PerformTraver
+   11-30 20:25:14.703  4020  4110 I HWUI    : Davey! duration=2427ms; Flags=0, FrameTimelineVsyncId=8427, IntendedVsync=119846013261, Vsync=120729346559, InputEventId=0, HandleInputStart=120740101484, AnimationStart=120740102095, PerformTraver
+   11-30 20:25:16.543  4020  4032 I HWUI    : Davey! duration=1752ms; Flags=0, FrameTimelineVsyncId=8444, IntendedVsync=120746013225, Vsync=120762679891, InputEventId=0, HandleInputStart=120762687090, AnimationStart=120762687400, PerformTraver
+   11-30 20:25:16.543  4020  4032 I HWUI    : Davey! duration=2314ms; Flags=0, FrameTimelineVsyncId=8452, IntendedVsync=120779346557, Vsync=121679346521, InputEventId=0, HandleInputStart=121693897620, AnimationStart=121693898231, PerformTraver
+   11-30 20:25:17.256  4020  4110 I HWUI    : Davey! duration=1716ms; Flags=0, FrameTimelineVsyncId=8487, IntendedVsync=121712679853, Vsync=122712679813, InputEventId=0, HandleInputStart=122739386783, AnimationStart=122739387284, PerformTraver
+   11-30 20:25:17.538  4020  4032 I HWUI    : Davey! duration=2252ms; Flags=0, FrameTimelineVsyncId=8674, IntendedVsync=122746013145, Vsync=124112679757, InputEventId=0, HandleInputStart=124115561407, AnimationStart=124115561888, PerformTraver
+   11-30 20:25:23.244  4020  4030 I HWUI    : Davey! duration=879ms; Flags=0, FrameTimelineVsyncId=9145, IntendedVsync=129896012859, Vsync=130262679511, InputEventId=0, HandleInputStart=130266459466, AnimationStart=130266459797, PerformTravers
+   11-30 20:25:27.738  4020  4030 I HWUI    : Davey! duration=1825ms; Flags=0, FrameTimelineVsyncId=9316, IntendedVsync=133362679387, Vsync=133612679377, InputEventId=0, HandleInputStart=133618845596, AnimationStart=133618846026, PerformTraver
+   11-30 20:25:27.986  4020  4032 I HWUI    : Davey! duration=1473ms; Flags=0, FrameTimelineVsyncId=9352, IntendedVsync=133629346043, Vsync=134512679341, InputEventId=0, HandleInputStart=134523573014, AnimationStart=134523573424, PerformTraver
+== NativeLink: 3
+   11-30 20:25:35.864  4020  4357 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 20:30:51.719  7533  7594 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-30 20:33:10.800  8378  8414 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   11-30 20:25:03.548  3969  3969 I PERFCHECK: w26c
+   11-30 20:25:04.135  3998  3998 I PERFCHECK: section: W. First launch and warm-up
+   11-30 20:26:20.590  5226  5226 I PERFCHECK: section: 1-new. Guest, never signed in: „Моето“, its tiles „Моите книги“ / „Моето членство“ and the history link
+   11-30 20:28:26.648  6589  6589 I PERFCHECK: section: 2-new. Gallery on a fresh install: the album counts while the photos are probed every 2 s for ~25 s, albums 1 and 3, the viewer
+   11-30 20:28:26.666  6592  6592 I PERFCHECK: gal-new
+   11-30 20:30:38.694  7506  7506 I PERFCHECK: section: 2b-new. Force-stop and relaunch: Gallery and album 1 must show the corrected counts at once screen recording 15/s, OCR of the counts
+   11-30 20:31:20.664  7746  7746 I PERFCHECK: gpd-new
+   11-30 20:32:29.389  8115  8115 I PERFCHECK: section: 2c-new. Process killed in the background am kill and the viewer restored: page counter
+   11-30 20:33:05.108   645  1914 I ActivityManager: Killing 7533:org.chyavorec.app/u0a216 (adj 700): kill background
+   11-30 20:33:31.723  8652  8652 I PERFCHECK: section: 3. „За читалището“ About: the counters as separate stat cards
+   11-30 20:33:31.741  8655  8655 I PERFCHECK: about
+   11-30 20:34:13.913  8948  8948 I PERFCHECK: section: 4. Article: the action pill hides on reading down and returns on scroll up and at the end; paragraphs, drop cap, the last line
+   11-30 20:34:13.930  8951  8951 I PERFCHECK: art
+   11-30 20:35:43.203  9545  9545 I PERFCHECK: section: 8. Timeline: the embroidered thread stitches
+   11-30 20:35:43.220  9548  9548 I PERFCHECK: tl
+   11-30 20:36:36.813  9865  9865 I PERFCHECK: section: 9. Settings: palette and theme changes with the circular reveal recordings 20 frames/s, a screencap burst, logcat
+   11-30 20:36:36.971  9898  9898 I PERFCHECK: theme
+   11-30 20:39:21.027 11080 11080 I PERFCHECK: section: 10. Catalogue search: typing through the test IME Cyrillic, the row under the field, „×“ clears, deleting
+   11-30 20:39:21.043 11083 11083 I PERFCHECK: srch
+   11-30 20:40:50.783 11709 11709 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   11-30 20:40:56.322 11714 11714 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
