@@ -58,7 +58,11 @@ val releaseAbis = listOf("arm64-v8a", "armeabi-v7a")
 
 android {
     namespace = "org.chyavorec.app"
-    compileSdk = 37
+    // Android 17 с второстепенното ниво на API 37.1: Compose 1.13 (BOM 2026.11+) го изисква при
+    // компилиране (checkAarMetadata). targetSdk остава 37 — поведението по време на работа не се мени.
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "org.chyavorec.app"
@@ -293,19 +297,23 @@ room {
 // Android SDK-тата на Robolectric (android-all-instrumented) — през Gradle: с повторните му опити и
 // в кеша на setup-gradle (клоновете го четат от main), а не от Maven Central по време на тестовете
 // (там без повторен опит: 429 → „Failed to fetch maven artifact“). Robolectric върви offline срещу
-// тях. Версиите — от DefaultSdkProvider на Robolectric 4.17 („<android>-robolectric-<build>“):
-// при нова версия на Robolectric или ново SDK в @Config / robolectric.properties — и тук (иначе
-// тестът пада с „Unable to locate dependency: …android-all-instrumented-…“).
+// тях. Версиите — от DefaultSdkProvider на Robolectric 4.18.1 (populateSdks:
+// „<android>-robolectric-<build>“, а суфиксът „-i<N>“ — PREINSTRUMENTED_VERSION): при нова версия
+// на Robolectric (сменя build-а, напр. 4.18: 15 и 16 → „…-2“) или ново SDK в @Config /
+// robolectric.properties — и тук (иначе тестът пада с „Unable to locate dependency:
+// …android-all-instrumented-…“). Проверка: DefaultSdkProvider.java в robolectric-<версия>-sources.jar.
 val robolectricSdks = mapOf(
     30 to "11-robolectric-6757853",
     34 to "14-robolectric-10818077",
-    35 to "15-robolectric-13954326",
-    36 to "16-robolectric-13921718",
+    35 to "15-robolectric-14663667-2",
+    36 to "16-robolectric-13921718-2",
 )
+// PREINSTRUMENTED_VERSION на DefaultSdkProvider (4.17 и 4.18.1: 7).
+val robolectricInstrumentation = "i7"
 // По конфигурация за всяко SDK: в една Gradle би оставил само най-новата версия на модула.
 val robolectricSdkJars = robolectricSdks.map { (api, version) ->
     val scope = configurations.dependencyScope("robolectricSdk$api")
-    dependencies.add(scope.name, "org.robolectric:android-all-instrumented:$version-i7")
+    dependencies.add(scope.name, "org.robolectric:android-all-instrumented:$version-$robolectricInstrumentation")
     configurations.resolvable("robolectricSdk${api}Jar") {
         extendsFrom(scope.get())
         isTransitive = false

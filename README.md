@@ -78,11 +78,11 @@ store/           Google Play метаданни, графики, политик�
 
 ## Технологии
 
-Kotlin 2.4 · Jetpack Compose (BOM 2026.09) · Material 3 · Navigation Compose ·
+Kotlin 2.4 · Jetpack Compose (BOM 2026.11) · Material 3 · Navigation Compose ·
 Coroutines/Flow · kotlinx.serialization · OkHttp 5 · Jsoup · Room · DataStore ·
 WorkManager · RemoteViews (уиджет) · Coil 3 · Google code scanner (Play услуги) · ZXing
 (баркодовете на картата) · Android Keystore · Baseline Profiles ·
-AGP 9.4 (вграден Kotlin) · Gradle 9.8 · Java 21 (build с JDK 25) · minSdk 26 (Android 8.0) · target/compileSdk 37 (Android 17).
+AGP 9.5 (вграден Kotlin) · Gradle 9.9 · Java 21 (build с JDK 25) · minSdk 26 (Android 8.0) · targetSdk 37 / compileSdk 37.1 (Android 17).
 
 **Автоматично: обновяване → сливане → build → издание**
 

@@ -19,7 +19,10 @@ plugins {
 
 android {
     namespace = "org.chyavorec.baselineprofile"
-    compileSdk = 37
+    // Като :app (37.1 — виж app/build.gradle.kts).
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         // BaselineProfileRule: API 33+ без root (или 28+ с root).
