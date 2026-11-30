@@ -21,3 +21,8 @@ TEMPORARY A/B on debug/w29-type: typing in the catalogue search after 1.2.43 (ma
   `next` — the one after it; frames over 25/30 ms in total; `CPU of all frames` — the sum over the doFrames of the
   window; `main-thread CPU` — all Running time of the main thread in the window (also input, IME, coroutines).
 - Host CPUs of the runners differ (a part can be 2× slower than another): compare variants within one part.
+- Run 1 (parts `ya*`, `ys*`, `yb*`): BASE 5a145786 against NEW = 474be274 + `w29-exp.patch`.
+- Run 2 (parts `yc*`): NEW = 474be274 + `w29-exp2.patch` (= `w29-exp.patch` + two flags): `hp` — the page of results
+  and „Покажи още“ read before the LazyColumn, not inside its item DSL (a new query with the same results does not
+  rebuild the list items); `st` — the field chips capture only the selected field, not the whole query with its text
+  (they are not recomposed at every letter).

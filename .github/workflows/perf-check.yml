@@ -14,7 +14,7 @@ permissions:
   contents: read
 env:
   NEW_REF: 474be274b3869c0daf85c66586bd45556bf2b606
-  NEW_PATCH: w29-exp.patch
+  NEW_PATCH: w29-exp2.patch
   BASE_REF: 5a145786be4860151a4345077f12b304ac3ca2b8
   V: v143type
 jobs:

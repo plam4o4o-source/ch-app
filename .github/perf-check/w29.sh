@@ -5,7 +5,7 @@
 # Measured as in w28.sh (a Perfetto trace of one interaction, CPU (Running) per doFrame), analysed by w29.py
 # (+ the counts of the W29 trace markers of the experimental build, the whole main-thread CPU of the window).
 # Loaded by run.sh after w28.sh.
-W29_PARTS=" ya33 ya36x ys33 ys36x yb33 yb36x za33 za36x zs33 zs36x zb33 zb36x "
+W29_PARTS=" ya33 ya36x ys33 ys36x yb33 yb36x yc33 yc36x za33 za36x zs33 zs36x zb33 zb36x "
 W20_PARTS="$W20_PARTS $W29_PARTS"
 W29PY=$H_/w29.py
 W29VARS_TY=${W29VARS_TY:-"base x x-old x-fo x-nr x-sx"}
@@ -109,7 +109,9 @@ part_yb() {
 part_w29() {
   case "$W29_PARTS" in *" $PART "*) ;; *) return 1;; esac
   # z* — the final A/B: BASE against NEW (the fix, no patch, no flags), more rounds
+  # yc* — the cheap wins for typing itself (NEW with w29-exp2.patch: hp, st on top of the flags of w29-exp.patch)
+  case $PART in yc*) W29VARS_TY="base x x-hp x-st x-hp+st x-hp+st+sx";; esac
   case $PART in z*) W29VARS_TY="base x"; W29VARS_BK="base x"; W29R_TY=${W29R_TY:-8}; W29R_BK=${W29R_BK:-6};; esac
-  case $PART in ya*|ys*|za*|zs*) part_y;; yb*|zb*) part_yb;; esac
+  case $PART in ya*|ys*|yc*|za*|zs*) part_y;; yb*|zb*) part_yb;; esac
   return 0
 }
