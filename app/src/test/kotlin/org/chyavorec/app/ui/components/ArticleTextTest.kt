@@ -58,6 +58,7 @@ class ArticleTextTest {
         assertFalse(ArticleText.dropCapFits(listOf(TextRun("„Врабево в ритми“ $first"))), "започва с кавички")
         assertFalse(ArticleText.dropCapFits(listOf(TextRun("2026 $first"))), "започва с цифра")
         assertFalse(ArticleText.dropCapFits(listOf(TextRun("В "), TextRun("сайта", url = "https://chyavorec.org"), TextRun(" $first"))), "с връзка")
+        assertFalse(ArticleText.dropCapFits(listOf(TextRun("НЧ „Васил Левски – 1922“ – с. Яворец се включва $first"))), "съкращение")
         assertFalse(ArticleText.dropCapFits(emptyList()))
     }
 

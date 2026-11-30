@@ -169,7 +169,10 @@ class ChitalishteWidgetReceiver : AppWidgetProvider() {
         when (intent.action) {
             Intent.ACTION_LOCALE_CHANGED -> inBackground { WidgetUpdater.refreshForLanguage(context) }
             // Сменя се надписът за работното време (отваря, затваря скоро, затваря, полунощ) — WidgetStatusAlarm.
-            WidgetStatusAlarm.ACTION -> inBackground { WidgetUpdater.refreshMain(context) }
+            // Сверен часовник или нова часова зона — надписът и алармата се смятат наново, вместо
+            // да се чака аларма, насрочена по стария час.
+            WidgetStatusAlarm.ACTION, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED ->
+                inBackground { WidgetUpdater.refreshMain(context) }
             else -> super.onReceive(context, intent)
         }
     }

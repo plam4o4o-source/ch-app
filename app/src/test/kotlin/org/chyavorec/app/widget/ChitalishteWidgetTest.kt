@@ -648,6 +648,15 @@ class ChitalishteWidgetTest {
         assertTrue(english.none { t -> t.any { it in 'а'..'я' } }, english.toString())
     }
 
+    /** Сверен часовник / нова часова зона: приемникът ги слуша, за да смята надписа наново. */
+    @Test fun clockAndTimeZoneChangesReachTheWidgetReceiver() {
+        for (action in listOf(Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED)) {
+            val receivers = app.packageManager.queryBroadcastReceivers(Intent(action).setPackage(app.packageName), 0)
+                .map { it.activityInfo.name }
+            assertTrue(ChitalishteWidgetReceiver::class.java.name in receivers, "$action: $receivers")
+        }
+    }
+
     @Test fun previewIsPublishedOncePerVersionWithSampleTexts() {
         val manager = AppWidgetManager.getInstance(app)
         val provider = ComponentName(app, ChitalishteWidgetReceiver::class.java)

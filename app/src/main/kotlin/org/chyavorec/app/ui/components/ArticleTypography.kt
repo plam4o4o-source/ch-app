@@ -96,11 +96,16 @@ internal object ArticleText {
         return out.ifEmpty { listOf(runs) }
     }
 
-    /** Става ли [runs] (първият абзац) за буквица. */
+    /**
+     * Става ли [runs] (първият абзац) за буквица. Не и ако започва със съкращение от главни
+     * букви („НЧ „Васил Левски“…“) — буквицата би откъснала „Н“ от „Ч“.
+     */
     fun dropCapFits(runs: List<TextRun>): Boolean {
         if (runs.isEmpty() || runs.any { it.url != null }) return false
         val text = runs.joinToString("") { it.text }
-        return text.length >= DROP_CAP_MIN_CHARS && text.first().isLetter() && text.getOrNull(1)?.isLetter() == true
+        val second = text.getOrNull(1)
+        return text.length >= DROP_CAP_MIN_CHARS && text.first().isLetter() && second?.isLetter() == true &&
+            !second.isUpperCase()
     }
 
     /**
