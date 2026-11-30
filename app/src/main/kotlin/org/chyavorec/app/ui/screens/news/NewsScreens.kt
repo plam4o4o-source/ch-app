@@ -66,6 +66,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -378,6 +379,9 @@ fun NewsRow(
     }
 }
 
+/** Плаващата лента с действията на статията — на толкова от долния ръб. */
+private val TOOLBAR_OFFSET = 16.dp
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit) {
@@ -392,8 +396,15 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
     // С екранен четец лентата с действията не се крие (фокусът не бива да „изчезва“).
     val screenReader = rememberIsTouchExplorationEnabled()
     val reading = rememberScrollState()
-    val slop = with(LocalDensity.current) { 6.dp.toPx() }
-    val toolbarScroll = remember(slop) { ToolbarScrollConnection(slop) }
+    val density = LocalDensity.current
+    // Лентата се скрива след ~ред четене надолу (изминатото, не отделната стъпка) и се връща нагоре.
+    val travel = with(density) { ArticleReading.TOOLBAR_TRAVEL.toPx() }
+    val toolbarScroll = remember(travel) { ToolbarScrollConnection(travel) }
+    // Измерената лента: отстъпът под последния ред е по-голям от нея — нищо не остава отдолу.
+    var toolbarHeight by remember { mutableIntStateOf(0) }
+    val endPadding = with(density) {
+        ArticleReading.endPadding(toolbarHeight, TOOLBAR_OFFSET.toPx(), ArticleReading.END_GAP.toPx(), ArticleReading.END_PADDING.toPx()).toDp()
+    }
     // В края на статията лентата се връща (там е „Сподели“ / „Отвори в сайта“).
     val atEnd by remember { derivedStateOf { reading.maxValue in 1 until Int.MAX_VALUE && reading.value >= reading.maxValue } }
     // Заглавието в лентата се показва, щом заглавието в текста мине под нея.
@@ -433,7 +444,7 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                 Column(
                     Modifier.fillMaxSize().onPlaced { viewport[0] = it }.nestedScroll(toolbarScroll).verticalScroll(reading)
                         // Място за плаващата лента под последния ред.
-                        .padding(bottom = 104.dp),
+                        .padding(bottom = endPadding),
                 ) {
                     SyncBanner(state.fromCache, state.syncedAt, state.refreshError)
                     a.imageUrl?.let { hero ->
@@ -478,6 +489,8 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                                     // Без „разтягане“ на текста при намалено движение.
                                     modifier = if (reduced) Modifier else Modifier.animateContentSize(),
                                     skipImages = true,
+                                    // Буквица в първия абзац (само за обикновен текст — не списък/цитат/кратък абзац).
+                                    dropCap = true,
                                 )
                             }
                         }
@@ -503,7 +516,8 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                 ArticleToolbar(
                     // Докато картинката се рисува — видима (индикаторът е в бутона).
                     visible = toolbarScroll.visible || atEnd || screenReader || share.busy,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 16.dp),
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = TOOLBAR_OFFSET),
+                    onHeight = { h -> if (h > 0 && h != toolbarHeight) toolbarHeight = h },
                 ) {
                     ReaderModeButton(onClick = { readerSheet = true })
                     IconButton(onClick = { haptics.save(!fav); vm.toggleFavorite() }) {
