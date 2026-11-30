@@ -382,6 +382,13 @@
     <string name="greeting_wish_unification">Съединението прави силата. Честит празник на всички българи!</string>
     <string name="greeting_wish_winter">От днес денят расте. Нека светлината и топлината са с вас.</string>
     <string name="guest_card_hint">Така ще изглежда картата ти</string>
+    <string name="guest_history_text">След вход тук е историята на четенето ти, подобни книги и читателският дневник — оценките остават само на телефона.</string>
+    <string name="guest_history_title">Влез, за да видиш прочетеното</string>
+    <string name="guest_loans_text">След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване.</string>
+    <string name="guest_loans_title">Влез, за да видиш книгите си</string>
+    <string name="guest_membership_text">След вход тук е членството ти в читалището — номер, валидност и QR код за гишето.</string>
+    <string name="guest_membership_title">Влез, за да видиш членството си</string>
+    <string name="guest_pin_note">Читателският номер и ПИН-ът са от библиотеката.</string>
     <string name="history_empty">Още няма прочетени книги</string>
     <string name="history_empty_hint">Върнатите книги ще се появят тук след следващото обновяване от библиотеката.</string>
     <string name="history_range">взета %1$s · върната %2$s</string>
@@ -496,6 +503,7 @@
     <string name="more_timeline_desc">Историята на читалището от 1900 г.</string>
     <string name="my_books">Моите книги</string>
     <string name="my_books_desc">Заети книги и срокове за връщане</string>
+    <string name="my_books_guest_desc">Срокове и удължаване · след вход</string>
     <string name="my_books_next_due">Следващ срок: %1$s</string>
     <string name="my_card">Читателска карта</string>
     <string name="my_card_add_desc">Добави номера от своята карта</string>
@@ -504,6 +512,7 @@
     <string name="my_history_desc">Историята на четенето и подобни книги</string>
     <string name="my_membership">Моето членство</string>
     <string name="my_membership_desc">Статус и валидност</string>
+    <string name="my_membership_guest_desc">Статус и валидност · след вход</string>
     <string name="my_notifications">Известия</string>
     <string name="my_notifications_desc">Кои да получаваш: срокове, събития, новини</string>
     <string name="my_profile">Моят профил</string>
@@ -553,6 +562,7 @@
     <string name="notif_action_route">Маршрут</string>
     <string name="notif_due_closed_day">%1$s библиотеката не работи</string>
     <string name="notif_due_closed_return_by">%1$s библиотеката не работи — върни книгата до %2$s %3$s</string>
+    <string name="notif_due_closed_return_today">%1$s библиотеката не работи — върни книгата до днес %2$s</string>
     <string name="notif_due_on">%1$s — до %2$s</string>
     <string name="notif_due_soon">Наближава срок за връщане</string>
     <string name="notif_due_today">Днес е срокът за връщане</string>

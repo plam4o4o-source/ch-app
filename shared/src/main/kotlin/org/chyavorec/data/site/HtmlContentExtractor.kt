@@ -2,6 +2,7 @@ package org.chyavorec.data.site
 
 import org.chyavorec.core.Urls
 import org.chyavorec.domain.model.ContentBlock
+import org.chyavorec.domain.model.Stat
 import org.chyavorec.domain.model.TextRun
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
@@ -13,9 +14,14 @@ import org.jsoup.nodes.TextNode
  * /data/news.json) в структурирани [ContentBlock]-ове. Сайтът е статичен (Vercel,
  * генериран от scripts/build-preview.py) и съдържанието на всяка страница стои в
  * `#hp .hp-inner`; парсерът маха навигация/скриптове/формуляри и пренася само
- * смислово съдържание — заглавия, параграфи, списъци, снимки, цитати, файлове.
+ * смислово съдържание — заглавия, параграфи, списъци, снимки, цитати, файлове, броячи.
+ *
+ * [currentYear] — за броячите „години история“ (`data-founded-year`), които сайтът смята в браузъра.
  */
-class HtmlContentExtractor(private val baseUrl: String) {
+class HtmlContentExtractor(
+    private val baseUrl: String,
+    private val currentYear: () -> Int = { java.time.Year.now(java.time.ZoneId.of("Europe/Sofia")).value },
+) {
 
     /** Контейнери по приоритет: съдържанието на страницата, после общи резервни варианти. */
     private val containerSelectors = listOf("#hp .hp-inner", "#hp", "main", "article", "#content")
@@ -52,10 +58,17 @@ class HtmlContentExtractor(private val baseUrl: String) {
     fun extract(root: Element): List<ContentBlock> {
         val copy = root.clone()
         copy.select(junkSelector).remove()
-        // Анимираните броячи на сайта са „0“ в HTML-а; истинската стойност е в data-target.
-        copy.select("[data-target]").forEach { el ->
-            val target = el.attr("data-target")
-            if (target.isNotBlank() && el.text().trim().let { it.isEmpty() || it == "0" }) el.text(target)
+        // Анимираните броячи на сайта са „0“ в HTML-а; истинската стойност е в data-target (а
+        // „години история“ — от data-founded-year, както ги смята скриптът на сайта), с наставката
+        // от data-suffix („7200+“). Интервалът след числото: броячът и надписът са съседни елементи
+        // без празно място между тях — иначе като обикновен текст биха се слепили („1922Година…“).
+        copy.select("[$COUNTER]").forEach { el ->
+            val shown = el.text().trim()
+            if (shown.isNotEmpty() && shown != "0") return@forEach
+            val target = el.attr("data-founded-year").trim().toIntOrNull()
+                ?.let { (currentYear() - it).takeIf { years -> years > 0 }?.toString() }
+                ?: el.attr(COUNTER).trim()
+            if (target.isNotEmpty()) el.text(target + el.attr("data-suffix").trim() + " ")
         }
         val blocks = ArrayList<ContentBlock>()
         walk(copy, blocks)
@@ -136,9 +149,13 @@ class HtmlContentExtractor(private val baseUrl: String) {
                         }
                         tag in INLINE -> inline += inlineRuns(child, bold = tag in BOLD, italic = tag in ITALIC)
                         else -> {
-                            // Блоков контейнер (div, section, …): ако съдържа само inline
-                            // съдържание — един параграф; иначе — рекурсия.
-                            if (hasBlockChildren(child)) {
+                            // Блоков контейнер (div, section, …): група броячи — число и надпис по
+                            // двойки; ако съдържа само inline съдържание — един параграф; иначе — рекурсия.
+                            val stats = statsOf(child)
+                            if (stats != null) {
+                                flush()
+                                out += stats
+                            } else if (hasBlockChildren(child)) {
                                 flush()
                                 walk(child, out)
                             } else {
@@ -153,6 +170,32 @@ class HtmlContentExtractor(private val baseUrl: String) {
             }
         }
         flush()
+    }
+
+    /**
+     * Група броячи: всяко дете на [el] е един брояч ([COUNTER]) с надпис до него, напр.
+     * `<div class="ab-hero-stat"><span data-target="1922">0</span><span>Година на основаване</span></div>`.
+     * Поне два, всеки с кратък надпис и без блоково съдържание (абзаци, заглавия, снимки) — иначе
+     * `null` и съдържанието минава като обикновен текст (числото пак е отделено с интервал).
+     */
+    private fun statsOf(el: Element): ContentBlock.Stats? {
+        val kids = el.children()
+        if (kids.size < 2 || el.selectFirst("[$COUNTER]") == null) return null
+        val items = kids.map { statOf(it) ?: return null }
+        return ContentBlock.Stats(items)
+    }
+
+    private fun statOf(item: Element): Stat? {
+        val counters = item.select("[$COUNTER]")
+        val counter = counters.singleOrNull()?.takeIf { it !== item } ?: return null
+        if (item.selectFirst(NOT_IN_STAT) != null) return null
+        val value = counter.text().trim()
+        if (value.none { it.isDigit() }) return null
+        val rest = item.clone()
+        rest.select("[$COUNTER]").remove()
+        val label = rest.text().trim()
+        if (label.isEmpty() || label.length > MAX_STAT_LABEL) return null
+        return Stat(value, label)
     }
 
     private fun hasBlockChildren(el: Element): Boolean =
@@ -250,6 +293,11 @@ class HtmlContentExtractor(private val baseUrl: String) {
     }
 
     companion object {
+        /** Атрибутът на анимираните броячи на сайта (стойността, до която броят). */
+        private const val COUNTER = "data-target"
+        /** Брояч с такова съдържание не е „число + надпис“, а цял раздел. */
+        private const val NOT_IN_STAT = "p,h1,h2,h3,h4,h5,h6,ul,ol,li,img,table,blockquote,figure"
+        private const val MAX_STAT_LABEL = 60
         private val HEADINGS = setOf("h1", "h2", "h3", "h4", "h5", "h6")
         private val BOLD = setOf("b", "strong")
         private val ITALIC = setOf("i", "em")

@@ -163,21 +163,25 @@ class ReadingDiaryTest {
 
     private fun loan(id: String, title: String, back: String?, author: String = "Автор") = HistoryItem(id, null, title, author, "2026-10-01", back)
 
-    @Test fun promptsOnlyForRecentlyReturnedUnaskedBooksAtMostThree() {
+    @Test fun promptsOneAtATimeOnlyAmongTheLastThreeReturned() {
         val today = LocalDate.parse("2026-11-12")
         val history = listOf(
             loan("a", "Нова А", "2026-11-10"),
             loan("b", "Нова Б", "2026-11-05"),
             loan("c", "Нова В", "2026-11-01"),
-            loan("d", "Нова Г", "2026-10-20"),   // четвърта — над ограничението
+            loan("d", "Нова Г", "2026-10-20"),   // четвърта — извън последните три
             loan("old", "Стара", "2026-08-01"),  // над месец
             loan("open", "Още заета", null),
             loan("future", "От бъдещето", "2026-12-01"),
         )
-        assertEquals(setOf("a", "b", "c"), ReadingDiary.promptLoanIds(history, emptyList(), today))
-        // Питано веднъж („Не сега“ или оценка) — повече не.
+        // Един въпрос наведнъж — за най-скоро върнатата (не три еднакви карти една под друга).
+        assertEquals(setOf("a"), ReadingDiary.promptLoanIds(history, emptyList(), today))
+        // Питано веднъж („Не сега“ или оценка) — повече не; въпросът минава към следващата.
         val asked = listOf(entry("Нова А", 0, author = "Автор"), entry("Нова Б", 4, author = "Автор"))
-        assertEquals(setOf("c", "d"), ReadingDiary.promptLoanIds(history, asked, today))
+        assertEquals(setOf("c"), ReadingDiary.promptLoanIds(history, asked, today))
+        // Последните три са отговорени — по-старата „Нова Г“ остава без въпрос.
+        val all = asked + entry("Нова В", 5, author = "Автор")
+        assertEquals(emptySet(), ReadingDiary.promptLoanIds(history, all, today))
     }
 
     @Test fun oneQuestionPerBookEvenWhenBorrowedTwice() {

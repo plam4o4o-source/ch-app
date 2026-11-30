@@ -10,6 +10,8 @@ import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.ContentBlock
 import org.chyavorec.domain.model.DocumentKind
 import org.chyavorec.domain.model.SiteSection
+import org.chyavorec.domain.model.Stat
+import org.chyavorec.domain.model.TextRun
 import org.chyavorec.domain.model.plainText
 import org.jsoup.Jsoup
 import java.time.LocalDate
@@ -130,6 +132,53 @@ class SiteParsingTest {
         assertFalse(text.contains("function("), "скриптовете не са съдържание")
         assertFalse(text.contains("Начало\nНовини"), "навигацията не е съдържание")
         assertTrue(blocks.none { it is ContentBlock.Image && (it.url.contains("logo-256") || it.url.endsWith("/x")) })
+    }
+
+    /** Броячите на „За нас“ — число и надпис по двойки, а не слепено „1922Година на основаване“. */
+    @Test fun aboutCountersArePairsNotGluedText() {
+        val doc = Jsoup.parse(TestUtil.resource("site-about.html"), base)
+        val blocks = HtmlContentExtractor(base) { 2026 }.extract(doc)
+        val stats = blocks.filterIsInstance<ContentBlock.Stats>().single()
+        assertEquals(
+            listOf(
+                Stat("1922", "Година на основаване"),
+                Stat("104", "Години история"),
+                Stat("7200+", "Тома в библиотеката"),
+                Stat("2", "Активни групи"),
+            ),
+            stats.items,
+        )
+        val text = blocks.plainText()
+        listOf("1922Година", "104Години", "7200Тома", "2Активни").forEach { assertFalse(text.contains(it), "слепено: $it") }
+        // Описанието преди броячите и разделът след тях остават.
+        val i = blocks.indexOf(stats)
+        assertTrue((blocks[i - 1] as ContentBlock.Paragraph).plainText.startsWith("Народно читалище „Васил Левски – 1922“ е"))
+        assertEquals(ContentBlock.Paragraph(listOf(TextRun("Нашата мисия"))), blocks[i + 1])
+    }
+
+    @Test fun countersFollowTheSiteScript() {
+        val html = """
+            <div id="hp"><div class="hp-inner">
+              <p>Читалището пази паметта на селото повече от век — ето го в числа.</p>
+              <div class="ab-hero-stats">
+                <div class="ab-hero-stat"><span class="ab-hero-stat-num" data-target="104" data-founded-year="1922">0</span><span class="ab-hero-stat-label">Години история</span></div>
+                <div class="ab-hero-stat"><span class="ab-hero-stat-num" data-target="7200" data-suffix="+">0</span><span class="ab-hero-stat-label">Тома</span></div>
+              </div>
+              <p>Броят ни е <span data-target="12">0</span>души в хора.</p>
+              <div class="one"><div class="section"><h2>Самодейци</h2><p>Групата има <span data-target="30">0</span>участници.</p></div></div>
+            </div></div>
+        """.trimIndent()
+        val blocks = HtmlContentExtractor(base) { 2030 }.extract(Jsoup.parse(html, base))
+        // „Години история“ — от годината на основаване, както скриптът на сайта (не застарялото 104).
+        assertEquals(
+            ContentBlock.Stats(listOf(Stat("108", "Години история"), Stat("7200+", "Тома"))),
+            blocks.filterIsInstance<ContentBlock.Stats>().single(),
+        )
+        // Брояч в изречение — с интервал след числото, без двойни интервали; раздел с един брояч не е „брояч“.
+        val paragraphs = blocks.filterIsInstance<ContentBlock.Paragraph>().map { it.plainText }
+        assertTrue("Броят ни е 12 души в хора." in paragraphs, paragraphs.toString())
+        assertTrue("Групата има 30 участници." in paragraphs, paragraphs.toString())
+        assertEquals(ContentBlock.Heading(2, "Самодейци"), blocks.filterIsInstance<ContentBlock.Heading>().single())
     }
 
     @Test fun extractsRealContacts() {

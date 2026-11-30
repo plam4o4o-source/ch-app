@@ -204,12 +204,17 @@ class LoanReminderWorker(context: Context, params: WorkerParameters) : Coroutine
         val DAY_MONTH: DateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM")
         private val HOUR_MINUTE: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
-        /** „В петък библиотеката не работи — върни книгата до четвъртък 16:30“. */
+        /**
+         * „В петък библиотеката не работи — върни книгата до четвъртък 16:30“ (или „… до днес 16:30“,
+         * когато последният работен ден е днес). Същият ред е и в списъка „Моите книги“.
+         */
         fun closedDueNote(context: Context, closed: LoanReminderPlan.ClosedDue): String {
             val on = context.getString(R.string.open_days_on).split(',').getOrElse(closed.dueDay.value - 1) { "" }
             val by = closed.returnBy
             val line = if (by == null) {
                 context.getString(R.string.notif_due_closed_day, on)
+            } else if (closed.returnByToday) {
+                context.getString(R.string.notif_due_closed_return_today, on, by.format(HOUR_MINUTE))
             } else {
                 val day = context.getString(R.string.event_weekdays).split(',').getOrElse(by.dayOfWeek.value - 1) { "" }
                 context.getString(R.string.notif_due_closed_return_by, on, day, by.format(HOUR_MINUTE))

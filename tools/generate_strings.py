@@ -143,6 +143,20 @@ _W21 = {
 "embroidery_stitches": ("%1$d бода", "%1$d stitches"),
 }
 
+# Вълна 26 „my“: гост в „Моето“ (покана за вход вместо „Сесията е изтекла“), срок в почивен ден — „до днес“.
+_W26_MY = {
+"notif_due_closed_return_today": ("%1$s библиотеката не работи — върни книгата до днес %2$s", "%1$s the library is closed — return the book by %2$s today"),
+"my_books_guest_desc": ("Срокове и удължаване · след вход", "Due dates and renewals · after sign-in"),
+"my_membership_guest_desc": ("Статус и валидност · след вход", "Status and validity · after sign-in"),
+"guest_loans_title": ("Влез, за да видиш книгите си", "Sign in to see your books"),
+"guest_loans_text": ("След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване.", "Once you sign in, your borrowed books and their due dates are here — with a reminder before the due date and one-tap renewal."),
+"guest_membership_title": ("Влез, за да видиш членството си", "Sign in to see your membership"),
+"guest_membership_text": ("След вход тук е членството ти в читалището — номер, валидност и QR код за гишето.", "Once you sign in, your membership of the centre is here — number, validity and a QR code for the desk."),
+"guest_history_title": ("Влез, за да видиш прочетеното", "Sign in to see what you’ve read"),
+"guest_history_text": ("След вход тук е историята на четенето ти, подобни книги и читателският дневник — оценките остават само на телефона.", "Once you sign in, your reading history, similar books and reading diary are here — your ratings stay on your phone."),
+"guest_pin_note": ("Читателският номер и ПИН-ът са от библиотеката.", "Your reader number and PIN come from the library."),
+}
+
 S = {
 "app_title": ("Читалище Яворец", "Chitalishte Yavorets"),
 "app_subtitle": ("НЧ „Васил Левски – 1922“", "Community Centre “Vasil Levski – 1922”"),
@@ -1409,6 +1423,7 @@ P = {
 "event_days_ago": (("преди %1$d ден", "преди %1$d дни"), ("%1$d day ago", "%1$d days ago")),
 }
 S.update(_W21)
+S.update(_W26_MY)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

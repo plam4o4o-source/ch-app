@@ -161,6 +161,15 @@ class AuthRepository(
 ) {
     private val _state = MutableStateFlow<AuthState>(AuthState.Unknown)
     val state: StateFlow<AuthState> = _state.asStateFlow()
+
+    private val _sessionExpired = MutableStateFlow(false)
+    /**
+     * Последният изход не е по желание на читателя: сървърът е отказал подновяването на сесията
+     * или тя е останала нечетима ([AuthState.Unavailable]) твърде дълго. Тогава екраните казват
+     * „Сесията е изтекла“; без това — канят госта да влезе. Само в паметта; нулира се при вход и
+     * при изход от читателя.
+     */
+    val sessionExpired: StateFlow<Boolean> = _sessionExpired.asStateFlow()
     private val mutex = Mutex()
     /**
      * Кратко заключване само около записите в [store] (сверка + запис/изтриване).
@@ -262,7 +271,7 @@ class AuthRepository(
                 runCatching { counter.save(launches) }.logFailure("auth.unreadable")
                 if (launches.count >= MAX_UNREADABLE_LAUNCHES && now - launches.firstAtMillis >= MIN_UNREADABLE_SPAN_MS) {
                     Diagnostics.note("auth.unreadable", "session unreadable for ${launches.count} launches, signed out")
-                    clearLocked()
+                    clearLocked(expired = true)
                     return
                 }
             }
@@ -328,6 +337,7 @@ class AuthRepository(
                     resetUnreadableLaunches()
                     // Чия е била нечетимата сесия, се знае само ако е прочетена сега.
                     loginReplacedUnreadable = wasUnavailable && old?.readerId != r.value.readerId
+                    _sessionExpired.value = false
                     _state.value = AuthState.SignedIn(r.value.readerId)
                     old?.takeIf { it.accessToken != r.value.accessToken }
                 }
@@ -444,12 +454,13 @@ class AuthRepository(
     internal suspend fun signOutIfCurrent(session: AuthSession) {
         storeLock.withLock {
             val current = store.load()
-            if (current == null || current.accessToken == session.accessToken) clearLocked()
+            if (current == null || current.accessToken == session.accessToken) clearLocked(expired = current != null)
         }
     }
 
-    /** Извиква се САМО под [storeLock]. */
-    private suspend fun clearLocked() {
+    /** Извиква се САМО под [storeLock]. [expired] — сесията е прекратена не от читателя ([sessionExpired]). */
+    private suspend fun clearLocked(expired: Boolean = false) {
+        _sessionExpired.value = expired
         store.clear()
         resetUnreadableLaunches()
         loginReplacedUnreadable = false

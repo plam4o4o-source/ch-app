@@ -108,6 +108,15 @@ import org.chyavorec.app.ui.components.QrCodeView
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.RemoteImage
 import org.chyavorec.app.ui.components.SecureScreen
+import org.chyavorec.app.ui.components.MessageView
+import org.chyavorec.data.repository.AuthState
+import androidx.compose.runtime.Immutable
+import androidx.annotation.StringRes
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.Badge
+import org.chyavorec.app.ui.components.rememberOpeningHours
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.StateContent
 import org.chyavorec.app.ui.components.SyncBanner
@@ -124,10 +133,55 @@ import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanDueCalculator
 import org.chyavorec.domain.model.MembershipEvaluator
 
-/** Когато няма вход — обяснение и бутон, вместо празни/фиктивни данни. */
+/**
+ * Покана за вход за читател, който не е влизал (или е излязъл сам): какво ще види тук след входа
+ * и бутонът „Вход“ — вместо „Сесията е изтекла“ ([rememberIsGuest]).
+ */
+@Immutable
+internal data class GuestInvite(val icon: ImageVector, @param:StringRes val title: Int, @param:StringRes val text: Int)
+
+internal val GuestLoans = GuestInvite(Icons.Outlined.CollectionsBookmark, R.string.guest_loans_title, R.string.guest_loans_text)
+internal val GuestMembership = GuestInvite(Icons.Outlined.Badge, R.string.guest_membership_title, R.string.guest_membership_text)
+internal val GuestHistory = GuestInvite(Icons.Outlined.AutoStories, R.string.guest_history_title, R.string.guest_history_text)
+
+/**
+ * Гост: изобщо не е влизал или е излязъл сам. Сесия, прекратена от сървъра или нечетима дълго
+ * ([org.chyavorec.data.repository.AuthRepository.sessionExpired]), и временно нечетимата сесия
+ * не са гост — там остава „Сесията е изтекла. Моля, влез отново.“.
+ */
 @Composable
-internal fun NeedsLogin(error: AppError, onLogin: () -> Unit) {
-    if (error == AppError.Unauthorized) {
+internal fun rememberIsGuest(): Boolean {
+    val auth = LocalAppContainer.current.authRepository
+    val state by auth.state.collectAsStateWithLifecycle()
+    val expired by auth.sessionExpired.collectAsStateWithLifecycle()
+    return state == AuthState.SignedOut && !expired
+}
+
+/** Поканата за вход на госта: илюстрацията, какво ще има тук след входа, „Вход“ и откъде са номерът и ПИН-ът. */
+@Composable
+internal fun GuestInvitation(invite: GuestInvite, onLogin: () -> Unit, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+        MessageView(invite.icon, stringResource(invite.title), stringResource(invite.text), ornament = true)
+        Button(onClick = onLogin, modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(Icons.AutoMirrored.Outlined.Login, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_login))
+        }
+        Text(
+            stringResource(R.string.guest_pin_note), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 32.dp, vertical = 12.dp),
+        )
+    }
+}
+
+/**
+ * Когато няма вход — обяснение и бутон, вместо празни/фиктивни данни. [guest] — покана за вход
+ * (читател, който не е влизал), иначе — „Сесията е изтекла“.
+ */
+@Composable
+internal fun NeedsLogin(error: AppError, onLogin: () -> Unit, guest: GuestInvite? = null) {
+    if (error == AppError.Unauthorized && guest != null) {
+        GuestInvitation(guest, onLogin)
+    } else if (error == AppError.Unauthorized) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             ErrorView(error, onRetry = null)
             Button(onClick = onLogin) {
@@ -181,13 +235,16 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
         }
     }
 
+    val guest = rememberIsGuest()
+
     Scaffold(topBar = { BackTopBar(stringResource(R.string.my_books), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
             Column {
                 DemoBanner(vm.isDemo)
                 val err = state.error
                 if (state.data == null && err != null && (err == AppError.Unauthorized || err is AppError.NotAvailable)) {
-                    NeedsLogin(err, onLogin)
+                    // Поканата е по-висока от „Сесията е изтекла“ — при едър шрифт се превърта.
+                    Column(Modifier.verticalScroll(rememberScrollState())) { NeedsLogin(err, onLogin, guest = GuestLoans.takeIf { guest }) }
                     return@Column
                 }
                 SyncBanner(state.fromCache, state.syncedAt, state.refreshError)
@@ -209,6 +266,8 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
                 ) { loans ->
                     // Без краен срок — най-отдолу.
                     val sorted = loans.sortedWith(compareBy(nullsLast<String>()) { it.dueOn })
+                    // Работното време — веднъж за списъка (за реда „библиотеката не работи в деня на срока“).
+                    val hours = rememberOpeningHours()
                     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(sorted, key = { it.loanId }) { loan ->
                             // Към страницата на книгата — само ако я има в каталога (иначе „не е намерена“).
@@ -221,6 +280,7 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
                                 onOpen = open,
                                 leaf = leaves[loan.loanId],
                                 onLeafPlayed = { vm.leafPlayed(loan.loanId) },
+                                closedNote = rememberClosedDueNote(LoanDueCalculator.parse(loan.dueOn), hours),
                             )
                         }
                     }
@@ -255,6 +315,8 @@ internal fun LoanCard(
     onOpen: (() -> Unit)?,
     leaf: DueLeaf? = null,
     onLeafPlayed: () -> Unit = {},
+    /** Срокът е в почивен ден: „В събота библиотеката не работи — върни книгата до петък 16:00“. */
+    closedNote: String? = null,
 ) {
     val context = LocalContext.current
     val due = LoanDueCalculator.parse(loan.dueOn)
@@ -302,6 +364,10 @@ internal fun LoanCard(
                 }
                 // Срокът с думи и колко остава — без отделна лента за изминалото време (същото трети път).
                 if (pillDue != null) DuePill(calc.status(pillDue, today), calc.daysLeft(pillDue, today), Modifier.padding(top = 4.dp))
+                // Не и докато листът още показва стария срок (бележката е за новия).
+                if (closedNote != null && !overdue && (renewed == null || flip?.turned != false)) {
+                    ClosedDueLine(closedNote, Modifier.padding(top = 4.dp))
+                }
                 if (loan.renewals > 0) {
                     Text(
                         pluralStringResource(R.plurals.loan_renewed_times, loan.renewals, loan.renewals),
@@ -394,6 +460,7 @@ fun MembershipScreen(onBack: () -> Unit, onLogin: () -> Unit) {
     val state by vm.state.collectAsStateWithLifecycle()
     val today = LocalAppContainer.current.clock.today()
     val context = androidx.compose.ui.platform.LocalContext.current
+    val guest = rememberIsGuest()
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.my_membership), onBack) }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
@@ -401,7 +468,7 @@ fun MembershipScreen(onBack: () -> Unit, onLogin: () -> Unit) {
                 DemoBanner(vm.isDemo)
                 val err = state.error
                 if (state.data == null && err != null && (err == AppError.Unauthorized || err is AppError.NotAvailable)) {
-                    NeedsLogin(err, onLogin)
+                    NeedsLogin(err, onLogin, guest = GuestMembership.takeIf { guest })
                     return@Column
                 }
                 SyncBanner(state.fromCache, state.syncedAt, state.refreshError)

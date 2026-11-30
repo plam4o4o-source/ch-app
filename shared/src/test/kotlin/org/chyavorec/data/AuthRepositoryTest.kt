@@ -95,6 +95,26 @@ class AuthRepositoryTest {
         assertNull(store.s)
         assertNull(readerCache.read("reader:loans"))
         assertEquals(AuthState.SignedOut, repo.state.value)
+        assertTrue(repo.sessionExpired.value, "сървърът е прекратил сесията — „Сесията е изтекла“, не покана за гост")
+    }
+
+    /** Гост, изход от читателя и нов вход — без „Сесията е изтекла“. */
+    @Test fun sessionExpiredOnlyWhenTheServerEndedIt() = runTest {
+        val store = MemStore(); val auth = FakeAuth()
+        val repo = AuthRepository(auth, store, clock, InMemoryPayloadCache())
+        repo.restore()
+        assertEquals(AuthState.SignedOut, repo.state.value)
+        assertFalse(repo.sessionExpired.value, "никога не е влизал")
+        repo.login("123", "secret".toCharArray(), true)
+        repo.logout()
+        assertFalse(repo.sessionExpired.value, "излязъл е сам")
+        repo.login("123", "secret".toCharArray(), true)
+        auth.refreshResult = Outcome.Failure(AppError.Unauthorized)
+        assertIs<Outcome.Failure>(repo.validSession())
+        assertTrue(repo.sessionExpired.value)
+        auth.refreshResult = null
+        repo.login("123", "secret".toCharArray(), true)
+        assertFalse(repo.sessionExpired.value, "новият вход маха бележката")
     }
 
     @Test fun restoreWithoutSessionClearsPreviousReaderCache() = runTest {
@@ -235,6 +255,7 @@ class AuthRepositoryTest {
         val last = AuthRepository(FakeAuth(), store, clock, cache, unreadableCounter = counter)
         last.restore(countLaunch = true)
         assertEquals(AuthState.SignedOut, last.state.value)
+        assertTrue(last.sessionExpired.value, "нечетима завинаги — като изтекла, не като гост")
         assertEquals(1, store.cleared)
         assertNull(cache.read("k"))
         assertEquals(0, counter.count)

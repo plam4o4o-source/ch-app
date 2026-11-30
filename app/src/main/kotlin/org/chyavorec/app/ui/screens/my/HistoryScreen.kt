@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Info
@@ -180,7 +182,7 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
     val context = LocalContext.current
     val diaryEntries by vm.diaryEntries.collectAsStateWithLifecycle()
     val entryByKey = remember(diaryEntries) { diaryEntries.associateBy { it.bookKey } }
-    // Въпросът „Хареса ли ти?“ — най-много за три наскоро върнати, още непитани книги.
+    // Въпросът „Хареса ли ти?“ — един наведнъж, само сред последните три върнати книги (ReadingDiary.promptLoanIds).
     val prompts = remember(state.data, diaryEntries) {
         state.data?.let { ReadingDiary.promptLoanIds(it, diaryEntries.map(ReadingDiaryEntity::toEntry), c.clock.today()) }.orEmpty()
     }
@@ -190,6 +192,7 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
     var recommend by remember { mutableStateOf<ReadingDiaryEntity?>(null) }
     // Прочетените книги са лични — не в „Скорошни“ и в снимки на екрана.
     SecureScreen()
+    val guest = rememberIsGuest()
 
     // Личен екран: корици само генерирани — заявки до Open Library по ISBN биха издали прочетеното.
     PersonalCovers {
@@ -199,8 +202,12 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
                     DemoBanner(vm.isDemo)
                     val err = state.error
                     if (state.data == null && err != null && (err == AppError.Unauthorized || err is AppError.NotAvailable)) {
+                        // Гост — покана за вход (с дневника в нея); изтекла сесия — „влез отново“ и бележка за дневника.
+                        if (guest && err == AppError.Unauthorized) {
+                            Column(Modifier.verticalScroll(rememberScrollState())) { GuestInvitation(GuestHistory, onLogin) }
+                            return@Column
+                        }
                         NeedsLogin(err, onLogin)
-                        // Гост: покана за дневника вместо оценки.
                         if (err == AppError.Unauthorized) {
                             Text(
                                 stringResource(R.string.diary_signin), style = MaterialTheme.typography.bodyMedium,
