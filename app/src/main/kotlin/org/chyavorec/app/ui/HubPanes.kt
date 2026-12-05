@@ -108,7 +108,7 @@ internal fun HubPaneDetail(route: String, close: () -> Unit, actions: HubPaneAct
         Routes.HISTORY -> UnlockGate(close) { HistoryScreen(close, a.navigate, onLogin = a.onLogin) }
         // Като другите раздели на „Моето“ — в панела; книгата от него — над него в панела (виж ListDetail).
         Routes.WANT_TO_READ -> WantToReadScreen(close, a.navigate)
-        Routes.MEMBERSHIP -> MembershipScreen(close, onLogin = a.onLogin)
+        Routes.MEMBERSHIP -> MembershipScreen(close, onLogin = a.onLogin, onJoin = { a.navigate(Routes.JOIN) })
         Routes.PROFILE -> ProfileScreen(close)
         Routes.NOTIFICATIONS -> NotificationSettingsScreen(close)
         else -> if (route.startsWith("book/")) PaneDetail(route, close, a.navigate, a.openLink)

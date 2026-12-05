@@ -99,6 +99,9 @@ class DeepLinksTest {
         assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.DOCUMENTS)), DeepLinks.forUrl("$base/load", base))
         assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.DOCUMENTS)), DeepLinks.forUrl("$base/istoricheski-publikacii", base))
         assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.PRIVACY)), DeepLinks.forUrl("$base/policy", base))
+        // „Членство“ — формата „Стани член“ в приложението (не страницата в четеца).
+        assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.JOIN)), DeepLinks.forUrl("$base/chlenstvo", base))
+        assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.JOIN)), DeepLinks.forUrl("$base/chlenstvo/", base))
         assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.page("$base/history", ""))), DeepLinks.forUrl("$base/history", base))
     }
 

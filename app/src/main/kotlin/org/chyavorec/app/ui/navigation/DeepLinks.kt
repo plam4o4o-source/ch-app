@@ -50,6 +50,9 @@ object DeepLinks {
     /** Страницата на електронния каталог на сайта (App Link към раздела „Каталог“). */
     private const val CATALOG_PATH = "/elektronen-katalog"
 
+    /** Страницата „Членство“ на сайта (формата „Стани член“). */
+    private const val JOIN_PATH = "/chlenstvo"
+
     fun article(id: String) = ARTICLE_PREFIX + Uri.encode(id)
     fun event(id: String) = EVENT_PREFIX + Uri.encode(id)
     fun message(id: String) = MESSAGE_PREFIX + Uri.encode(id)
@@ -138,6 +141,8 @@ object DeepLinks {
             path == "/kontakti" -> LinkTarget.Screen(Routes.HOME, listOf(Routes.CONTACTS))
             path == "/load" || path == "/istoricheski-publikacii" -> LinkTarget.Screen(Routes.MORE, listOf(Routes.DOCUMENTS))
             path == "/policy" -> LinkTarget.Screen(Routes.MORE, listOf(Routes.PRIVACY))
+            // Заявлението за членство — формата в приложението (изпраща през същата функция на сайта).
+            path == JOIN_PATH -> LinkTarget.Screen(Routes.MORE, listOf(Routes.JOIN))
             // Страницата се зарежда от адреса на сайта (произходът е от конфигурацията, не от връзката).
             path.count { it == '/' } == 1 -> TrustedLinks.canonicalSiteUrl(url, siteBaseUrl)
                 ?.let { LinkTarget.Screen(Routes.MORE, listOf(Routes.page(it, ""))) }

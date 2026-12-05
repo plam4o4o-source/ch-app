@@ -184,6 +184,73 @@ _W27_HOURS = {
 "open_now_library_closed": ("библиотеката е затворена", "library closed"),
 }
 
+# Вълна 27 „join“: „Стани член“ — заявлението за членство (както chyavorec.org/chlenstvo).
+_W27_JOIN = {
+"join_title": ("Стани член", "Become a member"),
+"more_join_desc": ("Заявление · 2,00 € на година", "Application · €2.00 a year"),
+"join_hero_title": ("Стани член на читалището", "Join the community centre"),
+"join_hero_text": ("Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място.", "Fill in the application — it goes straight to the community centre, no e-mail needed. The fee is paid in person."),
+"join_fee_value": ("2,00 €", "€2.00"),
+"join_fee_label": ("годишен членски внос", "annual membership fee"),
+"join_since_value": ("от 1922", "since 1922"),
+"join_since_label": ("в служба на Яворец", "serving Yavorets"),
+"join_why_label": ("Защо да станеш член", "Why become a member"),
+"join_why_1": ("Безплатен достъп до библиотеката и читалнята", "Free access to the library and the reading room"),
+"join_why_2": ("Участие в самодейните групи, клубовете и курсовете", "Taking part in the amateur groups, clubs and courses"),
+"join_why_3": ("Ранна информация за предстоящите събития", "Early news of upcoming events"),
+"join_why_4": ("Право на глас в Общото събрание", "A vote at the General Assembly"),
+"join_why_5": ("Принос към общностния живот на Яворец", "A part in the community life of Yavorets"),
+"join_who_text": ("Членовете са индивидуални — действителни (навършили 18 г.) и спомагателни (до 18 г., със съгласие на родител) — и колективни (организации).", "Members are individuals — full members (18 and over) and associate members (under 18, with a parent’s consent) — or organisations."),
+"join_form_label": ("Заявление за членство", "Membership application"),
+"join_name": ("Име, презиме и фамилия", "First, middle and last name"),
+"join_place": ("Населено място и адрес", "Town or village and address"),
+"join_phone": ("Телефон", "Phone"),
+"join_email": ("Имейл (ако имаш)", "E-mail (if you have one)"),
+"join_required": ("задължително", "required"),
+"join_kind_label": ("Вид членство", "Type of membership"),
+"join_kind_adult": ("Индивидуално — действителен член (навършени 18 г.)", "Individual — full member (18 and over)"),
+"join_kind_minor": ("Индивидуално — спомагателен член (до 18 г.)", "Individual — associate member (under 18)"),
+"join_kind_org": ("Колективно — организация", "Collective — an organisation"),
+"join_parent": ("Име на родител / настойник", "Parent’s or guardian’s name"),
+"join_org": ("Наименование на организацията", "Name of the organisation"),
+"join_interests_label": ("Интересува ме (по желание)", "I’m interested in (optional)"),
+"join_int_library": ("Библиотека", "Library"),
+"join_int_folklore": ("Фолклорна група", "Folk group"),
+"join_int_dances": ("Народни танци", "Folk dances"),
+"join_int_kids": ("„Яворски хлапета“", "“Yavorski hlapeta”"),
+"join_int_clubs": ("Клубове и кръжоци", "Clubs and circles"),
+"join_int_volunteering": ("Доброволчество", "Volunteering"),
+"join_note": ("Бележка (по желание)", "Note (optional)"),
+"join_consent": ("Желая да бъда приет/а за член, запознат/а съм с Устава и се съгласявам данните ми да се ползват от читалището само за членството.", "I wish to be admitted as a member, I have read the Statute and I agree that the community centre may use my data only for my membership."),
+"join_privacy_link": ("Политика за поверителност", "Privacy policy"),
+"join_send": ("Изпрати заявлението", "Send the application"),
+"join_sending": ("Изпраща се…", "Sending…"),
+"join_send_note": ("Заявлението отива като писмо само до читалището (chitalishte_yavorec@abv.bg), през сайта chyavorec.org. Нито приложението, нито сайтът го записват.", "The application goes as a letter only to the community centre (chitalishte_yavorec@abv.bg), via the chyavorec.org website. Neither the app nor the website stores it."),
+"join_err_name": ("Моля, напиши имената си.", "Please write your full name."),
+"join_err_place": ("Моля, напиши населено място и адрес.", "Please write your town or village and address."),
+"join_err_phone": ("Моля, напиши телефон за връзка.", "Please write a phone number."),
+"join_err_email": ("Имейлът изглежда непълен.", "The e-mail address looks incomplete."),
+"join_err_kind": ("Моля, избери вид членство.", "Please choose a type of membership."),
+"join_err_parent": ("Моля, напиши името на родителя или настойника.", "Please write the parent’s or guardian’s name."),
+"join_err_org": ("Моля, напиши наименованието на организацията.", "Please write the name of the organisation."),
+"join_err_agree": ("Нужно е съгласие, за да бъде прието заявлението.", "Consent is needed for the application to be accepted."),
+"join_err_summary": ("Провери отбелязаните полета.", "Please check the marked fields."),
+"join_offline": ("Няма връзка с интернет. Заявлението е запазено — изпрати го, когато има връзка.", "No internet connection. Your application is kept — send it once you are online."),
+"join_try_again": ("Провери данните и натисни „Изпрати заявлението“ още веднъж.", "Check the details and tap “Send the application” once more."),
+"join_rate_limited": ("От тази мрежа са изпратени твърде много заявления. Опитай по-късно или се обади в читалището.", "Too many applications have been sent from this network. Try again later or call the community centre."),
+"join_unavailable": ("Заявлението не можа да се изпрати автоматично. Изпрати го по друг начин:", "The application couldn’t be sent automatically. Send it another way:"),
+"join_by_email": ("От моя имейл", "From my e-mail"),
+"join_open_site": ("В сайта", "On the website"),
+"join_sent_title": ("Заявлението е изпратено", "Application sent"),
+"join_sent_text_phone": ("Благодарим, %1$s! Заявлението ти е при читалището. Ще се свържем с теб по телефона.", "Thank you, %1$s! Your application is with the community centre. We’ll contact you by phone."),
+"join_sent_text_email": ("Благодарим, %1$s! Заявлението ти е при читалището. Ще ти отговорим на %2$s или по телефона.", "Thank you, %1$s! Your application is with the community centre. We’ll reply to %2$s or by phone."),
+"join_sent_fee": ("Членският внос (2,00 € на година) се плаща в читалището в работно време.", "The membership fee (€2.00 a year) is paid at the community centre during opening hours."),
+"join_sent_hours": ("Адрес и работно време", "Address and opening hours"),
+"join_done": ("Готово", "Done"),
+"join_invite_title": ("Още не си член?", "Not a member yet?"),
+"join_invite_text": ("Подай заявление от телефона — членският внос е 2,00 € на година.", "Apply from your phone — the fee is €2.00 a year."),
+}
+
 S = {
 "app_title": ("Читалище Яворец", "Chitalishte Yavorets"),
 "app_subtitle": ("НЧ „Васил Левски – 1922“", "Community Centre “Vasil Levski – 1922”"),
@@ -1222,7 +1289,7 @@ S = {
 }
 S.update(_W27_POLISH)
 
-PRIVACY_BG = """Последна актуализация: 22 ноември 2026 г.
+PRIVACY_BG = """Последна актуализация: 5 декември 2026 г.
 
 # Кой обработва данните
 
@@ -1268,6 +1335,8 @@ PRIVACY_BG = """Последна актуализация: 22 ноември 202
 
 „Дари спомен“: снимките и текстът, които избереш, излизат от телефона само с писмо от твоето приложение за имейл до читалището — приложението само не качва нищо.
 
+„Стани член“: попълненото заявление (имена, населено място и адрес, телефон, по желание имейл, вид членство, име на родител или организация, интереси и бележка) се изпраща по HTTPS до сайта на читалището (chyavorec.org), който го препраща като писмо само до имейла на читалището чрез пощенската услуга Resend; имейлът ти, ако си го написал, е само адрес за отговор. Нито приложението, нито сайтът записват заявлението; докато не е изпратено, черновата е само в паметта на приложението (не се пише на диска) и изчезва при затварянето му. Данните се ползват от читалището само за членството.
+
 Честитки, шевици и преки пътища: личният ред на честитката не се пази; шевиците, които извезваш, се пазят само на телефона (до 8 и една чернова) и излизат от него само като картинка, ако ги споделиш; прекият път на началния екран е на телефона и носи заглавие на книга или събитие само ако сам го добавиш.
 
 Абонамент за календара: ако добавиш календара на читалището (https://chyavorec.org/events.ics) в приложение за календар, то или неговата услуга (напр. Google Календар) тегли файла от сайта по свой график — като обикновена заявка, без лични данни; приложението на читалището не участва в това.
@@ -1288,7 +1357,7 @@ PRIVACY_BG = """Последна актуализация: 22 ноември 202
 
 При промяна на тази политика новата версия се публикува в приложението и в сайта на читалището."""
 
-PRIVACY_EN = """Last updated: November 22, 2026
+PRIVACY_EN = """Last updated: December 5, 2026
 
 # Who processes the data
 
@@ -1333,6 +1402,8 @@ Documents: “Open with a PDF app” downloads the document from chyavorec.org i
 Share images: images (of an event, a book, a news story or from “My reading year”) are created on the phone and leave it only if you choose to share them, and where.
 
 “Donate a memory”: the photos and text you choose leave the phone only in an e-mail sent by your own e-mail app to the community centre — the app itself uploads nothing.
+
+“Become a member”: the application you fill in (names, town or village and address, phone, optionally e-mail, type of membership, parent’s or organisation’s name, interests and note) is sent over HTTPS to the centre’s website (chyavorec.org), which forwards it as a letter only to the centre’s e-mail address through the Resend mail service; your e-mail, if you gave one, is only the reply-to address. Neither the app nor the website stores the application; until it is sent, the draft is kept only in the app’s memory (never written to storage) and is gone when the app is closed. The centre uses the data only for the membership.
 
 Greeting cards, embroidery and shortcuts: the personal line of a greeting card is not stored; the patterns you embroider are kept only on the phone (up to 8 and one draft) and leave it only as an image if you share them; a home-screen shortcut lives on the phone and carries a book or event title only if you add it yourself.
 
@@ -1468,6 +1539,7 @@ P = {
 S.update(_W21)
 S.update(_W26_MY)
 S.update(_W27_HOURS)
+S.update(_W27_JOIN)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

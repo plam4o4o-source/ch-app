@@ -94,6 +94,8 @@ fun MoreScreen(navigate: (String) -> Unit) {
                 add(TileItem(FolkIcons.Events, stringResource(R.string.events_title), stringResource(R.string.more_events_desc)) { navigate(Routes.EVENTS) })
                 add(TileItem(FolkIcons.Activities, stringResource(R.string.activities_title), stringResource(R.string.more_activities_desc)) { navigate(Routes.ACTIVITIES) })
                 add(TileItem(FolkIcons.Chitalishte, stringResource(R.string.qa_about), stringResource(R.string.more_about_desc)) { navigate(Routes.ABOUT_CHITALISHTE) })
+                // „Стани член“ — до „За читалището“: заявлението за членство (на цял екран, не в панела).
+                add(TileItem(FolkIcons.Membership, stringResource(R.string.join_title), stringResource(R.string.more_join_desc)) { navigate(Routes.JOIN) })
                 digitalClub?.let { l ->
                     add(TileItem(FolkIcons.Computer, l.title, stringResource(R.string.more_digital_desc)) { navigate(Routes.page(l.url, l.title)) })
                 }

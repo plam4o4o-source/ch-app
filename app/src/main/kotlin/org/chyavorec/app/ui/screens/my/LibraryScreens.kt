@@ -29,6 +29,7 @@ import kotlinx.coroutines.delay
 import org.chyavorec.app.ui.components.StitchSpec
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.screens.events.LeafHalfShape
+import org.chyavorec.app.ui.screens.membership.JoinInvite
 import org.chyavorec.app.ui.screens.events.LeafPaper
 import org.chyavorec.app.ui.theme.Brand
 import androidx.compose.foundation.layout.Arrangement
@@ -104,6 +105,7 @@ import org.chyavorec.app.ui.components.OpeningBook
 import org.chyavorec.app.ui.components.ErrorView
 import org.chyavorec.app.ui.components.InfoRow
 import org.chyavorec.app.ui.components.MembershipPill
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.QrCodeView
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.RemoteImage
@@ -452,8 +454,9 @@ private fun RenewState(loan: Loan) {
     }
 }
 
+/** [onJoin] — „Стани член“ (за гост и за читател без членство; картата на члена не се променя). */
 @Composable
-fun MembershipScreen(onBack: () -> Unit, onLogin: () -> Unit) {
+fun MembershipScreen(onBack: () -> Unit, onLogin: () -> Unit, onJoin: (() -> Unit)? = null) {
     // QR кодът на членството е като картата — не в „Скорошни“ и в снимки на екрана.
     SecureScreen()
     val vm = appViewModel(key = "membership") { MembershipViewModel(it) }
@@ -469,6 +472,15 @@ fun MembershipScreen(onBack: () -> Unit, onLogin: () -> Unit) {
                 val err = state.error
                 if (state.data == null && err != null && (err == AppError.Unauthorized || err is AppError.NotAvailable)) {
                     NeedsLogin(err, onLogin, guest = GuestMembership.takeIf { guest })
+                    // Гост или данните за членство не идват онлайн: може още да не е член — заявлението.
+                    if (onJoin != null && (guest || err is AppError.NotAvailable)) {
+                        JoinInvite(onJoin, Modifier.padding(horizontal = ScreenGutter, vertical = 16.dp).widthIn(max = 640.dp))
+                    }
+                    return@Column
+                }
+                // Влязъл читател без членство (сървърът няма запис за него) — също поканата.
+                if (state.data == null && err == AppError.NotFound && onJoin != null) {
+                    JoinInvite(onJoin, Modifier.padding(horizontal = ScreenGutter, vertical = 16.dp).widthIn(max = 640.dp))
                     return@Column
                 }
                 SyncBanner(state.fromCache, state.syncedAt, state.refreshError)
