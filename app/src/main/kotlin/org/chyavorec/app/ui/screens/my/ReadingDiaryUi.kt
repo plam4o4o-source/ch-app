@@ -212,7 +212,7 @@ fun DiaryPanel(
                 }
             }
             RosetteRating(entry?.rating ?: 0, onRate = actions.rate)
-            if (rated && entry != null) {
+            if (rated) {
                 DiaryNote(entry.note, actions.note)
                 // При едър шрифт бутоните се пренасят на нов ред, а не се смачкват.
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.Center, itemVerticalAlignment = Alignment.CenterVertically) {

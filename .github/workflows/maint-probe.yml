@@ -29,8 +29,8 @@ jobs:
           meta androidx/compose/material3/material3
           curl -fsSL "$M/androidx/compose/compose-bom/2026.11.01/compose-bom-2026.11.01.pom" -o bom.pom
           grep -A1 -E "<artifactId>(material3|ui-test-junit4|ui)</artifactId>" bom.pom
-          M3=$(grep -A1 "<artifactId>material3</artifactId>" bom.pom | grep -oE '[0-9][^<]*' | head -1)
-          UI=$(grep -A1 "<artifactId>ui-test-junit4</artifactId>" bom.pom | grep -oE '[0-9][^<]*' | head -1)
+          M3=1.5.0
+          UI=1.13.0
           echo "material3=$M3 ui-test-junit4=$UI"
           mkdir m3 ut
           curl -fsSL "$M/androidx/compose/material3/material3-android/$M3/material3-android-$M3-sources.jar" -o m3.jar && (cd m3 && unzip -q ../m3.jar)
