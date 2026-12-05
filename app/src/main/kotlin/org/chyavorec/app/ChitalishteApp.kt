@@ -4,7 +4,7 @@ import android.app.Application
 import android.os.StrictMode
 import androidx.compose.ui.text.font.FontListFontFamily
 import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.ResourceFont
+import androidx.compose.ui.text.font.createFontFamilyResolver
 import androidx.work.Configuration
 import coil3.ImageLoader
 import coil3.PlatformContext
@@ -126,9 +126,12 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
      * Activity). Нищо не се променя — само се изпълнява по-рано и на друга нишка. Три
      * независими задачи, по реда на нуждата от тях:
      * - шрифтовете (Cormorant, Raleway): Compose ги зарежда блокиращо при първото
-     *   измерване на текст през Resources.getFont — системата пази заредения Typeface в
-     *   свой кеш, така че първият кадър го взема наготово. Първи и сами: ако главната нишка
-     *   стигне до текста преди тях, зарежда ги сама. Без курсива (само за цитати и статии);
+     *   измерване на текст. Зареждат се през същия път — FontFamily.Resolver на Compose (с
+     *   настройките на теглото), чийто кеш е общ за процеса, — така че първият кадър ги взема
+     *   наготово. Загряването през Resources.getFont не пълни този кеш: главната нишка пак
+     *   създаваше всеки Typeface (5 файла в първия кадър, Perfetto на емулатор). Първи и сами:
+     *   ако главната нишка стигне до текста преди тях, зарежда ги сама. Без курсива (само за
+     *   цитати и статии);
      * - OkHttp клиентът и кешираните данни на „Начало“ ([warmData]);
      * - украсата на първите кадри ([warmDecor]) — шейдърът на шевицата, формите на раздела,
      *   плочката на лентата. Шейдърът на фолиото се превежда едва след първия кадър (ShaderWarmup).
@@ -140,9 +143,10 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
     }
 
     private fun warmFonts() {
+        val resolver = createFontFamilyResolver(this)
         for (family in listOf(Cormorant, Raleway)) {
             (family as? FontListFontFamily)?.fonts?.forEach { font ->
-                if (font is ResourceFont && font.style != FontStyle.Italic) runCatching { resources.getFont(font.resId) }
+                if (font.style != FontStyle.Italic) runCatching { resolver.resolve(family, font.weight, font.style) }.logFailure("startup.warm-fonts")
             }
         }
     }

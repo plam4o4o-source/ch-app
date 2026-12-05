@@ -525,7 +525,8 @@ internal const val RETURN_ALL = 2
  * същите резултати — напр. още една буква, преди търсенето да е свършило), а при нова страница —
  * редовете със същата книга: [onOpen] и [standIn] трябва да са едни и същи (запомнени) функции, а
  * ламбдата на реда държи само тях и книгата. [returnStage] — етапът при връщане от книга (RETURN_*):
- * [standIn] дава височината (px) на празното място вместо реда или null. [row] — самият ред (за тестове).
+ * [standIn] дава височината (px) на празното място вместо реда или null. [row] — самият ред (за тестове):
+ * вторият аргумент е дали корицата е пълна (виж [ArrivingRows]).
  */
 @Composable
 internal fun CatalogResultList(
@@ -538,9 +539,13 @@ internal fun CatalogResultList(
     standIn: (CatalogBook) -> Int?,
     onOpen: (CatalogBook) -> Unit,
     onLoadMore: () -> Unit,
-    row: @Composable (CatalogBook, () -> Unit, Modifier) -> Unit = { b, onClick, m -> BookListItem(b, onClick, m) },
+    row: @Composable (CatalogBook, Boolean, () -> Unit, Modifier) -> Unit = { b, filled, onClick, m -> BookListItem(b, onClick, m, coverFilled = filled) },
 ) {
     val density = LocalDensity.current
+    // Нови резултати в показания списък: новите редове в кадъра на смяната са с празна корица (виж ArrivingRows).
+    val arriving = remember { ArrivingRows() }
+    androidx.compose.runtime.SideEffect { arriving.show(page) }
+    LaunchedEffect(page) { withFrameNanos { arriving.settle(page) } }
     LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
         item(contentType = "header") { header() }
         itemsIndexed(page, key = { _, b -> b.inv }, contentType = { _, _ -> "book" }) { i, b ->
@@ -553,7 +558,9 @@ internal fun CatalogResultList(
             if (standInPx != null) {
                 Spacer(animation.fillMaxWidth().height(with(density) { standInPx.toDp() }))
             } else {
-                row(b, { onOpen(b) }, animation.animateEntrance(i, maxStaggered = staggered))
+                var filled by remember { mutableStateOf(!arriving.isArriving(page)) }
+                if (!filled) LaunchedEffect(Unit) { withFrameNanos { filled = true } }
+                row(b, filled, { onOpen(b) }, animation.animateEntrance(i, maxStaggered = staggered))
             }
         }
         if (canLoadMore) {
@@ -567,18 +574,48 @@ internal fun CatalogResultList(
 }
 
 /**
+ * Нови резултати в показания списък (буква в търсенето, филтър, подредба): редовете, построени в
+ * кадъра, в който страницата се сменя (до ~7 видими), са с празна корица — само основата ѝ (същият
+ * размер, цвят и рамка); заглавието, авторът и лентата върху нея, както и истинската корица, идват в
+ * следващия кадър. Иначе всички нови редове с кориците се строят в един кадър от 20–35 ms (на
+ * емулатор). Височината на реда не се променя (корицата е с твърд размер), а новите редове и без това
+ * се появяват с избледняване (animateItem) — разликата не се вижда; за екранния четец корицата е
+ * украса (текстът е до нея). Първата показана страница (влизане в раздела, връщане от книга) и
+ * редовете при превъртане — веднага цели.
+ */
+internal class ArrivingRows {
+    private var shown: List<CatalogBook>? = null
+    private var arriving: List<CatalogBook>? = null
+
+    /** След всяка композиция на списъка: друга страница от показаната — новите ѝ редове закъсняват. */
+    fun show(page: List<CatalogBook>) {
+        val before = shown
+        if (before != null && before != page) arriving = page
+        shown = page
+    }
+
+    /** В началото на следващия кадър: редовете, построени оттук нататък, са веднага цели. */
+    fun settle(page: List<CatalogBook>) {
+        if (arriving === page) arriving = null
+    }
+
+    /** Дали ред, построен сега за [page], да вземе корицата в следващия кадър. */
+    fun isArriving(page: List<CatalogBook>): Boolean = arriving === page
+}
+
+/**
  * Ред в каталога (~80 dp). Наличността е тиха: при налична книга — точка и „налична“
  * в реда с данните; цветен етикет има само книга, която не е на рафта (жълт/червен).
  * Статусът е и текст, затова цветната лента под корицата тук не е нужна.
  */
 @Composable
-fun BookListItem(b: CatalogBook, onClick: () -> Unit, modifier: Modifier = Modifier) {
+fun BookListItem(b: CatalogBook, onClick: () -> Unit, modifier: Modifier = Modifier, coverFilled: Boolean = true) {
     val available = b.status == BookStatus.AVAILABLE
     Row(
         modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        BookCover(b, width = 50.dp, showStatusDot = false, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
+        BookCover(b, width = 50.dp, showStatusDot = false, modifier = Modifier.bookCoverShared(b.inv), decorative = true, filled = coverFilled)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             Text(b.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
