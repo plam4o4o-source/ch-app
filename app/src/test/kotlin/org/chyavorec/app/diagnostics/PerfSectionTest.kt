@@ -3,7 +3,7 @@ package org.chyavorec.app.diagnostics
 import android.app.Application
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.ui.screens.settings.PerfSection
 import org.chyavorec.app.ui.theme.ChitalishteTheme
