@@ -1,7 +1,8 @@
 name: Maint probe (TEMPORARY)
 
-# Временна проверка (wave27/maint): кои отменени възможности на Gradle ползва build-ът
-# (--warning-mode all). Никога не завършва червено.
+# Временна проверка (wave27/maint2): снимките на екраните преди (BEFORE) и след (AFTER) —
+# пиксел по пиксел; за различните — умалено „преди | след“ в лога (base64 JPEG).
+# Никога не завършва червено.
 on:
   push:
     branches: ["debug/w27-maint-probe"]
@@ -9,23 +10,64 @@ on:
 permissions:
   contents: read
 
+env:
+  BEFORE: 214e64002c0bd3bb34b8ab43d7e9adcd57eea54b
+  AFTER: 952d6273159f9e99f9752861bf6e35e9bf5b090f
+
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "25"
       - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-      - name: Gradle deprecations
+      - name: Screenshots before and after
         continue-on-error: true
         run: |
           set +e
-          ./gradlew --warning-mode all --stacktrace --dry-run assembleProdDebug testProdDebugUnitTest lintProdRelease :baselineprofile:assembleProdNonMinifiedRelease 2>&1 | grep -v " SKIPPED$" | tail -400
-          ./gradlew --warning-mode all :app:compileProdDebugKotlin 2>&1 | grep -i -B2 -A12 "deprecat" | head -200
+          for ref in "$BEFORE" "$AFTER"; do
+            git checkout -q --force "$ref"
+            rm -rf app/build/reports/screenshots
+            bash .github/scripts/gradle-retry.sh ./gradlew -q testProdDebugUnitTest > /tmp/test-$ref.log 2>&1
+            echo "tests at $ref: exit $?"; grep -E "FAILED|tests completed" /tmp/test-$ref.log | head -20
+            mkdir -p /tmp/shots/$ref && cp app/build/reports/screenshots/*.png /tmp/shots/$ref/ 2>/dev/null
+            ls /tmp/shots/$ref | wc -l
+          done
+          exit 0
+      - name: Compare
+        continue-on-error: true
+        run: |
+          set +e
+          pip install -q pillow
+          python3 - <<'EOF'
+          import os, io, base64
+          from PIL import Image, ImageChops
+          a = f"/tmp/shots/{os.environ['BEFORE']}"; b = f"/tmp/shots/{os.environ['AFTER']}"
+          names = sorted(set(os.listdir(a)) | set(os.listdir(b)))
+          diffs = []
+          for n in names:
+              if n not in os.listdir(a) or n not in os.listdir(b):
+                  print("MISSING", n); continue
+              x = Image.open(os.path.join(a, n)).convert("RGB"); y = Image.open(os.path.join(b, n)).convert("RGB")
+              if x.size != y.size:
+                  print("SIZE", n, x.size, y.size); diffs.append(n); continue
+              box = ImageChops.difference(x, y).getbbox()
+              if box:
+                  print("DIFF", n, box); diffs.append(n)
+          print("compared", len(names), "differ", len(diffs))
+          for n in diffs[:40]:
+              x = Image.open(os.path.join(a, n)).convert("RGB"); y = Image.open(os.path.join(b, n)).convert("RGB")
+              w = max(x.width, y.width); h = max(x.height, y.height)
+              side = Image.new("RGB", (w * 2, h), "white"); side.paste(x, (0, 0)); side.paste(y, (w, 0))
+              side.thumbnail((1600, 1600))
+              buf = io.BytesIO(); side.save(buf, "JPEG", quality=70)
+              print("B64", n, base64.b64encode(buf.getvalue()).decode())
+          EOF
           exit 0
