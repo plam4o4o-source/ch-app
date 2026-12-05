@@ -2,10 +2,8 @@ package org.chyavorec.app.ui.components
 
 import android.content.res.Resources
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,10 +14,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -67,16 +71,52 @@ fun OpenNowBadge(hours: OpeningHours?, modifier: Modifier = Modifier) {
     val res = LocalResources.current
     val today = zoned.toLocalDate()
     val text = remember(status, today, res) { openNowText(res, status, today) } ?: return
+    val short = remember(status, today, res) { openNowShortText(res, status, today) }
     val ext = LocalExtendedColors.current
     val dot = when (status) {
         is OpenStatus.Open -> ext.ok
         is OpenStatus.ClosingSoon -> ext.warn
         else -> MaterialTheme.colorScheme.outline
     }
-    Row(modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-        Spacer(Modifier.size(6.dp).background(dot, CircleShape))
-        Spacer(Modifier.width(6.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    FittedBadgeText(text, short, dot, modifier)
+}
+
+private val DotSize = 6.dp
+private val DotGap = 6.dp
+
+/**
+ * Точката и надписът. В тясна колона (до корицата на книгата, едър шрифт, английски)
+ * пълният надпис не се събира на един ред — тогава е краткият ([short]); ако и той не се
+ * събира, се пренася по думи (балансирано, без разделяне на дума), а точката стои до първия
+ * ред. TalkBack чете винаги пълния надпис.
+ *
+ * Обикновен Layout (не BoxWithConstraints): и двата надписа са съставени, мери се пълният на
+ * един ред и се поставя само единият — работи и при IntrinsicSize на родителя.
+ */
+@Composable
+internal fun FittedBadgeText(text: String, short: String?, dot: Color, modifier: Modifier) {
+    val style = MaterialTheme.typography.labelMedium.copy(lineBreak = LineBreak.Heading, hyphens = Hyphens.None)
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Layout(
+        content = {
+            Spacer(Modifier.size(DotSize).background(dot, CircleShape))
+            Text(text, style = style, color = color, maxLines = 1, softWrap = false)
+            Text(short ?: text, style = style, color = color)
+        },
+        modifier = modifier.clearAndSetSemantics { this.text = AnnotatedString(text) },
+    ) { measurables, constraints ->
+        val gap = DotGap.roundToPx()
+        val dotPlaceable = measurables[0].measure(Constraints())
+        val maxText = if (constraints.hasBoundedWidth) (constraints.maxWidth - dotPlaceable.width - gap).coerceAtLeast(0) else Constraints.Infinity
+        val oneLine = measurables[1].measure(Constraints(maxHeight = constraints.maxHeight))
+        val shown = if (oneLine.width <= maxText) oneLine else measurables[2].measure(Constraints(maxWidth = maxText, maxHeight = constraints.maxHeight))
+        val width = (dotPlaceable.width + gap + shown.width).coerceIn(constraints.minWidth, constraints.maxWidth)
+        val height = shown.height.coerceIn(constraints.minHeight, constraints.maxHeight)
+        layout(width, height) {
+            // Точката — по средата на първия ред (височината на едноредовия надпис).
+            dotPlaceable.place(0, (oneLine.height - dotPlaceable.height) / 2)
+            shown.place(dotPlaceable.width + gap, 0)
+        }
     }
 }
 
@@ -112,5 +152,29 @@ internal fun openNowText(res: Resources, status: OpenStatus, today: LocalDate): 
             }
         }
         OpenStatus.Unknown -> null
+    }
+}
+
+/**
+ * Краткият надпис — когато пълният ([openNowText]) не се събира на един ред: без „Затворено ·“
+ * (сивата точка и „Отваря…“ го казват). `null` — няма по-кратък („Отворено до 16:30“).
+ */
+internal fun openNowShortText(res: Resources, status: OpenStatus, today: LocalDate): String? {
+    fun hm(t: LocalTime) = t.format(HOUR_MINUTE)
+    return when (status) {
+        is OpenStatus.ClosingSoon -> res.getString(R.string.open_now_short_closing, hm(status.until))
+        is OpenStatus.Closed -> {
+            val day = status.nextOpen.toLocalDate()
+            val time = hm(status.nextOpen.toLocalTime())
+            when (day) {
+                today -> res.getString(R.string.open_now_short_opens_today, time)
+                today.plusDays(1) -> res.getString(R.string.open_now_short_opens_tomorrow, time)
+                else -> {
+                    val on = res.getString(R.string.open_days_on).split(',').getOrElse(day.dayOfWeek.value - 1) { "" }
+                    res.getString(R.string.open_now_short_opens_on, on, time)
+                }
+            }
+        }
+        is OpenStatus.Open, OpenStatus.Unknown -> null
     }
 }

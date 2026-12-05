@@ -2,6 +2,7 @@ package org.chyavorec.app.ui.components
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
@@ -47,6 +48,14 @@ fun AppAlertDialog(
         title = title?.withDensity(density),
         text = text?.withDensity(density),
     )
+}
+
+/** [BasicAlertDialog] (съдържанието — изцяло от извикващия) с мащаба на текста от приложението. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun AppBasicAlertDialog(onDismissRequest: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = modifier) { KeepDensity(density, content) }
 }
 
 /** [ModalBottomSheet] с мащаба на текста от приложението. */

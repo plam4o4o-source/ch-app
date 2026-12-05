@@ -299,6 +299,10 @@
     <string name="field_isbn">ISBN</string>
     <string name="field_keyword">Ключова дума</string>
     <string name="field_title">Заглавие</string>
+    <string name="file_size_b">%1$s Б</string>
+    <string name="file_size_gb">%1$s ГБ</string>
+    <string name="file_size_kb">%1$s КБ</string>
+    <string name="file_size_mb">%1$s МБ</string>
     <string name="filter_all">Всички</string>
     <string name="filter_department">Отдел</string>
     <string name="filter_doc_type">Вид документ</string>
@@ -723,6 +727,10 @@
     <string name="open_now_opens_on">Затворено · отваря %1$s в %2$s</string>
     <string name="open_now_opens_today">Затворено · отваря днес в %1$s</string>
     <string name="open_now_opens_tomorrow">Затворено · отваря утре в %1$s</string>
+    <string name="open_now_short_closing">Затваря в %1$s</string>
+    <string name="open_now_short_opens_on">Отваря %1$s в %2$s</string>
+    <string name="open_now_short_opens_today">Отваря в %1$s</string>
+    <string name="open_now_short_opens_tomorrow">Отваря утре в %1$s</string>
     <string name="open_now_until">Отворено до %1$s</string>
     <string name="org_library_name">Библиотека при НЧ „Васил Левски – 1922“, с. Яворец</string>
     <string name="org_place">с. Яворец</string>

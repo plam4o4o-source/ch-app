@@ -2,6 +2,19 @@
 # Генератор на values/strings.xml (bg) и values-en/strings.xml (en) — един източник за двата езика.
 # Изпълнение от корена на проекта: python3 tools/generate_strings.py
 # key: (bg, en)
+# Вълна 27 „polish“: кратките надписи на „Отворено сега“ (когато пълният не се събира на един ред)
+# и мерните единици на размера на файл (с неделим интервал — числото не остава само на реда).
+_W27_POLISH = {
+"open_now_short_closing": ("Затваря в %1$s", "Closes at %1$s"),
+"open_now_short_opens_today": ("Отваря в %1$s", "Opens at %1$s"),
+"open_now_short_opens_tomorrow": ("Отваря утре в %1$s", "Opens tomorrow at %1$s"),
+"open_now_short_opens_on": ("Отваря %1$s в %2$s", "Opens %1$s at %2$s"),
+"file_size_b": ("%1$s Б", "%1$s B"),
+"file_size_kb": ("%1$s КБ", "%1$s KB"),
+"file_size_mb": ("%1$s МБ", "%1$s MB"),
+"file_size_gb": ("%1$s ГБ", "%1$s GB"),
+}
+
 # Вълна 21 „greet“: честитки, преки пътища на началния екран, „Извези шевица“.
 _W21 = {
 "greeting_send": ("Изпрати честитка", "Send a greeting card"),
@@ -1189,6 +1202,7 @@ S = {
 "about_env": ("Среда: %1$s · демо данни: %2$s", "Environment: %1$s · demo data: %2$s"),
 "about_invlib": ("Библиотечната система InvLib", "The InvLib library system"),
 }
+S.update(_W27_POLISH)
 
 PRIVACY_BG = """Последна актуализация: 22 ноември 2026 г.
 

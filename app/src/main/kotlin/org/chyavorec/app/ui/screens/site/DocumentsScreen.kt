@@ -105,7 +105,7 @@ fun DocumentsScreen(onBack: () -> Unit, openLink: (String) -> Unit, navigate: (S
                         item { SyncBanner(state.fromCache, state.syncedAt, state.refreshError) }
                         itemsIndexed(docs, key = { _, d -> d.id + tab }) { i, d ->
                             ListItem(
-                                overlineContent = listOfNotNull(d.category?.let(labels::category), Formatters.shortDate(LocalContext.current, d.date), d.size)
+                                overlineContent = listOfNotNull(d.category?.let(labels::category), Formatters.shortDate(LocalContext.current, d.date), Formatters.fileSize(LocalContext.current, d.size))
                                     .joinToString(" · ").ifBlank { null }?.let { { Text(it) } },
                                 headlineContent = { Text(d.title, style = MaterialTheme.typography.titleMedium) },
                                 supportingContent = d.description.takeIf { it.isNotBlank() }?.let {

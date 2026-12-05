@@ -43,6 +43,11 @@ import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material3.HorizontalDivider
+import org.chyavorec.app.ui.components.AppBasicAlertDialog
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
@@ -578,34 +583,57 @@ private fun PaletteSwatch(
 /**
  * Избор на една от няколко възможности. Редовете са поне 48 dp (мишена за докосване), а
  * групата — `selectableGroup`, за да обяви TalkBack „1 от 4“.
+ *
+ * Не е AlertDialog с редовете в `text`: той оставя 24 dp под текста, а редовете (48 dp) имат и
+ * свой въздух — празнината до „Затвори“ ставаше двойна. Тук отстъпите са като на другите
+ * диалози (24 dp по краищата, 16 dp под заглавието), а под последния ред — само 8 dp.
+ * Редовете са на цялата ширина (вълничката стига до краищата), текстът — на 24 dp.
  */
 @Composable
 internal fun <T> ChoiceDialog(
     title: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, onDismiss: () -> Unit, note: String? = null,
 ) {
-    AppAlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(title) },
-        text = {
-            // При едър шрифт редовете може да не се съберат — превъртат се, бутонът остава.
-            Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
-                if (note != null) {
-                    Text(note, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(bottom = 8.dp))
-                }
-                options.forEach { (value, label) ->
-                    Row(
-                        Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(value == selected, role = Role.RadioButton) { onSelect(value) }.padding(vertical = 10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(value == selected, onClick = null)
-                        Text(label, modifier = Modifier.padding(start = 12.dp))
+    AppBasicAlertDialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = AlertDialogDefaults.shape,
+            color = AlertDialogDefaults.containerColor,
+            tonalElevation = AlertDialogDefaults.TonalElevation,
+        ) {
+            Column(Modifier.padding(vertical = ChoiceDialogPadding)) {
+                Text(
+                    title, style = MaterialTheme.typography.headlineSmall, color = AlertDialogDefaults.titleContentColor,
+                    modifier = Modifier.padding(start = ChoiceDialogPadding, end = ChoiceDialogPadding, bottom = 16.dp).semantics { heading() },
+                )
+                // При едър шрифт редовете може да не се съберат — превъртат се, бутонът остава.
+                CompositionLocalProvider(LocalContentColor provides AlertDialogDefaults.textContentColor) {
+                    ProvideTextStyle(MaterialTheme.typography.bodyMedium) {
+                        Column(Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).selectableGroup()) {
+                            if (note != null) {
+                                Text(note, modifier = Modifier.padding(start = ChoiceDialogPadding, end = ChoiceDialogPadding, bottom = 8.dp))
+                            }
+                            options.forEach { (value, label) ->
+                                Row(
+                                    Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(value == selected, role = Role.RadioButton) { onSelect(value) }
+                                        .padding(horizontal = ChoiceDialogPadding, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                ) {
+                                    RadioButton(value == selected, onClick = null)
+                                    Text(label, modifier = Modifier.padding(start = 12.dp))
+                                }
+                            }
+                        }
                     }
                 }
+                Row(Modifier.fillMaxWidth().padding(start = ChoiceDialogPadding, end = ChoiceDialogPadding, top = 8.dp), horizontalArrangement = Arrangement.End) {
+                    TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) }
+                }
             }
-        },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_close)) } },
-    )
+        }
+    }
 }
+
+/** Отстъпът на диалозите (като на AlertDialog). */
+private val ChoiceDialogPadding = 24.dp
 
 /** Каналите, които се управляват от превключвателите на [NotificationSettingsScreen]. */
 private val settingsChannels = listOf(Channel.LOANS, Channel.EVENTS, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT, Channel.NEWS, Channel.LIBRARY, Channel.DIGEST)

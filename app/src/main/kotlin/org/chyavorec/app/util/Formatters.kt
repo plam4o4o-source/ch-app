@@ -4,6 +4,7 @@ import android.content.Context
 import android.text.format.DateUtils
 import org.chyavorec.app.R
 import org.chyavorec.core.BulgarianDates
+import org.chyavorec.core.FileSize
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -67,6 +68,21 @@ object Formatters {
     fun relative(context: Context, instant: Instant?, now: Long = System.currentTimeMillis()): String {
         if (instant == null) return context.getString(R.string.sync_never)
         return DateUtils.getRelativeTimeSpanString(instant.toEpochMilli(), now, DateUtils.MINUTE_IN_MILLIS).toString()
+    }
+
+    /**
+     * Размерът на файл от сайта („988.2 Kb“, „4.1 MB“) — еднакво: „988,2 КБ“ / „988.2 KB“.
+     * Неразпознат текст — какъвто е (без празно); `null` — няма размер.
+     */
+    fun fileSize(context: Context, raw: String?): String? {
+        val size = FileSize.parse(raw) ?: return raw?.trim()?.ifBlank { null }
+        val unit = when (size.unit) {
+            FileSize.SizeUnit.B -> R.string.file_size_b
+            FileSize.SizeUnit.KB -> R.string.file_size_kb
+            FileSize.SizeUnit.MB -> R.string.file_size_mb
+            FileSize.SizeUnit.GB -> R.string.file_size_gb
+        }
+        return context.getString(unit, size.number(if (isBulgarian(context)) ',' else '.'))
     }
 
     fun dateTime(context: Context, instant: Instant): String {

@@ -299,6 +299,10 @@
     <string name="field_isbn">ISBN</string>
     <string name="field_keyword">Keyword</string>
     <string name="field_title">Title</string>
+    <string name="file_size_b">%1$s B</string>
+    <string name="file_size_gb">%1$s GB</string>
+    <string name="file_size_kb">%1$s KB</string>
+    <string name="file_size_mb">%1$s MB</string>
     <string name="filter_all">All</string>
     <string name="filter_department">Department</string>
     <string name="filter_doc_type">Document type</string>
@@ -723,6 +727,10 @@
     <string name="open_now_opens_on">Closed · opens %1$s at %2$s</string>
     <string name="open_now_opens_today">Closed · opens today at %1$s</string>
     <string name="open_now_opens_tomorrow">Closed · opens tomorrow at %1$s</string>
+    <string name="open_now_short_closing">Closes at %1$s</string>
+    <string name="open_now_short_opens_on">Opens %1$s at %2$s</string>
+    <string name="open_now_short_opens_today">Opens at %1$s</string>
+    <string name="open_now_short_opens_tomorrow">Opens tomorrow at %1$s</string>
     <string name="open_now_until">Open until %1$s</string>
     <string name="org_library_name">Library of the “Vasil Levski – 1922” Community Centre, Yavorets</string>
     <string name="org_place">Yavorets village</string>
