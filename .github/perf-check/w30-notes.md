@@ -20,3 +20,12 @@ and w30.py (cold starts).
   running / runnable / sleeping / io, the top main-thread slices by CPU, the busiest threads of the app, the share
   of all CPUs busy.
 - Host CPUs of the runners differ: compare variants within one part.
+- Run 1 (parts `wa33`/`wa36x`, `cs33`/`cs36x`): NEW = wave27/perf 09d4394e (the arriving catalogue rows get their
+  cover a frame later). Cold start (h traces): the app's own code on the main thread is a few ms; the time goes to
+  waiting — binder under a saturated 2-CPU emulator, the RenderThread creating the EGL context / loading the GL driver
+  (API 36: `earlyPreloadGlContext` 1–2 s, which `activityResume` waits for), Skia shader compilation (cache misses) of
+  the first frame; from the app: the 5 font files opened again on the main thread in the first frame (the warm-up via
+  Resources.getFont does not fill Compose's cache) and background work competing for the CPU.
+- Run 2 (parts `cs33`/`cs36x`, CS_R 20): NEW = wave27/perf b12889aa (+ the fonts warmed through Compose's
+  FontFamily.Resolver; WorkManager scheduling, download/share pruning and the widget after the first drawn frame).
+  `main_fonts` — font files opened on the main thread during the startup.

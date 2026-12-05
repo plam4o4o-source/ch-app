@@ -96,6 +96,10 @@ def cmd_start(trace, pkg, name, csvp, total=''):
             sel[norm(x.name)][0] += own
             sel[norm(x.name)][1] += 1
         w30 = [(x.ts, x.dur, x.name) for x in sl if x.name.startswith('w30 ')]
+        # Font files opened on the main thread in the window (Typeface created there, not taken from a cache)
+        fonts = [x for x in sl if x.name.startswith('AssetManager::OpenNonAssetFd(res/') and x.name.endswith('.ttf)') and t0 <= x.ts < t1]
+        nfont = len(fonts)
+        fparent = sum((x.parent.dur if x.parent else x.dur) for x in fonts)
         # Async (bg) sections of the app process
         asy = q(tp, f"select s.ts, s.dur, s.name from slice s join process_track t on s.track_id = t.id where t.upid = {upid} and s.name like 'w30 %'")
         # Other threads of the app: Running time in the window
@@ -116,7 +120,7 @@ def cmd_start(trace, pkg, name, csvp, total=''):
         ready = mk('w30 settings ready')
         print(f"C {name}: startup {ms(win):.0f} ms{f' (TotalTime {total})' if total else ''}; main thread: running {ms(agg['run']):.0f}, "
               f"runnable {ms(agg['runnable']):.0f}, sleeping {ms(agg['sleep']):.0f}, io {ms(agg['io']):.0f} ms; "
-              f"all CPUs busy {100 * busy / (win * ncpu):.0f}% of {ncpu}")
+              f"all CPUs busy {100 * busy / (win * ncpu):.0f}% of {ncpu}; font files opened on main {nfont} (their parent slices {ms(fparent):.0f} ms)")
         def seg(x, label):
             return f"{label} @{off(x.ts):.0f} +{ms(x.dur):.0f} (cpu {ms(cpu(x.ts, x.end)):.0f})" if x else f"{label} -"
         print("  phases: " + '; '.join([seg(b_, 'bindApplication'), seg(a_, 'activityStart'), seg(r_, 'activityResume'),
@@ -143,7 +147,7 @@ def cmd_start(trace, pkg, name, csvp, total=''):
             w = csvmod.writer(fo)
             if head:
                 w.writerow(['name', 'total', 'startup', 'run', 'runnable', 'sleep', 'io', 'busy_pct', 'bind', 'bind_cpu', 'astart', 'astart_cpu',
-                            'aresume', 'first_at', 'first', 'first_cpu', 'ready_at', 'gap_resume_first'])
+                            'aresume', 'first_at', 'first', 'first_cpu', 'ready_at', 'gap_resume_first', 'main_fonts'])
             w.writerow([name, total, f"{ms(win):.1f}", f"{ms(agg['run']):.1f}", f"{ms(agg['runnable']):.1f}", f"{ms(agg['sleep']):.1f}",
                         f"{ms(agg['io']):.1f}", f"{100 * busy / (win * ncpu):.0f}",
                         f"{ms(b_.dur):.1f}" if b_ else '', f"{ms(cpu(b_.ts, b_.end)):.1f}" if b_ else '',
@@ -152,7 +156,7 @@ def cmd_start(trace, pkg, name, csvp, total=''):
                         f"{off(first.ts):.1f}" if first else '', f"{ms(first.dur):.1f}" if first else '',
                         f"{ms(cpu(first.ts, first.end)):.1f}" if first else '',
                         f"{off(ready.ts):.1f}" if ready else '',
-                        f"{ms(first.ts - r_.end):.1f}" if first and r_ else ''])
+                        f"{ms(first.ts - r_.end):.1f}" if first and r_ else '', nfont])
     finally:
         tp.close()
 
@@ -162,7 +166,7 @@ def cmd_agg(csvp):
     for r in csvmod.DictReader(open(csvp, encoding='utf-8')):
         g[r['name'].split('@')[0]].append(r)
     cols = ['total', 'startup', 'run', 'runnable', 'sleep', 'io', 'busy_pct', 'bind', 'bind_cpu', 'astart', 'astart_cpu', 'aresume',
-            'gap_resume_first', 'first_at', 'first', 'first_cpu', 'ready_at']
+            'gap_resume_first', 'first_at', 'first', 'first_cpu', 'ready_at', 'main_fonts']
     print("traced cold starts, medians (ms; busy_pct — all CPUs) | n | " + ' | '.join(cols))
     print('---|---|' + '---|' * len(cols))
     for v, rs in g.items():

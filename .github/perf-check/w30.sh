@@ -49,7 +49,7 @@ part_cs() {
   log "the starts: $(cat apk-*ref.txt 2>/dev/null | tr '\n' ';')"
   sec "C0. Warm-up: one cold start of each variant (not counted)"
   for v in base x h; do cs_once $v $OUT/start-warmup.txt; done
-  for r in $(seq 1 ${CS_R:-14}); do
+  for r in $(seq 1 ${CS_R:-20}); do
     sec "C$r. Round $r: an untraced cold start (am start -W) of each variant, the order alternating"
     for v in $(w_order $r base x h); do cs_once $v $OUT/start-$v.txt; done
   done
