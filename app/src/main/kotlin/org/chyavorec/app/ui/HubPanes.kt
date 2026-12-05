@@ -104,7 +104,7 @@ internal fun HubPaneDetail(route: String, close: () -> Unit, actions: HubPaneAct
             LoansScreen(close, onLogin = a.onLogin, onOpenBook = { a.navigate(Routes.book(it, personal = true)) }, onOpenHistory = { a.navigate(Routes.HISTORY) })
         }
         Routes.HISTORY -> UnlockGate(close) { HistoryScreen(close, a.navigate, onLogin = a.onLogin) }
-        Routes.MEMBERSHIP -> MembershipScreen(close, onLogin = a.onLogin)
+        Routes.MEMBERSHIP -> MembershipScreen(close, onLogin = a.onLogin, onJoin = { a.navigate(Routes.JOIN) })
         Routes.PROFILE -> ProfileScreen(close)
         Routes.NOTIFICATIONS -> NotificationSettingsScreen(close)
     }

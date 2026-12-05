@@ -787,7 +787,7 @@ private fun AppNavHost(
                 org.chyavorec.app.ui.screens.my.WantToReadScreen(back, navigate)
             }
         }
-        screen(Routes.MEMBERSHIP) { MembershipScreen(back, onLogin = { nav.navigate(Routes.LOGIN) }) }
+        screen(Routes.MEMBERSHIP) { MembershipScreen(back, onLogin = { nav.navigate(Routes.LOGIN) }, onJoin = { navigate(Routes.JOIN) }) }
         screen(Routes.NOTIFICATIONS) { NotificationSettingsScreen(back) }
         screen(Routes.ACTIVITIES) { ActivitiesScreen(back, navigate, openExternal) }
         screen(Routes.ABOUT_CHITALISHTE) { AboutChitalishteScreen(back, navigate, openLink) }
@@ -845,6 +845,7 @@ private fun AppNavHost(
         screen(Routes.TIMELINE) { org.chyavorec.app.ui.screens.timeline.TimelineScreen(back, navigate) }
         screen(Routes.QUIZ) { org.chyavorec.app.ui.screens.quiz.QuizScreen(back) }
         screen(Routes.DONATE) { org.chyavorec.app.ui.screens.donate.DonateMemoryScreen(back) }
+        screen(Routes.JOIN) { org.chyavorec.app.ui.screens.membership.JoinScreen(back, navigate) }
         // Личните съобщения има само при вход — без него съобщенията са публични.
         screen(Routes.MESSAGES) { UnlockGate(leavePersonal, required = signedIn) { MessagesScreen(back, openLink) } }
         screen(Routes.MESSAGE, arguments = listOf(navArgument("id") { type = NavType.StringType })) {

@@ -6,8 +6,10 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import okhttp3.Call
 import okhttp3.Callback
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Outcome
@@ -30,6 +32,14 @@ class HttpBody(
     val etag: String? = null,
 ) {
     fun text(): String = String(bytes, charset?.let { runCatching { charset(it) }.getOrNull() } ?: Charsets.UTF_8)
+}
+
+/**
+ * Отговор на POST ([HttpFetcher.postJson]): кодът и тялото като текст — и при 4xx/5xx, защото
+ * там е обяснението на сървъра (напр. `{"error": …, "field": …}`).
+ */
+class HttpReply(val code: Int, val body: String) {
+    val isSuccessful: Boolean get() = code in 200..299
 }
 
 /**
@@ -58,6 +68,31 @@ class HttpFetcher(
             }.get().build()
         }.getOrElse { return Outcome.Failure(AppError.Unexpected("bad url")) }
         return execute(request, skipBodyIfNotModified)
+    }
+
+    /**
+     * POST с JSON тяло. Всеки HTTP отговор е [Outcome.Success] (с кода и тялото — до
+     * [MAX_REPLY_BYTES] байта); [Outcome.Failure] е само без връзка ([AppError.Network]) или при
+     * невалиден адрес. Без кеш: OkHttp не пази отговорите на POST.
+     */
+    suspend fun postJson(url: String, json: String, headers: Map<String, String> = emptyMap()): Outcome<HttpReply> {
+        val request = runCatching {
+            Request.Builder().url(url).header("User-Agent", userAgent).header("Accept", "application/json").apply {
+                headers.forEach { (k, v) -> header(k, v) }
+            }.post(json.toRequestBody(JSON)).build()
+        }.getOrElse { return Outcome.Failure(AppError.Unexpected("bad url")) }
+        val call = client.newCall(request)
+        return try {
+            withContext(io) {
+                call.await().use { response ->
+                    // Само началото на тялото — без да се чете неочаквано голям отговор докрай.
+                    val text = runCatching { response.peekBody(MAX_REPLY_BYTES).string() }.getOrDefault("")
+                    Outcome.Success(HttpReply(response.code, text))
+                }
+            }
+        } catch (e: IOException) {
+            Outcome.Failure(AppError.Network)
+        }
     }
 
     suspend fun execute(request: Request): Outcome<HttpBody> = execute(request, skipBodyIfNotModified = false)
@@ -109,6 +144,10 @@ class HttpFetcher(
 
     companion object {
         private val EMPTY = ByteArray(0)
+        private val JSON = "application/json; charset=utf-8".toMediaType()
+
+        /** Отговорът на POST се чете най-много дотук (отговорите са кратки JSON-и). */
+        const val MAX_REPLY_BYTES = 16L * 1024
         private val errorField = Regex("\"error\"\\s*:\\s*\"([A-Za-z0-9_.-]{1,64})\"")
 
         /** 304 от сървъра (условна заявка) или отговор изцяло от кеша, без мрежа. */

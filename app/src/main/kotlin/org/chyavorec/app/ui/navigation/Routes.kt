@@ -39,6 +39,8 @@ object Routes {
     /** „Искам да прочета“ — списъкът само на устройството. */
     const val WANT_TO_READ = "want-to-read"
     const val MEMBERSHIP = "membership"
+    /** „Стани член“ — заявлението за членство (както chyavorec.org/chlenstvo). */
+    const val JOIN = "join"
     const val NOTIFICATIONS = "notifications"
     const val ACTIVITIES = "activities"
     const val PAGE = "page?url={url}&title={title}"
