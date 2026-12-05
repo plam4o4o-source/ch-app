@@ -53,6 +53,7 @@ import java.io.ByteArrayInputStream
  * | събития, страници, архив, публикации, търсене | `/javora/index.json` |
  * | документи | `/data/files.json` |
  * | съдържание на страница | `/<страница>` → `#hp .hp-inner` |
+ * | работно време на библиотеката | `/library` (раздел „Работно време“) |
  * | празник на деня | `/api/calendar?d=Г-М-Д` (Vercel функция) |
  * | местни празници за украсите | `/data/app-occasions.json` |
  *
@@ -71,6 +72,9 @@ class ChyavorecSiteService(
 
         /** В запомнения „хеш“ на news.json: `<sha256>#<ETag>` — ETag-ът е за условна заявка (If-None-Match). */
         const val ETAG_SEPARATOR = '#'
+
+        /** Страницата „Библиотека“ — с работното време на библиотеката. */
+        const val LIBRARY_PATH = "/library"
     }
 
     private val parser = SiteJsonParser(baseUrl)
@@ -286,6 +290,16 @@ class ChyavorecSiteService(
             )
         }
     }
+
+    /** Работното време на библиотеката от `/library` ([LibraryHoursExtractor]); без раздела — грешка (кешът остава). */
+    override suspend fun fetchLibraryHours(): Outcome<List<String>> =
+        when (val r = http.get(url(LIBRARY_PATH))) {
+            is Outcome.Failure -> r
+            is Outcome.Success -> when (val lines = parse("library.hours") { LibraryHoursExtractor(baseUrl).extract(r.value.html()) }) {
+                is Outcome.Failure -> lines
+                is Outcome.Success -> if (lines.value.isEmpty()) Outcome.Failure(AppError.Parse("library.hours: no section")) else lines
+            }
+        }
 
     /** Страниците със снимки, които формират албумите на галерията. */
     private val galleryPages = listOf(

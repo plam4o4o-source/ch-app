@@ -270,6 +270,9 @@ class EnglishTextsScreenshotTest {
         waitFor("Opening hours")
         waitFor("Monday – Thursday: 08:00 – 16:30")
         waitFor("Saturday – Sunday: closed")
+        // Два блока: читалището и библиотеката (само сутрин) — всеки със заглавие и „Отворено сега“.
+        waitFor("Community centre")
+        waitFor("Monday – Friday: 08:00 – 12:00")
         shotScreen("w26-contacts-en")
     }
 }

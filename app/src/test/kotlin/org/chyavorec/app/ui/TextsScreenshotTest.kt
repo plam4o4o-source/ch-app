@@ -140,6 +140,8 @@ class TextsScreenshotTest {
         waitFor("built into the app")
         shown("chitalishte_yavorec@abv.bg")
         shown("Monday – Thursday: 08:00 – 16:30")
+        // Работното време на библиотеката — отделно (вграденото: само сутрин).
+        waitFor("Monday – Friday: 08:00 – 12:00")
         absent("Something went wrong")
         // Кратките бутони — на един ред, еднакво широки и високи, заедно на цялата ширина;
         // TalkBack чете пълното описание („Email the centre“), не само „Email“.

@@ -75,6 +75,23 @@ class OpeningHoursTest {
         }
     }
 
+    /**
+     * Вграденото работно време на библиотеката (library_fallback_hours) — различно от това на
+     * читалището: понеделник–петък 08:00–12:00, както на страницата „Библиотека“.
+     */
+    @Test fun libraryFallbackInResourcesIsMorningOnly() {
+        val library = week(*listOf(MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY).map { it to listOf(iv(8, 0, 12, 0)) }.toTypedArray())
+        for (dir in listOf("values", "values-en")) {
+            val file = File("../app/src/main/res/$dir/strings.xml")
+            if (!file.exists()) continue
+            val raw = Regex("<string name=\"library_fallback_hours\">(.*?)</string>").find(file.readText())!!.groupValues[1]
+            assertEquals(library, OpeningHours.parse(raw.split("\\n")), dir)
+        }
+        // Петък 13:00: читалището е отворено, библиотеката — затворена до понеделник 08:00.
+        assertEquals(OpenStatus.Open(t(16, 0)), hours.status(at(27, 13)))
+        assertEquals(OpenStatus.Closed(LocalDate.of(2026, 11, 30).atTime(8, 0)), library.status(at(27, 13)))
+    }
+
     @Test fun abbreviatedRangeWithDots() {
         val h = OpeningHours.parse(listOf("Пон.–Пет.: 9:00 – 17:00"))!!
         for (d in listOf(MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY)) assertEquals(listOf(iv(9, 0, 17, 0)), h.intervalsOn(d))

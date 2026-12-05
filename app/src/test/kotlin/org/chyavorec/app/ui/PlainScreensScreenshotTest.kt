@@ -366,6 +366,8 @@ class PlainScreensScreenshotTest {
         tab("Още")
         clickText("Контакти")
         waitFor("Работно време")
+        // Работното време на читалището и (отделно) на библиотеката.
+        waitFor("Понеделник – петък: 08:00 – 12:00")
         scrollToEnd()
         shot("w23p-22-contacts-end")
     }

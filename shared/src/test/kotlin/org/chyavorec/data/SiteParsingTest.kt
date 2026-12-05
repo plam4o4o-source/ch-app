@@ -3,21 +3,28 @@ package org.chyavorec.data
 import org.chyavorec.TestUtil
 import org.chyavorec.data.site.ContactsExtractor
 import org.chyavorec.data.site.HtmlContentExtractor
+import org.chyavorec.data.site.LibraryHoursExtractor
 import org.chyavorec.data.site.SiteJsonParser
 import org.chyavorec.data.site.SiteLinkClassifier
 import org.chyavorec.domain.model.ContactPerson
 import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.ContentBlock
 import org.chyavorec.domain.model.DocumentKind
+import org.chyavorec.domain.model.OpenInterval
+import org.chyavorec.domain.model.OpeningHours
 import org.chyavorec.domain.model.SiteSection
 import org.chyavorec.domain.model.Stat
 import org.chyavorec.domain.model.TextRun
 import org.chyavorec.domain.model.plainText
 import org.jsoup.Jsoup
+import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNotEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -206,6 +213,40 @@ class SiteParsingTest {
         )
         assertEquals(listOf("chitalishte_yavorec@abv.bg"), c.emails)
         assertEquals(7, c.workingHours.size)
+    }
+
+    /**
+     * Страницата „Библиотека“ от 5 дек. 2026 (копие на library/index.html): работното време на
+     * библиотеката — понеделник–петък 08:00–12:00, различно от читалищното в „Контакти“.
+     */
+    @Test fun extractsRealLibraryHours() {
+        val doc = Jsoup.parse(TestUtil.resource("site-library.html"), base)
+        val lines = LibraryHoursExtractor(base).extract(doc)
+        assertEquals(
+            listOf(
+                "Понеделник: 08:00 – 12:00", "Вторник: 08:00 – 12:00", "Сряда: 08:00 – 12:00", "Четвъртък: 08:00 – 12:00",
+                "Петък: 08:00 – 12:00", "Събота: Почивен ден", "Неделя: Почивен ден",
+            ),
+            lines,
+        )
+        val hours = assertNotNull(OpeningHours.parse(lines))
+        for (d in DayOfWeek.entries.take(5)) assertEquals(listOf(OpenInterval(LocalTime.of(8, 0), LocalTime.of(12, 0))), hours.intervalsOn(d), "$d")
+        assertFalse(hours.isOpenOn(LocalDate.of(2026, 12, 5)))
+        // Не е работното време на читалището (страницата „Контакти“).
+        val centre = OpeningHours.parse(ContactsExtractor(base, fallback).extract(Jsoup.parse(TestUtil.resource("site-kontakti.html"), base), "x").workingHours)
+        assertNotEquals(centre, hours)
+    }
+
+    /** Само разделът „Работно време“: дни от други раздели не се смесват; без раздела — празно. */
+    @Test fun libraryHoursOnlyFromTheirSection() {
+        val page = """<div id='hp'><div id='hp-inner'>
+            <h2>Клубове</h2><p>Петък</p><p>17:00 – 19:00</p>
+            <div>⏰ Работно време</div>
+            <table><tr><td>Понеделник</td><td>09:00 – 13:00</td></tr>
+            <tr><td>Вторник</td><td>Почивен ден</td></tr></table>
+            <div>Правила</div><p>Неделя</p><p>10:00 – 11:00</p></div></div>"""
+        assertEquals(listOf("Понеделник: 09:00 – 13:00", "Вторник: Почивен ден"), LibraryHoursExtractor(base).extract(Jsoup.parse(page, base)))
+        assertEquals(emptyList(), LibraryHoursExtractor(base).extract(Jsoup.parse("<div id='hp'><div id='hp-inner'><p>Понеделник: 09:00 – 13:00</p></div></div>", base)))
     }
 
     @Test fun contactsFallbackWhenNothingFound() {

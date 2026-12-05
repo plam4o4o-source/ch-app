@@ -197,7 +197,10 @@ class LoanReminderWorkerTest {
         assertEquals("Под игото", n.notification.extras.getCharSequence(android.app.Notification.EXTRA_TEXT).toString())
     }
 
-    /** Срок в събота (почивен ден по вграденото работно време) — в разгънатото известие има бележка. */
+    /**
+     * Срок в събота (почивен ден по вграденото работно време на библиотеката) — в разгънатото известие
+     * има бележка: „върни книгата до петък 12:00“ — по часовете на библиотеката (само сутрин), не на читалището (16:00).
+     */
     @Test fun dueOnClosedDayAddsReturnByNote() {
         signIn()
         backend.loans(loan(due = "2026-10-24"))
@@ -207,9 +210,10 @@ class LoanReminderWorkerTest {
         val extras = reminders().single().notification.extras
         val text = extras.getCharSequence(android.app.Notification.EXTRA_TEXT).toString()
         val note = LoanReminderWorker.closedDueNote(
-            app, LoanReminderPlan.ClosedDue(DayOfWeek.SATURDAY, LocalDateTime.of(2026, 10, 23, 16, 0)),
+            app, LoanReminderPlan.ClosedDue(DayOfWeek.SATURDAY, LocalDateTime.of(2026, 10, 23, 12, 0)),
         )
         assertEquals("$text\n$note", extras.getCharSequence(android.app.Notification.EXTRA_BIG_TEXT).toString())
+        assertTrue("12:00" in note, note)
     }
 
     @Test fun dueOnOpenDayHasNoNote() {

@@ -201,6 +201,8 @@ internal object WidgetViews {
         v.setViewVisibility(R.id.widget_open, if (open != null) View.VISIBLE else View.GONE)
         if (open == null) return
         v.setTextViewText(R.id.widget_open_text, open.text)
+        // TalkBack: пълният надпис с името („Читалище · …“) — видимият е съкратен.
+        v.setContentDescription(R.id.widget_open_text, open.description)
         v.setImageViewResource(R.id.widget_open_dot, open.dot)
     }
 

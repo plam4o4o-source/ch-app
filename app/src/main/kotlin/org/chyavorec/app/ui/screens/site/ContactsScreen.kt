@@ -59,6 +59,7 @@ import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.InfoBanner
 import org.chyavorec.app.ui.components.OpenNowBadge
+import org.chyavorec.app.ui.components.rememberLibraryHoursLines
 import org.chyavorec.domain.model.OpeningHours
 import org.chyavorec.app.ui.components.SkeletonCards
 import org.chyavorec.app.ui.components.StateContent
@@ -108,22 +109,18 @@ fun ContactsScreen(onBack: () -> Unit) {
                         val otherPhones = c.phones.filter { it.filter(Char::isDigit).takeLast(9) !in ownPhones }
                         if (otherPhones.isNotEmpty()) ContactCard(Icons.Outlined.Call, stringResource(R.string.contacts_phone), otherPhones) { Intents.dial(context, it) }
                         if (c.emails.isNotEmpty()) ContactCard(Icons.Outlined.Email, stringResource(R.string.contacts_email_label), c.emails) { Intents.email(context, it) }
-                        // Вградените данни — работното време от ресурсите (на езика на интерфейса).
-                        val fallbackHours = stringResource(R.string.contacts_fallback_hours).lines()
-                        val hours = if (c.fromSite) c.workingHours else fallbackHours
-                        // „Отворено сега“ — по часовете от сайта; ако не се разчетат — по вградените.
-                        val openingHours = remember(hours, fallbackHours) { OpeningHours.resolve(hours, fallbackHours) }
-                        // Часовете от сайта са на български („Понеделник: 08:00 – 16:30“): на английски се показват
-                        // от разчетената седмица с имената на дните от ресурсите; неразчетени — текстът от сайта.
-                        val dayNames = stringResource(R.string.event_weekdays)
-                        val closedDay = stringResource(R.string.contacts_hours_closed)
-                        val shownHours = remember(hours, labels, dayNames, closedDay) {
-                            if (labels.isEnglish) OpeningHours.parse(hours)?.displayLines(dayNames.split(','), closedDay) ?: hours else hours
-                        }
+                        // Работното време — два блока: на читалището (страницата „Контакти“; вградените данни —
+                        // от ресурсите, на езика на интерфейса) и на библиотеката (страницата „Библиотека“).
+                        val centreFallback = stringResource(R.string.contacts_fallback_hours).lines()
+                        val libraryFallback = stringResource(R.string.library_fallback_hours).lines()
+                        val centreLines = if (c.fromSite) c.workingHours else centreFallback
+                        val libraryLines = rememberLibraryHoursLines()
                         ContactCard(
-                            Icons.Outlined.Schedule, stringResource(R.string.contacts_hours),
-                            shownHours.ifEmpty { listOf(stringResource(R.string.contacts_hours_unknown)) },
-                            header = { OpenNowBadge(openingHours, Modifier.padding(top = 4.dp, bottom = 2.dp)) },
+                            Icons.Outlined.Schedule, stringResource(R.string.contacts_hours), emptyList(),
+                            header = {
+                                HoursBlock(stringResource(R.string.contacts_hours_centre), centreLines, centreFallback, first = true)
+                                HoursBlock(stringResource(R.string.contacts_hours_library), libraryLines, libraryFallback, first = false)
+                            },
                         )
                         ContactCard(Icons.Outlined.Public, stringResource(R.string.contacts_web), listOfNotNull(c.website, c.facebook)) { Intents.openUrl(context, it) }
                         if (c.fromSite) {
@@ -211,6 +208,30 @@ internal fun PersonsCard(persons: List<ContactPerson>, roleOf: (String) -> Strin
                 }
             }
         }
+    }
+}
+
+/**
+ * Един блок от работното време в „Контакти“: заглавие („Читалище“ / „Библиотека“), „Отворено сега“
+ * по неговите часове ([fallback] — ако редовете от сайта не се разчетат) и седмицата накратко
+ * („Понеделник – четвъртък: 08:00 – 16:30“) с имената на дните на езика на интерфейса;
+ * неразчетени — текстът от сайта.
+ */
+@Composable
+private fun HoursBlock(title: String, lines: List<String>, fallback: List<String>, first: Boolean) {
+    val opening = remember(lines, fallback) { OpeningHours.resolve(lines, fallback) }
+    val dayNames = stringResource(R.string.event_weekdays)
+    val closedDay = stringResource(R.string.contacts_hours_closed)
+    val shown = remember(lines, dayNames, closedDay) {
+        OpeningHours.parse(lines)?.displayLines(dayNames.split(','), closedDay)?.map { l -> l.replaceFirstChar { it.titlecase() } } ?: lines
+    }
+    Text(
+        title, style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface,
+        modifier = Modifier.padding(top = if (first) 6.dp else 16.dp).semantics { heading() },
+    )
+    OpenNowBadge(opening, Modifier.padding(top = 2.dp, bottom = 2.dp))
+    shown.ifEmpty { listOf(stringResource(R.string.contacts_hours_unknown)) }.forEach { line ->
+        Text(line, style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(vertical = 2.dp))
     }
 }
 

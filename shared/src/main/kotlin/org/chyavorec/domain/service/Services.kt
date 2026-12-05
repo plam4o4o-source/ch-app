@@ -129,6 +129,11 @@ interface SiteContentService {
     suspend fun discoverLinks(): Outcome<List<SiteLink>>
     suspend fun fetchPage(url: String): Outcome<SitePage>
     suspend fun fetchContacts(links: List<SiteLink>): Outcome<Contacts>
+    /**
+     * Работното време на библиотеката — редовете от раздела „Работно време“ на страницата
+     * „Библиотека“ (различно от това на читалището в [fetchContacts]). Неразчетено — грешка.
+     */
+    suspend fun fetchLibraryHours(): Outcome<List<String>> = Outcome.Failure(AppError.NotFound)
     /** [news] — вече свалените новини (за албума „Новини“); `null` = свали ги сам. */
     suspend fun fetchGallery(news: List<NewsArticle>? = null): Outcome<List<GalleryPhoto>>
     suspend fun fetchDocuments(): Outcome<List<SiteDocument>>

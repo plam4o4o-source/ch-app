@@ -40,7 +40,7 @@ import java.util.concurrent.TimeUnit
  */
 class LoanReminderScheduler(private val context: Context, private val clock: AppClock) {
 
-    /** [hours] — работното време (часът спрямо него, [LoanReminderPlan.remindTime]); `null` — 10:00 както досега. */
+    /** [hours] — работното време на библиотеката (часът спрямо него, [LoanReminderPlan.remindTime]); `null` — 10:00 както досега. */
     fun schedule(loans: List<Loan>, hours: OpeningHours? = null) {
         val wm = WorkManager.getInstance(context)
         val now = clock.now()
@@ -162,8 +162,8 @@ class LoanReminderWorker(context: Context, params: WorkerParameters) : Coroutine
                 applicationContext.getString(R.string.notif_due_on, loan.title, dueOn.format(DAY_MONTH))
             LoanReminderKind.DUE_DAY -> applicationContext.getString(R.string.notif_due_today) to loan.title
         }
-        // Срок в почивен ден — ред с последния работен ден (само при известно работно време).
-        val note = LoanReminderPlan.closedDue(dueOn, now, c.openingHours())?.let { closedDueNote(applicationContext, it) }
+        // Срок в почивен ден на библиотеката — ред с последния ѝ работен ден (работното време на библиотеката, не на читалището).
+        val note = LoanReminderPlan.closedDue(dueOn, now, c.libraryHours())?.let { closedDueNote(applicationContext, it) }
         // Едно ID за двете напомняния: „днес“ заменя „наближава“ в лентата.
         val id = NotificationIds.dueSoon(loanId)
         Notifier.show(

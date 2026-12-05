@@ -101,6 +101,8 @@ object WidgetUpdater {
             val text = AppLanguage.localized(context.applicationContext ?: context)
             // Кога надписът за работното време се сменя — тогава уиджетът се опреснява сам (WidgetStatusAlarm).
             var refreshAt: java.time.Instant? = null
+            // „Сега“ за алармата — по часовника на приложението (в работа — системния).
+            val clockNow: () -> java.time.Instant = c?.clock?.let { k -> { k.now() } } ?: { java.time.Instant.now() }
             val state = if (c == null) {
                 if (fallback) EmptyWidgetState else return@withLock
             } else {
@@ -108,8 +110,8 @@ object WidgetUpdater {
                 val (events, loans, hours) = coroutineScope {
                     val e = async { load(EVENTS_TIMEOUT_MS, "widget.events") { loadWidgetEvents(c) } }
                     val l = async { load(LOANS_TIMEOUT_MS, "widget.loans") { loadWidgetLoans(c) } }
-                    // Работното време — от запазените контакти или вграденото (без мрежа).
-                    val h = async { load(SETTINGS_TIMEOUT_MS, "widget.hours") { c.openingHours() } }
+                    // Работното време на читалището (редът е под името му) — от запазените контакти или вграденото (без мрежа).
+                    val h = async { load(SETTINGS_TIMEOUT_MS, "widget.hours") { c.centreHours() } }
                     Triple(e.await(), l.await(), h.await())
                 }
                 if (events == null && fetchEvents) fetchEventsInBackground(context.applicationContext ?: context, c)
@@ -123,7 +125,7 @@ object WidgetUpdater {
                     fallback -> widgetState(text, events, emptyList(), today, dynamic, open, signedOut)
                     else -> {
                         // Показаното остава; надписът за работното време — при следващата смяна (нов опит).
-                        WidgetStatusAlarm.schedule(context.applicationContext ?: context, refreshAt)
+                        WidgetStatusAlarm.schedule(context.applicationContext ?: context, refreshAt, clockNow())
                         return@withLock
                     }
                 }
@@ -136,7 +138,7 @@ object WidgetUpdater {
                 }.logFailure("widget.refresh")
             }
             if (shown) runCatching { prefs(context).edit { putString(KEY_LANGUAGE, text.getString(R.string.ui_language)) } }
-            if (shown) WidgetStatusAlarm.schedule(context.applicationContext ?: context, refreshAt)
+            if (shown) WidgetStatusAlarm.schedule(context.applicationContext ?: context, refreshAt, clockNow())
         }
     }
 

@@ -125,6 +125,7 @@ class HttpServicesTest {
             "/javora/index.json" -> MockResponse().setBody(TestUtil.resource("site-index.json"))
             "/data/files.json" -> MockResponse().setBody(TestUtil.resource("site-files.json"))
             "/kontakti" -> MockResponse().setBody(TestUtil.resource("site-kontakti.html"))
+            "/library" -> MockResponse().setBody(TestUtil.resource("site-library.html"))
             "/about" -> MockResponse().setBody(TestUtil.resource("site-about.html"))
             "/fotodokumentalna-izlozhba" -> MockResponse().setBody(TestUtil.resource("site-izlozhba.html"))
             "/api/calendar?d=2026-9-26" -> MockResponse().setBody("""{"date":"2026-9-26","line":"**Св. ап. и ев. Йоан Богослов**"}""")
@@ -181,6 +182,19 @@ class HttpServicesTest {
         assertTrue(exh.size >= 5, "експонати: ${exh.size}")
         assertTrue(exh.any { it.title == "Хорът на сцена" })
         assertTrue(photos.none { it.fullUrl.contains("logo-256") || it.fullUrl.contains("signature") })
+    }
+
+    /** Работното време на библиотеката — от `/library`; страница без раздела „Работно време“ — грешка (не празен списък). */
+    @Test fun libraryHoursFromTheLibraryPage() = runTest {
+        server.dispatcher = siteDispatcher()
+        val hours = site().fetchLibraryHours().let { it as? Outcome.Success ?: error("library: $it") }.value
+        assertEquals("Понеделник: 08:00 – 12:00", hours.first())
+        assertEquals(7, hours.size)
+        server.dispatcher = object : okhttp3.mockwebserver.Dispatcher() {
+            override fun dispatch(request: okhttp3.mockwebserver.RecordedRequest) =
+                MockResponse().setBody("<html><body><div id='hp'><div id='hp-inner'><h1>Библиотека</h1><p>Заповядайте!</p></div></div></body></html>")
+        }
+        assertIs<AppError.Parse>((site().fetchLibraryHours() as Outcome.Failure).error)
     }
 
     @Test fun siteServerErrorIsTyped() = runTest {
