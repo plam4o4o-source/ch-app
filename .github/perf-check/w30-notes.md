@@ -29,3 +29,7 @@ and w30.py (cold starts).
 - Run 2 (parts `cs33`/`cs36x`, CS_R 20): NEW = wave27/perf b12889aa (+ the fonts warmed through Compose's
   FontFamily.Resolver; WorkManager scheduling, download/share pruning and the widget after the first drawn frame).
   `main_fonts` — font files opened on the main thread during the startup.
+- Run 2 result: TotalTime medians base → x: API 33 2605 → 2491 ms, API 36 2086 → 2226 ms (20 each; within the noise,
+  permutation p 0.63 / 0.15); `main_fonts` 5 → 0. The deferral of the background work was dropped.
+- Run 3 (parts `cs33`/`cs36x`, CS_R 20): NEW = wave27/perf 2de2f7a1, the final head (the deferred rows of run 1 + only
+  the font warm-up through Compose for the start).

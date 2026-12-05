@@ -14,7 +14,7 @@ permissions:
   contents: read
 env:
   # Кандидатът — wave27/perf
-  NEW_REF: b12889aa7d7690461d6b1e475dd6294fa5b7bab2
+  NEW_REF: 2de2f7a1cbcac696be0da38477874e194f2791c7
   NEW_PATCH: ""
   # main 638b8a33 (1.2.45)
   BASE_REF: 638b8a33d6b4704091b7a6edc9a8ba236f112b38
