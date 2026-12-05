@@ -1,3 +1,3 @@
-Status: ok LaunchState: COLD TotalTime: 2901 WaitTime: 2908 
-Status: ok LaunchState: COLD TotalTime: 2271 WaitTime: 2471 
-Status: ok LaunchState: COLD TotalTime: 2632 WaitTime: 2634 
+Status: ok LaunchState: COLD TotalTime: 3022 WaitTime: 3105 
+Status: ok LaunchState: COLD TotalTime: 2833 WaitTime: 2862 
+Status: ok LaunchState: COLD TotalTime: 3249 WaitTime: 3250 
