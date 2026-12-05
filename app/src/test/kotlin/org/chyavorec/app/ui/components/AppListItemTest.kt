@@ -20,6 +20,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import kotlin.test.assertEquals
 
 /**
@@ -28,6 +29,8 @@ import kotlin.test.assertEquals
  * надзаглавие с пояснение) — 12 dp отгоре и подравняване горе.
  */
 @RunWith(AndroidJUnit4::class)
+// Истинско пренасяне на текста (шрифтове и редове) — само в NATIVE графиката.
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "w200dp-h400dp-xhdpi")
 class AppListItemTest {
     @get:Rule val compose = createComposeRule()
