@@ -452,9 +452,9 @@
     <string name="join_interests_label">Интересува ме (по желание)</string>
     <string name="join_invite_text">Подай заявление от телефона — членският внос е 2,00 € на година.</string>
     <string name="join_invite_title">Още не си член?</string>
-    <string name="join_kind_adult">Индивидуално — действителен член (навършени 18 г.)</string>
+    <string name="join_kind_adult">Индивидуално — действителен член (навършени 18 г.)</string>
     <string name="join_kind_label">Вид членство</string>
-    <string name="join_kind_minor">Индивидуално — спомагателен член (до 18 г.)</string>
+    <string name="join_kind_minor">Индивидуално — спомагателен член (до 18 г.)</string>
     <string name="join_kind_org">Колективно — организация</string>
     <string name="join_name">Име, презиме и фамилия</string>
     <string name="join_note">Бележка (по желание)</string>
@@ -480,7 +480,7 @@
     <string name="join_title">Стани член</string>
     <string name="join_try_again">Провери данните и натисни „Изпрати заявлението“ още веднъж.</string>
     <string name="join_unavailable">Заявлението не можа да се изпрати автоматично. Изпрати го по друг начин:</string>
-    <string name="join_who_text">Членовете са индивидуални — действителни (навършили 18 г.) и спомагателни (до 18 г., със съгласие на родител) — и колективни (организации).</string>
+    <string name="join_who_text">Членовете са индивидуални — действителни (навършили 18 г.) и спомагателни (до 18 г., със съгласие на родител) — и колективни (организации).</string>
     <string name="join_why_1">Безплатен достъп до библиотеката и читалнята</string>
     <string name="join_why_2">Участие в самодейните групи, клубовете и курсовете</string>
     <string name="join_why_3">Ранна информация за предстоящите събития</string>
