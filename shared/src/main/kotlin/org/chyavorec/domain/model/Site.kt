@@ -22,8 +22,9 @@ data class SitePage(
     val images: List<String>,
 )
 
+/** Лице за контакт от сайта; [phone] — номерът, публикуван под името му (ако има). */
 @Serializable
-data class ContactPerson(val role: String, val name: String)
+data class ContactPerson(val role: String, val name: String, val phone: String? = null)
 
 @Serializable
 data class Contacts(

@@ -135,6 +135,7 @@
     <string name="contacts_address">Address</string>
     <string name="contacts_call">Call</string>
     <string name="contacts_call_cd">Call the centre</string>
+    <string name="contacts_call_person_cd">Call %1$s: %2$s</string>
     <string name="contacts_email">Send email</string>
     <string name="contacts_email_cd">Email the centre</string>
     <string name="contacts_email_label">Email</string>

@@ -195,12 +195,15 @@ class SiteParsingTest {
         assertEquals(7, c.workingHours.size)
     }
 
-    /** Страницата от 5 дек. 2026: телефоните на председателя и секретаря (tel: и текст) — по веднъж, в реда на сайта. */
+    /** Страницата от 5 дек. 2026: телефоните (tel: и текст) — по веднъж, в реда на сайта, и всеки при своето лице. */
     @Test fun extractsContactPhonesOnceEach() {
         val doc = Jsoup.parse(TestUtil.resource("site-kontakti-phones.html"), base)
         val c = ContactsExtractor(base, fallback).extract(doc, "$base/kontakti")
         assertEquals(listOf("0897 284 168", "0878 911 273"), c.phones)
-        assertEquals(listOf(ContactPerson("Председател", "Пламен Христов"), ContactPerson("Секретар", "Даниела Цвяткова")), c.persons)
+        assertEquals(
+            listOf(ContactPerson("Председател", "Пламен Христов", "0897 284 168"), ContactPerson("Секретар", "Даниела Цвяткова", "0878 911 273")),
+            c.persons,
+        )
         assertEquals(listOf("chitalishte_yavorec@abv.bg"), c.emails)
         assertEquals(7, c.workingHours.size)
     }

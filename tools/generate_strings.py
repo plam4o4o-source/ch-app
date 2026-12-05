@@ -681,6 +681,7 @@ S = {
 "contacts_site": ("Отвори сайта", "Open website"),
 "contacts_site_short": ("Сайт", "Website"),
 "contacts_call_cd": ("Обади се на читалището", "Call the centre"),
+"contacts_call_person_cd": ("Обади се на %1$s: %2$s", "Call %1$s: %2$s"),
 "contacts_email_cd": ("Изпрати имейл на читалището", "Email the centre"),
 "contacts_map_cd": ("Покажи читалището на картата", "Show the centre on the map"),
 "contacts_site_cd": ("Отвори сайта на читалището", "Open the centre’s website"),

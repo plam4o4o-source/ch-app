@@ -27,9 +27,9 @@ class ContactsExtractor(private val baseUrl: String, private val fallback: Conta
 
         val phones = (phoneRegex.findAll(text).map { it.value }.toList() +
             container.select("a[href^=tel:]").map { it.attr("href").removePrefix("tel:") })
-            .map { it.trim().replace(Regex("[^\\d+ ]"), " ").replace(Regex("\\s+"), " ").trim() }
+            .map(::cleanPhone)
             .filter { it.count(Char::isDigit) >= 9 }
-            .distinctBy { p -> p.filter(Char::isDigit).takeLast(9) }
+            .distinctBy(::phoneKey)
         val emails = (container.select("a[href^=mailto:]").map { it.attr("href").removePrefix("mailto:").substringBefore('?') } +
             emailRegex.findAll(text).map { it.value }).map { it.trim().lowercase() }.distinct()
 
@@ -52,7 +52,13 @@ class ContactsExtractor(private val baseUrl: String, private val fallback: Conta
         val persons = lines.mapIndexedNotNull { i, l ->
             val role = roles.firstOrNull { l.equals(it, ignoreCase = true) } ?: return@mapIndexedNotNull null
             val name = lines.getOrNull(i + 1)?.takeIf { it.lowercase().trimEnd(':') !in labels && it.split(' ').size in 2..4 }
-            name?.let { ContactPerson(role, it) }
+                ?: return@mapIndexedNotNull null
+            // Номерът под името („Пламен Христов“ / „0897 284 168“) — до следващата длъжност или надпис.
+            val phone = lines.drop(i + 2).take(2)
+                .takeWhile { l -> roles.none { l.equals(it, ignoreCase = true) } && l.lowercase().trimEnd(':') !in labels }
+                .firstNotNullOfOrNull { l -> phoneRegex.find(l)?.value?.let(::cleanPhone) }
+                ?.let { p -> phones.firstOrNull { phoneKey(it) == phoneKey(p) } ?: p }
+            ContactPerson(role, name, phone)
         }.distinct()
 
         val facebook = doc.select("a[href*=facebook.com]").firstOrNull()?.attr("href")
@@ -71,6 +77,12 @@ class ContactsExtractor(private val baseUrl: String, private val fallback: Conta
             sourceUrl = sourceUrl,
         )
     }
+
+    private fun cleanPhone(raw: String): String =
+        raw.trim().replace(Regex("[^\\d+ ]"), " ").replace(Regex("\\s+"), " ").trim()
+
+    /** Един и същ номер с „+359“ и с „0“ — последните 9 цифри. */
+    private fun phoneKey(phone: String): String = phone.filter(Char::isDigit).takeLast(9)
 
     /** „Понеделник08:00 – 16:30“ → „Понеделник: 08:00 – 16:30“. */
     private fun withColon(line: String): String {

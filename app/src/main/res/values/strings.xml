@@ -135,6 +135,7 @@
     <string name="contacts_address">Адрес</string>
     <string name="contacts_call">Обади се</string>
     <string name="contacts_call_cd">Обади се на читалището</string>
+    <string name="contacts_call_person_cd">Обади се на %1$s: %2$s</string>
     <string name="contacts_email">Изпрати имейл</string>
     <string name="contacts_email_cd">Изпрати имейл на читалището</string>
     <string name="contacts_email_label">Имейл</string>

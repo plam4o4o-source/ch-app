@@ -54,6 +54,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
+import org.chyavorec.domain.model.ContactPerson
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.InfoBanner
@@ -100,9 +101,12 @@ fun ContactsScreen(onBack: () -> Unit) {
                         // Длъжностите („Председател“) са от сайта — на английски се превеждат познатите.
                         val labels = rememberDataLabels()
                         if (c.persons.isNotEmpty()) {
-                            ContactCard(Icons.Outlined.Groups, stringResource(R.string.contacts_persons), c.persons.map { "${labels.role(it.role)}: ${it.name}" })
+                            PersonsCard(c.persons, roleOf = { labels.role(it) }) { Intents.dial(context, it) }
                         }
-                        if (c.phones.isNotEmpty()) ContactCard(Icons.Outlined.Call, stringResource(R.string.contacts_phone), c.phones) { Intents.dial(context, it) }
+                        // Номерата, които не са под някое от лицата (тях ги има в картата отгоре).
+                        val ownPhones = c.persons.mapNotNull { it.phone?.filter(Char::isDigit)?.takeLast(9) }.toSet()
+                        val otherPhones = c.phones.filter { it.filter(Char::isDigit).takeLast(9) !in ownPhones }
+                        if (otherPhones.isNotEmpty()) ContactCard(Icons.Outlined.Call, stringResource(R.string.contacts_phone), otherPhones) { Intents.dial(context, it) }
                         if (c.emails.isNotEmpty()) ContactCard(Icons.Outlined.Email, stringResource(R.string.contacts_email_label), c.emails) { Intents.email(context, it) }
                         // Вградените данни — работното време от ресурсите (на езика на интерфейса).
                         val fallbackHours = stringResource(R.string.contacts_fallback_hours).lines()
@@ -172,6 +176,39 @@ private fun ActionButtons(modifier: Modifier = Modifier, content: @Composable ()
             rows.forEach { row ->
                 row.forEachIndexed { i, p -> p.placeRelative(i * (w + gap), y) }
                 y += row.first().height + gap
+            }
+        }
+    }
+}
+
+/** Лицата за контакт; телефонът на всяко — под името, с натискане за обаждане. */
+@Composable
+internal fun PersonsCard(persons: List<ContactPerson>, roleOf: (String) -> String, onCall: (String) -> Unit) {
+    AppCard(Modifier.fillMaxWidth()) {
+        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.Top) {
+            Icon(Icons.Outlined.Groups, null, tint = LocalExtendedColors.current.gold)
+            Spacer(Modifier.width(14.dp))
+            Column {
+                Text(stringResource(R.string.contacts_persons), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                persons.forEachIndexed { i, p ->
+                    Text(
+                        "${roleOf(p.role)}: ${p.name}", style = MaterialTheme.typography.titleMedium,
+                        modifier = Modifier.padding(top = if (i == 0) 2.dp else 10.dp, bottom = 2.dp),
+                    )
+                    p.phone?.let { phone ->
+                        val cd = stringResource(R.string.contacts_call_person_cd, p.name, phone)
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                                .clickable(role = Role.Button) { onCall(phone) }
+                                .semantics(mergeDescendants = true) { contentDescription = cd },
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(Icons.Outlined.Call, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(8.dp))
+                            Text(phone, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
+                        }
+                    }
+                }
             }
         }
     }
