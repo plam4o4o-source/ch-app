@@ -722,7 +722,10 @@ private fun AppNavHost(
     ) {
         screen(Routes.HOME) { HomeScreen(navigate, openExternal, openLink) }
         screen(Routes.CATALOG) {
-            ListDetailPane(it.savedStateHandle, navigate, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }) { CatalogScreen(navigate) }
+            // Широк екран: без избрана книга отдясно е тих знак — резултатите не се разтягат по целия таблет.
+            ListDetailPane(it.savedStateHandle, navigate, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }, placeholder = { CatalogPanePlaceholder() }) {
+                CatalogScreen(navigate)
+            }
         }
         // Таблет: разделите на „Моето“ и „Още“ — отдясно на плочките (виж HubPanes.kt).
         screen(Routes.MY) {
@@ -864,7 +867,7 @@ private fun AppNavHost(
 
 /** Детайлът отдясно на списъка (таблет): книгата или статията по маршрута ѝ (както в навигацията). */
 @Composable
-private fun PaneDetail(route: String, close: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit) {
+internal fun PaneDetail(route: String, close: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit) {
     val uri = Uri.parse(route)
     when (uri.pathSegments.firstOrNull()) {
         "book" -> BookScreen(

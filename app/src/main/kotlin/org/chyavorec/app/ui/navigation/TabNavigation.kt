@@ -73,7 +73,8 @@ object ListDetail {
         Routes.NEWS -> route.startsWith("article/")
         // „Още“ и „Моето“: разделите им (плочките) — отдясно; по-дълбоките екрани — на цял екран.
         Routes.MORE -> route in MoreSections || route.startsWith("page?")
-        Routes.MY -> route in MySections
+        // Книга от раздел на „Моето“ („Искам да прочета“, заетите) — в панела над него („Назад“ се връща).
+        Routes.MY -> route in MySections || route.startsWith("book/")
         else -> false
     }
 
@@ -82,7 +83,7 @@ object ListDetail {
         Routes.EMBROIDERY, Routes.NEWSPAPER, Routes.TIMELINE, Routes.QUIZ, Routes.SETTINGS, Routes.PRIVACY, Routes.ABOUT,
     )
 
-    private val MySections = setOf(Routes.CARD, Routes.LOANS, Routes.HISTORY, Routes.MEMBERSHIP, Routes.PROFILE, Routes.NOTIFICATIONS)
+    private val MySections = setOf(Routes.CARD, Routes.LOANS, Routes.WANT_TO_READ, Routes.HISTORY, Routes.MEMBERSHIP, Routes.PROFILE, Routes.NOTIFICATIONS)
 }
 
 /** Списъкът [host] да покаже [route] отдясно (`null` — без детайл). Списъкът трябва да е в стека. */

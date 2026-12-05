@@ -63,8 +63,9 @@ import kotlin.test.assertEquals
 
 /**
  * Таблет хоризонтално (1280×800 dp): списък и детайл един до друг — каталог › книга, новини ›
- * статия, „Искам да прочета“ › книга; „Назад“ (и Esc) първо затваря детайла; връзката отваря
+ * статия, „Моето“ › „Искам да прочета“ › книга; „Назад“ (и Esc) първо затваря детайла; връзката отваря
  * детайла до списъка; изборът оцелява възстановяване на състоянието. И клавишните комбинации.
+ * Мрежите (новини, „Искам да прочета“) — и вертикално (800×1280 dp).
  * Снимките се записват до тези на ScreenshotTest (app/build/reports/screenshots/).
  */
 @RunWith(AndroidJUnit4::class)
@@ -248,19 +249,125 @@ class TabletLayoutTest {
         onTab("Новини")
     }
 
-    @Test fun wantToReadBookOpensBesideTheList() {
-        launch(deepLink = DeepLinks.WANT_TO_READ, wantToRead = true)
+    /**
+     * „Искам да прочета“ от плочката в „Моето“ — отдясно на плочките, както другите раздели (не на цял
+     * екран): кориците в мрежа; книгата от него — над него в панела, „Назад“ се връща към списъка.
+     */
+    @Test fun wantToReadOpensInTheMyPane() {
+        launch(wantToRead = true)
+        tab("Моето").performClick()
+        waitFor("Известия")
+        click("Искам да прочета")
         waitFor("Под игото")
+        onTab("Моето")
+        shown("Известия")
+        gone("Избери раздел вляво")
+        shot("w27-tablet-my-want-to-read")
         click("Белият дома")
         waitFor("Други 5 екземпляра са на рафта")
         shown("Други 5 екземпляра са на рафта")
-        shown("Под игото")
+        onTab("Моето")
+        shown("Известия")
+        gone("Под игото")
         shot("88-tablet-want-to-read-book")
         back()
         gone("Други 5 екземпляра са на рафта")
         shown("Под игото")
+        onTab("Моето")
+        back()
+        gone("Под игото")
+        shown("Избери раздел вляво")
+        onTab("Моето")
+        back()
+        onTab("Начало")
+    }
+
+    /** Прекият път „Моите книги“ на таблет — също в панела на „Моето“. */
+    @Test fun wantToReadShortcutOpensInTheMyPane() {
+        launch(deepLink = DeepLinks.WANT_TO_READ, wantToRead = true)
+        waitFor("Под игото")
+        onTab("Моето")
+        shown("Известия")
+        shown("Под игото")
+    }
+
+    /** Каталогът без избрана книга: резултатите вляво, отдясно — тихият знак с подсказка (и в тъмна тема). */
+    @Test fun catalogPlaceholderBesideTheResults() {
+        launch(mode = ThemeMode.DARK)
+        tab("Каталог").performClick()
+        waitFor("резултата")
+        shown("Избери книга вляво")
+        onTab("Каталог")
+        shot("w27-tablet-catalog-placeholder-dark")
+        click("\"Ох...\"")
+        waitFor("Сигнатура")
+        gone("Избери книга вляво")
+        back()
+        gone("Сигнатура")
+        shown("Избери книга вляво")
+        onTab("Каталог")
+    }
+
+    /** „Новини“ на таблет: карти в три колони; с отворена статия отдясно списъкът е в една колона. */
+    @Test fun newsCardsInColumns() {
+        launch()
+        tab("Новини").performClick()
+        waitFor("45-ти общински фолклорен събор")
+        onTab("Новини")
+        shot("w27-tablet-news-grid")
+        click("45-ти общински фолклорен събор")
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("Отвори в сайта")).fetchSemanticsNodes().isNotEmpty() }
+        settle()
+        back()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasContentDescription("Отвори в сайта")).fetchSemanticsNodes().isEmpty() }
+        shown("45-ти общински фолклорен събор")
+        onTab("Новини")
+    }
+
+    // --- Таблет вертикално (800 × 1280 dp): без панели, но с мрежи ---
+
+    @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @Test fun portraitNewsAndArticle() {
+        launch()
+        tab("Новини").performClick()
+        waitFor("45-ти общински фолклорен събор")
+        onTab("Новини")
+        shot("w27-tablet-portrait-news")
+        click("45-ти общински фолклорен събор")
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("Отвори в сайта")).fetchSemanticsNodes().isNotEmpty() }
+        shot("w27-tablet-portrait-article")
+        back()
+        onTab("Новини")
+    }
+
+    @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @Test fun portraitWantToReadGrid() {
+        launch(wantToRead = true, mode = ThemeMode.DARK)
+        tab("Моето").performClick()
+        waitFor("Известия")
+        click("Искам да прочета")
+        waitFor("Под игото")
+        shot("w27-tablet-portrait-want-to-read-dark")
+        click("Белият дома")
+        waitFor("Други 5 екземпляра са на рафта")
+        back()
+        shown("Под игото")
         back()
         onTab("Моето")
+    }
+
+    /** Каталогът вертикално: книгата — на цял екран (тесен за два панела), „Назад“ — към резултатите. */
+    @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @Test fun portraitCatalogBookFullScreen() {
+        launch()
+        openCatalogBook()
+        gone("Избери книга вляво")
+        shot("w27-tablet-portrait-catalog-book")
+        back()
+        gone("Сигнатура")
+        shown("\"Ох...\"")
+        onTab("Каталог")
+        shot("w27-tablet-portrait-catalog")
     }
 
     /** Известието „вече е на рафта“ на таблет: списъкът отляво, книгата отдясно. */

@@ -67,7 +67,7 @@ private val SWAP_SHIFT = 12.dp
  * хоризонтално) и не нисък — телефонът хоризонтално (под 480 dp височина) остава с отделни екрани.
  */
 @Composable
-fun isTwoPaneWindow(): Boolean = windowWidth() >= 840.dp && windowHeight() >= 480.dp
+fun isTwoPaneWindow(): Boolean = windowWidth() >= WideMinWidth && windowHeight() >= LowWindowHeight
 
 /**
  * Детайлът отдясно — за навигацията от самия него. Връзка към друг екран на същия панел,

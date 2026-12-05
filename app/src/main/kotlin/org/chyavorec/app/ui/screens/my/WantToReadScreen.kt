@@ -18,6 +18,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -91,6 +92,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
@@ -127,6 +129,9 @@ import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.components.listColumns
+import org.chyavorec.app.ui.components.windowHeight
+import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.components.bookCoverShared
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.HapticSignature
@@ -207,7 +212,6 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val resources = LocalResources.current
-    val context = LocalContext.current
     val requestNotify = rememberNotifyRequest(snackbar)
     var confirmClear by rememberSaveable { mutableStateOf(false) }
 
@@ -246,33 +250,30 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                     stringResource(R.string.want_empty), stringResource(R.string.want_empty_hint),
                     modifier = Modifier.padding(padding), icon = Icons.Outlined.BookmarkBorder,
                 )
-                else -> LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
-                    item("header") {
-                        Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
-                            // Наличността е по каталога (не „в момента“) — с датата му.
-                            ui.generatedOn?.let { date ->
-                                Text(
-                                    stringResource(R.string.book_status_as_of, Formatters.shortDate(context, date) ?: "—"),
-                                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            Text(
-                                stringResource(R.string.want_hint_swipe),
-                                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
+                // Таблет: корици в мрежа (виж WantToReadGrid); телефонът (и хоризонтално) — списъкът както досега.
+                else -> BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
+                    if (listColumns(maxWidth, windowWidth(), windowHeight()) > 1) {
+                        WantToReadGrid(
+                            ui, maxWidth,
+                            onOpen = { navigate(Routes.book(it.inv, personal = true)) },
+                            onToggleNotify = toggleNotify, onRemove = remove,
+                        )
+                        return@BoxWithConstraints
                     }
-                    items(ui.rows, key = { it.saved.inv }) { row ->
-                        Column(Modifier.animateItem()) {
-                            SwipeToRemove(onRemove = { remove(row.saved) }) {
-                                WantToReadItem(
-                                    row, catalogRead = ui.generatedOn != null,
-                                    onOpen = { navigate(Routes.book(row.saved.inv, personal = true)) },
-                                    onToggleNotify = { toggleNotify(row.saved) },
-                                    onRemove = { remove(row.saved) },
-                                )
+                    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+                        item("header") { WantToReadHeader(ui.generatedOn) }
+                        items(ui.rows, key = { it.saved.inv }) { row ->
+                            Column(Modifier.animateItem()) {
+                                SwipeToRemove(onRemove = { remove(row.saved) }) {
+                                    WantToReadItem(
+                                        row, catalogRead = ui.generatedOn != null,
+                                        onOpen = { navigate(Routes.book(row.saved.inv, personal = true)) },
+                                        onToggleNotify = { toggleNotify(row.saved) },
+                                        onRemove = { remove(row.saved) },
+                                    )
+                                }
+                                HorizontalDivider(Modifier.padding(start = 92.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                             }
-                            HorizontalDivider(Modifier.padding(start = 92.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                         }
                     }
                 }
@@ -298,9 +299,27 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     }
 }
 
+/** Над списъка: към коя дата е наличността (по каталога, не „в момента“) и как се маха книга. */
+@Composable
+internal fun WantToReadHeader(generatedOn: String?, horizontal: Dp = 20.dp) {
+    val context = LocalContext.current
+    Column(Modifier.padding(horizontal = horizontal, vertical = 8.dp)) {
+        generatedOn?.let { date ->
+            Text(
+                stringResource(R.string.book_status_as_of, Formatters.shortDate(context, date) ?: "—"),
+                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            stringResource(R.string.want_hint_swipe),
+            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
 /** Плъзгане настрани (в двете посоки) маха реда; отдолу — червен фон с кошче. */
 @Composable
-private fun SwipeToRemove(onRemove: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+internal fun SwipeToRemove(onRemove: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val state = rememberSwipeToDismissBoxState()
     val remove by rememberUpdatedState(onRemove)
     val haptic = LocalHapticFeedback.current
@@ -336,19 +355,10 @@ private fun WantToReadItem(
 ) {
     val saved = row.saved
     val reduced = rememberReducedMotion()
-    var menu by remember { mutableStateOf(false) }
     val removeLabel = stringResource(R.string.want_remove)
     val notifyLabel = stringResource(if (saved.notifyWhenAvailable) R.string.want_notify_stop else R.string.want_notify)
-    val status = when {
-        row.book != null -> row.book.status
-        // Каталогът е прочетен, а книгата я няма в него (отписана).
-        catalogRead -> null
-        // Каталогът още не е прочетен — последно известната наличност.
-        else -> if (saved.lastKnownAvailable) BookStatus.AVAILABLE else BookStatus.NOT_ON_SHELF
-    }
-    // „Кажи ми“ — само за книга, която не е на рафта (като на страницата ѝ); включеното
-    // известие може да се изключи и когато вече е там.
-    val canNotify = status != BookStatus.AVAILABLE || saved.notifyWhenAvailable
+    val status = wantStatus(row, catalogRead)
+    val canNotify = canNotify(status, saved)
     Row(
         Modifier
             .fillMaxWidth()
@@ -392,20 +402,43 @@ private fun WantToReadItem(
                 }
             }
         }
-        Box {
-            IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.want_more)) }
-            AppDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
-                if (canNotify) DropdownMenuItem(
-                    text = { Text(notifyLabel) },
-                    leadingIcon = { Icon(if (saved.notifyWhenAvailable) Icons.Outlined.NotificationsOff else Icons.Outlined.NotificationsNone, null) },
-                    onClick = { menu = false; onToggleNotify() },
-                )
-                DropdownMenuItem(
-                    text = { Text(removeLabel) },
-                    leadingIcon = { Icon(Icons.Outlined.Delete, null) },
-                    onClick = { menu = false; onRemove() },
-                )
-            }
+        WantToReadMenu(saved, canNotify, onToggleNotify, onRemove)
+    }
+}
+
+/**
+ * Наличността, показвана за [row]: от каталога; `null` — каталогът е прочетен, а книгата я няма в
+ * него (отписана); каталогът още не е прочетен — последно известната.
+ */
+internal fun wantStatus(row: WantToReadRow, catalogRead: Boolean): BookStatus? = when {
+    row.book != null -> row.book.status
+    catalogRead -> null
+    else -> if (row.saved.lastKnownAvailable) BookStatus.AVAILABLE else BookStatus.NOT_ON_SHELF
+}
+
+/**
+ * „Кажи ми“ — само за книга, която не е на рафта (като на страницата ѝ); включеното
+ * известие може да се изключи и когато вече е там.
+ */
+internal fun canNotify(status: BookStatus?, saved: WantToReadEntity): Boolean = status != BookStatus.AVAILABLE || saved.notifyWhenAvailable
+
+/** „⋮“ на книга от списъка: „Кажи ми“ (вкл./изкл.) и „Премахни“. */
+@Composable
+internal fun WantToReadMenu(saved: WantToReadEntity, canNotify: Boolean, onToggleNotify: () -> Unit, onRemove: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.want_more)) }
+        AppDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+            if (canNotify) DropdownMenuItem(
+                text = { Text(stringResource(if (saved.notifyWhenAvailable) R.string.want_notify_stop else R.string.want_notify)) },
+                leadingIcon = { Icon(if (saved.notifyWhenAvailable) Icons.Outlined.NotificationsOff else Icons.Outlined.NotificationsNone, null) },
+                onClick = { menu = false; onToggleNotify() },
+            )
+            DropdownMenuItem(
+                text = { Text(stringResource(R.string.want_remove)) },
+                leadingIcon = { Icon(Icons.Outlined.Delete, null) },
+                onClick = { menu = false; onRemove() },
+            )
         }
     }
 }
@@ -627,7 +660,7 @@ private suspend fun SnackbarHostState.showUndo(message: String, resources: Resou
 }
 
 /** Смяна на състояние (етикет, превключвател): кратко преливане; при намалено движение — веднага. */
-private fun stateChange(reduced: Boolean): ContentTransform =
+internal fun stateChange(reduced: Boolean): ContentTransform =
     if (reduced) EnterTransition.None togetherWith ExitTransition.None
     else fadeIn(AppMotion.defaultEffects()) togetherWith fadeOut(AppMotion.fastEffects())
 
