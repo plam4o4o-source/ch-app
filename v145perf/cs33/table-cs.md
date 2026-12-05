@@ -1,5 +1,5 @@
-traced cold starts, medians (ms; busy_pct — all CPUs) | n | total | startup | run | runnable | sleep | io | busy_pct | bind | bind_cpu | astart | astart_cpu | aresume | gap_resume_first | first_at | first | first_cpu | ready_at
----|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-h | 6 | 2173 | 2173 | 150 | 451 | 1562 | 4 | 97 | 250 | 30 | 55 | 7 | 92 | 1 | 747 | 22 | 7 | 1279
-base | 3 | 2520 | 2521 | 147 | 429 | 1925 | 0 | 98 | 213 | 34 | 426 | 6 | 33 | 0 | 985 | 66 | 5 | -
-x | 3 | 2089 | 2090 | 152 | 394 | 1550 | 0 | 97 | 298 | 35 | 335 | 11 | 49 | 6 | 830 | 13 | 5 | -
+traced cold starts, medians (ms; busy_pct — all CPUs) | n | total | startup | run | runnable | sleep | io | busy_pct | bind | bind_cpu | astart | astart_cpu | aresume | gap_resume_first | first_at | first | first_cpu | ready_at | main_fonts
+---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+h | 6 | 2725 | 2725 | 164 | 473 | 2024 | 0 | 98 | 293 | 33 | 252 | 8 | 199 | 1 | 1048 | 37 | 6 | 1698 | 5
+base | 3 | 2370 | 2371 | 152 | 272 | 1915 | 0 | 98 | 398 | 30 | 18 | 8 | 330 | 0 | 956 | 130 | 5 | - | 5
+x | 3 | 2668 | 2668 | 158 | 466 | 2005 | 0 | 98 | 440 | 28 | 145 | 14 | 66 | 1 | 1101 | 16 | 5 | - | 0
