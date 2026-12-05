@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -180,8 +181,12 @@ fun HomeSearchBar(
         }
     }
 
+    // Докато разгънатото е показано (и по време на прехода), прибраното поле не се рисува: „хапчето“ на
+    // разгънатото тръгва точно от мястото му, а фонът се появява с преливане — иначе отдолу
+    // прозира второ поле. Мястото му се мери както преди (graphicsLayer не мести нищо).
     SearchBar(
-        state = state, inputField = inputField, modifier = modifier.fillMaxWidth(),
+        state = state, inputField = inputField,
+        modifier = modifier.fillMaxWidth().graphicsLayer { alpha = if (state.currentValue == SearchBarValue.Expanded) 0f else 1f },
         colors = SearchBarDefaults.colors(containerColor = pill, inputFieldColors = fieldColors),
     )
     // Разгърнато — върху обичайния фон на екраните, полето — със същото „хапче“ най-горе.
