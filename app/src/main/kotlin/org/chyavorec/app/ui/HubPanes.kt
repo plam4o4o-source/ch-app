@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
@@ -37,6 +38,7 @@ import org.chyavorec.app.ui.screens.my.HistoryScreen
 import org.chyavorec.app.ui.screens.my.LoansScreen
 import org.chyavorec.app.ui.screens.my.MembershipScreen
 import org.chyavorec.app.ui.screens.my.ProfileScreen
+import org.chyavorec.app.ui.screens.my.WantToReadScreen
 import org.chyavorec.app.ui.screens.settings.AboutAppScreen
 import org.chyavorec.app.ui.screens.settings.NotificationSettingsScreen
 import org.chyavorec.app.ui.screens.settings.PrivacyScreen
@@ -104,9 +106,12 @@ internal fun HubPaneDetail(route: String, close: () -> Unit, actions: HubPaneAct
             LoansScreen(close, onLogin = a.onLogin, onOpenBook = { a.navigate(Routes.book(it, personal = true)) }, onOpenHistory = { a.navigate(Routes.HISTORY) })
         }
         Routes.HISTORY -> UnlockGate(close) { HistoryScreen(close, a.navigate, onLogin = a.onLogin) }
+        // Като другите раздели на „Моето“ — в панела; книгата от него — над него в панела (виж ListDetail).
+        Routes.WANT_TO_READ -> WantToReadScreen(close, a.navigate)
         Routes.MEMBERSHIP -> MembershipScreen(close, onLogin = a.onLogin)
         Routes.PROFILE -> ProfileScreen(close)
         Routes.NOTIFICATIONS -> NotificationSettingsScreen(close)
+        else -> if (route.startsWith("book/")) PaneDetail(route, close, a.navigate, a.openLink)
     }
 }
 
@@ -122,6 +127,26 @@ internal fun HubPaneDetail(route: String, close: () -> Unit, actions: HubPaneAct
 @Composable
 internal fun HubPanePlaceholder(hub: String) {
     val mine = hub == Routes.MY
+    PanePlaceholder(
+        icon = if (mine) FolkIcons.Books else FolkIcons.Chitalishte,
+        motif = if (mine) FolkMotif.RHOMBUS else FolkMotif.ROSETTE,
+        band = if (mine) ShevitsaMotif.RHOMBUS else ShevitsaMotif.ROSETTE,
+        hint = stringResource(if (mine) R.string.hub_pane_hint_my else R.string.hub_pane_hint),
+    )
+}
+
+/**
+ * Каталогът на широк екран, докато няма избрана книга: резултатите вляво (а не разтеглени по целия
+ * таблет), отдясно — същият тих знак (книга в ромб) и подсказка къде ще се отвори книгата.
+ */
+@Composable
+internal fun CatalogPanePlaceholder() {
+    PanePlaceholder(FolkIcons.Catalog, FolkMotif.RHOMBUS, ShevitsaMotif.RHOMBUS, stringResource(R.string.catalog_pane_hint))
+}
+
+/** Празният десен панел: плочка-знак, ред подсказка и къса бледа лента шевица. */
+@Composable
+private fun PanePlaceholder(icon: ImageVector, motif: FolkMotif, band: ShevitsaMotif, hint: String) {
     Surface(color = MaterialTheme.colorScheme.surface, modifier = Modifier.fillMaxSize()) {
         Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
             Column(
@@ -130,20 +155,19 @@ internal fun HubPanePlaceholder(hub: String) {
                 verticalArrangement = Arrangement.Center,
             ) {
                 FolkIconPlate(
-                    if (mine) FolkIcons.Books else FolkIcons.Chitalishte,
-                    if (mine) FolkMotif.RHOMBUS else FolkMotif.ROSETTE,
+                    icon, motif,
                     Modifier.clearAndSetSemantics { }, size = 72.dp,
                     container = MaterialTheme.colorScheme.surfaceContainerHigh, content = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    stringResource(if (mine) R.string.hub_pane_hint_my else R.string.hub_pane_hint),
+                    hint,
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                 )
                 Spacer(Modifier.height(20.dp))
                 ShevitsaStrip(
-                    if (mine) ShevitsaMotif.RHOMBUS else ShevitsaMotif.ROSETTE,
+                    band,
                     LocalExtendedColors.current.gold.copy(alpha = PLACEHOLDER_BAND_ALPHA),
                     Modifier.width(96.dp).height(10.dp),
                 )

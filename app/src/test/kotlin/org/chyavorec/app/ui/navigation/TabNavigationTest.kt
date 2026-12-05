@@ -237,6 +237,26 @@ class TabNavigationTest {
         assertEquals(Routes.book(624, personal = true), detailOf(Routes.WANT_TO_READ))
     }
 
+    /** „Моите книги“ на таблет: „Искам да прочета“ — в панела на „Моето“, както другите му раздели; на телефон — над него. */
+    @Test fun twoPaneWantToReadLinkOpensInTheMyPane() {
+        start()
+        link(DeepLinks.WANT_TO_READ, twoPane = true)
+        assertEquals(listOf("home", "my"), stack())
+        assertEquals(Routes.WANT_TO_READ, detailOf(Routes.MY))
+        link(DeepLinks.WANT_TO_READ)
+        assertEquals(listOf("home", "my", "want-to-read"), stack())
+        assertEquals(null, detailOf(Routes.MY))
+    }
+
+    /** Книга от раздел на „Моето“ (списъка, заетите) — в панела над него; другите екрани — не. */
+    @Test fun myPaneAcceptsItsSectionsAndBooks() {
+        assertTrue(ListDetail.accepts(Routes.MY, Routes.WANT_TO_READ))
+        assertTrue(ListDetail.accepts(Routes.MY, Routes.book(624, personal = true)))
+        assertTrue(!ListDetail.accepts(Routes.MY, Routes.LOGIN))
+        assertTrue(!ListDetail.accepts(Routes.MY, Routes.article("A")))
+        assertTrue(ListDetail.accepts(Routes.WANT_TO_READ, Routes.book(624, personal = true)))
+    }
+
     /** Връзка към самия раздел не връща избраната преди книга (както не връща стария подстек). */
     @Test fun twoPaneTabLinkDropsTheOldSelection() {
         start()

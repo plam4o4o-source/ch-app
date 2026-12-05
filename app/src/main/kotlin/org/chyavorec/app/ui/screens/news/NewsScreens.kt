@@ -40,6 +40,13 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.runtime.SideEffect
+import androidx.compose.foundation.ExperimentalFoundationApi
+import org.chyavorec.app.ui.components.listColumns
+import org.chyavorec.app.ui.components.windowHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.filled.Bookmark
@@ -110,6 +117,8 @@ import org.chyavorec.app.ui.components.rememberTabContentReady
 import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.windowWidth
+import org.chyavorec.app.ui.components.ReadingMaxWidth
+import org.chyavorec.app.ui.components.centredColumn
 import org.chyavorec.app.ui.components.animateEntrance
 import org.chyavorec.app.ui.components.sharedElementKey
 import org.chyavorec.app.ui.components.ConnectedButtonGroup
@@ -143,6 +152,8 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
     val ui by vm.ui.collectAsStateWithLifecycle()
     val scroll = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     val listState = rememberLazyListState()
+    // Мрежата с карти на таблет (виж NewsGrid) — със същите записи; мястото се пренася (KeepNewsPlace).
+    val gridState = rememberLazyGridState()
     // Смяна на раздел: в първия кадър — лентата, сегментите, търсенето и филтрите, новините — в следващия
     // (виж rememberTabContentReady; списъкът помни мястото си — състоянието му е тук, над отлагането).
     val listReady = rememberTabContentReady()
@@ -167,7 +178,10 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
     TabReselectEffect(Routes.NEWS) {
         scroll.state.heightOffset = 0f
         scroll.state.contentOffset = 0f
-        if (!calendar) listState.animateScrollToItem(0)
+        if (!calendar) {
+            listState.animateScrollToItem(0)
+            gridState.animateScrollToItem(0)
+        }
     }
     val segments: @Composable () -> Unit = { NewsSegments(calendar, onSelect = { tick(); selectedCalendar = it }) }
     val keyboard = LocalSoftwareKeyboardController.current
@@ -243,28 +257,58 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
                     // търсенето или опресняването не прекомпозира видимите редове наново.
                     val featured = ui.filter.query.isBlank() && !ui.filter.favoritesOnly
                     val favoriteIds = ui.favoriteIds
-                    LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
-                        itemsIndexed(
-                            list, key = { _, a -> a.id },
-                            contentType = { index, _ -> if (index == 0 && featured) "featured" else "row" },
-                        ) { index, a ->
-                            if (index == 0 && featured) {
-                                FeaturedNews(a, onClick = { navigate(Routes.article(a.id)) })
-                            } else {
-                                val saved = a.id in favoriteIds
-                                NewsRow(
-                                    a,
-                                    onClick = { navigate(Routes.article(a.id)) },
-                                    isFavorite = saved,
-                                    onToggleFavorite = { toggleFavorite(a, saved) },
-                                    modifier = Modifier.animateItem().animateEntrance(index),
-                                )
+                    // Таблет: карти в две-три колони (по ширината на самия списък — до отворена статия
+                    // отдясно той е тесен и пак е в една). Телефонът (и хоризонтално) — списъкът както досега.
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        val columns = listColumns(maxWidth, windowWidth(), windowHeight())
+                        KeepNewsPlace(columns > 1, listState, gridState)
+                        if (columns > 1) {
+                            NewsGrid(
+                                list, featured, favoriteIds, columns, maxWidth, gridState,
+                                onOpen = { a -> navigate(Routes.article(a.id)) },
+                                onToggleFavorite = toggleFavorite,
+                            )
+                            return@BoxWithConstraints
+                        }
+                        LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
+                            itemsIndexed(
+                                list, key = { _, a -> a.id },
+                                contentType = { index, _ -> if (index == 0 && featured) "featured" else "row" },
+                            ) { index, a ->
+                                if (index == 0 && featured) {
+                                    FeaturedNews(a, onClick = { navigate(Routes.article(a.id)) })
+                                } else {
+                                    val saved = a.id in favoriteIds
+                                    NewsRow(
+                                        a,
+                                        onClick = { navigate(Routes.article(a.id)) },
+                                        isFavorite = saved,
+                                        onToggleFavorite = { toggleFavorite(a, saved) },
+                                        modifier = Modifier.animateItem().animateEntrance(index),
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
         }
+    }
+}
+
+/**
+ * Смяна между списъка и мрежата (отворена или затворена статия отдясно, завъртане): новата
+ * подредба започва от същата новина — преди първото си измерване, без скок в следващия кадър.
+ */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun KeepNewsPlace(grid: Boolean, list: LazyListState, gridState: LazyGridState) {
+    val shown = remember { booleanArrayOf(grid) }
+    SideEffect {
+        if (shown[0] == grid) return@SideEffect
+        shown[0] = grid
+        if (grid) gridState.requestScrollToItem(list.firstVisibleItemIndex)
+        else list.requestScrollToItem(gridState.firstVisibleItemIndex)
     }
 }
 
@@ -339,7 +383,7 @@ private fun FeaturedNews(a: NewsArticle, onClick: () -> Unit) {
 
 /** Категория · дата. Текстът се запомня за новината — не се форматира наново при всяко превъртане. */
 @Composable
-private fun MetaLine(category: String?, publishedAtMillis: Long?) {
+internal fun MetaLine(category: String?, publishedAtMillis: Long?) {
     val context = LocalContext.current
     // Разделът е от сайта — на английски познатите се превеждат.
     val labels = rememberDataLabels()
@@ -454,14 +498,16 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                         // Един запис в кеша с картата в „Новини“ и на началния екран (същият адрес) — също
                         // RGB_565; в пълно качество е в прегледа на цял екран (докосване). Паралаксът е след
                         // изрязването — снимката се движи в рамката си; при намалено движение — без него.
+                        // На широк екран — в колоната на текста (в средата), не 16:10 през целия таблет.
                         SiteImage(
-                            hero, width = windowWidth() - 32.dp, contentDescription = a.title, thumbnail = true,
-                            modifier = Modifier.padding(horizontal = 16.dp).sharedElementKey("news-${a.id}").fillMaxWidth().aspectRatio(16f / 10f).clip(MaterialTheme.shapes.large)
+                            hero, width = minOf(windowWidth(), ReadingMaxWidth) - 32.dp, contentDescription = a.title, thumbnail = true,
+                            modifier = Modifier.centredColumn(ReadingMaxWidth).padding(horizontal = 16.dp).sharedElementKey("news-${a.id}").fillMaxWidth().aspectRatio(16f / 10f).clip(MaterialTheme.shapes.large)
                                 .clickable(onClickLabel = stringResource(R.string.a11y_open_photo), role = Role.Image) { navigate(viewer(gallery.indexOf(hero))) }
                                 .then(if (reduced) Modifier else Modifier.heroParallax(reading)),
                         )
                     }
-                    Column(Modifier.padding(horizontal = 20.dp, vertical = 16.dp).widthIn(max = 720.dp)) {
+                    // Текстът — в колона до ~680 dp в средата на широкия екран (на телефон — цялата ширина).
+                    Column(Modifier.centredColumn(ReadingMaxWidth).padding(horizontal = 20.dp, vertical = 16.dp)) {
                         MetaLine(a.category, a.publishedAtMillis)
                         Spacer(Modifier.height(6.dp))
                         Text(
@@ -501,8 +547,8 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                     val extra = gallery.filter { it != a.imageUrl }
                     if (extra.isNotEmpty()) {
                         Text(stringResource(R.string.article_gallery), style = MaterialTheme.typography.titleLarge,
-                            modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp).semantics { heading() })
-                        LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                            modifier = Modifier.centredColumn(ReadingMaxWidth).padding(horizontal = 20.dp, vertical = 8.dp).semantics { heading() })
+                        LazyRow(Modifier.centredColumn(ReadingMaxWidth), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             itemsIndexed(extra) { i, url ->
                                 SiteImage(url, width = 150.dp, contentDescription = detail.galleryAlts[url] ?: stringResource(R.string.photo_n, i + 1), thumbnail = true,
                                     modifier = Modifier.size(150.dp, 112.dp).clip(MaterialTheme.shapes.small).clickable { navigate(viewer(gallery.indexOf(url))) })
