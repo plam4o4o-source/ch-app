@@ -20,15 +20,21 @@ against main c71e82e8 = release 1.2.45 (`app-base.apk`, org.chyavorec.app.b). No
 - `w27w33` / `w27w36x` (`shots/widget/`): 2 the main widget of 1.2.46 and of 1.2.45 pinned from their Settings;
   the device clock set to Tue 07:59:30 (with the alarm's own broadcast), Tue 16:29:35 (clock jump only), Wed
   15:59:40 (broadcast), Wed 16:29:30 (jump only); both widget lines polled every ~2 s (`WFAST` lines in summary.txt).
+- Run 2: `w27j33` / `w27j36x` (`tour/join2/`): the form typed, kind minor / org / minor with the parent, light and dark,
+  with NO send tap at all (run 1 showed the send tap crashes the app). `w27w33` / `w27w36x` again, with an isolated
+  A/B: run 1 showed that with both versions alive the system delivers the 1.2.45 alarm together with the 1.2.46 one,
+  so now one version is force-stopped (its alarms cancelled) while the other is watched (`new-only-*`, `base-only-*`).
 
 ## Runs and parts
 
-debug/w27-check (runs in runs.txt, latest 47571281703 @ 63a6c1a). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets; frames/ = frames of screen recordings. The wave 26 check: [../v144check/index.md](../v144check/index.md).
+debug/w27-check (runs in runs.txt, latest 47576092266 @ f599872). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets; frames/ = frames of screen recordings. The wave 26 check: [../v144check/index.md](../v144check/index.md).
 
 | part | status |
 |---|---|
 | w27a33 | COMPLETE; part=w27a33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
 | w27a36x | COMPLETE; part=w27a36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w27j33 | COMPLETE; part=w27j33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
+| w27j36x | COMPLETE; part=w27j36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w27t33 | COMPLETE; part=w27t33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
 | w27t36x | COMPLETE; part=w27t36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w27w33 | COMPLETE; part=w27w33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
@@ -616,6 +622,167 @@ app pids seen: ['4435', '5637', '6304', '6820', '7350', '7842', '8339', '8926', 
 CRASHES: 7 block(s) {'FATAL': 6, 'ANR': 1} → crashes.txt
 ```
 
+## w27j33
+
+```
+part w27j33; APK: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+base APK: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest) size 4760402 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+installed:  versionCode=2000600 minSdk=26 targetSdk=37  versionName=1.2.46 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5156 ms
+## 3e. „Стани член“ (run 2, NO send tap): fields typed, kind adult → minor (parent field) → org (org field) → minor; light and dark
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+IME now: org.pc.helper/.Ime
+CAP join2/50-fields-top: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1732|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1930|FIELD [0888000000] focused=false y=2128|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1195|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1393|FIELD [0888000000] focused=false y=1591|FIELD [test@] focused=true y=1789|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=334|FIELD [с. Яворец, ул. Тестова 1] focused=false y=532|FIELD [0888000000] focused=false y=730|FIELD [test@] focused=true y=928|FIELD [] focused=false y=1706|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=407|FIELD [с. Яворец, ул. Тестова 1] focused=false y=605|FIELD [0888000000] focused=false y=803|FIELD [test@] focused=true y=1001|FIELD [] focused=false y=1779|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
+JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=655|FIELD [с. Яворец, ул. Тестова 1] focused=false y=853|FIELD [0888000000] focused=false y=1051|FIELD [test@] focused=false y=1249|FIELD [Родител Тестов] focused=true y=2027|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+CAP join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални — 
+CAP join2/62-dark-2: targets=13 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+CAP join2/63-dark-3: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=20 ellipsized=0 | 0888000000 · test@ · Имейл (ако имаш) · ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен 
+JOIN dark: FIELD [0888000000] focused=false y=296|FIELD [test@] focused=false y=341|FIELD [Родител Тестов] focused=true y=1119|FIELD [] focused=false y=1897|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,2285][1038,2400]
+JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part
+W27C w27j33 (API 33): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W27C w27j33 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 3661 мс, последен 3661 мс | Пълно показване: медиана 3661 мс, последно 3661 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 3661 мс, последен 3661 мс" text="Пълно показване: медиана 3661 мс, последно 3661 мс" text="Няма записани грешки." content-desc=
+APP W/E lines (pids ['5156']): 8 in 8 groups
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       1  W/Parcel: Expecting binder but got null!
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       1  W/Gralloc4: allocator #.x is not supported
+       1  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#d#a#-#ec-#bd#-#-#b#b#bd#, generation=#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5156']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 16
+   skipped-frames events=16 max=92 total=898
+== Davey: 33
+   davey events=33 max=2814ms median=894ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w27j36x
+
+```
+part w27j36x; APK: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+base APK: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest) size 4760402 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+installed:  versionCode=2000600 minSdk=26 targetSdk=37  versionName=1.2.46 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 6857 ms
+## 3e. „Стани член“ (run 2, NO send tap): fields typed, kind adult → minor (parent field) → org (org field) → minor; light and dark
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+IME now: org.pc.helper/.Ime
+CAP join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1667|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1865|FIELD [0888000000] focused=false y=2063|FIELD [test@] focused=true y=2261|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1161|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1359|FIELD [0888000000] focused=false y=1557|FIELD [test@] focused=true y=1755|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=409|FIELD [0888000000] focused=false y=607|FIELD [test@] focused=true y=805|FIELD [] focused=false y=1583|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=293|FIELD [с. Яворец, ул. Тестова 1] focused=false y=491|FIELD [0888000000] focused=false y=689|FIELD [test@] focused=true y=887|FIELD [] focused=false y=1665|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
+JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=480|FIELD [с. Яворец, ул. Тестова 1] focused=false y=678|FIELD [0888000000] focused=false y=876|FIELD [test@] focused=false y=1074|FIELD [Родител Тестов] focused=true y=1852|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+CAP join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални — 
+CAP join2/62-dark-2: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+CAP join2/63-dark-3: targets=15 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=18 ellipsized=0 | test@ · ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация · Родител Тестов
+JOIN dark: FIELD [test@] focused=false y=231|FIELD [Родител Тестов] focused=true y=906|FIELD [] focused=false y=1684|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,2072][1038,2336]
+JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part
+W27C w27j36x (API 36): FATAL(any process)=0 of the app=0 ANR=1; FATAL lines 0, ANR lines 2, app process deaths 0
+W27C w27j36x app FATAL blocks: 0; ANR of the app: 0
+12-05 22:26:55.334   633  2560 E ActivityManager: ANR in com.google.android.gms.persistent
+12-05 22:26:55.334   633  2560 E ActivityManager: PID: 1356
+12-05 22:26:55.334   633  2560 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+--
+12-05 22:28:16.872   633  4514 E ActivityManager: ANR in com.google.android.gms.persistent
+12-05 22:28:16.872   633  4514 E ActivityManager: PID: 2926
+12-05 22:28:16.872   633  4514 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2349 мс, последен 2349 мс | Пълно показване: медиана 2349 мс, последно 2349 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2349 мс, последен 2349 мс" text="Пълно показване: медиана 2349 мс, последно 2349 мс" text="Няма записани грешки." content-desc=
+APP W/E lines (pids ['3752']): 138 in 22 groups
+      40  W/Codec2Client: query -- param skipped: index = #.
+      33  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      11  E/MediaCodec: Media Quality Service not found.
+      11  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      11  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       9  W/HWUI: Image decoding logging dropped!
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       1  W/HWUI: Unknown dataspace #
+       1  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#eb#e#-b#e#-#-a#-ad#eb#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object t#.u(java.lang.Object)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@fc#daec
+       1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#efbe#e
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3752']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 16
+   skipped-frames events=16 max=126 total=865
+== Davey: 34
+   davey events=34 max=2874ms median=1200ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 2 block(s) {'ANR': 2} → crashes.txt
+```
+
 ## w27t33
 
 ```
@@ -855,7 +1022,7 @@ CRASHES: 0 block(s)  → crashes.txt
 ```
 part w27w33; APK: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
 base APK: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest) size 4760402 bytes
-host: 4 cpu, 15700 MB RAM
+host: 4 cpu, 15982 MB RAM
 android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
@@ -866,7 +1033,7 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 2902 ms
+first-install catalogue results after 3486 ms
 launcher: com.google.android.apps.nexuslauncher
 ## 2a. Install 1.2.45 (main c71e82e8) as org.chyavorec.app.b next to 1.2.46
 BASE:  versionCode=2000500 minSdk=26 targetSdk=37  versionName=1.2.45 
@@ -874,110 +1041,148 @@ BASE:  versionCode=2000500 minSdk=26 targetSdk=37  versionName=1.2.45
 ## 2b. The main widget of each version pinned from its Settings
 PIN main-new dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets" text="Touch &amp; hold the widget to move it around the home screen" content-desc="Chitalishte Yavorets" text="Chitalishte Yavorets" text="Scan" text="Catalogue" text="2 books to return" text="in 3 days" text="Oct 15" text="Next event" text="Literary evening" text="Octobe
 WIDGET 10-main-new: found after 0 page swipe(s) from the first home page; night: Night mode: no
-WIDGET 10-main-new: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · пон. 08:00|Читалище · Затворено · отваря в понеделник в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 
+WIDGET 10-main-new: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · утре 08:00|Читалище · Затворено · отваря утре в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игн
 WIDGET 10-main-new: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.ChitalishteWidgetReceiver  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetRecei
 PIN main-base dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets" text="Touch &amp; hold the widget to move it around the home screen" content-desc="Chitalishte Yavorets" text="Chitalishte Yavorets" text="Scan" text="Catalogue" text="2 books to return" text="in 3 days" text="Oct 15" text="Next event" text="Literary evening" text="Octobe
 WIDGET 11-both: found after 0 page swipe(s) from the first home page; night: Night mode: no
-WIDGET 11-both: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · пон. 08:00|Читалище · Затворено · отваря в понеделник в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 
+WIDGET 11-both: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · утре 08:00|Читалище · Затворено · отваря утре в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игн
 WIDGET 11-both: bound ids [id=2 id=3 ]; providers:  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.ChitalishteWidgetReceiver  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetRecei
-WPAGE: page 1 from the first: org.chyavorec.app=[Затворено · пон. 08:00] org.chyavorec.app.b=[Затворено · пон. 08:00]
-timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-05 23:43 EET
+WPAGE: page 1 from the first: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-12-06 00:32 EET
 ## 2-tue-0800. Device clock → 120107592026.30 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 080215 (no app UI touched)
-device date now: Tue Dec  1 07:59:32 EET 2026
+device date now: Tue Dec  1 07:59:33 EET 2026
 WLINE tue-0800 right after the clock change (Tue 07:59:39): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
 nudge org.chyavorec.app (the alarm's own broadcast): Broadcast completed: result=0
 nudge org.chyavorec.app.b: Broadcast completed: result=0
 WLINE tue-0800 after the nudge (07:59:44): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
-ALARM tue-0800-start:  RTC #1: Alarm{dd3bb46 type 1 origWhen 1796104791670 whenElapsed 394831 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 07:59:51.670 window=+9s330ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+6s500ms maxWhenElapsed=+15s830ms| RTC #3: Alarm{ecfe6a3 type 1 origWhen 1796104801000 whenElapsed 404161 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 08:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+15s830ms maxWhenElapsed=+2m15s830ms|
+ALARM tue-0800-start:  RTC #1: Alarm{8b6f45f type 1 origWhen 1796104791732 whenElapsed 386667 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 07:59:51.732 window=+9s268ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+6s615ms maxWhenElapsed=+15s883ms| RTC #3: Alarm{abc8998 type 1 origWhen 1796104801000 whenElapsed 395935 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 08:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+15s883ms maxWhenElapsed=+2m15s883ms|
 WFAST tue-0800 07:59:45: org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
-WFAST tue-0800 07:59:59: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]  ← CHANGED
-ALARM tue-0800-075959:  RTC #22: Alarm{a285032 type 1 origWhen 1796133001000 whenElapsed 28604161 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m57s443ms maxWhenElapsed=+7h59m57s443ms| RTC #23: Alarm{2470f00 type 1 origWhen 1796133601000 whenElapsed 29204161 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h59m57s443ms maxWhenElapsed=+8h9m57s443ms|
+WFAST tue-0800 08:00:00: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]  ← CHANGED
+ALARM tue-0800-080000:  RTC #23: Alarm{446c6f8 type 1 origWhen 1796133001000 whenElapsed 28595935 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m57s432ms maxWhenElapsed=+7h59m57s432ms| RTC #25: Alarm{184e236 type 1 origWhen 1796133601000 whenElapsed 29195935 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h59m57s432ms maxWhenElapsed=+8h9m57s432ms|
 WFAST tue-0800 08:00:11: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST tue-0800 08:00:35: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST tue-0800 08:00:36: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
 WFAST tue-0800 08:01:00: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
 WFAST tue-0800 08:01:25: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST tue-0800 08:01:49: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST tue-0800 08:02:13: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WLINE tue-0800 end (08:02:16): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST tue-0800 08:01:50: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST tue-0800 08:02:15: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WLINE tue-0800 end (08:02:18): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
 ## 2-tue-1630. Device clock → 120116292026.35 (Europe/Sofia), none; the widget lines polled every ~2 s until 163215 (no app UI touched)
 device date now: Tue Dec  1 16:29:37 EET 2026
 WLINE tue-1630 right after the clock change (Tue 16:29:43): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-ALARM tue-1630-start:  RTC #3: Alarm{79074a2 type 1 origWhen 1796135390056 whenElapsed 557062 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:29:50.056 window=+10s944ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s421ms maxWhenElapsed=+16s365ms| RTC #6: Alarm{bc5f18f type 1 origWhen 1796135401000 whenElapsed 568006 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+16s365ms maxWhenElapsed=+2m16s365ms|
+ALARM tue-1630-start:  RTC #2: Alarm{cadfab4 type 1 origWhen 1796135390075 whenElapsed 550893 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:29:50.075 window=+10s925ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s581ms maxWhenElapsed=+16s506ms| RTC #4: Alarm{c069923 type 1 origWhen 1796135401000 whenElapsed 561818 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+16s506ms maxWhenElapsed=+2m16s506ms|
 WFAST tue-1630 16:29:44: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST tue-1630 16:30:01: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
-ALARM tue-1630-163001:  RTC #21: Alarm{fc4d47e type 1 origWhen 1796161801000 whenElapsed 26968006 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m56s633ms maxWhenElapsed=+7h29m56s633ms| RTC #24: Alarm{7270a2c type 1 origWhen 1796162401000 whenElapsed 27568006 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h29m56s633ms maxWhenElapsed=+7h39m56s633ms|
-WFAST tue-1630 16:30:09: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST tue-1630 16:30:02: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
+ALARM tue-1630-163002:  RTC #23: Alarm{e4b0cbb type 1 origWhen 1796161801000 whenElapsed 26961818 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m56s340ms maxWhenElapsed=+7h29m56s340ms| RTC #26: Alarm{aa2cd31 type 1 origWhen 1796162401000 whenElapsed 27561819 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h29m56s341ms maxWhenElapsed=+7h39m56s341ms|
+WFAST tue-1630 16:30:10: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
 WFAST tue-1630 16:30:34: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST tue-1630 16:30:58: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST tue-1630 16:31:23: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST tue-1630 16:31:47: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST tue-1630 16:32:11: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST tue-1630 16:30:59: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST tue-1630 16:31:24: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST tue-1630 16:31:48: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST tue-1630 16:32:13: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
 WLINE tue-1630 end (16:32:16): org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-## 2-wed-1600. Device clock → 120215592026.40 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 160215 (no app UI touched)
-device date now: Wed Dec  2 15:59:43 EET 2026
-WLINE wed-1600 right after the clock change (Wed 15:59:49): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+## 2c. Isolated A/B (run 2): with both versions alive, the system batches the 1.2.45 alarm with the 1.2.46 one. Now only ONE version runs: the other is force-stopped (that cancels its alarms; its widget stays as it was)
+WPAGE: page 1 from the first: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+only org.chyavorec.app: alarms of org.chyavorec.app.b after force-stop: 0
+## 2-new-only-wed-0800. Device clock → 120207592026.30 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 080215 (no app UI touched)
+device date now: Wed Dec  2 07:59:33 EET 2026
+WLINE new-only-wed-0800 right after the clock change (Wed 07:59:39): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
 nudge org.chyavorec.app (the alarm's own broadcast): Broadcast completed: result=0
+WLINE new-only-wed-0800 after the nudge (07:59:44): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
+ALARM new-only-wed-0800-start:  RTC #1: Alarm{b7fd395 type 1 origWhen 1796191191881 whenElapsed 734389 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 07:59:51.881 window=+9s119ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+6s570ms maxWhenElapsed=+15s689ms| RTC #5: Alarm{e9ed3e4 type 1 origWhen 1796191201000 whenElapsed 743507 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 08:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+15s688ms maxWhenElapsed=+2m15s688ms|
+WFAST new-only-wed-0800 07:59:45: org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST new-only-wed-0800 08:00:00: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]  ← CHANGED
+ALARM new-only-wed-0800-080000:  RTC #24: Alarm{8655397 type 1 origWhen 1796219401000 whenElapsed 28943508 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m57s447ms maxWhenElapsed=+7h59m57s447ms| RTC #25: Alarm{d42356d type 1 origWhen 1796220001000 whenElapsed 29543508 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h59m57s447ms maxWhenElapsed=+8h9m57s447ms|
+WFAST new-only-wed-0800 08:00:11: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:00:36: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:01:00: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:01:25: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:01:50: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:02:14: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WLINE new-only-wed-0800 end (08:02:17): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+## 2-new-only-wed-1630. Device clock → 120216292026.35 (Europe/Sofia), none; the widget lines polled every ~2 s until 163215 (no app UI touched)
+device date now: Wed Dec  2 16:29:39 EET 2026
+WLINE new-only-wed-1630 right after the clock change (Wed 16:29:45): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
+ALARM new-only-wed-1630-start:  RTC #1: Alarm{b731451 type 1 origWhen 1796221790818 whenElapsed 898391 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:29:50.818 window=+10s182ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+4s430ms maxWhenElapsed=+14s612ms| RTC #3: Alarm{dda0124 type 1 origWhen 1796221801000 whenElapsed 908574 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+14s613ms maxWhenElapsed=+2m14s613ms|
+WFAST new-only-wed-1630 16:29:46: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST new-only-wed-1630 16:30:01: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]  ← CHANGED
+ALARM new-only-wed-1630-163001:  RTC #1: Alarm{dda0124 type 1 origWhen 1796221801000 whenElapsed 908574 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=-2s851ms maxWhenElapsed=+1m57s149ms| RTC #23: Alarm{c6d9cca type 1 origWhen 1796248201000 whenElapsed 27308574 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m57s149ms maxWhenElapsed=+7h29m57s149ms|
+WFAST new-only-wed-1630 16:30:11: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST new-only-wed-1630 16:30:36: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST new-only-wed-1630 16:31:01: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST new-only-wed-1630 16:31:26: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST new-only-wed-1630 16:31:50: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST new-only-wed-1630 16:32:00: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
+ALARM new-only-wed-1630-163200:  RTC #21: Alarm{c6d9cca type 1 origWhen 1796248201000 whenElapsed 27308574 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h17m57s483ms maxWhenElapsed=+7h27m57s483ms| RTC #25: Alarm{98b895f type 1 origWhen 1796248801000 whenElapsed 27908574 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h27m57s483ms maxWhenElapsed=+7h37m57s483ms|
+WLINE new-only-wed-1630 end (16:32:16): org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WPAGE: page 1 from the first: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+## 2-base-only-thu-0800. Device clock → 120307592026.30 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 080315 (no app UI touched)
+device date now: Thu Dec  3 07:59:34 EET 2026
+WLINE base-only-thu-0800 right after the clock change (Thu 07:59:40): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
 nudge org.chyavorec.app.b: Broadcast completed: result=0
-WLINE wed-1600 after the nudge (15:59:54): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-ALARM wed-1600-start:  RTC #1: Alarm{16e6d28 type 1 origWhen 1796219996190 whenElapsed 722415 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 15:59:56.190 window=+4s810ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+692ms maxWhenElapsed=+5s502ms| RTC #4: Alarm{3ffe072 type 1 origWhen 1796220001000 whenElapsed 727224 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s501ms maxWhenElapsed=+2m5s501ms|
-WFAST wed-1600 15:59:55: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST wed-1600 16:00:00: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]  ← CHANGED
-ALARM wed-1600-160000:  RTC #11: Alarm{369df4d type 1 origWhen 1796221201000 whenElapsed 1927225 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:20:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+19m57s367ms maxWhenElapsed=+29m57s367ms| RTC #12: Alarm{356ff13 type 1 origWhen 1796221801000 whenElapsed 2527225 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:30:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+29m57s367ms maxWhenElapsed=+39m57s367ms|
-WFAST wed-1600 16:00:21: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:00:45: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:01:10: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:01:34: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:01:59: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WLINE wed-1600 end (16:02:16): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-## 2-wed-1630. Device clock → 120216292026.30 (Europe/Sofia), none; the widget lines polled every ~2 s until 163215 (no app UI touched)
-device date now: Wed Dec  2 16:29:33 EET 2026
-WLINE wed-1630 right after the clock change (Wed 16:29:40): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-ALARM wed-1630-start:  RTC #2: Alarm{692692 type 1 origWhen 1796221788377 whenElapsed 883989 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:29:48.377 window=+12s623ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7s625ms maxWhenElapsed=+20s248ms| RTC #4: Alarm{ef9a519 type 1 origWhen 1796221801000 whenElapsed 896612 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+20s248ms maxWhenElapsed=+2m20s248ms|
-WFAST wed-1630 16:29:40: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1630 16:30:00: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
-ALARM wed-1630-163000:  RTC #21: Alarm{f81d828 type 1 origWhen 1796248201000 whenElapsed 27296612 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m57s407ms maxWhenElapsed=+7h29m57s407ms| RTC #25: Alarm{575cee6 type 1 origWhen 1796248801000 whenElapsed 27896612 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h29m57s407ms maxWhenElapsed=+7h39m57s407ms|
-WFAST wed-1630 16:30:06: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST wed-1630 16:30:30: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST wed-1630 16:30:55: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST wed-1630 16:31:19: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST wed-1630 16:31:43: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST wed-1630 16:32:08: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WLINE wed-1630 end (16:32:18): org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-## 2c. If the two widgets are not on one page: the 1.2.45 widget's page for the same boundaries on Thursday
-both widgets were on one page — not needed
-timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 14:32 UTC
-device date now: Sat Dec  5 21:54:39 UTC 2026
+WLINE base-only-thu-0800 after the nudge (07:59:46): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
+ALARM base-only-thu-0800-start:  RTC #1: Alarm{ddbcad8 type 1 origWhen 1796277588815 whenElapsed 1094293 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 07:59:48.815 window=+12s185ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+2s36ms maxWhenElapsed=+14s221ms| RTC #4: Alarm{876d0a2 type 1 origWhen 1796277601000 whenElapsed 1106478 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 08:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+14s221ms maxWhenElapsed=+2m14s221ms|
+WFAST base-only-thu-0800 07:59:46: org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST base-only-thu-0800 08:00:02: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]  ← CHANGED
+ALARM base-only-thu-0800-080002:  RTC #23: Alarm{f1e84c9 type 1 origWhen 1796305801000 whenElapsed 29306478 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m55s864ms maxWhenElapsed=+7h59m55s864ms| RTC #24: Alarm{c7376ef type 1 origWhen 1796306401000 whenElapsed 29906478 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h59m55s864ms maxWhenElapsed=+8h9m55s864ms|
+WFAST base-only-thu-0800 08:00:12: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:00:37: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:01:02: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:01:27: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:01:52: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:02:17: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:02:41: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:03:06: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WLINE base-only-thu-0800 end (08:03:16): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+## 2-base-only-thu-1630. Device clock → 120316292026.35 (Europe/Sofia), none; the widget lines polled every ~2 s until 163315 (no app UI touched)
+device date now: Thu Dec  3 16:29:40 EET 2026
+WLINE base-only-thu-1630 right after the clock change (Thu 16:29:46): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
+ALARM base-only-thu-1630-start:  RTC #1: Alarm{75e3124 type 1 origWhen 1796308191246 whenElapsed 1320551 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 16:29:51.246 window=+9s754ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+3s734ms maxWhenElapsed=+13s488ms| RTC #3: Alarm{7475653 type 1 origWhen 1796308201000 whenElapsed 1330304 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+13s487ms maxWhenElapsed=+2m13s487ms|
+WFAST base-only-thu-1630 16:29:47: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST base-only-thu-1630 16:29:59: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
+ALARM base-only-thu-1630-162959:  RTC #21: Alarm{7f9e809 type 1 origWhen 1796334601000 whenElapsed 27730304 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m58s530ms maxWhenElapsed=+7h29m58s530ms| RTC #25: Alarm{6a3ac2f type 1 origWhen 1796335201000 whenElapsed 28330305 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-04 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h29m58s531ms maxWhenElapsed=+7h39m58s531ms|
+WFAST base-only-thu-1630 16:30:12: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:30:37: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:31:02: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:31:26: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:31:51: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:32:15: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:32:40: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:33:05: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WLINE base-only-thu-1630 end (16:33:17): org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-12-03 14:33 UTC
+device date now: Sat Dec  5 22:51:51 UTC 2026
 WIDGET 70-restored: found after 1 page swipe(s) from the first home page; night: Night mode: no
-WIDGET 70-restored: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · пон. 08:00|Читалище · Затворено · отваря в понеделник в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 
+WIDGET 70-restored: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [57 223 1023 809]; texts: Читалище Яворец|Затворено · утре 08:00|Читалище · Затворено · отваря утре в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игн
 WIDGET 70-restored: bound ids [id=2 id=3 ]; providers:  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.ChitalishteWidgetReceiver  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetRecei
 ## Z0. Crashes and ANRs of the whole part
 W27C w27w33 (API 33): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W27C w27w33 app FATAL blocks: 0; ANR of the app: 0
-contact sheets: 2 in sheets/
+contact sheets: 3 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 1810 мс, последен 1421 мс | Пълно показване: медиана 1924 мс, последно 1650 мс | Топъл старт · 2 | Първи кадър: медиана 436 мс, последен 620 мс | Насечени кадри по екрани | setti
-DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 1810 мс, последен 1421 мс" text="Пълно показване: медиана 1924 мс, последно 1650 мс" text="Топъл старт · 2" text="Първи кадър: медиана 436 мс, последен 620 мс" text="Насечени кадри по екрани" text="settings: 2,6 % от 39 кадъра · най-бавен 179 мс" text="CPU време на кадъра (без видеокартата): средно 199 мс, най-бавен 407 мс" text="home: 0,0 % от 388 кадъра · най-бавен 675 мс" text="CPU време на кадъра (без видеокартата): средно 248 мс, най-баве
-APP W/E lines (pids ['5911', '7824']): 17 in 8 groups
-       4  E/OpenGLRenderer: Unable to match the desired swap behavior.
-       2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
-       2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
-       2  W/Parcel: Expecting binder but got null!
-       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       2  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
-       2  W/Gralloc4: allocator #.x is not supported
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#-#-#c-a#f-#c#a#, generation=#)
-contact sheets: 3 in sheets/
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 1885 мс, последен 1498 мс | Пълно показване: медиана 2219 мс, последно 2165 мс | Топъл старт · 3 | Първи кадър: медиана 954 мс, последен 954 мс | Пълно показване: медиана 2671 мс
+DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 1885 мс, последен 1498 мс" text="Пълно показване: медиана 2219 мс, последно 2165 мс" text="Топъл старт · 3" text="Първи кадър: медиана 954 мс, последен 954 мс" text="Пълно показване: медиана 2671 мс, последно 2671 мс" text="Насечени кадри по екрани" text="settings: 15,0 % от 40 кадъра · най-бавен 208 мс" text="CPU време на кадъра (без видеокартата): средно 176 мс, най-бавен 464 мс" text="onboarding: 3,8 % от 53 кадъра · най-бавен 1177 мс" text="CPU време на кадъра
+APP W/E lines (pids ['5389', '7831', '17037']): 33 in 9 groups
+       6  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       4  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       4  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       4  W/Parcel: Expecting binder but got null!
+       4  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/Gralloc4: allocator #.x is not supported
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at android.content.res.AssetFileDescriptor a
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ebeefb-#-#c#c-#cd-#f#b#cbb#, generation=#)
+contact sheets: 4 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5911', '7824']
+app pids seen: ['5389', '7831', '17037']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 8
-   skipped-frames events=8 max=124 total=435
-== Davey: 15
-   davey events=15 max=3637ms median=961ms
+== Skipped: 15
+   skipped-frames events=15 max=68 total=662
+== Davey: 29
+   davey events=29 max=1596ms median=1014ms
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
@@ -988,7 +1193,7 @@ CRASHES: 0 block(s)  → crashes.txt
 ```
 part w27w36x; APK: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
 base APK: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest) size 4760402 bytes
-host: 4 cpu, 15982 MB RAM
+host: 4 cpu, 15983 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
@@ -999,136 +1204,176 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4579 ms
+first-install catalogue results after 5659 ms
 launcher: com.google.android.apps.nexuslauncher
 ## 2a. Install 1.2.45 (main c71e82e8) as org.chyavorec.app.b next to 1.2.46
 BASE:  versionCode=2000500 minSdk=26 targetSdk=37  versionName=1.2.45 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## 2b. The main widget of each version pinned from its Settings
-PIN main-new dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets" text="Touch &amp; hold the widget to move it around the home screen" content-desc="Chitalishte Yavorets widget, 4 wide by 2 high Due dates, the next event and a quick scan" content-desc="Chitalishte Yavorets" text="Читалище Яворец" text="Сканирай" text="Каталог" text="2 к
+PIN main-new dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets" text="Touch &amp; hold the widget to move it around the home screen" content-desc="Chitalishte Yavorets widget, 4 wide by 2 high Due dates, the next event and a quick scan" content-desc="Chitalishte Yavorets" text="Chitalishte Yavorets" text="Scan" text="Catalogue" text="
 WIDGET 10-main-new: found after 0 page swipe(s) from the first home page; night: Night mode: no
-WIDGET 10-main-new: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 223 1013 811]; texts: Читалище Яворец|Затворено · пон. 08:00|Читалище · Затворено · отваря в понеделник в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 
+WIDGET 10-main-new: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 223 1013 811]; texts: Читалище Яворец|Затворено · утре 08:00|Читалище · Затворено · отваря утре в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игн
 WIDGET 10-main-new: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.ChitalishteWidgetReceiver  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetRecei
 PIN main-base dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets" text="Touch &amp; hold the widget to move it around the home screen" content-desc="Chitalishte Yavorets widget, 4 wide by 2 high Due dates, the next event and a quick scan" content-desc="Chitalishte Yavorets" text="Chitalishte Yavorets" text="Scan" text="Catalogue" text="
 WIDGET 11-both: found after 0 page swipe(s) from the first home page; night: Night mode: no
-WIDGET 11-both: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 223 1013 811]; texts: Читалище Яворец|Затворено · пон. 08:00|Читалище · Затворено · отваря в понеделник в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 
+WIDGET 11-both: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 223 1013 811]; texts: Читалище Яворец|Затворено · утре 08:00|Читалище · Затворено · отваря утре в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игн
 WIDGET 11-both: bound ids [id=2 id=3 ]; providers:  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.ChitalishteWidgetReceiver  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetRecei
-WPAGE: page 1 from the first: org.chyavorec.app=[Затворено · пон. 08:00] org.chyavorec.app.b=[Затворено · пон. 08:00]
-timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-05 23:43 EET
+WPAGE: page 1 from the first: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-12-06 00:32 EET
 ## 2-tue-0800. Device clock → 120107592026.30 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 080215 (no app UI touched)
 device date now: Tue Dec  1 07:59:33 EET 2026
 WLINE tue-0800 right after the clock change (Tue 07:59:39): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
 nudge org.chyavorec.app (the alarm's own broadcast): Broadcast completed: result=0
 nudge org.chyavorec.app.b: Broadcast completed: result=0
-WLINE tue-0800 after the nudge (07:59:45): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
-ALARM tue-0800-start:  RTC #1: Alarm{df7396b type 1 origWhen 1796104791964 whenElapsed 475534 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 07:59:51.964 window=+9s36ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s822ms maxWhenElapsed=+14s858ms| RTC #4: Alarm{b5f6ae3 type 1 origWhen 1796104801000 whenElapsed 484570 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 08:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+14s858ms maxWhenElapsed=+2m14s858ms|
-WFAST tue-0800 07:59:46: org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
-WFAST tue-0800 08:00:01: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]  ← CHANGED
-ALARM tue-0800-080001:  RTC #20: Alarm{49a03e1 type 1 origWhen 1796133001000 whenElapsed 28684570 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m56s153ms maxWhenElapsed=+7h59m56s153ms| RTC #21: Alarm{3bf07c7 type 1 origWhen 1796133601000 whenElapsed 29284571 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h59m56s154ms maxWhenElapsed=+8h9m56s154ms|
+WLINE tue-0800 after the nudge (07:59:44): org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
+ALARM tue-0800-start:  RTC #3: Alarm{9a886d9 type 1 origWhen 1796104791749 whenElapsed 448524 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 07:59:51.749 window=+9s251ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+6s305ms maxWhenElapsed=+15s556ms| RTC #6: Alarm{9a33811 type 1 origWhen 1796104801000 whenElapsed 457776 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 08:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+15s557ms maxWhenElapsed=+2m15s557ms|
+WFAST tue-0800 07:59:45: org.chyavorec.app=[Затворено · днес 08:00] org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST tue-0800 08:00:01: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Затворено · днес 08:00]  ← CHANGED
+ALARM tue-0800-080001:  RTC #19: Alarm{7c4692a type 1 origWhen 1796133001000 whenElapsed 28657776 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m56s530ms maxWhenElapsed=+7h59m56s530ms| RTC #20: Alarm{b427cb8 type 1 origWhen 1796133601000 whenElapsed 29257776 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h59m56s530ms maxWhenElapsed=+8h9m56s530ms|
+WFAST tue-0800 08:00:04: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]  ← CHANGED
+ALARM tue-0800-080004:  RTC #20: Alarm{7c4692a type 1 origWhen 1796133001000 whenElapsed 28657776 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m53s333ms maxWhenElapsed=+7h59m53s333ms| RTC #21: Alarm{b427cb8 type 1 origWhen 1796133601000 whenElapsed 29257776 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h59m53s333ms maxWhenElapsed=+8h9m53s333ms|
 WFAST tue-0800 08:00:13: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
 WFAST tue-0800 08:00:38: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST tue-0800 08:01:04: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST tue-0800 08:01:30: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST tue-0800 08:01:56: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WLINE tue-0800 end (08:02:17): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST tue-0800 08:01:03: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST tue-0800 08:01:28: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST tue-0800 08:01:53: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WLINE tue-0800 end (08:02:16): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
 ## 2-tue-1630. Device clock → 120116292026.35 (Europe/Sofia), none; the widget lines polled every ~2 s until 163215 (no app UI touched)
 device date now: Tue Dec  1 16:29:38 EET 2026
-WLINE tue-1630 right after the clock change (Tue 16:29:44): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-ALARM tue-1630-start:  RTC #1: Alarm{22a5799 type 1 origWhen 1796135391013 whenElapsed 640010 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:29:51.013 window=+9s987ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s494ms maxWhenElapsed=+15s481ms| RTC #4: Alarm{49d7e6a type 1 origWhen 1796135401000 whenElapsed 649997 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+15s481ms maxWhenElapsed=+2m15s481ms|
+WLINE tue-1630 right after the clock change (Tue 16:29:45): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
+ALARM tue-1630-start:  RTC #1: Alarm{40e1d55 type 1 origWhen 1796135391021 whenElapsed 612372 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:29:51.021 window=+9s979ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s193ms maxWhenElapsed=+15s172ms| RTC #4: Alarm{50a50f8 type 1 origWhen 1796135401000 whenElapsed 622352 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+15s173ms maxWhenElapsed=+2m15s173ms|
 WFAST tue-1630 16:29:45: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST tue-1630 16:30:01: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
-ALARM tue-1630-163001:  RTC #20: Alarm{93c0515 type 1 origWhen 1796161801000 whenElapsed 27049997 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m56s496ms maxWhenElapsed=+7h29m56s496ms| RTC #22: Alarm{9d2ce1b type 1 origWhen 1796162401000 whenElapsed 27649997 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h29m56s496ms maxWhenElapsed=+7h39m56s496ms|
-WFAST tue-1630 16:30:12: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST tue-1630 16:30:38: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST tue-1630 16:30:01: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]  ← CHANGED
+ALARM tue-1630-163001:  RTC #1: Alarm{50a50f8 type 1 origWhen 1796135401000 whenElapsed 622352 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=-3s279ms maxWhenElapsed=+1m56s721ms| RTC #21: Alarm{ac6e9e6 type 1 origWhen 1796161801000 whenElapsed 27022351 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m56s720ms maxWhenElapsed=+7h29m56s720ms|
+WFAST tue-1630 16:30:12: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST tue-1630 16:30:37: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
+WFAST tue-1630 16:30:47: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
+ALARM tue-1630-163047:  RTC #20: Alarm{ac6e9e6 type 1 origWhen 1796161801000 whenElapsed 27022351 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-01 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m9s850ms maxWhenElapsed=+7h29m9s850ms| RTC #22: Alarm{1027e99 type 1 origWhen 1796162401000 whenElapsed 27622351 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h29m9s850ms maxWhenElapsed=+7h39m9s850ms|
 WFAST tue-1630 16:31:04: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST tue-1630 16:31:30: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST tue-1630 16:31:56: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WLINE tue-1630 end (16:32:17): org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-## 2-wed-1600. Device clock → 120215592026.40 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 160215 (no app UI touched)
-device date now: Wed Dec  2 15:59:42 EET 2026
-WLINE wed-1600 right after the clock change (Wed 15:59:49): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
+WFAST tue-1630 16:31:29: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST tue-1630 16:31:55: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+WLINE tue-1630 end (16:32:18): org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
+## 2c. Isolated A/B (run 2): with both versions alive, the system batches the 1.2.45 alarm with the 1.2.46 one. Now only ONE version runs: the other is force-stopped (that cancels its alarms; its widget stays as it was)
+WPAGE: page 1 from the first: org.chyavorec.app=[Затворено · утре 08:00]
+only org.chyavorec.app: alarms of org.chyavorec.app.b after force-stop: 0
+## 2-new-only-wed-0800. Device clock → 120207592026.30 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 080215 (no app UI touched)
+device date now: Wed Dec  2 07:59:34 EET 2026
+WLINE new-only-wed-0800 right after the clock change (Wed 07:59:40): org.chyavorec.app=[Затворено · днес 08:00]
 nudge org.chyavorec.app (the alarm's own broadcast): Broadcast completed: result=0
+WLINE new-only-wed-0800 after the nudge (07:59:45): org.chyavorec.app=[Затворено · днес 08:00]
+ALARM new-only-wed-0800-start:  RTC #1: Alarm{fcd7b9b type 1 origWhen 1796191192211 whenElapsed 809355 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 07:59:52.211 window=+8s789ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s951ms maxWhenElapsed=+14s740ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS| *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST new-only-wed-0800 07:59:46: org.chyavorec.app=[Затворено · днес 08:00]
+WFAST new-only-wed-0800 08:00:02: org.chyavorec.app=[Отворено до 16:30]  ← CHANGED
+ALARM new-only-wed-0800-080002:  RTC #20: Alarm{8b81e38 type 1 origWhen 1796219401000 whenElapsed 29018143 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 15:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h49m56s218ms maxWhenElapsed=+7h59m56s218ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS| *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST new-only-wed-0800 08:00:12: org.chyavorec.app=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:00:38: org.chyavorec.app=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:01:03: org.chyavorec.app=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:01:28: org.chyavorec.app=[Отворено до 16:30]
+WFAST new-only-wed-0800 08:01:54: org.chyavorec.app=[Отворено до 16:30]
+WLINE new-only-wed-0800 end (08:02:16): org.chyavorec.app=[Отворено до 16:30]
+## 2-new-only-wed-1630. Device clock → 120216292026.35 (Europe/Sofia), none; the widget lines polled every ~2 s until 163215 (no app UI touched)
+device date now: Wed Dec  2 16:29:37 EET 2026
+WLINE new-only-wed-1630 right after the clock change (Wed 16:29:43): org.chyavorec.app=[Затваря в 16:30]
+ALARM new-only-wed-1630-start:  RTC #2: Alarm{39f5b72 type 1 origWhen 1796221790400 whenElapsed 972312 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:29:50.400 window=+10s600ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s906ms maxWhenElapsed=+16s506ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS| *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST new-only-wed-1630 16:29:44: org.chyavorec.app=[Затваря в 16:30]
+WFAST new-only-wed-1630 16:30:00: org.chyavorec.app=[Затворено · утре 08:00]  ← CHANGED
+ALARM new-only-wed-1630-163000:  RTC #21: Alarm{9b5f17a type 1 origWhen 1796248201000 whenElapsed 27382912 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m57s248ms maxWhenElapsed=+7h29m57s248ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS| *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST new-only-wed-1630 16:30:11: org.chyavorec.app=[Затворено · утре 08:00]
+WFAST new-only-wed-1630 16:30:37: org.chyavorec.app=[Затворено · утре 08:00]
+WFAST new-only-wed-1630 16:31:02: org.chyavorec.app=[Затворено · утре 08:00]
+WFAST new-only-wed-1630 16:31:27: org.chyavorec.app=[Затворено · утре 08:00]
+WFAST new-only-wed-1630 16:31:52: org.chyavorec.app=[Затворено · утре 08:00]
+WLINE new-only-wed-1630 end (16:32:18): org.chyavorec.app=[Затворено · утре 08:00]
+WPAGE: page 0 from the first: org.chyavorec.app.b=[Затворено · утре 08:00]
+## 2-base-only-thu-0800. Device clock → 120307592026.30 (Europe/Sofia), nudge; the widget lines polled every ~2 s until 080315 (no app UI touched)
+device date now: Thu Dec  3 07:59:33 EET 2026
+WLINE base-only-thu-0800 right after the clock change (Thu 07:59:39): org.chyavorec.app.b=[Затворено · днес 08:00]
 nudge org.chyavorec.app.b: Broadcast completed: result=0
-WLINE wed-1600 after the nudge (15:59:54): org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-ALARM wed-1600-start:  RTC #1: Alarm{334cc57 type 1 origWhen 1796219996023 whenElapsed 805906 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 15:59:56.023 window=+4s977ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+346ms maxWhenElapsed=+5s323ms| RTC #5: Alarm{6f826dc type 1 origWhen 1796220001000 whenElapsed 810883 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+5s323ms maxWhenElapsed=+2m5s323ms|
-WFAST wed-1600 15:59:55: org.chyavorec.app=[Отворено до 16:30] org.chyavorec.app.b=[Отворено до 16:30]
-WFAST wed-1600 16:00:00: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]  ← CHANGED
-ALARM wed-1600-160000:  RTC #11: Alarm{2817cc0 type 1 origWhen 1796221201000 whenElapsed 2010883 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:20:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+19m56s940ms maxWhenElapsed=+29m56s940ms| RTC #12: Alarm{183c13e type 1 origWhen 1796221801000 whenElapsed 2610883 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:30:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+29m56s940ms maxWhenElapsed=+39m56s940ms|
-WFAST wed-1600 16:00:22: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:00:49: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:01:15: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:01:41: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1600 16:02:07: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WLINE wed-1600 end (16:02:18): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-## 2-wed-1630. Device clock → 120216292026.30 (Europe/Sofia), none; the widget lines polled every ~2 s until 163215 (no app UI touched)
-device date now: Wed Dec  2 16:29:32 EET 2026
-WLINE wed-1630 right after the clock change (Wed 16:29:39): org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-ALARM wed-1630-start:  RTC #2: Alarm{1d73cde type 1 origWhen 1796221788338 whenElapsed 969625 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:29:48.338 window=+12s662ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+8s334ms maxWhenElapsed=+20s996ms| RTC #4: Alarm{d4b38d5 type 1 origWhen 1796221801000 whenElapsed 982288 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+20s997ms maxWhenElapsed=+2m20s997ms|
-WFAST wed-1630 16:29:40: org.chyavorec.app=[Затваря в 16:30] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1630 16:30:01: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]  ← CHANGED
-ALARM wed-1630-163001:  RTC #2: Alarm{d4b38d5 type 1 origWhen 1796221801000 whenElapsed 982288 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=-3s74ms maxWhenElapsed=+1m56s926ms| RTC #21: Alarm{47998d9 type 1 origWhen 1796248201000 whenElapsed 27382288 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m56s926ms maxWhenElapsed=+7h29m56s926ms|
-WFAST wed-1630 16:30:07: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1630 16:30:32: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затваря в 16:30]
-WFAST wed-1630 16:30:51: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
-ALARM wed-1630-163051:  RTC #19: Alarm{47998d9 type 1 origWhen 1796248201000 whenElapsed 27382288 org.chyavorec.app}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-02 23:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h19m5s776ms maxWhenElapsed=+7h29m5s776ms| RTC #21: Alarm{cf5b943 type 1 origWhen 1796248801000 whenElapsed 27982287 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h29m5s775ms maxWhenElapsed=+7h39m5s775ms|
-WFAST wed-1630 16:31:00: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST wed-1630 16:31:27: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WFAST wed-1630 16:31:53: org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-WLINE wed-1630 end (16:32:17): org.chyavorec.app=[Затворено · утре 08:00] org.chyavorec.app.b=[Затворено · утре 08:00]
-## 2c. If the two widgets are not on one page: the 1.2.45 widget's page for the same boundaries on Thursday
-both widgets were on one page — not needed
-timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 14:32 UTC
-device date now: Sat Dec  5 21:55:11 UTC 2026
+WLINE base-only-thu-0800 after the nudge (07:59:44): org.chyavorec.app.b=[Затворено · днес 08:00]
+ALARM base-only-thu-0800-start:  RTC #3: Alarm{97e408d type 1 origWhen 1796277601000 whenElapsed 1195256 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 08:00:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+15s764ms maxWhenElapsed=+2m15s764ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST base-only-thu-0800 07:59:45: org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST base-only-thu-0800 08:00:10: org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST base-only-thu-0800 08:00:36: org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST base-only-thu-0800 08:01:01: org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST base-only-thu-0800 08:01:26: org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST base-only-thu-0800 08:01:51: org.chyavorec.app.b=[Затворено · днес 08:00]
+WFAST base-only-thu-0800 08:02:02: org.chyavorec.app.b=[Отворено до 16:30]  ← CHANGED
+ALARM base-only-thu-0800-080202:  RTC #19: Alarm{5d96e47 type 1 origWhen 1796306401000 whenElapsed 29995256 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 16:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h57m56s140ms maxWhenElapsed=+8h7m56s140ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS| *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST base-only-thu-0800 08:02:18: org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:02:43: org.chyavorec.app.b=[Отворено до 16:30]
+WFAST base-only-thu-0800 08:03:09: org.chyavorec.app.b=[Отворено до 16:30]
+WLINE base-only-thu-0800 end (08:03:17): org.chyavorec.app.b=[Отворено до 16:30]
+## 2-base-only-thu-1630. Device clock → 120316292026.35 (Europe/Sofia), none; the widget lines polled every ~2 s until 163315 (no app UI touched)
+device date now: Thu Dec  3 16:29:37 EET 2026
+WLINE base-only-thu-1630 right after the clock change (Thu 16:29:43): org.chyavorec.app.b=[Затваря в 16:30]
+ALARM base-only-thu-1630-start:  RTC #2: Alarm{c2c6b86 type 1 origWhen 1796308201000 whenElapsed 1420209 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-03 16:30:01.000 window=+2m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+16s543ms maxWhenElapsed=+2m16s543ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS| *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST base-only-thu-1630 16:29:44: org.chyavorec.app.b=[Затваря в 16:30]
+WFAST base-only-thu-1630 16:30:10: org.chyavorec.app.b=[Затваря в 16:30]
+WFAST base-only-thu-1630 16:30:35: org.chyavorec.app.b=[Затваря в 16:30]
+WFAST base-only-thu-1630 16:31:01: org.chyavorec.app.b=[Затваря в 16:30]
+WFAST base-only-thu-1630 16:31:27: org.chyavorec.app.b=[Затваря в 16:30]
+WFAST base-only-thu-1630 16:31:52: org.chyavorec.app.b=[Затваря в 16:30]
+WFAST base-only-thu-1630 16:32:00: org.chyavorec.app.b=[Затворено · утре 08:00]  ← CHANGED
+ALARM base-only-thu-1630-163200:  RTC #20: Alarm{d09ec18 type 1 origWhen 1796335201000 whenElapsed 28420209 org.chyavorec.app.b}| tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS| type=RTC origWhen=2026-12-04 00:00:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0| whenElapsed=+7h27m57s80ms maxWhenElapsed=+7h37m57s80ms| type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | type=RTC tag=*alarm*:org.chyavorec.app.widget.OPEN_STATUS | *alarm*:org.chyavorec.app.widget.OPEN_STATUS| *alarm*:org.chyavorec.app.widget.OPEN_STATUS|
+WFAST base-only-thu-1630 16:32:19: org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:32:45: org.chyavorec.app.b=[Затворено · утре 08:00]
+WFAST base-only-thu-1630 16:33:10: org.chyavorec.app.b=[Затворено · утре 08:00]
+WLINE base-only-thu-1630 end (16:33:18): org.chyavorec.app.b=[Затворено · утре 08:00]
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-12-03 14:33 UTC
+device date now: Sat Dec  5 22:52:59 UTC 2026
 WIDGET 70-restored: found after 1 page swipe(s) from the first home page; night: Night mode: no
-WIDGET 70-restored: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 223 1013 811]; texts: Читалище Яворец|Затворено · пон. 08:00|Читалище · Затворено · отваря в понеделник в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 
+WIDGET 70-restored: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 223 1013 811]; texts: Читалище Яворец|Затворено · утре 08:00|Читалище · Затворено · отваря утре в 08:00|Сканирай|Каталог|Предстоящи събития|Никулден|6 декември 2026|Игн
 WIDGET 70-restored: bound ids [id=2 id=3 ]; providers:  1 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app.b/org.chyavorec.app.widget.ChitalishteWidgetReceiver  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetRecei
 ## Z0. Crashes and ANRs of the whole part
-W27C w27w36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W27C w27w36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
 W27C w27w36x app FATAL blocks: 0; ANR of the app: 0
-contact sheets: 4 in sheets/
+12-05 22:27:04.714   661  2895 E ActivityManager: ANR in com.google.android.as
+12-05 22:27:04.714   661  2895 E ActivityManager: PID: 1596
+12-05 22:27:04.714   661  2895 E ActivityManager: Reason: No response to onStartJob
+contact sheets: 3 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2883 мс, последен 2297 мс | Пълно показване: медиана 3386 мс, последно 3302 мс | Топъл старт · 2 | Първи кадър: медиана 1192 мс, последен 1553 мс | Насечени кадри по екрани | set
-DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2883 мс, последен 2297 мс" text="Пълно показване: медиана 3386 мс, последно 3302 мс" text="Топъл старт · 2" text="Първи кадър: медиана 1192 мс, последен 1553 мс" text="Насечени кадри по екрани" text="settings: 2,9 % от 34 кадъра · най-бавен 396 мс" text="CPU време на кадъра (без видеокартата): средно 346 мс, най-бавен 1163 мс" text="onboarding: 2,8 % от 36 кадъра · най-бавен 2066 мс" text="CPU време на кадъра (без видеокартата): средно 780 мс,
-APP W/E lines (pids ['4234', '5844']): 177 in 25 groups
-      51  W/Codec2Client: query -- param skipped: index = #.
-      39  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      15  W/HWUI: Image decoding logging dropped!
-      13  E/MediaCodec: Media Quality Service not found.
-      13  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      13  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
-       2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       2  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       2  W/HWUI: Unknown dataspace #
-       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@#a#b#
-       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-TERMINATED (#) at void k#.run()(r#-map-id-#d#d#e#a
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#b-d#f#-#a#-#f-#a#c#a, generation=#)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 3 | Първи кадър: медиана 2801 мс, последен 2801 мс | Пълно показване: медиана 3715 мс, последно 4047 мс | Топъл старт · 2 | Първи кадър: медиана 1144 мс, последен 1688 мс | Насечени кадри по екрани | onb
+DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 3" text="Първи кадър: медиана 2801 мс, последен 2801 мс" text="Пълно показване: медиана 3715 мс, последно 4047 мс" text="Топъл старт · 2" text="Първи кадър: медиана 1144 мс, последен 1688 мс" text="Насечени кадри по екрани" text="onboarding: 3,2 % от 31 кадъра · най-бавен 1978 мс" text="CPU време на кадъра (без видеокартата): средно 1067 мс, най-бавен 3470 мс" text="more: 2,9 % от 34 кадъра · най-бавен 329 мс" text="CPU време на кадъра (без видеокартата): средно 328 мс, най-бавен 632 мс" text=
+APP W/E lines (pids ['3881', '5966', '16444']): 320 in 25 groups
+      96  W/Codec2Client: query -- param skipped: index = #.
+      74  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      26  W/HWUI: Image decoding logging dropped!
+      25  E/MediaCodec: Media Quality Service not found.
+      25  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      25  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       5  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       4  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       4  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       4  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       4  W/HWUI: Unknown dataspace #
+       4  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at cw# lv#.a(java.lang.Object, i#, wt#)(r#-m
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@cb#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-#b-#-acd#-#aeae#dc#bd, generation=#)
        1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ab#.run()(r#-map-id-#d#d#e#a#f#abd#e
-       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object t#.u(java.lang.Object)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@#f#
-       1  W/g.chyavorec.app: Long monitor contention with owner main (#) at android.os.Message android.os.MessageQueue.nextLegacy()(Message
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@#fd#f#b
        1  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
        1  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
-contact sheets: 5 in sheets/
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@befe#
+contact sheets: 4 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4234', '5844']
+app pids seen: ['3881', '5966', '16444']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 24
-   skipped-frames events=24 max=118 total=1315
-== Davey: 42
-   davey events=42 max=2809ms median=1024ms
-== NativeLink: 2
+== Skipped: 28
+   skipped-frames events=28 max=118 total=1591
+== Davey: 60
+   davey events=60 max=3524ms median=1237ms
+== NativeLink: 4
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 0 block(s)  → crashes.txt
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
 ```
 

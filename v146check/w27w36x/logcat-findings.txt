@@ -1,52 +1,58 @@
-app pids seen: ['4234', '5844']
+app pids seen: ['3881', '5966', '16444']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 24
-   skipped-frames events=24 max=118 total=1315
-   12-05 21:38:31.435  4234  4234 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:33.009  4234  4234 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:34.432  4234  4234 I Choreographer: Skipped 75 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:36.556  4234  4234 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:38.078  4234  4234 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:38.723  4234  4234 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:39.825  4234  4234 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:40.448  4234  4234 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
-   12-05 21:38:45.997  4234  4234 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
-   12-05 21:39:01.044  4234  4234 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
-   12-05 21:39:02.891  4234  4234 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
-   12-05 21:39:04.599  4234  4234 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-== Davey: 42
-   davey events=42 max=2809ms median=1024ms
-   12-05 21:38:34.492  4234  4292 I HWUI    : Davey! duration=1859ms; Flags=1, FrameTimelineVsyncId=8518, IntendedVsync=128101099737, Vsync=128617766383, InputEventId=0, HandleInputStart=128619410734, AnimationStart=128619411944, PerformTraver
-   12-05 21:38:36.733  4234  4258 I HWUI    : Davey! duration=2271ms; Flags=0, FrameTimelineVsyncId=8599, IntendedVsync=130051099659, Vsync=130101099657, InputEventId=0, HandleInputStart=130105457974, AnimationStart=130105458691, PerformTraver
-   12-05 21:38:37.106  4234  4258 I HWUI    : Davey! duration=915ms; Flags=0, FrameTimelineVsyncId=8614, IntendedVsync=130117766323, Vsync=130217766319, InputEventId=0, HandleInputStart=130262276847, AnimationStart=130262277806, PerformTravers
-   12-05 21:38:37.730  4234  4256 I HWUI    : Davey! duration=2809ms; Flags=0, FrameTimelineVsyncId=8674, IntendedVsync=130267766317, Vsync=132151099575, InputEventId=0, HandleInputStart=132166315284, AnimationStart=132166316294, PerformTraver
-   12-05 21:38:38.584  4234  4322 I HWUI    : Davey! duration=1568ms; Flags=0, FrameTimelineVsyncId=8869, IntendedVsync=132167766241, Vsync=132467766229, InputEventId=0, HandleInputStart=132470165158, AnimationStart=132470166357, PerformTraver
-   12-05 21:38:39.147  4234  4322 I HWUI    : Davey! duration=1561ms; Flags=0, FrameTimelineVsyncId=8893, IntendedVsync=132484432895, Vsync=132851099547, InputEventId=0, HandleInputStart=132859654769, AnimationStart=132859655549, PerformTraver
-   12-05 21:38:39.792  4234  4322 I HWUI    : Davey! duration=1919ms; Flags=0, FrameTimelineVsyncId=8908, IntendedVsync=132867766213, Vsync=133684432847, InputEventId=0, HandleInputStart=133688272327, AnimationStart=133688273544, PerformTraver
-   12-05 21:38:40.390  4234  4322 I HWUI    : Davey! duration=1740ms; Flags=0, FrameTimelineVsyncId=8963, IntendedVsync=133701099513, Vsync=134317766155, InputEventId=0, HandleInputStart=134350119182, AnimationStart=134350120429, PerformTraver
-   12-05 21:38:40.542  4234  4322 I HWUI    : Davey! duration=1202ms; Flags=0, FrameTimelineVsyncId=8985, IntendedVsync=134351099487, Vsync=134834432801, InputEventId=0, HandleInputStart=134836758908, AnimationStart=134836759644, PerformTraver
-   12-05 21:38:40.792  4234  4322 I HWUI    : Davey! duration=983ms; Flags=0, FrameTimelineVsyncId=9007, IntendedVsync=134851099467, Vsync=135434432777, InputEventId=0, HandleInputStart=135435369003, AnimationStart=135435369625, PerformTravers
-   12-05 21:38:47.113  4234  4320 I HWUI    : Davey! duration=706ms; Flags=0, FrameTimelineVsyncId=9534, IntendedVsync=141767765857, Vsync=141767765857, InputEventId=0, HandleInputStart=141769891618, AnimationStart=141769892522, PerformTravers
-   12-05 21:39:01.432  4234  4256 I HWUI    : Davey! duration=1890ms; Flags=0, FrameTimelineVsyncId=9888, IntendedVsync=154867765333, Vsync=154884431999, InputEventId=0, HandleInputStart=154887752055, AnimationStart=154887752510, PerformTraver
-== NativeLink: 2
-   12-05 21:39:07.479  4234  4820 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-05 21:41:03.909  5844  5906 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== Skipped: 28
+   skipped-frames events=28 max=118 total=1591
+   12-05 22:27:34.869  3881  3881 I Choreographer: Skipped 84 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:36.034  3881  3881 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:38.009  3881  3881 I Choreographer: Skipped 118 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:38.535  3881  3881 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:39.398  3881  3881 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:40.129  3881  3881 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:41.095  3881  3881 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:41.723  3881  3881 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:48.813  3881  3881 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:50.525  3881  3881 I Choreographer: Skipped 86 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:51.564  3881  3881 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+   12-05 22:27:52.324  3881  3881 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+== Davey: 60
+   davey events=60 max=3524ms median=1237ms
+   12-05 22:27:34.725  3881  3895 I HWUI    : Davey! duration=1630ms; Flags=1, FrameTimelineVsyncId=6320, IntendedVsync=110611970448, Vsync=110795303774, InputEventId=0, HandleInputStart=110799880521, AnimationStart=110799881042, PerformTraver
+   12-05 22:27:36.425  3881  3895 I HWUI    : Davey! duration=1372ms; Flags=0, FrameTimelineVsyncId=6432, IntendedVsync=112561970370, Vsync=112678637032, InputEventId=0, HandleInputStart=112691541685, AnimationStart=112691542496, PerformTraver
+   12-05 22:27:38.281  3881  3895 I HWUI    : Davey! duration=2251ms; Flags=0, FrameTimelineVsyncId=6468, IntendedVsync=112695303698, Vsync=112711970364, InputEventId=0, HandleInputStart=112717020904, AnimationStart=112717021125, PerformTraver
+   12-05 22:27:39.274  3881  3895 I HWUI    : Davey! duration=2484ms; Flags=0, FrameTimelineVsyncId=6475, IntendedVsync=112711970364, Vsync=113695303658, InputEventId=0, HandleInputStart=113710140236, AnimationStart=113710140677, PerformTraver
+   12-05 22:27:40.121  3881  3895 I HWUI    : Davey! duration=3524ms; Flags=0, FrameTimelineVsyncId=6522, IntendedVsync=113711970324, Vsync=115678636912, InputEventId=0, HandleInputStart=115684908543, AnimationStart=115684909394, PerformTraver
+   12-05 22:27:40.906  3881  3895 I HWUI    : Davey! duration=1947ms; Flags=0, FrameTimelineVsyncId=6693, IntendedVsync=115695303578, Vsync=116195303558, InputEventId=0, HandleInputStart=116211208242, AnimationStart=116211208744, PerformTraver
+   12-05 22:27:41.712  3881  3895 I HWUI    : Davey! duration=2307ms; Flags=0, FrameTimelineVsyncId=6738, IntendedVsync=116211970224, Vsync=117061970190, InputEventId=0, HandleInputStart=117074289512, AnimationStart=117074289812, PerformTraver
+   12-05 22:27:41.852  3881  4052 I HWUI    : Davey! duration=1665ms; Flags=0, FrameTimelineVsyncId=6782, IntendedVsync=117078636856, Vsync=117795303494, InputEventId=0, HandleInputStart=117805503572, AnimationStart=117805504013, PerformTraver
+   12-05 22:27:42.150  3881  4052 I HWUI    : Davey! duration=1376ms; Flags=0, FrameTimelineVsyncId=6798, IntendedVsync=117811970160, Vsync=118761970122, InputEventId=0, HandleInputStart=118771331256, AnimationStart=118771331807, PerformTraver
+   12-05 22:27:45.897  3881  4052 I HWUI    : Davey! duration=803ms; Flags=0, FrameTimelineVsyncId=7108, IntendedVsync=122661969966, Vsync=122978636620, InputEventId=0, HandleInputStart=122992210967, AnimationStart=122992211499, PerformTravers
+   12-05 22:27:46.571  3881  4052 I HWUI    : Davey! duration=814ms; Flags=0, FrameTimelineVsyncId=7139, IntendedVsync=123361969938, Vsync=123578636596, InputEventId=0, HandleInputStart=123589467033, AnimationStart=123589467775, PerformTravers
+   12-05 22:27:48.987  3881  4102 I HWUI    : Davey! duration=780ms; Flags=0, FrameTimelineVsyncId=7294, IntendedVsync=125695303178, Vsync=125695303178, InputEventId=-509440378, HandleInputStart=125699041512, AnimationStart=125699041973, Perfo
+== NativeLink: 4
+   12-05 22:27:58.589  3881  4290 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 22:30:05.602  5966  6008 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-03 16:33:25.707 16444 16502 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-03 14:33:25.707 16444 16502 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-05 21:38:26.515  4178  4178 I PERFCHECK: w27c
-   12-05 21:38:27.089  4211  4211 I PERFCHECK: section: W. First launch and warm-up
-   12-05 21:39:47.837  5265  5265 I PERFCHECK: section: 2a. Install 1.2.45 main c71e82e8 as org.chyavorec.app.b next to 1.2.46
-   12-05 21:40:58.536  5807  5807 I PERFCHECK: section: 2b. The main widget of each version pinned from its Settings
-   12-05 23:43:57.883  7264  7264 I PERFCHECK: section: 2-tue-0800. Device clock → 120107592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
-   12-01 08:02:20.343  8604  8604 I PERFCHECK: section: 2-tue-1630. Device clock → 120116292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
-   12-01 16:32:20.794  9964  9964 I PERFCHECK: section: 2-wed-1600. Device clock → 120215592026.40 Europe/Sofia, nudge; the widget lines polled every ~2 s until 160215 no app UI touched
-   12-02 16:02:21.321 11217 11217 I PERFCHECK: section: 2-wed-1630. Device clock → 120216292026.30 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
-   12-02 16:32:20.473 12612 12612 I PERFCHECK: section: 2c. If the two widgets are not on one page: the 1.2.45 widgets page for the same boundaries on Thursday
-   12-05 21:55:33.362 12840 12840 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
-   12-05 21:55:35.263 12845 12845 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
-   12-05 21:43:57.883  7264  7264 I PERFCHECK: section: 2-tue-0800. Device clock → 120107592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
-   12-01 06:02:20.343  8604  8604 I PERFCHECK: section: 2-tue-1630. Device clock → 120116292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
-   12-01 14:32:20.794  9964  9964 I PERFCHECK: section: 2-wed-1600. Device clock → 120215592026.40 Europe/Sofia, nudge; the widget lines polled every ~2 s until 160215 no app UI touched
-   12-02 14:02:21.321 11217 11217 I PERFCHECK: section: 2-wed-1630. Device clock → 120216292026.30 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
-   12-02 14:32:20.473 12612 12612 I PERFCHECK: section: 2c. If the two widgets are not on one page: the 1.2.45 widgets page for the same boundaries on Thursday
+   12-05 22:27:28.348  3838  3838 I PERFCHECK: w27c
+   12-05 22:27:28.922  3861  3861 I PERFCHECK: section: W. First launch and warm-up
+   12-05 22:28:45.528  5082  5082 I PERFCHECK: section: 2a. Install 1.2.45 main c71e82e8 as org.chyavorec.app.b next to 1.2.46
+   12-05 22:29:59.841  5954  5954 I PERFCHECK: section: 2b. The main widget of each version pinned from its Settings
+   12-06 00:32:49.042  7061  7061 I PERFCHECK: section: 2-tue-0800. Device clock → 120107592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
+   12-01 08:02:19.516  8435  8435 I PERFCHECK: section: 2-tue-1630. Device clock → 120116292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-01 16:32:20.813  9810  9810 I PERFCHECK: section: 2c. Isolated A/B run 2: with both versions alive, the system batches the 1.2.45 alarm with the 1.2.46 one. Now only ONE version runs: the other is force-stopped that c
+   12-01 16:32:45.729  9933  9933 I PERFCHECK: section: 2-new-only-wed-0800. Device clock → 120207592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
+   12-02 08:02:19.708 11268 11268 I PERFCHECK: section: 2-new-only-wed-1630. Device clock → 120216292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-02 16:33:02.281 12876 12876 I PERFCHECK: section: 2-base-only-thu-0800. Device clock → 120307592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080315 no app UI touched
+   12-03 08:03:19.893 14691 14691 I PERFCHECK: section: 2-base-only-thu-1630. Device clock → 120316292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163315 no app UI touched
+   12-05 22:53:21.096 16759 16759 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   12-05 22:53:23.625 16764 16764 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-05 22:32:49.042  7061  7061 I PERFCHECK: section: 2-tue-0800. Device clock → 120107592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
+   12-01 06:02:19.516  8435  8435 I PERFCHECK: section: 2-tue-1630. Device clock → 120116292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-01 14:32:20.813  9810  9810 I PERFCHECK: section: 2c. Isolated A/B run 2: with both versions alive, the system batches the 1.2.45 alarm with the 1.2.46 one. Now only ONE version runs: the other is force-stopped that c
+   12-01 14:32:45.729  9933  9933 I PERFCHECK: section: 2-new-only-wed-0800. Device clock → 120207592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
+   12-02 06:02:19.708 11268 11268 I PERFCHECK: section: 2-new-only-wed-1630. Device clock → 120216292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-02 14:33:02.281 12876 12876 I PERFCHECK: section: 2-base-only-thu-0800. Device clock → 120307592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080315 no app UI touched
+   12-03 06:03:19.893 14691 14691 I PERFCHECK: section: 2-base-only-thu-1630. Device clock → 120316292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163315 no app UI touched

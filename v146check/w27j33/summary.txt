@@ -1,0 +1,65 @@
+part w27j33; APK: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+base APK: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest) size 4760402 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+installed:  versionCode=2000600 minSdk=26 targetSdk=37  versionName=1.2.46 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5156 ms
+## 3e. „Стани член“ (run 2, NO send tap): fields typed, kind adult → minor (parent field) → org (org field) → minor; light and dark
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+IME now: org.pc.helper/.Ime
+CAP join2/50-fields-top: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1732|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1930|FIELD [0888000000] focused=false y=2128|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1195|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1393|FIELD [0888000000] focused=false y=1591|FIELD [test@] focused=true y=1789|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=334|FIELD [с. Яворец, ул. Тестова 1] focused=false y=532|FIELD [0888000000] focused=false y=730|FIELD [test@] focused=true y=928|FIELD [] focused=false y=1706|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=407|FIELD [с. Яворец, ул. Тестова 1] focused=false y=605|FIELD [0888000000] focused=false y=803|FIELD [test@] focused=true y=1001|FIELD [] focused=false y=1779|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
+JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=655|FIELD [с. Яворец, ул. Тестова 1] focused=false y=853|FIELD [0888000000] focused=false y=1051|FIELD [test@] focused=false y=1249|FIELD [Родител Тестов] focused=true y=2027|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+CAP join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални — 
+CAP join2/62-dark-2: targets=13 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+CAP join2/63-dark-3: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=20 ellipsized=0 | 0888000000 · test@ · Имейл (ако имаш) · ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен 
+JOIN dark: FIELD [0888000000] focused=false y=296|FIELD [test@] focused=false y=341|FIELD [Родител Тестов] focused=true y=1119|FIELD [] focused=false y=1897|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,2285][1038,2400]
+JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part
+W27C w27j33 (API 33): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W27C w27j33 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 3661 мс, последен 3661 мс | Пълно показване: медиана 3661 мс, последно 3661 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 3661 мс, последен 3661 мс" text="Пълно показване: медиана 3661 мс, последно 3661 мс" text="Няма записани грешки." content-desc=
+APP W/E lines (pids ['5156']): 8 in 8 groups
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       1  W/Parcel: Expecting binder but got null!
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       1  W/Gralloc4: allocator #.x is not supported
+       1  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#d#a#-#ec-#bd#-#-#b#b#bd#, generation=#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5156']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 16
+   skipped-frames events=16 max=92 total=898
+== Davey: 33
+   davey events=33 max=2814ms median=894ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
