@@ -3,8 +3,6 @@ package org.chyavorec.app.ui.screens.donate
 import android.app.Application
 import android.content.ComponentName
 import android.content.Intent
-import android.content.pm.ActivityInfo
-import android.content.pm.ResolveInfo
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -15,12 +13,12 @@ import androidx.core.content.IntentCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.MainActivity
+import org.chyavorec.app.registerActivityFor
 import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.navigation.LinkTarget
 import org.chyavorec.app.ui.navigation.Routes
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.ByteArrayOutputStream
@@ -116,10 +114,7 @@ class DonateMemoryTest {
 
         // С приложение за имейл — изборът е само между тях (selector mailto:).
         val mailto = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
-        val info = ResolveInfo().apply {
-            activityInfo = ActivityInfo().apply { packageName = "org.example.mail"; name = "org.example.mail.Compose" }
-        }
-        shadowOf(context.packageManager).addResolveInfoForIntent(mailto, info)
+        registerActivityFor(context, mailto, "org.example.mail", "org.example.mail.Compose")
         val chooser = DonationMail.chooser(context, Intent(send))
         val toMail = assertNotNull(IntentCompat.getParcelableExtra(chooser, Intent.EXTRA_INTENT, Intent::class.java))
         assertEquals("mailto", toMail.selector?.data?.scheme)

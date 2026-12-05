@@ -3,8 +3,6 @@ package org.chyavorec.app.notifications
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Intent
-import android.content.pm.ActivityInfo
-import android.content.pm.ResolveInfo
 import android.graphics.Bitmap
 import android.provider.CalendarContract
 import androidx.test.core.app.ApplicationProvider
@@ -23,6 +21,7 @@ import okio.Buffer
 import org.chyavorec.app.R
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
+import org.chyavorec.app.registerActivityFor
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.MessagePollPolicy
@@ -150,10 +149,7 @@ class RichNotificationsWorkerTest {
                 """"day":"20","monthNum":"10","excerpt":"Стихове","cover":"$eventCover"}]}""",
         )
         assertIs<Outcome.Success<*>>(app.container.eventsRepository.events(force = true))
-        shadowOf(app.packageManager).addResolveInfoForIntent(
-            Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI),
-            ResolveInfo().apply { isDefault = true; activityInfo = ActivityInfo().apply { packageName = "com.example.calendar"; name = "Insert" } },
-        )
+        registerActivityFor(app, Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI), "com.example.calendar", "Insert")
         val worker = TestListenableWorkerBuilder<EventReminderWorker>(app)
             .setInputData(workDataOf(ReminderScheduler.KEY_TITLE to "Вечер на поезията", ReminderScheduler.KEY_ID to "event-42"))
             .build()

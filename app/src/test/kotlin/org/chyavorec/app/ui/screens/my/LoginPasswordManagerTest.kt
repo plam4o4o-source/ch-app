@@ -4,6 +4,7 @@ import android.app.Application
 import android.os.Looper
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.test.SemanticsMatcher
@@ -220,7 +221,7 @@ class LoginPasswordManagerTest {
         val info = assertNotNull(view?.accessibilityNodeProvider?.createAccessibilityNodeInfo(row.fetchSemanticsNode().id))
         assertEquals("android.widget.CheckBox", info.className?.toString())
         assertTrue(info.isCheckable)
-        assertEquals(false, info.isChecked)
+        assertEquals(AccessibilityNodeInfo.CHECKED_STATE_FALSE, info.checked)
         assertTrue("Запомни ме" in info.text?.toString().orEmpty(), "${info.text}")
     }
 

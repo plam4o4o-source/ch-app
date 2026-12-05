@@ -1,5 +1,10 @@
 package org.chyavorec.app
 
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.PatternMatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -19,6 +24,7 @@ import org.chyavorec.app.data.security.SavedLogin
 import org.chyavorec.app.data.security.SystemPasswords
 import org.junit.rules.TestWatcher
 import org.junit.runner.Description
+import org.robolectric.Shadows.shadowOf
 
 object TestResources {
     fun text(name: String): String = requireNotNull(javaClass.classLoader?.getResource(name)).readText()
@@ -83,4 +89,26 @@ class InMemoryFavoritesDao : FavoritesDao {
     override suspend fun upsert(item: FavoriteNewsEntity) { items.value = items.value.filterNot { it.id == item.id } + item }
     override suspend fun delete(id: String) { items.value = items.value.filterNot { it.id == id } }
     override suspend fun clear() { items.value = emptyList() }
+}
+
+/**
+ * Чуждо приложение, което отваря [intent] (Robolectric): activity [pkg]/[name] с филтър за
+ * действието, категориите (и CATEGORY_DEFAULT — заявките с MATCH_DEFAULT_ONLY, както
+ * startActivity), схемата, адреса и пътя на данните. Вместо отменения addResolveInfoForIntent.
+ */
+fun registerActivityFor(context: Context, intent: Intent, pkg: String, name: String = "$pkg.Main") {
+    val component = ComponentName(pkg, name)
+    val packages = shadowOf(context.packageManager)
+    packages.addActivityIfNotPresent(component)
+    val filter = IntentFilter(intent.action).apply {
+        addCategory(Intent.CATEGORY_DEFAULT)
+        intent.categories?.forEach { addCategory(it) }
+        intent.data?.let { uri ->
+            uri.scheme?.let { addDataScheme(it) }
+            uri.authority?.let { addDataAuthority(it, null) }
+            uri.path?.takeIf { it.isNotEmpty() }?.let { addDataPath(it, PatternMatcher.PATTERN_LITERAL) }
+        }
+        intent.type?.let { addDataType(it) }
+    }
+    packages.addIntentFilterForActivity(component, filter)
 }
