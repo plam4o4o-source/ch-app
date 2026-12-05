@@ -12,7 +12,7 @@
 #                      article width, catalogue placeholder and book on the right, „Искам да прочета“ in the right pane
 #   w27w33 / w27w36x — 2 the main widget of 1.2.46 and of 1.2.45 on the home screen; the opening-hours line across
 #                      Tue 08:00, Tue 16:30 and Wed 16:00 (device clock, Europe/Sofia), polled every ~2 s
-W27C_PARTS=" w27a33 w27a36x w27t33 w27t36x w27w33 w27w36x "
+W27C_PARTS=" w27a33 w27a36x w27t33 w27t36x w27w33 w27w36x w27j33 w27j36x "
 W20_PARTS="$W20_PARTS $W27C_PARTS"
 WK=$H_/w27c.py
 L_JOIN='=Стани член|=Become a member'
@@ -406,13 +406,14 @@ wpage() {  # → the home page showing the most of our main widgets; WSEEN — t
 }
 walarm2() { log "ALARM $1: $(a dumpsys alarm 2>/dev/null | tr -d '\r' | grep -B1 -A3 'OPEN_STATUS' | grep -E 'OPEN_STATUS|origWhen|whenElapsed' | tr -s ' ' | head -8 | tr '\n' '|' | cut -c1-700)"; }
 wnudge2() { a am broadcast -a org.chyavorec.app.widget.OPEN_STATUS -n $1/org.chyavorec.app.widget.ChitalishteWidgetReceiver 2>&1 | tr -d '\r' | tail -1; }
-wpass() {  # $1 — label, $2 — MMDDhhmmYYYY.ss, $3 — nudge | none, $4 — HHMMSS to poll until
+wpass() {  # $1 — label, $2 — MMDDhhmmYYYY.ss, $3 — nudge | none, $4 — HHMMSS to poll until, [$5 — new | base: nudge only it]
   local last="" now s t k=0
   sec "2-$1. Device clock → $2 (Europe/Sofia), $3; the widget lines polled every ~2 s until $4 (no app UI touched)"
   set_date $2; ft_sysdlg
   sleep 2; s=$(wl); log "WLINE $1 right after the clock change ($(a "date '+%a %H:%M:%S'" | tr -d '\r')): $s"
   if [ $3 = nudge ]; then
-    log "nudge $NEWP (the alarm's own broadcast): $(wnudge2 $NEWP)"; [ -n "$(a pm path $BASEP 2>/dev/null)" ] && log "nudge $BASEP: $(wnudge2 $BASEP)"
+    [ "${5:-both}" = base ] || log "nudge $NEWP (the alarm's own broadcast): $(wnudge2 $NEWP)"
+    [ "${5:-both}" = new ] || { [ -n "$(a pm path $BASEP 2>/dev/null)" ] && log "nudge $BASEP: $(wnudge2 $BASEP)"; }
     sleep 3; s=$(wl); log "WLINE $1 after the nudge ($(a "date '+%H:%M:%S'" | tr -d '\r')): $s"
   fi
   shot widget/$1-0-start >/dev/null
@@ -453,18 +454,59 @@ part_w27w() {
   ft_tz Europe/Sofia
   wpass tue-0800 120107592026.30 nudge 080215
   wpass tue-1630 120116292026.35 none 163215
-  wpass wed-1600 120215592026.40 nudge 160215
-  wpass wed-1630 120216292026.30 none 163215
-  sec "2c. If the two widgets are not on one page: the 1.2.45 widget's page for the same boundaries on Thursday"
-  if ! echo "$WSEEN" | grep -q "$BASEP=" && [ -f app-base.apk ]; then
-    go_home 3; for i in 1 2 3; do s=$(wl); echo "$s" | grep -q "$BASEP=" && break; a input swipe $((W*88/100)) $((H*55/100)) $((W*12/100)) $((H*55/100)) 220; sleep 2; done
-    log "BASE page: $(wl)"
-    wpass thu-0800-base 120307592026.30 nudge 080215
-    wpass thu-1630-base 120316292026.35 none 163215
-  else log "both widgets were on one page — not needed"; fi
+  sec "2c. Isolated A/B (run 2): with both versions alive, the system batches the 1.2.45 alarm with the 1.2.46 one. Now only ONE version runs: the other is force-stopped (that cancels its alarms; its widget stays as it was)"
+  a am force-stop $BASEP; sleep 1; wpage
+  log "only $NEWP: alarms of $BASEP after force-stop: $(a dumpsys alarm 2>/dev/null | tr -d '\r' | grep -c "OPEN_STATUS.*$BASEP\|$BASEP.*OPEN_STATUS")"
+  wpass new-only-wed-0800 120207592026.30 nudge 080215 new
+  wpass new-only-wed-1630 120216292026.35 none 163215
+  if [ -f app-base.apk ]; then
+    a am force-stop $NEWP; sleep 1
+    use_pkg $BASEP; launch >/dev/null; sleep 6; dismiss; go_home 3; use_pkg $NEWP
+    wpage
+    wpass base-only-thu-0800 120307592026.30 nudge 080315 base
+    wpass base-only-thu-1630 120316292026.35 none 163315
+    use_pkg $NEWP; launch >/dev/null; sleep 5; go_home 2
+  fi
   ft_date_restore
   wd_state 70-restored
   a svc power stayon false
+  w27_end
+}
+
+# ---------------------------------------------------------------- run 2: the form without any send tap (run 1 showed
+# that the send tap crashes: MembershipRules.<clinit> → PatternSyntaxException on "(?U)")
+w27_join2() {
+  local p
+  w27_cfg join2
+  sec "3e. „Стани член“ (run 2, NO send tap): fields typed, kind adult → minor (parent field) → org (org field) → minor; light and dark"
+  mark join2
+  ime_init
+  more_tile "$L_JOIN" >/dev/null; sleep 2
+  ime_use pc
+  j_type "$L_JNAME" "Тест Тестов Тестов"
+  j_type "$L_JPLACE" "с. Яворец, ул. Тестова 1"
+  j_type "$L_JPHONE" "0888000000"
+  j_type "$L_JEMAIL" "test@"
+  top_of; scroll_find "$L_JNAME"; cap 50-fields-top 0; j_state filled
+  a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 500; cap 51-fields 1; j_state filled-2
+  j_tap "$L_JMINOR" && { a input swipe $((W/2)) $((H*60/100)) $((W/2)) $((H*45/100)) 400; cap 52-minor 1; j_state minor; }
+  j_tap "$L_JORG" && { a input swipe $((W/2)) $((H*60/100)) $((W/2)) $((H*45/100)) 400; cap 53-org 1; j_state org; }
+  j_tap "$L_JMINOR" && { scroll_find "$L_JPARENT"; [ -n "$P_FOUND" ] && { a input tap $P_FOUND; sleep 1.2; ime_type "Родител Тестов" 90; sleep 3; }; cap 54-minor-parent 1; j_state minor-parent; }
+  ime_use default; hide_ime
+  ft_night yes; sleep 3; top_of; cap 60-dark-top 1
+  for p in 1 2 3; do a input swipe $((W/2)) $((H*72/100)) $((W/2)) $((H*36/100)) 600; cap 6$p-dark-$p 1; done
+  j_state dark
+  ft_night no; sleep 2
+  leave
+  log "JOIN2 (no send tap): $(since_fatal join2)"
+}
+part_w27j() {
+  helper_install
+  a am force-stop $PKG
+  anims 1
+  mark w27c
+  warmup
+  w27_join2
   w27_end
 }
 
@@ -474,6 +516,7 @@ part_w27c() {
     w27a*) part_w27a;;
     w27t*) part_w27t;;
     w27w*) part_w27w;;
+    w27j*) part_w27j;;
   esac
   return 0
 }

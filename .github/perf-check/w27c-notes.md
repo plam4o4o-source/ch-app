@@ -18,3 +18,7 @@ against main c71e82e8 = release 1.2.45 (`app-base.apk`, org.chyavorec.app.b). No
 - `w27w33` / `w27w36x` (`shots/widget/`): 2 the main widget of 1.2.46 and of 1.2.45 pinned from their Settings;
   the device clock set to Tue 07:59:30 (with the alarm's own broadcast), Tue 16:29:35 (clock jump only), Wed
   15:59:40 (broadcast), Wed 16:29:30 (jump only); both widget lines polled every ~2 s (`WFAST` lines in summary.txt).
+- Run 2: `w27j33` / `w27j36x` (`tour/join2/`): the form typed, kind minor / org / minor with the parent, light and dark,
+  with NO send tap at all (run 1 showed the send tap crashes the app). `w27w33` / `w27w36x` again, with an isolated
+  A/B: run 1 showed that with both versions alive the system delivers the 1.2.45 alarm together with the 1.2.46 one,
+  so now one version is force-stopped (its alarms cancelled) while the other is watched (`new-only-*`, `base-only-*`).

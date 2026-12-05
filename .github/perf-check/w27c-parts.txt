@@ -1,4 +1,4 @@
 # Parts of the next run (one emulator job each); empty = publish the notes only.
-# w27a* — hours (Contacts / Home / book), „Стани член“ (validation only), quick answers, catalogue typing, КБ/МБ,
-#         dialogs, list rows (API 33 also A/B on 1.2.45); w27t* — tablet; w27w* — widget line at the boundaries (A/B)
-w27a33 w27a36x w27t33 w27t36x w27w33 w27w36x
+# Run 1 (done): w27a33 w27a36x w27t33 w27t36x w27w33 w27w36x
+# Run 2: w27j* — „Стани член“ fields / kind / dark WITHOUT any send tap; w27w* — widget A/B with only one version alive
+w27j33 w27j36x w27w33 w27w36x
