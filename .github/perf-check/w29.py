@@ -98,9 +98,9 @@ def cmd_agg(csvp):
         qs = stx.quantiles(v, n=4)
         return f" ({qs[0]:.0f}–{qs[2]:.0f})"
     print("kind | variant | n | worst frame CPU ms: median / mean / max | entry frame median | next frame median | "
-          "frames >25 ms (total) | frames >30 ms (total) | CPU of all frames: median (IQR) | main-thread CPU of the window: median (IQR) | "
+          "frames >16 ms (total) | frames >25 ms (total) | frames >30 ms (total) | CPU of all frames: median (IQR) | main-thread CPU of the window: median (IQR) | "
           "marks per interaction, median: screen / bar / search / chip / sug / item / row / fresh")
-    print("---|---|---|---|---|---|---|---|---|---|---")
+    print("---|---|---|---|---|---|---|---|---|---|---|---")
     for kind in order:
         vs = sorted(g[kind], key=lambda v: (v != 'base', v != 'x', v))
         for v in vs:
@@ -112,7 +112,7 @@ def cmd_agg(csvp):
             ma = [float(r['main_all']) for r in rs]
             mk = ' / '.join(f"{md([int(r['m_' + m]) for r in rs]):.0f}" for m in MARKS)
             print(f"{kind} | {v} | {len(rs)} | {md(w):.1f} / {sum(w) / len(w):.1f} / {max(w):.1f} | {md(f1):.1f} | {md(f2):.1f} | "
-                  f"{sum(int(r['n25']) for r in rs)} | {sum(int(r['n30']) for r in rs)} | {md(ca):.0f}{iqr(ca)} | {md(ma):.0f}{iqr(ma)} | {mk}")
+                  f"{sum(int(r['n16']) for r in rs)} | {sum(int(r['n25']) for r in rs)} | {sum(int(r['n30']) for r in rs)} | {md(ca):.0f}{iqr(ca)} | {md(ma):.0f}{iqr(ma)} | {mk}")
 
 
 if __name__ == '__main__':

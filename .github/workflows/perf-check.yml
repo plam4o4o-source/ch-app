@@ -1,24 +1,27 @@
-name: Emulator A/B of typing in the catalogue search after 1.2.43 (temporary)
-# ВРЕМЕННО (клон debug/w29-type): писането в търсенето на каталога след 1.2.43 (и „×“, назад от книга).
+name: Emulator A/B of wave 27 perf — catalogue typing and cold start (temporary)
+# ВРЕМЕННО (клон debug/w30-type): вълна 27 / perf — писането в търсенето на каталога и студеният старт.
 # Резултатите — в клона emulator-results, папка $V (нов commit върху върха; без force). Частите са в
-# .github/perf-check/w29.sh, анализът — w29.py (върху w27.py). Пуска се САМО при push в debug/w29-type.
+# .github/perf-check/w30.sh (писането — part_y на w29.sh), анализът — w29.py / w30.py. Пуска се САМО при push в debug/w30-type.
 #   app.apk      — prodRelease (minified) x86_64 от NEW_REF (+ NEW_PATCH, ако е зададен: САМО ЗА ОТЛАДКА, вариантите
 #                  зад флагове при пускане), org.chyavorec.app, временен ключ
 #   app-base.apk — prodRelease от BASE_REF, org.chyavorec.app.b
-# Кои части се пускат: .github/perf-check/w29-parts.txt (празен — само публикуване на бележките).
+# Кои части се пускат: .github/perf-check/w30-parts.txt (празен — само публикуване на бележките).
 on:
   push:
-    branches: [debug/w29-type]
+    branches: [debug/w30-type]
     paths: [.github/workflows/perf-check.yml, .github/perf-check/**]
 permissions:
   contents: read
 env:
-  NEW_REF: 16f6334f9f45c875b03e4ead8a399a74f1dfbfc7
+  # Кандидатът — wave27/perf
+  NEW_REF: 09d4394e633b2217640fc9a0d1a6cffe9b839e40
   NEW_PATCH: ""
-  BASE_REF: 5a145786be4860151a4345077f12b304ac3ca2b8
-  # Третата сборка (вариант m, org.chyavorec.app.c) — main 474be274 при финалното A/B
-  MID_REF: 474be274b3869c0daf85c66586bd45556bf2b606
-  V: v143type
+  # main 638b8a33 (1.2.45)
+  BASE_REF: 638b8a33d6b4704091b7a6edc9a8ba236f112b38
+  # Третата сборка (вариант h, org.chyavorec.app.c) — main 638b8a33 + w30-start.patch (САМО ЗА ОТЛАДКА: секции по пътя на старта)
+  MID_REF: 638b8a33d6b4704091b7a6edc9a8ba236f112b38
+  MID_PATCH: w30-start.patch
+  V: v145perf
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -31,7 +34,7 @@ jobs:
       - id: p
         name: Parts of this run (from w29-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w29-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w30-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -84,9 +87,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.43", vc: "2000200", suffix: "" }
-          - { app: base, vname: "1.2.43", vc: "2000200", suffix: ".b" }
-          - { app: mid, vname: "1.2.43", vc: "2000200", suffix: ".c" }
+          - { app: new, vname: "1.2.45", vc: "2000200", suffix: "" }
+          - { app: base, vname: "1.2.45", vc: "2000200", suffix: ".b" }
+          - { app: mid, vname: "1.2.45", vc: "2000200", suffix: ".c" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -99,6 +102,11 @@ jobs:
         if: matrix.app == 'new' && env.NEW_PATCH != ''
         run: |
           git apply --verbose harness/.github/perf-check/$NEW_PATCH
+          git status --short
+      - name: The debug-only startup trace sections (MID only, when MID_PATCH is set; never released)
+        if: matrix.app == 'mid' && env.MID_PATCH != ''
+        run: |
+          git apply --verbose harness/.github/perf-check/$MID_PATCH
           git status --short
       - uses: actions/download-artifact@v8
         with:
@@ -132,7 +140,7 @@ jobs:
             ./gradlew --no-daemon assembleProdRelease
           fi
           mkdir -p dist
-          case ${{ matrix.app }} in new) O=app.apk; R=apk-ref.txt; M=app-mapping.txt; D=" (NEW${NEW_PATCH:+ + $NEW_PATCH, DEBUG ONLY: variants behind launch flags})";; base) O=app-base.apk; R=apk-base-ref.txt; M=app-base-mapping.txt; D=" (BASE)";; mid) O=app-mid.apk; R=apk-mid-ref.txt; M=app-mid-mapping.txt; D=" (MAIN, variant m)";; hook) O=app-hook.apk; R=apk-hook-ref.txt; M=app-hook-mapping.txt; D=" + w27-hook.patch (DEBUG ONLY: looper message trace sections, profileable shell, measure sections in the catalogue row/cover, flag plaincover$NOTE)";; esac
+          case ${{ matrix.app }} in new) O=app.apk; R=apk-ref.txt; M=app-mapping.txt; D=" (NEW${NEW_PATCH:+ + $NEW_PATCH, DEBUG ONLY: variants behind launch flags})";; base) O=app-base.apk; R=apk-base-ref.txt; M=app-base-mapping.txt; D=" (BASE)";; mid) O=app-mid.apk; R=apk-mid-ref.txt; M=app-mid-mapping.txt; D=" (MAIN${MID_PATCH:+ + $MID_PATCH, DEBUG ONLY: startup trace sections}, variant h)";; hook) O=app-hook.apk; R=apk-hook-ref.txt; M=app-hook-mapping.txt; D=" + w27-hook.patch (DEBUG ONLY: looper message trace sections, profileable shell, measure sections in the catalogue row/cover, flag plaincover$NOTE)";; esac
           cp app/build/outputs/apk/prod/release/app-prod-release.apk dist/$O
           cp app/build/outputs/mapping/prodRelease/mapping.txt dist/$M || true
           echo "${{ matrix.vname }} $(git rev-parse --short HEAD) prodRelease (minified), x86_64 added, applicationId org.chyavorec.app${{ matrix.suffix }}, throwaway key, versionCode ${{ matrix.vc }}$D" > dist/$R
@@ -259,7 +267,7 @@ jobs:
               { cat "$W"/apks/apk-*ref.txt; for a in app.apk app-base.apk app-mid.apk; do [ -f "$W/apks/$a" ] && echo "$a $(stat -c %s "$W/apks/$a") bytes"; done; } > "$V/size/apks.txt" || true
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (NEW ${NEW_REF:0:8}${NEW_PATCH:+ + $NEW_PATCH}, BASE ${BASE_REF:0:8}, MAIN ${MID_REF:0:8} if built): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (NEW ${NEW_REF:0:8}${NEW_PATCH:+ + $NEW_PATCH}, BASE ${BASE_REF:0:8}, MID ${MID_REF:0:8}${MID_PATCH:+ + $MID_PATCH} if built): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Частите от по-ранни изпълнения: summary.txt и job-status.txt обратно на диска — за индекса (не се добавят наново).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -269,13 +277,13 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Typing in the catalogue search after 1.2.43: NEW (${NEW_REF:0:8}${NEW_PATCH:+ + $NEW_PATCH}) against BASE (${BASE_REF:0:8}), emulator A/B"
+              echo "# Wave 27 perf: catalogue typing and cold start — NEW (${NEW_REF:0:8}) against BASE = main (${BASE_REF:0:8}), emulator A/B"
               echo
-              cat "$W/.github/perf-check/w29-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w30-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
-              echo "debug/w29-type (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Per-part table: <part>/table.md; screen recordings as frames in <part>/frames/<name>/ and contact sheets in <part>/sheets/. The previous A/B: [../v142perf/index.md](../v142perf/index.md)."
+              echo "debug/w30-type (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Per-part table: <part>/table.md; screen recordings as frames in <part>/frames/<name>/ and contact sheets in <part>/sheets/. The previous A/B: [../v143type/index.md](../v143type/index.md)."
               echo; echo "| part | status |"; echo "|---|---|"
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
@@ -287,7 +295,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "typing in the catalogue search after 1.2.43 (and ×, back from a book), main-thread CPU per frame, API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "wave 27 perf: catalogue typing frames and cold start, main 638b8a33 against wave27/perf, API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }

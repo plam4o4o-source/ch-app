@@ -1,0 +1,179 @@
+diff --git a/app/src/main/AndroidManifest.xml b/app/src/main/AndroidManifest.xml
+index 11e20051..4fa77a06 100644
+--- a/app/src/main/AndroidManifest.xml
++++ b/app/src/main/AndroidManifest.xml
+@@ -82,6 +82,9 @@
+         tools:ignore="CredManMissingDal"
+         tools:targetApi="37">
+ 
++        <!-- W30 DEBUG ONLY (debug/w30-type, emulator build, never released): app trace sections readable by adb shell. -->
++        <profileable android:shell="true" tools:targetApi="29" />
++
+         <!-- Модулът на скенера на баркодове — изтегля се от Google Play услугите още при
+              инсталирането (иначе при първото отваряне на скенера). -->
+         <meta-data
+diff --git a/app/src/main/kotlin/org/chyavorec/app/ChitalishteApp.kt b/app/src/main/kotlin/org/chyavorec/app/ChitalishteApp.kt
+index 77173fe5..c874e111 100644
+--- a/app/src/main/kotlin/org/chyavorec/app/ChitalishteApp.kt
++++ b/app/src/main/kotlin/org/chyavorec/app/ChitalishteApp.kt
+@@ -58,16 +58,27 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
+     }
+ 
+     override fun onCreate() {
++        W30Trace.install() // W30 DEBUG ONLY (debug/w30-type)
++        W30Trace.begin("w30 Application.super.onCreate")
+         super.onCreate()
++        W30Trace.end()
+         if (BuildConfig.DEBUG) detectLeaks()
+         // Локалният дневник на грешките (само на устройството) — и за сривовете.
++        W30Trace.begin("w30 AppDiagnostics.install")
+         AppDiagnostics.install(this)
++        W30Trace.end()
++        W30Trace.begin("w30 AppContainer()")
+         container = AppContainer(this)
++        W30Trace.end()
+         // Наблюдателите на входа/изхода тръгват едва със създаването на AuthRepository — фоново
+         // събуждане, което не стига до читателските данни, не пипа Keystore-а.
++        W30Trace.begin("w30 watchReader")
+         container.watchReader()
++        W30Trace.end()
+         // Каналите за известия и инициализацията на WorkManager (база данни) не бива да бавят първия кадър.
+-        appScope.launch { setUpBackground() }
++        W30Trace.begin("w30 launch setUpBackground")
++        appScope.launch { W30Trace.bg("w30 bg setUpBackground") { setUpBackground() } }
++        W30Trace.end()
+     }
+ 
+     /**
+@@ -134,9 +145,9 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
+      *   плочката на лентата. Шейдърът на фолиото се превежда едва след първия кадър (ShaderWarmup).
+      */
+     private fun warmUp() {
+-        appScope.launch { warmFonts() }
+-        appScope.launch { warmData() }
+-        appScope.launch { warmDecor() }
++        appScope.launch { W30Trace.bg("w30 bg warmFonts") { warmFonts() } }
++        appScope.launch { W30Trace.bg("w30 bg warmData") { warmData() } }
++        appScope.launch { W30Trace.bg("w30 bg warmDecor") { warmDecor() } }
+     }
+ 
+     private fun warmFonts() {
+diff --git a/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt b/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt
+index 58c6b279..c67c355f 100644
+--- a/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt
++++ b/app/src/main/kotlin/org/chyavorec/app/MainActivity.kt
+@@ -55,12 +55,18 @@ class MainActivity : ComponentActivity() {
+     }
+ 
+     override fun onCreate(savedInstanceState: Bundle?) {
++        W30Trace.begin("w30 installSplashScreen")
+         val splash = installSplashScreen()
++        W30Trace.end()
++        W30Trace.begin("w30 Activity.super.onCreate")
+         super.onCreate(savedInstanceState)
++        W30Trace.end()
+         // Кратък splash: държим го само докато настройките се заредят (милисекунди).
+         splash.setKeepOnScreenCondition { !ready }
+         // От край до край без оттеглените в Android 15 API (виж EdgeToEdge).
++        W30Trace.begin("w30 EdgeToEdge")
+         EdgeToEdge.setUp(window)
++        W30Trace.end()
+         // Само при истинско стартиране — не и при пресъздаване (напр. завъртане) или при
+         // отваряне от „Последни“ (Android 8–11 подава отново стария intent), иначе същото
+         // известие би отваряло екрана отново и отново. Връзка, която не е била отворена
+@@ -70,15 +76,21 @@ class MainActivity : ComponentActivity() {
+         else intent?.let { setIntent(LaunchIntents.consumed(it)) }
+         val app = application as ChitalishteApp
+         // Шрифтовете, мрежовият клиент и проверката на сесията — само при интерфейс, не при фонова задача.
++        W30Trace.begin("w30 onUiStart")
+         app.onUiStart()
++        W30Trace.end()
++        W30Trace.begin("w30 setContent")
+         val container = app.container
+ 
+         setContent {
++            W30Trace.mark("w30 compose content")
+             val settings by container.settings.settings.collectAsStateWithLifecycle(initialValue = null)
+             val s: AppSettings? = settings
+             // Темата се създава едва с настройките — първият кадър е с избраната палитра
+             // (без преход от палитрата по подразбиране); дотогава е splash екранът.
++            if (s == null) W30Trace.mark("w30 settings null")
+             if (s != null) {
++                W30Trace.mark("w30 settings ready")
+                 ready = true
+                 // Смяна на темата/палитрата в Настройки — кръгово разкриване от натиснатия контрол (ThemeReveal).
+                 ThemeRevealHost(themeKey = ThemeKey(s.themeMode, s.themeStyle, s.dynamicColor)) {
+@@ -91,7 +103,10 @@ class MainActivity : ComponentActivity() {
+             }
+         }
+         // „Бързодействие“ (само локално): времето до първия кадър и до пълното показване, плавността по екрани.
++        W30Trace.end()
++        W30Trace.begin("w30 AppPerf.attach")
+         AppPerf.attach(this, restored = savedInstanceState != null)
++        W30Trace.end()
+     }
+ 
+     /**
+diff --git a/app/src/main/kotlin/org/chyavorec/app/W30Trace.kt b/app/src/main/kotlin/org/chyavorec/app/W30Trace.kt
+new file mode 100644
+index 00000000..055e45ea
+--- /dev/null
++++ b/app/src/main/kotlin/org/chyavorec/app/W30Trace.kt
+@@ -0,0 +1,57 @@
++package org.chyavorec.app
++
++import android.os.Build
++import android.os.Looper
++import android.os.Trace
++import android.util.Printer
++
++/**
++ * W30 DEBUG ONLY (branch debug/w30-type, emulator builds, never released): named trace sections on the
++ * startup path, zero-length markers, and every message of the main looper as a trace section named after
++ * its handler and callback ("msg Handler (...) callback: what"), so the work between the activity start and
++ * the first frame (coroutine resumptions on Dispatchers.Main, posted runnables) is attributable in Perfetto.
++ * Sections on other threads are named "w30 bg ...".
++ */
++object W30Trace {
++    private val hash = Regex("\\{[0-9a-f]+\\}|@[0-9a-f]{4,}")
++
++    fun begin(name: String) = Trace.beginSection(name)
++    fun end() = Trace.endSection()
++    fun mark(name: String) {
++        Trace.beginSection(name)
++        Trace.endSection()
++    }
++
++    private val cookies = java.util.concurrent.atomic.AtomicInteger()
++
++    /** A section around background work that may resume on another thread (an async slice, API 29+). */
++    suspend fun <T> bg(name: String, block: suspend () -> T): T {
++        val cookie = cookies.incrementAndGet()
++        if (Build.VERSION.SDK_INT >= 29) Trace.beginAsyncSection(name, cookie)
++        try {
++            return block()
++        } finally {
++            if (Build.VERSION.SDK_INT >= 29) Trace.endAsyncSection(name, cookie)
++        }
++    }
++
++    fun install() {
++        if (Build.VERSION.SDK_INT < 29) runCatching {
++            Trace::class.java.getMethod("setAppTracingAllowed", Boolean::class.javaPrimitiveType).invoke(null, true)
++        }
++        Looper.getMainLooper().setMessageLogging(object : Printer {
++            private var open = 0
++            override fun println(x: String) {
++                if (x.startsWith(">>>>> Dispatching to ")) {
++                    if (Build.VERSION.SDK_INT < 29 || Trace.isEnabled()) {
++                        Trace.beginSection(("msg " + x.substring(21).replace(hash, "")).take(120))
++                        open++
++                    }
++                } else if (x.startsWith("<<<<< Finished to ") && open > 0) {
++                    open--
++                    Trace.endSection()
++                }
++            }
++        })
++    }
++}
