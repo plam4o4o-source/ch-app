@@ -17,7 +17,6 @@ import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.theme.Brand
 
 /**
@@ -94,14 +94,16 @@ private fun ShareChoiceSheet(request: ShareImageRequest, onDismiss: () -> Unit, 
             )
             Spacer(Modifier.height(8.dp))
             val colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            ListItem(
+            // Поясняващият текст се пренася на телефона — горе, като стария ред с три реда.
+            AppListItem(
                 headlineContent = { Text(stringResource(R.string.share_as_image)) },
                 supportingContent = { Text(stringResource(R.string.share_as_image_desc)) },
                 leadingContent = { CardThumbnail(request.card) },
                 colors = colors,
                 modifier = Modifier.clickable(onClick = onImage).padding(horizontal = 8.dp),
+                threeLine = true,
             )
-            ListItem(
+            AppListItem(
                 headlineContent = { Text(stringResource(R.string.share_as_link)) },
                 supportingContent = { Text(stringResource(R.string.share_as_link_desc)) },
                 leadingContent = {

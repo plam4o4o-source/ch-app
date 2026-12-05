@@ -6,7 +6,8 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -49,12 +50,24 @@ fun AppAlertDialog(
     )
 }
 
+/**
+ * Състоянието на листовете на приложението: отварят се изцяло (без „наполовина“). Заменя
+ * отменения rememberModalBottomSheetState(): той сам махаше „наполовина“ при лист, по-нисък от
+ * половината екран (такива са почти всички листове тук — изглеждат както досега); новият
+ * rememberBottomSheetState с „наполовина“ би показал и ниския лист наполовина. Разлика: лист,
+ * по-висок от половината екран, вече се отваря изцяло, а не до средата.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun rememberAppSheetState(): SheetState =
+    rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
+
 /** [ModalBottomSheet] с мащаба на текста от приложението. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBottomSheet(
     onDismissRequest: () -> Unit,
-    sheetState: SheetState = rememberModalBottomSheetState(),
+    sheetState: SheetState = rememberAppSheetState(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val density = LocalDensity.current

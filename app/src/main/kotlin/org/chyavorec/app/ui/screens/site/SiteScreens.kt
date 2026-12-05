@@ -30,6 +30,7 @@ import androidx.compose.material.icons.outlined.ChildCare
 import androidx.compose.material.icons.outlined.Cottage
 import androidx.compose.material.icons.outlined.PhotoAlbum
 import androidx.compose.foundation.lazy.itemsIndexed
+import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.animateEntrance
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Photo
@@ -41,7 +42,6 @@ import androidx.compose.material.icons.outlined.TheaterComedy
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -146,7 +146,7 @@ fun ActivitiesScreen(onBack: () -> Unit, navigate: (String) -> Unit, openExterna
                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
                     }
                     itemsIndexed(links, key = { _, l -> l.url }) { i, l ->
-                        ListItem(
+                        AppListItem(
                             headlineContent = { Text(l.title, style = MaterialTheme.typography.titleMedium) },
                             leadingContent = { Icon(sectionIcon(l.kind), null, tint = MaterialTheme.colorScheme.primary) },
                             trailingContent = { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null) },

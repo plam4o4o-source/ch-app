@@ -45,7 +45,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -177,8 +176,7 @@ fun ScanScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     }
 
     result?.let { r ->
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        AppBottomSheet(onDismissRequest = { vm.dismiss() }, sheetState = sheetState) {
+        AppBottomSheet(onDismissRequest = { vm.dismiss() }) {
             when (r) {
                 is ScanResult.Hit -> HitSheet(
                     r,

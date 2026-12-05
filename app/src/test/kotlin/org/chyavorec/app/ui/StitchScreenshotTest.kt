@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshState
@@ -36,6 +35,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.ConfettiFrame
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.LeafRefreshBox
@@ -135,7 +135,7 @@ class StitchScreenshotTest {
                         LaunchedEffect(Unit) { state.snapTo(0.7f) }
                         LeafRefreshBox(false, onRefresh = {}, state = state, modifier = Modifier.fillMaxWidth().height(360.dp).background(MaterialTheme.colorScheme.background)) {
                             LazyColumn(Modifier.fillMaxSize()) {
-                                items((1..8).toList()) { i -> ListItem(headlineContent = { Text("Новина номер $i") }) }
+                                items((1..8).toList()) { i -> AppListItem(headlineContent = { Text("Новина номер $i") }) }
                             }
                         }
                     }

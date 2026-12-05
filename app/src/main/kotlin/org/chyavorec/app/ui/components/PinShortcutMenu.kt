@@ -11,7 +11,6 @@ import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -78,7 +77,7 @@ fun PinSectionsSheet(onFailed: () -> Unit, onDismiss: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 4.dp, bottom = 8.dp),
             )
             for (section in PinSection.entries) {
-                ListItem(
+                AppListItem(
                     headlineContent = { Text(stringResource(section.labelRes)) },
                     leadingContent = { Icon(painterResource(section.iconRes), null, tint = Color.Unspecified, modifier = Modifier.padding(0.dp)) },
                     colors = ListItemDefaults.colors(containerColor = Color.Transparent),
