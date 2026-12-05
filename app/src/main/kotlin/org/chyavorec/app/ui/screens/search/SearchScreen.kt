@@ -23,6 +23,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SearchOff
@@ -55,6 +56,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
@@ -80,6 +82,8 @@ import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
+import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.SearchInput
 import org.chyavorec.app.ui.components.SearchShortcutEffect
@@ -94,13 +98,22 @@ import org.chyavorec.core.Outcome
 import org.chyavorec.data.SearchAggregator
 import org.chyavorec.data.SearchCorpus
 import org.chyavorec.data.SearchResults
+import org.chyavorec.data.site.QuickAnswer
+import org.chyavorec.data.site.QuickAnswerMatcher
 import org.chyavorec.data.site.SiteLinkClassifier
 import org.chyavorec.domain.model.SiteSection
 
 enum class SearchScope { ALL, BOOKS, NEWS, EVENTS, PAGES }
 
+/** [answer] — бърз отговор от сайта за заявката (винаги с източник), ако има такъв. */
 @Immutable
-data class SearchUi(val query: String = "", val scope: SearchScope = SearchScope.ALL, val results: SearchResults = SearchResults(), val searching: Boolean = false)
+data class SearchUi(
+    val query: String = "",
+    val scope: SearchScope = SearchScope.ALL,
+    val results: SearchResults = SearchResults(),
+    val searching: Boolean = false,
+    val answer: QuickAnswer? = null,
+)
 
 /**
  * Глобално търсене: каталог, автори, новини, събития и страници на сайта.
@@ -122,8 +135,15 @@ class GlobalSearchViewModel(
     private val query = MutableStateFlow(ui.value.query)
     // Новините, събитията и страниците се четат/декодират и нормализират веднъж, а не при всеки клавиш.
     @Volatile private var corpus: SearchCorpus = SearchCorpus.EMPTY
+    // Бързите отговори на сайта (/javora/quick-answers.json), с фразите им вече нормализирани.
+    @Volatile private var answers: QuickAnswerMatcher.Prepared = QuickAnswerMatcher.prepare(emptyList())
 
     init {
+        viewModelScope.launch {
+            // Първо от кеша (мигновено и офлайн), после — опреснени от сайта (кешът е за 12 ч.).
+            c.siteRepository.cachedQuickAnswers()?.let { setAnswers(it) }
+            setAnswers(c.siteRepository.quickAnswers())
+        }
         viewModelScope.launch {
             // Зареждаме данните за търсене (каталогът — през индекса в базата; без него — от кеша, при нужда от мрежата).
             c.catalogRepository.lookupSearcher()
@@ -162,13 +182,22 @@ class GlobalSearchViewModel(
 
     private suspend fun run(q: String) {
         if (q.isBlank()) {
-            ui.update { if (it.query == q) it.copy(results = SearchResults(), searching = false) else it }
+            ui.update { if (it.query == q) it.copy(results = SearchResults(), searching = false, answer = null) else it }
             return
         }
         // През индекса в базата; без него — индексът в паметта (освободен ли е — пак от диска), без мрежа.
         val catalog = c.catalogRepository.lookupSearcher(network = false)?.data
         val r = withContext(Dispatchers.Default) { SearchAggregator.search(q, catalog, corpus) }
-        ui.update { if (it.query == q) it.copy(results = r, searching = false) else it }
+        val a = QuickAnswerMatcher.match(q, answers)
+        ui.update { if (it.query == q) it.copy(results = r, searching = false, answer = a) else it }
+    }
+
+    /** Новите бързи отговори — и за вече показаната заявка (същите като досегашните — нищо). */
+    private suspend fun setAnswers(list: List<QuickAnswer>) {
+        if (list == answers.answers) return
+        val prepared = withContext(Dispatchers.Default) { QuickAnswerMatcher.prepare(list) }
+        answers = prepared
+        ui.update { it.copy(answer = if (it.query.isBlank()) null else QuickAnswerMatcher.match(it.query, prepared)) }
     }
 
     private companion object {
@@ -305,7 +334,9 @@ private fun Results(
     // Скритите в „Всички“ — „Покажи всички (N)“ в заглавката на раздела отваря обхвата му.
     val more = { total: Int, s: SearchScope -> if (total > limit) ({ onScope(s) } to total) else null }
     val context = LocalContext.current
-    if (r.isEmpty) {
+    // Бързият отговор е от страниците на сайта — във „Всички“ и „Страници“ (не в „Книги“ и т.н.).
+    val answer = ui.answer?.takeIf { ui.scope == SearchScope.ALL || ui.scope == SearchScope.PAGES }
+    if (r.isEmpty && answer == null) {
         // Още се търси (напр. първото зареждане на каталога) — индикатор, не празен екран.
         if (ui.searching) {
             Box(Modifier.fillMaxSize().padding(top = 48.dp), contentAlignment = Alignment.TopCenter) { ChLoadingIndicator() }
@@ -318,6 +349,11 @@ private fun Results(
     // Към друг обхват (чип или „Покажи всички“) — от началото на списъка.
     LaunchedEffect(ui.scope) { list.scrollToItem(0) }
     LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 24.dp)) {
+        if (answer != null) {
+            item(key = "qa-" + answer.id) {
+                QuickAnswerCard(answer, onSource = { onOpen(); openLink(answer.sourceUrl) }, Modifier.animateItem())
+            }
+        }
         if (show(SearchScope.BOOKS) && r.authors.isNotEmpty()) {
             item { Header(stringResource(R.string.search_authors), more(r.authors.size, SearchScope.BOOKS)) }
             items(r.authors.take(limit), key = { "a-$it" }) { a ->
@@ -370,6 +406,40 @@ private fun Results(
                     colors = itemColors,
                 )
             }
+        }
+    }
+}
+
+/**
+ * Бърз отговор от сайта над резултатите: заглавие, текстът (дословно от официалната
+ * страница) и „Източник: …“ — отваря страницата в приложението. Без източник карта няма
+ * (такива записи изобщо не се приемат — [org.chyavorec.data.site.QuickAnswersParser]).
+ *
+ * Отговорите са само на български. В английския интерфейс се показват пак (не се
+ * превеждат — преводът вече не би бил дословният текст от сайта), но етикетът казва, че са
+ * на български, а текстът е с български език за TalkBack (изговаря се с български глас).
+ */
+@Composable
+internal fun QuickAnswerCard(answer: QuickAnswer, onSource: () -> Unit, modifier: Modifier = Modifier) {
+    val bg = remember { LocaleList("bg") }
+    AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter, vertical = 8.dp), accent = true) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp)) {
+            SectionLabel(stringResource(R.string.search_quick_answer))
+            Text(
+                answer.title,
+                style = MaterialTheme.typography.titleMedium.copy(localeList = bg),
+                modifier = Modifier.padding(top = 8.dp).semantics { heading() },
+            )
+            Text(
+                answer.answer,
+                style = MaterialTheme.typography.bodyMedium.copy(localeList = bg),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+        TextButton(onClick = onSource, modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 4.dp)) {
+            Text(stringResource(R.string.search_quick_answer_source, answer.sourceLabel), modifier = Modifier.weight(1f, fill = false))
+            Icon(Icons.AutoMirrored.Outlined.ArrowForward, contentDescription = null, modifier = Modifier.padding(start = 6.dp).size(18.dp))
         }
     }
 }

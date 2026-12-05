@@ -897,6 +897,8 @@
     <string name="search_no_results">Нищо не открихме</string>
     <string name="search_no_results_hint">Опитай с друга дума или по-кратко търсене.</string>
     <string name="search_pages">Страници</string>
+    <string name="search_quick_answer">Бърз отговор</string>
+    <string name="search_quick_answer_source">Източник: %1$s</string>
     <string name="search_recent">Скорошни търсения</string>
     <string name="search_recent_cleared">Скорошните търсения са изчистени.</string>
     <string name="search_show_all">Покажи всички (%1$d)</string>

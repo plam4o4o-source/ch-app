@@ -897,6 +897,8 @@
     <string name="search_no_results">No results</string>
     <string name="search_no_results_hint">Try another word or a shorter search.</string>
     <string name="search_pages">Pages</string>
+    <string name="search_quick_answer">Quick answer · in Bulgarian</string>
+    <string name="search_quick_answer_source">Source: %1$s</string>
     <string name="search_recent">Recent searches</string>
     <string name="search_recent_cleared">Recent searches cleared.</string>
     <string name="search_show_all">Show all (%1$d)</string>

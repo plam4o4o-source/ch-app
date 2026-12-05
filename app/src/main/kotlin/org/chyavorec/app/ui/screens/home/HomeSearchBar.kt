@@ -10,7 +10,7 @@ import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Clear
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.ExpandedFullScreenSearchBar
+import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -19,7 +19,7 @@ import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.SearchBarValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberSearchBarState
+import androidx.compose.material3.rememberContainedSearchBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -35,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -62,6 +63,10 @@ import org.chyavorec.app.ui.screens.search.SearchScope
  * „Назад“ към „Начало“ то се разгръща отново с резултатите — без фокус и клавиатура върху
  * тях (докосване на полето ги показва). Ако междувременно е отворен друг раздел — не.
  * Прибрано с „Назад“ (или жеста), полето се изчиства — отново с подсказката.
+ *
+ * Разгърнато, полето остава заоблено „хапче“ (като прибраното и [org.chyavorec.app.ui.components.SearchInput] в каталога и
+ * на екрана „Търсене“) върху обичайния фон — вариантът „contained“ на Material 3 1.5. Обикновеният
+ * ExpandedFullScreenSearchBar от 1.5 разпъва полето в плоска заглавна лента с разделителна линия.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,10 +78,14 @@ fun HomeSearchBar(
 ) {
     // При изключени анимации (Достъпност) — без преливане на полето в цял екран.
     val reduced = rememberReducedMotion()
+    // „Contained“ състояние: фонът и резултатите се появяват с преливане, полето се плъзга нагоре.
     val state = if (reduced) {
-        rememberSearchBarState(animationSpecForExpand = snap(), animationSpecForCollapse = snap())
+        rememberContainedSearchBarState(
+            animationSpecForExpand = snap(), animationSpecForCollapse = snap(),
+            animationSpecForContentFadeIn = snap(), animationSpecForContentFadeOut = snap(),
+        )
     } else {
-        rememberSearchBarState()
+        rememberContainedSearchBarState()
     }
     val text = rememberTextFieldState()
     val scope = rememberCoroutineScope()
@@ -134,12 +143,19 @@ fun HomeSearchBar(
 
     // Разгънатото поле е отделен прозорец — с мащаба на текста от приложението (виж AppDialogs).
     val density = LocalDensity.current
+    // Запълненото „хапче“ и в двете състояния (по подразбиране полето е прозрачно, а цветът е
+    // на контейнера — разгърнат, той става целият екран и „хапчето“ изчезва).
+    val pill = MaterialTheme.colorScheme.surfaceContainerHigh
+    val fieldColors = SearchBarDefaults.inputFieldColors(
+        focusedContainerColor = pill, unfocusedContainerColor = pill, disabledContainerColor = pill,
+    )
     val inputField = @Composable {
         KeepDensity(density) {
             SearchBarDefaults.InputField(
                 searchBarState = state,
                 textFieldState = text,
                 onSearch = { searchVm.value?.commit() },
+                colors = fieldColors,
                 modifier = Modifier.focusProperties { canFocus = !quiet },
                 placeholder = { Text(stringResource(R.string.home_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = {
@@ -165,11 +181,18 @@ fun HomeSearchBar(
         }
     }
 
-    SearchBar(state = state, inputField = inputField, modifier = modifier.fillMaxWidth())
-    // Разгърнато — върху обичайния фон на екраните (не по-тъмния surfaceContainerHigh по подразбиране).
-    ExpandedFullScreenSearchBar(
+    // Докато разгънатото е показано (и по време на прехода), прибраното поле не се рисува: „хапчето“ на
+    // разгънатото тръгва точно от мястото му, а фонът се появява с преливане — иначе отдолу
+    // прозира второ поле. Мястото му се мери както преди (graphicsLayer не мести нищо).
+    SearchBar(
         state = state, inputField = inputField,
-        colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.background),
+        modifier = modifier.fillMaxWidth().graphicsLayer { alpha = if (state.currentValue == SearchBarValue.Expanded) 0f else 1f },
+        colors = SearchBarDefaults.colors(containerColor = pill, inputFieldColors = fieldColors),
+    )
+    // Разгърнато — върху обичайния фон на екраните, полето — със същото „хапче“ най-горе.
+    ExpandedFullScreenContainedSearchBar(
+        state = state, inputField = inputField,
+        colors = SearchBarDefaults.colors(containerColor = MaterialTheme.colorScheme.background, inputFieldColors = fieldColors),
     ) {
         KeepDensity(density) {
             val vm = appViewModelWithState(key = "home-search") { c, saved -> GlobalSearchViewModel(c, saved) }

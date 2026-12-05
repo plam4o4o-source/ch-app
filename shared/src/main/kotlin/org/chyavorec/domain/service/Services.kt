@@ -142,6 +142,8 @@ interface SiteContentService {
     suspend fun fetchMessages(): Outcome<List<org.chyavorec.domain.model.AppMessage>>
     /** Местните празници за украсите (`/data/app-occasions.json`); няма файл = няма празници. */
     suspend fun fetchOccasions(): Outcome<List<org.chyavorec.data.site.SiteOccasionEntry>> = Outcome.Success(emptyList())
+    /** Бързите отговори на ЯВОРА (`/javora/quick-answers.json`); няма файл = няма отговори. */
+    suspend fun fetchQuickAnswers(): Outcome<List<org.chyavorec.data.site.QuickAnswer>> = Outcome.Success(emptyList())
 }
 
 /** Вход в читателския профил (InvLib — бъдещ онлайн API). */
