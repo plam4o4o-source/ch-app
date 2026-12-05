@@ -80,6 +80,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.rememberExpandedSheetState
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.ChLoadingIndicator
@@ -176,7 +177,7 @@ fun ScanScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     }
 
     result?.let { r ->
-        AppBottomSheet(onDismissRequest = { vm.dismiss() }) {
+        AppBottomSheet(onDismissRequest = { vm.dismiss() }, sheetState = rememberExpandedSheetState()) {
             when (r) {
                 is ScanResult.Hit -> HitSheet(
                     r,

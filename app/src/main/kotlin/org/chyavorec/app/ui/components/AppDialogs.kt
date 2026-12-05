@@ -8,6 +8,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
@@ -51,23 +52,27 @@ fun AppAlertDialog(
 }
 
 /**
- * Състоянието на листовете на приложението: отварят се изцяло (без „наполовина“). Заменя
- * отменения rememberModalBottomSheetState(): той сам махаше „наполовина“ при лист, по-нисък от
- * половината екран (такива са почти всички листове тук — изглеждат както досега); новият
- * rememberBottomSheetState с „наполовина“ би показал и ниския лист наполовина. Разлика: лист,
- * по-висок от половината екран, вече се отваря изцяло, а не до средата.
+ * Лист, който се отваря само изцяло (без „наполовина“) — вместо отменения
+ * rememberModalBottomSheetState(skipPartiallyExpanded = true); същото поведение.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun rememberAppSheetState(): SheetState =
+fun rememberExpandedSheetState(): SheetState =
     rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
 
-/** [ModalBottomSheet] с мащаба на текста от приложението. */
+/**
+ * [ModalBottomSheet] с мащаба на текста от приложението.
+ *
+ * По подразбиране — още отмененият rememberModalBottomSheetState(): само той маха „наполовина“
+ * при лист, по-нисък от половината екран, и спира висок лист до средата. Новият
+ * rememberBottomSheetState няма такова поведение: с „наполовина“ би показал наполовина и ниските
+ * листове, без него — високите („Какво ново“ с едър шрифт) се отварят изцяло. Кое да остане — за решаване.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBottomSheet(
     onDismissRequest: () -> Unit,
-    sheetState: SheetState = rememberAppSheetState(),
+    sheetState: SheetState = rememberModalBottomSheetState(),
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val density = LocalDensity.current
