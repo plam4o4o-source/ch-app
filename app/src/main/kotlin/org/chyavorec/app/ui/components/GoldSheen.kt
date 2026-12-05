@@ -114,7 +114,7 @@ fun Modifier.goldSheen(key: Any): Modifier {
                 drawContent()
                 val p = progress.value
                 if (p <= 0f || p >= 1f) return@onDrawWithContent
-                if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader!!.guard { setFloatUniform("uProgress", p) }) {
+                if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.guard { setFloatUniform("uProgress", p) }) {
                     drawRect(shader.brush, blendMode = BlendMode.SrcAtop)
                 } else {
                     // Резерва: градиентна ивица със същото движение (API 26–32 и счупен шейдър).

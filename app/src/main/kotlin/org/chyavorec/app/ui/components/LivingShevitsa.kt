@@ -304,7 +304,7 @@ fun LivingShevitsa(
                 if (size.width < 1f || size.height < 1f) return@onDrawBehind
                 val a = currentAlpha().coerceIn(0f, 1f)
                 if (a <= 0f) return@onDrawBehind
-                if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader!!.setTime(clock.time.floatValue)) {
+                if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.setTime(clock.time.floatValue)) {
                     drawRect(shader.brush, alpha = a)
                     if (!noted) {
                         noted = true

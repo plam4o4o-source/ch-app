@@ -51,7 +51,7 @@ class PerfStatsTest {
         val s = PerfStats.summary(PerfStats.addStart(PerfData(), warm(320)))
         assertNull(s.cold)
         assertEquals(MedianLast(320, 320), s.warm!!.firstFrame)
-        assertNull(s.warm!!.fullyDrawn)
+        assertNull(s.warm.fullyDrawn)
     }
 
     @Test fun framesAreMergedPerRoute() {
@@ -145,7 +145,7 @@ class PerfStatsTest {
         assertEquals(StartStats(2, MedianLast(205, 210), MedianLast(265, 270)), s.cold)
         // Предишната версия — за сравнение, със своите числа.
         assertEquals(35, s.earlier!!.versionCode)
-        assertEquals(246L, s.earlier!!.cold!!.firstFrame.median)
+        assertEquals(246L, s.earlier.cold!!.firstFrame.median)
     }
 
     /** Записаното „общо време“ (всъщност CPU времето на кадъра) се чете и нататък със същите полета и се казва правилно. */
@@ -174,7 +174,7 @@ class PerfStatsTest {
         val s = PerfStats.summary(after, 36)
         assertTrue(s.topRoutes.isEmpty())
         assertEquals(0, s.earlier!!.versionCode)
-        assertEquals(159L, s.earlier!!.topRoutes.single().worstMs)
+        assertEquals(159L, s.earlier.topRoutes.single().worstMs)
     }
 
     @Test fun worstFrameResetsPerVersion() {
