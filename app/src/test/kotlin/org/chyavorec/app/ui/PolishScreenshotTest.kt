@@ -143,7 +143,8 @@ class PolishScreenshotTest {
         assertTrue(badgeHeight(full) <= 26f, "на един ред: ${badgeHeight(full)} dp")
         // TalkBack чете пълния надпис, и то веднъж (краткият не е отделен възел).
         assertEquals(listOf(AnnotatedString(full)), compose.onNode(hasText(full)).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text))
-        assertTrue(compose.onAllNodes(hasText(short), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
+        // (В несъединеното дърво двата Text-а остават — TalkBack чете съединеното.)
+        assertTrue(compose.onAllNodes(hasText(short)).fetchSemanticsNodes().isEmpty(), "краткият е отделен възел за TalkBack")
     }
 
     /** Всички състояния × шрифт 1 / 1.3 / 1.5 / 2 × български и английски в колоната до корицата. */
