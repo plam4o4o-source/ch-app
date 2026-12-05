@@ -7,12 +7,15 @@ import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.chyavorec.app.ui.screens.catalog.SurpriseMotion
 import org.chyavorec.app.ui.screens.catalog.SurpriseOverlay
 import org.chyavorec.app.ui.screens.catalog.SurpriseUi
@@ -37,7 +40,10 @@ import kotlin.test.assertTrue
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "bg-w411dp-h891dp-xxhdpi")
 class SurpriseLiteScreenshotTest {
-    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+    // Кадрите са по виртуалния часовник от първата композиция: ефектите тръгват веднага
+    // (UnconfinedTestDispatcher, както при старото правило), иначе кадрите се изместват.
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>(ComposeUiTestConfig(effectContext = UnconfinedTestDispatcher()))
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
     private val book = CatalogBook(7, "Иван Вазов", "Под игото", available = true, year = "1894")
     private var closed = 0

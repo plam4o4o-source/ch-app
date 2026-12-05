@@ -19,6 +19,8 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.ComposeUiTestConfig
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -31,6 +33,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.HemState
 import org.chyavorec.app.ui.components.LocalReducedMotion
@@ -57,7 +60,10 @@ import java.io.File
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "bg-w411dp-h1100dp-xhdpi")
 class ReturnStampScreenshotTest {
-    @get:Rule val compose = createComposeRule()
+    // Кадрите са по виртуалния часовник от първата композиция: ефектите тръгват веднага
+    // (UnconfinedTestDispatcher, както при старото правило), иначе кадрите се изместват.
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @get:Rule val compose = createComposeRule(ComposeUiTestConfig(effectContext = UnconfinedTestDispatcher()))
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
 
     private fun shot(name: String) {
