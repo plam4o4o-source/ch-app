@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.46
+
+### bg
+- „Стани член“: заявлението за членство в читалището вече се попълва и изпраща направо от приложението.
+- Работното време на библиотеката (08:00 – 12:00) е отделно от това на читалището — сроковете за връщане и „Отворено“ при книгите следват библиотеката.
+- Търсенето отговаря веднага на често задавани въпроси (напр. „кога работи библиотеката“) — с източник от сайта.
+- На таблет: новините в колони, „Искам да прочета“ като рафт с корици, книгата се отваря до списъка.
+- По-гладко писане в търсенето на каталога и по-точен уиджет за работното време; дребни поправки по диалозите и документите.
+
+### en
+- “Become a member”: you can now fill in and send the membership application right from the app.
+- The library's opening hours (08:00 – 12:00) are now separate from the community centre's — return dates and “Open” on books follow the library.
+- Search answers common questions straight away (e.g. “when is the library open”), with the source on the website.
+- On tablets: news in columns, “Want to read” as a shelf of covers, and books open beside the list.
+- Smoother typing in catalogue search and a more accurate opening-hours widget; small fixes to dialogs and documents.
+
 ## 1.2.45
 
 ### bg
