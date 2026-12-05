@@ -195,6 +195,16 @@ class SiteParsingTest {
         assertEquals(7, c.workingHours.size)
     }
 
+    /** Страницата от 5 дек. 2026: телефоните на председателя и секретаря (tel: и текст) — по веднъж, в реда на сайта. */
+    @Test fun extractsContactPhonesOnceEach() {
+        val doc = Jsoup.parse(TestUtil.resource("site-kontakti-phones.html"), base)
+        val c = ContactsExtractor(base, fallback).extract(doc, "$base/kontakti")
+        assertEquals(listOf("0897 284 168", "0878 911 273"), c.phones)
+        assertEquals(listOf(ContactPerson("Председател", "Пламен Христов"), ContactPerson("Секретар", "Даниела Цвяткова")), c.persons)
+        assertEquals(listOf("chitalishte_yavorec@abv.bg"), c.emails)
+        assertEquals(7, c.workingHours.size)
+    }
+
     @Test fun contactsFallbackWhenNothingFound() {
         val doc = Jsoup.parse("<div id='hp'><div class='hp-inner'><p>Страницата се обновява. Моля, заповядайте отново по-късно.</p></div></div>", base)
         assertEquals(fallback, ContactsExtractor(base, fallback).extract(doc, "x"))
