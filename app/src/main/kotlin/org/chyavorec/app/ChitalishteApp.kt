@@ -47,9 +47,6 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
     /** Фонови задачи на ниво процес (напр. планиране на WorkManager извън главната нишка). */
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
-    /** Несрочната работа при старт — след първия кадър на интерфейса (виж [StartupGate]). */
-    val startupGate = StartupGate()
-
     /**
      * OkHttp без HTTP кеш за изображенията — Coil има собствен дисков кеш (иначе всяка снимка се пази двойно).
      * Към chyavorec.org — `Accept` с WebP/AVIF, за да не връща оптимизаторът на Vercel JPEG.
@@ -69,12 +66,8 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         // Наблюдателите на входа/изхода тръгват едва със създаването на AuthRepository — фоново
         // събуждане, което не стига до читателските данни, не пипа Keystore-а.
         container.watchReader()
-        // Каналите за известия и инициализацията на WorkManager (база данни) не бива да бавят първия
-        // кадър — и не се състезават с него за процесора: след първия кадър (без интерфейс — след миг).
-        appScope.launch {
-            startupGate.await()
-            setUpBackground()
-        }
+        // Каналите за известия и инициализацията на WorkManager (база данни) не бива да бавят първия кадър.
+        appScope.launch { setUpBackground() }
     }
 
     /**
@@ -112,34 +105,20 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
      */
     fun onUiStart() {
         if (!uiStarted.compareAndSet(false, true)) return
-        startupGate.uiStarting()
-        // Настройките (DataStore) — първи: първият кадър ги чака (дотогава е splash екранът).
-        appScope.launch { runCatching { container.settings.current() }.logFailure("startup.settings") }
         // Отключването на личните екрани изтича във фонов режим и при угаснал екран.
         container.watchPersonalUnlock()
         appScope.launch { warmUp() }
         // Свалените PDF-и: по-старите от седмица, над 50 MB общо и прекъснатите (.part) — вън.
         // Вестникът пази готовите статии година (офлайн четене), но недосвалените .part не бива да стоят толкова.
-        // Това и картинките — след първия кадър (не са нужни за него).
-        appScope.launch(Dispatchers.IO) {
-            startupGate.await()
-            pruneDownloadsOnStart(container)
-        }
+        appScope.launch(Dispatchers.IO) { pruneDownloadsOnStart(container) }
         // Картинките за споделяне (и личните слайдове от „Моята читателска година“) — по-старите от час.
-        appScope.launch(Dispatchers.IO) {
-            startupGate.await()
-            runCatching { ShareFiles.prune(this@ChitalishteApp) }.logFailure("startup.share")
-        }
+        appScope.launch(Dispatchers.IO) { runCatching { ShareFiles.prune(this@ChitalishteApp) }.logFailure("startup.share") }
         // Само тук нечетимата сесия се брои към изхода — фоновите събуждания не броят.
         appScope.launch { runCatching { container.authRepository.restore(countLaunch = true) }.logFailure("startup.restore") }
         // „Кажи ми, когато е на рафта“ — при всеки нов каталог, приет на преден план (фоновият — PeriodicSyncWorker).
         appScope.launch { org.chyavorec.app.notifications.WantToReadAlerts.watch(this@ChitalishteApp, container) }
-        // Уиджетът: генерираният преглед в избора (Android 15+) и опресняване на копията — във фон,
-        // след първия кадър.
-        appScope.launch {
-            startupGate.await()
-            WidgetUpdater.onUiStart(this@ChitalishteApp)
-        }
+        // Уиджетът: генерираният преглед в избора (Android 15+) и опресняване на копията — във фон.
+        WidgetUpdater.onUiStart(this)
     }
 
     /**
@@ -147,11 +126,12 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
      * Activity). Нищо не се променя — само се изпълнява по-рано и на друга нишка. Три
      * независими задачи, по реда на нуждата от тях:
      * - шрифтовете (Cormorant, Raleway): Compose ги зарежда блокиращо при първото
-     *   измерване на текст. Зареждат се през същия път (FontFamily.Resolver на Compose — с
-     *   настройките на теглото), чийто кеш е общ за процеса, така че първият кадър ги взема
-     *   наготово; иначе главната нишка създава наново всеки Typeface (Resources.getFont не
-     *   пълни този кеш). Първи и сами: ако главната нишка стигне до текста преди тях, зарежда
-     *   ги сама. Без курсива (само за цитати и статии);
+     *   измерване на текст. Зареждат се през същия път — FontFamily.Resolver на Compose (с
+     *   настройките на теглото), чийто кеш е общ за процеса, — така че първият кадър ги взема
+     *   наготово. Загряването през Resources.getFont не пълни този кеш: главната нишка пак
+     *   създаваше всеки Typeface (5 файла в първия кадър, Perfetto на емулатор). Първи и сами:
+     *   ако главната нишка стигне до текста преди тях, зарежда ги сама. Без курсива (само за
+     *   цитати и статии);
      * - OkHttp клиентът и кешираните данни на „Начало“ ([warmData]);
      * - украсата на първите кадри ([warmDecor]) — шейдърът на шевицата, формите на раздела,
      *   плочката на лентата. Шейдърът на фолиото се превежда едва след първия кадър (ShaderWarmup).
