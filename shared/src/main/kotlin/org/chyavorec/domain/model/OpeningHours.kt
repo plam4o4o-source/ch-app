@@ -9,10 +9,10 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZonedDateTime
 
-/** Един период, в който библиотеката е отворена: [from] включително, [until] — не. */
+/** Един период, в който е отворено: [from] включително, [until] — не. */
 data class OpenInterval(val from: LocalTime, val until: LocalTime)
 
-/** Дали библиотеката е отворена в даден момент ([OpeningHours.status]). */
+/** Дали е отворено в даден момент ([OpeningHours.status]). */
 sealed interface OpenStatus {
     /** Отворено до [until] (повече от [OpeningHours.CLOSING_SOON] до затваряне). */
     data class Open(val until: LocalTime) : OpenStatus
@@ -28,9 +28,11 @@ sealed interface OpenStatus {
 }
 
 /**
- * Работното време по дни на седмицата — разчетено от свободния текст на страницата
- * „Контакти“ ([parse]), напр. „Понеделник – четвъртък: 08:00 – 16:30“. Дните без запис
- * са почивни. Всички моменти са по българско време ([ZONE]).
+ * Работното време по дни на седмицата — разчетено от свободния текст ([parse]), напр.
+ * „Понеделник – четвъртък: 08:00 – 16:30“. Два отделни графика: на читалището (страницата
+ * „Контакти“) и на библиотеката (страницата „Библиотека“ — само сутрин); за книгите (срокове,
+ * „Отворено“ в каталога) е библиотечният. Дните без запис са почивни. Всички моменти са по
+ * българско време ([ZONE]).
  */
 data class OpeningHours(val week: Map<DayOfWeek, List<OpenInterval>>) {
 
@@ -111,7 +113,7 @@ data class OpeningHours(val week: Map<DayOfWeek, List<OpenInterval>>) {
         if (t == LocalTime.MAX) "24:00" else String.format(java.util.Locale.ROOT, "%02d:%02d", t.hour, t.minute)
 
     companion object {
-        /** Работното време на библиотеката е по българско време. */
+        /** Работното време (на читалището и на библиотеката) е по българско време. */
         val ZONE: ZoneId = ZoneId.of("Europe/Sofia")
 
         /** Колко преди затваряне е „затваря скоро“. */

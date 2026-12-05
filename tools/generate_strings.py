@@ -170,6 +170,20 @@ _W26_MY = {
 "guest_pin_note": ("Читателският номер и ПИН-ът са от библиотеката.", "Your reader number and PIN come from the library."),
 }
 
+# Вълна 27 „hours“: работното време на библиотеката (страницата „Библиотека“) е различно от това на
+# читалището („Контакти“) — за книгите (срокове, „Отворено“ в каталога) е библиотечното.
+_W27_HOURS = {
+"library_fallback_hours": ("Понеделник – петък: 08:00 – 12:00\nСъбота и неделя: почивни дни", "Monday – Friday: 08:00 – 12:00\nSaturday and Sunday: closed"),
+"contacts_hours_centre": ("Читалище", "Community centre"),
+"contacts_hours_library": ("Библиотека", "Library"),
+# „Начало“ и уиджетът (за TalkBack): „Отворено сега“ е за читалището; %1$s — надписът (open_now_*).
+"open_now_centre": ("Читалище · %1$s", "Centre · %1$s"),
+# Кратко за библиотеката след надписа за читалището на „Начало“ (%1$s — часът на затваряне).
+"open_now_with_library": ("%1$s · %2$s", "%1$s · %2$s"),
+"open_now_library_until": ("библиотеката до %1$s", "library until %1$s"),
+"open_now_library_closed": ("библиотеката е затворена", "library closed"),
+}
+
 S = {
 "app_title": ("Читалище Яворец", "Chitalishte Yavorets"),
 "app_subtitle": ("НЧ „Васил Левски – 1922“", "Community Centre “Vasil Levski – 1922”"),
@@ -1453,6 +1467,7 @@ P = {
 }
 S.update(_W21)
 S.update(_W26_MY)
+S.update(_W27_HOURS)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

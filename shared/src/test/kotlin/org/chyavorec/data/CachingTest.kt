@@ -385,6 +385,12 @@ class CachingTest {
     private class FeastSite : SiteContentService {
         var feastCalls = 0
         var fail = false
+        var hoursCalls = 0
+        var hours: Outcome<List<String>> = Outcome.Success(listOf("Понеделник – петък: 08:00 – 12:00"))
+        override suspend fun fetchLibraryHours(): Outcome<List<String>> {
+            hoursCalls++
+            return hours
+        }
         override suspend fun fetchFeast(date: String): Outcome<DailyFeast> {
             feastCalls++
             return if (fail) Outcome.Failure(AppError.Network) else Outcome.Success(DailyFeast(date, "Св. $date"))
@@ -414,5 +420,24 @@ class CachingTest {
         clock.advanceSeconds(24 * 3600)
         assertNull(SiteRepository(site, cache, clock).feastToday())
         assertNull(cache.read("feast:2026-09-26"))
+    }
+
+    /** Работното време на библиотеката: 6 ч. кеш; неразчетена страница/без връзка — последно запазеното. */
+    @Test fun libraryHoursAreCachedAndKeptOffline() = runTest {
+        val cache = InMemoryPayloadCache { clock.now().toEpochMilli() }
+        val site = FeastSite()
+        val repo = SiteRepository(site, cache, clock)
+        assertNull(repo.cachedLibraryHours())
+        val lines = listOf("Понеделник – петък: 08:00 – 12:00")
+        assertEquals(lines, (repo.libraryHours() as Outcome.Success).value.data)
+        assertEquals(lines, (repo.libraryHours() as Outcome.Success).value.data)
+        assertEquals(1, site.hoursCalls)
+        assertEquals(lines, SiteRepository(site, cache, clock).cachedLibraryHours()?.data)
+        // След 6 ч. — пак от сайта; неуспех не изтрива запазеното.
+        clock.advanceSeconds(7 * 3600)
+        site.hours = Outcome.Failure(AppError.Parse("library.hours"))
+        assertEquals(lines, (repo.libraryHours() as Outcome.Success).value.data)
+        assertEquals(2, site.hoursCalls)
+        assertEquals(lines, repo.cachedLibraryHours()?.data)
     }
 }

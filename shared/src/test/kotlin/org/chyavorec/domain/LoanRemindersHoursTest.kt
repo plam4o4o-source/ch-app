@@ -38,6 +38,27 @@ class LoanRemindersHoursTest {
         assertEquals("", LoanReminderPlan.hoursKey(null))
     }
 
+    /**
+     * Работното време на библиотеката (страницата „Библиотека“): само сутрин. Срок в събота —
+     * „върни книгата до петък 12:00“ (не 16:00 като читалището); напомнянето остава в 10:00.
+     */
+    @Test fun libraryMorningHoursGiveNoonReturnBy() {
+        val library = OpeningHours.parse(listOf("Понеделник – петък: 08:00 – 12:00", "Събота и неделя: почивни дни"))!!
+        val saturday = d(28)
+        assertEquals(
+            LoanReminderPlan.ClosedDue(DayOfWeek.SATURDAY, LocalDateTime.of(d(27), LocalTime.NOON), returnByToday = false),
+            LoanReminderPlan.closedDue(saturday, sofia(d(26), 10), library),
+        )
+        // В петък 11:00 — „до днес 12:00“; в петък 13:00 библиотеката вече е затворила.
+        assertEquals(LocalDateTime.of(d(27), LocalTime.NOON), LoanReminderPlan.closedDue(saturday, sofia(d(27), 11), library)?.returnBy)
+        assertTrue(LoanReminderPlan.closedDue(saturday, sofia(d(27), 11), library)!!.returnByToday)
+        assertNull(LoanReminderPlan.closedDue(saturday, sofia(d(27), 13), library)?.returnBy)
+        // Читалището работи до 16:00 в петък — с неговите часове бележката би била грешна.
+        assertEquals(LocalDateTime.of(d(27), LocalTime.of(16, 0)), LoanReminderPlan.closedDue(saturday, sofia(d(26), 10), fallback)?.returnBy)
+        assertEquals("", LoanReminderPlan.hoursKey(library))
+        assertEquals(LocalTime.of(10, 0), LoanReminderPlan.remindTime(DayOfWeek.FRIDAY, library))
+    }
+
     @Test fun afternoonOpeningKeepsMorningReminder() {
         // Отваря в 13:00 — 10:00 е сутринта преди отваряне.
         val h = OpeningHours.parse(listOf("Понеделник – петък: 13:00 – 18:00"))!!

@@ -343,6 +343,9 @@ class ChitalishteWidgetTest {
         // Събота — кратко (редът е до бутоните): денят съкратен, без „отваря в … в …“.
         val closed = assertNotNull(widgetOpen(app, hours, Instant.parse("2026-10-17T10:00:00Z")))
         assertEquals("Затворено · пон. 08:00", closed.text)
+        // TalkBack — пълният надпис и чие е работното време (видимият е съкратен до бутоните).
+        assertEquals("Читалище · Затворено · отваря в понеделник в 08:00", closed.description)
+        assertEquals("Читалище · Отворено до 16:30", open.description)
         assertEquals(R.drawable.widget_dot_closed, closed.dot)
         // Следващата смяна — „затваря скоро“ в 16:00 (и секунда запас); без работно време — няма.
         assertEquals(Instant.parse("2026-10-19T13:00:01Z"), WidgetStatusAlarm.nextRefresh(hours, monday))
@@ -397,33 +400,110 @@ class ChitalishteWidgetTest {
         }
     }
 
-    /** Една аларма (без будене, с прозорец) за следващата смяна — не периодично будене; отменя се. */
+    /**
+     * Една аларма (без будене, неточна) за следващата смяна — не периодично будене; отменя се.
+     * Android 12+: прозорецът свършва точно в момента (системата изпраща алармите без будене в края му).
+     */
     @Test fun openingStatusAlarmIsScheduledOnceAndCancelled() {
         val alarms = shadowOf(app.getSystemService(android.app.AlarmManager::class.java))
+        val now = Instant.parse("2026-10-19T07:00:00Z")
         val at = Instant.parse("2026-10-19T13:00:01Z")
-        WidgetStatusAlarm.schedule(app, at)
-        WidgetStatusAlarm.schedule(app, at.plusSeconds(60))
+        WidgetStatusAlarm.schedule(app, at, now)
+        WidgetStatusAlarm.schedule(app, at.plusSeconds(60), now)
         assertEquals(1, alarms.scheduledAlarms.size)
         val alarm = assertNotNull(alarms.peekNextScheduledAlarm())
-        assertEquals(at.plusSeconds(60).toEpochMilli(), alarm.triggerAtMs)
+        assertEquals(at.plusSeconds(60).toEpochMilli(), alarm.triggerAtMs + alarm.windowLengthMs)
+        assertEquals(WidgetStatusAlarm.MIN_WINDOW_MS, alarm.windowLengthMs)
         assertEquals(android.app.AlarmManager.RTC, alarm.getType())
         WidgetStatusAlarm.cancel(app)
         assertTrue(alarms.scheduledAlarms.isEmpty())
     }
 
+    /** Близо до момента: прозорецът е 75 % от времето до началото (системата не го разширява), под 9 s — без прозорец. */
+    @Test fun openingStatusAlarmNearTheBoundary() {
+        val alarms = shadowOf(app.getSystemService(android.app.AlarmManager::class.java))
+        val now = Instant.parse("2026-10-19T04:59:00Z")
+        val at = Instant.parse("2026-10-19T05:00:01Z")
+        WidgetStatusAlarm.schedule(app, at, now)
+        val near = assertNotNull(alarms.peekNextScheduledAlarm())
+        assertEquals(at.toEpochMilli(), near.triggerAtMs + near.windowLengthMs)
+        assertTrue(near.windowLengthMs >= 0.75 * (near.triggerAtMs - now.toEpochMilli()), "${near.windowLengthMs}")
+        WidgetStatusAlarm.schedule(app, at, at.minusSeconds(5))
+        val last = assertNotNull(alarms.peekNextScheduledAlarm())
+        assertEquals(at.toEpochMilli(), last.triggerAtMs)
+        // set(): прозорецът се смята от системата (WINDOW_HEURISTIC) — под 10 s до момента той е 0.
+        assertEquals(-1L, last.windowLengthMs)
+        WidgetStatusAlarm.cancel(app)
+    }
+
+    /** До Android 12 системата спазва малкия прозорец: пет секунди след момента, без изтегляне напред. */
+    @Config(sdk = [30])
+    @Test fun openingStatusAlarmBeforeAndroid12() {
+        val alarms = shadowOf(app.getSystemService(android.app.AlarmManager::class.java))
+        val at = Instant.parse("2026-10-19T13:00:01Z")
+        WidgetStatusAlarm.schedule(app, at, Instant.parse("2026-10-19T07:00:00Z"))
+        val alarm = assertNotNull(alarms.peekNextScheduledAlarm())
+        assertEquals(at.toEpochMilli(), alarm.triggerAtMs)
+        assertEquals(WidgetStatusAlarm.LEGACY_WINDOW_MS, alarm.windowLengthMs)
+        assertEquals(android.app.AlarmManager.RTC, alarm.getType())
+        WidgetStatusAlarm.cancel(app)
+    }
+
+    /**
+     * Правилата на AlarmManager от Android 12 (AOSP AlarmManagerService.setImpl): прозорецът е поне
+     * min(10 мин., 75 % от времето до началото); set() без прозорец — 75 %, но 0 под 10 s, и до час;
+     * началото — поне 5 s напред. Планът никога не бива разширен след момента; ако системата изпрати
+     * алармата най-рано (в началото — заедно с чужда), пренасрочването стига момента за малко стъпки.
+     */
+    @Test fun openingStatusAlarmIsNeverStretchedPastTheBoundary() {
+        fun systemEnd(p: WidgetStatusAlarm.Plan, now: Long): Long {
+            val start = maxOf(p.start, now + 5_000)
+            val futurity = start - now
+            val window = when (val w = p.window) {
+                null -> if (futurity < 10_000) 0L else minOf((futurity * 0.75).toLong(), 3_600_000L)
+                else -> maxOf(w, minOf((futurity * 0.75).toLong(), WidgetStatusAlarm.MIN_WINDOW_MS))
+            }
+            return start + window
+        }
+        val at = Instant.parse("2026-10-19T05:00:01Z").toEpochMilli()
+        for (left in listOf(9_500L, 10_000L, 30_000L, 60_000L, 5 * 60_000L, 13 * 60_000L, 24 * 60_000L, 3_600_000L, 16 * 3_600_000L, 3 * 86_400_000L)) {
+            val now = at - left
+            val p = WidgetStatusAlarm.plan(at, now, 34)
+            assertEquals(at, p.end, "$left")
+            assertEquals(at, systemEnd(p, now), "$left: системата би разширила прозореца")
+            // Най-лошото: всеки път идва в началото на прозореца — пак стига момента за малко стъпки.
+            var t = now
+            var hops = 0
+            while (true) {
+                val q = WidgetStatusAlarm.plan(at, t, 34)
+                hops++
+                if (q.window == null) {
+                    assertTrue(maxOf(q.start, t + 5_000) - at <= 5_000, "$left: ${maxOf(q.start, t + 5_000) - at} ms след момента")
+                    break
+                }
+                assertTrue(q.start < at)
+                t = q.start
+            }
+            assertTrue(hops <= 8, "$left: $hops стъпки")
+        }
+        // Вече минал момент — веднага (системата пуска до 5 s напред).
+        assertEquals(WidgetStatusAlarm.Plan(at, null), WidgetStatusAlarm.plan(at, at + 1_000, 34))
+    }
+
+    /** Алармата опреснява уиджета (сроковете остават) и се пренасрочва — към полунощ, прозорецът свършва в 00:00:01. */
     @Test fun openingStatusAlarmRefreshesTheWidget() = runBlocking<Unit> {
         val id = signedInWidget()
         WidgetUpdater.refresh(app)
         // Към 17.10.2026, 13:00 (събота) — затворено; следващата смяна е в полунощ („утре“ → „в понеделник“).
         val alarms = shadowOf(app.getSystemService(android.app.AlarmManager::class.java))
         val midnight = Instant.parse("2026-10-17T21:00:01Z").toEpochMilli()
-        assertEquals(midnight, assertNotNull(alarms.peekNextScheduledAlarm()).triggerAtMs)
-        // Алармата опреснява уиджета (сроковете остават) и се пренасрочва.
+        fun end() = assertNotNull(alarms.peekNextScheduledAlarm()).let { it.triggerAtMs + it.windowLengthMs }
+        assertEquals(midnight, end())
         WidgetStatusAlarm.cancel(app)
         ChitalishteWidgetReceiver().onReceive(app, android.content.Intent(app, ChitalishteWidgetReceiver::class.java).setAction(WidgetStatusAlarm.ACTION))
         WidgetUpdater.awaitIdle()
         assertTrue("след 3 дни" in shown(id), shown(id).toString())
-        assertEquals(midnight, assertNotNull(alarms.peekNextScheduledAlarm()).triggerAtMs)
+        assertEquals(midnight, end())
     }
 
     /** Без вход широкият не стои наполовина празен: до събитията — покана за вход (към входа). */

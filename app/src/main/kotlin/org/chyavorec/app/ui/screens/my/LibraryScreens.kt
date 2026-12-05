@@ -116,7 +116,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Badge
-import org.chyavorec.app.ui.components.rememberOpeningHours
+import org.chyavorec.app.ui.components.rememberLibraryHours
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.StateContent
 import org.chyavorec.app.ui.components.SyncBanner
@@ -266,8 +266,8 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
                 ) { loans ->
                     // Без краен срок — най-отдолу.
                     val sorted = loans.sortedWith(compareBy(nullsLast<String>()) { it.dueOn })
-                    // Работното време — веднъж за списъка (за реда „библиотеката не работи в деня на срока“).
-                    val hours = rememberOpeningHours()
+                    // Работното време на библиотеката — веднъж за списъка (за реда „библиотеката не работи в деня на срока“).
+                    val hours = rememberLibraryHours()
                     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(sorted, key = { it.loanId }) { loan ->
                             // Към страницата на книгата — само ако я има в каталога (иначе „не е намерена“).

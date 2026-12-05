@@ -199,16 +199,16 @@ class MyGuestScreenshotTest {
         signIn()
         launch(deepLink = "my/loans")
         waitFor("Под игото")
-        waitFor("до днес 16:00")
-        shown("В събота библиотеката не работи — върни книгата до днес 16:00")
+        waitFor("до днес 12:00")
+        shown("В събота библиотеката не работи — върни книгата до днес 12:00")
         shot("w26-my-06-loans-closed-day")
         // Книгата до сряда (работен ден) е без бележка; „Бай Ганьо“ (събота след седмица) — „до петък“.
         compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Бай Ганьо"))
-        shown("В събота библиотеката не работи — върни книгата до петък 16:00")
-        assertEquals(1, count("до петък 16:00"))
+        shown("В събота библиотеката не работи — върни книгата до петък 12:00")
+        assertEquals(1, count("до петък 12:00"))
     }
 
-    /** Картата „Следващ срок“ на „Начало“ — със същия ред (работното време — вграденото). */
+    /** Картата „Следващ срок“ на „Начало“ — със същия ред (работното време на библиотеката — вграденото: до 12:00). */
     @Test fun homeNextDueCardShowsTheClosedDayHint() {
         val today = LocalDate.of(2026, 11, 27)
         val sat = Loan("1", 101, "Под игото", "Иван Вазов", borrowedOn = "2026-10-31", dueOn = "2026-11-28", canRenew = true)
@@ -227,7 +227,7 @@ class MyGuestScreenshotTest {
                 }
             }
         }
-        waitFor("до днес 16:00")
+        waitFor("до днес 12:00")
         assertEquals(1, count("библиотеката не работи"))
         shot("w26-my-07-home-next-due-closed-day")
     }

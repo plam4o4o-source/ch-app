@@ -3,6 +3,7 @@ package org.chyavorec.data.repository
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Hashing
@@ -127,6 +128,7 @@ class SiteRepository(
     private val links = CachedResource(cache, "site:links", ListSerializer(SiteLink.serializer()), clock, SIX_HOURS)
     private val gallery = CachedResource(cache, "site:gallery", ListSerializer(GalleryPhoto.serializer()), clock, TWELVE_HOURS)
     private val contacts = CachedResource(cache, "site:contacts", Contacts.serializer(), clock, SIX_HOURS)
+    private val libraryHoursCache = CachedResource(cache, "site:library-hours", ListSerializer(String.serializer()), clock, SIX_HOURS)
     private val documents = CachedResource(cache, "site:documents", ListSerializer(SiteDocument.serializer()), clock, SIX_HOURS)
     private val index = CachedResource(cache, "site:index", ListSerializer(SiteSearchDoc.serializer()), clock, ONE_HOUR)
     private val occasions = CachedResource(cache, "site:occasions", ListSerializer(SiteOccasionEntry.serializer()), clock, TWELVE_HOURS)
@@ -163,6 +165,15 @@ class SiteRepository(
 
     /** Контактите само от кеша (без мрежа) или `null` — напр. работното време на „Начало“. */
     suspend fun cachedContacts(): Synced<Contacts>? = contacts.cached()
+
+    /**
+     * Работното време на библиотеката (редовете от страницата „Библиотека“, 6 ч. кеш): различно от
+     * това на читалището в [contacts]. Без връзка — последно запазеното.
+     */
+    suspend fun libraryHours(force: Boolean = false): Outcome<Synced<List<String>>> = libraryHoursCache.load(force) { service.fetchLibraryHours() }
+
+    /** Работното време на библиотеката само от кеша (без мрежа) или `null`. */
+    suspend fun cachedLibraryHours(): Synced<List<String>>? = libraryHoursCache.cached()
 
     /**
      * Албумите. Едновременните заявки (няколко екрана на галерията) се сливат в една, а

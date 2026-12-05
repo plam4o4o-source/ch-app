@@ -380,7 +380,7 @@ class ScreenshotTest {
                                 loan, calc, today, stale = false, serverRenews = true,
                                 renewing = i == 2, onRenew = {}, onOpen = {},
                                 // „Бай Ганьо“ е до събота 07.11 — почивен ден (бележката, както в „Моите книги“).
-                                closedNote = if (i == 2) "В събота библиотеката не работи — върни книгата до петък 16:00" else null,
+                                closedNote = if (i == 2) "В събота библиотеката не работи — върни книгата до петък 12:00" else null,
                             )
                         }
                     }

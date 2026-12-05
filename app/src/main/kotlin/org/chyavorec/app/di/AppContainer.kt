@@ -66,6 +66,7 @@ import org.chyavorec.app.widget.WidgetUpdater
 import org.chyavorec.app.messages.MessageCenter
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.Diagnostics
+import org.chyavorec.core.Outcome
 import org.chyavorec.core.logFailure
 import org.chyavorec.core.reconnections
 import org.chyavorec.core.SystemClock
@@ -228,10 +229,11 @@ class AppContainer(
     val siteRepository by lazy { SiteRepository(siteService, publicCache, clock, newsRepository) }
 
     /**
-     * Работното време на библиотеката: от запазените контакти от сайта (само кеша — без мрежа),
-     * а ако редовете им не се разчетат — вграденото (contacts_fallback_hours).
+     * Работното време на ЧИТАЛИЩЕТО („Отворено сега“ на „Начало“ и в уиджета): от запазените
+     * контакти от сайта (само кеша — без мрежа), а ако редовете им не се разчетат — вграденото
+     * (contacts_fallback_hours). За книгите е [libraryHours] — библиотеката работи само сутрин.
      */
-    suspend fun openingHours(): OpeningHours? {
+    suspend fun centreHours(): OpeningHours? {
         val site = try {
             siteRepository.cachedContacts()?.data?.takeIf { it.fromSite }?.workingHours
         } catch (e: CancellationException) {
@@ -242,6 +244,29 @@ class AppContainer(
         }
         return OpeningHours.resolve(site.orEmpty(), context.getString(org.chyavorec.app.R.string.contacts_fallback_hours).lines())
     }
+
+    /**
+     * Редовете с работното време на БИБЛИОТЕКАТА от страницата „Библиотека“ на сайта: само от кеша,
+     * а с [refresh] — и от сайта, ако кешът е по-стар от 6 ч. (без връзка — запазеното). `null` —
+     * няма от сайта (тогава — вграденото library_fallback_hours).
+     */
+    suspend fun siteLibraryHours(refresh: Boolean = false): List<String>? = try {
+        if (refresh) (siteRepository.libraryHours(false) as? Outcome.Success)?.value?.data
+        else siteRepository.cachedLibraryHours()?.data
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Diagnostics.record("library.hours", e)
+        null
+    }
+
+    /**
+     * Работното време на библиотеката — за всичко около книгите: бележката „върни книгата до …“
+     * (известия и „Моите книги“), часа на напомнянията, „Отворено“ в каталога. От сайта
+     * ([siteLibraryHours]), а неразчетено — вграденото (library_fallback_hours).
+     */
+    suspend fun libraryHours(refresh: Boolean = false): OpeningHours? =
+        OpeningHours.resolve(siteLibraryHours(refresh).orEmpty(), context.getString(org.chyavorec.app.R.string.library_fallback_hours).lines())
 
     // „Старият вестник“, „Лента на времето“, „Познай Яворец“.
     /** Статиите от юбилейния вестник (PDF) за четеца — отделна папка, пази се дълго (офлайн четене). */
@@ -630,8 +655,8 @@ class AppContainer(
                 val list = loans ?: libraryRepository.cachedLoans()?.data ?: return
                 LoanReminderScheduler.awaitIdle()
                 val previous = settings.loanReminderPlan()
-                // Работното време мени часа само при необичайни часове (виж LoanReminderPlan.remindTime).
-                val hours = openingHours()
+                // Работното време на библиотеката мени часа само при необичайни часове (виж LoanReminderPlan.remindTime).
+                val hours = libraryHours()
                 val hoursKey = LoanReminderPlan.hoursKey(hours)
                 val diff = LoanReminderSync.diff(previous, list, hoursKey)
                 // След обновяване — всички наново: вече поставените задачи пазят настройките на

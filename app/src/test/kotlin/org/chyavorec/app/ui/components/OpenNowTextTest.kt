@@ -50,4 +50,40 @@ class OpenNowTextTest {
             openNowText(res, OpenStatus.Closed(LocalDateTime.of(2026, 11, 30, 8, 0)), friday),
         )
     }
+
+    /**
+     * „Начало“ ([CentreOpenNowBadge]): работното време на читалището с името му и кратко за
+     * библиотеката (по вграденото — понеделник–петък 08:00–12:00), само когато се различава.
+     */
+    @Test fun centreTextWithTheLibraryHint() {
+        val res = app.resources
+        val monday = LocalDateTime.of(2026, 11, 30, 8, 0)
+        // Петък 10:00 — и двете отворени, библиотеката затваря по-рано.
+        assertEquals(
+            "Читалище · Отворено до 16:00 · библиотеката до 12:00",
+            centreOpenNowText(res, OpenStatus.Open(LocalTime.of(16, 0)), OpenStatus.Open(LocalTime.of(12, 0)), friday),
+        )
+        assertEquals(
+            "Читалище · Отворено до 16:00 · библиотеката до 12:00",
+            centreOpenNowText(res, OpenStatus.Open(LocalTime.of(16, 0)), OpenStatus.ClosingSoon(LocalTime.of(12, 0)), friday),
+        )
+        // Петък 13:00 — читалището работи, библиотеката вече не.
+        assertEquals(
+            "Читалище · Отворено до 16:00 · библиотеката е затворена",
+            centreOpenNowText(res, OpenStatus.Open(LocalTime.of(16, 0)), OpenStatus.Closed(monday), friday),
+        )
+        // Еднакви часове, затворено и двете или без часове на библиотеката — само за читалището.
+        assertEquals("Читалище · Отворено до 16:00", centreOpenNowText(res, OpenStatus.Open(LocalTime.of(16, 0)), OpenStatus.Open(LocalTime.of(16, 0)), friday))
+        assertEquals(
+            "Читалище · Затворено · отваря в понеделник в 08:00",
+            centreOpenNowText(res, OpenStatus.Closed(monday), OpenStatus.Closed(monday), friday),
+        )
+        assertEquals("Читалище · Отворено до 16:00", centreOpenNowText(res, OpenStatus.Open(LocalTime.of(16, 0)), null, friday))
+        assertNull(centreOpenNowText(res, OpenStatus.Unknown, OpenStatus.Open(LocalTime.of(12, 0)), friday))
+        val en = app.createConfigurationContext(Configuration(res.configuration).apply { setLocale(Locale.ENGLISH) }).resources
+        assertEquals(
+            "Centre · Open until 16:00 · library closed",
+            centreOpenNowText(en, OpenStatus.Open(LocalTime.of(16, 0)), OpenStatus.Closed(monday), friday),
+        )
+    }
 }

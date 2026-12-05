@@ -53,7 +53,7 @@ import org.chyavorec.domain.model.OpeningHours
 import org.chyavorec.domain.model.LoanSummary
 import org.chyavorec.app.notifications.LoanReminderWorker
 import org.chyavorec.app.ui.LocalAppContainer
-import org.chyavorec.app.ui.components.rememberOpeningHours
+import org.chyavorec.app.ui.components.rememberLibraryHours
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.outlined.EventBusy
@@ -124,12 +124,12 @@ fun loanSummaryLine(summary: LoanSummary?, loans: List<Loan>?): String? {
 
 /**
  * Срок в почивен ден на библиотеката: „В събота библиотеката не работи — върни книгата до петък
- * 16:00“ (същият ред като в напомнянето, [LoanReminderWorker.closedDueNote]); последният работен
- * ден е днес — „… до днес 16:00“. `null` — денят е работен, срокът е минал или работното време
- * още се чете. Опреснява се в полунощ и при затварянето в последния работен ден.
+ * 12:00“ (същият ред като в напомнянето, [LoanReminderWorker.closedDueNote]); последният работен
+ * ден е днес — „… до днес 12:00“. [hours] — работното време на БИБЛИОТЕКАТА (не на читалището).
+ * `null` — денят е работен, срокът е минал или работното време още се чете. Опреснява се в полунощ и при затварянето в последния работен ден.
  */
 @Composable
-fun rememberClosedDueNote(dueOn: LocalDate?, hours: OpeningHours? = rememberOpeningHours()): String? {
+fun rememberClosedDueNote(dueOn: LocalDate?, hours: OpeningHours? = rememberLibraryHours()): String? {
     val c = LocalAppContainer.current
     val today = rememberToday()
     val context = LocalContext.current
