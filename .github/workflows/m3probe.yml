@@ -21,20 +21,7 @@ jobs:
           echo "material3 version: $V"
           curl -sfL -o m3.jar $G/material3/material3-android/$V/material3-android-$V-sources.jar || true
           mkdir -p m3 && (cd m3 && unzip -q ../m3.jar) || true
-          for f in $(grep -rl "fun RangeSlider(\|class RangeSliderState" m3 | head -5); do
-            echo "======== $f"
-            python3 - "$f" <<'PY'
-          import re, sys
-          lines = open(sys.argv[1]).read().split('\n')
-          for i, l in enumerate(lines):
-              if re.search(r'fun RangeSlider\(|class RangeSliderState|constructor\(|fun rememberRangeSliderState', l):
-                  start = max(0, i - 6)
-                  depth = 0; j = i
-                  out = lines[start:i]
-                  while j < len(lines):
-                      out.append(lines[j]); depth += lines[j].count('(') - lines[j].count(')')
-                      if depth <= 0 and ('{' in lines[j] or lines[j].strip().endswith(')') or '=' in lines[j]): break
-                      j += 1
-                  print(f"--- line {i + 1}"); print('\n'.join(out))
-          PY
-          done
+          F=m3/commonMain/androidx/compose/material3/Slider.kt
+          echo "== deprecated overload body"; sed -n 636,700p $F
+          echo "== new overload body"; sed -n 765,826p $F
+          echo "== RangeSliderState"; sed -n 3655,3760p $F
