@@ -1,26 +1,26 @@
-name: Emulator check of wave 26 (temporary)
-# TEMPORARY (branch debug/w26-check): emulator check of the merged wave 26 (aa31b92f on claude/charming-rubin-3lzor2,
-# the 1.2.44 candidate) against main 474be27 (release 1.2.43). No app code is changed. Results go to the
+name: Emulator check of wave 27 (temporary)
+# TEMPORARY (branch debug/w27-check): emulator check of the merged wave 27 (b6584400 on claude/charming-rubin-3lzor2,
+# the 1.2.46 candidate) against main c71e82e8 (release 1.2.45). No app code is changed. Results go to the
 # emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
-# .github/perf-check/w26c.sh (new) and use the functions of the older files loaded by run.sh.
-# Runs ONLY on a push to debug/w26-check (or by hand). The jobs never fail the run: every step that can fail is
+# .github/perf-check/w27c.sh (new) and use the functions of the older files loaded by run.sh.
+# Runs ONLY on a push to debug/w27-check (or by hand). The jobs never fail the run: every step that can fail is
 # continue-on-error and a part that stops still uploads what it has.
 #   app.apk      — prodRelease (minified) x86_64 of NEW_REF, org.chyavorec.app, throwaway key
-#   app-base.apk — prodRelease of BASE_REF (1.2.43) as org.chyavorec.app.b (A/B in one emulator run)
-# Which parts run: .github/perf-check/w26c-parts.txt (empty — only the notes are published).
+#   app-base.apk — prodRelease of BASE_REF (1.2.45) as org.chyavorec.app.b (A/B in one emulator run)
+# Which parts run: .github/perf-check/w27c-parts.txt (empty — only the notes are published).
 on:
   push:
-    branches: [debug/w26-check]
+    branches: [debug/w27-check]
     paths: [.github/workflows/perf-check.yml, .github/perf-check/**]
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  NEW_REF: aa31b92fad68c8510aa852adc8e63fec19cf5584
-  BASE_REF: 474be274b3869c0daf85c66586bd45556bf2b606
-  VN_NEW: "1.2.44"
-  VC_NEW: "2000400"
-  V: v144check
+  NEW_REF: b6584400456292f3b1c754909c1fff01b538e720
+  BASE_REF: c71e82e8ad033b95945e9ac4321728838f8da01d
+  VN_NEW: "1.2.46"
+  VC_NEW: "2000600"
+  V: v146check
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -31,9 +31,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w26c-parts.txt)
+        name: Parts of this run (from w27c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w26c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w27c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -86,8 +86,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.44", vc: "2000400", suffix: "" }
-          - { app: base, vname: "1.2.43", vc: "2000300", suffix: ".b" }
+          - { app: new, vname: "1.2.46", vc: "2000600", suffix: "" }
+          - { app: base, vname: "1.2.45", vc: "2000500", suffix: ".b" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -209,7 +209,7 @@ jobs:
           ls -l *.apk || true; cat apk-*.txt | cut -c1-200 || true; ls -l dm dm-base 2>&1 | head || true
           python3 -c "import PIL, numpy, cv2" 2>/dev/null && command -v ffmpeg || { sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq python3-pil python3-numpy python3-opencv ffmpeg >/dev/null 2>&1; }
           python3 -c "import PIL; print('PIL', PIL.__version__)"; command -v ffmpeg
-          case "${{ matrix.part }}" in w26*)
+          case "${{ matrix.part }}" in w27*)
             command -v tesseract >/dev/null || { sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-bul >/dev/null 2>&1 || true; }
             tesseract --version 2>&1 | head -1 || true;;
           esac
@@ -318,13 +318,13 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Emulator check of wave 26 (${NEW_REF:0:8}, the 1.2.44 candidate); A/B steps against main ${BASE_REF:0:8} (release 1.2.43)"
+              echo "# Emulator check of wave 27 (${NEW_REF:0:8}, the 1.2.46 candidate); A/B steps against main ${BASE_REF:0:8} (release 1.2.45)"
               echo
-              cat "$W/.github/perf-check/w26c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w27c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
-              echo "debug/w26-check (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets; frames/ = frames of screen recordings. The full test of 1.2.43: [../v143full/index.md](../v143full/index.md)."
+              echo "debug/w27-check (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets; frames/ = frames of screen recordings. The wave 26 check: [../v144check/index.md](../v144check/index.md)."
               echo; echo "| part | status |"; echo "|---|---|"
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
@@ -337,7 +337,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Wave 26 check (${NEW_REF:0:8}, 1.2.44 candidate): guest invitation, gallery counts, About counters, article pill, English, tablet Home, widgets and the opening-hours alarm, timeline, theme reveal, catalogue search; API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Wave 27 check (${NEW_REF:0:8}, 1.2.46 candidate): library vs centre hours, widget line at the boundaries (A/B 1.2.45), „Стани член“ form (validation only), quick answers, catalogue typing, tablet panes, КБ/МБ, dialogs, list rows; API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }

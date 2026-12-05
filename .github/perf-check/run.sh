@@ -1516,10 +1516,12 @@ EOF
 . $H_/ft.sh
 # Wave 26 check of the 1.2.44 candidate aa31b92f (debug/w26-check, results in emulator-results/v144check)
 . $H_/w26c.sh
+# Wave 27 check of the 1.2.46 candidate b6584400 (debug/w27-check, results in emulator-results/v146check)
+. $H_/w27c.sh
 # ================================================================= main
 NEW_VC=${VC_NEW:-1507400}
 setup
-if part_w26c; then :; elif part_ft; then :; elif part_w28; then :; elif part_w27; then :; elif part_w26; then :; elif part_w25; then :; elif part_w24; then :; elif part_a7; then :; elif part_w22; then :; elif part_a6; then :; elif part_w21; then :; elif part_final; then :; elif part_card; then :; elif part_w20; then :; elif part_w19; then :; elif part_w18; then :; elif part_w16; then :; else
+if part_w27c; then :; elif part_w26c; then :; elif part_ft; then :; elif part_w28; then :; elif part_w27; then :; elif part_w26; then :; elif part_w25; then :; elif part_w24; then :; elif part_a7; then :; elif part_w22; then :; elif part_a6; then :; elif part_w21; then :; elif part_final; then :; elif part_card; then :; elif part_w20; then :; elif part_w19; then :; elif part_w18; then :; elif part_w16; then :; else
 case $PART in
   abstart-*) part_abstart;;
   jank-*) part_jank;;
