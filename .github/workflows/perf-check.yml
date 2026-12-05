@@ -1,4 +1,4 @@
-name: Emulator check of wave 27 (temporary)
+name: Emulator check of wave 27 and the 1.2.46 fixes (temporary)
 # TEMPORARY (branch debug/w27-check): emulator check of the merged wave 27 (b6584400 on claude/charming-rubin-3lzor2,
 # the 1.2.46 candidate) against main c71e82e8 (release 1.2.45). No app code is changed. Results go to the
 # emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
@@ -16,11 +16,11 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: b6584400456292f3b1c754909c1fff01b538e720
+  NEW_REF: 323bc628749aacd8e63b5ddd8cf7f8af2e865c93
   BASE_REF: c71e82e8ad033b95945e9ac4321728838f8da01d
   VN_NEW: "1.2.46"
   VC_NEW: "2000600"
-  V: v146check
+  V: v146fix
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -318,13 +318,13 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Emulator check of wave 27 (${NEW_REF:0:8}, the 1.2.46 candidate); A/B steps against main ${BASE_REF:0:8} (release 1.2.45)"
+              echo "# Fix check of the 1.2.46 candidate (${NEW_REF:0:8}): the regex crashes and the tablet want-to-read pane"
               echo
               cat "$W/.github/perf-check/w27c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
-              echo "debug/w27-check (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets; frames/ = frames of screen recordings. The wave 26 check: [../v144check/index.md](../v144check/index.md)."
+              echo "debug/w27-check (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets; frames/ = frames of screen recordings. The wave 27 check: [../v146check/index.md](../v146check/index.md)."
               echo; echo "| part | status |"; echo "|---|---|"
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
@@ -337,7 +337,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Wave 27 check (${NEW_REF:0:8}, 1.2.46 candidate): library vs centre hours, widget line at the boundaries (A/B 1.2.45), „Стани член“ form (validation only), quick answers, catalogue typing, tablet panes, КБ/МБ, dialogs, list rows; API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.46 fix check (${NEW_REF:0:8}): quick answers, „Стани член“ validation, tablet want-to-read grid; API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }

@@ -12,7 +12,7 @@
 #                      article width, catalogue placeholder and book on the right, „Искам да прочета“ in the right pane
 #   w27w33 / w27w36x — 2 the main widget of 1.2.46 and of 1.2.45 on the home screen; the opening-hours line across
 #                      Tue 08:00, Tue 16:30 and Wed 16:00 (device clock, Europe/Sofia), polled every ~2 s
-W27C_PARTS=" w27a33 w27a36x w27t33 w27t36x w27w33 w27w36x w27j33 w27j36x "
+W27C_PARTS=" w27a33 w27a36x w27t33 w27t36x w27w33 w27w36x w27j33 w27j36x w27f33 w27f36x "
 W20_PARTS="$W20_PARTS $W27C_PARTS"
 WK=$H_/w27c.py
 L_JOIN='=Стани член|=Become a member'
@@ -510,6 +510,58 @@ part_w27j() {
   w27_end
 }
 
+# ---------------------------------------------------------------- fix check (323bc628, results in emulator-results/v146fix)
+w27_joinv() {
+  w27_cfg joinv
+  sec "F2. „Стани член“ validation: airplane mode ON for the whole section, consent NEVER touched; send with all fields empty, then with a one-word name and the e-mail „abc“"
+  mark joinv
+  ime_init
+  offline
+  more_tile "$L_JOIN" >/dev/null; sleep 2
+  ime_use pc
+  j_state empty-before
+  if j_send_safe empty; then cap 20-empty-sent 0; j_state empty-after-send; top_of; cap 21-empty-errors-top 1; j_state empty-top
+    for p in 1 2 3 4; do a input swipe $((W/2)) $((H*72/100)) $((W/2)) $((H*36/100)) 600; cap 2$((p + 1))-empty-errors-$p 1; done; j_state empty-bottom; fi
+  j_type "$L_JNAME" "Тест"
+  j_type "$L_JEMAIL" "abc"
+  if j_send_safe invalid; then cap 30-invalid-sent 0; j_state invalid-after-send; top_of; cap 31-invalid-top 1; j_state invalid-top
+    for p in 1 2 3 4; do a input swipe $((W/2)) $((H*72/100)) $((W/2)) $((H*36/100)) 600; cap 3$((p + 1))-invalid-$p 1; done; j_state invalid-bottom; fi
+  ime_use default; hide_ime
+  log "JOINV: airplane mode at the end of the section: $(a settings get global airplane_mode_on | tr -d '\r'); app in front: $(dump; has "package=\"$PKG\"" && echo yes || echo NO)"
+  leave
+  online; sleep 12
+  log "JOINV: $(since_fatal joinv)"
+}
+w27_tabwant() {
+  local n=0 inv p
+  sec "F3. Tablet landscape (2560x1600 px, density 320): „Искам да прочета“ in the right pane"
+  for inv in $(seq 1 40); do want_add "$SITE/elektronen-katalog?inv=$inv" && n=$((n + 1)); [ $n -ge 7 ] && break; done
+  log "WANT added $n books (inv 1..$inv)"
+  mark tabw
+  a wm size 1600x2560; a wm density 320; sleep 4; rot 1; sleep 3; ft_app_restart; w27_cfg tablet-landscape
+  log "TABLET: $(cfg_desc)"
+  if open_want_list; then sleep 3; cap 40-want 0
+    log "TABLET want-to-read: title [$(t_where '^(Искам да прочета|Want to read)$' 2)]; cells right of 50% W: $(python3 $WK cols $OUT/ui.xml $W $H $((W*50/100)))"
+    log "TABLET want-to-read texts: $(texts 20 | cut -c1-500)"
+    dump; p=$(python3 $H_/find.py $OUT/ui.xml --clickables $((H*15/100)) $((H*80/100)) 150 | awk -v m=$((W*58/100)) '$1 > m' | head -1)
+    if [ -n "$p" ]; then a input tap $p; sleep 5; cap 41-want-book 0; log "TABLET a cover in the right pane tapped (@ $p): $(t_where '^(Искам да прочета|Want to read|Премахни|Remove)' 2); $(texts 8 | cut -c1-240)"; back 2; cap 42-want-after-back 1; log "TABLET after Back: cells right of 50% W: $(python3 $WK cols $OUT/ui.xml $W $H $((W*50/100)))"; fi
+  else cap 40-want-failed 0; fi
+  leave
+  rot 0; a wm size reset; a wm density reset; sleep 3; dims; ft_app_restart
+  log "TABLET: $(since_fatal tabw)"
+}
+part_w27f() {
+  helper_install
+  a am force-stop $PKG
+  anims 1
+  mark w27c
+  warmup
+  w27_search
+  w27_joinv
+  w27_tabwant
+  w27_end
+}
+
 part_w27c() {
   case "$W27C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   case $PART in
@@ -517,6 +569,7 @@ part_w27c() {
     w27t*) part_w27t;;
     w27w*) part_w27w;;
     w27j*) part_w27j;;
+    w27f*) part_w27f;;
   esac
   return 0
 }
