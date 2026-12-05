@@ -3,7 +3,11 @@ package org.chyavorec.app
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.view.FrameMetrics
 import android.view.KeyEvent
+import android.view.Window
 import android.view.KeyboardShortcutGroup
 import android.view.Menu
 import androidx.activity.ComponentActivity
@@ -92,6 +96,24 @@ class MainActivity : ComponentActivity() {
         }
         // „Бързодействие“ (само локално): времето до първия кадър и до пълното показване, плавността по екрани.
         AppPerf.attach(this, restored = savedInstanceState != null)
+        openStartupGateOnFirstFrame(app.startupGate)
+    }
+
+    /**
+     * Първият кадър със съдържание е нарисуван (FrameMetrics идват след рисуването и на
+     * RenderThread; splash екранът дотогава не пуска рисуване) — несрочната работа при старт
+     * тръгва (виж [StartupGate]).
+     */
+    private fun openStartupGateOnFirstFrame(gate: StartupGate) {
+        if (gate.isOpen) return
+        val handler = Handler(Looper.getMainLooper())
+        val listener = object : Window.OnFrameMetricsAvailableListener {
+            override fun onFrameMetricsAvailable(window: Window, frameMetrics: FrameMetrics, dropCountSinceLastInvocation: Int) {
+                gate.firstFrameShown()
+                handler.post { runCatching { window.removeOnFrameMetricsAvailableListener(this) } }
+            }
+        }
+        runCatching { window.addOnFrameMetricsAvailableListener(listener, handler) }.onFailure { gate.firstFrameShown() }
     }
 
     /**
@@ -104,10 +126,13 @@ class MainActivity : ComponentActivity() {
         super.onStart()
         // Сменен език (активността се пресъздава за него) — уиджетът също, не едва при следващия процес.
         WidgetUpdater.refreshIfLanguageChanged(this)
-        val container = (application as ChitalishteApp).container
+        val app = application as ChitalishteApp
+        val container = app.container
         // Извън главната нишка: WorkManager.getInstance (първо използване = база данни) и четенето на
-        // настройките не бива да са в пътя на първите кадри (и да се състезават със setUpBackground).
+        // настройките не бива да са в пътя на първите кадри (и да се състезават със setUpBackground);
+        // при студен старт — след първия кадър (виж StartupGate), при връщане — веднага.
         lifecycleScope.launch(Dispatchers.Default) {
+            app.startupGate.await()
             runCatching {
                 container.settings.markAppOpened(container.clock.now().toEpochMilli(), MessagePollPolicy.BASE_MILLIS, OPEN_RECORD_GAP_MS)
             }
