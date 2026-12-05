@@ -25,8 +25,9 @@ import androidx.compose.ui.platform.LocalView
  *  - РАЗЛИСТВАНЕ (SHUFFLE): нарастващи тикове — картите на „Изненадай ме“.
  * От Android 11 — съставен ефект от примитиви (VibrationEffect.Composition), ако телефонът ги
  * поддържа; иначе (и на 8–10) — досегашните HapticFeedbackType през прозореца. Съставеният ефект
- * не минава през прозореца, затова сам се подчинява на системната настройка „Докосване“
- * (HAPTIC_FEEDBACK_ENABLED) — изключена, не вибрира нищо.
+ * не минава през прозореца, но се подчинява на системната настройка „Докосване“ — изключена, не
+ * вибрира нищо: от Android 13 го спира самата система (ефектът е с USAGE_TOUCH), на 11–12 —
+ * проверката в [systemTouchFeedbackOn].
  */
 
 /** Подписите на приложението. */
@@ -154,14 +155,23 @@ class AppHaptics internal constructor(
             else context.getSystemService(Vibrator::class.java)
             return v?.let { VibratorOutput(it) }
         }
-
-        /** „Докосване“ в системните настройки и разрешението на самия прозорец. */
-        fun systemTouchFeedbackOn(view: View): Boolean =
-            view.isHapticFeedbackEnabled &&
-                runCatching { Settings.System.getInt(view.context.contentResolver, Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) != 0 }
-                    .getOrDefault(true)
     }
 }
+
+/**
+ * Разрешението на самия прозорец и „Докосване“ в системните настройки. От Android 13 ефектът е с
+ * USAGE_TOUCH и системата сама спазва „Докосване“ (затова HAPTIC_FEEDBACK_ENABLED е отменена в
+ * SDK-то) — тук остава само прозорецът. На 11–12 ефектът е без VibrationAttributes (вибраторът ги
+ * приема чак от 13) и системата не го свързва с настройката — затова тя се чете тук.
+ */
+internal fun systemTouchFeedbackOn(view: View, sdk: Int = Build.VERSION.SDK_INT): Boolean =
+    view.isHapticFeedbackEnabled && (sdk >= Build.VERSION_CODES.TIRAMISU || legacyTouchFeedbackSetting(view.context))
+
+// Само за Android 11–12 (виж по-горе): там няма заместител на отменената константа.
+@Suppress("DEPRECATION")
+private fun legacyTouchFeedbackSetting(context: Context): Boolean =
+    runCatching { Settings.System.getInt(context.contentResolver, Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) != 0 }
+        .getOrDefault(true)
 
 /** Подписите за текущия прозорец. */
 @Composable

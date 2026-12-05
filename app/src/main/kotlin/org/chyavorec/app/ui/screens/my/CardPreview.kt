@@ -172,7 +172,7 @@ private fun Modifier.issueMotion(issued: Boolean): Modifier {
                 val p = sweep.value
                 if (p <= 0f || p >= 1f) return@onDrawWithContent
                 clipPath(clip) {
-                    if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader!!.guard { setFloatUniform("uProgress", p) }) {
+                    if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.guard { setFloatUniform("uProgress", p) }) {
                         drawRect(shader.brush, alpha = CardIssue.SWEEP_ALPHA)
                     } else {
                         // Резерва (API 26–32, счупен шейдър): градиентна ивица със същото движение.

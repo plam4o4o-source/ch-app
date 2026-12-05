@@ -3,8 +3,6 @@ package org.chyavorec.app.notifications
 import android.app.Notification
 import android.app.NotificationManager
 import android.content.Intent
-import android.content.pm.ActivityInfo
-import android.content.pm.ResolveInfo
 import android.net.Uri
 import androidx.core.content.ContextCompat
 import androidx.test.core.app.ApplicationProvider
@@ -24,6 +22,7 @@ import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.data.local.EventReminderEntity
 import org.chyavorec.app.data.local.RemindersDao
+import org.chyavorec.app.registerActivityFor
 import org.chyavorec.app.update.UpdateDownloadWorker
 import org.chyavorec.core.FixedClock
 import org.chyavorec.data.update.UpdateInfo
@@ -70,9 +69,8 @@ class LiveUpdatesTest {
         LiveUpdates.promotionAllowed = { true }
         WorkManagerTestInitHelper.initializeTestWorkManager(app, Configuration.Builder().setExecutor(SynchronousExecutor()).build())
         // Приложение за карти — за „Маршрут“.
-        shadowOf(app.packageManager).addResolveInfoForIntent(
-            Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode("Читалището, с. Яворец"))).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
-            ResolveInfo().apply { isDefault = true; activityInfo = ActivityInfo().apply { packageName = "com.example.maps"; name = "Maps" } },
+        registerActivityFor(
+            app, Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=" + Uri.encode("Читалището, с. Яворец"))), "com.example.maps", "Maps",
         )
     }
 

@@ -8,14 +8,13 @@ import android.app.NotificationChannelGroup
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Intent
-import android.content.pm.ActivityInfo
-import android.content.pm.ResolveInfo
 import android.graphics.Bitmap
 import android.provider.CalendarContract
 import androidx.core.app.NotificationCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.R
+import org.chyavorec.app.registerActivityFor
 import org.chyavorec.app.util.Intents
 import org.chyavorec.domain.model.Event
 import org.chyavorec.domain.model.Loan
@@ -220,11 +219,8 @@ class NotifierTest {
     }
 
     private fun registerActivity(intent: Intent, pkg: String) {
-        shadowOf(context.packageManager).addResolveInfoForIntent(
-            intent,
-            // isDefault — заявката е с MATCH_DEFAULT_ONLY (както при startActivity).
-            ResolveInfo().apply { isDefault = true; activityInfo = ActivityInfo().apply { packageName = pkg; name = "$pkg.Main" } },
-        )
+        // С CATEGORY_DEFAULT — заявката е с MATCH_DEFAULT_ONLY (както при startActivity).
+        registerActivityFor(context, intent, pkg)
     }
 
     /**

@@ -6,7 +6,7 @@ import android.hardware.Sensor
 import android.hardware.SensorManager
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
@@ -20,9 +20,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
-import org.robolectric.shadows.ShadowSensor
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.robolectric.shadows.SensorBuilder
 
 /**
  * Сензорът на наклона на примерната карта (без вход): не се включва с появата ѝ, а чак при
@@ -36,8 +36,8 @@ class SampleCardSensorTest {
     private val sensors = ApplicationProvider.getApplicationContext<Application>().getSystemService(Context.SENSOR_SERVICE) as SensorManager
 
     @Before fun addSensors() {
-        shadowOf(sensors).addSensor(ShadowSensor.newInstance(Sensor.TYPE_GAME_ROTATION_VECTOR))
-        shadowOf(sensors).addSensor(ShadowSensor.newInstance(Sensor.TYPE_ACCELEROMETER))
+        shadowOf(sensors).addSensor(SensorBuilder.newBuilder().setType(Sensor.TYPE_GAME_ROTATION_VECTOR).build())
+        shadowOf(sensors).addSensor(SensorBuilder.newBuilder().setType(Sensor.TYPE_ACCELEROMETER).build())
     }
 
     private fun show(content: @Composable () -> Unit) {

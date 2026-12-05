@@ -15,7 +15,6 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -37,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.AppTopBar
 import org.chyavorec.app.ui.components.PinSectionsSheet
 import org.chyavorec.app.ui.navigation.PinnedShortcuts
@@ -53,7 +53,7 @@ import org.chyavorec.domain.model.SiteLink
 import org.chyavorec.domain.model.SiteSection
 
 @Composable
-private fun AppItem(icon: ImageVector, title: String, onClick: () -> Unit) = ListItem(
+private fun AppItem(icon: ImageVector, title: String, onClick: () -> Unit) = AppListItem(
     headlineContent = { Text(title, style = MaterialTheme.typography.titleMedium) },
     leadingContent = { Icon(icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant) },
     trailingContent = { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null) },

@@ -100,7 +100,7 @@ internal fun CardFoilLayer(tilt: Tilt, modifier: Modifier = Modifier) {
             var noted = false
             onDrawBehind {
                 val s = tilt.shine
-                if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader!!.update(tilt.x, tilt.y, s)) {
+                if (ready && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.update(tilt.x, tilt.y, s)) {
                     drawRect(shader.brush, blendMode = BlendMode.Screen)
                     if (!noted) {
                         noted = true

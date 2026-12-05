@@ -2,6 +2,7 @@ package org.chyavorec.app.ui.components
 
 import android.app.Application
 import android.os.VibrationEffect
+import android.provider.Settings
 import android.view.View
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -97,5 +98,24 @@ class HapticsTest {
         val compose = FakeCompose()
         haptics(compose, FakeOutput()).save(false)
         assertEquals(listOf(HapticFeedbackType.ToggleOff), compose.types)
+    }
+
+    @Suppress("DEPRECATION") // системната настройка, както я пише Android
+    private fun setTouchFeedback(v: View, on: Boolean) {
+        Settings.System.putInt(v.context.contentResolver, Settings.System.HAPTIC_FEEDBACK_ENABLED, if (on) 1 else 0)
+    }
+
+    /** „Докосване“ изключено в системата: на 11–12 го проверява приложението, от 13 — самата система (USAGE_TOUCH). */
+    @Test fun touchFeedbackSettingIsReadOnlyBeforeAndroid13() {
+        val v = view
+        setTouchFeedback(v, on = false)
+        assertFalse(systemTouchFeedbackOn(v, sdk = 31), "11–12: настройката спира ефекта")
+        assertTrue(systemTouchFeedbackOn(v, sdk = 33), "13+: спира го системата, не приложението")
+        setTouchFeedback(v, on = true)
+        assertTrue(systemTouchFeedbackOn(v, sdk = 31))
+        // Прозорецът без докосване — никога.
+        v.isHapticFeedbackEnabled = false
+        assertFalse(systemTouchFeedbackOn(v, sdk = 31))
+        assertFalse(systemTouchFeedbackOn(v, sdk = 34))
     }
 }

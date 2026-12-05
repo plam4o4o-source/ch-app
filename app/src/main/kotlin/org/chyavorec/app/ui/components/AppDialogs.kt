@@ -7,6 +7,8 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -58,7 +60,23 @@ fun AppBasicAlertDialog(onDismissRequest: () -> Unit, modifier: Modifier = Modif
     BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = modifier) { KeepDensity(density, content) }
 }
 
-/** [ModalBottomSheet] с мащаба на текста от приложението. */
+/**
+ * Лист, който се отваря само изцяло (без „наполовина“) — вместо отменения
+ * rememberModalBottomSheetState(skipPartiallyExpanded = true); същото поведение.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun rememberExpandedSheetState(): SheetState =
+    rememberBottomSheetState(initialValue = SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))
+
+/**
+ * [ModalBottomSheet] с мащаба на текста от приложението.
+ *
+ * По подразбиране — още отмененият rememberModalBottomSheetState(): само той маха „наполовина“
+ * при лист, по-нисък от половината екран, и спира висок лист до средата. Новият
+ * rememberBottomSheetState няма такова поведение: с „наполовина“ би показал наполовина и ниските
+ * листове, без него — високите („Какво ново“ с едър шрифт) се отварят изцяло. Кое да остане — за решаване.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppBottomSheet(

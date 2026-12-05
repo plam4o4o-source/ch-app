@@ -45,7 +45,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -81,6 +80,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.rememberExpandedSheetState
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.ChLoadingIndicator
@@ -177,8 +177,7 @@ fun ScanScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     }
 
     result?.let { r ->
-        val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-        AppBottomSheet(onDismissRequest = { vm.dismiss() }, sheetState = sheetState) {
+        AppBottomSheet(onDismissRequest = { vm.dismiss() }, sheetState = rememberExpandedSheetState()) {
             when (r) {
                 is ScanResult.Hit -> HitSheet(
                     r,
