@@ -39,6 +39,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import org.chyavorec.app.ui.components.AppDropdownMenu
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.rememberExpandedSheetState
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.SearchInput
 import org.chyavorec.app.ui.components.TabReselectEffect
@@ -80,6 +81,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.RangeSliderState
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -87,7 +89,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import org.chyavorec.app.ui.components.LeafRefreshBox
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -644,7 +645,7 @@ fun BookListItem(b: CatalogBook, onClick: () -> Unit, modifier: Modifier = Modif
 private fun FiltersSheet(state: CatalogUiState, onDismiss: () -> Unit, onChange: ((CatalogQuery) -> CatalogQuery) -> Unit, onClear: () -> Unit) {
     val facets = state.facets ?: return
     val q = state.query
-    AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+    AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberExpandedSheetState()) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.catalog_filters), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
@@ -666,18 +667,7 @@ private fun FiltersSheet(state: CatalogUiState, onDismiss: () -> Unit, onChange:
                 val from = (q.yearFrom ?: min).toFloat()
                 val to = (q.yearTo ?: max).toFloat()
                 Text("${from.toInt()} – ${to.toInt()}", style = MaterialTheme.typography.bodyMedium)
-                RangeSlider(
-                    value = from..to,
-                    valueRange = min.toFloat()..max.toFloat(),
-                    onValueChange = { r ->
-                        onChange {
-                            it.copy(
-                                yearFrom = r.start.toInt().takeIf { y -> y > min },
-                                yearTo = r.endInclusive.toInt().takeIf { y -> y < max },
-                            )
-                        }
-                    },
-                )
+                YearRangeSlider(min, max, q.yearFrom, q.yearTo) { yearFrom, yearTo -> onChange { it.copy(yearFrom = yearFrom, yearTo = yearTo) } }
             }
             Spacer(Modifier.height(12.dp))
             Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
@@ -685,6 +675,25 @@ private fun FiltersSheet(state: CatalogUiState, onDismiss: () -> Unit, onChange:
             }
         }
     }
+}
+
+/**
+ * Плъзгачът за годините във филтрите (от [min] до [max], без стъпки). Плъзгачите следват заявката
+ * ([yearFrom]/[yearTo]; null — краят на обхвата), а [onChange] получава новите граници (краят на
+ * обхвата — като null). Както отмененият RangeSlider(value = …): състоянието е за обхвата (ново при
+ * други фасети), а стойностите му се нагласят при всяка композиция.
+ */
+@Composable
+internal fun YearRangeSlider(min: Int, max: Int, yearFrom: Int?, yearTo: Int?, modifier: Modifier = Modifier, onChange: (Int?, Int?) -> Unit) {
+    val years = min.toFloat()..max.toFloat()
+    val state = remember(years) { RangeSliderState((yearFrom ?: min).toFloat(), (yearTo ?: max).toFloat(), steps = 0, trackRange = years) }
+    state.startValue = (yearFrom ?: min).toFloat()
+    state.endValue = (yearTo ?: max).toFloat()
+    RangeSlider(
+        state = state,
+        onValueChange = { r -> onChange(r.start.toInt().takeIf { y -> y > min }, r.endInclusive.toInt().takeIf { y -> y < max }) },
+        modifier = modifier,
+    )
 }
 
 /**
