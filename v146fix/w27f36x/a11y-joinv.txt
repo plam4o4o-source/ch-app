@@ -1,0 +1,22 @@
+A11Y joinv/20-empty-sent: targets=12 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[84,2116][469,2232]; View@[490,2116][939,2232]
+   SMALL: '' 147x44dp; '' 171x44dp
+A11Y joinv/21-empty-errors-top: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y joinv/22-empty-errors-1: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y joinv/23-empty-errors-2: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Моля, напиши имената си.' 347x19dp
+A11Y joinv/24-empty-errors-3: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y joinv/25-empty-errors-4: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Библиотека' 122x45dp; 'Фолклорна група' 156x45dp
+A11Y joinv/30-invalid-sent: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y joinv/31-invalid-top: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y joinv/32-invalid-1: targets=6 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[84,2149][996,2232]
+   SMALL: '' 347x32dp
+A11Y joinv/33-invalid-2: targets=12 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[84,2114][469,2232]; View@[490,2114][939,2232]
+   SMALL: '' 147x45dp; '' 171x45dp
+A11Y joinv/34-invalid-3: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y joinv/35-invalid-4: targets=13 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[84,296][996,314]
+   SMALL: '' 347x7dp

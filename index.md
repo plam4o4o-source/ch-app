@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.46 fix check (323bc628): quick answers, „Стани член“ validation, tablet want-to-read grid; API 33/36: [v146fix/index.md](v146fix/index.md)
+
 Wave 27 check (b6584400, 1.2.46 candidate): library vs centre hours, widget line at the boundaries (A/B 1.2.45), „Стани член“ form (validation only), quick answers, catalogue typing, tablet panes, КБ/МБ, dialogs, list rows; API 33/36: [v146check/index.md](v146check/index.md)
 
 wave 27 perf: catalogue typing frames and cold start, main 638b8a33 against wave27/perf, API 33/36: [v145perf/index.md](v145perf/index.md)

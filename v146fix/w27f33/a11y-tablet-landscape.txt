@@ -1,0 +1,8 @@
+A11Y tablet-landscape/40-want: targets=22 MISSING=3 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   MISSING: View@[1402,977][1770,1480]; View@[1786,977][2153,1480]; View@[2169,977][2536,1480]
+   SAME-LABEL: 'Още действия' x3
+A11Y tablet-landscape/41-want-book: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 80-Н97' 551x40dp; 'Инвентарен номер 7' 551x26dp
+A11Y tablet-landscape/42-want-after-back: targets=22 MISSING=3 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   MISSING: View@[1402,977][1770,1480]; View@[1786,977][2153,1480]; View@[2169,977][2536,1480]
+   SAME-LABEL: 'Още действия' x3

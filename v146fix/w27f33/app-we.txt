@@ -1,0 +1,12 @@
+APP W/E lines (pids ['5429', '13334', '13942']): 42 in 11 groups
+      12  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       8  W/Parcel: Expecting binder but got null!
+       4  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       3  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       3  W/Gralloc4: allocator #.x is not supported
+       2  E/ImeBackDispatcher: Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#cf#-ea#-#c#-b#c-#a#e#, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at java.security.cert.TrustAnchor com.
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
