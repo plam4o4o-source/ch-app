@@ -2,6 +2,9 @@ package org.chyavorec.app.ui.components
 
 import android.app.Application
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -58,6 +61,21 @@ class BookCoverSemanticsTest {
         // Етикетът се вижда — наличността не се казва и като състояние на корицата.
         assertEquals(1, texts.count { it == "Не е на рафта" }, "$texts")
         assertTrue(row.getOrElse(SemanticsProperties.StateDescription) { "" }.isEmpty())
+    }
+
+    /** Новият ред в списъка с празна корица в първия кадър (ArrivingRows) — същата семантика и размер. */
+    @Test fun rowWithPlaceholderCoverReadsTheSameAndKeepsItsHeight() {
+        var filled by mutableStateOf(false)
+        show { BookListItem(book, onClick = {}, coverFilled = filled) }
+        val before = compose.onNode(hasClickAction()).fetchSemanticsNode()
+        val texts = before.config.getOrElse(SemanticsProperties.Text) { emptyList() }.map { it.text }
+        assertEquals(1, texts.count { it == "Под игото" }, "$texts")
+        compose.onAllNodesWithContentDescription("Под игото").assertCountEquals(0)
+        filled = true
+        compose.waitForIdle()
+        val after = compose.onNode(hasClickAction()).fetchSemanticsNode()
+        assertEquals(before.size, after.size)
+        assertEquals(texts, after.config.getOrElse(SemanticsProperties.Text) { emptyList() }.map { it.text })
     }
 
     @Test fun copyOutWithOthersOnShelfHasASeparateLine() {

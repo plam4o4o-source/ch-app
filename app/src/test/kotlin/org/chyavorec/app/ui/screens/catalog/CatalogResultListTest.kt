@@ -35,12 +35,14 @@ class CatalogResultListTest {
 
     private fun books(vararg inv: Long) = inv.map { CatalogBook(it, "Автор $it", "Заглавие $it") }
 
-    /** Кои редове са построени (композицията на реда е изпълнена, не прескочена). */
+    /** Кои редове са построени с пълна корица (композицията на реда е изпълнена, не прескочена). */
     private val composed = mutableListOf<Long>()
+    /** Кои редове са построени първо с празна корица (нови резултати, виж ArrivingRows). */
+    private val placeholders = mutableListOf<Long>()
 
     // Извън setContent — едни и същи функции при всяка рекомпозиция, както редът по подразбиране.
-    private val row: @Composable (CatalogBook, () -> Unit, Modifier) -> Unit = { b, onClick, m ->
-        composed += b.inv
+    private val row: @Composable (CatalogBook, Boolean, () -> Unit, Modifier) -> Unit = { b, filled, onClick, m ->
+        if (filled) composed += b.inv else placeholders += b.inv
         Text(b.title, m.clickable(onClick = onClick))
     }
     private val header: @Composable () -> Unit = { Text("резултати") }
@@ -73,11 +75,12 @@ class CatalogResultListTest {
         compose.waitForIdle()
         assertEquals(listOf(1L, 2L, 3L), composed)
 
-        // Нова страница: само новата книга.
+        // Нова страница: само новата книга — първо с празна корица, после цяла.
         page = all
         letters = "при"
         compose.waitForIdle()
         assertEquals(listOf(1L, 2L, 3L, 4L), composed)
+        assertEquals(listOf(4L), placeholders)
 
         compose.onNodeWithText("Заглавие 2").performClick()
         assertEquals(listOf(2L), opened)
@@ -97,6 +100,7 @@ class CatalogResultListTest {
         }
         compose.waitForIdle()
         assertEquals(listOf(2L), composed)
+        assertEquals(emptyList<Long>(), placeholders)
         // После редовете на четните позиции (1 и 3; 4 е още празно място), после всички — всеки ред веднъж.
         stage.intValue = RETURN_HALF
         compose.waitForIdle()
@@ -106,5 +110,56 @@ class CatalogResultListTest {
         compose.waitForIdle()
         assertEquals(setOf(1L, 2L, 3L, 4L), composed.toSet())
         assertEquals(4, composed.size)
+    }
+
+    @Test fun arrivingRowsGetTheirCoverAfterThePlaceholder() {
+        var page by mutableStateOf(books(1, 2))
+        val log = mutableListOf<String>()
+        val logged: @Composable (CatalogBook, Boolean, () -> Unit, Modifier) -> Unit = { b, filled, _, m ->
+            log += "${b.inv}${if (filled) "+" else "-"}"
+            Text(b.title, m)
+        }
+        compose.setContent {
+            ChitalishteTheme {
+                val stage = remember { mutableIntStateOf(RETURN_ALL) }
+                val onOpen = remember { { _: CatalogBook -> } }
+                val standIn = remember { { _: CatalogBook -> null as Int? } }
+                CatalogResultList(
+                    page = page, canLoadMore = false, listState = rememberLazyListState(), header = header, staggered = 0,
+                    returnStage = stage, standIn = standIn, onOpen = onOpen, onLoadMore = {}, row = logged,
+                )
+            }
+        }
+        compose.waitForIdle()
+        // Първата страница — веднага с кориците.
+        assertEquals(listOf("1+", "2+"), log)
+
+        // Нови резултати: новите редове първо с празна корица, после цели; останалият ред (2) не се строи наново.
+        log.clear()
+        page = books(2, 3, 4)
+        compose.waitForIdle()
+        assertEquals(4, log.size)
+        assertEquals(setOf("3-", "4-"), log.take(2).toSet())
+        assertEquals(setOf("3+", "4+"), log.drop(2).toSet())
+    }
+
+    @Test fun arrivingRowsOnlyForANewPageAndOnlyUntilTheNextFrame() {
+        val r = ArrivingRows()
+        val first = books(1, 2)
+        r.show(first)
+        // Първата показана страница не закъснява.
+        assertEquals(false, r.isArriving(first))
+        // Равна страница (нов списък със същите книги) — също не.
+        val same = books(1, 2)
+        r.show(same)
+        assertEquals(false, r.isArriving(same))
+        val next = books(3)
+        r.show(next)
+        assertEquals(true, r.isArriving(next))
+        // Отказ за по-стара страница не нулира новата.
+        r.settle(first)
+        assertEquals(true, r.isArriving(next))
+        r.settle(next)
+        assertEquals(false, r.isArriving(next))
     }
 }

@@ -291,6 +291,12 @@ fun BookCover(
      * екранният четец не чете корицата, за да не ги каже два пъти.
      */
     decorative: Boolean = false,
+    /**
+     * false — само основата на корицата (размер, цвят, рамка, сянка), без заглавието, автора, лентата и
+     * истинската корица: първият кадър на нов ред в списъка, който се пълни в следващия (виж
+     * org.chyavorec.app.ui.screens.catalog.ArrivingRows). Семантиката е същата.
+     */
+    filled: Boolean = true,
 ) {
     val style = LocalThemeStyle.current
     val ext = LocalExtendedColors.current
@@ -380,7 +386,7 @@ fun BookCover(
             // по-тъмно дъно — авторът се чете и върху по-светлите тонове
             Box(Modifier.fillMaxSize().background(CoverBottomShade))
             // Корицата е рисунка с твърд размер: шрифтът ѝ расте най-много до 1.15× (иначе заглавието е „Ар-ме…“).
-            LimitFontScale(1.15f) {
+            if (filled) LimitFontScale(1.15f) {
                 // Заглавието горе, лентата и авторът долу ([CoverText]): авторът винаги се вижда
                 // поне на един ред; заглавието взема останалото място (с многоточие при едър шрифт),
                 // а вторият ред на автора — само ако остане място.
@@ -432,7 +438,7 @@ fun BookCover(
                 )
             }
         }
-        if (url != null) {
+        if (url != null && filled) {
             val wantsBitmap = sink != null
             val request = remember(context, url, wantsBitmap, network, large) {
                 val placeholder = if (url == onlineUrl && large && isbn != null) openLibraryCoverUrl(isbn, large = false) else null
