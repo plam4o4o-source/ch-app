@@ -48,6 +48,16 @@ fun listColumns(listWidth: Dp, window: Dp, windowHeight: Dp): Int = when {
     else -> 2
 }
 
+/** Най-тясното място за мрежа от корици (около 4 корици на ред). */
+private val CoverGridMinWidth = 480.dp
+
+/**
+ * Мрежа от корици (не карти): на таблет и в по-тесен панел — напр. „Искам да прочета“ отдясно на
+ * хоризонтален таблет (около 580 dp) остава мрежа, а не списък.
+ */
+fun coverGridFits(listWidth: Dp, window: Dp, windowHeight: Dp): Boolean =
+    isTabletWindow(window, windowHeight) && listWidth >= CoverGridMinWidth
+
 /**
  * Колона с най-много [max] ширина в средата на по-широко място; в по-тясно — цялата ширина
  * (на телефон — същото като `fillMaxWidth()`).

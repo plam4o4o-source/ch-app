@@ -85,7 +85,8 @@ object QuickAnswerMatcher {
     // Същите знаци като PUNCT на сайта; тирето вътре в дума се пази.
     private val punctuation = Regex("[.,;:!?'\"„“”«»()\\[\\]{}…•·|/\\\\_+*=<>@#$%^&~`]")
     private val dashes = Regex("[-–—]+")
-    private val spaces = Regex("(?U)\\s+")
+    // Интервалите като \\s в JavaScript. Без флага (?U): Android го отхвърля.
+    private val spaces = Regex("[\\s\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]+")
 
     /** `normalize` от сайта: двойниците → кирилица, малки букви, без ударение и пунктуация. */
     fun normalize(s: String?): String {

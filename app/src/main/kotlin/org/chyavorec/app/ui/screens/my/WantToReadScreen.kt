@@ -129,7 +129,7 @@ import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.rememberReducedMotion
-import org.chyavorec.app.ui.components.listColumns
+import org.chyavorec.app.ui.components.coverGridFits
 import org.chyavorec.app.ui.components.windowHeight
 import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.components.bookCoverShared
@@ -252,7 +252,7 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 )
                 // Таблет: корици в мрежа (виж WantToReadGrid); телефонът (и хоризонтално) — списъкът както досега.
                 else -> BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
-                    if (listColumns(maxWidth, windowWidth(), windowHeight()) > 1) {
+                    if (coverGridFits(maxWidth, windowWidth(), windowHeight())) {
                         WantToReadGrid(
                             ui, maxWidth,
                             onOpen = { navigate(Routes.book(it.inv, personal = true)) },

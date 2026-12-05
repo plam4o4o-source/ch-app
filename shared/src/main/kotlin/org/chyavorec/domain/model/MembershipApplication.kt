@@ -74,8 +74,10 @@ object MembershipRules {
 
     /** Управляващи знаци (без нов ред) → интервал, като clean() на сървъра. */
     private val control = Regex("[\\u0000-\\u0009\\u000b-\\u001f\\u007f]")
-    private val newline = Regex("(?U)\\s*\\n\\s*")
-    private val spaces = Regex("(?U)\\s+")
+    // Интервалите като \\s в JavaScript (и Unicode интервалите). Без флага (?U): Android го отхвърля.
+    private const val WS = "[\\s\\u00a0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000\\ufeff]"
+    private val newline = Regex("$WS*\\n$WS*")
+    private val spaces = Regex("$WS+")
     private val emailPattern = Regex("^[^\\s@<>\",;]+@[^\\s@<>\",;]+\\.[^\\s@<>\",;]+$")
 
     /** clean(): без управляващи знаци, подрязано, най-много [max] знака. */

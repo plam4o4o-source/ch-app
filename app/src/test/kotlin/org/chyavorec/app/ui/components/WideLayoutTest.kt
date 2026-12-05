@@ -36,4 +36,14 @@ class WideLayoutTest {
         assertEquals(1, listColumns(599.dp, 800.dp, 1280.dp))
         assertEquals(2, listColumns(600.dp, 600.dp, 960.dp))
     }
+
+    @Test fun coverGridInTabletSidePane() {
+        // „Искам да прочета“ отдясно на хоризонтален таблет (~580 dp) — пак корици в мрежа.
+        assertTrue(coverGridFits(580.dp, 1280.dp, 800.dp))
+        assertTrue(coverGridFits(800.dp, 800.dp, 1280.dp))
+        // Телефон (и хоризонтално) — списък.
+        assertFalse(coverGridFits(411.dp, 411.dp, 891.dp))
+        assertFalse(coverGridFits(891.dp, 891.dp, 411.dp))
+        assertFalse(coverGridFits(479.dp, 1280.dp, 800.dp))
+    }
 }
