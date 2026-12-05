@@ -1,7 +1,7 @@
 name: Maint probe (TEMPORARY)
 
-# Временна проверка (wave27/maint): версиите в Google Maven и изходният код на material3 /
-# ui-test-junit4 от Compose BOM. Никога не завършва червено.
+# Временна проверка (wave27/maint): кои отменени възможности на Gradle ползва build-ът
+# (--warning-mode all). Никога не завършва червено.
 on:
   push:
     branches: ["debug/w27-maint-probe"]
@@ -12,32 +12,20 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
-      - name: Versions and sources
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Gradle deprecations
         continue-on-error: true
         run: |
           set +e
-          M=https://dl.google.com/android/maven2
-          meta() { echo "== $1"; curl -fsSL "$M/$1/maven-metadata.xml" | grep -oE '<version>[^<]+' | sed 's/<version>//' | tail -15 | tr '\n' ' '; echo; }
-          meta androidx/benchmark/benchmark-macro-junit4
-          meta androidx/baselineprofile/androidx.baselineprofile.gradle.plugin
-          meta androidx/benchmark/benchmark-baseline-profile-gradle-plugin
-          meta androidx/profileinstaller/profileinstaller
-          meta androidx/test/uiautomator/uiautomator
-          meta androidx/compose/compose-bom
-          meta androidx/compose/material3/material3
-          curl -fsSL "$M/androidx/compose/compose-bom/2026.11.01/compose-bom-2026.11.01.pom" -o bom.pom
-          grep -A1 -E "<artifactId>(material3|ui-test-junit4|ui)</artifactId>" bom.pom
-          M3=1.5.0
-          UI=1.13.0
-          echo "material3=$M3 ui-test-junit4=$UI"
-          mkdir m3 ut
-          curl -fsSL "$M/androidx/compose/material3/material3-android/$M3/material3-android-$M3-sources.jar" -o m3.jar && (cd m3 && unzip -q ../m3.jar)
-          curl -fsSL "$M/androidx/compose/ui/ui-test-junit4-android/$UI/ui-test-junit4-android-$UI-sources.jar" -o ut.jar && (cd ut && unzip -q ../ut.jar)
-          find m3 -name "ListItem*.kt" -o -name "SheetDefaults.kt" -o -name "ModalBottomSheet.kt" -o -name "ComposeMaterial3Flags.kt" | sort
-          find ut -name "*.kt" | sort
-          for f in $(find m3 -name "ListItem.kt" -o -name "ListItemDefaults.kt" -o -name "ComposeMaterial3Flags.kt" -o -name "ListTokens.kt" | sort); do echo "##### $f"; cat -n "$f"; done
-          for f in $(find m3 -name "SheetDefaults.kt" -o -name "ModalBottomSheet.kt" | sort); do echo "##### $f"; grep -n -B2 -A40 "fun rememberModalBottomSheetState\|fun rememberBottomSheetState\|fun rememberSheetState\|DeterministicEnabled" "$f"; done
-          for f in $(find ut -path "*v2*" -name "*.kt" | sort); do echo "##### $f"; cat -n "$f"; done
+          ./gradlew --warning-mode all --stacktrace --dry-run assembleProdDebug testProdDebugUnitTest lintProdRelease :baselineprofile:assembleProdNonMinifiedRelease 2>&1 | grep -v " SKIPPED$" | tail -400
+          ./gradlew --warning-mode all :app:compileProdDebugKotlin 2>&1 | grep -i -B2 -A12 "deprecat" | head -200
           exit 0
