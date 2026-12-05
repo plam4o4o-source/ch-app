@@ -1,0 +1,43 @@
+name: Maint probe (TEMPORARY)
+
+# Временна проверка (wave27/maint): версиите в Google Maven и изходният код на material3 /
+# ui-test-junit4 от Compose BOM. Никога не завършва червено.
+on:
+  push:
+    branches: ["debug/w27-maint-probe"]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Versions and sources
+        continue-on-error: true
+        run: |
+          set +e
+          M=https://dl.google.com/android/maven2
+          meta() { echo "== $1"; curl -fsSL "$M/$1/maven-metadata.xml" | grep -oE '<version>[^<]+' | sed 's/<version>//' | tail -15 | tr '\n' ' '; echo; }
+          meta androidx/benchmark/benchmark-macro-junit4
+          meta androidx/baselineprofile/androidx.baselineprofile.gradle.plugin
+          meta androidx/benchmark/benchmark-baseline-profile-gradle-plugin
+          meta androidx/profileinstaller/profileinstaller
+          meta androidx/test/uiautomator/uiautomator
+          meta androidx/compose/compose-bom
+          meta androidx/compose/material3/material3
+          curl -fsSL "$M/androidx/compose/compose-bom/2026.11.01/compose-bom-2026.11.01.pom" -o bom.pom
+          grep -A1 -E "<artifactId>(material3|ui-test-junit4|ui)</artifactId>" bom.pom
+          M3=$(grep -A1 "<artifactId>material3</artifactId>" bom.pom | grep -oE '[0-9][^<]*' | head -1)
+          UI=$(grep -A1 "<artifactId>ui-test-junit4</artifactId>" bom.pom | grep -oE '[0-9][^<]*' | head -1)
+          echo "material3=$M3 ui-test-junit4=$UI"
+          mkdir m3 ut
+          curl -fsSL "$M/androidx/compose/material3/material3-android/$M3/material3-android-$M3-sources.jar" -o m3.jar && (cd m3 && unzip -q ../m3.jar)
+          curl -fsSL "$M/androidx/compose/ui/ui-test-junit4-android/$UI/ui-test-junit4-android-$UI-sources.jar" -o ut.jar && (cd ut && unzip -q ../ut.jar)
+          find m3 -name "ListItem*.kt" -o -name "SheetDefaults.kt" -o -name "ModalBottomSheet.kt" -o -name "ComposeMaterial3Flags.kt" | sort
+          find ut -name "*.kt" | sort
+          for f in $(find m3 -name "ListItem.kt" -o -name "ListItemDefaults.kt" -o -name "ComposeMaterial3Flags.kt" -o -name "ListTokens.kt" | sort); do echo "##### $f"; cat -n "$f"; done
+          for f in $(find m3 -name "SheetDefaults.kt" -o -name "ModalBottomSheet.kt" | sort); do echo "##### $f"; grep -n -B2 -A40 "fun rememberModalBottomSheetState\|fun rememberBottomSheetState\|fun rememberSheetState\|DeterministicEnabled" "$f"; done
+          for f in $(find ut -path "*v2*" -name "*.kt" | sort); do echo "##### $f"; cat -n "$f"; done
+          exit 0
