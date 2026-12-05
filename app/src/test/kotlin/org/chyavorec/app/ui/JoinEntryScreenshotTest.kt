@@ -107,7 +107,7 @@ class JoinEntryScreenshotTest {
         compose.onAllNodes(hasText("Стани член") and hasClickAction()).onFirst().performScrollTo()
             .performSemanticsAction(SemanticsActions.OnClick)
         waitFor("Изпрати заявлението")
-        waitFor("Заявление за членство")
+        waitFor("Име, презиме и фамилия")
     }
 
     @Test fun moreTileOpensTheForm() {
