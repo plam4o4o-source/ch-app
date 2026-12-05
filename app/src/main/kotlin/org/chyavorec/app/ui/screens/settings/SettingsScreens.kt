@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.settings
 
+import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.screens.catalog.shakeToSurpriseDefault
 import androidx.activity.compose.LocalActivity
@@ -49,7 +50,6 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.AlertDialogDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -145,7 +145,7 @@ private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> 
 internal fun settingsItemColors() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 @Composable
-private fun NavItem(icon: ImageVector, title: String, subtitle: String? = null, modifier: Modifier = Modifier, onClick: () -> Unit) = ListItem(
+private fun NavItem(icon: ImageVector, title: String, subtitle: String? = null, modifier: Modifier = Modifier, onClick: () -> Unit) = AppListItem(
     headlineContent = { Text(title) },
     supportingContent = subtitle?.let { { Text(it) } },
     leadingContent = { Icon(icon, null) },
@@ -162,7 +162,7 @@ private fun NavItem(icon: ImageVector, title: String, subtitle: String? = null, 
 internal fun SwitchItem(
     title: String, subtitle: String?, checked: Boolean, enabled: Boolean = true, icon: ImageVector? = null,
     modifier: Modifier = Modifier, onChange: (Boolean) -> Unit,
-) = ListItem(
+) = AppListItem(
     headlineContent = { Text(title) },
     supportingContent = subtitle?.let { { Text(it) } },
     leadingContent = icon?.let { { Icon(it, null) } },
@@ -202,7 +202,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 ) { themeDialog = true }
                 NavItem(Icons.Outlined.FormatSize, stringResource(R.string.settings_text_size), textScaleLabel(s.textScale)) { textSizeDialog = true }
                 val dynamicOn = s.dynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
-                ListItem(
+                AppListItem(
                     headlineContent = { Text(stringResource(R.string.settings_palette)) },
                     supportingContent = { Text(if (dynamicOn) stringResource(R.string.palette_dynamic_note) else paletteLabel(s.themeStyle.palette)) },
                     leadingContent = { Icon(Icons.Outlined.Palette, null) },
@@ -248,7 +248,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                         Triple(WidgetKind.MAIN, R.string.settings_widget_add, R.string.settings_widget_add_desc),
                         Triple(WidgetKind.BOOK, R.string.settings_widget_book_add, R.string.settings_widget_book_add_desc),
                     ).forEach { (kind, title, desc) ->
-                        ListItem(
+                        AppListItem(
                             headlineContent = { Text(stringResource(title)) },
                             supportingContent = { Text(stringResource(desc)) },
                             leadingContent = { Icon(Icons.Outlined.Widgets, null) },
@@ -288,7 +288,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
             } else {
                 SettingsGroup(stringResource(R.string.settings_updates)) {
                     // Версията е в „За приложението“ по-долу — тук само как се обновява.
-                    ListItem(
+                    AppListItem(
                         headlineContent = {
                             Text(stringResource(if (c.config.buildType == "play") R.string.update_disabled_play else R.string.update_disabled_dev))
                         },

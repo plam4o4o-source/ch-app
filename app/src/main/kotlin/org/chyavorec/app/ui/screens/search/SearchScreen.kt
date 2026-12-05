@@ -30,7 +30,6 @@ import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -76,6 +75,7 @@ import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.appViewModelWithState
+import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.EmptyView
@@ -302,7 +302,7 @@ internal fun GlobalSearchContent(
                                 }
                             }
                             items(recent) { q ->
-                                ListItem(headlineContent = { Text(q) }, leadingContent = { Icon(FolkIcons.History, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                                AppListItem(headlineContent = { Text(q) }, leadingContent = { Icon(FolkIcons.History, null, Modifier.size(22.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
                                     modifier = Modifier.clickable { onRecent(q) }, colors = itemColors)
                             }
                         } else {
@@ -357,7 +357,7 @@ private fun Results(
         if (show(SearchScope.BOOKS) && r.authors.isNotEmpty()) {
             item { Header(stringResource(R.string.search_authors), more(r.authors.size, SearchScope.BOOKS)) }
             items(r.authors.take(limit), key = { "a-$it" }) { a ->
-                ListItem(headlineContent = { Text(a) }, leadingContent = { ResultPlate(FolkIcons.Profile, FolkMotif.RHOMBUS) },
+                AppListItem(headlineContent = { Text(a) }, leadingContent = { ResultPlate(FolkIcons.Profile, FolkMotif.RHOMBUS) },
                     // Книгите на автора — каталогът с филтър „Автор“.
                     modifier = Modifier.clickable { onOpen(); CatalogSearchRequests.byAuthor(a, navigate) }.animateItem(), colors = itemColors)
             }
@@ -377,7 +377,7 @@ private fun Results(
         if (show(SearchScope.EVENTS) && r.events.isNotEmpty()) {
             item { Header(stringResource(R.string.events_title), more(r.events.size, SearchScope.EVENTS)) }
             items(r.events.take(limit), key = { "e-" + it.event.id }) { hit ->
-                ListItem(
+                AppListItem(
                     headlineContent = { Text(hit.event.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                     // Датата в езика на приложението („17 октомври 2026 г.“ / „October 17, 2026“), не ISO.
                     supportingContent = Formatters.date(context, hit.event.date)?.let { d -> { Text(listOfNotNull(d, hit.event.time).joinToString(" · ")) } },
@@ -391,7 +391,7 @@ private fun Results(
             item { Header(stringResource(R.string.search_pages), more(r.pages.size, SearchScope.PAGES)) }
             items(r.pages.take(limit), key = { "p-" + it.doc.id }) { hit ->
                 val link = SiteLinkClassifier.link(hit.doc.title, hit.doc.url, "")
-                ListItem(
+                AppListItem(
                     overlineContent = hit.doc.category?.let { { Text(rememberDataLabels().category(it)) } },
                     headlineContent = { Text(hit.doc.title) },
                     supportingContent = hit.snippet.takeIf { it.isNotBlank() }?.let { snip -> { Text(snip, maxLines = 2, overflow = TextOverflow.Ellipsis) } },

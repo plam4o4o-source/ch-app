@@ -12,6 +12,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.util.Intents
 import org.chyavorec.app.util.rememberDataLabels
 import androidx.compose.foundation.layout.Column
@@ -25,7 +26,6 @@ import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.HistoryEdu
 import androidx.compose.material.icons.outlined.PictureAsPdf
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.Scaffold
@@ -104,7 +104,7 @@ fun DocumentsScreen(onBack: () -> Unit, openLink: (String) -> Unit, navigate: (S
                     LazyColumn(contentPadding = PaddingValues(bottom = 8.dp)) {
                         item { SyncBanner(state.fromCache, state.syncedAt, state.refreshError) }
                         itemsIndexed(docs, key = { _, d -> d.id + tab }) { i, d ->
-                            ListItem(
+                            AppListItem(
                                 overlineContent = listOfNotNull(d.category?.let(labels::category), Formatters.shortDate(LocalContext.current, d.date), Formatters.fileSize(LocalContext.current, d.size))
                                     .joinToString(" · ").ifBlank { null }?.let { { Text(it) } },
                                 headlineContent = { Text(d.title, style = MaterialTheme.typography.titleMedium) },

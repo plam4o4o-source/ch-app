@@ -94,14 +94,12 @@ private fun ShareChoiceSheet(request: ShareImageRequest, onDismiss: () -> Unit, 
             )
             Spacer(Modifier.height(8.dp))
             val colors = ListItemDefaults.colors(containerColor = Color.Transparent)
-            // Поясняващият текст се пренася на телефона — горе, като стария ред с три реда.
             AppListItem(
                 headlineContent = { Text(stringResource(R.string.share_as_image)) },
                 supportingContent = { Text(stringResource(R.string.share_as_image_desc)) },
                 leadingContent = { CardThumbnail(request.card) },
                 colors = colors,
                 modifier = Modifier.clickable(onClick = onImage).padding(horizontal = 8.dp),
-                threeLine = true,
             )
             AppListItem(
                 headlineContent = { Text(stringResource(R.string.share_as_link)) },
