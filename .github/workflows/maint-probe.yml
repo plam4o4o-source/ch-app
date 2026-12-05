@@ -12,7 +12,7 @@ permissions:
 
 env:
   BEFORE: 214e6400861e05577cf18a9070be167fe2a3b0c3
-  AFTER: 952d6273159f9e99f9752861bf6e35e9bf5b090f
+  AFTER: 5451ac3ccb4a92162f36faaa9b23568ba1160889
 
 jobs:
   probe:
