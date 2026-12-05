@@ -1,0 +1,65 @@
+app pids seen: ['6132', '8610', '9304', '9618', '9995', '10248', '10477', '10715', '10967', '11194', '11436', '11668', '11895', '12135', '12483', '12717', '12946', '13820', '14083', '14277']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 66
+   skipped-frames events=66 max=89 total=3120
+   12-05 19:20:19.907  6132  6132 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:20.519  6132  6132 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:22.114  6132  6132 I Choreographer: Skipped 88 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:23.595  6132  6132 I Choreographer: Skipped 84 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:25.418  6132  6132 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:26.422  6132  6132 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:27.257  6132  6132 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:36.769  6132  6132 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:37.957  6132  6132 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-05 19:21:00.788  6132  6132 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-05 19:22:55.576  8610  8610 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-05 19:22:56.676  8610  8610 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+== Davey: 91
+   davey events=91 max=2423ms median=1106ms
+   12-05 19:20:23.333  6132  6144 I OpenGLRenderer: Davey! duration=2262ms; Flags=1, FrameTimelineVsyncId=7780, IntendedVsync=102749161292, Vsync=103349161268, InputEventId=0, HandleInputStart=103351865298, AnimationStart=103351865649, Perform
+   12-05 19:20:23.746  6132  6144 I OpenGLRenderer: Davey! duration=1438ms; Flags=0, FrameTimelineVsyncId=8056, IntendedVsync=104949161204, Vsync=104949161204, InputEventId=0, HandleInputStart=104957771412, AnimationStart=104957771592, Perform
+   12-05 19:20:24.510  6132  6146 I OpenGLRenderer: Davey! duration=1866ms; Flags=0, FrameTimelineVsyncId=8073, IntendedVsync=105015827868, Vsync=106415827812, InputEventId=0, HandleInputStart=106428249998, AnimationStart=106428250568, Perform
+   12-05 19:20:25.398  6132  6146 I OpenGLRenderer: Davey! duration=1110ms; Flags=0, FrameTimelineVsyncId=8303, IntendedVsync=106449161144, Vsync=106765827798, InputEventId=0, HandleInputStart=106776640994, AnimationStart=106776641575, Perform
+   12-05 19:20:25.547  6132  6146 I OpenGLRenderer: Davey! duration=1134ms; Flags=0, FrameTimelineVsyncId=8332, IntendedVsync=106799161130, Vsync=107032494454, InputEventId=0, HandleInputStart=107043377631, AnimationStart=107043378102, Perform
+   12-05 19:20:26.418  6132  6276 I OpenGLRenderer: Davey! duration=916ms; Flags=0, FrameTimelineVsyncId=8403, IntendedVsync=107049161120, Vsync=107349161108, InputEventId=0, HandleInputStart=107358563163, AnimationStart=107358563503, PerformT
+   12-05 19:20:26.553  6132  6276 I OpenGLRenderer: Davey! duration=1742ms; Flags=0, FrameTimelineVsyncId=8473, IntendedVsync=107365827774, Vsync=108249161072, InputEventId=0, HandleInputStart=108260707810, AnimationStart=108260708351, Perform
+   12-05 19:20:27.255  6132  6276 I OpenGLRenderer: Davey! duration=799ms; Flags=0, FrameTimelineVsyncId=8511, IntendedVsync=108282494404, Vsync=108449161064, InputEventId=0, HandleInputStart=108464237386, AnimationStart=108464237927, PerformT
+   12-05 19:20:27.544  6132  6146 I OpenGLRenderer: Davey! duration=1488ms; Flags=0, FrameTimelineVsyncId=8529, IntendedVsync=108465827730, Vsync=109249161032, InputEventId=0, HandleInputStart=109255409184, AnimationStart=109255409575, Perform
+   12-05 19:20:28.022  6132  6146 I OpenGLRenderer: Davey! duration=964ms; Flags=0, FrameTimelineVsyncId=8572, IntendedVsync=109399172122, Vsync=110082505346, InputEventId=0, HandleInputStart=110089699984, AnimationStart=110089700395, PerformT
+   12-05 19:20:36.755  6132  6146 I OpenGLRenderer: Davey! duration=767ms; Flags=0, FrameTimelineVsyncId=9473, IntendedVsync=118799160650, Vsync=118799160650, InputEventId=-972000255, HandleInputStart=118799307061, AnimationStart=118799307732,
+   12-05 19:20:37.374  6132  6146 I OpenGLRenderer: Davey! duration=826ms; Flags=0, FrameTimelineVsyncId=9502, IntendedVsync=119049160640, Vsync=119599160618, InputEventId=0, HandleInputStart=119602260426, AnimationStart=119602261107, PerformT
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-05 19:20:14.979  6081  6081 I PERFCHECK: section: S0. NEW org.chyavorec.app and BASE org.chyavorec.app.b side by side; first launch to the catalogue, speed-profile
+   12-05 19:23:14.959  8728  8728 I PERFCHECK: section: S1. MAIN org.chyavorec.app.c, variant m: first launch to the catalogue, speed-profile
+   12-05 19:24:30.547  9190  9190 I PERFCHECK: section: C0. Warm-up: one cold start of each variant not counted
+   12-05 19:25:06.058  9428  9428 I PERFCHECK: section: C1. Round 1: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:25:43.344  9885  9885 I PERFCHECK: section: C2. Round 2: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:26:18.593 10136 10136 I PERFCHECK: section: C3. Round 3: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:26:53.371 10371 10371 I PERFCHECK: section: C4. Round 4: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:27:28.377 10606 10606 I PERFCHECK: section: C5. Round 5: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:28:03.829 10859 10859 I PERFCHECK: section: C6. Round 6: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:28:38.841 11086 11086 I PERFCHECK: section: C7. Round 7: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:29:14.139 11326 11326 I PERFCHECK: section: C8. Round 8: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:29:50.224 11565 11565 I PERFCHECK: section: C9. Round 9: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:30:24.500 11789 11789 I PERFCHECK: section: C10. Round 10: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:31:00.537 12028 12028 I PERFCHECK: section: C11. Round 11: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:31:36.424 12375 12375 I PERFCHECK: section: C12. Round 12: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:32:12.217 12610 12610 I PERFCHECK: section: C13. Round 13: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:32:46.944 12838 12838 I PERFCHECK: section: C14. Round 14: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:33:22.568 13074 13074 I PERFCHECK: section: CT. Traced cold starts Perfetto: h MAIN with the startup sections ×6, base and x ×3
+   12-05 19:33:27.801 13114 13114 I PERFCHECK: w30 cold h@1
+   12-05 19:33:43.202 13224 13224 I PERFCHECK: w30 cold h@2
+   12-05 19:33:57.997 13322 13322 I PERFCHECK: w30 cold h@3
+   12-05 19:34:12.579 13414 13414 I PERFCHECK: w30 cold h@4
+   12-05 19:34:26.812 13522 13522 I PERFCHECK: w30 cold h@5
+   12-05 19:34:41.205 13623 13623 I PERFCHECK: w30 cold h@6
+   12-05 19:34:55.692 13716 13716 I PERFCHECK: w30 cold base@1
+   12-05 19:35:11.178 13814 13814 I PERFCHECK: w30 cold x@1
+   12-05 19:35:26.171 13907 13907 I PERFCHECK: w30 cold base@2
+   12-05 19:35:42.220 14077 14077 I PERFCHECK: w30 cold x@2
+   12-05 19:35:57.597 14169 14169 I PERFCHECK: w30 cold base@3
+   12-05 19:36:12.041 14271 14271 I PERFCHECK: w30 cold x@3
+   12-05 19:36:21.746 14339 14339 I PERFCHECK: section: CZ. Totals untraced cold starts; base = MAIN 638b8a33, x = candidate, h = MAIN + trace sections

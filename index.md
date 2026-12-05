@@ -1,5 +1,7 @@
 # Emulator results
 
+wave 27 perf: catalogue typing frames and cold start, main 638b8a33 against wave27/perf, API 33/36: [v145perf/index.md](v145perf/index.md)
+
 Wave 26 check (aa31b92f, 1.2.44 candidate): guest invitation, gallery counts, About counters, article pill, English, tablet Home, widgets and the opening-hours alarm, timeline, theme reveal, catalogue search; API 33/36: [v144check/index.md](v144check/index.md)
 
 typing in the catalogue search after 1.2.43 (and ×, back from a book), main-thread CPU per frame, API 33/36: [v143type/index.md](v143type/index.md)

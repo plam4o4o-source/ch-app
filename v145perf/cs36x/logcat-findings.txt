@@ -1,0 +1,77 @@
+app pids seen: ['3961', '6232', '6931', '7296', '7564', '7825', '8086', '8358', '8649', '8911', '9197', '9470', '9727', '9995', '10259', '10537', '10815', '11788', '12042', '12262']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 55
+   skipped-frames events=55 max=152 total=3005
+   12-05 19:20:06.868  3961  3961 I Choreographer: Skipped 127 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:07.660  3961  3961 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:08.761  3961  3961 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:09.542  3961  3961 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:10.266  3961  3961 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:10.830  3961  3961 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:11.627  3961  3961 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:13.072  3961  3961 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:22.444  3961  3961 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:23.027  3961  3961 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:28.177  3961  3961 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-05 19:20:53.668  3961  3961 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 112
+   davey events=112 max=3651ms median=1044ms
+   12-05 19:20:04.768  3961  4023 I HWUI    : Davey! duration=1243ms; Flags=1, FrameTimelineVsyncId=6687, IntendedVsync=125980367189, Vsync=125980367189, InputEventId=0, HandleInputStart=125991817105, AnimationStart=125991817776, PerformTraver
+   12-05 19:20:06.921  3961  4070 I HWUI    : Davey! duration=2290ms; Flags=0, FrameTimelineVsyncId=6731, IntendedVsync=127247033805, Vsync=127297033803, InputEventId=0, HandleInputStart=127309280218, AnimationStart=127309280719, PerformTraver
+   12-05 19:20:08.693  3961  4023 I HWUI    : Davey! duration=3651ms; Flags=0, FrameTimelineVsyncId=6773, IntendedVsync=127463700463, Vsync=129580367045, InputEventId=0, HandleInputStart=129593019626, AnimationStart=129593020418, PerformTraver
+   12-05 19:20:09.353  3961  4070 I HWUI    : Davey! duration=1856ms; Flags=0, FrameTimelineVsyncId=7011, IntendedVsync=129597033711, Vsync=129680367041, InputEventId=0, HandleInputStart=129694036441, AnimationStart=129694037363, PerformTraver
+   12-05 19:20:10.081  3961  4070 I HWUI    : Davey! duration=1930ms; Flags=0, FrameTimelineVsyncId=7020, IntendedVsync=129697033707, Vsync=130380367013, InputEventId=0, HandleInputStart=130380752559, AnimationStart=130380753100, PerformTraver
+   12-05 19:20:10.781  3961  3980 I HWUI    : Davey! duration=2438ms; Flags=0, FrameTimelineVsyncId=7052, IntendedVsync=130397033679, Vsync=131480366969, InputEventId=0, HandleInputStart=131485407053, AnimationStart=131485407915, PerformTraver
+   12-05 19:20:11.600  3961  4070 I HWUI    : Davey! duration=2023ms; Flags=0, FrameTimelineVsyncId=7104, IntendedVsync=131497033635, Vsync=132247033605, InputEventId=0, HandleInputStart=132273173626, AnimationStart=132273174668, PerformTraver
+   12-05 19:20:11.764  3961  3980 I HWUI    : Davey! duration=1662ms; Flags=0, FrameTimelineVsyncId=7126, IntendedVsync=132280366937, Vsync=132980366909, InputEventId=0, HandleInputStart=132986788857, AnimationStart=132986789548, PerformTraver
+   12-05 19:20:12.052  3961  4023 I HWUI    : Davey! duration=1006ms; Flags=0, FrameTimelineVsyncId=7141, IntendedVsync=132997033575, Vsync=133547033553, InputEventId=0, HandleInputStart=133550197126, AnimationStart=133550197677, PerformTraver
+   12-05 19:20:18.018  3961  3980 I HWUI    : Davey! duration=826ms; Flags=0, FrameTimelineVsyncId=7597, IntendedVsync=139547033313, Vsync=139880366633, InputEventId=0, HandleInputStart=139886580807, AnimationStart=139886581198, PerformTravers
+   12-05 19:20:21.604  3961  3980 I HWUI    : Davey! duration=748ms; Flags=0, FrameTimelineVsyncId=7746, IntendedVsync=143413699825, Vsync=143797033143, InputEventId=0, HandleInputStart=143813297310, AnimationStart=143813297961, PerformTravers
+   12-05 19:20:21.818  3961  3980 I HWUI    : Davey! duration=717ms; Flags=0, FrameTimelineVsyncId=7761, IntendedVsync=143813699809, Vsync=144147033129, InputEventId=0, HandleInputStart=144154752609, AnimationStart=144154753431, PerformTravers
+== NativeLink: 20
+   12-05 19:20:28.221  3961  4318 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:23:21.245  6232  6285 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:25:29.520  6931  6971 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:26:07.894  7296  7333 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:26:47.044  7564  7601 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:27:26.334  7825  7862 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:28:06.875  8086  8122 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:28:46.626  8358  8395 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:29:25.200  8649  8689 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:30:04.651  8911  8948 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:30:46.069  9197  9242 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 19:31:26.956  9470  9508 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-05 19:19:51.868  3818  3818 I PERFCHECK: section: S0. NEW org.chyavorec.app and BASE org.chyavorec.app.b side by side; first launch to the catalogue, speed-profile
+   12-05 19:23:44.597  6398  6398 I PERFCHECK: section: S1. MAIN org.chyavorec.app.c, variant m: first launch to the catalogue, speed-profile
+   12-05 19:25:06.815  6800  6800 I PERFCHECK: section: C0. Warm-up: one cold start of each variant not counted
+   12-05 19:25:47.644  7178  7178 I PERFCHECK: section: C1. Round 1: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:26:27.322  7445  7445 I PERFCHECK: section: C2. Round 2: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:27:05.879  7711  7711 I PERFCHECK: section: C3. Round 3: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:27:46.021  7971  7971 I PERFCHECK: section: C4. Round 4: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:28:26.039  8245  8245 I PERFCHECK: section: C5. Round 5: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:29:05.533  8507  8507 I PERFCHECK: section: C6. Round 6: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:29:44.386  8799  8799 I PERFCHECK: section: C7. Round 7: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:30:25.036  9080  9080 I PERFCHECK: section: C8. Round 8: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:31:05.414  9356  9356 I PERFCHECK: section: C9. Round 9: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:31:46.829  9616  9616 I PERFCHECK: section: C10. Round 10: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:32:26.338  9883  9883 I PERFCHECK: section: C11. Round 11: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:33:07.151 10145 10145 I PERFCHECK: section: C12. Round 12: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:33:47.129 10421 10421 I PERFCHECK: section: C13. Round 13: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:34:26.935 10701 10701 I PERFCHECK: section: C14. Round 14: an untraced cold start am start -W of each variant, the order alternating
+   12-05 19:35:06.099 10960 10960 I PERFCHECK: section: CT. Traced cold starts Perfetto: h MAIN with the startup sections ×6, base and x ×3
+   12-05 19:35:11.485 10993 10993 I PERFCHECK: w30 cold h@1
+   12-05 19:35:27.784 11108 11108 I PERFCHECK: w30 cold h@2
+   12-05 19:35:43.766 11233 11233 I PERFCHECK: w30 cold h@3
+   12-05 19:35:59.681 11340 11340 I PERFCHECK: w30 cold h@4
+   12-05 19:36:15.809 11451 11451 I PERFCHECK: w30 cold h@5
+   12-05 19:36:31.555 11561 11561 I PERFCHECK: w30 cold h@6
+   12-05 19:36:47.167 11672 11672 I PERFCHECK: w30 cold base@1
+   12-05 19:37:03.727 11782 11782 I PERFCHECK: w30 cold x@1
+   12-05 19:37:20.249 11903 11903 I PERFCHECK: w30 cold base@2
+   12-05 19:37:37.026 12036 12036 I PERFCHECK: w30 cold x@2
+   12-05 19:37:53.136 12145 12145 I PERFCHECK: w30 cold base@3
+   12-05 19:38:09.824 12256 12256 I PERFCHECK: w30 cold x@3
+   12-05 19:38:20.229 12338 12338 I PERFCHECK: section: CZ. Totals untraced cold starts; base = MAIN 638b8a33, x = candidate, h = MAIN + trace sections

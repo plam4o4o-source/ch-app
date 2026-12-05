@@ -1,0 +1,14 @@
+Status: ok LaunchState: COLD TotalTime: 2595 WaitTime: 2599 
+Status: ok LaunchState: COLD TotalTime: 2823 WaitTime: 2830 
+Status: ok LaunchState: COLD TotalTime: 3047 WaitTime: 3054 
+Status: ok LaunchState: COLD TotalTime: 2524 WaitTime: 2599 
+Status: ok LaunchState: COLD TotalTime: 2888 WaitTime: 2891 
+Status: ok LaunchState: COLD TotalTime: 2596 WaitTime: 2602 
+Status: ok LaunchState: COLD TotalTime: 3126 WaitTime: 3129 
+Status: ok LaunchState: COLD TotalTime: 3168 WaitTime: 3169 
+Status: ok LaunchState: COLD TotalTime: 2827 WaitTime: 2830 
+Status: ok LaunchState: COLD TotalTime: 3077 WaitTime: 3279 
+Status: ok LaunchState: COLD TotalTime: 3128 WaitTime: 3133 
+Status: ok LaunchState: COLD TotalTime: 2840 WaitTime: 2843 
+Status: ok LaunchState: COLD TotalTime: 2811 WaitTime: 2878 
+Status: ok LaunchState: COLD TotalTime: 2265 WaitTime: 2270 
