@@ -11,6 +11,9 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.printToString
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -69,8 +72,14 @@ class JoinEntryScreenshotTest {
         }
     }
 
-    private fun waitFor(text: String) =
-        compose.waitUntil(15_000) { compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitFor(text: String) {
+        try {
+            compose.waitUntil(15_000) { compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Какво има на екрана вместо това — за прегледа на неуспеха в CI.
+            throw AssertionError("„$text“ не се появи. Екранът:\n" + compose.onRoot().printToString(maxDepth = 40), e)
+        }
+    }
 
     private fun shot(name: String) {
         compose.waitForIdle()
@@ -94,7 +103,9 @@ class JoinEntryScreenshotTest {
         waitFor("Още не си член?")
         compose.onAllNodes(hasText("Още не си член?")).onFirst().performScrollTo()
         shot("w27-join-11-guest-membership-invite")
-        compose.onAllNodes(hasText("Стани член") and hasClickAction()).onFirst().performScrollTo().performClick()
+        // Действието на бутона (не докосване по координати — под него може да е лента на системата).
+        compose.onAllNodes(hasText("Стани член") and hasClickAction()).onFirst().performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         waitFor("Изпрати заявлението")
         waitFor("Заявление за членство")
     }
