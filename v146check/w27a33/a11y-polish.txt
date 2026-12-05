@@ -1,0 +1,14 @@
+A11Y polish/docs-bg-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/docs-bg-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/settings-bg-top: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/settings-bg-2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/theme-dialog-bg: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/lang-dialog-bg: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/docs-en-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/docs-en-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/settings-en-top: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/settings-en-2: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   MISSING: View@[84,296][370,403]; View@[396,296][683,403]
+   SMALL: '' 109x41dp; '' 109x41dp; 'Red, black and ivory' 109x41dp
+A11Y polish/theme-dialog-en: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y polish/lang-dialog-en: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

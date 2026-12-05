@@ -1,0 +1,148 @@
+app pids seen: ['4435', '5637', '6304', '6820', '7350', '7842', '8339', '8926', '9351', '14232', '15233', '15885', '16655', '17475', '18160', '18834', '19296']
+== FATAL: 12
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: FATAL EXCEPTION: main
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: Process: org.chyavorec.app, PID: 9351
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: java.lang.ExceptionInInitializerError
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at p7.a(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:345)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at s.I1(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:16)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at rn0.a0(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:132)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at ay3.e(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:399)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at ay3.e(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:380)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at qf2.b(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:34)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at ac.d(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:134)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at u7.G(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:90)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at u7.i(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:395)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at u7.dispatchTouchEvent(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:70)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3146)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at com.android.internal.policy.DecorView.superDispatchTouchEvent(DecorView.java:475)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at com.android.internal.policy.PhoneWindow.superDispatchTouchEvent(PhoneWindow.java:2021)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.app.Activity.dispatchTouchEvent(Activity.java:4604)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at com.android.internal.policy.DecorView.dispatchTouchEvent(DecorView.java:433)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.View.dispatchPointerEvent(View.java:16938)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:8228)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7987)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7369)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7426)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7392)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: Process: org.chyavorec.app, PID: 9351
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: java.lang.ExceptionInInitializerError
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at p7.a(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:345)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at s.I1(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:16)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at rn0.a0(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:132)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at ay3.e(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:399)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at ay3.e(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:380)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at qf2.b(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:34)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at ac.d(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:134)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at u7.G(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:90)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at u7.i(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:395)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at u7.dispatchTouchEvent(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:70)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewGroup.dispatchTransformedTouchEvent(ViewGroup.java:3146)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewGroup.dispatchTouchEvent(ViewGroup.java:2829)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at com.android.internal.policy.DecorView.superDispatchTouchEvent(DecorView.java:475)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at com.android.internal.policy.PhoneWindow.superDispatchTouchEvent(PhoneWindow.java:2021)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.app.Activity.dispatchTouchEvent(Activity.java:4604)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at com.android.internal.policy.DecorView.dispatchTouchEvent(DecorView.java:433)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.View.dispatchPointerEvent(View.java:16938)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$ViewPostImeInputStage.processPointerEvent(ViewRootImpl.java:8228)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$ViewPostImeInputStage.onProcess(ViewRootImpl.java:7987)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.deliver(ViewRootImpl.java:7369)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.onDeliverToNext(ViewRootImpl.java:7426)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$InputStage.forward(ViewRootImpl.java:7392)
+   12-05 21:49:41.659  9351  9351 E AndroidRuntime: 	at android.view.ViewRootImpl$AsyncInputStage.forward(ViewRootImpl.java:7558)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: FATAL EXCEPTION: main
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: Process: org.chyavorec.app, PID: 14232
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: java.lang.ExceptionInInitializerError
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at wa2.<init>(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:139)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at k80.j(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:303)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at ar2.b(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:39)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at nt6.c(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:5)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at ao0.o(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:71)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at xz4.w(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:12)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at gi2.invoke(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:347)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at tr0.c(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:39)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at tr0.invoke(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:9)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at iu2.b(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:168)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at cr6.m(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:62)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at ei2.f(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:58)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at tr0.e(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:39)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at tr0.f(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:9)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at l95.e(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:915)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at vv1.q(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:187)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at tr0.g(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:39)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at tr0.q(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:9)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at s4.f(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:207)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at lm2.invoke(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:2432)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at qd1.b(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:111)
+   12-05 22:00:42.551 14232 14232 E AndroidRuntime: 	at w.invoke(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:1751)
+== ANR: 0
+== StrictMode: 0
+== Skipped: 43
+   skipped-frames events=43 max=101 total=2248
+   12-05 21:37:45.544  4435  4435 I Choreographer: Skipped 100 frames!  The application may be doing too much work on its main thread.
+   12-05 21:37:46.595  4435  4435 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-05 21:37:47.624  4435  4435 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-05 21:37:55.618  4435  4435 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
+   12-02 10:00:10.956  5637  5637 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-02 13:00:07.787  6304  6304 I Choreographer: Skipped 71 frames!  The application may be doing too much work on its main thread.
+   12-02 13:00:09.003  6304  6304 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-02 13:00:09.552  6304  6304 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-02 07:30:07.969  6820  6820 I Choreographer: Skipped 85 frames!  The application may be doing too much work on its main thread.
+   12-02 07:30:09.324  6820  6820 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-02 07:30:09.995  6820  6820 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-02 12:00:37.560  7350  7350 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+== Davey: 80
+   davey events=80 max=2537ms median=1010ms
+   12-05 21:37:43.862  4435  4447 I HWUI    : Davey! duration=797ms; Flags=1, FrameTimelineVsyncId=8066, IntendedVsync=96414884314, Vsync=96431550980, InputEventId=0, HandleInputStart=96437386056, AnimationStart=96437386276, PerformTraversalsS
+   12-05 21:37:45.540  4435  4447 I HWUI    : Davey! duration=1749ms; Flags=0, FrameTimelineVsyncId=8153, IntendedVsync=97281550946, Vsync=97298217612, InputEventId=0, HandleInputStart=97298960099, AnimationStart=97298960820, PerformTraversals
+   12-05 21:37:46.419  4435  4520 I HWUI    : Davey! duration=2537ms; Flags=0, FrameTimelineVsyncId=8174, IntendedVsync=97398217608, Vsync=99064884208, InputEventId=0, HandleInputStart=99075468757, AnimationStart=99075469878, PerformTraversals
+   12-05 21:37:46.987  4435  4444 I HWUI    : Davey! duration=884ms; Flags=0, FrameTimelineVsyncId=8425, IntendedVsync=99081550874, Vsync=99098217540, InputEventId=0, HandleInputStart=99103042005, AnimationStart=99103042345, PerformTraversalsS
+   12-05 21:37:47.613  4435  4444 I HWUI    : Davey! duration=1257ms; Flags=0, FrameTimelineVsyncId=8433, IntendedVsync=99114884206, Vsync=99598217520, InputEventId=0, HandleInputStart=99611071571, AnimationStart=99611071881, PerformTraversals
+   12-05 21:37:47.666  4435  4445 I HWUI    : Davey! duration=1147ms; Flags=0, FrameTimelineVsyncId=8486, IntendedVsync=99614884186, Vsync=100114884166, InputEventId=0, HandleInputStart=100131665817, AnimationStart=100131666628, PerformTravers
+   12-05 21:37:47.983  4435  4520 I HWUI    : Davey! duration=751ms; Flags=0, FrameTimelineVsyncId=8516, IntendedVsync=100148217498, Vsync=100531550816, InputEventId=0, HandleInputStart=100537789715, AnimationStart=100537790095, PerformTravers
+   12-05 21:37:48.322  4435  4520 I HWUI    : Davey! duration=1259ms; Flags=0, FrameTimelineVsyncId=8546, IntendedVsync=100548217482, Vsync=101148217458, InputEventId=0, HandleInputStart=101153600723, AnimationStart=101153601204, PerformTraver
+   12-05 21:37:56.167  4435  4557 I HWUI    : Davey! duration=1602ms; Flags=0, FrameTimelineVsyncId=9376, IntendedVsync=108014883850, Vsync=109131550472, InputEventId=0, HandleInputStart=109147822774, AnimationStart=109147823255, PerformTraver
+   12-05 21:37:57.165  4435  4557 I HWUI    : Davey! duration=730ms; Flags=0, FrameTimelineVsyncId=9591, IntendedVsync=109564883788, Vsync=109848217110, InputEventId=0, HandleInputStart=109850988119, AnimationStart=109850988449, PerformTravers
+   12-05 21:37:57.405  4435  4445 I HWUI    : Davey! duration=876ms; Flags=0, FrameTimelineVsyncId=9650, IntendedVsync=109864883776, Vsync=110264883760, InputEventId=0, HandleInputStart=110271288150, AnimationStart=110271288771, PerformTravers
+   12-05 21:37:57.975  4435  4444 I HWUI    : Davey! duration=710ms; Flags=0, FrameTimelineVsyncId=9712, IntendedVsync=110598217080, Vsync=110898217068, InputEventId=0, HandleInputStart=110909050373, AnimationStart=110909051264, PerformTravers
+== NativeLink: 24
+   12-05 21:38:00.523  4435  4799 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-02 10:00:09.863  5637  5692 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-02 13:00:08.587  6304  6351 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-02 07:30:09.197  6820  6894 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-02 12:00:38.914  7350  7403 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-02 10:00:09.225  7842  7891 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-02 13:00:08.102  8339  8385 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-02 13:00:10.793  8926  8970 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 21:47:18.457  9351  9407 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 21:59:58.043 14232 14277 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 22:01:30.737 15233 15297 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 22:02:55.675 15885 15927 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-05 21:37:39.395  4392  4392 I PERFCHECK: w27c
+   12-05 21:37:39.993  4424  4424 I PERFCHECK: section: W. First launch and warm-up
+   12-05 21:38:31.272  5091  5091 I PERFCHECK: section: 1. Library vs centre hours: the live /library page, Contacts at the devices own time, then Wednesday 2 Dec 10:00 and 13:00 Europe/Sofia
+   12-05 21:38:31.317  5094  5094 I PERFCHECK: hours
+   12-02 12:01:40.648  7753  7753 I PERFCHECK: section: 1b. English, Wednesday 10:00 and 13:00 Home and Contacts
+   12-02 13:01:16.282  8839  8839 I PERFCHECK: section: 1c. Book page at font scale 1.3 13:00: the badge falls back to the short text or wraps
+   12-05 21:47:35.913  9521  9521 I PERFCHECK: section: 3. „Стани член“: from Още tile and from Моето › Моето членство as a guest; fields, kind, validation errors send only with the consent unchecked and offline, light / da
+   12-05 21:47:35.968  9524  9524 I PERFCHECK: join
+   12-05 21:48:52.772 10035 10035 I PERFCHECK: section: 3b. The form: send tapped with every field empty offline, consent unchecked → field errors
+   12-05 21:49:41.684   638   725 I ActivityManager: Process org.chyavorec.app (pid 9351) has died: fg  TOP 
+   12-05 21:50:07.082 10576 10576 I PERFCHECK: section: 3c. Filled name / place / phone, a bad e-mail, kind → minor parent field, org, back to minor with no parent; send again
+   12-05 21:58:42.586 13768 13768 I PERFCHECK: section: 3d. Dark theme system night mode: the form with the errors
+   12-05 22:00:22.466 14572 14572 I PERFCHECK: section: 4. Global search on Home: the pill collapsed / expanded, quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+   12-05 22:00:22.480 14575 14575 I PERFCHECK: gs
+   12-05 22:00:42.734   638  1273 I ActivityManager: Process org.chyavorec.app (pid 14232) has died: fg  TOP 
+   12-05 22:02:17.189   638   672 I ActivityManager: Killing 15233:org.chyavorec.app/u0a216 (adj 900): excessive binder traffic during cached
+   12-05 22:03:26.456   638  2014 I ActivityManager: Process org.chyavorec.app (pid 15885) has died: fg  TOP 
+   12-05 22:05:04.880 16777 16777 I PERFCHECK: section: 5. Catalogue: typing Cyrillic, test IME, the rows after typing settles title / author / cover, „×“ clears
+   12-05 22:05:04.959 16781 16781 I PERFCHECK: cat
+   12-05 22:05:57.394   638  2300 I ActivityManager: Process org.chyavorec.app (pid 16655) has died: fg  TOP 
+   12-05 22:07:05.808 17595 17595 I PERFCHECK: section: 7/8. Documents sizes КБ/МБ, English KB/MB, Settings rows, the theme and language dialogs gap above „Затвори“
+   12-05 22:07:05.855 17598 17598 I PERFCHECK: pol
+   12-05 22:10:52.112   638  2192 I ActivityManager: Process org.chyavorec.app (pid 18834) has died: fg  TOP 
+   12-05 22:11:40.421 19400 19400 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   12-05 22:11:47.005 19405 19405 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-02 10:01:40.648  7753  7753 I PERFCHECK: section: 1b. English, Wednesday 10:00 and 13:00 Home and Contacts
+   12-02 11:01:16.282  8839  8839 I PERFCHECK: section: 1c. Book page at font scale 1.3 13:00: the badge falls back to the short text or wraps

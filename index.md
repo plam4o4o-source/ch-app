@@ -1,5 +1,7 @@
 # Emulator results
 
+Wave 27 check (b6584400, 1.2.46 candidate): library vs centre hours, widget line at the boundaries (A/B 1.2.45), „Стани член“ form (validation only), quick answers, catalogue typing, tablet panes, КБ/МБ, dialogs, list rows; API 33/36: [v146check/index.md](v146check/index.md)
+
 wave 27 perf: catalogue typing frames and cold start, main 638b8a33 against wave27/perf, API 33/36: [v145perf/index.md](v145perf/index.md)
 
 Wave 26 check (aa31b92f, 1.2.44 candidate): guest invitation, gallery counts, About counters, article pill, English, tablet Home, widgets and the opening-hours alarm, timeline, theme reveal, catalogue search; API 33/36: [v144check/index.md](v144check/index.md)

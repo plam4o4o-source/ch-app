@@ -1,0 +1,13 @@
+A11Y tablet-landscape-en-dark/10-news: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[466,1231][1132,1480]; View@[1164,1231][1830,1480]; View@[1862,1231][2528,1480]
+A11Y tablet-landscape-en-dark/11-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=6
+   SMALL: 'All' 52x24dp; 'Saved' 93x24dp; 'Library' 82x24dp; 'Event' 72x24dp; 'Ensembles' 110x24dp; 'Projects' 90x24dp
+A11Y tablet-landscape-en-dark/30-catalog: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[434,1451][1239,1547]
+   SMALL: 'Keyword' 36x48dp
+A11Y tablet-landscape-en-dark/31-catalog-book: targets=29 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   MISSING: View@[434,1451][1239,1547]
+   SMALL: 'Keyword' 36x48dp; 'Call number ЦБ/820(73)/Г 23' 551x40dp; 'Inventory number 399560' 551x40dp
+A11Y tablet-landscape-en-dark/32-catalog-after-back: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[434,1451][1239,1547]
+   SMALL: 'Keyword' 36x48dp

@@ -1,0 +1,41 @@
+APP W/E lines (pids ['6390', '7547', '8079', '8545', '9071', '9786', '10251', '10803', '11156', '16702', '17709', '18215', '19001', '20383', '21047', '22719']): 917 in 239 groups
+      41  W/Parcel: Expecting binder but got null!
+      37  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      23  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      23  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+      23  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      23  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+      23  W/Gralloc4: allocator #.x is not supported
+      10  E/AndroidRuntime: 	at java.util.regex.Pattern.compile(Pattern.java:#)
+       8  E/ComposeInternal: 	at b#.a(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       8  E/ComposeInternal: 	at pu#.j(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       8  E/ComposeInternal: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:#)
+       8  E/ComposeInternal: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       8  E/ComposeInternal: 	at java.util.regex.Pattern.compile(Pattern.java:#)
+       8  E/AndroidRuntime: 	at pu#.j(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       8  E/AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:#)
+       8  E/AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  E/AndroidRuntime: 	at b#.a(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       5  E/AndroidRuntime: FATAL EXCEPTION: main
+       5  E/AndroidRuntime: Process: org.chyavorec.app, PID: #
+       5  E/AndroidRuntime: java.lang.ExceptionInInitializerError
+       5  E/AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:#)
+       5  E/AndroidRuntime: 	at android.os.Looper.loop(Looper.java:#)
+       5  E/AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       5  E/AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+       5  E/AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
+       5  E/AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+       5  E/AndroidRuntime: Caused by: java.util.regex.PatternSyntaxException: Syntax error in regexp pattern near index #
+       5  E/AndroidRuntime:    ^
+       5  E/AndroidRuntime: 	at com.android.icu.util.regex.PatternNative.compileImpl(Native Method)
+       5  E/AndroidRuntime: 	at com.android.icu.util.regex.PatternNative.<init>(PatternNative.java:#)
+       5  E/AndroidRuntime: 	at com.android.icu.util.regex.PatternNative.create(PatternNative.java:#)
+       5  E/AndroidRuntime: 	at java.util.regex.Pattern.<init>(Pattern.java:#)
+       5  E/AndroidRuntime: 	at wv#.<init>(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       5  E/AndroidRuntime: 	... # more
+       4  E/ComposeInternal: Error was captured in composition.
+       4  E/ComposeInternal: java.lang.ExceptionInInitializerError
+       4  E/ComposeInternal: 	at om#.c(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       4  E/ComposeInternal: 	at wa#.<init>(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       4  E/ComposeInternal: 	at k#.j(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       4  E/ComposeInternal: 	at ar#.b(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)

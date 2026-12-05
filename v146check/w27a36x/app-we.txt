@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4435', '5637', '6304', '6820', '7350', '7842', '8339', '8926', '9351', '14232', '15233', '15885', '16655', '17475', '18160', '18834', '19296']): 2475 in 293 groups
+     488  W/Codec2Client: query -- param skipped: index = #.
+     345  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     147  W/HWUI: Image decoding logging dropped!
+     122  E/MediaCodec: Media Quality Service not found.
+     122  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     122  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      24  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      24  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      24  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      24  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      24  W/HWUI: Unknown dataspace #
+      24  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      24  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      24  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      12  E/AndroidRuntime: 	at java.util.regex.Pattern.compile(Pattern.java:#)
+      10  E/ComposeInternal: 	at pu#.j(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+      10  E/ComposeInternal: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:#)
+      10  E/ComposeInternal: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      10  E/ComposeInternal: 	at java.util.regex.Pattern.compile(Pattern.java:#)
+      10  E/AndroidRuntime: 	at pu#.j(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+      10  E/AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:#)
+      10  E/AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  E/ComposeInternal: 	at b#.a(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       6  E/AndroidRuntime: FATAL EXCEPTION: main
+       6  E/AndroidRuntime: Process: org.chyavorec.app, PID: #
+       6  E/AndroidRuntime: java.lang.ExceptionInInitializerError
+       6  E/AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:#)
+       6  E/AndroidRuntime: 	at android.os.Looper.loop(Looper.java:#)
+       6  E/AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       6  E/AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+       6  E/AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
+       6  E/AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+       6  E/AndroidRuntime: Caused by: java.util.regex.PatternSyntaxException: Syntax error in regexp pattern near index #
+       6  E/AndroidRuntime:    ^
+       6  E/AndroidRuntime: 	at com.android.icu.util.regex.PatternNative.compileImpl(Native Method)
+       6  E/AndroidRuntime: 	at com.android.icu.util.regex.PatternNative.<init>(PatternNative.java:#)
+       6  E/AndroidRuntime: 	at com.android.icu.util.regex.PatternNative.create(PatternNative.java:#)
+       6  E/AndroidRuntime: 	at java.util.regex.Pattern.<init>(Pattern.java:#)
+       6  E/AndroidRuntime: 	at wv#.<init>(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       6  E/AndroidRuntime: 	... # more

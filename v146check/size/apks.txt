@@ -1,0 +1,5 @@
+1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest)
+1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest)
+app-base.apk 4760402 bytes
+app.apk 4823206 bytes
+helper.apk 21019 bytes

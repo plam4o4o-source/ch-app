@@ -1,0 +1,103 @@
+part w27t33; APK: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+base APK: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest) size 4760402 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+installed:  versionCode=2000600 minSdk=26 targetSdk=37  versionName=1.2.46 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 3292 ms
+## 6a. „Искам да прочета“: books added by inventory-number links (phone layout)
+WANT added 7 books (inv 1..7)
+## 6b. Tablet portrait 1600x2560 px at density 320 (800x1280 dp)
+TABLET: 1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+CAP tablet-portrait/01-home: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=48 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-portrait/10-news: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=35 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+TABLET portrait news: 5 cards/cells (≥120 px, x ≥ 0); columns by left x: [200, 900]; widths: [680, 1380]
+CAP tablet-portrait/11-news-2: targets=24 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=6 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+TABLET portrait news scrolled: 7 cards/cells (≥120 px, x ≥ 0); columns by left x: [200, 900]; widths: [680, 1380]
+CAP tablet-portrait/20-article: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Групата за народни танци при · СЪБИТИЕ  ·  25 юли 2026 · Групата за народни танци при · Групата за народни танци при · С много настроение, талант и · Нашите танцьори представиха 
+TABLET portrait article: width 1280 px = 640 dp; left 160 right margin 160 (W 1600); [Групата за народни танци при читалището, ФФ „Врабе]|width 1200 px = 600 dp; left 160 right margin 240 (W 1600); [Нашите танцьори представиха достойно читалището и ]|width 1200 px = 600 dp; left 160 right margin 240 (W 1600); [С много настроение, талант и любов към българския ]|
+CAP tablet-portrait/21-article-2: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Групата за народни танци при · СЪБИТИЕ  ·  25 юли 2026 · Групата за народни танци при · Групата за народни танци при · С много настроение, талант и · Нашите танцьори представиха 
+TABLET portrait article scrolled: width 1280 px = 640 dp; left 160 right margin 160 (W 1600); [Групата за народни танци при читалището, ФФ „Врабе]|width 1200 px = 600 dp; left 160 right margin 240 (W 1600); [Нашите танцьори представиха достойно читалището и ]|width 1200 px = 600 dp; left 160 right margin 240 (W 1600); [С много настроение, талант и любов към българския ]|
+CAP tablet-portrait/30-catalog: targets=28 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=75 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+TABLET portrait catalogue: placeholder [none for /Избери книга вляво|Pick a book on the left/|]; results header [[2446 резултата  ·  данни от InvLib към 04.12.2026] cx=518 (32% of W) bounds=(192, 503, 844, 532)|]
+CAP tablet-portrait/31-catalog-book: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 04.12.2026 · Затворено · отваря в понедел · Искам да прочета
+TABLET portrait catalogue after a tap on the first row (@ 880 793): placeholder [none for /Избери книга вляво|Pick a book on the left/|]; want button [[Искам да прочета] cx=531 (33% of W) bounds=(400, 672, 663, 705)|]; texts: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 04.12.2026" text="Затворено · отваря в понеделник в 08:00" text="Искам да прочета" text="Библиографски данни" text="Година" text="2011" text="Език" 
+CAP tablet-portrait/32-catalog-after-back: targets=28 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=75 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+TABLET portrait after Back: placeholder [none for /Избери книга вляво|Pick a book on the left/|]
+CAP tablet-portrait/40-want: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=33 ellipsized=0 | Наличност към 04.12.2026 · Плъзни книга настрани, за да · Времето на изгрева — том 3 · Димитър Николов · Още действия · налична
+TABLET portrait want-to-read: title [[Искам да прочета] cx=278 (17% of W) bounds=(112, 174, 444, 228)|]; cells right of 35% W: 3 cards/cells (≥120 px, x ≥ 560); columns by left x: [660, 960, 1280]; widths: [300]
+TABLET portrait want-to-read texts: text="Наличност към 04.12.2026" text="Плъзни книга настрани, за да я премахнеш." text="Времето на изгрева — том 3" text="Димитър Николов" content-desc="Още действия" text="налична" text="Гласът на любовта" text="Симеон Василев" content-desc="Още действия" text="налична" text="Времето на любовта" text="Владимир Христов" content-desc="Още действия" text="налична" 
+## 6c. Tablet landscape (2560x1600 px, 1280x800 dp)
+TABLET: 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1
+CAP tablet-landscape/01-home: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-landscape/10-news: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+TABLET landscape news: 4 cards/cells (≥120 px, x ≥ 0); columns by left x: [460, 1160, 1860]; widths: [660, 2060]
+CAP tablet-landscape/11-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=6 | front: app | texts=28 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+TABLET landscape news scrolled: 4 cards/cells (≥120 px, x ≥ 0); columns by left x: [460, 1160, 1860]; widths: [660, 2060]
+CAP tablet-landscape/20-article: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+TABLET landscape article: width 1102 px = 551 dp; left 1418 right margin 40 (W 2560); [С много настроение, талант и любов към българския ]|width 1102 px = 551 dp; left 1418 right margin 40 (W 2560); [Групата за народни танци при НЧ „Васил Левски – 19]|width 1102 px = 551 dp; left 1418 right margin 40 (W 2560); [Групата за народни танци при читалището, ФФ „Врабе]|
+CAP tablet-landscape/21-article-2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+TABLET landscape article scrolled: width 1102 px = 551 dp; left 1418 right margin 40 (W 2560); [С много настроение, талант и любов към българския ]|width 1102 px = 551 dp; left 1418 right margin 40 (W 2560); [Групата за народни танци при НЧ „Васил Левски – 19]|width 1102 px = 551 dp; left 1418 right margin 40 (W 2560); [Групата за народни танци при читалището, ФФ „Врабе]|
+CAP tablet-landscape/30-catalog: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+TABLET landscape catalogue: placeholder [[Избери книга вляво — тя ще се отвори тук.] cx=1901 (74% of W) bounds=(1545, 840, 2257, 877)|]; results header [[2446 резултата  ·  данни от InvLib към 04.12.2026] cx=792 (30% of W) bounds=(466, 414, 1118, 443)|]
+CAP tablet-landscape/31-catalog-book: targets=29 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=74 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+TABLET landscape catalogue after a tap on the first row (@ 836 704): placeholder [none for /Избери книга вляво|Pick a book on the left/|]; want button [[Искам да прочета] cx=1909 (74% of W) bounds=(1778, 583, 2041, 616)|]; texts: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Търси навсякъде" content-desc="Сканирай баркод" text="Всичко" text="Заглавие" text="Автор" 
+CAP tablet-landscape/32-catalog-after-back: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+TABLET landscape after Back: placeholder [[Избери книга вляво — тя ще се отвори тук.] cx=1901 (74% of W) bounds=(1545, 840, 2257, 877)|]
+CAP tablet-landscape/40-want: targets=26 MISSING=1 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
+TABLET landscape want-to-read: title [[Искам да прочета] cx=625 (24% of W) bounds=(494, 1369, 756, 1402)|[Искам да прочета] cx=1656 (64% of W) bounds=(1490, 85, 1822, 139)|]; cells right of 35% W: 6 cards/cells (≥120 px, x ≥ 896); columns by left x: [1380]; widths: [1180]
+TABLET landscape want-to-read texts: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" text="Срокове и удължаване · след вход" 
+CAP tablet-landscape/41-want-book: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
+TABLET landscape a cover tapped (@ 1027 1071): [Искам да прочета] cx=625 (24% of W) bounds=(494, 1369, 756, 1402)|; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" 
+CAP tablet-landscape/42-want-after-back: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
+## 6d. Landscape, dark, English: News and the catalogue
+CAP tablet-landscape-en-dark/10-news: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Home · Catalogue · My library · News · More · News
+TABLET land-en-dark news: 4 cards/cells (≥120 px, x ≥ 0); columns by left x: [460, 1160, 1860]; widths: [660, 2060]
+CAP tablet-landscape-en-dark/11-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=6 | front: app | texts=28 ellipsized=0 | Home · Catalogue · My library · News · More · News
+TABLET land-en-dark news scrolled: 4 cards/cells (≥120 px, x ≥ 0); columns by left x: [460, 1160, 1860]; widths: [660, 2060]
+CAP tablet-landscape-en-dark/30-catalog: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Home · Catalogue · My library · News · More · Search everything
+TABLET land-en-dark catalogue: placeholder [[Pick a book on the left — it opens here.] cx=1901 (74% of W) bounds=(1613, 840, 2189, 877)|]; results header [[2446 results  ·  InvLib data as of Dec 4, 2026] cx=738 (28% of W) bounds=(466, 414, 1010, 443)|]
+CAP tablet-landscape-en-dark/31-catalog-book: targets=29 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=74 ellipsized=0 | Home · Catalogue · My library · News · More · Search everything
+TABLET land-en-dark catalogue after a tap on the first row (@ 836 704): placeholder [none for /Избери книга вляво|Pick a book on the left/|]; want button [[Want to read] cx=1864 (72% of W) bounds=(1778, 583, 1951, 616)|]; texts: text="Home" text="Catalogue" text="My library" text="News" text="More" text="Search everything" content-desc="Scan barcode" text="Everything" text="Title" text="Author" 
+CAP tablet-landscape-en-dark/32-catalog-after-back: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Home · Catalogue · My library · News · More · Search everything
+TABLET land-en-dark after Back: placeholder [[Pick a book on the left — it opens here.] cx=1901 (74% of W) bounds=(1613, 840, 2189, 877)|]
+TABLET: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part
+W27C w27t33 (API 33): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W27C w27t33 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 4 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 4 | Първи кадър: медиана 2896 мс, последен 4398 мс | Пълно показване: медиана 3243 мс, последно 4916 мс | Насечени кадри по екрани | catalog: 2,4 % от 83 кадъра · най-бавен 477 мс | CPU време на кадъра (
+DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.46 (2000600)" text="Профил: чака" text="Студен старт · 4" text="Първи кадър: медиана 2896 мс, последен 4398 мс" text="Пълно показване: медиана 3243 мс, последно 4916 мс" text="Насечени кадри по екрани" text="catalog: 2,4 % от 83 кадъра · най-бавен 477 мс" text="CPU време на кадъра (без видеокартата): средно 452 мс, най-бавен 1036 мс" text="my: 0,6 % от 157 кадъра · най-бавен 747 мс" text="CPU време на кадъра (без видеокартата): средно 425 мс, най-бавен 1306 мс" text="home: 0,0 % от 273 кадъра · най-бавен 1316 мс" text="CPU вре
+APP W/E lines (pids ['5278', '8223', '10592', '11308']): 38 in 9 groups
+      10  E/OpenGLRenderer: Unable to match the desired swap behavior.
+       6  W/Parcel: Expecting binder but got null!
+       4  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       4  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+       4  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/Gralloc4: allocator #.x is not supported
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#f-#a-#-#a#b-#e#cc, generation=#)
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+contact sheets: 5 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5278', '8223', '10592', '11308']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 38
+   skipped-frames events=38 max=124 total=1755
+== Davey: 103
+   davey events=103 max=3756ms median=850ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

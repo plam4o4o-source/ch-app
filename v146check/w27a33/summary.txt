@@ -1,0 +1,285 @@
+part w27a33; APK: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+base APK: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode 2000500; update manifest: the real one (releases/latest) size 4760402 bytes
+host: 4 cpu, 15983 MB RAM
+android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.46 b658440 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000600; update manifest: the real one (releases/latest) size 4823206 bytes
+installed:  versionCode=2000600 minSdk=26 targetSdk=37  versionName=1.2.46 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 2785 ms
+## 1. Library vs centre hours: the live /library page, Contacts at the device's own time, then Wednesday 2 Dec 10:00 and 13:00 (Europe/Sofia)
+RUNNER /library: Понеделник|08:00 – 12:00|08:00 – 12:00|08:00 – 12:00|08:00 – 12:00|08:00 – 12:00|Събота|
+RUNNER /kontakti: 08:00 – 16:30|08:00 – 16:30|08:00 – 16:30|08:00 – 16:30|08:00 – 16:00|
+CAP hours/01-contacts-now: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Секретар: Даниела Цвяткова · Обади се на Даниела Цвяткова · 0878 911 273 · Имейл · chitalishte_yavorec@abv.bg · Работно време
+HOURS contacts at the device's own time (Sat Dec  5 21:38:53 UTC 2026): [Работно време] y=891-935 h=44 x=195-495|[Читалище] y=951-995 h=44 x=195-392|[Затворено · отваря в понеделник в 08:00] y=1000-1037 h=37 x=195-937|[Понеделник – четвъртък: 08:00 – 16:30] y=1047-1154 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1164-1213 h=49 x=195-637|[Събота – неделя: почивен ден] y=1223-1272 h=49 x=195-836|[Библиотека] y=1319-1363 h=44 x=195-421|[Понеделник – петък: 08:00 – 12:00] y=1415-1464 h=49 x=195-929|
+HOURS cache files with 'library-hours': none
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-05 23:38 EET
+device date now: Wed Dec  2 10:00:02 EET 2026
+HOURS wed-1000 home (device Wed 02 Dec 10:00 EET): text="Читалище · Отворено до 16:30 · библиотеката до 12:00" 
+    home nodes: [Читалище · Отворено до 16:30 · библиотеката до 12:00] y=2038-2075 h=37 x=42-1031|
+HOURS wed-1000 book: text="Отворено до 12:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Отворено до 12:00] y=728-765 h=37 x=426-782|[Библиотека] y=1857-1901 h=44 x=53-449|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=2026-2198 h=172 x=53-1027|
+HOURS wed-1000 contacts: [Работно време] y=848-892 h=44 x=195-495|[Читалище] y=908-952 h=44 x=195-392|[Отворено до 16:30] y=957-994 h=37 x=195-547|[Понеделник – четвъртък: 08:00 – 16:30] y=1004-1111 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1121-1170 h=49 x=195-637|[Събота – неделя: почивен ден] y=1180-1229 h=49 x=195-836|[Библиотека] y=1276-1320 h=44 x=195-421|[Отворено до 12:00] y=1325-1362 h=37 x=195-551|[Понеделник – петък: 08:00 – 12:00] y=1372-1421 h=49 x=195-929|
+    contacts after a short scroll: [Работно време] y=848-892 h=44 x=195-495|[Читалище] y=908-952 h=44 x=195-392|[Отворено до 16:30] y=957-994 h=37 x=195-547|[Понеделник – четвъртък: 08:00 – 16:30] y=1004-1111 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1121-1170 h=49 x=195-637|[Събота – неделя: почивен ден] y=1180-1229 h=49 x=195-836|[Библиотека] y=1276-1320 h=44 x=195-421|[Отворено до 12:00] y=1325-1362 h=37 x=195-551|[Понеделник – петък: 08:00 – 12:00] y=1372-1421 h=49 x=195-929|
+device date now: Wed Dec  2 13:00:02 EET 2026
+HOURS wed-1300 home (device Wed 02 Dec 13:00 EET): text="Читалище · Отворено до 16:30 · библиотеката е затворена" 
+    home nodes: [Читалище · Отворено до 16:30 · библиотеката е затворена] y=2046-2125 h=79 x=42-1038|
+HOURS wed-1300 book: text="Затворено · отваря утре в 08:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Затворено · отваря утре в 08:00] y=728-765 h=37 x=426-823|[Библиотека] y=1857-1901 h=44 x=53-449|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=2026-2198 h=172 x=53-1027|
+HOURS wed-1300 contacts: [Работно време] y=883-927 h=44 x=195-495|[Читалище] y=943-987 h=44 x=195-392|[Отворено до 16:30] y=992-1029 h=37 x=195-547|[Понеделник – четвъртък: 08:00 – 16:30] y=1039-1146 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1156-1205 h=49 x=195-637|[Събота – неделя: почивен ден] y=1215-1264 h=49 x=195-836|[Библиотека] y=1311-1355 h=44 x=195-421|[Затворено · отваря утре в 08:00] y=1360-1397 h=37 x=195-801|[Понеделник – петък: 08:00 – 12:00] y=1407-1456 h=49 x=195-929|
+    contacts after a short scroll: [Работно време] y=848-892 h=44 x=195-495|[Читалище] y=908-952 h=44 x=195-392|[Отворено до 16:30] y=957-994 h=37 x=195-547|[Понеделник – четвъртък: 08:00 – 16:30] y=1004-1111 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1121-1170 h=49 x=195-637|[Събота – неделя: почивен ден] y=1180-1229 h=49 x=195-836|[Библиотека] y=1276-1320 h=44 x=195-421|[Затворено · отваря утре в 08:00] y=1325-1362 h=37 x=195-801|[Понеделник – петък: 08:00 – 12:00] y=1372-1421 h=49 x=195-929|
+device date now: Wed Dec  2 07:30:02 EET 2026
+HOURS wed-0730 home (device Wed 02 Dec 07:30 EET): text="Читалище · Затворено · отваря днес в 08:00" 
+    home nodes: [Читалище · Затворено · отваря днес в 08:00] y=2023-2060 h=37 x=42-844|
+HOURS wed-0730 book: text="Затворено · отваря днес в 08:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Затворено · отваря днес в 08:00] y=728-765 h=37 x=426-1022|[Библиотека] y=1857-1901 h=44 x=53-449|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=2026-2198 h=172 x=53-1027|
+HOURS wed-0730 contacts: [Работно време] y=877-921 h=44 x=195-495|[Читалище] y=937-981 h=44 x=195-392|[Затворено · отваря днес в 08:00] y=986-1023 h=37 x=195-791|[Понеделник – четвъртък: 08:00 – 16:30] y=1033-1140 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1150-1199 h=49 x=195-637|[Събота – неделя: почивен ден] y=1209-1258 h=49 x=195-836|[Библиотека] y=1305-1349 h=44 x=195-421|[Понеделник – петък: 08:00 – 12:00] y=1401-1450 h=49 x=195-929|
+    contacts after a short scroll: [Работно време] y=848-892 h=44 x=195-495|[Читалище] y=908-952 h=44 x=195-392|[Затворено · отваря днес в 08:00] y=957-994 h=37 x=195-791|[Понеделник – четвъртък: 08:00 – 16:30] y=1004-1111 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1121-1170 h=49 x=195-637|[Събота – неделя: почивен ден] y=1180-1229 h=49 x=195-836|[Библиотека] y=1276-1320 h=44 x=195-421|[Понеделник – петък: 08:00 – 12:00] y=1372-1421 h=49 x=195-929|
+device date now: Wed Dec  2 12:00:32 EET 2026
+HOURS wed-1200 home (device Wed 02 Dec 12:01 EET): text="Читалище · Отворено до 16:30 · библиотеката е затворена" 
+    home nodes: [Читалище · Отворено до 16:30 · библиотеката е затворена] y=2047-2126 h=79 x=42-1038|
+HOURS wed-1200 book: text="Затворено · отваря утре в 08:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Затворено · отваря утре в 08:00] y=728-765 h=37 x=426-823|[Библиотека] y=1857-1901 h=44 x=53-449|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=2026-2198 h=172 x=53-1027|
+HOURS wed-1200 contacts: [Работно време] y=903-947 h=44 x=195-495|[Читалище] y=963-1007 h=44 x=195-392|[Отворено до 16:30] y=1012-1049 h=37 x=195-547|[Понеделник – четвъртък: 08:00 – 16:30] y=1059-1166 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1176-1225 h=49 x=195-637|[Събота – неделя: почивен ден] y=1235-1284 h=49 x=195-836|[Библиотека] y=1331-1375 h=44 x=195-421|[Затворено · отваря утре в 08:00] y=1380-1417 h=37 x=195-801|[Понеделник – петък: 08:00 – 12:00] y=1427-1476 h=49 x=195-929|
+    contacts after a short scroll: [Работно време] y=848-892 h=44 x=195-495|[Читалище] y=908-952 h=44 x=195-392|[Отворено до 16:30] y=957-994 h=37 x=195-547|[Понеделник – четвъртък: 08:00 – 16:30] y=1004-1111 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1121-1170 h=49 x=195-637|[Събота – неделя: почивен ден] y=1180-1229 h=49 x=195-836|[Библиотека] y=1276-1320 h=44 x=195-421|[Затворено · отваря утре в 08:00] y=1325-1362 h=37 x=195-801|[Понеделник – петък: 08:00 – 12:00] y=1372-1421 h=49 x=195-929|
+## 1b. English, Wednesday 10:00 and 13:00 (Home and Contacts)
+device date now: Wed Dec  2 10:00:02 EET 2026
+HOURS en-wed-1000 home (device Wed 02 Dec 10:00 EET): text="Centre · Open until 16:30 · library until 12:00" 
+    home nodes: [Open catalogue] y=1871-1924 h=53 x=747-1037|[Centre · Open until 16:30 · library until 12:00] y=1981-2018 h=37 x=42-779|[My library] y=2253-2295 h=42 x=460-620|
+HOURS en-wed-1000 book: text="Open until 12:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Open until 12:00] y=728-765 h=37 x=426-724|[Library] y=1857-1901 h=44 x=53-449|[Availability comes from the library’s public catalogue (InvLib) and updates when the librarian saves changes. “Not on the shelf” means the item is on loan or temporarily unavailable.] y=2082-2209 h=127 x=53-1027|
+HOURS en-wed-1000 contacts: [Opening hours] y=906-950 h=44 x=195-461|[Community centre] y=966-1010 h=44 x=195-511|[Open until 16:30] y=1015-1052 h=37 x=195-489|[Monday – Thursday: 08:00 – 16:30] y=1062-1111 h=49 x=195-882|[Friday: 08:00 – 16:00] y=1121-1170 h=49 x=195-615|[Saturday – Sunday: closed] y=1180-1229 h=49 x=195-723|[Library] y=1276-1320 h=44 x=195-314|[Open until 12:00] y=1325-1362 h=37 x=195-493|[Monday – Friday: 08:00 – 12:00] y=1372-1421 h=49 x=195-819|
+    contacts after a short scroll: [Opening hours] y=906-950 h=44 x=195-461|[Community centre] y=966-1010 h=44 x=195-511|[Open until 16:30] y=1015-1052 h=37 x=195-489|[Monday – Thursday: 08:00 – 16:30] y=1062-1111 h=49 x=195-882|[Friday: 08:00 – 16:00] y=1121-1170 h=49 x=195-615|[Saturday – Sunday: closed] y=1180-1229 h=49 x=195-723|[Library] y=1276-1320 h=44 x=195-314|[Open until 12:00] y=1325-1362 h=37 x=195-493|[Monday – Friday: 08:00 – 12:00] y=1372-1421 h=49 x=195-819|
+device date now: Wed Dec  2 13:00:02 EET 2026
+HOURS en-wed-1300 home (device Wed 02 Dec 13:00 EET): text="Centre · Open until 16:30 · library closed" 
+    home nodes: [Open catalogue] y=1974-2027 h=53 x=747-1037|[Centre · Open until 16:30 · library closed] y=2084-2121 h=37 x=42-713|[My library] y=2253-2295 h=42 x=460-620|
+HOURS en-wed-1300 book: text="Closed · opens tomorrow at 08:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Closed · opens tomorrow at 08:00] y=728-765 h=37 x=426-1004|[Library] y=1857-1901 h=44 x=53-449|[Availability comes from the library’s public catalogue (InvLib) and updates when the librarian saves changes. “Not on the shelf” means the item is on loan or temporarily unavailable.] y=2082-2209 h=127 x=53-1027|
+HOURS en-wed-1300 contacts: [Opening hours] y=906-950 h=44 x=195-461|[Community centre] y=966-1010 h=44 x=195-511|[Open until 16:30] y=1015-1052 h=37 x=195-489|[Monday – Thursday: 08:00 – 16:30] y=1062-1111 h=49 x=195-882|[Friday: 08:00 – 16:00] y=1121-1170 h=49 x=195-615|[Saturday – Sunday: closed] y=1180-1229 h=49 x=195-723|[Library] y=1276-1320 h=44 x=195-314|[Closed · opens tomorrow at 08:00] y=1325-1362 h=37 x=195-773|[Monday – Friday: 08:00 – 12:00] y=1372-1421 h=49 x=195-819|
+    contacts after a short scroll: [Opening hours] y=906-950 h=44 x=195-461|[Community centre] y=966-1010 h=44 x=195-511|[Open until 16:30] y=1015-1052 h=37 x=195-489|[Monday – Thursday: 08:00 – 16:30] y=1062-1111 h=49 x=195-882|[Friday: 08:00 – 16:00] y=1121-1170 h=49 x=195-615|[Saturday – Sunday: closed] y=1180-1229 h=49 x=195-723|[Library] y=1276-1320 h=44 x=195-314|[Closed · opens tomorrow at 08:00] y=1325-1362 h=37 x=195-773|[Monday – Friday: 08:00 – 12:00] y=1372-1421 h=49 x=195-819|
+## 1c. Book page at font scale 1.3 (13:00): the badge falls back to the short text or wraps
+device date now: Wed Dec  2 13:00:03 EET 2026
+HOURS font 1.3 book: [Затворено · отваря утре в 08:00] y=784-832 h=48 x=426-930|
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-02 11:00 UTC
+device date now: Sat Dec  5 21:46:34 UTC 2026
+HOURS: FATAL(any process)=0 of the app=0 ANR=0
+## 3. „Стани член“: from Още (tile) and from Моето › Моето членство as a guest; fields, kind, validation errors (send only with the consent unchecked and offline), light / dark
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+CAP join/01-from-more: targets=5 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+JOIN from Още: text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ ЧЛЕН" text="Безплатен достъп до библиотеката и читалнята" text="Участие в самодейните групи, клубовете и курсовете" text="Ранна информация за предстоящите съби
+CAP join/02-scroll-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Принос към общностния живот  · Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Име, презиме и фамилия * · Населено място и адрес * · Телефон *
+CAP join/03-scroll-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Имейл (ако имаш) · ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация · ИНТЕРЕСУВА МЕ (ПО ЖЕЛАНИЕ)
+CAP join/04-scroll-4: targets=13 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=15 ellipsized=0 | Колективно — организация · ИНТЕРЕСУВА МЕ (ПО ЖЕЛАНИЕ) · Библиотека · Фолклорна група · Народни танци · „Яворски хлапета“
+CAP join/10-membership-guest: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Влез, за да видиш членството · След вход тук е членството т · Вход · Читателският номер и ПИН-ът  · Още не си член? · Подай заявление от телефона 
+MEMBERSHIP guest: invite SHOWN; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Още не си член?" text="Подай заявление от телефона — членският внос е 2,00 € на година." text="Стани член" content-desc="Назад" text="Моето членство" 
+CAP join/11-from-membership: targets=5 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+JOIN from Моето членство: text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ ЧЛЕН" text="Безплатен достъп до библиотеката и читалнята" 
+## 3b. The form: send tapped with every field empty (offline, consent unchecked) → field errors
+offline: airplane=1
+IME now: org.pc.helper/.Ime
+JOIN empty-before: FIELD [] focused=false y=1732|FIELD [] focused=false y=1930|FIELD [] focused=false y=2128|FIELD [] focused=false y=2326|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+JOIN empty: consent [checkable=true checked=false bounds=[42,1671][1038,1935]], airplane mode on → tap „Изпрати заявлението“ @ 579 2150 (validation must stop it: the consent is required)
+CAP join/20-empty-sent: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+JOIN empty-after-send: ; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join/21-empty-errors-top: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER NotificationShade | texts=24 ellipsized=0 | Off · Internet,,Airplane mode · Internet · Off · Bluetooth. · Bluetooth
+JOIN empty-top: ; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join/22-empty-errors-2: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+## 3c. Filled name / place / phone, a bad e-mail, kind → minor (parent field), org, back to minor with no parent; send again
+JOIN: field 'Име, презиме и фамилия *|First, middle and last name *' not found
+CAP join/30-name: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=50 ellipsized=0 | Calendar · Calendar · Camera · Camera · Chrome · Chrome
+JOIN: field 'Населено място и адрес *|Town or village and address *' not found
+JOIN: field 'Телефон *|Phone *' not found
+JOIN: field 'Имейл (ако имаш)|E-mail (if you have one)' not found
+CAP join/31-fields: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=50 ellipsized=0 | Calendar · Calendar · Camera · Camera · Chrome · Chrome
+JOIN filled: FIELD [Search apps, web and more] focused=false y=156|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+JOIN: 'спомагателен член (до 18|associate member (under 18' not found
+JOIN: 'Колективно — организация|Collective — an organisation' not found
+JOIN: 'спомагателен член (до 18|associate member (under 18' not found
+JOIN invalid: send button not found
+JOIN: 'действителен член (навършени|full member (18 and over' not found
+## 3d. Dark theme (system night mode): the form with the errors
+CAP join/40-dark-top: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER NotificationShade | texts=24 ellipsized=0 | Off · Internet,,Airplane mode · Internet · Off · Bluetooth. · Bluetooth
+CAP join/41-dark-2: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+CAP join/42-dark-bottom: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=50 ellipsized=0 | Calendar · Calendar · Camera · Camera · Chrome · Chrome
+JOIN dark: FIELD [Search apps, web and more] focused=false y=156|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+online again: airplane 0
+JOIN: logcat lines with 'membership' since the start of the section: 
+JOIN: FATAL(any process)=1 of the app=1 ANR=0
+## 4. Global search on Home: the pill (collapsed / expanded), quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+IME now: org.pc.helper/.Ime
+CAP gsearch/01-home-collapsed: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+SEARCH collapsed: field [Търси книга, новина, събитие…] cx=503 (46% of W) bounds=(179, 444, 827, 510)
+CAP gsearch/02-expanded-empty: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+SEARCH expanded: field none for /Търси книга|Search books/; IME mInputShown=false
+CAP gsearch/03-qa-library: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+SEARCH 'кога работи библиотеката': quick answer absent; none for /^(Бърз отговор|БЪРЗ ОТГОВОР|Quick answer|QUICK ANSWER|Източник:|Source:|Книги|Страници|Новини|Събития|Автори|КНИГИ|СТРАНИЦИ|НОВИНИ|СЪБИТИЯ|АВТОРИ)/|
+    texts: text="Sat, Dec 5" content-desc="Sat, Dec 5" text="Gmail" content-desc="Gmail" text="Photos" content-desc="Photos" text="YouTube" content-desc="YouTube" content-desc="Home" text="Phone" content-desc="Phone" text="Messages" content-desc="Messages" text="Chrome" content-desc="Chrome" text="Yavorets" 
+SEARCH 04-qa-library-source: no „Източник:“
+SEARCH reopened: expanded=no query-12=no hint=no tabbar=no app-in-front=NO IME mInputShown=false
+CAP gsearch/05-qa-chairman: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER org.chyavorec.app | texts=3 ellipsized=0 | Chitalishte Yavorets keeps s · App info · Close app
+SEARCH 'кой е председателят': quick answer absent; none for /^(Бърз отговор|БЪРЗ ОТГОВОР|Quick answer|QUICK ANSWER|Източник:|Source:|Книги|Страници|Новини|Събития|Автори|КНИГИ|СТРАНИЦИ|НОВИНИ|СЪБИТИЯ|АВТОРИ)/|
+    texts: text="Chitalishte Yavorets keeps stopping" text="App info" text="Close app" 
+SEARCH 06-qa-chairman-source: no „Източник:“
+SEARCH reopened: expanded=no query-12=no hint=no tabbar=no app-in-front=NO IME mInputShown=false
+CAP gsearch/07-results-vazov: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER org.chyavorec.app | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+SEARCH 'вазов': quick answer absent; none for /^(Бърз отговор|БЪРЗ ОТГОВОР|Quick answer|QUICK ANSWER|Източник:|Source:|Книги|Страници|Новини|Събития|Автори|КНИГИ|СТРАНИЦИ|НОВИНИ|СЪБИТИЯ|АВТОРИ)/|
+    texts: text="Sat, Dec 5" content-desc="Sat, Dec 5" text="Gmail" content-desc="Gmail" text="Photos" content-desc="Photos" text="YouTube" content-desc="YouTube" content-desc="Home" text="Phone" content-desc="Phone" text="Messages" content-desc="Messages" text="Chrome" content-desc="Chrome" text="Yavorets" 
+CAP gsearch/08-results-vazov-noime: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER org.chyavorec.app | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+SEARCH result rows: rows 7, without text 0
+CAP gsearch/09-results-dark: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER org.chyavorec.app | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+CAP gsearch/10-qa-dark: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER org.chyavorec.app | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+CAP gsearch/11-collapsed-dark: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER org.chyavorec.app | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+SEARCH: FATAL(any process)=3 of the app=3 ANR=1
+## 5. Catalogue: typing (Cyrillic, test IME), the rows after typing settles (title / author / cover), „×“ clears
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+CAP catalog/01-all: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CATALOG all: 2446 results
+IME now: org.pc.helper/.Ime
+CAP catalog/02-va: targets=24 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=51 ellipsized=0 | ва · Изчисти · Всичко · Заглавие · Автор · ISBN
+CATALOG 'ва': field [ text="ва"] 174 results; row 1 y=811-1029: Легенда за изгрева / Димитър Василев / налична / ·|row 2 y=1029-1247: Далечният селото — том 3 / Васил Ангелов / налична / ·|row 3 y=1247-1465: Далечният селото — том 3 / Васил Ангелов / налична / ·|row 4 y=1465-1683: Далечният селото — том 3 / Васил Ангелов / налична / ·|row 5 y=1683-1901: Далечният селото — том 3 / Васил Ангелов / налична / ·|row 6 y=1901-2064: Далечният селото — том 3 / Васил Ангелов / налична / ·|rows 6, without text 0|
+CAP catalog/03-vazov: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | вазов · Изчисти · Всичко · Заглавие · Автор · ISBN
+CATALOG 'вазов': field [ text="вазов"]  results; rows 0, without text 0|
+CAP catalog/04-vazov-noime: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | вазов · Изчисти · Всичко · Заглавие · Автор · ISBN
+CAP catalog/05-cleared: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CATALOG after „×“: field [ text=""] 2446 results (all: 2446)
+CAP catalog/06-shtarkel: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | щъркел · Изчисти · Всичко · Заглавие · Автор · ISBN
+CATALOG 'щъркел': field [ text="щъркел"]  results; rows 0, without text 0|
+CAP catalog/07-deleted: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CATALOG after deleting: field [ text=""] 2446 results (all: 2446)
+CAP catalog/08-12: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=48 ellipsized=0 | 12 · Изчисти · Всичко · Заглавие · Автор · ISBN
+CATALOG '12': 108 results; rows 6, without text 0
+CAP catalog/09-12-scrolled: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=48 ellipsized=0 | 12 · Изчисти · Всичко · Заглавие · Автор · ISBN
+CATALOG '12' scrolled: rows 14, without text 0
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CATALOG: FATAL(any process)=0 of the app=0 ANR=0
+## 7/8. Documents sizes (КБ/МБ, English KB/MB), Settings rows, the theme and language dialogs (gap above „Затвори“)
+CAP polish/docs-bg-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 4, · Декларация за частни интерес · Декларацията за частни интер · Отвори с приложение за PDF: 
+DOCS bg: 3 size(s); units ['КБ', 'МБ']; 4,1 МБ | 393,1 КБ | 988,2 КБ
+CAP polish/docs-bg-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 4, · Декларация за частни интерес · Декларацията за частни интер · Отвори с приложение за PDF: 
+DOCS bg (scrolled): 3 size(s); units ['КБ', 'МБ']; 4,1 МБ | 393,1 КБ | 988,2 КБ
+CAP polish/settings-bg-top: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP polish/settings-bg-2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Злато и жито · Зелено и сребро · Червено, черно и слонова кос · Черно (OLED) · Чисто черен фон в тъмната те · Цветове от тапета
+CAP polish/theme-dialog-bg: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
+THEME DIALOG bg: gap: dialog (120, 849, 960, 1615); lowest text above the button [Тъмна] bottom 1370; button top 1463; gap 93 px = 35 dp; texts: Тема | Както системата | Светла | Тъмна
+CAP polish/lang-dialog-bg: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
+LANGUAGE DIALOG bg: gap: dialog (120, 849, 960, 1615); lowest text above the button [English] bottom 1370; button top 1463; gap 93 px = 35 dp; texts: Език | Както системата | Български | English
+CAP polish/docs-en-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Documents · Historical articles · Declarations · May 14, 2026  · Декларация за частни интерес · Декларацията за частни интер · Open with a PDF app: Деклара
+DOCS en: 3 size(s); units ['KB', 'MB']; 4.1 MB | 393.1 KB | 988.2 KB
+CAP polish/docs-en-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Documents · Historical articles · Declarations · May 14, 2026  · Декларация за частни интерес · Декларацията за частни интер · Open with a PDF app: Деклара
+DOCS en (scrolled): 3 size(s); units ['KB', 'MB']; 4.1 MB | 393.1 KB | 988.2 KB
+CAP polish/settings-en-top: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | APPEARANCE · Theme · System default · Text size · Standard · Palette
+CAP polish/settings-en-2: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=18 ellipsized=0 | Red, black and ivory · Black (OLED) · Pure black background in the · Colours from wallpaper · Material You colours from yo · Language
+CAP polish/theme-dialog-en: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Theme · System default · Light · Dark · Close
+THEME DIALOG en: gap: dialog (120, 849, 960, 1615); lowest text above the button [Dark] bottom 1370; button top 1463; gap 93 px = 35 dp; texts: Theme | System default | Light | Dark
+CAP polish/lang-dialog-en: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Language · System default · Български · English · Close
+LANGUAGE DIALOG en: gap: dialog (120, 849, 960, 1615); lowest text above the button [English] bottom 1370; button top 1463; gap 93 px = 35 dp; texts: Language | System default | Български | English
+POLISH: FATAL(any process)=0 of the app=0 ANR=0
+## AB. Rows and dialogs on main c71e82e8 (release 1.2.45, org.chyavorec.app.b): Settings, documents, search list, theme / language dialogs
+BASE installed: 1.2.45 c71e82e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app.b, throwaway key; versionCode;  versionCode=2000500 minSdk=26 targetSdk=37  versionName=1.2.45 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+CAP base/docs-base-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 4. · Декларация за частни интерес · Декларацията за частни интер · Отвори с приложение за PDF: 
+DOCS base: 3 size(s); units ['KB', 'Kb', 'MB']; 4.1 MB | 393.1 KB | 988.2 Kb
+CAP base/docs-base-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 4. · Декларация за частни интерес · Декларацията за частни интер · Отвори с приложение за PDF: 
+DOCS base (scrolled): 3 size(s); units ['KB', 'Kb', 'MB']; 4.1 MB | 393.1 KB | 988.2 Kb
+CAP base/settings-base-top: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP base/settings-base-2: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=18 ellipsized=0 | Червено, черно и слонова кос · Черно (OLED) · Чисто черен фон в тъмната те · Цветове от тапета · Цветовете на телефона, взети · Език
+CAP base/theme-dialog-base: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
+THEME DIALOG base: gap: dialog (120, 828, 960, 1637); lowest text above the button [Тъмна] bottom 1350; button top 1485; gap 135 px = 51 dp; texts: Тема | Както системата | Светла | Тъмна
+CAP base/lang-dialog-base: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
+LANGUAGE DIALOG base: gap: dialog (120, 828, 960, 1637); lowest text above the button [English] bottom 1350; button top 1485; gap 135 px = 51 dp; texts: Език | Както системата | Български | English
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+IME now: org.pc.helper/.Ime
+CAP base/search-base: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=1 […Иван Вазов Не помня кога е ос] | вазов · Лента за търсене · Назад · Изчисти · Всички · Книги
+SEARCH LIST base: rows 7, without text 0; text="вазов" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="СЪБИТИЯ" text="Ден на независимостта · Иван Вазов" text="22 септември 2027" 
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime 
+IME now: org.pc.helper/.Ime
+CAP rows-new/search-new: targets=0 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: OTHER org.chyavorec.app | texts=21 ellipsized=0 | Sat, Dec 5 · Sat, Dec 5 · Gmail · Gmail · Photos · Photos
+SEARCH LIST new: rows 7, without text 0; text="Sat, Dec 5" content-desc="Sat, Dec 5" text="Gmail" content-desc="Gmail" text="Photos" content-desc="Photos" text="YouTube" content-desc="YouTube" content-desc="Home" text="Phone" content-desc="Phone" text="Messages" 
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## Z0. Crashes and ANRs of the whole part
+W27C w27a33 (API 33): FATAL(any process)=5 of the app=5 ANR=1; FATAL lines 5, ANR lines 1, app process deaths 4
+W27C w27a33 app FATAL blocks: 5; ANR of the app: 0
+12-05 21:49:00.810 11156 11156 E AndroidRuntime: FATAL EXCEPTION: main
+12-05 21:49:00.810 11156 11156 E AndroidRuntime: Process: org.chyavorec.app, PID: 11156
+12-05 21:49:00.810 11156 11156 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-05 21:49:00.810 11156 11156 E AndroidRuntime: 	at p7.a(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:345)
+--
+12-05 21:59:34.545 16702 16702 E AndroidRuntime: FATAL EXCEPTION: main
+12-05 21:59:34.545 16702 16702 E AndroidRuntime: Process: org.chyavorec.app, PID: 16702
+12-05 21:59:34.545 16702 16702 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-05 21:59:34.545 16702 16702 E AndroidRuntime: 	at om4.c(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:1)
+--
+12-05 22:00:45.796 17709 17709 E AndroidRuntime: FATAL EXCEPTION: main
+12-05 22:00:45.796 17709 17709 E AndroidRuntime: Process: org.chyavorec.app, PID: 17709
+12-05 22:00:45.796 17709 17709 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-05 22:00:45.796 17709 17709 E AndroidRuntime: 	at om4.c(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:1)
+--
+12-05 22:00:50.979   485   591 I WindowManager: ANR in Window{d8dd88d u0 org.chyavorec.app/org.chyavorec.app.MainActivity}. Reason:d8dd88d org.chyavorec.app/org.chyavorec.app.MainActivity (server) is not responding. Waited 5001ms for FocusE
+12-05 22:00:50.987   485   591 D CompatibilityChangeReporter: Compat change id reported: 174042980; UID 10174; state: DISABLED
+12-05 22:00:50.987   485   591 D CompatibilityChangeReporter: Compat change id reported: 181136395; UID 10174; state: DISABLED
+--
+12-05 22:01:59.649 18215 18215 E AndroidRuntime: FATAL EXCEPTION: main
+12-05 22:01:59.649 18215 18215 E AndroidRuntime: Process: org.chyavorec.app, PID: 18215
+12-05 22:01:59.649 18215 18215 E AndroidRuntime: java.lang.ExceptionInInitializerError
+12-05 22:01:59.649 18215 18215 E AndroidRuntime: 	at om4.c(r8-map-id-24d014d4e70a84f4abd955097e1c709d653e5a5e1fd54b34489f15816b27b846:1)
+--
+contact sheets: 13 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: 2 entries, 1 distinct
+     2  crash: java.lang.ExceptionInInitializerError ← java.util.regex.PatternSyntaxException: Syntax error in regexp pattern near inde
+   keys of an entry: at, count, error, stack, tag
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.46 (2000600) | Профил: чака | Студен старт · 16 | Първи кадър: медиана 1809 мс, последен 1616 мс | Пълно показване: медиана 2036 мс, последно 1819 мс | Топъл старт · 1 | Първи кадър: медиана 147 мс, последен 147 мс | Насечени кадри по екрани | more
+DIAG SCREEN (scrolled): text="Пълно показване: медиана 2036 мс, последно 1819 мс" text="Топъл старт · 1" text="Първи кадър: медиана 147 мс, последен 147 мс" text="Насечени кадри по екрани" text="more: 9,0 % от 100 кадъра · най-бавен 167 мс" text="CPU време на кадъра (без видеокартата): средно 155 мс, най-бавен 396 мс" text="settings: 3,8 % от 261 кадъра · най-бавен 300 мс" text="CPU време на кадъра (без видеокартата): средно 197 мс, най-бавен 582 мс" text="home: 0,8 % от 1296 кадъра · най-бавен 1583 мс" text="CPU време на кадъра (без видеокартата): средно 192 мс, най-бавен 2007 мс" text="catalog: 0,2 % от 477 кадъра · най-бавен 264 мс" text="CPU време на кадъра (без видеокартата): средно 192 мс, най-бавен 461 мс" t
+APP W/E lines (pids ['6390', '7547', '8079', '8545', '9071', '9786', '10251', '10803', '11156', '16702', '17709', '18215', '19001', '20383', '21047', '22719']): 917 in 239 groups
+      41  W/Parcel: Expecting binder but got null!
+      37  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      23  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      23  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+      23  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      23  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+      23  W/Gralloc4: allocator #.x is not supported
+      10  E/AndroidRuntime: 	at java.util.regex.Pattern.compile(Pattern.java:#)
+       8  E/ComposeInternal: 	at b#.a(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       8  E/ComposeInternal: 	at pu#.j(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       8  E/ComposeInternal: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:#)
+       8  E/ComposeInternal: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       8  E/ComposeInternal: 	at java.util.regex.Pattern.compile(Pattern.java:#)
+       8  E/AndroidRuntime: 	at pu#.j(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       8  E/AndroidRuntime: 	at android.view.ViewGroup.dispatchAttachedToWindow(ViewGroup.java:#)
+       8  E/AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  E/AndroidRuntime: 	at b#.a(r#-map-id-#d#d#e#a#f#abd#e#c#d#e#a#e#fd#b#f#b#b#:#)
+       5  E/AndroidRuntime: FATAL EXCEPTION: main
+       5  E/AndroidRuntime: Process: org.chyavorec.app, PID: #
+       5  E/AndroidRuntime: java.lang.ExceptionInInitializerError
+       5  E/AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:#)
+       5  E/AndroidRuntime: 	at android.os.Looper.loop(Looper.java:#)
+       5  E/AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       5  E/AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+       5  E/AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
+       5  E/AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+       5  E/AndroidRuntime: Caused by: java.util.regex.PatternSyntaxException: Syntax error in regexp pattern near index #
+       5  E/AndroidRuntime:    ^
+       5  E/AndroidRuntime: 	at com.android.icu.util.regex.PatternNative.compileImpl(Native Method)
+contact sheets: 14 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6390', '7547', '8079', '8545', '9071', '9786', '10251', '10803', '11156', '16702', '17709', '18215', '19001', '20383', '21047', '22719']
+== FATAL: 10
+== ANR: 0
+== StrictMode: 0
+== Skipped: 68
+   skipped-frames events=68 max=113 total=3079
+== Davey: 94
+   davey events=94 max=2444ms median=1182ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 6 block(s) {'FATAL': 5, 'ANR': 1} → crashes.txt

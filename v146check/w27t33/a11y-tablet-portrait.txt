@@ -1,0 +1,13 @@
+A11Y tablet-portrait/01-home: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-portrait/10-news: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-portrait/11-news-2: targets=24 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=6
+   MISSING: View@[192,2019][864,2440]; View@[896,2019][1568,2440]
+   SMALL: 'Всички' 84x24dp; 'Запазени' 118x24dp; 'Библиотека' 124x24dp; 'Събитие' 100x24dp; 'Състави' 99x24dp; 'Проекти' 100x24dp
+A11Y tablet-portrait/20-article: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-portrait/21-article-2: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-portrait/30-catalog: targets=28 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-portrait/31-catalog-book: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 760x40dp; 'Инвентарен номер 399560' 760x40dp
+A11Y tablet-portrait/32-catalog-after-back: targets=28 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-portrait/40-want: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   SAME-LABEL: 'Още действия' x7

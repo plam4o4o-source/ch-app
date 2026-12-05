@@ -1,0 +1,9 @@
+A11Y base/docs-base-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y base/docs-base-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y base/settings-base-top: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y base/settings-base-2: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   MISSING: View@[84,296][370,406]; View@[396,296][683,406]
+   SMALL: '' 109x42dp; '' 109x42dp; 'Червено, черно и слонова кост' 109x42dp
+A11Y base/theme-dialog-base: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y base/lang-dialog-base: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y base/search-base: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

@@ -1,0 +1,24 @@
+A11Y tablet-landscape/01-home: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-landscape/10-news: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[466,1231][1132,1480]; View@[1164,1231][1830,1480]; View@[1862,1231][2528,1480]
+A11Y tablet-landscape/11-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=6
+   SMALL: 'Всички' 84x24dp; 'Запазени' 118x24dp; 'Библиотека' 124x24dp; 'Събитие' 100x24dp; 'Състави' 99x24dp; 'Проекти' 100x24dp
+A11Y tablet-landscape/20-article: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Събитие' 36x48dp; 'Запази: Деня на християнското ' 48x40dp
+A11Y tablet-landscape/21-article-2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Събитие' 36x48dp; 'Запази: Деня на християнското ' 48x40dp
+A11Y tablet-landscape/30-catalog: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[434,1451][1239,1547]
+   SMALL: 'Ключова дума' 22x48dp
+A11Y tablet-landscape/31-catalog-book: targets=29 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   MISSING: View@[434,1451][1239,1547]
+   SMALL: 'Ключова дума' 22x48dp; 'Сигнатура ЦБ/820(73)/Г 23' 551x40dp; 'Инвентарен номер 399560' 551x40dp
+A11Y tablet-landscape/32-catalog-after-back: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[434,1451][1239,1547]
+   SMALL: 'Ключова дума' 22x48dp
+A11Y tablet-landscape/40-want: targets=26 MISSING=1 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   MISSING: View@[1378,1472][2560,1568]
+   SAME-LABEL: 'Още действия' x6
+A11Y tablet-landscape/41-want-book: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   SAME-LABEL: 'Вход' x2
+A11Y tablet-landscape/42-want-after-back: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

@@ -1,0 +1,52 @@
+app pids seen: ['4234', '5844']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 24
+   skipped-frames events=24 max=118 total=1315
+   12-05 21:38:31.435  4234  4234 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:33.009  4234  4234 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:34.432  4234  4234 I Choreographer: Skipped 75 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:36.556  4234  4234 I Choreographer: Skipped 113 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:38.078  4234  4234 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:38.723  4234  4234 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:39.825  4234  4234 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:40.448  4234  4234 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-05 21:38:45.997  4234  4234 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-05 21:39:01.044  4234  4234 I Choreographer: Skipped 105 frames!  The application may be doing too much work on its main thread.
+   12-05 21:39:02.891  4234  4234 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-05 21:39:04.599  4234  4234 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 42
+   davey events=42 max=2809ms median=1024ms
+   12-05 21:38:34.492  4234  4292 I HWUI    : Davey! duration=1859ms; Flags=1, FrameTimelineVsyncId=8518, IntendedVsync=128101099737, Vsync=128617766383, InputEventId=0, HandleInputStart=128619410734, AnimationStart=128619411944, PerformTraver
+   12-05 21:38:36.733  4234  4258 I HWUI    : Davey! duration=2271ms; Flags=0, FrameTimelineVsyncId=8599, IntendedVsync=130051099659, Vsync=130101099657, InputEventId=0, HandleInputStart=130105457974, AnimationStart=130105458691, PerformTraver
+   12-05 21:38:37.106  4234  4258 I HWUI    : Davey! duration=915ms; Flags=0, FrameTimelineVsyncId=8614, IntendedVsync=130117766323, Vsync=130217766319, InputEventId=0, HandleInputStart=130262276847, AnimationStart=130262277806, PerformTravers
+   12-05 21:38:37.730  4234  4256 I HWUI    : Davey! duration=2809ms; Flags=0, FrameTimelineVsyncId=8674, IntendedVsync=130267766317, Vsync=132151099575, InputEventId=0, HandleInputStart=132166315284, AnimationStart=132166316294, PerformTraver
+   12-05 21:38:38.584  4234  4322 I HWUI    : Davey! duration=1568ms; Flags=0, FrameTimelineVsyncId=8869, IntendedVsync=132167766241, Vsync=132467766229, InputEventId=0, HandleInputStart=132470165158, AnimationStart=132470166357, PerformTraver
+   12-05 21:38:39.147  4234  4322 I HWUI    : Davey! duration=1561ms; Flags=0, FrameTimelineVsyncId=8893, IntendedVsync=132484432895, Vsync=132851099547, InputEventId=0, HandleInputStart=132859654769, AnimationStart=132859655549, PerformTraver
+   12-05 21:38:39.792  4234  4322 I HWUI    : Davey! duration=1919ms; Flags=0, FrameTimelineVsyncId=8908, IntendedVsync=132867766213, Vsync=133684432847, InputEventId=0, HandleInputStart=133688272327, AnimationStart=133688273544, PerformTraver
+   12-05 21:38:40.390  4234  4322 I HWUI    : Davey! duration=1740ms; Flags=0, FrameTimelineVsyncId=8963, IntendedVsync=133701099513, Vsync=134317766155, InputEventId=0, HandleInputStart=134350119182, AnimationStart=134350120429, PerformTraver
+   12-05 21:38:40.542  4234  4322 I HWUI    : Davey! duration=1202ms; Flags=0, FrameTimelineVsyncId=8985, IntendedVsync=134351099487, Vsync=134834432801, InputEventId=0, HandleInputStart=134836758908, AnimationStart=134836759644, PerformTraver
+   12-05 21:38:40.792  4234  4322 I HWUI    : Davey! duration=983ms; Flags=0, FrameTimelineVsyncId=9007, IntendedVsync=134851099467, Vsync=135434432777, InputEventId=0, HandleInputStart=135435369003, AnimationStart=135435369625, PerformTravers
+   12-05 21:38:47.113  4234  4320 I HWUI    : Davey! duration=706ms; Flags=0, FrameTimelineVsyncId=9534, IntendedVsync=141767765857, Vsync=141767765857, InputEventId=0, HandleInputStart=141769891618, AnimationStart=141769892522, PerformTravers
+   12-05 21:39:01.432  4234  4256 I HWUI    : Davey! duration=1890ms; Flags=0, FrameTimelineVsyncId=9888, IntendedVsync=154867765333, Vsync=154884431999, InputEventId=0, HandleInputStart=154887752055, AnimationStart=154887752510, PerformTraver
+== NativeLink: 2
+   12-05 21:39:07.479  4234  4820 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-05 21:41:03.909  5844  5906 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-05 21:38:26.515  4178  4178 I PERFCHECK: w27c
+   12-05 21:38:27.089  4211  4211 I PERFCHECK: section: W. First launch and warm-up
+   12-05 21:39:47.837  5265  5265 I PERFCHECK: section: 2a. Install 1.2.45 main c71e82e8 as org.chyavorec.app.b next to 1.2.46
+   12-05 21:40:58.536  5807  5807 I PERFCHECK: section: 2b. The main widget of each version pinned from its Settings
+   12-05 23:43:57.883  7264  7264 I PERFCHECK: section: 2-tue-0800. Device clock → 120107592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
+   12-01 08:02:20.343  8604  8604 I PERFCHECK: section: 2-tue-1630. Device clock → 120116292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-01 16:32:20.794  9964  9964 I PERFCHECK: section: 2-wed-1600. Device clock → 120215592026.40 Europe/Sofia, nudge; the widget lines polled every ~2 s until 160215 no app UI touched
+   12-02 16:02:21.321 11217 11217 I PERFCHECK: section: 2-wed-1630. Device clock → 120216292026.30 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-02 16:32:20.473 12612 12612 I PERFCHECK: section: 2c. If the two widgets are not on one page: the 1.2.45 widgets page for the same boundaries on Thursday
+   12-05 21:55:33.362 12840 12840 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   12-05 21:55:35.263 12845 12845 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-05 21:43:57.883  7264  7264 I PERFCHECK: section: 2-tue-0800. Device clock → 120107592026.30 Europe/Sofia, nudge; the widget lines polled every ~2 s until 080215 no app UI touched
+   12-01 06:02:20.343  8604  8604 I PERFCHECK: section: 2-tue-1630. Device clock → 120116292026.35 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-01 14:32:20.794  9964  9964 I PERFCHECK: section: 2-wed-1600. Device clock → 120215592026.40 Europe/Sofia, nudge; the widget lines polled every ~2 s until 160215 no app UI touched
+   12-02 14:02:21.321 11217 11217 I PERFCHECK: section: 2-wed-1630. Device clock → 120216292026.30 Europe/Sofia, none; the widget lines polled every ~2 s until 163215 no app UI touched
+   12-02 14:32:20.473 12612 12612 I PERFCHECK: section: 2c. If the two widgets are not on one page: the 1.2.45 widgets page for the same boundaries on Thursday
