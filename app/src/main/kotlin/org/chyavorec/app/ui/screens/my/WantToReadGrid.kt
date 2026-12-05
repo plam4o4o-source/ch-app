@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -120,34 +121,41 @@ private fun WantToReadTile(
             row.shown, width = coverWidth, showStatusDot = false,
             modifier = Modifier.align(Alignment.CenterHorizontally).bookCoverShared(saved.inv), decorative = true,
         )
-        Spacer(Modifier.height(10.dp))
-        Text(saved.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (saved.author.isNotBlank()) {
-            Text(
-                saved.author, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
-            )
-        }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                AnimatedContent(status, Modifier.weight(1f, fill = false), transitionSpec = { stateChange(reduced) }, label = "want-status") { st ->
-                    when (st) {
-                        null -> Text(
-                            stringResource(R.string.want_missing), style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis,
-                        )
-                        BookStatus.AVAILABLE -> AvailableMark()
-                        else -> BookStatusPill(st)
-                    }
-                }
-                if (saved.notifyWhenAvailable) {
-                    Icon(
-                        Icons.Outlined.NotificationsActive, contentDescription = stringResource(R.string.want_notify_on),
-                        tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp),
+        Spacer(Modifier.height(6.dp))
+        // Заглавието и авторът — до „⋮“; наличността — на свой ред под тях (етикетът не се пречупва).
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+            Column(Modifier.weight(1f).padding(top = 4.dp)) {
+                Text(saved.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                if (saved.author.isNotBlank()) {
+                    Text(
+                        saved.author, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1, overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
             WantToReadMenu(saved, canNotify, onToggleNotify, onRemove)
+        }
+        FlowRow(
+            Modifier.fillMaxWidth().padding(top = 2.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            AnimatedContent(status, Modifier.align(Alignment.CenterVertically), transitionSpec = { stateChange(reduced) }, label = "want-status") { st ->
+                when (st) {
+                    null -> Text(
+                        stringResource(R.string.want_missing), style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    BookStatus.AVAILABLE -> AvailableMark()
+                    else -> BookStatusPill(st)
+                }
+            }
+            if (saved.notifyWhenAvailable) {
+                Icon(
+                    Icons.Outlined.NotificationsActive, contentDescription = stringResource(R.string.want_notify_on),
+                    tint = MaterialTheme.colorScheme.primary, modifier = Modifier.align(Alignment.CenterVertically).size(18.dp),
+                )
+            }
         }
     }
 }

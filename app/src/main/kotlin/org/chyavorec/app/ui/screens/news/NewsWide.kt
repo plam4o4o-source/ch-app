@@ -89,7 +89,7 @@ internal fun NewsGrid(
 }
 
 /** Делът на снимката от реда на водещата новина. */
-private const val FEATURED_IMAGE_SHARE = 0.56f
+private const val FEATURED_IMAGE_SHARE = 0.5f
 
 /** Водещата новина на целия ред: снимката вляво, категорията, заглавието и началото — вдясно. */
 @Composable
