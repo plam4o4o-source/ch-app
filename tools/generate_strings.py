@@ -724,6 +724,9 @@ S = {
 "search_start_hint": ("Търсенето обхваща каталога, новините, събитията и страниците на читалището.", "Search covers the catalogue, news, events and the centre’s pages."),
 "search_no_results": ("Нищо не открихме", "No results"),
 "search_no_results_hint": ("Опитай с друга дума или по-кратко търсене.", "Try another word or a shorter search."),
+# Вълна 27 „search“: бърз отговор от сайта над резултатите — отговорите са само на български.
+"search_quick_answer": ("Бърз отговор", "Quick answer · in Bulgarian"),
+"search_quick_answer_source": ("Източник: %1$s", "Source: %1$s"),
 "settings_title": ("Настройки", "Settings"),
 "settings_appearance": ("Изглед", "Appearance"),
 "settings_theme": ("Тема", "Theme"),

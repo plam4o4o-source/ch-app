@@ -21,6 +21,7 @@ import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.core.FixedClock
 import org.chyavorec.data.SearchResults
+import org.chyavorec.data.site.QuickAnswer
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -52,13 +53,15 @@ class GlobalSearchContentTest {
 
     @After fun stop() = vm.viewModelScope.cancel()
 
+    private val opened = mutableListOf<String>()
+
     private fun show(ui: SearchUi) {
         // Състоянието е зададено направо — без истинско търсене (заявката в ViewModel-а е празна).
         vm.ui.value = ui
         compose.setContent {
             ChitalishteTheme {
                 val state by vm.ui.collectAsState()
-                GlobalSearchContent(state, emptyList(), vm::setScope, {}, { emptyList() }, {}, {}, {}, {}, onRecent = {})
+                GlobalSearchContent(state, emptyList(), vm::setScope, {}, { emptyList() }, {}, {}, {}, { opened += it }, onRecent = {})
             }
         }
         compose.waitForIdle()
@@ -80,6 +83,36 @@ class GlobalSearchContentTest {
         show(SearchUi(query = "автор", results = SearchResults(authors = listOf("Автор 1", "Автор 2"))))
         compose.onAllNodes(hasText("Автор ", substring = true)).assertCountEquals(2)
         compose.onAllNodes(hasText("Покажи всички", substring = true)).assertCountEquals(0)
+    }
+
+    private val hours = QuickAnswer(
+        "library-hours", listOf("работно време на библиотеката"), "Работно време на библиотеката",
+        "Понеделник – петък: 08:00 – 12:00 ч. Събота и неделя са почивни дни.", "Библиотека", "https://chyavorec.org/library",
+    )
+
+    @Test fun quickAnswerIsOnTopWithItsSourceWhichOpensThePage() {
+        show(SearchUi(query = "работно време на библиотеката", results = SearchResults(authors = listOf("Автор 1")), answer = hours))
+        compose.onAllNodes(hasText("БЪРЗ ОТГОВОР")).assertCountEquals(1)
+        compose.onAllNodes(hasText("Работно време на библиотеката")).assertCountEquals(1)
+        compose.onAllNodes(hasText("Понеделник – петък", substring = true)).assertCountEquals(1)
+        compose.onAllNodes(hasText("Автор 1")).assertCountEquals(1)
+        compose.onAllNodes(hasText("Източник: Библиотека")).onFirst().performClick()
+        assertEquals(listOf("https://chyavorec.org/library"), opened)
+    }
+
+    @Test fun anAnswerAloneIsNotNoResults() {
+        show(SearchUi(query = "работно време на библиотеката", answer = hours))
+        compose.onAllNodes(hasText("Източник: Библиотека")).assertCountEquals(1)
+        compose.onAllNodes(hasText("Нищо не открихме")).assertCountEquals(0)
+    }
+
+    @Test fun theAnswerIsInAllAndPagesButNotInBooks() {
+        show(SearchUi(query = "работно време на библиотеката", scope = SearchScope.BOOKS, answer = hours))
+        compose.onAllNodes(hasText("Източник: Библиотека")).assertCountEquals(0)
+        compose.onAllNodes(hasText("Нищо не открихме")).assertCountEquals(1)
+        vm.setScope(SearchScope.PAGES)
+        compose.waitForIdle()
+        compose.onAllNodes(hasText("Източник: Библиотека")).assertCountEquals(1)
     }
 
     @Test fun searchingWithoutResultsShowsTheIndicator() {

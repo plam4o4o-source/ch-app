@@ -55,6 +55,7 @@ import java.io.ByteArrayInputStream
  * | съдържание на страница | `/<страница>` → `#hp .hp-inner` |
  * | празник на деня | `/api/calendar?d=Г-М-Д` (Vercel функция) |
  * | местни празници за украсите | `/data/app-occasions.json` |
+ * | бързи отговори в търсенето | `/javora/quick-answers.json` |
  *
  * Разчитането (JSON, RSS, Jsoup) върви на [work], не на извикващата (главна) нишка.
  */
@@ -368,5 +369,12 @@ class ChyavorecSiteService(
             is Outcome.Failure -> if (r.error == org.chyavorec.core.AppError.NotFound) Outcome.Success(emptyList()) else r
             is Outcome.Success -> withContext(work) { SiteOccasionsParser.parse(r.value.text()) }?.let { Outcome.Success(it) }
                 ?: Outcome.Failure(org.chyavorec.core.AppError.Parse("app-occasions.json"))
+        }
+
+    override suspend fun fetchQuickAnswers(): Outcome<List<QuickAnswer>> =
+        when (val r = http.get(url("/javora/quick-answers.json"))) {
+            is Outcome.Failure -> if (r.error == AppError.NotFound) Outcome.Success(emptyList()) else r
+            is Outcome.Success -> withContext(work) { QuickAnswersParser.parse(r.value.text(), baseUrl) }?.let { Outcome.Success(it) }
+                ?: Outcome.Failure(AppError.Parse("quick-answers.json"))
         }
 }

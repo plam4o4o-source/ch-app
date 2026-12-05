@@ -13,6 +13,7 @@ import org.chyavorec.domain.model.ArticleDetail
 import org.chyavorec.domain.model.ArticleKeys
 import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.DailyFeast
+import org.chyavorec.data.site.QuickAnswer
 import org.chyavorec.data.site.SiteOccasionEntry
 import org.chyavorec.data.site.SiteOccasionsParser
 import org.chyavorec.domain.occasion.SiteOccasion
@@ -129,6 +130,8 @@ class SiteRepository(
     private val documents = CachedResource(cache, "site:documents", ListSerializer(SiteDocument.serializer()), clock, SIX_HOURS)
     private val index = CachedResource(cache, "site:index", ListSerializer(SiteSearchDoc.serializer()), clock, ONE_HOUR)
     private val occasions = CachedResource(cache, "site:occasions", ListSerializer(SiteOccasionEntry.serializer()), clock, TWELVE_HOURS)
+    // Бързите отговори в търсенето — като другите файлове с данни от сайта, 12 ч.; офлайн — от кеша.
+    private val quickAnswers = CachedResource(cache, "site:quick-answers", ListSerializer(QuickAnswer.serializer()), clock, TWELVE_HOURS)
 
     /** Последно отворените страници — за да остане стойността им в паметта (вж. [CachedResource]). */
     private val pages = object : LinkedHashMap<String, CachedResource<SitePage>>(16, 0.75f, true) {
@@ -218,6 +221,18 @@ class SiteRepository(
             ?: return emptyList()
         return entries.mapNotNull { SiteOccasionsParser.toSiteOccasion(it) }
     }
+
+    /**
+     * Бързите отговори (12 ч. кеш). Без мрежа — последно свалените; без мрежа и кеш —
+     * няма отговори (търсенето работи и без тях).
+     */
+    suspend fun quickAnswers(force: Boolean = false): List<QuickAnswer> =
+        (quickAnswers.load(force) { service.fetchQuickAnswers() } as? Outcome.Success)?.value?.data
+            ?: quickAnswers.cached()?.data
+            ?: emptyList()
+
+    /** Бързите отговори само от кеша (без мрежа) или `null`. */
+    suspend fun cachedQuickAnswers(): List<QuickAnswer>? = quickAnswers.cached()?.data
 
     /** Местните празници само от кеша (без мрежа; `null` — няма кеш) — за първия кадър на началния екран. */
     suspend fun cachedOccasions(): List<SiteOccasion>? =
