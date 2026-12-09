@@ -13,6 +13,20 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.47
+
+### bg
+- Именни дни: на „Начало“ има поздрав за всеки имен ден, с имената на празнуващите — по календара на imenata.com.
+- Честитка за имен ден: картичка с имената и твоя личен ред, като за големите празници.
+- В празник, който е и имен ден (Никулден, Гергьовден, Димитровден…), поздравът и картичката показват и имената.
+- „Всички имена“ разгъва пълния списък за деня.
+
+### en
+- Name days: the Home screen greets every name day and lists who celebrates it.
+- Name-day greeting card: a card with the names and your own line, just like for the big holidays.
+- On holidays that are also name days (St Nicholas, St George, St Demetrius…), the greeting and the card list the names too.
+- “All names” expands the full list for the day.
+
 ## 1.2.46
 
 ### bg
