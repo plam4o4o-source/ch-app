@@ -112,7 +112,8 @@ class NameDaysTest {
         assertEquals("Chavdar", BgLatin.of("Чавдар"))
         assertEquals("Sofia", BgLatin.of("София"))
         assertEquals("Mariyan", BgLatin.of("Мариян"))
-        assertEquals("Bulgaria", BgLatin.of("България"))
+        assertEquals("Evangelia", BgLatin.of("Евангелия"))
+        assertEquals("Balgarka", BgLatin.of("Българка"))
         // „-ия“ само в края на думата, и пред препинателен знак.
         assertEquals("Maria, Anelia i Ana", BgLatin.of("Мария, Анелия и Ана"))
         // Главни букви: „Zh“ в дума с малки букви, „ZH“ в дума с главни.
