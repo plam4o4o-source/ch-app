@@ -153,7 +153,8 @@ class GreetingCardScreenshotTest {
         val c = nameDayCard(LocalDate.of(2026, 12, 9), "За баба Ани")
         assertEquals("Честит имен ден!", c.title)
         assertEquals(
-            "Анинден — честит имен ден на Анна, Ана, Ани, Анелия и Анка! Живи и здрави да сте и да носите името си с радост и гордост.",
+            "Анинден — честит имен ден на Анна, Ана, Анелия, Анета, Аня, Яна и всички, които празнуват! " +
+                "Живи и здрави да сте и да носите името си с радост и гордост.",
             c.wish,
         )
         assertEquals("", c.nameLine)
@@ -165,28 +166,30 @@ class GreetingCardScreenshotTest {
     @Test fun nameDayCardHoliday() {
         val c = nameDayCard(LocalDate.of(2026, 12, 6), "За дядо Никола")
         assertEquals("Честит Никулден!", c.title)
-        assertEquals("Честит имен ден на Никола, Николай, Николина, Нина и Никол!", c.nameLine)
+        assertEquals("Честит имен ден на Никола, Николай, Николина, Нина, Никол и всички, които празнуват!", c.nameLine)
         card(c, "w28-nameday-card-holiday")
     }
 
-    /** Най-дългият чист имен ден (17 септември) с дълъг личен ред — нищо не се изрязва. */
+    /** Цветница 2027 (≈70 имена от календара) с дълъг личен ред — нищо не се изрязва. */
     @Test fun nameDayCardLong() {
-        val c = nameDayCard(LocalDate.of(2026, 9, 17), "За леля Вяра, кака Надя и баба Люба — с много обич")
+        val c = nameDayCard(LocalDate.of(2027, 4, 25), "За леля Цвета, кака Лили и баба Роза — с много обич")
+        assertEquals("tsvetnitsa", c.occasionId)
+        assertTrue(c.nameLine.contains("Маргарита, Росица и всички, които празнуват"), c.nameLine)
         card(c, "w28-nameday-card-long")
     }
 
-    /** Цветница — празник с най-много имена, и дълъг личен ред. */
-    @Test fun nameDayCardHolidayLong() {
-        val c = nameDayCard(LocalDate.of(2026, 4, 5), "За Цвети, Лили и Ива от цялото семейство")
-        assertTrue(c.nameLine.contains("Маргарита, Явор и Камелия"), c.nameLine)
-        card(c, "w28-nameday-card-holiday-long")
+    /** Слят чист имен ден с най-дългото заглавие (2026: Св. Валерия и Неделя на всички светии). */
+    @Test fun nameDayCardMerged() {
+        val c = nameDayCard(LocalDate.of(2026, 6, 7), "За кака Валя")
+        assertTrue(c.wish.startsWith("Св. мъченица Валерия · Неделя на всички светии — честит имен ден на Валери, Валерия, Панайот"), c.wish)
+        card(c, "w28-nameday-card-merged")
     }
 
     @Config(qualifiers = "en-w360dp-h640dp-xxhdpi")
     @Test fun nameDayCardEnglish() {
         val c = nameDayCard(LocalDate.of(2026, 12, 9), "For Grandma Ani")
         assertEquals("Happy name day!", c.title)
-        assertTrue(c.wish.startsWith("St Anne’s Day — happy name day to Anna, Ana, Ani, Anelia and Anka!"), c.wish)
+        assertTrue(c.wish.startsWith("St Anne’s Day — happy name day to Anna, Ana, Anelia, Aneta, Anya, Yana and everyone celebrating!"), c.wish)
         card(c, "w28-nameday-card-en")
     }
 

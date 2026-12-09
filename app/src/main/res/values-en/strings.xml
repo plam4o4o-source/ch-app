@@ -604,12 +604,14 @@
     <string name="na_push">Server notifications aren’t supported yet.</string>
     <string name="na_renew">Online renewals aren’t supported yet. Please ask at the library.</string>
     <string name="na_title">Not available yet</string>
+    <string name="nameday_all_names">All names (%1$d)</string>
+    <string name="nameday_all_names_hide">Hide the names</string>
     <string name="nameday_and">and</string>
     <string name="nameday_card_line">Happy name day to %1$s!</string>
     <string name="nameday_card_title">Happy name day!</string>
     <string name="nameday_card_wish">%1$s — happy name day to %2$s! Health and happiness, and may you carry your name with joy and pride.</string>
+    <string name="nameday_everyone">everyone celebrating</string>
     <string name="nameday_home_line">Name day: %1$s</string>
-    <string name="nameday_home_text">It’s the name day of %1$s. Happy name day!</string>
     <string name="news_empty">No news match this filter.</string>
     <string name="news_events_title">News and events</string>
     <string name="news_no_saved">You have no saved news yet.</string>

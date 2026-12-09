@@ -8,6 +8,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,13 +19,17 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.CardGiftcard
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +50,7 @@ import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequest
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
 import org.chyavorec.app.ui.share.GreetingComposerSheet
 import org.chyavorec.app.ui.share.ShareImageHost
+import org.chyavorec.app.ui.share.nameDayAllNames
 import org.chyavorec.app.ui.share.nameDayNames
 import org.chyavorec.app.ui.share.rememberShareImageState
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -86,7 +92,8 @@ private fun greetingTexts(o: Occasion): Pair<String, String>? {
     if (o.id == HolidayCalendar.NAMEDAY_ID) {
         val day = o.nameDay ?: return null
         val context = LocalContext.current
-        return day.feast(english = !Formatters.isBulgarian(context)) to stringResource(R.string.nameday_home_text, nameDayNames(context, day))
+        return day.feast(english = !Formatters.isBulgarian(context)) to
+            stringResource(R.string.nameday_card_line, nameDayNames(context, day, everyone = true))
     }
     val (title, text) = greetingRes(o.id) ?: return null
     return stringResource(title) to stringResource(text)
@@ -198,6 +205,11 @@ fun HolidayGreeting(
     val (title, text) = greetingTexts(occasion) ?: return
     val nameDay = occasion.nameDay?.takeIf { occasion.id != HolidayCalendar.NAMEDAY_ID && !decor.quiet }
     val namesLine = nameDay?.let { stringResource(R.string.nameday_home_line, nameDayNames(LocalContext.current, it)) }
+    // Всички имена от календара — само ако са повече от показаните.
+    val moreNames = occasion.nameDay?.takeIf { it.hasMore && !decor.quiet }
+    val allNames = moreNames?.let { nameDayAllNames(LocalContext.current, it) }
+    val allCount = moreNames?.all?.size ?: 0
+    var showAll by rememberSaveable(key) { mutableStateOf(false) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val link = occasion.link
     val gold = LocalExtendedColors.current.gold
@@ -248,6 +260,29 @@ fun HolidayGreeting(
                             namesLine, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(top = 2.dp),
                         )
+                    }
+                    if (allNames != null) {
+                        // „Всички имена (N)“: целият списък от календара — разгъва се на място (без анимация).
+                        if (showAll) {
+                            Text(
+                                allNames, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        }
+                        TextButton(
+                            onClick = { showAll = !showAll },
+                            contentPadding = PaddingValues(horizontal = 0.dp, vertical = 0.dp),
+                        ) {
+                            Text(
+                                if (showAll) stringResource(R.string.nameday_all_names_hide) else stringResource(R.string.nameday_all_names, allCount),
+                                style = MaterialTheme.typography.labelMedium,
+                            )
+                            Spacer(Modifier.width(2.dp))
+                            Icon(
+                                if (showAll) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown, null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                        }
                     }
                     if (link != null) {
                         Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {

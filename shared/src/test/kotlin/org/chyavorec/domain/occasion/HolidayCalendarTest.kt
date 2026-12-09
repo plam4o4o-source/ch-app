@@ -27,10 +27,10 @@ class HolidayCalendarTest {
         val liberation = decor(2026, 3, 3)
         assertEquals("liberation", liberation.greeting?.id)
         assertEquals(O.TRICOLOR, liberation.ornament)
-        val plain = decor(2026, 3, 10)
+        val plain = decor(2026, 3, 11)
         assertEquals(O.MARTENITSA, plain.ornament)
         assertNull(plain.greeting)
-        assertEquals(O.NONE, decor(2026, 4, 1).ornament)
+        assertEquals(O.NONE, decor(2026, 4, 3).ornament)
     }
 
     @Test fun memorialDaysAreQuiet() {
@@ -98,7 +98,10 @@ class HolidayCalendarTest {
         assertEquals("autumn", decor(2026, 9, 23).greeting?.id)
         assertEquals(E.LEAVES, decor(2026, 9, 23).effect)
         val winter = decor(2026, 12, 21)
-        assertEquals("winter", winter.greeting?.id)
+        // Слънцестоенето (21 декември) е и имен ден (Св. Юлиания): имения ден е по-важен от сезона, снегът остава.
+        assertEquals(HolidayCalendar.NAMEDAY_ID, winter.greeting?.id)
+        assertEquals("yuliania", winter.nameDay?.id)
+        assertTrue(HolidayCalendar.occasionsOn(LocalDate.of(2026, 12, 21)).any { it.id == "winter" })
         assertEquals(E.SNOW_STARS, winter.effect)
     }
 
@@ -170,7 +173,7 @@ class HolidayCalendarTest {
         assertEquals(E.FIREWORKS, sabor.effect)
         assertEquals(O.LAUREL_WREATH, sabor.ornament)
         assertEquals("Яворец", sabor.greeting?.link?.text)
-        assertTrue(decor(2026, 8, 30, site).isEmpty)
+        assertTrue(decor(2026, 8, 27, site).isEmpty)
         val quiet = decor(2026, 7, 1, site)
         assertTrue(quiet.quiet)
         assertFalse(decor(2027, 7, 1, site).quiet) // само през 2026

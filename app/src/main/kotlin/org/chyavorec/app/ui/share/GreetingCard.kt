@@ -101,7 +101,7 @@ internal object GreetingTexts {
             val day = o.nameDay ?: return null
             val english = !Formatters.isBulgarian(context)
             return context.getString(R.string.nameday_card_title) to
-                context.getString(R.string.nameday_card_wish, day.feast(english), nameDayNames(context, day))
+                context.getString(R.string.nameday_card_wish, day.feast(english), nameDayNames(context, day, everyone = true))
         }
         val (title, wish) = res(o.id) ?: return null
         return context.getString(title) to context.getString(wish)
@@ -111,13 +111,33 @@ internal object GreetingTexts {
     fun nameLine(context: Context, o: Occasion): String {
         val day = o.nameDay ?: return ""
         if (o.id == HolidayCalendar.NAMEDAY_ID || o.mood == OccasionMood.QUIET) return ""
-        return context.getString(R.string.nameday_card_line, nameDayNames(context, day))
+        return context.getString(R.string.nameday_card_line, nameDayNames(context, day, everyone = true))
+    }
+
+    /**
+     * За споделения текст: „Имен ден: …“ с всички имена от календара — само ако на картата не са
+     * всички (там са главните и „всички, които празнуват“); иначе "".
+     */
+    fun allNamesLine(context: Context, o: Occasion): String {
+        val day = o.nameDay ?: return ""
+        if (o.mood == OccasionMood.QUIET || !day.hasMore) return ""
+        return context.getString(R.string.nameday_home_line, nameDayAllNames(context, day))
     }
 }
 
-/** Имената на [day] на езика на интерфейса: „Анна, Ана и Ани“ / „Anna, Ana and Ani“. */
-internal fun nameDayNames(context: Context, day: NameDay): String =
-    NameDays.join(day.names(english = !Formatters.isBulgarian(context)), context.getString(R.string.nameday_and))
+/**
+ * Главните имена на [day] на езика на интерфейса: „Анна, Ана и Ани“ / „Anna, Ana and Ani“; с
+ * [everyone] и ако празнуват и други — „Анна, Ана, Ани и всички, които празнуват“.
+ */
+internal fun nameDayNames(context: Context, day: NameDay, everyone: Boolean = false): String {
+    val names = day.names(english = !Formatters.isBulgarian(context))
+    val list = if (everyone && day.hasMore) names + context.getString(R.string.nameday_everyone) else names
+    return NameDays.join(list, context.getString(R.string.nameday_and))
+}
+
+/** Всички имена на [day] от календара, на езика на интерфейса. */
+internal fun nameDayAllNames(context: Context, day: NameDay): String =
+    NameDays.join(day.all(english = !Formatters.isBulgarian(context)), context.getString(R.string.nameday_and))
 
 /**
  * Честитката (9:16): орнаментът на деня на златно сияние, заглавието, личният ред и пожеланието

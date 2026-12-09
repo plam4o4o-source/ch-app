@@ -604,12 +604,14 @@
     <string name="na_push">Сървърни известия още не се поддържат.</string>
     <string name="na_renew">Онлайн удължаване още не се поддържа. Попитай в библиотеката.</string>
     <string name="na_title">Все още не е достъпно</string>
+    <string name="nameday_all_names">Всички имена (%1$d)</string>
+    <string name="nameday_all_names_hide">Скрий имената</string>
     <string name="nameday_and">и</string>
     <string name="nameday_card_line">Честит имен ден на %1$s!</string>
     <string name="nameday_card_title">Честит имен ден!</string>
     <string name="nameday_card_wish">%1$s — честит имен ден на %2$s! Живи и здрави да сте и да носите името си с радост и гордост.</string>
+    <string name="nameday_everyone">всички, които празнуват</string>
     <string name="nameday_home_line">Имен ден: %1$s</string>
-    <string name="nameday_home_text">Имен ден имат %1$s. Честито!</string>
     <string name="news_empty">Няма новини по този критерий.</string>
     <string name="news_events_title">Новини и събития</string>
     <string name="news_no_saved">Все още нямаш запазени новини.</string>

@@ -78,6 +78,8 @@ fun GreetingComposerSheet(
     val (title, wish) = remember(occasion, context) { GreetingTexts.texts(context, occasion) } ?: return
     // Празник, който е и имен ден: ред с имената (на картата и в споделения текст).
     val nameLine = remember(occasion, context) { GreetingTexts.nameLine(context, occasion) }
+    // В споделения текст — и всички имена от календара (на картата са само главните).
+    val allNames = remember(occasion, context) { GreetingTexts.allNamesLine(context, occasion) }
     val line = rememberTextFieldState()
     var started by remember { mutableStateOf(false) }
     val busy = share.busy
@@ -89,7 +91,7 @@ fun GreetingComposerSheet(
             nameLine = nameLine,
             onShare = { card ->
                 started = true
-                val text = listOf(card.title, card.line, card.wish, card.nameLine, url).filter { it.isNotBlank() }.joinToString("\n")
+                val text = listOf(card.title, card.line, card.wish, card.nameLine, allNames, url).filter { it.isNotBlank() }.joinToString("\n")
                 share.share(ShareImageRequest(card, card.title, text))
             },
         )
