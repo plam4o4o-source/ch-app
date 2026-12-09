@@ -146,10 +146,12 @@ internal fun nameDayAllNames(context: Context, day: NameDay): String =
  */
 @Composable
 internal fun GreetingShareCard(card: ShareCard.Greeting) {
+    // С ред за имения ден текстът е повече — орнаментът е по-малък, за да остане въздух до долната шевица.
+    val compact = card.nameLine.isNotBlank()
     BrandCardFrame(card.format, card.url, background = GreetingBackground, motif = card.motif) {
         Spacer(Modifier.weight(0.35f))
         Box(
-            Modifier.fillMaxWidth().height(112.dp).drawWithCache {
+            Modifier.fillMaxWidth().height(if (compact) 84.dp else 112.dp).drawWithCache {
                 val r = size.height / 2f
                 val glow = Brush.radialGradient(
                     listOf(Brand.Gold.copy(alpha = 0.30f), Color.Transparent),
@@ -158,7 +160,7 @@ internal fun GreetingShareCard(card: ShareCard.Greeting) {
                 onDrawBehind { drawCircle(glow, radius = r * 1.15f) }
             },
             contentAlignment = Alignment.Center,
-        ) { GreetingArt(card.ornament, card.motif) }
+        ) { GreetingArt(card.ornament, card.motif, scale = if (compact) ART_SCALE_COMPACT else ART_SCALE) }
         Spacer(Modifier.height(8.dp))
         CardLabel(stringResource(R.string.greeting_card_label), modifier = Modifier.align(Alignment.CenterHorizontally))
         Spacer(Modifier.height(8.dp))
@@ -188,6 +190,7 @@ internal fun GreetingShareCard(card: ShareCard.Greeting) {
                 card.nameLine, style = sans(13.sp, Brand.GoldLight, FontWeight.SemiBold).copy(lineHeight = 19.sp), maxLines = 4,
                 overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
             )
+            Spacer(Modifier.height(12.dp))
         }
         Spacer(Modifier.weight(0.65f))
     }
@@ -195,11 +198,11 @@ internal fun GreetingShareCard(card: ShareCard.Greeting) {
 
 /** Орнаментът на деня в голям размер (плътността се увеличава — линиите остават пропорционални); без орнамент — мотив от шевица. */
 @Composable
-private fun GreetingArt(ornament: OccasionOrnament, motif: org.chyavorec.app.ui.theme.ShevitsaMotif) {
+private fun GreetingArt(ornament: OccasionOrnament, motif: org.chyavorec.app.ui.theme.ShevitsaMotif, scale: Float) {
     val base = LocalDensity.current
-    val scaled = Density(base.density * ART_SCALE, 1f)
+    val scaled = Density(base.density * scale, 1f)
     when (ornament) {
-        OccasionOrnament.NONE -> Canvas(Modifier.size(96.dp).clearAndSetSemantics { }) {
+        OccasionOrnament.NONE -> Canvas(Modifier.size(96.dp * (scale / ART_SCALE)).clearAndSetSemantics { }) {
             val s = size.minDimension
             val ring = Stroke(1.2.dp.toPx())
             drawCircle(Brand.Gold.copy(alpha = 0.7f), radius = s / 2f, style = ring)
@@ -234,3 +237,4 @@ private fun GreetingDivider(modifier: Modifier = Modifier) {
 }
 
 private const val ART_SCALE = 3.5f
+private const val ART_SCALE_COMPACT = 2.6f
