@@ -41,7 +41,7 @@ _W21 = {
 "greeting_title_labour": ("Честит 1 май!", "Happy 1 May!"),
 "greeting_wish_labour": ("Честит празник на всички, които работят с ръце, ум и сърце!", "Happy holiday to everyone who works with hands, mind and heart!"),
 "greeting_title_gergyovden": ("Честит Гергьовден!", "Happy St George’s Day!"),
-"greeting_wish_gergyovden": ("Здраве, сила и берекет! Честит имен ден на Георги, Гергана и всички, които празнуват.", "Health, strength and abundance! Happy name day to Georgi, Gergana and everyone celebrating."),
+"greeting_wish_gergyovden": ("Здраве, сила и берекет! Нека пролетта е щедра, а трапезата — богата.", "Health, strength and abundance! May spring be generous and the table rich."),
 "greeting_title_may24": ("Честит 24 май!", "Happy 24 May!"),
 "greeting_wish_may24": ("Честит празник на българската азбука, на просветата и културата!", "Happy day of the Bulgarian alphabet, of education and culture!"),
 "greeting_title_unification": ("Честито Съединение!", "Happy Unification Day!"),
@@ -65,7 +65,7 @@ _W21 = {
 "greeting_title_children_day": ("Честит Ден на детето!", "Happy Children’s Day!"),
 "greeting_wish_children_day": ("Усмивки, игри, приказки и много обич за всички деца!", "Smiles, games, stories and lots of love for all children!"),
 "greeting_title_jordan": ("Честит Йордановден!", "Happy Epiphany!"),
-"greeting_wish_jordan": ("Богоявление Господне. Здраве и благослов за вас и близките ви! Честит имен ден на всички, които празнуват.", "The Epiphany of the Lord. Health and blessings to you and your loved ones! Happy name day to everyone celebrating."),
+"greeting_wish_jordan": ("Богоявление Господне. Здраве и благослов за вас и близките ви!", "The Epiphany of the Lord. Health and blessings to you and your loved ones!"),
 "greeting_title_babinden": ("Честит Бабинден!", "Happy Babinden!"),
 "greeting_wish_babinden": ("Здраве и дълги години на всички баби и майки — с почит и обич!", "Health and long years to all grandmothers and mothers — with respect and love!"),
 "greeting_title_trifon": ("Наздраве за Трифон Зарезан!", "Cheers for Trifon Zarezan!"),
@@ -73,23 +73,23 @@ _W21 = {
 "greeting_title_baba_marta": ("Честита Баба Марта!", "Happy Baba Marta!"),
 "greeting_wish_baba_marta": ("Бъдете здрави и честити! Нека мартеницата ви донесе здраве, късмет и усмивки.", "Be healthy and happy! May the martenitsa bring you health, luck and smiles."),
 "greeting_title_lazarovden": ("Честит Лазаровден!", "Happy Lazarus Day!"),
-"greeting_wish_lazarovden": ("Нека песента на лазарките донесе здраве и берекет. Честит имен ден на Лазар, Лазарина и всички, които празнуват!", "May the song of the Lazarki bring health and abundance. Happy name day to Lazar, Lazarina and everyone celebrating!"),
+"greeting_wish_lazarovden": ("Нека песента на лазарките донесе здраве, обич и берекет във всеки дом.", "May the song of the Lazarki bring health, love and abundance to every home."),
 "greeting_title_tsvetnitsa": ("Честита Цветница!", "Happy Palm Sunday!"),
-"greeting_wish_tsvetnitsa": ("Нека домът ви разцъфти от здраве и радост. Честит имен ден на всички с имена на цветя!", "May your home bloom with health and joy. Happy name day to everyone named after a flower!"),
+"greeting_wish_tsvetnitsa": ("Нека домът ви разцъфти от здраве и радост, а пролетта е светла и топла.", "May your home bloom with health and joy, and may spring be bright and warm."),
 "greeting_title_forgiveness": ("Сирни заговезни", "Forgiveness Sunday"),
 "greeting_wish_forgiveness": ("Простено да ти е! Нека започнем наново — със светло сърце и мир в душата.", "You are forgiven! May we begin anew — with a bright heart and peace in the soul."),
 "greeting_title_ascension": ("Честит Спасовден!", "Happy Ascension Day!"),
-"greeting_wish_ascension": ("Възнесение Господне. Здраве и благослов! Честит имен ден на всички, които празнуват.", "The Ascension of the Lord. Health and blessings! Happy name day to everyone celebrating."),
+"greeting_wish_ascension": ("Възнесение Господне. Здраве, мир и благослов за вас и близките ви!", "The Ascension of the Lord. Health, peace and blessings to you and your loved ones!"),
 "greeting_title_enyovden": ("Честит Еньовден!", "Happy Enyovden!"),
 "greeting_wish_enyovden": ("Нека билките и утринната роса ви дарят със здраве и сила през цялата година.", "May the herbs and the morning dew give you health and strength all year."),
 "greeting_title_ilinden": ("Честит Илинден!", "Happy St Elijah’s Day!"),
-"greeting_wish_ilinden": ("Честит имен ден на Илия, Илияна и всички, които празнуват! Здраве и берекет.", "Happy name day to Iliya, Iliyana and everyone celebrating! Health and abundance."),
+"greeting_wish_ilinden": ("Свети Илия да пази нивите и домовете ви! Здраве и берекет.", "May St Elijah keep your fields and homes! Health and abundance."),
 "greeting_title_assumption": ("Честита Голяма Богородица!", "Happy Dormition Day!"),
-"greeting_wish_assumption": ("Успение на Пресвета Богородица. Здраве и благодат! Честит имен ден на Мария, Мариана и всички, които празнуват.", "The Dormition of the Most Holy Mother of God. Health and grace! Happy name day to Maria, Mariana and everyone celebrating."),
+"greeting_wish_assumption": ("Успение на Пресвета Богородица. Здраве, мир и благодат за вас и близките ви!", "The Dormition of the Most Holy Mother of God. Health, peace and grace to you and your loved ones!"),
 "greeting_title_dimitrovden": ("Честит Димитровден!", "Happy St Demetrius’ Day!"),
-"greeting_wish_dimitrovden": ("Честит имен ден на Димитър, Димитрина, Митко и всички, които празнуват! Здраве и берекет.", "Happy name day to Dimitar, Dimitrina, Mitko and everyone celebrating! Health and abundance."),
+"greeting_wish_dimitrovden": ("Здраве и берекет! Нека есента е щедра, а зимата — мека и спокойна.", "Health and abundance! May autumn be generous and winter mild and peaceful."),
 "greeting_title_nikulden": ("Честит Никулден!", "Happy St Nicholas’ Day!"),
-"greeting_wish_nikulden": ("Честит имен ден на Никола, Николай, Николина и всички, които празнуват! Спокойни води и богата трапеза.", "Happy name day to Nikola, Nikolay, Nikolina and everyone celebrating! Calm waters and a rich table."),
+"greeting_wish_nikulden": ("Спокойни води и богата трапеза! Нека свети Никола пази дома ви.", "Calm waters and a rich table! May St Nicholas keep your home safe."),
 "greeting_title_ignazhden": ("Честит Игнажден!", "Happy Ignazhden!"),
 "greeting_wish_ignazhden": ("Започват коледните празници. Нека първият гост донесе късмет и берекет в дома ви!", "The Christmas season begins. May your first guest bring luck and abundance to your home!"),
 # Закачане на пряк път на началния екран.
@@ -1536,10 +1536,27 @@ P = {
 "event_in_days": (("след %1$d ден", "след %1$d дни"), ("in %1$d day", "in %1$d days")),
 "event_days_ago": (("преди %1$d ден", "преди %1$d дни"), ("%1$d day ago", "%1$d days ago")),
 }
+# Вълна 28 „namedays“: именните дни — поздрав на „Начало“ и честитка (имената идват от NameDays в shared;
+# на английски са на латиница). Празничните пожелания с имен ден вече не изброяват имената — на картата
+# има отделен ред с тях (nameday_card_line).
+_W28_NAMEDAYS = {
+# Между последните две имена: „Анна, Ана и Ани“.
+"nameday_and": ("и", "and"),
+# Чист имен ден (без празник): заглавието е празникът (Анинден), %1$s — имената.
+"nameday_home_text": ("Имен ден имат %1$s. Честито!", "It’s the name day of %1$s. Happy name day!"),
+# Празник и имен ден: ред под текста на празника.
+"nameday_home_line": ("Имен ден: %1$s", "Name day: %1$s"),
+"nameday_card_title": ("Честит имен ден!", "Happy name day!"),
+# %1$s — празникът (Анинден), %2$s — имената.
+"nameday_card_wish": ("%1$s — честит имен ден на %2$s! Живи и здрави да сте и да носите името си с радост и гордост.", "%1$s — happy name day to %2$s! Health and happiness, and may you carry your name with joy and pride."),
+# Празник и имен ден: допълнителният ред на картата.
+"nameday_card_line": ("Честит имен ден на %1$s!", "Happy name day to %1$s!"),
+}
 S.update(_W21)
 S.update(_W26_MY)
 S.update(_W27_HOURS)
 S.update(_W27_JOIN)
+S.update(_W28_NAMEDAYS)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

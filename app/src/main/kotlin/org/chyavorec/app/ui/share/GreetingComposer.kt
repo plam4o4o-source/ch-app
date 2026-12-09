@@ -76,6 +76,8 @@ fun GreetingComposerSheet(
 ) {
     val context = LocalContext.current
     val (title, wish) = remember(occasion, context) { GreetingTexts.texts(context, occasion) } ?: return
+    // Празник, който е и имен ден: ред с имената (на картата и в споделения текст).
+    val nameLine = remember(occasion, context) { GreetingTexts.nameLine(context, occasion) }
     val line = rememberTextFieldState()
     var started by remember { mutableStateOf(false) }
     val busy = share.busy
@@ -84,9 +86,10 @@ fun GreetingComposerSheet(
     AppBottomSheet(onDismissRequest = onDismiss) {
         GreetingComposerBody(
             title = title, wish = wish, occasionId = occasion.id, ornament = ornament, motif = motif, url = url, line = line, busy = busy,
+            nameLine = nameLine,
             onShare = { card ->
                 started = true
-                val text = listOf(card.title, card.line, card.wish, url).filter { it.isNotBlank() }.joinToString("\n")
+                val text = listOf(card.title, card.line, card.wish, card.nameLine, url).filter { it.isNotBlank() }.joinToString("\n")
                 share.share(ShareImageRequest(card, card.title, text))
             },
         )
@@ -106,10 +109,11 @@ fun GreetingComposerBody(
     busy: Boolean,
     onShare: (ShareCard.Greeting) -> Unit,
     modifier: Modifier = Modifier,
+    nameLine: String = "",
 ) {
     val clean = GreetingCards.sanitizeLine(line.text.toString())
-    val card = remember(occasionId, title, wish, clean, ornament, motif, url) {
-        ShareCard.Greeting(occasionId, title, wish, clean, ornament, motif, url)
+    val card = remember(occasionId, title, wish, clean, ornament, motif, url, nameLine) {
+        ShareCard.Greeting(occasionId, title, wish, clean, ornament, motif, url, nameLine)
     }
     // Празните знаци (поставен нов ред) стават интервал; непозволените (емоджита, символи) не се приемат.
     val input = remember { limitedInput(GreetingCards.MAX_LINE, map = { if (it.isWhitespace()) ' ' else it }, keep = GreetingCards::isAllowed) }
@@ -160,7 +164,7 @@ private fun GreetingPreview(card: ShareCard.Greeting, previewWidth: androidx.com
     val height = previewWidth * (card.format.heightPx.toFloat() / card.format.widthPx)
     val screen = LocalDensity.current
     val shape = RoundedCornerShape(12.dp)
-    val description = stringResource(R.string.greeting_preview_cd, card.title, listOf(card.line, card.wish).filter { it.isNotBlank() }.joinToString(". "))
+    val description = stringResource(R.string.greeting_preview_cd, card.title, listOf(card.line, card.wish, card.nameLine).filter { it.isNotBlank() }.joinToString(". "))
     Box(
         Modifier.size(previewWidth, height).clip(shape).border(1.dp, Brand.Gold.copy(alpha = 0.6f), shape).clearAndSetSemantics { contentDescription = description },
     ) {

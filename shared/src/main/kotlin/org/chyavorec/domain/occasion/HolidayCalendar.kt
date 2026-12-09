@@ -13,8 +13,12 @@ import java.time.MonthDay
  *
  * Важност (по-високото печели): паметни дни 100 → Великден 90 → 24 май 85 →
  * официални празници 80 → празници от сайта 75 → дни на книгата 60 → народни
- * празници 50 → начало на сезон 40 → периоди без поздрав (мартеничка, яйца,
- * сняг, листа, цветчета) 10–21.
+ * празници 50 → имен ден 45 → начало на сезон 40 → периоди без поздрав (мартеничка,
+ * яйца, сняг, листа, цветчета) 10–21.
+ *
+ * Именни дни ([NameDays]): в ден без празничен поздрав има собствен поздрав („nameday“,
+ * с венче от цветя); в празник поздравът остава на празника, а имената вървят с него
+ * ([Occasion.nameDay]). Тихите дни (паметни, Разпети петък) остават тихи — без имена.
  */
 object HolidayCalendar {
     const val MEMORIAL = 100
@@ -24,6 +28,7 @@ object HolidayCalendar {
     const val SITE = 75
     const val BOOKS = 60
     const val FOLK = 50
+    const val NAMEDAY = 45
     const val SEASON = 40
 
     /** Всички поводи за [date] — най-важният първи. [site] са празниците от сайта. */
@@ -34,8 +39,28 @@ object HolidayCalendar {
         seasons(date, list)
         periods(date, list)
         site.filter { it.matches(date) }.mapTo(list) { it.occasion }
+        nameDays(date, list)
         return list.sortedByDescending { it.priority }
     }
+
+    /**
+     * Именният ден: ако няма по-важен поздрав — собствен повод „nameday“; иначе имената се
+     * закачат за веселите поводи с поздрав (празник, сезон, празник от сайта). Тих повод с
+     * поздрав (паметен ден, Разпети петък, тих празник от сайта) прави целия ден тих — без имена.
+     */
+    private fun nameDays(date: LocalDate, out: MutableList<Occasion>) {
+        val nameDay = NameDays.on(date) ?: return
+        if (out.filter { it.greeting }.maxByOrNull { it.priority }?.mood == OccasionMood.QUIET) return
+        for (i in out.indices) {
+            if (out[i].greeting) out[i] = out[i].copy(nameDay = nameDay)
+        }
+        if (out.none { it.greeting && it.priority > NAMEDAY }) {
+            out += Occasion(NAMEDAY_ID, NAMEDAY, ornament = O.FLOWER_WREATH, nameDay = nameDay)
+        }
+    }
+
+    /** Поводът на чистия имен ден (без празник): текстовете се правят от имената. */
+    const val NAMEDAY_ID = "nameday"
 
     /**
      * Украсата за деня: ефектът, орнаментът и поздравът идват всеки от най-важния

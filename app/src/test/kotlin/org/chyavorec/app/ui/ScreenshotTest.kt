@@ -207,6 +207,35 @@ class ScreenshotTest {
         shot("22-home-baba-marta")
     }
 
+    /** Чист имен ден (вълна 28): поздравът е Анинден — кой празнува, с „Изпрати честитка“; празникът от Патриаршията го няма. */
+    private fun homeAninden(mode: ThemeMode, name: String) {
+        launch(mode, now = "2026-12-09T09:00:00Z")
+        waitFor("Анинден")
+        waitFor("45-ти")
+        shown("Анинден")
+        shown("Имен ден имат Анна, Ана, Ани, Анелия и Анка. Честито!")
+        compose.waitUntil(10_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Изпрати честитка")).fetchSemanticsNodes().isNotEmpty() }
+        if (compose.onAllNodes(hasText("Йоан Богослов", substring = true)).fetchSemanticsNodes().isNotEmpty()) {
+            throw AssertionError("при показан поздрав празникът за деня е излишен")
+        }
+        shot(name)
+    }
+
+    @Test fun homeNameDay() = homeAninden(ThemeMode.LIGHT, "w28-nameday-home")
+
+    @Test fun homeNameDayDark() = homeAninden(ThemeMode.DARK, "w28-nameday-home-dark")
+
+    /** Празник и имен ден: поздравът на Никулден остава, под него — ред с имената. */
+    @Test fun homeHolidayNameDay() {
+        launch(now = "2026-12-06T09:00:00Z")
+        waitFor("Честит Никулден!")
+        waitFor("45-ти")
+        shown("Честит Никулден!")
+        shown("Имен ден: Никола, Николай, Николина, Нина и Никол")
+        compose.waitUntil(10_000) { compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Изпрати честитка")).fetchSemanticsNodes().isNotEmpty() }
+        shot("w28-nameday-home-holiday")
+    }
+
     @Test fun homeDark() {
         launch(ThemeMode.DARK)
         waitFor("45-ти")

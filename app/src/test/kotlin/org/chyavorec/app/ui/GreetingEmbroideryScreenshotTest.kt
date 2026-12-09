@@ -33,14 +33,19 @@ import org.chyavorec.app.ui.screens.embroidery.EmbroideryEditor
 import org.chyavorec.app.ui.screens.embroidery.EmbroideryScaffold
 import org.chyavorec.app.ui.screens.embroidery.EmbroideryTemplate
 import org.chyavorec.app.ui.share.GreetingComposerBody
+import org.chyavorec.app.ui.share.GreetingTexts
 import org.chyavorec.app.ui.share.ShareCard
 import org.chyavorec.app.ui.share.ShareCardContent
 import org.chyavorec.app.ui.theme.ChitalishteTheme
+import org.chyavorec.app.ui.theme.ShevitsaCalendar
 import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.domain.embroidery.Symmetry
 import org.chyavorec.domain.occasion.GreetingCards
+import org.chyavorec.domain.occasion.HolidayCalendar
 import org.chyavorec.domain.occasion.OccasionOrnament
+import androidx.test.core.app.ApplicationProvider
+import java.time.LocalDate
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -129,6 +134,85 @@ class GreetingCardScreenshotTest {
     @Test fun composerDarkLargeFont() {
         compose.setContent { Composer(dark = true, scale = 1.6f, text = "За баба Мария и дядо Иван") }
         save("greet-06-composer-dark-large")
+    }
+
+    // Вълна 28: именните дни — картата с текстовете от приложението (както в редактора), за [date].
+    private fun nameDayCard(date: LocalDate, line: String): ShareCard.Greeting {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val decor = HolidayCalendar.decorFor(date)
+        val o = decor.greeting!!
+        assertTrue(GreetingCards.available(decor), "$date")
+        val (title, wish) = GreetingTexts.texts(context, o)!!
+        return ShareCard.Greeting(
+            o.id, title, wish, GreetingCards.sanitizeLine(line), decor.ornament, ShevitsaCalendar.motifFor(date), url,
+            GreetingTexts.nameLine(context, o),
+        )
+    }
+
+    @Test fun nameDayCardAninden() {
+        val c = nameDayCard(LocalDate.of(2026, 12, 9), "За баба Ани")
+        assertEquals("Честит имен ден!", c.title)
+        assertEquals(
+            "Анинден — честит имен ден на Анна, Ана, Ани, Анелия и Анка! Живи и здрави да сте и да носите името си с радост и гордост.",
+            c.wish,
+        )
+        assertEquals("", c.nameLine)
+        assertEquals(OccasionOrnament.FLOWER_WREATH, c.ornament)
+        card(c, "w28-nameday-card")
+    }
+
+    /** Празник и имен ден: картата на Никулден и под пожеланието — ред с имената. */
+    @Test fun nameDayCardHoliday() {
+        val c = nameDayCard(LocalDate.of(2026, 12, 6), "За дядо Никола")
+        assertEquals("Честит Никулден!", c.title)
+        assertEquals("Честит имен ден на Никола, Николай, Николина, Нина и Никол!", c.nameLine)
+        card(c, "w28-nameday-card-holiday")
+    }
+
+    /** Най-дългият чист имен ден (17 септември) с дълъг личен ред — нищо не се изрязва. */
+    @Test fun nameDayCardLong() {
+        val c = nameDayCard(LocalDate.of(2026, 9, 17), "За леля Вяра, кака Надя и баба Люба — с много обич")
+        card(c, "w28-nameday-card-long")
+    }
+
+    /** Цветница — празник с най-много имена, и дълъг личен ред. */
+    @Test fun nameDayCardHolidayLong() {
+        val c = nameDayCard(LocalDate.of(2026, 4, 5), "За Цвети, Лили и Ива от цялото семейство")
+        assertTrue(c.nameLine.contains("Маргарита, Явор и Камелия"), c.nameLine)
+        card(c, "w28-nameday-card-holiday-long")
+    }
+
+    @Config(qualifiers = "en-w360dp-h640dp-xxhdpi")
+    @Test fun nameDayCardEnglish() {
+        val c = nameDayCard(LocalDate.of(2026, 12, 9), "For Grandma Ani")
+        assertEquals("Happy name day!", c.title)
+        assertTrue(c.wish.startsWith("St Anne’s Day — happy name day to Anna, Ana, Ani, Anelia and Anka!"), c.wish)
+        card(c, "w28-nameday-card-en")
+    }
+
+    @Composable
+    private fun NameDayComposer(card: ShareCard.Greeting, dark: Boolean, text: String) {
+        ChitalishteTheme(mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT) {
+            androidx.compose.material3.Surface(Modifier.fillMaxSize().testTag("card"), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                val line = rememberTextFieldState(text)
+                GreetingComposerBody(
+                    card.title, card.wish, card.occasionId, card.ornament, card.motif, url, line, busy = false, onShare = {},
+                    nameLine = card.nameLine,
+                )
+            }
+        }
+    }
+
+    @Test fun nameDayComposer() {
+        val c = nameDayCard(LocalDate.of(2026, 12, 9), "")
+        compose.setContent { NameDayComposer(c, dark = false, text = "За баба Ани") }
+        save("w28-nameday-composer")
+    }
+
+    @Test fun nameDayComposerHolidayDark() {
+        val c = nameDayCard(LocalDate.of(2026, 12, 6), "")
+        compose.setContent { NameDayComposer(c, dark = true, text = "За дядо Никола") }
+        save("w28-nameday-composer-holiday-dark")
     }
 }
 

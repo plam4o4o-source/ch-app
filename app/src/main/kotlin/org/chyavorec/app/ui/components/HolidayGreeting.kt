@@ -45,6 +45,7 @@ import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequest
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
 import org.chyavorec.app.ui.share.GreetingComposerSheet
 import org.chyavorec.app.ui.share.ShareImageHost
+import org.chyavorec.app.ui.share.nameDayNames
 import org.chyavorec.app.ui.share.rememberShareImageState
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.ShevitsaCalendar
@@ -71,7 +72,10 @@ fun rememberDayDecor(site: List<SiteOccasion>, today: LocalDate = rememberToday(
     return remember(enabled, today, site) { if (enabled) HolidayCalendar.decorFor(today, site) else DayDecor.NONE }
 }
 
-/** Текстовете на поздрава: заглавие и ред под него. */
+/**
+ * Текстовете на поздрава: заглавие и ред под него. Чистият имен ден: заглавието е празникът
+ * („Анинден“), а редът — кой има имен ден.
+ */
 @Composable
 private fun greetingTexts(o: Occasion): Pair<String, String>? {
     o.custom?.let { c ->
@@ -79,18 +83,28 @@ private fun greetingTexts(o: Occasion): Pair<String, String>? {
         val en = c.titleEn
         return if (bg || en == null) c.titleBg to c.textBg else en to (c.textEn ?: "")
     }
+    if (o.id == HolidayCalendar.NAMEDAY_ID) {
+        val day = o.nameDay ?: return null
+        val context = LocalContext.current
+        return day.feast(english = !Formatters.isBulgarian(context)) to stringResource(R.string.nameday_home_text, nameDayNames(context, day))
+    }
     val (title, text) = greetingRes(o.id) ?: return null
     return stringResource(title) to stringResource(text)
 }
 
+/** Има ли поводът текст за поздрав (готов, от сайта или — при чист имен ден — от имената). */
+private fun hasGreetingText(o: Occasion): Boolean =
+    o.custom != null || greetingRes(o.id) != null || (o.id == HolidayCalendar.NAMEDAY_ID && o.nameDay != null)
+
 /**
  * Заглавието на най-важния празник или повод на [date] (за листа на събитие) или `null`, ако
- * денят е обикновен. Периодите без поздрав (мартеничка, сняг…) не се броят.
+ * денят е обикновен. Периодите без поздрав (мартеничка, сняг…) не се броят; чистият имен ден
+ * дава празника си („Анинден“).
  */
 @Composable
 fun rememberOccasionTitle(date: LocalDate): String? {
     val occasion = remember(date) {
-        HolidayCalendar.occasionsOn(date).firstOrNull { it.greeting && (it.custom != null || greetingRes(it.id) != null) }
+        HolidayCalendar.occasionsOn(date).firstOrNull { it.greeting && hasGreetingText(it) }
     }
     return occasion?.let { greetingTexts(it)?.first }
 }
@@ -141,7 +155,7 @@ private fun greetingRes(id: String): Pair<Int, Int>? = when (id) {
  */
 fun isGreetingShown(decor: DayDecor, dismissed: String?, today: LocalDate): Boolean {
     val o = decor.greeting ?: return false
-    if (o.custom == null && greetingRes(o.id) == null) return false
+    if (!hasGreetingText(o)) return false
     return dismissed != null && dismissed != "$today|${o.id}"
 }
 
@@ -159,7 +173,12 @@ fun rememberDismissedOccasion(): String? {
  * натискането отваря подходящите книги. В паметни дни ([quiet]) е в приглушени цветове.
  * „Изпрати честитка“ е кръгъл бутон с иконка отдясно (48 dp, с етикет за TalkBack), не цял
  * ред — в празник над въртележката има и без това герб, орнамент и шевица. Празникът за деня
- * (имен ден) тук не се показва: в празник е излишен ред, в обикновен ден е под търсенето.
+ * от календара на Патриаршията тук не се показва: в празник е излишен ред, в обикновен ден е
+ * под търсенето.
+ *
+ * Именни дни: в чист имен ден поздравът е самият имен ден („Анинден“ — кой празнува); в празник,
+ * който е и имен ден, под текста на празника има ред „Имен ден: Никола, Николай…“. „Изпрати
+ * честитка“ е и в двата случая.
  *
  * [dismissed] — скритият днес поздрав (`null` = още не е прочетен); началният екран го
  * държи в своя ViewModel, за да е известен още в първия кадър. Ако стане известен по-късно,
@@ -177,6 +196,8 @@ fun HolidayGreeting(
     val container = LocalAppContainer.current
     val key = "$today|${occasion.id}"
     val (title, text) = greetingTexts(occasion) ?: return
+    val nameDay = occasion.nameDay?.takeIf { occasion.id != HolidayCalendar.NAMEDAY_ID && !decor.quiet }
+    val namesLine = nameDay?.let { stringResource(R.string.nameday_home_line, nameDayNames(LocalContext.current, it)) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
     val link = occasion.link
     val gold = LocalExtendedColors.current.gold
@@ -220,6 +241,13 @@ fun HolidayGreeting(
                     Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
                     if (text.isNotEmpty()) {
                         Text(text, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    if (namesLine != null) {
+                        // Празник, който е и имен ден: кой празнува — кратък ред под текста на празника.
+                        Text(
+                            namesLine, style = MaterialTheme.typography.bodySmall, fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.padding(top = 2.dp),
+                        )
                     }
                     if (link != null) {
                         Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {

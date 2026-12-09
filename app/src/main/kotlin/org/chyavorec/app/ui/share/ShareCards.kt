@@ -131,6 +131,8 @@ sealed interface ShareCard {
         val ornament: org.chyavorec.domain.occasion.OccasionOrnament,
         val motif: ShevitsaMotif,
         override val url: String,
+        /** Празник, който е и имен ден: „Честит имен ден на Никола, Николай…!“ (иначе празно). */
+        val nameLine: String = "",
     ) : ShareCard {
         override val format get() = ShareFormat.STORY
         override val photoUrl: String? get() = null

@@ -37,7 +37,11 @@ import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.domain.occasion.GreetingCards
+import org.chyavorec.domain.occasion.HolidayCalendar
+import org.chyavorec.domain.occasion.NameDay
+import org.chyavorec.domain.occasion.NameDays
 import org.chyavorec.domain.occasion.Occasion
+import org.chyavorec.domain.occasion.OccasionMood
 import org.chyavorec.domain.occasion.OccasionOrnament
 
 /** Бордо картата на честитката — по-светло горе, по-тъмно долу (фирменият фон на другите карти е мастилен). */
@@ -83,21 +87,42 @@ internal object GreetingTexts {
         else -> null
     }
 
-    /** Празниците от сайта носят собствен текст (на английски — ако е даден, иначе на български). */
+    /**
+     * Празниците от сайта носят собствен текст (на английски — ако е даден, иначе на български).
+     * Чистият имен ден: „Честит имен ден!“ и пожелание с празника и имената.
+     */
     fun texts(context: Context, o: Occasion): Pair<String, String>? {
         o.custom?.let { c ->
             val bg = Formatters.isBulgarian(context)
             val en = c.titleEn
             return if (bg || en == null) c.titleBg to c.textBg else en to (c.textEn ?: "")
         }
+        if (o.id == HolidayCalendar.NAMEDAY_ID) {
+            val day = o.nameDay ?: return null
+            val english = !Formatters.isBulgarian(context)
+            return context.getString(R.string.nameday_card_title) to
+                context.getString(R.string.nameday_card_wish, day.feast(english), nameDayNames(context, day))
+        }
         val (title, wish) = res(o.id) ?: return null
         return context.getString(title) to context.getString(wish)
     }
+
+    /** Празник, който е и имен ден: допълнителният ред „Честит имен ден на …!“; иначе "". */
+    fun nameLine(context: Context, o: Occasion): String {
+        val day = o.nameDay ?: return ""
+        if (o.id == HolidayCalendar.NAMEDAY_ID || o.mood == OccasionMood.QUIET) return ""
+        return context.getString(R.string.nameday_card_line, nameDayNames(context, day))
+    }
 }
+
+/** Имената на [day] на езика на интерфейса: „Анна, Ана и Ани“ / „Anna, Ana and Ani“. */
+internal fun nameDayNames(context: Context, day: NameDay): String =
+    NameDays.join(day.names(english = !Formatters.isBulgarian(context)), context.getString(R.string.nameday_and))
 
 /**
  * Честитката (9:16): орнаментът на деня на златно сияние, заглавието, личният ред и пожеланието
  * на бордо фон със златна рамка. Личният ред се свива според дължината и е най-много на два реда.
+ * В празник, който е и имен ден, под пожеланието има ред с имената ([ShareCard.Greeting.nameLine]).
  */
 @Composable
 internal fun GreetingShareCard(card: ShareCard.Greeting) {
@@ -136,6 +161,14 @@ internal fun GreetingShareCard(card: ShareCard.Greeting) {
             card.wish, style = sans(15.sp, Paper.copy(alpha = 0.92f)).copy(lineHeight = 22.sp), maxLines = 7, overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
         )
+        if (card.nameLine.isNotBlank()) {
+            // Празник, който е и имен ден: имената — по-дребно, в злато, под пожеланието.
+            Spacer(Modifier.height(10.dp))
+            Text(
+                card.nameLine, style = sans(13.sp, Brand.GoldLight, FontWeight.SemiBold).copy(lineHeight = 19.sp), maxLines = 4,
+                overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth(),
+            )
+        }
         Spacer(Modifier.weight(0.65f))
     }
 }

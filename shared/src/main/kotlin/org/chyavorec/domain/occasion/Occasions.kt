@@ -85,6 +85,8 @@ data class CustomGreeting(val titleBg: String, val textBg: String, val titleEn: 
 /**
  * Един повод за деня. [id] е ключът на текстовете в приложението
  * (`occ_<id>_title`/`occ_<id>_text`); при празниците от сайта текстът е в [custom].
+ * [nameDay] — именният ден на датата, ако има: при повода „nameday“ той е самият поздрав,
+ * при празник поздравът е на празника, а имената са допълнителен ред.
  */
 data class Occasion(
     val id: String,
@@ -96,6 +98,7 @@ data class Occasion(
     val greeting: Boolean = true,
     val link: OccasionLink? = null,
     val custom: CustomGreeting? = null,
+    val nameDay: NameDay? = null,
 )
 
 /**
@@ -110,6 +113,9 @@ data class DayDecor(
     val quiet: Boolean = false,
 ) {
     val isEmpty: Boolean get() = effect == OccasionEffect.NONE && ornament == OccasionOrnament.NONE && greeting == null
+
+    /** Именният ден, който поздравът носи (в тих ден — никога). */
+    val nameDay: NameDay? get() = greeting?.nameDay
 
     companion object {
         val NONE = DayDecor()

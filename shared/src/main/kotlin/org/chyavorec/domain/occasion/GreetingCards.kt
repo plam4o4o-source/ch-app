@@ -9,15 +9,16 @@ object GreetingCards {
     const val MAX_LINE = 60
 
     /**
-     * Поводите с готови текстове за картичка (виж `greeting_*` в приложението). Паметните
-     * дни (Левски, Ботев) и Разпети петък нямат: честитка в такъв ден е неуместна.
+     * Поводите с готови текстове за картичка (виж `greeting_*` в приложението; за имен ден —
+     * `nameday_*` с имената). Паметните дни (Левски, Ботев) и Разпети петък нямат: честитка в
+     * такъв ден е неуместна.
      */
     val IDS: Set<String> = setOf(
         "spring", "summer", "autumn", "winter", "new_year", "liberation", "labour", "gergyovden", "may24",
         "unification", "independence", "easter", "christmas_eve", "christmas", "levski_birth", "enlighteners",
         "children_book", "book_day", "children_day", "jordan", "babinden", "trifon", "baba_marta", "lazarovden",
         "tsvetnitsa", "forgiveness", "ascension", "enyovden", "ilinden", "assumption", "dimitrovden", "nikulden",
-        "ignazhden",
+        "ignazhden", HolidayCalendar.NAMEDAY_ID,
     )
 
     /** Има ли за днешната украса [decor] картичка (весел повод с текст; празниците от сайта — с техния текст). */

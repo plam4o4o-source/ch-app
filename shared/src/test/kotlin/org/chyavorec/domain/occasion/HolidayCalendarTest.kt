@@ -218,7 +218,7 @@ class HolidayCalendarTest {
     }
 
     companion object {
-        /** Всички поздрави — за всеки има текст `occ_<id>_title`/`occ_<id>_text` в приложението. */
+        /** Всички поздрави — за всеки има текст `occ_<id>_title`/`occ_<id>_text` в приложението (освен „nameday“). */
         val GREETING_IDS = setOf(
             "spring", "summer", "autumn", "winter",
             "new_year", "liberation", "labour", "gergyovden", "may24", "unification", "independence",
@@ -226,6 +226,8 @@ class HolidayCalendarTest {
             "levski_memorial", "levski_birth", "botev", "enlighteners", "children_book", "book_day", "children_day",
             "jordan", "babinden", "trifon", "baba_marta", "lazarovden", "tsvetnitsa", "forgiveness", "ascension",
             "enyovden", "ilinden", "assumption", "dimitrovden", "nikulden", "ignazhden",
+            // Чистият имен ден — текстовете са от имената (nameday_* в приложението).
+            "nameday",
         )
     }
 }
