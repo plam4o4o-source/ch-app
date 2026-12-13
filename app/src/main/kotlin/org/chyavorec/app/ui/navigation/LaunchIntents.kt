@@ -4,9 +4,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import org.chyavorec.app.MainActivity
 import org.chyavorec.app.notifications.Notifier
-import org.chyavorec.core.Diagnostics
 
 /**
  * Кога intent-ът, с който е отворен [org.chyavorec.app.MainActivity], носи *нова* връзка.
@@ -75,20 +73,6 @@ object LaunchIntents {
     fun isPinnedLink(link: String): Boolean = link in PINNED_LINKS || SHORTCUT_BOOK.matches(link) || PINNED_EVENT.matches(link)
 
     /**
-     * Известията до v1.2.25 включително са с `Intent(context, MainActivity)` — без действие и
-     * без неекспортирания вход, само с extra „deep_link“. Вече показаните такива известия се
-     * отварят, но само с връзки, които те са носили (заемите, съобщение, събитие, новина) —
-     * чужд intent със същия вид не може да отвори произволна връзка (вход, обновяване).
-     * Пътят може да се махне от около 1.2.30, когато такива известия вече няма да има.
-     */
-    fun isLegacyNotificationLink(link: String): Boolean = when {
-        link == "my/loans" -> true
-        link.startsWith("event/") || link.startsWith("article/") || link.startsWith("message/") ->
-            link.substringAfter('/').isNotBlank()
-        else -> false
-    }
-
-    /**
      * Intent към приложението, отварящ вътрешната връзка [link] (виж [DeepLinks]) — за
      * PendingIntent-ите на известията и уиджета. `data` е само за различни PendingIntent-и
      * (не се сливат); връзката се чете от extra-то.
@@ -106,9 +90,8 @@ object LaunchIntents {
     /**
      * Връзката, която [intent] иска да отвори, или `null` (обикновено отваряне или чужд
      * intent, който се пренебрегва):
-     * - собствена връзка (extra „deep_link“) — само с [ACTION_OPEN_LINK] през [OPEN_LINK_ALIAS];
-     * - известие от стара версия (без действие, изрично към MainActivity) — само
-     *   [isLegacyNotificationLink];
+     * - собствена връзка (extra „deep_link“) — само с [ACTION_OPEN_LINK] през [OPEN_LINK_ALIAS]
+     *   (известията до v1.2.25 бяха без действие — такъв intent вече не отваря нищо);
      * - пряк път — само връзка от [SHORTCUT_LINKS] или книга от каталога ([isShortcutLink]);
      * - адрес (ACTION_VIEW) — само адрес от сайта с native екран ([DeepLinks.forUrl]); всичко
      *   друго (чужд сайт, файл, непознат път) не се отваря през приложението.
@@ -123,9 +106,6 @@ object LaunchIntents {
             ACTION_PIN -> data?.takeIf { it.scheme == SHORTCUT_SCHEME && it.host == "app" }?.encodedPath.orEmpty().trim('/').takeIf { isPinnedLink(it) }
             Intent.ACTION_VIEW -> data?.takeIf { it.scheme == "https" }?.toString()
                 ?.takeIf { DeepLinks.forUrl(it, siteBaseUrl) != null }
-            null -> intent.getStringExtra(Notifier.EXTRA_DEEP_LINK)
-                ?.takeIf { intent.component?.className == MainActivity::class.java.name && isLegacyNotificationLink(it) }
-                ?.also { Diagnostics.note("deeplink", "legacy link") }
             else -> null
         }
     }

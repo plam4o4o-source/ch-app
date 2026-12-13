@@ -373,24 +373,35 @@ class ChyavorecSiteService(
         "Клубове и кръжоци" to "/klubove-i-krzhoci",
     )
 
+    /**
+     * Снимките от новините и от страниците в [galleryPages]. Ако част не се свали (мрежа, 5xx,
+     * изтекло време) — грешка за цялото: иначе непълният списък би се кеширал като пълен и
+     * цели албуми биха липсвали с часове без знак за грешка; така остава последният пълен кеш
+     * (с бележка, че не е опреснен). Страница, която я няма (404) или не се разчита, е празен албум.
+     */
     override suspend fun fetchGallery(news: List<NewsArticle>?): Outcome<List<GalleryPhoto>> = coroutineScope {
         val newsPhotos = async {
             // Новините обикновено вече са свалени (кеш на хранилището) — не ги тегли повторно.
-            (news ?: (fetchLatest() as? Outcome.Success)?.value).orEmpty().mapNotNull { a ->
-                a.imageUrl?.let { GalleryPhoto("news:" + a.id, a.title, it, it, GalleryAlbum.NEWS, a.url, a.publishedAtMillis) }
-            }
-        }
-        val pagePhotos = galleryPages.map { (album, path) ->
-            async {
-                when (val r = http.get(url(path))) {
-                    is Outcome.Failure -> emptyList()
-                    is Outcome.Success -> withContext(work) {
-                        runCatching { photosFrom(r.value.html(), album, url(path)) }.getOrDefault(emptyList())
-                    }
+            val articles: Outcome<List<NewsArticle>> = news?.let { Outcome.Success(it) } ?: fetchLatest()
+            articles.map { list ->
+                list.mapNotNull { a ->
+                    a.imageUrl?.let { GalleryPhoto("news:" + a.id, a.title, it, it, GalleryAlbum.NEWS, a.url, a.publishedAtMillis) }
                 }
             }
         }
-        val all = newsPhotos.await() + pagePhotos.awaitAll().flatten()
+        val pagePhotos = galleryPages.map { (album, path) ->
+            async<Outcome<List<GalleryPhoto>>> {
+                when (val r = http.get(url(path))) {
+                    is Outcome.Failure -> r
+                    is Outcome.Success -> Outcome.Success(
+                        withContext(work) { runCatching { photosFrom(r.value.html(), album, url(path)) }.getOrDefault(emptyList()) },
+                    )
+                }
+            }
+        }
+        val parts = listOf(newsPhotos.await()) + pagePhotos.awaitAll()
+        firstTransientFailure(parts)?.let { return@coroutineScope it }
+        val all = parts.flatMap { (it as? Outcome.Success)?.value.orEmpty() }
         if (all.isEmpty()) Outcome.Failure(AppError.Network) else Outcome.Success(all.distinctBy { it.fullUrl })
     }
 
@@ -406,16 +417,32 @@ class ChyavorecSiteService(
         }
     }
 
+    /**
+     * Документите (`/data/files.json`) и публикациите (от индекса). Както при [fetchGallery]: ако
+     * едната част не се свали, грешка за цялото — уставът и отчетите не изчезват от кеша заради
+     * прекъсната връзка. Липсващ (404) или неразчетен файл е празна част.
+     */
     override suspend fun fetchDocuments(): Outcome<List<SiteDocument>> = coroutineScope {
         val index = async { fetchSearchIndex() }
-        val files = when (val r = http.get(url("/data/files.json"))) {
-            is Outcome.Success -> withContext(work) { runCatching { parser.parseFiles(r.value.text()) }.getOrDefault(emptyList()) }
-            is Outcome.Failure -> emptyList()
+        val files: Outcome<List<SiteDocument>> = when (val r = http.get(url("/data/files.json"))) {
+            is Outcome.Success -> Outcome.Success(withContext(work) { runCatching { parser.parseFiles(r.value.text()) }.getOrDefault(emptyList()) })
+            is Outcome.Failure -> r
         }
-        val publications = (index.await() as? Outcome.Success)?.value?.let { parser.publications(it) }.orEmpty()
-        if (files.isEmpty() && publications.isEmpty()) Outcome.Failure(AppError.Network)
-        else Outcome.Success((files.sortedByDescending { it.date } + publications).distinctBy { it.id })
+        val publications = index.await().map { parser.publications(it) }
+        firstTransientFailure(listOf(files, publications))?.let { return@coroutineScope it }
+        val f = (files as? Outcome.Success)?.value.orEmpty()
+        val p = (publications as? Outcome.Success)?.value.orEmpty()
+        if (f.isEmpty() && p.isEmpty()) Outcome.Failure(AppError.Network)
+        else Outcome.Success((f.sortedByDescending { it.date } + p).distinctBy { it.id })
     }
+
+    /**
+     * Първата „временна“ грешка сред частите на сглобен резултат (мрежа, сървър, изтекло време…)
+     * или `null`. Липсващият файл/страница (404) и неразчетеното съдържание не са временни —
+     * повторен опит няма да ги поправи, затова частта е просто празна.
+     */
+    private fun firstTransientFailure(parts: List<Outcome<*>>): Outcome.Failure? =
+        parts.filterIsInstance<Outcome.Failure>().firstOrNull { it.error != AppError.NotFound && it.error !is AppError.Parse }
 
     override suspend fun fetchFeast(date: String): Outcome<DailyFeast> =
         when (val r = http.get(url("/api/calendar?d=$date"))) {
@@ -428,11 +455,23 @@ class ChyavorecSiteService(
             }
         }
 
+    /**
+     * 404 е грешка ([AppError.NotFound]), не „няма съобщения“: файлът на сайта винаги съществува и
+     * временният 404 (напр. по време на деплой) не бива да изтрие кешираните съобщения за 10 мин.
+     * „Няма файл, няма и кеш“ → празен списък — в [org.chyavorec.data.repository.MessagesRepository].
+     */
     override suspend fun fetchMessages(): Outcome<List<org.chyavorec.domain.model.AppMessage>> =
         when (val r = http.get(url("/data/app-messages.json"), mapOf("Cache-Control" to "no-cache"))) {
-            is Outcome.Failure -> if (r.error == org.chyavorec.core.AppError.NotFound) Outcome.Success(emptyList()) else r
+            is Outcome.Failure -> r
             is Outcome.Success -> withContext(work) { AppMessagesParser.parse(r.value.text()) }?.let { Outcome.Success(it) }
                 ?: Outcome.Failure(org.chyavorec.core.AppError.Parse("app-messages.json"))
+        }
+
+    override suspend fun fetchMaintenance(): Outcome<org.chyavorec.domain.model.SiteMaintenance> =
+        when (val r = http.get(url("/data/maintenance.json"), mapOf("Cache-Control" to "no-cache"))) {
+            is Outcome.Failure -> if (r.error == AppError.NotFound) Outcome.Success(org.chyavorec.domain.model.SiteMaintenance.NONE) else r
+            is Outcome.Success -> withContext(work) { org.chyavorec.domain.model.SiteMaintenance.parse(r.value.text()) }?.let { Outcome.Success(it) }
+                ?: Outcome.Failure(AppError.Parse("maintenance.json"))
         }
 
     override suspend fun fetchOccasions(): Outcome<List<SiteOccasionEntry>> =

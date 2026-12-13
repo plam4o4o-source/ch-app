@@ -184,6 +184,39 @@ class HttpServicesTest {
         assertTrue(photos.none { it.fullUrl.contains("logo-256") || it.fullUrl.contains("signature") })
     }
 
+    /** Диспечер на сайта, в който [failing] отговаря с 503 (прекъсната връзка/сървър). */
+    private fun siteFailing(vararg failing: String) = object : okhttp3.mockwebserver.Dispatcher() {
+        val base = siteDispatcher()
+        override fun dispatch(request: okhttp3.mockwebserver.RecordedRequest): MockResponse =
+            if (request.path in failing) MockResponse().setResponseCode(503) else base.dispatch(request)
+    }
+
+    @Test fun galleryWithAFailedPageIsAFailureNotAPartialList() = runTest {
+        // Една страница не отговаря — грешка (кешът остава), не списък без цял албум.
+        server.dispatcher = siteFailing("/fotodokumentalna-izlozhba")
+        assertEquals(AppError.Server(503), (site().fetchGallery() as Outcome.Failure).error)
+        // Новините не се свалят — също.
+        server.dispatcher = siteFailing("/data/news.json")
+        assertTrue(site().fetchGallery() is Outcome.Failure)
+        // Липсваща страница (404) е празен албум — останалите се показват.
+        server.dispatcher = siteDispatcher()
+        assertTrue(site().fetchGallery() is Outcome.Success)
+    }
+
+    @Test fun documentsWithAFailedPartAreAFailureNotAPartialList() = runTest {
+        server.dispatcher = siteFailing("/data/files.json")
+        assertEquals(AppError.Server(503), (site().fetchDocuments() as Outcome.Failure).error)
+        server.dispatcher = siteFailing("/javora/index.json")
+        assertTrue(site().fetchDocuments() is Outcome.Failure)
+        // Без files.json (404) — само публикациите.
+        server.dispatcher = object : okhttp3.mockwebserver.Dispatcher() {
+            val base = siteDispatcher()
+            override fun dispatch(request: okhttp3.mockwebserver.RecordedRequest): MockResponse =
+                if (request.path == "/data/files.json") MockResponse().setResponseCode(404) else base.dispatch(request)
+        }
+        assertEquals(2, (site().fetchDocuments() as Outcome.Success).value.size)
+    }
+
     /** Работното време на библиотеката — от `/library`; страница без раздела „Работно време“ — грешка (не празен списък). */
     @Test fun libraryHoursFromTheLibraryPage() = runTest {
         server.dispatcher = siteDispatcher()

@@ -21,6 +21,7 @@ import org.chyavorec.app.widget.WidgetUpdater
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.repository.AuthState
+import org.chyavorec.domain.model.NewArticles
 import org.chyavorec.domain.model.DueStatus
 import org.chyavorec.domain.model.LoanDueCalculator
 import org.chyavorec.domain.model.LoanNotificationLog
@@ -132,22 +133,28 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         return last > now || now - last >= interval
     }
 
-    /** Нова новина на сайта → известие (първия път само се запомня). @return true при свежи данни. */
+    /**
+     * Нова новина на сайта → известие (първия път само се запомня). Помнят се видените новини
+     * ([NewArticles]), не само най-новата: изтрита най-нова не прави по-старата „нова“.
+     * @return true при свежи данни.
+     */
     private suspend fun syncNews(c: AppContainer, settings: AppSettings): Boolean {
         val synced = (c.newsRepository.latest(force = true) as? Outcome.Success)?.value ?: return false
         if (synced.fromCache) return false
         val newest = synced.data.firstOrNull() ?: return true
-        val last = settings.lastNewsId
-        if (last != null && last != newest.id) {
+        val found = NewArticles.detect(synced.data, c.settings.seenNewsIds(), settings.lastNewsId)
+        // Първо се записва, после се показва: рестарт по средата не повтаря известието.
+        c.settings.setSeenNewsIds(found.seen)
+        c.settings.setLastNewsId(newest.id)
+        found.announce?.let { article ->
             // Със снимката на новината (ако се свали навреме) и „Сподели“; докосването я отваря.
             Notifier.show(
                 applicationContext, Channel.NEWS, NotificationIds.NEWS,
-                applicationContext.getString(R.string.notif_new_article), newest.title, DeepLinks.article(newest.id),
-                actions = listOfNotNull(RichNotifications.shareAction(applicationContext, newest, NotificationIds.NEWS)),
-                image = RichNotifications.image(applicationContext, c, newest.imageUrl),
+                applicationContext.getString(R.string.notif_new_article), article.title, DeepLinks.article(article.id),
+                actions = listOfNotNull(RichNotifications.shareAction(applicationContext, article, NotificationIds.NEWS)),
+                image = RichNotifications.image(applicationContext, c, article.imageUrl),
             )
         }
-        c.settings.setLastNewsId(newest.id)
         return true
     }
 

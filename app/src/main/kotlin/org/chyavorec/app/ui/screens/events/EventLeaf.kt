@@ -104,7 +104,8 @@ internal object EventCountdown {
 internal fun eventClock(time: String?): String? {
     val raw = time?.trim()?.takeIf { it.isNotEmpty() } ?: return null
     val t = BulgarianDates.parseClock(raw) ?: return raw
-    return "%02d:%02d".format(t.hour, t.minute)
+    // Locale.ROOT: с езика по подразбиране (напр. арабски) цифрите биха излезли с друго писмо.
+    return String.format(java.util.Locale.ROOT, "%02d:%02d", t.hour, t.minute)
 }
 
 /** Деня от седмицата („петък“ / „Friday“) — от низ в ресурсите, за да е в шрифтовия подмножество. */

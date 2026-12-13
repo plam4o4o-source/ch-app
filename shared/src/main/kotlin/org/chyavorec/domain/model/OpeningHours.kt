@@ -1,5 +1,6 @@
 package org.chyavorec.domain.model
 
+import org.chyavorec.core.BulgarianDaysOff
 import java.time.DayOfWeek
 import java.time.Duration
 import java.time.Instant
@@ -33,38 +34,48 @@ sealed interface OpenStatus {
  * „Контакти“) и на библиотеката (страницата „Библиотека“ — само сутрин); за книгите (срокове,
  * „Отворено“ в каталога) е библиотечният. Дните без запис са почивни. Всички моменти са по
  * българско време ([ZONE]).
+ *
+ * Официалните празници и прехвърлените почивни дни ([BulgarianDaysOff]) са затворени, каквото и
+ * да пише за деня от седмицата: всичко, което пита за конкретна дата ([intervalsOn] с дата,
+ * [isOpenOn], [status], [nextOpening], [lastClosingBefore], [nextChange]), ги прескача.
+ * Седмичният график без празниците — [intervalsOn] с ден от седмицата (за показване).
  */
 data class OpeningHours(val week: Map<DayOfWeek, List<OpenInterval>>) {
 
+    /** Седмичният график за [day] — без оглед на празниците. */
     fun intervalsOn(day: DayOfWeek): List<OpenInterval> = week[day].orEmpty()
 
-    fun isOpenOn(date: LocalDate): Boolean = intervalsOn(date.dayOfWeek).isNotEmpty()
+    /** Часовете на конкретната дата: в официален неработен ден — нищо. */
+    fun intervalsOn(date: LocalDate): List<OpenInterval> =
+        if (BulgarianDaysOff.isDayOff(date)) emptyList() else intervalsOn(date.dayOfWeek)
+
+    fun isOpenOn(date: LocalDate): Boolean = intervalsOn(date).isNotEmpty()
 
     /** Състоянието към [now] (превежда се в [ZONE]). */
     fun status(now: ZonedDateTime): OpenStatus {
         val local = now.withZoneSameInstant(ZONE).toLocalDateTime()
         val t = local.toLocalTime()
-        intervalsOn(local.dayOfWeek).firstOrNull { t >= it.from && t < it.until }?.let { open ->
+        intervalsOn(local.toLocalDate()).firstOrNull { t >= it.from && t < it.until }?.let { open ->
             val left = Duration.between(t, open.until)
             return if (left <= CLOSING_SOON) OpenStatus.ClosingSoon(open.until) else OpenStatus.Open(open.until)
         }
         return nextOpening(local)?.let { OpenStatus.Closed(it) } ?: OpenStatus.Unknown
     }
 
-    /** Първото отваряне след [after] (в рамките на седмица) или `null`. */
+    /** Първото отваряне след [after] (в рамките на [SEARCH_DAYS] дни — с празниците може да е над седмица) или `null`. */
     fun nextOpening(after: LocalDateTime): LocalDateTime? {
-        for (d in 0L..7L) {
+        for (d in 0L..SEARCH_DAYS) {
             val date = after.toLocalDate().plusDays(d)
-            intervalsOn(date.dayOfWeek).map { date.atTime(it.from) }.firstOrNull { it.isAfter(after) }?.let { return it }
+            intervalsOn(date).map { date.atTime(it.from) }.firstOrNull { it.isAfter(after) }?.let { return it }
         }
         return null
     }
 
-    /** Последното затваряне в работен ден преди [date] (до седмица назад) или `null`. */
+    /** Последното затваряне в работен ден (не празник) преди [date] (до [SEARCH_DAYS] дни назад) или `null`. */
     fun lastClosingBefore(date: LocalDate): LocalDateTime? {
-        for (d in 1L..7L) {
+        for (d in 1L..SEARCH_DAYS) {
             val day = date.minusDays(d)
-            intervalsOn(day.dayOfWeek).lastOrNull()?.let { return day.atTime(it.until) }
+            intervalsOn(day).lastOrNull()?.let { return day.atTime(it.until) }
         }
         return null
     }
@@ -78,7 +89,7 @@ data class OpeningHours(val week: Map<DayOfWeek, List<OpenInterval>>) {
         val today = local.toLocalDate()
         // Полунощ идва преди всички моменти от утрешния ден — стигат днешните.
         var next = today.plusDays(1).atStartOfDay()
-        for (i in intervalsOn(today.dayOfWeek)) {
+        for (i in intervalsOn(today)) {
             for (t in listOf(i.from, i.until.minus(CLOSING_SOON), i.until)) {
                 val at = today.atTime(t)
                 if (at.isAfter(local) && at.isBefore(next)) next = at
@@ -115,6 +126,12 @@ data class OpeningHours(val week: Map<DayOfWeek, List<OpenInterval>>) {
     companion object {
         /** Работното време (на читалището и на библиотеката) е по българско време. */
         val ZONE: ZoneId = ZoneId.of("Europe/Sofia")
+
+        /**
+         * Докъде се търси отваряне/затваряне: седмица и още — Великденските дни с два почивни
+         * около тях или Коледа с прехвърлен почивен ден.
+         */
+        const val SEARCH_DAYS = 14L
 
         /** Колко преди затваряне е „затваря скоро“. */
         val CLOSING_SOON: Duration = Duration.ofMinutes(30)

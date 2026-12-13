@@ -143,10 +143,13 @@ interface SiteContentService {
         fetchSearchIndex().map { Fetched.Changed(it, null) }
     /** [date] във формат Г-М-Д без водещи нули (както очаква сайтът). */
     suspend fun fetchFeast(date: String): Outcome<DailyFeast>
-    /** Съобщенията до приложението (`/data/app-messages.json`); няма файл = няма съобщения. */
+    /** Съобщенията до приложението (`/data/app-messages.json`); няма файл — [AppError.NotFound] (хранилището го прави празен списък, ако няма кеш). */
     suspend fun fetchMessages(): Outcome<List<org.chyavorec.domain.model.AppMessage>>
     /** Местните празници за украсите (`/data/app-occasions.json`); няма файл = няма празници. */
     suspend fun fetchOccasions(): Outcome<List<org.chyavorec.data.site.SiteOccasionEntry>> = Outcome.Success(emptyList())
+    /** Режимът „поддръжка“ (`/data/maintenance.json`); няма файл = нищо не е спряно. */
+    suspend fun fetchMaintenance(): Outcome<org.chyavorec.domain.model.SiteMaintenance> =
+        Outcome.Success(org.chyavorec.domain.model.SiteMaintenance.NONE)
     /** Бързите отговори на ЯВОРА (`/javora/quick-answers.json`); няма файл = няма отговори. */
     suspend fun fetchQuickAnswers(): Outcome<List<org.chyavorec.data.site.QuickAnswer>> = Outcome.Success(emptyList())
 }

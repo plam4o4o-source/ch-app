@@ -131,4 +131,20 @@ class LoanRemindersHoursTest {
         val early = OpeningHours.parse(listOf("Сряда: 08:30 – 09:30"))!!
         assertEquals(listOf(loan), LoanReminderSync.diff(plain, listOf(loan), LoanReminderPlan.hoursKey(early)).schedule)
     }
+
+    @Test fun closedDueOnHolidayNamesALastWorkingDay() {
+        // Срок в петък 25.12.2026 (Коледа): не „върни до четвъртък 24.12“ (Бъдни вечер), а сряда 23.12.
+        val christmas = LocalDate.of(2026, 12, 25)
+        assertEquals(
+            LoanReminderPlan.ClosedDue(DayOfWeek.FRIDAY, LocalDateTime.of(2026, 12, 23, 16, 30)),
+            LoanReminderPlan.closedDue(christmas, sofia(LocalDate.of(2026, 12, 20), 10), fallback, zone),
+        )
+        // 3 март (вторник) — затворено, върни до понеделник 2.03.
+        assertEquals(
+            LocalDateTime.of(2026, 3, 2, 16, 30),
+            LoanReminderPlan.closedDue(LocalDate.of(2026, 3, 3), sofia(LocalDate.of(2026, 2, 27), 10), fallback, zone)?.returnBy,
+        )
+        // Обикновен делник — няма бележка.
+        assertNull(LoanReminderPlan.closedDue(LocalDate.of(2026, 12, 23), sofia(LocalDate.of(2026, 12, 20), 10), fallback, zone))
+    }
 }

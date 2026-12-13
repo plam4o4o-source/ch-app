@@ -231,4 +231,40 @@ class OpeningHoursTest {
         assertEquals(LocalDateTime.of(2026, 11, 27, 16, 0), hours.lastClosingBefore(LocalDate.of(2026, 11, 29)))
         assertEquals(LocalDateTime.of(2026, 11, 26, 16, 30), hours.lastClosingBefore(LocalDate.of(2026, 11, 27)))
     }
+
+    // --- Официални празници ------------------------------------------------------------------
+
+    private fun sofia(y: Int, mo: Int, d: Int, h: Int, m: Int = 0): ZonedDateTime = ZonedDateTime.of(LocalDate.of(y, mo, d), LocalTime.of(h, m), zone)
+
+    @Test fun holidaysAreClosed() {
+        // 25.12.2026 (петък), 3.03.2026 (вторник), Велики понеделник 13.04.2026 — по график работни дни.
+        assertEquals(OpenStatus.Closed(LocalDateTime.of(2026, 12, 29, 8, 0)), hours.status(sofia(2026, 12, 25, 10)))
+        assertEquals(OpenStatus.Closed(LocalDateTime.of(2026, 3, 4, 8, 0)), hours.status(sofia(2026, 3, 3, 10)))
+        assertEquals(OpenStatus.Closed(LocalDateTime.of(2026, 4, 14, 8, 0)), hours.status(sofia(2026, 4, 13, 10)))
+        // Велики петък 10.04 — след четвъртък 16:30 отваря чак във вторник.
+        assertEquals(OpenStatus.Closed(LocalDateTime.of(2026, 4, 14, 8, 0)), hours.status(sofia(2026, 4, 9, 17)))
+        // Прехвърленият почивен ден (24 май е неделя → 25 май).
+        assertEquals(OpenStatus.Closed(LocalDateTime.of(2026, 5, 26, 8, 0)), hours.status(sofia(2026, 5, 25, 9)))
+        assertTrue(!hours.isOpenOn(LocalDate.of(2026, 12, 24)))
+        assertTrue(hours.isOpenOn(LocalDate.of(2026, 12, 23)))
+        // Седмичният график (за показване) не се мени.
+        assertTrue(hours.intervalsOn(FRIDAY).isNotEmpty())
+        assertTrue(hours.intervalsOn(LocalDate.of(2026, 12, 25)).isEmpty())
+    }
+
+    @Test fun lastClosingBeforeSkipsHolidays() {
+        // Срок в понеделник 28.12.2026 (прехвърлен почивен) → 24–26 празници → сряда 23.12 16:30.
+        assertEquals(LocalDateTime.of(2026, 12, 23, 16, 30), hours.lastClosingBefore(LocalDate.of(2026, 12, 28)))
+        // Срок на Велики понеделник 2027 (3.05), празници 30.04 – 4.05 → четвъртък 29.04.
+        assertEquals(LocalDateTime.of(2027, 4, 29, 16, 30), hours.lastClosingBefore(LocalDate.of(2027, 5, 3)))
+        assertEquals(LocalDateTime.of(2027, 4, 29, 16, 30), hours.lastClosingBefore(LocalDate.of(2027, 5, 4)))
+    }
+
+    @Test fun nextChangeOnHolidayIsMidnight() {
+        fun next(z: ZonedDateTime) = hours.nextChange(z).atZone(zone).toLocalDateTime()
+        // В празник няма отваряне/затваряне — само полунощ.
+        assertEquals(LocalDateTime.of(2026, 12, 26, 0, 0), next(sofia(2026, 12, 25, 6)))
+        // В работния ден преди празника — както обикновено.
+        assertEquals(LocalDateTime.of(2026, 12, 23, 8, 0), next(sofia(2026, 12, 23, 6)))
+    }
 }

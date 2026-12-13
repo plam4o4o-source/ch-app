@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.animalsniffer)
 }
 
 group = "org.chyavorec"
@@ -31,6 +32,10 @@ dependencies {
     // Jsoup 1.22+ анотира API-то си с JSpecify (nullability) — нужни са при компилиране.
     compileOnly(libs.jspecify)
 
+    // API-то на Android 8 (API 26): JVM тестовете не хващат Java 9+ методи (напр. List.of,
+    // String.isBlank), а те падат на стария телефон. Проверката — animalsnifferMain (виж по-долу).
+    signature("net.sf.androidscents.signature:android-api-level-26:8.0.0_r2@signature")
+
     testImplementation(kotlin("test"))
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
@@ -49,6 +54,13 @@ tasks.test {
         environment("LC_ALL", "C.UTF-8")
     }
 }
+
+// Само основният код (тестовете вървят на JVM). Върви с `test` — така и в CI (android.yml пуска
+// `../gradlew test` в shared), и локално.
+animalsniffer {
+    sourceSets = listOf(project.sourceSets.main.get())
+}
+tasks.test { dependsOn(tasks.named("animalsnifferMain")) }
 
 // Тест, който виси: името му и thread dump след 5 мин, вместо да чака края на задачата в CI.
 apply(from = file("../gradle/test-timeout.gradle.kts"))

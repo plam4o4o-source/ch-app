@@ -60,8 +60,24 @@ class UpdateCheckerTest {
     }
 
     @Test fun rejectsPlainHttpApk() {
-        assertFalse(UpdateManifestParser.trustedApkUrl("http://github.com/x.apk", manifestUrl))
-        assertTrue(UpdateManifestParser.trustedApkUrl("https://github.com/x.apk", manifestUrl))
+        assertFalse(UpdateManifestParser.trustedApkUrl("http://github.com/plam4o4o-source/ch-app/releases/download/v1/x.apk", manifestUrl))
+        assertTrue(UpdateManifestParser.trustedApkUrl("https://github.com/plam4o4o-source/ch-app/releases/download/v1/x.apk", manifestUrl))
+    }
+
+    /** Същият хост не стига: файлът трябва да е от изданията на същото хранилище. */
+    @Test fun rejectsApkFromAnotherRepositoryOnTheSameHost() {
+        fun trusted(url: String) = UpdateManifestParser.trustedApkUrl(url, manifestUrl)
+        assertFalse(trusted("https://github.com/x.apk"))
+        assertFalse(trusted("https://github.com/evil/ch-app/releases/download/v1/x.apk"))
+        assertFalse(trusted("https://github.com/plam4o4o-source/other/releases/download/v1/x.apk"))
+        assertFalse(trusted("https://github.com/plam4o4o-source/ch-app/archive/x.apk"))
+        assertFalse(trusted("https://github.com/plam4o4o-source/ch-app/releases/download/"))
+        // „..“ (и кодирано) — OkHttp би излязъл от префикса.
+        assertFalse(trusted("https://github.com/plam4o4o-source/ch-app/releases/download/../../../evil/r/releases/download/v1/x.apk"))
+        assertFalse(trusted("https://github.com/plam4o4o-source/ch-app/releases/download/%2e%2e/%2E%2E/x.apk"))
+        assertFalse(trusted("https://GITHUB.com.evil.example/plam4o4o-source/ch-app/releases/download/v1/x.apk"))
+        assertTrue(trusted("https://GitHub.com/plam4o4o-source/ch-app/releases/download/v1.2.47/chitalishte-1.2.47.apk"))
+        assertIs<Outcome.Failure>(UpdateManifestParser.parse(manifest(apk = "https://github.com/evil/repo/releases/download/v1/app.apk"), manifestUrl))
     }
 
     @Test fun rejectsBadChecksumAndMissingFields() {

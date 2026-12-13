@@ -172,7 +172,7 @@ internal class CachedResource<T>(
     }
 
     private fun fallback(r: Outcome.Failure, cached: Synced<T>?): Outcome<Synced<T>> {
-        if (r.error is AppError.Unauthorized || r.error is AppError.NotAvailable) return r
+        if (r.error is AppError.Unauthorized || r.error is AppError.NotAvailable || r.error == AppError.Maintenance) return r
         return if (cached != null) Outcome.Success(cached.copy(refreshError = r.error)) else r
     }
 

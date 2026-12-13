@@ -272,6 +272,8 @@
     <string name="embroidery_tpl_zigzag">Zigzag</string>
     <string name="embroidery_undo">Undo</string>
     <string name="embroidery_up">Up</string>
+    <string name="error_maintenance">This part of the community centre’s website is temporarily under maintenance. Please try again later.</string>
+    <string name="error_maintenance_title">Under maintenance</string>
     <string name="error_network">Check your internet connection and try again.</string>
     <string name="error_no_app">No app available to open this.</string>
     <string name="error_not_found">We couldn’t find this content.</string>
@@ -1090,7 +1092,9 @@
     <string name="surprise_label">Suggestion</string>
     <string name="surprise_open">Open the book</string>
     <string name="surprise_shuffling">Picking a book…</string>
+    <string name="sync_just_now">just now</string>
     <string name="sync_never">never</string>
+    <string name="sync_yesterday">yesterday</string>
     <string name="tab_catalog">Catalogue</string>
     <string name="tab_home">Home</string>
     <string name="tab_more">More</string>
@@ -1356,6 +1360,18 @@
     <plurals name="stat_events">
         <item quantity="one">event in the next 30 days</item>
         <item quantity="other">events in the next 30 days</item>
+    </plurals>
+    <plurals name="sync_days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
+    </plurals>
+    <plurals name="sync_hours_ago">
+        <item quantity="one">%1$d hour ago</item>
+        <item quantity="other">%1$d hours ago</item>
+    </plurals>
+    <plurals name="sync_minutes_ago">
+        <item quantity="one">%1$d minute ago</item>
+        <item quantity="other">%1$d minutes ago</item>
     </plurals>
     <plurals name="timeline_years_ago">
         <item quantity="one">%1$d year ago</item>

@@ -4,6 +4,7 @@ import kotlinx.coroutines.test.runTest
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import org.chyavorec.core.AppError
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.http.HttpFetcher
@@ -94,8 +95,25 @@ class AppMessagesTest {
 
     @Test fun noFileMeansNoMessages() = runTest {
         server.enqueue(MockResponse().setResponseCode(404))
-        val r = site().fetchMessages()
-        assertEquals(emptyList(), (r as Outcome.Success).value)
+        // Услугата — грешка (не „свежо празно“); хранилището без кеш — празен списък.
+        assertEquals(AppError.NotFound, (site().fetchMessages() as Outcome.Failure).error)
+        server.enqueue(MockResponse().setResponseCode(404))
+        val r = MessagesRepository(site(), MemCache(), clock).messages(isMember = true, force = true)
+        assertEquals(emptyList(), (r as Outcome.Success).value.data)
+    }
+
+    /** Временен 404 (напр. по време на деплой) не изтрива последно получените съобщения. */
+    @Test fun notFoundKeepsTheCachedMessages() = runTest {
+        val cache = MemCache()
+        server.enqueue(MockResponse().setBody(sample))
+        val repo = MessagesRepository(site(), cache, clock)
+        assertEquals(3, (repo.messages(isMember = true, force = true) as Outcome.Success).value.data.size)
+        server.enqueue(MockResponse().setResponseCode(404))
+        val again = (repo.messages(isMember = true, force = true) as Outcome.Success).value
+        assertEquals(listOf("msg-2", "msg-5", "msg-1"), again.data.map { it.id })
+        assertTrue(again.fromCache)
+        assertEquals(AppError.NotFound, again.refreshError)
+        assertEquals(3, repo.cached(isMember = true).size)
     }
 
     @Test fun brokenFileIsAnError() = runTest {
