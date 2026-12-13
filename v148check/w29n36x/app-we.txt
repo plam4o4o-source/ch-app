@@ -1,6 +1,6 @@
-APP W/E lines (pids ['4423', '6533', '7504', '10797']): 509 in 22 groups
+APP W/E lines (pids ['4705', '6745', '7713', '11047']): 503 in 22 groups
      152  W/Codec2Client: query -- param skipped: index = #.
-     111  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     110  W/ColorUtils: expected specified color aspects (#:#:#:#)
       44  W/HWUI: Image decoding logging dropped!
       39  E/MediaCodec: Media Quality Service not found.
       39  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
@@ -12,12 +12,12 @@ APP W/E lines (pids ['4423', '6533', '7504', '10797']): 509 in 22 groups
        7  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
        7  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        7  W/HWUI: Unknown dataspace #
-       7  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       6  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       6  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void df#.m()(r#-map-id-a#bd#beac#f#ad#e#c
-       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@f#ddd#a
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#efe#fb-#db#-#aa#-bb#-#abb#a#a, generation=#)
-       2  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
-       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object w#.u(java.lang.Object)
-       2  W/g.chyavorec.app: Missing inline cache for void lt#.u()
-       1  W/AMessage: failed to deliver message as target handler # is gone.
+       5  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/g.chyavorec.app: Missing inline cache for java.lang.Object w#.u(java.lang.Object)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@#
+       4  W/g.chyavorec.app: Missing inline cache for void lt#.u()
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-e#-#f#-#e#-d#d#df#e#, generation=#)
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at android.net.NetworkRequest android.net.Co
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready

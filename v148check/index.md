@@ -21,7 +21,7 @@ real update that keeps the data. No app code is changed. The live site chyavorec
 
 ## Runs and parts
 
-debug/w29-check (runs in runs.txt, latest 49151976653 @ 5b89e86). google_apis x86_64, -gpu swangle_indirect (software GPU); part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG, scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), state/<step>/ (DB, WorkManager, prefs, cache listing), events-*.txt (the collected list rows), shots/, a11y/ (uiautomator dumps), crashes*.txt.
+debug/w29-check (runs in runs.txt, latest 49156065435 @ 9946970). google_apis x86_64, -gpu swangle_indirect (software GPU); part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG, scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), state/<step>/ (DB, WorkManager, prefs, cache listing), events-*.txt (the collected list rows), shots/, a11y/ (uiautomator dumps), crashes*.txt.
 
 | part | status |
 |---|---|
@@ -217,12 +217,12 @@ app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
 camera permission: 
 screen 1080x2400
 HELPER installed: package:org.pc.helper
-timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-12-13 21:23 EET
-TZ: Sun 2026-12-13 21:23:50 EET; persist.sys.timezone Europe/Sofia
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-12-13 22:03 EET
+TZ: Sun 2026-12-13 22:03:44 EET; persist.sys.timezone Europe/Sofia
 ## 5a. Candidate fresh install, clock 13 Dec 2026 10:00 Europe/Sofia; the switch Settings › Известия › „Събития“ off
-device date now: Sun Dec 13 10:00:03 EET 2026
+device date now: Sun Dec 13 10:00:04 EET 2026
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-CAP notif/switch-off-1797189964: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
+CAP notif/switch-off-1797192353: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
 SWITCH „Събития“ → off: before [checked=true @ 540 1052 (node android.view.View [0,932][1080,1173])] after [checked=false @ 540 1052 (node android.view.View [0,932][1080,1173])]; desc: text="Напомнянията, зададени със звънчето на събитие"
 SWITCH state read back: checked=false @ 540 1052 (node android.view.View [0,932][1080,1173])
 STATE n-switch-off: REMINDERS (0): 
@@ -244,7 +244,7 @@ STATE n-after-vklyuchi: event-keys prefs [<boolean name="v2-done" value="true" /
 STATE n-after-vklyuchi: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
 STATE n-after-vklyuchi: app jobs in JobScheduler: 0 []
 ## 5c. Switch off again; clock → 19 Dec 2026 18:00:20 (the Игнажден reminder time, 18:00 the day before): NO reminder
-CAP notif/switch-off-1797190247: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
+CAP notif/switch-off-1797192631: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
 SWITCH „Събития“ → off: before [checked=true @ 540 1052 (node android.view.View [0,932][1080,1173])] after [checked=false @ 540 1052 (node android.view.View [0,932][1080,1173])]; desc: text="Напомнянията, зададени със звънчето на събитие"
 SWITCH state: checked=false @ 540 1052 (node android.view.View [0,932][1080,1173])
 STATE n-before-off-fire: REMINDERS (1): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET
@@ -268,18 +268,18 @@ WORK (1 event-reminder / live-update specs):
 STATE n-off-wait: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events [PREF notify_events = 0 ]
 STATE n-off-wait: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
 STATE n-off-wait: app jobs in JobScheduler: 0 []
-OFF: the Игнажден work is still ENQUEUED (no natural run after the clock jump) → cmd jobscheduler run -f org.chyavorec.app 5: Could not find job 5 in package org.chyavorec.app / user 0
+OFF: the Игнажден work is still ENQUEUED (no natural run after the clock jump) → forced run of job 5: Could not find job 5 in package org.chyavorec.app / user 0; with -n androidx.work.systemjobscheduler: Running job [FORCED]
 EVENT REMINDER NOTIFICATIONS: 0 
 OFF RESULT: event-reminder notifications 0 (before 0) — expected none new
 STATE n-off-end: REMINDERS (1): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET
 WORK (1 event-reminder / live-update specs):
-  EventReminderWorker ENQUEUED due 2026-12-19 18:00 EET job 5 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
+  EventReminderWorker SUCCEEDED due 2026-12-19 18:00 EET job 5 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
 STATE n-off-end: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events [PREF notify_events = 0 ]
 STATE n-off-end: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
 STATE n-off-end: app jobs in JobScheduler: 0 []
 OFF: WM lines since the jump: 
 ## 5d. Switch on; bell on „Нова година“ (21–23 Dec → reminder 20 Dec 18:00); clock → 20 Dec 2026 18:00:20: the reminder ARRIVES
-CAP notif/switch-on-1797190476: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
+CAP notif/switch-on-1797192856: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
 SWITCH „Събития“ → on: before [checked=false @ 540 1052 (node android.view.View [0,932][1080,1173])] after [checked=true @ 540 1052 (node android.view.View [0,932][1080,1173])]; desc: text="Напомнянията, зададени със звънчето на събитие"
 SWITCH state: checked=true @ 540 1052 (node android.view.View [0,932][1080,1173])
 Игнажден bell after the silent reminder (informational): SET
@@ -288,13 +288,13 @@ CAP notif/n-bell-novagodina: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48
 BELL 'Нова година': now SET; snackbar []; leaf: content-desc="Понеделник, 21 декември 2026, Ден на св. Юлиания, след 2 дни" text="Нова година" text="21–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Но
 STATE n-before-on-fire: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2026-12-21~2026-12-23:нова-година [Нова година] at 2026-12-20 18:00 EET
 WORK (2 event-reminder / live-update specs):
-  EventReminderWorker SUCCEEDED due 2026-12-19 18:00 EET job None ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
+  EventReminderWorker SUCCEEDED due 2026-12-19 18:00 EET job 5 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
   EventReminderWorker ENQUEUED due 2026-12-20 18:00 EET job 10 ids ['ev:2026-12-21~2026-12-23:нова-година'] strings ['Нова година', '.ev:2026-12-21~2026-12-23:нова-година'] tags ['event-reminder:2031422445']
 STATE n-before-on-fire: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events [PREF notify_events = 1 ]
 STATE n-before-on-fire: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
 STATE n-before-on-fire: app jobs in JobScheduler: 0 []
 EVENT REMINDER NOTIFICATIONS: 0 
-device date now: Sun Dec 20 18:00:22 EET 2026
+device date now: Sun Dec 20 18:00:23 EET 2026
 EVENT REMINDER NOTIFICATIONS: 0 
 EVENT REMINDER NOTIFICATIONS: 0 
 EVENT REMINDER NOTIFICATIONS: 0 
@@ -304,37 +304,40 @@ EVENT REMINDER NOTIFICATIONS: 0
 ON: after up to 60 s at the reminder time: event-reminder notifications 0 (before 0)
 STATE n-on-wait: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2026-12-21~2026-12-23:нова-година [Нова година] at 2026-12-20 18:00 EET
 WORK (2 event-reminder / live-update specs):
-  EventReminderWorker SUCCEEDED due 2026-12-19 18:00 EET job None ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
+  EventReminderWorker SUCCEEDED due 2026-12-19 18:00 EET job 5 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
   EventReminderWorker ENQUEUED due 2026-12-20 18:00 EET job 10 ids ['ev:2026-12-21~2026-12-23:нова-година'] strings ['Нова година', '.ev:2026-12-21~2026-12-23:нова-година'] tags ['event-reminder:2031422445']
 STATE n-on-wait: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events [PREF notify_events = 1 ]
 STATE n-on-wait: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
 STATE n-on-wait: app jobs in JobScheduler: 0 []
-ON: the Нова година work is still ENQUEUED → cmd jobscheduler run -f org.chyavorec.app 10: Could not find job 10 in package org.chyavorec.app / user 0
-EVENT REMINDER NOTIFICATIONS: 0 
-ON RESULT: event-reminder notifications 0 (before 0) — expected one new for „Нова година“
-ON shade: text="Silent" content-desc="Clear all silent notifications" text="Digital Wellbeing" text="•" text="1 minute ago" content-desc="Collapse" text="Need time to focus?" text="Use Focus mode to pause distracting apps. Tap to set up." text="Android System" text="•" text="23 hours ago" content-desc="Expand" text="2" text="AT Translated Set 2 keyboard configured" text="Keyboard layout set to English (US).
+ON: the Нова година work is still ENQUEUED → forced run of job 10: Could not find job 10 in package org.chyavorec.app / user 0; with -n androidx.work.systemjobscheduler: Running job [FORCED]
+EVENT REMINDER NOTIFICATIONS: 1 [Нова година] when 2026-12-20 18:01 EET
+ON RESULT: event-reminder notifications 1 (before 0) — expected one new for „Нова година“
+ON shade: text="Chitalishte Yavorets" text="•" text="now" content-desc="Alerted" content-desc="Collapse" text="Напомняне за събитие" text="Нова година" text="Добави в календара" content-desc="Добави в календара" text="Маршрут" content-desc="Маршрут" text="Silent" content-desc="Clear all silent notifications" text="Need time to focus?" text="•" text="1 minute ago" 
 STATE n-on-end: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2026-12-21~2026-12-23:нова-година [Нова година] at 2026-12-20 18:00 EET
 WORK (2 event-reminder / live-update specs):
-  EventReminderWorker SUCCEEDED due 2026-12-19 18:00 EET job None ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
-  EventReminderWorker ENQUEUED due 2026-12-20 18:00 EET job 10 ids ['ev:2026-12-21~2026-12-23:нова-година'] strings ['Нова година', '.ev:2026-12-21~2026-12-23:нова-година'] tags ['event-reminder:2031422445']
+  EventReminderWorker SUCCEEDED due 2026-12-19 18:00 EET job 5 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
+  EventReminderWorker SUCCEEDED due 2026-12-20 18:00 EET job 10 ids ['ev:2026-12-21~2026-12-23:нова-година'] strings ['Нова година', '.ev:2026-12-21~2026-12-23:нова-година'] tags ['event-reminder:2031422445']
 STATE n-on-end: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events [PREF notify_events = 1 ]
 STATE n-on-end: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
 STATE n-on-end: app jobs in JobScheduler: 0 []
 ON: WM lines since the jump: 
 timezone → Etc/UTC: prop Etc/UTC; device Sun 2026-12-20 16:02 UTC
-device date now: Sun Dec 13 19:39:01 UTC 2026
+device date now: Sun Dec 13 20:18:37 UTC 2026
 ## Z0. Crashes and ANRs of the whole part
-W29C w29n36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W29C w29n36x (API 36): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
 W29C w29n36x app FATAL blocks: 0; ANR of the app: 0
-W29C w29n36x app log lines with events.key-migration / EventKey / WM errors: 12-13 19:23:34.309  2008  3410 I WM-WorkerWrapper: androidx.work.impl.WorkerStoppedException|
+12-13 20:03:05.447   638  2553 E ActivityManager: ANR in com.google.android.gms.persistent
+12-13 20:03:05.447   638  2553 E ActivityManager: PID: 1339
+12-13 20:03:05.447   638  2553 E ActivityManager: Reason: Broadcast of Intent { act=android.safetycenter.action.REFRESH_SAFETY_SOURCES flg=0x10000010 xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperation
+W29C w29n36x app log lines with events.key-migration / EventKey / WM errors: 12-13 20:03:25.839  2689  3443 I WM-WorkerWrapper: androidx.work.impl.WorkerStoppedException|
 contact sheets: 2 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.48 (2000800) | Профил: чака | Студен старт · 4 | Първи кадър: медиана 3307 мс, последен 2461 мс | Пълно показване: медиана 4114 мс, последно 4113 мс | Топъл старт · 1 | Първи кадър: медиана 1608 мс, последен 1608 мс | Насечени кадри по екрани | not
-DIAG SCREEN (scrolled): text="Версия 1.2.48 (2000800)" text="Профил: чака" text="Студен старт · 4" text="Първи кадър: медиана 3307 мс, последен 2461 мс" text="Пълно показване: медиана 4114 мс, последно 4113 мс" text="Топъл старт · 1" text="Първи кадър: медиана 1608 мс, последен 1608 мс" text="Насечени кадри по екрани" text="notifications: 7,3 % от 55 кадъра · най-бавен 311 мс" text="CPU време на кадъра (без видеокартата): средно 227 мс, най-бавен 514 мс" text="more: 3,4 % от 147 кадъра · най-бавен 447 мс" text="CPU време на кадъра (без видеокартата): средно 307 мс, най-бавен 871 мс" text="event: 2,1 % от 48 кадъра · най-бавен 445 мс" text="CPU време на кадъра (без видеокартата): средно 284 мс, най-бавен 746 мс" tex
-APP W/E lines (pids ['4423', '6533', '7504', '10797']): 509 in 22 groups
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.48 (2000800) | Профил: чака | Студен старт · 4 | Първи кадър: медиана 2685 мс, последен 1952 мс | Пълно показване: медиана 3485 мс, последно 2449 мс | Топъл старт · 1 | Първи кадър: медиана 1591 мс, последен 1591 мс | Насечени кадри по екрани | not
+DIAG SCREEN (scrolled): text="Профил: чака" text="Студен старт · 4" text="Първи кадър: медиана 2685 мс, последен 1952 мс" text="Пълно показване: медиана 3485 мс, последно 2449 мс" text="Топъл старт · 1" text="Първи кадър: медиана 1591 мс, последен 1591 мс" text="Насечени кадри по екрани" text="notifications: 5,4 % от 56 кадъра · най-бавен 249 мс" text="CPU време на кадъра (без видеокартата): средно 239 мс, най-бавен 492 мс" text="more: 4,6 % от 131 кадъра · най-бавен 335 мс" text="CPU време на кадъра (без видеокартата): средно 279 мс, най-бавен 642 мс" text="settings: 2,1 % от 237 кадъра · най-бавен 534 мс" text="CPU време на кадъра (без видеокартата): средно 330 мс, най-бавен 881 мс" text="event: 2,0 % от 50 кадър
+APP W/E lines (pids ['4705', '6745', '7713', '11047']): 503 in 22 groups
      152  W/Codec2Client: query -- param skipped: index = #.
-     111  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     110  W/ColorUtils: expected specified color aspects (#:#:#:#)
       44  W/HWUI: Image decoding logging dropped!
       39  E/MediaCodec: Media Quality Service not found.
       39  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
@@ -346,29 +349,29 @@ APP W/E lines (pids ['4423', '6533', '7504', '10797']): 509 in 22 groups
        7  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
        7  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        7  W/HWUI: Unknown dataspace #
-       7  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       6  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       6  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void df#.m()(r#-map-id-a#bd#beac#f#ad#e#c
-       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@f#ddd#a
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#efe#fb-#db#-#aa#-bb#-#abb#a#a, generation=#)
-       2  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
-       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object w#.u(java.lang.Object)
-       2  W/g.chyavorec.app: Missing inline cache for void lt#.u()
-       1  W/AMessage: failed to deliver message as target handler # is gone.
+       5  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/g.chyavorec.app: Missing inline cache for java.lang.Object w#.u(java.lang.Object)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=q#@#
+       4  W/g.chyavorec.app: Missing inline cache for void lt#.u()
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-e#-#f#-#e#-d#d#df#e#, generation=#)
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at android.net.NetworkRequest android.net.Co
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
 contact sheets: 3 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4423', '6533', '7504', '10797']
+app pids seen: ['4705', '6745', '7713', '11047']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 36
-   skipped-frames events=36 max=152 total=2304
-== Davey: 82
-   davey events=82 max=2602ms median=1198ms
+== Skipped: 42
+   skipped-frames events=42 max=94 total=2084
+== Davey: 68
+   davey events=68 max=2948ms median=1018ms
 == NativeLink: 7
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 0 block(s)  → crashes.txt
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
 ```
 
 ## w29u26
