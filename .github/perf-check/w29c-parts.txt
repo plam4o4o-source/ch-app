@@ -8,4 +8,6 @@
 # TIMEZONE_CHANGED broadcast of the harness crashed SystemUI.
 # Run 2 (49131284826): the candidate build failed to fetch a Gradle dependency (Maven Central) — nothing ran.
 # Run 3: all four again with the fixes (switch row, WorkManager db, SystemUI dialog, swipe-as-tap on API 26).
-w29u26 w29u36x w29n26 w29n36x
+# Run 3 (49151976653): w29u26, w29u36x, w29n26 complete; w29n36x — the forced JobScheduler run missed WorkManager's
+# namespace on API 36, so the reminder time was never reached by the job. Run 4: w29n36x again.
+w29n36x

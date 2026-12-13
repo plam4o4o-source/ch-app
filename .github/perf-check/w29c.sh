@@ -67,7 +67,9 @@ w29_pull() {  # $1 — label → $OUT/state/$1/: chitalishte.db, androidx.work.w
   a "cat /data/data/$PKG/shared_prefs/event-keys.xml 2>/dev/null" | tr -d '\r' > $d/event-keys.xml
   timeout 20 adb exec-out "cat /data/data/$PKG/files/datastore/settings.preferences_pb 2>/dev/null" > $d/settings.pb 2>/dev/null
   a "ls -l /data/data/$PKG/no_backup/cache/public/ 2>/dev/null" | tr -d '\r' > $d/cache-public.txt
-  a dumpsys jobscheduler 2>/dev/null | tr -d '\r' | grep -E "JOB #.* $PKG/" | sort -u > $d/jobs.txt
+  a dumpsys jobscheduler 2>/dev/null | tr -d '\r' > $d/jobscheduler-all.txt
+  grep -E "JOB #.*$PKG" $d/jobscheduler-all.txt | sort -u > $d/jobs.txt
+  grep -nE "$PKG" $d/jobscheduler-all.txt | head -60 > $d/jobscheduler-app-lines.txt; rm -f $d/jobscheduler-all.txt
   log "STATE $1: $(python3 $WX rem $d)"
   python3 $WX work $d | tee -a $SUM
   log "STATE $1: event-keys prefs [$(grep -oE '<boolean[^>]*>' $d/event-keys.xml | tr '\n' ' ')]; notify_events [$(python3 $W15 prefs-dump $d/settings.pb 2>/dev/null | grep -E 'notify_events' | tr '\n' ' ')]"
@@ -78,6 +80,15 @@ w29_shortcuts() {  # $1 — label: the pinned shortcuts (ids, labels, flags, the
   a dumpsys shortcut 2>/dev/null | tr -d '\r' > $OUT/shortcut-$1.txt
   awk -v p="Package: $PKG" 'index($0, p) {f=1; print; next} f && /(Package|Launcher): / {f=0} f' $OUT/shortcut-$1.txt > $OUT/shortcut-$1-app.txt
   log "SHORTCUTS $1: $(grep -oE 'ShortcutInfo \{id=[^,]+|shortLabel=[^,]+|flags=0x[0-9a-f]+ \[[^]]*\]|dat=[^ ]+|disabledMessage=[^,]+' $OUT/shortcut-$1-app.txt | sed 's/ShortcutInfo {/ |/' | tr '\n' ' ' | cut -c1-900)"
+}
+w29_force() {  # $1 — JobScheduler id: forced run; API 34+ WorkManager puts its jobs in a namespace (run 3 on API 36:
+  # „Could not find job“ without it)
+  local r
+  r=$(a cmd jobscheduler run -f $PKG $1 2>&1 | tr -d '\r' | head -1)
+  if echo "$r" | grep -qi 'could not find'; then
+    r="$r; with -n androidx.work.systemjobscheduler: $(a cmd jobscheduler run -f -n androidx.work.systemjobscheduler $PKG $1 2>&1 | tr -d '\r' | head -1)"
+  fi
+  echo "$r"
 }
 w29_notif() {  # $1 — label → the count of event-reminder notifications (stdout: the number)
   a dumpsys notification --noredact 2>/dev/null | tr -d '\r' > $OUT/notif-$1.txt
@@ -345,7 +356,7 @@ part_w29n() {
   log "OFF: after 60 s at the reminder time: event-reminder notifications $s (before $k)"
   w29_pull n-off-wait
   job=$(python3 $WX due $OUT/state/n-off-wait 'Игнажден|игнажден' | head -1)
-  if [ -n "$job" ]; then log "OFF: the Игнажден work is still ENQUEUED (no natural run after the clock jump) → cmd jobscheduler run -f $PKG $job: $(a cmd jobscheduler run -f $PKG $job 2>&1 | tr -d '\r' | head -1)"; sleep 25
+  if [ -n "$job" ]; then log "OFF: the Игнажден work is still ENQUEUED (no natural run after the clock jump) → forced run of job $job: $(w29_force $job)"; sleep 25
   else log "OFF: the Игнажден work is no longer ENQUEUED (ran on its own, or JobScheduler id unknown)"; fi
   s=$(w29_notif n-off-end); log "OFF RESULT: event-reminder notifications $s (before $k) — expected none new"
   a cmd statusbar expand-notifications; sleep 2.5; shot notif/off-shade >/dev/null; a cmd statusbar collapse; sleep 1
@@ -367,7 +378,7 @@ part_w29n() {
   if [ "${s:-0}" -le "${k:-0}" ]; then
     w29_pull n-on-wait
     job=$(python3 $WX due $OUT/state/n-on-wait 'Нова година|нова-година' | head -1)
-    if [ -n "$job" ]; then log "ON: the Нова година work is still ENQUEUED → cmd jobscheduler run -f $PKG $job: $(a cmd jobscheduler run -f $PKG $job 2>&1 | tr -d '\r' | head -1)"; sleep 25
+    if [ -n "$job" ]; then log "ON: the Нова година work is still ENQUEUED → forced run of job $job: $(w29_force $job)"; sleep 25
     else log "ON: the Нова година work is not ENQUEUED / no JobScheduler id"; fi
     s=$(w29_notif n-on-end)
   fi
