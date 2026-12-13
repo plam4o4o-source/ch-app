@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ArrowDropDown
-import androidx.compose.material.icons.outlined.SwapVert
 import androidx.compose.material.icons.outlined.Tune
 import androidx.compose.material.icons.outlined.ViewModule
 import androidx.compose.material3.AssistChip
@@ -82,7 +81,7 @@ internal fun CatalogControls(
             AssistChip(
                 onClick = { sortMenu = true },
                 label = { Text(sortName, maxLines = 1) },
-                leadingIcon = { Icon(Icons.Outlined.SwapVert, null, Modifier.size(AssistChipDefaults.IconSize)) },
+                // Без иконка отпред — стрелката „▾“ стига, а трите бутона се събират на ред на 411 dp.
                 trailingIcon = { Icon(Icons.Outlined.ArrowDropDown, null, Modifier.size(AssistChipDefaults.IconSize)) },
                 modifier = Modifier.semantics { contentDescription = sortDescription },
             )
