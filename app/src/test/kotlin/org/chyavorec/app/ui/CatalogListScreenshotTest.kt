@@ -33,6 +33,7 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.Density
@@ -299,7 +300,9 @@ class CatalogListScreenshotTest {
         waitFor("Само налични")
         compose.onAllNodes(hasText("Само налични")).onFirst().performClick()
         compose.waitForIdle()
-        compose.onAllNodes(hasText("Покажи", substring = true) and hasClickAction()).onFirst().performClick()
+        // Бутонът е в края на листа — първо до него, после затваряне; снимката — без листа.
+        compose.onAllNodes(hasText("Покажи", substring = true) and hasClickAction()).onFirst().performScrollTo().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText("Само налични")).fetchSemanticsNodes().isEmpty() }
         waitForDescription("Филтри: 1 избран")
         shot("w31-katalog-butoni-filters")
     }
