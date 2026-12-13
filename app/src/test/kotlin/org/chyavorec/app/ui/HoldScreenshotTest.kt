@@ -51,7 +51,7 @@ import kotlin.test.assertTrue
 /**
  * „Заяви книгата“: след успешна заявка бутонът става „Заявена“ (изключен) с обяснение и
  * второ натискане няма; заявката се помни — нов екран на книгата пак я показва като заявена.
- * Снимката „99-book-held“ — до тези на ScreenshotTest.
+ * Снимките „w31-kniga-hold“ (преди) и „99-book-held“ (след) — до тези на ScreenshotTest.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -135,6 +135,9 @@ class HoldScreenshotTest {
             }
         }
         waitFor("Заяви книгата")
+        // Заявката е главното действие; „Искам да прочета“ — под нея (вълна 31).
+        compose.mainClock.advanceTimeBy(1_500)
+        shot("w31-kniga-hold")
         compose.onAllNodes(hasText("Заяви книгата") and hasClickAction()).onFirst().performScrollTo().performClick()
         waitFor("Заявена на")
         // Снекбарът с потвърждението си отива — на снимката е самото състояние.

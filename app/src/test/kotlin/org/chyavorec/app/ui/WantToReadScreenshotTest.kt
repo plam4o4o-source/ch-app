@@ -167,7 +167,7 @@ class WantToReadScreenshotTest {
         shown("Не е на рафта")
         shown("Искам да прочета")
         compose.waitForIdle()
-        check(compose.onAllNodes(hasText("Попитай библиотеката")).fetchSemanticsNodes().isEmpty()) { "„Попитай библиотеката“ при други екземпляри на рафта" }
+        check(compose.onAllNodes(hasContentDescription("Попитай библиотеката")).fetchSemanticsNodes().isEmpty()) { "„Попитай библиотеката“ при други екземпляри на рафта" }
         // Вече включеното известие остава (само то, включено), за да може да се изключи.
         val notify = compose.onAllNodes(notifyToggle)
         compose.waitUntil(10_000) { notify.fetchSemanticsNodes().isNotEmpty() }
@@ -199,8 +199,8 @@ class WantToReadScreenshotTest {
         click("Белият дома")
         val toggle = compose.onAllNodes(notifyToggle)
         compose.waitUntil(15_000) { toggle.fetchSemanticsNodes().isNotEmpty() }
-        // Видимият надпис („Ще ти кажем…“ / „Кажи ми…“) не се чете отделно от името.
-        for (label in listOf("Ще ти кажем, когато е на рафта", "Кажи ми, когато е на рафта"))
+        // Видимият (кратък) надпис („Ще ти кажем“ / „Кажи ми“) не се чете отделно от името.
+        for (label in listOf("Ще ти кажем", "Кажи ми", "Ще ти кажем, когато е на рафта", "Кажи ми, когато е на рафта"))
             check(compose.onAllNodes(hasText(label), useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) { "„$label“ се чете като текст" }
         toggle.onFirst().assertIsOn().performClick()
         waitFor("Няма да получаваш известие")

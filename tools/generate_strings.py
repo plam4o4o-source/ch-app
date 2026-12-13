@@ -1635,6 +1635,18 @@ _W31_GOOGLE = {
 "join_minor_note": ("За член до 18 г. заявлението попълва и изпраща родител или настойник.", "For a member under 18, a parent or guardian fills in and sends the application."),
 }
 S.update(_W31_GOOGLE)
+# Вълна 31 „book“: страницата на книгата — свързаната двойка под главното действие (кратките
+# надписи; името за TalkBack остава пълното „Попитай библиотеката“ / „Кажи ми, когато е на рафта“,
+# в което е видимият надпис), разделът в лентата с данните и свитата таблица.
+_W31_BOOK = {
+"book_ask_short": ("Попитай", "Ask"),
+"book_notify_short": ("Кажи ми", "Notify me"),
+"book_notify_short_on": ("Ще ти кажем", "We’ll notify you"),
+# В лентата с данните: „УДК 82“ (названието на раздела е в таблицата и за TalkBack).
+"book_udc_short": ("УДК %1$s", "UDC %1$s"),
+"book_details_less": ("По-малко", "Show less"),
+}
+S.update(_W31_BOOK)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

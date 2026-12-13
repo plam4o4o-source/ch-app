@@ -354,21 +354,26 @@ class LargeFontScreenshotTest {
 
     private val bookOnLoan get() = "$base/elektronen-katalog#zapis=136"
 
+    /** „Попитай“ (видимият надпис е краткият; името за TalkBack — „Попитай библиотеката“). */
+    private fun waitForAsk() =
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("Попитай библиотеката")).fetchSemanticsNodes().isNotEmpty() }
+
     @Test fun bookOnLoan() {
         launch(fontScale = 1f, deepLink = bookOnLoan)
-        waitFor("Попитай библиотеката")
+        waitForAsk()
         shot("60-book-on-loan")
     }
 
     @Test fun bookOnLoanDark() {
         launch(ThemeMode.DARK, fontScale = 1f, deepLink = bookOnLoan)
-        waitFor("Попитай библиотеката")
+        waitForAsk()
         shot("61-book-on-loan-dark")
     }
 
     @Test fun bookAskLibrarySheet() {
         launch(fontScale = 1f, deepLink = bookOnLoan)
-        click("Попитай библиотеката")
+        waitForAsk()
+        compose.onAllNodes(hasContentDescription("Попитай библиотеката") and hasClickAction()).onFirst().performClick()
         // Бутоните се появяват, щом контактите се заредят (тук — резервните, сайтът връща 404).
         waitFor("Изпрати имейл")
         shot("62-book-ask-library")

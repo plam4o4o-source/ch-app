@@ -4,8 +4,6 @@ import android.os.Build
 import androidx.activity.compose.LocalActivity
 import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.app.ui.theme.LocalExtendedColors
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
 import androidx.compose.animation.AnimatedVisibility
@@ -13,6 +11,12 @@ import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.fadeOut
+import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import org.chyavorec.app.util.DataLabels
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import androidx.compose.foundation.clickable
@@ -140,7 +144,6 @@ import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.navigation.Routes
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material.icons.outlined.Call
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -737,22 +740,21 @@ private fun FacetGroup(title: String, values: List<String>, selected: String?, l
     }
 }
 
-/**
- * Детайли за книга. Цветовете на екрана следват истинската корица (ако е заредена) —
- * виж [CoverTintedTheme]; без корица остават цветовете на приложението.
- * [personal] — отворена от личен списък (история, заемания, „За теб“): корицата остава
- * генерираната ([PersonalCovers]), иначе голямата корица по ISBN би издала избора на читателя;
- * същото важи и за книгите на автора, отворени оттук.
- */
-/** Под тази ширина бутонът „Искам да прочета“ е под корицата, на цялата ширина (до нея се реже). */
-private val BookNarrowWidth = 340.dp
-
 /** Ширината до колоната със заглавието: отстъпите (2 × 20), корицата (124) и празното между тях (18). */
 private val BookHeaderBeside = 182.dp
 
 /** Под толкова „широчини на шрифта“ колоната до корицата не побира дълга дума от заглавието. */
 private const val BookTitleMinEms = 6f
 
+/**
+ * Детайли за книга. Цветовете на екрана следват истинската корица (ако е заредена) —
+ * виж [CoverTintedTheme]; без корица остават цветовете на приложението.
+ * [personal] — отворена от личен списък (история, заемания, „За теб“): корицата остава
+ * генерираната ([PersonalCovers]), иначе голямата корица по ISBN би издала избора на читателя;
+ * същото важи и за книгите на автора, отворени оттук.
+ * Отпред — наличността, отделът и лентата с фактите (година · сигнатура · раздел · език), едно
+ * главно действие ([bookActionPlan]) и под него свързаните второстепенни; таблицата е свита.
+ */
 @Composable
 fun BookScreen(inv: Long, onBack: () -> Unit, navigate: (String) -> Unit, personal: Boolean = false) {
     if (personal) {
@@ -818,15 +820,15 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
         val onShelf = ui.liveStatus?.let { it == org.chyavorec.domain.model.BookStatus.AVAILABLE } ?: b.available
         // Другите екземпляри на рафта (по каталога) — само когато този не е.
         val othersOnShelf = if (onShelf) 0 else ui.copies.count { it.available }
+        val plan = bookActionPlan(ui.canHold, held = ui.heldAt != null, onShelf = onShelf, othersOnShelf = othersOnShelf)
         BoxWithConstraints(Modifier.padding(padding)) {
-            // Тесен телефон (320 dp): до корицата „Искам да прочета“ не се събира — под нея, на цялата ширина като другите бутони.
-            val narrow = maxWidth < BookNarrowWidth
             // Едър шрифт (от 1.5×) на телефон: до корицата заглавието би се късало насред дума
             // („детством / о“) — тогава е под корицата, на цялата ширина.
             val titleStyle = MaterialTheme.typography.headlineMedium
             val density = LocalDensity.current
             val titleBelow = density.fontScale >= 1.5f &&
                 maxWidth - BookHeaderBeside < with(density) { titleStyle.fontSize.toDp() } * BookTitleMinEms
+            val labels = rememberDataLabels()
             Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
                 // Лентата — само при неуспешно опресняване: кешът от диска сам по себе си не е „без интернет“.
                 SyncBanner(ui.fromCache && ui.refreshError != null, ui.syncedAt, ui.refreshError)
@@ -849,86 +851,73 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                             style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 6.dp),
                         )
+                        // Къде е: отделът на библиотеката (сигнатурата — в лентата отдолу).
+                        if (b.department.isNotBlank()) {
+                            Text(
+                                stringResource(R.string.book_department) + ": " + labels.department(b.department),
+                                style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(top = 4.dp),
+                            )
+                        }
                         // До наличността — дали библиотеката е отворена сега (нейното работно време, не на читалището).
                         org.chyavorec.app.ui.components.OpenNowBadge(
                             org.chyavorec.app.ui.components.rememberLibraryHours(), Modifier.padding(top = 4.dp),
                         )
-                        if (!narrow) org.chyavorec.app.ui.screens.my.WantToReadToggle(b, snackbar, Modifier.padding(top = 8.dp))
                     }
                 }
+                // Заглавката — върху лек преход от тона на корицата към фона (CoverTintedTheme).
+                val hero = Modifier.background(
+                    Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.background)),
+                )
                 if (titleBelow) {
-                    Column(Modifier.padding(20.dp)) {
+                    Column(hero.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 16.dp)) {
                         BookCover(b, width = 124.dp, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
                         Spacer(Modifier.height(16.dp))
                         header(Modifier.fillMaxWidth())
                     }
                 } else {
-                    Row(Modifier.padding(20.dp), verticalAlignment = Alignment.Top) {
+                    Row(hero.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 16.dp), verticalAlignment = Alignment.Top) {
                         // Заглавието и наличността са текст до корицата — четат се оттам.
                         BookCover(b, width = 124.dp, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
                         Spacer(Modifier.width(18.dp))
                         header(Modifier.weight(1f))
                     }
                 }
-                if (narrow) {
-                    org.chyavorec.app.ui.screens.my.WantToReadToggle(
-                        b, snackbar, Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, bottom = 8.dp),
-                    )
-                }
-                // „Читателски дневник“ — само за книга, която влезлият читател е прочел (върната).
-                org.chyavorec.app.ui.screens.my.BookDiarySection(b, share)
-                val heldAt = ui.heldAt
-                if (ui.canHold && heldAt != null) {
+                // Година · сигнатура · раздел · език — с един поглед, без таблицата.
+                BookFactStrip(b, Modifier.padding(horizontal = 20.dp))
+                // Едно главно действие според състоянието; второстепенните — под него, свързани.
+                val primaryModifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp)
+                when (plan.primary) {
                     // Вече заявена от този телефон — не втори път; обяснение какво следва.
-                    HeldNotice(Formatters.millisDate(context, heldAt.toEpochMilli()) ?: "—", Modifier.fillMaxWidth().padding(horizontal = 20.dp))
-                } else if (ui.canHold && onShelf) {
-                    Button(onClick = { vm.placeHold() }, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
+                    BookPrimaryAction.HELD -> HeldNotice(ui.heldAt?.let { Formatters.millisDate(context, it.toEpochMilli()) } ?: "—", primaryModifier)
+                    BookPrimaryAction.HOLD -> Button(onClick = { vm.placeHold() }, modifier = primaryModifier.heightIn(min = BookPrimaryMinHeight)) {
                         Icon(Icons.Outlined.BookmarkAdd, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.book_hold))
                     }
+                    BookPrimaryAction.WANT_TO_READ -> BookWantToReadButton(b, snackbar, primaryModifier)
                 }
-                // Заета / не е на рафта — не задънена улица: обаждане или имейл до библиотеката.
-                // Ако друг екземпляр е на рафта — не е нужно (известието е за този инв. №).
-                if (!onShelf && othersOnShelf == 0) {
-                    FilledTonalButton(
-                        onClick = { vm.loadContacts(); askLibrary = true },
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp).heightIn(min = 48.dp),
-                        colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = MaterialTheme.colorScheme.primaryContainer,
-                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                        ),
-                    ) {
-                        Icon(Icons.Outlined.Call, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.book_ask_library))
+                val secondary = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp)
+                // Главното е заявката — „Искам да прочета“ остава под нея.
+                if (plan.wantSecondary) BookWantToReadButton(b, snackbar, secondary, prominent = false)
+                // Не е на рафта — не задънена улица: обаждане или имейл до библиотеката и известие,
+                // когато е на рафта (мостът няма заявки за наличност — известието идва от каталога).
+                if (plan.askAndNotify) {
+                    ConnectedActions(listOf(stringResource(R.string.book_ask_short), stringResource(R.string.book_notify_short)), secondary) { i, slot, m ->
+                        if (i == 0) BookAskButton({ vm.loadContacts(); askLibrary = true }, m, slot)
+                        else BookNotifyButton(b, snackbar, m, slot = slot)
                     }
-                    // Мостът няма заявки за наличност — известието идва от каталога, на телефона.
-                    org.chyavorec.app.ui.screens.my.NotifyWhenAvailableButton(b, snackbar, Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp))
-                } else if (!onShelf) {
-                    // Вече включено известие за този екземпляр — да може да се изключи и оттук.
-                    org.chyavorec.app.ui.screens.my.NotifyWhenAvailableButton(
-                        b, snackbar, Modifier.fillMaxWidth().padding(horizontal = 20.dp), onlyWhileOn = true,
-                    )
+                } else if (plan.notifyWhileOn) {
+                    // Друг екземпляр е на рафта, но включеното известие за този да може да се изключи и оттук.
+                    BookNotifyButton(b, snackbar, secondary, onlyWhileOn = true)
                 }
+                // „Читателски дневник“ — само за книга, която влезлият читател е прочел (върната).
+                org.chyavorec.app.ui.screens.my.BookDiarySection(b, share, Modifier.padding(top = 8.dp))
                 if (b.annotation.isNotBlank()) {
                     Text(stringResource(R.string.book_description), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 20.dp, top = 16.dp).semantics { heading() })
                     Text(b.annotation, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
                 }
-                Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
-                    Text(stringResource(R.string.book_details), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(vertical = 8.dp).semantics { heading() })
-                    val authors = b.authors
-                    if (authors.size > 1) OtherAuthorsRow(authors.drop(1)) { CatalogSearchRequests.byAuthor(it, navigate) }
-                    InfoRow(stringResource(R.string.book_publisher), listOf(b.publisher, b.city).filter { it.isNotBlank() }.joinToString(", "))
-                    InfoRow(stringResource(R.string.book_year), b.year)
-                    InfoRow(stringResource(R.string.book_isbn), b.isbn)
-                    val labels = rememberDataLabels()
-                    InfoRow(stringResource(R.string.book_language), labels.language(b.language))
-                    InfoRow(stringResource(R.string.book_doc_type), labels.docType(b.docType))
-                    InfoRow(stringResource(R.string.book_genre), b.udcSection?.let { stringResource(R.string.book_genre_udc, udcSectionName(it), b.udc) })
-                    InfoRow(stringResource(R.string.book_keywords), b.keywords)
-                    // Дълго натискане копира сигнатурата / инвентарния номер (за имейл, бележка, гишето).
-                    InfoRow(stringResource(R.string.book_call_number), b.callNumber, copyable = true)
-                    InfoRow(stringResource(R.string.book_inventory), b.inv.toString(), copyable = true)
-                    InfoRow(stringResource(R.string.book_department), labels.department(b.department))
-                    InfoRow(stringResource(R.string.book_library), stringResource(R.string.org_library_name))
-                    HorizontalDivider(Modifier.padding(vertical = 8.dp))
+                BookDetailsTable(b, labels, navigate, Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 8.dp))
+                Column(Modifier.padding(horizontal = 20.dp)) {
+                    HorizontalDivider(Modifier.padding(bottom = 8.dp))
                     Text(stringResource(R.string.book_availability_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     SyncStamp(ui.syncedAt, Modifier.padding(top = 4.dp), horizontalPadding = 0.dp)
                 }
@@ -1010,6 +999,80 @@ private fun HeldNotice(date: String, modifier: Modifier = Modifier) {
             note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp),
         )
+    }
+}
+
+/**
+ * „Библиографски данни“: свити — до три най-полезни реда ([bookSummaryFields]) и другите автори;
+ * „Всички“ разгъва цялата таблица (и годината, сигнатурата, раздела и езика от лентата отгоре —
+ * записът е цял на едно място). Разгънатото се помни при завъртане; при намалено движение — без анимация.
+ */
+@Composable
+private fun BookDetailsTable(b: CatalogBook, labels: DataLabels, navigate: (String) -> Unit, modifier: Modifier = Modifier) {
+    var expanded by rememberSaveable(b.inv) { mutableStateOf(false) }
+    val reduced = rememberReducedMotion()
+    val summary = remember(b) { bookSummaryFields(b) }
+    // При едър шрифт (от 1.5×) „Всички“ е под заглавката — до нея „Библиографски“ би се късало насред думата.
+    val stacked = LocalDensity.current.fontScale >= 1.5f
+    val toggle: @Composable () -> Unit = {
+        TextButton(onClick = { expanded = !expanded }) {
+            Text(stringResource(if (expanded) R.string.book_details_less else R.string.action_all))
+            Spacer(Modifier.width(4.dp))
+            val turn by androidx.compose.animation.core.animateFloatAsState(
+                if (expanded) 180f else 0f,
+                if (reduced) androidx.compose.animation.core.snap() else org.chyavorec.app.ui.theme.AppMotion.defaultSpatial(),
+                label = "details-chevron",
+            )
+            Icon(Icons.Outlined.ExpandMore, null, Modifier.size(18.dp).graphicsLayer { rotationZ = turn })
+        }
+    }
+    Column(modifier) {
+        val title: @Composable (Modifier) -> Unit = { m ->
+            Text(
+                stringResource(R.string.book_details), style = MaterialTheme.typography.titleLarge,
+                modifier = m.padding(vertical = 8.dp).semantics { heading() },
+            )
+        }
+        if (stacked) {
+            title(Modifier)
+            toggle()
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                title(Modifier.weight(1f))
+                toggle()
+            }
+        }
+        val authors = b.authors
+        if (authors.size > 1) OtherAuthorsRow(authors.drop(1)) { CatalogSearchRequests.byAuthor(it, navigate) }
+        BookField.entries.filter { it.present(b) }.forEach { f ->
+            if (f in summary) {
+                BookFieldRow(b, f, labels)
+            } else {
+                AnimatedVisibility(
+                    expanded,
+                    enter = if (reduced) EnterTransition.None else expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+                    exit = if (reduced) ExitTransition.None else shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut(),
+                ) { BookFieldRow(b, f, labels) }
+            }
+        }
+    }
+}
+
+/** Един ред от таблицата; дълго натискане копира сигнатурата / инвентарния номер (за имейл, бележка, гишето). */
+@Composable
+private fun BookFieldRow(b: CatalogBook, field: BookField, labels: DataLabels) {
+    when (field) {
+        BookField.PUBLISHER -> InfoRow(stringResource(R.string.book_publisher), listOf(b.publisher, b.city).filter { it.isNotBlank() }.joinToString(", "))
+        BookField.YEAR -> InfoRow(stringResource(R.string.book_year), b.year)
+        BookField.ISBN -> InfoRow(stringResource(R.string.book_isbn), b.isbn)
+        BookField.LANGUAGE -> InfoRow(stringResource(R.string.book_language), labels.language(b.language))
+        BookField.DOC_TYPE -> InfoRow(stringResource(R.string.book_doc_type), labels.docType(b.docType))
+        BookField.GENRE -> InfoRow(stringResource(R.string.book_genre), b.udcSection?.let { stringResource(R.string.book_genre_udc, udcSectionName(it), b.udc) })
+        BookField.KEYWORDS -> InfoRow(stringResource(R.string.book_keywords), b.keywords)
+        BookField.CALL_NUMBER -> InfoRow(stringResource(R.string.book_call_number), b.callNumber, copyable = true)
+        BookField.INVENTORY -> InfoRow(stringResource(R.string.book_inventory), b.inv.toString(), copyable = true)
+        BookField.DEPARTMENT -> InfoRow(stringResource(R.string.book_department), labels.department(b.department))
+        BookField.LIBRARY -> InfoRow(stringResource(R.string.book_library), stringResource(R.string.org_library_name))
     }
 }
 
