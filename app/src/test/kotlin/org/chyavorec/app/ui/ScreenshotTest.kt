@@ -483,7 +483,7 @@ class ScreenshotTest {
         compose.onAllNodes(hasText("Диагностика")).onFirst().performScrollTo().performClick()
         waitFor("Сподели")
         shown("Диагностика")
-        shown("само на устройството", substring = true)
+        shown("само на телефона", substring = true)
         shown("Сподели")
         shown("Изчисти")
         shot("13-diagnostics")

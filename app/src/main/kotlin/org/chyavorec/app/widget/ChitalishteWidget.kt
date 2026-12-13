@@ -15,8 +15,6 @@ import org.chyavorec.domain.model.Event
 import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanDueCalculator
 import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * Заемания с един и същ срок. Заглавия на книги НЕ се пазят и не се показват —
@@ -141,10 +139,8 @@ private fun countdown(context: Context, days: Long, books: Int): String = when {
     else -> context.resources.getQuantityString(R.plurals.widget_due_in_days, days.toInt(), days.toInt())
 }
 
-/** Кратка дата без година — мястото в уиджета е малко: „15.10“ / „Oct 15“. */
-private fun dayMonth(context: Context, d: LocalDate): String =
-    if (Formatters.isBulgarian(context)) "%02d.%02d".format(Locale.ROOT, d.dayOfMonth, d.monthValue)
-    else d.format(DateTimeFormatter.ofPattern("MMM d", Locale.ENGLISH))
+/** Кратка дата без година — мястото в уиджета е малко: „15.10“ / „15 Oct“ (както в „Моите книги“). */
+private fun dayMonth(context: Context, d: LocalDate): String = Formatters.dayMonth(context, d)
 
 private fun books(context: Context, n: Int): String =
     context.resources.getQuantityString(R.plurals.widget_books_count, n, n)

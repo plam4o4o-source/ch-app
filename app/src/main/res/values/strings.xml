@@ -10,8 +10,8 @@
     <string name="about_title">За приложението</string>
     <string name="about_version">Версия %1$s</string>
     <string name="about_version_full">Версия %1$s (%2$d)</string>
-    <string name="account_delete_web">Изтриване на акаунта и данните</string>
-    <string name="account_delete_web_desc">Искане за изтриване на читателския акаунт и свързаните с него данни (chyavorec.org)</string>
+    <string name="account_delete_web">Изтриване на профила и данните</string>
+    <string name="account_delete_web_desc">Искане за изтриване на читателския профил и свързаните с него данни (chyavorec.org)</string>
     <string name="action_add_card">Добави читателска карта</string>
     <string name="action_all">Всички</string>
     <string name="action_back">Назад</string>
@@ -72,7 +72,7 @@
     <string name="book_status_now">Наличност в момента</string>
     <string name="book_year">Година</string>
     <string name="calendar_has_events">има събития</string>
-    <string name="calendar_month_empty">Няма прояви в този месец.</string>
+    <string name="calendar_month_empty">Няма събития през този месец.</string>
     <string name="calendar_next">Следващ месец</string>
     <string name="calendar_prev">Предишен месец</string>
     <string name="calendar_show_day">покажи събитията за деня</string>
@@ -92,8 +92,8 @@
     <string name="card_number_invalid">Номерът съдържа неразрешени знаци.</string>
     <string name="card_number_label">Номер на картата</string>
     <string name="card_qr_desc">QR код на картата</string>
-    <string name="card_remove_title">Да премахнем ли картата от устройството?</string>
-    <string name="card_self_note">Номерът е въведен от теб и не е проверен от библиотеката. Пази се шифрован само на това устройство.</string>
+    <string name="card_remove_title">Да премахнем ли картата от телефона?</string>
+    <string name="card_self_note">Номерът е въведен от теб и не е проверен от библиотеката. Пази се шифрован само на този телефон.</string>
     <string name="card_show">Покажи картата</string>
     <string name="card_tile_add">Добави в бързите настройки</string>
     <string name="card_tile_dismiss">Не предлагай отново</string>
@@ -164,7 +164,7 @@
     <string name="diagnostics_cleared">Дневникът е изчистен</string>
     <string name="diagnostics_count">Записи: %1$d</string>
     <string name="diagnostics_empty">Няма записани грешки.</string>
-    <string name="diagnostics_intro">Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш.</string>
+    <string name="diagnostics_intro">Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш.</string>
     <string name="diagnostics_share_subject">Диагностика — Читалище Яворец</string>
     <string name="diary_not_now">Не сега</string>
     <string name="diary_note_add">Добави бележка</string>
@@ -177,7 +177,7 @@
     <string name="diary_rating_none">Без оценка</string>
     <string name="diary_rating_state">%1$d от 5</string>
     <string name="diary_recommend">Препоръчай</string>
-    <string name="diary_remove">Махни оценката</string>
+    <string name="diary_remove">Премахни оценката</string>
     <string name="diary_share_include_note">Включи бележката</string>
     <string name="diary_share_note_hint">Бележката ти е лична — без този избор в картинката няма да я има.</string>
     <string name="diary_share_title">Препоръчай книгата</string>
@@ -199,7 +199,7 @@
     <string name="documents_title">Документи и архив</string>
     <string name="donate_about_label">За снимките</string>
     <string name="donate_chooser">Изпрати с…</string>
-    <string name="donate_consent">Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си.</string>
+    <string name="donate_consent">Съгласен/съгласна съм читалището да покаже снимките в архива си и в сайта си.</string>
     <string name="donate_contact">Твоето име и телефон (по желание)</string>
     <string name="donate_contact_label">Връзка с теб</string>
     <string name="donate_exhibit_link">Имаш стари снимки? Дари спомен</string>
@@ -216,7 +216,7 @@
     <string name="donate_pick">Избери снимки</string>
     <string name="donate_pick_more">Добави още</string>
     <string name="donate_preparing">Снимката се подготвя</string>
-    <string name="donate_remove_photo">Махни снимка %1$d</string>
+    <string name="donate_remove_photo">Премахни снимка %1$d</string>
     <string name="donate_send_note">Ще се отвори твоето приложение за имейл с писмо до читалището. Приложението само не качва нищо.</string>
     <string name="donate_title">Дари спомен</string>
     <string name="donate_when">Кога (приблизително)</string>
@@ -241,7 +241,7 @@
     <string name="embroidery_delete">Изтрий</string>
     <string name="embroidery_deleted">Шевицата е изтрита</string>
     <string name="embroidery_down">Надолу</string>
-    <string name="embroidery_hint">Докоснете или плъзнете по платното, за да сложите бод. Докосване върху бод със същия цвят го маха.</string>
+    <string name="embroidery_hint">Докосни или плъзни по платното, за да сложиш бод. Докосване върху бод със същия цвят го премахва.</string>
     <string name="embroidery_left">Наляво</string>
     <string name="embroidery_mine">Моите шевици</string>
     <string name="embroidery_mine_empty">Още няма запазени шевици.</string>
@@ -252,14 +252,14 @@
     <string name="embroidery_open_item">Отвори шевицата от %1$s</string>
     <string name="embroidery_place">Постави бод</string>
     <string name="embroidery_redo">Повтори</string>
-    <string name="embroidery_remove">Махни бод</string>
+    <string name="embroidery_remove">Премахни бод</string>
     <string name="embroidery_right">Надясно</string>
     <string name="embroidery_save">Запази шевицата</string>
-    <string name="embroidery_save_empty">Първо извезете нещо.</string>
-    <string name="embroidery_save_full">Може да пазите до %1$d шевици — изтрийте някоя.</string>
+    <string name="embroidery_save_empty">Първо извези нещо.</string>
+    <string name="embroidery_save_full">Можеш да пазиш до %1$d шевици — изтрий някоя.</string>
     <string name="embroidery_saved">Шевицата е запазена</string>
     <string name="embroidery_share">Сподели като картичка</string>
-    <string name="embroidery_share_empty">Първо извезете нещо, за да го споделите.</string>
+    <string name="embroidery_share_empty">Първо извези нещо, за да го споделиш.</string>
     <string name="embroidery_stitches">%1$d бода</string>
     <string name="embroidery_templates">Мотиви за начало</string>
     <string name="embroidery_title">Извези шевица</string>
@@ -295,7 +295,7 @@
     <string name="event_weekdays">понеделник,вторник,сряда,четвъртък,петък,събота,неделя</string>
     <string name="events_calendar_view">Изглед календар</string>
     <string name="events_empty">Няма събития за показване</string>
-    <string name="events_empty_hint">Събитията идват от годишния календар на сайта на читалището.</string>
+    <string name="events_empty_hint">Събитията идват от годишния календар в сайта на читалището.</string>
     <string name="events_list_view">Изглед списък</string>
     <string name="events_title">Събития</string>
     <string name="field_all">Всичко</string>
@@ -318,7 +318,7 @@
     <string name="gallery_empty">Няма снимки за показване.</string>
     <string name="gallery_title">Галерия</string>
     <string name="greeting_card_label">Честитка</string>
-    <string name="greeting_composer_text">Картичката се създава на телефона и излиза от него само когато я споделите.</string>
+    <string name="greeting_composer_text">Картичката се създава на телефона и излиза от него само когато я споделиш.</string>
     <string name="greeting_composer_title">Честитка от Яворец</string>
     <string name="greeting_line_label">Лично за (по желание)</string>
     <string name="greeting_line_placeholder">Например: За баба Мария</string>
@@ -431,7 +431,7 @@
     <string name="ics_copy_link">Копирай връзката</string>
     <string name="ics_google_hint">Google Календар на Android не може да се абонира направо. Копирай връзката и я добави от calendar.google.com в „Други календари › От URL адрес“ — после календарът се вижда и на телефона.</string>
     <string name="ics_link_label">Календар на читалището</string>
-    <string name="ics_sheet_text">Добави събитията на читалището в календара на телефона си. Новите прояви ще се появяват там сами.</string>
+    <string name="ics_sheet_text">Добави събитията на читалището в календара на телефона си. Новите събития ще се появяват там сами.</string>
     <string name="ics_subscribe">Абонирай се за календара</string>
     <string name="ics_subscribe_action">Абонирай се</string>
     <string name="join_by_email">От моя имейл</string>
@@ -474,7 +474,7 @@
     <string name="join_phone">Телефон</string>
     <string name="join_place">Населено място и адрес</string>
     <string name="join_privacy_link">Политика за поверителност</string>
-    <string name="join_rate_limited">От тази мрежа са изпратени твърде много заявления. Опитай по-късно или се обади в читалището.</string>
+    <string name="join_rate_limited">От тази мрежа са изпратени твърде много заявления. Опитай отново по-късно или се обади в читалището.</string>
     <string name="join_required">задължително</string>
     <string name="join_send">Изпрати заявлението</string>
     <string name="join_send_note">Заявлението отива като писмо само до читалището (chitalishte_yavorec@abv.bg), през сайта chyavorec.org. Нито приложението, нито сайтът го записват.</string>
@@ -487,7 +487,7 @@
     <string name="join_since_label">в служба на Яворец</string>
     <string name="join_since_value">от 1922</string>
     <string name="join_title">Стани член</string>
-    <string name="join_try_again">Провери данните и натисни „Изпрати заявлението“ още веднъж.</string>
+    <string name="join_try_again">Провери данните и докосни „Изпрати заявлението“ още веднъж.</string>
     <string name="join_unavailable">Заявлението не можа да се изпрати автоматично. Изпрати го по друг начин:</string>
     <string name="join_who_text">Членовете са индивидуални — действителни (навършили 18 г.) и спомагателни (до 18 г., със съгласие на родител) — и колективни (организации).</string>
     <string name="join_why_1">Безплатен достъп до библиотеката и читалнята</string>
@@ -533,7 +533,7 @@
     <string name="login_locked_countdown">Опитай отново след %1$s.</string>
     <string name="login_locked_status">Твърде много грешни опити — входът е временно блокиран.</string>
     <string name="login_password">ПИН (от библиотеката)</string>
-    <string name="login_privacy_note">ПИН-ът не се съхранява на устройството. Сесията се пази шифрована с ключ от Android Keystore.</string>
+    <string name="login_privacy_note">ПИН-ът не се съхранява на телефона. Сесията се пази шифрована с ключ от Android Keystore.</string>
     <string name="login_remember">Запомни ме на това устройство</string>
     <string name="login_reset_sent">Ако номерът е регистриран, ще получиш инструкции.</string>
     <string name="login_show_password">Покажи ПИН-а</string>
@@ -541,7 +541,7 @@
     <string name="login_wrong">Грешен читателски номер или ПИН.</string>
     <string name="logout_delete_diary">Изтрий и бележките от читателския дневник</string>
     <string name="logout_diary_kept_note">Оценките и бележките остават само на този телефон и се показват пак, когато влезеш отново.</string>
-    <string name="logout_text">Сесията и всички запазени на устройството читателски данни ще бъдат изтрити.</string>
+    <string name="logout_text">Сесията и всички запазени на телефона читателски данни ще бъдат изтрити.</string>
     <string name="logout_title">Изход от профила?</string>
     <string name="membership_active">Активно</string>
     <string name="membership_expired">Изтекло</string>
@@ -625,12 +625,12 @@
     <string name="newspaper_empty">Няма статии за показване.</string>
     <string name="newspaper_error_corrupt">Този файл не може да се покаже тук. Можеш да го отвориш във външно приложение.</string>
     <string name="newspaper_error_memory">Страницата е твърде голяма за този телефон. Опитай във външно приложение.</string>
-    <string name="newspaper_error_network">Не успяхме да изтеглим статията. Провери връзката и опитай пак.</string>
+    <string name="newspaper_error_network">Не успяхме да изтеглим статията. Провери връзката и опитай отново.</string>
     <string name="newspaper_error_password">Файлът е защитен с парола и не може да се покаже тук.</string>
-    <string name="newspaper_error_server">Сайтът не отговори както трябва. Опитай пак след малко.</string>
+    <string name="newspaper_error_server">Сайтът не отговори както трябва. Опитай отново след малко.</string>
     <string name="newspaper_error_title">Статията не се отвори</string>
     <string name="newspaper_intro">Двадесет статии от юбилейния вестник — докосни, за да прочетеш. След първото отваряне се четат и без връзка.</string>
-    <string name="newspaper_loading">Зареждам статията…</string>
+    <string name="newspaper_loading">Зареждаме статията…</string>
     <string name="newspaper_next_page">Следваща страница</string>
     <string name="newspaper_open">Прочети статията</string>
     <string name="newspaper_open_external">Отвори във външно приложение</string>
@@ -671,7 +671,7 @@
     <string name="notif_renew_sending">Изпраща се заявка за удължаване…</string>
     <string name="notif_renew_sent">Заявката за удължаване е изпратена</string>
     <string name="notif_renew_sent_text">„%1$s“: библиотеката ще удължи срока при следващото обновяване на програмата си.</string>
-    <string name="notif_renew_session_unavailable">Профилът ти временно не се отваря на това устройство. Опитай пак по-късно.</string>
+    <string name="notif_renew_session_unavailable">Профилът ти временно не се отваря на този телефон. Опитай отново по-късно.</string>
     <string name="notif_update_available">Налична е нова версия %1$s</string>
     <string name="notif_update_chip">%1$d%%</string>
     <string name="notif_update_downloaded_text">Готово — докосни, за да инсталираш.</string>
@@ -688,7 +688,7 @@
     <string name="notifications_blocked_app">Известията са изключени за приложението — нищо от изброеното долу няма да се показва.</string>
     <string name="notifications_blocked_channels">Изключени в системните настройки: %1$s.</string>
     <string name="notifications_denied">Без разрешение за известия това известие няма да се показва.</string>
-    <string name="notifications_intro">Известията се подготвят на самото устройство — без рекламни или проследяващи услуги.</string>
+    <string name="notifications_intro">Известията се подготвят на самия телефон — без рекламни или проследяващи услуги.</string>
     <string name="notifications_library_desc">Книги от „Искам да прочета“, които отново са на рафта</string>
     <string name="notifications_loans_na">Ще работи, когато библиотечната система предостави онлайн достъп.</string>
     <string name="notifications_open_settings">Отвори настройките</string>
@@ -825,9 +825,9 @@
     <string name="palette_shevitsa_desc">Червено, черно и слонова кост</string>
     <string name="palette_yavorets">Яворец</string>
     <string name="palette_yavorets_desc">Злато и жито</string>
-    <string name="pdf_cancel_download">Откажи свалянето</string>
-    <string name="pdf_download_failed">Файлът не се свали — отваряме го в браузъра</string>
-    <string name="pdf_downloading">Сваля се…</string>
+    <string name="pdf_cancel_download">Откажи изтеглянето</string>
+    <string name="pdf_download_failed">Файлът не се изтегли — отваряме го в браузъра</string>
+    <string name="pdf_downloading">Изтегля се…</string>
     <string name="pdf_open_with_app">Отвори с приложение за PDF</string>
     <string name="pdf_open_with_app_named">Отвори с приложение за PDF: %1$s</string>
     <string name="perf_after_update">Първи старт след обновяването</string>
@@ -837,7 +837,7 @@
     <string name="perf_first_frame">Първи кадър: медиана %1$s, последен %2$s</string>
     <string name="perf_frames">Насечени кадри по екрани</string>
     <string name="perf_fully_drawn">Пълно показване: медиана %1$s, последно %2$s</string>
-    <string name="perf_intro">Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни.</string>
+    <string name="perf_intro">Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни.</string>
     <string name="perf_ms">%1$d мс</string>
     <string name="perf_no_current">Още няма измервания за тази версия.</string>
     <string name="perf_one_start">Първи кадър %1$s, пълно показване %2$s</string>
@@ -856,8 +856,8 @@
     <string name="perf_warm">Топъл старт · %1$d</string>
     <string name="photo_in">%1$s – %2$s</string>
     <string name="photo_info">За снимката</string>
-    <string name="photo_load_failed">Снимката не се зареди — може да липсва на сайта или да няма връзка.</string>
-    <string name="photo_missing_on_site">Снимката липсва на сайта.</string>
+    <string name="photo_load_failed">Снимката не се зареди — може да липсва в сайта или да няма връзка.</string>
+    <string name="photo_missing_on_site">Снимката липсва в сайта.</string>
     <string name="photo_n">Снимка %1$d</string>
     <string name="photo_n_of_m">Снимка %1$d от %2$d</string>
     <string name="photo_not_loaded">Не се зареди</string>
@@ -875,7 +875,7 @@
     <string name="pin_more_cd">Още действия</string>
     <string name="pin_my_books">Моите книги</string>
     <string name="pin_news">Новини</string>
-    <string name="pin_sheet_text">Пряк път на началния екран на телефона, който отваря избраното с един допир. Етикетът не показва лични данни.</string>
+    <string name="pin_sheet_text">Пряк път на началния екран на телефона, който отваря избраното с едно докосване. Етикетът не показва лични данни.</string>
     <string name="privacy_body">Последна актуализация: 5 декември 2026 г.\n\n# Кой обработва данните\n\nПриложението „Читалище Яворец“ е официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Яворец, общ. Габрово (наричано по-долу „читалището“). Връзка: chitalishte_yavorec@abv.bg.\n\n# Принцип\n\nПриложението събира възможно най-малко данни. То няма реклами, няма анализ на поведението (analytics), няма услуги за проследяване и не изпраща отчети за сривове към трети страни.\n\n# Какви данни се обработват\n\nПублично съдържание: новините, събитията, снимките и страниците се зареждат от сайта chyavorec.org, а библиотечният каталог — от публичния файл katalog.json на системата InvLib, хостван в GitHub (raw.githubusercontent.com и cdn.jsdelivr.net). При всяка такава заявка съответният сървър вижда IP адреса на устройството, както при посещение на обикновен уебсайт. Каталогът не съдържа лични данни на читатели. Кориците на книгите в публичния каталог се зареждат по ISBN от covers.openlibrary.org (Internet Archive) — този сървър вижда IP адреса и ISBN-а, нищо друго; ако в каталога е посочена сканирана корица, тя се зарежда от адреса, записан в каталога, и съответният сървър вижда IP адреса. И двете се изключват от „Настройки › Данни › Корици от интернет“. В личните екрани (история на четенето, заети книги, „Искам да прочета“, „За теб“, картата, както и страницата на книга, отворена от тях) корици от интернет не се зареждат никога — там кориците се рисуват на телефона.\n\nСъобщения от читалището: приложението проверява публичния файл със съобщения на chyavorec.org най-често веднъж на час (по-рядко — до веднъж на 6 часа, докато няма нови съобщения) и спира проверките, ако не е отваряно 14 дни. Съобщенията „само за членове“ се показват, ако на устройството е въведена читателска карта или след вход — тази проверка е на устройството и нищо не се изпраща към сайта. Прочетените съобщения се помнят само на устройството.\n\nЛични съобщения от библиотеката: след вход, ако сървърът на читалището го поддържа, библиотеката може да ти изпрати лично съобщение (напр. за запазена книга). То идва по HTTPS от сървъра на читалището, пази се шифровано на телефона и се изтрива при изход; отбелязването „прочетено“ се изпраща към същия сървър. Известието за ново лично съобщение се подготвя на телефона; когато заключеният екран е настроен да скрива чувствително съдържание, там то показва само „Имаш лично съобщение от библиотеката“, без съдържанието.\n\nОбновления: версията, инсталирана извън Google Play, проверява за нова версия във файла update.json в GitHub (github.com) и изтегля новата версия оттам. Изпраща се само обикновена заявка (IP адресът е видим за GitHub); не се изпращат лични данни. Автоматичното обновяване се изключва от „Настройки › Обновления“. Версията от Google Play се обновява от Google Play.\n\nДанни само на устройството: настройки (тема, език, известия), запазени новини, напомняния за събития, история на търсенията и кеширано публично съдържание за офлайн работа. Те не напускат устройството и не се архивират в облака. Последната книга, отворена от публичния каталог, става пряк път към нея при задържане на иконата на приложението; той също е само на телефона и се маха при „Изход“ и „Изчисти временните данни“. Приложението пази и локален дневник на грешките само на устройството; той включва и времена на стартиране и плавност на екраните, без лични данни, и напуска устройството единствено ако го споделиш ти („Настройки › Информация › Диагностика“).\n\n„Искам да прочета“: списъкът с отбелязаните книги (и дали да ти кажем, когато някоя е на рафта) се пази само на устройството — наличността се сравнява с публичния каталог на телефона, без да се изпраща кои книги са отбелязани; изходът не го изтрива, а „Изчисти списъка“ (в самия списък) и деинсталирането — да. Ако за някоя книга е включено „Кажи ми, когато е на рафта“, наличността се проверява и във фонов режим: около веднъж на 6 часа приложението тегли публичния каталог katalog.json от GitHub (raw.githubusercontent.com или cdn.jsdelivr.net), без да изпраща списъка (само при включени известия „Отново на рафта“ и докато приложението е отваряно в последните 14 дни).\n\nЧитателска карта: ако въведеш номера на своята карта, той (и името, ако го въведеш) се пази шифрован с ключ от Android Keystore само на това устройство.\n\nВход (само при съгласие, дадено в библиотеката, и издаден ПИН): номерът на читателската карта и ПИН-ът се изпращат само по HTTPS към сървъра на читалището (chyavorec.org) и ПИН-ът никога не се записва. При вход се изпраща и моделът на телефона (напр. „Pixel 8“), за да се разпознава сесията. Пази се само шифрован токен за сесията. Името ти, заетите книги, сроковете и членството идват от този сървър, който получава от библиотечната програма само данните на съгласилите се читатели (без ЕГН, адрес и телефон), и се кешират шифровано на устройството. Съгласието се оттегля в библиотеката — тогава данните ти се изтриват от сървъра при следващото обновяване.\n\nМениджър на пароли: запазването на номера на картата и ПИН-а в мениджъра на пароли на телефона е по желание — прави се само ако се съгласиш, и те се пазят от системния мениджър на пароли, а не от приложението. Ако мениджърът на пароли (напр. Google Password Manager) синхронизира паролите, той може да синхронизира номера и ПИН-а и с профила ти в Google (или при съответния доставчик) — по неговите условия.\n\nЗащита на входа: след няколко неуспешни опита за вход входът временно се блокира (на устройството и на сървъра), за да не може ПИН-ът да бъде отгатнат.\n\nОтключване на личните екрани (по избор, „Настройки › Поверителност“): картата, заеманията, историята и личните съобщения се отварят след отключване със заключването на телефона (пръстов отпечатък, лице или ПИН) — проверката прави системата на телефона, а приложението никога не получава биометрични данни.\n\nУиджет на началния екран: ако го добавиш, той показва само броя книги за връщане и сроковете им — без заглавия и без име.\n\nСкенер на баркодове: сканира скенерът на Google Play услугите — той включва камерата само докато е отворен и разчита кода на телефона; приложението няма достъп до камерата и получава само разчетения номер, а кадрите не се записват и не се изпращат от приложението.\n\nИстория на четенето: за читатели, дали съгласие в библиотеката, списъкът с върнати книги идва от сървъра на читалището и се пази шифрован на телефона. „Подобни книги“ се подбират само на телефона. „Читателски дневник“: оценките и бележките ти за прочетени книги остават само на телефона, не се изпращат никъде и се изтриват при изход — освен ако в потвърждението на изхода махнеш отметката „Изтрий и бележките от читателския дневник“: тогава остават на телефона и се показват пак при следващия ти вход (вход на друг читател ги изтрива); в споделената картинка „Препоръчай“ влиза само оценката, а бележката — само ако я включиш.\n\nУдължаване на срока: заявката се изпраща до сървъра на читалището и се изпълнява от библиотечната програма при следващото ѝ обновяване.\n\nЗаявка за книга: ако заявиш книга от каталога, заявката (коя книга) се изпраща до сървъра на читалището, за да може библиотеката да я отдели за теб. Телефонът помни седмица, че си я заявил (шифровано, изтрива се при изход).\n\nДокументи: „Отвори с приложение за PDF“ сваля документа от chyavorec.org във временните данни на приложението (пази се до седмица) и го отваря в избрано от теб приложение за PDF на телефона.\n\n„Старият вестник“ сваля статията (PDF) от chyavorec.org във временните данни, за да я четеш и без връзка; „Познай Яворец“ съставя въпросите на телефона, а резултатите и серията ти се пазят само там.\n\nКартинки за споделяне: картинките (на събитие, книга, новина или от „Моята читателска година“) се създават на телефона и излизат от него само ако ти избереш да ги споделиш и къде.\n\n„Дари спомен“: снимките и текстът, които избереш, излизат от телефона само с писмо от твоето приложение за имейл до читалището — приложението само не качва нищо.\n\n„Стани член“: попълненото заявление (имена, населено място и адрес, телефон, по желание имейл, вид членство, име на родител или организация, интереси и бележка) се изпраща по HTTPS до сайта на читалището (chyavorec.org), който го препраща като писмо само до имейла на читалището чрез пощенската услуга Resend; имейлът ти, ако си го написал, е само адрес за отговор. Нито приложението, нито сайтът записват заявлението; докато не е изпратено, черновата е само в паметта на приложението (не се пише на диска) и изчезва при затварянето му. Данните се ползват от читалището само за членството.\n\nЧеститки, шевици и преки пътища: личният ред на честитката не се пази; шевиците, които извезваш, се пазят само на телефона (до 8 и една чернова) и излизат от него само като картинка, ако ги споделиш; прекият път на началния екран е на телефона и носи заглавие на книга или събитие само ако сам го добавиш.\n\nАбонамент за календара: ако добавиш календара на читалището (https://chyavorec.org/events.ics) в приложение за календар, то или неговата услуга (напр. Google Календар) тегли файла от сайта по свой график — като обикновена заявка, без лични данни; приложението на читалището не участва в това.\n\n# Известия\n\nИзвестията се подготвят на устройството (периодична проверка за нови публикации, съобщения, срокове и наличност на книгите от „Искам да прочета“). Не се използват сървъри за push известия. Незадължителният седмичен преглед „Тази седмица в Яворец“ се съставя на телефона от публичните събития, новини и каталог. Когато заключеният екран е настроен да скрива чувствително съдържание, личните известия (за срокове на заети книги, лични съобщения и книги от „Искам да прочета“, върнати на рафта) показват там само общ текст (напр. „Наближава срок за връщане на книга“) — без заглавия и съдържание. Тази настройка е в системните настройки на телефона (известия на заключен екран); при показване на цялото съдържание се виждат и заглавията.\n\n# Твоите права\n\nМожеш по всяко време да изтриеш данните на устройството: „Изход“ изтрива сесията, читателските данни, известията за заемания и лични съобщения, напомнянията за срокове и личните изображения в кеша — снимката в профила и кориците на заетите книги (без „Запомни ме на това устройство“ същото става и при следващото стартиране, ако приложението е било затворено); „Премахни“ изтрива въведената карта; „Изчисти временните данни“ изтрива публичното съдържание и свалените документи; деинсталирането премахва всичко. Изтриване на профила за приложението и данните ти от сървъра можеш да поискаш на https://chyavorec.org/app-delete, в читалището или по имейл. За данните, които библиотеката поддържа за теб като читател (по Наредба № 3 и ОРЗД), можеш да поискаш достъп, корекция или изтриване в читалището или по имейл. Имаш право на жалба до Комисията за защита на личните данни (www.cpdp.bg).\n\n# Деца\n\nПриложението не е насочено към деца под 13 години. То може да се използва без вход и без никакви лични данни.\n\n# Промени\n\nПри промяна на тази политика новата версия се публикува в приложението и в сайта на читалището.</string>
     <string name="privacy_title">Политика за поверителност</string>
     <string name="profile_category">Категория</string>
@@ -915,7 +915,7 @@
     <string name="quiz_state_correct">Верен отговор</string>
     <string name="quiz_state_wrong">Грешен избор</string>
     <string name="quiz_title">Познай Яворец</string>
-    <string name="quiz_unavailable">Не успяхме да съставим въпроси. Провери връзката и опитай пак.</string>
+    <string name="quiz_unavailable">Не успяхме да съставим въпроси. Провери връзката и опитай отново.</string>
     <string name="quiz_unavailable_title">Днес няма викторина</string>
     <string name="quiz_wrong">Не точно</string>
     <string name="reader_font_size">Размер на шрифта</string>
@@ -956,7 +956,7 @@
     <string name="renew_requested">Заявката е изпратена. Библиотеката ще удължи срока при следващото обновяване на програмата си.</string>
     <string name="scan_action">Сканирай баркод</string>
     <string name="scan_catalog_loading">Зареждаме каталога…</string>
-    <string name="scan_catalog_unavailable">Каталогът не се зареди — няма връзка. Ще опитаме пак, щом се свържеш.</string>
+    <string name="scan_catalog_unavailable">Каталогът не се зареди — няма връзка. Ще опитаме отново, щом се свържеш.</string>
     <string name="scan_code_inv">инв. № %1$s</string>
     <string name="scan_code_isbn">ISBN %1$s</string>
     <string name="scan_code_waiting">Запазихме %1$s — ще го потърсим, щом каталогът се зареди.</string>
@@ -972,7 +972,7 @@
     <string name="scan_open_book">Отвори книгата</string>
     <string name="scan_search_catalog">Търси в каталога</string>
     <string name="scan_title">Сканиране</string>
-    <string name="scan_unavailable">Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак след малко.</string>
+    <string name="scan_unavailable">Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко.</string>
     <string name="scan_unavailable_title">Скенерът не е достъпен</string>
     <string name="search_authors">Автори</string>
     <string name="search_books">Книги</string>
@@ -990,15 +990,15 @@
     <string name="settings_appearance">Изглед</string>
     <string name="settings_cache_cleared">Временните данни са изтрити.</string>
     <string name="settings_clear_cache">Изчисти временните данни</string>
-    <string name="settings_clear_cache_confirm">Временните данни (новини, събития, каталог, корици и снимки, запазени за четене без интернет, и свалените документи) ще бъдат изтрити и свалени отново при нужда. Входът, картата, запазените новини, „Искам да прочета“, напомнянията и историята остават.</string>
-    <string name="settings_clear_cache_desc">Новините, събитията, каталогът, кориците и снимките, запазени за четене без интернет, и свалените документи. Свалят се наново при нужда</string>
+    <string name="settings_clear_cache_confirm">Временните данни (новини, събития, каталог, корици и снимки, запазени за четене без интернет, и изтеглените документи) ще бъдат изтрити и изтеглени отново при нужда. Входът, картата, запазените новини, „Искам да прочета“, напомнянията и историята остават.</string>
+    <string name="settings_clear_cache_desc">Новините, събитията, каталогът, кориците и снимките, запазени за четене без интернет, и изтеглените документи. Изтеглят се наново при нужда</string>
     <string name="settings_covers_online">Корици от интернет</string>
     <string name="settings_covers_online_desc">Корици по ISBN от covers.openlibrary.org и сканираните корици от каталога (сървърите виждат IP адреса). В личните екрани — никога</string>
     <string name="settings_covers_wifi_only">Корици само по Wi-Fi</string>
     <string name="settings_covers_wifi_only_desc">По мобилни данни — само вече заредените корици, без нови заявки</string>
     <string name="settings_data">Данни</string>
     <string name="settings_diagnostics">Диагностика</string>
-    <string name="settings_diagnostics_desc">Дневник на грешките — само на това устройство</string>
+    <string name="settings_diagnostics_desc">Дневник на грешките — само на този телефон</string>
     <string name="settings_dynamic">Цветове от тапета</string>
     <string name="settings_dynamic_desc">Цветовете на телефона, взети от тапета, вместо тези на читалището — и в уиджета</string>
     <string name="settings_events_switch_desc">Напомнянията, зададени със звънчето на събитие</string>
@@ -1049,7 +1049,7 @@
     <string name="share_card_scan">Сканирай за повече</string>
     <string name="share_image_busy">Създава се картинка…</string>
     <string name="share_image_failed">Картинката не можа да се създаде.</string>
-    <string name="share_image_memory">Телефонът няма достатъчно свободна памет за картинката. Затворете други приложения и опитайте пак.</string>
+    <string name="share_image_memory">Телефонът няма достатъчно свободна памет за картинката. Затвори други приложения и опитай отново.</string>
     <string name="shelf_copy_of">%1$s, екземпляр %2$d от %3$d</string>
     <string name="shortcut_card">Читателска карта</string>
     <string name="shortcut_card_long">Моята читателска карта</string>
@@ -1079,19 +1079,20 @@
     <string name="subject_documents">документите</string>
     <string name="subject_events">събитията</string>
     <string name="subject_gallery">галерията</string>
-    <string name="subject_history">историята</string>
+    <string name="subject_history">историята на четенето</string>
     <string name="subject_loans">заеманията</string>
     <string name="subject_membership">членството</string>
     <string name="subject_messages">съобщенията</string>
     <string name="subject_news">новините</string>
     <string name="subject_page">страницата</string>
+    <string name="subject_timeline_history">историята</string>
     <string name="surprise_action">Изненадай ме</string>
     <string name="surprise_again">Още една</string>
     <string name="surprise_announce">Предложение: %1$s — %2$s</string>
     <string name="surprise_empty">Няма налична книга за предложение</string>
     <string name="surprise_label">Предложение</string>
     <string name="surprise_open">Към книгата</string>
-    <string name="surprise_shuffling">Избирам книга…</string>
+    <string name="surprise_shuffling">Избираме книга…</string>
     <string name="sync_just_now">току-що</string>
     <string name="sync_never">никога</string>
     <string name="sync_yesterday">вчера</string>
@@ -1114,7 +1115,7 @@
     <string name="tile_card_subtitle_add">Добави картата</string>
     <string name="timeline_decade">%1$d-те</string>
     <string name="timeline_empty">Няма вехи за показване.</string>
-    <string name="timeline_fallback">Страницата „История“ на сайта е с нов вид. Можеш да я прочетеш като обикновена страница.</string>
+    <string name="timeline_fallback">Страницата „История“ в сайта е с нов вид. Можеш да я прочетеш като обикновена страница.</string>
     <string name="timeline_fallback_title">Лентата не се показва</string>
     <string name="timeline_on_this_day">На този ден · %1$d г.</string>
     <string name="timeline_open">Отвори лентата на времето</string>
@@ -1173,7 +1174,7 @@
     <string name="wait_about">около %1$s</string>
     <string name="want_added">Добавена в „Искам да прочета“</string>
     <string name="want_clear">Изчисти списъка</string>
-    <string name="want_clear_confirm">Всички книги от „Искам да прочета“ ще бъдат премахнати от това устройство.</string>
+    <string name="want_clear_confirm">Всички книги от „Искам да прочета“ ще бъдат премахнати от този телефон.</string>
     <string name="want_cleared">Списъкът е изчистен.</string>
     <string name="want_empty">Списъкът е празен</string>
     <string name="want_empty_hint">Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта.</string>
@@ -1334,8 +1335,8 @@
         <item quantity="other">%1$d снимки</item>
     </plurals>
     <plurals name="quiz_streak">
-        <item quantity="one">Серия: %1$d ден поред</item>
-        <item quantity="other">Серия: %1$d дни поред</item>
+        <item quantity="one">Серия: %1$d ден подред</item>
+        <item quantity="other">Серия: %1$d дни подред</item>
     </plurals>
     <plurals name="reading_months_cd">
         <item quantity="one">%1$d книга за последните 12 месеца, най-много през %2$s</item>
@@ -1346,8 +1347,8 @@
         <item quantity="other">%1$d месеца</item>
     </plurals>
     <plurals name="share_card_quiz_streak">
-        <item quantity="one">Серия: %1$d ден</item>
-        <item quantity="other">Серия: %1$d дни поред</item>
+        <item quantity="one">Серия: %1$d ден подред</item>
+        <item quantity="other">Серия: %1$d дни подред</item>
     </plurals>
     <plurals name="stamp_year_label">
         <item quantity="one">върната книга през %1$d г.</item>

@@ -118,7 +118,7 @@ class DonateScreenshotTest {
         // Без съгласие — неактивен; „×“ маха снимката.
         compose.onNodeWithText("Съгласен/съгласна", substring = true).performScrollTo().performClick()
         compose.onNode(hasText("Изпрати") and hasClickAction()).assertIsNotEnabled()
-        compose.onNodeWithContentDescription("Махни снимка 2").performClick()
+        compose.onNodeWithContentDescription("Премахни снимка 2").performClick()
         compose.waitForIdle()
         assertEquals(3, state.photos.size)
     }

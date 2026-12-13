@@ -192,9 +192,9 @@ class NavLayoutScreenshotTest {
         launch(fontScale = 1.3f)
         tab("More")
         waitFor("Gallery")
-        notCut("Announcements and invitations from the centre")
+        notCut("Announcements and invitations from the community centre")
         notCut("Statute, reports, jubilee newspaper")
-        notCut("Documents & archive")
+        notCut("Documents and archive")
         shot("75-nav-font130-more-en")
     }
 }

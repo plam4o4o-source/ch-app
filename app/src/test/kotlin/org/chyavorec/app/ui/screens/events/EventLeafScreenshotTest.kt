@@ -243,7 +243,7 @@ class EventLeafScreenshotTest {
     @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
     @Test fun tornStubSaysOpenedInEnglish() {
         compose.setContent { Page { LeafAndTitle(torn = true) } }
-        compose.onNode(hasContentDescription("Opened in calendar", substring = true)).assertExists()
+        compose.onNode(hasContentDescription("Opened in your calendar", substring = true)).assertExists()
     }
 
     // --- „Падането“ на листа при отваряне на екрана ---

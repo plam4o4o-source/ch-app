@@ -876,7 +876,7 @@ private fun HomeSidePanel(upcoming: List<org.chyavorec.domain.model.Event>, pend
 @Composable
 private fun HeroCaption(a: NewsArticle, titleLines: Int, harvest: Boolean, visible: () -> Float, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    // Датата от най-пълната към най-кратката: „November 25, 2026“, „Nov 25, 2026“, „Nov 25“.
+    // Датата от най-пълната към най-кратката: „25 November 2026“, „25 Nov 2026“, „25 Nov“.
     val dates = remember(a.publishedAtMillis) {
         listOfNotNull(
             Formatters.millisDate(context, a.publishedAtMillis),

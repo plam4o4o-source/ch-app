@@ -150,7 +150,7 @@ class EventsScreenshotTest {
         clickDescription("Изглед календар")
         waitFor("Септември 2026")
         // Празен месец: календарът остава (за смяна на месеца), а под него — кратък ред.
-        scrolledTo("Няма прояви в този месец")
+        scrolledTo("Няма събития през този месец")
         repeat(3) { clickDescription("Следващ месец") }
         waitFor("Декември 2026")
     }

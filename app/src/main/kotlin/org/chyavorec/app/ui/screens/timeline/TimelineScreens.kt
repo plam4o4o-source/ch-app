@@ -174,7 +174,7 @@ fun TimelineScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                     state = state, onRetry = { vm.refresh() }, isEmpty = { it.isEmpty() },
                     skeleton = { SkeletonList(withImage = false) },
                     empty = { EmptyView(stringResource(R.string.timeline_empty), icon = Icons.Outlined.HistoryEdu) },
-                    errorSubject = stringResource(R.string.subject_history),
+                    errorSubject = stringResource(R.string.subject_timeline_history),
                 ) { entries ->
                     Timeline(entries, state.fromCache, state.syncedAt, state.refreshError, listState = listState)
                 }
