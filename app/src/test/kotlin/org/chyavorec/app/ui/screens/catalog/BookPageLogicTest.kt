@@ -106,4 +106,16 @@ class BookPageLogicTest {
         assertEquals(ConnectedSlot(start = true, end = true, top = false, bottom = true), ConnectedSlot.of(1, 2, horizontal = false))
         assertEquals(ConnectedSlot.Alone, ConnectedSlot.of(0, 1, horizontal = true))
     }
+
+    @Test fun factScaleKeepsOneLineThenWrapsByWords() {
+        // Събира се — без смаляване.
+        assertEquals(1f, factScale(full = 70.dp, word = 70.dp, inner = 80.dp))
+        // „ЦБ/840/Д 51“: смалена, но на един ред.
+        assertEquals(0.8f, factScale(full = 100.dp, word = 80.dp, inner = 80.dp), 0.001f)
+        // Не се събира и смалена — по думи, в пълен размер.
+        assertEquals(1f, factScale(full = 200.dp, word = 70.dp, inner = 80.dp))
+        // И думата не се събира — смалява се, но не под долната граница.
+        assertEquals(VALUE_MIN_SCALE, factScale(full = 200.dp, word = 200.dp, inner = 80.dp))
+        assertEquals(0.8f, factScale(full = 200.dp, word = 100.dp, inner = 80.dp), 0.001f)
+    }
 }

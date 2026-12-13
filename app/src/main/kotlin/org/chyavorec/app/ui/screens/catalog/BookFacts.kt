@@ -97,11 +97,22 @@ internal fun factColumns(count: Int, width: Dp, need: List<Dp>): Int {
     }
 }
 
+/**
+ * Мащабът на текста в клетка с ширина [inner]: цял на един ред ([full]), ако се събира поне при
+ * [VALUE_MIN_SCALE]; иначе — по думи (до два реда), смален само ако и най-дългата дума ([word]) не се събира.
+ */
+internal fun factScale(full: Dp, word: Dp, inner: Dp): Float = when {
+    full <= inner -> 1f
+    full * VALUE_MIN_SCALE <= inner -> inner / full
+    word <= inner -> 1f
+    else -> (inner / word).coerceIn(VALUE_MIN_SCALE, 1f)
+}
+
 /** Отстъпите на клетката отстрани. */
 private val CellPadding = 6.dp
 
-/** До толкова може да се смали стойността (дълга сигнатура), преди лентата да мине на 2 × 2. */
-private const val VALUE_MIN_SCALE = 0.75f
+/** До толкова може да се смали стойността (дълга сигнатура) или етикетът, преди лентата да мине на 2 × 2. */
+internal const val VALUE_MIN_SCALE = 0.75f
 
 private class Fact(val label: String, val value: String, val spoken: String, val copyable: Boolean)
 
@@ -138,8 +149,11 @@ internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
         text.split(' ').filter { it.isNotEmpty() }.maxOfOrNull { word ->
             with(density) { measurer.measure(word, style, maxLines = 1).size.width.toDp() }
         } ?: 0.dp
+    fun full(text: String, style: TextStyle): Dp = with(density) { measurer.measure(text, style, maxLines = 1).size.width.toDp() }
     val valueWords = facts.map { widest(it.value, valueStyle) }
-    val need = facts.mapIndexed { i, f -> maxOf(widest(f.label.uppercase(), labelStyle), valueWords[i] * VALUE_MIN_SCALE) + CellPadding * 2 }
+    val valueFull = facts.map { full(it.value, valueStyle) }
+    val labelWords = facts.map { widest(it.label.uppercase(), labelStyle) }
+    val need = facts.indices.map { i -> maxOf(labelWords[i], valueWords[i]) * VALUE_MIN_SCALE + CellPadding * 2 }
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
@@ -158,12 +172,11 @@ internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
                         .then(if (row > 0) Modifier.dottedEdge(dots, top = true) else Modifier),
                 ) {
                     indices.forEachIndexed { col, i ->
-                        val scale = if (valueWords[i] > cellInner && valueWords[i] > 0.dp) {
-                            (cellInner / valueWords[i]).coerceIn(VALUE_MIN_SCALE, 1f)
-                        } else 1f
+                        val scale = factScale(valueFull[i], valueWords[i], cellInner)
+                        val labelScale = factScale(labelWords[i], labelWords[i], cellInner)
                         FactCell(
                             facts[i], valueStyle.copy(fontSize = valueStyle.fontSize * scale, lineHeight = valueStyle.lineHeight * scale),
-                            labelStyle, gold,
+                            labelStyle.copy(fontSize = labelStyle.fontSize * labelScale, lineHeight = labelStyle.lineHeight * labelScale), gold,
                             Modifier
                                 .weight(1f)
                                 .fillMaxHeight()

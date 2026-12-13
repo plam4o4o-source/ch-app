@@ -1012,21 +1012,34 @@ private fun BookDetailsTable(b: CatalogBook, labels: DataLabels, navigate: (Stri
     var expanded by rememberSaveable(b.inv) { mutableStateOf(false) }
     val reduced = rememberReducedMotion()
     val summary = remember(b) { bookSummaryFields(b) }
+    // При едър шрифт (от 1.5×) „Всички“ е под заглавката — до нея „Библиографски“ би се късало насред думата.
+    val stacked = LocalDensity.current.fontScale >= 1.5f
+    val toggle: @Composable () -> Unit = {
+        TextButton(onClick = { expanded = !expanded }) {
+            Text(stringResource(if (expanded) R.string.book_details_less else R.string.action_all))
+            Spacer(Modifier.width(4.dp))
+            val turn by androidx.compose.animation.core.animateFloatAsState(
+                if (expanded) 180f else 0f,
+                if (reduced) androidx.compose.animation.core.snap() else org.chyavorec.app.ui.theme.AppMotion.defaultSpatial(),
+                label = "details-chevron",
+            )
+            Icon(Icons.Outlined.ExpandMore, null, Modifier.size(18.dp).graphicsLayer { rotationZ = turn })
+        }
+    }
     Column(modifier) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+        val title: @Composable (Modifier) -> Unit = { m ->
             Text(
                 stringResource(R.string.book_details), style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.weight(1f).padding(vertical = 8.dp).semantics { heading() },
+                modifier = m.padding(vertical = 8.dp).semantics { heading() },
             )
-            TextButton(onClick = { expanded = !expanded }) {
-                Text(stringResource(if (expanded) R.string.book_details_less else R.string.action_all))
-                Spacer(Modifier.width(4.dp))
-                val turn by androidx.compose.animation.core.animateFloatAsState(
-                    if (expanded) 180f else 0f,
-                    if (reduced) androidx.compose.animation.core.snap() else org.chyavorec.app.ui.theme.AppMotion.defaultSpatial(),
-                    label = "details-chevron",
-                )
-                Icon(Icons.Outlined.ExpandMore, null, Modifier.size(18.dp).graphicsLayer { rotationZ = turn })
+        }
+        if (stacked) {
+            title(Modifier)
+            toggle()
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                title(Modifier.weight(1f))
+                toggle()
             }
         }
         val authors = b.authors
