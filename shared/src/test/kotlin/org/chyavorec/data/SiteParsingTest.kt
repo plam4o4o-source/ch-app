@@ -54,41 +54,42 @@ class SiteParsingTest {
         assertEquals("https://chyavorec.org/news", news[0].url)
     }
 
-    @Test fun annualCalendarRollsToNextOccurrence() {
-        val events = parser.parseEvents(TestUtil.resource("site-index.json"), LocalDate.of(2026, 9, 26))
+    @Test fun indexCalendarKeepsTheRealYear() {
+        // Индекс без поле „year“ (по-стар build) — годината е от „generated“ (2026-09-26).
+        val cal = parser.parseIndexCalendar(TestUtil.resource("site-index.json"), 2030)
+        assertEquals(2026, cal.year)
+        val events = cal.events
         assertEquals(8, events.size)
-        val spin = events.first()
-        // Декемврийските са още тази година, януарските — догодина.
-        assertEquals("Световен ден за борба срещу СПИН", spin.title)
-        assertEquals("2026-12-01", spin.date)
-        assertEquals("Читалище", spin.category)
+        // Нищо не се „превърта“: януарските са от януари 2026, не от 2027.
         val bogoyavlenie = events.first { it.title == "Богоявление" }
-        assertEquals("2027-01-06", bogoyavlenie.date)
+        assertEquals("2026-01-06", bogoyavlenie.date)
+        assertEquals("ev:2026-01-06:богоявление", bogoyavlenie.id)
         assertEquals("Народен обичай", bogoyavlenie.category)
-        assertTrue(bogoyavlenie.recurring)
         assertEquals("https://chyavorec.org/events", bogoyavlenie.sourceUrl)
+        assertEquals("2026-12-01", events.last { it.title == "Световен ден за борба срещу СПИН" }.date)
+        assertEquals("Читалище", events.first { it.title == "Световен ден за борба срещу СПИН" }.category)
     }
 
     /** Мястото идва от сайта (поле „place“ в index.json); без него или празно — null. */
     @Test fun eventPlaceFromIndex() {
-        val events = parser.parseEvents(TestUtil.resource("site-index.json"), LocalDate.of(2026, 9, 26))
+        val events = parser.parseIndexCalendar(TestUtil.resource("site-index.json"), 2026).events
         assertEquals(
             "НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец",
             events.first { it.title == "Световен ден за борба срещу СПИН" }.place,
         )
         assertNull(events.first { it.title == "Богоявление" }.place)
         val blank = """{"docs":[{"id":"e","type":"event","title":"Сбирка","day":"05","monthNum":"10","place":"  "}]}"""
-        assertNull(parser.parseEvents(blank, LocalDate.of(2026, 9, 26)).single().place)
+        assertNull(parser.parseIndexCalendar(blank, 2026).events.single().place)
         val trimmed = """{"docs":[{"id":"e","type":"event","title":"Сбирка","day":"05","monthNum":"10","place":" Голям салон "}]}"""
-        assertEquals("Голям салон", parser.parseEvents(trimmed, LocalDate.of(2026, 9, 26)).single().place)
+        assertEquals("Голям салон", parser.parseIndexCalendar(trimmed, 2026).events.single().place)
     }
 
     /** Часът идва от сайта (поле „time“ в index.json), винаги като HH:mm; без него, празен или невалиден — null. */
     @Test fun eventTimeFromIndex() {
-        fun time(field: String) = parser.parseEvents(
+        fun time(field: String) = parser.parseIndexCalendar(
             """{"docs":[{"id":"e","type":"event","title":"Сбирка","day":"05","monthNum":"10"$field}]}""",
-            LocalDate.of(2026, 9, 26),
-        ).single().time
+            2026,
+        ).events.single().time
         assertEquals("18:30", time(""","time":"18:30""""))
         assertEquals("18:30", time(""","time":"18.30""""))
         assertEquals("09:05", time(""","time":"9:05""""))
@@ -97,13 +98,7 @@ class SiteParsingTest {
         assertNull(time(""","time":"  """"))
         assertNull(time(""","time":"вечерта""""))
         // Календарът на сайта без часове — както досега.
-        assertTrue(parser.parseEvents(TestUtil.resource("site-index.json"), LocalDate.of(2026, 9, 26)).all { it.time == null })
-    }
-
-    @Test fun nextOccurrenceOnTheSameDayIsToday() {
-        assertEquals(LocalDate.of(2026, 1, 6), parser.nextOccurrence(1, 6, LocalDate.of(2026, 1, 6)))
-        assertEquals(LocalDate.of(2028, 2, 29), parser.nextOccurrence(2, 29, LocalDate.of(2027, 3, 1)))
-        assertEquals(LocalDate.of(2027, 2, 28), parser.nextOccurrence(2, 29, LocalDate.of(2026, 3, 1)))
+        assertTrue(parser.parseIndexCalendar(TestUtil.resource("site-index.json"), 2026).events.all { it.time == null })
     }
 
     @Test fun searchIndexAndPublications() {

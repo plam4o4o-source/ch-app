@@ -80,7 +80,7 @@ object WeeklyDigestStep {
     ): Composed {
         val zone = c.clock.zone()
         val lang = if (Formatters.isBulgarian(context)) DigestLanguage.BG else DigestLanguage.EN
-        val events = (c.eventsRepository.cachedRolled()?.data
+        val events = (c.eventsRepository.cachedCurrent()?.data
             ?: (c.eventsRepository.events(force = false) as? Outcome.Success)?.value?.data).orEmpty()
         val news = (c.newsRepository.cached()?.data
             ?: (c.newsRepository.latest(force = false) as? Outcome.Success)?.value?.data).orEmpty()
@@ -144,7 +144,7 @@ object WeeklyDigestStep {
         if (!c.settings.current().tomorrowReminder) return
         val now = c.clock.now()
         if (org.chyavorec.domain.model.LoanReminderPlan.isQuiet(now, c.clock.zone())) return
-        val events = c.eventsRepository.cachedRolled()?.data ?: return
+        val events = c.eventsRepository.cachedCurrent()?.data ?: return
         val bell = c.reminders.reminderIds.first().toSet()
         val today = c.clock.today()
         val picked = TomorrowReminder.pick(events, today, c.settings.tomorrowReminded(), bell)

@@ -19,6 +19,7 @@ import org.chyavorec.core.AppError
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.repository.EventsRepository
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.EventCalendar
 import java.time.LocalDate
 import java.time.YearMonth
 
@@ -54,23 +55,28 @@ class EventsViewModel(
         val today = clock.today()
         val all = s.data.orEmpty()
         val filtered = all.filter { c.category == null || it.category == c.category }
-        val dated = filtered.mapNotNull { e -> e.date?.let { runCatching { LocalDate.parse(it) }.getOrNull() }?.let { it to e } }
+        // Само актуалните (без миналите), с истинските им дати: многодневните — до края си,
+        // тези без ден — до края на месеца си (подредени след датираните в него).
+        val current = EventCalendar.current(filtered, today)
+        val days = current.associateWith { EventCalendar.days(it) }
         val visible = if (c.calendar) {
-            dated.filter { (d, _) -> YearMonth.from(d) == c.month && (c.selected == null || d == c.selected) }.map { it.second }
-        } else {
-            // Годишният календар винаги е „предстоящ“: датите вече са следващите настъпвания.
-            dated.filter { !it.first.isBefore(today) }.sortedBy { it.first }.map { it.second }
-        }
+            current.filter { e ->
+                val d = days[e].orEmpty()
+                if (c.selected != null) c.selected in d
+                // Месецът: проявите с ден в него и тези без ден от него.
+                else d.any { YearMonth.from(it) == c.month } || (d.isEmpty() && EventCalendar.yearMonth(e) == c.month)
+            }
+        } else current
         EventsUiState(
             state = s, categories = all.mapNotNull { it.category }.groupingBy { it }.eachCount().entries.sortedByDescending { it.value }.map { it.key },
             category = c.category, calendarMode = c.calendar, month = c.month, selectedDate = c.selected,
-            visible = visible, daysWithEvents = dated.map { it.first }.toSet(), reminderIds = rem.toSet(), today = today,
+            visible = visible, daysWithEvents = days.values.flatten().toSet(), reminderIds = rem.toSet(), today = today,
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EventsUiState(month = YearMonth.from(clock.today()), today = clock.today()))
 
     init {
         viewModelScope.launch {
-            repo.cachedRolled()?.let { c -> load.value = c.toState().copy(loading = true) }
+            repo.cachedCurrent()?.let { c -> load.value = c.toState().copy(loading = true) }
             refresh(false)
         }
     }

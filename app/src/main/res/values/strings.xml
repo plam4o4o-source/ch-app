@@ -283,10 +283,10 @@
     <string name="error_unauthorized">Сесията е изтекла. Моля, влез отново.</string>
     <string name="event_add_calendar">Добави в календара</string>
     <string name="event_countdown_today">днес</string>
+    <string name="event_month_only">%1$s — без точен ден</string>
     <string name="event_no_date">Без обявена дата</string>
     <string name="event_open_map">покажи мястото на картата</string>
     <string name="event_opened_calendar">Отворено в календара</string>
-    <string name="event_recurring">Събитие от годишния календар на читалището — повтаря се всяка година на тази дата.</string>
     <string name="event_remind">Напомни ми</string>
     <string name="event_remove_reminder">Премахни напомнянето</string>
     <string name="event_source">Виж публикацията</string>
@@ -866,6 +866,7 @@
     <string name="pin_add">Добави на началния екран</string>
     <string name="pin_card">Читателска карта</string>
     <string name="pin_embroidery">Шевица</string>
+    <string name="pin_event_gone">Събитието вече не е в календара</string>
     <string name="pin_event_long">Събитие: %1$s</string>
     <string name="pin_events">Събития</string>
     <string name="pin_failed">Прекият път не беше добавен.</string>
@@ -939,6 +940,8 @@
     <string name="reading_title">Моето четене</string>
     <string name="reading_total">общо</string>
     <string name="reminder_blocked">Известията за събития са изключени — напомнянето няма да се покаже.</string>
+    <string name="reminder_events_switch_off">Напомнянията за събития са изключени в Настройки › Известия.</string>
+    <string name="reminder_events_switch_on">Включи</string>
     <string name="reminder_past">Събитието е минало — не може да се зададе напомняне.</string>
     <string name="reminder_removed">Напомнянето е премахнато.</string>
     <string name="reminder_set">Ще получиш напомняне преди събитието.</string>
@@ -996,6 +999,7 @@
     <string name="settings_diagnostics_desc">Дневник на грешките — само на това устройство</string>
     <string name="settings_dynamic">Цветове от тапета</string>
     <string name="settings_dynamic_desc">Цветовете на телефона, взети от тапета, вместо тези на читалището — и в уиджета</string>
+    <string name="settings_events_switch_desc">Напомнянията, зададени със звънчето на събитие</string>
     <string name="settings_language">Език</string>
     <string name="settings_legal">Информация</string>
     <string name="settings_notifications">Известия</string>

@@ -118,7 +118,7 @@ class HomeViewModel(
             // Първо мигновено от кеша (трите едновременно и с ЕДНА промяна на състоянието —
             // една прекомпозиция вместо по една за всеки източник), после — мрежата.
             val cachedNews = async { news.cached() }
-            val cachedEvents = async { events.cachedRolled() }
+            val cachedEvents = async { events.cachedCurrent() }
             // Само малкото обобщение — индексът за търсене се строи едва в каталога/търсенето.
             val cachedSummary = async { catalog.homeSummary() }
             val n = cachedNews.await()
@@ -262,11 +262,12 @@ class HomeViewModel(
     private fun HomeUiState.withEvents(list: List<Event>?, done: Boolean = false): HomeUiState {
         if (list == null) return if (done && eventsPending) copy(eventsPending = false) else this
         val today = clock.today()
-        val horizon = today.plusDays(30).toString()
+        val horizon = today.plusDays(30)
         val upcoming = events.upcoming(list).take(8)
         return copy(
             upcoming = upcoming,
-            eventsThisMonth = list.count { e -> (e.date ?: "") in today.toString()..horizon },
+            // С ден в следващите 30 дни (и многодневните, които текат); без обявен ден — не се броят.
+            eventsThisMonth = list.count { e -> org.chyavorec.domain.model.EventCalendar.overlaps(e, today, horizon) },
             eventsPending = eventsPending && !done && upcoming.isEmpty(),
         )
     }

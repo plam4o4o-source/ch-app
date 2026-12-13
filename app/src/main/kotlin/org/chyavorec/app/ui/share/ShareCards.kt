@@ -473,7 +473,7 @@ private fun NewsShareCard(card: ShareCard.News, photo: ImageBitmap?) {
 object ShareCards {
     fun event(context: Context, e: Event): ShareCard.Event {
         val date = e.date?.let { runCatching { LocalDate.parse(it.take(10)) }.getOrNull() }
-        val dateLine = listOfNotNull(Formatters.date(context, e.date), e.time?.takeIf { it.isNotBlank() }).joinToString(" · ").ifBlank { null }
+        val dateLine = org.chyavorec.app.ui.screens.events.EventDates.labelWithTime(context, e, " · ")
         return ShareCard.Event(
             title = e.title,
             dateLine = dateLine,

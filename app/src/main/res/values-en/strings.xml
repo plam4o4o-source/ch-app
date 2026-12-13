@@ -283,10 +283,10 @@
     <string name="error_unauthorized">Your session has expired. Please sign in again.</string>
     <string name="event_add_calendar">Add to calendar</string>
     <string name="event_countdown_today">today</string>
+    <string name="event_month_only">%1$s — day not announced</string>
     <string name="event_no_date">Date not announced</string>
     <string name="event_open_map">show the place on the map</string>
     <string name="event_opened_calendar">Opened in calendar</string>
-    <string name="event_recurring">An event from the centre’s annual calendar — it recurs every year on this date.</string>
     <string name="event_remind">Remind me</string>
     <string name="event_remove_reminder">Remove reminder</string>
     <string name="event_source">View the post</string>
@@ -866,6 +866,7 @@
     <string name="pin_add">Add to home screen</string>
     <string name="pin_card">Library card</string>
     <string name="pin_embroidery">Embroidery</string>
+    <string name="pin_event_gone">This event is no longer in the calendar</string>
     <string name="pin_event_long">Event: %1$s</string>
     <string name="pin_events">Events</string>
     <string name="pin_failed">The shortcut wasn’t added.</string>
@@ -939,6 +940,8 @@
     <string name="reading_title">My reading</string>
     <string name="reading_total">in total</string>
     <string name="reminder_blocked">Event notifications are turned off — the reminder wouldn’t be shown.</string>
+    <string name="reminder_events_switch_off">Event reminders are turned off in Settings › Notifications.</string>
+    <string name="reminder_events_switch_on">Turn on</string>
     <string name="reminder_past">The event has passed — a reminder can’t be set.</string>
     <string name="reminder_removed">Reminder removed.</string>
     <string name="reminder_set">You’ll get a reminder before the event.</string>
@@ -996,6 +999,7 @@
     <string name="settings_diagnostics_desc">Error log — kept on this device only</string>
     <string name="settings_dynamic">Colours from wallpaper</string>
     <string name="settings_dynamic_desc">Material You colours from your wallpaper instead of the centre’s — widgets too</string>
+    <string name="settings_events_switch_desc">Reminders you set with the bell on an event</string>
     <string name="settings_language">Language</string>
     <string name="settings_legal">Information</string>
     <string name="settings_notifications">Notifications</string>

@@ -15,39 +15,50 @@ import kotlin.test.assertEquals
 class EventsRepositoryTest {
     private val clock = FixedClock(Instant.parse("2026-09-26T10:00:00Z"))
 
-    private fun ev(id: String, date: String?, recurring: Boolean = false, time: String? = null) =
-        Event(id = id, title = id, date = date, time = time, sourceUrl = "https://example.org/$id", recurring = recurring)
+    private fun ev(id: String, date: String?, time: String? = null, endDate: String? = null, month: String? = null) =
+        Event(id = id, title = id, date = date, time = time, sourceUrl = "https://example.org/$id", endDate = endDate, month = month)
 
     private class FakeEvents(val list: List<Event>) : EventsService {
         override suspend fun fetchEvents(): Outcome<List<Event>> = Outcome.Success(list)
     }
 
-    @Test fun rolledRecurringEventMovesToItsChronologicalPlace() = runTest {
-        // Годишен календар: януарският и мартенският празник са минали и се
-        // превъртат към 2027 — трябва да застанат след декемврийското събитие.
+    @Test fun pastEventsAreDroppedNotRolledForward() = runTest {
+        // Календарът е по години: минали прояви от 2026 не стават „2027“ — просто отпадат.
         val source = listOf(
-            ev("baba-marta", "2026-03-01", recurring = true),
-            ev("new-year", "2026-01-01", recurring = true),
+            ev("baba-marta", "2026-03-01"),
+            ev("new-year", "2026-01-01"),
             ev("concert", "2026-11-05"),
-            ev("christmas", "2026-12-24", recurring = true),
+            ev("christmas", "2026-12-24"),
             ev("today-late", "2026-09-26", time = "18:00"),
             ev("today-early", "2026-09-26", time = "10:00"),
+            ev("jan-2027", "2027-01-02"),
+            // Многодневна, започнала вчера — тече; без ден през септември — до края на месеца.
+            ev("fair", "2026-09-25", endDate = "2026-09-27"),
+            ev("festival", null, month = "2026-09"),
+            ev("august", null, month = "2026-08"),
         )
         val repo = EventsRepository(FakeEvents(source), InMemoryPayloadCache(), clock, Dispatchers.Unconfined)
 
-        val rolled = (repo.events(force = true) as Outcome.Success).value.data
-        val upcoming = repo.upcoming(rolled)
+        val current = (repo.events(force = true) as Outcome.Success).value.data
         assertEquals(
-            listOf("today-early", "today-late", "concert", "christmas", "new-year", "baba-marta"),
-            upcoming.map { it.id },
+            listOf("fair", "today-early", "today-late", "festival", "concert", "christmas", "jan-2027"),
+            current.map { it.id },
         )
-        assertEquals("2027-01-01", upcoming.first { it.id == "new-year" }.date)
-        assertEquals(upcoming.map { it.id }, repo.upcoming(repo.cachedRolled()!!.data).map { it.id })
+        assertEquals("2026-12-24", current.first { it.id == "christmas" }.date)
+        assertEquals(current.map { it.id }, repo.upcoming(repo.cachedCurrent()!!.data).map { it.id })
+        assertEquals(current, repo.cachedRolled()!!.data)
     }
 
     @Test fun upcomingSortsEvenUnsortedInput() {
         val repo = EventsRepository(FakeEvents(emptyList()), InMemoryPayloadCache(), clock, Dispatchers.Unconfined)
-        val out = repo.upcoming(listOf(ev("b", "2026-12-01"), ev("past", "2026-01-01"), ev("a", "2026-10-01")))
+        val out = repo.upcoming(listOf(ev("b", "2026-12-01"), ev("past", "2026-01-01"), ev("a", "2026-10-01"), ev("no-date", null)))
         assertEquals(listOf("a", "b"), out.map { it.id })
+    }
+
+    @Test fun cacheReadLaterDropsWhatHasPassedMeanwhile() = runTest {
+        val repo = EventsRepository(FakeEvents(listOf(ev("sep", "2026-09-28"), ev("oct", "2026-10-02"))), InMemoryPayloadCache(), clock, Dispatchers.Unconfined)
+        repo.events(force = true)
+        clock.advanceSeconds(3 * 24 * 3600L)
+        assertEquals(listOf("oct"), repo.cachedCurrent()!!.data.map { it.id })
     }
 }

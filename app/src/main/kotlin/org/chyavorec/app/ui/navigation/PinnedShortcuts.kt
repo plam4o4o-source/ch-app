@@ -30,6 +30,7 @@ import org.chyavorec.app.ui.theme.GeneratedCover
 import org.chyavorec.app.ui.theme.UdcCoverColors
 import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.EventKeys
 
 /** Разделите, които се закачат на началния екран (етикетите не носят лични данни). */
 enum class PinSection(val link: String, val labelRes: Int, val iconRes: Int) {
@@ -86,14 +87,47 @@ object PinnedShortcuts {
             .build()
     }
 
-    fun event(context: Context, event: Event): ShortcutInfoCompat? {
+    /** [shortcutId] — на вече закачен пряк път (преназначаване към нов ключ, [migrateLegacyEvents]). */
+    fun event(context: Context, event: Event, shortcutId: String = eventShortcutId(event.id)): ShortcutInfoCompat? {
         val title = event.title.trim().ifEmpty { return null }
-        return ShortcutInfoCompat.Builder(context, "pin-event-${Integer.toHexString(GeneratedCover.stableHash(event.id))}")
+        return ShortcutInfoCompat.Builder(context, shortcutId)
             .setShortLabel(AppShortcuts.ellipsize(title, SHORT_LABEL_MAX))
             .setLongLabel(AppShortcuts.ellipsize(context.getString(R.string.pin_event_long, title), LONG_LABEL_MAX))
             .setIcon(IconCompat.createWithResource(context, R.drawable.ic_shortcut_event))
             .setIntent(intent(context, DeepLinks.event(event.id)))
             .build()
+    }
+
+    private const val EVENT_PREFIX = "pin-event-"
+
+    private fun eventShortcutId(eventId: String) = EVENT_PREFIX + Integer.toHexString(GeneratedCover.stableHash(eventId))
+
+    /**
+     * Закачените преки пътища към събития от по-стара версия водят по поредния номер от сайта
+     * („event-07“), който се мени с календара. Всеки се насочва към проявата със същото заглавие
+     * на същия ден и месец ([EventKeys.matchMonthDay]; старата проява — от стария кеш [legacy]),
+     * а ако такава няма — изключва се (launcher-ът показва [disabledMessage]), вместо да отвори
+     * чужда проява. Без отговор от системата — нищо.
+     */
+    fun migrateLegacyEvents(
+        context: Context, siteBaseUrl: String, legacy: List<Event>, events: List<Event>, today: java.time.LocalDate, disabledMessage: CharSequence,
+    ) {
+        val pinned = runCatching { ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_PINNED) }.getOrNull() ?: return
+        val update = mutableListOf<ShortcutInfoCompat>()
+        val disable = mutableListOf<String>()
+        for (info in pinned) {
+            if (!info.id.startsWith(EVENT_PREFIX) || !info.isEnabled) continue
+            val link = runCatching { LaunchIntents.linkOf(info.intent, siteBaseUrl) }.getOrNull() ?: continue
+            val id = link.takeIf { it.startsWith("event/") }?.let { Uri.decode(it.removePrefix("event/")) } ?: continue
+            if (!EventKeys.isLegacy(id)) continue
+            val old = legacy.firstOrNull { it.id == id }
+            val oldDate = old?.date?.let { runCatching { java.time.LocalDate.parse(it.take(10)) }.getOrNull() }
+            val match = if (old != null && oldDate != null) EventKeys.matchMonthDay(old.title, oldDate.monthValue, oldDate.dayOfMonth, events, today) else null
+            val moved = match?.let { event(context, it, shortcutId = info.id) }
+            if (moved != null) update += moved else disable += info.id
+        }
+        if (update.isNotEmpty()) runCatching { ShortcutManagerCompat.updateShortcuts(context, update) }
+        if (disable.isNotEmpty()) runCatching { ShortcutManagerCompat.disableShortcuts(context, disable, disabledMessage) }
     }
 
     fun section(context: Context, section: PinSection): ShortcutInfoCompat {

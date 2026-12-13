@@ -193,7 +193,10 @@ internal fun EventLeaf(event: Event, date: LocalDate, today: LocalDate, modifier
         m.replaceFirstChar { it.uppercase() } + " " + date.year
     }
     val feast = rememberOccasionTitle(date)
-    val countdown = EventCountdown.label(resources, EventCountdown.days(date, today))
+    // Многодневна проява, която тече („Коледа“ 18–23 на 21-ви), е „днес“, а не „преди 3 дни“.
+    val countdown = EventCountdown.label(
+        resources, if (org.chyavorec.domain.model.EventCalendar.isOngoing(event, today)) 0L else EventCountdown.days(date, today),
+    )
     val clock = eventClock(event.time)
     val motif = leafMotif(event.category, date)
     // Календарът не казва дали събитието е запазено — само че е било отворено там.

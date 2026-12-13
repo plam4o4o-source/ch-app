@@ -103,6 +103,10 @@ interface RemindersDao {
 
     @Query("DELETE FROM event_reminders WHERE eventId = :id")
     suspend fun delete(id: String)
+
+    /** Всички напомняния — за преназначаването на старите ключове (EventKeyMigration). */
+    @Query("SELECT * FROM event_reminders")
+    suspend fun all(): List<EventReminderEntity>
 }
 
 @Dao

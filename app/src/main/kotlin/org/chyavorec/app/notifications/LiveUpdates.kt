@@ -230,6 +230,9 @@ class EventLiveUpdateWorker(context: Context, params: WorkerParameters) : Corout
     override suspend fun doWork(): Result {
         if (!LiveUpdates.supported()) return Result.success()
         val id = inputData.getString(EventLiveUpdates.KEY_ID)?.takeIf { it.isNotBlank() } ?: return Result.success()
+        // Задача от по-стара версия (поредният номер от сайта) — проявата не е сигурна; преназначеното
+        // напомняне ([ReminderScheduler.migrateLegacy]) планира собствено живо известие.
+        if (org.chyavorec.domain.model.EventKeys.isLegacy(id)) return Result.success()
         val title = inputData.getString(EventLiveUpdates.KEY_TITLE) ?: return Result.success()
         val start = inputData.getLong(EventLiveUpdates.KEY_START, 0L)
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()

@@ -26,6 +26,7 @@ import org.chyavorec.domain.model.ContentBlock
 import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.DailyFeast
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.EventCalendar
 import org.chyavorec.domain.model.GalleryAlbum
 import org.chyavorec.domain.model.GalleryPhoto
 import org.chyavorec.domain.model.NewsArticle
@@ -41,6 +42,7 @@ import org.chyavorec.domain.service.SiteContentService
 import org.jsoup.Jsoup
 import org.jsoup.nodes.Document
 import java.io.ByteArrayInputStream
+import java.time.LocalDate
 
 /**
  * Интеграция с chyavorec.org — статичен сайт, хостван във Vercel
@@ -51,6 +53,7 @@ import java.io.ByteArrayInputStream
  * |---|---|
  * | новини | `/data/news.json` (+ `/rss.xml` за публичните адреси) |
  * | събития, страници, архив, публикации, търсене | `/javora/index.json` |
+ * | календарът за следващата година (от октомври) | `/data/events-<година>.json` (404 — още няма) |
  * | документи | `/data/files.json` |
  * | съдържание на страница | `/<страница>` → `#hp .hp-inner` |
  * | работно време на библиотеката | `/library` (раздел „Работно време“) |
@@ -76,6 +79,12 @@ class ChyavorecSiteService(
 
         /** Страницата „Библиотека“ — с работното време на библиотеката. */
         const val LIBRARY_PATH = "/library"
+
+        /** От този месец на годината на календара се тегли и календарът за следващата година. */
+        const val NEXT_YEAR_FROM_MONTH = 10
+
+        /** Между частите на запомнения „хеш“ на събитията (виж [fetchEventsIfChanged]). */
+        const val EVENTS_HASH_SEPARATOR = "|"
     }
 
     private val parser = SiteJsonParser(baseUrl)
@@ -217,12 +226,60 @@ class ChyavorecSiteService(
     override suspend fun fetchEvents(): Outcome<List<Event>> = fetchEventsIfChanged(null).changedOrError("events")
 
     /**
-     * Датите на събитията са следващото настъпване спрямо днес, но всички са годишни
-     * (`recurring`) — кешираният списък се „превърта“ от хранилището, затова и
-     * непромененият index.json не се разчита отново.
+     * Календарът на сайта е по години: проявите от индекса (`/javora/index.json`, всяка с
+     * годината си) и — от октомври на тази година нататък — календарът за следващата
+     * (`/data/events-<година+1>.json`), за да продължи списъкът през декември в януари.
+     * 404 за следващата година е нормално („още не е публикуван“). Нищо не се „превърта“
+     * към следващата година — миналите отпадат при показването (EventsRepository).
+     *
+     * Запомненият „хеш“ е `<SHA-256 на индекса>|<година>|<SHA-256 на следващата година>`
+     * (`-` — няма файл, `x` — още не се тегли): непроменените файлове не се разчитат отново.
+     * Временна грешка при следващата година: с кеш — грешка (кешът остава, с януари); без
+     * кеш — поне текущата година, без хеш (следващото опресняване опитва пак).
      */
-    override suspend fun fetchEventsIfChanged(knownHash: String?): Outcome<Fetched<List<Event>>> =
-        fromIndex("events", knownHash) { parser.parseEvents(it, clock.today()) }
+    override suspend fun fetchEventsIfChanged(knownHash: String?): Outcome<Fetched<List<Event>>> {
+        val index = when (val r = indexJson()) {
+            is Outcome.Failure -> return r
+            is Outcome.Success -> r.value
+        }
+        val today = clock.today()
+        val known = knownHash?.split(EVENTS_HASH_SEPARATOR)?.takeIf { it.size == 3 && it[0] == index.hash }
+        var current: SiteCalendar? = null
+        val year = known?.get(1)?.toIntOrNull() ?: when (val p = parseIndexCalendar(index, today)) {
+            is Outcome.Failure -> return p
+            is Outcome.Success -> p.value.also { current = it }.year
+        }
+        var next: RawJson? = null
+        val nextPart = if (today.isBefore(LocalDate.of(year, NEXT_YEAR_FROM_MONTH, 1))) "x" else {
+            when (val r = http.get(url("/data/events-${year + 1}.json"))) {
+                is Outcome.Success -> raw(r.value).also { next = it }.hash
+                is Outcome.Failure -> when {
+                    r.error == AppError.NotFound -> "-"
+                    knownHash != null -> return r
+                    else -> null
+                }
+            }
+        }
+        val hash = nextPart?.let { listOf(index.hash, year.toString(), it).joinToString(EVENTS_HASH_SEPARATOR) }
+        if (hash != null && hash == knownHash) return Outcome.Success(Fetched.Unchanged)
+        val calendar = current ?: when (val p = parseIndexCalendar(index, today)) {
+            is Outcome.Failure -> return p
+            is Outcome.Success -> p.value
+        }
+        // Повреден или чужд файл за следващата година — само текущата (както при 404).
+        val nextEvents = next?.let { raw ->
+            (parse("events-next") { parser.parseYearCalendar(raw.text, commonPlace(calendar.events)) } as? Outcome.Success)?.value
+        }?.takeIf { it.year == calendar.year + 1 }?.events.orEmpty()
+        val events = (calendar.events + nextEvents).distinctBy { it.id }.sortedWith(EventCalendar.ORDER)
+        return Outcome.Success(Fetched.Changed(events, hash))
+    }
+
+    private suspend fun parseIndexCalendar(index: RawJson, today: LocalDate): Outcome<SiteCalendar> =
+        parse("events") { indexParses++; parser.parseIndexCalendar(index.text, today.year) }
+
+    /** Мястото на повечето прояви от индекса (адресът на читалището) — за следващата година, където го няма. */
+    private fun commonPlace(events: List<Event>): String? =
+        events.mapNotNull { it.place }.groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
 
     override suspend fun fetchSearchIndex(): Outcome<List<SiteSearchDoc>> = fetchSearchIndexIfChanged(null).changedOrError("index")
 

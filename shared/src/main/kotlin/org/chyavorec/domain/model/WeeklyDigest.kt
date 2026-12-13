@@ -158,13 +158,18 @@ object WeeklyDigest {
         return Decision.Send(slot)
     }
 
-    /** Събитията в следващите [EVENT_DAYS] дни (от днес); днешните — само ако още не са започнали. */
+    /**
+     * Събитията в следващите [EVENT_DAYS] дни (от днес); днешните — само ако още не са започнали.
+     * Многодневна проява, която тече („Коледа“ 18–23), е в прегледа с днешна дата; проява без
+     * обявен ден — не (не е „тази седмица“).
+     */
     fun upcomingEvents(events: List<Event>, now: LocalDateTime): List<Event> {
         val today = now.toLocalDate()
         val last = today.plusDays(EVENT_DAYS - 1L)
         class Dated(val date: LocalDate, val time: LocalTime?, val event: Event)
         return events.mapNotNull { e ->
-            val d = e.date?.takeIf { it.length >= 10 }?.let { runCatching { LocalDate.parse(it.take(10)) }.getOrNull() } ?: return@mapNotNull null
+            val start = EventCalendar.start(e) ?: return@mapNotNull null
+            val d = if (EventCalendar.isOngoing(e, today)) today else start
             if (d.isBefore(today) || d.isAfter(last)) return@mapNotNull null
             val t = BulgarianDates.parseClock(e.time)
             if (d == today && t != null && !t.isAfter(now.toLocalTime())) return@mapNotNull null
@@ -252,12 +257,15 @@ object WeeklyDigest {
     private val EN_DAYS = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
     private val EN_MONTHS = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 
-    /** „сб, 26.09 · 18:00 — Заглавие“. */
+    /** „сб, 26.09 · 18:00 — Заглавие“; многодневна — „пт, 18.12 – ср, 23.12 — Заглавие“. */
     private fun eventLine(e: Event, bg: Boolean): String {
-        val d = e.date?.take(10)?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
-        val day = d?.let {
-            val name = (if (bg) BG_DAYS else EN_DAYS)[it.dayOfWeek.value - 1]
-            if (bg) name + ", " + two(it.dayOfMonth) + "." + two(it.monthValue) else "$name ${it.dayOfMonth} ${EN_MONTHS[it.monthValue - 1]}"
+        fun dayText(d: LocalDate): String {
+            val name = (if (bg) BG_DAYS else EN_DAYS)[d.dayOfWeek.value - 1]
+            return if (bg) name + ", " + two(d.dayOfMonth) + "." + two(d.monthValue) else "$name ${d.dayOfMonth} ${EN_MONTHS[d.monthValue - 1]}"
+        }
+        val start = EventCalendar.start(e)
+        val day = start?.let { s ->
+            if (EventCalendar.isRange(e)) dayText(s) + " – " + dayText(EventCalendar.end(e)!!) else dayText(s)
         }
         val time = BulgarianDates.parseClock(e.time)?.let { two(it.hour) + ":" + two(it.minute) }
         val whenText = listOfNotNull(day, time).joinToString(" · ")

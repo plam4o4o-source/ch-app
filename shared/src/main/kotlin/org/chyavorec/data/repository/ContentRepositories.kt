@@ -21,6 +21,7 @@ import org.chyavorec.domain.occasion.SiteOccasion
 import org.chyavorec.domain.model.SiteDocument
 import org.chyavorec.domain.model.SiteSearchDoc
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.EventCalendar
 import org.chyavorec.domain.model.GalleryAlbum
 import org.chyavorec.domain.model.GalleryPhoto
 import org.chyavorec.domain.model.NewsArticle
@@ -65,54 +66,56 @@ class NewsRepository(
     }
 }
 
+/**
+ * Събитията от календара на сайта. Кешът пази проявите с истинските им дати (текущата и, от
+ * октомври, следващата година); миналите се махат при всяко четене ([EventCalendar.current]) —
+ * и стар кеш, прочетен в новата година, не връща отминали прояви. Нищо не се „превърта“.
+ */
 class EventsRepository(
     private val service: EventsService,
     cache: PayloadCache,
     private val clock: AppClock,
     work: CoroutineDispatcher = Dispatchers.Default,
 ) {
-    private val list = CachedResource(cache, "events:list", ListSerializer(Event.serializer()), clock, FIVE_MINUTES, work)
+    // Нов ключ: старият кеш („events:list“) е с „превъртени“ дати и позиционни id — не се чете като текущ.
+    private val list = CachedResource(cache, "events:v2", ListSerializer(Event.serializer()), clock, FIVE_MINUTES, work)
+
+    /** Кешът от по-стара версия — само за преназначаването на старите напомняния и преки пътища. */
+    private val legacy = CachedResource(cache, LEGACY_KEY, ListSerializer(Event.serializer()), clock, FIVE_MINUTES, work)
 
     suspend fun cached(): Synced<List<Event>>? = list.cached()
 
+    /** Актуалните прояви (без миналите), подредени. */
     suspend fun events(force: Boolean = false): Outcome<Synced<List<Event>>> =
         when (val r = list.loadIfChanged(force) { service.fetchEventsIfChanged(it) }) {
             is Outcome.Failure -> r
-            // Кешираният годишен календар се „превърта“ към следващото настъпване днес.
-            is Outcome.Success -> Outcome.Success(r.value.map { rollForward(it) })
+            is Outcome.Success -> Outcome.Success(r.value.map { current(it) })
         }
 
-    suspend fun cachedRolled(): Synced<List<Event>>? = list.cached()?.map { rollForward(it) }
+    /** Актуалните прояви само от кеша (без мрежа) или `null`. */
+    suspend fun cachedCurrent(): Synced<List<Event>>? = list.cached()?.map { current(it) }
 
-    private fun rollForward(events: List<Event>): List<Event> {
-        val today = clock.today()
-        // distinctBy: кешът от по-стара версия може да носи повторени id (ключове на списъци).
-        return events.distinctBy { it.id }.map { e ->
-            val d = e.date?.let { runCatching { java.time.LocalDate.parse(it) }.getOrNull() }
-            if (e.recurring && d != null && d.isBefore(today)) {
-                var next = d
-                while (next!!.isBefore(today)) next = next.plusYears(1)
-                e.copy(date = next.toString())
-            } else e
-        }.sortedWith(EVENT_ORDER)
-    }
+    /** Старото име на [cachedCurrent] (търсенето още го ползва) — вече нищо не се „превърта“. */
+    suspend fun cachedRolled(): Synced<List<Event>>? = cachedCurrent()
 
-    suspend fun find(id: String): Event? = cachedRolled()?.data?.firstOrNull { it.id == id }
+    private fun current(events: List<Event>): List<Event> = EventCalendar.current(events, clock.today())
 
-    /** Предстоящите (от днес нататък), подредени по дата и час — независимо от реда на входа. */
-    fun upcoming(events: List<Event>): List<Event> {
-        val today = clock.today().toString()
-        return events.filter { (it.date ?: "") >= today }.sortedWith(EVENT_ORDER)
+    /** Проявата по стабилния ѝ ключ ([org.chyavorec.domain.model.EventKeys]); стар позиционен id — `null`. */
+    suspend fun find(id: String): Event? = cachedCurrent()?.data?.firstOrNull { it.id == id }
+
+    /** Предстоящите и текущите (от днес нататък), подредени по дата и час — независимо от реда на входа. */
+    fun upcoming(events: List<Event>): List<Event> = current(events)
+
+    /** Проявите от кеша на по-стара версия (дати „превъртени“ — валидни са денят и месецът) или `null`. */
+    suspend fun legacyCached(): List<Event>? = runCatching { legacy.cached()?.data }.getOrNull()
+
+    /** Старият кеш вече не трябва (преназначаването е минало). */
+    suspend fun dropLegacyCache() {
+        runCatching { legacy.clear() }
     }
 
     private companion object {
-        /**
-         * Хронологичен ред след „превъртането“: повтарящо се събитие, преместено в
-         * следващата година, отива на мястото си, а не остава преди по-близките.
-         * Без дата — най-накрая; при равна дата — по час (без час — след часовите).
-         */
-        val EVENT_ORDER: Comparator<Event> =
-            compareBy<Event, String?>(nullsLast()) { it.date }.thenBy(nullsLast()) { it.time }
+        const val LEGACY_KEY = "events:list"
     }
 }
 

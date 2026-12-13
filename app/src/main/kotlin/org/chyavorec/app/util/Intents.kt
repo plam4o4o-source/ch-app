@@ -207,7 +207,9 @@ object Intents {
             } else {
                 putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
                 putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, date.atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli())
-                putExtra(CalendarContract.EXTRA_EVENT_END_TIME, date.plusDays(1).atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli())
+                // Многодневна („18–23 декември“) — до края на последния ден.
+                val last = org.chyavorec.domain.model.EventCalendar.end(event) ?: date
+                putExtra(CalendarContract.EXTRA_EVENT_END_TIME, last.plusDays(1).atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli())
             }
         }
     }

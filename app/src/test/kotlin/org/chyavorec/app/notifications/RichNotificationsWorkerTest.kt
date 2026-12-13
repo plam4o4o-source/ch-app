@@ -151,10 +151,10 @@ class RichNotificationsWorkerTest {
         assertIs<Outcome.Success<*>>(app.container.eventsRepository.events(force = true))
         registerActivityFor(app, Intent(Intent.ACTION_INSERT, CalendarContract.Events.CONTENT_URI), "com.example.calendar", "Insert")
         val worker = TestListenableWorkerBuilder<EventReminderWorker>(app)
-            .setInputData(workDataOf(ReminderScheduler.KEY_TITLE to "Вечер на поезията", ReminderScheduler.KEY_ID to "event-42"))
+            .setInputData(workDataOf(ReminderScheduler.KEY_TITLE to "Вечер на поезията", ReminderScheduler.KEY_ID to eventKey))
             .build()
         worker.doWork()
-        val n = nm.activeNotifications.single { it.id == NotificationIds.event("event-42") }.notification
+        val n = nm.activeNotifications.single { it.id == NotificationIds.event(eventKey) }.notification
         assertEquals(Channel.EVENTS.id, n.channelId)
         assertEquals(Notification.BigPictureStyle::class.java.name, template(n))
         // Календарът на сайта е без място — само „Добави в календара“.
@@ -162,6 +162,9 @@ class RichNotificationsWorkerTest {
         val calendar = shadowOf(n.actions.single().actionIntent)
         assertTrue(calendar.isActivity && calendar.isImmutable)
     }
+
+    /** Стабилният ключ на проявата (година, ден, заглавие) — не поредният номер „event-42“ от сайта. */
+    private val eventKey = "ev:2026-10-20:вечер-на-поезията"
 
     @Test fun eventReminderWithoutCachedEventIsPlainText() = runBlocking<Unit> {
         val worker = TestListenableWorkerBuilder<EventReminderWorker>(app)

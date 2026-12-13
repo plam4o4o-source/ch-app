@@ -68,7 +68,7 @@ internal const val MAX_WIDGET_EVENTS = 2
  * null — кеш няма.
  */
 internal suspend fun loadWidgetEvents(c: AppContainer): List<Event>? =
-    c.eventsRepository.cachedRolled()?.data?.let { c.eventsRepository.upcoming(it) }
+    c.eventsRepository.cachedCurrent()?.data?.let { c.eventsRepository.upcoming(it) }
 
 /**
  * Заеманията на влезлия читател от кеша. Празен списък — без вход; null — неизвестно:
@@ -99,7 +99,8 @@ internal fun widgetState(
     signedOut: Boolean = false,
 ): WidgetState {
     val shown = events?.take(MAX_WIDGET_EVENTS)?.map { e ->
-        WidgetEvent(e.title, listOfNotNull(Formatters.date(context, e.date), e.time).joinToString(", ").ifBlank { null })
+        // „18–23 декември 2026“; без обявен ден — месецът („декември 2026“).
+        WidgetEvent(e.title, org.chyavorec.app.ui.screens.events.EventDates.labelWithTime(context, e, ", "))
     }
     val total = loans.size.takeIf { it > 0 }
         ?.let { context.resources.getQuantityString(R.plurals.widget_books_to_return, it, it) }

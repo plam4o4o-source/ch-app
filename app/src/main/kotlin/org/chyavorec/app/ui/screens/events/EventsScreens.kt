@@ -62,6 +62,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
 import org.chyavorec.app.ui.components.LeafRefreshBox
 import androidx.compose.runtime.Composable
@@ -117,6 +118,7 @@ import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.core.AppError
 import org.chyavorec.core.BulgarianDates
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.EventCalendar
 import java.time.DayOfWeek
 import java.time.LocalDate
 import org.chyavorec.app.ui.share.ShareImageRequest
@@ -125,10 +127,17 @@ import org.chyavorec.app.ui.share.ShareActionButton
 import org.chyavorec.app.ui.share.ShareImageHost
 import org.chyavorec.app.ui.share.rememberShareImageState
 
+/**
+ * Значката с датата: ден и месец; многодневна проява в един месец — „18–23“ над месеца;
+ * без обявен ден — бродиран ромб над месеца (като „◆“ в календара на сайта).
+ */
 @Composable
-private fun DateBadge(date: LocalDate?, modifier: Modifier = Modifier) {
+private fun DateBadge(e: Event, modifier: Modifier = Modifier) {
     // Плътна значка (бордо с пергамент, като в уиджета), а не розовият secondaryContainer.
     val (badge, onBadge) = paletteDateBadge(LocalThemeStyle.current.palette, LocalExtendedColors.current.isDark)
+    val context = LocalContext.current
+    val days = EventDates.badgeDays(e)
+    val month = EventDates.badgeMonth(context, e)
     // Минимален, а не фиксиран размер: при едър системен шрифт значката расте с текста, вместо да го реже.
     // Значката не „прелита“ към листа (би се разтеглила в него): листът сам „пада“ при отваряне.
     Column(
@@ -137,21 +146,26 @@ private fun DateBadge(date: LocalDate?, modifier: Modifier = Modifier) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        if (date != null) {
-            Text(date.dayOfMonth.toString(), style = MaterialTheme.typography.headlineSmall, color = onBadge, maxLines = 1)
-            Text(Formatters.monthShort(LocalContext.current, date), style = MaterialTheme.typography.labelSmall, color = onBadge, maxLines = 1)
-        } else {
-            Icon(Icons.Outlined.Event, contentDescription = null, tint = onBadge)
+        when {
+            days != null -> {
+                // „18–23“ е по-дълго от един ден — по-малък шрифт, за да остане значката тясна.
+                Text(days, style = if (days.length > 2) MaterialTheme.typography.titleMedium else MaterialTheme.typography.headlineSmall, color = onBadge, maxLines = 1)
+                month?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = onBadge, maxLines = 1) }
+            }
+            month != null -> {
+                StitchedRhombus(onBadge, Modifier.padding(bottom = 4.dp).size(18.dp))
+                Text(month, style = MaterialTheme.typography.labelSmall, color = onBadge, maxLines = 1)
+            }
+            else -> Icon(Icons.Outlined.Event, contentDescription = null, tint = onBadge)
         }
     }
 }
 
 @Composable
 fun EventCard(e: Event, onClick: () -> Unit, modifier: Modifier = Modifier, titleMaxLines: Int = 2) {
-    val date = e.date?.let { runCatching { LocalDate.parse(it) }.getOrNull() }
     PressableCard(onClick = onClick, modifier = modifier) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            DateBadge(date)
+            DateBadge(e)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(e.title, style = MaterialTheme.typography.titleMedium, maxLines = titleMaxLines, overflow = TextOverflow.Ellipsis)
@@ -485,6 +499,9 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
     val msgOff = stringResource(R.string.reminder_removed)
     val msgPast = stringResource(R.string.reminder_past)
     val msgBlocked = stringResource(R.string.reminder_blocked)
+    val msgSwitchOff = stringResource(R.string.reminder_events_switch_off)
+    val msgSwitchOn = stringResource(R.string.reminder_events_switch_on)
+    val settings = LocalAppContainer.current.settings
     val scope = rememberCoroutineScope()
     val resources = androidx.compose.ui.platform.LocalResources.current
     val success = rememberSuccessFeedback()
@@ -512,7 +529,7 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
         topBar = {
             BackTopBar("", onBack, paneLabel = event?.title.orEmpty(), actions = {
                 event?.let { e ->
-                    val text = listOfNotNull(e.title, Formatters.date(context, e.date), e.time, e.place, e.sourceUrl).joinToString("\n")
+                    val text = listOfNotNull(e.title, EventDates.label(context, e), e.time, e.place, e.sourceUrl).joinToString("\n")
                     // Връзката (текст) или карта-картинка с QR код към събитието.
                     ShareActionButton(
                         onShareLink = { Intents.share(context, e.title, text) },
@@ -547,7 +564,15 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
             else permission.requestWithResult { access ->
                 val events = org.chyavorec.app.notifications.Channel.EVENTS
                 val status = org.chyavorec.app.ui.screens.settings.notificationStatus(context, listOf(events))
-                if (access == NotificationAccess.GRANTED && status.allows(events)) vm.toggleReminder()
+                if (access == NotificationAccess.GRANTED && status.allows(events)) scope.launch {
+                    // Изключени „Събития“ в Настройки › Известия: напомнянето не би дошло — казваме
+                    // го и предлагаме да се включат (едно докосване), вместо звънче, което мълчи.
+                    if (settings.current().notifyEvents) vm.toggleReminder()
+                    else if (snackbar.showSnackbar(msgSwitchOff, actionLabel = msgSwitchOn, withDismissAction = true) == SnackbarResult.ActionPerformed) {
+                        settings.setNotifyEvents(true)
+                        vm.toggleReminder()
+                    }
+                }
                 else scope.launch {
                     snackbar.showNotificationsBlocked(
                         context,
@@ -573,14 +598,14 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
         }
         val details: @Composable () -> Unit = {
             Text(e.title, style = MaterialTheme.typography.headlineLarge, modifier = Modifier.semantics { heading() })
-            // Датата и часът са на листа; без дата — старият ред.
+            // Датата и часът са на листа; без ден — месецът („декември 2026 — без точен ден“), без дата — старият ред.
             if (date == null) {
-                DetailLine(Icons.Outlined.Event, stringResource(R.string.event_no_date))
+                DetailLine(Icons.Outlined.Event, EventDates.undatedLine(context, e) ?: stringResource(R.string.event_no_date))
                 e.time?.let { DetailLine(Icons.Outlined.AccessTime, it) }
                 e.category?.let { DetailLine(Icons.Outlined.Sell, rememberDataLabels().category(it)) }
-            }
-            if (e.recurring) {
-                Text(stringResource(R.string.event_recurring), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            } else if (EventCalendar.isRange(e)) {
+                // Многодневна: листът е за началото, а целият период — тук („18–23 декември 2026“).
+                EventDates.label(context, e)?.let { DetailLine(Icons.Outlined.Event, it) }
             }
             // Мястото отваря картата (в селото — „<място>, с. Яворец“).
             place?.let {

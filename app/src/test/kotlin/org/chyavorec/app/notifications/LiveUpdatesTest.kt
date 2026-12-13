@@ -269,5 +269,6 @@ class LiveUpdatesTest {
         override fun observeIds(): Flow<List<String>> = flowOf(emptyList())
         override suspend fun upsert(item: EventReminderEntity) = Unit
         override suspend fun delete(id: String) = Unit
+        override suspend fun all(): List<EventReminderEntity> = emptyList()
     }
 }

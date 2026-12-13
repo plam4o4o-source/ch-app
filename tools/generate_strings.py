@@ -1136,7 +1136,6 @@ S = {
 "home_carousel_next": ("Следваща новина", "Next story"),
 "home_carousel_prev": ("Предишна новина", "Previous story"),
 "stat_years": ("години история", "years of history"),
-"event_recurring": ("Събитие от годишния календар на читалището — повтаря се всяка година на тази дата.", "An event from the centre’s annual calendar — it recurs every year on this date."),
 "contacts_persons": ("Лица за контакт", "Contact persons"),
 "documents_title": ("Документи и архив", "Documents & archive"),
 "documents_tab_docs": ("Документи", "Documents"),
@@ -1556,11 +1555,24 @@ _W28_NAMEDAYS = {
 # Чист имен ден на „Начало“ (под заглавието-празник) и в празник — допълнителният ред на картата.
 "nameday_card_line": ("Честит имен ден на %1$s!", "Happy name day to %1$s!"),
 }
+# Вълна 29 „events“: календарът на сайта е по години — прояви без обявен ден (под месеца си),
+# изключените „Събития“ при звънчето (едно докосване ги включва) и закачен пряк път към проява,
+# която вече я няма в календара (launcher-ът го показва изключен с този текст).
+_W29_EVENTS = {
+# Проява без обявен ден: „декември 2026 — без точен ден“.
+"event_month_only": ("%1$s — без точен ден", "%1$s — day not announced"),
+"reminder_events_switch_off": ("Напомнянията за събития са изключени в Настройки › Известия.", "Event reminders are turned off in Settings › Notifications."),
+"reminder_events_switch_on": ("Включи", "Turn on"),
+# Описанието на превключвателя „Събития“ в Настройки › Известия (каналът на системата си има свое).
+"settings_events_switch_desc": ("Напомнянията, зададени със звънчето на събитие", "Reminders you set with the bell on an event"),
+"pin_event_gone": ("Събитието вече не е в календара", "This event is no longer in the calendar"),
+}
 S.update(_W21)
 S.update(_W26_MY)
 S.update(_W27_HOURS)
 S.update(_W27_JOIN)
 S.update(_W28_NAMEDAYS)
+S.update(_W29_EVENTS)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

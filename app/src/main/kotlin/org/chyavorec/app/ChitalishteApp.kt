@@ -117,6 +117,8 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         appScope.launch { runCatching { container.authRepository.restore(countLaunch = true) }.logFailure("startup.restore") }
         // „Кажи ми, когато е на рафта“ — при всеки нов каталог, приет на преден план (фоновият — PeriodicSyncWorker).
         appScope.launch { org.chyavorec.app.notifications.WantToReadAlerts.watch(this@ChitalishteApp, container) }
+        // Звънчетата и преките пътища към събития от по-стара версия — към стабилните ключове (веднъж).
+        appScope.launch { org.chyavorec.app.notifications.EventKeyMigration.runOnce(this@ChitalishteApp, container) }
         // Уиджетът: генерираният преглед в избора (Android 15+) и опресняване на копията — във фон.
         WidgetUpdater.onUiStart(this)
     }
@@ -163,7 +165,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         runCatching { container.http }
         coroutineScope {
             launch { runCatching { container.newsRepository.cached() }.logFailure("startup.warm-news") }
-            launch { runCatching { container.eventsRepository.cachedRolled() }.logFailure("startup.warm-events") }
+            launch { runCatching { container.eventsRepository.cachedCurrent() }.logFailure("startup.warm-events") }
             launch { runCatching { container.catalogRepository.homeSummary() }.logFailure("startup.warm-catalog") }
         }
     }
