@@ -1,3 +1,0 @@
-  JOB #u0a77/0: 802cbea org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
-  JOB #u0a77/6: 9c07d78 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
-  JOB #u0a77/7: 2c51 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
