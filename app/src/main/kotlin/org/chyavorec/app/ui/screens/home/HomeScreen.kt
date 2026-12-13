@@ -181,6 +181,7 @@ import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.rememberDataLabels
+import org.chyavorec.domain.model.ShelfNames
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.NewsArticle
@@ -416,10 +417,13 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             }
             state.shelves.distinctBy { it.first }.forEach { (name, books) ->
                 item("shelf-$name") {
-                    // Името на витрината е от каталога — на английски се превеждат познатите („Най търсени“).
+                    // Името на витрината е от каталога („най търсени“) — на български с тирето („Най-търсени“),
+                    // на английски се превеждат познатите.
                     val title = rememberDataLabels().shelf(name)
                     SectionHeader(title.replaceFirstChar { it.uppercase() }, label = stringResource(R.string.label_shelf), modifier = Modifier.padding(top = 24.dp, bottom = 8.dp))
-                    BookRow(books) { navigate(Routes.book(it.inv)) }
+                    // „Най-търсени“ — класация с големи цифри (подредбата е на библиотекаря); другите — ред корици.
+                    if (ShelfNames.isRanking(name)) RankedShelf(books) { navigate(Routes.book(it.inv)) }
+                    else BookRow(books) { navigate(Routes.book(it.inv)) }
                 }
             }
             val more = state.news.data?.drop(5)?.distinctBy { it.id }?.take(4).orEmpty()

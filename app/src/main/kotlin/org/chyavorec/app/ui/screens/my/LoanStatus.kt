@@ -1,6 +1,24 @@
 package org.chyavorec.app.ui.screens.my
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
+import org.chyavorec.app.ui.components.LimitFontScale
+import org.chyavorec.app.ui.components.StitchSpec
+import org.chyavorec.app.ui.components.dueColor
+import org.chyavorec.app.ui.theme.Cormorant
+import org.chyavorec.domain.model.DueStitches
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -159,9 +177,11 @@ internal fun ClosedDueLine(note: String, modifier: Modifier = Modifier, color: C
 
 /**
  * Картата „Следващ срок / Просрочено“ на „Начало“: една книга и срокът ѝ или броят
- * просрочени. Цялата карта е бутон към „Моите книги“. [closedNote] — срокът е в почивен ден
+ * просрочени; вдясно — същото голямо число като на картата в „Моите книги“ ([DueDaysNumeral]).
+ * Цялата карта е бутон към „Моите книги“. [closedNote] — срокът е в почивен ден
  * ([rememberClosedDueNote]).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoanDueCard(
     summary: LoanSummary,
@@ -215,13 +235,18 @@ fun LoanDueCard(
                             stringResource(R.string.home_loans_return_by, Formatters.dayMonth(context, summary.dueOn), summary.loan.title),
                             style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         )
-                        Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            DuePill(summary.status, summary.daysLeft)
+                        // При едър шрифт „N заети книги“ минава под чипа (не се свива буква по буква).
+                        FlowRow(
+                            Modifier.padding(top = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            DuePill(summary.status, summary.daysLeft, Modifier.align(Alignment.CenterVertically))
                             if (summary.total > 1) {
-                                Spacer(Modifier.width(10.dp))
                                 Text(
                                     pluralStringResource(R.plurals.home_loans_total, summary.total, summary.total),
                                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.align(Alignment.CenterVertically),
                                 )
                             }
                         }
@@ -233,7 +258,109 @@ fun LoanDueCard(
                     )
                 }
             }
+            // Голямото число — като на картата в „Моите книги“ (при няколко просрочени — само броят с думи).
+            // При много едър шрифт — без него: мястото е за думите (чипът казва същото).
+            val roomy = LocalDensity.current.fontScale < LARGE_FONT_NO_NUMERAL
+            val days = if (!roomy) null else when (summary) {
+                is LoanSummary.NextDue -> summary.daysLeft
+                is LoanSummary.Overdue -> if (summary.count == 1) -summary.daysOverdue else null
+                is LoanSummary.NoDueDate -> null
+            }
+            if (days != null) {
+                Spacer(Modifier.width(8.dp))
+                DueDaysNumeral(days, if (summary is LoanSummary.NextDue) dueNumeralColor(summary.status) else accent)
+            }
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
+
+/**
+ * Голямото число вдясно на картата на заемането (и на „Начало“): колко дни остават — „4 / дни“;
+ * просрочена — „+5 / дни“; в деня на срока — „днес“. Само повтаря чипа с думи до него — за
+ * екранния четец го няма (чипът казва същото), а шрифтът му расте най-много до 1.3×.
+ */
+@Composable
+internal fun DueDaysNumeral(daysLeft: Long, color: Color, modifier: Modifier = Modifier) {
+    val days = kotlin.math.abs(daysLeft).toInt()
+    val numeral = when {
+        daysLeft < 0 -> stringResource(R.string.due_numeral_overdue, days)
+        daysLeft == 0L -> stringResource(R.string.due_numeral_today)
+        else -> days.toString()
+    }
+    val unit = if (daysLeft == 0L) null else pluralStringResource(R.plurals.due_numeral_days, days, days)
+    LimitFontScale(1.3f) {
+        Column(modifier.clearAndSetSemantics { }, horizontalAlignment = Alignment.End) {
+            Text(
+                numeral,
+                style = if (daysLeft == 0L) DueNumeralTodayStyle else DueNumeralStyle,
+                color = color, maxLines = 1,
+            )
+            if (unit != null) {
+                Text(unit.uppercase(), style = MaterialTheme.typography.labelSmall, color = color, maxLines = 1)
+            }
+        }
+    }
+}
+
+private val DueNumeralStyle = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = 40.sp, lineHeight = 40.sp)
+private val DueNumeralTodayStyle = DueNumeralStyle.copy(fontSize = 28.sp, lineHeight = 32.sp)
+
+/** Цветът на голямото число: просрочено — в цвета за грешка, иначе — както чипа ([dueColor]). */
+@Composable
+internal fun dueNumeralColor(status: DueStatus): Color =
+    if (status == DueStatus.OVERDUE) MaterialTheme.colorScheme.error else dueColor(status)
+
+/**
+ * „Шевът на срока“: по един кръстат бод на ден от заемането ([borrowedOn]) до срока ([dueOn]),
+ * изминалите — запълнени в [color], оставащите — бледи и по-тънки, върху тънък конец. Просрочена —
+ * срокът е запълнен в златото на темата, а след отвесна черта на срока идват бодовете на
+ * закъснението в цвета за грешка. Дълъг срок или тесен ред — бод е няколко дни ([DueStitches]).
+ * Само рисунка (числото, чипът и датите казват същото с думи); без дата на заемане — нищо.
+ */
+@Composable
+internal fun DueStitchRow(borrowedOn: LocalDate?, dueOn: LocalDate, today: LocalDate, color: Color, modifier: Modifier = Modifier) {
+    val cs = MaterialTheme.colorScheme
+    val gold = LocalExtendedColors.current.gold
+    BoxWithConstraints(modifier.fillMaxWidth().height(StitchRowHeight).clearAndSetSemantics { }) {
+        val max = (maxWidth / StitchPitch).toInt()
+        val stitches = remember(borrowedOn, dueOn, today, max) { DueStitches.of(borrowedOn, dueOn, today, max) } ?: return@BoxWithConstraints
+        val pending = cs.outlineVariant
+        val late = cs.error
+        val filled = if (stitches.isOverdue) gold else color
+        Canvas(Modifier.fillMaxSize()) {
+            val count = stitches.total + stitches.overdue
+            val step = size.width / count
+            val r = minOf(3.6.dp.toPx(), step * 0.33f)
+            val y = size.height / 2f
+            // Конецът отдолу — тичащ бод през целия ред.
+            drawLine(pending.copy(alpha = 0.6f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx(), pathEffect = StitchSpec.Running.pathEffect(density))
+            for (i in 0 until count) {
+                val x = step * i + step / 2f
+                val done = i < stitches.done || i >= stitches.total
+                val c = when {
+                    i >= stitches.total -> late
+                    i < stitches.done -> filled
+                    else -> pending
+                }
+                val w = (if (done) 1.9f else 1.2f) * density
+                drawLine(c, Offset(x - r, y - r), Offset(x + r, y + r), w, StrokeCap.Round)
+                drawLine(c, Offset(x + r, y - r), Offset(x - r, y + r), w, StrokeCap.Round)
+            }
+            // Срокът — отвесна черта между последния бод на срока и първия на закъснението.
+            if (stitches.isOverdue) {
+                val x = step * stitches.total
+                drawLine(late, Offset(x, 0f), Offset(x, size.height), 1.2.dp.toPx())
+            }
+        }
+    }
+}
+
+/** От този мащаб на шрифта картата на „Начало“ е без голямото число. */
+private const val LARGE_FONT_NO_NUMERAL = 1.5f
+
+private val StitchRowHeight = 14.dp
+
+/** Най-малкото разстояние между два бода — по-ситни не се четат (тогава бод е няколко дни). */
+private val StitchPitch = 7.dp
+

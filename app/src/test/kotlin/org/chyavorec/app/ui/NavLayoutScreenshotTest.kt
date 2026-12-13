@@ -131,7 +131,11 @@ class NavLayoutScreenshotTest {
             node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
             val layout = layouts.single()
             val ellipsized = (0 until layout.lineCount).any { layout.isLineEllipsized(it) }
-            assertTrue(!ellipsized && !layout.hasVisualOverflow, "„$text“ е отрязан (${layout.lineCount} реда)")
+            assertTrue(
+                !ellipsized && !layout.hasVisualOverflow,
+                "„$text“ е отрязан (${layout.lineCount} реда; ${layout.layoutInput.constraints}, размер ${layout.size}, " +
+                    "абзац ${layout.multiParagraph.width}×${layout.multiParagraph.height})",
+            )
         }
     }
 
@@ -182,7 +186,8 @@ class NavLayoutScreenshotTest {
         listOf("Начало", "Каталог", "Моето", "Новини", "Още").forEach { notCut(it, inTab = true) }
         tab("Още")
         waitFor("Галерия")
-        notCut("Съобщения и покани от читалището")
+        // „Още“ е списък по групи (вълна 31): описанията на редовете — цели.
+        notCut("Стари снимки за фотоархива")
         notCut("Устав, отчети, юбилейният вестник")
         shot("74-nav-font130-more-bg")
     }
@@ -192,7 +197,7 @@ class NavLayoutScreenshotTest {
         launch(fontScale = 1.3f)
         tab("More")
         waitFor("Gallery")
-        notCut("Announcements and invitations from the community centre")
+        notCut("Old photos for the archive")
         notCut("Statute, reports, jubilee newspaper")
         notCut("Documents and archive")
         shot("75-nav-font130-more-en")

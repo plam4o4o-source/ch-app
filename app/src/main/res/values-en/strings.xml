@@ -227,6 +227,8 @@
     <string name="donate_when">When (roughly)</string>
     <string name="donate_where">Where</string>
     <string name="donate_who">Who is in the photo</string>
+    <string name="due_numeral_overdue">+%1$d</string>
+    <string name="due_numeral_today">today</string>
     <string name="due_today">Due today</string>
     <string name="embroidery_canvas_cd">Embroidery canvas, %1$d by %2$d cells, %3$d stitches. Draw with a finger; for screen readers there is a cursor mode.</string>
     <string name="embroidery_card_cd">Embroidery with %1$d stitches</string>
@@ -429,6 +431,7 @@
     <string name="home_loans_open">Open “My books”</string>
     <string name="home_loans_return_by">Return by %1$s: %2$s</string>
     <string name="home_new_books">New arrivals</string>
+    <string name="home_rank_place">Number %1$d</string>
     <string name="home_search_hint">Search books, news, events…</string>
     <string name="home_upcoming">Upcoming events</string>
     <string name="hub_pane_hint">Pick a section on the left — it opens here.</string>
@@ -1296,6 +1299,10 @@
     <plurals name="due_days_left">
         <item quantity="one">%1$d day left</item>
         <item quantity="other">%1$d days left</item>
+    </plurals>
+    <plurals name="due_numeral_days">
+        <item quantity="one">day</item>
+        <item quantity="other">days</item>
     </plurals>
     <plurals name="due_overdue_days">
         <item quantity="one">%1$d day overdue</item>

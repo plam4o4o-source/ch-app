@@ -227,6 +227,8 @@
     <string name="donate_when">Кога (приблизително)</string>
     <string name="donate_where">Къде</string>
     <string name="donate_who">Кой е на снимката</string>
+    <string name="due_numeral_overdue">+%1$d</string>
+    <string name="due_numeral_today">днес</string>
     <string name="due_today">Срокът е днес</string>
     <string name="embroidery_canvas_cd">Платно за шевица, %1$d на %2$d клетки, %3$d бода. Рисува се с пръст; за екранен четец има режим с курсор.</string>
     <string name="embroidery_card_cd">Шевица от %1$d бода</string>
@@ -429,6 +431,7 @@
     <string name="home_loans_open">Отвори „Моите книги“</string>
     <string name="home_loans_return_by">Върни до %1$s: %2$s</string>
     <string name="home_new_books">Нови постъпления</string>
+    <string name="home_rank_place">Място %1$d</string>
     <string name="home_search_hint">Търси книга, новина, събитие…</string>
     <string name="home_upcoming">Предстоящи събития</string>
     <string name="hub_pane_hint">Избери раздел вляво — той ще се отвори тук.</string>
@@ -1296,6 +1299,10 @@
     <plurals name="due_days_left">
         <item quantity="one">остава %1$d ден</item>
         <item quantity="other">остават %1$d дни</item>
+    </plurals>
+    <plurals name="due_numeral_days">
+        <item quantity="one">ден</item>
+        <item quantity="other">дни</item>
     </plurals>
     <plurals name="due_overdue_days">
         <item quantity="one">просрочена с %1$d ден</item>
