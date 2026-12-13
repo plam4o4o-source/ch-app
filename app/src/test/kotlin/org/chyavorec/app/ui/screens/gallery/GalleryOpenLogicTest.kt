@@ -9,19 +9,18 @@ import kotlin.test.assertTrue
 
 /** Връщането от прегледа към плочката на показаната снимка и рамката ѝ (вълна 31). */
 class GalleryOpenLogicTest {
-    @Test fun returnRemembersTheShownPhotoOfTheAlbum() {
+    @Test fun returnGivesTheShownPhotoOfTheAlbumOnce() {
         ViewerReturn.opened("Изложба", "Изложба:1")
         ViewerReturn.opened("Изложба", "Изложба:7")
-        assertEquals("Изложба:7", ViewerReturn.photoIn("Изложба"))
-        assertNull(ViewerReturn.photoIn("Село Яворец"), "друг албум")
+        assertNull(ViewerReturn.consume("Село Яворец"), "друг албум")
+        assertEquals("Изложба:7", ViewerReturn.consume("Изложба"))
+        assertNull(ViewerReturn.consume("Изложба"), "само веднъж — следващото отваряне на албума е без превъртане")
     }
 
-    @Test fun scrollsOnlyWhenTheTileWasOffScreen() {
-        assertFalse(ViewerReturn.needsScroll(5, 0, 11))
-        assertFalse(ViewerReturn.needsScroll(11, 0, 11))
-        assertTrue(ViewerReturn.needsScroll(14, 0, 11))
-        assertTrue(ViewerReturn.needsScroll(2, 3, 14))
-        assertFalse(ViewerReturn.needsScroll(14, -1, -1), "мрежата не е отваряла преглед")
+    @Test fun scrollsOnlyWhenTheTileIsNotVisible() {
+        assertFalse(ViewerReturn.needsScroll(5, (0..17).toList()))
+        assertTrue(ViewerReturn.needsScroll(27, (0..17).toList()))
+        assertTrue(ViewerReturn.needsScroll(2, (3..20).toList()))
     }
 
     @Test fun sharedKeyIsPerPhotoAndAspectNeedsASize() {

@@ -191,9 +191,7 @@ class GalleryOpenScreenshotTest {
         System.err.println("прегледът е на снимка $n")
         frames("w31-gallery-far-back", listOf(96L, 200L)) { compose.activity.onBackPressedDispatcher.onBackPressed() }
         shot("w31-gallery-far-back-done")
-        val nodes = compose.onAllNodes(hasContentDescription(GalleryTestSite.title(n))).fetchSemanticsNodes()
-        System.err.println("плочка $n: ${nodes.map { it.boundsInRoot }}; плочка 1: ${compose.onAllNodes(hasContentDescription(GalleryTestSite.title(1))).fetchSemanticsNodes().map { it.boundsInRoot }}")
-        runCatching { tile(n).assertIsDisplayed() }.onFailure { System.err.println("ВРЕМЕННО: $it") }
+        tile(n).assertIsDisplayed()
     }
 
     /** Жестът „назад“ (Android 14+): преходът следва пръста — снимката е по средата на пътя към плочката. */

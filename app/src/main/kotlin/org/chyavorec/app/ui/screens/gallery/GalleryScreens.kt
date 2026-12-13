@@ -128,7 +128,8 @@ import org.chyavorec.app.ui.components.sitePhotoPlaceholderKey
 import org.chyavorec.app.ui.components.sharedElementKey
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.roundToInt
 import org.chyavorec.app.ui.components.windowHeight
@@ -210,11 +211,16 @@ internal object ViewerReturn {
         photo = photoId
     }
 
-    /** Показаната снимка от [album] или `null` — последният преглед е бил на друг албум. */
-    fun photoIn(album: String): String? = photo.takeIf { this.album == album }
+    /** Мрежата на [album] се показва отново: показаната в прегледа снимка (веднъж) или `null`. */
+    fun consume(album: String): String? {
+        val id = photo.takeIf { this.album == album } ?: return null
+        photo = null
+        this.album = null
+        return id
+    }
 
-    /** Трябва ли превъртане до плочката [index], ако при отварянето са се виждали [from]..[to]. */
-    fun needsScroll(index: Int, from: Int, to: Int): Boolean = from >= 0 && (index < from || index > to)
+    /** Трябва ли превъртане до плочката [index], ако сега се виждат плочките [visible]. */
+    fun needsScroll(index: Int, visible: List<Int>): Boolean = index !in visible
 }
 
 @Composable
@@ -239,21 +245,15 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
             val grid = rememberLazyGridState()
             // Изложбата е с ред „Дари спомен“ над снимките — индексът в мрежата е с едно напред.
             val first = if (name == DonateEntry.EXHIBITION_ALBUM) 1 else 0
-            // Връщане от прегледа, прелистен до друга снимка: ако плочката ѝ е била извън видимото при
-            // отварянето, мрежата се превърта до нея още в първия кадър — снимката „се прибира“ в
-            // правилната плочка, а не изчезва (виж [ViewerReturn]).
-            var openedFrom by rememberSaveable { mutableIntStateOf(-1) }
-            var openedTo by rememberSaveable { mutableIntStateOf(-1) }
-            val returnTo = remember(photos) {
-                if (openedFrom < 0) null
-                else ViewerReturn.photoIn(name)?.let { id -> photos.indexOfFirst { it.id == id } }?.takeIf { it >= 0 }
-            }
-            SideEffect {
-                if (openedFrom >= 0) {
-                    if (returnTo != null && ViewerReturn.needsScroll(returnTo + first, openedFrom, openedTo)) grid.requestScrollToItem(returnTo + first)
-                    openedFrom = -1
-                    openedTo = -1
-                }
+            // Връщане от прегледа, прелистен до друга снимка: ако плочката ѝ не се вижда, мрежата се
+            // превърта до нея веднага след първото разположение — снимката „се прибира“ в правилната
+            // плочка, а не изчезва (виж [ViewerReturn]).
+            val returning = remember { ViewerReturn.consume(name) }
+            LaunchedEffect(returning) {
+                val index = returning?.let { id -> photos.indexOfFirst { it.id == id } }?.takeIf { it >= 0 } ?: return@LaunchedEffect
+                val target = index + first
+                val layout = snapshotFlow { grid.layoutInfo }.first { it.totalItemsCount > 0 }
+                if (ViewerReturn.needsScroll(target, layout.visibleItemsInfo.map { it.index })) grid.scrollToItem(target)
             }
             LazyVerticalGrid(GridCells.Adaptive(110.dp), state = grid, contentPadding = PaddingValues(4.dp)) {
                 // Изложбата: „Имаш стари снимки? Дари спомен“ — тихо, над снимките.
@@ -267,8 +267,6 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
                         p.thumbUrl, width = cell, contentDescription = p.title.ifBlank { stringResource(R.string.photo_n, i + 1) }, reload = reconnects,
                         // Плочката „израства“ в прегледа на цял екран и при „Назад“ се прибира обратно в нея.
                         modifier = Modifier.aspectRatio(1f).padding(2.dp).sharedElementKey(galleryPhotoKey(p)).clip(RoundedCornerShape(6.dp)).clickable {
-                            openedFrom = grid.firstVisibleItemIndex
-                            openedTo = grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: openedFrom
                             ViewerReturn.opened(name, p.id)
                             navigate(Routes.viewer(name, i))
                         },
