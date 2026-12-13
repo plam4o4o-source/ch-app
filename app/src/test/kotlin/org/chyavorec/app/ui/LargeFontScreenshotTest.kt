@@ -241,7 +241,7 @@ class LargeFontScreenshotTest {
 
     /** Листът на събитието и кръглите действия при 2×: нищо не се реже, действията се пренасят. */
     @Test fun eventLeafLarge() {
-        launch(deepLink = "event/event-69")
+        launch(deepLink = org.chyavorec.app.ui.navigation.DeepLinks.event(SPIN_KEY))
         waitFor("пл. 9-ти септември 3")
         waitFor("Маршрут")
         shot("w21-font2-event-leaf")

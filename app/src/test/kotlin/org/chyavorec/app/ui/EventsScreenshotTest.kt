@@ -52,8 +52,8 @@ import java.time.Instant
  * хоризонтално и на таблет, абонаментът за календара. Снимките са до тези на ScreenshotTest
  * (app/build/reports/screenshots/), с номера от 80 нагоре.
  *
- * Примерният календар (site-index.json) има прояви само през януари и декември; днес е
- * 26 септември — затова календарът се превърта до декември.
+ * Примерният календар (site-index.json, 2026) има прояви през януари и декември; днес е
+ * 26 септември — януарските са минали, затова календарът се превърта до декември.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -210,7 +210,7 @@ class EventsScreenshotTest {
 
     /** Събитие с място (поле „place“ от сайта): адресът и „Маршрут“, който отваря картата с него. */
     @Test fun eventDetailShowsPlaceAndRoute() {
-        launch(deepLink = "event/event-69")
+        launch(deepLink = org.chyavorec.app.ui.navigation.DeepLinks.event(SPIN_KEY))
         waitFor("пл. 9-ти септември 3")
         shown("НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец")
         val route = compose.onNode(hasText("Маршрут") and hasClickAction())
@@ -233,7 +233,7 @@ class EventsScreenshotTest {
 
     /** Листът на събитието в тъмна тема и на таблет (двуколонно) — със събитие от сайта. */
     @Test fun eventLeafDetailDark() {
-        launch(ThemeMode.DARK, deepLink = "event/event-69")
+        launch(ThemeMode.DARK, deepLink = org.chyavorec.app.ui.navigation.DeepLinks.event(SPIN_KEY))
         waitFor("пл. 9-ти септември 3")
         assertLeaf("след 66 дни")
         shot("w21-event-leaf-detail-dark")
@@ -241,7 +241,7 @@ class EventsScreenshotTest {
 
     @Config(qualifiers = "bg-w1280dp-h800dp-land-xhdpi")
     @Test fun eventLeafDetailTablet() {
-        launch(deepLink = "event/event-69")
+        launch(deepLink = org.chyavorec.app.ui.navigation.DeepLinks.event(SPIN_KEY))
         waitFor("пл. 9-ти септември 3")
         assertLeaf("след 66 дни")
         shot("w21-event-leaf-detail-tablet")
@@ -256,3 +256,6 @@ class EventsScreenshotTest {
         shot("85-events-segment-en-dark")
     }
 }
+
+/** Стабилният ключ на „Световен ден за борба срещу СПИН“ (1.12.2026) от site-index.json — вместо „event-69“ от сайта. */
+internal const val SPIN_KEY = "ev:2026-12-01:световен-ден-за-борба-срещу-спин"

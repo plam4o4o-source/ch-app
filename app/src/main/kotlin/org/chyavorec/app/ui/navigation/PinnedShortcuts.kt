@@ -113,22 +113,29 @@ object PinnedShortcuts {
         context: Context, siteBaseUrl: String, legacy: List<Event>, events: List<Event>, today: java.time.LocalDate, disabledMessage: CharSequence,
     ) {
         val pinned = runCatching { ShortcutManagerCompat.getShortcuts(context, ShortcutManagerCompat.FLAG_MATCH_PINNED) }.getOrNull() ?: return
-        val update = mutableListOf<ShortcutInfoCompat>()
-        val disable = mutableListOf<String>()
-        for (info in pinned) {
-            if (!info.id.startsWith(EVENT_PREFIX) || !info.isEnabled) continue
-            val link = runCatching { LaunchIntents.linkOf(info.intent, siteBaseUrl) }.getOrNull() ?: continue
-            val id = link.takeIf { it.startsWith("event/") }?.let { Uri.decode(it.removePrefix("event/")) } ?: continue
-            if (!EventKeys.isLegacy(id)) continue
-            val old = legacy.firstOrNull { it.id == id }
-            val oldDate = old?.date?.let { runCatching { java.time.LocalDate.parse(it.take(10)) }.getOrNull() }
-            val match = if (old != null && oldDate != null) EventKeys.matchMonthDay(old.title, oldDate.monthValue, oldDate.dayOfMonth, events, today) else null
-            val moved = match?.let { event(context, it, shortcutId = info.id) }
-            if (moved != null) update += moved else disable += info.id
-        }
+        val links = pinned.filter { it.id.startsWith(EVENT_PREFIX) && it.isEnabled }
+            .mapNotNull { info -> runCatching { LaunchIntents.linkOf(info.intent, siteBaseUrl) }.getOrNull()?.let { info.id to it } }
+        val plan = planLegacyEvents(links, legacy, events, today)
+        val update = plan.filterValues { it != null }.mapNotNull { (id, e) -> event(context, e!!, shortcutId = id) }
+        val disable = plan.filterValues { it == null }.keys.toList()
         if (update.isNotEmpty()) runCatching { ShortcutManagerCompat.updateShortcuts(context, update) }
         if (disable.isNotEmpty()) runCatching { ShortcutManagerCompat.disableShortcuts(context, disable, disabledMessage) }
     }
+
+    /**
+     * Какво става със закачените преки пътища ([links]: id на прекия път → вътрешната му връзка):
+     * само тези към събитие със стар ключ; стойността — проявата, към която да водят, или `null`
+     * (изключва се). Преките пътища с нов ключ и към други екрани не са в резултата.
+     */
+    internal fun planLegacyEvents(
+        links: List<Pair<String, String>>, legacy: List<Event>, events: List<Event>, today: java.time.LocalDate,
+    ): Map<String, Event?> = links.mapNotNull { (shortcutId, link) ->
+        val id = link.takeIf { it.startsWith("event/") }?.let { Uri.decode(it.removePrefix("event/")) } ?: return@mapNotNull null
+        if (!EventKeys.isLegacy(id)) return@mapNotNull null
+        val old = legacy.firstOrNull { it.id == id }
+        val oldDate = old?.date?.let { runCatching { java.time.LocalDate.parse(it.take(10)) }.getOrNull() }
+        shortcutId to if (old != null && oldDate != null) EventKeys.matchMonthDay(old.title, oldDate.monthValue, oldDate.dayOfMonth, events, today) else null
+    }.toMap()
 
     fun section(context: Context, section: PinSection): ShortcutInfoCompat {
         val label = context.getString(section.labelRes)

@@ -1,7 +1,6 @@
 package org.chyavorec.app.notifications
 
 import android.app.NotificationManager
-import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.work.Configuration
@@ -33,7 +32,6 @@ import java.time.Instant
 import java.time.LocalDateTime
 import java.time.ZoneId
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -150,22 +148,38 @@ class EventKeysMigrationTest {
 
     @Test fun legacyPinnedShortcutsPointToTheSameEventOrAreDisabled() = runBlocking<Unit> {
         start("2026-12-13T10:00:00Z")
-        // Старият кеш на събитията (дати „превъртени“), по който е закачен прекият път.
+        val events = (app.container.eventsRepository.events(force = true) as Outcome.Success).value.data
+        // Старият кеш на събитията (дати „превъртени“), по който са закачени преките пътища.
         val old = listOf(
             Event("event-72", "Игнажден", "2026-12-20", sourceUrl = "https://chyavorec.org/events"),
             Event("event-03", "Джек Лондон", "2027-01-12", sourceUrl = "https://chyavorec.org/events"),
         )
+        val links = listOf(
+            "pin-event-a" to DeepLinks.event("event-72"),
+            "pin-event-b" to DeepLinks.event("event-03"),
+            // Непознат стар номер (липсва в стария кеш) — изключва се.
+            "pin-event-c" to DeepLinks.event("event-50"),
+            // Вече със стабилен ключ и към други екрани — не се пипат.
+            "pin-event-d" to DeepLinks.event(ignazhden),
+            "pin-events" to DeepLinks.EVENTS,
+        )
+        val plan = PinnedShortcuts.planLegacyEvents(links, old, events, java.time.LocalDate.of(2026, 12, 13))
+        assertEquals(setOf("pin-event-a", "pin-event-b", "pin-event-c"), plan.keys)
+        assertEquals(ignazhden, plan["pin-event-a"]?.id)
+        assertNull(plan["pin-event-b"], "Джек Лондон няма в календара — не към чужда проява")
+        assertNull(plan["pin-event-c"])
+        // Новият пряк път (същият id) води до новия ключ.
+        val moved = PinnedShortcuts.event(app, plan["pin-event-a"]!!, shortcutId = "pin-event-a")!!
+        assertEquals("pin-event-a", moved.id)
+        assertEquals(DeepLinks.event(ignazhden), LaunchIntents.linkOf(moved.intent, backend.base))
+    }
+
+    @Test fun migrationDropsTheLegacyCache() = runBlocking<Unit> {
+        start("2026-12-13T10:00:00Z")
+        val old = listOf(Event("event-72", "Игнажден", "2026-12-20", sourceUrl = "https://chyavorec.org/events"))
         app.container.publicCache.write("events:list", Json.encodeToString(ListSerializer(Event.serializer()), old))
-        for (e in old) assertTrue(PinnedShortcuts.request(app, PinnedShortcuts.event(app, e)), e.id)
-
+        assertEquals(listOf("event-72"), app.container.eventsRepository.legacyCached()?.map { it.id })
         EventKeyMigration.runOnce(app, app.container)
-
-        val pinned = ShortcutManagerCompat.getShortcuts(app, ShortcutManagerCompat.FLAG_MATCH_PINNED)
-        val links = pinned.filter { it.isEnabled }.map { LaunchIntents.linkOf(it.intent, backend.base) }
-        assertTrue(DeepLinks.event(ignazhden) in links, links.toString())
-        // Джек Лондон няма в календара — прекият път не води до чужда проява.
-        assertFalse(links.any { it == DeepLinks.event("event-03") || it == DeepLinks.event("event-72") }, links.toString())
-        // Старият кеш вече не трябва.
         assertNull(app.container.eventsRepository.legacyCached())
     }
 }
