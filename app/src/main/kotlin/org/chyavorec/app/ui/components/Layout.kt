@@ -327,7 +327,7 @@ fun LargeTitleTopBar(
                     .then(if (collapsed) Modifier.clearAndSetSemantics { } else Modifier),
             ) {
                 Text(
-                    title, style = MaterialTheme.typography.displaySmall, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    title, style = MaterialTheme.typography.displayMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     color = LocalExtendedColors.current.heading.takeIf { it.isSpecified } ?: MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.semantics { heading() },
                 )
