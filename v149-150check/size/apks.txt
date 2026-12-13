@@ -1,0 +1,9 @@
+1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest)
+devDebug 1.2.50 28b78c0 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key)
+devDebug 1.2.49 9c44146 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key)
+1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest)
+app-base.apk 4856510 bytes
+app-dev.apk 30878225 bytes
+app-dev49.apk 30677605 bytes
+app.apk 4930138 bytes
+helper.apk 25115 bytes

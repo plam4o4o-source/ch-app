@@ -1,0 +1,18 @@
+APP W/E lines (pids ['5188']): 58 in 17 groups
+       9  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+       9  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       9  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       6  E/ResourceType: Style contains key with bad entry: #
+       5  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+       5  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+       4  W/IInputConnectionWrapper: setComposingRegion on inactive InputConnection
+       2  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/zygote64: Long wait of #.#ms for Thread[#,tid=#,Native,Thread*=#,peer=#,"Jit thread pool worker thread #"] suspension!
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#a#ec-#d#a-#d#-#d-#ebea#a, generation=#)
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       1  W/GoogleApiManager: The service for z# is not available: mx#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       1  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
+       1  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR

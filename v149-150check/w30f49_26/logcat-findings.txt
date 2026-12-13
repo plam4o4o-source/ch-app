@@ -1,0 +1,74 @@
+app pids seen: ['5441']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 3
+   skipped-frames events=3 max=32 total=94
+   12-13 21:25:59.755  5441  5441 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-13 21:36:42.814  5441  5441 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-13 21:47:45.619  5441  5441 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-13 21:25:55.068  5138  5138 I PERFCHECK: w30c
+   12-13 21:25:58.329  5436  5436 I PERFCHECK: section: W. First launch and warm-up
+   12-13 21:26:30.889  5928  5928 I PERFCHECK: section: F0. Tabs: Начало, Каталог, Моето, Новини, Още 1.2.50
+   12-13 21:30:05.239  7775  7775 I PERFCHECK: section: F1. Crawl: every tappable target on Начало, Моето guest, Новини and Още — where it leads, then back 1.2.50
+   12-13 21:30:46.095  8132  8132 I PERFCHECK: cr
+   12-13 21:32:14.109  8854  8854 I PERFCHECK: cr
+   12-13 21:33:41.539  9574  9574 I PERFCHECK: cr
+   12-13 21:35:09.093 10294 10294 I PERFCHECK: cr
+   12-13 21:36:41.180 11036 11036 I PERFCHECK: cr
+   12-13 21:37:09.134 11292 11292 I PERFCHECK: cr
+   12-13 21:37:33.213 11488 11488 I PERFCHECK: cr
+   12-13 21:39:06.427 12264 12264 I PERFCHECK: cr
+   12-13 21:40:30.962 12984 12984 I PERFCHECK: cr
+   12-13 21:41:55.689 13706 13706 I PERFCHECK: cr
+   12-13 21:43:20.146 14428 14428 I PERFCHECK: cr
+   12-13 21:44:44.207 15143 15143 I PERFCHECK: cr
+   12-13 21:46:12.471 15863 15863 I PERFCHECK: cr
+   12-13 21:47:44.036 16619 16619 I PERFCHECK: cr
+   12-13 21:48:08.532 16849 16849 I PERFCHECK: cr
+   12-13 21:48:29.660 17021 17021 I PERFCHECK: cr
+   12-13 21:48:46.712 17170 17170 I PERFCHECK: cr
+   12-13 21:49:06.213 17343 17343 I PERFCHECK: cr
+   12-13 21:49:25.784 17518 17518 I PERFCHECK: cr
+   12-13 21:49:45.596 17691 17691 I PERFCHECK: cr
+   12-13 21:50:05.109 17862 17862 I PERFCHECK: cr
+   12-13 21:50:25.412 18052 18052 I PERFCHECK: cr
+   12-13 21:50:45.115 18222 18222 I PERFCHECK: cr
+   12-13 21:51:04.769 18397 18397 I PERFCHECK: cr
+   12-13 21:51:27.817 18594 18594 I PERFCHECK: cr
+   12-13 21:51:49.319 18778 18778 I PERFCHECK: cr
+   12-13 21:52:10.892 18959 18959 I PERFCHECK: cr
+   12-13 21:52:32.605 19145 19145 I PERFCHECK: cr
+   12-13 21:52:54.310 19327 19327 I PERFCHECK: cr
+   12-13 21:53:16.408 19510 19510 I PERFCHECK: cr
+   12-13 21:54:20.155 20042 20042 I PERFCHECK: cr
+   12-13 21:54:36.294 20190 20190 I PERFCHECK: cr
+   12-13 21:54:53.153 20337 20337 I PERFCHECK: cr
+   12-13 21:55:10.204 20488 20488 I PERFCHECK: cr
+   12-13 21:55:27.094 20632 20632 I PERFCHECK: cr
+   12-13 21:55:34.188 20685 20685 I PERFCHECK: section: F2. Catalogue: Cyrillic search, clear, every sort order, filters 1.2.50
+   12-13 21:55:34.213 20690 20690 I PERFCHECK: section: F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
+   12-13 21:56:20.074 21058 21058 I PERFCHECK: section: C1. Catalogue: search, filter Само налични, sort, shelf view
+   12-13 21:58:29.174 22088 22088 I PERFCHECK: section: C2. Catalogue: shelf view, the alphabet scrubber tap / drag, grouped copies and a grouped book 1.2.50
+   12-13 21:58:29.186 22091 22091 I PERFCHECK: cat2
+   12-13 22:00:36.701 23148 23148 I PERFCHECK: section: B. Book page actions the hold is never tapped: details, „Искам да прочета“ on/off, share, more actions; a book off the shelf „Попитай“, „Кажи ми“; a grouped book 1.2.5
+   12-13 22:00:36.713 23151 23151 I PERFCHECK: book
+   12-13 22:02:24.981 24037 24037 I PERFCHECK: section: E. Events: the list month headers, „след N дни“, the calendar view, the next month, a leaf 1.2.50
+   12-13 22:02:24.992 24040 24040 I PERFCHECK: ev
+   12-13 22:03:28.848 24530 24530 I PERFCHECK: section: G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums 1.2.50
+   12-13 22:03:28.860 24533 24533 I PERFCHECK: gal
+   12-13 22:04:31.834 25036 25036 I PERFCHECK: section: M. Contacts, documents, settings rows, theme / language dialogs, notifications, messages 1.2.50
+   12-13 22:04:31.846 25039 25039 I PERFCHECK: misc
+   12-13 22:07:09.060 26390 26390 I PERFCHECK: section: 3e. „Стани член“ run 2, NO send tap: fields typed, kind adult → minor parent field → org org field → minor; light and dark
+   12-13 22:07:09.072 26393 26393 I PERFCHECK: join2
+   12-13 22:09:56.978 27789 27789 I PERFCHECK: section: SC. Scanner: manual entry of the ISBN-10 with X 080442957X 1.2.50
+   12-13 22:09:56.989 27792 27792 I PERFCHECK: scan
+   12-13 22:10:27.242 28033 28033 I PERFCHECK: section: 4. Global search on Home: the pill collapsed / expanded, quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+   12-13 22:10:27.255 28036 28036 I PERFCHECK: gs
+   12-13 22:13:42.968 29556 29556 I PERFCHECK: section: SS. The Search screen top bar of Още: вазов with the 280 dp test keyboard, then its Search key 1.2.50
+   12-13 22:13:43.017 29559 29559 I PERFCHECK: ss
+   12-13 22:14:24.185 29905 29905 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-13 22:14:37.954 29920 29920 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

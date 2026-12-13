@@ -1,0 +1,24 @@
+app pids seen: ['5988', '7599', '9268']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=36 total=70
+   12-13 21:33:00.000  9268  9268 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-13 08:03:12.054  7599  7599 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-13 21:26:10.077  5069  5069 I PERFCHECK: w30c
+   12-13 23:26:15.521  5584  5584 I PERFCHECK: section: U0. Install 1.2.48 1.2.48 7d9670d built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh, clock 13 Dec 2026 10:00 Europe/Sofia
+   12-13 21:33:11.470  9386  9386 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-13 21:33:16.217  9400  9400 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-13 21:26:15.521  5584  5584 I PERFCHECK: section: U0. Install 1.2.48 1.2.48 7d9670d built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh, clock 13 Dec 2026 10:00 Europe/Sofia
+   12-13 08:00:29.413  6163  6163 I PERFCHECK: section: W. First launch and warm-up
+   12-13 08:00:55.856  6307  6307 I PERFCHECK: section: U1. On 1.2.48: bells on Игнажден 20.12 and Силивистри 15.01; „Искам да прочета“ on two books; theme dark in Settings? no — data only
+   12-13 08:03:00.718  1635  2086 I ActivityManager: Killing 5988:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-13 08:03:03.202  7468  7468 I PERFCHECK: section: U2. adb install -r of 1.2.50 over 1.2.48, then the first launch
+   12-13 08:03:03.216  7471  7471 I PERFCHECK: upd-pre
+   12-13 08:03:09.710  7569  7569 I PERFCHECK: upd-first
+   12-13 08:04:10.220  7894  7894 I PERFCHECK: section: U3. After the update: the bells in the UI, „Искам да прочета“, every tab
+   12-13 08:06:30.129  1635  2488 I ActivityManager: Killing 7599:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app

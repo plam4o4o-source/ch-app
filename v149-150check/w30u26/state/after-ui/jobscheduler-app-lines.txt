@@ -1,0 +1,5 @@
+1323:  u0a79 / org.chyavorec.app: 2x pending 1x active-top
+1379:        -6m19s973ms START: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1380:        -6m19s903ms START: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1381:        -6m19s411ms  STOP: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1382:        -6m18s279ms  STOP: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService

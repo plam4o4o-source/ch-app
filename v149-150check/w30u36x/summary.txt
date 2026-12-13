@@ -1,0 +1,132 @@
+part w30u36x; APK: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
+base APK: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
+installed:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-12-13 23:25 EET
+TZ: Sun 2026-12-13 23:26:03 EET; persist.sys.timezone Europe/Sofia
+## U0. Install 1.2.48 (1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app) — fresh, clock 13 Dec 2026 10:00 Europe/Sofia
+device date now: Sun Dec 13 10:00:02 EET 2026
+installed base: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510;  versionCode=2000800 minSdk=26 targetSdk=37  versionName=1.2.48 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 6162 ms
+## U1. On 1.2.48: bells on Игнажден (20.12) and Силивистри (15.01); „Искам да прочета“ on two books; theme dark in Settings? (no — data only)
+CAP base/b-bell-ignazhden: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026, Иг · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Премахни напомнянето
+BELL 'Игнажден': now SET; snackbar []; leaf: content-desc="Неделя, 20 декември 2026, Игнажден, след 7 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен народен обичай — Игнажден." text="
+CAP base/b-bell-silivistri: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 15 януари 2027, Св. Г · Силивистри · НЧ „Васил Левски – 1922“, пл · Св. Силвестър по стар стил ( · Добави в календара · Премахни напомнянето
+BELL 'Силивистри': now SET; snackbar []; leaf: content-desc="Петък, 15 януари 2027, Св. Гавриил Лесновски, след 33 дни" text="Силивистри" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Св. Силвестър по стар стил (по но
+WANT: 399560 added
+WANT: 312 added
+CAP base/b-want-list: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Наличност към 09.12.2026 · Плъзни книга настрани, за да · Белият дома · Николай Симеонов · налична · Още действия
+WANT list on 1.2.48: text="Наличност към 09.12.2026" text="Плъзни книга настрани, за да я премахнеш." text="Белият дома" text="Николай Симеонов" text="налична" content-desc="Още действия" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="налична" content-desc="Още действия" content-desc="Назад" text="Искам да проч
+STATE before: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2027-01-15:силивистри [Силивистри] at 2027-01-14 18:00 EET
+WORK (2 event-reminder / live-update specs):
+  EventReminderWorker ENQUEUED due 2026-12-19 18:00 EET job 4 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
+  EventReminderWorker ENQUEUED due 2027-01-14 18:00 EET job 5 ids ['ev:2027-01-15:силивистри'] strings ['Силивистри', '"ev:2027-01-15:силивистри'] tags ['event-reminder:1940081566']
+STATE before: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE before: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE before: app jobs in JobScheduler: 0 []
+## U2. adb install -r of 1.2.50 over 1.2.48, then the first launch
+adb install -r: Success; now:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+first launch after the update: Status: ok LaunchState: COLD TotalTime: 3056 WaitTime: 3173 
+WHATS-NEW 01-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Евстратий и Евгений" text="Честит имен ден на Евгений и Адам!" content-desc="Изпрати честитка" content-desc="Скрий п
+CAP upgraded/u-01-first-screen: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=26 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. Евстратий и Евгений · Честит имен ден на Евгений и · Изпрати честитка
+UPGRADE first launch: FATAL(any process)=0 of the app=0 ANR=0; process 7237
+STATE after-open: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2027-01-15:силивистри [Силивистри] at 2027-01-14 18:00 EET
+WORK (2 event-reminder / live-update specs):
+  EventReminderWorker ENQUEUED due 2026-12-19 18:00 EET job 4 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
+  EventReminderWorker ENQUEUED due 2027-01-14 18:00 EET job 5 ids ['ev:2027-01-15:силивистри'] strings ['Силивистри', '"ev:2027-01-15:силивистри'] tags ['event-reminder:1940081566']
+STATE after-open: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE after-open: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE after-open: app jobs in JobScheduler: 0 []
+## U3. After the update: the bells in the UI, „Искам да прочета“, every tab
+CAP upgraded/u-leaf-ignazhden: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026 г., · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Премахни напомнянето
+UPGRADE bell Игнажден: SET (expected SET)
+CAP upgraded/u-leaf-silivistri: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Петък, 15 януари 2027 г., Св · Силивистри · НЧ „Васил Левски – 1922“, пл · Св. Силвестър по стар стил ( · Добави в календара · Премахни напомнянето
+UPGRADE bell Силивистри: SET (expected SET)
+CAP upgraded/u-want-list: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | Наличност към 09.12.2026 · Плъзни книга настрани, за да · Белият дома · Николай Симеонов · налична · Още действия: Белият дома
+WANT list on 1.2.50: text="Наличност към 09.12.2026" text="Плъзни книга настрани, за да я премахнеш." text="Белият дома" text="Николай Симеонов" text="налична" content-desc="Още действия: Белият дома" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="налична" content-desc="Още действия: 12 -те вятъра" content-desc
+CAP upgraded/u-tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=26 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. Евстратий и Евгений · Честит имен ден на Евгений и · Изпрати честитка
+CAP upgraded/u-tab-catalog: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
+CAP upgraded/u-tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP upgraded/u-tab-news: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP upgraded/u-tab-more: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=0 | Съобщения · Събития · Дейности · Контакти · ЧИТАЛИЩЕТО · За читалището
+STATE after-ui: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2027-01-15:силивистри [Силивистри] at 2027-01-14 18:00 EET
+WORK (2 event-reminder / live-update specs):
+  EventReminderWorker ENQUEUED due 2026-12-19 18:00 EET job 4 ids ['ev:2026-12-20:игнажден'] strings ['Игнажден', 'ev:2026-12-20:игнажден'] tags ['event-reminder:42000038']
+  EventReminderWorker ENQUEUED due 2027-01-14 18:00 EET job 5 ids ['ev:2027-01-15:силивистри'] strings ['Силивистри', '"ev:2027-01-15:силивистри'] tags ['event-reminder:1940081566']
+STATE after-ui: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE after-ui: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 14 files
+STATE after-ui: app jobs in JobScheduler: 0 []
+UPGRADE: FATAL(any process)=0 of the app=0 ANR=0
+timezone → Etc/UTC: prop Etc/UTC; device Sun 2026-12-13 08:09 UTC
+device date now: Sun Dec 13 21:35:14 UTC 2026
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w30u36x (API 36, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w30u36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 12 screens analysed, 0 dumps failed; totals MISSING=1 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=4
+== MISSING: 1 distinct
+   View@[42,2119][1038,2127]  [1 screens: u-tab-news]
+== SMALL: 3 distinct
+   'Всички'  [2 screens: u-01-first-screen, u-tab-home]
+   'Известия'  [1 screens: u-tab-my]
+   ''  [1 screens: u-tab-news]
+== SAME-LABEL: 1 distinct
+   'Още действия' x2  [1 screens: b-want-list]
+== DOUBLE: 0 distinct
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: чака | Първи старт след обновяването | Първи кадър 2743 мс, пълно показване 3717 мс | Студен старт · 1 | Първи кадър: медиана 2595 мс, последен 2595 мс | Пълно показване: медиана 3209 мс, последно 3209 мс | Преди това · Версия 1
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.50 (2001000)" text="Профил: чака" text="Първи старт след обновяването" text="Първи кадър 2743 мс, пълно показване 3717 мс" text="Студен старт · 1" text="Първи кадър: медиана 2595 мс, последен 2595 мс" text="Пълно показв
+APP W/E lines (pids ['4276', '7237', '9014']): 454 in 29 groups
+     134  W/Codec2Client: query -- param skipped: index = #.
+     104  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      36  W/HWUI: Image decoding logging dropped!
+      35  E/MediaCodec: Media Quality Service not found.
+      35  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      35  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       7  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       5  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Unknown dataspace #
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/AMessage: failed to post message as target looper for handler # is gone.
+       3  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void mh#.l()(r#-map-id-a#caa#aaf#b#f#f#e#
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-eaa#-#-#c#b-f#c#ae#, generation=#)
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object x#.t(java.lang.Object)
+       2  W/CCodec: [c#.android.av#-dav#d.decoder] previous call to stop exceeded timeout
+       2  E/MediaCodec: Codec reported err #/UNKNOWN_ERROR, actionCode #, while in state #/STOPPING
+       2  E/NdkMediaCodec: untranslated sf error code: -#
+       2  E/Codec2-types: Failed to receive buffer from bufferpool -- resultStatus = #.
+       2  E/Codec2-types: Invalid WorkBundle::baseBlocks[#].
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=s#@#dcb#b
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@d#ada
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4276', '7237', '9014']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 36
+   skipped-frames events=36 max=176 total=1894
+== Davey: 100
+   davey events=100 max=3307ms median=914ms
+== NativeLink: 5
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

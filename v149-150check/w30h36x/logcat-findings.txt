@@ -1,0 +1,75 @@
+app pids seen: ['4720', '5576', '6128', '6816', '7500', '7795', '8409', '9079', '10065', '10716', '11920']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 53
+   skipped-frames events=53 max=111 total=3054
+   12-25 10:00:13.285  4720  4720 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:14.849  4720  4720 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:15.384  4720  4720 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:15.943  4720  4720 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:16.457  4720  4720 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:16.990  4720  4720 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:25.367  4720  4720 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:26.433  4720  4720 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:27.042  4720  4720 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 10:01:10.766  5576  5576 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-25 10:01:11.585  5576  5576 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 10:01:13.868  5576  5576 I Choreographer: Skipped 91 frames!  The application may be doing too much work on its main thread.
+== Davey: 108
+   davey events=108 max=2238ms median=1178ms
+   12-25 10:00:12.572  4720  4735 I HWUI    : Davey! duration=1000ms; Flags=1, FrameTimelineVsyncId=9127, IntendedVsync=127366855463, Vsync=127483522125, InputEventId=0, HandleInputStart=127497152783, AnimationStart=127497153524, PerformTraver
+   12-25 10:00:13.531  4720  4870 I HWUI    : Davey! duration=1319ms; Flags=0, FrameTimelineVsyncId=9191, IntendedVsync=128100188767, Vsync=128100188767, InputEventId=0, HandleInputStart=128105151634, AnimationStart=128105151855, PerformTraver
+   12-25 10:00:14.129  4720  4735 I HWUI    : Davey! duration=1661ms; Flags=0, FrameTimelineVsyncId=9227, IntendedVsync=128133522099, Vsync=129216855389, InputEventId=0, HandleInputStart=129229370499, AnimationStart=129229371340, PerformTraver
+   12-25 10:00:14.790  4720  4735 I HWUI    : Davey! duration=1311ms; Flags=0, FrameTimelineVsyncId=9431, IntendedVsync=129233522055, Vsync=129650188705, InputEventId=0, HandleInputStart=129654176967, AnimationStart=129654177488, PerformTraver
+   12-25 10:00:15.316  4720  4735 I HWUI    : Davey! duration=1141ms; Flags=0, FrameTimelineVsyncId=9446, IntendedVsync=129666855371, Vsync=129850188697, InputEventId=0, HandleInputStart=129860956822, AnimationStart=129860957864, PerformTraver
+   12-25 10:00:15.879  4720  4735 I HWUI    : Davey! duration=1432ms; Flags=0, FrameTimelineVsyncId=9486, IntendedVsync=129866855363, Vsync=130266855347, InputEventId=0, HandleInputStart=130268815133, AnimationStart=130268815483, PerformTraver
+   12-25 10:00:16.363  4720  4735 I HWUI    : Davey! duration=1486ms; Flags=0, FrameTimelineVsyncId=9508, IntendedVsync=130283522013, Vsync=130783521993, InputEventId=0, HandleInputStart=130794382754, AnimationStart=130794383234, PerformTraver
+   12-25 10:00:16.908  4720  4735 I HWUI    : Davey! duration=1494ms; Flags=0, FrameTimelineVsyncId=9558, IntendedVsync=130800188659, Vsync=131316855305, InputEventId=0, HandleInputStart=131328300373, AnimationStart=131328300744, PerformTraver
+   12-25 10:00:17.074  4720  4735 I HWUI    : Davey! duration=1178ms; Flags=0, FrameTimelineVsyncId=9594, IntendedVsync=131333521971, Vsync=131883521949, InputEventId=0, HandleInputStart=131887133810, AnimationStart=131887134291, PerformTraver
+   12-25 10:00:17.256  4720  4734 I HWUI    : Davey! duration=796ms; Flags=0, FrameTimelineVsyncId=9610, IntendedVsync=131900188615, Vsync=132400188595, InputEventId=0, HandleInputStart=132408084104, AnimationStart=132408084965, PerformTravers
+   12-25 10:00:26.239  4720  4746 I HWUI    : Davey! duration=1595ms; Flags=0, FrameTimelineVsyncId=10384, IntendedVsync=140250188281, Vsync=140250188281, InputEventId=0, HandleInputStart=140250567172, AnimationStart=140250567623, PerformTrave
+   12-25 10:00:26.609  4720  4746 I HWUI    : Davey! duration=1179ms; Flags=0, FrameTimelineVsyncId=10460, IntendedVsync=141333521571, Vsync=142366854863, InputEventId=0, HandleInputStart=142377401770, AnimationStart=142377402721, PerformTrave
+== NativeLink: 21
+   12-25 10:00:30.223  4720  5177 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 10:01:12.365  5576  5647 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 10:00:12.305  6128  6190 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-23 10:00:09.050  6816  6875 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-23 10:01:56.361  7500  7594 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 10:00:14.222  7795  7851 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-24 10:00:10.722  8409  8462 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-23 10:00:11.298  9079  9148 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-23 10:03:10.738 10065 10109 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-23 10:05:05.798 10716 10758 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 21:43:41.658 11920 11987 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 08:00:30.223  4720  5177 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-13 21:26:02.272  4185  4185 I PERFCHECK: w30c
+   12-13 23:26:07.866  4357  4357 I PERFCHECK: section: H0. 1.2.48 1.2.48 7d9670d built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh install, the main widget
+   12-25 10:00:06.263  4691  4691 I PERFCHECK: section: W. First launch and warm-up
+   12-25 10:02:09.397  6032  6032 I PERFCHECK: section: H-b48-dec25. Clock 122510002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-23 10:00:27.722  7005  7005 I PERFCHECK: section: DT-b48-bg. Date formats: book pages, events list, a leaf [bg-BG]
+   12-23 10:01:48.779  7461  7461 I PERFCHECK: section: H1. adb install -r of 1.2.49 over 1.2.48 the widget stays
+   12-23 10:01:48.794  7464  7464 I PERFCHECK: upd49
+   12-23 10:01:49.769   655   688 I ActivityManager: Killing 6816:org.chyavorec.app/u0a218 (adj 0): stop org.chyavorec.app due to installPackageLI
+   12-23 10:02:17.049  7692  7692 I PERFCHECK: section: H-n49-dec25. Clock 122510002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-25 10:01:38.163  8314  8314 I PERFCHECK: section: H-n49-dec24. Clock 122410002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-24 10:01:38.628  8946  8946 I PERFCHECK: section: H-n49-dec23. Clock 122310002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-23 10:01:37.867  9585  9585 I PERFCHECK: section: DT-n49-bg. Date formats: book pages, events list, a leaf [bg-BG]
+   12-23 10:03:33.889 10193 10193 I PERFCHECK: section: DT-n49-en. Date formats: book pages, events list, a leaf [en-US]
+   12-23 10:05:24.363 10847 10847 I PERFCHECK: section: L-n49. Loans with the demo sign-in devDebug: devDebug 1.2.49 9c44146 org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key
+   12-13 21:44:03.882 12088 12088 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-13 21:44:11.027 12102 12102 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-13 21:26:07.866  4357  4357 I PERFCHECK: section: H0. 1.2.48 1.2.48 7d9670d built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh install, the main widget
+   12-25 08:00:06.263  4691  4691 I PERFCHECK: section: W. First launch and warm-up
+   12-25 08:02:09.397  6032  6032 I PERFCHECK: section: H-b48-dec25. Clock 122510002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-23 08:00:27.722  7005  7005 I PERFCHECK: section: DT-b48-bg. Date formats: book pages, events list, a leaf [bg-BG]
+   12-23 08:01:48.779  7461  7461 I PERFCHECK: section: H1. adb install -r of 1.2.49 over 1.2.48 the widget stays
+   12-23 08:01:48.794  7464  7464 I PERFCHECK: upd49
+   12-23 08:01:49.769   655   688 I ActivityManager: Killing 6816:org.chyavorec.app/u0a218 (adj 0): stop org.chyavorec.app due to installPackageLI
+   12-23 08:02:17.049  7692  7692 I PERFCHECK: section: H-n49-dec25. Clock 122510002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-25 08:01:38.163  8314  8314 I PERFCHECK: section: H-n49-dec24. Clock 122410002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-24 08:01:38.628  8946  8946 I PERFCHECK: section: H-n49-dec23. Clock 122310002026.00 Europe/Sofia: Home, a book, Contacts, the widget
+   12-23 08:01:37.867  9585  9585 I PERFCHECK: section: DT-n49-bg. Date formats: book pages, events list, a leaf [bg-BG]
+   12-23 08:03:33.889 10193 10193 I PERFCHECK: section: DT-n49-en. Date formats: book pages, events list, a leaf [en-US]
+   12-23 08:05:24.363 10847 10847 I PERFCHECK: section: L-n49. Loans with the demo sign-in devDebug: devDebug 1.2.49 9c44146 org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key

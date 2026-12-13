@@ -1,0 +1,187 @@
+part w30h36x; APK: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
+base APK: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
+installed:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-12-13 23:26 EET
+TZ: Sun 2026-12-13 23:26:07 EET; persist.sys.timezone Europe/Sofia
+## H0. 1.2.48 (1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app) — fresh install, the main widget
+installed base: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510;  versionCode=2000800 minSdk=26 targetSdk=37  versionName=1.2.48 
+device date now: Fri Dec 25 10:00:03 EET 2026
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 3085 ms
+PIN main dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets" text="Touch &amp; hold the widget to move it around the home screen" content-desc="Chitalishte Yavorets widget, 4 wide by 2 high Due dates, the next event and a quick scan" content-desc="Chitalishte Yavorets" text="Chitalishte Yavorets" text="Scan" text="Catalogue" text="
+## H-b48-dec25. Clock 122510002026.00 (Europe/Sofia): Home, a book, Contacts, the widget
+device date now: Fri Dec 25 10:00:02 EET 2026
+HOURS b48-dec25 home (device Fri 25 Dec 10:00 EET): text="Читалище · Отворено до 16:00 · библиотеката до 12:00" 
+    home nodes: [Читалище · Отворено до 16:00 · библиотеката до 12:00] y=1944-1981 h=37 x=42-1034|
+HOURS b48-dec25 book: text="Отворено до 12:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Отворено до 12:00] y=663-700 h=37 x=426-781|[Библиотека] y=1792-1836 h=44 x=53-449|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=1961-2133 h=172 x=53-1027|
+HOURS b48-dec25 contacts: [Работно време] y=908-952 h=44 x=195-494|[Читалище] y=968-1012 h=44 x=195-392|[Отворено до 16:00] y=1017-1054 h=37 x=195-550|[Понеделник – четвъртък: 08:00 – 16:30] y=1064-1171 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1181-1230 h=49 x=195-637|[Събота – неделя: почивен ден] y=1240-1289 h=49 x=195-836|[Библиотека] y=1336-1380 h=44 x=195-421|[Отворено до 12:00] y=1385-1422 h=37 x=195-550|[Понеделник – петък: 08:00 – 12:00] y=1432-1481 h=49 x=195-929|
+    contacts after a short scroll: [Работно време] y=848-892 h=44 x=195-494|[Читалище] y=908-952 h=44 x=195-392|[Отворено до 16:00] y=957-994 h=37 x=195-550|[Понеделник – четвъртък: 08:00 – 16:30] y=1004-1111 h=107 x=195-985|[Петък: 08:00 – 16:00] y=1121-1170 h=49 x=195-637|[Събота – неделя: почивен ден] y=1180-1229 h=49 x=195-836|[Библиотека] y=1276-1320 h=44 x=195-421|[Отворено до 12:00] y=1325-1362 h=37 x=195-550|[Понеделник – петък: 08:00 – 12:00] y=1372-1421 h=49 x=195-929|
+HOLIDAY b48-dec25: Home/book/Contacts mention „празник“: b48-dec25-home.xml 
+nudge: Broadcast completed: result=0
+WIDGET hol-b48-dec25: found after 0 page swipe(s) from the first home page; night: Night mode: no
+WIDGET hol-b48-dec25: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 94 1013 708]; texts: Читалище Яворец|Отворено до 16:00|Читалище · Отворено до 16:00|Сканирай|Каталог|Предстоящи събития|„Празник на пелина“|декември 2026|Блага Димитров
+WIDGET hol-b48-dec25: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WIDGET b48-dec25 texts: Читалище Яворец|Отворено до 16:00|Читалище · Отворено до 16:00|Сканирай|Каталог|Предстоящи събития|„Празник на пелина“|декември 2026|Блага Димитрова|2 януари 2027|Влез с читателската си карта — тук ще виждаш сроковете на книгите си.|Вход|
+WIDGET b48-dec25 holiday line: text="Отворено до 16:00" 
+device date now: Wed Dec 23 10:00:02 EET 2026
+## DT-b48-bg. Date formats: book pages, events list, a leaf ([bg-BG])
+DATES b48-bg book pages:
+DATES bg short NEW „05.12.2026“: 4 × — «09.12.2026»×4
+DATES b48-bg events list:
+DATES: none found
+DATES b48-bg event leaf:
+DATES bg long OLD (no „г.“): 2 × — «2 януари 2027»×2
+DATES b48-bg news list:
+DATES bg long NEW „5 декември 2026 г.“: 1 × — «25 ноември 2026 г.»×1
+DATES bg long OLD (no „г.“): 3 × — «25 ноември 2026»×1; «20 ноември 2026»×1; «14 ноември 2026»×1
+## H1. adb install -r of 1.2.49 over 1.2.48 (the widget stays)
+adb install -r: Success; now:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+first launch of 1.2.49: FATAL(any process)=0 of the app=0 ANR=0
+## H-n49-dec25. Clock 122510002026.00 (Europe/Sofia): Home, a book, Contacts, the widget
+device date now: Fri Dec 25 10:00:03 EET 2026
+HOURS n49-dec25 home (device Fri 25 Dec 10:00 EET): text="Читалище · Затворено · отваря във вторник в 08:00" 
+    home nodes: [Читалище · Затворено · отваря във вторник в 08:00] y=1986-2023 h=37 x=42-981|
+HOURS n49-dec25 book: text="Затворено · отваря във вторник в 08:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Затворено · отваря във вторник в 08:00] y=690-727 h=37 x=426-950|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=1683-1855 h=172 x=53-1027|
+HOURS n49-dec25 contacts: [Работно време] y=1083-1127 h=44 x=195-494|[Затворено · отваря във вторник в 08:00] y=1201-1322 h=121 x=395-671|[Понеделник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1338-1443 h=105 x=95-985|[Вторник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1443-1548 h=105 x=95-985|[Сряда — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1548-1653 h=105 x=95-985|[Четвъртък — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1653-1758 h=105 x=95-985|[Събота — читалище: почивен ден; библиотека: почивен ден] y=1863-1968 h=105 x=95-985|[Днес е официален празник — читалището и библиотеката не работят.] y=2099-2199 h=100 x=179-969|
+    contacts after a short scroll: [Работно време] y=676-720 h=44 x=195-494|[Затворено · отваря във вторник в 08:00] y=794-915 h=121 x=395-671|[Понеделник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=931-1036 h=105 x=95-985|[Вторник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1036-1141 h=105 x=95-985|[Сряда — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1141-1246 h=105 x=95-985|[Четвъртък — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1246-1351 h=105 x=95-985|[Събота — читалище: почивен ден; библиотека: почивен ден] y=1456-1561 h=105 x=95-985|[Днес е официален празник — читалището и библиотеката не работят.] y=1692-1792 h=100 x=179-969|
+HOLIDAY n49-dec25: Home/book/Contacts mention „празник“: n49-dec25-contacts.xml n49-dec25-home.xml 
+nudge: Broadcast completed: result=0
+WIDGET hol-n49-dec25: found after 0 page swipe(s) from the first home page; night: Night mode: no
+WIDGET hol-n49-dec25: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 94 1013 708]; texts: Читалище Яворец|Затворено · вт. 08:00|Читалище · Затворено · отваря във вторник в 08:00|Сканирай|Каталог|Предстоящи събития|„Празник на пелина“|дек
+WIDGET hol-n49-dec25: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WIDGET n49-dec25 texts: Читалище Яворец|Затворено · вт. 08:00|Читалище · Затворено · отваря във вторник в 08:00|Сканирай|Каталог|Предстоящи събития|„Празник на пелина“|декември 2026|Блага Димитрова|2 януари 2027 г.|Влез с читателската си карта — тук ще виждаш сроковете на книгите си.|Вход|
+WIDGET n49-dec25 holiday line: text="Затворено · вт. 08:00" 
+## H-n49-dec24. Clock 122410002026.00 (Europe/Sofia): Home, a book, Contacts, the widget
+device date now: Thu Dec 24 10:00:02 EET 2026
+HOURS n49-dec24 home (device Thu 24 Dec 10:00 EET): text="Читалище · Затворено · отваря във вторник в 08:00" 
+    home nodes: [Читалище · Затворено · отваря във вторник в 08:00] y=1690-1727 h=37 x=42-981|
+HOURS n49-dec24 book: text="Затворено · отваря във вторник в 08:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Затворено · отваря във вторник в 08:00] y=690-727 h=37 x=426-950|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=1683-1855 h=172 x=53-1027|
+HOURS n49-dec24 contacts: [Работно време] y=1103-1147 h=44 x=195-494|[Затворено · отваря във вторник в 08:00] y=1221-1342 h=121 x=328-638|[Понеделник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1358-1463 h=105 x=95-985|[Вторник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1463-1568 h=105 x=95-985|[Сряда — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1568-1673 h=105 x=95-985|[Петък — читалище: от 08:00 до 16:00; библиотека: от 08:00 до 12:00] y=1778-1883 h=105 x=95-985|[Събота — читалище: почивен ден; библиотека: почивен ден] y=1883-1988 h=105 x=95-985|[Днес е официален празник — читалището и библиотеката не работят.] y=2119-2219 h=100 x=179-969|
+    contacts after a short scroll: [Работно време] y=674-718 h=44 x=195-494|[Затворено · отваря във вторник в 08:00] y=792-913 h=121 x=328-638|[Понеделник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=929-1034 h=105 x=95-985|[Вторник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1034-1139 h=105 x=95-985|[Сряда — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1139-1244 h=105 x=95-985|[Петък — читалище: от 08:00 до 16:00; библиотека: от 08:00 до 12:00] y=1349-1454 h=105 x=95-985|[Събота — читалище: почивен ден; библиотека: почивен ден] y=1454-1559 h=105 x=95-985|[Днес е официален празник — читалището и библиотеката не работят.] y=1690-1790 h=100 x=179-969|
+HOLIDAY n49-dec24: Home/book/Contacts mention „празник“: n49-dec24-contacts.xml n49-dec24-home.xml 
+nudge: Broadcast completed: result=0
+WIDGET hol-n49-dec24: found after 0 page swipe(s) from the first home page; night: Night mode: no
+WIDGET hol-n49-dec24: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 94 1013 708]; texts: Читалище Яворец|Затворено · вт. 08:00|Читалище · Затворено · отваря във вторник в 08:00|Сканирай|Каталог|Предстоящи събития|„Празник на пелина“|дек
+WIDGET hol-n49-dec24: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WIDGET n49-dec24 texts: Читалище Яворец|Затворено · вт. 08:00|Читалище · Затворено · отваря във вторник в 08:00|Сканирай|Каталог|Предстоящи събития|„Празник на пелина“|декември 2026|Блага Димитрова|2 януари 2027 г.|Влез с читателската си карта — тук ще виждаш сроковете на книгите си.|Вход|
+WIDGET n49-dec24 holiday line: text="Затворено · вт. 08:00" 
+## H-n49-dec23. Clock 122310002026.00 (Europe/Sofia): Home, a book, Contacts, the widget
+device date now: Wed Dec 23 10:00:02 EET 2026
+HOURS n49-dec23 home (device Wed 23 Dec 10:00 EET): text="Читалище · Отворено до 16:30 · библиотеката до 12:00" 
+    home nodes: [Читалище · Отворено до 16:30 · библиотеката до 12:00] y=1807-1844 h=37 x=42-1030|
+HOURS n49-dec23 book: text="Отворено до 12:00" 
+    book nodes (h = height in px; one line of labelMedium at 420 dpi ≈ 42 px): [Отворено до 12:00] y=690-727 h=37 x=426-781|[Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.] y=1683-1855 h=172 x=53-1027|
+HOURS n49-dec23 contacts: [Работно време] y=1352-1396 h=44 x=195-494|[Отворено до 16:30] y=1470-1549 h=79 x=382-665|[Отворено до 12:00] y=1470-1549 h=79 x=686-969|[Понеделник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1565-1670 h=105 x=95-985|[Вторник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1670-1775 h=105 x=95-985|[Сряда, днес — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1775-1880 h=105 x=95-985|[Четвъртък — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1880-1985 h=105 x=95-985|[Петък — читалище: от 08:00 до 16:00; библиотека: от 08:00 до 12:00] y=1985-2090 h=105 x=95-985|[Събота — читалище: почивен ден; библиотека: почивен ден] y=2090-2195 h=105 x=95-985|
+    contacts after a short scroll: [Работно време] y=942-986 h=44 x=195-494|[Отворено до 16:30] y=1060-1139 h=79 x=382-665|[Отворено до 12:00] y=1060-1139 h=79 x=686-969|[Понеделник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1155-1260 h=105 x=95-985|[Вторник — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1260-1365 h=105 x=95-985|[Сряда, днес — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1365-1470 h=105 x=95-985|[Четвъртък — читалище: от 08:00 до 16:30; библиотека: от 08:00 до 12:00] y=1470-1575 h=105 x=95-985|[Петък — читалище: от 08:00 до 16:00; библиотека: от 08:00 до 12:00] y=1575-1680 h=105 x=95-985|[Събота — читалище: почивен ден; библиотека: почивен ден] y=1680-1785 h=105 x=95-985|
+HOLIDAY n49-dec23: Home/book/Contacts mention „празник“: 
+nudge: Broadcast completed: result=0
+WIDGET hol-n49-dec23: found after 0 page swipe(s) from the first home page; night: Night mode: no
+WIDGET hol-n49-dec23: views from org.chyavorec.app: 1 [ids: widget_catalog widget_event widget_event2 widget_event2_date widget_event2_title widget_event_column widget_event_date widget_event_title widget_guest widget_guest_text widget_logo widget_next_event_l]; bounds [67 94 1013 708]; texts: Читалище Яворец|Отворено до 16:30|Читалище · Отворено до 16:30|Сканирай|Каталог|Предстоящи събития|Коледа — Дядо Коледа пристига|18–23 декември 202
+WIDGET hol-n49-dec23: bound ids [id=2 ]; providers:  1 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.BookOfTheDayWidgetReceiver  2 ComponentInfo{org.chyavorec.app/org.chyavorec.app.widget.ChitalishteWidgetReceiver 
+WIDGET n49-dec23 texts: Читалище Яворец|Отворено до 16:30|Читалище · Отворено до 16:30|Сканирай|Каталог|Предстоящи събития|Коледа — Дядо Коледа пристига|18–23 декември 2026|Нова година|21–23 декември 2026|Влез с читателската си карта — тук ще виждаш сроковете на книгите си.|Вход|
+WIDGET n49-dec23 holiday line: text="Отворено до 16:30" 
+## DT-n49-bg. Date formats: book pages, events list, a leaf ([bg-BG])
+DATES n49-bg book pages:
+DATES bg short NEW „05.12.2026“: 4 × — «09.12.2026»×4
+DATES n49-bg events list:
+DATES: none found
+DATES n49-bg event leaf:
+DATES: none found
+DATES n49-bg news list:
+DATES bg long NEW „5 декември 2026 г.“: 4 × — «25 ноември 2026 г.»×2; «20 ноември 2026 г.»×1; «14 ноември 2026 г.»×1
+## DT-n49-en. Date formats: book pages, events list, a leaf ([en-US])
+DATES n49-en book pages:
+DATES en short NEW „5 Dec 2026“: 5 × — «9 Dec 2026»×5
+DATES n49-en events list:
+DATES: none found
+DATES n49-en event leaf:
+DATES en long NEW „5 December 2026“: 2 × — «2 January 2027»×2
+DATES en day month NEW „5 Dec“: 2 × — «2 Jan»×2
+DATES n49-en news list:
+DATES bg long NEW „5 декември 2026 г.“: 1 × — «25 ноември 2026 г.»×1
+DATES en long NEW „5 December 2026“: 3 × — «25 November 2026»×1; «20 November 2026»×1; «14 November 2026»×1
+DATES en day month NEW „5 Dec“: 3 × — «25 Nov»×1; «20 Nov»×1; «14 Nov»×1
+## L-n49. Loans with the demo sign-in (devDebug: devDebug 1.2.49 9c44146 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key))
+installed: devDebug 1.2.49 9c44146 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.49-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1932 enabled=true class=android.view.View bounds=(63, 1864, 1017, 2001); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1906][586,1959]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,112][261,182]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+LOANS n49: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="Взета на 13.11.2026" text="Срокът изтече на 20.12.2026" text="просрочена с 3 дни" text="Удължавана 2 пъти" text="Удължаването е отказано: Книгата е заявена от друг читател." text="Демо заглавие (наближава срок)" text="Демо автор" text="Взета на 25.11.2026" text="Връщане: 25.12.2026" text="остават 2 дни" text="В петък библиотеката не работи — върни книгата до днес 12:00" text="Удължавана 1 път" text="Удължи срока" text="Под игото" text="Иван Вазов" text="Взета на 09.12.2026" text="Връщане: 30.12.2026" text="остават 7 дни" text="Удължи срока" con
+DATES n49 loans:
+DATES bg short NEW „05.12.2026“: 12 × — «13.11.2026»×2; «20.12.2026»×2; «25.11.2026»×2; «25.12.2026»×2; «09.12.2026»×2; «30.12.2026»×2
+DATES n49 Home (the loan card):
+DATES bg long NEW „5 декември 2026 г.“: 1 × — «11 ноември 2026 г.»×1
+DATES n49 history:
+DATES bg short NEW „05.12.2026“: 12 × — «23.12.2026»×3; «24.10.2026»×1; «23.11.2026»×1; «23.04.2026»×1; «23.05.2026»×1; «20.12.2026»×1
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-23 08:07 UTC
+device date now: Sun Dec 13 21:43:28 UTC 2026
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w30h36x (API 36, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w30h36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 7 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: чака | Първи старт след обновяването | Първи кадър 3183 мс, пълно показване 3464 мс | Студен старт · 6 | Първи кадър: медиана 2223 мс, последен 2481 мс | Пълно показване: медиана 2701 мс, последно 2931 мс | Топъл старт · 2 | Пър
+DIAG SCREEN (scrolled): text="Пълно показване: медиана 2701 мс, последно 2931 мс" text="Топъл старт · 2" text="Първи кадър: медиана 842 мс, последен 320 мс" text="Насечени кадри по екрани" text="event: 3,2 % от 31 кадъра · най-бавен 242 мс" text="CPU време на кадъра (без видеокартата): средно 251 мс, най-бавен 569 мс" text="home: 0,3 % от 1043 кадъра · най-бавен 1321 мс" text="CPU време на кадъра (без видеокартата): средно 344 мс, най-бавен 1739 мс" text="book: 0,0 % от 130 кадъра · най-бавен 951 мс" text="CPU време на кадъра (без видеокартата): средно 405 мс, най-бавен 1321 мс" text="contacts: 0,0 % от 126 кадъра · най-бавен 350 мс" text="CPU време на кадъра (без видеокартата): средно 220 мс, най-бавен 605 мс" tex
+APP W/E lines (pids ['4720', '5576', '6128', '6816', '7500', '7795', '8409', '9079', '10065', '10716', '10958', '11920']): 2209 in 132 groups
+     564  W/Codec2Client: query -- param skipped: index = #.
+     396  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     168  W/HWUI: Image decoding logging dropped!
+     141  E/MediaCodec: Media Quality Service not found.
+     141  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     131  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      25  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      25  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      23  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      23  W/HWUI: Unknown dataspace #
+      21  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      21  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      21  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      21  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      18  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       8  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void mh#.l()(r#-map-id-a#caa#aaf#b#f#f#e#
+       4  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#b#-#-#a#c-#-#c#a#f, generation=#)
+       4  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#d#d#
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+contact sheets: 8 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4720', '5576', '6128', '6816', '7500', '7795', '8409', '9079', '10065', '10716', '11920']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 53
+   skipped-frames events=53 max=111 total=3054
+== Davey: 108
+   davey events=108 max=2238ms median=1178ms
+== NativeLink: 21
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

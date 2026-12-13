@@ -1,0 +1,6 @@
+A11Y tablet-land-dark/d-home: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[2295,1585][2552,1600]
+A11Y tablet-land-dark/d-catalog: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land-dark/d-book: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Инвентарен номер 399560' 620x40dp
+A11Y tablet-land-dark/d-more: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

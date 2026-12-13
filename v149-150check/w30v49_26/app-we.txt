@@ -1,0 +1,41 @@
+APP W/E lines (pids ['5217', '6159', '12972', '19310']): 442 in 89 groups
+      11  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  E/ResourceType: Style contains key with bad entry: #
+       6  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+       6  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       6  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       6  W/BasicSecureTextField: 	at ds#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at dv#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at pk#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at a#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at qk#.M#(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at qk#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at p#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+       6  W/GoogleApiManager: The service for z# is not available: mx#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       5  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       5  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       5  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       5  W/BasicSecureTextField: 	at fj#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at pf#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at hu#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at hu#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at jm#.d(Unknown Source:#)
+       5  W/BasicSecureTextField: 	at rf#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at e#.f(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at hu#.e(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at hu#.f(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at g#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at xs#.C(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at pc#.n(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at pw#.j(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at mz#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at nc#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at pw#.B(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at j#.m(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at e#.V(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at fa#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at g#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)

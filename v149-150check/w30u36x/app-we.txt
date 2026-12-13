@@ -1,0 +1,30 @@
+APP W/E lines (pids ['4276', '7237', '9014']): 454 in 29 groups
+     134  W/Codec2Client: query -- param skipped: index = #.
+     104  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      36  W/HWUI: Image decoding logging dropped!
+      35  E/MediaCodec: Media Quality Service not found.
+      35  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      35  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       7  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       5  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Unknown dataspace #
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/AMessage: failed to post message as target looper for handler # is gone.
+       3  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void mh#.l()(r#-map-id-a#caa#aaf#b#f#f#e#
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-eaa#-#-#c#b-f#c#ae#, generation=#)
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object x#.t(java.lang.Object)
+       2  W/CCodec: [c#.android.av#-dav#d.decoder] previous call to stop exceeded timeout
+       2  E/MediaCodec: Codec reported err #/UNKNOWN_ERROR, actionCode #, while in state #/STOPPING
+       2  E/NdkMediaCodec: untranslated sf error code: -#
+       2  E/Codec2-types: Failed to receive buffer from bufferpool -- resultStatus = #.
+       2  E/Codec2-types: Invalid WorkBundle::baseBlocks[#].
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=s#@#dcb#b
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@d#ada

@@ -1,0 +1,122 @@
+part w30s26; APK: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
+base APK: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
+installed:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+NAV on: overlays []; navigation_mode null; bar []
+## S0. 1.2.48 (1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app) — fresh install
+installed base: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510;  versionCode=2000800 minSdk=26 targetSdk=37  versionName=1.2.48 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 1597 ms
+## S-148. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още (and Начало for reference)
+STRIP 148 catalog (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 529, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 2032 (gap 32 px = 12 dp); uniform band right above the bar: 126 px = 48 dp (grey 247)
+STRIP 148 catalog (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 529, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1938 (gap 126 px = 48 dp); uniform band right above the bar: 126 px = 48 dp (grey 247)
+STRIP 148 catalog (end): STRIP: bottom bar not found
+STRIP 148 my (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1938 (gap 126 px = 48 dp); uniform band right above the bar: 132 px = 50 dp (grey 247)
+STRIP 148 my (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1854 (gap 210 px = 80 dp); uniform band right above the bar: 210 px = 80 dp (grey 247)
+STRIP 148 my (end): STRIP: bottom bar not found
+STRIP 148 news (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 677, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1938 (gap 126 px = 48 dp); uniform band right above the bar: 126 px = 48 dp (grey 247)
+STRIP 148 news (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 509, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1938 (gap 126 px = 48 dp); uniform band right above the bar: 126 px = 48 dp (grey 247)
+STRIP 148 news (end): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 509, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1875 (gap 189 px = 72 dp); uniform band right above the bar: 225 px = 86 dp (grey 247)
+STRIP 148 more (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1938 (gap 126 px = 48 dp); uniform band right above the bar: 126 px = 48 dp (grey 247)
+STRIP 148 more (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1967 (gap 97 px = 37 dp); uniform band right above the bar: 126 px = 48 dp (grey 247)
+STRIP 148 more (end): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 1938); LIST GAP 126 px (48 dp); lowest content bottom 1875 (gap 189 px = 72 dp); uniform band right above the bar: 236 px = 90 dp (grey 247)
+STRIP 148 home (top): STRIP: bottom bar not found
+STRIP 148 home (mid): STRIP: bottom bar not found
+STRIP 148 home (end): STRIP: bottom bar not found
+## SS. The Search screen (top bar of Още): 'вазов' with the 280 dp test keyboard, then its Search key (1.2.48)
+IME now: org.pc.helper/.ImeKb
+WARN: tab bar not reached
+SEARCH SCREEN: no „Търсене“ in the top bar: content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="К
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## K-148. Keyboard over the login form and the card form
+IME now: org.pc.helper/.ImeKb
+WARN: tab bar not reached
+KB 148: no „Вход“ on Моето
+KB 148 card screen: text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text="Номер на картата" text="Главни латински букви, цифри и „-“" text="Име (по желание)" text="Запази" text="Вход с читателски данни" 
+KB 148 card form: IME mInputShown=true; keyboard top ?; COVER: keyboard top unknown; list None; lowest app text bottom 1299 «Вход с читателски данни»; buttons [540 1104 | Запази | (474, 1078, 607, 1131) ]
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## D-148. Double Back on Settings (expected: Още), double tap on the Settings row
+DBACK 148 #1: after the double Back: front app; selected tab [none selected] — NOT More; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" 
+DBACK 148 #2: after the double Back: front app; selected tab [Начало] — NOT More; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Евстратий и Евгений" text="Честит имен ден на Евгений и 
+DBACK 148 #3: after the double Back: front app; selected tab [Начало] — NOT More; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Евстратий и Евгений" text="Честит имен ден на Евгений и 
+DTAP 148: after a double tap on „Настройки“: text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" 
+DTAP 148: after ONE Back: still on a screen (text="ИЗГЛЕД" text="Тема" text="Както системата" ) — Settings was opened TWICE
+## S1. adb install -r of 1.2.49 over 1.2.48 (data kept)
+adb install -r: Success; now:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+first launch of 1.2.49: FATAL(any process)=0 of the app=0 ANR=0
+## S-149. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още (and Начало for reference)
+STRIP 149 catalog (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 534, 1001, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2064 (gap 0 px = 0 dp); no uniform band above the bar
+STRIP 149 catalog (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 534, 1001, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2064 (gap 0 px = 0 dp); no uniform band above the bar
+STRIP 149 catalog (end): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 534, 1001, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2064 (gap 0 px = 0 dp); no uniform band above the bar
+STRIP 149 my (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2064 (gap 0 px = 0 dp); no uniform band above the bar
+STRIP 149 my (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 1980 (gap 84 px = 32 dp); uniform band right above the bar: 84 px = 32 dp (grey 247)
+STRIP 149 my (end): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 1980 (gap 84 px = 32 dp); uniform band right above the bar: 84 px = 32 dp (grey 247)
+STRIP 149 news (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 677, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2064 (gap 0 px = 0 dp); uniform band right above the bar: 31 px = 12 dp (grey 247)
+STRIP 149 news (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 509, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2064 (gap 0 px = 0 dp); no uniform band above the bar
+STRIP 149 news (end): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 509, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2001 (gap 63 px = 24 dp); uniform band right above the bar: 99 px = 38 dp (grey 247)
+STRIP 149 more (top): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2064 (gap 0 px = 0 dp); uniform band right above the bar: 20 px = 8 dp (grey 234)
+STRIP 149 more (mid): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2001 (gap 63 px = 24 dp); uniform band right above the bar: 63 px = 24 dp (grey 247)
+STRIP 149 more (end): STRIP: bar top 2064 (bar (0, 2064, 1080, 2274)); list (0, 231, 1080, 2064); LIST GAP 0 px (0 dp); lowest content bottom 2001 (gap 63 px = 24 dp); uniform band right above the bar: 63 px = 24 dp (grey 247)
+STRIP 149 home (top): STRIP: bottom bar not found
+STRIP 149 home (mid): STRIP: bottom bar not found
+STRIP 149 home (end): STRIP: bottom bar not found
+## SS. The Search screen (top bar of Още): 'вазов' with the 280 dp test keyboard, then its Search key (1.2.50)
+IME now: org.pc.helper/.ImeKb
+WARN: tab bar not reached
+SEARCH SCREEN: no „Търсене“ in the top bar: content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="К
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## K-149. Keyboard over the login form and the card form
+IME now: org.pc.helper/.ImeKb
+WARN: tab bar not reached
+KB 149: no „Вход“ on Моето
+KB 149 card screen: text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text="Номер на картата" text="Главни латински букви, цифри и „-“" text="Име (по желание)" text="Запази" text="Вход с читателски данни" 
+KB 149 card form: IME mInputShown=true; keyboard top ?; COVER: keyboard top unknown; list None; lowest app text bottom 1299 «Вход с читателски данни»; buttons [540 1104 | Запази | (474, 1078, 607, 1131) ]
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## D-149. Double Back on Settings (expected: Още), double tap on the Settings row
+DBACK 149 #1: after the double Back: front app; selected tab [none selected] — NOT More; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" 
+DBACK 149 #2: after the double Back: front app; selected tab [Начало] — NOT More; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Евстратий и Евгений" text="Честит имен ден на Евгений и 
+DBACK 149 #3: after the double Back: front app; selected tab [Начало] — NOT More; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Евстратий и Евгений" text="Честит имен ден на Евгений и 
+DTAP 149: after a double tap on „Настройки“: text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" 
+DTAP 149: after ONE Back: on the tab [Още] — one screen
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w30s26 (API 26, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w30s26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 5 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: няма | Първи старт след обновяването | Първи кадър 1269 мс, пълно показване 1668 мс | Преди това · Версия 1.2.48 (2000800) | Студен старт · 1 | Първи кадър: медиана 657 мс, последен 657 мс | Пълно показване: медиана 657 мс, посл
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.50 (2001000)" text="Профил: няма" text="Първи старт след обновяването" text="Първи кадър 1269 мс, пълно показване 1668 мс" text="Преди това · Версия 1.2.48 (2000800)" text="Студен старт · 1" text="Първи кадър: медиана 6
+APP W/E lines (pids ['5717', '9626']): 11 in 6 groups
+       2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       2  E/ResourceType: Style contains key with bad entry: #
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/InputMethodManager: Ignoring onBind: cur seq=#, given seq=#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#abd#bdd-#c#e-#-b#e-eb#fdd#fae, generation=#)
+contact sheets: 6 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5717', '9626']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

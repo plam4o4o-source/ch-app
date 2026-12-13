@@ -1,0 +1,62 @@
+app pids seen: ['4128', '9108', '9629', '9822', '12947', '13419', '13631']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 39
+   skipped-frames events=39 max=93 total=1781
+   12-13 21:26:22.122  4128  4128 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:22.901  4128  4128 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:24.152  4128  4128 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:25.369  4128  4128 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:26.216  4128  4128 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:27.360  4128  4128 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:28.010  4128  4128 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:28.538  4128  4128 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:36.425  4128  4128 I Choreographer: Skipped 60 frames!  The application may be doing too much work on its main thread.
+   12-13 21:26:37.625  4128  4128 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-13 21:27:04.347  4128  4128 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   12-13 21:33:00.866  4128  4128 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 162
+   davey events=162 max=2524ms median=851ms
+   12-13 21:26:22.289  4128  4142 I HWUI    : Davey! duration=1131ms; Flags=1, FrameTimelineVsyncId=12035, IntendedVsync=133718048826, Vsync=133818048822, InputEventId=0, HandleInputStart=133833259083, AnimationStart=133833259804, PerformTrave
+   12-13 21:26:23.092  4128  4199 I HWUI    : Davey! duration=906ms; Flags=0, FrameTimelineVsyncId=12111, IntendedVsync=134868048780, Vsync=134868048780, InputEventId=0, HandleInputStart=134880596305, AnimationStart=134880597096, PerformTraver
+   12-13 21:26:23.701  4128  4199 I HWUI    : Davey! duration=824ms; Flags=0, FrameTimelineVsyncId=12118, IntendedVsync=134884715446, Vsync=134918048778, InputEventId=0, HandleInputStart=134926523879, AnimationStart=134926524300, PerformTraver
+   12-13 21:26:24.598  4128  4142 I HWUI    : Davey! duration=1815ms; Flags=0, FrameTimelineVsyncId=12133, IntendedVsync=134934715444, Vsync=135634715416, InputEventId=0, HandleInputStart=135650702566, AnimationStart=135650703397, PerformTrave
+   12-13 21:26:26.062  4128  4142 I HWUI    : Davey! duration=2433ms; Flags=0, FrameTimelineVsyncId=12204, IntendedVsync=135651382082, Vsync=136118048730, InputEventId=0, HandleInputStart=136125586656, AnimationStart=136125587247, PerformTrave
+   12-13 21:26:27.367  4128  4265 I HWUI    : Davey! duration=2151ms; Flags=0, FrameTimelineVsyncId=12231, IntendedVsync=136134715396, Vsync=136884715366, InputEventId=0, HandleInputStart=136887494704, AnimationStart=136887495585, PerformTrave
+   12-13 21:26:27.384  4128  4142 I HWUI    : Davey! duration=2358ms; Flags=0, FrameTimelineVsyncId=12278, IntendedVsync=136901382032, Vsync=138101381984, InputEventId=0, HandleInputStart=138105514837, AnimationStart=138105515398, PerformTrave
+   12-13 21:26:27.896  4128  4265 I HWUI    : Davey! duration=1363ms; Flags=0, FrameTimelineVsyncId=12454, IntendedVsync=138118048650, Vsync=138934715284, InputEventId=0, HandleInputStart=138955400607, AnimationStart=138955401168, PerformTrave
+   12-13 21:26:28.487  4128  4265 I HWUI    : Davey! duration=2157ms; Flags=0, FrameTimelineVsyncId=12477, IntendedVsync=138968048616, Vsync=140084715238, InputEventId=0, HandleInputStart=140096113442, AnimationStart=140096114163, PerformTrave
+   12-13 21:26:28.680  4128  4265 I HWUI    : Davey! duration=772ms; Flags=0, FrameTimelineVsyncId=12534, IntendedVsync=140101381904, Vsync=140151381902, InputEventId=0, HandleInputStart=140156095710, AnimationStart=140156096171, PerformTraver
+   12-13 21:26:29.083  4128  4265 I HWUI    : Davey! duration=995ms; Flags=0, FrameTimelineVsyncId=12542, IntendedVsync=140168048568, Vsync=140734715212, InputEventId=0, HandleInputStart=140746817802, AnimationStart=140746818603, PerformTraver
+   12-13 21:26:36.748  4128  4199 I HWUI    : Davey! duration=1277ms; Flags=0, FrameTimelineVsyncId=13076, IntendedVsync=147884714926, Vsync=148134714916, InputEventId=0, HandleInputStart=148139105097, AnimationStart=148139105498, PerformTrave
+== NativeLink: 7
+   12-13 21:26:42.644  4128  4556 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 21:35:01.227  9108  9182 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 21:36:12.572  9629  9671 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 21:36:40.152  9822  9884 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 21:44:23.634 12947 12988 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 21:45:34.366 13419 13460 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 21:46:09.833 13631 13673 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-13 21:26:01.261  3738  3738 I PERFCHECK: w30c
+   12-13 21:26:07.880  3903  3903 I PERFCHECK: section: S0. 1.2.48 1.2.48 7d9670d built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh install
+   12-13 21:26:16.452  4119  4119 I PERFCHECK: section: W. First launch and warm-up
+   12-13 21:27:24.111  5313  5313 I PERFCHECK: section: S-148. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още and Начало for reference
+   12-13 21:30:58.620  7491  7491 I PERFCHECK: section: SS. The Search screen top bar of Още: вазов with the 280 dp test keyboard, then its Search key 1.2.48
+   12-13 21:30:58.725  7494  7494 I PERFCHECK: ss
+   12-13 21:31:47.413  7880  7880 I PERFCHECK: section: K-148. Keyboard over the login form and the card form
+   12-13 21:32:40.579  8224  8224 I PERFCHECK: section: D-148. Double Back on Settings expected: Още, double tap on the Settings row
+   12-13 21:34:43.850  8958  8958 I PERFCHECK: section: CU-148. Display cutout emulated, landscape
+   12-13 21:36:30.155  9766  9766 I PERFCHECK: section: S1. adb install -r of 1.2.49 over 1.2.48 data kept
+   12-13 21:36:30.188  9769  9769 I PERFCHECK: upd49
+   12-13 21:36:32.407   647   678 I ActivityManager: Killing 9629:org.chyavorec.app/u0a218 (adj 0): stop org.chyavorec.app due to installPackageLI
+   12-13 21:36:59.065  9983  9983 I PERFCHECK: section: S-149. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още and Начало for reference
+   12-13 21:40:30.487 11422 11422 I PERFCHECK: section: SS. The Search screen top bar of Още: вазов with the 280 dp test keyboard, then its Search key 1.2.50
+   12-13 21:40:30.542 11425 11425 I PERFCHECK: ss
+   12-13 21:41:21.062 11765 11765 I PERFCHECK: section: K-149. Keyboard over the login form and the card form
+   12-13 21:42:13.305 12116 12116 I PERFCHECK: section: D-149. Double Back on Settings expected: Още, double tap on the Settings row
+   12-13 21:44:08.074 12853 12853 I PERFCHECK: section: CU-149. Display cutout emulated, landscape
+   12-13 21:45:51.665 13554 13554 I PERFCHECK: section: S2. 1.2.49 with gesture navigation for reference
+   12-13 21:48:06.870 14398 14398 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-13 21:48:15.263 14413 14413 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
