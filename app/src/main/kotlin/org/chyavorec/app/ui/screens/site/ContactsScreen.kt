@@ -1,5 +1,8 @@
 package org.chyavorec.app.ui.screens.site
 
+import org.chyavorec.app.ui.components.LargeTitleTopBar
+import org.chyavorec.app.ui.components.largeTitleScroll
+import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.appTonalButtonColors
@@ -56,7 +59,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.domain.model.ContactPerson
 import org.chyavorec.app.ui.appViewModel
-import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.InfoBanner
 import org.chyavorec.app.ui.components.OpenNowBadge
 import org.chyavorec.app.ui.components.rememberLibraryHoursLines
@@ -72,11 +74,12 @@ fun ContactsScreen(onBack: () -> Unit) {
     val vm = appViewModel { ContactsViewModel(it.siteRepository, it.fallbackContacts) }
     val state by vm.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.contacts_title), onBack) }) { padding ->
+    val titleBar = rememberLargeTitleBehavior()
+    Scaffold(topBar = { LargeTitleTopBar(stringResource(R.string.contacts_title), onBack, titleBar) }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
             StateContent(state = state, onRetry = { vm.refresh() }, isEmpty = { false }, skeleton = { SkeletonCards() }, empty = {},
                 errorSubject = stringResource(R.string.subject_contacts)) { c ->
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
+                Column(Modifier.largeTitleScroll(titleBar).verticalScroll(rememberScrollState()).padding(bottom = 8.dp)) {
                     SyncBanner(state.fromCache, state.syncedAt, state.refreshError)
                     // Вградените основни данни (без връзка и без запазени от сайта) — бележката е най-отгоре.
                     if (!c.fromSite) InfoBanner(
@@ -115,7 +118,13 @@ fun ContactsScreen(onBack: () -> Unit) {
                         val libraryFallback = stringResource(R.string.library_fallback_hours).lines()
                         val centreLines = if (c.fromSite) c.workingHours else centreFallback
                         val libraryLines = rememberLibraryHoursLines()
-                        ContactCard(
+                        // Разчетени и двата графика — таблица по дни (двете една до друга, днешният ден оцветен);
+                        // иначе — текстът, както е в сайта (по блок за всяко).
+                        val centreWeek = remember(centreLines) { OpeningHours.parse(centreLines) }
+                        val libraryWeek = remember(libraryLines) { OpeningHours.parse(libraryLines) }
+                        if (centreWeek != null && libraryWeek != null) {
+                            HoursTableCard(centreWeek, libraryWeek)
+                        } else ContactCard(
                             Icons.Outlined.Schedule, stringResource(R.string.contacts_hours), emptyList(),
                             header = {
                                 HoursBlock(stringResource(R.string.contacts_hours_centre), centreLines, centreFallback, first = true)

@@ -1,7 +1,9 @@
 package org.chyavorec.app.ui.screens.gallery
 
+import org.chyavorec.app.ui.components.LargeTitleTopBar
+import org.chyavorec.app.ui.components.largeTitleScroll
+import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import android.content.Context
-import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -90,7 +92,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.network.HttpException
-import kotlinx.coroutines.CancellationException
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
@@ -124,6 +125,12 @@ import coil3.request.CachePolicy
 import coil3.request.ImageRequest
 import coil3.size.Precision
 import org.chyavorec.app.ui.components.sitePhotoPlaceholderKey
+import org.chyavorec.app.ui.components.sharedElementKey
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.unit.IntOffset
+import kotlin.math.roundToInt
 import org.chyavorec.app.ui.components.windowHeight
 import org.chyavorec.data.site.SiteImageUrls
 
@@ -137,7 +144,8 @@ fun GalleryScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     val ready = rememberPhotoMissesReady()
     val missing = rememberMissingPhotos()
     ProbeAlbumPhotos(state.data, ready)
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.gallery_title), onBack) }) { padding ->
+    val titleBar = rememberLargeTitleBehavior()
+    Scaffold(topBar = { LargeTitleTopBar(stringResource(R.string.gallery_title), onBack, titleBar) }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
             StateContent(
                 state = state.map { it.withoutMissing(missing) }.untilReady(ready), onRetry = { vm.refresh() }, isEmpty = { it.isEmpty() },
@@ -148,6 +156,7 @@ fun GalleryScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 // Ширината на клетка (без отстъпите на мрежата) — за размера на миниатюрите.
                 val cell = adaptiveCellWidth(windowWidth() - 32.dp, minSize = 160.dp, spacing = 12.dp)
                 LazyVerticalGrid(
+                    modifier = Modifier.largeTitleScroll(titleBar),
                     columns = GridCells.Adaptive(160.dp),
                     contentPadding = PaddingValues(16.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -183,6 +192,31 @@ private fun <T> ScreenState<T>.untilReady(ready: Boolean): ScreenState<T> =
 @Composable
 private fun albumTitle(name: String): String = if (name == GalleryAlbum.NEWS) stringResource(R.string.tab_news) else name
 
+/** Общият ключ на снимка от албум — плочката в мрежата и снимката в прегледа (shared element). */
+internal fun galleryPhotoKey(p: GalleryPhoto): String = "gallery-photo-" + p.id
+
+/**
+ * Коя снимка е показана в прегледа на албума, за да се върне мрежата при „Назад“ към нейната
+ * плочка (прегледът може да е прелистен до снимка, чиято плочка не се е виждала). В паметта на
+ * процеса: само за връщането от прегледа, който е над мрежата на същия албум.
+ */
+internal object ViewerReturn {
+    @Volatile private var album: String? = null
+    @Volatile private var photo: String? = null
+
+    /** Прегледът на [album] е отворен (или прелистен) на снимката [photoId]. */
+    fun opened(album: String, photoId: String) {
+        this.album = album
+        photo = photoId
+    }
+
+    /** Показаната снимка от [album] или `null` — последният преглед е бил на друг албум. */
+    fun photoIn(album: String): String? = photo.takeIf { this.album == album }
+
+    /** Трябва ли превъртане до плочката [index], ако при отварянето са се виждали [from]..[to]. */
+    fun needsScroll(index: Int, from: Int, to: Int): Boolean = from >= 0 && (index < from || index > to)
+}
+
 @Composable
 fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
     val vm = appViewModel { GalleryViewModel(it.siteRepository, hasNetwork = it.connectivity::hasNetwork) }
@@ -202,7 +236,26 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
             modifier = Modifier.padding(padding),
         ) { photos ->
             val cell = adaptiveCellWidth(windowWidth() - 8.dp, minSize = 110.dp)
-            LazyVerticalGrid(GridCells.Adaptive(110.dp), contentPadding = PaddingValues(4.dp)) {
+            val grid = rememberLazyGridState()
+            // Изложбата е с ред „Дари спомен“ над снимките — индексът в мрежата е с едно напред.
+            val first = if (name == DonateEntry.EXHIBITION_ALBUM) 1 else 0
+            // Връщане от прегледа, прелистен до друга снимка: ако плочката ѝ е била извън видимото при
+            // отварянето, мрежата се превърта до нея още в първия кадър — снимката „се прибира“ в
+            // правилната плочка, а не изчезва (виж [ViewerReturn]).
+            var openedFrom by rememberSaveable { mutableIntStateOf(-1) }
+            var openedTo by rememberSaveable { mutableIntStateOf(-1) }
+            val returnTo = remember(photos) {
+                if (openedFrom < 0) null
+                else ViewerReturn.photoIn(name)?.let { id -> photos.indexOfFirst { it.id == id } }?.takeIf { it >= 0 }
+            }
+            SideEffect {
+                if (openedFrom >= 0) {
+                    if (returnTo != null && ViewerReturn.needsScroll(returnTo + first, openedFrom, openedTo)) grid.requestScrollToItem(returnTo + first)
+                    openedFrom = -1
+                    openedTo = -1
+                }
+            }
+            LazyVerticalGrid(GridCells.Adaptive(110.dp), state = grid, contentPadding = PaddingValues(4.dp)) {
                 // Изложбата: „Имаш стари снимки? Дари спомен“ — тихо, над снимките.
                 if (name == DonateEntry.EXHIBITION_ALBUM) {
                     item(key = "donate", span = { GridItemSpan(maxLineSpan) }, contentType = "donate") {
@@ -212,7 +265,13 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
                 itemsIndexed(photos, key = { _, p -> p.id }, contentType = { _, _ -> "photo" }) { i, p ->
                     PhotoTile(
                         p.thumbUrl, width = cell, contentDescription = p.title.ifBlank { stringResource(R.string.photo_n, i + 1) }, reload = reconnects,
-                        modifier = Modifier.aspectRatio(1f).padding(2.dp).clip(RoundedCornerShape(6.dp)).clickable { navigate(Routes.viewer(name, i)) },
+                        // Плочката „израства“ в прегледа на цял екран и при „Назад“ се прибира обратно в нея.
+                        modifier = Modifier.aspectRatio(1f).padding(2.dp).sharedElementKey(galleryPhotoKey(p)).clip(RoundedCornerShape(6.dp)).clickable {
+                            openedFrom = grid.firstVisibleItemIndex
+                            openedTo = grid.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: openedFrom
+                            ViewerReturn.opened(name, p.id)
+                            navigate(Routes.viewer(name, i))
+                        },
                     )
                 }
             }
@@ -334,7 +393,12 @@ fun PhotoViewerScreen(
  * лента с действията долу ([ViewerToolbar]: споделяне, сайтът, описанието) и
  * системните ленти (потапящ режим). Плъзгане нагоре/надолу без увеличение — снимката следва
  * пръста, фонът избледнява, а след прага прегледът се затваря (иначе снимката се връща).
- * Жестът „назад“ смалява снимката (predictive back). С екранен четец контролите не се крият.
+ * С екранен четец контролите не се крият.
+ *
+ * Снимка от албум „израства“ от плочката си в мрежата (общ елемент [galleryPhotoKey]), а фонът
+ * потъмнява до черно; „Назад“ (и жестът — следва пръста) я прибира в плочката на показаната в
+ * момента снимка. Ключът е само на текущата страница и не и при увеличение; при намалено движение
+ * и извън навигацията — само избледняване (преходът е в ChitalishteRoot).
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -351,23 +415,14 @@ internal fun PhotoViewer(photos: List<GalleryPhoto>, index: Int, onClose: () -> 
     // „За снимката“: описанието на цял текст над плаващата лента.
     var info by rememberSaveable { mutableStateOf(false) }
     var height by remember { mutableIntStateOf(0) }
-    // Изместването при плъзгане за затваряне и напредъкът на жеста „назад“ (0..1).
+    // Изместването при плъзгане за затваряне.
     var dragY by remember { mutableFloatStateOf(0f) }
-    var backProgress by remember { mutableFloatStateOf(0f) }
     val dragFraction = if (height > 0) (abs(dragY) / height).coerceIn(0f, 1f) else 0f
 
     // Черен фон: светли икони в лентите, а при скрити контроли — и самите ленти скрити.
     SystemBarIcons(darkStatusBackground = true, darkNavigationBackground = true)
     ImmersiveSystemBars(hidden = !showControls)
-    PredictiveBackHandler { events ->
-        try {
-            events.collect { backProgress = it.progress }
-            onClose()
-        } catch (e: CancellationException) {
-            backProgress = 0f
-            throw e
-        }
-    }
+    // Жестът „назад“ е на навигацията: тя превърта прехода обратно (снимката се прибира в плочката си).
 
     // Името на екрана за TalkBack: статията/страницата или албумът — постоянно, а не при всяко
     // прелистване (номерът на снимката е в описанието ѝ).
@@ -394,9 +449,11 @@ internal fun PhotoViewer(photos: List<GalleryPhoto>, index: Int, onClose: () -> 
                         }
                     },
                 )
+                // Изместването — в разположението (не в слоя): снимката, пусната по средата на
+                // плъзгането, се прибира в плочката си от там, където е, а не от средата.
+                .offset { IntOffset(0, dragY.roundToInt()) }
                 .graphicsLayer {
-                    translationY = dragY
-                    val s = if (reduced) 1f else 1f - backProgress * 0.12f - dragFraction * 0.15f
+                    val s = if (reduced) 1f else 1f - dragFraction * 0.15f
                     scaleX = s; scaleY = s
                 },
         ) { page ->
@@ -405,7 +462,13 @@ internal fun PhotoViewer(photos: List<GalleryPhoto>, index: Int, onClose: () -> 
             ZoomableImage(
                 photo, photoDescription(photo.title, page, photos.size, pageTitle), active = pager.settledPage == page,
                 onTap = { controls = !controls }, onZoomChange = { zoomed = it },
+                // Само текущата снимка от албум (не съседните страници и не увеличена) е общ елемент с плочката си.
+                sharedKey = if (page == pager.currentPage && !zoomed && photo.album.isNotBlank()) galleryPhotoKey(photo) else null,
             )
+        }
+        // Прелистената снимка — към нея се връща мрежата на албума при „Назад“.
+        LaunchedEffect(pager.currentPage) {
+            photos.getOrNull(pager.currentPage)?.takeIf { it.album.isNotBlank() }?.let { ViewerReturn.opened(it.album, it.id) }
         }
         val current = photos[pager.currentPage.coerceIn(0, photos.lastIndex)]
         AnimatedVisibility(
@@ -494,6 +557,8 @@ internal fun ZoomableImage(
     active: Boolean,
     onTap: () -> Unit = {},
     onZoomChange: (Boolean) -> Unit = {},
+    /** Ключът на общия елемент с плочката в албума ([galleryPhotoKey]) или `null`. */
+    sharedKey: String? = null,
 ) {
     var scale by remember { mutableFloatStateOf(1f) }
     var offset by remember { mutableStateOf(Offset.Zero) }
@@ -520,9 +585,14 @@ internal fun ZoomableImage(
     val screenW = with(density) { windowWidth().roundToPx() }
     val screenH = with(density) { windowHeight().roundToPx() }
     // Вече заредената миниатюра (мрежата на албума, статията) — заместител, докато идва голямата.
+    val memory = remember(context) { SingletonImageLoader.get(context).memoryCache }
     val placeholder = remember(photo.thumbUrl, photo.fullUrl) {
-        val memory = SingletonImageLoader.get(context).memoryCache
         sitePhotoPlaceholderKey({ key -> memory?.get(MemoryCache.Key(key)) != null }, listOf(photo.thumbUrl, photo.fullUrl))
+    }
+    // Пропорцията на снимката (ширина/височина): от вече заредената миниатюра — още в първия кадър, за
+    // да „израсне“ плочката точно до мястото на снимката; после — от заредената голяма снимка.
+    var aspect by remember(photo.id) {
+        mutableStateOf(placeholder?.let { memory?.get(MemoryCache.Key(it))?.image }?.let { ViewerAspect.of(it.width, it.height) })
     }
     val sources = remember(photo.fullUrl, photo.thumbUrl, screenW) { ViewerSources.of(photo.fullUrl, photo.thumbUrl, screenW * 2) }
     var attempt by remember(sources) { mutableIntStateOf(0) }
@@ -544,22 +614,10 @@ internal fun ZoomableImage(
         viewerRequest(context, if (original) photo.fullUrl else sized, sized, original, placeholder, screenW, screenH, retry > 0)
     }
     key(retry) {
-        AsyncImage(
-            model = request,
-            contentDescription = description,
-            contentScale = ContentScale.Fit,
-            onError = {
-                when {
-                    original -> { original = false; originalFailed = true }
-                    attempt < sources.lastIndex -> attempt++
-                    else -> failure = PhotoFailure.of(it.result.throwable).also { f ->
-                        // Няма я и миниатюрата: в мрежата на албума вече няма да се показва.
-                        if (f == PhotoFailure.Missing) recordMissingPhoto(photo.thumbUrl)
-                    }
-                }
-            },
-            // Без собствен фон: при плъзгане за затваряне избледнява фонът на прегледа.
-            modifier = Modifier.fillMaxSize()
+        // Жестовете и увеличението — на целия екран (както досега); вътре — рамката на снимката в
+        // пропорцията ѝ (с нея „прелита“ общият елемент), докато пропорцията не е известна — целият екран.
+        Box(
+            Modifier.fillMaxSize()
                 .onSizeChanged { bounds = it }
                 .pointerInput(Unit) {
                     detectTapGestures(onTap = { singleTap() }, onDoubleTap = { tap ->
@@ -574,8 +632,39 @@ internal fun ZoomableImage(
                 // Жестът за мащабиране е активен само при увеличение, за да не пречи на swipe.
                 .transformable(transform, lockRotationOnZoomPan = true, canPan = { scale > 1f })
                 .graphicsLayer { scaleX = scale; scaleY = scale; translationX = offset.x; translationY = offset.y },
-        )
+            contentAlignment = Alignment.Center,
+        ) {
+            val ratio = aspect
+            AsyncImage(
+                model = request,
+                contentDescription = description,
+                // В рамката на пропорцията — Crop (при прелитането от квадратната плочка снимката се
+                // „отрязва“ плавно до цялата); без пропорция — Fit на целия екран.
+                contentScale = if (ratio != null) ContentScale.Crop else ContentScale.Fit,
+                onSuccess = { ViewerAspect.of(it.result.image.width, it.result.image.height)?.let { a -> aspect = a } },
+                onError = {
+                    when {
+                        original -> { original = false; originalFailed = true }
+                        attempt < sources.lastIndex -> attempt++
+                        else -> failure = PhotoFailure.of(it.result.throwable).also { f ->
+                            // Няма я и миниатюрата: в мрежата на албума вече няма да се показва.
+                            if (f == PhotoFailure.Missing) recordMissingPhoto(photo.thumbUrl)
+                        }
+                    }
+                },
+                // Без собствен фон: при плъзгане за затваряне избледнява фонът на прегледа. Общият елемент —
+                // преди размера (както корицата и снимката на новината): по време на прехода рамката се
+                // мери в междинния размер.
+                modifier = (if (sharedKey != null) Modifier.sharedElementKey(sharedKey) else Modifier)
+                    .then(if (ratio != null) Modifier.aspectRatio(ratio) else Modifier.fillMaxSize()),
+            )
+        }
     }
+}
+
+/** Пропорцията на снимката за рамката ѝ в прегледа; `null` — неизвестна (нулев размер). */
+internal object ViewerAspect {
+    fun of(width: Int, height: Int): Float? = if (width > 0 && height > 0) width.toFloat() / height else null
 }
 
 /**

@@ -1,5 +1,8 @@
 package org.chyavorec.app.ui.screens.settings
 
+import org.chyavorec.app.ui.components.LargeTitleTopBar
+import org.chyavorec.app.ui.components.largeTitleScroll
+import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.screens.catalog.shakeToSurpriseDefault
@@ -192,8 +195,10 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     }
     val s = settings ?: return
 
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.settings_title), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
-        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).widthIn(max = 720.dp)) {
+    // Голямо заглавие с шевица, което се прибира в малката лента при превъртане.
+    val titleBar = rememberLargeTitleBehavior()
+    Scaffold(topBar = { LargeTitleTopBar(stringResource(R.string.settings_title), onBack, titleBar) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+        Column(Modifier.padding(padding).largeTitleScroll(titleBar).verticalScroll(rememberScrollState()).widthIn(max = 720.dp)) {
             SettingsGroup(stringResource(R.string.settings_appearance)) {
                 // Изборът е светла/тъмна/както системата — иконата е „яркост“, не само луната на тъмната.
                 NavItem(

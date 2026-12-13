@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -131,9 +132,11 @@ class OpeningHoursScreenshotTest {
                 ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow("${backend.base}/kontakti"), showIntro = false)
             }
         }
-        waitFor("Понеделник – петък: 09:00 – 13:00")
-        waitFor("Понеделник – четвъртък: 08:00 – 16:30")
-        waitFor("Читалище")
+        // Вълна 31: таблица по дни — двата графика един до друг (библиотеката — от сайта).
+        // Редът на деня е едно цяло за TalkBack („… читалище: от 08:00 до 16:30; библиотека: от 09:00 до 13:00“).
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("от 09:00 до 13:00", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("от 08:00 до 16:30", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        waitFor("ЧИТАЛИЩЕ")
         // Четвъртък 10:00 — и двете отворени, всяко до своя час.
         waitFor("Отворено до 13:00")
         waitFor("Отворено до 16:30")

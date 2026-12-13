@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -268,11 +269,11 @@ class EnglishTextsScreenshotTest {
     @Test fun contactsEnglish() {
         launch(1f, ThemeMode.LIGHT, deepLink = "/kontakti")
         waitFor("Opening hours")
-        waitFor("Monday – Thursday: 08:00 – 16:30")
-        waitFor("Saturday – Sunday: closed")
-        // Два блока: читалището и библиотеката (само сутрин) — всеки със заглавие и „Отворено сега“.
-        waitFor("Community centre")
-        waitFor("Monday – Friday: 08:00 – 12:00")
+        // Вълна 31: таблица по дни — читалището и библиотеката (само сутрин) една до друга.
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("community centre: 08:00 to 16:30", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("Saturday — community centre: closed; library: closed", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        waitFor("COMMUNITY CENTRE")
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("library: 08:00 to 12:00", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         shotScreen("w26-contacts-en")
     }
 }

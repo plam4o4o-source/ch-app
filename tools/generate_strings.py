@@ -1629,6 +1629,26 @@ _W30_LOGIC_P = {
 S.update(_W30_LOGIC)
 P.update(_W30_LOGIC_P)
 S.update(_W30_UI)
+# Вълна 31 „motion“: събитията по месеци (залепена заглавка с броя и „след N дни“ до предстоящите) и
+# работното време като таблица в „Контакти“ (днешният ден, официален празник, редът за TalkBack).
+_W31_MOTION = {
+"event_hint_today": ("днес", "today"),
+"event_hint_tomorrow": ("утре", "tomorrow"),
+"hours_today": ("днес", "today"),
+# TalkBack: „Сряда, днес“ — денят в таблицата на работното време.
+"hours_today_day_cd": ("%1$s, днес", "%1$s, today"),
+# TalkBack: „Сряда — читалище: от 08:00 до 16:30; библиотека: почивен ден“.
+"hours_row_cd": ("%1$s — %2$s: %3$s; %4$s: %5$s", "%1$s — %2$s: %3$s; %4$s: %5$s"),
+"hours_range_cd": ("от %1$s до %2$s", "%1$s to %2$s"),
+"hours_holiday_cell": ("празник", "holiday"),
+"hours_holiday_note": ("Днес е официален празник — читалището и библиотеката не работят.", "Today is a public holiday — the community centre and the library are closed."),
+}
+_W31_MOTION_P = {
+"events_month_count": (("%1$d събитие", "%1$d събития"), ("%1$d event", "%1$d events")),
+"event_hint_in_days": (("след %1$d ден", "след %1$d дни"), ("in %1$d day", "in %1$d days")),
+}
+S.update(_W31_MOTION)
+P.update(_W31_MOTION_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

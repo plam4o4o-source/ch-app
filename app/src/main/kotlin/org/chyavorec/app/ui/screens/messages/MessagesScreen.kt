@@ -1,5 +1,8 @@
 package org.chyavorec.app.ui.screens.messages
 
+import org.chyavorec.app.ui.components.LargeTitleTopBar
+import org.chyavorec.app.ui.components.largeTitleScroll
+import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.screens.events.StitchedRhombus
 import org.chyavorec.app.ui.components.FolkIcons
@@ -62,7 +65,6 @@ import org.chyavorec.app.R
 import org.chyavorec.app.messages.MessageInbox
 import org.chyavorec.app.ui.RefreshOnReconnect
 import org.chyavorec.app.ui.appViewModel
-import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.app.ui.components.SecureScreen
@@ -139,7 +141,8 @@ fun MessagesScreen(onBack: () -> Unit, openLink: (String) -> Unit, focusId: Stri
         vm.setVisible(true)
         onPauseOrDispose { vm.setVisible(false) }
     }
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.messages_title), onBack) }) { padding ->
+    val titleBar = rememberLargeTitleBehavior()
+    Scaffold(topBar = { LargeTitleTopBar(stringResource(R.string.messages_title), onBack, titleBar) }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
             StateContent(
                 state = state,
@@ -167,6 +170,7 @@ fun MessagesScreen(onBack: () -> Unit, openLink: (String) -> Unit, focusId: Stri
                     }
                 }
                 LazyColumn(
+                    modifier = Modifier.largeTitleScroll(titleBar),
                     state = listState,
                     contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),

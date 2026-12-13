@@ -366,8 +366,8 @@ class PlainScreensScreenshotTest {
         tab("Още")
         clickText("Контакти")
         waitFor("Работно време")
-        // Работното време на читалището и (отделно) на библиотеката.
-        waitFor("Понеделник – петък: 08:00 – 12:00")
+        // Работното време на читалището и на библиотеката — таблица по дни (вълна 31).
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("от 08:00 до 12:00", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         scrollToEnd()
         shot("w23p-22-contacts-end")
     }

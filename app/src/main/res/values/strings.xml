@@ -285,6 +285,8 @@
     <string name="error_unauthorized">Сесията е изтекла. Моля, влез отново.</string>
     <string name="event_add_calendar">Добави в календара</string>
     <string name="event_countdown_today">днес</string>
+    <string name="event_hint_today">днес</string>
+    <string name="event_hint_tomorrow">утре</string>
     <string name="event_month_only">%1$s — без точен ден</string>
     <string name="event_no_date">Без обявена дата</string>
     <string name="event_open_map">покажи мястото на картата</string>
@@ -426,6 +428,12 @@
     <string name="home_new_books">Нови постъпления</string>
     <string name="home_search_hint">Търси книга, новина, събитие…</string>
     <string name="home_upcoming">Предстоящи събития</string>
+    <string name="hours_holiday_cell">празник</string>
+    <string name="hours_holiday_note">Днес е официален празник — читалището и библиотеката не работят.</string>
+    <string name="hours_range_cd">от %1$s до %2$s</string>
+    <string name="hours_row_cd">%1$s — %2$s: %3$s; %4$s: %5$s</string>
+    <string name="hours_today">днес</string>
+    <string name="hours_today_day_cd">%1$s, днес</string>
     <string name="hub_pane_hint">Избери раздел вляво — той ще се отвори тук.</string>
     <string name="hub_pane_hint_my">Избери раздел вляво — картата и книгите ти ще се отворят тук.</string>
     <string name="ics_copy_link">Копирай връзката</string>
@@ -1299,9 +1307,17 @@
         <item quantity="one">преди %1$d ден</item>
         <item quantity="other">преди %1$d дни</item>
     </plurals>
+    <plurals name="event_hint_in_days">
+        <item quantity="one">след %1$d ден</item>
+        <item quantity="other">след %1$d дни</item>
+    </plurals>
     <plurals name="event_in_days">
         <item quantity="one">след %1$d ден</item>
         <item quantity="other">след %1$d дни</item>
+    </plurals>
+    <plurals name="events_month_count">
+        <item quantity="one">%1$d събитие</item>
+        <item quantity="other">%1$d събития</item>
     </plurals>
     <plurals name="history_year_count">
         <item quantity="one">%1$d книга</item>

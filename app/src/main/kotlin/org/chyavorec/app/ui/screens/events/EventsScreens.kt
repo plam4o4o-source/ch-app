@@ -121,6 +121,10 @@ import org.chyavorec.domain.model.Event
 import org.chyavorec.domain.model.EventCalendar
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.YearMonth
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.em
 import org.chyavorec.app.ui.share.ShareImageRequest
 import org.chyavorec.app.ui.share.ShareCards
 import org.chyavorec.app.ui.share.ShareActionButton
@@ -130,14 +134,21 @@ import org.chyavorec.app.ui.share.rememberShareImageState
 /**
  * Значката с датата: ден и месец; многодневна проява в един месец — „18–23“ над месеца;
  * без обявен ден — бродиран ромб над месеца (като „◆“ в календара на сайта).
+ * [weekday] — под месечна заглавка (месецът е в нея): под числото е денят от седмицата („ВТ“,
+ * „ПТ–СР“), а не месецът; период през два месеца и проява без ден остават с месеца.
  */
 @Composable
-private fun DateBadge(e: Event, modifier: Modifier = Modifier) {
+private fun DateBadge(e: Event, modifier: Modifier = Modifier, weekday: Boolean = false) {
     // Плътна значка (бордо с пергамент, като в уиджета), а не розовият secondaryContainer.
     val (badge, onBadge) = paletteDateBadge(LocalThemeStyle.current.palette, LocalExtendedColors.current.isDark)
     val context = LocalContext.current
     val days = EventDates.badgeDays(e)
     val month = EventDates.badgeMonth(context, e)
+    val weekdayNames = stringResource(R.string.calendar_weekdays)
+    val below = if (weekday) EventMonths.badgeWeekdays(e)?.let { (from, to) ->
+        fun short(d: DayOfWeek) = weekdayNames.split(',').getOrNull(d.value - 1)?.trim()?.uppercase().orEmpty()
+        if (to == null) short(from) else short(from) + "–" + short(to)
+    } ?: month else month
     // Минимален, а не фиксиран размер: при едър системен шрифт значката расте с текста, вместо да го реже.
     // Значката не „прелита“ към листа (би се разтеглила в него): листът сам „пада“ при отваряне.
     Column(
@@ -148,9 +159,10 @@ private fun DateBadge(e: Event, modifier: Modifier = Modifier) {
     ) {
         when {
             days != null -> {
-                // „18–23“ е по-дълго от един ден — по-малък шрифт, за да остане значката тясна.
-                Text(days, style = if (days.length > 2) MaterialTheme.typography.titleMedium else MaterialTheme.typography.headlineSmall, color = onBadge, maxLines = 1)
-                month?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = onBadge, maxLines = 1) }
+                // „18–23“ — със същия Cormorant като единичния ден (не с по-дребния безсерифен шрифт),
+                // само малко по-ситно, за да остане значката почти толкова тясна; тирето е по-тънко.
+                Text(days, style = if (days.length > 2) rangeDaysStyle() else MaterialTheme.typography.headlineSmall, color = onBadge, maxLines = 1)
+                below?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = onBadge, maxLines = 1) }
             }
             month != null -> {
                 StitchedRhombus(onBadge, Modifier.padding(bottom = 4.dp).size(18.dp))
@@ -161,11 +173,32 @@ private fun DateBadge(e: Event, modifier: Modifier = Modifier) {
     }
 }
 
+/** Числата на период („18–23“) в значката: Cormorant като на единичния ден, по-ситно и със стегнати знаци. */
 @Composable
-fun EventCard(e: Event, onClick: () -> Unit, modifier: Modifier = Modifier, titleMaxLines: Int = 2) {
+private fun rangeDaysStyle(): TextStyle = MaterialTheme.typography.headlineSmall.let {
+    it.copy(fontSize = it.fontSize * RANGE_DAYS_SCALE, letterSpacing = (-0.02).em)
+}
+
+/** Колко по-ситни са числата на период от единичния ден (23 → 19 sp): „18–23“ се събира в значката. */
+private const val RANGE_DAYS_SCALE = 0.83f
+
+/**
+ * Карта на проява. [today] — показва се кратко „след N дни“ / „утре“ / „днес“ до раздела (до
+ * [EventMonths.HINT_MAX_DAYS] дни напред); [underMonth] — картата е под месечна заглавка (значката
+ * показва деня от седмицата вместо месеца).
+ */
+@Composable
+fun EventCard(
+    e: Event,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    titleMaxLines: Int = 2,
+    today: LocalDate? = null,
+    underMonth: Boolean = false,
+) {
     PressableCard(onClick = onClick, modifier = modifier) {
         Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-            DateBadge(e)
+            DateBadge(e, weekday = underMonth)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(e.title, style = MaterialTheme.typography.titleMedium, maxLines = titleMaxLines, overflow = TextOverflow.Ellipsis)
@@ -174,11 +207,67 @@ fun EventCard(e: Event, onClick: () -> Unit, modifier: Modifier = Modifier, titl
                 if (meta.isNotBlank()) {
                     Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
-                e.category?.let {
-                    // Разделът е от сайта (на български) — на английски познатите се превеждат.
-                    Text(rememberDataLabels().category(it).uppercase(), style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold, modifier = Modifier.padding(top = 4.dp))
+                val hint = today?.let { EventMonths.daysUntil(e, it) }?.let { daysHint(it) }
+                if (e.category != null || hint != null) {
+                    Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        // Разделът е от сайта (на български) — на английски познатите се превеждат.
+                        Text(
+                            e.category?.let { rememberDataLabels().category(it).uppercase() }.orEmpty(),
+                            style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold, modifier = Modifier.weight(1f),
+                        )
+                        if (hint != null) {
+                            Text(hint, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
+                        }
+                    }
                 }
             }
+        }
+    }
+}
+
+/** „днес“ / „утре“ / „след 5 дни“. */
+@Composable
+private fun daysHint(days: Int): String = when (days) {
+    0 -> stringResource(R.string.event_hint_today)
+    1 -> stringResource(R.string.event_hint_tomorrow)
+    else -> pluralStringResource(R.plurals.event_hint_in_days, days, days)
+}
+
+/**
+ * Залепената заглавка на месеца в списъка: „Декември 2026“ (Cormorant) и броят събития вдясно, под тях —
+ * пунктир в злато. Фонът е плътен (списъкът минава под нея). TalkBack: един ред-заглавие „Декември 2026,
+ * 2 събития“.
+ */
+@Composable
+private fun MonthHeader(month: YearMonth, count: Int, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val title = EventDates.monthYear(context, month).replaceFirstChar { it.uppercase() }
+    val gold = LocalExtendedColors.current.gold
+    Column(modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).semantics(mergeDescendants = true) { heading() }) {
+        Row(Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 6.dp, start = 4.dp, end = 4.dp)) {
+            Text(
+                title, style = MaterialTheme.typography.headlineMedium, color = LocalExtendedColors.current.heading,
+                modifier = Modifier.weight(1f).alignByBaseline(),
+            )
+            Text(
+                pluralStringResource(R.plurals.events_month_count, count, count), style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 8.dp).alignByBaseline(),
+            )
+        }
+        DottedRule(gold.copy(alpha = 0.7f), Modifier.fillMaxWidth().padding(horizontal = 4.dp).height(2.dp))
+    }
+}
+
+/** Пунктир (кръгли точки през 4 dp) — тихата черта под месечната заглавка. */
+@Composable
+private fun DottedRule(color: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Canvas(modifier) {
+        val r = size.height / 2f
+        val step = 4.dp.toPx()
+        var x = r
+        while (x < size.width) {
+            drawCircle(color, radius = r * 0.6f, center = androidx.compose.ui.geometry.Offset(x, r))
+            x += step
         }
     }
 }
@@ -294,9 +383,23 @@ fun EventsContent(
                             }
                         }
                         EventsState(ui, vm) { list ->
-                            LazyColumn(state = listState, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                                itemsIndexed(list, key = { _, e -> e.id }) { i, e ->
-                                    EventCard(e, onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.fillMaxWidth().animateItem().animateEntrance(i))
+                            // По месеци: заглавката на месеца стои залепена горе, докато се превърта през него.
+                            val groups = remember(list, ui.today) { EventMonths.group(list, ui.today) }
+                            LazyColumn(
+                                state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                var first = 0
+                                for (g in groups) {
+                                    val base = first
+                                    g.month?.let { m -> stickyHeader(key = "month-$m", contentType = "month") { MonthHeader(m, g.events.size) } }
+                                    itemsIndexed(g.events, key = { _, e -> e.id }, contentType = { _, _ -> "event" }) { i, e ->
+                                        EventCard(
+                                            e, onClick = { navigate(Routes.event(e.id)) }, today = ui.today, underMonth = g.month != null,
+                                            modifier = Modifier.fillMaxWidth().animateItem().animateEntrance(base + i),
+                                        )
+                                    }
+                                    first += g.events.size
                                 }
                             }
                         }
@@ -356,7 +459,7 @@ private fun CalendarLayout(
                     LazyColumn(state = listState, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         if (list.isEmpty()) item("empty") { MonthEmpty() }
                         itemsIndexed(list, key = { _, e -> e.id }) { i, e ->
-                            EventCard(e, onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.fillMaxWidth().animateItem().animateEntrance(i))
+                            EventCard(e, onClick = { navigate(Routes.event(e.id)) }, today = ui.today, modifier = Modifier.fillMaxWidth().animateItem().animateEntrance(i))
                         }
                     }
                 }
@@ -375,7 +478,7 @@ private fun CalendarLayout(
                 if (list.isEmpty()) item("empty") { MonthEmpty() }
                 itemsIndexed(list, key = { _, e -> e.id }) { i, e ->
                     EventCard(
-                        e, onClick = { navigate(Routes.event(e.id)) },
+                        e, onClick = { navigate(Routes.event(e.id)) }, today = ui.today,
                         modifier = Modifier.padding(horizontal = 16.dp).widthIn(max = 720.dp).fillMaxWidth().animateItem().animateEntrance(i),
                     )
                 }
