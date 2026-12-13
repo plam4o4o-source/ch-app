@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.systemGestureExclusion
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -156,7 +155,7 @@ internal fun AlphabetScrubber(
         Box(
             Modifier.fillMaxSize()
                 .padding(horizontal = 3.dp)
-                .background(c.surfaceContainerHigh.copy(alpha = 0.92f), RoundedCornerShape(50))
+                .background(c.surfaceContainerHigh.copy(alpha = 0.92f), CircleShape)
                 .systemGestureExclusion()
                 .pointerInput(display, trackPx) {
                     awaitEachGesture {
@@ -236,9 +235,9 @@ internal fun AlphabetScrubber(
                         }
                     }
                     .graphicsLayer { alpha = bubbleAlpha }
-                    .shadow(6.dp, RoundedCornerShape(16.dp))
-                    .background(c.primary, RoundedCornerShape(16.dp))
-                    .border(FolkTokens.goldBorder(), RoundedCornerShape(16.dp)),
+                    .shadow(6.dp, FolkTokens.SmallShape)
+                    .background(c.primary, FolkTokens.SmallShape)
+                    .border(FolkTokens.goldBorder(), FolkTokens.SmallShape),
                 contentAlignment = Alignment.Center,
             ) {
                 if (letter != null) {

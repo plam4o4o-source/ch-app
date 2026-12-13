@@ -19,6 +19,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.ComposeUiTestConfig
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
@@ -208,8 +211,18 @@ class CatalogListScreenshotTest {
         }
     }
 
-    private fun waitFor(text: String) =
-        compose.waitUntil(20_000) { compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+    private fun waitFor(text: String) {
+        try {
+            compose.waitUntil(20_000) { compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) {
+            // Какво има на екрана — в дневника на теста (иначе грешката казва само „не дочака“).
+            System.err.println("W31 „$text“ не се появи. Текстове на екрана:\n" + screenTexts().joinToString("\n"))
+            throw e
+        }
+    }
+
+    private fun screenTexts(): List<String> = compose.onAllNodes(hasText("", substring = true), useUnmergedTree = true)
+        .fetchSemanticsNodes().flatMap { n -> n.config.getOrElse(SemanticsProperties.Text) { emptyList() }.map { it.text } }
 
     private fun waitForDescription(text: String) =
         compose.waitUntil(20_000) { compose.onAllNodes(hasContentDescription(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
@@ -313,6 +326,8 @@ class CatalogListScreenshotTest {
         launch()
         openCatalog()
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("Козият рог")
+        System.err.println("W31 copiesOpenTheBook: въведено")
+        waitFor("Хайтов, Николай")
         waitFor("3 екземпляра · 2 на рафта")
         compose.onAllNodes(hasText("Козият рог") and hasClickAction()).onFirst().performClick()
         waitFor("Сигнатура")
@@ -325,10 +340,12 @@ class CatalogListScreenshotTest {
         openCatalog()
         compose.waitForIdle()
         val scrubber = compose.onAllNodes(hasContentDescription("Азбучен показалец")).onFirst()
-        // „К“ е 12-ата от 29 букви („#“ и азбуката без Ъ и Ь).
+        // „К“ е 12-ата от 29 букви („#“ и азбуката без Ъ и Ь): пръстът е на нея — балончето с „К“.
         scrubber.performTouchInput { down(Offset(centerX, top + height * (11.5f / 29f))) }
+        System.err.println("W31 scrubber: докоснат")
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(400)
+        compose.waitForIdle()
         waitFor("Козият рог")
         shot(name, settle = false)
         scrubber.performTouchInput { up() }
@@ -343,7 +360,11 @@ class CatalogListScreenshotTest {
         launch()
         openCatalog()
         val scrubber = compose.onAllNodes(hasContentDescription("Азбучен показалец")).onFirst()
-        scrubber.performTouchInput { click(Offset(centerX, top + height * (28.5f / 29f))) }
+        // Като TalkBack (плъзгачът): последната буква — „Я“.
+        val range = scrubber.fetchSemanticsNode().config[SemanticsProperties.ProgressBarRangeInfo].range
+        System.err.println("W31 scrubberJumpsFarAhead: $range")
+        scrubber.performSemanticsAction(SemanticsActions.SetProgress) { it(range.endInclusive) }
+        System.err.println("W31 scrubberJumpsFarAhead: преместен")
         waitFor("Ябълката")
         shown("Ябълката")
         shot("w31-azbuka-ya")

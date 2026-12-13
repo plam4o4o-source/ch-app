@@ -34,13 +34,16 @@ class CatalogTitlesViewModelTest {
     @get:Rule val main = MainDispatcherRule(dispatcher)
     private val clock = FixedClock(Instant.parse("2026-09-26T10:00:00Z"))
 
-    /** 28 букви × 8 заглавия, всяко в 2 екземпляра (вторият не е на рафта) — 224 заглавия, 448 записа. */
+    /**
+     * 28 букви × 8 заглавия, всяко в 2 екземпляра (вторият не е на рафта) — 224 заглавия, 448 записа;
+     * авторът започва със същата буква като заглавието („Аов, Автор 1“), за показалеца по автор.
+     */
     private val raw: String = buildString {
         append("""{"library":"Б","place":"Яворец","generated":"2026-09-19","shelves":[],"items":[""")
         var inv = 1
         val items = mutableListOf<String>()
         for (letter in "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЮЯ") for (i in 1..8) for (copy in 0..1) {
-            items += """{"inv":${inv++},"a":"Автор $letter$i","t":"$letter заглавие $i","y":"2001","v":"книга","l":"български","u":"8","av":${if (copy == 0) 1 else 0}}"""
+            items += """{"inv":${inv++},"a":"${letter}ов, Автор $i","t":"$letter заглавие $i","y":"2001","v":"книга","l":"български","u":"8","av":${if (copy == 0) 1 else 0}}"""
         }
         append(items.joinToString(","))
         append("]}")

@@ -237,24 +237,29 @@ class CatalogViewModel(
      * `false` — мястото е извън списъка или четенето е изпреварено (нова заявка) — без превъртане.
      */
     suspend fun showThrough(position: Int): Boolean {
-        val s = _state.value
-        if (position < 0 || position >= s.totalResults) return false
-        val next = (position / CatalogUiState.PAGE + 2) * CatalogUiState.PAGE
-        if (s.shown > position && s.results.size > position) return true
-        if (s.results.size >= minOf(next, s.totalResults)) {
-            _state.update { it.copy(shown = maxOf(it.shown, next)) }
-            return true
+        // Търсачката може да се смени междувременно (попълнен индекс) — тогава още веднъж с новата.
+        repeat(SHOW_ATTEMPTS) {
+            val s = _state.value
+            if (position < 0 || position >= s.totalResults) return false
+            val next = (position / CatalogUiState.PAGE + 2) * CatalogUiState.PAGE
+            if (s.shown > position && s.results.size > position) return true
+            if (s.results.size >= minOf(next, s.totalResults)) {
+                _state.update { it.copy(shown = maxOf(it.shown, next)) }
+                return true
+            }
+            val engine = s.engine.data ?: return false
+            // „Още“ в ход — изчаква се, после се дочита до буквата.
+            more?.join()
+            val now = _state.value
+            if (now.query != s.query) return false
+            if (now.engine.data !== engine) return@repeat
+            if (now.results.size >= minOf(next, now.totalResults)) {
+                _state.update { it.copy(shown = maxOf(it.shown, next)) }
+                return true
+            }
+            if (readThrough(engine, now.query, now.results.size, next)) return true
         }
-        val engine = s.engine.data ?: return false
-        // „Още“ в ход — изчаква се, после се дочита до буквата.
-        more?.join()
-        val now = _state.value
-        if (now.query != s.query || now.engine.data !== engine) return false
-        if (now.results.size >= minOf(next, now.totalResults)) {
-            _state.update { it.copy(shown = maxOf(it.shown, next)) }
-            return true
-        }
-        return readThrough(engine, now.query, now.results.size, next)
+        return false
     }
 
     private suspend fun runSearch() {
@@ -295,6 +300,8 @@ class CatalogViewModel(
 
     private companion object {
         const val QUERY_KEY = "catalog.query"
+        /** Колко пъти показалецът опитва да дочете до буквата при смяна на търсачката. */
+        const val SHOW_ATTEMPTS = 3
     }
 }
 
