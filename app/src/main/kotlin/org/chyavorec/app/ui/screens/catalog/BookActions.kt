@@ -280,7 +280,8 @@ internal fun BookAskButton(onClick: () -> Unit, modifier: Modifier = Modifier, s
 /**
  * „Кажи ми, когато е на рафта“ — превключвател (за TalkBack — Switch с едно и също име;
  * състоянието казва превключвателят, не смененият надпис). Изключен — тонален, включен — плътен
- * и изцяло кръгъл (като в свързаната група); изключването може да се отмени от снекбара.
+ * и изцяло кръгъл в двойката (като в свързаната група), сам — тонален със звънеца „звъни“;
+ * изключването може да се отмени от снекбара.
  * [onlyWhileOn] — само ако известието вече е включено (друг екземпляр е на рафта, но
  * включеното известие трябва да може да се изключи и оттук); след изключване остава до излизане.
  */
@@ -306,9 +307,12 @@ internal fun BookNotifyButton(
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scheme = MaterialTheme.colorScheme
+    // В двойката включеният е плътен (като в свързаната група); сам (друг екземпляр е на рафта) —
+    // остава тонален: не бива да изглежда като главното действие над него.
+    val filled = on && slot != ConnectedSlot.Alone
     val (container, content) = animatedColors(
-        if (on) scheme.primary else scheme.primaryContainer,
-        if (on) scheme.onPrimary else scheme.onPrimaryContainer,
+        if (filled) scheme.primary else scheme.primaryContainer,
+        if (filled) scheme.onPrimary else scheme.onPrimaryContainer,
     )
     val name = stringResource(R.string.want_notify)
     Row(
