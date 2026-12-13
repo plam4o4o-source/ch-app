@@ -352,6 +352,17 @@ class ChitalishteWidgetTest {
         assertEquals(null, WidgetStatusAlarm.nextRefresh(null, monday))
     }
 
+    @Test fun officialHolidayIsClosedInTheWidget() {
+        val hours = assertNotNull(org.chyavorec.domain.model.OpeningHours.parse(listOf("Понеделник – петък: 08:00 – 16:30")))
+        // Петък 25.12.2026, 10:00 българско време (UTC+2): Коледа — затворено; 28.12 е прехвърлен почивен → вторник.
+        val christmas = Instant.parse("2026-12-25T08:00:00Z")
+        val closed = assertNotNull(widgetOpen(app, hours, christmas))
+        assertEquals("Затворено · вт. 08:00", closed.text)
+        assertEquals(R.drawable.widget_dot_closed, closed.dot)
+        // В празника следващата смяна е полунощ (не „затваря скоро“ в 16:00).
+        assertEquals(Instant.parse("2026-12-25T22:00:01Z"), WidgetStatusAlarm.nextRefresh(hours, christmas))
+    }
+
     /**
      * Кратките надписи за затворено в уиджета (в приложението — пълните, без промяна): днес, утре,
      * друг ден; на двата езика и по всяко време от седмицата — до WIDGET_OPEN_MAX_CHARS знака.

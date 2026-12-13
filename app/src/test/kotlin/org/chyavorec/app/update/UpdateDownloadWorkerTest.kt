@@ -6,8 +6,14 @@ import android.app.NotificationManager
 import android.os.Looper
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.work.Data
+import androidx.work.ForegroundUpdater
 import androidx.work.ListenableWorker
 import androidx.work.testing.TestListenableWorkerBuilder
+import com.google.common.util.concurrent.ListenableFuture
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
@@ -33,6 +39,8 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.io.File
 import java.time.Instant
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.Executor
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
@@ -59,6 +67,8 @@ class UpdateDownloadWorkerTest {
     @Volatile private var manifestSha = Checksums.sha256(apkBytes.inputStream())
     @Volatile private var throttle = true
     @Volatile private var paused = false
+    /** Забавяне на отговора с update.json — проверката „виси“, докато задачата/диалогът я чакат. */
+    @Volatile private var manifestDelayMs = 0L
     private val apkRequests = AtomicInteger()
 
     @Before fun setUp() {
@@ -67,7 +77,7 @@ class UpdateDownloadWorkerTest {
                 "/update.json" -> MockResponse().setBody(
                     """{"versionCode": 5, "versionName": "1.1.0", "apkUrl": "${server.url("/app.apk")}",
                         "sha256": "$manifestSha", "size": ${apkBytes.size}, "minSdk": 26, "notes": "Ново", "paused": $paused}""",
-                )
+                ).setHeadersDelay(manifestDelayMs, TimeUnit.MILLISECONDS)
                 "/app.apk" -> {
                     apkRequests.incrementAndGet()
                     MockResponse().setBody(Buffer().write(apkBytes))
@@ -117,8 +127,13 @@ class UpdateDownloadWorkerTest {
      * Задачата — в друга нишка, а главната обработва опашката си: в края задачата пита
      * ProcessLifecycleOwner в главната нишка дали приложението е отворено.
      */
-    private fun runWorker(whileRunning: () -> Unit = {}): ListenableWorker.Result {
-        val worker = TestListenableWorkerBuilder<UpdateDownloadWorker>(app).build()
+    private fun runWorker(
+        input: Data = Data.EMPTY,
+        foreground: ForegroundUpdater? = null,
+        whileRunning: () -> Unit = {},
+    ): ListenableWorker.Result {
+        val worker = TestListenableWorkerBuilder<UpdateDownloadWorker>(app).setInputData(input)
+            .apply { if (foreground != null) setForegroundUpdater(foreground) }.build()
         val executor = Executors.newSingleThreadExecutor()
         try {
             val result = executor.submit<ListenableWorker.Result> { runBlocking { worker.doWork() } }
@@ -244,5 +259,55 @@ class UpdateDownloadWorkerTest {
         val half = UpdateDownloadWorker.progressNotification(app, info, 0.45f)
         assertEquals(app.getString(R.string.notif_update_downloading, "1.1.0", 45), half.title())
         assertEquals(45, half.extras.getInt(Notification.EXTRA_PROGRESS))
+    }
+
+    /** Изпълнено „бъдеще“ за ForegroundUpdater в теста. */
+    private object Done : ListenableFuture<Void> {
+        override fun addListener(listener: Runnable, executor: Executor) = executor.execute(listener)
+        override fun cancel(mayInterruptIfRunning: Boolean) = false
+        override fun isCancelled() = false
+        override fun isDone() = true
+        override fun get(): Void? = null
+        override fun get(timeout: Long, unit: TimeUnit): Void? = null
+    }
+
+    /**
+     * „Изтегли“ слага диалога на „Проверка…“, преди задачата да започне — currentInfo() там е празно.
+     * Услугата на преден план все пак тръгва веднага (преди отговора с update.json): версията е от входните данни.
+     */
+    @Test fun foregroundStartsEarlyWithTheVersionFromInputData() {
+        manifestDelayMs = 1_500
+        throttle = false
+        acceptApk()
+        val starts = CopyOnWriteArrayList<Pair<String, UpdateState>>()
+        val foreground = ForegroundUpdater { _, _, info ->
+            starts += info.notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString() to updater.state.value
+            Done
+        }
+        val input = Data.Builder()
+            .putInt(UpdateDownloadWorker.KEY_VERSION_CODE, 5)
+            .putString(UpdateDownloadWorker.KEY_VERSION_NAME, "1.1.0")
+            .putBoolean(UpdateDownloadWorker.KEY_SIZED, true)
+            .build()
+        assertIs<ListenableWorker.Result.Success>(runWorker(input, foreground))
+        val (title, state) = starts.first()
+        assertEquals(app.getString(R.string.notif_update_downloading, "1.1.0", 0), title)
+        // Още преди проверката да е приключила (без входните данни — едва след нея).
+        assertTrue(state == UpdateState.Idle || state == UpdateState.Checking, "$state")
+        // Същата версия — без второ пускане след проверката.
+        assertEquals(1, starts.size)
+        assertEquals(UpdateDownloadWorker.Known(5, "1.1.0", true), UpdateDownloadWorker.Known.from(input))
+        assertNull(UpdateDownloadWorker.Known.from(Data.EMPTY))
+    }
+
+    /** Прекъсната проверка (отказ, спряна задача) не оставя диалога на „Проверка…“. */
+    @Test fun interruptedCheckRestoresThePreviousState() = runBlocking {
+        val info = assertNotNull(updater.check(userInitiated = true))
+        assertEquals(UpdateState.Available(info), updater.state.value)
+        manifestDelayMs = 5_000
+        val job = launch(Dispatchers.IO) { updater.check(userInitiated = true) }
+        await("проверката не започна") { updater.state.value == UpdateState.Checking }
+        job.cancelAndJoin()
+        assertEquals(UpdateState.Available(info), updater.state.value)
     }
 }

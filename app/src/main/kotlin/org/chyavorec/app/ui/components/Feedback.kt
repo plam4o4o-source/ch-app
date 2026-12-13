@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.CollectionsBookmark
+import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.EventAvailable
@@ -78,6 +79,7 @@ fun errorMessage(error: AppError, subject: String? = null): String = when (error
         if (subject != null) stringResource(R.string.error_temporary_subject, subject) else stringResource(R.string.error_temporary)
     AppError.Unauthorized -> stringResource(R.string.error_unauthorized)
     AppError.NotFound -> stringResource(R.string.error_not_found)
+    AppError.Maintenance -> stringResource(R.string.error_maintenance)
     is AppError.RateLimited -> stringResource(R.string.error_rate_limited_wait, waitText(error.retryAfterSeconds))
     is AppError.NotAvailable -> notAvailableMessage(error.feature)
     is AppError.Conflict -> when (error.code) {
@@ -215,11 +217,13 @@ fun ErrorView(error: AppError, onRetry: (() -> Unit)?, modifier: Modifier = Modi
     val icon = when (error) {
         AppError.Network -> Icons.Outlined.CloudOff
         is AppError.NotAvailable -> Icons.Outlined.Lock
+        AppError.Maintenance -> Icons.Outlined.Construction
         else -> Icons.Outlined.ErrorOutline
     }
     val title = when (error) {
         AppError.Network -> stringResource(R.string.error_offline_title)
         is AppError.NotAvailable -> stringResource(R.string.na_title)
+        AppError.Maintenance -> stringResource(R.string.error_maintenance_title)
         else -> stringResource(R.string.error_title)
     }
     MessageView(

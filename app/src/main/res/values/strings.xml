@@ -272,6 +272,8 @@
     <string name="embroidery_tpl_zigzag">Кривулица</string>
     <string name="embroidery_undo">Върни</string>
     <string name="embroidery_up">Нагоре</string>
+    <string name="error_maintenance">Тази част от сайта на читалището временно е в ремонт. Опитай отново по-късно.</string>
+    <string name="error_maintenance_title">В ремонт</string>
     <string name="error_network">Провери интернет връзката си и опитай отново.</string>
     <string name="error_no_app">Няма приложение, което да отвори това.</string>
     <string name="error_not_found">Не открихме търсеното съдържание.</string>
@@ -1086,7 +1088,9 @@
     <string name="surprise_label">Предложение</string>
     <string name="surprise_open">Към книгата</string>
     <string name="surprise_shuffling">Избирам книга…</string>
+    <string name="sync_just_now">току-що</string>
     <string name="sync_never">никога</string>
+    <string name="sync_yesterday">вчера</string>
     <string name="tab_catalog">Каталог</string>
     <string name="tab_home">Начало</string>
     <string name="tab_more">Още</string>
@@ -1352,6 +1356,18 @@
     <plurals name="stat_events">
         <item quantity="one">събитие през следващите 30 дни</item>
         <item quantity="other">събития през следващите 30 дни</item>
+    </plurals>
+    <plurals name="sync_days_ago">
+        <item quantity="one">преди %1$d ден</item>
+        <item quantity="other">преди %1$d дни</item>
+    </plurals>
+    <plurals name="sync_hours_ago">
+        <item quantity="one">преди %1$d час</item>
+        <item quantity="other">преди %1$d часа</item>
+    </plurals>
+    <plurals name="sync_minutes_ago">
+        <item quantity="one">преди %1$d минута</item>
+        <item quantity="other">преди %1$d минути</item>
     </plurals>
     <plurals name="timeline_years_ago">
         <item quantity="one">Преди %1$d година</item>

@@ -104,6 +104,7 @@ class SettingsStore(private val context: Context) {
         val notifyLoans = booleanPreferencesKey("notify_loans")
         val notifyLibrary = booleanPreferencesKey("notify_library")
         val lastNewsId = stringPreferencesKey("last_news_id")
+        val seenNewsIds = stringPreferencesKey("seen_news_ids")
         val notifiedLoans = stringSetPreferencesKey("notified_loans")
         val loanNotificationLog = stringSetPreferencesKey("loan_notification_log")
         val renewWatch = stringSetPreferencesKey("renew_watch")
@@ -199,6 +200,11 @@ class SettingsStore(private val context: Context) {
     suspend fun setNotifyLoans(on: Boolean) = context.dataStore.edit { it[Keys.notifyLoans] = on }
     suspend fun setNotifyLibrary(on: Boolean) = context.dataStore.edit { it[Keys.notifyLibrary] = on }
     suspend fun setLastNewsId(id: String) = context.dataStore.edit { it[Keys.lastNewsId] = id }
+
+    /** Видените новини (най-новите първи, [org.chyavorec.domain.model.NewArticles]); `null` — още няма такъв списък. */
+    suspend fun seenNewsIds(): List<String>? =
+        context.dataStore.data.first()[Keys.seenNewsIds]?.split('\n')?.filter { it.isNotEmpty() }
+    suspend fun setSeenNewsIds(ids: List<String>) = context.dataStore.edit { it[Keys.seenNewsIds] = ids.joinToString("\n") }
     suspend fun setLastBackgroundSync(millis: Long) = context.dataStore.edit { it[Keys.lastBackgroundSync] = millis }
 
     /** Кога за последно е минала успешно стъпка [step] на фоновата синхронизация (0 = никога). */
@@ -254,8 +260,13 @@ class SettingsStore(private val context: Context) {
         it[Keys.readMessages] = (it[Keys.readMessages].orEmpty() + ids).toList().takeLast(MAX_MESSAGE_IDS).toSet()
     }
     suspend fun notifiedMessageIds(): Set<String> = context.dataStore.data.first()[Keys.notifiedMessages].orEmpty()
+    /**
+     * Добавя [ids] към известените (обединение, не замяна — съобщение, временно липсващо във файла,
+     * не се известява повторно). Подадените се преместват най-отзад, за да не отпаднат първи при
+     * ограничението [MAX_MESSAGE_IDS], докато още са във файла.
+     */
     suspend fun setNotifiedMessages(ids: Set<String>) = context.dataStore.edit {
-        it[Keys.notifiedMessages] = (it[Keys.notifiedMessages].orEmpty() + ids).toList().takeLast(MAX_MESSAGE_IDS).toSet()
+        it[Keys.notifiedMessages] = ((it[Keys.notifiedMessages].orEmpty() - ids) + ids).toList().takeLast(MAX_MESSAGE_IDS).toSet()
     }
     suspend fun messagesInitialized(): Boolean = context.dataStore.data.first()[Keys.messagesInitialized] ?: false
     suspend fun setMessagesInitialized() = context.dataStore.edit { it[Keys.messagesInitialized] = true }

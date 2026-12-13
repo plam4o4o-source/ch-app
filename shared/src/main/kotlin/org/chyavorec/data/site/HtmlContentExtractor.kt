@@ -13,7 +13,7 @@ import org.jsoup.nodes.TextNode
  * Превръща HTML съдържание (страница от chyavorec.org или тялото на новина от
  * /data/news.json) в структурирани [ContentBlock]-ове. Сайтът е статичен (Vercel,
  * генериран от scripts/build-preview.py) и съдържанието на всяка страница стои в
- * `#hp .hp-inner`; парсерът маха навигация/скриптове/формуляри и пренася само
+ * `#hp-inner` (в `#hp`); парсерът маха навигация/скриптове/формуляри и пренася само
  * смислово съдържание — заглавия, параграфи, списъци, снимки, цитати, файлове, броячи.
  *
  * [currentYear] — за броячите „години история“ (`data-founded-year`), които сайтът смята в браузъра.
@@ -23,8 +23,11 @@ class HtmlContentExtractor(
     private val currentYear: () -> Int = { java.time.Year.now(java.time.ZoneId.of("Europe/Sofia")).value },
 ) {
 
-    /** Контейнери по приоритет: съдържанието на страницата, после общи резервни варианти. */
-    private val containerSelectors = listOf("#hp .hp-inner", "#hp", "main", "article", "#content")
+    /**
+     * Контейнери по приоритет: съдържанието на страницата (`<div id="hp-inner">` в skeleton-а на
+     * сайта; `.hp-inner` — по-старият вид), после общи резервни варианти.
+     */
+    private val containerSelectors = listOf("#hp-inner", "#hp .hp-inner", "#hp", "main", "article", "#content")
 
     /** Елементи, които никога не са съдържание. */
     private val junkSelector = listOf(

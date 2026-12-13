@@ -26,6 +26,8 @@ import org.chyavorec.domain.model.GalleryPhoto
 import org.chyavorec.domain.model.NewsArticle
 import org.chyavorec.domain.model.SiteLink
 import org.chyavorec.domain.model.SitePage
+import org.chyavorec.domain.model.DocumentKind
+import org.chyavorec.domain.model.SiteMaintenance
 import org.chyavorec.domain.repository.PayloadCache
 import org.chyavorec.domain.service.EventsService
 import org.chyavorec.domain.service.NewsService
@@ -134,6 +136,8 @@ class SiteRepository(
     private val occasions = CachedResource(cache, "site:occasions", ListSerializer(SiteOccasionEntry.serializer()), clock, TWELVE_HOURS)
     // Бързите отговори в търсенето — като другите файлове с данни от сайта, 12 ч.; офлайн — от кеша.
     private val quickAnswers = CachedResource(cache, "site:quick-answers", ListSerializer(QuickAnswer.serializer()), clock, TWELVE_HOURS)
+    // Режимът „поддръжка“ — малък файл, 10 мин. (на сайта — с кратък CDN кеш).
+    private val maintenanceCache = CachedResource(cache, "site:maintenance", SiteMaintenance.serializer(), clock, TEN_MINUTES)
 
     /** Последно отворените страници — за да остане стойността им в паметта (вж. [CachedResource]). */
     private val pages = object : LinkedHashMap<String, CachedResource<SitePage>>(16, 0.75f, true) {
@@ -151,8 +155,18 @@ class SiteRepository(
 
     suspend fun links(force: Boolean = false): Outcome<Synced<List<SiteLink>>> = links.load(force) { service.discoverLinks() }
 
-    suspend fun page(url: String, force: Boolean = false): Outcome<Synced<SitePage>> =
-        pageResource(url).load(force) { service.fetchPage(url) }
+    /**
+     * Кои страници админът е спрял ([SiteMaintenance]): от кеша до 10 мин., иначе от сайта.
+     * Без връзка — последно известното; без него — нищо не е спряно (съдържанието остава достъпно).
+     */
+    suspend fun maintenance(force: Boolean = false): SiteMaintenance =
+        (maintenanceCache.load(force) { service.fetchMaintenance() } as? Outcome.Success)?.value?.data ?: SiteMaintenance.NONE
+
+    /** Спряна страница (или целият сайт) — [AppError.Maintenance], без старото съдържание от кеша. */
+    suspend fun page(url: String, force: Boolean = false): Outcome<Synced<SitePage>> {
+        if (maintenance(force).isOffUrl(url)) return Outcome.Failure(AppError.Maintenance)
+        return pageResource(url).load(force) { service.fetchPage(url) }
+    }
 
     suspend fun contacts(force: Boolean = false): Outcome<Synced<Contacts>> = contacts.load(force) {
         val l = (links(false) as? Outcome.Success)?.value?.data.orEmpty()
@@ -179,11 +193,24 @@ class SiteRepository(
      * Албумите. Едновременните заявки (няколко екрана на галерията) се сливат в една, а
      * при непроменен списък снимки всички получават една и съща, вече групирана стойност.
      */
-    suspend fun gallery(force: Boolean = false): Outcome<Synced<List<GalleryAlbum>>> =
-        when (val r = gallery.load(force) { service.fetchGallery(newsForGallery()) }) {
+    suspend fun gallery(force: Boolean = false): Outcome<Synced<List<GalleryAlbum>>> {
+        val off = maintenance(force)
+        if (off.siteOff) return Outcome.Failure(AppError.Maintenance)
+        return when (val r = gallery.load(force) { service.fetchGallery(newsForGallery()) }) {
             is Outcome.Failure -> r
-            is Outcome.Success -> Outcome.Success(r.value.map { photos -> albumsOf(photos) })
+            is Outcome.Success -> {
+                // Албумът на спряна страница не се показва; ако са спрени всички — „в ремонт“.
+                val shown = withoutStopped(r.value.data, off)
+                if (shown.isEmpty() && r.value.data.isNotEmpty()) Outcome.Failure(AppError.Maintenance)
+                else Outcome.Success(r.value.map { albumsOf(shown) })
+            }
         }
+    }
+
+    /** Снимките без тези от спрени страници (същият списък, ако няма такива — за [albumsOf]). */
+    private fun withoutStopped(photos: List<GalleryPhoto>, off: SiteMaintenance): List<GalleryPhoto> =
+        if (off.pagesOff.isEmpty()) photos
+        else photos.filterNot { it.album != GalleryAlbum.NEWS && off.isOffUrl(it.pageUrl) }
 
     /** Албумите само от кеша (без мрежа) или `null`. */
     suspend fun cachedGallery(): Synced<List<GalleryAlbum>>? = gallery.cached()?.map { albumsOf(it) }
@@ -199,7 +226,21 @@ class SiteRepository(
         return (repo.latest(false) as? Outcome.Success)?.value?.data ?: repo.cached()?.data ?: emptyList()
     }
 
-    suspend fun documents(force: Boolean = false): Outcome<Synced<List<SiteDocument>>> = documents.load(force) { service.fetchDocuments() }
+    /**
+     * Документите („/load“) и историческите публикации („/istoricheski-publikacii“): частта на
+     * спряна страница не се показва; ако не остане нищо (или е спрян целият сайт) — „в ремонт“.
+     */
+    suspend fun documents(force: Boolean = false): Outcome<Synced<List<SiteDocument>>> {
+        val off = maintenance(force)
+        if (off.siteOff) return Outcome.Failure(AppError.Maintenance)
+        val r = documents.load(force) { service.fetchDocuments() }
+        if (r !is Outcome.Success || off.pagesOff.isEmpty()) return r
+        val docsOff = off.isOff(DOCUMENTS_PATH)
+        val pubsOff = off.isOff(PUBLICATIONS_PATH)
+        if (!docsOff && !pubsOff) return r
+        val shown = r.value.data.filterNot { (it.kind == DocumentKind.DOCUMENT && docsOff) || (it.kind == DocumentKind.PUBLICATION && pubsOff) }
+        return if (shown.isEmpty() && r.value.data.isNotEmpty()) Outcome.Failure(AppError.Maintenance) else Outcome.Success(r.value.map { shown })
+    }
 
     suspend fun searchIndex(force: Boolean = false): Outcome<Synced<List<SiteSearchDoc>>> = index.loadIfChanged(force) { service.fetchSearchIndexIfChanged(it) }
 
@@ -255,6 +296,9 @@ class SiteRepository(
 
     companion object {
         private const val RECENT_PAGES = 8
+        /** Страниците на сайта с документите и с историческите публикации (за [SiteMaintenance]). */
+        private const val DOCUMENTS_PATH = "/load"
+        private const val PUBLICATIONS_PATH = "/istoricheski-publikacii"
 
         fun describe(error: AppError): String = error.toString()
     }
@@ -272,8 +316,15 @@ class MessagesRepository(
 ) {
     private val list = CachedResource(cache, "site:messages", ListSerializer(org.chyavorec.domain.model.AppMessage.serializer()), clock, TEN_MINUTES)
 
-    suspend fun messages(isMember: Boolean, force: Boolean = false): Outcome<Synced<List<org.chyavorec.domain.model.AppMessage>>> =
-        list.load(force) { service.fetchMessages() }.map { synced -> synced.map { visible(it, isMember) } }
+    /**
+     * 404 от сайта: с кеш — последно запазените (с грешката за опресняването), не празен списък;
+     * без кеш — няма съобщения (празен списък, който не се записва).
+     */
+    suspend fun messages(isMember: Boolean, force: Boolean = false): Outcome<Synced<List<org.chyavorec.domain.model.AppMessage>>> {
+        val r = list.load(force) { service.fetchMessages() }
+        val loaded = if (r is Outcome.Failure && r.error == AppError.NotFound) Outcome.Success(Synced(emptyList(), clock.now())) else r
+        return loaded.map { synced -> synced.map { visible(it, isMember) } }
+    }
 
     suspend fun cached(isMember: Boolean): List<org.chyavorec.domain.model.AppMessage> =
         list.cached()?.data?.let { visible(it, isMember) }.orEmpty()

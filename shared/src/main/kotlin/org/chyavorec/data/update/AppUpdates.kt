@@ -141,13 +141,31 @@ object UpdateManifestParser {
         return p.booleanOrNull ?: (p.content.trim().lowercase() in setOf("true", "1"))
     }
 
+    /**
+     * Адресът на APK/.dm файла е от същото хранилище като манифеста: същият хост и (за HTTPS) пътят
+     * започва с `/<собственик>/<хранилище>/releases/download/` от адреса на манифеста — за
+     * приложението `/plam4o4o-source/ch-app/releases/download/`. Само „същия хост“ би пуснал файл от
+     * всяко хранилище в github.com. Сегменти „.“/„..“ се отхвърлят: OkHttp ги разрешава и така
+     * пътят би излязъл от префикса.
+     */
     fun trustedApkUrl(apkUrl: String, manifestUrl: String): Boolean {
         val apk = runCatching { URI(apkUrl) }.getOrNull() ?: return false
         val manifest = runCatching { URI(manifestUrl) }.getOrNull() ?: return false
         if (apk.host.isNullOrEmpty() || !apk.host.equals(manifest.host, ignoreCase = true)) return false
-        // HTTPS винаги; HTTP се допуска само ако и манифестът е на HTTP (локални тестове).
-        return apk.scheme == "https" || (apk.scheme == "http" && manifest.scheme == "http")
+        val path = apk.path ?: return false
+        if (path.split('/').any { it == "." || it == ".." }) return false
+        // HTTP се допуска само ако и манифестът е на HTTP (локални тестове с MockWebServer, без хранилище в пътя).
+        if (apk.scheme == "http") return manifest.scheme == "http"
+        if (apk.scheme != "https") return false
+        val prefix = releasesPrefix(manifest.path) ?: return false
+        return path.startsWith(prefix) && path.length > prefix.length
     }
+
+    /** `/собственик/хранилище/releases/…` от пътя на манифеста → `/собственик/хранилище/releases/download/`. */
+    private val REPO_RELEASES = Regex("^(/[^/]+/[^/]+)/releases/")
+
+    private fun releasesPrefix(manifestPath: String?): String? =
+        manifestPath?.let { REPO_RELEASES.find(it) }?.groupValues?.get(1)?.let { "$it/releases/download/" }
 }
 
 /** Проверява за нова версия. Не прави нищо друго — изтеглянето и инсталирането са в приложението. */

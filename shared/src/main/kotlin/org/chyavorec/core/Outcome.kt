@@ -57,6 +57,12 @@ sealed interface AppError {
     data class NotAvailable(val feature: Feature) : AppError
 
     data class Unexpected(val detail: String) : AppError
+
+    /**
+     * Страницата (или целият сайт) е спряна от админ панела — „в ремонт“
+     * ([org.chyavorec.domain.model.SiteMaintenance]). Старото съдържание от кеша не се показва.
+     */
+    data object Maintenance : AppError
 }
 
 /** Функции, които изискват онлайн достъп до библиотечната система. */

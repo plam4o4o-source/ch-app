@@ -20,6 +20,7 @@ import java.time.Instant
 import java.util.concurrent.TimeUnit
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 /**
  * PDF-ите от „Документи и архив“: без общия timeout на клиента (50 MB по бавна мрежа), само
@@ -44,6 +45,10 @@ class DocumentsDownloadTest {
         assertEquals(0, c.documentsHttp.callTimeoutMillis, "цялото тяло може да трае повече от 45 s")
         assertEquals(60_000, c.documentsHttp.readTimeoutMillis)
         assertEquals(45_000, c.okHttp.callTimeoutMillis, "общият клиент — непроменен")
+        // Каталогът (няколко MB) — също без общия timeout; спряла връзка — readTimeout.
+        assertEquals(0, c.catalogOkHttp.callTimeoutMillis)
+        assertEquals(30_000, c.catalogOkHttp.readTimeoutMillis)
+        assertTrue(c.catalogOkHttp.cache === c.okHttp.cache)
         // Чужд адрес — без заявка.
         val r = assertIs<Outcome.Failure>(c.documents.download("https://example.org/ustav.pdf"))
         assertEquals(AppError.Unexpected("host"), r.error)

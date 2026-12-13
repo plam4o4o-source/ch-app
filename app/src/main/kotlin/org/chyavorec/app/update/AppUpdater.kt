@@ -272,8 +272,11 @@ class AppUpdater(
     fun startDownloadAndInstall() {
         val info = currentInfo() ?: return
         cancelRequested = false
-        val queued = runCatching { UpdateDownloadWorker.enqueue(context) }.logFailure("update.enqueue").isSuccess
+        // Версията (за ранното известие на задачата) — във входните данни: състоянието по-долу
+        // става „Проверка…“, преди задачата да го прочете, и [currentInfo] там е `null`.
+        val queued = runCatching { UpdateDownloadWorker.enqueue(context, info) }.logFailure("update.enqueue").isSuccess
         if (queued) {
+            queuedInfo = info
             // Задачата първо проверява версията наново (виж UpdateDownloadWorker) — в диалога веднага.
             _state.value = UpdateState.Checking
             return
@@ -286,6 +289,20 @@ class AppUpdater(
     /** Поискан е отказ — изтеглянето спира при следващото парче ([fetchOnce]). */
     @Volatile private var cancelRequested = false
 
+    /** Версията, за която е пусната задачата за изтегляне — към нея се връща прекъсната проверка ([abandonCheck]). */
+    @Volatile private var queuedInfo: UpdateInfo? = null
+
+    /**
+     * Проверката е прекъсната (отказ, спряна задача, грешка): диалогът не остава на „Проверка…“ —
+     * връща се към [restore] или към предложението за изтеглената версия ([queuedInfo]), иначе — нищо.
+     */
+    internal fun abandonCheck(restore: UpdateState? = null) {
+        if (_state.value != UpdateState.Checking) return
+        _state.value = restore?.takeIf { it != UpdateState.Checking }
+            ?: queuedInfo?.let { UpdateState.Available(it) }
+            ?: UpdateState.Idle
+    }
+
     /** „Отказ“ (известието или диалогът): изтеглянето спира, а частично изтегленият файл се изтрива. */
     fun cancelDownload() {
         cancelRequested = true
@@ -297,6 +314,8 @@ class AppUpdater(
                 dir.listFiles()?.filter { it.name.endsWith(".part") || it.name.endsWith(".part.tag") }?.forEach { it.delete() }
                 val s = _state.value
                 if (s is UpdateState.Downloading) _state.value = UpdateState.Available(s.info)
+                // Отказ още по време на проверката (задачата е спряна, преди да започне изтеглянето).
+                abandonCheck()
             }
         }
     }
@@ -320,6 +339,16 @@ class AppUpdater(
         val busy = _state.value
         if (busy is UpdateState.Downloading || busy is UpdateState.Installing) return (busy as? UpdateState.Downloading)?.info
         _state.value = UpdateState.Checking
+        var done = false
+        try {
+            return checked(userInitiated).also { done = true }
+        } finally {
+            // Прекъсната проверка (CancellationException и др.) — не „Проверка…“ завинаги.
+            if (!done) abandonCheck(busy)
+        }
+    }
+
+    private suspend fun checked(userInitiated: Boolean): UpdateInfo? {
         val result = checker.check(config.versionCode, Build.VERSION.SDK_INT)
         settings.setLastUpdateCheck(clock.now().toEpochMilli())
         return when (result) {

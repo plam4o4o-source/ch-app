@@ -1561,6 +1561,21 @@ S.update(_W26_MY)
 S.update(_W27_HOURS)
 S.update(_W27_JOIN)
 S.update(_W28_NAMEDAYS)
+# Вълна 30 „logic“: „в ремонт“ (режимът „поддръжка“ на сайта, /data/maintenance.json) и „Последна
+# синхронизация: преди 5 минути“ — от ресурсите на приложението (не на телефона, както DateUtils).
+_W30_LOGIC = {
+"error_maintenance_title": ("В ремонт", "Under maintenance"),
+"error_maintenance": ("Тази част от сайта на читалището временно е в ремонт. Опитай отново по-късно.", "This part of the community centre’s website is temporarily under maintenance. Please try again later."),
+"sync_just_now": ("току-що", "just now"),
+"sync_yesterday": ("вчера", "yesterday"),
+}
+_W30_LOGIC_P = {
+"sync_minutes_ago": (("преди %1$d минута", "преди %1$d минути"), ("%1$d minute ago", "%1$d minutes ago")),
+"sync_hours_ago": (("преди %1$d час", "преди %1$d часа"), ("%1$d hour ago", "%1$d hours ago")),
+"sync_days_ago": (("преди %1$d ден", "преди %1$d дни"), ("%1$d day ago", "%1$d days ago")),
+}
+S.update(_W30_LOGIC)
+P.update(_W30_LOGIC_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

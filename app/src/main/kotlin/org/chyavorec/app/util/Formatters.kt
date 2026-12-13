@@ -1,7 +1,6 @@
 package org.chyavorec.app.util
 
 import android.content.Context
-import android.text.format.DateUtils
 import org.chyavorec.app.R
 import org.chyavorec.core.BulgarianDates
 import org.chyavorec.core.FileSize
@@ -10,6 +9,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 
 object Formatters {
@@ -64,10 +64,27 @@ object Formatters {
     fun millisDayMonth(context: Context, millis: Long?): String? =
         millis?.let { dayMonth(context, Instant.ofEpochMilli(it).atZone(sofia).toLocalDate()) }
 
-    /** „преди 5 минути“ / „вчера“ — за „Последна синхронизация“. */
-    fun relative(context: Context, instant: Instant?, now: Long = System.currentTimeMillis()): String {
+    /**
+     * „преди 5 минути“ / „вчера“ — за „Последна синхронизация“. От ресурсите на [context] (езикът
+     * на приложението), не от DateUtils — той следва езика на телефона: английски интерфейс на
+     * български телефон би показал „Last synced: преди 5 минути“. „Вчера“ и дните — по календарния
+     * ден на телефона ([zone]); над седмица — кратката дата.
+     */
+    fun relative(context: Context, instant: Instant?, now: Long = System.currentTimeMillis(), zone: ZoneId = ZoneId.systemDefault()): String {
         if (instant == null) return context.getString(R.string.sync_never)
-        return DateUtils.getRelativeTimeSpanString(instant.toEpochMilli(), now, DateUtils.MINUTE_IN_MILLIS).toString()
+        val res = context.resources
+        val minutes = ((now - instant.toEpochMilli()) / 60_000L).coerceAtLeast(0L)
+        val hours = minutes / 60
+        val days = ChronoUnit.DAYS.between(instant.atZone(zone).toLocalDate(), Instant.ofEpochMilli(now).atZone(zone).toLocalDate())
+        fun plural(id: Int, n: Long) = n.toInt().let { res.getQuantityString(id, it, it) }
+        return when {
+            minutes < 1 -> res.getString(R.string.sync_just_now)
+            minutes < 60 -> plural(R.plurals.sync_minutes_ago, minutes)
+            hours < 24 -> plural(R.plurals.sync_hours_ago, hours)
+            days <= 1 -> res.getString(R.string.sync_yesterday)
+            days < 7 -> plural(R.plurals.sync_days_ago, days)
+            else -> shortDate(context, instant.atZone(zone).toLocalDate())
+        }
     }
 
     /**
@@ -87,6 +104,6 @@ object Formatters {
 
     fun dateTime(context: Context, instant: Instant): String {
         val z = instant.atZone(sofia)
-        return date(context, z.toLocalDate()) + ", " + "%02d:%02d".format(z.hour, z.minute)
+        return date(context, z.toLocalDate()) + ", " + String.format(Locale.ROOT, "%02d:%02d", z.hour, z.minute)
     }
 }

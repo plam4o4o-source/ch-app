@@ -197,9 +197,16 @@ class AppContainer(
     )
 
     val siteService by lazy { ChyavorecSiteService(http, config.siteBaseUrl, clock, fallbackContacts) }
+    /**
+     * Каталогът (katalog.json — няколко MB) — без общия timeout на [okHttp] (45 s за цялата заявка
+     * с тялото): по бавна мрежа свалянето трае повече и се прекъсваше всеки път. Спрялата връзка
+     * все пак се прекъсва от readTimeout (30 s без байт). HTTP кешът и връзките са общи с [okHttp].
+     */
+    internal val catalogOkHttp by lazy { okHttp.newBuilder().callTimeout(0, TimeUnit.SECONDS).build() }
+    private val catalogHttp by lazy { HttpFetcher(catalogOkHttp, userAgent) }
     val catalogService by lazy {
         GitHubCatalogService(
-            http, config.catalogUrls, legacyUrls = config.catalogLegacyUrls,
+            catalogHttp, config.catalogUrls, legacyUrls = config.catalogLegacyUrls,
             legacyCacheEvicted = object : GitHubCatalogService.LegacyCacheFlag {
                 override suspend fun isSet() = settings.catalogHttpCacheEvicted()
                 override suspend fun set() = settings.setCatalogHttpCacheEvicted()

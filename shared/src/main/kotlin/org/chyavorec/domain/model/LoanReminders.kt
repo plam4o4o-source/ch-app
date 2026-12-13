@@ -54,8 +54,12 @@ object LoanReminderPlan {
      * тепърва ще отвори този ден (сутринта преди отваряне); ако вече е затворила за деня —
      * при отварянето (не по-рано от [QUIET_UNTIL]). В почивен ден и без работно време — [REMIND_AT].
      */
-    fun remindTime(day: DayOfWeek, hours: OpeningHours?): LocalTime {
-        val intervals = hours?.intervalsOn(day).orEmpty()
+    fun remindTime(day: DayOfWeek, hours: OpeningHours?): LocalTime = remindTime(hours?.intervalsOn(day).orEmpty())
+
+    /** Същото за конкретна дата: в официален празник библиотеката не работи — [REMIND_AT]. */
+    fun remindTime(date: LocalDate, hours: OpeningHours?): LocalTime = remindTime(hours?.intervalsOn(date).orEmpty())
+
+    private fun remindTime(intervals: List<OpenInterval>): LocalTime {
         if (intervals.isEmpty() || intervals.any { REMIND_AT < it.until }) return REMIND_AT
         return maxOf(intervals.first().from, QUIET_UNTIL)
     }
@@ -73,7 +77,7 @@ object LoanReminderPlan {
     /** Моментът за [kind] или `null`, ако вече е късно (или би паднал в тихите часове). */
     fun at(kind: LoanReminderKind, dueOn: LocalDate, now: Instant, zone: ZoneId = ZONE, hours: OpeningHours? = null): Instant? {
         val day = dayOf(kind, dueOn)
-        val planned = day.atTime(remindTime(day.dayOfWeek, hours)).atZone(zone).toInstant()
+        val planned = day.atTime(remindTime(day, hours)).atZone(zone).toInstant()
         val local = now.atZone(zone)
         val result = when {
             planned.isAfter(now) -> planned
