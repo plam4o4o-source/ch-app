@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
@@ -31,7 +33,6 @@ import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +61,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.BookmarkIcon
@@ -176,10 +178,13 @@ private fun ActionLabel(icon: @Composable () -> Unit, text: String, color: Color
         icon()
         Spacer(Modifier.width(8.dp))
         val twoLines = LocalDensity.current.fontScale >= 1.3f
-        Text(
-            text, style = MaterialTheme.typography.labelLarge, color = color,
-            textAlign = if (twoLines) TextAlign.Center else TextAlign.Unspecified,
+        val style = MaterialTheme.typography.labelLarge
+        // Смалява се най-много до 0.8× (както беше хапчето „Искам да прочета“): на един ред
+        // разредката иначе може да пренесе последната буква и надписът да се отреже.
+        BasicText(
+            text, style = style.copy(color = color, textAlign = if (twoLines) TextAlign.Center else TextAlign.Unspecified),
             maxLines = if (twoLines) 2 else 1, overflow = TextOverflow.Ellipsis,
+            autoSize = TextAutoSize.StepBased(minFontSize = style.fontSize * 0.8f, maxFontSize = style.fontSize, stepSize = 0.25.sp),
             modifier = if (spoken) Modifier else Modifier.clearAndSetSemantics { },
         )
     }
