@@ -82,6 +82,15 @@ import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.sectionTitle
 import org.chyavorec.app.util.Intents
 import org.chyavorec.app.ui.theme.AppMotion
+import org.chyavorec.app.ui.theme.ShevitsaMotif
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.unit.Constraints
+import kotlin.math.roundToInt
 
 /** Едно поле отстрани за всички екрани (заглавки на раздели, ленти, карти). */
 val ScreenGutter = 16.dp
@@ -235,6 +244,106 @@ fun BackTopBar(
         ),
     )
 }
+
+/** Под този мащаб на шрифта вътрешните екрани са с голямо заглавие (по-едрият — с малката лента). */
+internal const val LARGE_TITLE_MAX_FONT_SCALE = 1.5f
+
+/** Най-ниският прозорец с голямо заглавие (телефон хоризонтално и разделен екран — малката лента). */
+internal val LargeTitleMinWindowHeight = 560.dp
+
+/**
+ * Поведението на голямото заглавие ([LargeTitleTopBar]): свива се в малката лента при превъртане
+ * надолу и се разгъва отново едва в началото на съдържанието (exitUntilCollapsed). `null` — без
+ * голямо заглавие: при много едър шрифт и в нисък прозорец (хоризонтално) — там то би изяло екрана.
+ * Свързва се със съдържанието с [largeTitleScroll].
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun rememberLargeTitleBehavior(): TopAppBarScrollBehavior? {
+    val large = LocalDensity.current.fontScale < LARGE_TITLE_MAX_FONT_SCALE && windowHeight() >= LargeTitleMinWindowHeight
+    return if (large) TopAppBarDefaults.exitUntilCollapsedScrollBehavior() else null
+}
+
+/**
+ * Свързва превъртащото се съдържание с голямото заглавие. Слага се на самия списък/колона (вътре в
+ * „дръпни за опресняване“): заглавието се разгъва първо, а чак после се дърпа опресняването.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+fun Modifier.largeTitleScroll(behavior: TopAppBarScrollBehavior?): Modifier =
+    if (behavior == null) this else nestedScroll(behavior.nestedScrollConnection)
+
+/**
+ * Заглавката на вътрешен екран с голямо заглавие (вълна 31): отгоре — малката лента ([BackTopBar])
+ * само със „Назад“ и действията, под нея — заглавието с Cormorant и шевица под него. При превъртане
+ * голямата част се прибира (височината ѝ следва [behavior] — само в layout, без рекомпозиция на
+ * кадър), заглавието изсветлява, а щом е почти прибрана, името се появява в малката лента. TalkBack
+ * чете едно от двете заглавия — видимото. [behavior] `null` — само малката лента ([BackTopBar]).
+ * Отстъпите за изрязването на камерата (appBarWindowInsets) важат и за голямата част.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LargeTitleTopBar(
+    title: String,
+    onBack: () -> Unit,
+    behavior: TopAppBarScrollBehavior?,
+    actions: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit = {},
+) {
+    if (behavior == null) {
+        BackTopBar(title, onBack, actions = actions)
+        return
+    }
+    val state = behavior.state
+    val collapsed by remember(state) { derivedStateOf { state.collapsedFraction > LARGE_TITLE_SWAP } }
+    val line = MaterialTheme.colorScheme.outlineVariant
+    val gold = LocalExtendedColors.current.gold
+    Column(
+        Modifier.background(MaterialTheme.colorScheme.surface).drawWithContent {
+            drawContent()
+            // Тънка черта под прибраната лента — съдържанието минава под нея.
+            val f = state.collapsedFraction
+            if (f > 0f) drawRect(line.copy(alpha = line.alpha * f), topLeft = androidx.compose.ui.geometry.Offset(0f, size.height - 1.dp.toPx()),
+                size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx()))
+        },
+    ) {
+        BackTopBar(title, onBack, actions = actions, titleShown = collapsed)
+        Box(
+            Modifier.fillMaxWidth().clipToBounds().layout { measurable, constraints ->
+                val p = measurable.measure(constraints.copy(minHeight = 0, maxHeight = Constraints.Infinity))
+                val limit = -p.height.toFloat()
+                if (state.heightOffsetLimit != limit) state.heightOffsetLimit = limit
+                val h = (p.height + state.heightOffset).roundToInt().coerceIn(0, p.height)
+                layout(p.width, h) {
+                    p.placeRelativeWithLayer(0, h - p.height) {
+                        // Изсветлява по-бързо, отколкото се прибира — при половин свиване вече го няма.
+                        alpha = (1f - state.collapsedFraction * 1.6f).coerceIn(0f, 1f)
+                    }
+                }
+            },
+        ) {
+            Column(
+                Modifier.fillMaxWidth()
+                    .windowInsetsPadding(appBarWindowInsets().only(WindowInsetsSides.Horizontal))
+                    .padding(start = ScreenGutter + 4.dp, end = ScreenGutter, top = 4.dp, bottom = 10.dp)
+                    .then(if (collapsed) Modifier.clearAndSetSemantics { } else Modifier),
+            ) {
+                Text(
+                    title, style = MaterialTheme.typography.displayMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    color = LocalExtendedColors.current.heading.takeIf { it.isSpecified } ?: MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.semantics { heading() },
+                )
+                // Подгъвът — шевица под заглавието (ромбове в приглушено злато, като знака за край на страница).
+                ShevitsaStrip(
+                    ShevitsaMotif.RHOMBUS, gold.copy(alpha = LARGE_TITLE_HEM_ALPHA),
+                    Modifier.padding(top = 8.dp).fillMaxWidth().height(9.dp),
+                )
+            }
+        }
+    }
+}
+
+/** От тази част на свиването името е в малката лента (и за TalkBack), а не в голямото заглавие. */
+private const val LARGE_TITLE_SWAP = 0.85f
+private const val LARGE_TITLE_HEM_ALPHA = 0.6f
 
 /**
  * Заглавка на основните раздели: логото + името на раздела + търсене вдясно —

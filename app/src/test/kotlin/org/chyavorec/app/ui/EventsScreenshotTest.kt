@@ -11,6 +11,7 @@ import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
@@ -250,7 +251,8 @@ class EventsScreenshotTest {
     @Config(qualifiers = "en-w411dp-h1100dp-xhdpi")
     @Test fun calendarSegmentEnglishDark() {
         launch(ThemeMode.DARK, deepLink = "events")
-        waitFor("DEC")
+        // Вълна 31: списъкът е по месеци — заглавката на първия месец („October 2026“; в значките — денят от седмицата).
+        compose.waitUntil(15_000) { compose.onAllNodes(isHeading() and hasText(" 2026", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         shown("News and events")
         compose.onAllNodes(hasText("Calendar") and isSelectable()).onFirst().assertIsSelected()
         shot("85-events-segment-en-dark")

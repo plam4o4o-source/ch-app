@@ -637,6 +637,16 @@ private val LocalNavController = staticCompositionLocalOf<NavController?> { null
 private fun tabIndex(route: String?): Int = TopTab.entries.indexOfFirst { it.route == route }
 
 /**
+ * Прегледът на снимки изплува и изчезва (черният фон); снимката от албум „прелита“ отделно, като общ
+ * елемент. И при намалено движение — избледняването не е движение. [linear] — за жеста „назад“
+ * (следва пръста равномерно).
+ */
+private fun viewerFadeIn(duration: Int): EnterTransition = fadeIn(tween(duration, easing = LinearOutSlowInEasing))
+
+private fun viewerFadeOut(duration: Int, linear: Boolean = false): ExitTransition =
+    fadeOut(tween(duration, easing = if (linear) LinearEasing else FastOutLinearInEasing))
+
+/**
  * Посоката при смяна на раздел (+1 — към раздел вдясно, −1 — вляво), или null,
  * ако преходът не е между два раздела (тогава важат push/pop преходите).
  */
@@ -647,6 +657,8 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabDirection(): In
     return if (to > from) 1 else -1
 }
 
+// ExitTransition.KeepUntilTransitionsFinished: екранът под прегледа на снимки остава, докато трае преходът.
+@OptIn(androidx.compose.animation.ExperimentalAnimationApi::class)
 @Composable
 private fun AppNavHost(
     nav: NavHostController,
@@ -719,7 +731,10 @@ private fun AppNavHost(
         startDestination = Routes.HOME,
         enterTransition = {
             val dir = tabDirection()
-            if (reduced) EnterTransition.None
+            // Прегледът на снимки: черният фон изплува над екрана отдолу (той остава), а снимката
+            // „израства“ от плочката си (общ елемент); при намалено движение — само изплуването.
+            if (targetState.destination.route == Routes.VIEWER) viewerFadeIn(dur)
+            else if (reduced) EnterTransition.None
             else if (dir != null) axisEnter(dir)
             else if (targetState.destination.route in topLevelRoutes) fadeIn(tween(dur)) + scaleIn(tween(dur), initialScale = 0.98f)
             else if (targetState.destination.route in detailRoutes) fadeIn(detailSpring) + scaleIn(detailSpring, initialScale = 0.96f)
@@ -727,7 +742,8 @@ private fun AppNavHost(
         },
         exitTransition = {
             val dir = tabDirection()
-            if (reduced) ExitTransition.None
+            if (targetState.destination.route == Routes.VIEWER) ExitTransition.KeepUntilTransitionsFinished
+            else if (reduced) ExitTransition.None
             else if (dir != null) axisExit(dir)
             else fadeOut(tween(dur / 2))
         },
@@ -735,14 +751,17 @@ private fun AppNavHost(
         // плъзгане, а текущият се смалява и излиза надясно. Между раздели — оста X.
         popEnterTransition = {
             val dir = tabDirection()
-            if (reduced) EnterTransition.None
+            // Под затварящия се преглед екранът е на мястото си — снимката се прибира в плочката си.
+            if (initialState.destination.route == Routes.VIEWER) EnterTransition.None
+            else if (reduced) EnterTransition.None
             else if (dir != null) axisEnter(dir)
             else if (initialState.destination.route in topLevelRoutes) fadeIn(tween(dur))
             else fadeIn(tween(dur)) + scaleIn(tween(dur), initialScale = 0.9f) + slideInHorizontally(tween(dur)) { -it / 10 }
         },
         popExitTransition = {
             val dir = tabDirection()
-            if (reduced) ExitTransition.None
+            if (initialState.destination.route == Routes.VIEWER) viewerFadeOut(dur)
+            else if (reduced) ExitTransition.None
             else if (dir != null) axisExit(dir)
             else if (initialState.destination.route in topLevelRoutes) fadeOut(tween(dur / 2)) + scaleOut(targetScale = 0.98f)
             else slideOutHorizontally(tween(dur)) { it / 10 } + scaleOut(tween(dur), targetScale = 0.9f) + fadeOut(tween(dur))
@@ -753,12 +772,16 @@ private fun AppNavHost(
         // предишният се плъзга отдолу. Избледняването е в края — след потвърждаване.
         predictivePopEnterTransition = { edge ->
             val dir = if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1
-            if (reduced) EnterTransition.None
+            // Прегледът на снимки: жестът превърта прехода — снимката се прибира, а черното изсветлява.
+            if (initialState.destination.route == Routes.VIEWER) EnterTransition.None
+            else if (reduced) EnterTransition.None
             else slideInHorizontally(tween(dur, easing = LinearEasing)) { -dir * it / 8 } + fadeIn(tween(dur / 2, easing = LinearEasing), initialAlpha = 0.6f)
         },
         predictivePopExitTransition = { edge ->
             val dir = if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1
-            if (reduced) ExitTransition.None
+            // Черното изсветлява през целия жест (колкото трае пружината на снимката), не само в началото му.
+            if (initialState.destination.route == Routes.VIEWER) viewerFadeOut(AppMotion.LongMs, linear = true)
+            else if (reduced) ExitTransition.None
             else scaleOut(tween(dur, easing = LinearEasing), targetScale = 0.9f) +
                 slideOutHorizontally(tween(dur, easing = LinearEasing)) { dir * it / 20 } +
                 fadeOut(tween(dur / 3, delayMillis = dur * 2 / 3, easing = LinearEasing))
@@ -856,6 +879,8 @@ private fun AppNavHost(
         }
         screen(
             Routes.VIEWER,
+            // Без заоблените ъгли и подгъва на „картата“: прегледът само изплува и изчезва.
+            card = false,
             arguments = listOf(
                 navArgument("album") { type = NavType.StringType; defaultValue = "" },
                 navArgument("index") { type = NavType.IntType; defaultValue = 0 },
@@ -948,13 +973,17 @@ private fun DetailIntoPane(nav: NavController, entry: NavBackStackEntry, route: 
 private fun NavGraphBuilder.screen(
     route: String,
     arguments: List<NamedNavArgument> = emptyList(),
+    /** false — екранът не става „карта“ със заоблени ъгли и подгъв при излизане (прегледът на снимки). */
+    card: Boolean = true,
     content: @Composable AnimatedContentScope.(NavBackStackEntry) -> Unit,
 ) = composable(route, arguments) { entry ->
     val reduced = rememberReducedMotion()
+    // Без „карта“ (прегледът на снимки) — ъглите остават прави и без подгъв, както при намалено движение.
+    val flat = reduced || !card
     val corner = transition.animateDp(
-        transitionSpec = { if (reduced) snap() else tween(AppMotion.MediumMs) },
+        transitionSpec = { if (flat) snap() else tween(AppMotion.MediumMs) },
         label = "screen-corner",
-    ) { state -> if (state == EnterExitState.Visible || reduced) 0.dp else 28.dp }
+    ) { state -> if (state == EnterExitState.Visible || flat) 0.dp else 28.dp }
     // Подгъв от бодове по ръба при излизане с жест „назад“ (Android 14+, вж. Hem.kt).
     val hem = remember { HemState() }
     Box(
@@ -968,7 +997,7 @@ private fun NavGraphBuilder.screen(
             }
         }.stitchedHem(
             hem,
-            progress = { if (reduced) 0f else corner.value.value / 28f },
+            progress = { if (flat) 0f else corner.value.value / 28f },
             leaving = { transition.targetState == EnterExitState.PostExit },
             // Жестът държи прехода „на пауза“ (не тече анимация); след пускането анимацията тече, но подгъвът остава.
             seeking = { !transition.isRunning },

@@ -292,6 +292,8 @@
     <string name="error_unauthorized">Your session has expired. Please sign in again.</string>
     <string name="event_add_calendar">Add to calendar</string>
     <string name="event_countdown_today">today</string>
+    <string name="event_hint_today">today</string>
+    <string name="event_hint_tomorrow">tomorrow</string>
     <string name="event_month_only">%1$s — day not announced</string>
     <string name="event_no_date">Date not announced</string>
     <string name="event_open_map">show the place on the map</string>
@@ -434,6 +436,12 @@
     <string name="home_rank_place">Number %1$d</string>
     <string name="home_search_hint">Search books, news, events…</string>
     <string name="home_upcoming">Upcoming events</string>
+    <string name="hours_holiday_cell">holiday</string>
+    <string name="hours_holiday_note">Today is a public holiday — the community centre and the library are closed.</string>
+    <string name="hours_range_cd">%1$s to %2$s</string>
+    <string name="hours_row_cd">%1$s — %2$s: %3$s; %4$s: %5$s</string>
+    <string name="hours_today">today</string>
+    <string name="hours_today_day_cd">%1$s, today</string>
     <string name="hub_pane_hint">Pick a section on the left — it opens here.</string>
     <string name="hub_pane_hint_my">Pick a section on the left — your card and books open here.</string>
     <string name="ics_copy_link">Copy link</string>
@@ -1312,9 +1320,17 @@
         <item quantity="one">%1$d day ago</item>
         <item quantity="other">%1$d days ago</item>
     </plurals>
+    <plurals name="event_hint_in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
     <plurals name="event_in_days">
         <item quantity="one">in %1$d day</item>
         <item quantity="other">in %1$d days</item>
+    </plurals>
+    <plurals name="events_month_count">
+        <item quantity="one">%1$d event</item>
+        <item quantity="other">%1$d events</item>
     </plurals>
     <plurals name="history_year_count">
         <item quantity="one">%1$d book</item>

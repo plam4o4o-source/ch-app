@@ -1,5 +1,8 @@
 package org.chyavorec.app.ui.screens.site
 
+import org.chyavorec.app.ui.components.LargeTitleTopBar
+import org.chyavorec.app.ui.components.largeTitleScroll
+import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import androidx.compose.foundation.clickable
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
@@ -49,7 +52,6 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.navigation.Routes
-import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.StateContent
@@ -80,7 +82,8 @@ fun DocumentsScreen(onBack: () -> Unit, openLink: (String) -> Unit, navigate: (S
         }
     }
     var tab by rememberSaveable { mutableIntStateOf(0) }
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.documents_title), onBack) }) { padding ->
+    val titleBar = rememberLargeTitleBehavior()
+    Scaffold(topBar = { LargeTitleTopBar(stringResource(R.string.documents_title), onBack, titleBar) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             PrimaryTabRow(selectedTabIndex = tab) {
                 Tab(tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.documents_tab_docs)) },
@@ -101,7 +104,7 @@ fun DocumentsScreen(onBack: () -> Unit, openLink: (String) -> Unit, navigate: (S
                     val docs = remember(all) { all.distinctBy { it.id } }
                     // Разделът на документа е от сайта — на английски познатите се превеждат.
                     val labels = rememberDataLabels()
-                    LazyColumn(contentPadding = PaddingValues(bottom = 8.dp)) {
+                    LazyColumn(Modifier.largeTitleScroll(titleBar), contentPadding = PaddingValues(bottom = 8.dp)) {
                         item { SyncBanner(state.fromCache, state.syncedAt, state.refreshError) }
                         itemsIndexed(docs, key = { _, d -> d.id + tab }) { i, d ->
                             AppListItem(

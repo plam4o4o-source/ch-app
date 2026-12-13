@@ -402,7 +402,8 @@ class LargeFontScreenshotTest {
     @Config(qualifiers = "en-w411dp-h1100dp-xhdpi")
     @Test fun eventsEnglish() {
         launch(fontScale = 1f, deepLink = "events")
-        waitFor("DEC")
+        // Вълна 31: списъкът е по месеци — заглавката на първия месец („October 2026“; в значките — денят от седмицата).
+        compose.waitUntil(15_000) { compose.onAllNodes(isHeading() and hasText(" 2026", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         shot("65-events-en")
     }
 }
