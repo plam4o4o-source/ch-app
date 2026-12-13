@@ -505,7 +505,13 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                     val jumps = remember { Channel<Int>(Channel.CONFLATED) }
                                     LaunchedEffect(jumps, listState) {
                                         jumps.receiveAsFlow().collectLatest { position ->
-                                            if (vm.showThrough(position)) listState.scrollToItem(position + 1)
+                                            if (!vm.showThrough(position)) return@collectLatest
+                                            // Дочетените редове влизат в списъка със следващата композиция — превърта се
+                                            // едва когато са в него (иначе скокът спира в края на старата страница).
+                                            kotlinx.coroutines.withTimeoutOrNull(JUMP_WAIT_MS) {
+                                                androidx.compose.runtime.snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > position + 1 }
+                                            }
+                                            listState.scrollToItem(position + 1)
                                         }
                                     }
                                     AlphabetScrubber(
@@ -547,6 +553,9 @@ fun CatalogScreen(navigate: (String) -> Unit) {
 internal const val RETURN_FIRST = 0
 internal const val RETURN_HALF = 1
 internal const val RETURN_ALL = 2
+
+/** Колко най-много чака скокът на показалеца дочетените редове да влязат в списъка. */
+private const val JUMP_WAIT_MS = 2_000L
 
 /**
  * Списъкът с резултатите в каталога. Прескача се цял, когато страницата е същата (нова заявка със
