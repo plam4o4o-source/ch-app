@@ -1,21 +1,15 @@
 package org.chyavorec.app.ui.screens.my
 
-import org.chyavorec.app.ui.components.PillToggle
 import android.content.res.Resources
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.AnimationSpec
-import androidx.compose.animation.core.snap
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -32,7 +26,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Bookmark
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DeleteSweep
@@ -40,7 +33,6 @@ import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.NotificationsActive
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.NotificationsOff
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -69,37 +61,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.isSpecified
-import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.LocalTextStyle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
@@ -133,9 +106,6 @@ import org.chyavorec.app.ui.components.coverGridFits
 import org.chyavorec.app.ui.components.windowHeight
 import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.components.bookCoverShared
-import org.chyavorec.app.ui.components.BookmarkIcon
-import org.chyavorec.app.ui.components.HapticSignature
-import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.settings.NotificationAccess
 import org.chyavorec.app.ui.screens.settings.notificationStatus
@@ -521,142 +491,10 @@ class BookWantToReadViewModel(private val inv: Long, private val c: AppContainer
 }
 
 @Composable
-private fun bookWantToReadViewModel(inv: Long): BookWantToReadViewModel = appViewModel(key = "want-$inv") { BookWantToReadViewModel(inv, it) }
-
-/**
- * Отметката „Искам да прочета“ на страницата на книгата (запълнена — в списъка е): хапче като
- * другите бутони ([PillToggle]), за TalkBack — избираема, както беше чипът.
- */
-@Composable
-fun WantToReadToggle(book: CatalogBook, snackbar: SnackbarHostState, modifier: Modifier = Modifier) {
-    val vm = bookWantToReadViewModel(book.inv)
-    val saved by vm.saved.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
-    val resources = LocalResources.current
-    val haptic = LocalHapticFeedback.current
-    val success = rememberSuccessFeedback(HapticSignature.STITCH)
-    PillToggle(
-        selected = saved != null,
-        onClick = {
-            // Добавянето е успех — вибрацията (и конфетито) идват, щом книгата е записана.
-            if (saved != null) haptic.performHapticFeedback(HapticFeedbackType.ToggleOff)
-            vm.toggle(book) { removed ->
-                if (removed == null) success()
-                scope.launch {
-                    snackbar.currentSnackbarData?.dismiss()
-                    if (removed == null) {
-                        snackbar.showSnackbar(resources.getString(R.string.want_added))
-                    } else if (snackbar.showUndo(resources.getString(R.string.want_removed, removed.title), resources)) {
-                        vm.restore(removed)
-                    }
-                }
-            }
-        },
-        label = {
-            // На един ред (смалява се до 0.8×): до корицата на тесен телефон (360 dp) иначе се пренася.
-            // При едър шрифт (≥ 1.3) — до два реда по думи, вместо „Искам да проче…“.
-            val style = LocalTextStyle.current
-            val max = if (style.fontSize.isSpecified) style.fontSize else 14.sp
-            BasicText(
-                stringResource(R.string.want_title), style = style.copy(color = LocalContentColor.current),
-                maxLines = if (LocalDensity.current.fontScale >= 1.3f) 2 else 1, overflow = TextOverflow.Ellipsis,
-                autoSize = TextAutoSize.StepBased(minFontSize = max * 0.8f, maxFontSize = max, stepSize = 0.25.sp),
-            )
-        },
-        leadingIcon = {
-            // Панделката „пада“ при запазване (вж. BookmarkIcon).
-            BookmarkIcon(
-                saved != null, contentDescription = null, tint = LocalContentColor.current,
-                modifier = Modifier.size(18.dp),
-                savedIcon = Icons.Outlined.Bookmark, unsavedIcon = Icons.Outlined.BookmarkBorder,
-            )
-        },
-        modifier = modifier,
-    )
-}
-
-/**
- * „Кажи ми, когато е на рафта“ — за книга, която не е на рафта (до „Попитай библиотеката“).
- * Превключвател (за TalkBack — „включено/изключено“): изключен — с контур, включен — тонален,
- * с „Ще ти кажем…“; изключването може да се отмени от снекбара. Името за екранния четец е
- * едно и също („Кажи ми…“) — състоянието казва Switch, не смененият надпис.
- * [onlyWhileOn] — само ако известието вече е включено (друг екземпляр е на рафта, но
- * включеното известие трябва да може да се изключи и оттук); след изключване остава до излизане.
- */
-@Composable
-fun NotifyWhenAvailableButton(
-    book: CatalogBook,
-    snackbar: SnackbarHostState,
-    modifier: Modifier = Modifier,
-    onlyWhileOn: Boolean = false,
-) {
-    val vm = bookWantToReadViewModel(book.inv)
-    val saved by vm.saved.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
-    val resources = LocalResources.current
-    val haptic = LocalHapticFeedback.current
-    val requestNotify = rememberNotifyRequest(snackbar)
-    val on = saved?.notifyWhenAvailable == true
-    var wasOn by rememberSaveable(book.inv) { mutableStateOf(false) }
-    LaunchedEffect(on) { if (on) wasOn = true }
-    if (onlyWhileOn && !on && !wasOn) return
-    val reduced = rememberReducedMotion()
-    val colors = MaterialTheme.colorScheme
-    val colorSpec: AnimationSpec<Color> = if (reduced) snap() else AppMotion.defaultEffects()
-    // Цветовете се четат само при рисуване — преходът не прекомпозира бутона.
-    // Тоналните цветове на приложението (като [PillToggle]): златен контейнер, мастилен текст.
-    val container = animateColorAsState(if (on) colors.primaryContainer else colors.primaryContainer.copy(alpha = 0f), colorSpec, label = "notify-bg")
-    val content = animateColorAsState(if (on) colors.onPrimaryContainer else colors.primary, colorSpec, label = "notify-fg")
-    val border = animateColorAsState(if (on) colors.outline.copy(alpha = 0f) else colors.outline, colorSpec, label = "notify-border")
-    val label = stringResource(R.string.want_notify)
-    Row(
-        modifier
-            .heightIn(min = 48.dp)
-            .clip(CircleShape)
-            .drawBehind {
-                drawRect(container.value)
-                // Контур 1 dp по ръба (като border с CircleShape).
-                val w = 1.dp.toPx()
-                drawRoundRect(
-                    border.value, topLeft = Offset(w / 2, w / 2), size = Size(size.width - w, size.height - w),
-                    cornerRadius = CornerRadius((size.minDimension - w) / 2), style = Stroke(w),
-                )
-            }
-            .toggleable(value = on, role = Role.Switch) { turnOn ->
-                if (turnOn) {
-                    requestNotify { haptic.performHapticFeedback(HapticFeedbackType.ToggleOn); vm.setNotify(book, true) }
-                } else {
-                    haptic.performHapticFeedback(HapticFeedbackType.ToggleOff)
-                    val before = saved
-                    vm.setNotify(book, false)
-                    scope.launch {
-                        if (snackbar.showUndo(resources.getString(R.string.want_notify_unset), resources) && before != null) vm.restore(before)
-                    }
-                }
-            }
-            .semantics { contentDescription = label }
-            .padding(ButtonDefaults.ContentPadding),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        val textStyle = MaterialTheme.typography.labelLarge
-        AnimatedContent(on, transitionSpec = { stateChange(reduced) }, label = "notify") { isOn ->
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val icon = rememberVectorPainter(if (isOn) Icons.Outlined.NotificationsActive else Icons.Outlined.NotificationsNone)
-                Spacer(Modifier.size(ButtonDefaults.IconSize).drawBehind { with(icon) { draw(size, colorFilter = ColorFilter.tint(content.value)) } })
-                Spacer(Modifier.width(8.dp))
-                // Видимият надпис се сменя; екранният четец казва [label] и състоянието.
-                BasicText(
-                    stringResource(if (isOn) R.string.want_notify_on else R.string.want_notify),
-                    Modifier.clearAndSetSemantics { }, style = textStyle, color = { content.value },
-                )
-            }
-        }
-    }
-}
+internal fun bookWantToReadViewModel(inv: Long): BookWantToReadViewModel = appViewModel(key = "want-$inv") { BookWantToReadViewModel(inv, it) }
 
 /** Снекбар с „Отмени“ (както при махане от списъка); `true` — потребителят отмени. */
-private suspend fun SnackbarHostState.showUndo(message: String, resources: Resources): Boolean {
+internal suspend fun SnackbarHostState.showUndo(message: String, resources: Resources): Boolean {
     currentSnackbarData?.dismiss()
     return showSnackbar(message, actionLabel = resources.getString(R.string.want_undo), duration = SnackbarDuration.Long) == SnackbarResult.ActionPerformed
 }

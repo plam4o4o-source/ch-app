@@ -46,6 +46,7 @@
     <string name="article_gallery">Gallery</string>
     <string name="book_ask_body">Hello,\n\nI’d like to ask about this book:\n\nTitle: %1$s\nAuthor: %2$s\nCall number: %3$s\nInventory number: %4$s\n\n</string>
     <string name="book_ask_library">Ask the library</string>
+    <string name="book_ask_short">Ask</string>
     <string name="book_ask_subject">Book: %1$s</string>
     <string name="book_ask_text">This book isn’t on the shelf right now. Call or email the library to find out when it will be available.</string>
     <string name="book_availability_note">Availability comes from the library’s public catalogue (InvLib) and updates when the librarian saves changes. “Not on the shelf” means the item is on loan or temporarily unavailable.</string>
@@ -53,6 +54,7 @@
     <string name="book_department">Department</string>
     <string name="book_description">Description</string>
     <string name="book_details">Bibliographic details</string>
+    <string name="book_details_less">Show less</string>
     <string name="book_doc_type">Type</string>
     <string name="book_genre">Section</string>
     <string name="book_genre_udc">%1$s (UDC %2$s)</string>
@@ -64,12 +66,15 @@
     <string name="book_keywords">Keywords</string>
     <string name="book_language">Language</string>
     <string name="book_library">Library</string>
+    <string name="book_notify_short">Notify me</string>
+    <string name="book_notify_short_on">We’ll notify you</string>
     <string name="book_other_authors">Other authors</string>
     <string name="book_publisher">Publisher</string>
     <string name="book_same_author">By the same author</string>
     <string name="book_search_author">Find books by this author</string>
     <string name="book_status_as_of">Availability as of %1$s</string>
     <string name="book_status_now">Availability right now</string>
+    <string name="book_udc_short">UDC %1$s</string>
     <string name="book_year">Year</string>
     <string name="calendar_has_events">has events</string>
     <string name="calendar_month_empty">No events this month.</string>

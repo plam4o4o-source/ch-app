@@ -46,6 +46,7 @@
     <string name="article_gallery">Галерия</string>
     <string name="book_ask_body">Здравейте,\n\nИскам да попитам за книгата:\n\nЗаглавие: %1$s\nАвтор: %2$s\nСигнатура: %3$s\nИнвентарен номер: %4$s\n\n</string>
     <string name="book_ask_library">Попитай библиотеката</string>
+    <string name="book_ask_short">Попитай</string>
     <string name="book_ask_subject">Книга: %1$s</string>
     <string name="book_ask_text">Книгата сега не е на рафта. Обади се или пиши на библиотеката, за да разбереш кога ще е налична.</string>
     <string name="book_availability_note">Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна.</string>
@@ -53,6 +54,7 @@
     <string name="book_department">Отдел</string>
     <string name="book_description">Описание</string>
     <string name="book_details">Библиографски данни</string>
+    <string name="book_details_less">По-малко</string>
     <string name="book_doc_type">Вид</string>
     <string name="book_genre">Раздел</string>
     <string name="book_genre_udc">%1$s (УДК %2$s)</string>
@@ -64,12 +66,15 @@
     <string name="book_keywords">Ключови думи</string>
     <string name="book_language">Език</string>
     <string name="book_library">Библиотека</string>
+    <string name="book_notify_short">Кажи ми</string>
+    <string name="book_notify_short_on">Ще ти кажем</string>
     <string name="book_other_authors">Други автори</string>
     <string name="book_publisher">Издателство</string>
     <string name="book_same_author">От същия автор</string>
     <string name="book_search_author">Търси книги от автора</string>
     <string name="book_status_as_of">Наличност към %1$s</string>
     <string name="book_status_now">Наличност в момента</string>
+    <string name="book_udc_short">УДК %1$s</string>
     <string name="book_year">Година</string>
     <string name="calendar_has_events">има събития</string>
     <string name="calendar_month_empty">Няма събития през този месец.</string>

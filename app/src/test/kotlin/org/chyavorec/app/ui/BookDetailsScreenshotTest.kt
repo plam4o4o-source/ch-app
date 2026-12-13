@@ -2,7 +2,18 @@ package org.chyavorec.app.ui
 
 import android.app.Application
 import android.graphics.Bitmap
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.isToggleable
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -31,12 +42,15 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.Instant
+import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Страницата на книгата на тесен (320 dp) и обикновен (411 dp) телефон: на тесния „Искам да
- * прочета“ е под корицата, на цялата ширина (до нея се реже), на обикновения — до корицата;
- * редовете с данните са с един ритъм. Снимките — до тези на ScreenshotTest.
+ * Страницата на книгата (вълна 31: „най-важното — отпред“): наличността, отделът и лентата
+ * „година · сигнатура · раздел · език“ до корицата/под нея, едно главно действие на цялата ширина,
+ * под него — свързаната двойка „Попитай“ + „Кажи ми“ (една до друга; при 2× на тесен телефон —
+ * една под друга), таблицата — свита до три реда с „Всички“. Тесен (320/360 dp), обикновен
+ * (411 dp) телефон и таблет; светла и тъмна тема; 2× шрифт. Снимките — до тези на ScreenshotTest.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -59,7 +73,18 @@ class BookDetailsScreenshotTest {
 
     @After fun stop() = server.shutdown()
 
-    private fun launch(mode: ThemeMode = ThemeMode.LIGHT) {
+    /** Мащабът на шрифта, както от системните настройки. */
+    @Composable
+    private fun FontScale(scale: Float, content: @Composable () -> Unit) {
+        val d = LocalDensity.current
+        CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = scale), content = content)
+    }
+
+    /**
+     * [inv] 302 — на рафта, с подзаглавие, издател, ключови думи и други екземпляри (всички редове);
+     * 136 — не е на рафта и друг екземпляр няма („Попитай“ + „Кажи ми“).
+     */
+    private fun launch(mode: ThemeMode = ThemeMode.LIGHT, inv: Long = 302, fontScale: Float = 1f) {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
             siteBaseUrl = base, catalogUrls = listOf("$base/katalog.json"), inflibApiUrl = "",
@@ -69,13 +94,14 @@ class BookDetailsScreenshotTest {
             ApplicationProvider.getApplicationContext(), config,
             FixedClock(Instant.parse("2026-09-26T10:00:00Z")), XorTestCipher(), OkHttpClient(),
         )
-        // Книга с подзаглавие, издател, ключови думи и други екземпляри — всички редове на данните.
         compose.setContent {
-            ChitalishteTheme(mode = mode) {
-                ChitalishteRoot(
-                    container, AppSettings(onboardingDone = true, introShown = true),
-                    MutableStateFlow("$base/elektronen-katalog#zapis=302"), showIntro = false,
-                )
+            FontScale(fontScale) {
+                ChitalishteTheme(mode = mode) {
+                    ChitalishteRoot(
+                        container, AppSettings(onboardingDone = true, introShown = true),
+                        MutableStateFlow("$base/elektronen-katalog#zapis=$inv"), showIntro = false,
+                    )
+                }
             }
         }
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("Сигнатура")).fetchSemanticsNodes().isNotEmpty() }
@@ -89,34 +115,122 @@ class BookDetailsScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    /** Бутонът „Искам да прочета“ — (лява, дясна) граница в dp. */
-    private fun wantToReadBounds(): Pair<Float, Float> {
-        val node = compose.onNode(hasText("Искам да прочета") and hasClickAction()).fetchSemanticsNode()
-        val density = node.layoutInfo.density.density
-        return node.boundsInRoot.left / density to node.boundsInRoot.right / density
+    private fun dp(matcher: SemanticsMatcher): androidx.compose.ui.geometry.Rect {
+        val node = compose.onAllNodes(matcher).onFirst().fetchSemanticsNode()
+        val d = node.layoutInfo.density.density
+        val r = node.boundsInRoot
+        return androidx.compose.ui.geometry.Rect(r.left / d, r.top / d, r.right / d, r.bottom / d)
+    }
+
+    private fun rootWidth() = compose.onRoot().fetchSemanticsNode().let { it.boundsInRoot.width / it.layoutInfo.density.density }
+
+    private val want = hasText("Искам да прочета") and hasClickAction()
+    private val ask = hasContentDescription("Попитай библиотеката") and hasClickAction()
+    private val notify = hasContentDescription("Кажи ми, когато е на рафта") and isToggleable()
+
+    private fun waitFor(matcher: SemanticsMatcher) =
+        compose.waitUntil(15_000) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+
+    /** Главното действие — на цялата ширина (с полетата 20 dp), под заглавката, не до корицата. */
+    private fun assertWantFullWidth() {
+        val r = dp(want)
+        val width = rootWidth()
+        assertTrue(r.left <= 21f && r.right >= width - 21f && r.right <= width, "„Искам да прочета“: ${r.left}..${r.right} в $width dp")
     }
 
     @Config(qualifiers = "bg-w320dp-h1400dp-xhdpi")
     @Test fun narrowPhoneStacksWantToReadUnderTheCover() {
         launch()
         shot("w24-book-320")
-        val (left, right) = wantToReadBounds()
-        val width = compose.onRoot().fetchSemanticsNode().let { it.boundsInRoot.width / it.layoutInfo.density.density }
-        // На цялата ширина (с полетата 20 dp), не до корицата — и не излиза вдясно.
-        assertTrue(left <= 21f && right >= width - 21f && right <= width, "„Искам да прочета“: $left..$right в $width dp")
+        assertWantFullWidth()
     }
 
-    @Test fun regularPhoneKeepsWantToReadBesideTheCover() {
+    @Test fun regularPhoneKeepsWantToReadFullWidth() {
         launch()
         shot("w24-book-411")
-        val (left, _) = wantToReadBounds()
-        // До корицата (124 dp + полета).
-        assertTrue(left > 150f, "„Искам да прочета“ започва от $left dp")
+        assertWantFullWidth()
+        // На рафта и без заявки: само главното действие — без „Попитай“ и „Кажи ми“.
+        assertTrue(compose.onAllNodes(ask).fetchSemanticsNodes().isEmpty(), "„Попитай“ при книга на рафта")
+        assertTrue(compose.onAllNodes(notify).fetchSemanticsNodes().isEmpty(), "„Кажи ми“ при книга на рафта")
+        assertEquals(1, compose.onAllNodes(want).fetchSemanticsNodes().size, "едно „Искам да прочета“")
     }
 
     @Config(qualifiers = "bg-w320dp-h1400dp-xhdpi")
     @Test fun narrowPhoneDark() {
         launch(ThemeMode.DARK)
         shot("w24-book-320-dark")
+    }
+
+    /** Не е на рафта: „Попитай“ и „Кажи ми“ — свързани, една до друга, под главното действие. */
+    @Test fun notOnShelfPairsAskAndNotify() {
+        launch(inv = 136)
+        waitFor(ask)
+        shot("w31-kniga-411")
+        assertWantFullWidth()
+        val a = dp(ask)
+        val n = dp(notify)
+        val w = dp(want)
+        assertTrue(a.top >= w.bottom, "двойката е под главното действие")
+        assertTrue(kotlin.math.abs(a.top - n.top) < 1f && n.left > a.right && n.left - a.right < 6f, "„Попитай“ ${a} и „Кажи ми“ ${n} — една до друга")
+        // Лентата с фактите и свитата таблица: издателството — да, инвентарният номер — след „Всички“.
+        assertTrue(compose.onAllNodes(hasText("Издателство")).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodes(hasText("Инвентарен номер")).fetchSemanticsNodes().isEmpty(), "таблицата не е свита")
+        // Клетката е един възел за TalkBack: етикетът и стойността.
+        val cell = compose.onAllNodes(hasText("Сигнатура") and hasText("3-К23")).fetchSemanticsNodes()
+        assertEquals(1, cell.size, "клетката „Сигнатура“ в лентата")
+        assertTrue(cell.single().config.contains(SemanticsProperties.Text))
+    }
+
+    @Test fun notOnShelfDark() {
+        launch(ThemeMode.DARK, inv = 136)
+        waitFor(ask)
+        shot("w31-kniga-411-dark")
+    }
+
+    /** „Всички“ разгъва цялата таблица (с инвентарния номер и библиотеката). */
+    @Test fun allDetailsExpandTheTable() {
+        launch(inv = 136)
+        waitFor(ask)
+        compose.onAllNodes(hasText("Всички") and hasClickAction()).onFirst().performScrollTo().performClick()
+        compose.waitUntil(5_000) { compose.onAllNodes(hasText("Инвентарен номер")).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(hasText("Инвентарен номер")).onFirst().performScrollTo()
+        shot("w31-kniga-411-all")
+        assertTrue(compose.onAllNodes(hasText("По-малко") and hasClickAction()).fetchSemanticsNodes().isNotEmpty())
+    }
+
+    /** 2× на тесен телефон: лентата е 2 × 2, двойката — една под друга, нищо не се къса насред дума. */
+    @Config(qualifiers = "bg-w360dp-h1600dp-xhdpi")
+    @Test fun largeFontNarrowStacksThePair() {
+        launch(inv = 136, fontScale = 2f)
+        waitFor(ask)
+        shot("w31-kniga-font2-360")
+        val a = dp(ask)
+        val n = dp(notify)
+        assertTrue(n.top >= a.bottom, "при 2× „Кажи ми“ ${n} е под „Попитай“ ${a}")
+        compose.assertNoMidWordBreak("Искам да прочета", maxLines = 2)
+        compose.assertNoMidWordBreak("Издателство", maxLines = 1)
+    }
+
+    @Config(qualifiers = "bg-w411dp-h1400dp-xhdpi")
+    @Test fun largeFont13() {
+        launch(inv = 136, fontScale = 1.3f)
+        waitFor(ask)
+        shot("w31-kniga-font13")
+        compose.assertNoMidWordBreak("Искам да прочета", maxLines = 2)
+    }
+
+    /** Таблет: книгата в десния панел до резултатите — същото подреждане. */
+    @Config(qualifiers = "bg-w1280dp-h800dp-land-hdpi")
+    @Test fun tabletPane() {
+        launch(inv = 136)
+        waitFor(ask)
+        shot("w31-kniga-tablet")
+    }
+
+    @Config(qualifiers = "bg-w1280dp-h800dp-land-hdpi")
+    @Test fun tabletPaneDark() {
+        launch(ThemeMode.DARK, inv = 136)
+        waitFor(ask)
+        shot("w31-kniga-tablet-dark")
     }
 }

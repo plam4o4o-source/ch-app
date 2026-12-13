@@ -160,7 +160,7 @@ class MainFlowsUiTest {
         waitForText("Други 5 екземпляра са на рафта")
         compose.onAllNodesWithText("Не е на рафта").onFirst().assertExists()
         compose.onAllNodesWithText("Искам да прочета", substring = true).onFirst().assertExists()
-        check(compose.onAllNodesWithText("Попитай библиотеката").fetchSemanticsNodes().isEmpty()) { "ask shown while copies are on the shelf" }
+        check(compose.onAllNodesWithContentDescription("Попитай библиотеката").fetchSemanticsNodes().isEmpty()) { "ask shown while copies are on the shelf" }
         check(compose.onAllNodesWithContentDescription("Кажи ми, когато е на рафта").fetchSemanticsNodes().isEmpty()) { "notify shown while copies are on the shelf" }
     }
 

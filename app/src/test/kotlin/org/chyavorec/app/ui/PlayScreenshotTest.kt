@@ -239,13 +239,13 @@ class PlayScreenshotTest {
     /** Книга, която не е на рафта: „Искам да прочета“ и „Кажи ми, когато е на рафта“. */
     @Test fun book() {
         launch(deepLink = "$SITE/elektronen-katalog#zapis=136")
-        // „Кажи ми“ е превключвател с име (не текст) — до него е „Попитай библиотеката“.
-        waitFor("Попитай библиотеката")
+        // „Кажи ми“ и „Попитай“ са бутони с пълно име за TalkBack (видимият надпис е краткият).
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("Попитай библиотеката")).fetchSemanticsNodes().isNotEmpty() }
         shown("Белият детството")
         shown("Не е на рафта")
         shown("Искам да прочета")
         compose.onAllNodes(hasContentDescription("Кажи ми, когато е на рафта")).onFirst().assertIsDisplayed()
-        // До корицата на 360 dp етикетът е на един ред (не „Искам да / прочета“).
+        // Главното действие е на цялата ширина — етикетът е на един ред (не „Искам да / прочета“).
         fits("Искам да прочета", maxLines = 1)
         shot("play-03-book")
     }
