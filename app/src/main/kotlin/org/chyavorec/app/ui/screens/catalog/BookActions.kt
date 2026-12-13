@@ -165,15 +165,22 @@ private fun animatedColors(container: Color, content: Color): Pair<Color, Color>
     return c to f
 }
 
-/** Иконата и надписът на бутон — центрирани, до два реда по думи при едър шрифт. */
+/**
+ * Иконата и надписът на бутон — центрирани, до два реда по думи при едър шрифт (тогава и
+ * подравнени в средата; на един ред — без, иначе оформлението „прелива“ фалшиво).
+ * [spoken] = false — надписът не е текст за TalkBack (бутонът има свое име).
+ */
 @Composable
-private fun ActionLabel(icon: @Composable () -> Unit, text: String, color: Color, modifier: Modifier = Modifier) {
+private fun ActionLabel(icon: @Composable () -> Unit, text: String, color: Color, modifier: Modifier = Modifier, spoken: Boolean = true) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
         icon()
         Spacer(Modifier.width(8.dp))
+        val twoLines = LocalDensity.current.fontScale >= 1.3f
         Text(
-            text, style = MaterialTheme.typography.labelLarge, color = color, textAlign = TextAlign.Center,
-            maxLines = if (LocalDensity.current.fontScale >= 1.3f) 2 else 1, overflow = TextOverflow.Ellipsis,
+            text, style = MaterialTheme.typography.labelLarge, color = color,
+            textAlign = if (twoLines) TextAlign.Center else TextAlign.Unspecified,
+            maxLines = if (twoLines) 2 else 1, overflow = TextOverflow.Ellipsis,
+            modifier = if (spoken) Modifier else Modifier.clearAndSetSemantics { },
         )
     }
 }
@@ -253,13 +260,14 @@ internal fun BookAskButton(onClick: () -> Unit, modifier: Modifier = Modifier, s
         icon = { Icon(Icons.Outlined.Call, null, tint = scheme.onPrimaryContainer, modifier = Modifier.size(18.dp)) },
         text = stringResource(R.string.book_ask_short),
         color = scheme.onPrimaryContainer,
+        spoken = false,
         modifier = modifier
             .heightIn(min = 48.dp)
             .clip(connectedShape(slot, checked = false, pressed = pressed))
             .background(scheme.primaryContainer)
             .clickable(interactionSource = interaction, indication = ripple(), role = Role.Button, onClick = onClick)
-            // Действието и ролята са от clickable (отвън); тук — само пълното име вместо краткия надпис.
-            .clearAndSetSemantics { contentDescription = name }
+            // Пълното име вместо краткия надпис (той не се чете отделно).
+            .semantics { contentDescription = name }
             .padding(horizontal = 16.dp, vertical = 8.dp),
     )
 }
@@ -331,7 +339,7 @@ internal fun BookNotifyButton(
                 },
                 text = stringResource(if (isOn) R.string.book_notify_short_on else R.string.book_notify_short),
                 color = content,
-                modifier = Modifier.clearAndSetSemantics { },
+                spoken = false,
             )
         }
     }
