@@ -780,7 +780,8 @@ private fun AppNavHost(
         },
         predictivePopExitTransition = { edge ->
             val dir = if (edge == BackEventCompat.EDGE_RIGHT) -1 else 1
-            if (initialState.destination.route == Routes.VIEWER) viewerFadeOut(dur, linear = true)
+            // Черното изсветлява през целия жест (колкото трае пружината на снимката), не само в началото му.
+            if (initialState.destination.route == Routes.VIEWER) viewerFadeOut(AppMotion.LongMs, linear = true)
             else if (reduced) ExitTransition.None
             else scaleOut(tween(dur, easing = LinearEasing), targetScale = 0.9f) +
                 slideOutHorizontally(tween(dur, easing = LinearEasing)) { dir * it / 20 } +

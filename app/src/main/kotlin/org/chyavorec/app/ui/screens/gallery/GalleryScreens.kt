@@ -245,15 +245,20 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
             val grid = rememberLazyGridState()
             // Изложбата е с ред „Дари спомен“ над снимките — индексът в мрежата е с едно напред.
             val first = if (name == DonateEntry.EXHIBITION_ALBUM) 1 else 0
-            // Връщане от прегледа, прелистен до друга снимка: ако плочката ѝ не се вижда, мрежата се
-            // превърта до нея веднага след първото разположение — снимката „се прибира“ в правилната
-            // плочка, а не изчезва (виж [ViewerReturn]).
+            // Връщане от прегледа, прелистен до друга снимка: видима плочка — снимката се прибира в нея;
+            // плочка извън видимото — мрежата се превърта до нея веднага след първото разположение, а
+            // прегледът само избледнява (миниатюрата ѝ може още да не е заредена — без „прелитане“ в
+            // празна плочка). Виж [ViewerReturn].
             val returning = remember { ViewerReturn.consume(name) }
+            var fadeOnly by remember { mutableStateOf<String?>(null) }
             LaunchedEffect(returning) {
                 val index = returning?.let { id -> photos.indexOfFirst { it.id == id } }?.takeIf { it >= 0 } ?: return@LaunchedEffect
                 val target = index + first
                 val layout = snapshotFlow { grid.layoutInfo }.first { it.totalItemsCount > 0 }
-                if (ViewerReturn.needsScroll(target, layout.visibleItemsInfo.map { it.index })) grid.scrollToItem(target)
+                if (ViewerReturn.needsScroll(target, layout.visibleItemsInfo.map { it.index })) {
+                    fadeOnly = returning
+                    grid.scrollToItem(target)
+                }
             }
             LazyVerticalGrid(GridCells.Adaptive(110.dp), state = grid, contentPadding = PaddingValues(4.dp)) {
                 // Изложбата: „Имаш стари снимки? Дари спомен“ — тихо, над снимките.
@@ -266,7 +271,9 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
                     PhotoTile(
                         p.thumbUrl, width = cell, contentDescription = p.title.ifBlank { stringResource(R.string.photo_n, i + 1) }, reload = reconnects,
                         // Плочката „израства“ в прегледа на цял екран и при „Назад“ се прибира обратно в нея.
-                        modifier = Modifier.aspectRatio(1f).padding(2.dp).sharedElementKey(galleryPhotoKey(p)).clip(RoundedCornerShape(6.dp)).clickable {
+                        modifier = Modifier.aspectRatio(1f).padding(2.dp)
+                            .then(if (p.id == fadeOnly) Modifier else Modifier.sharedElementKey(galleryPhotoKey(p)))
+                            .clip(RoundedCornerShape(6.dp)).clickable {
                             ViewerReturn.opened(name, p.id)
                             navigate(Routes.viewer(name, i))
                         },

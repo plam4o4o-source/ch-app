@@ -173,7 +173,7 @@ class GalleryOpenScreenshotTest {
         return texts.firstNotNullOfOrNull { counter.find(it)?.groupValues?.get(1)?.toIntOrNull() } ?: error("няма брояч: $texts")
     }
 
-    /** Прелистено далеч (плочката е била под видимото) — мрежата се превърта до нея, снимката се прибира там. */
+    /** Прелистено далеч (плочката е била под видимото) — мрежата се превърта до нея, а прегледът избледнява. */
     @Test fun farPhotoScrollsTheGridToItsTile() {
         launch()
         openAlbum()
@@ -210,7 +210,8 @@ class GalleryOpenScreenshotTest {
                 compose.runOnUiThread { back.dispatchOnBackProgressed(BackEventCompat(10f + 400f * at, 400f, at, BackEventCompat.EDGE_LEFT)) }
                 compose.mainClock.advanceTimeBy(16)
             }
-            compose.mainClock.advanceTimeBy(64)
+            // Навигацията превърта прехода в своя корутина — няколко кадъра, докато го настигне.
+            compose.mainClock.advanceTimeBy(250)
         }
         dragTo(0.3f)
         shot("w31-gallery-predictive-30")

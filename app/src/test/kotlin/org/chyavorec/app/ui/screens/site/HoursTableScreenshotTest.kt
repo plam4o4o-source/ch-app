@@ -92,6 +92,15 @@ class HoursTableScreenshotTest {
         shot("w31-hours-table-light")
     }
 
+    /** По-широк телефон (411 dp): пълните имена на дните. */
+    @Config(qualifiers = "bg-w411dp-h1500dp-xhdpi")
+    @Test fun tableWidePhone() {
+        render(wednesday)
+        waitForSpoken("от 08:00 до 16:30")
+        waitFor("Понеделник")
+        shot("w31-hours-table-411")
+    }
+
     @Test fun tableDark() {
         render(wednesday, ThemeMode.DARK)
         waitForSpoken("от 08:00 до 16:30")
