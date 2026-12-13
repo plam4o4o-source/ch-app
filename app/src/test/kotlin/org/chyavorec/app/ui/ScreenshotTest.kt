@@ -261,7 +261,7 @@ class ScreenshotTest {
         tab("Каталог")
         waitFor("резултата")
         tabSelected("Каталог")
-        shown("60 резултата", substring = true)
+        shown("26 резултата  ·  60 екземпляра", substring = true)
         // Първата книга от примерния каталог (по заглавие).
         shown("Джиан, Филип", substring = true)
         shot("03-catalog")
@@ -276,7 +276,7 @@ class ScreenshotTest {
         launch()
         tab("Каталог")
         waitFor("резултата")
-        shown("60 резултата", substring = true)
+        shown("26 резултата  ·  60 екземпляра", substring = true)
         compose.waitForIdle()
         val bottom = compose.onRoot().fetchSemanticsNode().boundsInRoot.bottom
         // Първите три книги от примерния каталог (по заглавие) — изцяло над долния ръб.

@@ -258,6 +258,24 @@ fun openLibraryCoverUrl(isbn: String, large: Boolean): String? {
     return "https://covers.openlibrary.org/b/isbn/$clean-${if (large) "L" else "M"}.jpg?default=false"
 }
 
+/** Под тази ширина генерираната корица е знак (буква и шевица), а не заглавие и автор. */
+private val MonogramMaxWidth = 56.dp
+
+/**
+ * Знакът на малката генерирана корица: числото в началото на заглавието (до 4 цифри — „12 -те
+ * вятъра“ → „12“) или първата буква, главна („„Ох…““ → „О“); без букви и цифри — празно.
+ */
+internal fun coverMonogram(title: String): String {
+    val start = title.indexOfFirst { it.isLetterOrDigit() }
+    if (start < 0) return ""
+    if (title[start].isDigit()) {
+        // Цялото число (до 4 цифри — „1984“); по-дълго не се събира — само първата цифра, без да се реже числото.
+        val number = title.substring(start).takeWhile { it.isDigit() }
+        return if (number.length <= 4) number else number.take(1)
+    }
+    return title[start].uppercaseChar().toString()
+}
+
 /** Голяма (-L) корица само за детайлите на книгата; списъците и редовете ползват една и съща -M. */
 private val LargeCoverWidth = 120.dp
 
@@ -385,8 +403,30 @@ fun BookCover(
             )
             // по-тъмно дъно — авторът се чете и върху по-светлите тонове
             Box(Modifier.fillMaxSize().background(CoverBottomShade))
+            // Малката корица (миниатюра в списък, до 56 dp) е знак: едра буква и лента шевица — заглавието
+            // в нея е нечетимо дребно и без това стои до нея. Рисунка с твърд размер — шрифтът не расте.
+            if (filled && width < MonogramMaxWidth) LimitFontScale(1f) {
+                val monogram = remember(book.title) { coverMonogram(book.title) }
+                Column(Modifier.fillMaxSize().padding(start = (12 * scale).dp, end = (7 * scale).dp, top = (5 * scale).dp, bottom = (9 * scale).dp)) {
+                    Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        // Една буква — едра; числото в началото („12“, „1984“) — по-дребно, за да се събере.
+                        val monoSize = width.value * when (monogram.length) { 1 -> 0.62f; 2 -> 0.5f; 3 -> 0.38f; else -> 0.3f }
+                        Text(
+                            monogram,
+                            color = CoverInk,
+                            fontFamily = Cormorant,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = monoSize.sp,
+                            lineHeight = (monoSize * 1.1f).sp,
+                            maxLines = 1,
+                            softWrap = false,
+                        )
+                    }
+                    ShevitsaStrip(motif, CoverStrip, Modifier.fillMaxWidth().height((6 * scale).coerceAtLeast(4f).dp))
+                }
+            }
             // Корицата е рисунка с твърд размер: шрифтът ѝ расте най-много до 1.15× (иначе заглавието е „Ар-ме…“).
-            if (filled) LimitFontScale(1.15f) {
+            else if (filled) LimitFontScale(1.15f) {
                 // Заглавието горе, лентата и авторът долу ([CoverText]): авторът винаги се вижда
                 // поне на един ред; заглавието взема останалото място (с многоточие при едър шрифт),
                 // а вторият ред на автора — само ако остане място.

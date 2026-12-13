@@ -111,11 +111,14 @@
     <string name="catalog_hint_isbn">Търси по ISBN</string>
     <string name="catalog_hint_keyword">Търси по ключова дума</string>
     <string name="catalog_hint_title">Търси по заглавие</string>
+    <string name="catalog_letters">Азбучен показалец</string>
+    <string name="catalog_letters_other">цифри и латиница</string>
     <string name="catalog_no_results">Не открихме книги по това търсене.</string>
     <string name="catalog_no_results_hint">Опитай с друга дума, провери правописа или премахни филтрите.</string>
     <string name="catalog_pane_hint">Избери книга вляво — тя ще се отвори тук.</string>
     <string name="catalog_searching">Търсим…</string>
     <string name="catalog_sort">Подреждане</string>
+    <string name="catalog_sort_cd">Подреждане: %1$s</string>
     <string name="catalog_title">Каталог</string>
     <string name="catalog_view_list">Списък</string>
     <string name="catalog_view_shelf">Полица</string>
@@ -1288,9 +1291,17 @@
         <item quantity="one">Друг екземпляр е на рафта</item>
         <item quantity="other">Други %1$d екземпляра са на рафта</item>
     </plurals>
+    <plurals name="catalog_copies_on_shelf">
+        <item quantity="one">%1$d на рафта</item>
+        <item quantity="other">%1$d на рафта</item>
+    </plurals>
     <plurals name="catalog_count">
         <item quantity="one">%1$d резултат</item>
         <item quantity="other">%1$d резултата</item>
+    </plurals>
+    <plurals name="catalog_filters_active">
+        <item quantity="one">Филтри: %1$d избран</item>
+        <item quantity="other">Филтри: %1$d избрани</item>
     </plurals>
     <plurals name="catalog_show_results">
         <item quantity="one">Покажи %1$d резултат</item>

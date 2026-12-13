@@ -111,11 +111,14 @@
     <string name="catalog_hint_isbn">Search by ISBN</string>
     <string name="catalog_hint_keyword">Search by keyword</string>
     <string name="catalog_hint_title">Search by title</string>
+    <string name="catalog_letters">Alphabetical index</string>
+    <string name="catalog_letters_other">numbers and Latin letters</string>
     <string name="catalog_no_results">No books match this search.</string>
     <string name="catalog_no_results_hint">Try another word, check the spelling or remove the filters.</string>
     <string name="catalog_pane_hint">Pick a book on the left — it opens here.</string>
     <string name="catalog_searching">Searching…</string>
     <string name="catalog_sort">Sort</string>
+    <string name="catalog_sort_cd">Sort: %1$s</string>
     <string name="catalog_title">Catalogue</string>
     <string name="catalog_view_list">List</string>
     <string name="catalog_view_shelf">Shelf</string>
@@ -1288,9 +1291,17 @@
         <item quantity="one">Another copy is on the shelf</item>
         <item quantity="other">%1$d other copies are on the shelf</item>
     </plurals>
+    <plurals name="catalog_copies_on_shelf">
+        <item quantity="one">%1$d on the shelf</item>
+        <item quantity="other">%1$d on the shelf</item>
+    </plurals>
     <plurals name="catalog_count">
         <item quantity="one">%1$d result</item>
         <item quantity="other">%1$d results</item>
+    </plurals>
+    <plurals name="catalog_filters_active">
+        <item quantity="one">Filters: %1$d selected</item>
+        <item quantity="other">Filters: %1$d selected</item>
     </plurals>
     <plurals name="catalog_show_results">
         <item quantity="one">Show %1$d result</item>

@@ -176,6 +176,17 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.IntState
 import androidx.compose.runtime.rememberUpdatedState
+import org.chyavorec.data.catalog.CatalogTitle
+import org.chyavorec.data.catalog.CatalogTitles
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.collectLatest
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 
 @Composable
 fun fieldLabel(f: SearchField): String = stringResource(
@@ -220,7 +231,6 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     val vm = appViewModelWithState { c, saved -> CatalogViewModel(c.catalogRepository, savedState = saved) }
     val state by vm.state.collectAsStateWithLifecycle()
     var showFilters by rememberSaveable { mutableStateOf(false) }
-    var sortMenu by remember { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
     val haptic = LocalHapticFeedback.current
     val listState = rememberLazyListState()
@@ -263,7 +273,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
             // Видимите редове сега — за първия кадър при връщане от книгата.
             val page = currentPage.value
             val visible = listState.layoutInfo.visibleItemsInfo.mapNotNull { item ->
-                (item.key as? Long)?.let { inv -> page.firstOrNull { it.inv == inv } }?.let { it to item.size }
+                (item.key as? Long)?.let { inv -> page.firstOrNull { it.book.inv == inv }?.book }?.let { it to item.size }
             }
             vm.returnRows.onOpen(b.inv, currentLayoutKey.value, visible)
             currentNavigate.value(Routes.book(b.inv))
@@ -298,6 +308,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     TabReselectEffect(Routes.CATALOG) { (if (shelf) shelfState else listState).animateScrollToItem(0) }
     // Ctrl+F или „/“ от клавиатурата — фокус в полето за търсене.
     val searchFocus = remember { FocusRequester() }
+    var searchFocused by remember { mutableStateOf(false) }
     SearchShortcutEffect(Routes.CATALOG) {
         runCatching { searchFocus.requestFocus() }
         keyboard?.show()
@@ -348,37 +359,9 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                     stringResource(R.string.tab_catalog),
                     scrollBehavior = if (compactHeight) barScroll else null,
                     expandedHeight = if (compactHeight) 56.dp else TopAppBarDefaults.TopAppBarExpandedHeight,
-                    actions = {
-                        SurpriseButton(onClick = roll)
-                        IconButton(onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
-                            scope.launch { container.settings.setCatalogShelf(!shelf) }
-                        }) {
-                            if (shelf) {
-                                Icon(Icons.AutoMirrored.Outlined.ViewList, contentDescription = stringResource(R.string.catalog_view_list))
-                            } else {
-                                Icon(Icons.Outlined.ViewModule, contentDescription = stringResource(R.string.catalog_view_shelf))
-                            }
-                        }
-                        Box {
-                            IconButton(onClick = { sortMenu = true }) {
-                                Icon(Icons.Outlined.SwapVert, contentDescription = stringResource(R.string.catalog_sort))
-                            }
-                            AppDropdownMenu(sortMenu, onDismissRequest = { sortMenu = false }) {
-                                CatalogSort.entries.forEach { s ->
-                                    DropdownMenuItem(
-                                        text = { Text(sortLabel(s) + if (q.sort == s) "  ✓" else "") },
-                                        onClick = { vm.setSort(s); sortMenu = false },
-                                    )
-                                }
-                            }
-                        }
-                        IconButton(onClick = { showFilters = true }) {
-                            BadgedBox(badge = { if (q.hasFilters) Badge() }) {
-                                Icon(Icons.Outlined.Tune, contentDescription = stringResource(R.string.catalog_filters))
-                            }
-                        }
-                    },
+                    // Подредбата, филтрите и изгледът са бутони с думи под търсенето ([CatalogControls]);
+                    // в лентата остава само „Изненадай ме“ (с надпис, ако се събира).
+                    actions = { SurpriseButton(onClick = roll, labelled = !compactHeight) },
                 )
             },
         ) { padding ->
@@ -403,11 +386,30 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                 keyboardType = if (q.field == SearchField.INVENTORY || q.field == SearchField.ISBN) KeyboardType.Number else KeyboardType.Text,
                             ),
                             keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-                            modifier = m.focusRequester(searchFocus),
+                            modifier = m.focusRequester(searchFocus).onFocusChanged { searchFocused = it.isFocused },
                         )
                     }
                     // Полетата държат само избраното поле, не цялата заявка: при всяка буква не се строят наново.
                     val field = q.field
+                    val sort = q.sort
+                    val filterCount = activeFilterCount(q)
+                    val controls: @Composable (Modifier) -> Unit = { m ->
+                        CatalogControls(
+                            sort = sort,
+                            filterCount = filterCount,
+                            shelf = shelf,
+                            onSort = vm::setSort,
+                            onFilters = { showFilters = true },
+                            onShelf = { on ->
+                                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                                scope.launch { container.settings.setCatalogShelf(on) }
+                            },
+                            modifier = m,
+                        )
+                    }
+                    // Полетата за търсене (Всички / Заглавие / Автор / ISBN…) — само докато се пише (или
+                    // е избрано друго поле освен „Всички“): без текст са излишен ред над резултатите.
+                    val fieldChipsShown = q.text.isNotEmpty() || field != SearchField.ALL || searchFocused
                     val fieldChips: @Composable (Modifier) -> Unit = { m ->
                         LazyRow(m, contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(SearchField.entries) { f ->
@@ -423,15 +425,19 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                             }
                         }
                     }
+                    val chipsEnter = if (reduced) EnterTransition.None else fadeIn() + expandVertically()
+                    val chipsExit = if (reduced) ExitTransition.None else fadeOut() + shrinkVertically()
                     if (compactHeight) {
-                        // Ниско (хоризонтално): търсенето и полетата — на един ред, за да остане място за резултатите.
+                        // Ниско (хоризонтално): търсенето и бутоните — на един ред, за да остане място за резултатите.
                         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                             searchField(Modifier.weight(1f).padding(start = 16.dp))
-                            fieldChips(Modifier.weight(1f))
+                            controls(Modifier.weight(1f))
                         }
+                        AnimatedVisibility(fieldChipsShown, enter = chipsEnter, exit = chipsExit) { fieldChips(Modifier) }
                     } else {
                         searchField(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp))
-                        fieldChips(Modifier)
+                        controls(Modifier.padding(top = 2.dp))
+                        AnimatedVisibility(fieldChipsShown, enter = chipsEnter, exit = chipsExit) { fieldChips(Modifier.padding(top = 4.dp)) }
                     }
                     AnimatedVisibility(
                         state.suggestions.isNotEmpty() && q.text.length >= 2,
@@ -459,7 +465,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                             Text(
                                 // Докато новото търсене тече, резултатите са изчистени — не „0 резултата“, а „Търся…“.
                                 (if (state.searching && state.results.isEmpty()) stringResource(R.string.catalog_searching)
-                                else pluralStringResource(R.plurals.catalog_count, state.totalResults, state.totalResults)) + "  ·  " +
+                                else catalogCountText(state.totalResults, state.totalCopies)) + "  ·  " +
                                     stringResource(R.string.catalog_data_as_of, Formatters.shortDate(LocalContext.current, engine.generatedOn) ?: "—"),
                                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 // Броят се сменя при писане — TalkBack го казва, без да се мести фокусът.
@@ -472,7 +478,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                             EmptyView(stringResource(R.string.catalog_no_results), stringResource(R.string.catalog_no_results_hint), icon = Icons.Outlined.SearchOff)
                         } else if (shelf) {
                             CatalogShelfView(
-                                books = state.page,
+                                books = state.pageBooks,
                                 listState = shelfState,
                                 header = header,
                                 canLoadMore = state.canLoadMore,
@@ -481,17 +487,44 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                 staggered = staggered,
                             )
                         } else {
-                            CatalogResultList(
-                                page = state.page,
-                                canLoadMore = state.canLoadMore,
-                                listState = listState,
-                                header = header,
-                                staggered = staggered,
-                                returnStage = returnStage,
-                                standIn = standInOf,
-                                onOpen = openFromList,
-                                onLoadMore = loadMore,
-                            )
+                            // Азбучният показалец — само при дълъг азбучен списък без текст (буквите идват от търсачката).
+                            val letters = if (state.lettersQuery == q && CatalogTitles.lettersApply(q)) state.letters else emptyList()
+                            Box(Modifier.fillMaxSize()) {
+                                CatalogResultList(
+                                    page = state.page,
+                                    canLoadMore = state.canLoadMore,
+                                    listState = listState,
+                                    header = header,
+                                    staggered = staggered,
+                                    returnStage = returnStage,
+                                    standIn = standInOf,
+                                    onOpen = openFromList,
+                                    onLoadMore = loadMore,
+                                    modifier = if (letters.isNotEmpty()) Modifier.padding(end = ScrubberWidth) else Modifier,
+                                )
+                                if (letters.isNotEmpty()) {
+                                    // Буквата може да е далеч напред в списъка на страници: първо се дочита до нея.
+                                    // Само последната буква (при плъзгане — новата изпреварва старата).
+                                    val jumps = remember { Channel<Int>(Channel.CONFLATED) }
+                                    LaunchedEffect(jumps, listState) {
+                                        jumps.receiveAsFlow().collectLatest { position ->
+                                            if (!vm.showThrough(position)) return@collectLatest
+                                            // Дочетените редове влизат в списъка със следващата композиция — превърта се
+                                            // едва когато са в него (иначе скокът спира в края на старата страница).
+                                            kotlinx.coroutines.withTimeoutOrNull(JUMP_WAIT_MS) {
+                                                androidx.compose.runtime.snapshotFlow { listState.layoutInfo.totalItemsCount }.first { it > position + 1 }
+                                            }
+                                            listState.scrollToItem(position + 1)
+                                        }
+                                    }
+                                    AlphabetScrubber(
+                                        letters = letters,
+                                        listState = listState,
+                                        onJump = { jumps.trySend(it) },
+                                        modifier = Modifier.align(Alignment.CenterEnd).padding(vertical = 4.dp),
+                                    )
+                                }
+                            }
                         }
                     }
                 }
@@ -524,6 +557,9 @@ internal const val RETURN_FIRST = 0
 internal const val RETURN_HALF = 1
 internal const val RETURN_ALL = 2
 
+/** Колко най-много чака скокът на показалеца дочетените редове да влязат в списъка. */
+private const val JUMP_WAIT_MS = 2_000L
+
 /**
  * Списъкът с резултатите в каталога. Прескача се цял, когато страницата е същата (нова заявка със
  * същите резултати — напр. още една буква, преди търсенето да е свършило), а при нова страница —
@@ -534,7 +570,7 @@ internal const val RETURN_ALL = 2
  */
 @Composable
 internal fun CatalogResultList(
-    page: List<CatalogBook>,
+    page: List<CatalogTitle>,
     canLoadMore: Boolean,
     listState: LazyListState,
     header: @Composable () -> Unit,
@@ -543,16 +579,21 @@ internal fun CatalogResultList(
     standIn: (CatalogBook) -> Int?,
     onOpen: (CatalogBook) -> Unit,
     onLoadMore: () -> Unit,
-    row: @Composable (CatalogBook, Boolean, () -> Unit, Modifier) -> Unit = { b, filled, onClick, m -> BookListItem(b, onClick, m, coverFilled = filled) },
+    modifier: Modifier = Modifier,
+    row: @Composable (CatalogTitle, Boolean, () -> Unit, Modifier) -> Unit = { t, filled, onClick, m ->
+        BookListItem(t.book, onClick, m, coverFilled = filled, copies = t.copies, onShelf = t.onShelf)
+    },
 ) {
     val density = LocalDensity.current
     // Нови резултати в показания списък: новите редове в кадъра на смяната са с празна корица (виж ArrivingRows).
     val arriving = remember { ArrivingRows() }
     androidx.compose.runtime.SideEffect { arriving.show(page) }
     LaunchedEffect(page) { withFrameNanos { arriving.settle(page) } }
-    LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
+    LazyColumn(modifier, state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
         item(contentType = "header") { header() }
-        itemsIndexed(page, key = { _, b -> b.inv }, contentType = { _, _ -> "book" }) { i, b ->
+        // Ред на заглавие (екземплярите му са един ред); ключът — показаният екземпляр, който отваря книгата.
+        itemsIndexed(page, key = { _, t -> t.book.inv }, contentType = { _, _ -> "book" }) { i, t ->
+            val b = t.book
             // Махнатите редове (ново търсене при писане, подредба) изчезват веднага, без избледняване:
             // иначе остават в композицията, докато избледнеят, и новите редове не могат да заемат
             // местата им наново (строят се изцяло) — кадърът със сменените резултати е по-дълъг.
@@ -564,7 +605,7 @@ internal fun CatalogResultList(
             } else {
                 var filled by remember { mutableStateOf(!arriving.isArriving(page)) }
                 if (!filled) LaunchedEffect(Unit) { withFrameNanos { filled = true } }
-                row(b, filled, { onOpen(b) }, animation.animateEntrance(i, maxStaggered = staggered))
+                row(t, filled, { onOpen(b) }, animation.animateEntrance(i, maxStaggered = staggered))
             }
         }
         if (canLoadMore) {
@@ -588,33 +629,42 @@ internal fun CatalogResultList(
  * редовете при превъртане — веднага цели.
  */
 internal class ArrivingRows {
-    private var shown: List<CatalogBook>? = null
-    private var arriving: List<CatalogBook>? = null
+    private var shown: List<*>? = null
+    private var arriving: List<*>? = null
 
     /** След всяка композиция на списъка: друга страница от показаната — новите ѝ редове закъсняват. */
-    fun show(page: List<CatalogBook>) {
+    fun show(page: List<*>) {
         val before = shown
         if (before != null && before != page) arriving = page
         shown = page
     }
 
     /** В началото на следващия кадър: редовете, построени оттук нататък, са веднага цели. */
-    fun settle(page: List<CatalogBook>) {
+    fun settle(page: List<*>) {
         if (arriving === page) arriving = null
     }
 
     /** Дали ред, построен сега за [page], да вземе корицата в следващия кадър. */
-    fun isArriving(page: List<CatalogBook>): Boolean = arriving === page
+    fun isArriving(page: List<*>): Boolean = arriving === page
 }
 
 /**
  * Ред в каталога (~80 dp). Наличността е тиха: при налична книга — точка и „налична“
  * в реда с данните; цветен етикет има само книга, която не е на рафта (жълт/червен).
  * Статусът е и текст, затова цветната лента под корицата тук не е нужна.
+ * [copies] > 1 — заглавие с няколко екземпляра (един ред в списъка): „3 екземпляра · 2 на рафта“
+ * вместо „налична“; етикет има само ако никой от тях не е на рафта ([onShelf] = 0).
  */
 @Composable
-fun BookListItem(b: CatalogBook, onClick: () -> Unit, modifier: Modifier = Modifier, coverFilled: Boolean = true) {
-    val available = b.status == BookStatus.AVAILABLE
+fun BookListItem(
+    b: CatalogBook,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    coverFilled: Boolean = true,
+    copies: Int = 1,
+    onShelf: Int = if (b.available) 1 else 0,
+) {
+    val available = if (copies > 1) onShelf > 0 else b.status == BookStatus.AVAILABLE
     Row(
         modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -628,15 +678,34 @@ fun BookListItem(b: CatalogBook, onClick: () -> Unit, modifier: Modifier = Modif
             }
             val labels = rememberDataLabels()
             val meta = listOf(b.year, labels.docType(b.docType), labels.department(b.department)).filter { it.isNotBlank() }.joinToString(" · ")
+            val ok = LocalExtendedColors.current.ok
+            val muted = MaterialTheme.colorScheme.onSurfaceVariant
+            val copiesText = if (copies > 1) pluralStringResource(R.plurals.book_copies, copies, copies) else null
+            val shelfText = when {
+                copies > 1 && onShelf > 0 -> pluralStringResource(R.plurals.catalog_copies_on_shelf, onShelf, onShelf)
+                available -> stringResource(R.string.status_available).lowercase()
+                else -> null
+            }
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (available) {
-                    val ok = LocalExtendedColors.current.ok
                     Spacer(Modifier.size(6.dp).background(ok, CircleShape))
                     Spacer(Modifier.width(5.dp))
-                    Text(stringResource(R.string.status_available).lowercase(), style = MaterialTheme.typography.bodySmall, color = ok, maxLines = 1)
-                    if (meta.isNotEmpty()) Text("  ·  ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                // Един ред: броят екземпляри и колко са на рафта първи, данните след тях (те се съкращават).
+                val line = remember(copiesText, shelfText, meta, ok, muted) {
+                    buildAnnotatedString {
+                        if (copiesText != null) withStyle(SpanStyle(color = muted)) { append(copiesText) }
+                        if (shelfText != null) {
+                            if (copiesText != null) withStyle(SpanStyle(color = muted)) { append(" · ") }
+                            withStyle(SpanStyle(color = ok)) { append(shelfText) }
+                        }
+                        if (meta.isNotEmpty()) withStyle(SpanStyle(color = muted)) {
+                            if (copiesText != null || shelfText != null) append("  ·  ")
+                            append(meta)
+                        }
+                    }
+                }
+                Text(line, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             if (!available) BookStatusPill(b.status, Modifier.padding(top = 4.dp))
         }

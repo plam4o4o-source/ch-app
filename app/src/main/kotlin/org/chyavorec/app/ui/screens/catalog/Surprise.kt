@@ -13,6 +13,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,6 +33,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Casino
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -60,6 +62,8 @@ import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.rememberAppHaptics
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -435,10 +439,33 @@ private fun SurpriseDetails(book: CatalogBook, onOpen: () -> Unit, onAgain: () -
     }
 }
 
-/** Бутонът в горната лента на каталога. */
+/**
+ * Бутонът в горната лента на каталога: „Изненадай ме“ с надпис ([labelled]), ако се събира до
+ * заглавието (не по-едър шрифт от 1.3× и поне 360 dp ширина); иначе — само заровете (с описание).
+ */
 @Composable
-fun SurpriseButton(onClick: () -> Unit) {
-    IconButton(onClick = onClick) {
-        Icon(Icons.Outlined.Casino, contentDescription = stringResource(R.string.surprise_action))
+fun SurpriseButton(onClick: () -> Unit, labelled: Boolean = false) {
+    val text = stringResource(R.string.surprise_action)
+    val density = LocalDensity.current
+    val widthDp = LocalWindowInfo.current.containerSize.width / density.density
+    val fits = labelled && density.fontScale <= SURPRISE_LABEL_MAX_FONT_SCALE && widthDp >= SURPRISE_LABEL_MIN_WIDTH_DP
+    if (!fits) {
+        IconButton(onClick = onClick) { Icon(Icons.Outlined.Casino, contentDescription = text) }
+        return
+    }
+    val c = MaterialTheme.colorScheme
+    FilledTonalButton(
+        onClick = onClick,
+        colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.primaryContainer, contentColor = c.onPrimaryContainer),
+        contentPadding = PaddingValues(start = 12.dp, end = 16.dp),
+        // Същото описание като на иконката (TalkBack го казва веднъж; намира се по него и в тестовете).
+        modifier = Modifier.padding(end = 8.dp).semantics { contentDescription = text },
+    ) {
+        Icon(Icons.Outlined.Casino, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+        Text(text, maxLines = 1)
     }
 }
+
+private const val SURPRISE_LABEL_MAX_FONT_SCALE = 1.3f
+private const val SURPRISE_LABEL_MIN_WIDTH_DP = 360

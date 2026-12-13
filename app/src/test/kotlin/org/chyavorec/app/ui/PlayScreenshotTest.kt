@@ -231,7 +231,7 @@ class PlayScreenshotTest {
         launch()
         tab("Каталог")
         waitFor("резултата")
-        shown("60 резултата")
+        shown("26 резултата  ·  60 екземпляра")
         shown("Джиан, Филип")
         shot("play-02-catalog")
     }

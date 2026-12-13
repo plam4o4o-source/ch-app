@@ -16,6 +16,7 @@ import org.chyavorec.data.catalog.CatalogIndexLostException
 import org.chyavorec.data.catalog.CatalogIndexRows
 import org.chyavorec.data.catalog.CatalogIndexState
 import org.chyavorec.data.catalog.CatalogSearchEngine
+import org.chyavorec.data.catalog.EngineCatalogSearcher
 import org.chyavorec.data.catalog.FtsCatalogSearcher
 import org.chyavorec.data.catalog.KatalogParser
 import org.chyavorec.data.catalog.ReadingRecommender
@@ -120,6 +121,32 @@ class CatalogIndexStoreTest {
         // Списъкът без текст не чете анотацията; книгата — да.
         assertEquals("", fts.search(CatalogQuery()).first { it.inv == 1L }.annotation)
         assertEquals("Роман.", fts.book(1)!!.annotation)
+    }
+
+    /**
+     * Списъкът по заглавия без текст: групите, страниците (GROUP BY … LIMIT в SQLite), броят на
+     * заглавията и екземплярите и буквите на показалеца — същите като в паметта, за всяка подредба.
+     */
+    @Test fun titlePagesAndLettersMatchTheInMemoryEngine() = runBlocking {
+        val store = RoomCatalogIndexStore { db }
+        store.replace(state, CatalogIndexRows.build(snapshot))
+        val fts = FtsCatalogSearcher(store, state, fallback = { null }, work = Dispatchers.Default)
+        for (q in listOf(CatalogQuery(), CatalogQuery(onlyAvailable = true), CatalogQuery(docType = "книга", yearFrom = 1900), CatalogQuery(text = "белият")))
+            for (sort in CatalogSort.entries) {
+                val query = q.copy(sort = sort)
+                val expected = engine.searchTitles(query).map { Triple(it.book.inv, it.copies, it.onShelf) }
+                val first = fts.searchTitlesFirst(query, 7)
+                assertEquals(expected.size, first.total, "брой $query")
+                assertEquals(engine.search(query).size, first.copies, "екземпляри $query")
+                val all = first.titles.toMutableList()
+                while (all.size < first.total) all += fts.searchTitlesMore(query, all.size, 7)!!.also { assertTrue(it.isNotEmpty()) }
+                assertEquals(expected, all.map { Triple(it.book.inv, it.copies, it.onShelf) }, "заглавия $query")
+                assertEquals(EngineCatalogSearcher(engine).titleLetters(query), fts.titleLetters(query), "букви $query")
+            }
+        // Двата екземпляра на „Под игото“ (1894 и 2005) са един ред; показан е първият наличен.
+        val podIgoto = fts.searchTitlesFirst(CatalogQuery("под игото"), 10).titles.single { it.book.title == "Под игото" }
+        assertEquals(2, podIgoto.copies)
+        assertEquals(1L, podIgoto.book.inv)
     }
 
     private fun CatalogDatabase.plan(sql: String, args: List<Any>): String =

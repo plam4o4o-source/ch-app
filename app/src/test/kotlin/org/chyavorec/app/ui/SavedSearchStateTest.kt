@@ -64,12 +64,12 @@ class SavedSearchStateTest {
         val saved = SavedStateHandle()
         val before = CatalogViewModel(CatalogRepository(catalogService, InMemoryPayloadCache(), clock, dispatcher), dispatcher, saved)
         advanceUntilIdle()
-        assertEquals(60, before.state.value.totalResults)
+        assertEquals(26, before.state.value.totalResults)
         before.setField(SearchField.AUTHOR)
         before.setSort(CatalogSort.TITLE)
         before.setText("Джиан")
         advanceUntilIdle()
-        assertEquals(listOf(399666L), before.state.value.results.map { it.inv })
+        assertEquals(listOf(399666L), before.state.value.results.map { it.book.inv })
 
         // Нов процес: нов кеш, ново хранилище — и възстановеният SavedStateHandle.
         val after = CatalogViewModel(CatalogRepository(catalogService, InMemoryPayloadCache(), clock, dispatcher), dispatcher, restored(saved))
@@ -78,7 +78,7 @@ class SavedSearchStateTest {
         advanceUntilIdle()
         val s = after.state.value
         assertEquals(expected, s.query)
-        assertEquals(listOf(399666L), s.results.map { it.inv }, "търси се наново, не целият каталог")
+        assertEquals(listOf(399666L), s.results.map { it.book.inv }, "търси се наново, не целият каталог")
         assertEquals(1, s.totalResults)
         assertTrue(!s.searching)
     }
@@ -89,7 +89,7 @@ class SavedSearchStateTest {
         val vm = CatalogViewModel(CatalogRepository(catalogService, InMemoryPayloadCache(), clock, dispatcher), dispatcher, saved)
         advanceUntilIdle()
         assertEquals(CatalogQuery(), vm.state.value.query)
-        assertEquals(60, vm.state.value.totalResults)
+        assertEquals(26, vm.state.value.totalResults)
     }
 
     @Test fun globalSearchQueryAndScopeSurviveProcessDeath() {

@@ -1680,6 +1680,19 @@ _W31_MOTION_P = {
 }
 S.update(_W31_MOTION)
 P.update(_W31_MOTION_P)
+# Вълна 31 „catalog“: бутоните с думи под търсенето (подредба, филтри с броя им), азбучният
+# показалец и заглавията с няколко екземпляра („3 екземпляра · 2 на рафта“).
+_W31_CATALOG = {
+"catalog_sort_cd": ("Подреждане: %1$s", "Sort: %1$s"),
+"catalog_letters": ("Азбучен показалец", "Alphabetical index"),
+"catalog_letters_other": ("цифри и латиница", "numbers and Latin letters"),
+}
+_W31_CATALOG_P = {
+"catalog_copies_on_shelf": (("%1$d на рафта", "%1$d на рафта"), ("%1$d on the shelf", "%1$d on the shelf")),
+"catalog_filters_active": (("Филтри: %1$d избран", "Филтри: %1$d избрани"), ("Filters: %1$d selected", "Filters: %1$d selected")),
+}
+S.update(_W31_CATALOG)
+P.update(_W31_CATALOG_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

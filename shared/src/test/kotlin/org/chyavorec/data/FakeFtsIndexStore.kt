@@ -8,6 +8,9 @@ import org.chyavorec.data.catalog.CatalogIndexQuery
 import org.chyavorec.data.catalog.CatalogIndexRow
 import org.chyavorec.data.catalog.CatalogIndexState
 import org.chyavorec.data.catalog.CatalogIndexStore
+import org.chyavorec.data.catalog.CatalogTitle
+import org.chyavorec.data.catalog.CatalogTitles
+import org.chyavorec.data.catalog.TitleGroups
 import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.CatalogSort
 
@@ -120,6 +123,34 @@ class FakeFtsIndexStore : CatalogIndexStore {
         read()
         queries += query
         return rows.count { r -> matches(r, query) }
+    }
+
+    /** Групите по заглавия като в [CatalogIndexQuery.titleSql]: подредените записи, групирани по първата поява. */
+    private fun grouped(query: CatalogIndexQuery): List<Pair<CatalogIndexRow, Pair<Int, Int>>> {
+        val sorted = rows.sortedBy { it.ord }.filter { r -> matches(r, query) }.sortedWith(order(query.sort))
+        val g = TitleGroups.group(sorted.size, { TitleGroups.key(sorted[it].titleRank, sorted[it].authorRank) }, { sorted[it].ord }, { sorted[it].book.available })
+        return List(g.size) { sorted[g.pick[it]] to (g.copies[it] to g.onShelf[it]) }
+    }
+
+    override suspend fun titles(query: CatalogIndexQuery): List<CatalogTitle> {
+        read()
+        queries += query
+        val out = grouped(query).map { (r, n) -> CatalogTitle(listRow(r).book, n.first, n.second) }
+        val from = query.offset.coerceAtMost(out.size)
+        return query.limit?.let { out.subList(from, (from + it).coerceAtMost(out.size)) } ?: out.drop(from)
+    }
+
+    override suspend fun titleCount(query: CatalogIndexQuery): Pair<Int, Int> {
+        read()
+        queries += query
+        val g = grouped(query)
+        return g.size to g.sumOf { it.second.first }
+    }
+
+    override suspend fun heads(query: CatalogIndexQuery, byAuthor: Boolean): List<String> {
+        read()
+        queries += query
+        return grouped(query).map { (r, _) -> CatalogTitles.head(r.book, byAuthor).take(2) }
     }
 
     /** Като ORDER BY в [CatalogIndexQuery.sql] (сортирането е стабилно — при равенство редът в каталога). */

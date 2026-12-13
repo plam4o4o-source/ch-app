@@ -5,6 +5,7 @@ import android.database.SQLException
 import android.util.Log
 import androidx.room.ColumnInfo
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Database
 import androidx.room.Entity
 import androidx.room.Fts4
@@ -31,6 +32,7 @@ import org.chyavorec.data.catalog.CatalogIndexQuery
 import org.chyavorec.data.catalog.CatalogIndexRow
 import org.chyavorec.data.catalog.CatalogIndexState
 import org.chyavorec.data.catalog.CatalogIndexStore
+import org.chyavorec.data.catalog.CatalogTitle
 import org.chyavorec.domain.model.CatalogBook
 
 /**
@@ -144,6 +146,7 @@ data class CatalogHitRow(
     @ColumnInfo(name = "title_rank") val titleRank: Int,
     @ColumnInfo(name = "author_rank") val authorRank: Int,
     @ColumnInfo(name = "isbn_digits") val isbnDigits: String,
+    val available: Boolean,
     @ColumnInfo(name = CatalogIndexColumns.TITLE) val nTitle: String,
     @ColumnInfo(name = CatalogIndexColumns.AUTHOR) val nAuthor: String,
     @ColumnInfo(name = CatalogIndexColumns.KEYWORDS) val nKeywords: String,
@@ -158,8 +161,24 @@ data class CatalogHitRow(
         ord = ord, inv = inv, title = nTitle, author = nAuthor, keywords = nKeywords, annotation = nAnnotation,
         publisher = nPublisher, docType = nDocType, callNumber = nCallNumber, invText = nInv, isbn = nIsbn,
         isbnDigits = isbnDigits, year = yearNum, registeredOn = registeredOn, titleRank = titleRank, authorRank = authorRank,
+        available = available,
     )
 }
+
+/** Ред от списъка по заглавия ([CatalogIndexQuery.titleSql]): показаният екземпляр и броят екземпляри. */
+data class CatalogTitleRow(
+    @Embedded val book: CatalogBookEntity,
+    val copies: Int,
+    @ColumnInfo(name = "on_shelf") val onShelf: Int,
+) {
+    fun toTitle(): CatalogTitle = CatalogTitle(book.toRow().book, copies, onShelf)
+}
+
+/** Броят на заглавията и екземплярите ([CatalogIndexQuery.titleCountSql]). */
+data class CatalogTitleCountRow(val titles: Int, val copies: Int)
+
+/** Началото на заглавие/автор за азбучния показалец ([CatalogIndexQuery.headSql]). */
+data class CatalogHeadRow(val head: String?)
 
 /** Един автор и нормализираният му вид (за глобалното търсене). */
 data class CatalogAuthorRow(
@@ -187,6 +206,15 @@ abstract class CatalogIndexDao {
 
     @RawQuery
     abstract suspend fun count(query: SupportSQLiteQuery): Int
+
+    @RawQuery
+    abstract suspend fun titles(query: SupportSQLiteQuery): List<CatalogTitleRow>
+
+    @RawQuery
+    abstract suspend fun titleCount(query: SupportSQLiteQuery): CatalogTitleCountRow?
+
+    @RawQuery
+    abstract suspend fun heads(query: SupportSQLiteQuery): List<CatalogHeadRow>
 
     @Query("SELECT * FROM catalog_books WHERE ord IN (:ords)")
     abstract suspend fun byOrds(ords: List<Int>): List<CatalogBookEntity>
@@ -403,6 +431,18 @@ class RoomCatalogIndexStore(
 
     override suspend fun count(query: CatalogIndexQuery): Int =
         reading { dao -> dao.count(SimpleSQLiteQuery(query.countSql, query.args.toTypedArray())) }
+
+    override suspend fun titles(query: CatalogIndexQuery): List<CatalogTitle> = reading { dao ->
+        dao.titles(SimpleSQLiteQuery(query.titleSql, query.args.toTypedArray())).map(CatalogTitleRow::toTitle)
+    }
+
+    override suspend fun titleCount(query: CatalogIndexQuery): Pair<Int, Int> = reading { dao ->
+        dao.titleCount(SimpleSQLiteQuery(query.titleCountSql, query.args.toTypedArray()))?.let { it.titles to it.copies } ?: (0 to 0)
+    }
+
+    override suspend fun heads(query: CatalogIndexQuery, byAuthor: Boolean): List<String> = reading { dao ->
+        dao.heads(SimpleSQLiteQuery(query.headSql(byAuthor), query.args.toTypedArray())).map { it.head.orEmpty() }
+    }
 
     override suspend fun book(inv: Long): CatalogBook? = reading { dao -> dao.byInv(inv)?.toRow()?.book }
 
