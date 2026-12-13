@@ -108,4 +108,3 @@ ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 room = { id = "androidx.room", version.ref = "room" }
 baselineprofile = { id = "androidx.baselineprofile", version.ref = "benchmark" }
 # shared: проверка, че кодът ползва само API на Android 8 (API 26) — без Android SDK.
-animalsniffer = { id = "ru.vyarus.animalsniffer", version = "2.0.1" }

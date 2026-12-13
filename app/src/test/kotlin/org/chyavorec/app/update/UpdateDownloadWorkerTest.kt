@@ -92,7 +92,13 @@ class UpdateDownloadWorkerTest {
         app.container = container()
     }
 
-    @After fun tearDown() = server.shutdown()
+    // Отмененото изтегляне може да остави отговора със забавяне (setHeadersDelay) още „в ход“ на
+    // сървъра — shutdown() тогава чака до 5 s и хвърля AssertionError, макар тестът да е минал.
+    // Това е само почистване: тестовете проверяват състоянието на приложението, не сървъра.
+    @After fun tearDown() {
+        manifestDelayMs = 0
+        runCatching { server.shutdown() }
+    }
 
     private fun container(): AppContainer {
         val config = AppConfig(
