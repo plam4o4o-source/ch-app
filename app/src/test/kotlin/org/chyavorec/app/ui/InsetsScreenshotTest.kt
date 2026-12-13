@@ -163,6 +163,14 @@ class InsetsScreenshotTest {
         tab(label)
         val gap = barTop(label) - listBottom()
         println("insets: „$label“ gap=${gap.roundToInt()} px (${(gap / density).roundToInt()} dp)")
+        if (gap > px(SLACK_DP)) {
+            // Какво има в празното (за диагностика при неуспех).
+            val bottom = listBottom()
+            val top = barTop(label)
+            compose.onAllNodes(SemanticsMatcher("всички") { true }, useUnmergedTree = true).fetchSemanticsNodes()
+                .filter { it.boundsInRoot.bottom > bottom + 1 && it.boundsInRoot.top < top - 1 }
+                .forEach { println("insets:   между: ${it.boundsInRoot} ${it.config}") }
+        }
         return gap
     }
 
