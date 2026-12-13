@@ -397,7 +397,8 @@ class LargeFontScreenshotTest {
     @Config(qualifiers = "en-w411dp-h1100dp-xhdpi")
     @Test fun eventsEnglish() {
         launch(fontScale = 1f, deepLink = "events")
-        waitFor("DEC")
+        // Вълна 31: списъкът е по месеци — заглавката „December 2026“ (в значките — денят от седмицата).
+        waitFor("December 2026")
         shot("65-events-en")
     }
 }

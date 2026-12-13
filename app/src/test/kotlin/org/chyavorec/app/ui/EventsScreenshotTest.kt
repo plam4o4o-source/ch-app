@@ -250,7 +250,8 @@ class EventsScreenshotTest {
     @Config(qualifiers = "en-w411dp-h1100dp-xhdpi")
     @Test fun calendarSegmentEnglishDark() {
         launch(ThemeMode.DARK, deepLink = "events")
-        waitFor("DEC")
+        // Вълна 31: списъкът е по месеци — заглавката „December 2026“ (в значките — денят от седмицата).
+        waitFor("December 2026")
         shown("News and events")
         compose.onAllNodes(hasText("Calendar") and isSelectable()).onFirst().assertIsSelected()
         shot("85-events-segment-en-dark")
