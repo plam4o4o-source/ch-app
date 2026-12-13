@@ -53,6 +53,18 @@ class IsbnTest {
 
     @Test fun scanResolvesIsbnEan() = assertEquals(ScanTarget.Isbn("9789540907055"), ScanCodes.resolve("9789540907055"))
     @Test fun scanResolvesHyphenatedIsbn10() = assertEquals(ScanTarget.Isbn("0306406152"), ScanCodes.resolve("0-306-40615-2"))
+
+    /** Стар ISBN-10 с контролна „цифра“ X — и с тирета/интервали, и с малко „x“ (въведен на ръка). */
+    @Test fun scanResolvesIsbn10WithCheckX() {
+        assertEquals(ScanTarget.Isbn("080442957X"), ScanCodes.resolve("080442957X"))
+        assertEquals(ScanTarget.Isbn("080442957X"), ScanCodes.resolve("0-8044-2957-X"))
+        assertEquals(ScanTarget.Isbn("080442957X"), ScanCodes.resolve("0 8044 2957 x"))
+        // X не на мястото на контролната цифра, грешна контролна цифра — не е ISBN (и не е инв. №).
+        assertIs<ScanTarget.Unknown>(ScanCodes.resolve("0-8044-X957-2"))
+        assertIs<ScanTarget.Unknown>(ScanCodes.resolve("0-306-40615-X"))
+        assertIs<ScanTarget.Unknown>(ScanCodes.resolve("X"))
+        assertIs<ScanTarget.Unknown>(ScanCodes.resolve("156X"))
+    }
     @Test fun scanResolvesInventoryLabel() {
         assertEquals(ScanTarget.Inventory(156), ScanCodes.resolve("0000156"))
         assertEquals(ScanTarget.Inventory(156), ScanCodes.resolve("156"))

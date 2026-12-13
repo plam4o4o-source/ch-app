@@ -6,10 +6,14 @@ import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.AppCard
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -22,8 +26,7 @@ import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material3.AssistChip
-import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -218,28 +221,13 @@ internal fun MessageCard(m: AppMessage, isNew: Boolean, openLink: (String) -> Un
             Text(title, style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
             if (m.body.isNotBlank()) SelectionContainer { Text(m.body, style = MaterialTheme.typography.bodyMedium) }
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                // Етикети, не бутони: TalkBack ги чете като текст, а не „бутон, неактивен“.
                 if (m.personal) {
                     // „Лично“ — съобщение само до този читател (от библиотеката, не от сайта).
-                    AssistChip(
-                        onClick = {}, enabled = false,
-                        label = { Text(stringResource(R.string.messages_personal)) },
-                        leadingIcon = { Icon(Icons.Outlined.Person, null, Modifier.padding(0.dp)) },
-                        colors = AssistChipDefaults.assistChipColors(
-                            disabledLabelColor = MaterialTheme.colorScheme.primary,
-                            disabledLeadingIconContentColor = MaterialTheme.colorScheme.primary,
-                        ),
-                    )
+                    MessageTag(stringResource(R.string.messages_personal), Icons.Outlined.Person, MaterialTheme.colorScheme.primary)
                 }
                 if (m.audience == MessageAudience.MEMBERS) {
-                    AssistChip(
-                        onClick = {}, enabled = false,
-                        label = { Text(stringResource(R.string.messages_members_only)) },
-                        leadingIcon = { Icon(Icons.Outlined.Groups, null, Modifier.padding(0.dp)) },
-                        colors = AssistChipDefaults.assistChipColors(
-                            disabledLabelColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                            disabledLeadingIconContentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                        ),
-                    )
+                    MessageTag(stringResource(R.string.messages_members_only), Icons.Outlined.Groups, MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 m.expiresOn?.let {
                     Text(
@@ -267,5 +255,26 @@ private fun NewMark() {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
         StitchedRhombus(gold, Modifier.size(12.dp))
         Text(stringResource(R.string.messages_new), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, color = gold)
+    }
+}
+
+/**
+ * Статичен етикет на съобщението („Лично“, „Само за членове“) — изглежда като чип (рамка,
+ * икона, надпис), но е текст: без роля „бутон“ и без „неактивен“ за TalkBack.
+ */
+@Composable
+private fun MessageTag(text: String, icon: androidx.compose.ui.graphics.vector.ImageVector, color: androidx.compose.ui.graphics.Color) {
+    Surface(
+        shape = MaterialTheme.shapes.small,
+        color = androidx.compose.ui.graphics.Color.Transparent,
+        contentColor = color,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        modifier = Modifier.semantics(mergeDescendants = true) {},
+    ) {
+        Row(Modifier.heightIn(min = 32.dp).padding(start = 8.dp, end = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            Icon(icon, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(text, style = MaterialTheme.typography.labelLarge)
+        }
     }
 }

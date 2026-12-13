@@ -218,8 +218,8 @@ class LargeFontScreenshotTest {
     }
 
     /**
-     * Страницата на книгата при 1.0, 1.3 (+ „Много голям“ в настройките) и 2×: „Издателство“ и
-     * „Искам да прочета“ не се режат и не се късат насред дума.
+     * Страницата на книгата при 1.0, 1.3 (+ „Много голям“ в настройките) и 2×: „Издателство“,
+     * „Искам да прочета“ и заглавието не се режат и не се късат насред дума.
      */
     private fun bookDetails(name: String, fontScale: Float, xl: Boolean = false) {
         val settings = AppSettings(onboardingDone = true, introShown = true, textScale = if (xl) TextScale.XLARGE else TextScale.STANDARD)
@@ -227,6 +227,8 @@ class LargeFontScreenshotTest {
         waitFor("Издателство")
         compose.assertNoMidWordBreak("Издателство", maxLines = 1)
         compose.assertNoMidWordBreak("Искам да прочета", maxLines = if (fontScale >= 1.3f) 2 else 1)
+        // Заглавието — и при 2× на тесен телефон: под корицата, без „детствот / о“.
+        compose.assertNoMidWordBreak("Белият детството")
         shot(name)
     }
 

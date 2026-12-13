@@ -1556,11 +1556,17 @@ _W28_NAMEDAYS = {
 # Чист имен ден на „Начало“ (под заглавието-празник) и в празник — допълнителният ред на картата.
 "nameday_card_line": ("Честит имен ден на %1$s!", "Happy name day to %1$s!"),
 }
+# Вълна 30 „ui“: „⋮“ на ред от „Искам да прочета“ — с името на книгата (TalkBack: всички бутони
+# в списъка не са едно и също „Още действия“). %1$s — заглавието.
+_W30_UI = {
+"want_more_book": ("Още действия: %1$s", "More actions: %1$s"),
+}
 S.update(_W21)
 S.update(_W26_MY)
 S.update(_W27_HOURS)
 S.update(_W27_JOIN)
 S.update(_W28_NAMEDAYS)
+S.update(_W30_UI)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.navigation
 
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateHandle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -13,6 +14,16 @@ fun NavController.navigateTab(route: String) = navigate(route) {
     launchSingleTop = true
     restoreState = true
 }
+
+/**
+ * Дали докосване може да навигира (като dropUnlessResumed, но за екрана най-отгоре): [top] —
+ * състоянието на текущия екран, [host] — на активността. Докато тече преход, текущият екран е
+ * само STARTED — вторият тап по ред или второто „Назад“ (по излизащия екран) се пренебрегва,
+ * вместо да отвори втори екран или да махне и екрана отдолу. Активността не е на преден план
+ * (резултат от друга активност, системен диалог) — навигира: тогава не е двоен тап.
+ */
+fun navigationSettled(top: Lifecycle.State?, host: Lifecycle.State): Boolean =
+    top == null || top.isAtLeast(Lifecycle.State.RESUMED) || !host.isAtLeast(Lifecycle.State.RESUMED)
 
 /**
  * Връзка от известие, пряк път или адрес от сайта: разделът отдолу, но БЕЗ стария му

@@ -427,7 +427,9 @@ internal fun canNotify(status: BookStatus?, saved: WantToReadEntity): Boolean = 
 internal fun WantToReadMenu(saved: WantToReadEntity, canNotify: Boolean, onToggleNotify: () -> Unit, onRemove: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
     Box {
-        IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.want_more)) }
+        // С името на книгата — TalkBack различава бутоните на редовете (без заглавие — общото „Още действия“).
+        val label = if (saved.title.isBlank()) stringResource(R.string.want_more) else stringResource(R.string.want_more_book, saved.title)
+        IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = label) }
         AppDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             if (canNotify) DropdownMenuItem(
                 text = { Text(stringResource(if (saved.notifyWhenAvailable) R.string.want_notify_stop else R.string.want_notify)) },

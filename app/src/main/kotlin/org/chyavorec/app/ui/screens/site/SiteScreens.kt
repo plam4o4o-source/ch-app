@@ -160,14 +160,18 @@ fun ActivitiesScreen(onBack: () -> Unit, navigate: (String) -> Unit, openExterna
 }
 
 @Composable
-fun SitePageScreen(url: String, title: String, onBack: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit) {
+fun SitePageScreen(
+    url: String, title: String, onBack: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit,
+    /** Връщане без докосване (чужд адрес — още при отварянето, по време на прехода). */
+    onLeave: () -> Unit = onBack,
+) {
     // Само страници от сайта се показват тук като „наши“; чужд адрес — във външния браузър.
     val siteBaseUrl = LocalAppContainer.current.config.siteBaseUrl
     if (!TrustedLinks.isSiteUrl(url, siteBaseUrl)) {
         val context = LocalContext.current
         LaunchedEffect(url) {
             Intents.openUrl(context, url)
-            onBack()
+            onLeave()
         }
         return
     }

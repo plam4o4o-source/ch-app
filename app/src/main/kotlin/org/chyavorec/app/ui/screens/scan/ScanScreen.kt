@@ -72,6 +72,7 @@ import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -282,8 +283,8 @@ private fun CatalogStatusNote(status: ScanCatalogStatus, waiting: ScanTarget?, o
 }
 
 /**
- * „Въведи номера на ръка“: ISBN (под баркода) или инвентарният номер от етикета — със
- * цифрова клавиатура; справката е същата като при сканиране. Нещо, което не е нито
+ * „Въведи номера на ръка“: ISBN (под баркода) или инвентарният номер от етикета — с ASCII
+ * клавиатура (и X на стар ISBN-10); справката е същата като при сканиране. Нещо, което не е нито
  * едното, нито другото, се казва още тук (без лист „няма я“). Панел отдолу върху
  * затъмнения екран; докосване извън него го затваря. [note] — защо скенерът не е достъпен.
  */
@@ -348,7 +349,11 @@ private fun BoxScope.ManualEntryPanel(backProgress: Float, note: String?, onSubm
                 lineLimits = TextFieldLineLimits.SingleLine,
                 isError = invalid,
                 supportingText = if (invalid) { { Text(stringResource(R.string.scan_manual_invalid)) } } else null,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number, imeAction = ImeAction.Search),
+                // Клавиатура с букви (ASCII), а не цифрова: на стар ISBN-10 последната „цифра“ може да е X.
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Ascii, capitalization = KeyboardCapitalization.Characters,
+                    autoCorrectEnabled = false, imeAction = ImeAction.Search,
+                ),
                 onKeyboardAction = { submit() },
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),
             )

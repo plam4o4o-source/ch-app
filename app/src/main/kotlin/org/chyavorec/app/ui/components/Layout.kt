@@ -22,6 +22,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -222,6 +228,7 @@ fun BackTopBar(
         },
         actions = actions,
         scrollBehavior = scrollBehavior,
+        windowInsets = appBarWindowInsets(),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
@@ -287,12 +294,22 @@ fun AppTopBar(
         },
         expandedHeight = expandedHeight,
         scrollBehavior = scrollBehavior,
+        windowInsets = appBarWindowInsets(),
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,
             scrolledContainerColor = MaterialTheme.colorScheme.surfaceContainer,
         ),
     )
 }
+
+/**
+ * Отстъпите на горните ленти: както по подразбиране (часовникът отгоре, системната навигация
+ * встрани), и изрязването за камерата — хоризонтално (темата е с режим „always“), бутонът
+ * „Назад“ и действията не остават под него. Поетото от страничната лента не се повтаря.
+ */
+@Composable
+internal fun appBarWindowInsets(): WindowInsets =
+    WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Horizontal + WindowInsetsSides.Top)
 
 /** Името на екрана за TalkBack (обявява се при поява на екрана); празно — нищо. */
 private fun Modifier.screenPane(label: String): Modifier =
