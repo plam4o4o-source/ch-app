@@ -670,9 +670,9 @@ class ChitalishteWidgetTest {
         val state = widgetState(text, events, loans, today)
         assertEquals("3 books to return", state.loansTotal)
         assertEquals(listOf("overdue", "in 3 days"), state.groups.map { it.countdown })
-        assertEquals("Oct 20 · 2 books", state.groups[1].short)
+        assertEquals("20 Oct · 2 books", state.groups[1].short)
         val texts = apply(WidgetViews.build(text, state, WidgetViews.FullWideSize)).texts()
-        listOf("Chitalishte Yavorets", "Scan", "Next event", "October 18, 2026, 18:00", "in 3 days").forEach {
+        listOf("Chitalishte Yavorets", "Scan", "Next event", "18 October 2026, 18:00", "in 3 days").forEach {
             assertTrue(it in texts, texts.toString())
         }
         assertTrue(texts.none { t -> t.any { it in 'а'..'я' } }, texts.toString())

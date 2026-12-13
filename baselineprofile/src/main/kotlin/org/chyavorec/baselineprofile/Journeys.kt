@@ -83,7 +83,7 @@ private val SHARE_IMAGE = exactly("Сподели като картинка", "S
 /** Плочките в „Още“ за вестника, лентата на времето, викторината и шевицата. */
 private val NEWSPAPER = exactly("Старият вестник", "The old newspaper")
 private val TIMELINE = exactly("Лента на времето", "Timeline")
-private val QUIZ = exactly("Познай Яворец", "Know Yavorets")
+private val QUIZ = exactly("Познай Яворец", "Yavorets quiz")
 private val EMBROIDERY = exactly("Извези шевица", "Embroider a pattern")
 /** Страницата на статия от вестника (contentDescription на листа) и „Следваща страница“. */
 private val PAPER_PAGE = containing("Щипни или докосни двукратно", "Pinch or double-tap to zoom")

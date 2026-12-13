@@ -2,6 +2,41 @@
 # Генератор на values/strings.xml (bg) и values-en/strings.xml (en) — един източник за двата езика.
 # Изпълнение от корена на проекта: python3 tools/generate_strings.py
 # key: (bg, en)
+# Всеки ключ — само веднъж (и между блоковете, които се сливат в S/P): при повторен генераторът спира
+# с грешка, вместо по-късният текст тихо да замени по-ранния.
+#
+# РЕЧНИК (вълна 30 „texts“) — новите текстове следват него:
+# Български
+#   - Обръщение: „ти“ навсякъде в интерфейса (Влез, Провери, Докосни, Опитай…; „твоят“, „си“).
+#     „Вие“ остава само в текста на честитките към получателя („Бъдете здрави“, „за вас и близките ви“)
+#     и в писмата до библиотеката („Здравейте,“).
+#   - Гласът на приложението е „ние“: „Не открихме…“, „Зареждаме…“, „Избираме книга…“ (не „Зареждам“).
+#   - Повторен опит: „Опитай отново“ (… след малко / … по-късно); не „опитай пак“.
+#   - Изтегляне на файл/версия/документ: „изтегля(не)“, „изтеглени“; не „сваля(не)“.
+#   - „Премахни“ — махане от списък/от телефона (книга от „Искам да прочета“, напомняне, оценка, снимка
+#     от избора, бод, картата); „Изтрий“ — унищожаване на данни (шевица, бележки, сесия, профил и данни);
+#     не „Махни“.
+#   - Устройството на читателя: „телефона“ („на този телефон“, „само на телефона“). Изключение:
+#     „Запомни ме на това устройство“ — цитира се дословно в политиката за поверителност.
+#   - Проявите на читалището: „събития“ (не „прояви“). Сметката на читателя: „профил“ (не „акаунт“).
+#   - Сайтът: „в сайта“ (не „на сайта“). Докосване: „докосни“, „с едно докосване“ (не „натисни“, „допир“;
+#     „дълго натискане“ — както в Android).
+#   - Поредица: „N дни подред“, „N месеца подред“ (не „поред“), и в единствено число.
+#   - Дати (util/Formatters): дълга „5 декември 2026 г.“ — за събития, новини, членство; кратка
+#     „05.12.2026“ — за записите на библиотеката (заемане, срок, наличност „към“, синхронизация);
+#     без година „05.12“ — за близки срокове. Един вид факт — един формат на един екран.
+# English (British)
+#   - Organisation: “the community centre” in prose and in labels (“Community centre”); the app’s name
+#     “Chitalishte Yavorets”; the formal name “Community Centre “Vasil Levski – 1922””.
+#   - “email” (lower case in running text, “Email” at the start of a label); never “e-mail”.
+#   - Sign in / sign out (not log in); library card; catalogue; colour; organisation; favourite.
+#   - Retry: “Try again” / “Please try again later”. Download (not fetch) for files and versions.
+#   - Remove (from a list or the phone) vs Delete (data is destroyed) — as in Bulgarian.
+#   - The reader’s device: “phone” (except “Keep me signed in on this device”, quoted in the privacy policy).
+#   - Ratings: “%d out of 5”. Settings paths in quotes: “Settings › Notifications”.
+#   - Dates: “5 December 2026” (long), “5 Dec 2026” (short), “5 Dec” (no year); never US order.
+#   - Sentence case for titles and buttons (“Yavorets quiz”, “Documents and archive”); no “&”.
+#
 # Вълна 27 „polish“: кратките надписи на „Отворено сега“ (когато пълният не се събира на един ред)
 # и мерните единици на размера на файл (с неделим интервал — числото не остава само на реда).
 _W27_POLISH = {
@@ -19,7 +54,7 @@ _W27_POLISH = {
 _W21 = {
 "greeting_send": ("Изпрати честитка", "Send a greeting card"),
 "greeting_composer_title": ("Честитка от Яворец", "A greeting from Yavorets"),
-"greeting_composer_text": ("Картичката се създава на телефона и излиза от него само когато я споделите.", "The card is made on your phone and leaves it only when you share it."),
+"greeting_composer_text": ("Картичката се създава на телефона и излиза от него само когато я споделиш.", "The card is made on your phone and leaves it only when you share it."),
 "greeting_line_label": ("Лично за (по желание)", "Personal line (optional)"),
 "greeting_line_placeholder": ("Например: За баба Мария", "For example: For Grandma Maria"),
 "greeting_line_support": ("Букви, цифри и обичайна пунктуация", "Letters, digits and ordinary punctuation"),
@@ -28,26 +63,26 @@ _W21 = {
 "greeting_preview_cd": ("Преглед на картичката: %1$s. %2$s", "Card preview: %1$s. %2$s"),
 "greeting_title_spring": ("Честита пролет!", "Happy spring!"),
 "greeting_wish_spring": ("Нека новата пролет донесе светлина, здраве и радост във всеки дом.", "May the new spring bring light, health and joy to every home."),
-"greeting_title_summer": ("Хубаво лято!", "A lovely summer!"),
+"greeting_title_summer": ("Хубаво лято!", "Have a lovely summer!"),
 "greeting_wish_summer": ("Най-дългият ден в годината — нека бъде светъл и за вас.", "The longest day of the year — may it be bright for you, too."),
-"greeting_title_autumn": ("Красива есен!", "A beautiful autumn!"),
+"greeting_title_autumn": ("Красива есен!", "Have a beautiful autumn!"),
 "greeting_wish_autumn": ("Нека есента ви донесе богата трапеза, топли вечери и хубави книги.", "May autumn bring you a rich table, warm evenings and good books."),
-"greeting_title_winter": ("Светла зима!", "A bright winter!"),
+"greeting_title_winter": ("Светла зима!", "Have a bright winter!"),
 "greeting_wish_winter": ("От днес денят расте. Нека светлината и топлината са с вас.", "From today the days grow longer. May light and warmth be with you."),
 "greeting_title_new_year": ("Честита Нова година!", "Happy New Year!"),
 "greeting_wish_new_year": ("Сурва, сурва година, весела година! Здраве, радост и късмет през цялата година.", "Surva, surva godina — a merry year! Health, joy and luck all year long."),
 "greeting_title_liberation": ("Честит 3 март!", "Happy 3 March!"),
 "greeting_wish_liberation": ("Честит Ден на Освобождението! Поклон пред всички, дали живота си за свободна България.", "Happy Liberation Day! Honour to all who gave their lives for a free Bulgaria."),
-"greeting_title_labour": ("Честит 1 май!", "Happy 1 May!"),
+"greeting_title_labour": ("Честит 1 май!", "Happy May Day!"),
 "greeting_wish_labour": ("Честит празник на всички, които работят с ръце, ум и сърце!", "Happy holiday to everyone who works with hands, mind and heart!"),
 "greeting_title_gergyovden": ("Честит Гергьовден!", "Happy St George’s Day!"),
 "greeting_wish_gergyovden": ("Здраве, сила и берекет! Нека пролетта е щедра, а трапезата — богата.", "Health, strength and abundance! May spring be generous and the table rich."),
 "greeting_title_may24": ("Честит 24 май!", "Happy 24 May!"),
-"greeting_wish_may24": ("Честит празник на българската азбука, на просветата и културата!", "Happy day of the Bulgarian alphabet, of education and culture!"),
+"greeting_wish_may24": ("Честит празник на българската азбука, на просветата и културата!", "Happy Day of the Bulgarian Alphabet, Education and Culture!"),
 "greeting_title_unification": ("Честито Съединение!", "Happy Unification Day!"),
 "greeting_wish_unification": ("Съединението прави силата. Честит празник на всички българи!", "Unity makes strength. Happy holiday to all Bulgarians!"),
 "greeting_title_independence": ("Честита Независимост!", "Happy Independence Day!"),
-"greeting_wish_independence": ("Честит празник! Нека пазим свободата си и българското слово.", "Happy holiday! May we keep our freedom and the Bulgarian word."),
+"greeting_wish_independence": ("Честит празник! Нека пазим свободата си и българското слово.", "Happy holiday! May we keep our freedom and the Bulgarian language."),
 "greeting_title_easter": ("Христос воскресе!", "Christ is risen!"),
 "greeting_wish_easter": ("Честит Великден! Нека червеното яйце донесе здраве, мир и радост във всеки дом.", "Happy Easter! May the red egg bring health, peace and joy to every home."),
 "greeting_title_christmas_eve": ("Весела Бъдни вечер!", "Happy Christmas Eve!"),
@@ -57,7 +92,7 @@ _W21 = {
 "greeting_title_levski_birth": ("Ден на Апостола", "The Apostle’s birthday"),
 "greeting_wish_levski_birth": ("Днес е роден Васил Левски — Апостолът на свободата. Помним го с благодарност.", "Today Vasil Levski, the Apostle of Freedom, was born. We remember him with gratitude."),
 "greeting_title_enlighteners": ("Ден на будителите", "Enlighteners’ Day"),
-"greeting_wish_enlighteners": ("Почит към народните будители и към всички, които пазят българското слово живо!", "Honour to the national enlighteners and to everyone who keeps the Bulgarian word alive!"),
+"greeting_wish_enlighteners": ("Почит към народните будители и към всички, които пазят българското слово живо!", "Honour to the national enlighteners and to everyone who keeps the Bulgarian language alive!"),
 "greeting_title_children_book": ("Ден на детската книга", "Children’s Book Day"),
 "greeting_wish_children_book": ("Нека всяко дете открие книга, която да обикне. Приятно четене!", "May every child find a book to love. Happy reading!"),
 "greeting_title_book_day": ("Честит Ден на книгата!", "Happy World Book Day!"),
@@ -68,7 +103,7 @@ _W21 = {
 "greeting_wish_jordan": ("Богоявление Господне. Здраве и благослов за вас и близките ви!", "The Epiphany of the Lord. Health and blessings to you and your loved ones!"),
 "greeting_title_babinden": ("Честит Бабинден!", "Happy Babinden!"),
 "greeting_wish_babinden": ("Здраве и дълги години на всички баби и майки — с почит и обич!", "Health and long years to all grandmothers and mothers — with respect and love!"),
-"greeting_title_trifon": ("Наздраве за Трифон Зарезан!", "Cheers for Trifon Zarezan!"),
+"greeting_title_trifon": ("Наздраве за Трифон Зарезан!", "Cheers to Trifon Zarezan!"),
 "greeting_wish_trifon": ("Нека лозите родят, а чашите са пълни с радост. Наздраве!", "May the vines bear fruit and the glasses be full of joy. Cheers!"),
 "greeting_title_baba_marta": ("Честита Баба Марта!", "Happy Baba Marta!"),
 "greeting_wish_baba_marta": ("Бъдете здрави и честити! Нека мартеницата ви донесе здраве, късмет и усмивки.", "Be healthy and happy! May the martenitsa bring you health, luck and smiles."),
@@ -95,7 +130,7 @@ _W21 = {
 # Закачане на пряк път на началния екран.
 "pin_add": ("Добави на началния екран", "Add to home screen"),
 "pin_more_cd": ("Още действия", "More actions"),
-"pin_sheet_text": ("Пряк път на началния екран на телефона, който отваря избраното с един допир. Етикетът не показва лични данни.", "A shortcut on your phone’s home screen that opens the chosen screen with one tap. The label shows no personal data."),
+"pin_sheet_text": ("Пряк път на началния екран на телефона, който отваря избраното с едно докосване. Етикетът не показва лични данни.", "A shortcut on your phone’s home screen that opens the chosen screen with one tap. The label shows no personal data."),
 "pin_failed": ("Прекият път не беше добавен.", "The shortcut wasn’t added."),
 "pin_my_books": ("Моите книги", "My books"),
 "pin_events": ("Събития", "Events"),
@@ -105,8 +140,8 @@ _W21 = {
 "pin_event_long": ("Събитие: %1$s", "Event: %1$s"),
 # „Извези шевица“.
 "embroidery_title": ("Извези шевица", "Embroider a pattern"),
-"more_embroidery_desc": ("Бод по бод, като на кърпа", "Stitch by stitch, like on a towel"),
-"embroidery_hint": ("Докоснете или плъзнете по платното, за да сложите бод. Докосване върху бод със същия цвят го маха.", "Tap or drag on the canvas to place a stitch. Tapping a stitch of the same colour removes it."),
+"more_embroidery_desc": ("Бод по бод, като на кърпа", "Stitch by stitch, like folk embroidery"),
+"embroidery_hint": ("Докосни или плъзни по платното, за да сложиш бод. Докосване върху бод със същия цвят го премахва.", "Tap or drag on the canvas to place a stitch. Tapping a stitch of the same colour removes it."),
 "embroidery_canvas_cd": ("Платно за шевица, %1$d на %2$d клетки, %3$d бода. Рисува се с пръст; за екранен четец има режим с курсор.", "Embroidery canvas, %1$d by %2$d cells, %3$d stitches. Draw with a finger; for screen readers there is a cursor mode."),
 "embroidery_colour_burgundy": ("Бордо", "Burgundy"),
 "embroidery_colour_gold": ("Злато", "Gold"),
@@ -131,15 +166,15 @@ _W21 = {
 "embroidery_tpl_cd": ("Започни от мотива „%1$s“", "Start from the “%1$s” motif"),
 "embroidery_save": ("Запази шевицата", "Save the pattern"),
 "embroidery_saved": ("Шевицата е запазена", "Pattern saved"),
-"embroidery_save_empty": ("Първо извезете нещо.", "Stitch something first."),
-"embroidery_save_full": ("Може да пазите до %1$d шевици — изтрийте някоя.", "You can keep up to %1$d patterns — delete one first."),
+"embroidery_save_empty": ("Първо извези нещо.", "Stitch something first."),
+"embroidery_save_full": ("Можеш да пазиш до %1$d шевици — изтрий някоя.", "You can keep up to %1$d patterns — delete one first."),
 "embroidery_mine": ("Моите шевици", "My patterns"),
 "embroidery_mine_empty": ("Още няма запазени шевици.", "No saved patterns yet."),
 "embroidery_open_item": ("Отвори шевицата от %1$s", "Open the pattern from %1$s"),
 "embroidery_delete": ("Изтрий", "Delete"),
 "embroidery_deleted": ("Шевицата е изтрита", "Pattern deleted"),
 "embroidery_share": ("Сподели като картичка", "Share as a card"),
-"embroidery_share_empty": ("Първо извезете нещо, за да го споделите.", "Stitch something first to share it."),
+"embroidery_share_empty": ("Първо извези нещо, за да го споделиш.", "Stitch something first to share it."),
 "embroidery_cursor": ("Курсор", "Cursor"),
 "embroidery_cursor_pos": ("Ред %1$d, колона %2$d: %3$s", "Row %1$d, column %2$d: %3$s"),
 "embroidery_cell_empty": ("празно", "empty"),
@@ -149,10 +184,10 @@ _W21 = {
 "embroidery_left": ("Наляво", "Left"),
 "embroidery_right": ("Надясно", "Right"),
 "embroidery_place": ("Постави бод", "Place stitch"),
-"embroidery_remove": ("Махни бод", "Remove stitch"),
+"embroidery_remove": ("Премахни бод", "Remove stitch"),
 "embroidery_card_label": ("Моята шевица", "My embroidery"),
 "embroidery_card_note": ("Извезана в приложението на читалището", "Stitched in the community centre app"),
-"embroidery_card_cd": ("Шевица от %1$d бода", "Embroidery of %1$d stitches"),
+"embroidery_card_cd": ("Шевица от %1$d бода", "Embroidery with %1$d stitches"),
 "embroidery_stitches": ("%1$d бода", "%1$d stitches"),
 }
 
@@ -164,7 +199,7 @@ _W26_MY = {
 "guest_loans_title": ("Влез, за да видиш книгите си", "Sign in to see your books"),
 "guest_loans_text": ("След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване.", "Once you sign in, your borrowed books and their due dates are here — with a reminder before the due date and one-tap renewal."),
 "guest_membership_title": ("Влез, за да видиш членството си", "Sign in to see your membership"),
-"guest_membership_text": ("След вход тук е членството ти в читалището — номер, валидност и QR код за гишето.", "Once you sign in, your membership of the centre is here — number, validity and a QR code for the desk."),
+"guest_membership_text": ("След вход тук е членството ти в читалището — номер, валидност и QR код за гишето.", "Once you sign in, your community centre membership is here — number, validity and a QR code for the desk."),
 "guest_history_title": ("Влез, за да видиш прочетеното", "Sign in to see what you’ve read"),
 "guest_history_text": ("След вход тук е историята на четенето ти, подобни книги и читателският дневник — оценките остават само на телефона.", "Once you sign in, your reading history, similar books and reading diary are here — your ratings stay on your phone."),
 "guest_pin_note": ("Читателският номер и ПИН-ът са от библиотеката.", "Your reader number and PIN come from the library."),
@@ -177,7 +212,7 @@ _W27_HOURS = {
 "contacts_hours_centre": ("Читалище", "Community centre"),
 "contacts_hours_library": ("Библиотека", "Library"),
 # „Начало“ и уиджетът (за TalkBack): „Отворено сега“ е за читалището; %1$s — надписът (open_now_*).
-"open_now_centre": ("Читалище · %1$s", "Centre · %1$s"),
+"open_now_centre": ("Читалище · %1$s", "Community centre · %1$s"),
 # Кратко за библиотеката след надписа за читалището на „Начало“ (%1$s — часът на затваряне).
 "open_now_with_library": ("%1$s · %2$s", "%1$s · %2$s"),
 "open_now_library_until": ("библиотеката до %1$s", "library until %1$s"),
@@ -189,7 +224,7 @@ _W27_JOIN = {
 "join_title": ("Стани член", "Become a member"),
 "more_join_desc": ("Заявление · 2,00 € на година", "Application · €2.00 a year"),
 "join_hero_title": ("Стани член на читалището", "Join the community centre"),
-"join_hero_text": ("Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място.", "Fill in the application — it goes straight to the community centre, no e-mail needed. The fee is paid in person."),
+"join_hero_text": ("Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място.", "Fill in the application — it goes straight to the community centre, no email needed. The fee is paid in person."),
 "join_fee_value": ("2,00 €", "€2.00"),
 "join_fee_label": ("годишен членски внос", "annual membership fee"),
 "join_since_value": ("от 1922", "since 1922"),
@@ -205,7 +240,7 @@ _W27_JOIN = {
 "join_name": ("Име, презиме и фамилия", "First, middle and last name"),
 "join_place": ("Населено място и адрес", "Town or village and address"),
 "join_phone": ("Телефон", "Phone"),
-"join_email": ("Имейл (ако имаш)", "E-mail (if you have one)"),
+"join_email": ("Имейл (ако имаш)", "Email (if you have one)"),
 "join_required": ("задължително", "required"),
 "join_kind_label": ("Вид членство", "Type of membership"),
 "join_kind_adult": ("Индивидуално — действителен член (навършени 18 г.)", "Individual — full member (18 and over)"),
@@ -218,7 +253,7 @@ _W27_JOIN = {
 "join_int_folklore": ("Фолклорна група", "Folk group"),
 "join_int_dances": ("Народни танци", "Folk dances"),
 "join_int_kids": ("„Яворски хлапета“", "“Yavorski hlapeta”"),
-"join_int_clubs": ("Клубове и кръжоци", "Clubs and circles"),
+"join_int_clubs": ("Клубове и кръжоци", "Clubs and hobby groups"),
 "join_int_volunteering": ("Доброволчество", "Volunteering"),
 "join_note": ("Бележка (по желание)", "Note (optional)"),
 "join_consent": ("Желая да бъда приет/а за член, запознат/а съм с Устава и се съгласявам данните ми да се ползват от читалището само за членството.", "I wish to be admitted as a member, I have read the Statute and I agree that the community centre may use my data only for my membership."),
@@ -226,20 +261,20 @@ _W27_JOIN = {
 "join_send": ("Изпрати заявлението", "Send the application"),
 "join_sending": ("Изпраща се…", "Sending…"),
 "join_send_note": ("Заявлението отива като писмо само до читалището (chitalishte_yavorec@abv.bg), през сайта chyavorec.org. Нито приложението, нито сайтът го записват.", "The application goes as a letter only to the community centre (chitalishte_yavorec@abv.bg), via the chyavorec.org website. Neither the app nor the website stores it."),
-"join_err_name": ("Моля, напиши имената си.", "Please write your full name."),
-"join_err_place": ("Моля, напиши населено място и адрес.", "Please write your town or village and address."),
-"join_err_phone": ("Моля, напиши телефон за връзка.", "Please write a phone number."),
-"join_err_email": ("Имейлът изглежда непълен.", "The e-mail address looks incomplete."),
+"join_err_name": ("Моля, напиши имената си.", "Please enter your full name."),
+"join_err_place": ("Моля, напиши населено място и адрес.", "Please enter your town or village and address."),
+"join_err_phone": ("Моля, напиши телефон за връзка.", "Please enter a phone number."),
+"join_err_email": ("Имейлът изглежда непълен.", "The email address looks incomplete."),
 "join_err_kind": ("Моля, избери вид членство.", "Please choose a type of membership."),
-"join_err_parent": ("Моля, напиши името на родителя или настойника.", "Please write the parent’s or guardian’s name."),
-"join_err_org": ("Моля, напиши наименованието на организацията.", "Please write the name of the organisation."),
+"join_err_parent": ("Моля, напиши името на родителя или настойника.", "Please enter the parent’s or guardian’s name."),
+"join_err_org": ("Моля, напиши наименованието на организацията.", "Please enter the name of the organisation."),
 "join_err_agree": ("Нужно е съгласие, за да бъде прието заявлението.", "Consent is needed for the application to be accepted."),
 "join_err_summary": ("Провери отбелязаните полета.", "Please check the marked fields."),
 "join_offline": ("Няма връзка с интернет. Заявлението е запазено — изпрати го, когато има връзка.", "No internet connection. Your application is kept — send it once you are online."),
-"join_try_again": ("Провери данните и натисни „Изпрати заявлението“ още веднъж.", "Check the details and tap “Send the application” once more."),
-"join_rate_limited": ("От тази мрежа са изпратени твърде много заявления. Опитай по-късно или се обади в читалището.", "Too many applications have been sent from this network. Try again later or call the community centre."),
+"join_try_again": ("Провери данните и докосни „Изпрати заявлението“ още веднъж.", "Check the details and tap “Send the application” once more."),
+"join_rate_limited": ("От тази мрежа са изпратени твърде много заявления. Опитай отново по-късно или се обади в читалището.", "Too many applications have been sent from this network. Try again later or call the community centre."),
 "join_unavailable": ("Заявлението не можа да се изпрати автоматично. Изпрати го по друг начин:", "The application couldn’t be sent automatically. Send it another way:"),
-"join_by_email": ("От моя имейл", "From my e-mail"),
+"join_by_email": ("От моя имейл", "From my email"),
 "join_open_site": ("В сайта", "On the website"),
 "join_sent_title": ("Заявлението е изпратено", "Application sent"),
 "join_sent_text_phone": ("Благодарим, %1$s! Заявлението ти е при читалището. Ще се свържем с теб по телефона.", "Thank you, %1$s! Your application is with the community centre. We’ll contact you by phone."),
@@ -303,21 +338,21 @@ S = {
 "error_temporary_subject": ("Временно не можем да заредим %1$s. Опитай отново.", "We can’t load %1$s right now. Please try again."),
 "error_unauthorized": ("Сесията е изтекла. Моля, влез отново.", "Your session has expired. Please sign in again."),
 "error_not_found": ("Не открихме търсеното съдържание.", "We couldn’t find this content."),
-"error_no_app": ("Няма приложение, което да отвори това.", "No app available to open this."),
+"error_no_app": ("Няма приложение, което да отвори това.", "There’s no app that can open this."),
 "subject_news": ("новините", "the news"),
 "subject_article": ("статията", "the article"),
 "subject_catalog": ("каталога", "the catalogue"),
 "subject_events": ("събитията", "the events"),
 "subject_loans": ("заеманията", "your loans"),
 "subject_history": ("историята на четенето", "your reading history"),
-"renew_requested": ("Заявката е изпратена. Библиотеката ще удължи срока при следващото обновяване на програмата си.", "Request sent. The library will extend the due date at its program’s next update."),
+"renew_requested": ("Заявката е изпратена. Библиотеката ще удължи срока при следващото обновяване на програмата си.", "Request sent. The library will extend the due date when its library software next syncs."),
 "loan_renew_pending": ("Заявено удължаване · чака библиотеката", "Renewal requested · waiting for the library"),
 "loan_renew_rejected": ("Удължаването е отказано: %1$s", "Renewal declined: %1$s"),
 "loan_renew_rejected_noreason": ("Удължаването е отказано.", "Renewal declined."),
 "loan_renew_done": ("Удължено ✓", "Renewed ✓"),
-"na_history": ("Историята на четенето още не е включена от библиотеката.", "Reading history isn’t switched on by the library yet."),
-"na_messages": ("Личните съобщения още не са включени от библиотеката.", "Personal messages aren’t switched on by the library yet."),
-"renew_conflict_pending": ("Удължаването вече е заявено и чака библиотеката.", "A renewal is already requested and waiting for the library."),
+"na_history": ("Историята на четенето още не е включена от библиотеката.", "The library hasn’t switched on reading history yet."),
+"na_messages": ("Личните съобщения още не са включени от библиотеката.", "The library hasn’t switched on personal messages yet."),
+"renew_conflict_pending": ("Удължаването вече е заявено и чака библиотеката.", "A renewal has already been requested and is waiting for the library."),
 "renew_conflict_not_allowed": ("Тази книга не може да се удължи онлайн. Попитай в библиотеката.", "This book can’t be renewed online. Please ask at the library."),
 "renew_conflict_other": ("Удължаването не беше прието. Опитай отново по-късно.", "The renewal wasn’t accepted. Please try again later."),
 "history_title": ("Прочетени книги", "Books read"),
@@ -325,20 +360,20 @@ S = {
 "history_empty": ("Още няма прочетени книги", "No books read yet"),
 "history_empty_hint": ("Върнатите книги ще се появят тук след следващото обновяване от библиотеката.", "Returned books will appear here after the library’s next update."),
 "history_year_all": ("Всички години", "All years"),
-"history_source_note": ("Историята идва от библиотеката само за читатели, дали съгласие.", "History comes from the library only for readers who gave consent."),
+"history_source_note": ("Историята идва от библиотеката само за читатели, дали съгласие.", "Reading history comes from the library only for readers who have given consent."),
 "history_similar": ("Подобни книги", "Similar books"),
 "history_similar_note": ("Подбрани на телефона по раздел и автор — нищо не се изпраща.", "Picked on your phone by section and author — nothing is sent anywhere."),
 # „Читателски дневник“: лични оценки (розетки) и бележки на ред — само на телефона.
 "diary_question": ("Хареса ли ти?", "Did you like it?"),
 "diary_rating_cd": ("Оценка на книгата", "Rating of the book"),
-"diary_rating_state": ("%1$d от 5", "%1$d of 5"),
+"diary_rating_state": ("%1$d от 5", "%1$d out of 5"),
 "diary_rating_none": ("Без оценка", "Not rated"),
-"diary_rate_cd": ("Оцени с %1$d от 5", "Rate %1$d of 5"),
+"diary_rate_cd": ("Оцени с %1$d от 5", "Rate %1$d out of 5"),
 "diary_not_now": ("Не сега", "Not now"),
 "diary_note_label": ("Бележка (по желание)", "Note (optional)"),
 "diary_note_add": ("Добави бележка", "Add a note"),
 "diary_note_count": ("%1$d/%2$d", "%1$d/%2$d"),
-"diary_remove": ("Махни оценката", "Remove rating"),
+"diary_remove": ("Премахни оценката", "Remove rating"),
 "diary_recommend": ("Препоръчай", "Recommend"),
 "diary_private": ("Оценките и бележките са само на телефона.", "Ratings and notes stay on your phone."),
 "diary_title": ("Читателски дневник", "Reading diary"),
@@ -369,8 +404,8 @@ S = {
 "year_author_label": ("Любим автор", "Favourite author"),
 "year_author_cd": ("Любим автор: %1$s — %2$d книги през годината.", "Favourite author: %1$s — %2$d books this year."),
 "year_favourite_label": ("Най-харесана", "Your favourite"),
-"year_favourite_text": ("%1$d от %2$d розетки в читателския ти дневник", "%1$d of %2$d rosettes in your reading diary"),
-"year_favourite_cd": ("Най-харесана книга: %1$s — %2$d от %3$d розетки в дневника.", "Favourite book: %1$s — %2$d of %3$d rosettes in your diary."),
+"year_favourite_text": ("%1$d от %2$d розетки в читателския ти дневник", "%1$d out of %2$d rosettes in your reading diary"),
+"year_favourite_cd": ("Най-харесана книга: %1$s — %2$d от %3$d розетки в дневника.", "Favourite book: %1$s — %2$d out of %3$d rosettes in your diary."),
 "year_section_label": ("Най-четен раздел", "Most-read section"),
 "year_month_label": ("Рекорден месец", "Record month"),
 "year_streak_label": ("Най-дългата ти поредица", "Your longest streak"),
@@ -404,7 +439,7 @@ S = {
 "share_as_link_desc": ("Текст с адреса в сайта", "Text with the website address"),
 "share_image_busy": ("Създава се картинка…", "Creating the image…"),
 "share_image_failed": ("Картинката не можа да се създаде.", "Couldn’t create the image."),
-"share_image_memory": ("Телефонът няма достатъчно свободна памет за картинката. Затворете други приложения и опитайте пак.", "Not enough free memory for the image. Close other apps and try again."),
+"share_image_memory": ("Телефонът няма достатъчно свободна памет за картинката. Затвори други приложения и опитай отново.", "Not enough free memory for the image. Close other apps and try again."),
 "share_card_event": ("Събитие", "Event"),
 "share_card_book": ("Книга от библиотеката", "From our library"),
 "share_card_news": ("Новина", "News"),
@@ -420,9 +455,9 @@ S = {
 "scan_intro_title": ("Сканирай баркода на книгата", "Scan the book’s barcode"),
 "scan_intro_text": ("Баркодът с ISBN на корицата или етикетът с инвентарния номер. Скенерът на Google Play услугите се отваря над приложението — то получава само разчетения номер.", "The ISBN barcode on the cover or the inventory label. The Google Play services scanner opens on top of the app — the app only receives the number it reads."),
 "scan_unavailable_title": ("Скенерът не е достъпен", "The scanner isn’t available"),
-"scan_unavailable": ("Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай пак след малко.", "The barcode scanner comes with Google Play services — they’re missing here, or the scanner is still downloading. Enter the number manually or try again in a moment."),
+"scan_unavailable": ("Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко.", "The barcode scanner comes with Google Play services — they’re missing here, or the scanner is still downloading. Enter the number manually or try again in a moment."),
 "scan_catalog_loading": ("Зареждаме каталога…", "Loading the catalogue…"),
-"scan_catalog_unavailable": ("Каталогът не се зареди — няма връзка. Ще опитаме пак, щом се свържеш.", "The catalogue didn’t load — no connection. We’ll try again once you’re online."),
+"scan_catalog_unavailable": ("Каталогът не се зареди — няма връзка. Ще опитаме отново, щом се свържеш.", "The catalogue didn’t load — no connection. We’ll try again once you’re online."),
 "scan_code_waiting": ("Запазихме %1$s — ще го потърсим, щом каталогът се зареди.", "Saved %1$s — we’ll look it up once the catalogue loads."),
 "scan_manual": ("Въведи номера на ръка", "Enter the number manually"),
 "scan_manual_text": ("ISBN-ът (10 или 13 цифри под баркода) или инвентарният номер от етикета на библиотеката.", "The ISBN (10 or 13 digits under the barcode) or the inventory number on the library label."),
@@ -480,7 +515,7 @@ S = {
 "label_news": ("Новини", "News"),
 "label_shelf": ("Витрина", "Showcase"),
 "home_search_hint": ("Търси книга, новина, събитие…", "Search books, news, events…"),
-"more_group_chitalishte": ("Читалището", "The centre"),
+"more_group_chitalishte": ("Читалището", "Community centre"),
 "more_group_app": ("Приложението", "The app"),
 "hub_pane_hint": ("Избери раздел вляво — той ще се отвори тук.", "Pick a section on the left — it opens here."),
 "hub_pane_hint_my": ("Избери раздел вляво — картата и книгите ти ще се отворят тук.", "Pick a section on the left — your card and books open here."),
@@ -507,16 +542,16 @@ S = {
 "photo_unavailable_named": ("%1$s — снимката липсва", "%1$s — photo unavailable"),
 "photo_not_loaded": ("Не се зареди", "Didn’t load"),
 "photo_not_loaded_named": ("%1$s — снимката не се зареди", "%1$s — photo didn’t load"),
-"photo_missing_on_site": ("Снимката липсва на сайта.", "This photo is missing from the website."),
-"photo_load_failed": ("Снимката не се зареди — може да липсва на сайта или да няма връзка.", "The photo didn’t load — it may be missing from the website, or there’s no connection."),
+"photo_missing_on_site": ("Снимката липсва в сайта.", "This photo is missing from the website."),
+"photo_load_failed": ("Снимката не се зареди — може да липсва в сайта или да няма връзка.", "The photo didn’t load — it may be missing from the website, or there’s no connection."),
 "events_title": ("Събития", "Events"),
 "events_empty": ("Няма събития за показване", "No events to show"),
-"events_empty_hint": ("Събитията идват от годишния календар на сайта на читалището.", "Events come from the annual calendar on the centre’s website."),
+"events_empty_hint": ("Събитията идват от годишния календар в сайта на читалището.", "Events come from the annual calendar on the community centre’s website."),
 "events_calendar_view": ("Изглед календар", "Calendar view"),
 "events_list_view": ("Изглед списък", "List view"),
 "event_no_date": ("Без обявена дата", "Date not announced"),
 "event_add_calendar": ("Добави в календара", "Add to calendar"),
-"event_opened_calendar": ("Отворено в календара", "Opened in calendar"),
+"event_opened_calendar": ("Отворено в календара", "Opened in your calendar"),
 "event_remind": ("Напомни ми", "Remind me"),
 "event_remove_reminder": ("Премахни напомнянето", "Remove reminder"),
 "event_source": ("Виж публикацията", "View the post"),
@@ -531,14 +566,14 @@ S = {
 "calendar_has_events": ("има събития", "has events"),
 "calendar_today": ("днес", "today"),
 "calendar_show_day": ("покажи събитията за деня", "show events for this day"),
-"calendar_month_empty": ("Няма прояви в този месец.", "No events this month."),
+"calendar_month_empty": ("Няма събития през този месец.", "No events this month."),
 "news_events_title": ("Новини и събития", "News and events"),
 "news_segment_news": ("Новини", "News"),
 "news_segment_calendar": ("Календар", "Calendar"),
 "event_open_map": ("покажи мястото на картата", "show the place on the map"),
 "ics_subscribe": ("Абонирай се за календара", "Subscribe to the calendar"),
 "ics_subscribe_action": ("Абонирай се", "Subscribe"),
-"ics_sheet_text": ("Добави събитията на читалището в календара на телефона си. Новите прояви ще се появяват там сами.", "Add the centre’s events to your phone’s calendar. New events will appear there on their own."),
+"ics_sheet_text": ("Добави събитията на читалището в календара на телефона си. Новите събития ще се появяват там сами.", "Add the community centre’s events to your phone’s calendar. New events will appear there on their own."),
 "ics_google_hint": ("Google Календар на Android не може да се абонира направо. Копирай връзката и я добави от calendar.google.com в „Други календари › От URL адрес“ — после календарът се вижда и на телефона.", "Google Calendar on Android can’t subscribe directly. Copy the link and add it at calendar.google.com under “Other calendars › From URL” — the calendar then shows on your phone too."),
 "ics_copy_link": ("Копирай връзката", "Copy link"),
 "ics_link_label": ("Календар на читалището", "Community centre calendar"),
@@ -551,7 +586,7 @@ S = {
 "catalog_hint_keyword": ("Търси по ключова дума", "Search by keyword"),
 "catalog_hint_inventory": ("Търси по инвентарен номер", "Search by inventory number"),
 "catalog_no_results": ("Не открихме книги по това търсене.", "No books match this search."),
-"catalog_no_results_hint": ("Опитай с друга дума, провери правописа или премахни филтрите.", "Try another word, check the spelling or remove filters."),
+"catalog_no_results_hint": ("Опитай с друга дума, провери правописа или премахни филтрите.", "Try another word, check the spelling or remove the filters."),
 "catalog_data_as_of": ("данни от InvLib към %1$s", "InvLib data as of %1$s"),
 "catalog_searching": ("Търсим…", "Searching…"),
 "field_all": ("Всичко", "Everything"),
@@ -630,9 +665,9 @@ S = {
 "want_empty": ("Списъкът е празен", "Your list is empty"),
 "want_empty_hint": ("Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта.", "Mark a book with “Want to read” on its catalogue page — here you’ll see whether it’s on the shelf."),
 "want_clear": ("Изчисти списъка", "Clear list"),
-"want_clear_confirm": ("Всички книги от „Искам да прочета“ ще бъдат премахнати от това устройство.", "All books in “Want to read” will be removed from this device."),
+"want_clear_confirm": ("Всички книги от „Искам да прочета“ ще бъдат премахнати от този телефон.", "All books in “Want to read” will be removed from this phone."),
 "want_cleared": ("Списъкът е изчистен.", "List cleared."),
-"want_hint_swipe": ("Плъзни книга настрани, за да я премахнеш.", "Swipe a book aside to remove it."),
+"want_hint_swipe": ("Плъзни книга настрани, за да я премахнеш.", "Swipe a book sideways to remove it."),
 "notif_want_available": ("„%1$s“ вече е на рафта", "“%1$s” is now on the shelf"),
 "notif_want_available_text": ("От списъка ти „Искам да прочета“ · по последния каталог на библиотеката", "From your “Want to read” list · according to the library’s latest catalogue"),
 "notif_public_want": ("Книга от списъка ти е на рафта", "A book from your list is on the shelf"),
@@ -646,7 +681,7 @@ S = {
 "guest_card_hint": ("Така ще изглежда картата ти", "This is how your card will look"),
 "reader_number": ("Читателски № %1$s", "Reader no. %1$s"),
 "logout_title": ("Изход от профила?", "Sign out?"),
-"logout_text": ("Сесията и всички запазени на устройството читателски данни ще бъдат изтрити.", "Your session and all reader data stored on this device will be deleted."),
+"logout_text": ("Сесията и всички запазени на телефона читателски данни ще бъдат изтрити.", "Your session and all reader data stored on this phone will be deleted."),
 # Изходът при оценки/бележки в читателския дневник: отметка (сложена по подразбиране) и бележка, ако е махната.
 "logout_delete_diary": ("Изтрий и бележките от читателския дневник", "Also delete the notes in the reading diary"),
 "logout_diary_kept_note": ("Оценките и бележките остават само на този телефон и се показват пак, когато влезеш отново.", "Your ratings and notes stay on this phone only and come back when you sign in again."),
@@ -662,7 +697,7 @@ S = {
 "login_wrong": ("Грешен читателски номер или ПИН.", "Wrong reader number or PIN."),
 "login_caps_failed": ("Няма връзка със сървъра на библиотеката, затова не можем да проверим дали онлайн входът е включен. Провери интернет връзката и опитай отново.", "We can’t reach the library’s server, so we can’t check whether online sign-in is available. Check your internet connection and try again."),
 "login_caps_failed_short": ("Не можем да проверим дали онлайн входът е включен.", "We can’t check whether online sign-in is available."),
-"login_privacy_note": ("ПИН-ът не се съхранява на устройството. Сесията се пази шифрована с ключ от Android Keystore.", "Your PIN is never stored on the device. The session is kept encrypted with an Android Keystore key."),
+"login_privacy_note": ("ПИН-ът не се съхранява на телефона. Сесията се пази шифрована с ключ от Android Keystore.", "Your PIN is never stored on the phone. The session is kept encrypted with an Android Keystore key."),
 "login_demo_hint": ("Демо вход: DEMO-0001 / demo", "Demo sign-in: DEMO-0001 / demo"),
 "card_add_manual": ("Добави читателска карта", "Add library card"),
 "card_add_title": ("Дигитална карта", "Digital card"),
@@ -672,9 +707,9 @@ S = {
 "card_number_invalid": ("Номерът съдържа неразрешени знаци.", "The number contains invalid characters."),
 "card_name_label": ("Име (по желание)", "Name (optional)"),
 "card_show": ("Покажи картата", "Show card"),
-"card_self_note": ("Номерът е въведен от теб и не е проверен от библиотеката. Пази се шифрован само на това устройство.", "You entered this number; it hasn’t been verified by the library. It is stored encrypted on this device only."),
+"card_self_note": ("Номерът е въведен от теб и не е проверен от библиотеката. Пази се шифрован само на този телефон.", "You entered this number; it hasn’t been verified by the library. It is stored encrypted on this phone only."),
 "card_usage_note": ("Покажи картата на библиотекаря; баркодът може да се сканира от четеца на гишето.", "Show the card to the librarian; the barcode can be scanned at the desk."),
-"card_remove_title": ("Да премахнем ли картата от устройството?", "Remove the card from this device?"),
+"card_remove_title": ("Да премахнем ли картата от телефона?", "Remove the card from this phone?"),
 "card_login_instead": ("Вход с читателски данни", "Sign in as a reader"),
 "card_library_line": ("ЧИТАТЕЛСКА КАРТА", "LIBRARY CARD"),
 "card_barcode_desc": ("Баркод на карта %1$s", "Barcode for card %1$s"),
@@ -699,9 +734,9 @@ S = {
 "widget_no_due_date": ("без срок", "no due date"),
 "widget_preview_due": ("след 3 дни", "in 3 days"),
 "widget_preview_books": ("2 книги за връщане", "2 books to return"),
-"widget_preview_date": ("15.10", "Oct 15"),
+"widget_preview_date": ("15.10", "15 Oct"),
 "widget_preview_event": ("Литературна вечер", "Literary evening"),
-"widget_preview_event_date": ("18 октомври, 18:00", "October 18, 18:00"),
+"widget_preview_event_date": ("18 октомври, 18:00", "18 October, 18:00"),
 "widget_book_label": ("Книга на деня", "Book of the day"),
 "widget_book_description": ("Всеки ден друга книга от каталога на читалището — с корицата, заглавието и автора", "A different book from the library catalogue every day, with its cover, title and author"),
 "widget_book_empty": ("Отвори каталога в приложението, за да се зареди книга на деня", "Open the catalogue in the app to load today’s book"),
@@ -759,11 +794,11 @@ S = {
 "profile_edit_note": ("Личните данни се поддържат от библиотеката. За промяна се обърни към библиотекаря.", "Personal details are managed by the library. Please ask the librarian to change them."),
 "profile_delete_request": ("Искане за изтриване на данните", "Request data deletion"),
 "profile_delete_text": ("Библиотеката ще получи искане да изтрие читателските ти данни съгласно ОРЗД. Заетите книги трябва да бъдат върнати.", "The library will receive a request to delete your reader data under the GDPR. Borrowed items must be returned first."),
-"account_delete_web": ("Изтриване на акаунта и данните", "Delete account and data"),
-"account_delete_web_desc": ("Искане за изтриване на читателския акаунт и свързаните с него данни (chyavorec.org)", "Request deletion of your reader account and its data (chyavorec.org)"),
+"account_delete_web": ("Изтриване на профила и данните", "Delete account and data"),
+"account_delete_web_desc": ("Искане за изтриване на читателския профил и свързаните с него данни (chyavorec.org)", "Request deletion of your reader account and its data (chyavorec.org)"),
 "profile_delete_sent": ("Искането е изпратено.", "Request sent."),
 "activities_title": ("Дейности", "Activities"),
-"activities_intro": ("Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org.", "The centre’s activities, groups, projects and history — content comes straight from chyavorec.org."),
+"activities_intro": ("Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org.", "The community centre’s activities, groups, projects and history — content comes straight from chyavorec.org."),
 "activities_empty": ("Няма открити страници.", "No pages found."),
 "page_empty": ("Страницата няма съдържание за показване.", "This page has no content to show."),
 "page_source": ("Източник: %1$s", "Source: %1$s"),
@@ -775,11 +810,11 @@ S = {
 "contacts_map": ("Карта", "Map"),
 "contacts_site": ("Отвори сайта", "Open website"),
 "contacts_site_short": ("Сайт", "Website"),
-"contacts_call_cd": ("Обади се на читалището", "Call the centre"),
+"contacts_call_cd": ("Обади се на читалището", "Call the community centre"),
 "contacts_call_person_cd": ("Обади се на %1$s: %2$s", "Call %1$s: %2$s"),
-"contacts_email_cd": ("Изпрати имейл на читалището", "Email the centre"),
-"contacts_map_cd": ("Покажи читалището на картата", "Show the centre on the map"),
-"contacts_site_cd": ("Отвори сайта на читалището", "Open the centre’s website"),
+"contacts_email_cd": ("Изпрати имейл на читалището", "Email the community centre"),
+"contacts_map_cd": ("Покажи читалището на картата", "Show the community centre on the map"),
+"contacts_site_cd": ("Отвори сайта на читалището", "Open the community centre’s website"),
 "contacts_address": ("Адрес", "Address"),
 "contacts_see_site": ("Виж страницата „Контакти“ в сайта", "See the Contacts page on the website"),
 "contacts_phone": ("Телефон", "Phone"),
@@ -816,7 +851,7 @@ S = {
 "search_recent": ("Скорошни търсения", "Recent searches"),
 "search_recent_cleared": ("Скорошните търсения са изчистени.", "Recent searches cleared."),
 "search_start": ("Какво търсиш?", "What are you looking for?"),
-"search_start_hint": ("Търсенето обхваща каталога, новините, събитията и страниците на читалището.", "Search covers the catalogue, news, events and the centre’s pages."),
+"search_start_hint": ("Търсенето обхваща каталога, новините, събитията и страниците на читалището.", "Search covers the catalogue, news, events and the community centre’s pages."),
 "search_no_results": ("Нищо не открихме", "No results"),
 "search_no_results_hint": ("Опитай с друга дума или по-кратко търсене.", "Try another word or a shorter search."),
 # Вълна 27 „search“: бърз отговор от сайта над резултатите — отговорите са само на български.
@@ -826,7 +861,7 @@ S = {
 "settings_appearance": ("Изглед", "Appearance"),
 "settings_theme": ("Тема", "Theme"),
 "settings_dynamic": ("Цветове от тапета", "Colours from wallpaper"),
-"settings_dynamic_desc": ("Цветовете на телефона, взети от тапета, вместо тези на читалището — и в уиджета", "Material You colours from your wallpaper instead of the centre’s — widgets too"),
+"settings_dynamic_desc": ("Цветовете на телефона, взети от тапета, вместо тези на читалището — и в уиджета", "Your phone’s wallpaper colours instead of the community centre’s — in the widget too"),
 "settings_widgets": ("Уиджети", "Widgets"),
 "settings_widget_add": ("Добави уиджета „Читалище Яворец“", "Add the “Chitalishte Yavorets” widget"),
 "settings_widget_add_desc": ("Срокове за връщане, следващо събитие и бързо сканиране на началния екран", "Due dates, the next event and a quick scan on your home screen"),
@@ -906,7 +941,7 @@ S = {
 "occ_baba_marta_title": ("Честита Баба Марта!", "Happy Baba Marta!"),
 "occ_baba_marta_text": ("Първа пролет! Закичи се с мартеница за здраве и късмет.", "The first day of spring! Wear a martenitsa for health and luck."),
 "occ_lazarovden_title": ("Лазаровден", "Lazarovden"),
-"occ_lazarovden_text": ("Лазарките пеят за здраве и плодородие.", "Girls sing for health and fertility."),
+"occ_lazarovden_text": ("Лазарките пеят за здраве и плодородие.", "The lazarki girls sing for health and fertility."),
 "occ_tsvetnitsa_title": ("Честита Цветница!", "Happy Palm Sunday!"),
 "occ_tsvetnitsa_text": ("Върбови клонки за здраве — седмица преди Великден.", "Willow twigs for health — one week before Easter."),
 "occ_forgiveness_title": ("Сирни заговезни", "Forgiveness Sunday"),
@@ -933,7 +968,7 @@ S = {
 "surprise_action": ("Изненадай ме", "Surprise me"),
 "surprise_label": ("Предложение", "Suggestion"),
 "surprise_announce": ("Предложение: %1$s — %2$s", "Suggestion: %1$s — %2$s"),
-"surprise_shuffling": ("Избирам книга…", "Picking a book…"),
+"surprise_shuffling": ("Избираме книга…", "Picking a book…"),
 "surprise_empty": ("Няма налична книга за предложение", "No book on the shelf to suggest"),
 "surprise_again": ("Още една", "Another one"),
 "surprise_open": ("Към книгата", "Open the book"),
@@ -948,8 +983,8 @@ S = {
 "reader_width": ("Ширина на текста", "Text width"),
 "reader_width_normal": ("Нормална", "Normal"),
 "reader_width_narrow": ("Тясна", "Narrow"),
-"settings_clear_cache_desc": ("Новините, събитията, каталогът, кориците и снимките, запазени за четене без интернет, и свалените документи. Свалят се наново при нужда", "News, events, catalogue, covers and images saved for reading offline, and downloaded documents. They’re downloaded again when needed"),
-"settings_clear_cache_confirm": ("Временните данни (новини, събития, каталог, корици и снимки, запазени за четене без интернет, и свалените документи) ще бъдат изтрити и свалени отново при нужда. Входът, картата, запазените новини, „Искам да прочета“, напомнянията и историята остават.", "Temporary data (news, events, catalogue, covers and images saved for reading offline, and downloaded documents) will be deleted and downloaded again when needed. Your sign-in, card, saved news, “Want to read”, reminders and history stay."),
+"settings_clear_cache_desc": ("Новините, събитията, каталогът, кориците и снимките, запазени за четене без интернет, и изтеглените документи. Изтеглят се наново при нужда", "News, events, catalogue, covers and images saved for reading offline, and downloaded documents. They’re downloaded again when needed"),
+"settings_clear_cache_confirm": ("Временните данни (новини, събития, каталог, корици и снимки, запазени за четене без интернет, и изтеглените документи) ще бъдат изтрити и изтеглени отново при нужда. Входът, картата, запазените новини, „Искам да прочета“, напомнянията и историята остават.", "Temporary data (news, events, catalogue, covers and images saved for reading offline, and downloaded documents) will be deleted and downloaded again when needed. Your sign-in, card, saved news, “Want to read”, reminders and history stay."),
 "settings_cache_cleared": ("Временните данни са изтрити.", "Temporary data cleared."),
 "settings_privacy": ("Поверителност", "Privacy"),
 "settings_require_unlock": ("Искай отключване за личните екрани", "Require unlock for personal screens"),
@@ -971,11 +1006,11 @@ S = {
 "palette_levski_desc": ("Зелено и сребро", "Green and silver"),
 "palette_shevitsa": ("Шевица", "Shevitsa"),
 "palette_shevitsa_desc": ("Червено, черно и слонова кост", "Red, black and ivory"),
-"palette_dynamic_note": ("Не се прилага, докато са включени цветовете от тапета", "Not applied while colours from wallpaper are on"),
+"palette_dynamic_note": ("Не се прилага, докато са включени цветовете от тапета", "Not applied while “Colours from wallpaper” is on"),
 "settings_oled": ("Черно (OLED)", "Black (OLED)"),
 "settings_oled_desc": ("Чисто черен фон в тъмната тема — пести батерия на OLED екрани", "Pure black background in the dark theme — saves battery on OLED screens"),
 "language_system": ("Както системата", "System default"),
-"notifications_intro": ("Известията се подготвят на самото устройство — без рекламни или проследяващи услуги.", "Notifications are prepared on the device itself — no advertising or tracking services."),
+"notifications_intro": ("Известията се подготвят на самия телефон — без рекламни или проследяващи услуги.", "Notifications are prepared on the phone itself — no advertising or tracking services."),
 "notifications_loans_na": ("Ще работи, когато библиотечната система предостави онлайн достъп.", "Will work once the library system offers online access."),
 "notifications_library_desc": ("Книги от „Искам да прочета“, които отново са на рафта", "Books from “Want to read” that are back on the shelf"),
 # Седмичен преглед „Тази седмица в Яворец“ и напомняне „Утре: …“ (Настройки › Известия).
@@ -985,7 +1020,7 @@ S = {
 "digest_sections_title": ("Любими раздели", "Favourite sections"),
 "digest_sections_desc": ("Ограничават реда „Нови на рафта“ в прегледа. Без избор — всички нови книги.", "Limit the “New on the shelf” line of the digest. With none selected, all new books are included."),
 "digest_tomorrow_title": ("Напомняне „Утре“", "“Tomorrow” reminder"),
-"digest_tomorrow_desc": ("Ден преди събитие на читалището с начален час — едно кратко известие. Изключено по подразбиране.", "The day before a centre event that has a start time — one short notification. Off by default."),
+"digest_tomorrow_desc": ("Ден преди събитие на читалището с начален час — едно кратко известие. Изключено по подразбиране.", "The day before a community centre event that has a start time — one short notification. Off by default."),
 "digest_open_events": ("Събития", "Events"),
 "digest_open_books": ("Нови книги", "New books"),
 "digest_open_news": ("Новини", "News"),
@@ -995,15 +1030,15 @@ S = {
 "notifications_blocked_app": ("Известията са изключени за приложението — нищо от изброеното долу няма да се показва.", "Notifications are turned off for the app — none of the ones below will be shown."),
 "notifications_blocked_channels": ("Изключени в системните настройки: %1$s.", "Turned off in system settings: %1$s."),
 "notifications_denied": ("Без разрешение за известия това известие няма да се показва.", "Without notification permission this notification won’t be shown."),
-"notifications_rationale_title": ("Известия от читалището", "Notifications from the centre"),
+"notifications_rationale_title": ("Известия от читалището", "Notifications from the community centre"),
 "notifications_rationale_text": ("Искаш ли известия за сроковете на книгите, нови съобщения и събития? Можеш да ги промениш по всяко време от „Настройки › Известия“.", "Would you like notifications about book due dates, new messages and events? You can change this any time in “Settings › Notifications”."),
 "notifications_rationale_yes": ("Да", "Yes"),
 "notifications_rationale_later": ("Не сега", "Not now"),
 "reminder_set_at": ("Ще получиш напомняне на %1$s.", "You’ll get a reminder on %1$s."),
-"reminder_blocked": ("Известията за събития са изключени — напомнянето няма да се покаже.", "Event notifications are turned off — the reminder wouldn’t be shown."),
-"notifications_push_note": ("Сървърни (push) известия ще бъдат добавени, когато читалището въведе сървър за тях. Дотогава приложението проверява за новини и срокове периодично.", "Server (push) notifications will be added once the centre sets up a server for them. Until then the app checks for news and due dates periodically."),
+"reminder_blocked": ("Известията за събития са изключени — напомнянето няма да се покаже.", "Event notifications are turned off — the reminder won’t be shown."),
+"notifications_push_note": ("Сървърни (push) известия ще бъдат добавени, когато читалището въведе сървър за тях. Дотогава приложението проверява за новини и срокове периодично.", "Server (push) notifications will be added once the community centre sets up a server for them. Until then the app checks for news and due dates periodically."),
 "channel_group_my_library": ("Моята библиотека", "My library"),
-"channel_group_centre": ("Читалището", "The centre"),
+"channel_group_centre": ("Читалището", "Community centre"),
 "channel_group_app": ("Приложението", "The app"),
 "channel_loans": ("Срокове за връщане", "Due dates"),
 "channel_loans_desc": ("Наближаващ или изтекъл срок на заета книга", "An upcoming or passed due date for a borrowed book"),
@@ -1063,11 +1098,11 @@ S = {
 "notif_updated": ("Обновено до версия %1$s", "Updated to version %1$s"),
 "notif_updated_text": ("Докосни, за да отвориш приложението.", "Tap to open the app."),
 "channel_messages": ("Съобщения", "Messages"),
-"channel_messages_desc": ("Съобщения, изпратени от читалището до потребителите на приложението", "Messages the centre sends to app users"),
+"channel_messages_desc": ("Съобщения, изпратени от читалището до потребителите на приложението", "Messages the community centre sends to app users"),
 "channel_messages_important": ("Важни съобщения", "Important messages"),
-"channel_messages_important_desc": ("Съобщения, отбелязани от читалището като важни", "Messages the centre marks as important"),
+"channel_messages_important_desc": ("Съобщения, отбелязани от читалището като важни", "Messages the community centre marks as important"),
 "messages_title": ("Съобщения", "Messages"),
-"messages_empty": ("Няма съобщения от читалището", "No messages from the centre"),
+"messages_empty": ("Няма съобщения от читалището", "No messages from the community centre"),
 "messages_members_hint": ("Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш.", "Some messages are for members only. Enter your library card (or sign in) under “My library” to see them."),
 "messages_members_only": ("Само за членове", "Members only"),
 "messages_new": ("Ново", "New"),
@@ -1076,7 +1111,7 @@ S = {
 "messages_personal": ("Лично", "Personal"),
 "messages_personal_title": ("Лично съобщение от библиотеката", "Personal message from the library"),
 "messages_personal_notification_title": ("Лично съобщение от библиотеката", "Personal message from the library"),
-"more_messages_desc": ("Съобщения и покани от читалището", "Announcements and invitations from the centre"),
+"more_messages_desc": ("Съобщения и покани от читалището", "Announcements and invitations from the community centre"),
 "notif_new_article": ("Нова публикация", "New post"),
 "notif_due_soon": ("Наближава срок за връщане", "Due date approaching"),
 "notif_due_today": ("Днес е срокът за връщане", "Due back today"),
@@ -1094,10 +1129,10 @@ S = {
 "notif_action_route": ("Маршрут", "Directions"),
 "notif_renew_sending": ("Изпраща се заявка за удължаване…", "Sending the renewal request…"),
 "notif_renew_sent": ("Заявката за удължаване е изпратена", "Renewal request sent"),
-"notif_renew_sent_text": ("„%1$s“: библиотеката ще удължи срока при следващото обновяване на програмата си.", "“%1$s”: the library will extend the due date at its program’s next update."),
+"notif_renew_sent_text": ("„%1$s“: библиотеката ще удължи срока при следващото обновяване на програмата си.", "“%1$s”: the library will extend the due date when its library software next syncs."),
 "notif_renew_failed": ("Удължаването не е заявено", "Renewal not requested"),
 "notif_renew_failed_text": ("„%1$s“: %2$s", "“%1$s”: %2$s"),
-"notif_renew_session_unavailable": ("Профилът ти временно не се отваря на това устройство. Опитай пак по-късно.", "Your account can’t be opened on this device right now. Please try again later."),
+"notif_renew_session_unavailable": ("Профилът ти временно не се отваря на този телефон. Опитай отново по-късно.", "Your account can’t be opened on this phone right now. Please try again later."),
 "notif_renew_done_title": ("Срокът е удължен", "Due date extended"),
 "notif_renew_done": ("Срокът на „%1$s“ е удължен до %2$s", "“%1$s” is now due back on %2$s"),
 "notif_renew_rejected_title": ("Удължаването е отказано", "Renewal declined"),
@@ -1113,19 +1148,19 @@ S = {
 "onb_continue": ("Продължи", "Continue"),
 "action_add_card": ("Добави читателска карта", "Add library card"),
 "onb_welcome_title": ("Читалище Яворец", "Chitalishte Yavorets"),
-"onb_welcome_text": ("Официалното приложение на читалището — винаги актуално от сайта chyavorec.org.", "The centre’s official app — always up to date from chyavorec.org."),
+"onb_welcome_text": ("Официалното приложение на читалището — винаги актуално от сайта chyavorec.org.", "The community centre’s official app — always up to date from chyavorec.org."),
 "onb_catalog_title": ("Каталог и „Искам да прочета“", "Catalogue and “Want to read”"),
 "onb_catalog_text": ("Търси книгите на библиотеката и си запази желаните — ще ти кажем, щом са на рафта.", "Search the library’s books and save the ones you want — we’ll tell you when they’re on the shelf."),
 "onb_card_title": ("Читателска карта", "Library card"),
 "onb_card_text": ("Картата в телефона — с баркод, който се сканира на гишето.", "Your card on your phone — with a barcode that can be scanned at the desk."),
 "onb_news_title": ("Новини и събития", "News and events"),
-"onb_news_text": ("Концерти, празници и срещи — с напомняне и добавяне в календара.", "Concerts, celebrations and meetings — with reminders and calendar sync."),
+"onb_news_text": ("Концерти, празници и срещи — с напомняне и добавяне в календара.", "Concerts, celebrations and meetings — set reminders and add them to your calendar."),
 "onb_settings_title": ("Удобно за теб", "Make it yours"),
-"onb_settings_text": ("Размерът на текста и известията — можеш да ги смениш и по-късно от „Настройки“.", "Text size and notifications — you can change them later in Settings too."),
+"onb_settings_text": ("Размерът на текста и известията — можеш да ги смениш и по-късно от „Настройки“.", "Text size and notifications — you can change them later in “Settings” too."),
 "onb_notif_text": ("Сроковете на книгите, нови съобщения и събития.", "Book due dates, new messages and events."),
 "onb_notif_allow": ("Разреши известията", "Allow notifications"),
 "onb_notif_on": ("Известията са включени", "Notifications are on"),
-"onb_notif_off": ("Засега без известия — включват се от „Настройки › Известия“.", "No notifications for now — turn them on in Settings › Notifications."),
+"onb_notif_off": ("Засега без известия — включват се от „Настройки › Известия“.", "No notifications for now — turn them on in “Settings › Notifications”."),
 "onb_page_of": ("Страница %1$d от %2$d", "Page %1$d of %2$d"),
 "onb_sample_name": ("Мария Иванова", "Maria Ivanova"),
 "onb_sample_card_cd": ("Примерна читателска карта с име, номер и баркод", "Sample library card with name, number and barcode"),
@@ -1136,9 +1171,9 @@ S = {
 "home_carousel_next": ("Следваща новина", "Next story"),
 "home_carousel_prev": ("Предишна новина", "Previous story"),
 "stat_years": ("години история", "years of history"),
-"event_recurring": ("Събитие от годишния календар на читалището — повтаря се всяка година на тази дата.", "An event from the centre’s annual calendar — it recurs every year on this date."),
-"contacts_persons": ("Лица за контакт", "Contact persons"),
-"documents_title": ("Документи и архив", "Documents & archive"),
+"event_recurring": ("Събитие от годишния календар на читалището — повтаря се всяка година на тази дата.", "An event from the community centre’s annual calendar — it recurs every year on this date."),
+"contacts_persons": ("Лица за контакт", "Contact people"),
+"documents_title": ("Документи и архив", "Documents and archive"),
 "documents_tab_docs": ("Документи", "Documents"),
 "documents_tab_publications": ("Исторически публикации", "Historical articles"),
 "documents_empty": ("Няма документи за показване.", "No documents to show."),
@@ -1155,13 +1190,13 @@ S = {
 "newspaper_next_page": ("Следваща страница", "Next page"),
 "newspaper_zoom_in": ("Увеличи", "Zoom in"),
 "newspaper_zoom_out": ("Намали", "Zoom out"),
-"newspaper_loading": ("Зареждам статията…", "Loading the article…"),
+"newspaper_loading": ("Зареждаме статията…", "Loading the article…"),
 "newspaper_error_title": ("Статията не се отвори", "The article didn’t open"),
-"newspaper_error_network": ("Не успяхме да изтеглим статията. Провери връзката и опитай пак.", "We couldn’t download the article. Check your connection and try again."),
-"newspaper_error_server": ("Сайтът не отговори както трябва. Опитай пак след малко.", "The website didn’t respond properly. Try again in a moment."),
+"newspaper_error_network": ("Не успяхме да изтеглим статията. Провери връзката и опитай отново.", "We couldn’t download the article. Check your connection and try again."),
+"newspaper_error_server": ("Сайтът не отговори както трябва. Опитай отново след малко.", "The website didn’t respond properly. Try again in a moment."),
 "newspaper_error_corrupt": ("Този файл не може да се покаже тук. Можеш да го отвориш във външно приложение.", "This file can’t be shown here. You can open it in another app."),
 "newspaper_error_password": ("Файлът е защитен с парола и не може да се покаже тук.", "The file is password-protected and can’t be shown here."),
-"newspaper_error_memory": ("Страницата е твърде голяма за този телефон. Опитай във външно приложение.", "The page is too large for this phone. Try another app."),
+"newspaper_error_memory": ("Страницата е твърде голяма за този телефон. Опитай във външно приложение.", "The page is too large for this phone. Try opening it in another app."),
 "newspaper_page_failed": ("Страницата не се нарисува.", "The page couldn’t be drawn."),
 "more_newspaper_desc": ("Статии от юбилейния вестник", "Articles from the jubilee newspaper"),
 "share_card_newspaper": ("Старият вестник", "The old newspaper"),
@@ -1170,16 +1205,16 @@ S = {
 "timeline_subtitle": ("От 1900 г. до днес", "From 1900 to today"),
 "timeline_page_title": ("История", "History"),
 "timeline_fallback_title": ("Лентата не се показва", "The timeline isn’t available"),
-"timeline_fallback": ("Страницата „История“ на сайта е с нов вид. Можеш да я прочетеш като обикновена страница.", "The website’s “History” page has changed. You can read it as a regular page."),
+"timeline_fallback": ("Страницата „История“ в сайта е с нов вид. Можеш да я прочетеш като обикновена страница.", "The website’s “History” page has changed. You can read it as a regular page."),
 "timeline_open_page": ("Отвори страницата „История“", "Open the “History” page"),
 "timeline_empty": ("Няма вехи за показване.", "No milestones to show."),
 "timeline_decade": ("%1$d-те", "%1$ds"),
 "timeline_title_decade": ("Лента на времето, %1$d-те години", "Timeline, the %1$ds"),
-"subject_history": ("историята", "the history"),
+"subject_timeline_history": ("историята", "the history"),
 "timeline_open": ("Отвори лентата на времето", "Open the timeline"),
 "timeline_on_this_day": ("На този ден · %1$d г.", "On this day · %1$d"),
-"more_timeline_desc": ("Историята на читалището от 1900 г.", "The history of the centre since 1900"),
-"quiz_title": ("Познай Яворец", "Know Yavorets"),
+"more_timeline_desc": ("Историята на читалището от 1900 г.", "The history of the community centre since 1900"),
+"quiz_title": ("Познай Яворец", "Yavorets quiz"),
 "more_quiz_desc": ("Пет въпроса всеки ден", "Five questions every day"),
 # „Дари спомен“ — стари снимки за фотоархива, писмо през приложението за имейл
 "donate_title": ("Дари спомен", "Donate a memory"),
@@ -1190,7 +1225,7 @@ S = {
 "donate_pick": ("Избери снимки", "Choose photos"),
 "donate_pick_more": ("Добави още", "Add more"),
 "donate_photos_count": ("%1$d от %2$d", "%1$d of %2$d"),
-"donate_remove_photo": ("Махни снимка %1$d", "Remove photo %1$d"),
+"donate_remove_photo": ("Премахни снимка %1$d", "Remove photo %1$d"),
 "donate_preparing": ("Снимката се подготвя", "Preparing the photo"),
 "donate_about_label": ("За снимките", "About the photos"),
 "donate_who": ("Кой е на снимката", "Who is in the photo"),
@@ -1198,10 +1233,10 @@ S = {
 "donate_where": ("Къде", "Where"),
 "donate_contact_label": ("Връзка с теб", "How to reach you"),
 "donate_contact": ("Твоето име и телефон (по желание)", "Your name and phone (optional)"),
-"donate_consent": ("Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си.", "I agree that the community centre may show the photos in its archive and on its website."),
+"donate_consent": ("Съгласен/съгласна съм читалището да покаже снимките в архива си и в сайта си.", "I agree that the community centre may show the photos in its archive and on its website."),
 "donate_need_photos": ("Избери поне една снимка.", "Choose at least one photo."),
-"donate_need_consent": ("Отбележи съгласието, за да изпратиш.", "Tick the consent to send."),
-"donate_send_note": ("Ще се отвори твоето приложение за имейл с писмо до читалището. Приложението само не качва нищо.", "Your e-mail app will open with a message to the community centre. The app itself uploads nothing."),
+"donate_need_consent": ("Отбележи съгласието, за да изпратиш.", "Tick the consent box to send."),
+"donate_send_note": ("Ще се отвори твоето приложение за имейл с писмо до читалището. Приложението само не качва нищо.", "Your email app will open with a message to the community centre. The app itself uploads nothing."),
 "donate_chooser": ("Изпрати с…", "Send with…"),
 "donate_mail_subject": ("Дари спомен — %1$s", "Donate a memory — %1$s"),
 "donate_mail_greeting": ("Здравейте,", "Hello,"),
@@ -1209,11 +1244,11 @@ S = {
 "donate_mail_footer": ("Изпратено от приложението „Читалище Яворец“.", "Sent from the “Chitalishte Yavorets” app."),
 "donate_exhibit_link": ("Имаш стари снимки? Дари спомен", "Have old photos? Donate a memory"),
 "quiz_unavailable_title": ("Днес няма викторина", "No quiz today"),
-"quiz_unavailable": ("Не успяхме да съставим въпроси. Провери връзката и опитай пак.", "We couldn’t put the questions together. Check your connection and try again."),
+"quiz_unavailable": ("Не успяхме да съставим въпроси. Провери връзката и опитай отново.", "We couldn’t put the questions together. Check your connection and try again."),
 "quiz_question_of": ("Въпрос %1$d от %2$d", "Question %1$d of %2$d"),
 "quiz_photo_desc": ("Снимка от фотодокументалната изложба", "A photo from the photo-documentary exhibition"),
 "quiz_q_year": ("В коя година: „%1$s“?", "In which year: “%1$s”?"),
-"quiz_q_event": ("Какво се случва в читалището през %1$s г.?", "What happens at the centre in %1$s?"),
+"quiz_q_event": ("Какво се случва в читалището през %1$s г.?", "What happened at the community centre in %1$s?"),
 "quiz_q_author": ("Кой е авторът на „%1$s“?", "Who wrote “%1$s”?"),
 "quiz_q_title": ("Коя от тези книги е написана от %1$s?", "Which of these books was written by %1$s?"),
 "quiz_q_photo": ("Какво е на снимката?", "What is in the photo?"),
@@ -1233,15 +1268,15 @@ S = {
 "quiz_best": ("Най-дълга серия: %1$d", "Longest streak: %1$d"),
 "quiz_come_back": ("Нови въпроси — утре.", "New questions tomorrow."),
 "quiz_share": ("Сподели резултата", "Share the result"),
-"quiz_share_text": ("Познай Яворец: %1$d от %2$d. Опитай и ти — %3$s", "Know Yavorets: %1$d out of %2$d. Give it a try — %3$s"),
-"share_card_quiz": ("Познай Яворец", "Know Yavorets"),
+"quiz_share_text": ("Познай Яворец: %1$d от %2$d. Опитай и ти — %3$s", "Yavorets quiz: %1$d out of %2$d. Give it a try — %3$s"),
+"share_card_quiz": ("Познай Яворец", "Yavorets quiz"),
 "share_card_quiz_score": ("%1$d верни от %2$d", "%1$d correct out of %2$d"),
 "share_card_quiz_cta": ("Опитай и ти!", "Try it too!"),
 "pdf_open_with_app": ("Отвори с приложение за PDF", "Open with a PDF app"),
 "pdf_open_with_app_named": ("Отвори с приложение за PDF: %1$s", "Open with a PDF app: %1$s"),
-"pdf_downloading": ("Сваля се…", "Downloading…"),
-"pdf_cancel_download": ("Откажи свалянето", "Cancel download"),
-"pdf_download_failed": ("Файлът не се свали — отваряме го в браузъра", "Couldn’t download the file — opening it in the browser"),
+"pdf_downloading": ("Изтегля се…", "Downloading…"),
+"pdf_cancel_download": ("Откажи изтеглянето", "Cancel download"),
+"pdf_download_failed": ("Файлът не се изтегли — отваряме го в браузъра", "Couldn’t download the file — opening it in the browser"),
 "more_documents_desc": ("Устав, отчети, юбилейният вестник", "Statute, reports, jubilee newspaper"),
 "catalog_title": ("Каталог", "Catalogue"),
 "about_invlib_desc": ("Безплатната библиотечна система с отворен код, с която работи библиотеката. Оттук идва каталогът.", "The free, open-source library system the library uses. The catalogue comes from it."),
@@ -1252,14 +1287,14 @@ S = {
 "legal_site_version": ("Виж и: %1$s", "See also: %1$s"),
 "about_title": ("За приложението", "About the app"),
 "settings_diagnostics": ("Диагностика", "Diagnostics"),
-"settings_diagnostics_desc": ("Дневник на грешките — само на това устройство", "Error log — kept on this device only"),
-"diagnostics_intro": ("Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на устройството — напуска го единствено ако решиш да го споделиш.", "The app records technical errors here (time, place in the code and type of error) so they can be found and fixed. No personal data: numbers, PINs, names and addresses are removed. The log stays on this device only — it leaves it only if you choose to share it."),
+"settings_diagnostics_desc": ("Дневник на грешките — само на този телефон", "Error log — kept on this phone only"),
+"diagnostics_intro": ("Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш.", "The app records technical errors here (time, place in the code and type of error) so they can be found and fixed. No personal data: numbers, PINs, names and addresses are removed. The log stays on this phone only — it leaves it only if you choose to share it."),
 "diagnostics_empty": ("Няма записани грешки.", "No errors recorded."),
 "diagnostics_count": ("Записи: %1$d", "Entries: %1$d"),
 "diagnostics_cleared": ("Дневникът е изчистен", "The log has been cleared"),
 "diagnostics_share_subject": ("Диагностика — Читалище Яворец", "Diagnostics — Chitalishte Yavorets"),
 "perf_title": ("Бързодействие", "Performance"),
-"perf_intro": ("Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни.", "Start-up times and screen smoothness measured on this device — screen names only, no personal data."),
+"perf_intro": ("Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни.", "Start-up times and screen smoothness measured on this phone — screen names only, no personal data."),
 "perf_empty": ("Още няма измервания.", "No measurements yet."),
 "perf_cold": ("Студен старт · %1$d", "Cold start · %1$d"),
 "perf_warm": ("Топъл старт · %1$d", "Warm start · %1$d"),
@@ -1276,7 +1311,7 @@ S = {
 "perf_after_update": ("Първи старт след обновяването", "First start after the update"),
 "perf_one_start": ("Първи кадър %1$s, пълно показване %2$s", "First frame %1$s, fully drawn %2$s"),
 "perf_one_start_first": ("Първи кадър %1$s", "First frame %1$s"),
-"perf_route_total": ("CPU време на кадъра (без видеокартата): средно %1$s, най-бавен %2$s", "frame CPU time (no GPU): mean %1$s, slowest %2$s"),
+"perf_route_total": ("CPU време на кадъра (без видеокартата): средно %1$s, най-бавен %2$s", "Frame CPU time (no GPU): mean %1$s, slowest %2$s"),
 "perf_profile": ("Профил: %1$s", "Profile: %1$s"),
 "perf_profile_compiled": ("компилиран", "compiled"),
 "perf_profile_pending": ("чака", "waiting"),
@@ -1357,7 +1392,7 @@ PRIVACY_BG = """Последна актуализация: 5 декември 20
 
 При промяна на тази политика новата версия се публикува в приложението и в сайта на читалището."""
 
-PRIVACY_EN = """Last updated: December 5, 2026
+PRIVACY_EN = """Last updated: 5 December 2026
 
 # Who processes the data
 
@@ -1397,7 +1432,7 @@ Holds: if you place a hold on a book in the catalogue, the request (which book) 
 
 Documents: “Open with a PDF app” downloads the document from chyavorec.org into the app’s temporary data (kept for up to a week) and opens it in a PDF app of your choice on the phone.
 
-“The old newspaper” downloads the article (PDF) from chyavorec.org into temporary data so you can read it offline; “Know Yavorets” builds its questions on the phone, and your results and streak stay only there.
+“The old newspaper” downloads the article (PDF) from chyavorec.org into temporary data so you can read it offline; “Yavorets quiz” builds its questions on the phone, and your results and streak stay only there.
 
 Share images: images (of an event, a book, a news story or from “My reading year”) are created on the phone and leave it only if you choose to share them, and where.
 
@@ -1529,8 +1564,8 @@ P = {
 # Под брояча на „Начало“ (числото е отделно, над текста).
 "stat_books": (("документ в каталога", "документа в каталога"), ("catalogue item", "catalogue items")),
 "timeline_years_ago": (("Преди %1$d година", "Преди %1$d години"), ("%1$d year ago", "%1$d years ago")),
-"quiz_streak": (("Серия: %1$d ден поред", "Серия: %1$d дни поред"), ("Streak: %1$d day in a row", "Streak: %1$d days in a row")),
-"share_card_quiz_streak": (("Серия: %1$d ден", "Серия: %1$d дни поред"), ("Streak: %1$d day", "Streak: %1$d days in a row")),
+"quiz_streak": (("Серия: %1$d ден подред", "Серия: %1$d дни подред"), ("Streak: %1$d day in a row", "Streak: %1$d days in a row")),
+"share_card_quiz_streak": (("Серия: %1$d ден подред", "Серия: %1$d дни подред"), ("Streak: %1$d day in a row", "Streak: %1$d days in a row")),
 "stat_events": (("събитие през следващите 30 дни", "събития през следващите 30 дни"), ("event in the next 30 days", "events in the next 30 days")),
 # Листът на събитието: колко дни остават/са минали.
 "event_in_days": (("след %1$d ден", "след %1$d дни"), ("in %1$d day", "in %1$d days")),
@@ -1588,6 +1623,49 @@ def write(path, idx):
 
 import sys
 import subprocess
+
+
+def duplicate_keys():
+    """Ключове, дадени повече от веднъж: в един речник или в два блока, слети в S (или P) с update/[]=."""
+    import ast
+    tree = ast.parse(open(__file__, encoding='utf-8').read())
+    dicts = {}
+    merged = {'S': ['S'], 'P': ['P']}
+    direct = {'S': [], 'P': []}
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1:
+            t = node.targets[0]
+            if isinstance(t, ast.Name) and isinstance(node.value, ast.Dict):
+                dicts[t.id] = [(k.value, k.lineno) for k in node.value.keys if isinstance(k, ast.Constant)]
+            elif isinstance(t, ast.Subscript) and isinstance(t.value, ast.Name) and t.value.id in direct:
+                key = t.slice.value if type(t.slice).__name__ == 'Index' else t.slice  # Python < 3.9: ast.Index
+                if isinstance(key, ast.Constant):
+                    direct[t.value.id].append((key.value, t.lineno))
+        elif isinstance(node, ast.Expr) and isinstance(node.value, ast.Call):
+            f, args = node.value.func, node.value.args
+            if (isinstance(f, ast.Attribute) and f.attr == 'update' and isinstance(f.value, ast.Name)
+                    and f.value.id in merged and args and isinstance(args[0], ast.Name)):
+                merged[f.value.id].append(args[0].id)
+    problems = []
+    for target, names in merged.items():
+        seen = {}
+        entries = [(name, k, line) for name in names for k, line in dicts.get(name, [])]
+        entries += [(target + '[]', k, line) for k, line in direct[target]]
+        for name, key, line in entries:
+            if key in seen:
+                problems.append('%s: „%s“ (ред %d в %s) вече е на ред %d в %s' % (target, key, line, name, seen[key][1], seen[key][0]))
+            else:
+                seen[key] = (name, line)
+    return problems
+
+
+dups = duplicate_keys()
+if dups:
+    print("ГРЕШКА: повторени ключове — по-късният текст би заменил тихо по-ранния:", file=sys.stderr)
+    for d in dups:
+        print("  " + d, file=sys.stderr)
+    sys.exit(1)
+
 keys = set(subprocess.run("grep -rhoE 'R\\.string\\.[a-zA-Z0-9_]+' app/src | sed 's/R.string.//' | sort -u", shell=True, capture_output=True, text=True).stdout.split())
 keys.discard('app_name')
 missing = keys - set(S)

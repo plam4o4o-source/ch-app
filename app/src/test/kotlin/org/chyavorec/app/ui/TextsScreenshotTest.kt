@@ -144,11 +144,11 @@ class TextsScreenshotTest {
         waitFor("Monday – Friday: 08:00 – 12:00")
         absent("Something went wrong")
         // Кратките бутони — на един ред, еднакво широки и високи, заедно на цялата ширина;
-        // TalkBack чете пълното описание („Email the centre“), не само „Email“.
+        // TalkBack чете пълното описание („Email the community centre“), не само „Email“.
         fun bounds(description: String) = compose.onNode(hasContentDescription(description) and hasClickAction()).fetchSemanticsNode().boundsInRoot
-        val email = bounds("Email the centre")
-        val map = bounds("Show the centre on the map")
-        val site = bounds("Open the centre’s website")
+        val email = bounds("Email the community centre")
+        val map = bounds("Show the community centre on the map")
+        val site = bounds("Open the community centre’s website")
         listOf(map, site).forEach {
             assertEquals(email.top, it.top, 1f, "един ред: $email, $it")
             assertEquals(email.width, it.width, 1f, "еднаква ширина: $email, $it")

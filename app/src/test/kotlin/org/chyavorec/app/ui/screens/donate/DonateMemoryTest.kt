@@ -62,7 +62,7 @@ class DonateMemoryTest {
         assertContains(body, "Кога (приблизително): около 1960 г.")
         assertContains(body, "Къде: пред читалището")
         assertContains(body, "Изпраща: Мария Петрова, 0888 123 456")
-        assertContains(body, "Съгласен/съгласна съм читалището да покаже снимките в архива и на сайта си.")
+        assertContains(body, "Съгласен/съгласна съм читалището да покаже снимките в архива си и в сайта си.")
         // Снимките — като EXTRA_STREAM и в ClipData, с временно право за четене.
         assertEquals<List<Uri>?>(photos, IntentCompat.getParcelableArrayListExtra(send, Intent.EXTRA_STREAM, Uri::class.java))
         val clip = assertNotNull(send.clipData)

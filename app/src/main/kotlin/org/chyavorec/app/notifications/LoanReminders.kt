@@ -16,6 +16,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
+import org.chyavorec.app.util.Formatters
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Diagnostics
@@ -159,7 +160,7 @@ class LoanReminderWorker(context: Context, params: WorkerParameters) : Coroutine
         }
         val (title, text) = when (kind) {
             LoanReminderKind.BEFORE -> applicationContext.getString(R.string.notif_due_soon) to
-                applicationContext.getString(R.string.notif_due_on, loan.title, dueOn.format(DAY_MONTH))
+                applicationContext.getString(R.string.notif_due_on, loan.title, Formatters.dayMonth(applicationContext, dueOn))
             LoanReminderKind.DUE_DAY -> applicationContext.getString(R.string.notif_due_today) to loan.title
         }
         // Срок в почивен ден на библиотеката — ред с последния ѝ работен ден (работното време на библиотеката, не на читалището).
@@ -201,7 +202,6 @@ class LoanReminderWorker(context: Context, params: WorkerParameters) : Coroutine
     }
 
     internal companion object {
-        val DAY_MONTH: DateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM")
         private val HOUR_MINUTE: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 
         /**

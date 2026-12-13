@@ -280,7 +280,7 @@ fun SyncBanner(fromCache: Boolean, syncedAt: Instant?, refreshError: AppError?, 
                         style = MaterialTheme.typography.bodySmall,
                     )
                     Text(
-                        stringResource(R.string.last_sync, Formatters.relative(context, syncedAt)),
+                        stringResource(R.string.last_sync, Formatters.lastSynced(context, syncedAt)),
                         style = MaterialTheme.typography.labelMedium,
                     )
                 }
@@ -384,7 +384,7 @@ fun SyncStamp(syncedAt: Instant?, modifier: Modifier = Modifier, horizontalPaddi
         Icon(Icons.Outlined.Sync, contentDescription = null, modifier = Modifier.size(14.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.width(6.dp))
         Text(
-            stringResource(R.string.last_sync, Formatters.relative(context, syncedAt)),
+            stringResource(R.string.last_sync, Formatters.lastSynced(context, syncedAt)),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
