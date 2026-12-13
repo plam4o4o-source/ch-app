@@ -22,7 +22,7 @@ import org.junit.runner.RunWith
  *     ./gradlew :baselineprofile:connectedProdBenchmarkReleaseAndroidTest \
  *         -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=Macrobenchmark
  * (на емулатор и `…androidx.benchmark.suppressErrors=EMULATOR` — числата там са само ориентир).
- * Резултатите: baselineprofile/build/outputs/connected_android_test_additional_output/…/*-benchmarkData.json.
+ * Резултатите (файловете …-benchmarkData.json): baselineprofile/build/outputs/connected_android_test_additional_output/.
  * При генерирането на профила (`:app:generateBaselineProfile`) плъгинът пуска само BaselineProfileRule —
  * тези тестове се пропускат.
  */
