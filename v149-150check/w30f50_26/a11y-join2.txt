@@ -1,19 +1,20 @@
 A11Y join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'test@ Имейл (ако имаш)' 347x5dp
-A11Y join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Индивидуално — спомагателен чл' 347x26dp
+A11Y join2/51-fields: targets=7 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[84,2240][996,2274]
+   SMALL: '' 347x13dp
 A11Y join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
-   SMALL: 'Народни танци' 148x35dp; '„Яворски хлапета“' 173x35dp
-A11Y join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
-   SMALL: 'Тест Тестов Тестов' 347x37dp; 'Клубове и кръжоци' 175x46dp; 'Доброволчество' 160x46dp
+   SMALL: 'Народни танци' 148x41dp; '„Яворски хлапета“' 173x41dp
+A11Y join2/53-org: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Народни танци' 148x22dp; '„Яворски хлапета“' 173x22dp
 A11Y join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'test@ Имейл (ако имаш)' 347x5dp
 A11Y join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y join2/62-dark-2: targets=13 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
-   MISSING: View@[84,2249][473,2274]; View@[494,2249][948,2274]
-   SMALL: '' 148x10dp; '' 173x10dp
-A11Y join2/63-dark-3: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y join2/62-dark-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   SMALL: 'Тест Тестов Тестов' 347x4dp; 'Клубове и кръжоци' 175x38dp; 'Доброволчество' 160x38dp
+A11Y join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Индивидуално — действителен чл' 347x35dp
 A11Y join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y join2/s-02-typed: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y join2/s-03-result: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

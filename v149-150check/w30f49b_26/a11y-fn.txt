@@ -1,0 +1,72 @@
+A11Y fn/c-01-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   SAME-LABEL: 'Дъхът на спомените — том 3 Ане' x5
+A11Y fn/c-02-shelf: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=20
+   SMALL: 'Дъхът на спомените — том 3, Ан' 37x150dp; 'Дъхът на спомените — том 3, Ан' 37x150dp; 'Дъхът на спомените — том 3, Ан' 37x155dp; 'Дъхът на спомените — том 3, Ан' 35x155dp; 'Гласът на реката, Петър Георги' 34x155dp; 'Гласът на реката, Петър Георги' 34x120dp; 'Гласът на реката, Петър Георги' 34x120dp; 'Гласът на реката, Петър Георги' 35x125dp; 'Забравеният морето — том 3, Ан' 37x135dp; 'Черният изгрева, Веска Здравко' 34x135dp (+10)
+A11Y fn/c-03-shelf-2: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=24
+   SMALL: 'Всичко' 83x24dp; 'Заглавие' 100x24dp; 'Автор' 82x24dp; 'ISBN' 66x24dp; 'Гласът на реката, Петър Георги' 34x100dp; 'Гласът на реката, Петър Георги' 35x100dp; 'Забравеният морето — том 3, Ан' 37x100dp; 'Черният изгрева, Веска Здравко' 34x100dp; 'Черен лед, Ирса Сигурдардотир' 32x100dp; 'Заглавие, Автор' 33x100dp (+14)
+A11Y fn/c-04-back-to-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   SAME-LABEL: 'Дъхът на спомените — том 3 Ане' x5
+A11Y fn/c-10-grouped-search: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0
+   SAME-LABEL: 'Белият дома Николай Симеонов н' x4; 'Белият дома Николай Симеонов 1' x2
+A11Y fn/c-11-grouped-book: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/c-12-grouped-book-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/b-01-on-shelf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-02-on-shelf-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-03-details: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-05-want-on: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-06-want-off: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-07-share: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/b-08-more-actions: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/b-10-off-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Сигнатура 3-К23' 371x39dp
+A11Y fn/b-11-ask: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/b-20-grouped: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/b-21-grouped-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/e-01-list: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[1045,390][1080,516]
+A11Y fn/e-02-list-2: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   MISSING: View@[1045,222][1080,348]
+   SMALL: 'Всички' 83x28dp; 'Библиотека' 123x28dp; 'Народен обичай' 151x28dp
+A11Y fn/e-03-list-3: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[1045,222][1080,348]
+   SMALL: 'Жан-Батист Молиер' 379x25dp
+A11Y fn/e-06-leaf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Виж публикацията' 187x39dp
+A11Y fn/e-07-leaf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/g-01-albums: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[42,2256][524,2274]; View@[556,2256][1038,2274]
+   SMALL: '' 184x7dp; '' 184x7dp
+A11Y fn/g-02-albums-scrolled: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4
+   MISSING: View@[42,2267][524,2274]; View@[556,2267][1038,2274]
+   SMALL: 'Фотодокументална изложба' 184x42dp; 'Фолклорна група „Явор“' 184x42dp; '' 184x3dp; '' 184x3dp
+A11Y fn/g-03-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/g-04-photo: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/g-05-photo-swiped: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/g-06-back-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/g-07-back-albums: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[42,2256][524,2274]; View@[556,2256][1038,2274]
+   SMALL: '' 184x7dp; '' 184x7dp
+A11Y fn/m-01-contacts: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-02-contacts-hours: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-06-settings-2: targets=11 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[42,2265][1038,2274]
+   SMALL: '' 379x3dp
+A11Y fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-10-notifications: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-11-about: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Отвори сайта' 158x37dp
+A11Y fn/m-12-messages: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

@@ -37,12 +37,14 @@ x86_64 with the same throwaway key and package org.chyavorec.app (versionCodes 2
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 49170575913 @ cf51a61). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 49171649034 @ 822858e). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
 | w30f49_26 | COMPLETE; part=w30f49_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w30f49_36x | COMPLETE; part=w30f49_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w30f49b_26 | COMPLETE; part=w30f49b_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
+| w30f49b_36x | COMPLETE; part=w30f49b_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w30f50_26 | COMPLETE; part=w30f50_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w30f50_36x | COMPLETE; part=w30f50_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w30h36x | COMPLETE; part=w30h36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
@@ -763,6 +765,704 @@ app pids seen: ['4193']
 CRASHES: 0 block(s)  → crashes.txt
 ```
 
+## w30f49b_26
+
+```
+part w30f49b_26; APK: 1.2.49 9c44146 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000900; update manifest: the real one (releases/latest) size 4868174 bytes
+base APK: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510 bytes
+host: 4 cpu, 15700 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.49 9c44146 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000900; update manifest: the real one (releases/latest) size 4868174 bytes
+installed:  versionCode=2000900 minSdk=26 targetSdk=37  versionName=1.2.49 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 1891 ms
+## F0. Tabs: Начало, Каталог, Моето, Новини, Още (1.2.49)
+CAP fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+CAP fn/tab-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Последни новини · СЪСТАВИ · · 14 ноември 2026 г. · 20 години - Празник на райск · Сканирай · Читателска карта
+CAP fn/tab-catalog: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=53 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/tab-catalog-2: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=53 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP fn/tab-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP fn/tab-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP fn/tab-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=27 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP fn/tab-more: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | ЧИТАЛИЩЕТО · Съобщения · Съобщения и покани от читали · Събития · Календар на читалището · Дейности
+CAP fn/tab-more-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=28 ellipsized=0 | Стани член · Заявление · 2,00 € на година · Галерия · Снимки от сайта · Дари спомен · Стари снимки за фотоархива
+## HB-1249. The Home search and the system Back key (1.2.49, API 26)
+HB 1249 typed '12': IME mInputShown=true; search open yes; text="12" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" 
+HB 1249 after system Back #1: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1249 after system Back #2: IME mInputShown=true; search open YES; tabs hidden; field [] focused focused="true"
+HB 1249 after system Back #3: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1249 after system Back #4: IME mInputShown=true; search open YES; tabs hidden; field [] focused focused="true"
+HB 1249 after system Back #5: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1249: still open after 5 system Back presses — the „Назад“ arrow @ 95 149 → search open YES
+HB 1249: FATAL(any process)=0 of the app=0 ANR=0
+WARN: tab bar not reached
+## F1. Crawl: every tappable target on Начало, Моето (guest), Новини and Още — where it leads, then back (1.2.49)
+WARN: tab bar not reached
+CRAWL home page 0: 4 targets: Всички|Книги|Новини|Събития|
+CRAWL home/0 'Всички' @ 151 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+WARN: tab bar not reached
+WARN: tab bar not reached
+CRAWL home/0 'Книги' @ 382 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+WARN: tab bar not reached
+WARN: tab bar not reached
+CRAWL home/0 'Новини' @ 617 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+WARN: tab bar not reached
+WARN: tab bar not reached
+CRAWL home/0 'Събития' @ 882 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+WARN: tab bar not reached
+WARN: tab bar not reached
+CRAWL home page 1: 5 targets: Всички|Книги|Новини|Събития|Библиотека|
+CRAWL home/1 'Библиотека' @ 540 649 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Библиотека — знанието е за всички" text="Публичната библиотека на читалището — безплатна, достъпна и отворена за всеки ж; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 10 targets: Всички|18–23|20|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
+CRAWL home/2 '18–23' @ 409 735 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., след 4 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 '20' @ 944 706 → app; back arrow yes; tabs hidden; content-desc="Неделя, 20 декември 2026 г., Игнажден, след 6 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Към каталога' @ 900 1037 → app; back arrow no; tabs visible; text="Търси навсякъде" content-desc="Сканирай баркод" text="Всичко" text="Заглавие" text="Автор" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на спомените — том 3' @ 194 1416 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Гласът на реката' @ 536 1416 → app; back arrow yes; tabs hidden; text="Гласът на реката" text="Петър Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Забравеният морето — том 3' @ 878 1416 → app; back arrow yes; tabs hidden; text="Забравеният морето — том 3" text="Анета Георгиева" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Пътят на пътя' @ 194 1968 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Огънят на здрача' @ 536 1968 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на любовта' @ 878 1968 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|
+CRAWL home/3 'Далечният морето' @ 194 1893 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дългият пътя' @ 536 1893 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дъхът на планините' @ 878 1893 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 4: 9 targets: Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|Всички|СЪБИТИЕ  ·  16 октомври 2026 г.|СЪБИТИЕ  ·  27 септември 2026 г.|
+CRAWL home/4 'СЪБИТИЕ  ·  16 октомври 2026 г.' @ 540 1656 → app; back arrow yes; tabs hidden; content-desc="Световен ден на хляба! &#127838;&#129747;&#129366;" text="СЪБИТИЕ  ·  16 октомври 2026 г." text="Световен ден на хляба! &#127838;&#129747;&#129366;" text="Х; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'СЪБИТИЕ  ·  27 септември 2026 г.' @ 540 1931 → app; back arrow yes; tabs hidden; content-desc="Празника „38 читалища. Един ден. Една общност.“, който се проведе в парк „Градище“." text="СЪБИТИЕ  ·  27 септември 2026 г." text="Празника „38 читалища. Ед; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
+CRAWL my/0 'Вход' @ 540 935 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Добави читателска карта' @ 540 1061 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Читателска карта' @ 283 1408 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моите книги' @ 797 1408 → app; back arrow yes; tabs hidden; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход" text="Чит; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Искам да прочета' @ 283 1792 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моето членство' @ 797 1792 → app; back arrow yes; tabs hidden; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 7 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|
+CRAWL my/1 'Известия' @ 540 1880 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самия телефон — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на прил; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 0: 9 targets: Съобщения|Събития|Дейности|За читалището|Стани член|Галерия|Дари спомен|Документи и архив|Контакти|
+CRAWL more/0 'Съобщения' @ 283 494 → app; back arrow yes; tabs hidden; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" te; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Събития' @ 797 494 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дейности' @ 283 855 → app; back arrow yes; tabs hidden; text="Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org." text="За нас" text="Клубове и кръжоци" text="Клуб за ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'За читалището' @ 797 855 → app; back arrow yes; tabs hidden; text="Народно читалище · с. Яворец" text="„Васил Левски – 1922“ За нас" text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Стани член' @ 283 1217 → app; back arrow yes; tabs hidden; text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членс; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Галерия' @ 797 1217 → app; back arrow yes; tabs hidden; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дари спомен' @ 283 1601 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Документи и архив' @ 797 1601 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 1,8 МБ" text="Декларации за частни интереси" text="Декларациите по чл. 19а от Закона за нар; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Контакти' @ 540 1909 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 1: 9 targets: Стани член|Галерия|Дари спомен|Документи и архив|Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|
+CRAWL more/1 'Извези шевица' @ 283 1471 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Старият вестник' @ 797 1471 → app; back arrow yes; tabs hidden; text="Старият вестник" text="Юбилеен вестник · 1959" text="Двадесет статии от юбилейния вестник — докосни, за да прочетеш. След първото отваряне се четат и без връзка." t; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Лента на времето' @ 283 1855 → app; back arrow yes; tabs hidden; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 797 1855 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="В коя година: „Първият радиоапарат в селото“?" text="1931" text="1934" text="1936" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 2: 9 targets: Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
+CRAWL more/2 'Настройки' @ 540 1486 → app; back arrow yes; tabs hidden; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Политика за поверителност' @ 540 1633 → app; back arrow yes; tabs hidden; text="Виж и: Политика за поверителност" text="Последна актуализация: 5 декември 2026 г." text="Кой обработва данните" text="Приложението „Читалище Яворец“ е официалното м; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Добави на началния екран' @ 540 1780 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'За приложението' @ 540 1927 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.49 (2000900)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 3: 9 targets: Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
+CRAWL news page 0: 12 targets: Новини|Абонирай се за календара|Изглед календар|Всички|Библиотека|Народен обичай|18–23|20|21–23|ДЕК|2|5|
+CRAWL news/0 'Новини' @ 232 305 → app; back arrow no; tabs visible; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Абонирай се за календара' @ 871 306 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Изглед календар' @ 997 306 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Всички' @ 151 453 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Библиотека' @ 444 453 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news page 0: stopped after 5 targets
+CRAWL total: 48 targets opened; left the app: 0; FATAL lines 0
+## F2. Catalogue: Cyrillic search, clear, every sort order, filters (1.2.49)
+## F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+CAT all: 2446 results
+IME now: org.pc.helper/.Ime
+CAT search 'вазов':  results; rows: 
+CAT after the clear button: 2446 results (all: 2446)
+CAT search 'щъркел':  results; text="щъркел" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" 
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## C1. Catalogue: search, filter 'Само налични', sort, shelf view
+search '12': 108 results
+FILTERS sheet: content-desc="Манипулатор за преместване с плъзгане" text="продължаващо издание" text="патент/стандарт" text="нотно издание" text="Раздел (жанр)" text="Общ отдел" text="Философия. Психология" text="Религия" text="Обществени науки" text="Природни науки" text="Приложни науки. Техника" text="Изкуство. Спорт" text="Език. Литература" text="География. История" text="Отдел" text="за възрастни" text="за д
+FILTER 'Само налични': 108 → 108 results; chips: 
+SORT options: text="Най-подходящи  ✓" text="Заглавие (А–Я)" text="Автор (А–Я)" text="Година (нови първо)" text="Година (стари първо)" text="Нови постъпления" 
+after sort by year: text="12" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="12 -те вятъра" text="108 резултата  ·  данни от InvLib към 09.12.2026" text="Дъхът на любовта" 
+GFX shelf-scroll frames=  103  janky=94 (91.26%)  p50=125ms p90=150ms p95=150ms p99=200ms  slowUI=44 slowDraw=94 highInput=3
+SORT options found: Заглавие (А–Я)|Автор (А–Я)|Година (нови първо)  ✓|Година (стари първо)|Нови постъпления|
+SORT 'Заглавие (А–Я)': 108 results; top rows: 12 -те вятъра|Белият дома|Белият здрача|
+SORT 'Автор (А–Я)': 108 results; top rows: Гласът на детството|Дългият града|Дъхът на любовта|
+SORT 'Година (нови първо)  ✓': 108 results; top rows: Дъхът на любовта|Огънят на здрача|Сянката на горите — том 1|
+SORT 'Година (стари първо)': 108 results; top rows: Белият дома|Златният дома|Златният реката|
+SORT 'Нови постъпления': 108 results; top rows: Огънят на здрача|Дъхът на любовта|Сянката на горите — том 1|
+FILTERS (state after the checks above): продължаващо издание=false;патент/стандарт=false;нотно издание=false;Общ отдел=false;Философия. Психология=false;Религия=false;Обществени науки=false;Природни науки=false;Приложни науки. Техника=false;Изкуство. Спорт=false;Език. Литература=false;География. История=false;за възрастни=false;за деца=false;справочен=false;краеведски=false;български=false;английски=false;немски=false;френски=false;руск; content-desc="Манипулатор за преместване с плъзгане" text="продължаващо издание" text="патент/стандарт" text="нотно издание" text="Раздел (жанр)" text="Общ отдел" text="Философия. Психология" text="Религия" text="Обществени науки" text="Природни науки" text="Приложни науки. Техника" text="Изкуство. Спорт" text="Език. Литература" text="География. История" text="Отдел" text="за възрастни" text="за деца" text="справочен" text="краеведски" text="Език" text="български" text="английски" text="немски" 
+CAT after clearing the filters: 108 results; text="12" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="12 -те вятъра" 
+CAT query cleared: 2446 results (all at the start: 2446)
+## C2. Catalogue: shelf view, the alphabet scrubber (tap / drag), grouped copies and a grouped book (1.2.49)
+CAP fn/c-01-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=52 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAT list: 2446 results; controls [ Изненадай ме , Полица , Подреждане , Филтри ,]; grouped rows: 
+CAP fn/c-02-shelf: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=20 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/c-03-shelf-2: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=24 | front: app | texts=48 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/c-04-back-to-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=52 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+SCRUBBER: not on the list with the default order → sort „Заглавие (А–Я)“
+SCRUBBER: none on the list (1.2.49 — expected, the scrubber is new in 1.2.50)
+IME now: org.pc.helper/.Ime
+CAP fn/c-10-grouped-search: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0 | front: app | texts=47 ellipsized=0 | Белият дома · Изчисти · Всичко · Заглавие · Автор · ISBN
+GROUPED 'Белият дома': 7 results; rows Белият дома|
+CAP fn/c-11-grouped-book: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=32 ellipsized=0 | Белият дома · Николай Симеонов · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/c-12-grouped-book-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=27 ellipsized=0 | Език · немски · Вид · книга · Раздел · Философия. Психология (УДК 1
+GROUPED book: copies lines  Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, ко , 7 екземпляра: 5 налични ,
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CAT2: FATAL(any process)=0 of the app=0 ANR=0
+## B. Book page actions (the hold is never tapped): details, „Искам да прочета“ on/off, share, more actions; a book off the shelf („Попитай“, „Кажи ми“); a grouped book (1.2.49)
+CAP fn/b-01-on-shelf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+BOOK on the shelf: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" text="Искам да прочета" text="Библиографски данни" text="Година" text="2011" text="Език" text="български" text="Вид" text="книга" text="Раздел" text="Език. Литература (УДК 8)" text="Сигнатура" text="ЦБ/820(73)/Г 23" text="Инвентарен номер" text="399560" text="Отдел" text="за възрастни" text="Библиотека" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотека
+CAP fn/b-02-on-shelf-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-03-details: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-05-want-on: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-06-want-off: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=29 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-07-share: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=1 [Карта с QR код — за Instagram,] | Затваряне на таблицата · Манипулатор за преместване с · Сподели · Сподели като картинка · Карта с QR код — за Instagra · Сподели връзката
+CAP fn/b-08-more-actions: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=1 ellipsized=0 | Добави на началния екран
+CAP fn/b-10-off-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=28 ellipsized=0 | Белият детството · Симеон Колев · Не е на рафта · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+BOOK off the shelf: text="Белият детството" text="Симеон Колев" text="Не е на рафта" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" text="Искам да прочета" text="Попитай библиотеката" content-desc="Кажи ми, когато е на рафта" text="Библиографски данни" text="Издателство" text="Сиела, Плевен" text="Година" text="2010" text="ISBN" text="9789544762942" text="Език" text="български" text="Вид" text="книга" text="Раздел" text="Обществени науки (УДК 3)" text="Ключови думи" text="философия, биография, документалистика" text="Сигнатура" 
+CAP fn/b-11-ask: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Затваряне на таблицата · Манипулатор за преместване с · Попитай библиотеката · Книгата сега не е на рафта.  · Обади се · 0897 284 168 · Изпрати имейл · chitalishte_
+ASK: front app; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Попитай библиотеката" text="Книгата сега не е на рафта. Обади се или пиши на библиотеката, за да разбер
+CAP fn/b-20-grouped: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=32 ellipsized=0 | Белият дома · Николай Симеонов · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-21-grouped-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=31 ellipsized=0 | Година · 1955 · ISBN · 9789542251262 · Език · немски
+BOOK grouped: text="Година" text="1955" text="ISBN" text="9789542251262" text="Език" text="немски" text="Вид" text="книга" text="Раздел" text="Философия. Психология (УДК 1)" text="Ключови думи" text="учебник, фантастика, религия" text="Сигнатура" text="1-С1" text="Инвентарен номер" text="312" text="Отдел" text="краеведски" text="Библиотека" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхро
+BOOK: FATAL(any process)=0 of the app=0 ANR=0
+## E. Events: the list (month headers, „след N дни“), the calendar view, the next month, a leaf (1.2.49)
+CAP fn/e-01-list: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=41 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+EVENTS list: hints []; month headers []
+CAP fn/e-02-list-2: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=43 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-03-list-3: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=43 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-06-leaf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026 г., · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Напомни ми
+CAP fn/e-07-leaf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026 г., · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Напомни ми
+EVENTS: FATAL(any process)=0 of the app=0 ANR=0
+## G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums (1.2.49)
+CAP fn/g-01-albums: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=14 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP fn/g-02-albums-scrolled: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=16 ellipsized=0 | Фотодокументална изложба · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци · 7 снимки · Ансамбъл „Яворски хлапета“
+CAP fn/g-03-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-04-photo: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP fn/g-05-photo-swiped: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Хорът на сцена · Затвори · 4 / 9  ·  Хорът на сцена · Сподели · Отвори в сайта · За снимката
+VIEWER after 3 swipes: text="4 / 9  ·  Хорът на сцена"
+CAP fn/g-06-back-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-07-back-albums: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=14 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+GALLERY: FATAL(any process)=0 of the app=0 ANR=0
+## M. Contacts, documents, settings (rows, theme / language dialogs, notifications), messages (1.2.49)
+CAP fn/m-01-contacts: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=28 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+CAP fn/m-02-contacts-hours: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Лица за контакт · Председател: Пламен Христов · Обади се на Пламен Христов:  · 0897 284 168 · Секретар: Даниела Цвяткова · Обади се на Даниела Цвяткова
+CAP fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
+CAP fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
+CAP fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP fn/m-06-settings-2: targets=11 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=19 ellipsized=0 | Злато и жито · Зелено и сребро · Червено, черно и слонова кос · Черно (OLED) · Чисто черен фон в тъмната те · Език
+CAP fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
+CAP fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
+CAP fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Размер на текста · Умножава размера на шрифта о · Малък · Стандартен · Голям · Много голям
+CAP fn/m-10-notifications: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
+CAP fn/m-11-about: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Читалище Яворец · НЧ „Васил Левски – 1922“ · Версия 1.2.49 (2000900) · Официалното мобилно приложен · Откъде идват данните · Новини, събития, снимки, док
+CAP fn/m-12-messages: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Няма съобщения от читалището · Някои съобщения са само за ч · Назад · Съобщения
+MISC: FATAL(any process)=0 of the app=0 ANR=0
+## 3e. „Стани член“ (run 2, NO send tap): fields typed, kind adult → minor (parent field) → org (org field) → minor; light and dark
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+IME now: org.pc.helper/.Ime
+CAP join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1667|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1865|FIELD [0888000000] focused=false y=2063|FIELD [test@] focused=true y=2261|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=20 ellipsized=0 | Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални — 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1093|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1291|FIELD [0888000000] focused=false y=1489|FIELD [test@] focused=true y=1687|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=21 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=382|FIELD [0888000000] focused=false y=580|FIELD [test@] focused=true y=778|FIELD [] focused=false y=1556|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=22 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=387|FIELD [0888000000] focused=false y=585|FIELD [test@] focused=true y=783|FIELD [] focused=false y=1561|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=20 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=404|FIELD [с. Яворец, ул. Тестова 1] focused=false y=602|FIELD [0888000000] focused=false y=800|FIELD [test@] focused=false y=998|FIELD [Родител Тестов] focused=true y=1776|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+CAP join2/61-dark-1: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО
+CAP join2/62-dark-2: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=22 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
+CAP join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=18 ellipsized=0 | ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация · Родител Тестов · Име на родител / настойник *
+JOIN dark: FIELD [Родител Тестов] focused=true y=742|FIELD [] focused=false y=1520|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,1908][1038,2172]
+JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
+## SC. Scanner: manual entry of the ISBN-10 with X (080442957X) (1.2.49)
+CAP join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+CAP join2/s-02-typed: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · 080442957X · ISBN или инвентарен номер · Отказ
+SCAN manual field: [text="080442957X"]; texts text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (10 или 13 цифри под баркода) или инвентар
+CAP join2/s-03-result: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Затваряне на таблицата · Манипулатор за преместване с · Няма я в библиотеката · Не намерихме книга с ISBN 08 · Затвори · Търси в каталога
+SCAN result for 080442957X: front app; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Няма я в библиотеката" text="Не намерихме книга с ISBN 080442957X в каталога." text="Затвори" text="Търси в каталога" 
+    accepted as an ISBN: no invalid-code message
+SCAN: FATAL(any process)=0 of the app=0 ANR=0
+## 4. Global search on Home: the pill (collapsed / expanded), quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+IME now: org.pc.helper/.Ime
+CAP gsearch/01-home-collapsed: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
+SEARCH collapsed: field none for /Търси книга|Search books/
+CAP gsearch/02-expanded-empty: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
+SEARCH expanded: field none for /Търси книга|Search books/; IME mInputShown=false
+CAP gsearch/03-qa-library: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=36 ellipsized=0 | Сканирай · Читателска карта · Искам да прочета · Контакти · КАЛЕНДАР · Предстоящи събития
+SEARCH 'кога работи библиотеката': quick answer absent; [Новини] cx=760 (70% of W) bounds=(699, 2190, 822, 2232)|
+    texts: text="Сканирай" text="Читателска карта" text="Искам да прочета" text="Контакти" text="КАЛЕНДАР" text="Предстоящи събития" text="Всички" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="20" text="ДЕК" text="Игнажден" text="Традиционен народен обичай — Игнажден." 
+SEARCH 04-qa-library-source: no „Източник:“
+SEARCH reopened: expanded=yes query-12=no hint=yes tabbar=no app-in-front=yes IME mInputShown=true
+CAP gsearch/05-qa-chairman: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | кой е председателят · Лента за търсене · Назад · Изчисти · Всички · Книги
+SEARCH 'кой е председателят': quick answer SHOWN; [Книги] cx=382 (35% of W) bounds=(324, 302, 440, 346)|[Новини] cx=617 (57% of W) bounds=(545, 302, 689, 346)|[Събития] cx=882 (81% of W) bounds=(794, 302, 970, 346)|[Страници] cx=1077 (99% of W) bounds=(1075, 302, 1080, 346)|[БЪРЗ ОТГОВОР] cx=288 (26% of W) bounds=(158, 461, 419, 495)|[Източник: Контакти] cx=296 (27% of W) bounds=(85, 657, 507, 710)|
+    texts: text="кой е председателят" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="БЪРЗ ОТГОВОР" text="Председател" text="Председател на читалището е Пламен Христов." text="Източник: Контакти" 
+CAP gsearch/06-qa-chairman-source: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=28 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+SEARCH 06-qa-chairman-source: after the source tap: fg org.chyavorec.app/org.chyavorec.app.MainActivity; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" content-desc="Отвори сайта на читалището" text="Сайт" text="Адрес" 
+SEARCH 06-qa-chairman-source: after Back: expanded=yes query-12=no hint=no tabbar=no app-in-front=yes IME mInputShown=false; text="кой е председателят" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" 
+SEARCH reopened: expanded=yes query-12=no hint=yes tabbar=no app-in-front=yes IME mInputShown=false
+CAP gsearch/07-results-vazov: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
+SEARCH 'вазов': quick answer absent; [Книги] cx=382 (35% of W) bounds=(324, 302, 440, 346)|[Новини] cx=617 (57% of W) bounds=(545, 302, 689, 346)|[Събития] cx=882 (81% of W) bounds=(794, 302, 970, 346)|[Страници] cx=1077 (99% of W) bounds=(1075, 302, 1080, 346)|
+    texts: content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="СКОРОШНИ ТЪРСЕНИЯ" text="Изчисти" text="кой е председателят" text="търсене" 
+CAP gsearch/08-results-vazov-noime: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
+SEARCH result rows: rows 3, without text 0
+CAP gsearch/09-results-dark: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
+CAP gsearch/10-qa-dark: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=4 […, читалището работи неуморно ; …„Твори и рисувай“ — творческа; …Библиотеката работи от понеде] | работи библиотеката · Лента за търсене · Назад · Изчисти · Всички · Книги
+CAP gsearch/11-collapsed-dark: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+SEARCH: FATAL(any process)=0 of the app=0 ANR=0
+## SS. The Search screen (top bar of Още): „ва“ (many results) with the 280 dp test keyboard, then its Search key (1.2.49)
+IME now: org.pc.helper/.ImeKb
+CAP gsearch/ss-01-typed: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Всички · Книги · Новини · Събития · Страници · АВТОРИ
+SEARCH SCREEN typed: IME mInputShown=true; keyboard top 1539; COVER: keyboard top 1539; list (0, 387, 1080, 1539) → list bottom 1539 above the keyboard (not covered); lowest app text bottom 1539 «Димитър Василев» above the keyboard
+CAP gsearch/ss-02-after-search-key: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Всички · Книги · Новини · Събития · Страници · АВТОРИ
+SEARCH SCREEN after the Search key: IME mInputShown=false; keyboard top ; COVER: keyboard top unknown; list (0, 387, 1080, 2274); lowest app text bottom 2266 «налична»; editor action: 12-13 23:12:05.696 20217 20217 W PCIME   : editor action 3 ok=true field imeOptions=33554435
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+SEARCH SCREEN: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w30f49b_26 (API 26, 1.2.49): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w30f49b_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 66 screens analysed, 0 dumps failed; totals MISSING=11 DOUBLE=0 SAME-LABEL=5 SMALL(<48dp)=91
+== MISSING: 8 distinct
+   View@[1045,222][1080,348]  [2 screens: e-02-list-2, e-03-list-3]
+   View@[42,2256][524,2274]  [2 screens: g-01-albums, g-07-back-albums]
+   View@[556,2256][1038,2274]  [2 screens: g-01-albums, g-07-back-albums]
+   View@[1045,390][1080,516]  [1 screens: e-01-list]
+   View@[42,2267][524,2274]  [1 screens: g-02-albums-scrolled]
+   View@[556,2267][1038,2274]  [1 screens: g-02-albums-scrolled]
+   View@[42,2265][1038,2274]  [1 screens: m-06-settings-2]
+   EditText@[84,2233][996,2274]  [1 screens: 62-dark-2]
+== SMALL: 32 distinct
+   'Сигнатура ЦБ/820(73)/Г 23'  [5 screens: b-01-on-shelf, b-02-on-shelf-2, b-03-details, b-05-want-on, b-06-want-off]
+   'Инвентарен номер 399560'  [5 screens: b-01-on-shelf, b-02-on-shelf-2, b-03-details, b-05-want-on, b-06-want-off]
+   ''  [5 screens: 62-dark-2, g-01-albums, g-02-albums-scrolled, g-07-back-albums, m-06-settings-2]
+   'Сигнатура 1-С1'  [4 screens: b-20-grouped, b-21-grouped-2, c-11-grouped-book, c-12-grouped-book-2]
+   'Инвентарен номер 312'  [4 screens: b-20-grouped, b-21-grouped-2, c-11-grouped-book, c-12-grouped-book-2]
+   'Гласът на реката, Петър Георги'  [2 screens: c-02-shelf, c-03-shelf-2]
+   'Забравеният морето — том 3, Ан'  [2 screens: c-02-shelf, c-03-shelf-2]
+   'Черният изгрева, Веска Здравко'  [2 screens: c-02-shelf, c-03-shelf-2]
+   'Библиотека'  [2 screens: 54-minor-parent, e-02-list-2]
+   'test@ Имейл (ако имаш)'  [2 screens: 50-fields-top, 60-dark-top]
+   'Клубове и кръжоци'  [2 screens: 52-minor, 53-org]
+   'Доброволчество'  [2 screens: 52-minor, 53-org]
+   'Дъхът на спомените — том 3, Ан'  [1 screens: c-02-shelf]
+   'Всичко'  [1 screens: c-03-shelf-2]
+   'Заглавие'  [1 screens: c-03-shelf-2]
+   'Автор'  [1 screens: c-03-shelf-2]
+   'ISBN'  [1 screens: c-03-shelf-2]
+   'Черен лед, Ирса Сигурдардотир'  [1 screens: c-03-shelf-2]
+   'Заглавие, Автор'  [1 screens: c-03-shelf-2]
+contact sheets: 19 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.49 (2000900) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 493 мс, последен 493 мс | Пълно показване: медиана 493 мс, последно 493 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.49 (2000900)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 493 мс, последен 493 мс" text="Пълно показване: медиана 493 мс, последно 493 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5242']): 101 in 90 groups
+       5  E/ResourceType: Style contains key with bad entry: #
+       2  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+       2  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       2  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       2  W/BasicSecureTextField: 	at jp#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at xv#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#cf#-#-#ae-#e#b-#e#c, generation=#)
+       1  W/IInputConnectionWrapper: setComposingRegion on inactive InputConnection
+       1  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+       1  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at kg#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at kg#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at vc#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at lj#.d(Unknown Source:#)
+       1  W/BasicSecureTextField: 	at xc#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at x#.f(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.e(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.f(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+contact sheets: 20 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5242']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w30f49b_36x
+
+```
+part w30f49b_36x; APK: 1.2.49 9c44146 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000900; update manifest: the real one (releases/latest) size 4868174 bytes
+base APK: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.49 9c44146 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000900; update manifest: the real one (releases/latest) size 4868174 bytes
+installed:  versionCode=2000900 minSdk=26 targetSdk=37  versionName=1.2.49 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 7699 ms
+## F0. Tabs: Начало, Каталог, Моето, Новини, Още (1.2.49)
+CAP fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+CAP fn/tab-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=33 ellipsized=1 [Търси книга, новина, събитие…] | Честит имен ден на Снежана,  · Всички имена (6) · Изпрати честитка · Скрий поздрава · Лента за търсене · Търси книга, новина, събитие
+CAP fn/tab-catalog: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=53 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/tab-catalog-2: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=53 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP fn/tab-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP fn/tab-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP fn/tab-news-2: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=24 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP fn/tab-more: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | ЧИТАЛИЩЕТО · Съобщения · Съобщения и покани от читали · Събития · Календар на читалището · Дейности
+CAP fn/tab-more-2: targets=16 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=26 ellipsized=0 | Дейности · Групи, клубове, проекти · За читалището · История и мисия · Стани член · Заявление · 2,00 € на година
+## HB-1249. The Home search and the system Back key (1.2.49, API 36)
+HB 1249 typed '12': IME mInputShown=true; search open no; 
+HB 1249 after system Back #1: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1249 after system Back #2: IME mInputShown=false; search open no; tabs visible; field [] focused focused="false"
+HB 1249: FATAL(any process)=0 of the app=0 ANR=0
+## F1. Crawl: every tappable target on Начало, Моето (guest), Новини and Още — where it leads, then back (1.2.49)
+CRAWL home page 0: 10 targets: Всички имена (6)|Изпрати честитка|Скрий поздрава|Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|
+CRAWL home/0 'Всички имена (6)' @ 373 658 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. мъченици Тирс и Левкий" text="Честит имен ден на Снежана, Снежа, Снежка, Снежи и всичк; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Изпрати честитка' @ 839 573 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Честитка от Яворец" text="Картичката се създава на телефона и излиза от н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Скрий поздрава' @ 965 573 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Лента за търсене' @ 540 848 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026 г." text="Ден на четенето 2026 – „Четем заедно – мъдр; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай баркод' @ 966 849 → app; back arrow yes; tabs hidden; content-desc="Деня на християнското семейство" text="СЪБИТИЕ  ·  20 ноември 2026 г." text="Деня на християнското семейство" text="На 21 ноември – Деня на християнското се; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'БИБЛИОТЕКА' @ 449 1360 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026 г." text="Ден на четенето 2026 – „Четем заедно – мъдр; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай' @ 166 1961 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Читателска карта' @ 415 1981 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Искам да прочета' @ 664 1981 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Контакти' @ 913 1961 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 1: 12 targets: БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|18–23|20|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
+CRAWL home/1 'Всички' @ 970 1225 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '18–23' @ 409 1463 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., след 4 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '20' @ 944 1434 → app; back arrow yes; tabs hidden; content-desc="Неделя, 20 декември 2026 г., Игнажден, след 6 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Към каталога' @ 902 1765 → app; back arrow no; tabs visible; content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026 г." text="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Дъхът на спомените — том 3' @ 194 2027 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Гласът на реката' @ 536 2027 → app; back arrow yes; tabs hidden; text="Гласът на реката" text="Петър Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Забравеният морето — том 3' @ 878 2027 → app; back arrow no; tabs visible; text="Търси навсякъде" content-desc="Сканирай баркод" text="Всичко" text="Заглавие" text="Автор" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 10 targets: Всички|18–23|20|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
+CRAWL home/2 'Пътят на пътя' @ 194 1946 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Огънят на здрача' @ 536 1946 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на любовта' @ 878 1946 → app; back arrow no; tabs visible; content-desc="Последни новини" text="20 години - Празник на райската ябълка в с. Хрищени" text="Сканирай" text="Читателска карта" text="Искам да прочета" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 10 targets: Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|
+CRAWL home/3 'Далечният морето' @ 194 2062 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дългият пътя' @ 536 2062 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дъхът на планините' @ 878 2062 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 4: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Далечният морето|Дългият пътя|Дъхът на планините|
+CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
+CRAWL my/0 'Вход' @ 540 1000 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Добави читателска карта' @ 540 1126 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Читателска карта' @ 283 1473 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моите книги' @ 797 1473 → app; back arrow yes; tabs hidden; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход" text="Чит; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Искам да прочета' @ 283 1857 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моето членство' @ 797 1857 → app; back arrow yes; tabs hidden; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 7 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|
+CRAWL my/1 'Известия' @ 540 1943 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самия телефон — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на прил; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 0: 9 targets: Съобщения|Събития|Дейности|За читалището|Стани член|Галерия|Дари спомен|Документи и архив|Контакти|
+CRAWL more/0 'Съобщения' @ 283 559 → app; back arrow yes; tabs hidden; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" te; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Събития' @ 797 559 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дейности' @ 283 920 → app; back arrow yes; tabs hidden; text="Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org." text="За нас" text="Клубове и кръжоци" text="Клуб за ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'За читалището' @ 797 920 → app; back arrow yes; tabs hidden; text="Народно читалище · с. Яворец" text="„Васил Левски – 1922“ За нас" text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Стани член' @ 283 1282 → app; back arrow yes; tabs hidden; text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членс; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Галерия' @ 797 1282 → app; back arrow yes; tabs hidden; text="10 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дари спомен' @ 283 1666 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Документи и архив' @ 797 1666 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 1,8 МБ" text="Декларации за частни интереси" text="Декларациите по чл. 19а от Закона за нар; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Контакти' @ 540 1974 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 1: 9 targets: Стани член|Галерия|Дари спомен|Документи и архив|Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|
+CRAWL more/1 'Извези шевица' @ 283 1549 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Старият вестник' @ 797 1549 → app; back arrow yes; tabs hidden; text="Старият вестник" text="Юбилеен вестник · 1959" text="Двадесет статии от юбилейния вестник — докосни, за да прочетеш. След първото отваряне се четат и без връзка." t; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Лента на времето' @ 283 1933 → app; back arrow yes; tabs hidden; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 797 1933 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="В коя година: „Първият радиоапарат в селото“?" text="1931" text="1934" text="1936" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 2: 9 targets: Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
+CRAWL more/2 'Настройки' @ 540 1593 → app; back arrow yes; tabs hidden; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Политика за поверителност' @ 540 1740 → app; back arrow yes; tabs hidden; text="Виж и: Политика за поверителност" text="Последна актуализация: 5 декември 2026 г." text="Кой обработва данните" text="Приложението „Читалище Яворец“ е официалното м; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'Добави на началния екран' @ 540 1887 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/2 'За приложението' @ 540 2034 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.49 (2000900)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more page 3: 9 targets: Контакти|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
+CRAWL news page 0: 12 targets: Новини|Абонирай се за календара|Изглед календар|Всички|Библиотека|Народен обичай|18–23|20|21–23|ДЕК|2|5|
+CRAWL news/0 'Новини' @ 232 370 → app; back arrow no; tabs visible; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Абонирай се за календара' @ 871 371 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Изглед календар' @ 997 371 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Всички' @ 150 518 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news/0 'Библиотека' @ 440 518 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL news page 0: stopped after 5 targets
+CRAWL total: 52 targets opened; left the app: 0; FATAL lines 0
+## F2. Catalogue: Cyrillic search, clear, every sort order, filters (1.2.49)
+## F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+CAT all: 2446 results
+IME now: org.pc.helper/.Ime
+CAT search 'вазов':  results; rows: 
+CAT after the clear button: 2446 results (all: 2446)
+CAT search 'щъркел':  results; text="щъркел" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="Не открихме книги по това търсене." text="Опитай с друга дума, провери правописа или премахни филтрите." text="Каталог" 
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+## C1. Catalogue: search, filter 'Само налични', sort, shelf view
+search '12': 108 results
+FILTERS sheet: content-desc="Манипулатор за преместване с плъзгане" text="Филтри" text="Без филтри" text="Само налични" text="Вид документ" text="книга" text="видеодокумент" text="картографско издание" text="друго" text="електронен документ" text="графично издание" text="аудиодокумент" text="продължаващо издание" text="патент/стандарт" text="нотно издание" text="Раздел (жанр)" text="Общ отдел" text="Философия. П
+FILTER 'Само налични': 108 → 98 results; chips: 
+SORT options: text="Най-подходящи  ✓" text="Заглавие (А–Я)" text="Автор (А–Я)" text="Година (нови първо)" text="Година (стари първо)" text="Нови постъпления" 
+after sort by year: text="12" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="12 -те вятъра" text="98 резултата  ·  данни от InvLib към 09.12.2026" text="Дъхът на любовта" 
+GFX shelf-scroll frames=   42  janky=41 (97.62%)  p50=400ms p90=550ms p95=650ms p99=650ms  slowUI=16 slowDraw=41 highInput=1
+SORT options found: Заглавие (А–Я)|Автор (А–Я)|Година (нови първо)  ✓|Година (стари първо)|Нови постъпления|
+SORT 'Заглавие (А–Я)': 98 results; top rows: 12 -те вятъра|Белият дома|Белият здрача|
+SORT 'Автор (А–Я)': 98 results; top rows: Гласът на детството|Дъхът на любовта|Гласът на мечтите — том 1|
+SORT 'Година (нови първо)  ✓': 98 results; top rows: Дъхът на любовта|Огънят на здрача|Сянката на горите — том 1|
+SORT 'Година (стари първо)': 98 results; top rows: Белият дома|Златният дома|Златният реката|
+SORT 'Нови постъпления': 98 results; top rows: Огънят на здрача|Дъхът на любовта|Сянката на горите — том 1|
+FILTERS (state after the checks above): Само налични=true;книга=false;видеодокумент=false;картографско издание=false;друго=false;електронен документ=false;графично издание=false;аудиодокумент=false;продължаващо издание=false;патент/стандарт=false;нотно издание=false;Общ отдел=false;Философия. Психология=false;Религия=false;Обществени науки=false;Природни науки=false;Приложни науки. Техника=false;Изкуство. Спорт=false;Език. Литература=fa; content-desc="Манипулатор за преместване с плъзгане" text="Филтри" text="Без филтри" text="Само налични" text="Вид документ" text="книга" text="видеодокумент" text="картографско издание" text="друго" text="електронен документ" text="графично издание" text="аудиодокумент" text="продължаващо издание" text="патент/стандарт" text="нотно издание" text="Раздел (жанр)" text="Общ отдел" text="Философия. Психология" text="Религия" text="Обществени науки" text="Природни науки" text="Приложни науки. Техник
+CAT after clearing the filters: 108 results; text="12" content-desc="Изчисти" text="Всичко" text="Заглавие" text="Автор" text="ISBN" text="Ключова дума" text="12 -те вятъра" 
+CAT query cleared: 2446 results (all at the start: 2446)
+## C2. Catalogue: shelf view, the alphabet scrubber (tap / drag), grouped copies and a grouped book (1.2.49)
+CAP fn/c-01-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=52 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAT list: 2446 results; controls [ Изненадай ме , Полица , Подреждане , Филтри ,]; grouped rows: 
+CAP fn/c-02-shelf: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=20 | front: app | texts=49 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/c-03-shelf-2: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=24 | front: app | texts=48 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+CAP fn/c-04-back-to-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=52 ellipsized=0 | Търси навсякъде · Сканирай баркод · Всичко · Заглавие · Автор · ISBN
+SCRUBBER: not on the list with the default order → sort „Заглавие (А–Я)“
+SCRUBBER: none on the list (1.2.49 — expected, the scrubber is new in 1.2.50)
+IME now: org.pc.helper/.Ime
+CAP fn/c-10-grouped-search: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0 | front: app | texts=47 ellipsized=0 | Белият дома · Изчисти · Всичко · Заглавие · Автор · ISBN
+GROUPED 'Белият дома': 7 results; rows Белият дома|
+CAP fn/c-11-grouped-book: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=32 ellipsized=0 | Белият дома · Николай Симеонов · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/c-12-grouped-book-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=33 ellipsized=0 | Издателство · Труд, Пловдив · Година · 1955 · ISBN · 9789542251262
+GROUPED book: copies lines  Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, ко , 7 екземпляра: 5 налични ,
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CAT2: FATAL(any process)=0 of the app=0 ANR=0
+## B. Book page actions (the hold is never tapped): details, „Искам да прочета“ on/off, share, more actions; a book off the shelf („Попитай“, „Кажи ми“); a grouped book (1.2.49)
+CAP fn/b-01-on-shelf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+BOOK on the shelf: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" text="Искам да прочета" text="Библиографски данни" text="Година" text="2011" text="Език" text="български" text="Вид" text="книга" text="Раздел" text="Език. Литература (УДК 8)" text="Сигнатура" text="ЦБ/820(73)/Г 23" text="Инвентарен номер" text="399560" text="Отдел" text="за възрастни" text="Библиотека" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотека
+CAP fn/b-02-on-shelf-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-03-details: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-05-want-on: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-06-want-off: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=29 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-07-share: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=1 [Карта с QR код — за Instagram,] | Затваряне на таблицата · Манипулатор за преместване с · Сподели · Сподели като картинка · Карта с QR код — за Instagra · Сподели връзката
+CAP fn/b-08-more-actions: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=1 ellipsized=0 | Добави на началния екран
+CAP fn/b-10-off-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=28 ellipsized=0 | Белият детството · Симеон Колев · Не е на рафта · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+BOOK off the shelf: text="Белият детството" text="Симеон Колев" text="Не е на рафта" text="Наличност към 09.12.2026" text="Затворено · отваря днес в 08:00" text="Искам да прочета" text="Попитай библиотеката" content-desc="Кажи ми, когато е на рафта" text="Библиографски данни" text="Издателство" text="Сиела, Плевен" text="Година" text="2010" text="ISBN" text="9789544762942" text="Език" text="български" text="Вид" text="книга" text="Раздел" text="Обществени науки (УДК 3)" text="Ключови думи" text="философия, биография, документалистика" text="Сигнатура" 
+CAP fn/b-11-ask: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Затваряне на таблицата · Манипулатор за преместване с · Попитай библиотеката · Книгата сега не е на рафта.  · Обади се · 0897 284 168 · Изпрати имейл · chitalishte_
+ASK: front app; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Попитай библиотеката" text="Книгата сега не е на рафта. Обади се или пиши на библиотеката, за да разбер
+CAP fn/b-20-grouped: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=32 ellipsized=0 | Белият дома · Николай Симеонов · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+CAP fn/b-21-grouped-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=33 ellipsized=0 | Издателство · Труд, Пловдив · Година · 1955 · ISBN · 9789542251262
+BOOK grouped: text="Издателство" text="Труд, Пловдив" text="Година" text="1955" text="ISBN" text="9789542251262" text="Език" text="немски" text="Вид" text="книга" text="Раздел" text="Философия. Психология (УДК 1)" text="Ключови думи" text="учебник, фантастика, религия" text="Сигнатура" text="1-С1" text="Инвентарен номер" text="312" text="Отдел" text="краеведски" text="Библиотека" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или вре
+BOOK: FATAL(any process)=0 of the app=0 ANR=0
+## E. Events: the list (month headers, „след N дни“), the calendar view, the next month, a leaf (1.2.49)
+CAP fn/e-01-list: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+EVENTS list: hints []; month headers []
+CAP fn/e-02-list-2: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=44 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-03-list-3: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=43 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-04-calendar: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=82 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Ноември 2026
+CAP fn/e-05-calendar-next: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=82 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Ноември 2026
+CAP fn/e-06-leaf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
+CAP fn/e-07-leaf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
+EVENTS: FATAL(any process)=0 of the app=0 ANR=0
+## G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums (1.2.49)
+CAP fn/g-01-albums: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP fn/g-02-albums-scrolled: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP fn/g-03-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-04-photo: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP fn/g-05-photo-swiped: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Хорът на сцена · Затвори · 4 / 9  ·  Хорът на сцена · Сподели · Отвори в сайта · За снимката
+VIEWER after 3 swipes: text="4 / 9  ·  Хорът на сцена"
+CAP fn/g-06-back-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-07-back-albums: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+GALLERY: FATAL(any process)=0 of the app=0 ANR=0
+## M. Contacts, documents, settings (rows, theme / language dialogs, notifications), messages (1.2.49)
+CAP fn/m-01-contacts: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=28 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+CAP fn/m-02-contacts-hours: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Лица за контакт · Председател: Пламен Христов · Обади се на Пламен Христов:  · 0897 284 168 · Секретар: Даниела Цвяткова · Обади се на Даниела Цвяткова
+CAP fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
+CAP fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
+CAP fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Яворец · Злато и жито · Левски · Зелено и сребро · Шевица · Червено, черно и слонова кос
+CAP fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
+CAP fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
+CAP fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Размер на текста · Умножава размера на шрифта о · Малък · Стандартен · Голям · Много голям
+CAP fn/m-10-notifications: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
+CAP fn/m-11-about: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Читалище Яворец · НЧ „Васил Левски – 1922“ · Версия 1.2.49 (2000900) · Официалното мобилно приложен · Откъде идват данните · Новини, събития, снимки, док
+CAP fn/m-12-messages: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Няма съобщения от читалището · Някои съобщения са само за ч · Назад · Съобщения
+MISC: FATAL(any process)=0 of the app=0 ANR=0
+## 3e. „Стани член“ (run 2, NO send tap): fields typed, kind adult → minor (parent field) → org (org field) → minor; light and dark
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+IME now: org.pc.helper/.Ime
+CAP join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1732|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1930|FIELD [0888000000] focused=false y=2128|FIELD [test@] focused=true y=2326|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални — 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1158|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1356|FIELD [0888000000] focused=false y=1554|FIELD [test@] focused=true y=1752|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=469|FIELD [с. Яворец, ул. Тестова 1] focused=false y=667|FIELD [0888000000] focused=false y=865|FIELD [test@] focused=true y=1063|FIELD [] focused=false y=1841|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=296|FIELD [с. Яворец, ул. Тестова 1] focused=false y=494|FIELD [0888000000] focused=false y=692|FIELD [test@] focused=true y=890|FIELD [] focused=false y=1668|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
+JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=629|FIELD [с. Яворец, ул. Тестова 1] focused=false y=827|FIELD [0888000000] focused=false y=1025|FIELD [test@] focused=false y=1223|FIELD [Родител Тестов] focused=true y=2001|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
+CAP join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални — 
+CAP join2/62-dark-2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
+CAP join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=19 ellipsized=0 | 0888000000 · test@ · Имейл (ако имаш) · ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен 
+JOIN dark: FIELD [0888000000] focused=false y=296|FIELD [test@] focused=false y=403|FIELD [Родител Тестов] focused=true y=1181|FIELD [] focused=false y=1959|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
+## SC. Scanner: manual entry of the ISBN-10 with X (080442957X) (1.2.49)
+CAP join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+CAP join2/s-02-typed: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · 080442957X · ISBN или инвентарен номер · Отказ
+SCAN manual field: [text="080442957X"]; texts text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (10 или 13 цифри под баркода) или инвентар
+CAP join2/s-03-result: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Затваряне на таблицата · Манипулатор за преместване с · Няма я в библиотеката · Не намерихме книга с ISBN 08 · Затвори · Търси в каталога
+SCAN result for 080442957X: front app; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Няма я в библиотеката" text="Не намерихме книга с ISBN 080442957X в каталога." text="Затвори" text="Търси в каталога" 
+    accepted as an ISBN: no invalid-code message
+SCAN: FATAL(any process)=0 of the app=0 ANR=0
+## 4. Global search on Home: the pill (collapsed / expanded), quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+IME now: org.pc.helper/.Ime
+CAP gsearch/01-home-collapsed: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Гласът на реката · Петър Георгиев · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+SEARCH collapsed: field none for /Търси книга|Search books/
+CAP gsearch/02-expanded-empty: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=30 ellipsized=0 | Гласът на реката · Петър Георгиев · Налична · Наличност към 09.12.2026 · Затворено · отваря днес в 08 · Искам да прочета
+SEARCH expanded: field none for /Търси книга|Search books/; IME mInputShown=false
+CAP gsearch/03-qa-library: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=27 ellipsized=0 | БИБЛИОТЕКА · Нови постъпления · Към каталога · Читалище · Затворено · отвар · Дъхът на спомените — том 3 · Гласът на реката
+SEARCH 'кога работи библиотеката': quick answer absent; [НОВИНИ] cx=188 (17% of W) bounds=(116, 2077, 261, 2111)|[Новини] cx=760 (70% of W) bounds=(699, 2253, 822, 2295)|
+    texts: text="БИБЛИОТЕКА" text="Нови постъпления" text="Към каталога" text="Читалище · Затворено · отваря днес в 08:00" content-desc="Дъхът на спомените — том 3" content-desc="Гласът на реката" content-desc="Забравеният морето — том 3" content-desc="Черният изгрева" text="НАЙ-ЧЕТЕНИ И НОВИ" text="За теб" content-desc="Пътят на пътя" content-desc="Огънят на здрача" content-desc="Дъхът на любовта" content-desc="Забравеният звездите" text="ВИТРИНА" text="Най търсени" 
+SEARCH 04-qa-library-source: no „Източник:“
+SEARCH reopened: expanded=yes query-12=no hint=yes tabbar=no app-in-front=yes IME mInputShown=true
+CAP gsearch/05-qa-chairman: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | кой е председателят · Лента за търсене · Назад · Изчисти · Всички · Книги
+SEARCH 'кой е председателят': quick answer SHOWN; [Книги] cx=379 (35% of W) bounds=(322, 367, 436, 411)|[Новини] cx=612 (56% of W) bounds=(541, 367, 683, 411)|[Събития] cx=875 (81% of W) bounds=(788, 367, 962, 411)|[Страници] cx=1073 (99% of W) bounds=(1067, 367, 1080, 411)|[БЪРЗ ОТГОВОР] cx=286 (26% of W) bounds=(158, 526, 414, 560)|[Източник: Контакти] cx=293 (27% of W) bounds=(85, 722, 502, 775)|
+    texts: text="кой е председателят" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="БЪРЗ ОТГОВОР" text="Председател" text="Председател на читалището е Пламен Христов." text="Източник: Контакти" 
+CAP gsearch/06-qa-chairman-source: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=28 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+SEARCH 06-qa-chairman-source: after the source tap: fg org.chyavorec.app/org.chyavorec.app.MainActivity; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалището на картата" text="Карта" content-desc="Отвори сайта на читалището" text="Сайт" text="Адрес" 
+SEARCH 06-qa-chairman-source: after Back: expanded=yes query-12=no hint=no tabbar=no app-in-front=yes IME mInputShown=false; text="кой е председателят" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" 
+SEARCH reopened: expanded=yes query-12=no hint=yes tabbar=no app-in-front=yes IME mInputShown=true
+CAP gsearch/07-results-vazov: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=2 […❖ 175 години от рождението на; …Иван Вазов Не помня кога е ос] | вазов · Лента за търсене · Назад · Изчисти · Всички · Книги
+SEARCH 'вазов': quick answer absent; [Книги] cx=379 (35% of W) bounds=(322, 367, 436, 411)|[Новини] cx=612 (56% of W) bounds=(541, 367, 683, 411)|[Събития] cx=875 (81% of W) bounds=(788, 367, 962, 411)|[Страници] cx=1073 (99% of W) bounds=(1067, 367, 1080, 411)|[СТРАНИЦИ] cx=208 (19% of W) bounds=(116, 530, 300, 564)|
+    texts: text="вазов" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="СТРАНИЦИ" text="Годишни отчети" text="Отчет за дейността през 2025 г." text="…❖ 175 години от рождението на Иван Вазов, български народен поет, писател и общественик ❖ 125 години от рождението на Антоан Дьо…" text="Статия 14 · Спомени" text="Трудностите не ни плашеха" text="…Иван Вазов Не помня кога е основано с. Яворец. читалището в Сомням си само, че като ученик в първо или второ отделение читалищното…" 
+CAP gsearch/08-results-vazov-noime: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+SEARCH result rows: rows 8, without text 0
+CAP gsearch/09-results-dark: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+CAP gsearch/10-qa-dark: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Няма съобщения от читалището · Някои съобщения са само за ч · Назад · Съобщения
+CAP gsearch/11-collapsed-dark: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+SEARCH: FATAL(any process)=0 of the app=0 ANR=0
+## SS. The Search screen (top bar of Още): „ва“ (many results) with the 280 dp test keyboard, then its Search key (1.2.49)
+IME now: org.pc.helper/.ImeKb
+CAP gsearch/ss-01-typed: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Всички · Книги · Новини · Събития · Страници · АВТОРИ
+SEARCH SCREEN typed: IME mInputShown=true; keyboard top 1539; COVER: keyboard top 1539; list (0, 452, 1080, 1539) → list bottom 1539 above the keyboard (not covered); lowest app text bottom 1467 «Покажи всички (20)» above the keyboard
+CAP gsearch/ss-02-after-search-key: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Всички · Книги · Новини · Събития · Страници · АВТОРИ
+SEARCH SCREEN after the Search key: IME mInputShown=false; keyboard top ; COVER: keyboard top unknown; list (0, 452, 1080, 2337); lowest app text bottom 2331 «налична»; editor action: 12-13 23:18:00.684 16093 16093 W PCIME   : editor action 3 ok=true field imeOptions=33554435
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+SEARCH SCREEN: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w30f49b_36x (API 36, 1.2.49): FATAL(any process)=0 of the app=0 ANR=1; FATAL lines 0, ANR lines 2, app process deaths 0
+W30C w30f49b_36x app FATAL blocks: 0; ANR of the app: 0
+12-13 22:29:08.579   645  2817 E ActivityManager: ANR in com.google.android.gms.persistent
+12-13 22:29:08.579   645  2817 E ActivityManager: PID: 1357
+12-13 22:29:08.579   645  2817 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+--
+12-13 22:29:43.281   645  3822 E ActivityManager: ANR in com.google.android.gms.persistent
+12-13 22:29:43.281   645  3822 E ActivityManager: PID: 3055
+12-13 22:29:43.281   645  3822 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+A11Y AGG: 68 screens analysed, 0 dumps failed; totals MISSING=13 DOUBLE=0 SAME-LABEL=5 SMALL(<48dp)=79
+== MISSING: 7 distinct
+   View@[42,2115][777,2127]  [3 screens: 08-results-vazov-noime, 09-results-dark, 11-collapsed-dark]
+   View@[809,2115][1080,2127]  [3 screens: 08-results-vazov-noime, 09-results-dark, 11-collapsed-dark]
+   View@[42,2321][524,2400]  [2 screens: g-01-albums, g-07-back-albums]
+   View@[556,2321][1038,2400]  [2 screens: g-01-albums, g-07-back-albums]
+   View@[42,361][1038,459]  [1 screens: e-03-list-3]
+   View@[872,2099][1069,2127]  [1 screens: 03-qa-library]
+   View@[0,1503][1080,1629]  [1 screens: ss-01-typed]
+== SMALL: 22 distinct
+   'Сигнатура ЦБ/820(73)/Г 23'  [5 screens: b-01-on-shelf, b-02-on-shelf-2, b-03-details, b-05-want-on, b-06-want-off]
+   'Инвентарен номер 399560'  [5 screens: b-01-on-shelf, b-02-on-shelf-2, b-03-details, b-05-want-on, b-06-want-off]
+   ''  [5 screens: 03-qa-library, 08-results-vazov-noime, 09-results-dark, 11-collapsed-dark, e-03-list-3]
+   'Сигнатура 1-С1'  [4 screens: b-20-grouped, b-21-grouped-2, c-11-grouped-book, c-12-grouped-book-2]
+   'Инвентарен номер 312'  [4 screens: b-20-grouped, b-21-grouped-2, c-11-grouped-book, c-12-grouped-book-2]
+   'Гласът на реката, Петър Георги'  [2 screens: c-02-shelf, c-03-shelf-2]
+   'Забравеният морето — том 3, Ан'  [2 screens: c-02-shelf, c-03-shelf-2]
+   'Черният изгрева, Веска Здравко'  [2 screens: c-02-shelf, c-03-shelf-2]
+   'Всички'  [2 screens: e-02-list-2, e-03-list-3]
+   'Библиотека'  [2 screens: e-02-list-2, e-03-list-3]
+   'Народен обичай'  [2 screens: e-02-list-2, e-03-list-3]
+   'Сигнатура 3-Г78'  [2 screens: 01-home-collapsed, 02-expanded-empty]
+   'Инвентарен номер 2013'  [2 screens: 01-home-collapsed, 02-expanded-empty]
+   'Дъхът на спомените — том 3, Ан'  [1 screens: c-02-shelf]
+   'Всичко'  [1 screens: c-03-shelf-2]
+   'Заглавие'  [1 screens: c-03-shelf-2]
+   'Автор'  [1 screens: c-03-shelf-2]
+   'ISBN'  [1 screens: c-03-shelf-2]
+   'Черен лед, Ирса Сигурдардотир'  [1 screens: c-03-shelf-2]
+   'Заглавие, Автор'  [1 screens: c-03-shelf-2]
+contact sheets: 19 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.49 (2000900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 4903 мс, последен 4903 мс | Пълно показване: медиана 4903 мс, последно 4903 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.49 (2000900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 4903 мс, последен 4903 мс" text="Пълно показване: медиана 4903 мс, последно 4903 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['3716']): 818 in 149 groups
+     198  W/Codec2Client: query -- param skipped: index = #.
+     149  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      58  W/HWUI: Image decoding logging dropped!
+      51  E/MediaCodec: Media Quality Service not found.
+      51  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      51  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      21  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=z#@b#d#d#
+      19  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      12  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       4  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#ba#
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/BasicSecureTextField: 	at xv#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@ef#af#
+       2  W/g.chyavorec.app: Missing inline cache for void ut#.u()
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at kg#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at jp#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at vc#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at fs#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+contact sheets: 20 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3716']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 103
+   skipped-frames events=103 max=104 total=4343
+== Davey: 349
+   davey events=349 max=2757ms median=861ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 2 block(s) {'ANR': 2} → crashes.txt
+```
+
 ## w30f50_26
 
 ```
@@ -781,19 +1481,30 @@ DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 1806 ms
+first-install catalogue results after 1681 ms
 ## F0. Tabs: Начало, Каталог, Моето, Новини, Още (1.2.50)
-CAP fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=26 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. Евстратий и Евгений · Честит имен ден на Евгений и · Изпрати честитка
-CAP fn/tab-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Последни новини · СЪСТАВИ · · 14 ноември 2026 г. · 20 години - Празник на райск · Сканирай · Читателска карта
+CAP fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+CAP fn/tab-home-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=32 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Търси книга, новина, събитие · Сканирай баркод · Последни новини · СЪСТАВИ · · 14 ноември 2026 г.
 CAP fn/tab-catalog: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
-CAP fn/tab-catalog-2: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=38 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
+CAP fn/tab-catalog-2: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
 CAP fn/tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
 CAP fn/tab-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
 CAP fn/tab-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
 CAP fn/tab-news-2: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=25 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
 CAP fn/tab-more: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=0 | Съобщения · Събития · Дейности · Контакти · ЧИТАЛИЩЕТО · За читалището
 CAP fn/tab-more-2: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=25 ellipsized=0 | Дари спомен · Стари снимки за фотоархива · Документи и архив · Устав, отчети, юбилейният ве · ЗАНИМАНИЯ · Извези шевица
+## HB-1250. The Home search and the system Back key (1.2.50, API 26)
+HB 1250 typed '12': IME mInputShown=true; search open yes; text="12" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" 
+HB 1250 after system Back #1: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1250 after system Back #2: IME mInputShown=true; search open YES; tabs hidden; field [] focused focused="true"
+HB 1250 after system Back #3: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1250 after system Back #4: IME mInputShown=true; search open YES; tabs hidden; field [] focused focused="true"
+HB 1250 after system Back #5: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1250: still open after 5 system Back presses — the „Назад“ arrow @ 95 149 → search open YES
+HB 1250: FATAL(any process)=0 of the app=0 ANR=0
+WARN: tab bar not reached
 ## F1. Crawl: every tappable target on Начало, Моето (guest), Новини and Още — where it leads, then back (1.2.50)
+WARN: tab bar not reached
 CRAWL home page 0: 4 targets: Всички|Книги|Новини|Събития|
 CRAWL home/0 'Всички' @ 151 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
 WARN: tab bar not reached
@@ -809,63 +1520,46 @@ WARN: tab bar not reached
 WARN: tab bar not reached
 CRAWL home page 1: 5 targets: Всички|Книги|Новини|Събития|Библиотека|
 CRAWL home/1 'Библиотека' @ 540 649 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Библиотека — знанието е за всички" text="Публичната библиотека на читалището — безплатна, достъпна и отворена за всеки ж; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home page 2: 1 targets: Книги в библиотеката|
-CRAWL home/2 'Книги в библиотеката' @ 540 1583 → app; back arrow no; tabs hidden; content-desc="Книги в библиотеката" content-desc="Затвори" text="1 / 4  ·  Книги в библиотеката" content-desc="Сподели" content-desc="Отвори в сайта" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home page 3: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|
-CRAWL home/3 'Дъхът на спомените — том 3' @ 194 594 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Гласът на реката' @ 536 594 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Библиотека — знанието е за всички" text="Публичната библиотека на читалището — безплатна, достъпна и отворена за всеки ж; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Забравеният морето — том 3' @ 878 594 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Библиотека — знанието е за всички" text="Публичната библиотека на читалището — безплатна, достъпна и отворена за всеки ж; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Пътят на пътя' @ 194 1267 → app; back arrow no; tabs hidden; content-desc="Книги в библиотеката" content-desc="Затвори" text="1 / 4  ·  Книги в библиотеката" content-desc="Сподели" content-desc="Отвори в сайта" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Огънят на здрача' @ 536 1267 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Дъхът на любовта' @ 878 1267 → app; back arrow yes; tabs hidden; text="търсене ту търсене ту" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL home/3 'Място 1' @ 230 1894 → app; back arrow yes; tabs hidden; text="търсене ту търсене д" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL home/3 'Място 2' @ 636 1894 → app; back arrow yes; tabs hidden; text="търсене търсене ту й" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL home/3 'Място 3' @ 962 1894 → app; back arrow yes; tabs hidden; text="търсене търсене търсене ш" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL home page 4: 5 targets: Всички|Книги|Новини|Събития|Библиотека|
-WARN: tab bar not reached
-CRAWL my page 0: 7 targets: Всички|Книги|Новини|Събития|Изчисти|търсене ту търсене ту|търсене|
-CRAWL my/0 'Всички' @ 151 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL my/0 'Книги' @ 382 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL my/0 'Новини' @ 617 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL my/0 'Събития' @ 882 324 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL my/0 'Изчисти' @ 951 477 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL my/0 'търсене ту търсене ту' @ 540 613 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL my/0 'търсене' @ 540 760 → app; back arrow yes; tabs hidden; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
-WARN: tab bar not reached
-WARN: tab bar not reached
-CRAWL my page 1: 5 targets: Всички|Книги|Новини|Събития|Библиотека|
-CRAWL my/1 'Библиотека' @ 540 649 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Библиотека — знанието е за всички" text="Публичната библиотека на читалището — безплатна, достъпна и отворена за всеки ж; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 11 targets: Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|18–23|20|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
+CRAWL home/2 'Сканирай' @ 166 293 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Читателска карта' @ 415 314 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Искам да прочета' @ 664 314 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Контакти' @ 913 293 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 '18–23' @ 409 858 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., след 4 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 '20' @ 944 829 → app; back arrow yes; tabs hidden; content-desc="Неделя, 20 декември 2026 г., Игнажден, след 6 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Към каталога' @ 900 1160 → app; back arrow no; tabs visible; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на спомените — том 3' @ 194 1539 → app; back arrow no; tabs visible; content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026 г." text="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Гласът на реката' @ 536 1539 → app; back arrow yes; tabs hidden; text="Гласът на реката" text="Петър Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Забравеният морето — том 3' @ 878 1539 → app; back arrow yes; tabs hidden; text="Забравеният морето — том 3" text="Анета Георгиева" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 10 targets: Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|
+CRAWL home/3 'Пътят на пътя' @ 194 1304 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Огънят на здрача' @ 536 1304 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дъхът на любовта' @ 878 1304 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Място 1' @ 230 1912 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Място 2' @ 636 1912 → app; back arrow no; tabs visible; text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Място 3' @ 962 1912 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 4: 8 targets: Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|Всички|СЪБИТИЕ  ·  16 октомври 2026 г.|
+CRAWL home/4 'СЪБИТИЕ  ·  16 октомври 2026 г.' @ 540 1866 → app; back arrow yes; tabs hidden; content-desc="Световен ден на хляба! &#127838;&#129747;&#129366;" text="СЪБИТИЕ  ·  16 октомври 2026 г." text="Световен ден на хляба! &#127838;&#129747;&#129366;" text="Х; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
+CRAWL my/0 'Вход' @ 540 935 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Добави читателска карта' @ 540 1061 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Читателска карта' @ 283 1408 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моите книги' @ 797 1408 → app; back arrow yes; tabs hidden; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход" text="Чит; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Искам да прочета' @ 283 1792 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/0 'Моето членство' @ 797 1792 → app; back arrow yes; tabs hidden; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 7 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|
+CRAWL my/1 'Известия' @ 540 1880 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самия телефон — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на прил; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more page 0: 0 targets: 
 CRAWL more page 1: 10 targets: Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
 CRAWL more/1 'Дари спомен' @ 540 323 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'Документи и архив' @ 540 475 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 1,8 МБ" text="Декларации за частни интереси" text="Декларациите по чл. 19а от Закона за нар; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Извези шевица' @ 540 745 → app; back arrow yes; tabs hidden; text="7200+" text="Тома в библиотеката" text="2" text="Активни групи" text="Нашата мисия" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Извези шевица' @ 540 745 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'Старият вестник' @ 540 897 → app; back arrow yes; tabs hidden; text="Старият вестник" text="Юбилеен вестник · 1959" text="Двадесет статии от юбилейния вестник — докосни, за да прочетеш. След първото отваряне се четат и без връзка." t; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Лента на времето' @ 540 1049 → app; back arrow yes; tabs hidden; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Познай Яворец' @ 540 1201 → app; back arrow yes; tabs hidden; text="7200+" text="Тома в библиотеката" text="2" text="Активни групи" text="Нашата мисия" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Лента на времето' @ 540 1049 → app; back arrow yes; tabs hidden; text="7200+" text="Тома в библиотеката" text="2" text="Активни групи" text="Нашата мисия" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 540 1201 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="Коя от тези книги е написана от Нора Робъртс?" text="Очи с цвят на вода" text="Розата и ключът" text="Стъпки от огън" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'Настройки' @ 540 1471 → app; back arrow yes; tabs hidden; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'Политика за поверителност' @ 540 1623 → app; back arrow yes; tabs hidden; text="7200+" text="Тома в библиотеката" text="2" text="Активни групи" text="Нашата мисия" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Добави на началния екран' @ 540 1775 → app; back arrow yes; tabs hidden; text="Година на основаване" text="Години история" text="7200+" text="Тома в библиотеката" text="2" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Добави на началния екран' @ 540 1775 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'За приложението' @ 540 1927 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.50 (2001000)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more page 2: 10 targets: Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
 CRAWL more page 3: 10 targets: Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
@@ -876,7 +1570,7 @@ CRAWL news/0 'Всички' @ 151 614 → app; back arrow no; tabs visible; text
 CRAWL news/0 'Запазени' @ 437 614 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL news/0 'Библиотека' @ 775 614 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL news page 0: stopped after 5 targets
-CRAWL total: 38 targets opened; left the app: 0; FATAL lines 0
+CRAWL total: 44 targets opened; left the app: 0; FATAL lines 0
 ## F2. Catalogue: Cyrillic search, clear, every sort order, filters (1.2.50)
 ## F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
@@ -912,24 +1606,25 @@ SCRUBBER: not on the list with the default order → sort „Заглавие (�
 SCRUBBER bounds [1001 682 1080 2053]; node: content-desc="Азбучен показалец"
 CAP fn/c-05-scrubber: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
 CAP fn/c-06-scrub-tap-M: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
-SCRUB tap М: top rows Всичко|Заглавие|Автор|
+SCRUB tap М: top rows Мария Стюарт|Мехмед Завоевателя|Мечтатели|
 SCRUB DRAG В → П (a 5 s swipe, the shot at ~3 s)
 CAP fn/c-08-after-drag: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
-SCRUB after the drag В→П: top rows Всичко|Заглавие|Автор|
+SCRUB after the drag В→П: top rows Палецът на инженера|Пансионът|Партньори|
 CAP fn/c-09-scrub-tap-YA: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=39 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
 SCRUB tap Я: top rows Школа по готварство "Храна на Любовта"|Ще ми платиш за това|Ще си мой|
-SCRUB tap #: top rows Школа по готварство "Храна на Любовта"|Ще ми платиш за това|Ще си мой|
+CAP fn/c-09b-scrub-tap-hash: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
+SCRUB tap # (the top letter): top rows "Ох..."|12 -те вятъра|6 дни в Ал Араф|
 IME now: org.pc.helper/.Ime
-IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 CAP fn/c-10-grouped-search: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Белият дома · Изчисти · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
 GROUPED 'Белият дома': 1 results; rows Белият дома|
 CAP fn/c-11-grouped-book: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Белият дома · Изчисти · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
 CAP fn/c-12-grouped-book-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Белият дома · Изчисти · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
 GROUPED book: copies lines  1 резултат  ·  7 екземпляра  ·  данни от InvLib към 09.12.2026 , 7 екземпляра · 5 на рафта  ·  1955 · книга · краеведски ,
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 CAT2: FATAL(any process)=0 of the app=0 ANR=0
 ## B. Book page actions (the hold is never tapped): details, „Искам да прочета“ on/off, share, more actions; a book off the shelf („Попитай“, „Кажи ми“); a grouped book (1.2.50)
 CAP fn/b-01-on-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
-BOOK on the shelf: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" text="399560" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 27 минути" content-desc="
+BOOK on the shelf: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" text="399560" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 14 минути" content-desc="
 CAP fn/b-02-on-shelf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
 CAP fn/b-03-details: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
 CAP fn/b-05-want-on: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
@@ -940,12 +1635,12 @@ CAP fn/b-10-off-shelf: targets=10 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
 BOOK off the shelf: text="Белият детството" text="Симеон Колев" text="Не е на рафта" text="Наличност към 09.12.2026" text="Отдел: за деца" text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" content-desc="Попитай библиотеката" content-desc="Кажи ми, когато е на рафта" text="Библиографски данни" text="Всички" text="Издателство" text="Сиела, Плевен" text="ISBN" text="9789544762942" text="Ключови думи" text="философия, биография, документалистика" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекаря
 CAP fn/b-20-grouped: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=3 | front: app | texts=30 ellipsized=0 | Белият дома · Николай Симеонов · Налична · Наличност към 09.12.2026 · Отдел: краеведски · Затворено · отваря днес в 08
 CAP fn/b-21-grouped-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Затворено · отваря днес в 08 · Година · Сигнатура · Раздел · Език · Искам да прочета
-BOOK grouped: text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Издателство" text="Труд, Пловдив" text="ISBN" text="9789542251262" text="Ключови думи" text="учебник, фантастика, религия" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 29 минути" text="7 екземпляра: 5 налични" text="От същия автор" text="Всички" cont
+BOOK grouped: text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Издателство" text="Труд, Пловдив" text="ISBN" text="9789542251262" text="Ключови думи" text="учебник, фантастика, религия" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 15 минути" text="7 екземпляра: 5 налични" text="От същия автор" text="Всички" cont
 BOOK: FATAL(any process)=0 of the app=0 ANR=0
 ## E. Events: the list (month headers, „след N дни“), the calendar view, the next month, a leaf (1.2.50)
 CAP fn/e-01-list: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=44 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
 EVENTS list: hints [text="след 19 дни" text="след 22 дни" text="след 26 дни" ]; month headers [text="Януари 2027" ]
-CAP fn/e-02-list-2: targets=19 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=45 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-02-list-2: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=45 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
 CAP fn/e-03-list-3: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=45 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
 CAP fn/e-04-calendar: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=84 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Декември 2026
 CAP fn/e-05-calendar-next: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=84 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Декември 2026
@@ -953,8 +1648,14 @@ CAP fn/e-06-leaf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | fro
 CAP fn/e-07-leaf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Събота, 2 януари 2027 г., Де · Блага Димитрова · НЧ „Васил Левски – 1922“, пл · 105 г. от рождението на Благ · Добави в календара · Напомни ми
 EVENTS: FATAL(any process)=0 of the app=0 ANR=0
 ## G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums (1.2.50)
-WARN: Gallery not found in More
-GALLERY: not loaded: text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="ЗАНИМАНИЯ" text="Извези шевица" text="Бод по бод, като на кърпа" text="Стар
+CAP fn/g-01-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP fn/g-02-albums-scrolled: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP fn/g-03-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-04-photo: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP fn/g-05-photo-swiped: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Хорът на сцена · Затвори · 4 / 9  ·  Хорът на сцена · Сподели · Отвори в сайта · За снимката
+VIEWER after 3 swipes: text="4 / 9  ·  Хорът на сцена"
+CAP fn/g-06-back-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-07-back-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
 GALLERY: FATAL(any process)=0 of the app=0 ANR=0
 ## M. Contacts, documents, settings (rows, theme / language dialogs, notifications), messages (1.2.50)
 CAP fn/m-01-contacts: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=27 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
@@ -962,7 +1663,7 @@ CAP fn/m-02-contacts-hours: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48d
 CAP fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
 CAP fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
 CAP fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
-CAP fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Яворец · Яворец · Злато и жито · Левски · Зелено и сребро · Шевица
+CAP fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | Палитра · Яворец · Яворец · Злато и жито · Левски · Зелено и сребро
 CAP fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
 CAP fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
 CAP fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Размер на текста · Умножава размера на шрифта о · Малък · Стандартен · Голям · Много голям
@@ -975,20 +1676,20 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 IME now: org.pc.helper/.Ime
 CAP join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
 JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1667|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1865|FIELD [0888000000] focused=false y=2063|FIELD [test@] focused=true y=2261|; parent field absent; org field absent; offline notice absent; sent no; consent absent
-CAP join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
-JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1112|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1310|FIELD [0888000000] focused=false y=1508|FIELD [test@] focused=true y=1706|; parent field absent; org field absent; offline notice absent; sent no; consent absent
-CAP join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=21 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
-JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=401|FIELD [0888000000] focused=false y=599|FIELD [test@] focused=true y=797|FIELD [] focused=false y=1683|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
-CAP join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=21 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
-JOIN org: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=353|FIELD [0888000000] focused=false y=551|FIELD [test@] focused=true y=749|FIELD [] focused=false y=1527|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
-CAP join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
-JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=574|FIELD [с. Яворец, ул. Тестова 1] focused=false y=772|FIELD [0888000000] focused=false y=970|FIELD [test@] focused=false y=1168|FIELD [Родител Тестов] focused=true y=2054|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=7 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=20 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1146|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1344|FIELD [0888000000] focused=false y=1542|FIELD [test@] focused=true y=1740|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=20 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=384|FIELD [0888000000] focused=false y=582|FIELD [test@] focused=true y=780|FIELD [] focused=false y=1666|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=21 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=343|FIELD [с. Яворец, ул. Тестова 1] focused=false y=541|FIELD [0888000000] focused=false y=739|FIELD [test@] focused=true y=937|FIELD [] focused=false y=1715|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
+JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=470|FIELD [с. Яворец, ул. Тестова 1] focused=false y=668|FIELD [0888000000] focused=false y=866|FIELD [test@] focused=false y=1064|FIELD [Родител Тестов] focused=true y=1950|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
 CAP join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО
-CAP join2/62-dark-2: targets=13 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=20 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
-CAP join2/63-dark-3: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация · За член до 18 г. заявлението · Родител Тестов
-JOIN dark: FIELD [Родител Тестов] focused=true y=939|FIELD [] focused=false y=1717|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,2105][1038,2274]
+CAP join2/62-dark-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=23 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
+CAP join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=18 ellipsized=0 | Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация · За член до 18 г. заявлението · Родител Тестов · Име на родител / настойник *
+JOIN dark: FIELD [Родител Тестов] focused=true y=710|FIELD [] focused=false y=1488|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,1876][1038,2140]
 JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
 ## SC. Scanner: manual entry of the ISBN-10 with X (080442957X) (1.2.50)
 CAP join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
@@ -1001,8 +1702,8 @@ SCAN: FATAL(any process)=0 of the app=0 ANR=0
 ## 4. Global search on Home: the pill (collapsed / expanded), quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 IME now: org.pc.helper/.Ime
-CAP gsearch/01-home-collapsed: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
-SEARCH collapsed: field [Търси книга, новина, събитие…] cx=482 (44% of W) bounds=(158, 116, 806, 182)
+CAP gsearch/01-home-collapsed: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+SEARCH collapsed: field [Търси книга, новина, събитие…] cx=503 (46% of W) bounds=(179, 694, 827, 760)
 CAP gsearch/02-expanded-empty: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
 SEARCH expanded: field [Търси книга, новина, събитие…] cx=482 (44% of W) bounds=(158, 116, 806, 182); IME mInputShown=true
 CAP gsearch/03-qa-library: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | кога работи библиотеката · Лента за търсене · Назад · Изчисти · Всички · Книги
@@ -1028,29 +1729,26 @@ CAP gsearch/11-collapsed-dark: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 WARN: tab bar not reached
 SEARCH: FATAL(any process)=0 of the app=0 ANR=0
-## SS. The Search screen (top bar of Още): 'вазов' with the 280 dp test keyboard, then its Search key (1.2.50)
+## SS. The Search screen (top bar of Още): „ва“ (many results) with the 280 dp test keyboard, then its Search key (1.2.50)
 IME now: org.pc.helper/.ImeKb
+WARN: tab bar not reached
 WARN: tab bar not reached
 SEARCH SCREEN: no „Търсене“ in the top bar: content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="С
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w30f50_26 (API 26, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w30f50_26 app FATAL blocks: 0; ANR of the app: 0
-A11Y AGG: 72 screens analysed, 0 dumps failed; totals MISSING=9 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=80
-== MISSING: 8 distinct
+A11Y AGG: 70 screens analysed, 0 dumps failed; totals MISSING=8 DOUBLE=0 SAME-LABEL=4 SMALL(<48dp)=70
+== MISSING: 7 distinct
    View@[1045,222][1080,348]  [2 screens: e-02-list-2, e-03-list-3]
-   View@[42,231][1038,245]  [1 screens: tab-more-2]
    View@[0,608][1001,689]  [1 screens: c-09-scrub-tap-YA]
    View@[860,2246][1059,2274]  [1 screens: b-10-off-shelf]
    View@[1045,390][1080,516]  [1 screens: e-01-list]
-   View@[42,296][1038,359]  [1 screens: e-02-list-2]
-   View@[84,2249][473,2274]  [1 screens: 62-dark-2]
-   View@[494,2249][948,2274]  [1 screens: 62-dark-2]
-== SMALL: 37 distinct
+   View@[42,2059][524,2274]  [1 screens: g-02-albums-scrolled]
+   View@[556,2059][1038,2274]  [1 screens: g-02-albums-scrolled]
+   View@[84,2240][996,2274]  [1 screens: 51-fields]
+== SMALL: 34 distinct
    'Инвентарен номер 399560'  [5 screens: b-01-on-shelf, b-02-on-shelf-2, b-03-details, b-05-want-on, b-06-want-off]
-   'Всички'  [4 screens: e-02-list-2, e-03-list-3, tab-home, tab-news-2]
-   ''  [4 screens: 62-dark-2, b-10-off-shelf, e-02-list-2, tab-more-2]
-   'Библиотека'  [3 screens: e-02-list-2, e-03-list-3, tab-news-2]
    'Изгубеният изгрева, Красимир М'  [2 screens: c-02-shelf, c-03-shelf-2]
    'Изгубеният дома, Христо Костов'  [2 screens: c-02-shelf, c-03-shelf-2]
    'Огънят на здрача, Радост Георг'  [2 screens: c-02-shelf, c-03-shelf-2]
@@ -1059,45 +1757,61 @@ A11Y AGG: 72 screens analysed, 0 dumps failed; totals MISSING=9 DOUBLE=0 SAME-LA
    'Заглавие'  [2 screens: c-03-shelf-2, c-09-scrub-tap-YA]
    'Автор'  [2 screens: c-03-shelf-2, c-09-scrub-tap-YA]
    'ISBN'  [2 screens: c-03-shelf-2, c-09-scrub-tap-YA]
-   'Народен обичай'  [2 screens: e-02-list-2, e-03-list-3]
+   ''  [2 screens: 51-fields, b-10-off-shelf]
    'test@ Имейл (ако имаш)'  [2 screens: 50-fields-top, 60-dark-top]
-   'Подреждане: Най-подходящи Най-'  [1 screens: tab-catalog-2]
-   'Филтри'  [1 screens: tab-catalog-2]
-   'Известия'  [1 screens: tab-my]
-   'Запазени'  [1 screens: tab-news-2]
+   'Народни танци'  [2 screens: 52-minor, 53-org]
+   '„Яворски хлапета“'  [2 screens: 52-minor, 53-org]
    'Гласът на реката, Петър Георги'  [1 screens: c-02-shelf]
-contact sheets: 17 in sheets/
+   'Забравеният морето — том 3, Ан'  [1 screens: c-02-shelf]
+   'Черният изгрева, Веска Здравко'  [1 screens: c-02-shelf]
+   'Черен лед, Ирса Сигурдардотир'  [1 screens: c-02-shelf]
+   'Далечният войната, Стоян Русев'  [1 screens: c-02-shelf]
+   'Забравеният пролетта, Даниела '  [1 screens: c-02-shelf]
+   'Пътят на пътя, Георги Георгиев'  [1 screens: c-03-shelf-2]
+contact sheets: 18 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 WARN: tab bar not reached
 WARN: Settings not found
-APP W/E lines (pids ['5188']): 58 in 17 groups
-       9  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-       9  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
-       9  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+APP W/E lines (pids ['5221']): 195 in 90 groups
        6  E/ResourceType: Style contains key with bad entry: #
-       5  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
-       5  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-       4  W/IInputConnectionWrapper: setComposingRegion on inactive InputConnection
-       2  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
-       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
-       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
-       1  W/zygote64: Long wait of #.#ms for Thread[#,tid=#,Native,Thread*=#,peer=#,"Jit thread pool worker thread #"] suspension!
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#a#ec-#d#a-#d#-#d-#ebea#a, generation=#)
-       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
-       1  W/GoogleApiManager: The service for z# is not available: mx#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
-       1  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
-       1  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
-contact sheets: 17 in sheets/
+       5  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       5  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+       4  W/GoogleApiManager: The service for z# is not available: mx#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       3  W/BasicSecureTextField: 	at dv#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at pk#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at a#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at qk#.M#(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at qk#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at p#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+       2  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       2  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       2  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       2  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
+       2  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at fj#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  W/BasicSecureTextField: 	at ds#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  W/BasicSecureTextField: 	at pf#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  W/BasicSecureTextField: 	at hu#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  W/BasicSecureTextField: 	at hu#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  W/BasicSecureTextField: 	at jm#.d(Unknown Source:#)
+contact sheets: 18 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5188']
+app pids seen: ['5221']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 3
-   skipped-frames events=3 max=38 total=105
+== Skipped: 1
+   skipped-frames events=1 max=36 total=36
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
@@ -1109,7 +1823,7 @@ CRASHES: 0 block(s)  → crashes.txt
 ```
 part w30f50_36x; APK: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
 base APK: 1.2.48 7d9670d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4856510 bytes
-host: 4 cpu, 15700 MB RAM
+host: 4 cpu, 15983 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.50 28b78c0 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4930138 bytes
@@ -1121,49 +1835,55 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 3972 ms
+first-install catalogue results after 7673 ms
 ## F0. Tabs: Начало, Каталог, Моето, Новини, Още (1.2.50)
-CAP fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=26 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. Евстратий и Евгений · Честит имен ден на Евгений и · Изпрати честитка
-CAP fn/tab-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Последни новини · БИБЛИОТЕКА · · 25 ноември 2026 г. · Ден на четенето 2026 – „Чете · Сканирай · Читателска карта
+CAP fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+CAP fn/tab-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=34 ellipsized=0 | Последни новини · БИБЛИОТЕКА · · 25 ноември 2026 г. · Ден на четенето 2026 – „Чете · Сканирай · Читателска карта
 CAP fn/tab-catalog: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
-CAP fn/tab-catalog-2: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
+CAP fn/tab-catalog-2: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=38 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
 CAP fn/tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
 CAP fn/tab-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
 CAP fn/tab-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
-CAP fn/tab-news-2: targets=21 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=26 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
+CAP fn/tab-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=27 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Библиотека
 CAP fn/tab-more: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=0 | Съобщения · Събития · Дейности · Контакти · ЧИТАЛИЩЕТО · За читалището
 CAP fn/tab-more-2: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=25 ellipsized=0 | Дари спомен · Стари снимки за фотоархива · Документи и архив · Устав, отчети, юбилейният ве · ЗАНИМАНИЯ · Извези шевица
+## HB-1250. The Home search and the system Back key (1.2.50, API 36)
+HB 1250 typed '12': IME mInputShown=true; search open yes; text="122" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" 
+HB 1250 after system Back #1: IME mInputShown=false; search open YES; tabs hidden; field [] focused focused="true"
+HB 1250 after system Back #2: IME mInputShown=false; search open no; tabs visible; field [] focused focused="true"
+HB 1250: FATAL(any process)=0 of the app=0 ANR=0
 ## F1. Crawl: every tappable target on Начало, Моето (guest), Новини and Още — where it leads, then back (1.2.50)
-CRAWL home page 0: 10 targets: Изпрати честитка|Скрий поздрава|Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|
-CRAWL home/0 'Изпрати честитка' @ 839 487 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Честитка от Яворец" text="Картичката се създава на телефона и излиза от н; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Скрий поздрава' @ 965 487 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Лента за търсене' @ 540 677 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Сканирай баркод' @ 966 678 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'БИБЛИОТЕКА' @ 449 1189 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026 г." text="Ден на четенето 2026 – „Четем заедно – мъдр; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Сканирай' @ 166 1790 → app; back arrow yes; tabs hidden; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Читателска карта' @ 415 1811 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Искам да прочета' @ 664 1811 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Контакти' @ 913 1790 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/0 'Всички' @ 970 2090 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 0: 10 targets: Всички имена (6)|Изпрати честитка|Скрий поздрава|Лента за търсене|Сканирай баркод|БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|
+CRAWL home/0 'Всички имена (6)' @ 373 658 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. мъченици Тирс и Левкий" text="Честит имен ден на Снежана, Снежа, Снежка, Снежи и всичк; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Изпрати честитка' @ 839 573 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Честитка от Яворец" text="Картичката се създава на телефона и излиза от н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Скрий поздрава' @ 965 573 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Лента за търсене' @ 540 848 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026 г." text="Ден на четенето 2026 – „Четем заедно – мъдр; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай баркод' @ 966 849 → app; back arrow yes; tabs hidden; content-desc="Деня на християнското семейство" text="СЪБИТИЕ  ·  20 ноември 2026 г." text="Деня на християнското семейство" text="На 21 ноември – Деня на християнското се; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'БИБЛИОТЕКА' @ 449 1360 → app; back arrow yes; tabs hidden; content-desc="Ден на четенето 2026 – „Четем заедно – мъдростта на поколенията“" text="БИБЛИОТЕКА  ·  25 ноември 2026 г." text="Ден на четенето 2026 – „Четем заедно – мъдр; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Сканирай' @ 166 1961 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Читателска карта' @ 415 1981 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Искам да прочета' @ 664 1981 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/0 'Контакти' @ 913 1961 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL home page 1: 12 targets: БИБЛИОТЕКА|Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|18–23|20|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
-CRAWL home/1 '18–23' @ 409 1380 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., след 5 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 '20' @ 944 1351 → app; back arrow yes; tabs hidden; content-desc="Неделя, 20 декември 2026 г., Игнажден, след 7 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен н; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 'Към каталога' @ 902 1682 → app; back arrow no; tabs visible; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 'Дъхът на спомените — том 3' @ 194 1986 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 'Гласът на реката' @ 536 1986 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., след 5 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 'Забравеният морето — том 3' @ 878 1986 → app; back arrow no; tabs visible; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home page 2: 10 targets: Всички|18–23|20|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
-CRAWL home/2 'Пътят на пътя' @ 194 1881 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/2 'Огънят на здрача' @ 536 1881 → app; back arrow no; tabs visible; content-desc="Последни новини" text="СЪСТАВИ" text=" · 14 ноември 2026 г." text="20 години - Празник на райската ябълка в с. Хрищени" text="Сканирай" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/2 'Дъхът на любовта' @ 878 1881 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home page 3: 10 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|Всички|
-CRAWL home/3 'Място 1' @ 230 1715 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Място 2' @ 636 1715 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Място 3' @ 962 1715 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Всички' @ 970 1146 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '18–23' @ 409 1384 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., след 4 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '20' @ 944 1355 → app; back arrow yes; tabs hidden; content-desc="Неделя, 20 декември 2026 г., Игнажден, след 6 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Към каталога' @ 902 1686 → app; back arrow no; tabs visible; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Дъхът на спомените — том 3' @ 194 1988 → app; back arrow no; tabs visible; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="14 декември 2026 г. · Св. мчци Тирс, Левкий, Филимон, Ариан и Ка; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Гласът на реката' @ 536 1988 → app; back arrow no; tabs visible; text="14 декември 2026 г. · Св. мчци Тирс, Левкий, Филимон, Ариан и Калиник" content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 25 ноември 2026 г." text="Ден на че; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Забравеният морето — том 3' @ 878 1988 → app; back arrow yes; tabs hidden; text="Забравеният морето — том 3" text="Анета Георгиева" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 14 targets: Сканирай|Читателска карта|Искам да прочета|Контакти|Всички|18–23|20|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
+CRAWL home/2 'Пътят на пътя' @ 194 2053 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Огънят на здрача' @ 536 2053 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на любовта' @ 878 2053 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 09.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 10 targets: Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|
+CRAWL home/3 'Място 1' @ 230 1978 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Място 2' @ 636 1978 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Място 3' @ 962 1978 → app; back arrow no; tabs visible; text="Предстоящи събития" text="Всички" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL home page 4: 10 targets: Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|Всички|СЪБИТИЕ  ·  16 октомври 2026 г.|СЪБИТИЕ  ·  27 септември 2026 г.|СЪБИТИЕ  ·  26 септември 2026 г.|
-CRAWL home/4 'СЪБИТИЕ  ·  16 октомври 2026 г.' @ 540 1485 → app; back arrow yes; tabs hidden; content-desc="Световен ден на хляба! &#127838;&#129747;&#129366;" text="СЪБИТИЕ  ·  16 октомври 2026 г." text="Световен ден на хляба! &#127838;&#129747;&#129366;" text="Х; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/4 'СЪБИТИЕ  ·  27 септември 2026 г.' @ 540 1770 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 09.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/4 'СЪБИТИЕ  ·  26 септември 2026 г.' @ 540 2020 → app; back arrow yes; tabs hidden; content-desc="Празника „38 читалища. Един ден. Една общност.“, който се проведе в парк „Градище“." text="СЪБИТИЕ  ·  27 септември 2026 г." text="Празника „38 читалища. Ед; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'СЪБИТИЕ  ·  16 октомври 2026 г.' @ 540 1576 → app; back arrow yes; tabs hidden; content-desc="Световен ден на хляба! &#127838;&#129747;&#129366;" text="СЪБИТИЕ  ·  16 октомври 2026 г." text="Световен ден на хляба! &#127838;&#129747;&#129366;" text="Х; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'СЪБИТИЕ  ·  27 септември 2026 г.' @ 540 1861 → app; back arrow yes; tabs hidden; content-desc="Световен ден на хляба! &#127838;&#129747;&#129366;" text="СЪБИТИЕ  ·  16 октомври 2026 г." text="Световен ден на хляба! &#127838;&#129747;&#129366;" text="Х; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'СЪБИТИЕ  ·  26 септември 2026 г.' @ 540 2065 → app; back arrow yes; tabs hidden; content-desc="Празника „38 читалища. Един ден. Една общност.“, който се проведе в парк „Градище“." text="СЪБИТИЕ  ·  27 септември 2026 г." text="Празника „38 читалища. Ед; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
 CRAWL my/0 'Вход' @ 540 1000 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL my/0 'Добави читателска карта' @ 540 1126 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
@@ -1180,15 +1900,15 @@ CRAWL more/0 'Дейности' @ 668 431 → app; back arrow yes; tabs hidden; 
 CRAWL more/0 'Контакти' @ 925 431 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'За читалището' @ 540 731 → app; back arrow yes; tabs hidden; text="Народно читалище · с. Яворец" text="„Васил Левски – 1922“ За нас" text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител н; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Стани член' @ 540 883 → app; back arrow yes; tabs hidden; text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членс; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/0 'Галерия' @ 540 1035 → app; back arrow yes; tabs hidden; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Галерия' @ 540 1035 → app; back arrow yes; tabs hidden; text="10 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Дари спомен' @ 540 1187 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Документи и архив' @ 540 1339 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 1,8 МБ" text="Декларации за частни интереси" text="Декларациите по чл. 19а от Закона за нар; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Извези шевица' @ 540 1609 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more page 0: stopped after 10 targets
 CRAWL more page 1: 10 targets: Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
 CRAWL more/1 'Лента на времето' @ 540 1112 → app; back arrow yes; tabs hidden; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Познай Яворец' @ 540 1264 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="В коя година: „Решение за собствена сграда“?" text="1927" text="1936" text="1947" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Настройки' @ 540 1534 → app; back arrow yes; tabs hidden; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 540 1264 → app; back arrow yes; tabs hidden; text="Въпрос 1 от 5" text="В коя година: „Първият радиоапарат в селото“?" text="1931" text="1934" text="1936" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Настройки' @ 540 1534 → app; back arrow no; tabs visible; text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'Политика за поверителност' @ 540 1686 → app; back arrow yes; tabs hidden; text="Виж и: Политика за поверителност" text="Последна актуализация: 13 декември 2026 г." text="Кой обработва данните" text="Приложението „Читалище Яворец“ е официалното ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'Добави на началния екран' @ 540 1838 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'За приложението' @ 540 1990 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.50 (2001000)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
@@ -1201,7 +1921,7 @@ CRAWL news/0 'Изглед календар' @ 997 371 → app; back arrow no; t
 CRAWL news/0 'Всички' @ 150 518 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL news/0 'Библиотека' @ 440 518 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL news page 0: stopped after 5 targets
-CRAWL total: 53 targets opened; left the app: 0; FATAL lines 0
+CRAWL total: 54 targets opened; left the app: 0; FATAL lines 0
 ## F2. Catalogue: Cyrillic search, clear, every sort order, filters (1.2.50)
 ## F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
@@ -1224,70 +1944,77 @@ SORT 'Автор (А–Я)': 98 results; top rows: Гласът на детст�
 SORT 'Година (нови първо)  ✓': 98 results; top rows: Дъхът на любовта|Огънят на здрача|Сянката на горите — том 1|
 SORT 'Година (стари първо)': 98 results; top rows: Белият дома|Златният дома|Златният реката|
 SORT 'Нови постъпления': 98 results; top rows: Огънят на здрача|Дъхът на любовта|Сянката на горите — том 1|
-FILTERS (state after the checks above): Само налични=true;книга=false;видеодокумент=false;картографско издание=false;друго=false;електронен документ=false;графично издание=false;аудиодокумент=false;продължаващо издание=false;патент/стандарт=false;нотно издание=false;Общ отдел=false;Философия. Психология=false;Религия=false;Обществени науки=false;Природни науки=false;Приложни науки. Техника=false;Изкуство. Спорт=false;Език. Литература=fa; content-desc="Манипулатор за преместване с плъзгане" text="Филтри" text="Без филтри" text="Само налични" text="Вид документ" text="книга" text="видеодокумент" text="картографско издание" text="друго" text="електронен документ" text="графично издание" text="аудиодокумент" text="продължаващо издание" text="патент/стандарт" text="нотно издание" text="Раздел (жанр)" text="Общ отдел" text="Философия. Психология" text="Религия" text="Обществени науки" text="Природни науки" text="Приложни науки. Техник
+FILTERS (state after the checks above): ; 
 CAT after clearing the filters: 108 results; text="12" content-desc="Изчисти" content-desc="Подреждане: Нови постъпления" text="Нови постъпления" content-desc="Филтри" text="Филтри" text="Полица" text="Всичко" 
 CAT query cleared: 764 results (all at the start: 764)
 ## C2. Catalogue: shelf view, the alphabet scrubber (tap / drag), grouped copies and a grouped book (1.2.50)
 CAP fn/c-01-list: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=39 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Нови постъпления · Нови постъпления · Филтри · Филтри
 CAT list: 764 results; controls [ Подреждане: Нови постъпления , Филтри , Филтри , Полица , Изненадай ме , Изненадай ме ,]; grouped rows:  764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 09.12.2026 , 6 екземпляра · 5 на рафта  ·  2020 · книга · за деца ,
 CAP fn/c-02-shelf: targets=45 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=16 | front: app | texts=51 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Нови постъпления · Нови постъпления · Филтри · Филтри
-CAP fn/c-03-shelf-2: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=24 | front: app | texts=51 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Нови постъпления · Нови постъпления · Филтри · Филтри
+CAP fn/c-03-shelf-2: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=23 | front: app | texts=51 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Нови постъпления · Нови постъпления · Филтри · Филтри
 CAP fn/c-04-back-to-list: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=39 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Нови постъпления · Нови постъпления · Филтри · Филтри
 SCRUBBER: not on the list with the default order → sort „Заглавие (А–Я)“
 SCRUBBER bounds [1001 747 1080 2116]; node: content-desc="Азбучен показалец"
 CAP fn/c-05-scrubber: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
 CAP fn/c-06-scrub-tap-M: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
-SCRUB tap М: top rows Всичко|Заглавие|Автор|
+SCRUB tap М: top rows Мария Стюарт|Мехмед Завоевателя|Мечтатели|
 SCRUB DRAG В → П (motionevent, held at 1040,1523 for the shot)
 CAP fn/c-08-after-drag: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
-SCRUB after the drag В→П: top rows Всичко|Заглавие|Автор|
+SCRUB after the drag В→П: top rows Палецът на инженера|Пансионът|Партньори|
 CAP fn/c-09-scrub-tap-YA: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=39 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
-SCRUB tap Я: top rows Ключова дума|Школа по готварство "Храна на Любовта"|Ще ми платиш за това|
-SCRUB tap #: top rows Ключова дума|Школа по готварство "Храна на Любовта"|Ще ми платиш за това|
+SCRUB tap Я: top rows Школа по готварство "Храна на Любовта"|Ще ми платиш за това|Ще си мой|
+CAP fn/c-09b-scrub-tap-hash: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Заглавие (А–Я) · Заглавие (А–Я) · Филтри · Филтри
+SCRUB tap # (the top letter): top rows "Ох..."|12 -те вятъра|6 дни в Ал Араф|
 IME now: org.pc.helper/.Ime
+CAP fn/c-10-grouped-search: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Белият дома · Изчисти · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
+GROUPED 'Белият дома': 1 results; rows Белият дома|
+CAP fn/c-11-grouped-book: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Белият дома · Изчисти · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
+CAP fn/c-12-grouped-book-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Белият дома · Изчисти · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
+GROUPED book: copies lines  1 резултат  ·  7 екземпляра  ·  данни от InvLib към 09.12.2026 , 7 екземпляра · 5 на рафта  ·  1955 · книга · краеведски ,
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
-CAP fn/c-10-grouped-search: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=30 ellipsized=0 | Дъхът на спомените — том 3 · Гласът на реката · Забравеният морето — том 3 · Черният изгрева · НАЙ-ЧЕТЕНИ И НОВИ · За теб
-GROUPED 'Белият дома':  results; rows Място 1|Място 2|Място 3|Всички|СЪБИТИЕ  ·  16 октомври 2026 г.|СЪБИТИЕ  ·  27 септември 2026 г.|
-CAP fn/c-11-grouped-book: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | Далечният морето · Анета Пенчева · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
-CAP fn/c-12-grouped-book-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | Далечният морето · Анета Пенчева · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
-GROUPED book: copies lines  Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, ко ,
 CAT2: FATAL(any process)=0 of the app=0 ANR=0
 ## B. Book page actions (the hold is never tapped): details, „Искам да прочета“ on/off, share, more actions; a book off the shelf („Попитай“, „Кажи ми“); a grouped book (1.2.50)
-CAP fn/b-01-on-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
-BOOK on the shelf: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" text="Затворено · отваря утре в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" text="399560" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 18 минути" content-desc="
-CAP fn/b-02-on-shelf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
-CAP fn/b-03-details: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
-CAP fn/b-05-want-on: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
-CAP fn/b-06-want-off: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
+CAP fn/b-01-on-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
+BOOK on the shelf: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" text="399560" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 19 минути" content-desc="
+CAP fn/b-02-on-shelf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
+CAP fn/b-03-details: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
+CAP fn/b-05-want-on: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
+CAP fn/b-06-want-off: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
 CAP fn/b-07-share: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=1 [Карта с QR код — за Instagram,] | Затваряне на таблицата · Манипулатор за преместване с · Сподели · Сподели като картинка · Карта с QR код — за Instagra · Сподели връзката
 CAP fn/b-08-more-actions: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=1 ellipsized=0 | Добави на началния екран
-CAP fn/b-10-off-shelf: targets=10 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | Белият детството · Симеон Колев · Не е на рафта · Наличност към 09.12.2026 · Отдел: за деца · Затворено · отваря утре в 08
-BOOK off the shelf: text="Белият детството" text="Симеон Колев" text="Не е на рафта" text="Наличност към 09.12.2026" text="Отдел: за деца" text="Затворено · отваря утре в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" content-desc="Попитай библиотеката" content-desc="Кажи ми, когато е на рафта" text="Библиографски данни" text="Всички" text="Издателство" text="Сиела, Плевен" text="ISBN" text="9789544762942" text="Ключови думи" text="философия, биография, документалистика" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекаря
-CAP fn/b-20-grouped: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=30 ellipsized=0 | Белият дома · Николай Симеонов · Налична · Наличност към 09.12.2026 · Отдел: краеведски · Затворено · отваря утре в 08
-CAP fn/b-21-grouped-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Затворено · отваря утре в 08 · Година · Сигнатура · Раздел · Език · Искам да прочета
-BOOK grouped: text="Затворено · отваря утре в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Издателство" text="Труд, Пловдив" text="ISBN" text="9789542251262" text="Ключови думи" text="учебник, фантастика, религия" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 20 минути" text="7 екземпляра: 5 налични" text="От същия автор" text="Всички" cont
+CAP fn/b-10-off-shelf: targets=10 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=26 ellipsized=0 | Белият детството · Симеон Колев · Не е на рафта · Наличност към 09.12.2026 · Отдел: за деца · Затворено · отваря днес в 08
+BOOK off the shelf: text="Белият детството" text="Симеон Колев" text="Не е на рафта" text="Наличност към 09.12.2026" text="Отдел: за деца" text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" content-desc="Попитай библиотеката" content-desc="Кажи ми, когато е на рафта" text="Библиографски данни" text="Всички" text="Издателство" text="Сиела, Плевен" text="ISBN" text="9789544762942" text="Ключови думи" text="философия, биография, документалистика" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекаря
+CAP fn/b-20-grouped: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=30 ellipsized=0 | Белият дома · Николай Симеонов · Налична · Наличност към 09.12.2026 · Отдел: краеведски · Затворено · отваря днес в 08
+CAP fn/b-21-grouped-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Затворено · отваря днес в 08 · Година · Сигнатура · Раздел · Език · Искам да прочета
+BOOK grouped: text="Затворено · отваря днес в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Издателство" text="Труд, Пловдив" text="ISBN" text="9789542251262" text="Ключови думи" text="учебник, фантастика, религия" text="Наличността идва от публичния каталог на библиотеката (InvLib) и се обновява, когато библиотекарят запише промени. „Не е на рафта“ означава, че книгата е заета или временно недостъпна." text="Последна синхронизация: преди 21 минути" text="7 екземпляра: 5 налични" text="От същия автор" text="Всички" cont
 BOOK: FATAL(any process)=0 of the app=0 ANR=0
 ## E. Events: the list (month headers, „след N дни“), the calendar view, the next month, a leaf (1.2.50)
 CAP fn/e-01-list: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=44 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
 EVENTS list: hints [text="след 4 дни" text="след 6 дни" text="след 7 дни" ]; month headers [text="Януари 2027" text="Декември 2026" ]
-CAP fn/e-02-list-2: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=48 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
-CAP fn/e-03-list-3: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=51 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-02-list-2: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5 | front: app | texts=49 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-03-list-3: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5 | front: app | texts=48 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
 CAP fn/e-04-calendar: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=82 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Ноември 2026
 CAP fn/e-05-calendar-next: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=82 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Ноември 2026
 CAP fn/e-06-leaf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
 CAP fn/e-07-leaf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
 EVENTS: FATAL(any process)=0 of the app=0 ANR=0
 ## G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums (1.2.50)
-WARN: Gallery not found in More
-GALLERY: not loaded: text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="ЗАНИМАНИЯ" text="Извези шевица" text="Бод по бод, като на кърпа" text="Стар
+CAP fn/g-01-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP fn/g-02-albums-scrolled: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=14 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP fn/g-03-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-04-photo: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP fn/g-05-photo-swiped: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=6 ellipsized=0 | Хорът на сцена · Затвори · 4 / 9  ·  Хорът на сцена · Сподели · Отвори в сайта · За снимката
+VIEWER after 3 swipes: text="4 / 9  ·  Хорът на сцена"
+CAP fn/g-06-back-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP fn/g-07-back-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
 GALLERY: FATAL(any process)=0 of the app=0 ANR=0
 ## M. Contacts, documents, settings (rows, theme / language dialogs, notifications), messages (1.2.50)
 CAP fn/m-01-contacts: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=27 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
-CAP fn/m-02-contacts-hours: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Адрес · пл. „9-ти септември“ 3, с. Я · Лица за контакт · Председател: Пламен Христов · Обади се на Пламен Христов:  · 0897 284 168
+CAP fn/m-02-contacts-hours: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=28 ellipsized=0 | Покажи читалището на картата · Карта · Отвори сайта на читалището · Сайт · Адрес · пл. „9-ти септември“ 3, с. Я
 CAP fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
 CAP fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
 CAP fn/m-05-settings: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
-CAP fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | Стандартен · Палитра · Яворец · Яворец · Злато и жито · Левски
+CAP fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Яворец · Злато и жито · Левски · Зелено и сребро · Шевица · Червено, черно и слонова кос
 CAP fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
 CAP fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
 CAP fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Размер на текста · Умножава размера на шрифта о · Малък · Стандартен · Голям · Много голям
@@ -1300,20 +2027,20 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 IME now: org.pc.helper/.Ime
 CAP join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
 JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1732|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1930|FIELD [0888000000] focused=false y=2128|FIELD [test@] focused=true y=2326|; parent field absent; org field absent; offline notice absent; sent no; consent absent
-CAP join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални — 
-JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1154|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1352|FIELD [0888000000] focused=false y=1550|FIELD [test@] focused=true y=1748|; parent field absent; org field absent; offline notice absent; sent no; consent absent
-CAP join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=20 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
-JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=296|FIELD [с. Яворец, ул. Тестова 1] focused=false y=440|FIELD [0888000000] focused=false y=638|FIELD [test@] focused=true y=836|FIELD [] focused=false y=1722|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
-CAP join2/53-org: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
-JOIN org: FIELD [Тест Тестов Тестов] focused=false y=302|FIELD [с. Яворец, ул. Тестова 1] focused=false y=500|FIELD [0888000000] focused=false y=698|FIELD [test@] focused=true y=896|FIELD [] focused=false y=1674|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
-CAP join2/54-minor-parent: targets=15 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | с. Яворец, ул. Тестова 1 · 0888000000 · Телефон * · test@ · Имейл (ако имаш) · ВИД ЧЛЕНСТВО
-JOIN minor-parent: FIELD [с. Яворец, ул. Тестова 1] focused=false y=296|FIELD [0888000000] focused=false y=424|FIELD [test@] focused=false y=622|FIELD [Родител Тестов] focused=true y=1508|FIELD [] focused=false y=2286|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=7 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1215|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1413|FIELD [0888000000] focused=false y=1611|FIELD [test@] focused=true y=1809|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=18 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=468|FIELD [с. Яворец, ул. Тестова 1] focused=false y=666|FIELD [0888000000] focused=false y=864|FIELD [test@] focused=true y=1062|FIELD [] focused=false y=1948|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=416|FIELD [с. Яворец, ул. Тестова 1] focused=false y=614|FIELD [0888000000] focused=false y=812|FIELD [test@] focused=true y=1010|FIELD [] focused=false y=1788|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@ · Имейл (ако имаш)
+JOIN minor-parent: FIELD [с. Яворец, ул. Тестова 1] focused=false y=296|FIELD [0888000000] focused=false y=478|FIELD [test@] focused=false y=676|FIELD [Родител Тестов] focused=true y=1562|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
 CAP join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО
-CAP join2/62-dark-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
-CAP join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=18 ellipsized=0 | Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация · За член до 18 г. заявлението · Родител Тестов · Име на родител / настойник *
-JOIN dark: FIELD [Родител Тестов] focused=true y=804|FIELD [] focused=false y=1582|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,1970][1038,2234]
+CAP join2/62-dark-2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
+CAP join2/63-dark-3: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | test@ · Имейл (ако имаш) · ВИД ЧЛЕНСТВО · Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация
+JOIN dark: FIELD [test@] focused=false y=307|FIELD [Родител Тестов] focused=true y=1193|FIELD [] focused=false y=1971|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
 JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
 ## SC. Scanner: manual entry of the ISBN-10 with X (080442957X) (1.2.50)
 CAP join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
@@ -1326,16 +2053,14 @@ SCAN: FATAL(any process)=0 of the app=0 ANR=0
 ## 4. Global search on Home: the pill (collapsed / expanded), quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 IME now: org.pc.helper/.Ime
-CAP gsearch/01-home-collapsed: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=32 ellipsized=1 [Търси книга, новина, събитие…] | Всички имена (6) · Изпрати честитка · Скрий поздрава · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
-SEARCH collapsed: field [Търси книга, новина, събитие…] cx=503 (46% of W) bounds=(179, 216, 827, 282)
-CAP gsearch/02-expanded-empty: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
-SEARCH expanded: field [Търси книга, новина, събитие…] cx=482 (44% of W) bounds=(158, 181, 806, 247); IME mInputShown=true
-CAP gsearch/03-qa-library: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | кога работи библиотеката · Лента за търсене · Назад · Изчисти · Всички · Книги
-SEARCH 'кога работи библиотеката': quick answer SHOWN; [Книги] cx=379 (35% of W) bounds=(322, 367, 436, 411)|[Новини] cx=612 (56% of W) bounds=(541, 367, 683, 411)|[Събития] cx=875 (81% of W) bounds=(788, 367, 962, 411)|[Страници] cx=1073 (99% of W) bounds=(1067, 367, 1080, 411)|[БЪРЗ ОТГОВОР] cx=286 (26% of W) bounds=(158, 526, 414, 560)|[Източник: Библиотека] cx=309 (28% of W) bounds=(85, 778, 533, 831)|
-    texts: text="кога работи библиотеката" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="БЪРЗ ОТГОВОР" text="Работно време на библиотеката" text="Понеделник – петък: 08:00 – 12:00 ч. Събота и неделя са почивни дни." text="Източник: Библиотека" 
-CAP gsearch/04-qa-library-source: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | НЧ „Васил Левски – 1922“ · с · Библиотека — знанието е за в · Публичната библиотека на чит · Електронен каталог · 7 200+ Тома във фонда · 1909 Начало на фонда
-SEARCH 04-qa-library-source: after the source tap: fg org.chyavorec.app/org.chyavorec.app.MainActivity; text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Библиотека — знанието е за всички" text="Публичната библиотека на читалището — безплатна, достъпна и отворена за всеки жител на Яворец и околността от 1909 година." text="Електронен каталог " text="7 200+ Тома във фонда" text="1909 Начало на фонда" text="Безплатно Достъп за всички" text="6 Вида услуги" text="За библиотеката" text="Над 100 години пр
-SEARCH 04-qa-library-source: after Back: expanded=yes query-12=no hint=no tabbar=no app-in-front=yes IME mInputShown=false; text="кога работи библиотеката" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" 
+CAP gsearch/01-home-collapsed: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=27 ellipsized=0 | Гласът на реката · Петър Георгиев · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
+SEARCH collapsed: field none for /Търси книга|Search books/
+CAP gsearch/02-expanded-empty: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=27 ellipsized=0 | Гласът на реката · Петър Георгиев · Налична · Наличност към 09.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
+SEARCH expanded: field none for /Търси книга|Search books/; IME mInputShown=false
+CAP gsearch/03-qa-library: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=36 ellipsized=0 | 18–23 · ДЕК · Коледа — Дядо Коледа пристиг · Коледни тържества в читалище · КОЛЕДНО · 20
+SEARCH 'кога работи библиотеката': quick answer absent; [Новини] cx=760 (70% of W) bounds=(699, 2253, 822, 2295)|
+    texts: text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="20" text="ДЕК" text="Традиционен народен обичай — Игнажден." text="НАРОДЕН ОБИЧАЙ" text="БИБЛИОТЕКА" text="Нови постъпления" text="Към каталога" text="Читалище · Затворено · отваря днес в 08:00" content-desc="Дъхът на спомените — том 3" content-desc="Гласът на реката" content-desc="Забравеният морето — том 3" 
+SEARCH 04-qa-library-source: no „Източник:“
 SEARCH reopened: expanded=yes query-12=no hint=yes tabbar=no app-in-front=yes IME mInputShown=true
 CAP gsearch/05-qa-chairman: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | кой е председателят · Лента за търсене · Назад · Изчисти · Всички · Книги
 SEARCH 'кой е председателят': quick answer SHOWN; [Книги] cx=379 (35% of W) bounds=(322, 367, 436, 411)|[Новини] cx=612 (56% of W) bounds=(541, 367, 683, 411)|[Събития] cx=875 (81% of W) bounds=(788, 367, 962, 411)|[Страници] cx=1073 (99% of W) bounds=(1067, 367, 1080, 411)|[БЪРЗ ОТГОВОР] cx=286 (26% of W) bounds=(158, 526, 414, 560)|[Източник: Контакти] cx=293 (27% of W) bounds=(85, 722, 502, 775)|
@@ -1347,37 +2072,40 @@ SEARCH reopened: expanded=yes query-12=no hint=yes tabbar=no app-in-front=yes IM
 CAP gsearch/07-results-vazov: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=2 […❖ 175 години от рождението на; …Иван Вазов Не помня кога е ос] | вазов · Лента за търсене · Назад · Изчисти · Всички · Книги
 SEARCH 'вазов': quick answer absent; [Книги] cx=379 (35% of W) bounds=(322, 367, 436, 411)|[Новини] cx=612 (56% of W) bounds=(541, 367, 683, 411)|[Събития] cx=875 (81% of W) bounds=(788, 367, 962, 411)|[Страници] cx=1073 (99% of W) bounds=(1067, 367, 1080, 411)|[СТРАНИЦИ] cx=208 (19% of W) bounds=(116, 530, 300, 564)|
     texts: text="вазов" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="СТРАНИЦИ" text="Годишни отчети" text="Отчет за дейността през 2025 г." text="…❖ 175 години от рождението на Иван Вазов, български народен поет, писател и общественик ❖ 125 години от рождението на Антоан Дьо…" text="Статия 14 · Спомени" text="Трудностите не ни плашеха" text="…Иван Вазов Не помня кога е основано с. Яворец. читалището в Сомням си само, че като ученик в първо или второ отделение читалищното…" 
-CAP gsearch/08-results-vazov-noime: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
-SEARCH result rows: rows 10, without text 0
-CAP gsearch/09-results-dark: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+CAP gsearch/08-results-vazov-noime: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
+SEARCH result rows: rows 8, without text 0
+CAP gsearch/09-results-dark: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
 CAP gsearch/10-qa-dark: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Няма съобщения от читалището · Някои съобщения са само за ч · Назад · Съобщения
-CAP gsearch/11-collapsed-dark: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Св. мъченици Тирс и Левкий · Честит имен ден на Снежана,  · Всички имена (6)
+CAP gsearch/11-collapsed-dark: targets=15 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Лента за търсене · Търси книга, новина, събитие · Сканирай баркод
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 SEARCH: FATAL(any process)=0 of the app=0 ANR=0
-## SS. The Search screen (top bar of Още): 'вазов' with the 280 dp test keyboard, then its Search key (1.2.50)
+## SS. The Search screen (top bar of Още): „ва“ (many results) with the 280 dp test keyboard, then its Search key (1.2.50)
 IME now: org.pc.helper/.ImeKb
-CAP gsearch/ss-01-typed: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=15 ellipsized=2 […❖ 175 години от рождението на; …Иван Вазов Не помня кога е ос] | Всички · Книги · Новини · Събития · Страници · СТРАНИЦИ
-SEARCH SCREEN typed: IME mInputShown=true; keyboard top 1539; COVER: keyboard top 1539; list (0, 294, 1080, 452) → list bottom 452 above the keyboard (not covered); lowest app text bottom 1113 «…Иван Вазов Не помня кога е основано с. » above the keyboard
-CAP gsearch/ss-02-after-search-key: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=15 ellipsized=2 […❖ 175 години от рождението на; …Иван Вазов Не помня кога е ос] | Всички · Книги · Новини · Събития · Страници · СТРАНИЦИ
-SEARCH SCREEN after the Search key: IME mInputShown=false; keyboard top ; COVER: keyboard top unknown; list (0, 294, 1080, 452); lowest app text bottom 1113 «…Иван Вазов Не помня кога е основано с. »; editor action: 12-13 22:12:33.054 15456 15456 W PCIME   : editor action 3 ok=true field imeOptions=33554435
+CAP gsearch/ss-01-typed: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Всички · Книги · Новини · Събития · Страници · АВТОРИ
+SEARCH SCREEN typed: IME mInputShown=true; keyboard top 1539; COVER: keyboard top 1539; list (0, 452, 1080, 1539) → list bottom 1539 above the keyboard (not covered); lowest app text bottom 1467 «Покажи всички (20)» above the keyboard
+CAP gsearch/ss-02-after-search-key: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0 | front: app | texts=29 ellipsized=0 | Всички · Книги · Новини · Събития · Страници · АВТОРИ
+SEARCH SCREEN after the Search key: IME mInputShown=false; keyboard top ; COVER: keyboard top unknown; list (0, 452, 1080, 2337); lowest app text bottom 2331 «налична  ·  1980 · книга · за възрастни»; editor action: 12-13 23:19:57.044 16045 16045 W PCIME   : editor action 3 ok=true field imeOptions=33554435
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 SEARCH SCREEN: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w30f50_36x (API 36, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w30f50_36x app FATAL blocks: 0; ANR of the app: 0
-A11Y AGG: 75 screens analysed, 0 dumps failed; totals MISSING=7 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=68
-== MISSING: 7 distinct
-   View@[0,2058][1080,2127]  [1 screens: tab-news-2]
-   View@[42,296][1038,308]  [1 screens: tab-more-2]
+A11Y AGG: 72 screens analysed, 0 dumps failed; totals MISSING=15 DOUBLE=0 SAME-LABEL=5 SMALL(<48dp)=64
+== MISSING: 11 distinct
+   View@[42,2115][777,2127]  [3 screens: 08-results-vazov-noime, 09-results-dark, 11-collapsed-dark]
+   View@[809,2115][1080,2127]  [3 screens: 08-results-vazov-noime, 09-results-dark, 11-collapsed-dark]
    View@[0,673][1001,752]  [1 screens: c-09-scrub-tap-YA]
    View@[862,2311][1059,2400]  [1 screens: b-10-off-shelf]
-   View@[84,2300][538,2400]  [1 screens: 53-org]
-   View@[559,2300][974,2400]  [1 screens: 53-org]
-   EditText@[84,2286][996,2400]  [1 screens: 54-minor-parent]
-== SMALL: 32 distinct
+   View@[42,361][1038,424]  [1 screens: e-03-list-3]
+   View@[42,2251][524,2377]  [1 screens: g-02-albums-scrolled]
+   View@[556,2251][1038,2377]  [1 screens: g-02-albums-scrolled]
+   View@[0,1503][1080,1629]  [1 screens: ss-01-typed]
+   View@[84,2309][996,2400]  [1 screens: 51-fields]
+   View@[84,2322][405,2400]  [1 screens: 52-minor]
+   View@[426,2322][835,2400]  [1 screens: 52-minor]
+== SMALL: 27 distinct
    'Инвентарен номер 399560'  [5 screens: b-01-on-shelf, b-02-on-shelf-2, b-03-details, b-05-want-on, b-06-want-off]
-   'Всички'  [3 screens: e-03-list-3, tab-home, tab-news-2]
-   'Библиотека'  [2 screens: e-03-list-3, tab-news-2]
+   ''  [4 screens: 08-results-vazov-noime, 09-results-dark, 11-collapsed-dark, e-03-list-3]
    'Изгубеният изгрева, Красимир М'  [2 screens: c-02-shelf, c-03-shelf-2]
    'Изгубеният дома, Христо Костов'  [2 screens: c-02-shelf, c-03-shelf-2]
    'Огънят на здрача, Радост Георг'  [2 screens: c-02-shelf, c-03-shelf-2]
@@ -1386,61 +2114,58 @@ A11Y AGG: 75 screens analysed, 0 dumps failed; totals MISSING=7 DOUBLE=0 SAME-LA
    'Заглавие'  [2 screens: c-03-shelf-2, c-09-scrub-tap-YA]
    'Автор'  [2 screens: c-03-shelf-2, c-09-scrub-tap-YA]
    'ISBN'  [2 screens: c-03-shelf-2, c-09-scrub-tap-YA]
-   'Тест Тестов Тестов'  [2 screens: 52-minor, 62-dark-2]
-   'Подреждане: Най-подходящи Най-'  [1 screens: tab-catalog-2]
-   'Филтри'  [1 screens: tab-catalog-2]
-   'Известия'  [1 screens: tab-my]
-   'Запазени'  [1 screens: tab-news-2]
-   ''  [1 screens: tab-more-2]
+   'Всички'  [2 screens: e-02-list-2, e-03-list-3]
+   'Библиотека'  [2 screens: e-02-list-2, e-03-list-3]
+   'Народен обичай'  [2 screens: e-02-list-2, e-03-list-3]
    'Гласът на реката, Петър Георги'  [1 screens: c-02-shelf]
    'Забравеният морето — том 3, Ан'  [1 screens: c-02-shelf]
    'Черният изгрева, Веска Здравко'  [1 screens: c-02-shelf]
 contact sheets: 19 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2869 мс, последен 2869 мс | Пълно показване: медиана 2869 мс, последно 2869 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.50 (2001000)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2869 мс, последен 2869 мс" text="Пълно показване: медиана 2869 мс, последно 2869 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4196']): 564 in 142 groups
-     104  W/Codec2Client: query -- param skipped: index = #.
-      74  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      38  W/HWUI: Image decoding logging dropped!
-      29  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#c#
-      26  E/MediaCodec: Media Quality Service not found.
-      26  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      26  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-      21  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-      19  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 4146 мс, последен 4146 мс | Пълно показване: медиана 4146 мс, последно 4146 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.50 (2001000)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 4146 мс, последен 4146 мс" text="Пълно показване: медиана 4146 мс, последно 4146 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['3893']): 883 in 146 groups
+     203  W/Codec2Client: query -- param skipped: index = #.
+     147  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      64  W/HWUI: Image decoding logging dropped!
+      51  E/MediaCodec: Media Quality Service not found.
+      51  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      51  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      24  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@a#d#e
+      19  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      17  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
       13  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#f#a#d#
-       3  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       3  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       3  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       5  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@f#f#bd
+       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/InputMethodManager: Timeout waiting for IME to handle input event after # ms: com.google.android.inputmethod.latin/com.android.inp
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#b#
+       3  W/BasicSecureTextField: 	at dv#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at pk#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at a#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at qk#.M#(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at qk#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at u#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       3  W/BasicSecureTextField: 	at p#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
        2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#a#d#-#-#ec-a#-#f#e, generation=#)
-       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       2  W/g.chyavorec.app: Missing inline cache for void rw#.u()
-       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       2  W/BasicSecureTextField: 	at fj#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at ds#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at pf#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#d#fc#
 contact sheets: 20 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4196']
+app pids seen: ['3893']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 18
-   skipped-frames events=18 max=79 total=724
-== Davey: 73
-   davey events=73 max=2097ms median=830ms
+== Skipped: 109
+   skipped-frames events=109 max=169 total=4709
+== Davey: 445
+   davey events=445 max=4100ms median=874ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

@@ -1,0 +1,41 @@
+APP W/E lines (pids ['5242']): 101 in 90 groups
+       5  E/ResourceType: Style contains key with bad entry: #
+       2  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+       2  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       2  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       2  W/BasicSecureTextField: 	at jp#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at xv#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#cf#-#-#ae-#e#b-#e#c, generation=#)
+       1  W/IInputConnectionWrapper: setComposingRegion on inactive InputConnection
+       1  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+       1  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at kg#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at kg#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at vc#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at lj#.d(Unknown Source:#)
+       1  W/BasicSecureTextField: 	at xc#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at x#.f(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.e(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at fs#.f(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at u#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at yp#.x(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at z#.n(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at mu#.j(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at pw#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at x#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at mu#.B(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at l#.m(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at g#.W(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at k#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       1  W/BasicSecureTextField: 	at i#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
