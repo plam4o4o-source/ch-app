@@ -13,7 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -30,6 +30,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import kotlin.test.assertEquals
 
 /**
  * „В ремонт“ — страница, спряна от админ панела на сайта (/data/maintenance.json): обичайният
@@ -57,7 +58,9 @@ class MaintenanceScreenshotTest {
                 }
             }
         }
-        compose.onNodeWithText(app.getString(R.string.error_maintenance_title), useUnmergedTree = true).fetchSemanticsNode()
+        // Двата изгледа (светла и тъмна тема) — с надписа „В ремонт“ и обяснението.
+        assertEquals(2, compose.onAllNodesWithText(app.getString(R.string.error_maintenance_title), useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertEquals(2, compose.onAllNodesWithText(app.getString(R.string.error_maintenance), useUnmergedTree = true).fetchSemanticsNodes().size)
         compose.waitForIdle()
         val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
         File(outDir, "w30-maintenance-error.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
