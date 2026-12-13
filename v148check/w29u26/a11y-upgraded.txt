@@ -1,8 +1,8 @@
 A11Y upgraded/u-leaf-ignazhden: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Виж публикацията' 187x39dp
+   SMALL: 'Виж публикацията' 187x23dp
 A11Y upgraded/u-leaf-silivistri: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y upgraded/u-leaf-bogoyavlenie: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Виж публикацията' 187x39dp
 A11Y upgraded/u-sc-ignazhden-opened: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Виж публикацията' 187x39dp
+   SMALL: 'Виж публикацията' 187x23dp
 A11Y upgraded/u-sc-silivistri-opened: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

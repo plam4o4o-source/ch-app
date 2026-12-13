@@ -4,14 +4,14 @@
 
       Package: org.chyavorec.app  UID: 10218
         Calls: 0
-        Last known FG: 534713
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last known FG: 577331
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 2000800
           Backup Allowed: false
-          Last package update time: 1797149155294
+          Last package update time: 1797149193051
 
         Shortcuts:
           ShortcutInfo {id=pin-event-eaae62c5, flags=0x86 [PinIc-rStr]
@@ -24,7 +24,7 @@
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797149163553
+            rank=0, timestamp=1797149200447
             intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/... cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null, iconUri=null}
@@ -38,7 +38,7 @@
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797149163554
+            rank=0, timestamp=1797149200447
             intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/... cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null, iconUri=null}
@@ -52,7 +52,7 @@
             categories=null
             persons=null
             icon=null
-            rank=2, timestamp=1797149155411
+            rank=2, timestamp=1797149193144
             intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230851[drawable/ic_shortcut_catalog], bitmapPath=null, iconUri=null}
@@ -66,7 +66,7 @@
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797149155411
+            rank=0, timestamp=1797149193137
             intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230854[drawable/ic_shortcut_scan], bitmapPath=null, iconUri=null}
@@ -80,11 +80,11 @@
             categories=null
             persons=null
             icon=null
-            rank=1, timestamp=1797149155411
+            rank=1, timestamp=1797149193144
             intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230850[drawable/ic_shortcut_card], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@f63b2ce[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 9]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@3123b0e[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 9]
 

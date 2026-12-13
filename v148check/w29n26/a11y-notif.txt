@@ -1,0 +1,11 @@
+A11Y notif/switch-off-1797189842: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y notif/n-snackbar: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[187,1913][406,1994]; View@[689,1913][878,1994]
+   SMALL: '' 83x31dp; '' 72x31dp
+A11Y notif/n-after-vklyuchi: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Виж публикацията' 187x23dp
+A11Y notif/switch-off-1797190014: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y notif/switch-on-1797190195: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y notif/n-ignazhden-after-off: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Виж публикацията' 187x23dp
+A11Y notif/n-bell-novagodina: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

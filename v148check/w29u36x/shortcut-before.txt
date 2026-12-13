@@ -1,4 +1,4 @@
-Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-12-13 17:42:05  Last reset: [1797149147658] 2026-12-13 10:05:47  Next reset: [1797235547658] 2026-12-14 10:05:47
+Now: [1797149185259] 2026-12-13 10:06:25  Raw last reset: [1797189751471] 2026-12-13 21:22:31  Last reset: [1797149185261] 2026-12-13 10:06:25  Next reset: [1797235585261] 2026-12-14 10:06:25
 
   Config:    Max icon dim: 252
     Icon format: PNG
@@ -9,27 +9,27 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
     maxShortcutsPerActivity: 15
 
   Stats:
-    getHomeActivities(): count=1, total=0.0ms, avg=0.037ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
-    Launcher permission check: count=370, total=103.1ms, avg=0.279ms, max calls/s=316 max dur/s=101.9ms max time=91.2ms
+    getHomeActivities(): count=1, total=0.0ms, avg=0.017ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    Launcher permission check: count=356, total=266.1ms, avg=0.747ms, max calls/s=337 max dur/s=265.5ms max time=225.3ms
     getPackageInfo(): count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
-    getPackageInfo(SIG): count=154, total=1041.3ms, avg=6.762ms, max calls/s=23 max dur/s=901.2ms max time=900.9ms
-    getApplicationInfo: count=26, total=161.6ms, avg=6.214ms, max calls/s=0 max dur/s=0.0ms max time=114.2ms
+    getPackageInfo(SIG): count=139, total=823.2ms, avg=5.922ms, max calls/s=27 max dur/s=249.1ms max time=247.0ms
+    getApplicationInfo: count=35, total=461.0ms, avg=13.171ms, max calls/s=0 max dur/s=0.0ms max time=336.4ms
     cleanupDanglingBitmaps: count=0, total=0.0ms, avg=0.000ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
-    getActivity+metadata: count=124, total=88.8ms, avg=0.716ms, max calls/s=0 max dur/s=0.0ms max time=63.3ms
-    getInstalledPackages: count=1, total=54.3ms, avg=54.253ms, max calls/s=0 max dur/s=0.0ms max time=54.3ms
-    checkPackageChanges: count=1, total=3208.2ms, avg=3208.169ms, max calls/s=0 max dur/s=0.0ms max time=3208.2ms
-    getApplicationResources: count=104, total=1023.6ms, avg=9.842ms, max calls/s=48 max dur/s=232.8ms max time=422.8ms
-    resourceNameLookup: count=65, total=334.4ms, avg=5.144ms, max calls/s=0 max dur/s=0.0ms max time=122.8ms
-    getLauncherActivity: count=2, total=0.1ms, avg=0.030ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
-    checkLauncherActivity: count=355, total=1058.1ms, avg=2.980ms, max calls/s=338 max dur/s=865.8ms max time=619.5ms
-    isActivityEnabled: count=18, total=1.1ms, avg=0.058ms, max calls/s=0 max dur/s=0.0ms max time=0.2ms
-    packageUpdateCheck: count=370, total=133.0ms, avg=0.359ms, max calls/s=0 max dur/s=0.0ms max time=91.2ms
-    asyncPreloadUserDelay: count=1, total=1.4ms, avg=1.418ms, max calls/s=0 max dur/s=0.0ms max time=1.4ms
-    getDefaultLauncher(): count=70, total=426.9ms, avg=6.098ms, max calls/s=7 max dur/s=173.6ms max time=173.5ms
+    getActivity+metadata: count=105, total=2.0ms, avg=0.019ms, max calls/s=0 max dur/s=0.0ms max time=0.1ms
+    getInstalledPackages: count=1, total=1.2ms, avg=1.185ms, max calls/s=0 max dur/s=0.0ms max time=1.2ms
+    checkPackageChanges: count=1, total=72.9ms, avg=72.887ms, max calls/s=0 max dur/s=0.0ms max time=72.9ms
+    getApplicationResources: count=97, total=613.3ms, avg=6.322ms, max calls/s=61 max dur/s=110.7ms max time=267.3ms
+    resourceNameLookup: count=61, total=183.2ms, avg=3.003ms, max calls/s=0 max dur/s=0.0ms max time=105.3ms
+    getLauncherActivity: count=2, total=0.1ms, avg=0.036ms, max calls/s=0 max dur/s=0.0ms max time=0.0ms
+    checkLauncherActivity: count=341, total=103.9ms, avg=0.305ms, max calls/s=259 max dur/s=4.4ms max time=36.5ms
+    isActivityEnabled: count=18, total=13.2ms, avg=0.733ms, max calls/s=0 max dur/s=0.0ms max time=7.3ms
+    packageUpdateCheck: count=356, total=283.3ms, avg=0.796ms, max calls/s=0 max dur/s=0.0ms max time=225.3ms
+    asyncPreloadUserDelay: count=1, total=2.1ms, avg=2.056ms, max calls/s=0 max dur/s=0.0ms max time=2.1ms
+    getDefaultLauncher(): count=79, total=1643.3ms, avg=20.801ms, max calls/s=13 max dur/s=589.5ms max time=406.7ms
 
   #Failures: 0
 
-  User: 0  Known locales: en-US  Last app scan: [1797176535912] 2026-12-13 17:42:15
+  User: 0  Known locales: en-US  Last app scan: [1797189762710] 2026-12-13 21:22:42
       Last app scan FP: google/sdk_gphone64_x86_64/emu64xa:16/BE2A.250530.026.F3/13894323:userdebug/dev-keys
       Restore from FP: null
       Cached launcher: com.google.android.apps.nexuslauncher
@@ -65,13 +65,13 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
       Package: com.google.android.youtube  UID: 10153
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 1553337840
           Backup Allowed: true
-          Last package update time: 1797176515602
+          Last package update time: 1797189741812
 
         Shortcuts:
           ShortcutInfo {id=subscriptions-shortcut, flags=0x1a4 [ImManIc-rStr]
@@ -84,7 +84,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=2, timestamp=1797148804810
+            rank=2, timestamp=1797189806482
             intents=[Intent { act=com.google.android.youtube.action.open.subscriptions flg=0x1000c000 }/PersistableBundle[{source=shortcut}]]
             extras=null
             iconRes=2131232267[drawable/ic_shortcut_subscriptions], bitmapPath=null, iconUri=null}
@@ -98,7 +98,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797148804800
+            rank=0, timestamp=1797189806482
             intents=[Intent { act=com.google.android.youtube.action.open.shorts flg=0x1000c000 }/PersistableBundle[{source=shortcut}]]
             extras=null
             iconRes=2131232265[drawable/ic_shortcut_shorts], bitmapPath=null, iconUri=null}
@@ -112,24 +112,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=1, timestamp=1797148804810
+            rank=1, timestamp=1797189806482
             intents=[Intent { act=com.google.android.youtube.action.open.search flg=0x1000c000 }/PersistableBundle[{source=shortcut}]]
             extras=null
             iconRes=2131232263[drawable/ic_shortcut_search], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@fe0c1b8[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@1d6f7f8[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 5]
 
       Package: com.google.android.googlequicksearchbox  UID: 10147
         Calls: 0
-        Last known FG: 451320
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last known FG: 490967
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 301482860
           Backup Allowed: true
-          Last package update time: 1797176515533
+          Last package update time: 1797189741705
 
         Shortcuts:
           ShortcutInfo {id=voice_static_shortcut, flags=0x1a4 [ImManIc-rStr]
@@ -142,7 +142,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=1, timestamp=1797176571047
+            rank=1, timestamp=1797189795865
             intents=[Intent { act=com.google.android.googlequicksearchbox.action.CLASSIC_GSA_VOICE_SEARCH flg=0x1000c000 cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.activity.GoogleAppActivity }/PersistableBundle[{source=and.gsa.launcher.shortcut.voice}]]
             extras=null
             iconRes=2131234387[drawable/ic_voice_search_shortcut], bitmapPath=null, iconUri=null}
@@ -156,24 +156,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176571047
+            rank=0, timestamp=1797189795865
             intents=[Intent { act=android.search.action.GLOBAL_SEARCH flg=0x1000c000 cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.activity.GoogleAppActivity }/PersistableBundle[{source=and.gsa.launcher.shortcut.text}]]
             extras=null
             iconRes=2131234373[drawable/ic_text_search_shortcut], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@a08bb91[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@9e554d1[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 6]
 
-      Package: com.google.android.apps.messaging  UID: 10145
+      Package: com.google.android.apps.messaging  UID: 10146
         Calls: 0
-        Last known FG: 451321
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last known FG: 490967
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 273168063
           Backup Allowed: true
-          Last package update time: 1797176515513
+          Last package update time: 1797189741690
 
         Shortcuts:
           ShortcutInfo {id=manifest-shortcut-new_message, flags=0x1a4 [ImManIc-rStr]
@@ -186,40 +186,40 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories={android.shortcut.media, android.shortcut.conversation}
             persons=null
             icon=null
-            rank=0, timestamp=1797148849892
+            rank=0, timestamp=1797148800685
             intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.messaging/.main.MainActivity }/PersistableBundle[{via_shortcut=true, conversation_state=2}]]
             extras=null
             iconRes=2131231881[drawable/ic_new_message_shortcut], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@2043af6[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 7]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@122fb36[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 7]
 
       Package: com.google.android.as  UID: 10144
         Calls: 0
-        Last known FG: 451321
-        Last reset: [1797149147662] 2026-12-13 10:05:47
+        Last known FG: 490967
+        Last reset: [1797149185264] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 14753270
           Backup Allowed: true
-          Last package update time: 1797176515507
+          Last package update time: 1797189741655
 
         Shortcuts:
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@6083ef7[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@6339a37[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
 
       Package: com.google.android.gm  UID: 10158
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 65012164
           Backup Allowed: true
-          Last package update time: 1797176515645
+          Last package update time: 1797189741883
 
         Shortcuts:
           ShortcutInfo {id=manifest_compose_shortcut, flags=0x1a4 [ImManIc-rStr]
@@ -232,24 +232,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176549168
+            rank=0, timestamp=1797189784257
             intents=[Intent { act=com.android.mail.intentutils.action.LAUNCH_COMPOSE flg=0x1000c000 cmp=com.google.android.gm/.ComposeActivityGmail }/PersistableBundle[{is-default-cse-allowed=true, from-launcher-shortcut=true}]]
             extras=null
             iconRes=2131232435[drawable/compose_launcher_shortcut_icon], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@ebc4164[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 2]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@a7f9ba4[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
 
-      Package: com.google.android.dialer  UID: 10136
+      Package: com.google.android.dialer  UID: 10137
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 18436460
           Backup Allowed: true
-          Last package update time: 1797176515423
+          Last package update time: 1797189741550
 
         Shortcuts:
           ShortcutInfo {id=dialer-shortcut-add-contact, flags=0x1a4 [ImManIc-rStr]
@@ -262,24 +262,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176580985
+            rank=0, timestamp=1797189806912
             intents=[Intent { act=android.intent.action.INSERT dat=content://com.android.contacts/... flg=0x1000c000 }/null]
             extras=null
             iconRes=2131231569[drawable/ic_shortcut_add_contact], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@96c7fcd[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@e996d0d[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 5]
 
       Package: com.google.android.apps.docs  UID: 10172
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 213940011
           Backup Allowed: true
-          Last package update time: 1797176515697
+          Last package update time: 1797189741977
 
         Shortcuts:
           ShortcutInfo {id=launcher_shortcut_scan, flags=0x1a4 [ImManIc-rStr]
@@ -292,7 +292,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=1, timestamp=1797176549168
+            rank=1, timestamp=1797189784260
             intents=[Intent { act=com.google.android.apps.docs.SCAN_DOCUMENT_FROM_SHORTCUT dat=http://drive.google.com/... flg=0x1000c000 cmp=com.google.android.apps.docs/.drive.capture.DocScannerActivity }/null]
             extras=null
             iconRes=2131231662[drawable/launcher_shortcut_scan], bitmapPath=null, iconUri=null}
@@ -306,7 +306,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176549168
+            rank=0, timestamp=1797189784260
             intents=[Intent { act=com.google.android.apps.docs.CreateNewDocument.UPLOAD_FILE dat= flg=0x1000c000 cmp=com.google.android.apps.docs/.drive.filepicker.PickFilesToUploadActivity }/null]
             extras=null
             iconRes=2131231666[drawable/launcher_shortcut_upload], bitmapPath=null, iconUri=null}
@@ -320,24 +320,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=2, timestamp=1797176549168
+            rank=2, timestamp=1797189784260
             intents=[Intent { act=com.google.android.apps.docs.actions.SEARCH_SHORTCUT_ACTION dat= flg=0x1000c000 cmp=com.google.android.apps.docs/.app.NewMainProxyActivity }/null]
             extras=null
             iconRes=2131231664[drawable/launcher_shortcut_search], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@7b11082[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@b9b94c2[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
 
       Package: com.google.android.apps.maps  UID: 10162
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 1067973246
           Backup Allowed: true
-          Last package update time: 1797176515672
+          Last package update time: 1797189741936
 
         Shortcuts:
           ShortcutInfo {id=manifest_work, flags=0x1a4 [ImManIc-rStr]
@@ -350,7 +350,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=1, timestamp=1797148804983
+            rank=1, timestamp=1797189806998
             intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.maps/.LauncherShortcutActivity }/PersistableBundle[{extra_destination_work_key=true}]]
             extras=null
             iconRes=2131232720[drawable/ic_qu_work_launcher], bitmapPath=null, iconUri=null}
@@ -364,24 +364,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797148804983
+            rank=0, timestamp=1797189806998
             intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.maps/.LauncherShortcutActivity }/PersistableBundle[{extra_destination_home_key=true}]]
             extras=null
             iconRes=2131232578[drawable/ic_qu_home_launcher], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@ff7d393[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@89da2d3[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 5]
 
       Package: com.google.android.contacts  UID: 10171
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 3216983
           Backup Allowed: true
-          Last package update time: 1797176515694
+          Last package update time: 1797189741965
 
         Shortcuts:
           ShortcutInfo {id=shortcut-add-contact, flags=0x1a4 [ImManIc-rStr]
@@ -394,24 +394,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176549169
+            rank=0, timestamp=1797189784260
             intents=[Intent { act=android.intent.action.INSERT dat=content://com.android.contacts/... flg=0x1000c000 cmp=com.google.android.contacts/com.google.android.apps.contacts.editor.EditorActivity }/null]
             extras=null
             iconRes=2131231216[drawable/ic_add_contact_shortcut], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@5ae0fd0[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@4ecce10[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
 
       Package: com.android.chrome  UID: 10160
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 694313738
           Backup Allowed: true
-          Last package update time: 1797176515665
+          Last package update time: 1797189741919
 
         Shortcuts:
           ShortcutInfo {id=new-tab-shortcut, flags=0x1a4 [ImManIc-rStr]
@@ -424,24 +424,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176549169
+            rank=0, timestamp=1797189784260
             intents=[Intent { act=chromium.shortcut.action.OPEN_NEW_TAB flg=0x1000c000 cmp=com.android.chrome/org.chromium.chrome.browser.LauncherShortcutActivity }/null]
             extras=null
             iconRes=2131297857[drawable/0_resource_name_obfuscated], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@ece4bc9[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@ffccd09[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
 
       Package: org.chyavorec.app  UID: 10218
         Calls: 0
-        Last known FG: 451323
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last known FG: 490969
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 2000700
           Backup Allowed: false
-          Last package update time: 1797148803418
+          Last package update time: 1797148803882
 
         Shortcuts:
           ShortcutInfo {id=pin-event-eaae62c5, flags=0x86 [PinIc-rStr]
@@ -454,7 +454,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797149134978
+            rank=0, timestamp=1797149172722
             intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/... cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null, iconUri=null}
@@ -468,7 +468,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797149080847
+            rank=0, timestamp=1797149112873
             intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/... cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null, iconUri=null}
@@ -482,7 +482,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=2, timestamp=1797148818566
+            rank=2, timestamp=1797148811448
             intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230851[drawable/ic_shortcut_catalog], bitmapPath=null, iconUri=null}
@@ -496,7 +496,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797148818565
+            rank=0, timestamp=1797148811448
             intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230854[drawable/ic_shortcut_scan], bitmapPath=null, iconUri=null}
@@ -510,24 +510,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=1, timestamp=1797148818566
+            rank=1, timestamp=1797148811448
             intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null]
             extras=null
             iconRes=2131230850[drawable/ic_shortcut_card], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@f63b2ce[Running, pool size = 1, active threads = 0, queued tasks = 0, completed tasks = 6]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@3123b0e[Running, pool size = 1, active threads = 0, queued tasks = 0, completed tasks = 6]
 
-      Package: com.google.android.calendar  UID: 10165
+      Package: com.google.android.calendar  UID: 10166
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 2017693769
           Backup Allowed: true
-          Last package update time: 1797176515683
+          Last package update time: 1797189741950
 
         Shortcuts:
           ShortcutInfo {id=launcher_shortcuts_shortcut_new_event, flags=0x1a4 [ImManIc-rStr]
@@ -540,24 +540,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176549169
+            rank=0, timestamp=1797189784260
             intents=[Intent { act=com.google.android.calendar.EVENT_INSERT flg=0x1000c000 cmp=com.google.android.calendar/com.android.calendar.event.LaunchInfoActivity }/PersistableBundle[{intent_source=shortcut}]]
             extras=null
             iconRes=2131231203[drawable/launcher_shortcut_new_event], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@74215ef[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@795992f[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
 
       Package: com.google.android.documentsui  UID: 10103
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149147658] 2026-12-13 10:05:47
+        Last reset: [1797149185261] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 360527520
           Backup Allowed: true
-          Last package update time: 1797176515195
+          Last package update time: 1797189741270
 
         Shortcuts:
           ShortcutInfo {id=content://com.android.providers.media.documents/root/images_root, flags=0x1a4 [ImManIc-rStr]
@@ -570,24 +570,24 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176549169
+            rank=0, timestamp=1797189784261
             intents=[Intent { act=android.intent.action.VIEW dat=content://com.android.providers.media.documents/... flg=0x1000c000 }/null]
             extras=null
             iconRes=2131165329[drawable/ic_images_shortcut], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@fac58fc[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 3]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@8b8bb3c[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 4]
 
       Package: com.android.settings  UID: 1000
         Calls: 0
-        Last known FG: 451324
-        Last reset: [1797149147665] 2026-12-13 10:05:47
+        Last known FG: 490969
+        Last reset: [1797149185265] 2026-12-13 10:06:25
 
         PackageInfo:
           IsShadow: false (installed)
           Version: 36
           Backup Allowed: true
-          Last package update time: 1797176515768
+          Last package update time: 1797189742098
 
         Shortcuts:
           ShortcutInfo {id=manifest-shortcut-battery, flags=0x1a4 [ImManIc-rStr]
@@ -600,7 +600,7 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=2, timestamp=1797176585763
+            rank=2, timestamp=1797189818405
             intents=[Intent { act=android.intent.action.POWER_USAGE_SUMMARY flg=0x1000c000 }/null]
             extras=null
             iconRes=2131231682[drawable/ic_shortcut_battery], bitmapPath=null, iconUri=null}
@@ -614,13 +614,13 @@ Now: [1797149147656] 2026-12-13 10:05:47  Raw last reset: [1797176525074] 2026-1
             categories=null
             persons=null
             icon=null
-            rank=0, timestamp=1797176585763
+            rank=0, timestamp=1797189818404
             intents=[Intent { act=android.settings.WIFI_SETTINGS flg=0x1000c000 }/null]
             extras=null
             iconRes=2131231684[drawable/ic_shortcut_wireless], bitmapPath=null, iconUri=null}
         Total bitmap size: 0 (0 B)
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@e66db85[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 5]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@c1c30c5[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 7]
 
       Bitmap directories: 
         Path: bitmaps/ has 0 files, size=0 (0 B)

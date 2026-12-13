@@ -1,4 +1,4 @@
-Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-12-13 10:00:16  Last reset: [1797148816715] 2026-12-13 10:00:16  Next reset: [1797235216715] 2026-12-14 10:00:16  Config:    Max icon dim: 252
+Now: [1797149117739] 2026-12-13 10:05:17  Raw last reset: [1797148882653] 2026-12-13 10:01:22  Last reset: [1797148882653] 2026-12-13 10:01:22  Next reset: [1797235282653] 2026-12-14 10:01:22  Config:    Max icon dim: 252
     Icon format: PNG
     Icon quality: 100
     saveDelayMillis: 3000
@@ -7,29 +7,29 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
     maxShortcutsPerActivity: 5
 
   Stats:
-    getHomeActivities(): count=13, total=27ms, avg=2,1ms
-    Launcher permission check: count=144, total=46ms, avg=0,3ms
+    getHomeActivities(): count=17, total=74ms, avg=4,4ms
+    Launcher permission check: count=141, total=115ms, avg=0,8ms
     getPackageInfo(): count=0, total=0ms, avg=0,0ms
-    getPackageInfo(SIG): count=48, total=20ms, avg=0,4ms
-    getApplicationInfo: count=73, total=270ms, avg=3,7ms
+    getPackageInfo(SIG): count=45, total=10ms, avg=0,2ms
+    getApplicationInfo: count=70, total=101ms, avg=1,4ms
     cleanupDanglingBitmaps: count=0, total=0ms, avg=0,0ms
-    getActivity+metadata: count=43, total=2ms, avg=0,0ms
-    getInstalledPackages: count=1, total=1ms, avg=1,0ms
-    checkPackageChanges: count=1, total=82ms, avg=82,0ms
-    getApplicationResources: count=86, total=366ms, avg=4,3ms
-    resourceNameLookup: count=69, total=12ms, avg=0,2ms
+    getActivity+metadata: count=46, total=11ms, avg=0,2ms
+    getInstalledPackages: count=1, total=0ms, avg=0,0ms
+    checkPackageChanges: count=1, total=91ms, avg=91,0ms
+    getApplicationResources: count=89, total=45ms, avg=0,5ms
+    resourceNameLookup: count=72, total=3ms, avg=0,0ms
     getLauncherActivity: count=2, total=0ms, avg=0,0ms
-    checkLauncherActivity: count=139, total=45ms, avg=0,3ms
-    isActivityEnabled: count=32, total=1ms, avg=0,0ms
-    packageUpdateCheck: count=144, total=68ms, avg=0,5ms
+    checkLauncherActivity: count=136, total=43ms, avg=0,3ms
+    isActivityEnabled: count=32, total=2ms, avg=0,1ms
+    packageUpdateCheck: count=141, total=128ms, avg=0,9ms
     asyncPreloadUserDelay: count=1, total=11ms, avg=11,0ms
-    getDefaultLauncher(): count=13, total=29ms, avg=2,2ms
+    getDefaultLauncher(): count=17, total=80ms, avg=4,7ms
 
   #Failures: 0
 
-  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@d6dd069[Running, pool size = 1, active threads = 0, queued tasks = 0, completed tasks = 12]
+  Pending saves: Num=0 Executor=java.util.concurrent.ThreadPoolExecutor@b5e1596[Running, pool size = 1, active threads = 0, queued tasks = 0, completed tasks = 10]
 
-  User: 0  Known locales: bg-BG  Last app scan: [1797176534245] 2026-12-13 17:42:14  Last app scan FP: Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys
+  User: 0  Known locales: bg-BG  Last app scan: [1797189755544] 2026-12-13 21:22:35  Last app scan FP: Android/sdk_gphone_x86_64/generic_x86_64:8.0.0/OSR1.180418.026/6741039:userdebug/dev-keys
       Cached launcher: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
       Last known launcher: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
 
@@ -47,8 +47,8 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
 
       Package: com.google.android.youtube  UID: 10076
         Calls: 0
-        Last known FG: 580798
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last known FG: 423477
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -56,15 +56,15 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717981000
 
         Shortcuts:
-          ShortcutInfo {id=trending-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.youtube, activity=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}, shortLabel=Популярни, resId=2131953840[trending], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797176612929, intents=[Intent { act=com.google.android.youtube.action.open.trending flg=0x1000c000 }/PersistableBundle[{source=shortcut}]], extras=null, iconRes=2130838522[drawable/ic_shortcut_trending], bitmapPath=null}
-          ShortcutInfo {id=search-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.youtube, activity=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}, shortLabel=Търсене, resId=2131953676[search], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176612929, intents=[Intent { act=com.google.android.youtube.action.open.search flg=0x1000c000 }/PersistableBundle[{source=shortcut}]], extras=null, iconRes=2130838518[drawable/ic_shortcut_search], bitmapPath=null}
-          ShortcutInfo {id=subscriptions-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.youtube, activity=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}, shortLabel=Абонаменти, resId=2131953771[subscriptions], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176612929, intents=[Intent { act=com.google.android.youtube.action.open.subscriptions flg=0x1000c000 }/PersistableBundle[{source=shortcut}]], extras=null, iconRes=2130838520[drawable/ic_shortcut_subscriptions], bitmapPath=null}
+          ShortcutInfo {id=trending-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.youtube, activity=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}, shortLabel=Популярни, resId=2131953840[trending], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797189825929, intents=[Intent { act=com.google.android.youtube.action.open.trending flg=0x1000c000 }/PersistableBundle[{source=shortcut}]], extras=null, iconRes=2130838522[drawable/ic_shortcut_trending], bitmapPath=null}
+          ShortcutInfo {id=search-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.youtube, activity=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}, shortLabel=Търсене, resId=2131953676[search], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825928, intents=[Intent { act=com.google.android.youtube.action.open.search flg=0x1000c000 }/PersistableBundle[{source=shortcut}]], extras=null, iconRes=2130838518[drawable/ic_shortcut_search], bitmapPath=null}
+          ShortcutInfo {id=subscriptions-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.youtube, activity=ComponentInfo{com.google.android.youtube/com.google.android.youtube.app.honeycomb.Shell$HomeActivity}, shortLabel=Абонаменти, resId=2131953771[subscriptions], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189825928, intents=[Intent { act=com.google.android.youtube.action.open.subscriptions flg=0x1000c000 }/PersistableBundle[{source=shortcut}]], extras=null, iconRes=2130838520[drawable/ic_shortcut_subscriptions], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: com.google.android.googlequicksearchbox  UID: 10030
         Calls: 0
-        Last known FG: 580799
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last known FG: 423477
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -72,15 +72,12 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596718005000
 
         Shortcuts:
-          ShortcutInfo {id=text_shortcut, flags=0x85 [DIrSr], packageName=com.google.android.googlequicksearchbox, activity=ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}, shortLabel=Search, resId=0[null], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797148883936, intents=[Intent { act=android.search.action.GLOBAL_SEARCH flg=0x10008000 cmp=com.google.android.googlequicksearchbox/com.google.android.apps.gsa.searchnow.SearchNowActivity }/PersistableBundle[{source=and.gsa.launcher.shortcut.text}]], extras=null, iconRes=2130838281[drawable/ic_text_search_shortcut], bitmapPath=null}
-          ShortcutInfo {id=voice_shortcut, flags=0x85 [DIrSr], packageName=com.google.android.googlequicksearchbox, activity=ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}, shortLabel=Voice Search, resId=0[null], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797148883936, intents=[Intent { act=com.google.android.googlequicksearchbox.action.CLASSIC_GSA_VOICE_SEARCH flg=0x14000000 pkg=com.google.android.googlequicksearchbox }/PersistableBundle[{source=and.gsa.launcher.shortcut.voice}]], extras=null, iconRes=2130838287[drawable/ic_voice_search_shortcut], bitmapPath=null}
-          ShortcutInfo {id=ipa_shortcut, flags=0x85 [DIrSr], packageName=com.google.android.googlequicksearchbox, activity=ComponentInfo{com.google.android.googlequicksearchbox/com.google.android.googlequicksearchbox.SearchActivity}, shortLabel=Search In Apps, resId=0[null], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797148883936, intents=[Intent { act=com.google.android.googlequicksearchbox.GOOGLE_SEARCH cmp=com.google.android.googlequicksearchbox/.SearchActivity }/PersistableBundle[{search_within_corpus=phone, source=and.gsa.launcher.shortcut.ipa, query=}]], extras=null, iconRes=2130838237[drawable/ic_search_in_apps_shortcut], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.android.documentsui  UID: 10013
+      Package: com.android.documentsui  UID: 10011
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -88,13 +85,13 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596718480000
 
         Shortcuts:
-          ShortcutInfo {id=content://com.android.providers.media.documents/root/images_root, flags=0x1a4 [ImMIrSr], packageName=com.android.documentsui, activity=ComponentInfo{com.android.documentsui/com.android.documentsui.LauncherActivity}, shortLabel=Изображения, resId=2131689538[images_shortcut_label], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176612929, intents=[Intent { act=android.intent.action.VIEW dat=content://com.android.providers.media.documents/root/images_root flg=0x1000c000 }/null], extras=null, iconRes=2131165320[drawable/ic_images_shortcut], bitmapPath=null}
+          ShortcutInfo {id=content://com.android.providers.media.documents/root/images_root, flags=0x1a4 [ImMIrSr], packageName=com.android.documentsui, activity=ComponentInfo{com.android.documentsui/com.android.documentsui.LauncherActivity}, shortLabel=Изображения, resId=2131689538[images_shortcut_label], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825929, intents=[Intent { act=android.intent.action.VIEW dat=content://com.android.providers.media.documents/root/images_root flg=0x1000c000 }/null], extras=null, iconRes=2131165320[drawable/ic_images_shortcut], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.google.android.apps.messaging  UID: 10066
+      Package: com.google.android.apps.messaging  UID: 10067
         Calls: 1
-        Last known FG: 100950
-        Last reset: [1797148856300] 2026-12-13 10:00:56
+        Last known FG: 100885
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -102,13 +99,13 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717980000
 
         Shortcuts:
-          ShortcutInfo {id=manifest-shortcut-new_message, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.messaging, activity=ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}, shortLabel=Нов разговор, resId=2131886893[shortcut_new_message_text], longLabel=Нов разговор, resId=2131886893[shortcut_new_message_text], disabledMessage=Този пряк път вече не работи, защото разговорът е изтрит, resId=2131886892[shortcut_disabled_text], categories={android.shortcut.media, android.shortcut.conversation}, icon=null, rank=0, timestamp=1797176612930, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.messaging/.ui.conversationlist.ConversationListActivity }/PersistableBundle[{via_shortcut=true}], Intent { act=android.intent.action.VIEW cmp=com.google.android.apps.messaging/.ui.conversation.ConversationActivity }/PersistableBundle[{via_shortcut=true}]], extras=null, iconRes=2130837789[drawable/ic_new_message_48dp_clr], bitmapPath=null}
+          ShortcutInfo {id=manifest-shortcut-new_message, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.messaging, activity=ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.ui.ConversationListActivity}, shortLabel=Нов разговор, resId=2131886893[shortcut_new_message_text], longLabel=Нов разговор, resId=2131886893[shortcut_new_message_text], disabledMessage=Този пряк път вече не работи, защото разговорът е изтрит, resId=2131886892[shortcut_disabled_text], categories={android.shortcut.media, android.shortcut.conversation}, icon=null, rank=0, timestamp=1797189825931, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.messaging/.ui.conversationlist.ConversationListActivity }/PersistableBundle[{via_shortcut=true}], Intent { act=android.intent.action.VIEW cmp=com.google.android.apps.messaging/.ui.conversation.ConversationActivity }/PersistableBundle[{via_shortcut=true}]], extras=null, iconRes=2130837789[drawable/ic_new_message_48dp_clr], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.android.contacts  UID: 10007
+      Package: com.android.contacts  UID: 10008
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -116,13 +113,13 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596718525000
 
         Shortcuts:
-          ShortcutInfo {id=shortcut-add-contact, flags=0x1a4 [ImMIrSr], packageName=com.android.contacts, activity=ComponentInfo{com.android.contacts/com.android.contacts.activities.PeopleActivity}, shortLabel=Добавяне на контакт, resId=2131624040[shortcut_add_contact], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176612941, intents=[Intent { act=android.intent.action.INSERT dat=content://com.android.contacts/contacts flg=0x1000c000 cmp=com.android.contacts/.activities.ContactEditorActivity }/null], extras=null, iconRes=2130837607[drawable/ic_add_circle_24dp], bitmapPath=null}
+          ShortcutInfo {id=shortcut-add-contact, flags=0x1a4 [ImMIrSr], packageName=com.android.contacts, activity=ComponentInfo{com.android.contacts/com.android.contacts.activities.PeopleActivity}, shortLabel=Добавяне на контакт, resId=2131624040[shortcut_add_contact], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825988, intents=[Intent { act=android.intent.action.INSERT dat=content://com.android.contacts/contacts flg=0x1000c000 cmp=com.android.contacts/.activities.ContactEditorActivity }/null], extras=null, iconRes=2130837607[drawable/ic_add_circle_24dp], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.google.android.deskclock  UID: 10067
+      Package: com.google.android.deskclock  UID: 10066
         Calls: 0
         Last known FG: 0
-        Last reset: [1797149267296] 2026-12-13 10:07:47
+        Last reset: [1797149117740] 2026-12-13 10:05:17
 
         PackageInfo:
           IsShadow: false
@@ -130,16 +127,16 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717980000
 
         Shortcuts:
-          ShortcutInfo {id=Alarm_Create, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Нов будилник, resId=0[null], longLabel=Създаване на нов будилник, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176615238, intents=[Intent { act=android.intent.action.SET_ALARM flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837684[drawable/shortcut_new_alarm], bitmapPath=null}
-          ShortcutInfo {id=Stopwatch, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Старт, resId=0[null], longLabel=Стартиране на хронометъра, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797176615238, intents=[Intent { act=com.android.deskclock.action.START_STOPWATCH flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.HandleShortcuts }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837687[drawable/shortcut_stopwatch], bitmapPath=null}
-          ShortcutInfo {id=Screensaver_Show, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Скрийнсейвър, resId=0[null], longLabel=Старт на скрийнсейвъра, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=3, timestamp=1797176615238, intents=[Intent { act=android.intent.action.MAIN flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.ScreensaverActivity }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837686[drawable/shortcut_screensaver], bitmapPath=null}
-          ShortcutInfo {id=Timer_Create, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Нов таймер, resId=0[null], longLabel=Създаване на нов таймер, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176615238, intents=[Intent { act=android.intent.action.SET_TIMER flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837685[drawable/shortcut_new_timer], bitmapPath=null}
+          ShortcutInfo {id=Alarm_Create, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Нов будилник, resId=0[null], longLabel=Създаване на нов будилник, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189828986, intents=[Intent { act=android.intent.action.SET_ALARM flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837684[drawable/shortcut_new_alarm], bitmapPath=null}
+          ShortcutInfo {id=Stopwatch, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Старт, resId=0[null], longLabel=Стартиране на хронометъра, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797189828986, intents=[Intent { act=com.android.deskclock.action.START_STOPWATCH flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.HandleShortcuts }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837687[drawable/shortcut_stopwatch], bitmapPath=null}
+          ShortcutInfo {id=Screensaver_Show, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Скрийнсейвър, resId=0[null], longLabel=Старт на скрийнсейвъра, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=3, timestamp=1797189828986, intents=[Intent { act=android.intent.action.MAIN flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.ScreensaverActivity }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837686[drawable/shortcut_screensaver], bitmapPath=null}
+          ShortcutInfo {id=Timer_Create, flags=0x85 [DIrSr], packageName=com.google.android.deskclock, activity=ComponentInfo{com.google.android.deskclock/com.android.deskclock.DeskClock}, shortLabel=Нов таймер, resId=0[null], longLabel=Създаване на нов таймер, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189828986, intents=[Intent { act=android.intent.action.SET_TIMER flg=0x10000000 cmp=com.google.android.deskclock/com.android.deskclock.HandleApiCalls }/PersistableBundle[{com.android.deskclock.extra.EVENT_LABEL=2131427977}]], extras=null, iconRes=2130837685[drawable/shortcut_new_timer], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: com.google.android.gm  UID: 10069
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -147,13 +144,13 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717981000
 
         Shortcuts:
-          ShortcutInfo {id=manifest_compose_shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.gm, activity=ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}, shortLabel=Съобщение, resId=2131755618[compose_title], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176612941, intents=[Intent { act=com.android.mail.intent.action.LAUNCH_COMPOSE flg=0x1000c000 }/PersistableBundle[{from-launcher-shortcut=true}]], extras=null, iconRes=2130837624[drawable/compose_launcher_shortcut_icon], bitmapPath=null}
+          ShortcutInfo {id=manifest_compose_shortcut, flags=0x1a4 [ImMIrSr], packageName=com.google.android.gm, activity=ComponentInfo{com.google.android.gm/com.google.android.gm.ConversationListActivityGmail}, shortLabel=Съобщение, resId=2131755618[compose_title], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825988, intents=[Intent { act=com.android.mail.intent.action.LAUNCH_COMPOSE flg=0x1000c000 }/PersistableBundle[{from-launcher-shortcut=true}]], extras=null, iconRes=2130837624[drawable/compose_launcher_shortcut_icon], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.google.android.music  UID: 10058
+      Package: com.google.android.music  UID: 10060
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -161,15 +158,15 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717980000
 
         Shortcuts:
-          ShortcutInfo {id=music-mylibrary, flags=0x1a4 [ImMIrSr], packageName=com.google.android.music, activity=ComponentInfo{com.google.android.music/com.android.music.activitymanagement.TopLevelActivity}, shortLabel=Фонотека, resId=2131493233[launcher_shortcut_short_my_library], longLabel=Моята фонотека, resId=2131493230[launcher_shortcut_long_my_library], disabledMessage=Моята фонотека, resId=2131493230[launcher_shortcut_long_my_library], categories=null, icon=null, rank=1, timestamp=1797176612949, intents=[Intent { act=com.google.android.music.shortcuts.MY_LIBRARY flg=0x1000c000 cmp=com.google.android.music/.ui.navigation.ShortcutTrampolineActivity }/null], extras=null, iconRes=2130837996[drawable/ic_shortcut_library], bitmapPath=null}
-          ShortcutInfo {id=music-recents, flags=0x1a4 [ImMIrSr], packageName=com.google.android.music, activity=ComponentInfo{com.google.android.music/com.android.music.activitymanagement.TopLevelActivity}, shortLabel=Скорошни, resId=2131493234[launcher_shortcut_short_recent_activity], longLabel=Скорошна активност, resId=2131493231[launcher_shortcut_long_recent_activity], disabledMessage=Скорошна активност, resId=2131493231[launcher_shortcut_long_recent_activity], categories=null, icon=null, rank=2, timestamp=1797176612949, intents=[Intent { act=com.google.android.music.shortcuts.RECENT_ACTIVITY flg=0x1000c000 cmp=com.google.android.music/.ui.navigation.ShortcutTrampolineActivity }/null], extras=null, iconRes=2130837997[drawable/ic_shortcut_recents], bitmapPath=null}
-          ShortcutInfo {id=music-ifl, flags=0x1a4 [ImMIrSr], packageName=com.google.android.music, activity=ComponentInfo{com.google.android.music/com.android.music.activitymanagement.TopLevelActivity}, shortLabel=Късметлия, resId=2131493235[launcher_shortcut_short_start_ifl], longLabel=Чувствам се късметлия, resId=2131493232[launcher_shortcut_long_start_ifl], disabledMessage=Чувствам се късметлия, resId=2131493232[launcher_shortcut_long_start_ifl], categories=null, icon=null, rank=0, timestamp=1797176612949, intents=[Intent { act=com.google.android.music.shortcuts.START_IFL flg=0x1000c000 cmp=com.google.android.music/.ui.navigation.ShortcutTrampolineActivity }/null], extras=null, iconRes=2130837995[drawable/ic_shortcut_ifl], bitmapPath=null}
+          ShortcutInfo {id=music-mylibrary, flags=0x1a4 [ImMIrSr], packageName=com.google.android.music, activity=ComponentInfo{com.google.android.music/com.android.music.activitymanagement.TopLevelActivity}, shortLabel=Фонотека, resId=2131493233[launcher_shortcut_short_my_library], longLabel=Моята фонотека, resId=2131493230[launcher_shortcut_long_my_library], disabledMessage=Моята фонотека, resId=2131493230[launcher_shortcut_long_my_library], categories=null, icon=null, rank=1, timestamp=1797189825988, intents=[Intent { act=com.google.android.music.shortcuts.MY_LIBRARY flg=0x1000c000 cmp=com.google.android.music/.ui.navigation.ShortcutTrampolineActivity }/null], extras=null, iconRes=2130837996[drawable/ic_shortcut_library], bitmapPath=null}
+          ShortcutInfo {id=music-recents, flags=0x1a4 [ImMIrSr], packageName=com.google.android.music, activity=ComponentInfo{com.google.android.music/com.android.music.activitymanagement.TopLevelActivity}, shortLabel=Скорошни, resId=2131493234[launcher_shortcut_short_recent_activity], longLabel=Скорошна активност, resId=2131493231[launcher_shortcut_long_recent_activity], disabledMessage=Скорошна активност, resId=2131493231[launcher_shortcut_long_recent_activity], categories=null, icon=null, rank=2, timestamp=1797189825988, intents=[Intent { act=com.google.android.music.shortcuts.RECENT_ACTIVITY flg=0x1000c000 cmp=com.google.android.music/.ui.navigation.ShortcutTrampolineActivity }/null], extras=null, iconRes=2130837997[drawable/ic_shortcut_recents], bitmapPath=null}
+          ShortcutInfo {id=music-ifl, flags=0x1a4 [ImMIrSr], packageName=com.google.android.music, activity=ComponentInfo{com.google.android.music/com.android.music.activitymanagement.TopLevelActivity}, shortLabel=Късметлия, resId=2131493235[launcher_shortcut_short_start_ifl], longLabel=Чувствам се късметлия, resId=2131493232[launcher_shortcut_long_start_ifl], disabledMessage=Чувствам се късметлия, resId=2131493232[launcher_shortcut_long_start_ifl], categories=null, icon=null, rank=0, timestamp=1797189825988, intents=[Intent { act=com.google.android.music.shortcuts.START_IFL flg=0x1000c000 cmp=com.google.android.music/.ui.navigation.ShortcutTrampolineActivity }/null], extras=null, iconRes=2130837995[drawable/ic_shortcut_ifl], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: com.google.android.dialer  UID: 10020
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -177,13 +174,13 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717992000
 
         Shortcuts:
-          ShortcutInfo {id=dialer-shortcut-add-contact, flags=0x1a4 [ImMIrSr], packageName=com.google.android.dialer, activity=ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}, shortLabel=Нов конт., resId=2131755388[dialer_shortcut_add_contact_short], longLabel=Нов контакт, resId=2131755387[dialer_shortcut_add_contact_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176612955, intents=[Intent { act=android.intent.action.INSERT dat=content://com.android.contacts/contacts flg=0x1000c000 }/null], extras=null, iconRes=2130837716[drawable/ic_shortcut_add_contact], bitmapPath=null}
+          ShortcutInfo {id=dialer-shortcut-add-contact, flags=0x1a4 [ImMIrSr], packageName=com.google.android.dialer, activity=ComponentInfo{com.google.android.dialer/com.google.android.dialer.extensions.GoogleDialtactsActivity}, shortLabel=Нов конт., resId=2131755388[dialer_shortcut_add_contact_short], longLabel=Нов контакт, resId=2131755387[dialer_shortcut_add_contact_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825993, intents=[Intent { act=android.intent.action.INSERT dat=content://com.android.contacts/contacts flg=0x1000c000 }/null], extras=null, iconRes=2130837716[drawable/ic_shortcut_add_contact], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.google.android.apps.docs  UID: 10048
+      Package: com.google.android.apps.docs  UID: 10052
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -191,15 +188,15 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717968000
 
         Shortcuts:
-          ShortcutInfo {id=launcher_shortcut_search, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.docs, activity=ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}, shortLabel=Търсене, resId=2131952574[launcher_search_short], longLabel=Търсене, resId=2131952574[launcher_search_short], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797176612961, intents=[Intent { act=com.google.android.apps.docs.actions.SEARCH_SHORTCUT_ACTION dat= flg=0x1000c000 cmp=com.google.android.apps.docs/.app.NewMainProxyActivity }/null], extras=null, iconRes=2130837913[drawable/launcher_shortcut_search], bitmapPath=null}
-          ShortcutInfo {id=launcher_shortcut_upload, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.docs, activity=ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}, shortLabel=Качване, resId=2131952575[launcher_upload_short], longLabel=Качване, resId=2131952575[launcher_upload_short], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176612958, intents=[Intent { act=com.google.android.apps.docs.CreateNewDocument.UPLOAD_FILE dat=* flg=0x1000c000 cmp=com.google.android.apps.docs/.drive.filepicker.PickFilesToUploadActivity }/null], extras=null, iconRes=2130837915[drawable/launcher_shortcut_upload], bitmapPath=null}
-          ShortcutInfo {id=launcher_shortcut_scan, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.docs, activity=ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}, shortLabel=Сканиране, resId=2131952573[launcher_scan_short], longLabel=Сканиране, resId=2131952573[launcher_scan_short], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176612958, intents=[Intent { act=android.intent.action.SEND dat=http://drive.google.com/... flg=0x1000c000 cmp=com.google.android.apps.docs/.drive.capture.DocScannerActivity }/null], extras=null, iconRes=2130837911[drawable/launcher_shortcut_scan], bitmapPath=null}
+          ShortcutInfo {id=launcher_shortcut_search, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.docs, activity=ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}, shortLabel=Търсене, resId=2131952574[launcher_search_short], longLabel=Търсене, resId=2131952574[launcher_search_short], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797189825995, intents=[Intent { act=com.google.android.apps.docs.actions.SEARCH_SHORTCUT_ACTION dat= flg=0x1000c000 cmp=com.google.android.apps.docs/.app.NewMainProxyActivity }/null], extras=null, iconRes=2130837913[drawable/launcher_shortcut_search], bitmapPath=null}
+          ShortcutInfo {id=launcher_shortcut_upload, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.docs, activity=ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}, shortLabel=Качване, resId=2131952575[launcher_upload_short], longLabel=Качване, resId=2131952575[launcher_upload_short], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825995, intents=[Intent { act=com.google.android.apps.docs.CreateNewDocument.UPLOAD_FILE dat=* flg=0x1000c000 cmp=com.google.android.apps.docs/.drive.filepicker.PickFilesToUploadActivity }/null], extras=null, iconRes=2130837915[drawable/launcher_shortcut_upload], bitmapPath=null}
+          ShortcutInfo {id=launcher_shortcut_scan, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.docs, activity=ComponentInfo{com.google.android.apps.docs/com.google.android.apps.docs.app.NewMainProxyActivity}, shortLabel=Сканиране, resId=2131952573[launcher_scan_short], longLabel=Сканиране, resId=2131952573[launcher_scan_short], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189825993, intents=[Intent { act=android.intent.action.SEND dat=http://drive.google.com/... flg=0x1000c000 cmp=com.google.android.apps.docs/.drive.capture.DocScannerActivity }/null], extras=null, iconRes=2130837911[drawable/launcher_shortcut_scan], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.google.android.apps.maps  UID: 10059
+      Package: com.google.android.apps.maps  UID: 10063
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -207,14 +204,14 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717968000
 
         Shortcuts:
-          ShortcutInfo {id=manifest_home, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.maps, activity=ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}, shortLabel=Home, resId=2131821788[HOME_LOCATION], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176613004, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.maps/.LauncherShortcutActivity }/PersistableBundle[{extra_destination_home_key=true}]], extras=null, iconRes=2130838350[drawable/ic_qu_home_launcher], bitmapPath=null}
-          ShortcutInfo {id=manifest_work, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.maps, activity=ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}, shortLabel=Work, resId=2131823933[WORK_LOCATION], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176613004, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.maps/.LauncherShortcutActivity }/PersistableBundle[{extra_destination_work_key=true}]], extras=null, iconRes=2130838503[drawable/ic_qu_work_launcher], bitmapPath=null}
+          ShortcutInfo {id=manifest_home, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.maps, activity=ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}, shortLabel=Home, resId=2131821788[HOME_LOCATION], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825996, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.maps/.LauncherShortcutActivity }/PersistableBundle[{extra_destination_home_key=true}]], extras=null, iconRes=2130838350[drawable/ic_qu_home_launcher], bitmapPath=null}
+          ShortcutInfo {id=manifest_work, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.maps, activity=ComponentInfo{com.google.android.apps.maps/com.google.android.maps.MapsActivity}, shortLabel=Work, resId=2131823933[WORK_LOCATION], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189825996, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.maps/.LauncherShortcutActivity }/PersistableBundle[{extra_destination_work_key=true}]], extras=null, iconRes=2130838503[drawable/ic_qu_work_launcher], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
-      Package: com.android.chrome  UID: 10046
+      Package: com.android.chrome  UID: 10051
         Calls: 0
-        Last known FG: 580801
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last known FG: 423478
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -222,13 +219,13 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596718447000
 
         Shortcuts:
-          ShortcutInfo {id=new-tab-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.android.chrome, activity=ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}, shortLabel=Нов раздел, resId=2131886983[menu_new_tab], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176613004, intents=[Intent { act=chromium.shortcut.action.OPEN_NEW_TAB flg=0x1000c000 cmp=com.android.chrome/org.chromium.chrome.browser.LauncherShortcutActivity }/null], extras=null, iconRes=2131231381[drawable/shortcut_newtab], bitmapPath=null}
+          ShortcutInfo {id=new-tab-shortcut, flags=0x1a4 [ImMIrSr], packageName=com.android.chrome, activity=ComponentInfo{com.android.chrome/com.google.android.apps.chrome.Main}, shortLabel=Нов раздел, resId=2131886983[menu_new_tab], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825997, intents=[Intent { act=chromium.shortcut.action.OPEN_NEW_TAB flg=0x1000c000 cmp=com.android.chrome/org.chromium.chrome.browser.LauncherShortcutActivity }/null], extras=null, iconRes=2131231381[drawable/shortcut_newtab], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: com.google.android.videos  UID: 10071
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -236,33 +233,33 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717981000
 
         Shortcuts:
-          ShortcutInfo {id=manifest-shortcut-my-shows, flags=0x1a4 [ImMIrSr], packageName=com.google.android.videos, activity=ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPoint}, shortLabel=Вашите ТВ предавания, resId=2131493553[shortcut_short_text_my_shows], longLabel=Вашите ТВ предавания, resId=2131493550[shortcut_long_text_my_shows], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176613004, intents=[Intent { act=android.intent.action.VIEW dat=http://play.google.com/... flg=0x1000c000 cmp=com.google.android.videos/.activity.LauncherActivity }/null], extras=null, iconRes=2130837739[drawable/ic_launcher_tv], bitmapPath=null}
-          ShortcutInfo {id=manifest-shortcut-wishlist, flags=0x1a4 [ImMIrSr], packageName=com.google.android.videos, activity=ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPoint}, shortLabel=Списък за гледане, resId=2131493554[shortcut_short_text_wishlist], longLabel=Списък за гледане, resId=2131493551[shortcut_long_text_wishlist], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797176613004, intents=[Intent { act=android.intent.action.VIEW dat=http://play.google.com/... flg=0x1000c000 cmp=com.google.android.videos/.activity.LauncherActivity }/null], extras=null, iconRes=2130837740[drawable/ic_launcher_wishlist], bitmapPath=null}
-          ShortcutInfo {id=manifest-shortcut-my-movies, flags=0x1a4 [ImMIrSr], packageName=com.google.android.videos, activity=ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPoint}, shortLabel=Вашите филми, resId=2131493552[shortcut_short_text_my_movies], longLabel=Вашите филми, resId=2131493549[shortcut_long_text_my_movies], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176613004, intents=[Intent { act=android.intent.action.VIEW dat=http://play.google.com/... flg=0x1000c000 cmp=com.google.android.videos/.activity.LauncherActivity }/null], extras=null, iconRes=2130837738[drawable/ic_launcher_movies], bitmapPath=null}
+          ShortcutInfo {id=manifest-shortcut-my-shows, flags=0x1a4 [ImMIrSr], packageName=com.google.android.videos, activity=ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPoint}, shortLabel=Вашите ТВ предавания, resId=2131493553[shortcut_short_text_my_shows], longLabel=Вашите ТВ предавания, resId=2131493550[shortcut_long_text_my_shows], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189825997, intents=[Intent { act=android.intent.action.VIEW dat=http://play.google.com/... flg=0x1000c000 cmp=com.google.android.videos/.activity.LauncherActivity }/null], extras=null, iconRes=2130837739[drawable/ic_launcher_tv], bitmapPath=null}
+          ShortcutInfo {id=manifest-shortcut-wishlist, flags=0x1a4 [ImMIrSr], packageName=com.google.android.videos, activity=ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPoint}, shortLabel=Списък за гледане, resId=2131493554[shortcut_short_text_wishlist], longLabel=Списък за гледане, resId=2131493551[shortcut_long_text_wishlist], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797189825997, intents=[Intent { act=android.intent.action.VIEW dat=http://play.google.com/... flg=0x1000c000 cmp=com.google.android.videos/.activity.LauncherActivity }/null], extras=null, iconRes=2130837740[drawable/ic_launcher_wishlist], bitmapPath=null}
+          ShortcutInfo {id=manifest-shortcut-my-movies, flags=0x1a4 [ImMIrSr], packageName=com.google.android.videos, activity=ComponentInfo{com.google.android.videos/com.google.android.youtube.videos.EntryPoint}, shortLabel=Вашите филми, resId=2131493552[shortcut_short_text_my_movies], longLabel=Вашите филми, resId=2131493549[shortcut_long_text_my_movies], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189825997, intents=[Intent { act=android.intent.action.VIEW dat=http://play.google.com/... flg=0x1000c000 cmp=com.google.android.videos/.activity.LauncherActivity }/null], extras=null, iconRes=2130837738[drawable/ic_launcher_movies], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: org.chyavorec.app  UID: 10079
         Calls: 0
-        Last known FG: 580802
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last known FG: 423478
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
           Version: 2000700
-          Last package update time: 1797148806292
+          Last package update time: 1797148806203
 
         Shortcuts:
-          ShortcutInfo {id=card, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Читателска карта, resId=2131756214[shortcut_card], longLabel=Моята читателска карта, resId=2131756215[shortcut_card_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797148818807, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/my/card flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230850[drawable/ic_shortcut_card], bitmapPath=null}
-          ShortcutInfo {id=scan, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Сканирай, resId=2131756218[shortcut_scan], longLabel=Сканирай баркод на книга, resId=2131756219[shortcut_scan_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797148818807, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/scan flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230854[drawable/ic_shortcut_scan], bitmapPath=null}
-          ShortcutInfo {id=catalog, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Каталог, resId=2131756216[shortcut_catalog], longLabel=Търсене в каталога, resId=2131756217[shortcut_catalog_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797148818810, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/catalog flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230851[drawable/ic_shortcut_catalog], bitmapPath=null}
-          ShortcutInfo {id=pin-event-65a25873, flags=0x86 [PIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Игнажден, resId=0[null], longLabel=Събитие: Игнажден, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797149197741, intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/event/event-72 cmp=org.chyavorec.app/.MainActivity }/null], extras=PersistableBundle[{extraLongLived=false}], iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null}
-          ShortcutInfo {id=pin-event-eaae62c5, flags=0x86 [PIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Силивистри, resId=0[null], longLabel=Събитие: Силивистри, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797149257271, intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/event/event-05 cmp=org.chyavorec.app/.MainActivity }/null], extras=PersistableBundle[{extraLongLived=false}], iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null}
+          ShortcutInfo {id=card, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Читателска карта, resId=2131756214[shortcut_card], longLabel=Моята читателска карта, resId=2131756215[shortcut_card_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797148818199, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/my/card flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230850[drawable/ic_shortcut_card], bitmapPath=null}
+          ShortcutInfo {id=scan, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Сканирай, resId=2131756218[shortcut_scan], longLabel=Сканирай баркод на книга, resId=2131756219[shortcut_scan_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797148818198, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/scan flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230854[drawable/ic_shortcut_scan], bitmapPath=null}
+          ShortcutInfo {id=catalog, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Каталог, resId=2131756216[shortcut_catalog], longLabel=Търсене в каталога, resId=2131756217[shortcut_catalog_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797148818199, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/catalog flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230851[drawable/ic_shortcut_catalog], bitmapPath=null}
+          ShortcutInfo {id=pin-event-65a25873, flags=0x86 [PIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Игнажден, resId=0[null], longLabel=Събитие: Игнажден, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797149044393, intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/event/event-72 cmp=org.chyavorec.app/.MainActivity }/null], extras=PersistableBundle[{extraLongLived=false}], iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null}
+          ShortcutInfo {id=pin-event-eaae62c5, flags=0x86 [PIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Силивистри, resId=0[null], longLabel=Събитие: Силивистри, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797149107684, intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/event/event-05 cmp=org.chyavorec.app/.MainActivity }/null], extras=PersistableBundle[{extraLongLived=false}], iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: com.google.android.apps.photos  UID: 10065
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -270,14 +267,14 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717981000
 
         Shortcuts:
-          ShortcutInfo {id=manifest_auto_free_up_space, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.photos, activity=ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}, shortLabel=Св. място, resId=2131821779[photos_launchershortcuts_full_auto_free_up_space_short], longLabel=Освобождаване на място, resId=2131821778[photos_launchershortcuts_full_auto_free_up_space], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176613271, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.photos/.home.HomeActivity }/PersistableBundle[{com.google.android.apps.photos.launchershorcut.LauncherShortcut=FREE_UP_SPACE}]], extras=null, iconRes=2130838148[drawable/photos_launchershortcuts_free_up_shortcut_ic], bitmapPath=null}
-          ShortcutInfo {id=manifest_i_am_feeling_lucky, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.photos, activity=ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}, shortLabel=На късмет, resId=2131821781[photos_launchershortcuts_full_feeling_lucky_short], longLabel=Чувствам се късметлия, resId=2131821780[photos_launchershortcuts_full_feeling_lucky], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176613271, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.photos/.search.SearchActivity }/PersistableBundle[{extra_lucky_launcher_shortcut=true}]], extras=null, iconRes=2130838147[drawable/photos_launchershortcuts_feeling_lucky_ic], bitmapPath=null}
+          ShortcutInfo {id=manifest_auto_free_up_space, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.photos, activity=ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}, shortLabel=Св. място, resId=2131821779[photos_launchershortcuts_full_auto_free_up_space_short], longLabel=Освобождаване на място, resId=2131821778[photos_launchershortcuts_full_auto_free_up_space], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189826002, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.photos/.home.HomeActivity }/PersistableBundle[{com.google.android.apps.photos.launchershorcut.LauncherShortcut=FREE_UP_SPACE}]], extras=null, iconRes=2130838148[drawable/photos_launchershortcuts_free_up_shortcut_ic], bitmapPath=null}
+          ShortcutInfo {id=manifest_i_am_feeling_lucky, flags=0x1a4 [ImMIrSr], packageName=com.google.android.apps.photos, activity=ComponentInfo{com.google.android.apps.photos/com.google.android.apps.photos.home.HomeActivity}, shortLabel=На късмет, resId=2131821781[photos_launchershortcuts_full_feeling_lucky_short], longLabel=Чувствам се късметлия, resId=2131821780[photos_launchershortcuts_full_feeling_lucky], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189826002, intents=[Intent { act=android.intent.action.VIEW flg=0x1000c000 cmp=com.google.android.apps.photos/.search.SearchActivity }/PersistableBundle[{extra_lucky_launcher_shortcut=true}]], extras=null, iconRes=2130838147[drawable/photos_launchershortcuts_feeling_lucky_ic], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: com.google.android.calendar  UID: 10042
         Calls: 0
         Last known FG: 0
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -285,14 +282,14 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596717962000
 
         Shortcuts:
-          ShortcutInfo {id=launcher_shortcuts_shortcut_new_event, flags=0x1a4 [ImMIrSr], packageName=com.google.android.calendar, activity=ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}, shortLabel=Ново събитие, resId=2131821606[launcher_shortcut_event], longLabel=Ново събитие, resId=2131821607[launcher_shortcut_event_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176613271, intents=[Intent { act=com.google.android.calendar.EVENT_INSERT flg=0x1000c000 cmp=com.google.android.calendar/com.android.calendar.event.LaunchInfoActivity }/null], extras=null, iconRes=2130837836[drawable/launcher_shortcut_new_event], bitmapPath=null}
-          ShortcutInfo {id=launcher_shortcuts_shortcut_new_reminder, flags=0x1a4 [ImMIrSr], packageName=com.google.android.calendar, activity=ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}, shortLabel=Ново напомн., resId=2131821608[launcher_shortcut_reminder], longLabel=Ново напомняне, resId=2131821609[launcher_shortcut_reminder_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176613271, intents=[Intent { act=com.google.android.calendar.REMINDER_INSERT flg=0x1000c000 cmp=com.google.android.calendar/com.android.calendar.event.LaunchInfoActivity }/null], extras=null, iconRes=2130837837[drawable/launcher_shortcut_new_reminder], bitmapPath=null}
+          ShortcutInfo {id=launcher_shortcuts_shortcut_new_event, flags=0x1a4 [ImMIrSr], packageName=com.google.android.calendar, activity=ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}, shortLabel=Ново събитие, resId=2131821606[launcher_shortcut_event], longLabel=Ново събитие, resId=2131821607[launcher_shortcut_event_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189826002, intents=[Intent { act=com.google.android.calendar.EVENT_INSERT flg=0x1000c000 cmp=com.google.android.calendar/com.android.calendar.event.LaunchInfoActivity }/null], extras=null, iconRes=2130837836[drawable/launcher_shortcut_new_event], bitmapPath=null}
+          ShortcutInfo {id=launcher_shortcuts_shortcut_new_reminder, flags=0x1a4 [ImMIrSr], packageName=com.google.android.calendar, activity=ComponentInfo{com.google.android.calendar/com.android.calendar.AllInOneActivity}, shortLabel=Ново напомн., resId=2131821608[launcher_shortcut_reminder], longLabel=Ново напомняне, resId=2131821609[launcher_shortcut_reminder_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189826002, intents=[Intent { act=com.google.android.calendar.REMINDER_INSERT flg=0x1000c000 cmp=com.google.android.calendar/com.android.calendar.event.LaunchInfoActivity }/null], extras=null, iconRes=2130837837[drawable/launcher_shortcut_new_reminder], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Package: com.android.settings  UID: 1000
         Calls: 0
-        Last known FG: 580803
-        Last reset: [1797148816715] 2026-12-13 10:00:16
+        Last known FG: 423479
+        Last reset: [1797148882653] 2026-12-13 10:01:22
 
         PackageInfo:
           IsShadow: false
@@ -300,55 +297,54 @@ Now: [1797149267295] 2026-12-13 10:07:47  Raw last reset: [1797148816715] 2026-1
           Last package update time: 1596718564000
 
         Shortcuts:
-          ShortcutInfo {id=manifest-shortcut-wifi, flags=0x1a4 [ImMIrSr], packageName=com.android.settings, activity=ComponentInfo{com.android.settings/com.android.settings.Settings}, shortLabel=Wi‑Fi, resId=2131889612[wifi_settings], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797176613349, intents=[Intent { act=android.settings.WIFI_SETTINGS flg=0x1000c000 }/null], extras=null, iconRes=2131231016[drawable/ic_shortcut_wireless], bitmapPath=null}
-          ShortcutInfo {id=manifest-shortcut-battery, flags=0x1a4 [ImMIrSr], packageName=com.android.settings, activity=ComponentInfo{com.android.settings/com.android.settings.Settings}, shortLabel=Батерия, resId=2131888206[power_usage_summary_title], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797176613349, intents=[Intent { act=android.intent.action.POWER_USAGE_SUMMARY flg=0x1000c000 }/null], extras=null, iconRes=2131231014[drawable/ic_shortcut_battery], bitmapPath=null}
-          ShortcutInfo {id=manifest-shortcut-data-usage, flags=0x1a4 [ImMIrSr], packageName=com.android.settings, activity=ComponentInfo{com.android.settings/com.android.settings.Settings}, shortLabel=Използване на данни, resId=2131887045[data_usage_summary_title], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797176613344, intents=[Intent { act=android.intent.action.MAIN flg=0x1000c000 cmp=com.android.settings/.Settings$DataUsageSummaryActivity }/null], extras=null, iconRes=2131231015[drawable/ic_shortcut_data_usage], bitmapPath=null}
+          ShortcutInfo {id=manifest-shortcut-wifi, flags=0x1a4 [ImMIrSr], packageName=com.android.settings, activity=ComponentInfo{com.android.settings/com.android.settings.Settings}, shortLabel=Wi‑Fi, resId=2131889612[wifi_settings], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797189826014, intents=[Intent { act=android.settings.WIFI_SETTINGS flg=0x1000c000 }/null], extras=null, iconRes=2131231016[drawable/ic_shortcut_wireless], bitmapPath=null}
+          ShortcutInfo {id=manifest-shortcut-battery, flags=0x1a4 [ImMIrSr], packageName=com.android.settings, activity=ComponentInfo{com.android.settings/com.android.settings.Settings}, shortLabel=Батерия, resId=2131888206[power_usage_summary_title], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797189826014, intents=[Intent { act=android.intent.action.POWER_USAGE_SUMMARY flg=0x1000c000 }/null], extras=null, iconRes=2131231014[drawable/ic_shortcut_battery], bitmapPath=null}
+          ShortcutInfo {id=manifest-shortcut-data-usage, flags=0x1a4 [ImMIrSr], packageName=com.android.settings, activity=ComponentInfo{com.android.settings/com.android.settings.Settings}, shortLabel=Използване на данни, resId=2131887045[data_usage_summary_title], longLabel=null, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797189826007, intents=[Intent { act=android.intent.action.MAIN flg=0x1000c000 cmp=com.android.settings/.Settings$DataUsageSummaryActivity }/null], extras=null, iconRes=2131231015[drawable/ic_shortcut_data_usage], bitmapPath=null}
         Total bitmap size: 0 (0 Б)
 
       Bitmap directories: 
         Path: bitmaps/ has 0 files, size=0 (0 Б)
 
   UID state:
-    UID=1000 state=0  [FG]  last FG=145934
-    UID=1001 state=0  [FG]  last FG=31661
+    UID=1000 state=0  [FG]  last FG=138101
+    UID=1001 state=0  [FG]  last FG=30950
     UID=1037 state=17  last FG=0
-    UID=10001 state=18  last FG=0
-    UID=10002 state=17  last FG=295763
+    UID=10001 state=14  last FG=106978
+    UID=10002 state=18  last FG=0
     UID=10003 state=18  last FG=0
-    UID=10004 state=17  last FG=113530
-    UID=10005 state=17  last FG=70169
-    UID=10006 state=17  last FG=0
-    UID=10007 state=18  last FG=0
-    UID=10009 state=18  last FG=0
-    UID=10010 state=14  last FG=61028
-    UID=10012 state=3  [FG]  last FG=553830
-    UID=10013 state=18  last FG=0
-    UID=10014 state=18  last FG=0
+    UID=10004 state=17  last FG=66198
+    UID=10005 state=17  last FG=105861
+    UID=10007 state=17  last FG=0
+    UID=10008 state=18  last FG=0
+    UID=10009 state=14  last FG=85000
+    UID=10010 state=17  last FG=0
+    UID=10011 state=18  last FG=0
+    UID=10012 state=3  [FG]  last FG=333172
     UID=10015 state=18  last FG=0
-    UID=10017 state=18  last FG=35165
+    UID=10016 state=18  last FG=0
+    UID=10017 state=18  last FG=35832
     UID=10018 state=18  last FG=0
-    UID=10019 state=18  last FG=36633
+    UID=10019 state=18  last FG=33712
     UID=10020 state=17  last FG=0
     UID=10021 state=18  last FG=0
-    UID=10022 state=3  [FG]  last FG=570991
-    UID=10025 state=18  last FG=31869
-    UID=10028 state=0  [FG]  last FG=294376
-    UID=10030 state=3  [FG]  last FG=380845
-    UID=10035 state=18  last FG=0
+    UID=10022 state=3  [FG]  last FG=413598
+    UID=10024 state=18  last FG=31297
+    UID=10028 state=0  [FG]  last FG=30759
+    UID=10030 state=3  [FG]  last FG=100136
+    UID=10037 state=18  last FG=0
     UID=10042 state=18  last FG=0
-    UID=10045 state=18  last FG=39732
-    UID=10046 state=18  last FG=38551
-    UID=10048 state=17  last FG=0
+    UID=10046 state=18  last FG=0
+    UID=10051 state=18  last FG=38422
+    UID=10052 state=17  last FG=0
     UID=10055 state=7  last FG=0
-    UID=10059 state=18  last FG=0
+    UID=10063 state=18  last FG=0
     UID=10065 state=17  last FG=0
-    UID=10066 state=17  last FG=53656
-    UID=10067 state=18  last FG=0
-    UID=10068 state=17  last FG=132429
+    UID=10066 state=18  last FG=0
+    UID=10067 state=17  last FG=53197
+    UID=10068 state=17  last FG=124050
     UID=10069 state=18  last FG=0
     UID=10071 state=18  last FG=0
     UID=10072 state=18  last FG=0
-    UID=10074 state=18  last FG=0
-    UID=10076 state=18  last FG=46539
+    UID=10076 state=18  last FG=48853
     UID=10078 state=18  last FG=0
-    UID=10079 state=2  [FG]  last FG=380022
+    UID=10079 state=2  [FG]  last FG=113027

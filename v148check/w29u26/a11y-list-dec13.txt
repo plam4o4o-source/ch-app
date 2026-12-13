@@ -6,6 +6,6 @@ A11Y list-dec13/leaf-pelin: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48d
 A11Y list-dec13/leaf-pelin-2: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y list-dec13/leaf-pelin-3: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y list-dec13/leaf-ignazhden: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Виж публикацията' 187x39dp
+   SMALL: 'Виж публикацията' 187x23dp
 A11Y list-dec13/leaf-ignazhden-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y list-dec13/leaf-ignazhden-3: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

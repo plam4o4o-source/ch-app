@@ -1,69 +1,69 @@
-app pids seen: ['4447', '7683', '9105', '10930', '11549', '13197', '14494']
+app pids seen: ['4570', '8064', '9671', '11798', '12434', '14300', '15622']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 46
-   skipped-frames events=46 max=92 total=2085
-   12-13 10:00:10.634  4447  4447 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
-   12-13 10:00:12.682  4447  4447 I Choreographer: Skipped 92 frames!  The application may be doing too much work on its main thread.
-   12-13 10:00:25.434  4447  4447 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
-   12-13 10:04:36.344  4447  4447 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
-   12-13 10:06:01.944  7683  7683 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
-   12-13 10:06:02.919  7683  7683 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
-   12-13 10:09:09.379  7683  7683 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
-   12-13 10:09:10.367  7683  7683 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
-   12-13 10:09:30.507  7683  7683 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
-   12-13 10:09:31.261  7683  7683 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-13 10:09:32.116  7683  7683 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
-   12-13 10:09:51.169  9105  9105 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
-== Davey: 92
-   davey events=92 max=2278ms median=974ms
-   12-13 10:00:10.589  4447  4460 I HWUI    : Davey! duration=1349ms; Flags=1, FrameTimelineVsyncId=7205, IntendedVsync=112843334584, Vsync=113143334572, InputEventId=0, HandleInputStart=113150634885, AnimationStart=113150635889, PerformTraver
-   12-13 10:00:13.684  4447  4463 I HWUI    : Davey! duration=2278ms; Flags=0, FrameTimelineVsyncId=7453, IntendedVsync=114793334506, Vsync=116326667778, InputEventId=0, HandleInputStart=116341639700, AnimationStart=116341640755, PerformTraver
-   12-13 10:00:14.081  4447  4463 I HWUI    : Davey! duration=1226ms; Flags=0, FrameTimelineVsyncId=7704, IntendedVsync=116343334444, Vsync=116793334426, InputEventId=0, HandleInputStart=116804251156, AnimationStart=116804252200, PerformTraver
-   12-13 10:00:14.417  4447  4463 I HWUI    : Davey! duration=993ms; Flags=0, FrameTimelineVsyncId=7734, IntendedVsync=116810001092, Vsync=117126667746, InputEventId=0, HandleInputStart=117131212489, AnimationStart=117131213401, PerformTravers
-   12-13 10:00:14.894  4447  4515 I HWUI    : Davey! duration=1038ms; Flags=0, FrameTimelineVsyncId=7750, IntendedVsync=117143334412, Vsync=117410001068, InputEventId=0, HandleInputStart=117422551583, AnimationStart=117422552131, PerformTraver
-   12-13 10:00:15.251  4447  4515 I HWUI    : Davey! duration=1051ms; Flags=0, FrameTimelineVsyncId=7772, IntendedVsync=117426667734, Vsync=117793334386, InputEventId=0, HandleInputStart=117803993886, AnimationStart=117803994478, PerformTraver
-   12-13 10:00:15.363  4447  4515 I HWUI    : Davey! duration=849ms; Flags=0, FrameTimelineVsyncId=7802, IntendedVsync=117810001052, Vsync=118210001036, InputEventId=0, HandleInputStart=118232100678, AnimationStart=118232101846, PerformTravers
-   12-13 10:00:25.691  4447  4515 I HWUI    : Davey! duration=939ms; Flags=0, FrameTimelineVsyncId=8626, IntendedVsync=128243333968, Vsync=128393333962, InputEventId=0, HandleInputStart=128401383493, AnimationStart=128401384074, PerformTravers
-   12-13 10:00:25.873  4447  4515 I HWUI    : Davey! duration=913ms; Flags=0, FrameTimelineVsyncId=8641, IntendedVsync=128410000628, Vsync=129076667268, InputEventId=0, HandleInputStart=129093835959, AnimationStart=129093836720, PerformTravers
-   12-13 10:00:26.176  4447  4515 I HWUI    : Davey! duration=705ms; Flags=0, FrameTimelineVsyncId=8701, IntendedVsync=129126667266, Vsync=129393333922, InputEventId=0, HandleInputStart=129401436459, AnimationStart=129401437326, PerformTravers
-   12-13 10:00:27.002  4447  4515 I HWUI    : Davey! duration=854ms; Flags=0, FrameTimelineVsyncId=8804, IntendedVsync=129460000586, Vsync=129743333908, InputEventId=0, HandleInputStart=129749736843, AnimationStart=129749737402, PerformTravers
-   12-13 10:00:27.277  4447  4515 I HWUI    : Davey! duration=849ms; Flags=0, FrameTimelineVsyncId=8851, IntendedVsync=129760000574, Vsync=130160000558, InputEventId=0, HandleInputStart=130181156563, AnimationStart=130181157791, PerformTravers
+== Skipped: 37
+   skipped-frames events=37 max=107 total=1858
+   12-13 10:00:09.657  4570  4570 I Choreographer: Skipped 107 frames!  The application may be doing too much work on its main thread.
+   12-13 10:00:11.020  4570  4570 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-13 10:00:12.315  4570  4570 I Choreographer: Skipped 70 frames!  The application may be doing too much work on its main thread.
+   12-13 10:00:13.450  4570  4570 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-13 10:00:15.709  4570  4570 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-13 10:00:25.731  4570  4570 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+   12-13 10:00:26.757  4570  4570 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-13 10:06:39.798  8064  8064 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   12-13 10:10:08.209  8064  8064 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   12-13 10:10:09.595  8064  8064 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-13 10:10:29.505  8064  8064 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+   12-13 10:10:30.093  8064  8064 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Davey: 75
+   davey events=75 max=1939ms median=1106ms
+   12-13 10:00:11.083  4570  4579 I HWUI    : Davey! duration=1291ms; Flags=1, FrameTimelineVsyncId=7642, IntendedVsync=115373502008, Vsync=115756835326, InputEventId=0, HandleInputStart=115777264805, AnimationStart=115777265936, PerformTraver
+   12-13 10:00:12.441  4570  4631 I HWUI    : Davey! duration=1196ms; Flags=0, FrameTimelineVsyncId=7783, IntendedVsync=116740168620, Vsync=116740168620, InputEventId=0, HandleInputStart=116743449723, AnimationStart=116743450123, PerformTraver
+   12-13 10:00:13.086  4570  4631 I HWUI    : Davey! duration=1525ms; Flags=0, FrameTimelineVsyncId=7826, IntendedVsync=116840168616, Vsync=118006835236, InputEventId=0, HandleInputStart=118021384584, AnimationStart=118021385207, PerformTraver
+   12-13 10:00:13.861  4570  4631 I HWUI    : Davey! duration=1414ms; Flags=0, FrameTimelineVsyncId=7950, IntendedVsync=118023501902, Vsync=118406835220, InputEventId=0, HandleInputStart=118415857513, AnimationStart=118415858962, PerformTraver
+   12-13 10:00:14.195  4570  4631 I HWUI    : Davey! duration=830ms; Flags=0, FrameTimelineVsyncId=8024, IntendedVsync=118423501886, Vsync=118506835216, InputEventId=0, HandleInputStart=118510674505, AnimationStart=118510674969, PerformTravers
+   12-13 10:00:14.702  4570  4578 I HWUI    : Davey! duration=1409ms; Flags=0, FrameTimelineVsyncId=8041, IntendedVsync=118523501882, Vsync=119140168524, InputEventId=0, HandleInputStart=119154781070, AnimationStart=119154781770, PerformTraver
+   12-13 10:00:15.028  4570  4644 I HWUI    : Davey! duration=1106ms; Flags=0, FrameTimelineVsyncId=8119, IntendedVsync=119156835190, Vsync=119590168506, InputEventId=0, HandleInputStart=119591651819, AnimationStart=119591652618, PerformTraver
+   12-13 10:00:15.379  4570  4644 I HWUI    : Davey! duration=1105ms; Flags=0, FrameTimelineVsyncId=8150, IntendedVsync=119606835172, Vsync=120023501822, InputEventId=0, HandleInputStart=120039951722, AnimationStart=120039952179, PerformTraver
+   12-13 10:00:15.812  4570  4644 I HWUI    : Davey! duration=1145ms; Flags=0, FrameTimelineVsyncId=8250, IntendedVsync=120056835154, Vsync=120440168472, InputEventId=0, HandleInputStart=120450314254, AnimationStart=120450315172, PerformTraver
+   12-13 10:00:16.212  4570  4631 I HWUI    : Davey! duration=910ms; Flags=0, FrameTimelineVsyncId=8287, IntendedVsync=120773501792, Vsync=121406835100, InputEventId=0, HandleInputStart=121413234235, AnimationStart=121413234723, PerformTravers
+   12-13 10:00:26.297  4570  4644 I HWUI    : Davey! duration=1389ms; Flags=0, FrameTimelineVsyncId=9040, IntendedVsync=130273501412, Vsync=131423501366, InputEventId=0, HandleInputStart=131435167435, AnimationStart=131435168042, PerformTraver
+   12-13 10:00:26.765  4570  4578 I HWUI    : Davey! duration=983ms; Flags=0, FrameTimelineVsyncId=9153, IntendedVsync=131456834698, Vsync=131856834682, InputEventId=0, HandleInputStart=131868864836, AnimationStart=131868866059, PerformTravers
 == NativeLink: 13
-   12-13 10:00:31.289  4447  4731 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 10:06:02.764  7683  7729 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 10:09:50.210  9105  9143 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 10:14:22.534 10930 10987 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-21 10:00:11.836 11549 11613 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   01-01 10:00:12.489 13197 13292 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 16:04:40.496 14494 14556 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 08:00:31.289  4447  4731 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 08:06:02.764  7683  7729 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 08:09:50.210  9105  9143 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 08:14:22.534 10930 10987 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-21 08:00:11.836 11549 11613 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 10:00:30.141  4570  4972 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 10:06:39.416  8064  8110 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 10:10:47.977  9671  9716 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 10:15:48.298 11798 11844 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-21 10:00:12.165 12434 12515 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   01-01 10:00:13.647 14300 14370 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 19:46:59.374 15622 15681 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 08:00:30.141  4570  4972 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 08:06:39.416  8064  8110 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 08:10:47.977  9671  9716 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 08:15:48.298 11798 11844 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-21 08:00:12.165 12434 12515 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-13 15:43:15.129  4114  4114 I PERFCHECK: w29c
-   12-13 17:43:18.000  4228  4228 I PERFCHECK: section: 1a. Install 1.2.47 1.2.47 8ff0e84 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app, throwaway key; ver — fresh, clock 13 Dec 2026 10:00 Europe
-   12-13 10:01:40.455  5483  5483 I PERFCHECK: section: 1b. On 1.2.47: bells on Игнажден 20.12, Силивистри 15.01, rolled to 2027 and — informational — Богоявление 06.01; the 2027 site title is „Богоявление · Йордановден“; p
-   12-13 10:05:54.311  7585  7585 I PERFCHECK: section: 1c. adb install -r of the candidate over 1.2.47 data kept, then open it
-   12-13 10:05:54.328  7588  7588 I PERFCHECK: upd-pre
-   12-13 10:05:58.716  7662  7662 I PERFCHECK: upd-first
-   12-13 10:07:11.095  8023  8023 I PERFCHECK: section: 1d. The bells in the UI after the update leaves of Игнажден, Силивистри, Богоявление; the pinned shortcuts
-   12-13 10:10:08.287  9235  9235 I PERFCHECK: section: 2. The events list on the candidate 13 Dec 2026 10:00: cards, order, the calendar, the leaves
-   12-13 10:13:18.821 10499 10499 I PERFCHECK: section: 3. Home: „Предстоящи събития“ and the 30-day count expected 8: Коледа, Игнажден, Нова година, Блага Димитрова, Умберто Еко, Богоявление · Йордановден, Ивановден, Стефа
-   12-13 10:15:25.115 11339 11339 I PERFCHECK: section: 4a. Clock → 21 Dec 2026 10:00: Коледа is ongoing
-   12-21 10:03:01.035 12971 12971 I PERFCHECK: section: 4b. Clock → 1 Jan 2027 10:00: December is gone, January 2027 is listed
-   12-13 16:04:58.065 14660 14660 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
-   12-13 16:05:04.615 14665 14665 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
-   12-13 15:43:18.000  4228  4228 I PERFCHECK: section: 1a. Install 1.2.47 1.2.47 8ff0e84 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app, throwaway key; ver — fresh, clock 13 Dec 2026 10:00 Europe
-   12-13 08:01:40.455  5483  5483 I PERFCHECK: section: 1b. On 1.2.47: bells on Игнажден 20.12, Силивистри 15.01, rolled to 2027 and — informational — Богоявление 06.01; the 2027 site title is „Богоявление · Йордановден“; p
-   12-13 08:05:54.311  7585  7585 I PERFCHECK: section: 1c. adb install -r of the candidate over 1.2.47 data kept, then open it
-   12-13 08:05:54.328  7588  7588 I PERFCHECK: upd-pre
-   12-13 08:05:58.716  7662  7662 I PERFCHECK: upd-first
-   12-13 08:07:11.095  8023  8023 I PERFCHECK: section: 1d. The bells in the UI after the update leaves of Игнажден, Силивистри, Богоявление; the pinned shortcuts
-   12-13 08:10:08.287  9235  9235 I PERFCHECK: section: 2. The events list on the candidate 13 Dec 2026 10:00: cards, order, the calendar, the leaves
-   12-13 08:13:18.821 10499 10499 I PERFCHECK: section: 3. Home: „Предстоящи събития“ and the 30-day count expected 8: Коледа, Игнажден, Нова година, Блага Димитрова, Умберто Еко, Богоявление · Йордановден, Ивановден, Стефа
-   12-13 08:15:25.115 11339 11339 I PERFCHECK: section: 4a. Clock → 21 Dec 2026 10:00: Коледа is ongoing
-   12-21 08:03:01.035 12971 12971 I PERFCHECK: section: 4b. Clock → 1 Jan 2027 10:00: December is gone, January 2027 is listed
+   12-13 19:23:41.700  4170  4170 I PERFCHECK: w29c
+   12-13 21:23:46.823  4292  4292 I PERFCHECK: section: 1a. Install 1.2.47 1.2.47 8ff0e84 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app, throwaway key; ver — fresh, clock 13 Dec 2026 10:00 Europe
+   12-13 10:01:50.511  5884  5884 I PERFCHECK: section: 1b. On 1.2.47: bells on Игнажден 20.12, Силивистри 15.01, rolled to 2027 and — informational — Богоявление 06.01; the 2027 site title is „Богоявление · Йордановден“; p
+   12-13 10:06:32.059  7970  7970 I PERFCHECK: section: 1c. adb install -r of the candidate over 1.2.47 data kept, then open it
+   12-13 10:06:32.075  7973  7973 I PERFCHECK: upd-pre
+   12-13 10:06:36.400  8043  8043 I PERFCHECK: upd-first
+   12-13 10:07:51.664  8396  8396 I PERFCHECK: section: 1d. The bells in the UI after the update leaves of Игнажден, Силивистри, Богоявление; the pinned shortcuts
+   12-13 10:11:04.771  9808  9808 I PERFCHECK: section: 2. The events list on the candidate 13 Dec 2026 10:00: cards, order, the calendar, the leaves
+   12-13 10:14:46.246 11359 11359 I PERFCHECK: section: 3. Home: „Предстоящи събития“ and the 30-day count expected 8: Коледа, Игнажден, Нова година, Блага Димитрова, Умберто Еко, Богоявление · Йордановден, Ивановден, Стефа
+   12-13 10:16:52.285 12214 12214 I PERFCHECK: section: 4a. Clock → 21 Dec 2026 10:00: Коледа is ongoing
+   12-21 10:03:10.979 14030 14030 I PERFCHECK: section: 4b. Clock → 1 Jan 2027 10:00: December is gone, January 2027 is listed
+   12-13 19:47:20.391 15787 15787 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   12-13 19:47:26.118 15793 15793 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-13 19:23:46.823  4292  4292 I PERFCHECK: section: 1a. Install 1.2.47 1.2.47 8ff0e84 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app, throwaway key; ver — fresh, clock 13 Dec 2026 10:00 Europe
+   12-13 08:01:50.511  5884  5884 I PERFCHECK: section: 1b. On 1.2.47: bells on Игнажден 20.12, Силивистри 15.01, rolled to 2027 and — informational — Богоявление 06.01; the 2027 site title is „Богоявление · Йордановден“; p
+   12-13 08:06:32.059  7970  7970 I PERFCHECK: section: 1c. adb install -r of the candidate over 1.2.47 data kept, then open it
+   12-13 08:06:32.075  7973  7973 I PERFCHECK: upd-pre
+   12-13 08:06:36.400  8043  8043 I PERFCHECK: upd-first
+   12-13 08:07:51.664  8396  8396 I PERFCHECK: section: 1d. The bells in the UI after the update leaves of Игнажден, Силивистри, Богоявление; the pinned shortcuts
+   12-13 08:11:04.771  9808  9808 I PERFCHECK: section: 2. The events list on the candidate 13 Dec 2026 10:00: cards, order, the calendar, the leaves
+   12-13 08:14:46.246 11359 11359 I PERFCHECK: section: 3. Home: „Предстоящи събития“ and the 30-day count expected 8: Коледа, Игнажден, Нова година, Блага Димитрова, Умберто Еко, Богоявление · Йордановден, Ивановден, Стефа
+   12-13 08:16:52.285 12214 12214 I PERFCHECK: section: 4a. Clock → 21 Dec 2026 10:00: Коледа is ongoing
+   12-21 08:03:10.979 14030 14030 I PERFCHECK: section: 4b. Clock → 1 Jan 2027 10:00: December is gone, January 2027 is listed

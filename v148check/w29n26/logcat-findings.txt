@@ -1,0 +1,28 @@
+app pids seen: ['5638', '6826', '7696', '10500']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=39 total=149
+   12-13 08:00:06.638  5638  5638 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-13 08:01:47.603  6826  6826 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-13 08:03:13.542  7696  7696 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-13 19:33:33.342 10500 10500 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-13 19:22:53.754  5142  5142 I PERFCHECK: w29c
+   12-13 21:22:58.777  5540  5540 I PERFCHECK: section: 5a. Candidate fresh install, clock 13 Dec 2026 10:00 Europe/Sofia; the switch Settings › Известия › „Събития“ off
+   12-19 18:01:53.089  8767  8767 I PERFCHECK: section: 5d. Switch on; bell on „Нова година“ 21–23 Dec → reminder 20 Dec 18:00; clock → 20 Dec 2026 18:00:20: the reminder ARRIVES
+   12-19 18:04:26.174 10196 10196 I PERFCHECK: onfire
+   12-13 19:22:58.777  5540  5540 I PERFCHECK: section: 5a. Candidate fresh install, clock 13 Dec 2026 10:00 Europe/Sofia; the switch Settings › Известия › „Събития“ off
+   12-13 08:01:45.274  1601  1955 I ActivityManager: Killing 5638:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-13 08:01:56.786  6919  6919 I PERFCHECK: section: 5b. With the switch off, tap the bell of Игнажден: the snackbar with „Включи“; tap „Включи“ → switch on and the bell set
+   12-13 08:03:11.464  1601  1955 I ActivityManager: Killing 6826:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-13 08:03:23.018  7788  7788 I PERFCHECK: section: 5c. Switch off again; clock → 19 Dec 2026 18:00:20 the Игнажден reminder time, 18:00 the day before: NO reminder
+   12-13 08:04:40.573  8562  8562 I PERFCHECK: offfire
+   12-19 16:01:53.089  8767  8767 I PERFCHECK: section: 5d. Switch on; bell on „Нова година“ 21–23 Dec → reminder 20 Dec 18:00; clock → 20 Dec 2026 18:00:20: the reminder ARRIVES
+   12-19 16:04:26.174 10196 10196 I PERFCHECK: onfire
+   12-13 19:33:31.177  1601  4744 I ActivityManager: Killing 7696:org.chyavorec.app/u0a77 (adj 700): stop org.chyavorec.app
+   12-13 19:33:43.626 10615 10615 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   12-13 19:33:44.159 10620 10620 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
