@@ -167,10 +167,13 @@ class InsetsScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    /** Горният ръб на долната лента (редът с разделите — selectableGroup). */
-    private fun barTop(label: String): Float = bounds(
-        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup) and hasAnyDescendant(hasText(label) and isSelectable())),
-    ).top
+    /**
+     * Горният ръб на долната лента (редът с разделите — selectableGroup). Най-долният: сегментите
+     * „Новини | Календар“ горе също са група с „Новини“.
+     */
+    private fun barTop(label: String): Float =
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup) and hasAnyDescendant(hasText(label) and isSelectable()))
+            .fetchSemanticsNodes().maxOf { it.boundsInRoot.top }
 
     /** Празното между долния ръб на списъка на раздела [label] и долната лента (px). */
     private fun measureGap(label: String): Float {
