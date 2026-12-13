@@ -3,6 +3,13 @@
 #   w30f* — crash crawl per candidate and API; w30v* — dark / font 1.3 / font 2.0 tours
 #   w30s* — insets with 3-button navigation, keyboard, double Back (1.2.48 → 1.2.49); w30h36x — holidays and dates
 #   w30o36x — owner screenshots of 1.2.50; w30t36x — tablet; w30u* — upgrade 1.2.48 → 1.2.50
-w30f49_26 w30f49_36x w30f50_26 w30f50_36x
-w30v49_26 w30v49_36x w30v50_26 w30v50_36x
-w30s26 w30s36x w30h36x w30o36x w30t36x w30u26 w30u36x
+# Run 1 (49163942047): all 15 parts. The 1.2.49 build failed (Maven Central 429 on all four attempts), so the parts of
+# 1.2.49 (w30f49*, w30v49*, w30s*, w30h36x) ran 1.2.50 in its place (their summaries say so), and the tablet had no
+# 1.2.49 section. Harness: a swipe on API 26 / the tour's Home search left the expanded Home search open through six
+# system Back presses — the tours lost their catalogue screens (ready() now uses the search's own „Назад“ arrow; a
+# probe hs_back records the system Back key there); the search-screen query, the IME frame on API 26, the double
+# „Назад“ on the top-bar arrow (the guarded action), and an ESC that left the catalogue (owner cat-05).
+# Run 2: the parts of 1.2.49 again (with the mirror of Maven Central on the build retries), the tablet, the owner
+# set, and the two v50 tours.
+w30f49_26 w30f49_36x w30v49_26 w30v49_36x w30s26 w30s36x w30h36x
+w30t36x w30o36x w30v50_26 w30v50_36x

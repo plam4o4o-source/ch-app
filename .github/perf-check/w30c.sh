@@ -68,7 +68,7 @@ ime_use() {
   sleep 1.5; log "IME now: $(a settings get secure default_input_method | tr -d '\r')"
 }
 ime_action() { a am broadcast -a org.pc.helper.TYPE -p org.pc.helper --es action go >/dev/null 2>&1; }
-imetop() { a dumpsys window 2>/dev/null | tr -d '\r' | python3 $WY imeframe; }
+imetop() { { a dumpsys window 2>/dev/null; a dumpsys window windows 2>/dev/null; } | tr -d '\r' | python3 $WY imeframe; }
 seltab() { dump; python3 $WY seltab $OUT/ui.xml; }
 dark() {  # $1 — yes | no: the system night mode (API 29+); below API 29 it reaches apps only in car mode, so there
   # the app's own Settings › Тема is used (Тъмна / Както системата)
@@ -80,6 +80,43 @@ dark() {  # $1 — yes | no: the system night mode (API 29+); below API 29 it re
   leave
 }
 infront() { has "package=\"$PKG\"" && echo app || echo "OTHER $(fg)"; }
+
+# Run 1 (API 26, 1.2.50): after the tour's Home search („12“, two Back presses) the expanded Home search stayed open
+# through six more system Back presses, so the tour lost the catalogue screens. ready() now closes it with its own
+# „Назад“ arrow after the first Back did not; hs_back() below records what the system Back key does there.
+ready() {
+  local i p
+  for i in 1 2 3 4 5 6; do
+    dismiss
+    dump && has 'text="(Home|Начало)"' && has 'text="(More|Още|My|Моето)"' && return 0
+    if ! has "package=\"$PKG\""; then echo "(app not in front: $(texts 6)) → relaunch"; launch >/dev/null; sleep 5; continue; fi
+    if [ $i -ge 2 ] && has 'content-desc="(Лента за търсене|Search bar)"'; then
+      p=$(xy content-desc '=Назад|=Back' --maxy $((H/4)))
+      [ -n "$p" ] && { echo "(the Home search is still open after Back → its „Назад“ arrow)"; a input tap $p; sleep 2; continue; }
+    fi
+    if has "$RX_BACK"; then echo "(not on a tab screen: $(texts 6)) → back"; back 2
+    else echo "(app in front, tab bar not found: $(texts 20))"; debug_ui ready; sleep 3; fi
+  done
+  log "WARN: tab bar not reached"; return 1
+}
+hs_open() { has 'content-desc="(Лента за търсене|Search bar)"' && has "$RX_BACK"; }
+hs_back() {  # $1 — label: the Home search opened, „12“ typed (system keyboard), then the system Back key one press at a time
+  local k
+  sec "HB-$1. The Home search and the system Back key ($CAND, API $SDK)"
+  mark hb
+  leave; ready >/dev/null; tab home >/dev/null; sleep 2; top_of
+  tap text "$L_HOMESEARCH" >/dev/null || { log "HB $1: no Home search"; return 1; }
+  sleep 2.5; a input text 12; sleep 4; dump; shot hb/$1-0-typed >/dev/null
+  log "HB $1 typed '12': IME $(ime_shown); search open $(hs_open && echo yes || echo no); $(texts 6 | cut -c1-160)"
+  for k in 1 2 3 4 5; do
+    back 2; dump; shot hb/$1-$k >/dev/null
+    log "HB $1 after system Back #$k: IME $(ime_shown); search open $(hs_open && echo YES || echo no); tabs $(has 'text="(Начало|Home)"' && has 'text="(Още|More)"' && echo visible || echo hidden); field [$(grep -oE 'class="android.widget.EditText"[^>]*' $OUT/ui.xml | grep -oE 'text="[^"]*"' | head -1)] focused $(grep -oE 'class="android.widget.EditText"[^>]*focused="(true|false)"' $OUT/ui.xml | grep -oE 'focused="[a-z]+"' | head -1)"
+    hs_open || break
+  done
+  if hs_open; then p=$(xy content-desc '=Назад|=Back' --maxy $((H/4))); a input tap $p; sleep 2; dump; log "HB $1: still open after 5 system Back presses — the „Назад“ arrow @ $p → search open $(hs_open && echo YES || echo no)"; shot hb/$1-arrow >/dev/null; fi
+  log "HB $1: $(since_fatal hb)"
+  leave
+}
 
 # ---------------------------------------------------------------- owner screenshots (full size, see a6post.py)
 ocap() {  # $1 — name, [$2 — wait]: shots/owner/$CFG/$1.png (+ the dump in a11y/owner-$CFG/)
@@ -106,21 +143,22 @@ sort_pick() {  # $1 — option (find.py syntax): opens the sort menu and picks i
   sleep 3
 }
 cat_open() { ready >/dev/null; tab catalog >/dev/null; waitfor "$RX_RESULTS" 90 >/dev/null; sleep 1.5; }
-cat_type() {  # $1 — query: typed with the test keyboard (Cyrillic), then the keyboard hidden
+cat_type() {  # $1 — query: typed with the test keyboard (no view, so nothing covers the list; run 1: an ESC to hide
+  # it went to the app as Back and left the catalogue) — it stays the input method until cat_clear
   ime_use pc
   dump; tap text "$L_SEARCH" >/dev/null || tap class EditText >/dev/null; sleep 1.5
   dump; tap content-desc '=Изчисти|=Clear' >/dev/null && sleep 1
-  ime_type "$1" 80; sleep $(( ${#1} / 8 + 6 )); hide_ime
-  ime_use default
+  ime_type "$1" 80; sleep $(( ${#1} / 8 + 6 ))
 }
-cat_clear() { dump; tap content-desc '=Изчисти|=Clear' >/dev/null && sleep 2; hide_ime; }
+cat_clear() { dump; tap content-desc '=Изчисти|=Clear' >/dev/null && sleep 2; ime_use default; sleep 1; [ "$(ime_shown)" = mInputShown=true ] && back 1; }
 cat_rows() { python3 $FT crawl $OUT/ui.xml $(results_top) $((H*88/100)) 90 | head -${1:-4} | cut -f2 | tr '\n' '|' | cut -c1-400; }
 
 scrub_find() {  # → SCRUB="l t r b" (the alphabet scrubber); sorts by title when the default order has none
   dump; SCRUB=$(python3 $WY scrub $OUT/ui.xml)
+  SORTED=0
   if [ -z "$SCRUB" ]; then
     log "SCRUBBER: not on the list with the default order → sort „Заглавие (А–Я)“"
-    sort_pick 'Заглавие (А–Я)|Title (A–Z)' && { dump; SCRUB=$(python3 $WY scrub $OUT/ui.xml); }
+    sort_pick 'Заглавие (А–Я)|Title (A–Z)' && { SORTED=1; dump; SCRUB=$(python3 $WY scrub $OUT/ui.xml); }
   fi
   [ -n "$SCRUB" ]
 }
@@ -161,7 +199,7 @@ cat_section() {  # the catalogue beyond fn_catalog: shelf, scrubber, grouped cop
     scrub_drag tour/$CFG/c-07-scrub-drag-held В П; sleep 2; cap c-08-after-drag 0; log "SCRUB after the drag В→П: top rows $(cat_rows 3)"
     a input tap $(scrub_x) $(scrub_y Я); sleep 3; cap c-09-scrub-tap-YA 0; log "SCRUB tap Я: top rows $(cat_rows 3)"
     a input tap $(scrub_x) $(scrub_y '#'); sleep 3; log "SCRUB tap #: top rows $(cat_rows 3)"
-    sort_pick 'Най-подходящи|Relevance|Best match' >/dev/null
+    [ "$SORTED" = 1 ] && sort_pick '=Най-подходящи|=Relevance|=Best match' >/dev/null
   else log "SCRUBBER: none on the list ($CAND$( [ "$CAND" = 1.2.49 ] && echo ' — expected, the scrubber is new in 1.2.50'))"; fi
   cat_open; cat_type "Белият дома"; dump; cap c-10-grouped-search 0
   log "GROUPED 'Белият дома': $(rcount) results; rows $(cat_rows 8)"
@@ -276,13 +314,13 @@ scan_section() {
 }
 search_screen() {  # the Search screen from the top bar of Още: typing, the keyboard's Search key (helper kb keyboard)
   local it
-  sec "SS. The Search screen (top bar of Още): 'вазов' with the 280 dp test keyboard, then its Search key ($CAND)"
+  sec "SS. The Search screen (top bar of Още): „ва“ (many results) with the 280 dp test keyboard, then its Search key ($CAND)"
   mark ss
   ime_use kb
-  ready >/dev/null; tab more >/dev/null; sleep 2.5
+  leave; ready >/dev/null; tab more >/dev/null; sleep 2.5
   dump; tap content-desc '=Търсене|=Search' >/dev/null || { log "SEARCH SCREEN: no „Търсене“ in the top bar: $(texts 10 | cut -c1-200)"; ime_use default; return 1; }
   sleep 2.5; dump; tap class EditText >/dev/null; sleep 2
-  ime_type "вазов" 80; sleep 6
+  ime_type "ва" 150; sleep 7
   it=$(imetop); cap ss-01-typed 0
   log "SEARCH SCREEN typed: IME $(ime_shown); keyboard top ${it:-?}; $(python3 $WY cover $OUT/ui.xml ${it:-x})"
   ime_action; sleep 2.5; cap ss-02-after-search-key 0
@@ -315,6 +353,7 @@ part_w30f() {
   w30_cfg fn
   sec "F0. Tabs: Начало, Каталог, Моето, Новини, Още ($CAND)"
   for t in home catalog my news more; do ready >/dev/null; tab $t >/dev/null; sleep 4; cap tab-$t 0; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*30/100)) 400; cap tab-$t-2 1.5; top_of; done
+  t_ok homesearch && hs_back $(echo $CAND | tr -d .)
   t_ok crawl && crawl_section
   t_ok catalog && { sec "F2. Catalogue: Cyrillic search, clear, every sort order, filters ($CAND)"; fn_catalog; }
   t_ok catalog2 && cat_section
@@ -334,7 +373,7 @@ tour_extra() {  # after tour(): what it misses on 1.2.50 (the shelf chip), the s
   local p
   cat_open
   shelf_on && { sleep 3; cap x-shelf 0; shelf_off; sleep 1.5; }
-  if scrub_find; then cap x-scrubber 0; a input tap $(scrub_x) $(scrub_y К); sleep 3; cap x-scrub-K 0; sort_pick 'Най-подходящи|Relevance' >/dev/null; fi
+  if scrub_find; then cap x-scrubber 0; a input tap $(scrub_x) $(scrub_y К); sleep 3; cap x-scrub-K 0; [ "$SORTED" = 1 ] && sort_pick '=Най-подходящи|=Relevance' >/dev/null; fi
   link "$BOOK_OFF" >/dev/null; sleep 5; cap x-book-off-shelf 0
   log "BOOK TITLE ($CFG): $(python3 $WY nodes $OUT/ui.xml 'Белият детството' | head -2 | tr '\n' ' ')"
   a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*35/100)) 500; cap x-book-off-shelf-2 1.5; back 2
@@ -388,14 +427,16 @@ strip_tab() {  # $1 — label, $2 — tab: the gap between the list and the bott
 }
 strips() {  # $1 — label
   local t
-  sec "S-$1. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още (and Начало for reference)"
-  for t in catalog my news more home; do strip_tab $1 $t; done
+  sec "S-$1. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още"
+  for t in catalog my news more; do strip_tab $1 $t; done
+  leave
 }
 kb_forms() {  # $1 — label: the login form and the card form with the 280 dp test keyboard
   local p it
   sec "K-$1. Keyboard over the login form and the card form"
   ime_use kb
-  ready >/dev/null; tab my >/dev/null; sleep 2.5
+  leave; ready >/dev/null; tab my >/dev/null; sleep 2.5
+  for p in 1 2 3; do dump; [ -n "$(xy text "$L_SIGNIN")" ] && break; sw_up 300; sleep 1; done
   if tap text "$L_SIGNIN" >/dev/null; then sleep 3; dump; p=$(xy --all class EditText | sed -n 1p)
     if [ -n "$p" ]; then a input tap $p; sleep 2.5; it=$(imetop); dump; shot kb/$1-login >/dev/null; cp $OUT/ui.xml $OUT/kb-$1-login.xml
       log "KB $1 login: IME $(ime_shown); keyboard top ${it:-?}; $(python3 $WY cover $OUT/ui.xml ${it:-x}); the sign-in button: [$(python3 $WY nodes $OUT/ui.xml '^(Вход|Sign in)$' | tail -1)]"
@@ -413,23 +454,36 @@ kb_forms() {  # $1 — label: the login form and the card form with the 280 dp t
   hide_ime; back 1.5; leave
   ime_use default
 }
-dback() {  # $1 — label: Settings, then two Back presses in one input command (a few ms apart) → which tab?
+dback() {  # $1 — label: Settings, then (a) two taps on the top-bar „Назад“ at once, (b) two system Back key presses
+  # in one input command → which tab? Then a double tap on the Settings row → one screen or two?
   local k r p i
-  sec "D-$1. Double Back on Settings (expected: Още), double tap on the Settings row"
+  sec "D-$1. Double „Назад“ on Settings (expected: Още): the top-bar arrow (the guarded action) and the system Back key; double tap on the Settings row"
+  leave
   for k in 1 2 3; do
     open_settings || break
-    sleep 2.5; dump; has "$RX_BACK" || log "DBACK $1 #$k: (Settings not open? $(texts 4 | cut -c1-100))"
-    a input keyevent 4 4; sleep 3.5
-    r=$(seltab); shot dback/$1-$k >/dev/null
-    log "DBACK $1 #$k: after the double Back: front $(infront); selected tab [$r] $([ "$r" = 'Още' ] && echo '— More (OK)' || echo '— NOT More'); $(texts 5 | cut -c1-140)"
+    sleep 2.5; dump; p=$(xy content-desc '=Назад|=Back' --maxy $((H/4)))
+    [ -n "$p" ] || { log "DBACK-ARROW $1 #$k: no „Назад“ arrow: $(texts 4 | cut -c1-100)"; leave; continue; }
+    a "input tap $p & input tap $p"; sleep 3.5
+    r=$(seltab); shot dback/$1-arrow-$k >/dev/null
+    log "DBACK-ARROW $1 #$k: two taps on „Назад“ @ $p at once: front $(infront); selected tab [$r] $([ "$r" = 'Още' ] && echo '— More (OK)' || echo '— NOT More'); $(texts 4 | cut -c1-120)"
     has "package=\"$PKG\"" || { launch >/dev/null; sleep 4; dismiss; }
+    leave
+  done
+  for k in 1 2 3; do
+    open_settings || break
+    sleep 2.5; dump; has "$RX_BACK" || log "DBACK-KEY $1 #$k: (Settings not open? $(texts 4 | cut -c1-100))"
+    a input keyevent 4 4; sleep 3.5
+    r=$(seltab); shot dback/$1-key-$k >/dev/null
+    log "DBACK-KEY $1 #$k: two system Back key presses (one input command): front $(infront); selected tab [$r] $([ "$r" = 'Още' ] && echo '— More (OK)' || echo '— NOT More'); $(texts 4 | cut -c1-120)"
+    has "package=\"$PKG\"" || { launch >/dev/null; sleep 4; dismiss; }
+    leave
   done
   ready >/dev/null; tab more >/dev/null; sleep 2.5
   for i in 1 2 3 4 5; do dump; p=$(xy text '=Settings|=Настройки'); [ -n "$p" ] && break; sw_up 300; sleep 1; done
   if [ -n "$p" ]; then
     a "input tap $p & input tap $p"; sleep 3.5; dump; log "DTAP $1: after a double tap on „Настройки“: $(texts 4 | cut -c1-100)"
-    back 2.5; dump; r=$(python3 $WY seltab $OUT/ui.xml)
-    log "DTAP $1: after ONE Back: $(has "$RX_BACK" && echo "still on a screen ($(texts 3 | cut -c1-80)) — Settings was opened TWICE" || echo "on the tab [$r] — one screen")"
+    p=$(xy content-desc '=Назад|=Back' --maxy $((H/4))); [ -n "$p" ] && a input tap $p || back 1; sleep 2.5; dump; r=$(python3 $WY seltab $OUT/ui.xml)
+    log "DTAP $1: after ONE „Назад“: $(has "$RX_BACK" && echo "still on a screen ($(texts 3 | cut -c1-80)) — Settings was opened TWICE" || echo "on the tab [$r] — one screen")"
     shot dback/$1-dtap >/dev/null
   fi
   leave
@@ -469,6 +523,7 @@ part_w30s() {
   strips 148
   t_ok kb148 && { CFG=kb148; search_screen; kb_forms 148; }
   t_ok dback148 && dback 148
+  t_ok hb148 && hs_back 148
   t_ok cutout148 && cutout 148
   sec "S1. adb install -r of 1.2.49 over 1.2.48 (data kept)"
   mark upd49
@@ -479,6 +534,7 @@ part_w30s() {
   strips 149
   t_ok kb149 && { CFG=kb149; search_screen; kb_forms 149; }
   t_ok dback149 && dback 149
+  t_ok hb149 && hs_back 149
   t_ok cutout149 && cutout 149
   if [ "$SDK" -ge 29 ] && t_ok gesture; then
     sec "S2. 1.2.49 with gesture navigation (for reference)"
@@ -622,7 +678,7 @@ o_set() {  # $1 — full | brief
   cat_open; ocap cat-01-list 0
   if scrub_find; then ocap cat-02-list-scrubber 0
     scrub_drag owner/$CFG/cat-03-scrubber-drag-bubble В Н; sleep 2; ocap cat-04-after-drag 0
-    sort_pick 'Най-подходящи|Relevance' >/dev/null
+    [ "$SORTED" = 1 ] && sort_pick '=Най-подходящи|=Relevance' >/dev/null
   else log "OWNER: no scrubber"; fi
   cat_type "Белият"; ocap cat-05-grouped-rows 0; cat_clear
   [ $1 = full ] && { shelf_on && { sleep 3; ocap cat-06-shelf 0; shelf_off; }; }
