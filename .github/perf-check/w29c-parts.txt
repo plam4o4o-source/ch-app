@@ -3,4 +3,7 @@
 #   w29u26 / w29u36x — upgrade 1.2.47 → candidate (bells, pinned shortcuts, cache), events list / calendar / leaves,
 #                      Home and the widget, the clock at 21 Dec 2026 and 1 Jan 2027
 #   w29n26 / w29n36x — Settings › Известия › „Събития“ with the bell: snackbar „Включи“, reminder off / on
-w29u26 w29u36x w29n26 w29n36x
+# Run 1 (49128351280): all four. Run 2: w29n* again — in run 1 the „Събития“ switch was never reached (the settings
+# row was looked up by the group header „Известия“), the WorkManager db was not pulled, and on API 26 a bare
+# TIMEZONE_CHANGED broadcast of the harness crashed SystemUI.
+w29n26 w29n36x

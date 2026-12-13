@@ -27,11 +27,23 @@ F_EVV2H=b5c8a0fa724f16cd23cc582962e3b06b64b2c67d3114597975f73db31eb98b31    # sh
 w29_cfg() { CFG=$1; DENS=$(dens); dims; : > $OUT/a11y-$CFG.txt; }
 w29_tz() {  # Europe/Sofia on every API level (ft_tz + the AlarmManager binder call that API 26 needs)
   ft_tz Europe/Sofia
-  if [ "$SDK" -lt 29 ]; then a service call alarm 3 s16 Europe/Sofia >/dev/null 2>&1; a am broadcast -a android.intent.action.TIMEZONE_CHANGED >/dev/null 2>&1; sleep 1; fi
+  # (run 1: a bare TIMEZONE_CHANGED broadcast without the time-zone extra crashed SystemUI on API 26 — not sent any more;
+  # the AlarmManager call sends the proper one)
+  if [ "$SDK" -lt 29 ]; then a service call alarm 3 s16 Europe/Sofia >/dev/null 2>&1; sleep 1; fi
+  w29_sysdlg
   log "TZ: $(a "date '+%a %Y-%m-%d %H:%M:%S %Z'" | tr -d '\r'); persist.sys.timezone $(a getprop persist.sys.timezone | tr -d '\r')"
 }
+w29_sysdlg() {  # system „… has stopped / спря / не отговаря“ dialogs (ft_sysdlg misses „спря“): closed and logged
+  local i
+  for i in 1 2 3; do
+    dump || return 0
+    has 'keeps stopping|has stopped|isn.t responding|спира|спря|не отговаря' || return 0
+    log "(system dialog: $(texts 3 | cut -c1-160) → closed)"
+    tap text '=Close app|=Затваряне на приложението|=Затваряне|=OK|=Wait|=Изчакване' >/dev/null || back 1; sleep 3
+  done
+}
 w29_at() {  # $1 — MMDDhhmmYYYY.ss (Europe/Sofia), [$2 — keep: do not restart the app]
-  set_date $1; ft_sysdlg
+  set_date $1; w29_sysdlg
   [ "${2:-}" = keep ] || ft_app_restart
 }
 w29_end() {
@@ -49,6 +61,7 @@ w29_pull() {  # $1 — label → $OUT/state/$1/: chitalishte.db, androidx.work.w
   local d=$OUT/state/$1 f
   mkdir -p $d
   for f in databases/chitalishte.db databases/chitalishte.db-wal databases/chitalishte.db-shm no_backup/androidx.work.workdb no_backup/androidx.work.workdb-wal no_backup/androidx.work.workdb-shm databases/androidx.work.workdb databases/androidx.work.workdb-wal databases/androidx.work.workdb-shm; do
+    [ -s $d/$(basename $f) ] && continue
     timeout 30 adb exec-out "cat /data/data/$PKG/$f 2>/dev/null" > $d/$(basename $f) 2>/dev/null; [ -s $d/$(basename $f) ] || rm -f $d/$(basename $f)
   done
   a "cat /data/data/$PKG/shared_prefs/event-keys.xml 2>/dev/null" | tr -d '\r' > $d/event-keys.xml
@@ -74,6 +87,7 @@ w29_notif() {  # $1 — label → the count of event-reminder notifications (std
 # ---------------------------------------------------------------- the events list (Новини › Календар, list view)
 ev_list_open() {
   local i
+  w29_sysdlg
   link_pkg "$EVENTS_URL" >/dev/null; sleep 5; cal_checked || segment calendar
   dump; has 'content-desc="(List view|Изглед списък)"' && { tap content-desc '=List view|=Изглед списък' >/dev/null; sleep 2; }
   for i in 1 2 3 4 5 6 7 8 9 10; do dump; has 'text="[^"]*(Игнажден|Коледа|Блага Димитрова|Силивистри|Празник на пелина)' && return 0; sleep 3; done
@@ -179,8 +193,9 @@ cal_check() {  # $1 — label: the calendar view of the month, the marked days
 }
 notif_toggle() {  # $1 — on | off: Settings › Известия › „Събития“ → the wanted state; logs the before / after
   local s p i
+  w29_sysdlg
   open_settings || return 1
-  settings_item 'Избери известията|=Известия|=Notifications' >/dev/null || { leave; return 1; }
+  settings_item '=Избери известията|=Choose notifications' >/dev/null || { leave; return 1; }
   sleep 2.5
   for i in 1 2 3 4 5 6; do dump; p=$(xy text '=Събития|=Events' --maxy $((H*92/100))); [ -n "$p" ] && break; sw_up 300; sleep 1; done
   [ -n "$p" ] || { log "SWITCH: „Събития“ not found: $(texts 16 | cut -c1-300)"; debug_ui switch; leave; return 1; }
@@ -194,7 +209,7 @@ notif_toggle() {  # $1 — on | off: Settings › Известия › „Съб
   log "SWITCH „Събития“ → $1: before [$s] after [$(python3 $WX toggle $OUT/ui.xml "$RX_EVSWITCH")]; desc: $(grep -oE 'text="Напомнянията, зададени[^"]*"' $OUT/ui.xml | head -1)"
   leave
 }
-switch_state() { open_settings >/dev/null && settings_item 'Избери известията|=Известия|=Notifications' >/dev/null; sleep 2; dump; local i; for i in 1 2 3; do has 'text="(Събития|Events)"' && break; sw_up 300; sleep 1; dump; done; python3 $WX toggle $OUT/ui.xml "$RX_EVSWITCH"; leave >/dev/null; }
+switch_state() { open_settings >/dev/null && settings_item '=Избери известията|=Choose notifications' >/dev/null; sleep 2; dump; local i; for i in 1 2 3; do has 'text="(Събития|Events)"' && break; sw_up 300; sleep 1; dump; done; python3 $WX toggle $OUT/ui.xml "$RX_EVSWITCH"; leave >/dev/null; }
 
 # ---------------------------------------------------------------- part u: upgrade, list, Home, clock
 part_w29u() {
@@ -328,7 +343,7 @@ part_w29n() {
   s=$(w29_notif n-off-end); log "OFF RESULT: event-reminder notifications $s (before $k) — expected none new"
   a cmd statusbar expand-notifications; sleep 2.5; shot notif/off-shade >/dev/null; a cmd statusbar collapse; sleep 1
   w29_pull n-off-end
-  log "OFF: WM lines since the jump: $(since offfire 'EventReminder|WM-WorkerWrapper|WM-Processor' | head -6 | cut -c1-200 | tr '\n' '|')"
+  log "OFF: WM lines since the jump: $(since offfire 'EventReminderWorker' | head -6 | cut -c1-200 | tr '\n' '|')"
   sec "5d. Switch on; bell on „Нова година“ (21–23 Dec → reminder 20 Dec 18:00); clock → 20 Dec 2026 18:00:20: the reminder ARRIVES"
   launch >/dev/null; sleep 4; dismiss; ready >/dev/null
   notif_toggle on
@@ -354,7 +369,7 @@ part_w29n() {
   log "ON shade: $(texts 16 | cut -c1-400)"
   a cmd statusbar collapse; sleep 1
   w29_pull n-on-end
-  log "ON: WM lines since the jump: $(since onfire 'EventReminder|WM-WorkerWrapper|WM-Processor' | head -6 | cut -c1-200 | tr '\n' '|')"
+  log "ON: WM lines since the jump: $(since onfire 'EventReminderWorker' | head -6 | cut -c1-200 | tr '\n' '|')"
   ft_date_restore; ft_app_restart
   a svc power stayon false
   w29_end
