@@ -74,6 +74,8 @@ class GalleryOpenScreenshotTest {
         }
         server.start()
         GalleryTestSite.useImageLoader(app)
+        // Мрежа „с интернет“ — иначе галерията не тегли.
+        org.chyavorec.app.TestBackend.allowNotificationsAndNetwork(app)
     }
 
     @After fun stop() {

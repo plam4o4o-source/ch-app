@@ -101,7 +101,7 @@ class LargeTitleScreenshotTest {
 
     @Test fun settingsExpanded() {
         render { SettingsScreen(onBack = {}, navigate = {}) }
-        waitFor("Изглед")
+        waitFor("Тема")
         // Голямото заглавие е единственото „Настройки“ за TalkBack (в малката лента е скрито).
         assertEquals(1, headings().count { it == "Настройки" }, headings().toString())
         shot("w31-title-settings-expanded")
@@ -109,7 +109,7 @@ class LargeTitleScreenshotTest {
 
     @Test fun settingsCollapsed() {
         render { SettingsScreen(onBack = {}, navigate = {}) }
-        waitFor("Изглед")
+        waitFor("Тема")
         scrollDown()
         assertEquals(1, compose.onAllNodes(hasText("Настройки")).fetchSemanticsNodes().size, "прибрано — името е в малката лента")
         shot("w31-title-settings-collapsed")
@@ -117,21 +117,21 @@ class LargeTitleScreenshotTest {
 
     @Test fun settingsDark() {
         render(ThemeMode.DARK) { SettingsScreen(onBack = {}, navigate = {}) }
-        waitFor("Изглед")
+        waitFor("Тема")
         shot("w31-title-settings-dark")
     }
 
     /** Много едър шрифт: само малката лента (голямото заглавие би заело половин екран). */
     @Test fun settingsLargeFontKeepsTheSmallBar() {
         render(fontScale = 1.6f) { SettingsScreen(onBack = {}, navigate = {}) }
-        waitFor("Изглед")
+        waitFor("Тема")
         shot("w31-title-settings-font16")
     }
 
     /** Шрифт 1.3: голямото заглавие остава. */
     @Test fun settingsFont13() {
         render(fontScale = 1.3f) { SettingsScreen(onBack = {}, navigate = {}) }
-        waitFor("Изглед")
+        waitFor("Тема")
         shot("w31-title-settings-font13")
     }
 
@@ -139,7 +139,7 @@ class LargeTitleScreenshotTest {
     @Config(qualifiers = "bg-w891dp-h411dp-xhdpi")
     @Test fun settingsLandscapeKeepsTheSmallBar() {
         render { SettingsScreen(onBack = {}, navigate = {}) }
-        waitFor("Изглед")
+        waitFor("Тема")
         shot("w31-title-settings-landscape")
     }
 
@@ -170,7 +170,7 @@ class LargeTitleScreenshotTest {
     @Config(qualifiers = "bg-w840dp-h1000dp-xhdpi")
     @Test fun settingsTablet() {
         render { SettingsScreen(onBack = {}, navigate = {}) }
-        waitFor("Изглед")
+        waitFor("Тема")
         shot("w31-title-settings-tablet")
     }
 }

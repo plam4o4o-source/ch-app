@@ -139,9 +139,10 @@ class TextsScreenshotTest {
         compose.onAllNodes(contacts).onFirst().performClick()
         waitFor("built into the app")
         shown("chitalishte_yavorec@abv.bg")
-        shown("Monday – Thursday: 08:00 – 16:30")
-        // Работното време на библиотеката — отделно (вграденото: само сутрин).
-        waitFor("Monday – Friday: 08:00 – 12:00")
+        // Работното време — таблица по дни (вълна 31): всеки ред е едно цяло за TalkBack; на библиотеката
+        // (вграденото: само сутрин) — в своята колона.
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("community centre: 08:00 to 16:30", substring = true)).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(15_000) { compose.onAllNodes(hasContentDescription("library: 08:00 to 12:00", substring = true)).fetchSemanticsNodes().isNotEmpty() }
         absent("Something went wrong")
         // Кратките бутони — на един ред, еднакво широки и високи, заедно на цялата ширина;
         // TalkBack чете пълното описание („Email the community centre“), не само „Email“.

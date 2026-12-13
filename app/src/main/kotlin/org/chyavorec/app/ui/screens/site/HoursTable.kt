@@ -187,7 +187,7 @@ private fun HoursRow(
     val color = if (off && !today) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface
     val dayStyle = base.copy(fontWeight = if (today) FontWeight.Bold else FontWeight.SemiBold)
     Column(
-        modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(highlight)
+        modifier.fillMaxWidth().clip(MaterialTheme.shapes.extraSmall).background(highlight)
             .heightIn(min = 40.dp).padding(horizontal = RowPadding, vertical = 9.dp),
         verticalArrangement = Arrangement.Center,
     ) {
