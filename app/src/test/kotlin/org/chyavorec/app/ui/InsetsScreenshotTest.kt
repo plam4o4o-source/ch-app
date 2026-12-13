@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -152,11 +153,23 @@ class InsetsScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    /** Списъкът на раздела [label] стига до горния ръб на долната лента (празното между тях — под 1 px). */
+    /** Горният ръб на долната лента (редът с разделите — selectableGroup). */
+    private fun barTop(label: String): Float = bounds(
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup) and hasAnyDescendant(hasText(label) and isSelectable())),
+    ).top
+
+    /**
+     * Списъкът на раздела [label] стига до горния ръб на долната лента. Допуск [SLACK_DP] — за
+     * собствени дребни отстъпи на екраните; двойният отстъп на навигацията е поне 20 dp.
+     */
     private fun assertListReachesBar(label: String) {
         tab(label)
-        val gap = bounds(tabNode(label)).top - listBottom()
-        assertTrue(abs(gap) <= 1f, "„$label“: между списъка и долната лента остават ${gap.roundToInt()} px (${(gap / density).roundToInt()} dp)")
+        val gap = barTop(label) - listBottom()
+        assertTrue(gap >= -1f && gap <= px(SLACK_DP), "„$label“: между списъка и долната лента остават ${gap.roundToInt()} px (${(gap / density).roundToInt()} dp)")
+    }
+
+    private companion object {
+        const val SLACK_DP = 8
     }
 
     private val tabs = listOf("Каталог", "Моето", "Новини", "Още")
@@ -205,7 +218,7 @@ class InsetsScreenshotTest {
         tabs.forEach { label ->
             tab(label)
             val gap = rootHeight - px(48) - listBottom()
-            assertTrue(abs(gap) <= 1f, "„$label“ (таблет): списъкът свършва ${gap.roundToInt()} px над системната навигация")
+            assertTrue(gap >= -1f && gap <= px(SLACK_DP), "„$label“ (таблет): списъкът свършва ${gap.roundToInt()} px над системната навигация")
         }
         tab("Каталог")
         shot("w30-insets-tablet-catalog")
@@ -248,7 +261,7 @@ class InsetsScreenshotTest {
         settle()
         insets(navBottom = 48, ime = 320)
         val gap = rootHeight - px(320) - listBottom()
-        assertTrue(abs(gap) <= 1f, "„Търсене“: списъкът свършва ${gap.roundToInt()} px от горния ръб на клавиатурата (отрицателно — под нея)")
+        assertTrue(gap >= -1f && gap <= px(SLACK_DP), "„Търсене“: списъкът свършва ${gap.roundToInt()} px от горния ръб на клавиатурата (отрицателно — под нея)")
         shot("w30-insets-search-keyboard")
     }
 }

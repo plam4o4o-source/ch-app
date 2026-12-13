@@ -23,6 +23,7 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
@@ -228,7 +229,7 @@ class LargeFontScreenshotTest {
         compose.assertNoMidWordBreak("Издателство", maxLines = 1)
         compose.assertNoMidWordBreak("Искам да прочета", maxLines = if (fontScale >= 1.3f) 2 else 1)
         // Заглавието — и при 2× на тесен телефон: под корицата, без „детствот / о“.
-        compose.assertNoMidWordBreak("Белият детството")
+        compose.assertNoMidWordBreak("Белият детството", matcher = hasText("Белият детството") and isHeading())
         shot(name)
     }
 

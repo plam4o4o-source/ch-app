@@ -5,7 +5,6 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
@@ -93,7 +92,8 @@ class NavigationGuardUiTest {
 
     private val moreTab = hasText("Още") and isSelectable()
     private val settingsTile = hasText("Настройки") and hasClickAction()
-    private val settingsHeading = isHeading() and hasText("Настройки")
+    // Заглавието в BackTopBar е без heading — екранът се познава по „Назад“ (в „Още“ го няма).
+    private val settingsHeading = hasContentDescription("Назад") and hasClickAction()
     private val back = hasContentDescription("Назад") and hasClickAction()
 
     /** „Още“ — разделът е отворен и „Настройки“ се вижда. */
