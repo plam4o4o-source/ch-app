@@ -95,13 +95,17 @@ object LiveUpdates {
  * всяка минута); лентата на хода се опреснява само в [REFRESH_BEFORE_MS].
  */
 object EventLiveWindow {
-    const val LEAD_MS = 60 * 60_000L
+    /**
+     * 30 минути: живото известие е за нещо, което предстои съвсем скоро (насоките на Google за
+     * Live Updates — кратко, с ясен край); по-рано е обикновеното напомняне.
+     */
+    const val LEAD_MS = 30 * 60_000L
     const val GRACE_MS = 5 * 60_000L
     /** Минутите в лентата: последните [FINAL_MINUTES] са в бордо. */
-    const val MINUTES = 60
-    const val FINAL_MINUTES = 15
-    /** Опресняване на лентата — 30 и 10 минути преди началото (две събуждания за целия час). */
-    val REFRESH_BEFORE_MS = listOf(30 * 60_000L, 10 * 60_000L)
+    const val MINUTES = 30
+    const val FINAL_MINUTES = 10
+    /** Опресняване на лентата — 15 и 5 минути преди началото (две събуждания за целия прозорец). */
+    val REFRESH_BEFORE_MS = listOf(15 * 60_000L, 5 * 60_000L)
 
     /** Началото на събитието (дата и час в [zone]); без час — `null` (живо известие няма). */
     fun startMillis(event: Event, zone: ZoneId): Long? {
@@ -136,7 +140,7 @@ object EventLiveUpdates {
 
     fun uniqueName(eventId: String) = UNIQUE + eventId.hashCode()
 
-    /** Планира задачата за T−60 мин (неточно, през WorkManager). `false` — няма час или е минало. */
+    /** Планира задачата за T−30 мин (неточно, през WorkManager). `false` — няма час или е минало. */
     fun schedule(context: Context, event: Event, zone: ZoneId, now: Long, tag: String): Boolean {
         if (!LiveUpdates.supported()) return false
         val start = EventLiveWindow.startMillis(event, zone) ?: return false
@@ -157,8 +161,8 @@ object EventLiveUpdates {
     }
 
     /**
-     * „Вечер на поезията“ / „Читалището — начало в 18:30“: ProgressStyle с изминалото от часа
-     * преди началото (злато, последните 15 мин — бордо), чип с часа на началото, обратно броене
+     * „Вечер на поезията“ / „Читалището — начало в 18:30“: ProgressStyle с изминалото от
+     * половин час преди началото (злато, последните 10 мин — бордо), чип с часа на началото, обратно броене
      * в известието (хронометър) и „Маршрут“, ако е известно мястото.
      */
     @RequiresApi(Build.VERSION_CODES.BAKLAVA)
@@ -178,7 +182,7 @@ object EventLiveUpdates {
                     Notification.ProgressStyle.Segment(EventLiveWindow.FINAL_MINUTES).setColor(burgundy),
                 ),
             )
-            // Половината от часа — точка в лентата.
+            // Половината от прозореца — точка в лентата.
             .setProgressPoints(listOf(Notification.ProgressStyle.Point(EventLiveWindow.MINUTES / 2).setColor(burgundy)))
             .setProgress(EventLiveWindow.elapsedMinutes(now, start))
         val at = Instant.ofEpochMilli(start).atZone(zone).toLocalTime().format(DateTimeFormatter.ofPattern("HH:mm"))
@@ -222,7 +226,7 @@ object EventLiveUpdates {
 }
 
 /**
- * Живото известие за събитие с напомняне: тръгва час преди началото, опреснява лентата два пъти
+ * Живото известие за събитие с напомняне: тръгва 30 минути преди началото, опреснява лентата два пъти
  * ([EventLiveWindow.nextRefresh]) и не се показва отново, ако потребителят го е махнал. Само с
  * включени известия за събития (настройката и каналът — системата не показва известие в изключен канал).
  */

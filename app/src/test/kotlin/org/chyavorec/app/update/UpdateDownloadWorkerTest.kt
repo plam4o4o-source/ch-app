@@ -110,7 +110,7 @@ class UpdateDownloadWorkerTest {
         return AppContainer(app, config, FixedClock(Instant.parse("2026-11-01T10:00:00Z")), XorTestCipher(), OkHttpClient())
     }
 
-    private val updater get() = app.container.updater
+    private val updater get() = app.container.appUpdater
     private fun updatesDir() = File(app.noBackupFilesDir, "updates")
     private fun parts() = updatesDir().listFiles().orEmpty().filter { ".part" in it.name }
 

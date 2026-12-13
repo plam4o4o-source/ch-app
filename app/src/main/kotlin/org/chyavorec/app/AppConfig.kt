@@ -1,5 +1,7 @@
 package org.chyavorec.app
 
+import org.chyavorec.app.update.SelfUpdates
+
 /**
  * Конфигурация от BuildConfig (виж .env.example и app/build.gradle.kts).
  * Тук няма тайни — само публични адреси.
@@ -15,7 +17,7 @@ data class AppConfig(
     val useMockData: Boolean,
     val versionName: String,
     val versionCode: Int,
-    /** update.json на последното GitHub Release (празно = без самообновяване). */
+    /** update.json на последното GitHub Release (празно = без самообновяване; винаги празно в Play). */
     val updateManifestUrl: String = "",
     /** true само в prodRelease (APK извън Google Play); false в Play и debug build-овете. */
     val selfUpdate: Boolean = false,
@@ -36,7 +38,8 @@ data class AppConfig(
             useMockData = BuildConfig.USE_MOCK_DATA,
             versionName = BuildConfig.VERSION_NAME,
             versionCode = BuildConfig.VERSION_CODE,
-            updateManifestUrl = BuildConfig.UPDATE_MANIFEST_URL.trim().takeIf { it.startsWith("https://") }.orEmpty(),
+            // Само извън Google Play (src/selfUpdate); в Play build-а адресът не съществува.
+            updateManifestUrl = SelfUpdates.manifestUrl,
             selfUpdate = BuildConfig.SELF_UPDATE,
             buildType = BuildConfig.BUILD_TYPE,
         )

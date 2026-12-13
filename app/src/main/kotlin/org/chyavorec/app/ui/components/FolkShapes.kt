@@ -162,6 +162,9 @@ internal object FolkPlateBitmaps {
     /** Колко картинки има в кеша (за тестове). */
     internal val count: Int get() = synchronized(cache) { cache.size }
 
+    /** Интерфейсът е скрит (MemoryTrim): картинките се рисуват наново при следващото показване. */
+    fun trimMemory() = synchronized(cache) { cache.clear() }
+
     fun get(motif: FolkMotif, size: Size, fill: Color, rim: Color, solid: Boolean, density: Density): ImageBitmap {
         val w = ceil(size.width).toInt().coerceAtLeast(1)
         val h = ceil(size.height).toInt().coerceAtLeast(1)

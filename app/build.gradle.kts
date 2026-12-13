@@ -49,6 +49,7 @@ val catalogLegacyUrls = config(
 // е само за библиотеката в Яворец — кодът „yavorec“ е фиксиран тук.
 val inflibApiUrl = config("INFLIB_API_URL", "https://chyavorec.org/api/invlib/yavorec")
 // Автоматично обновяване извън Google Play: update.json към последното GitHub Release.
+// Само в BuildConfig на build-овете извън Play (виж androidComponents → selfUpdate по-долу).
 val updateManifestUrl = config(
     "UPDATE_MANIFEST_URL",
     "https://github.com/plam4o4o-source/ch-app/releases/latest/download/update.json",
@@ -76,7 +77,6 @@ android {
         buildConfigField("String", "CATALOG_URLS", catalogUrls.quoted())
         buildConfigField("String", "CATALOG_LEGACY_URLS", catalogLegacyUrls.quoted())
         buildConfigField("String", "INFLIB_API_URL", inflibApiUrl.quoted())
-        buildConfigField("String", "UPDATE_MANIFEST_URL", updateManifestUrl.quoted())
     }
 
     flavorDimensions += "env"
@@ -212,6 +212,20 @@ androidComponents {
         if (v.buildType == "play" && v.productFlavors.any { it.second == "dev" }) v.enable = false
     }
     onVariants { v ->
+        // Google Play build-ът и производните му (nonMinifiedPlay, benchmarkPlay на плъгина за
+        // Baseline профила): кодът за самообновяване изобщо не се компилира — правилата на Play
+        // забраняват приложението да се обновява само. Там е празната реализация (src/noSelfUpdate);
+        // във всички останали (debug — за тестовете, release — APK-ът от GitHub) — истинската
+        // (src/selfUpdate: AppUpdater, PackageInstaller, диалогът и настройките), както и адресът
+        // на update.json. CI проверява dex-а на AAB-а (android.yml, „Verify … Play manifest“).
+        val playBuild = v.buildType.orEmpty().endsWith("play", ignoreCase = true)
+        v.sources.kotlin?.addStaticSourceDirectory(if (playBuild) "$projectDir/src/noSelfUpdate/kotlin" else "$projectDir/src/selfUpdate/kotlin")
+        if (!playBuild) {
+            v.buildConfigFields?.put(
+                "UPDATE_MANIFEST_URL",
+                com.android.build.api.variant.BuildConfigField("String", updateManifestUrl.quoted(), "update.json на последното GitHub Release"),
+            )
+        }
         // Самообновяване от GitHub Releases: само в prodRelease (APK за директно инсталиране).
         val selfUpdate = v.buildType == "release" && v.flavorName == "prod"
         v.buildConfigFields?.put(

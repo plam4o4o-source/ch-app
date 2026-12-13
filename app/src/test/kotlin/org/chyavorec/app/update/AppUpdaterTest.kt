@@ -73,7 +73,7 @@ class AppUpdaterTest {
         }
     }
 
-    private fun updater(selfUpdate: Boolean = true): AppUpdater = container(selfUpdate).updater
+    private fun updater(selfUpdate: Boolean = true): AppUpdater = container(selfUpdate).appUpdater
 
     private fun container(selfUpdate: Boolean = true): AppContainer {
         val config = AppConfig(
@@ -98,7 +98,7 @@ class AppUpdaterTest {
 
     @Test fun whatsNewShownOnceAfterUpdate() = runTest {
         val c = container()
-        val u = c.updater
+        val u = c.appUpdater
         // Записано при инсталирането на версията, която вече е инсталирана (versionCode 1).
         c.settings.setPendingWhatsNew(WhatsNew(1, "1.0.0", "• Ново", "• New").encode())
         u.loadWhatsNew()
@@ -120,7 +120,7 @@ class AppUpdaterTest {
 
     @Test fun genericWhatsNewNotShown() = runTest {
         val c = container()
-        val u = c.updater
+        val u = c.appUpdater
         // Без раздел в store/whats-new.md release.yml записва само общия текст — листът не се показва.
         c.settings.setPendingWhatsNew(WhatsNew(1, "1.0.0", "Подобрения и поправки.", "Improvements and fixes.").encode())
         u.loadWhatsNew()

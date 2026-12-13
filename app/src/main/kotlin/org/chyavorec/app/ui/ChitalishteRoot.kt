@@ -207,7 +207,6 @@ import org.chyavorec.app.ui.screens.site.ContactsScreen
 import org.chyavorec.app.ui.screens.site.DocumentsScreen
 import org.chyavorec.app.ui.screens.site.SitePageScreen
 import org.chyavorec.app.util.Intents
-import org.chyavorec.app.ui.components.UpdateDialog
 import org.chyavorec.app.ui.components.OfflineBar
 import org.chyavorec.app.ui.screens.messages.MessagesScreen
 import kotlinx.coroutines.flow.first
@@ -355,7 +354,7 @@ private fun MainScaffold(
     LaunchedEffect(Unit) { container.updater.checkOnLaunch() }
     // Съобщенията (и известие за нови лични) — веднъж на процес, не при всяко показване на „Начало“.
     LaunchedEffect(Unit) { MessagesOnLaunch.run(context, container) }
-    UpdateDialog(container.updater)
+    container.updater.Dialog()
 
     /**
      * Таблет: [target] (книга, статия, раздел) отдясно на текущия списък, ако той го показва до себе

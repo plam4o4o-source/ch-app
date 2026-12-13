@@ -34,6 +34,7 @@ import org.chyavorec.app.ui.components.UpdateReadyCard
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.app.update.UpdateState
+import org.chyavorec.app.update.appUpdater
 import org.chyavorec.core.FixedClock
 import org.chyavorec.data.update.Checksums
 import org.junit.After
@@ -90,8 +91,8 @@ class UpdateReadyCardTest {
         val c = AppContainer(app, config, FixedClock(Instant.parse("2026-11-09T10:00:00Z")), XorTestCipher(), OkHttpClient())
         updates.mkdirs()
         File(updates, "update-5.apk").writeBytes(apkBytes)
-        runBlocking { c.updater.restoreDownloaded() }
-        assertTrue(c.updater.state.value is UpdateState.Ready, "${c.updater.state.value}")
+        runBlocking { c.appUpdater.restoreDownloaded() }
+        assertTrue(c.appUpdater.state.value is UpdateState.Ready, "${c.appUpdater.state.value}")
         return c
     }
 
@@ -112,23 +113,23 @@ class UpdateReadyCardTest {
             .outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
 
         install.performClick()
-        compose.waitUntil(5_000) { c.updater.prompt.value }
+        compose.waitUntil(5_000) { c.appUpdater.prompt.value }
         // Инсталирането е започнало (тук — без разрешение за инсталиране: диалогът води до него).
-        compose.waitUntil(5_000) { c.updater.state.value !is UpdateState.Ready }
+        compose.waitUntil(5_000) { c.appUpdater.state.value !is UpdateState.Ready }
     }
 
     /** Картата в двете теми — и „Налична е версия“ (още не е изтеглена). */
     @Test fun cardInBothThemes() {
         val c = readyContainer()
-        val ready = c.updater.state.value
+        val ready = c.appUpdater.state.value
         val available = UpdateState.Available((ready as UpdateState.Ready).info)
         compose.setContent {
             Column {
                 listOf(ThemeMode.LIGHT, ThemeMode.DARK).forEach { mode ->
                     ChitalishteTheme(mode = mode) {
                         Column(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(vertical = 8.dp)) {
-                            UpdateReadyCard(ready, c.updater, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
-                            UpdateReadyCard(available, c.updater, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                            UpdateReadyCard(ready, c.appUpdater, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
+                            UpdateReadyCard(available, c.appUpdater, Modifier.padding(horizontal = 16.dp, vertical = 6.dp))
                         }
                     }
                 }

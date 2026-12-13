@@ -61,7 +61,7 @@ app/             Android: Compose UI (MVVM), навигация, Room/DataStore/
 shared/          чист Kotlin: домейн модели, интерфейси на услугите, репозитории,
                  парсери за chyavorec.org (Vercel) и katalog.json (InvLib), клиент за
                  моста към InvLib — компилира се и се тества без Android SDK
-baselineprofile/ Macrobenchmark генератор на Baseline/Startup профила
+baselineprofile/ Macrobenchmark: генератор на Baseline/Startup профила и измерване (AppBenchmarks)
                  (резултатът: app/src/main/generated/baselineProfiles/)
 tools/           генератори: текстове (generate_strings.py), икони, шрифтове, отчет за зависимостите
 docs/            API.md, ARCHITECTURE.md, RELEASE.md (лоша версия), ROADMAP.md (план за развитие)
@@ -119,6 +119,23 @@ commit-а, от който е генериран сегашният профил
 версия. Ръчно пускане от друг клон само генерира профила (artifact, брой правила за
 ключовите екрани и резултатът на всеки път в лога) — без commit и сливане; така се
 проверяват нови пътища в `Journeys.kt`.
+
+**Измерване (Macrobenchmark).** `baselineprofile/…/AppBenchmarks.kt`: студен старт без
+Baseline профила (`CompilationMode.None`) и с него (`Partial(Require)`), и времето на кадрите
+при превъртане на каталога (`FrameTimingMetric`, пътищата от `Journeys.kt`) — на build-а
+`benchmarkRelease` (минифициран като release). Не върви в обикновения CI (няма устройство;
+там само се компилира). В CI: Actions → Baseline profile → Run workflow → отметка
+**benchmark** (или `gh workflow run baseline-profile.yml --ref <клон> -f benchmark=true`) —
+на емулатора с API 33; числата са в лога и в обобщението на пускането (и artifact
+`macrobenchmark-results`), само ориентир — пускането не става червено заради тях. Локално, на
+свързано устройство с API 33+ (числата на истински телефон са меродавни):
+```
+./gradlew :baselineprofile:connectedProdBenchmarkReleaseAndroidTest \
+  -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=Macrobenchmark
+```
+(на емулатор и `-Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR`);
+резултатите — `baselineprofile/build/outputs/connected_android_test_additional_output/`,
+обобщени с `python3 .github/scripts/macrobenchmark-report.py baselineprofile/build/outputs`.
 
 Ръчно: Actions → Release (конкретна версия, напр. `1.2.0`) или tag `v1.2.0`.
 При ръчно пускане (Release, Auto release, Update control) в „Run workflow“ избери
@@ -251,10 +268,10 @@ Compose компилатора е само при ръчно пускане.
 | Инсталация | Как се обновява |
 |---|---|
 | APK от [GitHub Releases](https://github.com/plam4o4o-source/ch-app/releases) (`prodRelease`) | **самото приложение** — виж по-долу |
-| Google Play (`prodPlay` AAB) | от Google Play (правилата на Play забраняват самообновяване, затова този build е без него и без разрешението `REQUEST_INSTALL_PACKAGES`) |
+| Google Play (`prodPlay` AAB) | от Google Play (правилата на Play забраняват самообновяване, затова този build е без него — кодът му изобщо не се компилира там (`app/src/noSelfUpdate/`), няма адрес на update.json и разрешението `REQUEST_INSTALL_PACKAGES`; CI проверява dex-а на AAB-а) |
 | `devDebug` / `prodDebug` | изключено |
 
-Как работи (`app/.../update/`, `shared/.../data/update/`):
+Как работи (`app/src/selfUpdate/.../update/`, `shared/.../data/update/`):
 
 1. При отваряне (най-много веднъж на 12 часа; ръчната проверка от настройките —
    винаги) и веднъж на ~24 часа във фона (общата задача на WorkManager) приложението чете

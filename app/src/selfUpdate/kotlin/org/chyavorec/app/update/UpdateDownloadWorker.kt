@@ -52,7 +52,7 @@ class UpdateDownloadWorker(context: Context, params: WorkerParameters) : Corouti
 
     override suspend fun doWork(): Result {
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
-        val updater = c.updater
+        val updater = c.appUpdater
         if (!updater.enabled) return Result.success()
         val notify = Notifier.canNotify(applicationContext)
         var info: UpdateInfo? = null

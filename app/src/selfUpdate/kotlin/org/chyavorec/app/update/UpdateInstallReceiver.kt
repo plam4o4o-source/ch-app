@@ -22,11 +22,11 @@ import org.chyavorec.core.Diagnostics
 class UpdateInstallReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == ACTION_CANCEL_DOWNLOAD) {
-            (context.applicationContext as? AppContainerOwner)?.appContainer?.updater?.cancelDownload()
+            (context.applicationContext as? AppContainerOwner)?.appContainer?.appUpdater?.cancelDownload()
             return
         }
         val app = context.applicationContext as? ChitalishteApp ?: return
-        val updater = app.container.updater
+        val updater = app.container.appUpdater
         when (val status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, PackageInstaller.STATUS_FAILURE)) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
                 val background = intent.getBooleanExtra(EXTRA_BACKGROUND, false)

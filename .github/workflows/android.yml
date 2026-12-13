@@ -166,6 +166,7 @@ jobs:
           grep -q 'android:name="androidx.emoji2.text.EmojiCompatInitializer"' "$M" || { echo "::error::EmojiCompatInitializer missing from the merged manifest"; exit 1; }
           grep -q 'permission.FOREGROUND_SERVICE_DATA_SYNC"' "$M" || { echo "::error::FOREGROUND_SERVICE_DATA_SYNC missing"; exit 1; }
           grep -B8 -A8 'SystemForegroundService"' "$M" | grep -q 'foregroundServiceType="dataSync"' || { echo "::error::SystemForegroundService without dataSync"; exit 1; }
+          bash .github/scripts/check-scanner-orientation.sh "$M"
           echo "Merged manifest OK ($M)"
 
       # Генераторът на Baseline профила се компилира при всяка промяна; самото
@@ -335,7 +336,26 @@ jobs:
           if grep -n 'permission.FOREGROUND_SERVICE_DATA_SYNC"\|foregroundServiceType="dataSync"' "$M"; then
             echo "::error::Play build must not contain the update download service type"; exit 1
           fi
+          bash .github/scripts/check-scanner-orientation.sh "$M"
           echo "Play manifest OK ($M)"
+          # Кодът за самообновяване изобщо не е в Play build-а (src/noSelfUpdate вместо src/selfUpdate,
+          # виж app/build.gradle.kts): в dex-а на AAB-а няма сесия на PackageInstaller (само
+          # SessionInfo/SessionParams от библиотеките на Google), адрес на update.json и приемника.
+          # Точният дескриптор с „;“ — иначе би хванал и PackageInstaller$SessionInfo.
+          AAB=app/build/outputs/bundle/prodPlay/app-prod-play.aab
+          DEX=$(mktemp -d)
+          unzip -q -o "$AAB" 'base/dex/*.dex' -d "$DEX"
+          ls "$DEX"/base/dex/*.dex >/dev/null || { echo "::error::No dex files in the Play AAB"; exit 1; }
+          for pattern in 'Landroid/content/pm/PackageInstaller$Session;' 'releases/latest/download/update.json' 'UpdateInstallReceiver'; do
+            if grep -l -a -F "$pattern" "$DEX"/base/dex/*.dex; then
+              echo "::error::Play AAB dex contains self-update code: $pattern"; exit 1
+            fi
+          done
+          rm -rf "$DEX"
+          echo "Play AAB dex OK (no self-update code)"
+          # Изискването на Play за DEX: R8 (shrinking, optimization, obfuscation) и mapping файлът в
+          # AAB-а, покритие поне 25 %; над 9 MB DEX — предупреждение в обобщението (границата е 10 MB).
+          python3 .github/scripts/play-dex-check.py "$AAB"
           # USE_BIOMETRIC — за отключването на личните екрани (по избор); старото USE_FINGERPRINT
           # не се ползва и AndroidManifest.xml го маха (tools:node="remove"); APK-ът — в следващата стъпка.
           # Атрибутите, не коментарите (коментарът в AndroidManifest.xml споменава и двете).
@@ -378,6 +398,16 @@ jobs:
           if grep -q "USE_FINGERPRINT" <<< "$PERMS"; then
             echo "::error::Unused USE_FINGERPRINT permission in the GitHub APK"; exit 1
           fi
+          # Обратната проверка на тази за AAB-а: APK-ът от GitHub има самообновяването (сесията на
+          # PackageInstaller, адреса на update.json, приемника и разрешението за инсталиране).
+          grep -q "REQUEST_INSTALL_PACKAGES" <<< "$PERMS" || { echo "::error::REQUEST_INSTALL_PACKAGES missing from the GitHub APK"; exit 1; }
+          DEX=$(mktemp -d)
+          unzip -q -o "$APK" 'classes*.dex' -d "$DEX"
+          for pattern in 'Landroid/content/pm/PackageInstaller$Session;' 'releases/latest/download/update.json' 'UpdateInstallReceiver'; do
+            grep -q -a -F "$pattern" "$DEX"/classes*.dex || { echo "::error::GitHub APK dex lacks the self-updater: $pattern"; exit 1; }
+          done
+          rm -rf "$DEX"
+          echo "GitHub APK self-updater present"
 
       # Размерът на APK-а и разликата спрямо последното издание (полето „size“ от update.json —
       # без теглене на APK-а) — в лога и в обобщението. Само за сведение: не спира build-а; над
