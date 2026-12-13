@@ -11,5 +11,9 @@
 # „Назад“ on the top-bar arrow (the guarded action), and an ESC that left the catalogue (owner cat-05).
 # Run 2: the parts of 1.2.49 again (with the mirror of Maven Central on the build retries), the tablet, the owner
 # set, and the two v50 tours.
-w30f49_26 w30f49_36x w30v49_26 w30v49_36x w30s26 w30s36x w30h36x
-w30t36x w30o36x w30v50_26 w30v50_36x
+# Run 2 (49170575913): w30f49_26 w30f49_36x w30v49_26 w30v49_36x w30s26 w30s36x w30h36x w30t36x w30o36x w30v50_26
+# w30v50_36x. Run 3 (started while run 2 runs): the four crawls again — on API 26 the swipes of top_of() on Начало open
+# the Home search (read as a tap) and the system Back key does not close it, so the crawl of Начало / Моето saw only
+# the search; on API 36 the gallery was not found in a scrolled Още. The 1.2.49 crawls of run 3 are named w30f49b_*
+# so that the later publish of run 2 does not overwrite them (w30f49_* of run 2 have the old harness).
+w30f49b_26 w30f49b_36x w30f50_26 w30f50_36x

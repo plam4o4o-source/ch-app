@@ -20,7 +20,7 @@
 #   w30o36x — 1.2.50 screenshots for the owner (light, then dark), loans with the demo sign-in of the 1.2.50 devDebug
 #   w30t36x — tablet 1600x2560 at 320 dpi, landscape: 1.2.50 screenshots, rotation on every main screen; 1.2.49 rotation
 #   w30u26 / w30u36x — upgrade 1.2.48 → 1.2.50 with data (bells, „Искам да прочета“): first launch, bells kept
-W30C_PARTS=" w30f49_26 w30f49_36x w30f50_26 w30f50_36x w30v49_26 w30v49_36x w30v50_26 w30v50_36x w30s26 w30s36x w30h36x w30o36x w30t36x w30u26 w30u36x "
+W30C_PARTS=" w30f49b_26 w30f49b_36x w30f49_26 w30f49_36x w30f50_26 w30f50_36x w30v49_26 w30v49_36x w30v50_26 w30v50_36x w30s26 w30s36x w30h36x w30o36x w30t36x w30u26 w30u36x "
 W20_PARTS="$W20_PARTS $W30C_PARTS"
 WY=$H_/w30c.py
 # 1.2.50: the catalogue controls are labelled chips („Най-подходящи ▾“ with the description „Подреждане: …“,
@@ -100,6 +100,23 @@ ready() {
   log "WARN: tab bar not reached"; return 1
 }
 hs_open() { has 'content-desc="(Лента за търсене|Search bar)"' && has "$RX_BACK"; }
+# Run 2: on API 26 the fast swipes of top_of() on Начало start on the Home search bar and are read as a tap — the
+# search opens, and the system Back key does not close it (hs_back), so the crawl of Начало / Моето saw the search.
+top_of() {
+  local i p
+  for i in 1 2 3 4; do sw_down 150; sleep 0.35; done
+  if [ "${SDK:-36}" -lt 29 ]; then
+    dump; if hs_open; then p=$(xy content-desc '=Назад|=Back' --maxy $((H/4))); [ -n "$p" ] && { echo "(top_of opened the Home search → its „Назад“ arrow)"; a input tap $p; sleep 1.5; for i in 1 2; do sw_down 300; sleep 0.4; done; }; fi
+  fi
+}
+# Run 1: Още was left scrolled down by the crawl, and open_gallery() only scrolls further down.
+open_gallery() {
+  local i p=""
+  ready; tab more; sleep 2.5; dims; top_of
+  for i in 1 2 3 4; do dump; p=$(xy text "$L_GALLERY"); [ -n "$p" ] && break; sw_up 300; sleep 1; done
+  [ -n "$p" ] || { log "WARN: Gallery not found in More"; debug_ui gallery; return 1; }
+  a input tap $p; sleep 1.5
+}
 hs_back() {  # $1 — label: the Home search opened, „12“ typed (system keyboard), then the system Back key one press at a time
   local k
   sec "HB-$1. The Home search and the system Back key ($CAND, API $SDK)"
@@ -151,7 +168,7 @@ cat_type() {  # $1 — query: typed with the test keyboard (no view, so nothing 
   ime_type "$1" 80; sleep $(( ${#1} / 8 + 6 ))
 }
 cat_clear() { dump; tap content-desc '=Изчисти|=Clear' >/dev/null && sleep 2; ime_use default; sleep 1; [ "$(ime_shown)" = mInputShown=true ] && back 1; }
-cat_rows() { python3 $FT crawl $OUT/ui.xml $(results_top) $((H*88/100)) 90 | head -${1:-4} | cut -f2 | tr '\n' '|' | cut -c1-400; }
+cat_rows() { python3 $FT crawl $OUT/ui.xml $(results_top) $((H*88/100)) 90 | cut -f2 | grep -vE '^(Всичко|Заглавие|Автор|Ключова дума|ISBN|Инв\. №|Инвентарен номер|Всички)$' | head -${1:-4} | tr '\n' '|' | cut -c1-400; }
 
 scrub_find() {  # → SCRUB="l t r b" (the alphabet scrubber); sorts by title when the default order has none
   dump; SCRUB=$(python3 $WY scrub $OUT/ui.xml)
@@ -198,7 +215,7 @@ cat_section() {  # the catalogue beyond fn_catalog: shelf, scrubber, grouped cop
     a input tap $(scrub_x) $(scrub_y М); sleep 3; cap c-06-scrub-tap-M 0; log "SCRUB tap М: top rows $(cat_rows 3)"
     scrub_drag tour/$CFG/c-07-scrub-drag-held В П; sleep 2; cap c-08-after-drag 0; log "SCRUB after the drag В→П: top rows $(cat_rows 3)"
     a input tap $(scrub_x) $(scrub_y Я); sleep 3; cap c-09-scrub-tap-YA 0; log "SCRUB tap Я: top rows $(cat_rows 3)"
-    a input tap $(scrub_x) $(scrub_y '#'); sleep 3; log "SCRUB tap #: top rows $(cat_rows 3)"
+    a input tap $(scrub_x) $(scrub_y '#'); sleep 3; cap c-09b-scrub-tap-hash 0; log "SCRUB tap # (the top letter): top rows $(cat_rows 3)"
     [ "$SORTED" = 1 ] && sort_pick '=Най-подходящи|=Relevance|=Best match' >/dev/null
   else log "SCRUBBER: none on the list ($CAND$( [ "$CAND" = 1.2.49 ] && echo ' — expected, the scrubber is new in 1.2.50'))"; fi
   cat_open; cat_type "Белият дома"; dump; cap c-10-grouped-search 0
@@ -354,6 +371,7 @@ part_w30f() {
   sec "F0. Tabs: Начало, Каталог, Моето, Новини, Още ($CAND)"
   for t in home catalog my news more; do ready >/dev/null; tab $t >/dev/null; sleep 4; cap tab-$t 0; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*30/100)) 400; cap tab-$t-2 1.5; top_of; done
   t_ok homesearch && hs_back $(echo $CAND | tr -d .)
+  w30_cfg fn
   t_ok crawl && crawl_section
   t_ok catalog && { sec "F2. Catalogue: Cyrillic search, clear, every sort order, filters ($CAND)"; fn_catalog; }
   t_ok catalog2 && cat_section
