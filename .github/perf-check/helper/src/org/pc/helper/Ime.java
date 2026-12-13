@@ -9,6 +9,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Base64;
 import android.util.Log;
+import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputConnection;
 import java.nio.charset.StandardCharsets;
 
@@ -17,6 +18,9 @@ import java.nio.charset.StandardCharsets;
  * Cyrillic. Commits the letters one by one to the focused field, as a keyboard does:
  *   am broadcast -a org.pc.helper.TYPE -p org.pc.helper --es b64 <UTF-8 text, base64> --ei delay 350
  *   am broadcast -a org.pc.helper.TYPE -p org.pc.helper --es del <N> --ei delay 300   (N × backspace)
+ *   am broadcast -a org.pc.helper.TYPE -p org.pc.helper --es action go                (debug/w30-check: the
+ *       keyboard's action key — performEditorAction with the field's own action, e.g. Search)
+ * ImeKb (debug/w30-check) is the same keyboard WITH a plain 280 dp tall view, so that it takes screen space.
  */
 public class Ime extends InputMethodService {
     private final Handler handler = new Handler(Looper.getMainLooper());
@@ -49,7 +53,17 @@ public class Ime extends InputMethodService {
         final int delay = i.getIntExtra("delay", 350);
         final String b64 = i.getStringExtra("b64");
         final String del = i.getStringExtra("del");
-        if (b64 != null) {
+        final String action = i.getStringExtra("action");
+        if (action != null) {
+            handler.post(() -> {
+                InputConnection ic = getCurrentInputConnection();
+                EditorInfo ei = getCurrentInputEditorInfo();
+                int id = ei != null ? (ei.imeOptions & EditorInfo.IME_MASK_ACTION) : EditorInfo.IME_ACTION_UNSPECIFIED;
+                if (id == EditorInfo.IME_ACTION_NONE || id == EditorInfo.IME_ACTION_UNSPECIFIED) id = EditorInfo.IME_ACTION_DONE;
+                boolean ok = ic != null && ic.performEditorAction(id);
+                Log.w("PCIME", "editor action " + id + " ok=" + ok + " field imeOptions=" + (ei != null ? ei.imeOptions : -1));
+            });
+        } else if (b64 != null) {
             final String text = new String(Base64.decode(b64, Base64.DEFAULT), StandardCharsets.UTF_8);
             final int[] cps = text.codePoints().toArray();
             for (int k = 0; k < cps.length; k++) {

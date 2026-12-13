@@ -1,0 +1,8 @@
+# Parts of the next run (one emulator job each); empty = publish the notes only.
+# v149-150check (1.2.49 = 9c441463, 1.2.50 = 28b78c0a, against 1.2.48 = 7d9670db):
+#   w30f* — crash crawl per candidate and API; w30v* — dark / font 1.3 / font 2.0 tours
+#   w30s* — insets with 3-button navigation, keyboard, double Back (1.2.48 → 1.2.49); w30h36x — holidays and dates
+#   w30o36x — owner screenshots of 1.2.50; w30t36x — tablet; w30u* — upgrade 1.2.48 → 1.2.50
+w30f49_26 w30f49_36x w30f50_26 w30f50_36x
+w30v49_26 w30v49_36x w30v50_26 w30v50_36x
+w30s26 w30s36x w30h36x w30o36x w30t36x w30u26 w30u36x

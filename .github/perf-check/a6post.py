@@ -29,10 +29,14 @@ if Image is not None:
                 sc = 0.5 if small else 0.6
                 if max(im.size) * sc < 700:
                     sc = 1.0
+                # debug/w30-check: the screenshots for the owner stay full size
+                own = rel.startswith('shots/owner') or '/owner/' in rel or rel == 'owner' or rel.startswith('owner')
+                if own:
+                    sc = 1.0
                 if sc < 1.0:
                     im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))))
                 q = p[:-4] + '.jpg'
-                im.save(q, quality=72, optimize=True)
+                im.save(q, quality=90 if own else 72, optimize=True)
                 saved += os.path.getsize(p) - os.path.getsize(q)
                 os.remove(p); n += 1
             except Exception as e:  # noqa: BLE001

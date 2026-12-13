@@ -1,27 +1,30 @@
-name: Emulator check of the 1.2.48 events hotfix (temporary)
-# TEMPORARY (branch debug/w29-check): emulator check of the events hotfix 70dfb4aa on claude/charming-rubin-3lzor2
-# (the 1.2.48 candidate) against release 1.2.47 = main 8ff0e84c. No app code is changed. Results go to the
-# emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
-# .github/perf-check/w29c.sh (new) and use the functions of the older files loaded by run.sh.
-# Runs ONLY on a push to debug/w29-check (or by hand). The jobs never fail the run: every job is continue-on-error
+name: Emulator check of the 1.2.49 and 1.2.50 candidates (temporary)
+# TEMPORARY (branch debug/w30-check): emulator check of the release candidates 1.2.49 = 9c441463 (wave30/integ) and
+# 1.2.50 = 28b78c0a (wave31/integ, contains 1.2.49) against release 1.2.48 = main 7d9670db. No app code is changed.
+# Results go to the emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
+# .github/perf-check/w30c.sh (new) and use the functions of the older files loaded by run.sh.
+# Runs ONLY on a push to debug/w30-check (or by hand). The jobs never fail the run: every job is continue-on-error
 # and a part that stops still uploads what it has.
-#   app.apk      — prodRelease (minified) x86_64 of NEW_REF, org.chyavorec.app, throwaway key, versionCode 2000800
-#   app-base.apk — prodRelease of BASE_REF (1.2.47), the SAME applicationId and key, versionCode 2000700, so that
-#                  `adb install -r app.apk` over it is a real update that keeps the data
-# Which parts run: .github/perf-check/w29c-parts.txt (empty — only the notes are published).
+#   app.apk       — prodRelease (minified) x86_64 of NEW_REF (1.2.50), org.chyavorec.app, throwaway key, versionCode 2001000
+#   app49.apk     — prodRelease of N49_REF (1.2.49), the same applicationId and key, versionCode 2000900
+#   app-base.apk  — prodRelease of BASE_REF (1.2.48), the same applicationId and key, versionCode 2000800, so that
+#                   `adb install -r` of a candidate over it is a real update that keeps the data
+#   app-dev.apk / app-dev49.apk — devDebug of 1.2.50 / 1.2.49 (org.chyavorec.app.dev, demo sign-in DEMO-0001)
+# Which parts run: .github/perf-check/w30c-parts.txt (empty — only the notes are published).
 on:
   push:
-    branches: [debug/w29-check]
+    branches: [debug/w30-check]
     paths: [.github/workflows/perf-check.yml, .github/perf-check/**]
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  NEW_REF: 70dfb4aafd73bf302ed32281f4339a8f1c295118
-  BASE_REF: 8ff0e84ccc197e08b1cfddb8f6672b5c82701ff7
-  VN_NEW: "1.2.48"
-  VC_NEW: "2000800"
-  V: v148check
+  NEW_REF: 28b78c0a3feef0f8ccaded23c66dc6fa1a5cc2a0
+  N49_REF: 9c441463a380d28776c9f12cb60bf6a08672ffb8
+  BASE_REF: 7d9670dbdf1e1a77dfc53ac5d23c670964beaf02
+  VN_NEW: "1.2.50"
+  VC_NEW: "2001000"
+  V: v149-150check
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -33,9 +36,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w29c-parts.txt)
+        name: Parts of this run (from w30c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w29c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w30c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -88,12 +91,15 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.48", vc: "2000800", suffix: "" }
-          - { app: base, vname: "1.2.47", vc: "2000700", suffix: "" }
+          - { app: new, vname: "1.2.50", vc: "2001000", suffix: "" }
+          - { app: n49, vname: "1.2.49", vc: "2000900", suffix: "" }
+          - { app: base, vname: "1.2.48", vc: "2000800", suffix: "" }
+          - { app: dev, vname: "1.2.50", vc: "1", suffix: "" }
+          - { app: dev49, vname: "1.2.49", vc: "1", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ (matrix.app == 'base' || matrix.app == 'baseupd') && env.BASE_REF || env.NEW_REF }}
+          ref: ${{ matrix.app == 'base' && env.BASE_REF || ((matrix.app == 'n49' || matrix.app == 'dev49') && env.N49_REF || env.NEW_REF) }}
       - uses: actions/checkout@v7
         with:
           path: harness
@@ -115,7 +121,7 @@ jobs:
           java-version: "25"
       - uses: gradle/actions/setup-gradle@v6
       - name: prodRelease with x86_64 added, optional applicationId suffix (emulator only, not committed)
-        if: matrix.app != 'dev'
+        if: matrix.app != 'dev' && matrix.app != 'dev49'
         run: |
           sed -i 's|^val releaseAbis = listOf("arm64-v8a", "armeabi-v7a")$|val releaseAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64") // TEMPORARY|' app/build.gradle.kts
           grep -nE '^val releaseAbis' app/build.gradle.kts
@@ -127,10 +133,12 @@ jobs:
           export SIGNING_STORE_FILE="$K/t.jks" SIGNING_STORE_PASSWORD="$P" SIGNING_KEY_ALIAS=t SIGNING_KEY_PASSWORD="$P" VERSION_CODE=${{ matrix.vc }}
           M="the real one (releases/latest)"
           if [ ${{ matrix.app }} = local ]; then export UPDATE_MANIFEST_URL=https://10.0.2.2:8443/update.json; M="$UPDATE_MANIFEST_URL (local test server)"; fi
-          ./gradlew --no-daemon assembleProdRelease || { echo "first attempt failed; once more"; sleep 90; ./gradlew --no-daemon assembleProdRelease; } || { echo "second attempt failed (network?); a third time"; sleep 180; ./gradlew --no-daemon assembleProdRelease; }
+          # Maven Central sometimes answers 429: the dependency download is retried (up to 4 attempts, longer pauses)
+          ./gradlew --no-daemon assembleProdRelease || { echo "first attempt failed; once more"; sleep 90; ./gradlew --no-daemon assembleProdRelease; } || { echo "second attempt failed (network?); a third time"; sleep 180; ./gradlew --no-daemon assembleProdRelease; } || { echo "third attempt failed; a last one"; sleep 300; ./gradlew --no-daemon assembleProdRelease; }
           mkdir -p dist
           case ${{ matrix.app }} in
             new) O=app.apk; R=apk-ref.txt; MP=app-mapping.txt;;
+            n49) O=app49.apk; R=apk49-ref.txt; MP=app49-mapping.txt;;
             base) O=app-base.apk; R=apk-base-ref.txt; MP=app-base-mapping.txt;;
             baseupd) O=app-base-upd.apk; R=apk-base-upd-ref.txt; MP=app-base-upd-mapping.txt;;
             local) O=app-new-upd-local.apk; R=apk-new-upd-local-ref.txt; MP=app-new-upd-local-mapping.txt;;
@@ -166,13 +174,14 @@ jobs:
           EOF
           cat dist/apk-content.txt
       - name: devDebug (demo data, shared debug keystore)
-        if: matrix.app == 'dev'
+        if: matrix.app == 'dev' || matrix.app == 'dev49'
         run: |
           mkdir -p ~/.android; cp "$RUNNER_TEMP/key/debug.keystore" ~/.android/debug.keystore
-          ./gradlew --no-daemon assembleDevDebug || { echo "first attempt failed; once more"; sleep 60; ./gradlew --no-daemon assembleDevDebug; }
+          ./gradlew --no-daemon assembleDevDebug || { echo "first attempt failed; once more"; sleep 90; ./gradlew --no-daemon assembleDevDebug; } || { echo "second attempt failed; a third time"; sleep 180; ./gradlew --no-daemon assembleDevDebug; } || { echo "third attempt failed; a last one"; sleep 300; ./gradlew --no-daemon assembleDevDebug; }
           mkdir -p dist
-          cp app/build/outputs/apk/dev/debug/app-dev-debug.apk dist/app-dev.apk
-          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key)" > dist/apk-dev-ref.txt
+          case ${{ matrix.app }} in dev) O=app-dev.apk; R=apk-dev-ref.txt;; dev49) O=app-dev49.apk; R=apk-dev49-ref.txt;; esac
+          cp app/build/outputs/apk/dev/debug/app-dev-debug.apk dist/$O
+          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key)" > dist/$R
           ls -l dist
       - uses: actions/upload-artifact@v7
         with:
@@ -208,6 +217,13 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+          # the parts of 1.2.49 test app49.apk as app.apk (and its mapping); w30h uses the 1.2.49 devDebug
+          case "${{ matrix.part }}" in w30f49*|w30v49*|w30s*|w30h*)
+            if [ -f app49.apk ]; then cp app49.apk app.apk; cp apk49-ref.txt apk-ref.txt; cp app49-mapping.txt app-mapping.txt 2>/dev/null || true; echo "1.2.49 as app.apk"; else echo "app49.apk MISSING"; fi;;
+          esac
+          case "${{ matrix.part }}" in w30h*)
+            if [ -f app-dev49.apk ]; then cp app-dev49.apk app-dev.apk; cp apk-dev49-ref.txt apk-dev-ref.txt; else rm -f app-dev.apk; fi;;
+          esac
           ls -l *.apk || true; cat apk-*.txt | cut -c1-200 || true; ls -l dm dm-base 2>&1 | head || true
           python3 -c "import PIL, numpy, cv2" 2>/dev/null && command -v ffmpeg || { sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq python3-pil python3-numpy python3-opencv ffmpeg >/dev/null 2>&1; }
           python3 -c "import PIL; print('PIL', PIL.__version__)"; command -v ffmpeg
@@ -245,7 +261,7 @@ jobs:
           python3 .github/perf-check/a6.py crashes $O/logcat-all.txt $O/crashes.txt | tee -a $O/summary.txt || true
           RT=$(ls $ANDROID_HOME/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
           if [ -n "$RT" ] && [ -s app-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-mapping.txt $O/crashes.txt > $O/crashes-retraced.txt 2>&1 || true; fi
-          if [ -n "$RT" ] && [ -s app-base-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-base-mapping.txt $O/crashes.txt > $O/crashes-retraced-base-1.2.47.txt 2>&1 || true; fi
+          if [ -n "$RT" ] && [ -s app-base-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-base-mapping.txt $O/crashes.txt > $O/crashes-retraced-base-1.2.48.txt 2>&1 || true; fi
           # ANR traces of the app (if any) for the record
           grep -E 'ANR in org\.chyavorec' -A12 $O/logcat-all.txt | head -80 > $O/anr-app.txt || true
           [ -s $O/anr-app.txt ] || rm -f $O/anr-app.txt
@@ -314,7 +330,7 @@ jobs:
               [ -s "$W/apks/apk-content.txt" ] && cp "$W/apks/apk-content.txt" "$V/size/apk-content.txt"
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (NEW ${NEW_REF:0:8}, BASE ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (1.2.50 ${NEW_REF:0:8}, 1.2.49 ${N49_REF:0:8}, BASE 1.2.48 ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -324,13 +340,13 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Check of the 1.2.48 events hotfix (${NEW_REF:0:8}) against 1.2.47 (${BASE_REF:0:8})"
+              echo "# Check of the 1.2.49 (${N49_REF:0:8}) and 1.2.50 (${NEW_REF:0:8}) candidates against 1.2.48 (${BASE_REF:0:8})"
               echo
-              cat "$W/.github/perf-check/w29c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w30c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
-              echo "debug/w29-check (runs in runs.txt, latest $RUN @ $SRC). google_apis x86_64, -gpu swangle_indirect (software GPU); part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG, scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), state/<step>/ (DB, WorkManager, prefs, cache listing), events-*.txt (the collected list rows), shots/, a11y/ (uiautomator dumps), crashes*.txt."
+              echo "debug/w30-check (runs in runs.txt, latest $RUN @ $SRC). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build)."
               echo; echo "| part | status |"; echo "|---|---|"
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
@@ -343,7 +359,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.48 events hotfix check (${NEW_REF:0:8}) against 1.2.47: upgrade path (bells, pinned shortcuts), the per-year calendar, clock changes, the „Събития“ switch; API 26/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.49 (${N49_REF:0:8}) and 1.2.50 (${NEW_REF:0:8}) candidates against 1.2.48: crash crawl, insets / keyboard / double Back, holidays, dates, the new design (owner screenshots), tablet, upgrade 1.2.48 → 1.2.50; API 26/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }

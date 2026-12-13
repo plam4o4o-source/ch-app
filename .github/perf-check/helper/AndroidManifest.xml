@@ -56,6 +56,14 @@
             </intent-filter>
             <meta-data android:name="android.view.im" android:resource="@xml/method" />
         </service>
+        <!-- debug/w30-check: the same test keyboard WITH a 280 dp view (it takes screen space like a real one) -->
+        <service android:name=".ImeKb" android:exported="true" android:label="PC IME KB"
+            android:permission="android.permission.BIND_INPUT_METHOD">
+            <intent-filter>
+                <action android:name="android.view.InputMethod" />
+            </intent-filter>
+            <meta-data android:name="android.view.im" android:resource="@xml/method" />
+        </service>
         <receiver android:name=".Cmd" android:exported="true">
             <intent-filter>
                 <action android:name="org.pc.helper.LOCALE" />
