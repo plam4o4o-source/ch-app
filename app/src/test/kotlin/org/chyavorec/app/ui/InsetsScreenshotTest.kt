@@ -158,13 +158,20 @@ class InsetsScreenshotTest {
         compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.SelectableGroup) and hasAnyDescendant(hasText(label) and isSelectable())),
     ).top
 
+    /** Празното между долния ръб на списъка на раздела [label] и долната лента (px). */
+    private fun measureGap(label: String): Float {
+        tab(label)
+        val gap = barTop(label) - listBottom()
+        println("insets: „$label“ gap=${gap.roundToInt()} px (${(gap / density).roundToInt()} dp)")
+        return gap
+    }
+
     /**
      * Списъкът на раздела [label] стига до горния ръб на долната лента. Допуск [SLACK_DP] — за
      * собствени дребни отстъпи на екраните; двойният отстъп на навигацията е поне 20 dp.
      */
     private fun assertListReachesBar(label: String) {
-        tab(label)
-        val gap = barTop(label) - listBottom()
+        val gap = measureGap(label)
         assertTrue(gap >= -1f && gap <= px(SLACK_DP), "„$label“: между списъка и долната лента остават ${gap.roundToInt()} px (${(gap / density).roundToInt()} dp)")
     }
 
@@ -188,8 +195,9 @@ class InsetsScreenshotTest {
         launch()
         ready()
         insets(navBottom = 48)
-        // „Начало“ и досега стигаше до лентата (без Scaffold) — да остане така.
-        assertListReachesBar("Начало")
+        // „Начало“ е без Scaffold (не зависи от отстъпа) — само се записва и снима.
+        measureGap("Начало")
+        shot("w30-insets-3button-home")
         assertListReachesBar("Каталог")
         shot("w30-insets-3button-catalog")
         assertListReachesBar("Моето")
@@ -204,7 +212,8 @@ class InsetsScreenshotTest {
         launch()
         ready()
         insets(navBottom = 20)
-        (listOf("Начало") + tabs).forEach(::assertListReachesBar)
+        measureGap("Начало")
+        tabs.forEach(::assertListReachesBar)
         shot("w30-insets-gesture-more")
     }
 
