@@ -18,7 +18,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.test.ComposeUiTestConfig
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.performSemanticsAction
@@ -40,9 +39,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -87,8 +84,9 @@ import java.time.Instant
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = Application::class, qualifiers = "bg-w411dp-h891dp-xxhdpi")
 class CatalogListScreenshotTest {
-    @OptIn(ExperimentalCoroutinesApi::class)
-    @get:Rule val compose = createComposeRule(ComposeUiTestConfig(effectContext = UnconfinedTestDispatcher()))
+    // Ефектите — по обичайния ред (не UnconfinedTestDispatcher): скокът на показалеца превърта списъка
+    // от ефект, а незабавно продължен ефект би превъртал по средата на измерването на кадъра.
+    @get:Rule val compose = createComposeRule()
     private val server = MockWebServer()
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
 
@@ -329,7 +327,8 @@ class CatalogListScreenshotTest {
         System.err.println("W31 copiesOpenTheBook: въведено")
         waitFor("Хайтов, Николай")
         waitFor("3 екземпляра · 2 на рафта")
-        compose.onAllNodes(hasText("Козият рог") and hasClickAction()).onFirst().performClick()
+        // Редът (с автора), не предложението „Козият рог“ под полето.
+        compose.onAllNodes(hasText("Хайтов, Николай") and hasClickAction()).onFirst().performClick()
         waitFor("Сигнатура")
         shot("w31-ekzemplyari-book")
     }
