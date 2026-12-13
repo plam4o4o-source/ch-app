@@ -1,39 +1,41 @@
-name: Emulator check of wave 27 and the 1.2.46 fixes (temporary)
-# TEMPORARY (branch debug/w27-check): emulator check of the merged wave 27 (b6584400 on claude/charming-rubin-3lzor2,
-# the 1.2.46 candidate) against main c71e82e8 (release 1.2.45). No app code is changed. Results go to the
+name: Emulator check of the 1.2.48 events hotfix (temporary)
+# TEMPORARY (branch debug/w29-check): emulator check of the events hotfix 70dfb4aa on claude/charming-rubin-3lzor2
+# (the 1.2.48 candidate) against release 1.2.47 = main 8ff0e84c. No app code is changed. Results go to the
 # emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
-# .github/perf-check/w27c.sh (new) and use the functions of the older files loaded by run.sh.
-# Runs ONLY on a push to debug/w27-check (or by hand). The jobs never fail the run: every step that can fail is
-# continue-on-error and a part that stops still uploads what it has.
-#   app.apk      — prodRelease (minified) x86_64 of NEW_REF, org.chyavorec.app, throwaway key
-#   app-base.apk — prodRelease of BASE_REF (1.2.45) as org.chyavorec.app.b (A/B in one emulator run)
-# Which parts run: .github/perf-check/w27c-parts.txt (empty — only the notes are published).
+# .github/perf-check/w29c.sh (new) and use the functions of the older files loaded by run.sh.
+# Runs ONLY on a push to debug/w29-check (or by hand). The jobs never fail the run: every job is continue-on-error
+# and a part that stops still uploads what it has.
+#   app.apk      — prodRelease (minified) x86_64 of NEW_REF, org.chyavorec.app, throwaway key, versionCode 2000800
+#   app-base.apk — prodRelease of BASE_REF (1.2.47), the SAME applicationId and key, versionCode 2000700, so that
+#                  `adb install -r app.apk` over it is a real update that keeps the data
+# Which parts run: .github/perf-check/w29c-parts.txt (empty — only the notes are published).
 on:
   push:
-    branches: [debug/w27-check]
+    branches: [debug/w29-check]
     paths: [.github/workflows/perf-check.yml, .github/perf-check/**]
   workflow_dispatch:
 permissions:
   contents: read
 env:
-  NEW_REF: 323bc628749aacd8e63b5ddd8cf7f8af2e865c93
-  BASE_REF: c71e82e8ad033b95945e9ac4321728838f8da01d
-  VN_NEW: "1.2.46"
-  VC_NEW: "2000600"
-  V: v146fix
+  NEW_REF: 70dfb4aafd73bf302ed32281f4339a8f1c295118
+  BASE_REF: 8ff0e84ccc197e08b1cfddb8f6672b5c82701ff7
+  VN_NEW: "1.2.48"
+  VC_NEW: "2000800"
+  V: v148check
 jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    continue-on-error: true
     outputs:
       parts: ${{ steps.p.outputs.parts }}
       any: ${{ steps.p.outputs.any }}
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w27c-parts.txt)
+        name: Parts of this run (from w29c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w27c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w29c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -86,8 +88,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.46", vc: "2000600", suffix: "" }
-          - { app: base, vname: "1.2.45", vc: "2000500", suffix: ".b" }
+          - { app: new, vname: "1.2.48", vc: "2000800", suffix: "" }
+          - { app: base, vname: "1.2.47", vc: "2000700", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -186,7 +188,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # API 33 google_apis x86_64, -gpu swangle_indirect; part names ending in 36x and c36 — API 36; in 28 / 26 — API 28 / 26.
+        # google_apis x86_64, -gpu swangle_indirect; part names ending in 36x — API 36; in 26 — API 26 (otherwise 33).
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     steps:
       - uses: actions/checkout@v7
@@ -243,6 +245,10 @@ jobs:
           python3 .github/perf-check/a6.py crashes $O/logcat-all.txt $O/crashes.txt | tee -a $O/summary.txt || true
           RT=$(ls $ANDROID_HOME/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
           if [ -n "$RT" ] && [ -s app-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-mapping.txt $O/crashes.txt > $O/crashes-retraced.txt 2>&1 || true; fi
+          if [ -n "$RT" ] && [ -s app-base-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-base-mapping.txt $O/crashes.txt > $O/crashes-retraced-base-1.2.47.txt 2>&1 || true; fi
+          # ANR traces of the app (if any) for the record
+          grep -E 'ANR in org\.chyavorec' -A12 $O/logcat-all.txt | head -80 > $O/anr-app.txt || true
+          [ -s $O/anr-app.txt ] || rm -f $O/anr-app.txt
           grep -E ' StrictMode| ANR in |FATAL EXCEPTION|Process: org\.chyavorec' $O/logcat-all.txt | cut -c1-300 | head -200 > $O/logcat-strict-anr-fatal.txt || true
           python3 .github/perf-check/a6post.py $O || true
           du -sh $O; find $O -type f | wc -l
@@ -318,13 +324,13 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Fix check of the 1.2.46 candidate (${NEW_REF:0:8}): the regex crashes and the tablet want-to-read pane"
+              echo "# Check of the 1.2.48 events hotfix (${NEW_REF:0:8}) against 1.2.47 (${BASE_REF:0:8})"
               echo
-              cat "$W/.github/perf-check/w27c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w29c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
-              echo "debug/w27-check (runs in runs.txt, latest $RUN @ $SRC). API 33 google_apis x86_64, -gpu swangle_indirect (software GPU) unless the part name ends in 36x (API 36). Screenshots are JPEG, scaled down; sheets/ = contact sheets; frames/ = frames of screen recordings. The wave 27 check: [../v146check/index.md](../v146check/index.md)."
+              echo "debug/w29-check (runs in runs.txt, latest $RUN @ $SRC). google_apis x86_64, -gpu swangle_indirect (software GPU); part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG, scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), state/<step>/ (DB, WorkManager, prefs, cache listing), events-*.txt (the collected list rows), shots/, a11y/ (uiautomator dumps), crashes*.txt."
               echo; echo "| part | status |"; echo "|---|---|"
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
@@ -337,7 +343,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.46 fix check (${NEW_REF:0:8}): quick answers, „Стани член“ validation, tablet want-to-read grid; API 33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.48 events hotfix check (${NEW_REF:0:8}) against 1.2.47: upgrade path (bells, pinned shortcuts), the per-year calendar, clock changes, the „Събития“ switch; API 26/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }

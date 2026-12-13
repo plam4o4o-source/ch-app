@@ -1,0 +1,6 @@
+# Parts of the next run (one emulator job each); empty = publish the notes only.
+# v148check (70dfb4aa, the 1.2.48 events hotfix, against 1.2.47 = 8ff0e84c):
+#   w29u26 / w29u36x — upgrade 1.2.47 → candidate (bells, pinned shortcuts, cache), events list / calendar / leaves,
+#                      Home and the widget, the clock at 21 Dec 2026 and 1 Jan 2027
+#   w29n26 / w29n36x — Settings › Известия › „Събития“ with the bell: snackbar „Включи“, reminder off / on
+w29u26 w29u36x w29n26 w29n36x
