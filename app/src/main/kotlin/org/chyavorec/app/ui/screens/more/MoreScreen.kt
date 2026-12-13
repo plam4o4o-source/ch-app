@@ -217,7 +217,7 @@ private fun QuickCell(entry: MoreEntry, isSelected: Boolean, index: Int, modifie
         Text(
             entry.title, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center,
             color = if (isSelected) cs.onSecondaryContainer else cs.onSurface,
-            maxLines = 2, overflow = TextOverflow.Ellipsis,
+            maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
         )
     }
 }
@@ -264,12 +264,13 @@ private fun EntryRow(entry: MoreEntry, isSelected: Boolean, shape: RoundedCorner
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
             val ink = if (isSelected) cs.onSecondaryContainer else cs.onSurface
-            Text(entry.title, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            // На цялата ширина: едноредов текст с многоточие иначе е по-тесен от абзаца си (и се брои за отрязан).
+            Text(entry.title, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
             entry.subtitle?.let {
                 Text(
                     it, style = MaterialTheme.typography.bodySmall,
                     color = if (isSelected) cs.onSecondaryContainer else cs.onSurfaceVariant,
-                    maxLines = 3, overflow = TextOverflow.Ellipsis,
+                    maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
                 )
             }
         }
