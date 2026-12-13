@@ -1,19 +1,24 @@
 A11Y join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'test@ Имейл (ако имаш)' 347x5dp
 A11Y join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Индивидуално — спомагателен чл' 347x31dp
-A11Y join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
-   SMALL: 'Народни танци' 148x19dp; '„Яворски хлапета“' 173x19dp
+   SMALL: 'Индивидуално — спомагателен чл' 347x17dp
+A11Y join2/52-minor: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: EditText@[84,2259][996,2274]
+   SMALL: 'Тест Тестов Тестов' 347x19dp; '' 347x6dp
 A11Y join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
-   SMALL: 'Тест Тестов Тестов' 347x46dp; 'Клубове и кръжоци' 175x37dp; 'Доброволчество' 160x37dp
-A11Y join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   SMALL: 'Тест Тестов Тестов' 347x36dp; 'Клубове и кръжоци' 175x47dp; 'Доброволчество' 160x47dp
+A11Y join2/54-minor-parent: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Библиотека' 123x42dp; 'Фолклорна група' 157x42dp
 A11Y join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'test@ Имейл (ако имаш)' 347x5dp
-A11Y join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y join2/62-dark-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
-   SMALL: 'Тест Тестов Тестов' 347x2dp; 'Клубове и кръжоци' 175x40dp; 'Доброволчество' 160x40dp
-A11Y join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Политика за поверителност' 244x27dp
+A11Y join2/61-dark-1: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Родител Тестов Име на родител ' 347x1dp
+A11Y join2/62-dark-2: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: EditText@[84,2220][996,2274]
+   SMALL: 'Тест Тестов Тестов' 347x4dp; '' 347x21dp
+A11Y join2/63-dark-3: targets=15 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[42,2253][1038,2274]
+   SMALL: '' 379x8dp
 A11Y join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y join2/s-02-typed: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y join2/s-03-result: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

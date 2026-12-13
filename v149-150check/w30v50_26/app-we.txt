@@ -1,8 +1,7 @@
-APP W/E lines (pids ['5071', '6141', '12918', '19253']): 450 in 90 groups
+APP W/E lines (pids ['5436', '6246', '12952', '19210']): 446 in 89 groups
       11  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
       10  E/ResourceType: Style contains key with bad entry: #
       10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       6  E/eglCodecCommon: glUtilsParamSize: unknow param #
        6  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
        6  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
        6  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
@@ -15,8 +14,6 @@ APP W/E lines (pids ['5071', '6141', '12918', '19253']): 450 in 90 groups
        6  W/BasicSecureTextField: 	at p#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
        6  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
        6  W/GoogleApiManager: The service for z# is not available: mx#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
-       5  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
-       5  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
        5  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        5  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        5  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
@@ -39,3 +36,6 @@ APP W/E lines (pids ['5071', '6141', '12918', '19253']): 450 in 90 groups
        5  W/BasicSecureTextField: 	at pw#.B(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
        5  W/BasicSecureTextField: 	at j#.m(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
        5  W/BasicSecureTextField: 	at e#.V(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at fa#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at g#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       5  W/BasicSecureTextField: 	at u#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)

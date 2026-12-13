@@ -1,27 +1,28 @@
-app pids seen: ['5071', '6141', '12918', '19253']
+app pids seen: ['5436', '6246', '12952', '19210']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 5
-   skipped-frames events=5 max=48 total=196
-   12-13 21:27:10.036  6141  6141 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
-   12-13 21:40:31.931 12918 12918 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
-   12-13 21:44:26.667 12918 12918 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
-   12-13 21:52:58.432 19253 19253 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
-   12-13 21:56:50.692 19253 19253 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Skipped: 6
+   skipped-frames events=6 max=45 total=225
+   12-13 22:20:17.596  5436  5436 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-13 22:21:23.934  6246  6246 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-13 22:34:37.988 12952 12952 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-13 22:38:32.223 12952 12952 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-13 22:46:53.116 19210 19210 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-13 22:46:53.740 19210 19210 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-13 21:25:57.369  4894  4894 I PERFCHECK: w30c
-   12-13 21:26:00.356  5061  5061 I PERFCHECK: section: W. First launch and warm-up
-   12-13 21:26:35.429  5847  5847 I PERFCHECK: section: V1. Dark theme 1.2.50
-   12-13 21:27:07.646  1623  4281 I ActivityManager: Killing 5071:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
-   12-13 21:27:18.706  6256  6256 I PERFCHECK: section: T-dark. All screens 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
-   12-13 21:40:27.240 12831 12831 I PERFCHECK: section: V2. Font scale 2.0 1.2.50
-   12-13 21:40:29.309  1623  3771 I ActivityManager: Killing 6141:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
-   12-13 21:40:40.441 13060 13060 I PERFCHECK: section: T-font200. All screens 1080x2400 px, density 420, font_scale 2.0, night no, app locale , rotation 0
-   12-13 21:52:53.926 19181 19181 I PERFCHECK: section: V3. Font scale 1.3 1.2.50
-   12-13 21:52:55.971  1623  4667 I ActivityManager: Killing 12918:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
-   12-13 21:53:07.152 19383 19383 I PERFCHECK: section: T-font130. All screens 1080x2400 px, density 420, font_scale 1.3, night no, app locale , rotation 0
-   12-13 22:05:23.309 25502 25502 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-13 22:05:38.519 25543 25543 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-13 22:20:13.359  5272  5272 I PERFCHECK: w30c
+   12-13 22:20:16.121  5429  5429 I PERFCHECK: section: W. First launch and warm-up
+   12-13 22:20:48.384  5949  5949 I PERFCHECK: section: V1. Dark theme 1.2.50
+   12-13 22:21:21.386  1654  1839 I ActivityManager: Killing 5436:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-13 22:21:32.732  6368  6368 I PERFCHECK: section: T-dark. All screens 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
+   12-13 22:34:33.395 12855 12855 I PERFCHECK: section: V2. Font scale 2.0 1.2.50
+   12-13 22:34:35.455  1654  2077 I ActivityManager: Killing 6246:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-13 22:34:45.476 13087 13087 I PERFCHECK: section: T-font200. All screens 1080x2400 px, density 420, font_scale 2.0, night no, app locale , rotation 0
+   12-13 22:46:49.147 19128 19128 I PERFCHECK: section: V3. Font scale 1.3 1.2.50
+   12-13 22:46:51.200  1654  2077 I ActivityManager: Killing 12952:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-13 22:47:02.452 19340 19340 I PERFCHECK: section: T-font130. All screens 1080x2400 px, density 420, font_scale 1.3, night no, app locale , rotation 0
+   12-13 22:59:10.810 25329 25329 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-13 22:59:26.013 25368 25368 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

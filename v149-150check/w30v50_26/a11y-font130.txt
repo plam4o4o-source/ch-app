@@ -1,12 +1,10 @@
-A11Y font130/01-home: targets=12 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-   MISSING: View@[42,1897][540,2064]; View@[540,1897][1038,2064]
-A11Y font130/01b-home-2: targets=13 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   MISSING: View@[1030,1544][1080,1842]
-   SMALL: 'Към каталога' 164x19dp
-A11Y font130/01c-home-3: targets=20 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
-   MISSING: View@[1030,555][1080,853]
-   SMALL: 'Пътят на пътя' 116x21dp; 'Огънят на здрача' 116x21dp; 'Дъхът на любовта' 116x21dp
-A11Y font130/01d-home-4: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y font130/01-home: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y font130/01b-home-2: targets=14 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[1030,1870][1080,2064]
+A11Y font130/01c-home-3: targets=17 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[126,0][954,8]; View@[1030,876][1080,1174]
+A11Y font130/01d-home-4: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[1030,0][1080,40]
 A11Y font130/01e-search-12: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Покажи всички (9)' 202x24dp
 A11Y font130/02-catalog: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
@@ -35,8 +33,9 @@ A11Y font130/11b-event-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)
 A11Y font130/11c-event-share: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y font130/12-more: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Старият вестник' 379x17dp
-A11Y font130/12b-more-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
-   SMALL: 'Галерия Снимки от сайта' 379x41dp; 'Добави на началния екран' 379x27dp
+A11Y font130/12b-more-2: targets=16 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[42,231][1038,238]; View@[42,2045][1038,2064]
+   SMALL: '' 379x3dp; '' 379x7dp
 A11Y font130/13-gallery: targets=7 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
    MISSING: View@[42,1881][524,2274]; View@[556,1881][1038,2274]
 A11Y font130/14-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
@@ -49,10 +48,9 @@ A11Y font130/17b-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<4
 A11Y font130/18-settings: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Сезонни украси' 379x17dp
 A11Y font130/18b-settings-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Добави уиджета „Читалище Яворе' 379x21dp
-A11Y font130/18c-settings-3: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Празници, сезони и обичаи: поз' 379x32dp
-A11Y font130/18d-settings-4: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   SMALL: 'Добави уиджета „Читалище Яворе' 379x14dp
+A11Y font130/18c-settings-3: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y font130/18d-settings-4: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y font130/18e-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y font130/18f-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y font130/18g-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
@@ -72,7 +70,8 @@ A11Y font130/x-scrub-K: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=
 A11Y font130/x-book-off-shelf: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y font130/x-book-off-shelf-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=1
    SAME-LABEL: 'Всички' x2
-   SMALL: 'Сигнатура' 93x2dp
+   SMALL: 'Сигнатура' 93x6dp
 A11Y font130/x-book-grouped: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y font130/x-contacts-hours: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y font130/x-contacts-hours: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Покажи читалището на картата К' 181x19dp; 'Отвори сайта на читалището Сай' 181x19dp
 A11Y font130/x-search-screen: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

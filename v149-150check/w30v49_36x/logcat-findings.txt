@@ -1,48 +1,48 @@
-app pids seen: ['4129', '5119', '11313', '16778']
+app pids seen: ['4370', '5324', '11555', '17276']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 52
-   skipped-frames events=52 max=131 total=2222
-   12-13 21:25:55.270  4129  4129 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-13 21:25:57.708  4129  4129 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
-   12-13 21:25:58.719  4129  4129 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
-   12-13 21:25:59.727  4129  4129 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
-   12-13 21:26:00.726  4129  4129 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-   12-13 21:26:02.108  4129  4129 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
-   12-13 21:26:09.734  4129  4129 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
-   12-13 21:26:35.585  4129  4129 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
-   12-13 21:26:42.285  4129  4129 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
-   12-13 21:27:02.339  5119  5119 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
-   12-13 21:27:03.252  5119  5119 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
-   12-13 21:27:03.796  5119  5119 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-== Davey: 140
-   davey events=140 max=2610ms median=897ms
-   12-13 21:25:57.838  4129  4137 I HWUI    : Davey! duration=1150ms; Flags=1, FrameTimelineVsyncId=6304, IntendedVsync=103300032750, Vsync=103500032742, InputEventId=0, HandleInputStart=103512824422, AnimationStart=103512825721, PerformTraver
-   12-13 21:25:58.825  4129  4210 I HWUI    : Davey! duration=978ms; Flags=0, FrameTimelineVsyncId=6386, IntendedVsync=104500032702, Vsync=104533366034, InputEventId=0, HandleInputStart=104539423326, AnimationStart=104539423740, PerformTravers
-   12-13 21:25:59.758  4129  4138 I HWUI    : Davey! duration=1722ms; Flags=0, FrameTimelineVsyncId=6429, IntendedVsync=104566699366, Vsync=105483365996, InputEventId=0, HandleInputStart=105496280892, AnimationStart=105496281845, PerformTraver
-   12-13 21:26:00.528  4129  4138 I HWUI    : Davey! duration=1047ms; Flags=0, FrameTimelineVsyncId=6494, IntendedVsync=105500032662, Vsync=105666699322, InputEventId=0, HandleInputStart=105677157931, AnimationStart=105677158808, PerformTraver
-   12-13 21:26:00.958  4129  4219 I HWUI    : Davey! duration=1605ms; Flags=0, FrameTimelineVsyncId=6510, IntendedVsync=105683365988, Vsync=106500032622, InputEventId=0, HandleInputStart=106501611965, AnimationStart=106501612426, PerformTraver
-   12-13 21:26:01.318  4129  4219 I HWUI    : Davey! duration=1063ms; Flags=0, FrameTimelineVsyncId=6664, IntendedVsync=106516699288, Vsync=106966699270, InputEventId=0, HandleInputStart=106979691996, AnimationStart=106979693043, PerformTraver
-   12-13 21:26:01.792  4129  4219 I HWUI    : Davey! duration=1186ms; Flags=0, FrameTimelineVsyncId=6725, IntendedVsync=106983365936, Vsync=107500032582, InputEventId=0, HandleInputStart=107503080118, AnimationStart=107503081212, PerformTraver
-   12-13 21:26:02.246  4129  4219 I HWUI    : Davey! duration=1129ms; Flags=0, FrameTimelineVsyncId=6777, IntendedVsync=107516699248, Vsync=107783365904, InputEventId=0, HandleInputStart=107785981880, AnimationStart=107785982476, PerformTraver
-   12-13 21:26:02.854  4129  4219 I HWUI    : Davey! duration=1056ms; Flags=0, FrameTimelineVsyncId=6829, IntendedVsync=108166699222, Vsync=108866699194, InputEventId=0, HandleInputStart=108883009583, AnimationStart=108883010442, PerformTraver
-   12-13 21:26:09.943  4129  4137 I HWUI    : Davey! duration=1117ms; Flags=0, FrameTimelineVsyncId=7563, IntendedVsync=115316698936, Vsync=115450032264, InputEventId=0, HandleInputStart=115456507674, AnimationStart=115456508220, PerformTraver
-   12-13 21:26:10.207  4129  4137 I HWUI    : Davey! duration=1330ms; Flags=0, FrameTimelineVsyncId=7585, IntendedVsync=115466698930, Vsync=116500032222, InputEventId=0, HandleInputStart=116508476102, AnimationStart=116508476655, PerformTraver
-   12-13 21:26:11.240  4129  4179 I HWUI    : Davey! duration=737ms; Flags=0, FrameTimelineVsyncId=7807, IntendedVsync=116933365538, Vsync=117116698864, InputEventId=0, HandleInputStart=117132771624, AnimationStart=117132772575, PerformTravers
+== Skipped: 35
+   skipped-frames events=35 max=102 total=1565
+   12-13 22:20:21.476  4370  4370 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-13 22:20:23.226  4370  4370 I Choreographer: Skipped 101 frames!  The application may be doing too much work on its main thread.
+   12-13 22:20:33.354  4370  4370 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-13 22:20:55.039  4370  4370 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+   12-13 22:20:56.108  4370  4370 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-13 22:21:24.107  5324  5324 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-13 22:21:25.218  5324  5324 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-13 22:22:29.880  5324  5324 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-13 22:22:34.393  5324  5324 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-13 22:22:43.660  5324  5324 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+   12-13 22:22:45.044  5324  5324 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+   12-13 22:27:07.647  5324  5324 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 106
+   davey events=106 max=2498ms median=838ms
+   12-13 22:20:21.542  4370  4421 I HWUI    : Davey! duration=909ms; Flags=1, FrameTimelineVsyncId=5508, IntendedVsync=96075294099, Vsync=96258627425, InputEventId=0, HandleInputStart=96260898231, AnimationStart=96260898862, PerformTraversalsS
+   12-13 22:20:23.381  4370  4421 I HWUI    : Davey! duration=1892ms; Flags=0, FrameTimelineVsyncId=5576, IntendedVsync=97025294061, Vsync=97025294061, InputEventId=0, HandleInputStart=97025456118, AnimationStart=97025456448, PerformTraversals
+   12-13 22:20:24.410  4370  4421 I HWUI    : Davey! duration=2498ms; Flags=0, FrameTimelineVsyncId=5590, IntendedVsync=97075294059, Vsync=98758627325, InputEventId=0, HandleInputStart=98770667999, AnimationStart=98770668600, PerformTraversals
+   12-13 22:20:24.814  4370  4421 I HWUI    : Davey! duration=1220ms; Flags=0, FrameTimelineVsyncId=5828, IntendedVsync=98775293991, Vsync=99158627309, InputEventId=0, HandleInputStart=99173384656, AnimationStart=99173385487, PerformTraversals
+   12-13 22:20:25.242  4370  4380 I HWUI    : Davey! duration=1133ms; Flags=0, FrameTimelineVsyncId=5843, IntendedVsync=99175293975, Vsync=99541960627, InputEventId=0, HandleInputStart=99553577077, AnimationStart=99553578068, PerformTraversals
+   12-13 22:20:25.531  4370  4380 I HWUI    : Davey! duration=1157ms; Flags=0, FrameTimelineVsyncId=5882, IntendedVsync=99558627293, Vsync=100041960607, InputEventId=0, HandleInputStart=100049114319, AnimationStart=100049115030, PerformTravers
+   12-13 22:20:25.907  4370  4380 I HWUI    : Davey! duration=1016ms; Flags=0, FrameTimelineVsyncId=5905, IntendedVsync=100058627273, Vsync=100408627259, InputEventId=0, HandleInputStart=100428254491, AnimationStart=100428255813, PerformTraver
+   12-13 22:20:26.263  4370  4421 I HWUI    : Davey! duration=1085ms; Flags=0, FrameTimelineVsyncId=5935, IntendedVsync=100441960591, Vsync=100825293909, InputEventId=0, HandleInputStart=100842384482, AnimationStart=100842384903, PerformTraver
+   12-13 22:20:26.432  4370  4380 I HWUI    : Davey! duration=738ms; Flags=0, FrameTimelineVsyncId=5957, IntendedVsync=100858627241, Vsync=101125293897, InputEventId=0, HandleInputStart=101131972113, AnimationStart=101131972724, PerformTravers
+   12-13 22:20:33.526  4370  4380 I HWUI    : Davey! duration=894ms; Flags=0, FrameTimelineVsyncId=6799, IntendedVsync=108025293621, Vsync=108158626949, InputEventId=0, HandleInputStart=108160080705, AnimationStart=108160081016, PerformTravers
+   12-13 22:20:33.740  4370  4421 I HWUI    : Davey! duration=798ms; Flags=0, FrameTimelineVsyncId=6829, IntendedVsync=108291960277, Vsync=108891960253, InputEventId=0, HandleInputStart=108897736298, AnimationStart=108897737379, PerformTravers
+   12-13 22:20:55.198  4370  4505 I HWUI    : Davey! duration=1675ms; Flags=0, FrameTimelineVsyncId=9810, IntendedVsync=129025292781, Vsync=129325292769, InputEventId=0, HandleInputStart=129356419494, AnimationStart=129356421377, PerformTraver
 == NativeLink: 4
-   12-13 21:26:14.616  4129  4445 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 21:27:04.296  5119  5253 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 21:41:26.188 11313 11361 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-13 21:55:30.117 16778 16830 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 22:20:36.809  4370  4601 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 22:21:24.919  5324  5504 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 22:35:54.774 11555 11602 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-13 22:50:03.559 17276 17320 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-13 21:25:52.276  4061  4061 I PERFCHECK: w30c
-   12-13 21:25:53.081  4117  4117 I PERFCHECK: section: W. First launch and warm-up
-   12-13 21:26:54.499  5060  5060 I PERFCHECK: section: V1. Dark theme 1.2.50
-   12-13 21:27:18.856  5394  5394 I PERFCHECK: section: T-dark. All screens 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0
-   12-13 21:41:19.493 11275 11275 I PERFCHECK: section: V2. Font scale 2.0 1.2.50
-   12-13 21:41:37.717 11466 11466 I PERFCHECK: section: T-font200. All screens 1080x2400 px, density 420, font_scale 2.0, night no, app locale [bg-BG], rotation 0
-   12-13 21:55:21.945 16744 16744 I PERFCHECK: section: V3. Font scale 1.3 1.2.50
-   12-13 21:55:43.422 16938 16938 I PERFCHECK: section: T-font130. All screens 1080x2400 px, density 420, font_scale 1.3, night no, app locale [bg-BG], rotation 0
-   12-13 22:09:24.717 22252 22252 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-13 22:09:36.470 22291 22291 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-13 22:20:16.769  4323  4323 I PERFCHECK: w30c
+   12-13 22:20:17.586  4364  4364 I PERFCHECK: section: W. First launch and warm-up
+   12-13 22:21:15.446  5189  5189 I PERFCHECK: section: V1. Dark theme 1.2.49
+   12-13 22:21:39.690  5644  5644 I PERFCHECK: section: T-dark. All screens 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0
+   12-13 22:35:48.068 11525 11525 I PERFCHECK: section: V2. Font scale 2.0 1.2.49
+   12-13 22:36:06.099 11726 11726 I PERFCHECK: section: T-font200. All screens 1080x2400 px, density 420, font_scale 2.0, night no, app locale [bg-BG], rotation 0
+   12-13 22:49:56.439 17241 17241 I PERFCHECK: section: V3. Font scale 1.3 1.2.49
+   12-13 22:50:14.368 17433 17433 I PERFCHECK: section: T-font130. All screens 1080x2400 px, density 420, font_scale 1.3, night no, app locale [bg-BG], rotation 0
+   12-13 23:03:59.652 22903 22903 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-13 23:04:12.444 22933 22933 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

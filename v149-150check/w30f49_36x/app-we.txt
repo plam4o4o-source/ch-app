@@ -1,41 +1,41 @@
-APP W/E lines (pids ['3923']): 489 in 145 groups
-      83  W/Codec2Client: query -- param skipped: index = #.
-      63  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      32  W/HWUI: Image decoding logging dropped!
-      25  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@c#ffc
-      21  E/MediaCodec: Media Quality Service not found.
-      21  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      21  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-      14  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-      13  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
-      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@baad#be
-       4  E/BLASTBufferQueue: [VRI[Изскачащ прозорец]##](f:#,a:#) Applying pending transactions on dtor #
-       3  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+APP W/E lines (pids ['4193']): 562 in 147 groups
+      88  W/Codec2Client: query -- param skipped: index = #.
+      64  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      36  W/HWUI: Image decoding logging dropped!
+      22  E/MediaCodec: Media Quality Service not found.
+      22  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      22  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      22  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=z#@#ed#e#
+      20  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      11  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/BasicSecureTextField: 	at xv#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       5  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#da#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=z#@#
+       3  W/BasicSecureTextField: 	at hs#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       3  W/BasicSecureTextField: 	at qh#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       3  W/BasicSecureTextField: 	at c#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       3  W/BasicSecureTextField: 	at rh#.M#(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       3  W/BasicSecureTextField: 	at rh#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       3  W/BasicSecureTextField: 	at n#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       3  W/BasicSecureTextField: 	at r#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       3  E/FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       2  W/g.chyavorec.app: Missing inline cache for void rw#.u()
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#e#
        2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
        2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
        2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
        2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       2  W/BasicSecureTextField: 	at fj#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at ds#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at pf#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at hu#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at hu#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at jm#.d(Unknown Source:#)
-       2  W/BasicSecureTextField: 	at rf#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at e#.f(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at hu#.e(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at hu#.f(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at g#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at xs#.C(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at pc#.n(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at pw#.j(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at mz#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at nc#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at pw#.B(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       2  W/BasicSecureTextField: 	at j#.m(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       2  W/BasicSecureTextField: 	at kg#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at jp#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at vc#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at fs#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at fs#.invoke(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at lj#.d(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at xc#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)

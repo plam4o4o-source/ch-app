@@ -1,26 +1,32 @@
-app pids seen: ['5717', '9626']
+app pids seen: ['5705', '10573']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 0
+== Skipped: 1
+   skipped-frames events=1 max=39 total=39
+   12-13 22:29:17.723 10573 10573 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-13 21:27:22.753  4972  4972 I PERFCHECK: w30c
-   12-13 21:27:24.724  5234  5234 I PERFCHECK: section: S0. 1.2.48 1.2.48 7d9670d built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh install
-   12-13 21:27:36.124  5712  5712 I PERFCHECK: section: W. First launch and warm-up
-   12-13 21:28:06.358  6049  6049 I PERFCHECK: section: S-148. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още and Начало for reference
-   12-13 21:31:05.113  7844  7844 I PERFCHECK: section: SS. The Search screen top bar of Още: вазов with the 280 dp test keyboard, then its Search key 1.2.48
-   12-13 21:31:05.122  7847  7847 I PERFCHECK: ss
-   12-13 21:31:45.100  8240  8240 I PERFCHECK: section: K-148. Keyboard over the login form and the card form
-   12-13 21:32:38.844  8693  8693 I PERFCHECK: section: D-148. Double Back on Settings expected: Още, double tap on the Settings row
-   12-13 21:34:27.453  9547  9547 I PERFCHECK: section: S1. adb install -r of 1.2.49 over 1.2.48 data kept
-   12-13 21:34:27.462  9550  9550 I PERFCHECK: upd49
-   12-13 21:34:30.151  1647  1663 I ActivityManager: Killing 5717:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
-   12-13 21:34:43.033  9754  9754 I PERFCHECK: section: S-149. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още and Начало for reference
-   12-13 21:37:33.439 11405 11405 I PERFCHECK: section: SS. The Search screen top bar of Още: вазов with the 280 dp test keyboard, then its Search key 1.2.50
-   12-13 21:37:33.473 11407 11407 I PERFCHECK: ss
-   12-13 21:38:13.994 11768 11768 I PERFCHECK: section: K-149. Keyboard over the login form and the card form
-   12-13 21:39:07.515 12207 12207 I PERFCHECK: section: D-149. Double Back on Settings expected: Още, double tap on the Settings row
-   12-13 21:40:48.189 13007 13007 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-13 21:40:54.058 13020 13020 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-13 22:20:20.729  5125  5125 I PERFCHECK: w30c
+   12-13 22:20:22.750  5243  5243 I PERFCHECK: section: S0. 1.2.48 1.2.48 7d9670d built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh install
+   12-13 22:20:31.683  5700  5700 I PERFCHECK: section: W. First launch and warm-up
+   12-13 22:21:02.292  6054  6054 I PERFCHECK: section: S-148. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още
+   12-13 22:23:17.094  7426  7426 I PERFCHECK: section: SS. The Search screen top bar of Още: „ва“ many results with the 280 dp test keyboard, then its Search key 1.2.48
+   12-13 22:23:17.107  7429  7429 I PERFCHECK: ss
+   12-13 22:23:56.958  7819  7819 I PERFCHECK: section: K-148. Keyboard over the login form and the card form
+   12-13 22:24:42.180  8215  8215 I PERFCHECK: section: D-148. Double „Назад“ on Settings expected: Още: the top-bar arrow the guarded action and the system Back key; double tap on the Settings row
+   12-13 22:27:47.107  9679  9679 I PERFCHECK: section: HB-148. The Home search and the system Back key 1.2.48, API 26
+   12-13 22:27:47.116  9682  9682 I PERFCHECK: hb
+   12-13 22:29:12.305 10508 10508 I PERFCHECK: section: S1. adb install -r of 1.2.49 over 1.2.48 data kept
+   12-13 22:29:12.357 10511 10511 I PERFCHECK: upd49
+   12-13 22:29:15.627  1651  1679 I ActivityManager: Killing 5705:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-13 22:29:28.705 10718 10718 I PERFCHECK: section: S-149. The strip between the list and the bottom bar: Каталог, Моето, Новини, Още
+   12-13 22:31:49.551 12078 12078 I PERFCHECK: section: SS. The Search screen top bar of Още: „ва“ many results with the 280 dp test keyboard, then its Search key 1.2.49
+   12-13 22:31:49.560 12081 12081 I PERFCHECK: ss
+   12-13 22:32:27.182 12393 12393 I PERFCHECK: section: K-149. Keyboard over the login form and the card form
+   12-13 22:33:12.336 12781 12781 I PERFCHECK: section: D-149. Double „Назад“ on Settings expected: Още: the top-bar arrow the guarded action and the system Back key; double tap on the Settings row
+   12-13 22:36:05.219 14142 14142 I PERFCHECK: section: HB-149. The Home search and the system Back key 1.2.49, API 26
+   12-13 22:36:05.228 14145 14145 I PERFCHECK: hb
+   12-13 22:37:30.197 14977 14977 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-13 22:37:37.289 14992 14992 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

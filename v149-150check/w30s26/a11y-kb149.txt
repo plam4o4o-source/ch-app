@@ -1,0 +1,3 @@
+A11Y kb149/ss-01-typed: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y kb149/ss-02-after-search-key: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   SAME-LABEL: 'Далечният селото — том 3 Васил' x3

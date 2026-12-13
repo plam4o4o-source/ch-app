@@ -1,17 +1,41 @@
-APP W/E lines (pids ['5441']): 44 in 16 groups
-       6  E/ResourceType: Style contains key with bad entry: #
-       6  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
-       6  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
-       6  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
-       3  W/IInputConnectionWrapper: setComposingRegion on inactive InputConnection
-       3  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
-       3  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
-       2  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
-       2  W/GoogleApiManager: The service for z# is not available: mx#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
-       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
-       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#aa#a-a#-#f#-b#-#dff#a, generation=#)
-       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
-       1  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
-       1  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
+APP W/E lines (pids ['5444']): 153 in 90 groups
+       7  E/ResourceType: Style contains key with bad entry: #
+       4  W/BasicSecureTextField: 	at xv#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       2  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       2  W/BasicSecureTextField: 	at jp#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at hs#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at qh#.a(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at c#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at rh#.M#(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at rh#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at r#.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at ix.h(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at my#.h(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at pe.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at yp#.h(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at l#.h(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at ge.c(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at ne.h(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at lx#.b(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at lx#.o(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at lx#.k(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at u#.s(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at u#.dispatchDraw(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewGroup.drawChild(ViewGroup.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchDraw(ViewGroup.java:#)
+       2  W/BasicSecureTextField: 	at com.android.internal.policy.DecorView.draw(DecorView.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)

@@ -1,25 +1,21 @@
-APP W/E lines (pids ['4354', '5168', '11225', '16715']): 1861 in 159 groups
-     436  W/Codec2Client: query -- param skipped: index = #.
-     306  W/ColorUtils: expected specified color aspects (#:#:#:#)
-     132  W/HWUI: Image decoding logging dropped!
-     109  E/MediaCodec: Media Quality Service not found.
-     109  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-     109  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+APP W/E lines (pids ['4274', '5167', '11173', '16642']): 1914 in 164 groups
+     440  W/Codec2Client: query -- param skipped: index = #.
+     307  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     133  W/HWUI: Image decoding logging dropped!
+     110  E/MediaCodec: Media Quality Service not found.
+     110  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     110  E/g.chyavorec.app: Failed to query component interface for required system resources: #
       43  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-      35  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-      13  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+      36  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      12  W/BasicSecureTextField: 	at uy#.d(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+      12  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      12  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
       11  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
-      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       8  W/BasicSecureTextField: 	at dv#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       8  W/BasicSecureTextField: 	at pk#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       8  W/BasicSecureTextField: 	at a#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       8  W/BasicSecureTextField: 	at qk#.M#(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       8  W/BasicSecureTextField: 	at qk#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       8  W/BasicSecureTextField: 	at u#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       8  W/BasicSecureTextField: 	at p#.c(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
-       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       7  W/g.chyavorec.app: Missing inline cache for void rw#.u()
+       6  W/AMessage: failed to deliver message as target handler # is gone.
        6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        6  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
@@ -39,3 +35,7 @@ APP W/E lines (pids ['4354', '5168', '11225', '16715']): 1861 in 159 groups
        6  W/BasicSecureTextField: 	at g#.invoke(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
        6  W/BasicSecureTextField: 	at xs#.C(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
        6  W/BasicSecureTextField: 	at pc#.n(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at pw#.j(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at mz#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at nc#.a(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)
+       6  W/BasicSecureTextField: 	at pw#.B(r#-map-id-a#caa#aaf#b#f#f#e#c#bb#fc#eac#dbc#e:#)

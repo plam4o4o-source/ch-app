@@ -1,16 +1,13 @@
-APP W/E lines (pids ['4128', '9108', '9629', '9822', '12947', '13419', '13631']): 1583 in 172 groups
-     400  W/Codec2Client: query -- param skipped: index = #.
-     293  W/ColorUtils: expected specified color aspects (#:#:#:#)
-     109  W/HWUI: Image decoding logging dropped!
-     102  E/MediaCodec: Media Quality Service not found.
-     102  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-     102  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+APP W/E lines (pids ['4435', '9983', '10472', '10649', '14606', '15085', '15282']): 1396 in 182 groups
+     333  W/Codec2Client: query -- param skipped: index = #.
+     251  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      92  W/HWUI: Image decoding logging dropped!
+      85  E/MediaCodec: Media Quality Service not found.
+      85  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      85  E/g.chyavorec.app: Failed to query component interface for required system resources: #
       17  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-      10  W/AMessage: failed to deliver message as target handler # is gone.
-      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       9  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        7  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        7  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        7  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
@@ -18,24 +15,27 @@ APP W/E lines (pids ['4128', '9108', '9629', '9822', '12947', '13419', '13631'])
        7  W/HWUI: Unknown dataspace #
        7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=s#@#c#c#
+       7  W/AMessage: failed to deliver message as target handler # is gone.
+       7  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
        6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ImeCallback=ImeOnBackInvokedCallback@# Callback=android.windo
-       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@a#e#d
-       5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=s#@#b#f
+       5  W/BasicSecureTextField: 	at ev#.d(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)
        4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        4  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
        4  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
        4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
        4  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       4  W/BasicSecureTextField: 	at ev#.d(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)
        4  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ViewGroup.drawChild(ViewGroup.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchDraw(ViewGroup.java:#)
-       4  W/BasicSecureTextField: 	at com.android.internal.policy.DecorView.draw(DecorView.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
-       4  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       4  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void jf#.m()(r#-map-id-e#cb#d#de#ecebbd#d
+       4  W/BasicSecureTextField: 	at xv#.d(r#-map-id-e#cb#d#de#ecebbd#d#fb#f#e#f#c#a#f#dd:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=z#@b#b#cb#
+       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/BasicSecureTextField: 	at fs#.d(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)
+       3  W/BasicSecureTextField: 	at lh#.a(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)
+       3  W/BasicSecureTextField: 	at z#.c(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)
+       3  W/BasicSecureTextField: 	at mh#.M#(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)
+       3  W/BasicSecureTextField: 	at mh#.d(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)
+       3  W/BasicSecureTextField: 	at m#.c(r#-map-id-#f#d#ef#d#f#de#f#bc#b#e#a#d#cb#d#:#)

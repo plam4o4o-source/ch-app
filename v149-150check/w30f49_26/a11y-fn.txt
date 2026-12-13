@@ -1,79 +1,75 @@
-A11Y fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Всички' 76x29dp
-A11Y fn/tab-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/tab-catalog: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/tab-catalog-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/tab-my: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/tab-home: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/tab-home-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   SMALL: 'Дъхът на спомените — том 3' 116x30dp; 'Гласът на реката' 116x30dp; 'Забравеният морето — том 3' 116x30dp
+A11Y fn/tab-catalog: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/tab-catalog-2: targets=23 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4
+   MISSING: View@[0,2052][1080,2064]
+   SMALL: 'Всичко' 83x46dp; 'Заглавие' 100x46dp; 'Автор' 82x46dp; 'ISBN' 66x46dp
+A11Y fn/tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Известия' 379x24dp
 A11Y fn/tab-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/tab-news: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/tab-news-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/tab-more: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/tab-more-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-01-list: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-02-shelf: targets=45 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=16
-   SMALL: 'Гласът на реката, Петър Георги' 35x125dp; 'Забравеният морето — том 3, Ан' 37x135dp; 'Черният изгрева, Веска Здравко' 34x135dp; 'Черен лед, Ирса Сигурдардотир' 32x135dp; 'Далечният войната, Стоян Русев' 36x140dp; 'Забравеният пролетта, Даниела ' 36x150dp; 'Изгубеният изгрева, Красимир М' 35x125dp; 'Изгубеният дома, Христо Костов' 35x150dp; 'Огънят на здрача, Радост Георг' 34x130dp; 'Дългият горите, Анета Симеонов' 35x120dp (+6)
-A11Y fn/c-03-shelf-2: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=23
-   SMALL: 'Всичко' 83x24dp; 'Заглавие' 100x24dp; 'Автор' 82x24dp; 'ISBN' 66x24dp; 'Изгубеният изгрева, Красимир М' 35x61dp; 'Изгубеният дома, Христо Костов' 35x61dp; 'Пътят на пътя, Георги Георгиев' 34x61dp; 'Огънят на здрача, Радост Георг' 34x61dp; 'Забравеният звездите, Кирил Ив' 34x61dp; 'Дългият горите, Анета Симеонов' 35x61dp (+13)
-A11Y fn/c-04-back-to-list: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-05-scrubber: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-06-scrub-tap-M: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-08-after-drag: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-09-scrub-tap-YA: targets=22 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4
-   MISSING: View@[0,608][1001,689]
-   SMALL: 'Всичко' 83x24dp; 'Заглавие' 100x24dp; 'Автор' 82x24dp; 'ISBN' 66x24dp
-A11Y fn/c-10-grouped-search: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-11-grouped-book: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/c-12-grouped-book-2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/b-01-on-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Инвентарен номер 399560' 371x40dp
-A11Y fn/b-02-on-shelf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Инвентарен номер 399560' 371x40dp
-A11Y fn/b-03-details: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Инвентарен номер 399560' 371x40dp
-A11Y fn/b-05-want-on: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Инвентарен номер 399560' 371x40dp
-A11Y fn/b-06-want-off: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Инвентарен номер 399560' 371x40dp
+A11Y fn/tab-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/tab-news-2: targets=21 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   MISSING: View@[0,2004][1080,2064]
+   SMALL: 'Всички' 83x24dp; 'Запазени' 118x24dp; 'Библиотека' 123x24dp
+A11Y fn/tab-more: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/tab-more-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/c-01-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   SAME-LABEL: 'Дъхът на спомените — том 3 Ане' x5
+A11Y fn/c-02-shelf: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=20
+   SMALL: 'Дъхът на спомените — том 3, Ан' 37x150dp; 'Дъхът на спомените — том 3, Ан' 37x150dp; 'Дъхът на спомените — том 3, Ан' 37x155dp; 'Дъхът на спомените — том 3, Ан' 35x155dp; 'Гласът на реката, Петър Георги' 34x155dp; 'Гласът на реката, Петър Георги' 34x120dp; 'Гласът на реката, Петър Георги' 34x120dp; 'Гласът на реката, Петър Георги' 35x125dp; 'Забравеният морето — том 3, Ан' 37x135dp; 'Черният изгрева, Веска Здравко' 34x135dp (+10)
+A11Y fn/c-03-shelf-2: targets=46 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=24
+   SMALL: 'Всичко' 83x24dp; 'Заглавие' 100x24dp; 'Автор' 82x24dp; 'ISBN' 66x24dp; 'Гласът на реката, Петър Георги' 34x100dp; 'Гласът на реката, Петър Георги' 35x100dp; 'Забравеният морето — том 3, Ан' 37x100dp; 'Черният изгрева, Веска Здравко' 34x100dp; 'Черен лед, Ирса Сигурдардотир' 32x100dp; 'Заглавие, Автор' 33x100dp (+14)
+A11Y fn/c-04-back-to-list: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
+   SAME-LABEL: 'Дъхът на спомените — том 3 Ане' x5
+A11Y fn/c-10-grouped-search: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0
+   SAME-LABEL: 'Белият дома Николай Симеонов н' x4; 'Белият дома Николай Симеонов 1' x2
+A11Y fn/c-11-grouped-book: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/c-12-grouped-book-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/b-01-on-shelf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-02-on-shelf-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-03-details: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-05-want-on: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
+A11Y fn/b-06-want-off: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура ЦБ/820(73)/Г 23' 371x40dp; 'Инвентарен номер 399560' 371x40dp
 A11Y fn/b-07-share: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/b-08-more-actions: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/b-10-off-shelf: targets=10 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   MISSING: View@[860,2246][1059,2274]
-   SMALL: '' 76x11dp
-A11Y fn/b-20-grouped: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=3
-   SAME-LABEL: 'Всички' x2
-   SMALL: 'Белият дома' 116x25dp; 'Времето на спомените' 116x25dp; 'Огънят на дома' 116x25dp
-A11Y fn/b-21-grouped-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
-   SAME-LABEL: 'Всички' x2
-A11Y fn/e-01-list: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+A11Y fn/b-10-off-shelf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Сигнатура 3-К23' 371x39dp
+A11Y fn/b-11-ask: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/b-20-grouped: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/b-21-grouped-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Сигнатура 1-С1' 371x40dp; 'Инвентарен номер 312' 371x40dp
+A11Y fn/e-01-list: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
    MISSING: View@[1045,390][1080,516]
-   SMALL: '2 Блага Димитрова 105 г. от ро' 379x35dp
-A11Y fn/e-02-list-2: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5
+A11Y fn/e-02-list-2: targets=19 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
    MISSING: View@[1045,222][1080,348]
-   SMALL: 'Всички' 83x28dp; 'Библиотека' 123x28dp; 'Народен обичай' 151x28dp; 'КОЛЕДНО след 4 дни' 379x24dp; '6 Богоявление · Йордановден' 379x24dp
-A11Y fn/e-03-list-3: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
-   MISSING: View@[1045,222][1080,348]
-   SMALL: 'Всички' 83x32dp; 'Библиотека' 123x32dp; 'Народен обичай' 151x32dp
+   SMALL: 'Всички' 83x28dp; 'Библиотека' 123x28dp; 'Народен обичай' 151x28dp
+A11Y fn/e-03-list-3: targets=19 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4
+   MISSING: View@[1045,222][1080,348]; View@[42,296][1038,399]
+   SMALL: 'Всички' 83x28dp; 'Библиотека' 123x28dp; 'Народен обичай' 151x28dp; '' 379x39dp
 A11Y fn/e-04-calendar: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/e-05-calendar-next: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/e-06-leaf: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/e-06-leaf: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Виж публикацията' 187x39dp
 A11Y fn/e-07-leaf-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/g-01-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
-   SAME-LABEL: '6 снимки' x2
-A11Y fn/g-02-albums-scrolled: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-   MISSING: View@[42,2053][524,2274]; View@[556,2053][1038,2274]
-A11Y fn/g-03-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/g-04-photo: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/g-05-photo-swiped: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/g-06-back-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/g-07-back-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
-   SAME-LABEL: '6 снимки' x2
 A11Y fn/m-01-contacts: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/m-02-contacts-hours: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-02-contacts-hours: targets=7 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[53,2245][594,2274]
+   SMALL: '' 206x11dp
 A11Y fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Разклащане за „Изненадай ме“' 379x13dp
-A11Y fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-06-settings-2: targets=11 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[42,2250][1038,2274]
+   SMALL: '' 379x9dp
 A11Y fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
