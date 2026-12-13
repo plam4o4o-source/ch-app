@@ -131,7 +131,11 @@ class NavLayoutScreenshotTest {
             node.config[SemanticsActions.GetTextLayoutResult].action?.invoke(layouts)
             val layout = layouts.single()
             val ellipsized = (0 until layout.lineCount).any { layout.isLineEllipsized(it) }
-            assertTrue(!ellipsized && !layout.hasVisualOverflow, "„$text“ е отрязан (${layout.lineCount} реда)")
+            assertTrue(
+                !ellipsized && !layout.hasVisualOverflow,
+                "„$text“ е отрязан (${layout.lineCount} реда; ${layout.layoutInput.constraints}, размер ${layout.size}, " +
+                    "абзац ${layout.multiParagraph.width}×${layout.multiParagraph.height})",
+            )
         }
     }
 
