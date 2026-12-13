@@ -82,7 +82,7 @@ class OpenNowTextTest {
         assertNull(centreOpenNowText(res, OpenStatus.Unknown, OpenStatus.Open(LocalTime.of(12, 0)), friday))
         val en = app.createConfigurationContext(Configuration(res.configuration).apply { setLocale(Locale.ENGLISH) }).resources
         assertEquals(
-            "Centre · Open until 16:00 · library closed",
+            "Community centre · Open until 16:00 · library closed",
             centreOpenNowText(en, OpenStatus.Open(LocalTime.of(16, 0)), OpenStatus.Closed(monday), friday),
         )
     }

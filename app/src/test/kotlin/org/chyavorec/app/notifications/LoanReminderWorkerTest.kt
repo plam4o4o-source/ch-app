@@ -10,6 +10,7 @@ import androidx.work.workDataOf
 import kotlinx.coroutines.runBlocking
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
+import org.chyavorec.app.util.Formatters
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.LoanReminderKind
@@ -84,7 +85,9 @@ class LoanReminderWorkerTest {
         val n = reminders().single()
         assertEquals(Channel.LOANS.id, n.notification.channelId)
         val text = n.notification.extras.getCharSequence(android.app.Notification.EXTRA_TEXT).toString()
-        assertTrue("Под игото" in text && "20.10" in text, text)
+        // Датата — като в „Моите книги“ и на езика на текстовете („20.10“ / „20 Oct“), не винаги „20.10“.
+        val due = Formatters.dayMonth(app, java.time.LocalDate.of(2026, 10, 20))
+        assertTrue("Под игото" in text && due in text, text)
         // Вече показано — повторното пускане (напр. след рестарт) не го повтаря.
         nm.cancelAll()
         run()
