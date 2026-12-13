@@ -251,10 +251,10 @@ Compose компилатора е само при ръчно пускане.
 | Инсталация | Как се обновява |
 |---|---|
 | APK от [GitHub Releases](https://github.com/plam4o4o-source/ch-app/releases) (`prodRelease`) | **самото приложение** — виж по-долу |
-| Google Play (`prodPlay` AAB) | от Google Play (правилата на Play забраняват самообновяване, затова този build е без него и без разрешението `REQUEST_INSTALL_PACKAGES`) |
+| Google Play (`prodPlay` AAB) | от Google Play (правилата на Play забраняват самообновяване, затова този build е без него — кодът му изобщо не се компилира там (`app/src/noSelfUpdate/`), няма адрес на update.json и разрешението `REQUEST_INSTALL_PACKAGES`; CI проверява dex-а на AAB-а) |
 | `devDebug` / `prodDebug` | изключено |
 
-Как работи (`app/.../update/`, `shared/.../data/update/`):
+Как работи (`app/src/selfUpdate/.../update/`, `shared/.../data/update/`):
 
 1. При отваряне (най-много веднъж на 12 часа; ръчната проверка от настройките —
    винаги) и веднъж на ~24 часа във фона (общата задача на WorkManager) приложението чете

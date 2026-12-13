@@ -139,10 +139,17 @@ UI показва `SyncBanner` („Няма интернет връзка. По�
 | `prodPlay` (AAB за Google Play) | `org.chyavorec.app` | **никога** |
 
 Самообновяване (`AppUpdater`, стъпка в `PeriodicSyncWorker`, `UpdateInstallReceiver`) е
-включено само в `prodRelease` (`BuildConfig.SELF_UPDATE`). `prodPlay` е
+включено само в `prodRelease` (`BuildConfig.SELF_UPDATE`). Останалото приложение го вижда само
+през интерфейса `update/SelfUpdate` (`AppContainer.updater`). Кодът му е в `app/src/selfUpdate/`
+и се компилира само в build-овете извън Google Play (debug — за тестовете, release); `prodPlay` (и
+производните му за профила) компилира празната реализация от `app/src/noSelfUpdate/` — без
+PackageInstaller, адрес на update.json (`BuildConfig.UPDATE_MANIFEST_URL` липсва), настройки и
+диалог (изборът — `androidComponents.onVariants` в `app/build.gradle.kts`). `prodPlay` е
 `release` + `src/play/AndroidManifest.xml`, който премахва
 `REQUEST_INSTALL_PACKAGES`, `UPDATE_PACKAGES_WITHOUT_USER_ACTION` и receiver-а;
-CI проверява, че ги няма в слетия манифест. Подробно — README, „Автоматично обновяване“.
+CI проверява, че ги няма в слетия манифест, а в dex-а на AAB-а — `PackageInstaller$Session`,
+адреса на update.json и receiver-а (APK-ът от GitHub — обратното). Подробно — README,
+„Автоматично обновяване“.
 
 ## Тестове
 

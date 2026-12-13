@@ -16,7 +16,6 @@ import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
 import org.chyavorec.app.messages.MessageWorker
 import org.chyavorec.app.ui.navigation.DeepLinks
-import org.chyavorec.app.update.UpdateInstallReceiver
 import org.chyavorec.app.widget.WidgetUpdater
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
@@ -103,7 +102,8 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         }
 
         if (c.updater.enabled && settings.autoUpdate && now - c.settings.lastUpdateCheck.first() >= UPDATE_INTERVAL_MS) {
-            step("sync.update") { checkForUpdate(c) }
+            // Само APK-ът от GitHub (виж SelfUpdate); в Google Play build-а enabled = false.
+            step("sync.update") { c.updater.checkInBackground() }
         }
 
         // Опресняване и при смяна на деня (следващото събитие), но само ако има уиджет.
@@ -215,30 +215,6 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         }
         c.settings.setNotifiedLoans(current)
         return !deferred && renewOnTime
-    }
-
-    /**
-     * Автоматично обновяване: проверка → изтегляне (само по Wi-Fi/неограничена
-     * мрежа) → тихо инсталиране, ако системата го позволява и приложението не се
-     * използва в момента; иначе — едно известие за версията.
-     */
-    private suspend fun checkForUpdate(c: AppContainer) {
-        val updater = c.updater
-        val info = updater.check(userInitiated = false) ?: return
-        val file = if (updater.isUnmetered()) updater.download(info) else null
-
-        if (file != null && updater.canUpdateSilently() && !updater.appInForeground()) {
-            if (updater.install(background = true)) return
-        }
-        if (c.settings.notifiedUpdateCode() != info.versionCode) {
-            val title = if (file != null) R.string.notif_update_ready else R.string.notif_update_available
-            Notifier.show(
-                applicationContext, Channel.UPDATES, UpdateInstallReceiver.NOTIFICATION_ID,
-                applicationContext.getString(title, info.versionName),
-                applicationContext.getString(R.string.notif_update_text), UpdateInstallReceiver.DEEP_LINK,
-            )
-            c.settings.setNotifiedUpdateCode(info.versionCode)
-        }
     }
 
     companion object {

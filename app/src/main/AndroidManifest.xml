@@ -12,10 +12,11 @@
          отгоре в панела и като чип в лентата на състоянието (обикновено разрешение). -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
     <!-- Скенерът на баркодове е на Google Play услугите (свой прозорец с камерата) —
-         приложението няма разрешение за камера. Прозорецът му (ML Kit) е заключен вертикално
-         (screenOrientation="portrait"), а от това Google Play подразбира задължителен
-         android.hardware.screen.portrait и крие приложението от таблети, Chromebook-и и XR
-         устройства без вертикален екран — затова изрично: не е задължително. -->
+         приложението няма разрешение за камера. Прозорецът-посредник на ML Kit е заключен
+         вертикално (screenOrientation="portrait"; тук заключването се маха — виж <activity> на
+         GmsBarcodeScanningDelegateActivity), а от такова заключване Google Play подразбира
+         задължителен android.hardware.screen.portrait и крие приложението от таблети,
+         Chromebook-и и XR устройства без вертикален екран — затова изрично: не е задължително. -->
     <uses-feature android:name="android.hardware.screen.portrait" android:required="false" />
     <!-- Отключването на личните екрани (по избор, Настройки › Поверителност): системният
          BiometricPrompt от Android 10. На Android 8–9 е системният екран за ПИН/фигура/парола
@@ -88,6 +89,11 @@
             android:name="com.google.mlkit.vision.DEPENDENCIES"
             android:value="barcode_ui" />
 
+        <!-- configChanges: Compose сам прерисува при въртене, сгъване, смяна на размера/темата и при
+             свързване или откачане на външна клавиатура/мишка (keyboard, keyboardHidden, navigation —
+             Chromebook, таблет с калъф-клавиатура) — без пресъздаване на activity-то (изгубено
+             превъртане, отворен диалог). Нищо в приложението не чете Configuration.keyboard/navigation;
+             LocalConfiguration се обновява. Езикът (locale) не е тук: смяната му пресъздава екрана. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -95,7 +101,7 @@
             android:launchMode="singleTask"
             android:theme="@style/Theme.Chitalishte.Splash"
             android:windowSoftInputMode="adjustResize"
-            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|smallestScreenSize|density|uiMode">
+            android:configChanges="orientation|screenSize|screenLayout|keyboard|keyboardHidden|navigation|smallestScreenSize|density|uiMode">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
@@ -200,6 +206,17 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_book_info" />
         </receiver>
+
+        <!-- Скенерът на баркодове (ML Kit): прозорчето-посредник на библиотеката е заключено
+             вертикално (screenOrientation="portrait") — на таблет, Chromebook или хоризонтален
+             телефон приложението би се завъртяло само заради него. Без заключване (unspecified):
+             следва устройството; самият скенер (с камерата) е прозорец на Google Play услугите.
+             configChanges — посредникът не се пресъздава при завъртане (не губи резултата).
+             CI проверява сливането (android.yml, „Merged manifest“). -->
+        <activity
+            android:name="com.google.mlkit.vision.codescanner.internal.GmsBarcodeScanningDelegateActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation"
+            tools:remove="android:screenOrientation" />
 
         <!-- Резултат от инсталирането на обновление (само от системата). -->
         <receiver

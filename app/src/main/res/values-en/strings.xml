@@ -465,6 +465,7 @@
     <string name="join_kind_label">Type of membership</string>
     <string name="join_kind_minor">Individual — associate member (under 18)</string>
     <string name="join_kind_org">Collective — an organisation</string>
+    <string name="join_minor_note">For a member under 18, a parent or guardian fills in and sends the application.</string>
     <string name="join_name">First, middle and last name</string>
     <string name="join_note">Note (optional)</string>
     <string name="join_offline">No internet connection. Your application is kept — send it once you are online.</string>

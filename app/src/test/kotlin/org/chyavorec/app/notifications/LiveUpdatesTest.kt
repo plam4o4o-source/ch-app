@@ -121,47 +121,47 @@ class LiveUpdatesTest {
     }
 
     @Test fun eventLiveUpdateCountsDownToTheStart() {
-        // Начало в 13:40 — 40 минути напред.
-        val start = now + 40 * 60_000L
+        // Начало в 13:20 — 20 минути напред.
+        val start = now + 20 * 60_000L
         val n = EventLiveUpdates.notification(app, "e-1", "Вечер на поезията", "Читалището", start, now, clock.zone())
         assertEquals(Notification.ProgressStyle::class.java.name, n.template())
         assertTrue(n.promotionRequested())
         assertEquals(Channel.EVENTS.id, n.channelId)
         assertEquals("Вечер на поезията", n.text(Notification.EXTRA_TITLE))
-        assertEquals(app.getString(R.string.notif_event_live_text_place, "Читалището", "13:40"), n.text(Notification.EXTRA_TEXT))
-        // Изминали 20 от 60 минути; последните 15 — в бордо, точка на половината.
-        assertEquals(20, n.extras.getInt(Notification.EXTRA_PROGRESS))
-        assertEquals(60, n.extras.getInt(Notification.EXTRA_PROGRESS_MAX))
+        assertEquals(app.getString(R.string.notif_event_live_text_place, "Читалището", "13:20"), n.text(Notification.EXTRA_TEXT))
+        // Изминали 10 от 30 минути; последните 10 — в бордо, точка на половината.
+        assertEquals(10, n.extras.getInt(Notification.EXTRA_PROGRESS))
+        assertEquals(30, n.extras.getInt(Notification.EXTRA_PROGRESS_MAX))
         val style = n.progressStyle()
-        assertEquals(listOf(45, 15), style.progressSegments.map { it.length })
+        assertEquals(listOf(20, 10), style.progressSegments.map { it.length })
         assertEquals(ContextCompat.getColor(app, R.color.brand_burgundy), style.progressSegments.last().color)
-        assertEquals(listOf(30), style.progressPoints.map { it.position })
+        assertEquals(listOf(15), style.progressPoints.map { it.position })
         // Чипът: часът на началото; в известието — обратно броене (хронометър, без опресняване всяка минута).
-        assertEquals("13:40", n.extras.getString("android.shortCriticalText"))
+        assertEquals("13:20", n.extras.getString("android.shortCriticalText"))
         assertEquals(start, n.`when`)
         assertTrue(n.extras.getBoolean(Notification.EXTRA_SHOW_CHRONOMETER))
         assertTrue(n.extras.getBoolean(Notification.EXTRA_CHRONOMETER_COUNT_DOWN))
         // Изчезва 5 минути след началото.
-        assertEquals(45 * 60_000L, n.timeoutAfter)
+        assertEquals(25 * 60_000L, n.timeoutAfter)
         assertTrue((n.flags and Notification.FLAG_ONGOING_EVENT) != 0)
         assertEquals(listOf(app.getString(R.string.notif_action_route)), n.actions.map { it.title.toString() })
         assertTrue(shadowOf(n.actions.single().actionIntent).isActivity)
     }
 
     @Test fun eventWithoutPlaceHasNoRoute() {
-        val n = EventLiveUpdates.notification(app, "e-2", "Сбирка", null, now + 50 * 60_000L, now, clock.zone())
-        assertEquals(app.getString(R.string.notif_event_live_text, "13:50"), n.text(Notification.EXTRA_TEXT))
+        val n = EventLiveUpdates.notification(app, "e-2", "Сбирка", null, now + 25 * 60_000L, now, clock.zone())
+        assertEquals(app.getString(R.string.notif_event_live_text, "13:25"), n.text(Notification.EXTRA_TEXT))
         assertTrue(n.actions.isNullOrEmpty())
     }
 
-    /** Напомняне за събитие с час — и живо известие за T−60 мин; отмяната маха и двете. */
-    @Test fun reminderSchedulesTheLiveUpdateAnHourBefore() = runBlocking<Unit> {
+    /** Напомняне за събитие с час — и живо известие за T−30 мин (не по-рано); отмяната маха и двете. */
+    @Test fun reminderSchedulesTheLiveUpdateHalfAnHourBefore() = runBlocking<Unit> {
         val scheduler = ReminderScheduler(app, NoDao, clock)
         assertTrue(scheduler.schedule(event(time = "18:30")))
         val live = liveWork("ev-1").single()
         assertEquals(WorkInfo.State.ENQUEUED, live.state)
-        // 18:30 − 1 ч − 13:00 = 4 ч 30 мин.
-        assertEquals((4 * 60 + 30) * 60_000L, live.initialDelayMillis)
+        // 18:30 − 30 мин − 13:00 = 5 ч.
+        assertEquals(5 * 60 * 60_000L, live.initialDelayMillis)
         scheduler.cancel("ev-1")
         assertTrue(liveWork("ev-1").all { it.state == WorkInfo.State.CANCELLED })
     }
@@ -178,10 +178,10 @@ class LiveUpdatesTest {
     }
 
     @Test fun workerPostsAndSchedulesOneRefresh() = runBlocking<Unit> {
-        runLive(start = now + 40 * 60_000L)
+        runLive(start = now + 25 * 60_000L)
         val n = shown("ev-1")!!
         assertTrue(n.extras.getBoolean(LiveUpdates.EXTRA_LIVE_EVENT))
-        // Следващото опресняване: 30 мин преди началото (след 10 мин), не всяка минута.
+        // Следващото опресняване: 15 мин преди началото (след 10 мин), не всяка минута.
         val next = liveWork("ev-1").single { it.state == WorkInfo.State.ENQUEUED }
         assertEquals(10 * 60_000L, next.initialDelayMillis)
     }
@@ -194,14 +194,14 @@ class LiveUpdatesTest {
 
     @Test fun eventNotificationsOffMeansNoLiveUpdate() = runBlocking<Unit> {
         app.container.settings.setNotifyEvents(false)
-        runLive(start = now + 40 * 60_000L)
+        runLive(start = now + 25 * 60_000L)
         assertNull(shown("ev-1"))
     }
 
     /** Потребителят е спрял живите известия за приложението — нищо (и без опреснявания). */
     @Test fun liveUpdatesTurnedOffMeansNoLiveEvent() = runBlocking<Unit> {
         LiveUpdates.promotionAllowed = { false }
-        runLive(start = now + 40 * 60_000L)
+        runLive(start = now + 25 * 60_000L)
         assertNull(shown("ev-1"))
         assertTrue(liveWork("ev-1").none { it.state == WorkInfo.State.ENQUEUED })
     }
@@ -213,17 +213,19 @@ class LiveUpdatesTest {
 
     @Test fun windowMath() {
         val start = now + 90 * 60_000L
-        assertEquals(30 * 60_000L, EventLiveWindow.delayUntilShow(now, start))
+        // Половин час преди началото — не час (насоките на Google за Live Updates).
+        assertEquals(30 * 60_000L, EventLiveWindow.LEAD_MS)
+        assertEquals(60 * 60_000L, EventLiveWindow.delayUntilShow(now, start))
         assertEquals(0L, EventLiveWindow.delayUntilShow(now, now + 10 * 60_000L))
         assertNull(EventLiveWindow.delayUntilShow(now, now))
         assertEquals(0, EventLiveWindow.elapsedMinutes(start - 2 * EventLiveWindow.LEAD_MS, start))
-        assertEquals(60, EventLiveWindow.elapsedMinutes(start + 1, start))
+        assertEquals(30, EventLiveWindow.elapsedMinutes(start + 1, start))
         assertEquals(start + 5 * 60_000L - now, EventLiveWindow.timeoutAfter(now, start))
-        // T−60 → T−30 → T−10 → нищо.
-        val s = now + 60 * 60_000L
-        assertEquals(s - 30 * 60_000L, EventLiveWindow.nextRefresh(now, s))
-        assertEquals(s - 10 * 60_000L, EventLiveWindow.nextRefresh(s - 30 * 60_000L, s))
-        assertNull(EventLiveWindow.nextRefresh(s - 10 * 60_000L, s))
+        // T−30 → T−15 → T−5 → нищо.
+        val s = now + 30 * 60_000L
+        assertEquals(s - 15 * 60_000L, EventLiveWindow.nextRefresh(now, s))
+        assertEquals(s - 5 * 60_000L, EventLiveWindow.nextRefresh(s - 15 * 60_000L, s))
+        assertNull(EventLiveWindow.nextRefresh(s - 5 * 60_000L, s))
         assertEquals(
             Instant.parse("2026-10-17T15:30:00Z").toEpochMilli(),
             EventLiveWindow.startMillis(event(time = "18:30"), clock.zone()),

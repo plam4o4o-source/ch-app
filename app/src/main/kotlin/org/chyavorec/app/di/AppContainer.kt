@@ -61,7 +61,8 @@ import org.chyavorec.app.notifications.RenewOutcomeNotifier
 import org.chyavorec.app.ui.navigation.AppShortcuts
 import org.chyavorec.app.ui.screens.my.ReadingYearMemo
 import org.chyavorec.app.ui.share.ShareFiles
-import org.chyavorec.app.update.AppUpdater
+import org.chyavorec.app.update.SelfUpdate
+import org.chyavorec.app.update.SelfUpdates
 import org.chyavorec.app.widget.WidgetUpdater
 import org.chyavorec.app.messages.MessageCenter
 import org.chyavorec.core.AppClock
@@ -334,7 +335,8 @@ class AppContainer(
         MessageCenter(messagesRepository, authRepository, selfCardRepository, settings, readerMessagesRepository, clock)
     }
 
-    val updater by lazy { AppUpdater(context, okHttp, http, config, settings, clock) }
+    /** Самообновяване от GitHub Releases; в Google Play build-а — празно (виж [SelfUpdate]). */
+    val updater: SelfUpdate by lazy { SelfUpdates.create(context, okHttp, http, config, settings, clock) }
 
     val reminders by lazy { ReminderScheduler(context, database.reminders(), clock) }
     val loanReminders by lazy { LoanReminderScheduler(context, clock) }

@@ -11,7 +11,12 @@ import android.net.ConnectivityManager
 import android.os.Build
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Modifier
 import androidx.core.content.pm.PackageInfoCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import kotlinx.coroutines.CancellationException
@@ -38,7 +43,14 @@ import kotlinx.serialization.json.put
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.chyavorec.app.AppConfig
+import org.chyavorec.app.R
 import org.chyavorec.app.data.local.SettingsStore
+import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.notifications.Channel
+import org.chyavorec.app.notifications.Notifier
+import org.chyavorec.app.ui.components.UpdateDialog
+import org.chyavorec.app.ui.components.UpdateReadyCard
+import org.chyavorec.app.ui.components.updateStatusText
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
@@ -125,7 +137,8 @@ data class WhatsNew(val versionCode: Int, val versionName: String, val notes: St
  *    обнови без въпрос, ако приложението само е инсталирало предишната версия;
  *    иначе показва стандартния системен диалог за потвърждение.
  *
- * В Google Play build-а ([AppConfig.selfUpdate] = false) нищо от това не се изпълнява.
+ * Само в build-овете извън Google Play (src/selfUpdate, виж [SelfUpdate]); и тук се изпълнява
+ * само в prodRelease ([AppConfig.selfUpdate]) — в debug build-овете е изключено.
  */
 class AppUpdater(
     private val context: Context,
@@ -134,8 +147,8 @@ class AppUpdater(
     private val config: AppConfig,
     private val settings: SettingsStore,
     private val clock: AppClock,
-) {
-    val enabled: Boolean = config.selfUpdate && config.updateManifestUrl.isNotBlank()
+) : SelfUpdate {
+    override val enabled: Boolean = config.selfUpdate && config.updateManifestUrl.isNotBlank()
     val installedVersionName: String get() = config.versionName
 
     private val checker = UpdateChecker(http, config.updateManifestUrl)
@@ -170,7 +183,7 @@ class AppUpdater(
      * нов процес, а проверката при стартиране е пропусната, защото е правена
      * скоро) — те се зареждат, за да има какво да покаже диалогът.
      */
-    fun showPrompt() {
+    override fun showPrompt() {
         if (!enabled) return
         _prompt.value = true
         if (_state.value == UpdateState.Idle && uiCheck?.isActive != true) {
@@ -186,7 +199,7 @@ class AppUpdater(
      * същата версия („По-късно“ — за [SNOOZE_MS]). Ръчната проверка ([checkNow])
      * не е ограничена.
      */
-    fun checkOnLaunch() {
+    override fun checkOnLaunch() {
         if (!enabled) return
         scope.launch {
             cleanup()
@@ -255,13 +268,55 @@ class AppUpdater(
         scope.launch { settings.snoozeUpdate(info.versionCode, clock.now().toEpochMilli() + SNOOZE_MS) }
     }
 
-    /** „Провери за нова версия“ от настройките. */
-    fun checkNow() {
+    /** „Провери за нова версия“ от настройките: диалогът веднага (с „Проверка…“), после резултатът. */
+    override fun checkNow() {
         if (!enabled) return
         uiCheck = scope.launch {
             val info = check(userInitiated = true)
             if (info != null) _prompt.value = true
         }
+        showPrompt()
+    }
+
+    /**
+     * Автоматично обновяване (PeriodicSyncWorker): проверка → изтегляне (само по Wi-Fi/неограничена
+     * мрежа) → тихо инсталиране, ако системата го позволява и приложението не се използва в момента;
+     * иначе — едно известие за версията.
+     */
+    override suspend fun checkInBackground() {
+        if (!enabled) return
+        val info = check(userInitiated = false) ?: return
+        val file = if (isUnmetered()) download(info) else null
+
+        if (file != null && canUpdateSilently() && !appInForeground()) {
+            if (install(background = true)) return
+        }
+        if (settings.notifiedUpdateCode() != info.versionCode) {
+            val title = if (file != null) R.string.notif_update_ready else R.string.notif_update_available
+            Notifier.show(
+                context, Channel.UPDATES, UpdateInstallReceiver.NOTIFICATION_ID,
+                context.getString(title, info.versionName),
+                context.getString(R.string.notif_update_text), UpdateInstallReceiver.DEEP_LINK,
+            )
+            settings.setNotifiedUpdateCode(info.versionCode)
+        }
+    }
+
+    @Composable
+    override fun Dialog() = UpdateDialog(this)
+
+    @Composable
+    override fun ReadyCard(modifier: Modifier) {
+        val current by state.collectAsStateWithLifecycle()
+        // Изтеглена версия от предишно пускане (отложена с „По-късно“) — да се види и тук.
+        LaunchedEffect(this) { restoreDownloadedAsync() }
+        UpdateReadyCard(current, this, modifier)
+    }
+
+    @Composable
+    override fun statusText(): String {
+        val current by state.collectAsStateWithLifecycle()
+        return updateStatusText(current, this)
     }
 
     /**
@@ -915,3 +970,6 @@ class AppUpdater(
 
 /** Изходът от сесия на PackageInstaller ([AppUpdater.installOutcome]). */
 internal enum class InstallOutcome { DONE, DECLINED, RETRY_WITHOUT_DM, SIGNATURE, FAILED }
+
+/** Самообновяването на приложението — в този build винаги [AppUpdater] (виж [SelfUpdate]). */
+internal val AppContainer.appUpdater: AppUpdater get() = updater as AppUpdater

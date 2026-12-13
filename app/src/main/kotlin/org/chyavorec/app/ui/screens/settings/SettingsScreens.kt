@@ -60,7 +60,6 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -95,8 +94,6 @@ import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.BackTopBar
-import org.chyavorec.app.ui.components.updateStatusText
-import org.chyavorec.app.ui.components.UpdateReadyCard
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.ThemeMode
 import androidx.compose.foundation.BorderStroke
@@ -269,20 +266,17 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
             }
 
             val updater = c.updater
+            // Само APK-ът от GitHub; Google Play build-ът няма самообновяване (виж SelfUpdate).
             if (updater.enabled) {
-                val updateState by updater.state.collectAsStateWithLifecycle()
-                // Изтеглена версия от предишно пускане (отложена с „По-късно“) — да се види и тук.
-                LaunchedEffect(updater) { updater.restoreDownloadedAsync() }
                 GroupTitle(stringResource(R.string.settings_updates))
                 // Готовата версия — своя карта над групата (не карта в картата).
-                UpdateReadyCard(updateState, updater, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
+                updater.ReadyCard(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
                 AppCard(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
                     SwitchItem(stringResource(R.string.update_auto), stringResource(R.string.update_auto_desc), s.autoUpdate, icon = Icons.Outlined.Update) { on ->
                         scope.launch { c.settings.setAutoUpdate(on) }
                     }
-                    NavItem(Icons.Outlined.SystemUpdate, stringResource(R.string.update_check_now), updateStatusText(updateState, updater)) {
+                    NavItem(Icons.Outlined.SystemUpdate, stringResource(R.string.update_check_now), updater.statusText()) {
                         updater.checkNow()
-                        updater.showPrompt()
                     }
                 }
             } else {

@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit
 /**
  * Локални напомняния за събития (без сървър): известие ден преди събитието в
  * 18:00, или 2 часа преди началото, ако събитието е днес/утре и часът е известен.
- * На Android 16+ — и живо известие от час преди началото ([EventLiveUpdates]).
+ * На Android 16+ — и живо известие от 30 минути преди началото ([EventLiveUpdates]).
  * Ключът е стабилният ключ на проявата ([EventKeys]); проява без обявен ден няма напомняне
  * ([remindAt] = null). Известие идва само с включени „Събития“ в Настройки › Известия.
  */
@@ -60,7 +60,7 @@ class ReminderScheduler(
             .addTag(tag(event.id))
             .build()
         WorkManager.getInstance(context).enqueue(request)
-        // Android 16+: и живо известие час преди началото (ако часът е известен).
+        // Android 16+: и живо известие 30 минути преди началото (ако часът е известен).
         EventLiveUpdates.schedule(context, event, clock.zone(), clock.now().toEpochMilli(), tag(event.id))
         // Известието е планирано и без записа — той само отбелязва звънчето на събитието.
         dbWrite { dao.upsert(EventReminderEntity(event.id, event.title, at)) }

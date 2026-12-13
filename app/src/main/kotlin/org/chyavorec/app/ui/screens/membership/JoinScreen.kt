@@ -248,8 +248,15 @@ private fun JoinForm(state: JoinFormState, onSend: () -> Unit, onOpenPrivacy: ()
             }
         }
         when (state.kind) {
-            MembershipKind.MINOR -> Field(state, MembershipField.PARENT, state.parent, { state.parent = it }, R.string.join_parent,
-                MembershipRules.PARENT_MAX, requesters, capitalization = KeyboardCapitalization.Words, required = true)
+            MembershipKind.MINOR -> {
+                // Заявлението за непълнолетен — от родител или настойник (не от самото дете).
+                Text(
+                    stringResource(R.string.join_minor_note), style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Field(state, MembershipField.PARENT, state.parent, { state.parent = it }, R.string.join_parent,
+                    MembershipRules.PARENT_MAX, requesters, capitalization = KeyboardCapitalization.Words, required = true)
+            }
             MembershipKind.ORG -> Field(state, MembershipField.ORG, state.org, { state.org = it }, R.string.join_org,
                 MembershipRules.ORG_MAX, requesters, required = true)
             MembershipKind.ADULT -> Unit

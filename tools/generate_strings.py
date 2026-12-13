@@ -1629,6 +1629,12 @@ _W30_LOGIC_P = {
 S.update(_W30_LOGIC)
 P.update(_W30_LOGIC_P)
 S.update(_W30_UI)
+# Вълна 31 „google“: „Стани член“ — при „спомагателен член (до 18 г.)“ кратка бележка, че заявлението
+# попълва и изпраща родител или настойник (одит за Google Play: формуляр и непълнолетни).
+_W31_GOOGLE = {
+"join_minor_note": ("За член до 18 г. заявлението попълва и изпраща родител или настойник.", "For a member under 18, a parent or guardian fills in and sends the application."),
+}
+S.update(_W31_GOOGLE)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

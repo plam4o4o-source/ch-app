@@ -465,6 +465,7 @@
     <string name="join_kind_label">Вид членство</string>
     <string name="join_kind_minor">Индивидуално — спомагателен член (до 18 г.)</string>
     <string name="join_kind_org">Колективно — организация</string>
+    <string name="join_minor_note">За член до 18 г. заявлението попълва и изпраща родител или настойник.</string>
     <string name="join_name">Име, презиме и фамилия</string>
     <string name="join_note">Бележка (по желание)</string>
     <string name="join_offline">Няма връзка с интернет. Заявлението е запазено — изпрати го, когато има връзка.</string>

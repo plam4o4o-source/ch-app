@@ -71,6 +71,10 @@ class JoinScreenshotTest {
 
     private var sends = 0
 
+    private companion object {
+        const val MINOR_NOTE = "За член до 18 г. заявлението попълва и изпраща родител или настойник."
+    }
+
     private fun show(state: JoinFormState, mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f) {
         compose.setContent {
             FontScale(fontScale) {
@@ -100,6 +104,7 @@ class JoinScreenshotTest {
         compose.onNodeWithText("Защо да станеш член", substring = true, ignoreCase = true).assertExists()
         // Възрастен по подразбиране — полета за родител/организация няма.
         compose.onNodeWithText("Име на родител / настойник", substring = true).assertDoesNotExist()
+        compose.onNodeWithText(MINOR_NOTE).assertDoesNotExist()
         shot("w27-join-01-empty-light")
     }
 
@@ -125,6 +130,8 @@ class JoinScreenshotTest {
         val state = filled()
         show(state)
         compose.onNodeWithText("Име на родител / настойник", substring = true).assertExists()
+        // Спомагателен член (до 18 г.): бележката, че заявлението е от родител или настойник.
+        compose.onNodeWithText(MINOR_NOTE).assertExists()
         compose.onNode(hasText("Желая да бъда приет/а", substring = true) and hasClickAction()).assertIsOn()
         shot("w27-join-03-filled-light")
         // Друг вид — полето на родителя изчезва, появява се организацията.
@@ -132,6 +139,7 @@ class JoinScreenshotTest {
         compose.waitForIdle()
         compose.onNodeWithText("Име на родител / настойник", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Наименование на организацията", substring = true).assertExists()
+        compose.onNodeWithText(MINOR_NOTE).assertDoesNotExist()
         assertEquals(MembershipKind.ORG, state.kind)
     }
 
