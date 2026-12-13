@@ -304,7 +304,8 @@ class UpdateDownloadWorkerTest {
     @Test fun interruptedCheckRestoresThePreviousState() = runBlocking {
         val info = assertNotNull(updater.check(userInitiated = true))
         assertEquals(UpdateState.Available(info), updater.state.value)
-        manifestDelayMs = 5_000
+        // 2 s стигат: отменяме веднага щом е „Checking“. 5 s колкото чака MockWebServer.shutdown() — нестабилно.
+        manifestDelayMs = 2_000
         val job = launch(Dispatchers.IO) { updater.check(userInitiated = true) }
         await("проверката не започна") { updater.state.value == UpdateState.Checking }
         job.cancelAndJoin()
