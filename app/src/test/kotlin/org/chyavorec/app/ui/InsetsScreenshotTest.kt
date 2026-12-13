@@ -152,7 +152,11 @@ class InsetsScreenshotTest {
     private fun listBottom(): Float {
         val matcher = SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
         compose.waitUntil(15_000) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
-        return compose.onAllNodes(matcher).fetchSemanticsNodes().maxOf { it.boundsInRoot.bottom }
+        // Без списъците извън екрана (напр. съседна страница на сегментите, изнесена под него).
+        val height = rootHeight
+        return compose.onAllNodes(matcher).fetchSemanticsNodes().map { it.boundsInRoot }
+            .filter { it.bottom <= height + 1f && it.height > 0f }
+            .maxOf { it.bottom }
     }
 
     private val rootHeight: Float get() = compose.onRoot().fetchSemanticsNode().size.height.toFloat()
