@@ -13,7 +13,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.Density
@@ -111,7 +111,8 @@ class EventsMonthsScreenshotTest {
     @Test fun stickyHeaderWhileScrolling() {
         render()
         waitFor("Декември 2026")
-        compose.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeUp(startY = bottom * 0.8f, endY = bottom * 0.45f) }
+        // Последният превъртащ се възел е списъкът (първият — редът с филтрите).
+        compose.onAllNodes(hasScrollAction()).onLast().performTouchInput { swipeUp(startY = bottom * 0.85f, endY = bottom * 0.4f) }
         compose.waitForIdle()
         shot("w31-events-months-sticky")
     }

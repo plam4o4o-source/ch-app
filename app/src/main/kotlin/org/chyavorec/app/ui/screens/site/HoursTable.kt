@@ -94,6 +94,7 @@ internal fun HoursTableCard(centre: OpeningHours, library: OpeningHours, modifie
     val today = clock.now().atZone(OpeningHours.ZONE).toLocalDate()
     val rows = remember(centre, library, today) { HoursTable.rows(centre, library, today) }
     val dayNames = stringResource(R.string.event_weekdays).split(',').map { n -> n.trim().replaceFirstChar { it.titlecase() } }
+    val shortNames = stringResource(R.string.calendar_weekdays).split(',').map { it.trim() }
     val closed = stringResource(R.string.contacts_hours_closed)
     val holidayCell = stringResource(R.string.hours_holiday_cell)
     val centreLabel = stringResource(R.string.contacts_hours_centre)
@@ -123,14 +124,25 @@ internal fun HoursTableCard(centre: OpeningHours, library: OpeningHours, modifie
                     with(density) { t.lines().maxOf { measurer.measure(it, style, softWrap = false).size.width }.toDp() }
                 val todayMark = stringResource(R.string.hours_today).uppercase()
                 val markWidth = width(todayMark, MaterialTheme.typography.labelSmall) + TodayMarkExtra
-                val dayWidth = rows.maxOf { r -> width(dayNames.getOrNull(r.day.value - 1).orEmpty(), boldStyle) + if (r.today) markWidth else 0.dp }
+                fun dayWidth(names: List<String>) =
+                    rows.maxOf { r -> width(names.getOrNull(r.day.value - 1).orEmpty(), boldStyle) + if (r.today) markWidth else 0.dp }
                 // Заглавките на колоните се пренасят по думи („COMMUNITY / CENTRE“) — мери се най-дългата дума.
                 val labelWords = (centreLabel + " " + libraryLabel).uppercase().split(' ').filter { it.isNotBlank() }
                 val cellWidth = maxOf(
                     rows.flatMap { listOf(text(it.centre, it.holiday), text(it.library, it.holiday)) }.maxOf { width(it, boldStyle) },
                     labelWords.maxOf { width(it, MaterialTheme.typography.labelSmall) },
                 )
-                val fits = dayWidth + cellWidth * 2 + ColumnGap * 2 + RowPadding * 2 <= minOf(maxWidth, TableMaxWidth)
+                val room = minOf(maxWidth, TableMaxWidth)
+                fun fits(names: List<String>) = dayWidth(names) + cellWidth * 2 + ColumnGap * 2 + RowPadding * 2 <= room
+                // Пълните имена на дните; ако не се събират — кратките („Пн“; TalkBack чете пълните);
+                // ако и така не — всеки ден е блок.
+                val shownNames = when {
+                    fits(dayNames) -> dayNames
+                    fits(shortNames) -> shortNames
+                    else -> null
+                }
+                val fits = shownNames != null
+                val dayWidth = dayWidth(shownNames ?: dayNames)
                 Column(Modifier.widthIn(max = TableMaxWidth)) {
                     if (fits) {
                         // Заглавките на колоните: името (в злато, главни) и „Отворено до …“ под него.
@@ -146,12 +158,13 @@ internal fun HoursTableCard(centre: OpeningHours, library: OpeningHours, modifie
                     }
                     rows.forEach { r ->
                         val name = dayNames.getOrNull(r.day.value - 1) ?: r.day.name
+                        val shown = shownNames?.getOrNull(r.day.value - 1) ?: name
                         val c = text(r.centre, r.holiday)
                         val l = text(r.library, r.holiday)
                         val spoken = hoursRowDescription(name, r, c, l, closed, holidayCell, centreLabel, libraryLabel)
                         // Затворено и в двете — приглушено (почивните дни не „крещят“ колкото работните).
                         val off = r.holiday || (r.centre.isEmpty() && r.library.isEmpty())
-                        HoursRow(name, c, l, r.today, off, todayMark, fits, dayWidth, centreLabel, libraryLabel,
+                        HoursRow(shown, c, l, r.today, off, todayMark, fits, dayWidth, centreLabel, libraryLabel,
                             Modifier.clearAndSetSemantics { contentDescription = spoken })
                     }
                     if (rows.any { it.holiday }) HolidayNote(Modifier.padding(top = 10.dp))
@@ -163,8 +176,8 @@ internal fun HoursTableCard(centre: OpeningHours, library: OpeningHours, modifie
 
 /** Отстъпът и полетата на „ДНЕС“ до името на деня (освен самия текст). */
 private val TodayMarkExtra = 20.dp
-private val ColumnGap = 12.dp
-private val RowPadding = 10.dp
+private val ColumnGap = 10.dp
+private val RowPadding = 8.dp
 /** На таблет таблицата не се разтяга по цялата карта. */
 private val TableMaxWidth = 560.dp
 
@@ -181,7 +194,7 @@ private fun HoursRow(
     day: String, centre: String, library: String, today: Boolean, off: Boolean, todayMark: String,
     columns: Boolean, dayWidth: Dp, centreLabel: String, libraryLabel: String, modifier: Modifier,
 ) {
-    val highlight = if (today) LocalExtendedColors.current.gold.copy(alpha = if (LocalExtendedColors.current.isDark) 0.24f else 0.28f) else androidx.compose.ui.graphics.Color.Transparent
+    val highlight = if (today) LocalExtendedColors.current.gold.copy(alpha = if (LocalExtendedColors.current.isDark) 0.28f else 0.36f) else androidx.compose.ui.graphics.Color.Transparent
     val base = MaterialTheme.typography.bodyMedium
     val style = if (today) base.copy(fontWeight = FontWeight.Bold) else base
     val color = if (off && !today) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface

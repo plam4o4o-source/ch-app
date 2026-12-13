@@ -125,6 +125,9 @@ import java.time.YearMonth
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.em
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import org.chyavorec.app.ui.share.ShareImageRequest
 import org.chyavorec.app.ui.share.ShareCards
 import org.chyavorec.app.ui.share.ShareActionButton
@@ -151,8 +154,11 @@ private fun DateBadge(e: Event, modifier: Modifier = Modifier, weekday: Boolean 
     } ?: month else month
     // Минимален, а не фиксиран размер: при едър системен шрифт значката расте с текста, вместо да го реже.
     // Значката не „прелита“ към листа (би се разтеглила в него): листът сам „пада“ при отваряне.
+    // Под месечна заглавка всички значки са еднакво широки (и „18–23 / ПТ–СР“ при едър шрифт) — текстът
+    // на картите започва на една линия.
+    val minWidth = if (weekday) rememberListBadgeWidth() else 58.dp
     Column(
-        modifier.widthIn(min = 58.dp).heightIn(min = 58.dp).clip(MaterialTheme.shapes.small)
+        modifier.widthIn(min = minWidth).heightIn(min = 58.dp).clip(MaterialTheme.shapes.small)
             .background(badge).padding(horizontal = 6.dp, vertical = 4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
@@ -177,6 +183,22 @@ private fun DateBadge(e: Event, modifier: Modifier = Modifier, weekday: Boolean 
 @Composable
 private fun rangeDaysStyle(): TextStyle = MaterialTheme.typography.headlineSmall.let {
     it.copy(fontSize = it.fontSize * RANGE_DAYS_SCALE, letterSpacing = (-0.02).em)
+}
+
+/** Ширината на значка в списъка по месеци: колкото най-широкият период („28–30“, „ПН–СР“), поне 58 dp. */
+@Composable
+private fun rememberListBadgeWidth(): Dp {
+    val measurer = rememberTextMeasurer()
+    val range = rangeDaysStyle()
+    val label = MaterialTheme.typography.labelSmall
+    val density = LocalDensity.current
+    return remember(range, label, density) {
+        val widest = maxOf(
+            measurer.measure("28–30", range).size.width,
+            listOf("ПН–СР", "MO–WE").maxOf { measurer.measure(it, label).size.width },
+        )
+        with(density) { widest.toDp() } + 12.dp
+    }.coerceAtLeast(58.dp)
 }
 
 /** Колко по-ситни са числата на период от единичния ден (23 → 19 sp): „18–23“ се събира в значката. */
@@ -216,7 +238,10 @@ fun EventCard(
                             style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold, modifier = Modifier.weight(1f),
                         )
                         if (hint != null) {
-                            Text(hint, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
+                            // В цвета на значката с датата (бордо) — различно от златния раздел до него.
+                            val dark = LocalExtendedColors.current.isDark
+                            val hintColor = if (dark) MaterialTheme.colorScheme.onSurface else paletteDateBadge(LocalThemeStyle.current.palette, false).first
+                            Text(hint, style = MaterialTheme.typography.labelMedium, color = hintColor, maxLines = 1, modifier = Modifier.padding(start = 8.dp))
                         }
                     }
                 }
@@ -385,18 +410,21 @@ fun EventsContent(
                         EventsState(ui, vm) { list ->
                             // По месеци: заглавката на месеца стои залепена горе, докато се превърта през него.
                             val groups = remember(list, ui.today) { EventMonths.group(list, ui.today) }
+                            // На таблет списъкът не се разтяга по цялата ширина (до 720 dp, в средата).
                             LazyColumn(
                                 state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 var first = 0
                                 for (g in groups) {
                                     val base = first
-                                    g.month?.let { m -> stickyHeader(key = "month-$m", contentType = "month") { MonthHeader(m, g.events.size) } }
+                                    g.month?.let { m ->
+                                        stickyHeader(key = "month-$m", contentType = "month") { MonthHeader(m, g.events.size, Modifier.widthIn(max = ListMaxWidth)) }
+                                    }
                                     itemsIndexed(g.events, key = { _, e -> e.id }, contentType = { _, _ -> "event" }) { i, e ->
                                         EventCard(
                                             e, onClick = { navigate(Routes.event(e.id)) }, today = ui.today, underMonth = g.month != null,
-                                            modifier = Modifier.fillMaxWidth().animateItem().animateEntrance(base + i),
+                                            modifier = Modifier.widthIn(max = ListMaxWidth).fillMaxWidth().animateItem().animateEntrance(base + i),
                                         )
                                     }
                                     first += g.events.size
@@ -428,6 +456,9 @@ private fun EventsState(ui: EventsUiState, vm: EventsViewModel, emptyIsContent: 
         // Ключовете в списъците са уникални, дори кешът да носи повторен id.
         content = { list -> content(remember(list) { list.distinctBy { it.id } }) },
     )
+
+/** Най-широкият списък със събития (таблет): картите не се разтягат по целия екран. */
+private val ListMaxWidth = 720.dp
 
 /** Най-широкият месечен календар — по-широк дава клетки, които не се събират на височина. */
 private val CalendarMaxWidth = 480.dp

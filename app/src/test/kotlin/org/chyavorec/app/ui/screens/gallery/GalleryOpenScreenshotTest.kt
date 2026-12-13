@@ -4,7 +4,7 @@ import android.app.Application
 import android.graphics.Bitmap
 import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
-import androidx.compose.runtime.CompositionLocalProvider
+import android.provider.Settings
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
@@ -32,7 +32,6 @@ import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.ChitalishteRoot
-import org.chyavorec.app.ui.components.LocalReducedMotion
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.core.FixedClock
@@ -85,7 +84,7 @@ class GalleryOpenScreenshotTest {
         server.shutdown()
     }
 
-    private fun launch(mode: ThemeMode = ThemeMode.LIGHT, reduced: Boolean? = null) {
+    private fun launch(mode: ThemeMode = ThemeMode.LIGHT) {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
             siteBaseUrl = base, catalogUrls = emptyList(), inflibApiUrl = "",
@@ -93,10 +92,8 @@ class GalleryOpenScreenshotTest {
         )
         val container = AppContainer(app, config, FixedClock(Instant.parse("2026-12-13T10:00:00Z")), XorTestCipher(), OkHttpClient())
         compose.setContent {
-            CompositionLocalProvider(LocalReducedMotion provides reduced) {
-                ChitalishteTheme(mode = mode) {
-                    ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow(null), showIntro = false)
-                }
+            ChitalishteTheme(mode = mode) {
+                ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow(null), showIntro = false)
             }
         }
     }
@@ -204,12 +201,21 @@ class GalleryOpenScreenshotTest {
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { back.dispatchOnBackStarted(BackEventCompat(10f, 400f, 0f, BackEventCompat.EDGE_LEFT)) }
         compose.mainClock.advanceTimeBy(32)
-        compose.runOnUiThread { back.dispatchOnBackProgressed(BackEventCompat(160f, 400f, 0.5f, BackEventCompat.EDGE_LEFT)) }
-        compose.mainClock.advanceTimeBy(64)
-        shot("w31-gallery-predictive-50")
-        compose.runOnUiThread { back.dispatchOnBackProgressed(BackEventCompat(260f, 400f, 0.85f, BackEventCompat.EDGE_LEFT)) }
-        compose.mainClock.advanceTimeBy(64)
-        shot("w31-gallery-predictive-85")
+        // Пръстът се движи постепенно (както жестът): по кадър на всеки 5 %.
+        var p = 0f
+        fun dragTo(progress: Float) {
+            while (p + 0.05f <= progress + 0.001f) {
+                p += 0.05f
+                val at = p
+                compose.runOnUiThread { back.dispatchOnBackProgressed(BackEventCompat(10f + 400f * at, 400f, at, BackEventCompat.EDGE_LEFT)) }
+                compose.mainClock.advanceTimeBy(16)
+            }
+            compose.mainClock.advanceTimeBy(64)
+        }
+        dragTo(0.3f)
+        shot("w31-gallery-predictive-30")
+        dragTo(0.6f)
+        shot("w31-gallery-predictive-60")
         compose.runOnUiThread { back.onBackPressed() }
         settle()
         tile(1).assertIsDisplayed()
@@ -221,11 +227,17 @@ class GalleryOpenScreenshotTest {
         frames("w31-gallery-open-dark", listOf(160L)) { tile(1).performClick() }
     }
 
-    /** Намалено движение: без „израстване“ — прегледът само изплува. */
+    /** Намалено движение („Премахване на анимациите“): без „израстване“ — прегледът само изплува. */
     @Test fun reducedMotionFades() {
-        launch(reduced = true)
-        openAlbum()
-        frames("w31-gallery-open-reduced", listOf(120L)) { tile(1).performClick() }
-        shot("w31-gallery-open-reduced-viewer")
+        val resolver = app.contentResolver
+        Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 0f)
+        try {
+            launch()
+            openAlbum()
+            frames("w31-gallery-open-reduced", listOf(120L)) { tile(1).performClick() }
+            shot("w31-gallery-open-reduced-viewer")
+        } finally {
+            Settings.Global.putFloat(resolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+        }
     }
 }
