@@ -93,7 +93,19 @@ class CatalogSearchEngine(val snapshot: CatalogSnapshot) {
     fun authors(tokens: List<String>, limit: Int = 8): List<String> = matchingAuthors(authorIndex, tokens, limit)
 
     /** [check] се вика на всеки [CHECK_EVERY] записа — за прекъсване на остаряло търсене (нова заявка). */
-    fun search(query: CatalogQuery, check: () -> Unit = {}): List<CatalogBook> {
+    fun search(query: CatalogQuery, check: () -> Unit = {}): List<CatalogBook> = hits(query, check).map { index[it.ord].book }
+
+    /**
+     * Като [search], но по заглавия: екземплярите с еднакво заглавие + автор (равни рангове) са
+     * едно заглавие на мястото на първия си екземпляр ([TitleGroups]).
+     */
+    fun searchTitles(query: CatalogQuery, check: () -> Unit = {}): List<CatalogTitle> {
+        val hits = hits(query, check)
+        val g = TitleGroups.group(hits.size, { TitleGroups.key(hits[it].titleRank, hits[it].authorRank) }, { hits[it].ord }, { hits[it].available })
+        return List(g.size) { CatalogTitle(index[hits[g.pick[it]].ord].book, g.copies[it], g.onShelf[it]) }
+    }
+
+    private fun hits(query: CatalogQuery, check: () -> Unit): List<CatalogMatcher.Hit> {
         val tokens = TextNormalizer.tokens(query.text)
         val digits = TextNormalizer.digits(query.text)
         val hits = ArrayList<CatalogMatcher.Hit>()
@@ -102,11 +114,11 @@ class CatalogSearchEngine(val snapshot: CatalogSnapshot) {
             if (!CatalogMatcher.passesFilters(item.book, item.year, query)) continue
             val score = if (tokens.isEmpty()) 0
             else CatalogMatcher.score(item.title, item.author, item.keywords, item.rest, item.isbnDigits, item.book.inv, query.field, tokens, digits) ?: continue
-            hits += CatalogMatcher.Hit(i, score, item.titleRank, item.authorRank, item.year, item.book.registeredOn, item.book.inv)
+            hits += CatalogMatcher.Hit(i, score, item.titleRank, item.authorRank, item.year, item.book.registeredOn, item.book.inv, item.book.available)
         }
         check()
         CatalogMatcher.sort(hits, query.sort, hasText = tokens.isNotEmpty())
-        return hits.map { index[it.ord].book }
+        return hits
     }
 
     /** Предложения за автоматично допълване: заглавия и автори. */

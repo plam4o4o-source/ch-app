@@ -18,7 +18,8 @@ import org.chyavorec.app.ui.screens.news.NewsListViewModel
 import org.chyavorec.core.AppError
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
-import org.chyavorec.data.catalog.CatalogResults
+import org.chyavorec.data.catalog.CatalogTitle
+import org.chyavorec.data.catalog.CatalogTitleResults
 import org.chyavorec.data.catalog.KatalogParser
 import org.chyavorec.data.repository.CatalogRepository
 import org.chyavorec.data.repository.NewsRepository
@@ -58,7 +59,9 @@ class ViewModelTest {
         val vm = CatalogViewModel(CatalogRepository(catalogService, InMemoryPayloadCache(), clock, dispatcher), dispatcher)
         advanceUntilIdle()
         val initial = vm.state.value
-        assertEquals(60, initial.totalResults)
+        // 60 екземпляра в 26 заглавия — по ред на заглавие (екземплярите са един ред).
+        assertEquals(26, initial.totalResults)
+        assertEquals(60, initial.totalCopies)
         assertNotNull(initial.facets)
         vm.setField(SearchField.AUTHOR)
         vm.setText("Джиан")
@@ -66,7 +69,7 @@ class ViewModelTest {
         assertTrue(vm.state.value.searching, "преди debounce все още търси")
         advanceUntilIdle()
         val s = vm.state.value
-        assertEquals(listOf(399666L), s.results.map { it.inv })
+        assertEquals(listOf(399666L), s.results.map { it.book.inv })
         assertTrue(!s.searching)
     }
 
@@ -84,7 +87,7 @@ class ViewModelTest {
         advanceUntilIdle()
         assertTrue(!vm.state.value.searching)
         assertEquals(searchId, vm.state.value.searchId)
-        assertEquals(60, vm.state.value.totalResults)
+        assertEquals(26, vm.state.value.totalResults)
     }
 
     /**
@@ -105,7 +108,7 @@ class ViewModelTest {
         vm.setSort(CatalogSort.TITLE)
         advanceUntilIdle()
         val before = vm.state.value
-        assertEquals(60, before.totalResults)
+        assertEquals(26, before.totalResults)
         assertEquals(CatalogUiState.PAGE, before.shown)
         vm.loadMore()
         advanceUntilIdle()
@@ -119,7 +122,7 @@ class ViewModelTest {
         assertTrue(after.engine.data !== before.engine.data, "опресняването дава нова търсачка")
         assertEquals(CatalogQuery(sort = CatalogSort.TITLE), after.query)
         assertEquals(2 * CatalogUiState.PAGE, after.shown, "заредените страници остават")
-        assertEquals(before.results.map { it.inv }, after.page.map { it.inv })
+        assertEquals(before.results.map { it.book.inv }, after.page.map { it.book.inv })
         assertEquals(searchId, after.searchId, "без връщане в началото")
 
         // Нова заявка — първата страница и връщане в началото.
@@ -134,21 +137,21 @@ class ViewModelTest {
      * (ключовете на списъка); сигналът „местата не съвпадат“ заменя списъка с прочетения наново.
      */
     @Test fun catalogLoadMoreNeverRepeatsABook() {
-        fun book(inv: Long) = CatalogBook(inv, "Автор", "Книга $inv")
+        fun book(inv: Long) = CatalogTitle(CatalogBook(inv, "Автор", "Книга $inv"))
         val s = CatalogUiState(results = (1L..40L).map(::book), totalResults = 100, shown = CatalogUiState.PAGE)
         val next = s.withMore(80, (35L..74L).map(::book))
-        assertEquals((1L..74L).toList(), next.results.map { it.inv })
-        assertEquals(next.page.map { it.inv }.distinct(), next.page.map { it.inv })
+        assertEquals((1L..74L).toList(), next.results.map { it.book.inv })
+        assertEquals(next.page.map { it.book.inv }.distinct(), next.page.map { it.book.inv })
         assertEquals(80, next.shown)
-        val reread = s.withMore(80, null, CatalogResults((101L..180L).map(::book), 120))
-        assertEquals((101L..180L).toList(), reread.results.map { it.inv })
+        val reread = s.withMore(80, null, CatalogTitleResults((101L..180L).map(::book), 120, 130))
+        assertEquals((101L..180L).toList(), reread.results.map { it.book.inv })
         assertEquals(120, reread.totalResults)
         assertEquals(80, reread.page.size)
         // Празна страница — списъкът свършва при прочетените.
         assertEquals(40, s.withMore(80, emptyList()).totalResults)
         // Повторен инв. № в самите резултати не стига до ключовете на списъка.
         val dup = CatalogUiState(results = listOf(book(1), book(2), book(1)), totalResults = 3, shown = 40)
-        assertEquals(listOf(1L, 2L), dup.page.map { it.inv })
+        assertEquals(listOf(1L, 2L), dup.page.map { it.book.inv })
     }
 
     /** След „Изчисти кеша“ каталогът се зарежда наново — без старите резултати и без срив. */
@@ -169,7 +172,7 @@ class ViewModelTest {
         vm.setText("Джиан")
         advanceUntilIdle()
         val engine = vm.state.value.engine.data
-        assertEquals(listOf(399666L), vm.state.value.results.map { it.inv })
+        assertEquals(listOf(399666L), vm.state.value.results.map { it.book.inv })
         assertEquals(1, fetches)
 
         repo.clear()
@@ -179,7 +182,7 @@ class ViewModelTest {
         assertEquals(2, fetches, "каталогът е свален наново")
         assertTrue(s.engine.data !== engine, "нова търсачка, не изчистената")
         assertEquals(CatalogQuery(text = "Джиан", field = SearchField.AUTHOR), s.query, "заявката остава")
-        assertEquals(listOf(399666L), s.results.map { it.inv })
+        assertEquals(listOf(399666L), s.results.map { it.book.inv })
         assertTrue(!s.searching && s.engine.error == null)
     }
 

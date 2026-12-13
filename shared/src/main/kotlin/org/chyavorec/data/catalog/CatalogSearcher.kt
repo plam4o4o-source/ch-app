@@ -50,6 +50,28 @@ interface CatalogSearcher {
     suspend fun searchMore(query: CatalogQuery, offset: Int, limit: Int): List<CatalogBook>? =
         search(query).drop(offset).take(limit)
 
+    /**
+     * Списъкът на екрана „Каталог“ — по заглавия ([CatalogTitle]): екземплярите с еднакво заглавие
+     * и автор са един ред на мястото на първия си екземпляр. Първите [limit] заглавия и броят им
+     * (и на екземплярите). Групирането е в търсачката — страниците и броят са по заглавия.
+     */
+    suspend fun searchTitlesFirst(query: CatalogQuery, limit: Int): CatalogTitleResults =
+        search(query).let { books -> CatalogTitles.ofBooks(books).let { CatalogTitleResults(it.take(limit), it.size, books.size) } }
+
+    /** Следващите [limit] заглавия от [offset]; `null` — индексът е сменен (като [searchMore]). */
+    suspend fun searchTitlesMore(query: CatalogQuery, offset: Int, limit: Int): List<CatalogTitle>? =
+        CatalogTitles.ofBooks(search(query)).drop(offset).take(limit)
+
+    /**
+     * Азбучният показалец: първото място (в списъка по заглавия) на всяка буква — при текущата
+     * подредба и филтрите. Празно, ако показалецът няма смисъл ([CatalogTitles.lettersApply]).
+     */
+    suspend fun titleLetters(query: CatalogQuery): List<CatalogLetter> {
+        if (!CatalogTitles.lettersApply(query)) return emptyList()
+        val byAuthor = CatalogTitles.lettersByAuthor(query)
+        return CatalogTitles.letters(CatalogTitles.ofBooks(search(query)).map { CatalogTitles.head(it.book, byAuthor) })
+    }
+
     /** Предложения за автоматично допълване: автори и заглавия. */
     suspend fun suggestions(prefix: String, limit: Int = 8): List<String>
 
@@ -87,6 +109,24 @@ class EngineCatalogSearcher(val engine: CatalogSearchEngine) : CatalogSearcher {
         return engine.search(query) { context.ensureActive() }
     }
     override suspend fun suggestions(prefix: String, limit: Int): List<String> = engine.suggestions(prefix, limit)
+
+    private suspend fun titles(query: CatalogQuery): List<CatalogTitle> {
+        val context = currentCoroutineContext()
+        return engine.searchTitles(query) { context.ensureActive() }
+    }
+
+    override suspend fun searchTitlesFirst(query: CatalogQuery, limit: Int): CatalogTitleResults =
+        titles(query).let { t -> CatalogTitleResults(t.take(limit), t.size, t.sumOf { it.copies }) }
+
+    override suspend fun searchTitlesMore(query: CatalogQuery, offset: Int, limit: Int): List<CatalogTitle> =
+        titles(query).drop(offset).take(limit)
+
+    override suspend fun titleLetters(query: CatalogQuery): List<CatalogLetter> {
+        if (!CatalogTitles.lettersApply(query)) return emptyList()
+        val byAuthor = CatalogTitles.lettersByAuthor(query)
+        return CatalogTitles.letters(titles(query).map { CatalogTitles.head(it.book, byAuthor) })
+    }
+
     override suspend fun book(inv: Long): CatalogBook? = engine.book(inv)
     override suspend fun books(invs: Collection<Long>): Map<Long, CatalogBook> = engine.books(invs)
     override suspend fun copiesOf(book: CatalogBook): List<CatalogBook> = engine.copiesOf(book)
@@ -174,9 +214,15 @@ class FtsCatalogSearcher(
 
     /**
      * Подредените резултати с текст: местата в каталога ([ords]), инвентарните номера на
-     * тези места ([invs]) и хешът на индекса, от който са прочетени ([hash]).
+     * тези места ([invs]) и хешът на индекса, от който са прочетени ([hash]). [keys] и
+     * [available] — за групите по заглавия ([titles], изчисляват се само за списъка на „Каталог“).
      */
-    private class Ranked(val query: CatalogQuery, val hash: String?, val ords: IntArray, val invs: LongArray)
+    private class Ranked(
+        val query: CatalogQuery, val hash: String?, val ords: IntArray, val invs: LongArray,
+        val keys: LongArray, val available: BooleanArray,
+    ) {
+        val titles: TitleGroups by lazy { TitleGroups.group(ords.size, { keys[it] }, { ords[it] }, { available[it] }) }
+    }
 
     /**
      * Последната заявка с текст и подредените ѝ резултати: „Още“ чете само следващата
@@ -201,8 +247,10 @@ class FtsCatalogSearcher(
         if (plan != null && found.isEmpty() && plan.matchTokens.isNotEmpty()) {
             CatalogIndexQueries.scan(query, tokens)?.let { found = rank(store.hits(it), query, tokens, digits) }
         }
-        return Ranked(query, hash, IntArray(found.size) { found[it].ord }, LongArray(found.size) { found[it].inv })
-            .also { lastRanked = it }
+        return Ranked(
+            query, hash, IntArray(found.size) { found[it].ord }, LongArray(found.size) { found[it].inv },
+            LongArray(found.size) { TitleGroups.key(found[it].titleRank, found[it].authorRank) }, BooleanArray(found.size) { found[it].available },
+        ).also { lastRanked = it }
     }
 
     /**
@@ -217,6 +265,49 @@ class FtsCatalogSearcher(
         val books = store.booksAt(r.ords.asList().subList(start, end))
         val same = books.size == end - start && books.indices.all { books[it].inv == r.invs[start + it] }
         return if (same) CatalogResults(books, r.ords.size) else null
+    }
+
+    /** Като [rankedPage], но по заглавия: показаните екземпляри на заглавията [from]…[from]+[limit]. */
+    private suspend fun rankedTitles(r: Ranked, from: Int, limit: Int): CatalogTitleResults? {
+        val g = r.titles
+        val start = from.coerceIn(0, g.size)
+        val end = if (limit >= g.size - start) g.size else start + limit
+        val picks = (start until end).map { g.pick[it] }
+        val books = store.booksAt(picks.map { r.ords[it] })
+        val same = books.size == picks.size && books.indices.all { books[it].inv == r.invs[picks[it]] }
+        if (!same) return null
+        return CatalogTitleResults(books.mapIndexed { i, b -> CatalogTitle(b, g.copies[start + i], g.onShelf[start + i]) }, g.size, r.ords.size)
+    }
+
+    override suspend fun searchTitlesFirst(query: CatalogQuery, limit: Int): CatalogTitleResults {
+        val onEngine = { e: CatalogSearchEngine -> e.searchTitles(query).let { t -> CatalogTitleResults(t.take(limit), t.size, t.sumOf { it.copies }) } }
+        if (TextNormalizer.tokens(query.text).isNotEmpty()) return guarded(onEngine) {
+            repeat(PAGE_ATTEMPTS) { rankedTitles(ranked(query), 0, limit)?.let { return@guarded it } }
+            throw CatalogIndexChangingException()
+        }
+        // Без текст — групите, страницата и броят се подреждат и броят в базата (не целият каталог).
+        return guarded(onEngine) {
+            val (titles, copies) = store.titleCount(CatalogIndexQueries.all(query))
+            CatalogTitleResults(store.titles(CatalogIndexQueries.page(query, offset = 0, limit = limit)), titles, copies)
+        }
+    }
+
+    override suspend fun searchTitlesMore(query: CatalogQuery, offset: Int, limit: Int): List<CatalogTitle>? {
+        val onEngine = { e: CatalogSearchEngine -> e.searchTitles(query).drop(offset).take(limit) }
+        if (TextNormalizer.tokens(query.text).isNotEmpty()) return guarded(onEngine) {
+            val last = lastRanked?.takeIf { it.query == query }
+            val r = ranked(query, reuse = true)
+            if (last != null && r !== last) null else rankedTitles(r, offset, limit)?.titles
+        }
+        return guarded(onEngine) { store.titles(CatalogIndexQueries.page(query, offset, limit)) }
+    }
+
+    override suspend fun titleLetters(query: CatalogQuery): List<CatalogLetter> {
+        if (!CatalogTitles.lettersApply(query)) return emptyList()
+        val byAuthor = CatalogTitles.lettersByAuthor(query)
+        return guarded({ e -> CatalogTitles.letters(e.searchTitles(query).map { CatalogTitles.head(it.book, byAuthor) }) }) {
+            CatalogTitles.letters(store.heads(CatalogIndexQueries.all(query), byAuthor))
+        }
     }
 
     /**
@@ -312,7 +403,7 @@ class FtsCatalogSearcher(
             for ((i, r) in rows.withIndex()) {
                 if (i % CatalogSearchEngine.CHECK_EVERY == 0) context.ensureActive()
                 val score = CatalogMatcher.score(r.title, r.author, r.keywords, r.rest, r.isbnDigits, r.inv, q.field, tokens, digits) ?: continue
-                hits += CatalogMatcher.Hit(r.ord, score, r.titleRank, r.authorRank, r.year, r.registeredOn, r.inv)
+                hits += CatalogMatcher.Hit(r.ord, score, r.titleRank, r.authorRank, r.year, r.registeredOn, r.inv, r.available)
             }
             context.ensureActive()
             CatalogMatcher.sort(hits, q.sort, hasText = true)

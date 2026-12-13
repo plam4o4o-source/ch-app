@@ -18,8 +18,12 @@ internal object CatalogMatcher {
     /**
      * Съвпадение с точките му и всичко нужно за подреждането. [ord] е мястото в каталога —
      * книгата се взима по него едва след подреждането (в базата — само за показаната страница).
+     * [available] — за броя екземпляри на рафта в списъка по заглавия ([CatalogTitle]).
      */
-    class Hit(val ord: Int, val score: Int, val titleRank: Int, val authorRank: Int, val year: Int?, val registeredOn: String, val inv: Long)
+    class Hit(
+        val ord: Int, val score: Int, val titleRank: Int, val authorRank: Int, val year: Int?, val registeredOn: String, val inv: Long,
+        val available: Boolean = false,
+    )
 
     /** Филтрите на заявката (без текста). */
     fun passesFilters(b: CatalogBook, year: Int?, q: CatalogQuery): Boolean {

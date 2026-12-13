@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.ui.theme.ChitalishteTheme
+import org.chyavorec.data.catalog.CatalogTitle
 import org.chyavorec.domain.model.CatalogBook
 import org.junit.Rule
 import org.junit.Test
@@ -38,7 +39,7 @@ class CatalogResultListTest {
     @OptIn(ExperimentalCoroutinesApi::class)
     @get:Rule val compose = createComposeRule(ComposeUiTestConfig(effectContext = UnconfinedTestDispatcher()))
 
-    private fun books(vararg inv: Long) = inv.map { CatalogBook(it, "Автор $it", "Заглавие $it") }
+    private fun books(vararg inv: Long) = inv.map { CatalogTitle(CatalogBook(it, "Автор $it", "Заглавие $it")) }
 
     /** Кои редове са построени с пълна корица (композицията на реда е изпълнена, не прескочена). */
     private val composed = mutableListOf<Long>()
@@ -46,9 +47,9 @@ class CatalogResultListTest {
     private val placeholders = mutableListOf<Long>()
 
     // Извън setContent — едни и същи функции при всяка рекомпозиция, както редът по подразбиране.
-    private val row: @Composable (CatalogBook, Boolean, () -> Unit, Modifier) -> Unit = { b, filled, onClick, m ->
-        if (filled) composed += b.inv else placeholders += b.inv
-        Text(b.title, m.clickable(onClick = onClick))
+    private val row: @Composable (CatalogTitle, Boolean, () -> Unit, Modifier) -> Unit = { t, filled, onClick, m ->
+        if (filled) composed += t.book.inv else placeholders += t.book.inv
+        Text(t.book.title, m.clickable(onClick = onClick))
     }
     private val header: @Composable () -> Unit = { Text("резултати") }
 
@@ -120,9 +121,9 @@ class CatalogResultListTest {
     @Test fun arrivingRowsGetTheirCoverAfterThePlaceholder() {
         var page by mutableStateOf(books(1, 2))
         val log = mutableListOf<String>()
-        val logged: @Composable (CatalogBook, Boolean, () -> Unit, Modifier) -> Unit = { b, filled, _, m ->
-            log += "${b.inv}${if (filled) "+" else "-"}"
-            Text(b.title, m)
+        val logged: @Composable (CatalogTitle, Boolean, () -> Unit, Modifier) -> Unit = { t, filled, _, m ->
+            log += "${t.book.inv}${if (filled) "+" else "-"}"
+            Text(t.book.title, m)
         }
         compose.setContent {
             ChitalishteTheme {

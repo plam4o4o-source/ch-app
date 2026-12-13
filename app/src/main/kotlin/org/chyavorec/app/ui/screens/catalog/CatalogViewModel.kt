@@ -23,7 +23,10 @@ import org.chyavorec.app.ui.components.toState
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.Synced
-import org.chyavorec.data.catalog.CatalogResults
+import org.chyavorec.data.catalog.CatalogLetter
+import org.chyavorec.data.catalog.CatalogTitle
+import org.chyavorec.data.catalog.CatalogTitleResults
+import org.chyavorec.data.catalog.CatalogTitles
 import org.chyavorec.data.catalog.CatalogSearcher
 import org.chyavorec.data.repository.CatalogRepository
 import org.chyavorec.domain.model.CatalogBook
@@ -38,11 +41,19 @@ data class CatalogUiState(
     val engine: ScreenState<CatalogSearcher> = ScreenState(),
     val query: CatalogQuery = CatalogQuery(),
     /**
-     * Прочетените резултати: с текст — всички; без текст (през индекса в базата) — само
-     * страниците дотук, останалите се четат при „Още“ ([totalResults] е броят на всички).
+     * Прочетените заглавия (екземплярите на едно заглавие са един ред): с текст — всички; без
+     * текст (през индекса в базата) — само страниците дотук, останалите се четат при „Още“
+     * ([totalResults] е броят на всички заглавия, [totalCopies] — на екземплярите в тях).
      */
-    val results: List<CatalogBook> = emptyList(),
+    val results: List<CatalogTitle> = emptyList(),
     val totalResults: Int = 0,
+    val totalCopies: Int = 0,
+    /**
+     * Азбучният показалец (първото място на всяка буква) — само без текст и при азбучна подредба;
+     * важи за заявката [lettersQuery] (при друга — подредба, филтър — не се показва до новото търсене).
+     */
+    val letters: List<CatalogLetter> = emptyList(),
+    val lettersQuery: CatalogQuery? = null,
     val shown: Int = PAGE,
     val facets: CatalogFacets? = null,
     val suggestions: List<String> = emptyList(),
@@ -57,21 +68,27 @@ data class CatalogUiState(
      * Изчислява се веднъж за състояние (не при всяка рекомпозиция). Без повторени инв. №
      * (ключовете на списъка) — дори ако страница от сменен индекс повтори вече показана книга.
      */
-    val page: List<CatalogBook> = results.take(shown).distinctBy { it.inv }
+    val page: List<CatalogTitle> = results.take(shown).distinctBy { it.book.inv }
+    /** Показаните книги (по една на заглавие) — за изгледа „Рафт“. */
+    val pageBooks: List<CatalogBook> = page.map { it.book }
     val canLoadMore: Boolean get() = shown < totalResults
 
     /**
      * Състоянието след „Още“ до [next]: [reread] — списъкът е прочетен наново (индексът е
      * сменен); иначе [more] се дописва без вече показаните книги (същият инв. №).
      */
-    fun withMore(next: Int, more: List<CatalogBook>?, reread: CatalogResults? = null): CatalogUiState = when {
-        reread != null -> copy(results = reread.books, totalResults = reread.total, shown = next)
+    fun withMore(next: Int, more: List<CatalogTitle>?, reread: CatalogTitleResults? = null): CatalogUiState = when {
+        reread != null -> copy(results = reread.titles, totalResults = reread.total, totalCopies = reread.copies, shown = next)
         // Празна страница (данните са се сменили) — списъкът свършва тук.
         more.isNullOrEmpty() -> copy(totalResults = results.size)
-        else -> copy(results = (results + more).distinctBy { it.inv }, shown = next)
+        else -> copy(results = (results + more).distinctBy { it.book.inv }, shown = next)
     }
 
-    companion object { const val PAGE = 40 }
+    companion object {
+        const val PAGE = 40
+        /** Показалецът — само за списъци с поне толкова заглавия (в по-късите се стига и с превъртане). */
+        const val LETTERS_MIN_TITLES = 60
+    }
 }
 
 /**
@@ -194,19 +211,50 @@ class CatalogViewModel(
         }
         if (more?.isActive == true) return
         val engine = s.engine.data ?: return
-        val q = s.query
-        val offset = s.results.size
-        more = viewModelScope.launch {
-            val page = withContext(searchDispatcher) { engine.searchMore(q, offset, next - offset) }
-            // Индексът е сменен след първата страница (старата и новата търсачка ползват една
-            // база) — списъкът се чете наново до същото място, вместо да се допише от друг ред.
-            val again = if (page == null) withContext(searchDispatcher) { engine.searchFirst(q, next) } else null
-            _state.update {
-                // Междувременно нова заявка или търсачка — страницата е за стария списък.
-                if (it.query != q || it.engine.data !== engine || it.results.size != offset) it
-                else it.withMore(next, page, again)
-            }
+        more = viewModelScope.launch { readThrough(engine, s.query, s.results.size, next) }
+    }
+
+    /**
+     * Чете заглавията от [offset] до [next] и ги показва; `false` — междувременно нова заявка,
+     * търсачка или друго четене (страницата е за стария списък и не се прилага).
+     */
+    private suspend fun readThrough(engine: CatalogSearcher, q: CatalogQuery, offset: Int, next: Int): Boolean {
+        val page = withContext(searchDispatcher) { engine.searchTitlesMore(q, offset, next - offset) }
+        // Индексът е сменен след първата страница (старата и новата търсачка ползват една
+        // база) — списъкът се чете наново до същото място, вместо да се допише от друг ред.
+        val again = if (page == null) withContext(searchDispatcher) { engine.searchTitlesFirst(q, next) } else null
+        var applied = false
+        _state.update {
+            if (it.query != q || it.engine.data !== engine || it.results.size != offset) it
+            else it.withMore(next, page, again).also { applied = true }
         }
+        return applied
+    }
+
+    /**
+     * Азбучният показалец: заглавието на място [position] (и още една страница след него) да е
+     * прочетено и показано — списъкът е на страници, а буквата може да е далеч напред.
+     * `false` — мястото е извън списъка или четенето е изпреварено (нова заявка) — без превъртане.
+     */
+    suspend fun showThrough(position: Int): Boolean {
+        val s = _state.value
+        if (position < 0 || position >= s.totalResults) return false
+        val next = (position / CatalogUiState.PAGE + 2) * CatalogUiState.PAGE
+        if (s.shown > position && s.results.size > position) return true
+        if (s.results.size >= minOf(next, s.totalResults)) {
+            _state.update { it.copy(shown = maxOf(it.shown, next)) }
+            return true
+        }
+        val engine = s.engine.data ?: return false
+        // „Още“ в ход — изчаква се, после се дочита до буквата.
+        more?.join()
+        val now = _state.value
+        if (now.query != s.query || now.engine.data !== engine) return false
+        if (now.results.size >= minOf(next, now.totalResults)) {
+            _state.update { it.copy(shown = maxOf(it.shown, next)) }
+            return true
+        }
+        return readThrough(engine, now.query, now.results.size, next)
     }
 
     private suspend fun runSearch() {
@@ -224,15 +272,20 @@ class CatalogViewModel(
         val limit = if (sameQuery) maxOf(_state.value.shown, CatalogUiState.PAGE) else CatalogUiState.PAGE
         // Без текст — само първата страница и броят (индексът в базата не чете целия каталог).
         val (found, suggestions) = withContext(searchDispatcher) {
-            engine.searchFirst(q, limit) to (if (q.text.length >= 2 && q.field != SearchField.INVENTORY && q.field != SearchField.ISBN) engine.suggestions(q.text, 6) else emptyList())
+            engine.searchTitlesFirst(q, limit) to (if (q.text.length >= 2 && q.field != SearchField.INVENTORY && q.field != SearchField.ISBN) engine.suggestions(q.text, 6) else emptyList())
         }
+        // Показалецът — само за дълъг азбучен списък без текст (буквите — от търсачката, не от прочетените страници).
+        val letters = if (found.total >= CatalogUiState.LETTERS_MIN_TITLES && CatalogTitles.lettersApply(q)) {
+            withContext(searchDispatcher) { engine.titleLetters(q) }
+        } else emptyList()
         var applied = false
         _state.update {
             if (it.query != q) it // по-нова заявка вече е в ход
             else {
                 applied = true
                 it.copy(
-                    results = found.books, totalResults = found.total, shown = limit, suggestions = suggestions, searching = false,
+                    results = found.titles, totalResults = found.total, totalCopies = found.copies, letters = letters, lettersQuery = q,
+                    shown = limit, suggestions = suggestions, searching = false,
                     searchId = if (sameQuery) it.searchId else it.searchId + 1,
                 )
             }

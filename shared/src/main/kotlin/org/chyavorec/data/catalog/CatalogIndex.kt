@@ -46,6 +46,7 @@ data class CatalogIndexRow(
         ord = ord, inv = book.inv, title = title, author = author, keywords = keywords, annotation = annotation,
         publisher = publisher, docType = docType, callNumber = callNumber, invText = invText, isbn = isbn,
         isbnDigits = isbnDigits, year = year, registeredOn = book.registeredOn, titleRank = titleRank, authorRank = authorRank,
+        available = book.available,
     )
 
     companion object {
@@ -77,6 +78,8 @@ data class CatalogIndexHit(
     val registeredOn: String,
     val titleRank: Int,
     val authorRank: Int,
+    /** Наличен ли е екземплярът — за броя на рафта в списъка по заглавия. */
+    val available: Boolean = false,
 ) {
     val rest: String get() = CatalogIndexRow.restOf(annotation, publisher, docType, callNumber, invText, isbn)
 }
@@ -117,7 +120,7 @@ object CatalogIndexColumns {
      * Колоните за точкуването на резултатите с текст ([CatalogIndexHit]) — без самата книга:
      * при „а*“ в 10 пъти по-голям каталог ≈ 3 пъти по-бързо от `b.*` (11 000 записа).
      */
-    val HIT = listOf("ord", "inv", "registered_on", "year_num", "title_rank", "author_rank", "isbn_digits") + FTS
+    val HIT = listOf("ord", "inv", "registered_on", "year_num", "title_rank", "author_rank", "isbn_digits", "available") + FTS
 
     val HIT_SELECT: String = HIT.joinToString(", ") { "b.$it" }
 }
@@ -224,6 +227,15 @@ interface CatalogIndexStore {
     /** Колко записа отговарят на заявката (без [CatalogIndexQuery.limit]/[CatalogIndexQuery.offset]). */
     suspend fun count(query: CatalogIndexQuery): Int
 
+    /** Страница заглавия по заявката ([CatalogIndexQuery.titleSql]) — екземплярите на едно заглавие са един ред. */
+    suspend fun titles(query: CatalogIndexQuery): List<CatalogTitle>
+
+    /** Броят на заглавията и на екземплярите в тях ([CatalogIndexQuery.titleCountSql]): `titles to copies`. */
+    suspend fun titleCount(query: CatalogIndexQuery): Pair<Int, Int>
+
+    /** Началото на заглавието (или автора) на всяко заглавие, подредени ([CatalogIndexQuery.headSql]). */
+    suspend fun heads(query: CatalogIndexQuery, byAuthor: Boolean): List<String>
+
     // Справки за отделни книги (по индексирани колони) — всички в реда на каталога.
 
     /** Книгата с инвентарния номер (при повторение — последната, като в индекса в паметта). */
@@ -321,6 +333,72 @@ data class CatalogIndexQuery(
         }
 
     /**
+     * Страница от списъка по заглавия ([CatalogTitle]): екземплярите с еднакво заглавие + автор
+     * (равни рангове) са една група, подредена по най-добре подредения си екземпляр — точно на
+     * мястото, където би бил първият ѝ екземпляр в [sql] ([titleKeys]). Показва се наличният
+     * екземпляр с най-малко [CatalogIndexRow.ord], иначе изобщо с най-малко (`pick`). Колоните на
+     * книгата — само за списъка ([CatalogIndexColumns.LIST_SELECT]), плюс `copies` и `on_shelf`.
+     * Една заявка (едно четене): групите и книгите са от едно и също съдържание на индекса.
+     */
+    val titleSql: String
+        get() = buildString {
+            val keys = titleKeys
+            append("SELECT ").append(CatalogIndexColumns.LIST_SELECT).append(", g.copies AS copies, g.on_shelf AS on_shelf FROM (")
+            append("SELECT MIN((1 - b.available) * ").append(ORD_SPAN).append(" + b.ord) % ").append(ORD_SPAN).append(" AS pick")
+            append(", COUNT(*) AS copies, SUM(b.available) AS on_shelf")
+            keys.forEachIndexed { i, (expr, _) -> append(", ").append(expr).append(" AS k").append(i) }
+            appendFromWhere()
+            append(TITLE_GROUP)
+            append(" ORDER BY ").append(keyOrder(keys, ""))
+            if (limit != null) append(" LIMIT ").append(limit).append(" OFFSET ").append(offset)
+            append(") AS g JOIN ").append(CatalogIndexColumns.TABLE).append(" AS b ON b.ord = g.pick")
+            append(" ORDER BY ").append(keyOrder(keys, "g."))
+        }
+
+    /** Броят на заглавията (`titles`) и на екземплярите в тях (`copies`) по заявката (без [limit]/[offset]). */
+    val titleCountSql: String
+        get() = buildString {
+            append("SELECT COUNT(*) AS titles, COALESCE(SUM(n), 0) AS copies FROM (SELECT COUNT(*) AS n")
+            appendFromWhere()
+            append(TITLE_GROUP).append(")")
+        }
+
+    /**
+     * Началото (до 2 знака, без водещите интервали) на заглавието — или на автора при [byAuthor] —
+     * на всяко заглавие, в реда на [titleSql] (без [limit]): от него — буквите на азбучния показалец.
+     */
+    fun headSql(byAuthor: Boolean): String = buildString {
+        val keys = titleKeys
+        append("SELECT substr(ltrim(MIN(b.").append(if (byAuthor) "author" else "title").append(")), 1, 2) AS head")
+        keys.forEachIndexed { i, (expr, _) -> append(", ").append(expr).append(" AS k").append(i) }
+        appendFromWhere()
+        append(TITLE_GROUP)
+        append(" ORDER BY ").append(keyOrder(keys, ""))
+    }
+
+    /**
+     * Ключовете на групата за реда на [titleSql]: всеки — агрегат, който дава мястото на най-добре
+     * подредения екземпляр като в [orderBy] (с [CatalogIndexRow.ord] при равенство), и дали е низходящ.
+     * Годините и „Най-нови“ — един съставен ключ (стойност, после мястото в каталога), иначе
+     * MIN(ord) на цялата група би дал друг ред при равни години от различни екземпляри.
+     */
+    private val titleKeys: List<Pair<String, Boolean>>
+        get() = when (sort) {
+            null -> listOf("MIN(b.ord)" to false)
+            CatalogSort.RELEVANCE, CatalogSort.TITLE -> listOf("MIN(b.title_rank)" to false, "MIN(b.ord)" to false)
+            CatalogSort.AUTHOR -> listOf("MIN(b.author_rank)" to false, "MIN(b.title_rank)" to false, "MIN(b.ord)" to false)
+            // Без година — накрая (0 при низходящ ред); при равни — по-малкото място в каталога.
+            CatalogSort.YEAR_DESC -> listOf("MAX((COALESCE(b.year_num, -$YEAR_SHIFT) + $YEAR_SHIFT) * $ORD_SPAN + ${ORD_SPAN - 1} - b.ord)" to true)
+            CatalogSort.YEAR_ASC -> listOf("MIN((COALESCE(b.year_num, $YEAR_SHIFT) + $YEAR_SHIFT) * $ORD_SPAN + b.ord)" to false)
+            // Датата, после инв. № (низходящо), после мястото; char(1) — по-кратката дата е „по-стара“, както при сравнение на низове.
+            CatalogSort.NEWEST ->
+                listOf("MAX(b.registered_on || char(1) || printf('%020d', b.inv) || printf('%010d', ${ORD_SPAN - 1} - b.ord))" to true)
+        }
+
+    private fun keyOrder(keys: List<Pair<String, Boolean>>, prefix: String): String =
+        keys.indices.joinToString(", ") { i -> prefix + "k" + i + if (keys[i].second) " DESC" else "" }
+
+    /**
      * Редът като в [CatalogMatcher.sort] без текст (стабилно — при равенство редът в
      * каталога): RELEVANCE/TITLE — по заглавие; AUTHOR — автор, заглавие; годините — без
      * година накрая; NEWEST — дата на постъпване, после инвентарен номер (низходящо).
@@ -374,6 +452,15 @@ data class CatalogIndexQuery(
             yearFrom?.let { add(it) }
             yearTo?.let { add(it) }
         }
+
+    private companion object {
+        /** Екземплярите на едно заглавие: равни рангове на заглавието и автора ([TitleGroups.key]). */
+        const val TITLE_GROUP = " GROUP BY b.title_rank, b.author_rank"
+        /** Над всяко [CatalogIndexRow.ord] (2^31) — за съставните ключове в [titleKeys] и `pick`. */
+        const val ORD_SPAN = 2147483648L
+        /** Отместването на годината в съставния ключ (годината е 0–9999; без година — най-малко/най-много). */
+        const val YEAR_SHIFT = 1000000
+    }
 }
 
 /** Превежда [CatalogQuery] в заявки към индекса. */
@@ -429,6 +516,9 @@ object CatalogIndexQueries {
      */
     fun page(q: CatalogQuery, offset: Int, limit: Int): CatalogIndexQuery =
         filtered(q).copy(sort = q.sort, limit = limit, offset = offset)
+
+    /** Целият списък без текст (само филтрите), подреден в базата — за броя и показалеца на заглавията. */
+    fun all(q: CatalogQuery): CatalogIndexQuery = filtered(q).copy(sort = q.sort)
 
     /**
      * Най-малко знаци в поне една дума, за да се търси като подниз: пълното обхождане
