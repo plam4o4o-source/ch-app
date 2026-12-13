@@ -1183,6 +1183,7 @@
     <string name="want_library_turn_on">Turn on</string>
     <string name="want_missing">Not in the catalogue</string>
     <string name="want_more">More actions</string>
+    <string name="want_more_book">More actions: %1$s</string>
     <string name="want_notify">Notify me when it’s on the shelf</string>
     <string name="want_notify_blocked">Notifications are off — we can’t tell you when the book is on the shelf.</string>
     <string name="want_notify_on">We’ll notify you when it’s on the shelf</string>

@@ -253,10 +253,11 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(bottom = 24.dp),
-            // Хоризонтално: отдясно е системната навигация (3 бутона) или изрязването за камерата —
-            // отляво ги поема страничната лента.
+            // Хоризонтално: встрани е системната навигация (3 бутона) или изрязването за камерата —
+            // отляво ги поема страничната лента (там вече са „изразходвани“), а без нея (тесен
+            // телефон легнал) — и отляво, за да не е заглавката под изрязването.
             modifier = Modifier.align(Alignment.TopCenter)
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End))
+                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
                 .widthIn(max = if (layout == HomeLayout.SPLIT) HomeSplitMaxWidth else 840.dp).fillMaxSize()
                 .heroList(heroAnchor)
                 .semantics { paneTitle = paneLabel },

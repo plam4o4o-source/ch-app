@@ -53,7 +53,14 @@ import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.NavigationRailItemDefaults
@@ -99,6 +106,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -157,6 +165,7 @@ import org.chyavorec.app.ui.navigation.LinkTarget
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.navigation.TopTab
 import org.chyavorec.app.ui.navigation.navigateTab
+import org.chyavorec.app.ui.navigation.navigationSettled
 import org.chyavorec.app.ui.navigation.openDetail
 import org.chyavorec.app.ui.navigation.openLinkTarget
 import org.chyavorec.app.ui.navigation.openSiteLink
@@ -359,7 +368,12 @@ private fun MainScaffold(
         return true
     }
 
-    fun navigate(target: String) = when {
+    // Преден план на приложението — за пазача на навигацията (виж navigationSettled).
+    val appLifecycle = LocalLifecycleOwner.current.lifecycle
+    fun settled(): Boolean = navigationSettled(nav.currentBackStackEntry?.lifecycle?.currentState, appLifecycle.currentState)
+
+    /** Без пазача — за програмните преходи (панелът на цял екран, пренасочване), не за докосвания. */
+    fun navigateNow(target: String) = when {
         showInPane(target) -> Unit
         // Търсене, поискано от друг екран: каталогът без стария си подстек (иначе би се
         // възстановил напр. екранът на книга над него, а не резултатите от търсенето).
@@ -372,17 +386,25 @@ private fun MainScaffold(
         else -> nav.navigate(target)
     }
 
+    // Двоен тап по ред или бутон, докато екранът още си отива, не отваря втори екран (виж navigationSettled).
+    fun navigate(target: String) {
+        if (settled()) navigateNow(target)
+    }
+
     /**
      * Връзка от съдържанието на сайта: вътрешна страница → native екран (над текущия, а
      * раздел — като от известие, виж openSiteLink); файл/външен адрес → Custom Tab.
      */
     fun openLink(url: String) {
         val t = DeepLinks.forUrl(url, container.config.siteBaseUrl) ?: return Intents.openUrl(context, url)
+        if (!settled()) return
         if (t.stack.singleOrNull()?.let(::showInPane) == true) return
         nav.openSiteLink(t)
     }
     val openExternal: (String) -> Unit = { Intents.openUrl(context, it) }
-    val back: () -> Unit = { if (!nav.popBackStack()) nav.navigateTab(Routes.HOME) }
+    val backNow: () -> Unit = { if (!nav.popBackStack()) nav.navigateTab(Routes.HOME) }
+    // Второ „Назад“ по време на прехода назад би махнало и екрана отдолу (до празен стек).
+    val back: () -> Unit = { if (settled()) backNow() }
 
     // Сцена на цял екран над раздела (HideAppChrome) скрива лентите на приложението.
     val chromeHidden = remember { mutableStateOf(false) }
@@ -419,6 +441,10 @@ private fun MainScaffold(
         // Телефон, хоризонтално (височина под 480 dp — WindowHeightSizeClass.COMPACT):
         // лентата е без емблемата (тя е и в заглавието на екрана), за да се съберат петте раздела.
         val compactHeight = maxHeight < 480.dp
+        // Страничната лента поема отстъпа отляво (системната навигация, изрязването за камерата) —
+        // екранът до нея не го прибавя втори път (TopAppBar и Scaffold на разделите).
+        val railShown = wide && topLevel
+        val railInsets = railWindowInsets()
         Row(Modifier.fillMaxSize()) {
             if (wide) {
                 AnimatedVisibility(
@@ -426,7 +452,7 @@ private fun MainScaffold(
                     enter = if (reduced) EnterTransition.None else slideInHorizontally { -it } + fadeIn(),
                     exit = if (reduced) ExitTransition.None else slideOutHorizontally { -it } + fadeOut(),
                 ) {
-                    AppNavigationRail(route, reduced, onTab, compactHeight)
+                    AppNavigationRail(route, reduced, onTab, compactHeight, railInsets)
                 }
             }
             Scaffold(
@@ -454,7 +480,14 @@ private fun MainScaffold(
                 },
                 contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0),
             ) { padding ->
-                Box(Modifier.padding(padding).fillMaxSize()) {
+                // Долната лента вече е над системната навигация: отстъпът ѝ е „изразходван“ — иначе
+                // Scaffold-ът на раздела отдолу го прибавя втори път и списъкът спира над лентата
+                // (празна ивица ~20 dp при жестове, ~48 dp при три бутона).
+                Box(
+                    Modifier.padding(padding).consumeWindowInsets(padding)
+                        .then(if (railShown) Modifier.consumeWindowInsets(railInsets.only(WindowInsetsSides.Start)) else Modifier)
+                        .fillMaxSize(),
+                ) {
                     CompositionLocalProvider(
                         LocalTabReselect provides reselect,
                         LocalSearchShortcut provides searchShortcut,
@@ -462,7 +495,7 @@ private fun MainScaffold(
                         // Таблет: емблемата е в страничната лента — не и в заглавката на раздела.
                         LocalRailEmblemShown provides (wide && !compactHeight),
                     ) {
-                        AppNavHost(nav, ::navigate, back, ::openLink, openExternal)
+                        AppNavHost(nav, ::navigate, ::navigateNow, back, backNow, ::openLink, openExternal)
                     }
                     if (!online && chromeHidden.value) {
                         OfflineBar(insetNavigation = true, overDarkScene = true, modifier = Modifier.align(Alignment.BottomCenter))
@@ -527,7 +560,7 @@ internal fun AppNavigationBar(route: String?, reduced: Boolean, onTab: (TopTab, 
 }
 
 @Composable
-private fun AppNavigationRail(route: String?, reduced: Boolean, onTab: (TopTab, Boolean) -> Unit, compactHeight: Boolean) {
+private fun AppNavigationRail(route: String?, reduced: Boolean, onTab: (TopTab, Boolean) -> Unit, compactHeight: Boolean, insets: WindowInsets) {
     val railColors = NavigationRailItemDefaults.colors(
         selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
         selectedTextColor = selectedTabTextColor(),
@@ -536,7 +569,7 @@ private fun AppNavigationRail(route: String?, reduced: Boolean, onTab: (TopTab, 
     // Нисък екран — без емблемата: тя е и в заглавието на екрана, а мястото е за разделите.
     val header: (@Composable ColumnScope.() -> Unit)? =
         if (compactHeight) null else ({ Emblem(40.dp, Modifier.padding(vertical = 8.dp)) })
-    NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer, header = header) {
+    NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainer, header = header, windowInsets = insets) {
         // Разделите — по средата на лентата; ако пак не се съберат (напр. едър шрифт на нисък
         // екран), лентата се превърта, вместо „Още“ да остане извън екрана.
         BoxWithConstraints(Modifier.weight(1f)) {
@@ -559,6 +592,14 @@ private fun AppNavigationRail(route: String?, reduced: Boolean, onTab: (TopTab, 
         }
     }
 }
+
+/**
+ * Отстъпите на страничната лента: както по подразбиране (системните ленти отгоре, отдолу и
+ * отляво), и изрязването за камерата отляво — хоризонтално то е до лентата, а не под иконите ѝ.
+ */
+@Composable
+private fun railWindowInsets(): WindowInsets =
+    WindowInsets.systemBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)
 
 /**
  * Етикетът на раздела — на един ред. При едър шрифт (до [NAV_LABEL_MAX_FONT_SCALE]) по-дългият
@@ -611,7 +652,11 @@ private fun AnimatedContentTransitionScope<NavBackStackEntry>.tabDirection(): In
 private fun AppNavHost(
     nav: NavHostController,
     navigate: (String) -> Unit,
+    /** Без пазача на [navigate] — за програмните преходи (виж ListDetailPane). */
+    navigateNow: (String) -> Unit,
     back: () -> Unit,
+    /** Без пазача на [back] — за пренасочване при отваряне на екрана (по време на прехода). */
+    backNow: () -> Unit,
     openLink: (String) -> Unit,
     openExternal: (String) -> Unit,
 ) {
@@ -723,23 +768,23 @@ private fun AppNavHost(
         screen(Routes.HOME) { HomeScreen(navigate, openExternal, openLink) }
         screen(Routes.CATALOG) {
             // Широк екран: без избрана книга отдясно е тих знак — резултатите не се разтягат по целия таблет.
-            ListDetailPane(it.savedStateHandle, navigate, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }, placeholder = { CatalogPanePlaceholder() }) {
+            ListDetailPane(it.savedStateHandle, navigateNow, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }, placeholder = { CatalogPanePlaceholder() }) {
                 CatalogScreen(navigate)
             }
         }
         // Таблет: разделите на „Моето“ и „Още“ — отдясно на плочките (виж HubPanes.kt).
         screen(Routes.MY) {
-            ListDetailPane(it.savedStateHandle, navigate, detail = { r, close -> HubPaneDetail(r, close, hubActions) }, placeholder = { HubPanePlaceholder(Routes.MY) }) {
+            ListDetailPane(it.savedStateHandle, navigateNow, detail = { r, close -> HubPaneDetail(r, close, hubActions) }, placeholder = { HubPanePlaceholder(Routes.MY) }) {
                 MyHubScreen(navigate)
             }
         }
         screen(Routes.NEWS) {
-            ListDetailPane(it.savedStateHandle, navigate, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }) {
+            ListDetailPane(it.savedStateHandle, navigateNow, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }) {
                 NewsListScreen(navigate, it.savedStateHandle)
             }
         }
         screen(Routes.MORE) {
-            ListDetailPane(it.savedStateHandle, navigate, detail = { r, close -> HubPaneDetail(r, close, hubActions) }, placeholder = { HubPanePlaceholder(Routes.MORE) }) {
+            ListDetailPane(it.savedStateHandle, navigateNow, detail = { r, close -> HubPaneDetail(r, close, hubActions) }, placeholder = { HubPanePlaceholder(Routes.MORE) }) {
                 MoreScreen(navigate)
             }
         }
@@ -786,7 +831,7 @@ private fun AppNavHost(
             UnlockGate(leavePersonal) { YearStoryScreen(year, onClose = back) }
         }
         screen(Routes.WANT_TO_READ) {
-            ListDetailPane(it.savedStateHandle, navigate, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }) {
+            ListDetailPane(it.savedStateHandle, navigateNow, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }) {
                 org.chyavorec.app.ui.screens.my.WantToReadScreen(back, navigate)
             }
         }
@@ -803,7 +848,7 @@ private fun AppNavHost(
         ) {
             val url = Uri.decode(it.arguments?.getString("url").orEmpty())
             val title = Uri.decode(it.arguments?.getString("title").orEmpty())
-            SitePageScreen(url, title, back, navigate, openLink)
+            SitePageScreen(url, title, back, navigate, openLink, onLeave = backNow)
         }
         screen(Routes.GALLERY) { GalleryScreen(back, navigate) }
         screen(Routes.EMBROIDERY) { org.chyavorec.app.ui.screens.embroidery.EmbroideryScreen(back) }

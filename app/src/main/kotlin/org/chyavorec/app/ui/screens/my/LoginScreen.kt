@@ -29,6 +29,7 @@ import org.chyavorec.app.ui.components.InfoBanner
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.waitText
 import org.chyavorec.domain.model.Contacts
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -153,7 +154,7 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.login_title), onBack) }) { padding ->
         Column(
-            Modifier.padding(padding).imePadding().verticalScroll(scroll).padding(24.dp).widthIn(max = 560.dp),
+            Modifier.padding(padding).consumeWindowInsets(padding).imePadding().verticalScroll(scroll).padding(24.dp).widthIn(max = 560.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {

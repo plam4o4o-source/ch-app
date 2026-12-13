@@ -747,6 +747,12 @@ private fun FacetGroup(title: String, values: List<String>, selected: String?, l
 /** Под тази ширина бутонът „Искам да прочета“ е под корицата, на цялата ширина (до нея се реже). */
 private val BookNarrowWidth = 340.dp
 
+/** Ширината до колоната със заглавието: отстъпите (2 × 20), корицата (124) и празното между тях (18). */
+private val BookHeaderBeside = 182.dp
+
+/** Под толкова „широчини на шрифта“ колоната до корицата не побира дълга дума от заглавието. */
+private const val BookTitleMinEms = 6f
+
 @Composable
 fun BookScreen(inv: Long, onBack: () -> Unit, navigate: (String) -> Unit, personal: Boolean = false) {
     if (personal) {
@@ -815,16 +821,19 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
         BoxWithConstraints(Modifier.padding(padding)) {
             // Тесен телефон (320 dp): до корицата „Искам да прочета“ не се събира — под нея, на цялата ширина като другите бутони.
             val narrow = maxWidth < BookNarrowWidth
+            // Едър шрифт (от 1.5×) на телефон: до корицата заглавието би се късало насред дума
+            // („детством / о“) — тогава е под корицата, на цялата ширина.
+            val titleStyle = MaterialTheme.typography.headlineMedium
+            val density = LocalDensity.current
+            val titleBelow = density.fontScale >= 1.5f &&
+                maxWidth - BookHeaderBeside < with(density) { titleStyle.fontSize.toDp() } * BookTitleMinEms
             Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
                 // Лентата — само при неуспешно опресняване: кешът от диска сам по себе си не е „без интернет“.
                 SyncBanner(ui.fromCache && ui.refreshError != null, ui.syncedAt, ui.refreshError)
-                Row(Modifier.padding(20.dp), verticalAlignment = Alignment.Top) {
-                    // Заглавието и наличността са текст до корицата — четат се оттам.
-                    BookCover(b, width = 124.dp, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
-                    Spacer(Modifier.width(18.dp))
-                    Column(Modifier.weight(1f)) {
+                val header: @Composable (Modifier) -> Unit = { m ->
+                    Column(m) {
                         // Заглавието „хваща светлина“ веднъж, щом корицата се разгърне на мястото си (goldSheen).
-                        Text(b.title, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() }.goldSheen(b.inv))
+                        Text(b.title, style = titleStyle, modifier = Modifier.semantics { heading() }.goldSheen(b.inv))
                         if (b.subtitle.isNotBlank()) Text(b.subtitle, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         if (b.author.isNotBlank()) {
                             Spacer(Modifier.height(2.dp))
@@ -845,6 +854,20 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                             org.chyavorec.app.ui.components.rememberLibraryHours(), Modifier.padding(top = 4.dp),
                         )
                         if (!narrow) org.chyavorec.app.ui.screens.my.WantToReadToggle(b, snackbar, Modifier.padding(top = 8.dp))
+                    }
+                }
+                if (titleBelow) {
+                    Column(Modifier.padding(20.dp)) {
+                        BookCover(b, width = 124.dp, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
+                        Spacer(Modifier.height(16.dp))
+                        header(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    Row(Modifier.padding(20.dp), verticalAlignment = Alignment.Top) {
+                        // Заглавието и наличността са текст до корицата — четат се оттам.
+                        BookCover(b, width = 124.dp, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
+                        Spacer(Modifier.width(18.dp))
+                        header(Modifier.weight(1f))
                     }
                 }
                 if (narrow) {

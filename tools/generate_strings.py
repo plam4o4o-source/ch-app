@@ -1602,6 +1602,11 @@ _W29_EVENTS = {
 "settings_events_switch_desc": ("Напомнянията, зададени със звънчето на събитие", "Reminders you set with the bell on an event"),
 "pin_event_gone": ("Събитието вече не е в календара", "This event is no longer in the calendar"),
 }
+# Вълна 30 „ui“: „⋮“ на ред от „Искам да прочета“ — с името на книгата (TalkBack: всички бутони
+# в списъка не са едно и също „Още действия“). %1$s — заглавието.
+_W30_UI = {
+"want_more_book": ("Още действия: %1$s", "More actions: %1$s"),
+}
 S.update(_W21)
 S.update(_W26_MY)
 S.update(_W27_HOURS)
@@ -1623,6 +1628,7 @@ _W30_LOGIC_P = {
 }
 S.update(_W30_LOGIC)
 P.update(_W30_LOGIC_P)
+S.update(_W30_UI)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

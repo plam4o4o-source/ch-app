@@ -97,7 +97,9 @@ object ScanCodes {
         val value = raw.trim()
         if (value.isEmpty()) return ScanTarget.Unknown(value)
         val digits = Isbn.normalize(value)
-        if (digits.length == value.length || value.all { it.isDigit() || it == '-' || it == ' ' }) {
+        // Цифри, тирета и интервали — както е отпечатан ISBN-ът; „X“ — контролната цифра на стар
+        // ISBN-10, и с тирета („0-8044-2957-X“). Мястото на X проверява isValid10.
+        if (value.all { it.isDigit() || it == '-' || it == ' ' || it == 'X' || it == 'x' }) {
             if (Isbn.isBookEan(digits)) return ScanTarget.Isbn(digits)
             if (Isbn.isValid10(digits)) return ScanTarget.Isbn(digits)
             if (digits.isNotEmpty() && digits.length <= 9 && digits.all { it.isDigit() }) {

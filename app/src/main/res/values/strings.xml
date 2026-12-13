@@ -1183,6 +1183,7 @@
     <string name="want_library_turn_on">Включи</string>
     <string name="want_missing">Няма я в каталога</string>
     <string name="want_more">Още действия</string>
+    <string name="want_more_book">Още действия: %1$s</string>
     <string name="want_notify">Кажи ми, когато е на рафта</string>
     <string name="want_notify_blocked">Известията са изключени — няма как да ти кажем, когато книгата е на рафта.</string>
     <string name="want_notify_on">Ще ти кажем, когато е на рафта</string>
