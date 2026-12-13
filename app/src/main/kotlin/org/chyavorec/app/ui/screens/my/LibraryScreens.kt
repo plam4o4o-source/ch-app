@@ -63,6 +63,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -100,6 +103,7 @@ import org.chyavorec.app.ui.components.DemoBanner
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.DuePill
+import org.chyavorec.app.ui.components.dueColor
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.OpeningBook
 import org.chyavorec.app.ui.components.ErrorView
@@ -301,10 +305,14 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
 }
 
 /**
- * Една заета книга. [serverRenews] — дали сървърът изобщо приема удължаване; ако тази книга
- * не може да се удължи, картата казва защо, вместо просто да няма бутон. [onOpen] (`null` —
- * книгата я няма в каталога) отваря страницата на книгата.
+ * Една заета книга: корицата, заглавието и колко остава (с думи и с голямо число вдясно), под
+ * тях — „шевът на срока“ (бод на ден, изминалите — запълнени, [DueStitchRow]) и датите на двата
+ * му края, отдолу — „Удължи срока“ и колко пъти е удължавана. Цветът никога не е единственият
+ * знак: числото, чипът и датите казват същото с думи. [serverRenews] — дали сървърът изобщо
+ * приема удължаване; ако тази книга не може да се удължи, картата казва защо, вместо просто да
+ * няма бутон. [onOpen] (`null` — книгата я няма в каталога) отваря страницата на книгата.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun LoanCard(
     loan: Loan,
@@ -325,67 +333,105 @@ internal fun LoanCard(
     val status = due?.let { calc.status(it, today) }
     val overdue = status == DueStatus.OVERDUE
     val openLabel = stringResource(R.string.loan_open_book)
-    AppCard(Modifier.fillMaxWidth()) {
+    // Просрочена — картата е с червеникав фон и рамка (заедно с „+N дни“ и „Срокът изтече на …“).
+    val cs = MaterialTheme.colorScheme
+    AppCard(
+        Modifier.fillMaxWidth(),
+        color = if (overdue) cs.errorContainer.copy(alpha = OVERDUE_TINT) else cs.surfaceContainerLow,
+        accentColor = if (overdue) cs.error.copy(alpha = 0.35f) else Color.Unspecified,
+    ) {
         // Цялата карта води към книгата (ако я има в каталога); бутонът за удължаване е отделна цел.
         val open = if (onOpen != null) Modifier.clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen) else Modifier
-        Row(open.fillMaxWidth().padding(14.dp)) {
-            // Същата „издателска“ корица като в каталога (на този личен екран — само генерирана, вж. PersonalCovers).
-            val cover = remember(loan.loanId, loan.title, loan.author, loan.coverUrl) {
-                CatalogBook(inv = loan.inv ?: 0L, author = loan.author, title = loan.title, coverUrl = loan.coverUrl.orEmpty())
-            }
-            // „Прелита“ към страницата на книгата — само когато картата води до нея.
-            val loanInv = loan.inv
-            val shared = if (onOpen != null && loanInv != null) Modifier.bookCoverShared(loanInv) else Modifier
-            BookCover(cover, width = 64.dp, showStatusDot = false, modifier = shared, decorative = true)
-            Spacer(Modifier.width(14.dp))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Text(loan.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                if (loan.author.isNotBlank()) {
-                    Text(loan.author, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Току-що удължено: срокът е „нов лист“ от календара (само докато е същият срок).
+        val renewed = leaf?.takeIf { !overdue && it.newDue == loan.dueOn }
+        val flip = if (renewed != null) rememberLeafFlip(renewed, onLeafPlayed) else null
+        // Чипът, числото и шевът показват стария срок до средата на обръщането — сменят се заедно с листа.
+        val shownDue = if (renewed != null && flip?.turned == false) LoanDueCalculator.parse(renewed.oldDue) ?: due else due
+        val shownStatus = shownDue?.let { calc.status(it, today) }
+        val shownDays = shownDue?.let { calc.daysLeft(it, today) }
+        Column(open.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 10.dp)) {
+            Row(Modifier.fillMaxWidth()) {
+                // Същата „издателска“ корица като в каталога (на този личен екран — само генерирана, вж. PersonalCovers).
+                val cover = remember(loan.loanId, loan.title, loan.author, loan.coverUrl) {
+                    CatalogBook(inv = loan.inv ?: 0L, author = loan.author, title = loan.title, coverUrl = loan.coverUrl.orEmpty())
                 }
+                // „Прелита“ към страницата на книгата — само когато картата води до нея.
+                val loanInv = loan.inv
+                val shared = if (onOpen != null && loanInv != null) Modifier.bookCoverShared(loanInv) else Modifier
+                BookCover(cover, width = 64.dp, showStatusDot = false, modifier = shared, decorative = true)
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                    Text(loan.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    if (loan.author.isNotBlank()) {
+                        Text(loan.author, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
+                    }
+                    // Колко остава — с думи (и за екранния четец); числото вдясно е същото, едро.
+                    if (shownStatus != null && shownDays != null) DuePill(shownStatus, shownDays, Modifier.padding(top = 4.dp))
+                }
+                if (shownStatus != null && shownDays != null) {
+                    Spacer(Modifier.width(8.dp))
+                    DueDaysNumeral(shownDays, dueNumeralColor(shownStatus))
+                }
+            }
+            // Шевът на срока — по един бод на ден от заемането до срока (без дата на заемане — няма).
+            val borrowed = LoanDueCalculator.parse(loan.borrowedOn)
+            if (shownStatus != null && shownDue != null) {
+                DueStitchRow(borrowed, shownDue, today, dueColor(shownStatus), Modifier.padding(top = 12.dp))
+            }
+            // Двата края на шева: кога е взета и срокът (просрочен — в цвета за грешка).
+            FlowRow(
+                Modifier.fillMaxWidth().padding(top = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
                 Text(
                     stringResource(R.string.loan_borrowed, Formatters.shortDate(context, loan.borrowedOn) ?: "—"),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
+                    modifier = Modifier.padding(end = 12.dp).align(Alignment.CenterVertically),
                 )
-                // Срокът е най-важното на картата: по-едър и удебелен; просрочен — в цвета за грешка.
                 val dueText = Formatters.shortDate(context, loan.dueOn) ?: "—"
-                // Току-що удължено: срокът е „нов лист“ от календара (само докато е същият срок).
-                val renewed = leaf?.takeIf { !overdue && it.newDue == loan.dueOn }
-                val flip = if (renewed != null) rememberLeafFlip(renewed, onLeafPlayed) else null
-                // Чипът „остават N дни“ показва стария срок до средата на обръщането — сменя се заедно с листа.
-                val pillDue = if (renewed != null && flip?.turned == false) LoanDueCalculator.parse(renewed.oldDue) ?: due else due
                 if (renewed != null && flip != null) {
                     RenewedDueLine(flip, oldText = Formatters.shortDate(context, renewed.oldDue) ?: "—", newText = dueText)
                 } else {
                     Text(
                         if (overdue) stringResource(R.string.loan_due_overdue, dueText) else stringResource(R.string.loan_due, dueText),
                         style = MaterialTheme.typography.titleSmall,
-                        color = if (overdue) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
+                        color = if (overdue) cs.error else cs.onSurface,
+                        modifier = Modifier.align(Alignment.CenterVertically),
                     )
                 }
-                // Срокът с думи и колко остава — без отделна лента за изминалото време (същото трети път).
-                if (pillDue != null) DuePill(calc.status(pillDue, today), calc.daysLeft(pillDue, today), Modifier.padding(top = 4.dp))
-                // Не и докато листът още показва стария срок (бележката е за новия).
-                if (closedNote != null && !overdue && (renewed == null || flip?.turned != false)) {
-                    ClosedDueLine(closedNote, Modifier.padding(top = 4.dp))
-                }
+            }
+            // Срокът е в почивен ден — под датите, на цялата ширина. Не и докато листът още показва
+            // стария срок (бележката е за новия).
+            if (closedNote != null && !overdue && (renewed == null || flip?.turned != false)) {
+                ClosedDueLine(closedNote, Modifier.padding(top = 8.dp))
+            }
+            if (stale) Text(stringResource(R.string.loan_stale_note), style = MaterialTheme.typography.labelMedium, color = cs.error, modifier = Modifier.padding(top = 6.dp))
+            RenewState(loan)
+            // Удължаването и колко пъти е удължавана — на един ред (при едър шрифт — един под друг).
+            FlowRow(
+                Modifier.fillMaxWidth().padding(top = 6.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                RenewAction(loan, serverRenews = serverRenews, stale = stale, renewing = renewing, onRenew = onRenew)
                 if (loan.renewals > 0) {
                     Text(
                         pluralStringResource(R.plurals.loan_renewed_times, loan.renewals, loan.renewals),
-                        style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
+                        modifier = Modifier.align(Alignment.CenterVertically).padding(vertical = 4.dp),
                     )
                 }
-                if (stale) Text(stringResource(R.string.loan_stale_note), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
-                RenewState(loan)
-                RenewAction(loan, serverRenews = serverRenews, stale = stale, renewing = renewing, onRenew = onRenew)
             }
         }
     }
 }
 
+/** Колко силен е червеникавият фон на просрочената карта (текстът върху него остава с контраст). */
+private const val OVERDUE_TINT = 0.45f
+
 /**
- * Бутонът „Удължи срока“ (с индикатор, докато заявката тече) или — ако тази книга
+ * Бутонът „Удължи срока“ (тонален, с индикатор, докато заявката тече) или — ако тази книга
  * не може да се удължи онлайн — обяснение защо. Чакащо/отказано удължаване вече е
  * показано от [RenewState]; при остарели данни бутон няма (може вече да е върната).
  */
@@ -395,17 +441,23 @@ private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renew
         loan.renewPending || stale -> Unit
         serverRenews && loan.canRenew -> {
             val busy = stringResource(R.string.loan_renewing)
-            TextButton(
+            FilledTonalButton(
                 onClick = onRenew,
                 enabled = !renewing,
-                contentPadding = PaddingValues(horizontal = 0.dp),
+                colors = ButtonDefaults.filledTonalButtonColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                ),
+                contentPadding = PaddingValues(start = 16.dp, end = 20.dp),
                 modifier = Modifier.heightIn(min = 48.dp).semantics { if (renewing) stateDescription = busy },
             ) {
                 if (renewing) {
                     // Индикаторът на приложението; за екранните четци „изпраща се“ е в stateDescription на бутона.
                     ChLoadingIndicator(Modifier.size(20.dp), contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
+                } else {
+                    Icon(Icons.Outlined.Update, contentDescription = null, modifier = Modifier.size(20.dp))
                 }
+                Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.loan_renew))
             }
         }
@@ -415,7 +467,7 @@ private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renew
             stringResource(R.string.loan_cannot_renew),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 4.dp),
+            modifier = Modifier.padding(vertical = 4.dp),
         )
     }
 }

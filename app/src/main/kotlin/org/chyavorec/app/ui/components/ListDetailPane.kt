@@ -26,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -86,6 +87,12 @@ class DetailPane internal constructor(private val state: SavedStateHandle) {
 
 /** Панелът, в който е съдържанието (`null` — не е отдясно на списък). */
 val LocalDetailPane = staticCompositionLocalOf<DetailPane?> { null }
+
+/**
+ * За списъка вляво: маршрутът на раздела, отворен отдясно (първият в стека на панела — връзка
+ * вътре в него не мести отметката); `null` — нищо не е отворено или прозорецът е тесен.
+ */
+val LocalPaneSelection = compositionLocalOf<String?> { null }
 
 /**
  * Списък с детайл отдясно (таблет): избраният екран (маршрутът му) е в [state] — състоянието
@@ -151,7 +158,9 @@ fun ListDetailPane(
     val shift = with(LocalDensity.current) { SWAP_SHIFT.roundToPx() }
     // Списъкът е винаги първото дете — при избор не губи превъртането и състоянието си.
     Row(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true; traversalIndex = 0f }) { list() }
+        Box(Modifier.weight(1f).fillMaxHeight().semantics { isTraversalGroup = true; traversalIndex = 0f }) {
+            CompositionLocalProvider(LocalPaneSelection provides shown?.let { stack.firstOrNull() ?: it }) { list() }
+        }
         if (shown != null || (twoPane && placeholder != null)) {
             VerticalDivider()
             Box(

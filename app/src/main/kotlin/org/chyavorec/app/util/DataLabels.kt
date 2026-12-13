@@ -6,11 +6,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalResources
 import org.chyavorec.app.R
 import org.chyavorec.domain.model.EnglishLabels
+import org.chyavorec.domain.model.ShelfNames
 
 /**
  * Стойностите от данните (каталога и сайта), които се показват като надписи — на езика на
  * интерфейса: на английски се превеждат познатите речници ([EnglishLabels]), на български и при
- * непозната стойност остават както са.
+ * непозната стойност остават както са (имената на витрините — с правописа, [ShelfNames]).
  */
 @Immutable
 class DataLabels private constructor(
@@ -20,7 +21,8 @@ class DataLabels private constructor(
     fun docType(v: String): String = if (isEnglish) EnglishLabels.docType(v) else v
     fun department(v: String): String = if (isEnglish) EnglishLabels.department(v) else v
     fun language(v: String): String = if (isEnglish) EnglishLabels.language(v) else v
-    fun shelf(v: String): String = if (isEnglish) EnglishLabels.shelf(v) else v
+    /** Витрина: на български — с правописното тире („най търсени“ → „Най-търсени“, [ShelfNames]). */
+    fun shelf(v: String): String = if (isEnglish) EnglishLabels.shelf(v) else ShelfNames.bulgarian(v)
     fun category(v: String): String = if (isEnglish) EnglishLabels.category(v) else v
     fun role(v: String): String = if (isEnglish) EnglishLabels.role(v) else v
 

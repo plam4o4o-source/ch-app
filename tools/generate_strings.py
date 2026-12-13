@@ -1629,6 +1629,19 @@ _W30_LOGIC_P = {
 S.update(_W30_LOGIC)
 P.update(_W30_LOGIC_P)
 S.update(_W30_UI)
+# Вълна 31 „screens“: голямото число на срока на заетата книга („4 / дни“, „+5 / дни“, „днес“ — в
+# „Моите книги“ и на картата „Следващ срок“; чипът до него казва същото с думи) и мястото в
+# класацията „Най-търсени“ на „Начало“ (за TalkBack, заедно със заглавието).
+_W31_SCREENS = {
+"due_numeral_today": ("днес", "today"),
+"due_numeral_overdue": ("+%1$d", "+%1$d"),
+"home_rank_place": ("Място %1$d", "Number %1$d"),
+}
+_W31_SCREENS_P = {
+"due_numeral_days": (("ден", "дни"), ("day", "days")),
+}
+S.update(_W31_SCREENS)
+P.update(_W31_SCREENS_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
