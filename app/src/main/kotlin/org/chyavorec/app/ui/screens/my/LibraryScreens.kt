@@ -361,7 +361,8 @@ internal fun LoanCard(
                 BookCover(cover, width = 64.dp, showStatusDot = false, modifier = shared, decorative = true)
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                    Text(loan.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    // Цветът — изрично: върху полупрозрачния фон на просрочената карта Surface не го знае.
+                    Text(loan.title, style = MaterialTheme.typography.titleMedium, color = cs.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     if (loan.author.isNotBlank()) {
                         Text(loan.author, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant)
                     }
@@ -375,7 +376,7 @@ internal fun LoanCard(
             }
             // Шевът на срока — по един бод на ден от заемането до срока (без дата на заемане — няма).
             val borrowed = LoanDueCalculator.parse(loan.borrowedOn)
-            if (shownStatus != null && shownDue != null) {
+            if (shownStatus != null && shownDue != null && borrowed != null && !shownDue.isBefore(borrowed)) {
                 DueStitchRow(borrowed, shownDue, today, dueColor(shownStatus), Modifier.padding(top = 12.dp))
             }
             // Двата края на шева: кога е взета и срокът (просрочен — в цвета за грешка).

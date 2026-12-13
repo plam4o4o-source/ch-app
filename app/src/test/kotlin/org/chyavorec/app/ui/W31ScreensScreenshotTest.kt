@@ -293,6 +293,8 @@ class W31ScreensScreenshotTest {
         // Витрината е долу в списъка (LazyColumn) — превърта се до нея, щом каталогът е зареден.
         val list = compose.onAllNodes(hasScrollToNodeAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst()
         compose.waitUntil(30_000) { runCatching { list.performScrollToNode(hasText("Най-търсени")) }.isSuccess }
+        // …и малко по-надолу — цялата класация над долната лента (броячите са под нея).
+        runCatching { list.performScrollToNode(hasText("години история", substring = true)) }
         compose.waitForIdle()
         compose.onAllNodes(hasText("Най-търсени")).onFirst().assertIsDisplayed()
         assertTrue(compose.onAllNodes(hasText("Най търсени", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())

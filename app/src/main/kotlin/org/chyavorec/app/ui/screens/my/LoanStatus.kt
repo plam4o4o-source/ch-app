@@ -1,6 +1,9 @@
 package org.chyavorec.app.ui.screens.my
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
@@ -178,6 +181,7 @@ internal fun ClosedDueLine(note: String, modifier: Modifier = Modifier, color: C
  * Цялата карта е бутон към „Моите книги“. [closedNote] — срокът е в почивен ден
  * ([rememberClosedDueNote]).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun LoanDueCard(
     summary: LoanSummary,
@@ -231,13 +235,18 @@ fun LoanDueCard(
                             stringResource(R.string.home_loans_return_by, Formatters.dayMonth(context, summary.dueOn), summary.loan.title),
                             style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                         )
-                        Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                            DuePill(summary.status, summary.daysLeft)
+                        // При едър шрифт „N заети книги“ минава под чипа (не се свива буква по буква).
+                        FlowRow(
+                            Modifier.padding(top = 4.dp),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            DuePill(summary.status, summary.daysLeft, Modifier.align(Alignment.CenterVertically))
                             if (summary.total > 1) {
-                                Spacer(Modifier.width(10.dp))
                                 Text(
                                     pluralStringResource(R.plurals.home_loans_total, summary.total, summary.total),
                                     style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    modifier = Modifier.align(Alignment.CenterVertically),
                                 )
                             }
                         }
@@ -250,7 +259,9 @@ fun LoanDueCard(
                 }
             }
             // Голямото число — като на картата в „Моите книги“ (при няколко просрочени — само броят с думи).
-            val days = when (summary) {
+            // При много едър шрифт — без него: мястото е за думите (чипът казва същото).
+            val roomy = LocalDensity.current.fontScale < LARGE_FONT_NO_NUMERAL
+            val days = if (!roomy) null else when (summary) {
                 is LoanSummary.NextDue -> summary.daysLeft
                 is LoanSummary.Overdue -> if (summary.count == 1) -summary.daysOverdue else null
                 is LoanSummary.NoDueDate -> null
@@ -344,6 +355,9 @@ internal fun DueStitchRow(borrowedOn: LocalDate?, dueOn: LocalDate, today: Local
         }
     }
 }
+
+/** От този мащаб на шрифта картата на „Начало“ е без голямото число. */
+private const val LARGE_FONT_NO_NUMERAL = 1.5f
 
 private val StitchRowHeight = 14.dp
 
