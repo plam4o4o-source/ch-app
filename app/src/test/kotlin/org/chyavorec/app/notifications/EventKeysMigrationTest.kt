@@ -85,10 +85,13 @@ class EventKeysMigrationTest {
     @Test fun eventsSwitchOffSilencesTheBellReminder() = runBlocking<Unit> {
         start("2026-12-19T16:00:00Z")
         assertIs<Outcome.Success<*>>(app.container.eventsRepository.events(force = true))
+        app.container.database.reminders().upsert(EventReminderEntity(ignazhden, "Игнажден", millis("2026-12-19T18:00")))
         app.container.settings.setNotifyEvents(false)
         runReminder(ignazhden, "Игнажден")
         assertTrue(nm.activeNotifications.none { it.notification.channelId == Channel.EVENTS.id }, "изключени „Събития“ — без напомняне")
-        // Звънчето е включено отново — същото напомняне идва.
+        // Часът мина без напомняне — звънчето не остава „включено“ напразно.
+        assertTrue(ignazhden !in app.container.reminders.reminderIds.first(), "потиснатото напомняне изключва звънчето")
+        // „Събития“ е включено отново — следващото напомняне идва.
         app.container.settings.setNotifyEvents(true)
         runReminder(ignazhden, "Игнажден")
         assertEquals(1, nm.activeNotifications.count { it.id == NotificationIds.event(ignazhden) })

@@ -121,8 +121,12 @@ class EventReminderWorker(context: Context, params: WorkerParameters) : Coroutin
         var id = inputData.getString(ReminderScheduler.KEY_ID).orEmpty()
         val c = (applicationContext as? AppContainerOwner)?.appContainer
         // Настройки › Известия › „Събития“ (напомнянията за събития) е изключено — нищо, както и
-        // живото известие ([EventLiveUpdateWorker]). Звънчето остава: при включване пак ще звънне.
-        if (c != null && !eventsEnabled(c)) return Result.success()
+        // живото известие ([EventLiveUpdateWorker]). Часът на напомнянето мина и задачата приключва,
+        // затова и звънчето се изключва: иначе изглеждаше включено, без да може да звънне.
+        if (c != null && !eventsEnabled(c)) {
+            if (id.isNotBlank()) dbWrite { c.reminders.forget(id) }
+            return Result.success()
+        }
         // Напомняне от по-стара версия (поредният номер от сайта): само ако днес или утре наистина
         // има проява с това заглавие — иначе нищо (не и известие към чужда проява).
         var legacyMatch: Event? = null
