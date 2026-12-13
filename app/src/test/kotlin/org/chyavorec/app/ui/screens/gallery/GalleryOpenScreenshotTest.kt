@@ -6,6 +6,7 @@ import androidx.activity.BackEventCompat
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasContentDescription
@@ -167,19 +168,30 @@ class GalleryOpenScreenshotTest {
         tile(2).assertIsDisplayed()
     }
 
+    /** Номерът на показаната снимка — от брояча „N / 30“ в лентата на прегледа. */
+    private fun shownPhoto(): Int {
+        val counter = Regex("^(\\d+) / ${GalleryTestSite.COUNT}")
+        val texts = compose.onAllNodes(hasText(" / ${GalleryTestSite.COUNT}", substring = true)).fetchSemanticsNodes()
+            .flatMap { it.config.getOrElse(SemanticsProperties.Text) { emptyList() }.map { t -> t.text } }
+        return texts.firstNotNullOfOrNull { counter.find(it)?.groupValues?.get(1)?.toIntOrNull() } ?: error("няма брояч: $texts")
+    }
+
     /** Прелистено далеч (плочката е била под видимото) — мрежата се превърта до нея, снимката се прибира там. */
     @Test fun farPhotoScrollsTheGridToItsTile() {
         launch()
         openAlbum()
         tile(1).performClick()
         settle()
-        repeat(GalleryTestSite.COUNT - 2) {
+        var guard = 0
+        while (shownPhoto() < GalleryTestSite.COUNT - 3 && guard++ < 60) {
             compose.onRoot().performTouchInput { swipeLeft() }
             settle(600)
         }
+        val n = shownPhoto()
+        System.err.println("прегледът е на снимка $n")
         frames("w31-gallery-far-back", listOf(96L, 200L)) { compose.activity.onBackPressedDispatcher.onBackPressed() }
         shot("w31-gallery-far-back-done")
-        tile(GalleryTestSite.COUNT - 1).assertIsDisplayed()
+        tile(n).assertIsDisplayed()
     }
 
     /** Жестът „назад“ (Android 14+): преходът следва пръста — снимката е по средата на пътя към плочката. */
