@@ -6,13 +6,13 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.ui.components.LimitFontScale
+import org.chyavorec.app.ui.components.StitchSpec
 import org.chyavorec.app.ui.components.dueColor
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.domain.model.DueStitches
@@ -322,9 +322,8 @@ internal fun DueStitchRow(borrowedOn: LocalDate?, dueOn: LocalDate, today: Local
             val step = size.width / count
             val r = minOf(3.6.dp.toPx(), step * 0.33f)
             val y = size.height / 2f
-            // Конецът отдолу — пунктир през целия ред.
-            val dash = PathEffect.dashPathEffect(floatArrayOf(1.5.dp.toPx(), 3.dp.toPx()))
-            drawLine(pending.copy(alpha = 0.6f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx(), pathEffect = dash)
+            // Конецът отдолу — тичащ бод през целия ред.
+            drawLine(pending.copy(alpha = 0.6f), Offset(0f, y), Offset(size.width, y), 1.dp.toPx(), pathEffect = StitchSpec.Running.pathEffect(density))
             for (i in 0 until count) {
                 val x = step * i + step / 2f
                 val done = i < stitches.done || i >= stitches.total

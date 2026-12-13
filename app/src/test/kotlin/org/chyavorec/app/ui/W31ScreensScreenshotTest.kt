@@ -17,6 +17,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
@@ -287,8 +289,10 @@ class W31ScreensScreenshotTest {
     /** Истинското „Начало“ с витрината от каталога („най търсени“ — показва се „Най-търсени“). */
     private fun homeRanking(name: String, mode: ThemeMode, fontScale: Float = 1f) {
         launch(mode, fontScale)
-        waitFor("Най-търсени")
-        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Най-търсени"))
+        waitFor("45-ти")
+        // Витрината е долу в списъка (LazyColumn) — превърта се до нея, щом каталогът е зареден.
+        val list = compose.onAllNodes(hasScrollToNodeAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst()
+        compose.waitUntil(30_000) { runCatching { list.performScrollToNode(hasText("Най-търсени")) }.isSuccess }
         compose.waitForIdle()
         compose.onAllNodes(hasText("Най-търсени")).onFirst().assertIsDisplayed()
         assertTrue(compose.onAllNodes(hasText("Най търсени", substring = true), useUnmergedTree = true).fetchSemanticsNodes().isEmpty())
