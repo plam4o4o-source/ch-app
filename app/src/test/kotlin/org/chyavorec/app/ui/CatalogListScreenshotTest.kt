@@ -304,6 +304,11 @@ class CatalogListScreenshotTest {
         compose.onAllNodes(hasText("Покажи", substring = true) and hasClickAction()).onFirst().performScrollTo().performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasText("Само налични")).fetchSemanticsNodes().isEmpty() }
         waitForDescription("Филтри: 1 избран")
+        // Новото търсене (само наличните) е приключило — броят е друг (търсенето е с debounce в реално време).
+        compose.waitUntil(20_000) {
+            compose.onAllNodes(hasText("$copies екземпляра", substring = true)).fetchSemanticsNodes().isEmpty() &&
+                compose.onAllNodes(hasText("резултата", substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
         shot("w31-katalog-butoni-filters")
     }
 
