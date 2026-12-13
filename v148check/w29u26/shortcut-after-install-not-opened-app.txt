@@ -1,0 +1,22 @@
+        Package: org.chyavorec.app  User: 0
+          Pinned: pin-event-65a25873
+          Pinned: pin-event-eaae62c5
+
+      Package: org.chyavorec.app  UID: 10079
+        Calls: 0
+        Last known FG: 580802
+        Last reset: [1797148816715] 2026-12-13 10:00:16
+
+        PackageInfo:
+          IsShadow: false
+          Version: 2000800
+          Last package update time: 1797149276083
+
+        Shortcuts:
+          ShortcutInfo {id=card, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Читателска карта, resId=2131756218[shortcut_card], longLabel=Моята читателска карта, resId=2131756219[shortcut_card_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=1, timestamp=1797149276157, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/my/card flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230850[drawable/ic_shortcut_card], bitmapPath=null}
+          ShortcutInfo {id=scan, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Сканирай, resId=2131756222[shortcut_scan], longLabel=Сканирай баркод на книга, resId=2131756223[shortcut_scan_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797149276157, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/scan flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230854[drawable/ic_shortcut_scan], bitmapPath=null}
+          ShortcutInfo {id=catalog, flags=0x1a4 [ImMIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Каталог, resId=2131756220[shortcut_catalog], longLabel=Търсене в каталога, resId=2131756221[shortcut_catalog_long], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=2, timestamp=1797149276158, intents=[Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/catalog flg=0x1000c000 cmp=org.chyavorec.app/.MainActivity }/null], extras=null, iconRes=2131230851[drawable/ic_shortcut_catalog], bitmapPath=null}
+          ShortcutInfo {id=pin-event-65a25873, flags=0x86 [PIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Игнажден, resId=0[null], longLabel=Събитие: Игнажден, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797149276159, intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/event/event-72 cmp=org.chyavorec.app/.MainActivity }/null], extras=PersistableBundle[{extraLongLived=false}], iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null}
+          ShortcutInfo {id=pin-event-eaae62c5, flags=0x86 [PIrSr], packageName=org.chyavorec.app, activity=ComponentInfo{org.chyavorec.app/org.chyavorec.app.MainActivity}, shortLabel=Силивистри, resId=0[null], longLabel=Събитие: Силивистри, resId=0[null], disabledMessage=null, resId=0[null], categories=null, icon=null, rank=0, timestamp=1797149276159, intents=[Intent { act=org.chyavorec.app.PIN_SHORTCUT dat=chyavorec://app/event/event-05 cmp=org.chyavorec.app/.MainActivity }/null], extras=PersistableBundle[{extraLongLived=false}], iconRes=2131230852[drawable/ic_shortcut_event], bitmapPath=null}
+        Total bitmap size: 0 (0 Б)
+

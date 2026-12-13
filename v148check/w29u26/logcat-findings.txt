@@ -1,0 +1,38 @@
+app pids seen: ['5911', '9291', '10646', '12619', '13218', '14561', '15723']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 6
+   skipped-frames events=6 max=41 total=214
+   01-01 10:00:06.999 14561 14561 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-13 08:08:01.399  9291  9291 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-13 08:10:57.061 10646 10646 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-13 08:14:30.649 12619 12619 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   01-01 08:00:06.999 14561 14561 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-13 16:03:40.944 15723 15723 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-13 15:43:33.797  4932  4932 I PERFCHECK: w29c
+   12-13 17:43:38.574  5539  5539 I PERFCHECK: section: 1a. Install 1.2.47 1.2.47 8ff0e84 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app, throwaway key; ver — fresh, clock 13 Dec 2026 10:00 Europe
+   12-21 10:00:04.900  1606  2520 I ActivityManager: Killing 12619:org.chyavorec.app/u0a79 (adj 700): stop org.chyavorec.app
+   12-21 10:02:22.230 14496 14496 I PERFCHECK: section: 4b. Clock → 1 Jan 2027 10:00: December is gone, January 2027 is listed
+   01-01 10:00:04.818  1606  2520 I ActivityManager: Killing 13218:org.chyavorec.app/u0a79 (adj 700): stop org.chyavorec.app
+   12-13 15:43:38.574  5539  5539 I PERFCHECK: section: 1a. Install 1.2.47 1.2.47 8ff0e84 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app, throwaway key; ver — fresh, clock 13 Dec 2026 10:00 Europe
+   12-13 08:03:20.622  7119  7119 I PERFCHECK: section: 1b. On 1.2.47: bells on Игнажден 20.12, Силивистри 15.01, rolled to 2027 and — informational — Богоявление 06.01; the 2027 site title is „Богоявление · Йордановден“; p
+   12-13 08:07:50.934  1606  2549 I ActivityManager: Killing 5911:org.chyavorec.app/u0a79 (adj 700): stop org.chyavorec.app
+   12-13 08:07:53.301  9199  9199 I PERFCHECK: section: 1c. adb install -r of the candidate over 1.2.47 data kept, then open it
+   12-13 08:07:53.310  9202  9202 I PERFCHECK: upd-pre
+   12-13 08:07:59.238  9262  9262 I PERFCHECK: upd-first
+   12-13 08:08:55.433  9569  9569 I PERFCHECK: section: 1d. The bells in the UI after the update leaves of Игнажден, Силивистри, Богоявление; the pinned shortcuts
+   12-13 08:10:54.531  1606  4447 I ActivityManager: Killing 9291:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-13 08:11:06.672 10741 10741 I PERFCHECK: section: 2. The events list on the candidate 13 Dec 2026 10:00: cards, order, the calendar, the leaves
+   12-13 08:13:40.200 12146 12146 I PERFCHECK: section: 3. Home: „Предстоящи събития“ and the 30-day count expected 8: Коледа, Игнажден, Нова година, Блага Димитрова, Умберто Еко, Богоявление · Йордановден, Ивановден, Стефа
+   12-13 08:14:28.468  1606  1617 I ActivityManager: Killing 10646:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-13 08:15:26.869 13069 13069 I PERFCHECK: section: 4a. Clock → 21 Dec 2026 10:00: Коледа is ongoing
+   12-21 08:00:04.900  1606  2520 I ActivityManager: Killing 12619:org.chyavorec.app/u0a79 (adj 700): stop org.chyavorec.app
+   12-21 08:02:22.230 14496 14496 I PERFCHECK: section: 4b. Clock → 1 Jan 2027 10:00: December is gone, January 2027 is listed
+   01-01 08:00:04.818  1606  2520 I ActivityManager: Killing 13218:org.chyavorec.app/u0a79 (adj 700): stop org.chyavorec.app
+   12-13 16:03:39.188  1606  2432 I ActivityManager: Killing 14561:org.chyavorec.app/u0a79 (adj 700): stop org.chyavorec.app
+   12-13 16:03:52.274 15845 15845 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part
+   12-13 16:03:58.371 15850 15850 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

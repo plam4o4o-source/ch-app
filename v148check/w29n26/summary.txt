@@ -1,0 +1,138 @@
+part w29n26; APK: 1.2.48 70dfb4a built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4859414 bytes
+base APK: 1.2.47 8ff0e84 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000700; update manifest: the real one (releases/latest) size 4841642 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.48 70dfb4a built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2000800; update manifest: the real one (releases/latest) size 4859414 bytes
+installed:  versionCode=2000800 minSdk=26 targetSdk=37  versionName=1.2.48 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+timezone → Europe/Sofia: prop Europe/Sofia; device Sun 2026-12-13 17:43 EET
+TZ: Sun 2026-12-13 17:43:13 EET; persist.sys.timezone Europe/Sofia
+## 5a. Candidate fresh install, clock 13 Dec 2026 10:00 Europe/Sofia; the switch Settings › Известия › „Събития“ off
+device date now: Sun Dec 13 10:00:02 EET 2026
+WARN: tab bar not reached
+EVENTS list: no known title after 30 s: text="Системен ПИ спря" text="Затваряне на приложението" 
+WARN: tab bar not reached
+WARN: Settings not found
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+SWITCH state read back: absent /^(Събития|Events)$/
+STATE n-switch-off: REMINDERS (0): 
+WORK: workdb missing
+STATE n-switch-off: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-switch-off: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-switch-off: app jobs in JobScheduler: 0 []
+## 5b. With the switch off, tap the bell of Игнажден: the snackbar with „Включи“; tap „Включи“ → switch on and the bell set
+BELL before: off
+CAP notif/n-snackbar: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026, Иг · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Премахни напомнянето
+SNACKBAR: text absent []; action „Включи“ absent; bell SET (!)
+SNACKBAR: no „Включи“ to tap: content-desc="Неделя, 20 декември 2026, Игнажден, след 7 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен народен обичай — Игнажден." text="Добави в календара" text="Премахни напомнянето" text="Маршрут" text="Виж публикацията" content-desc=
+SWITCH state after „Включи“: absent /^(Събития|Events)$/
+STATE n-after-vklyuchi: REMINDERS (1): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET
+WORK: workdb missing
+STATE n-after-vklyuchi: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-after-vklyuchi: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-after-vklyuchi: app jobs in JobScheduler: 0 []
+## 5c. Switch off again; clock → 19 Dec 2026 18:00:20 (the Игнажден reminder time, 18:00 the day before): NO reminder
+SWITCH: „Събития“ not found: text="Новините, събитията, каталогът, кориците и снимките, запазени за четене без интернет, и свалените документи. Свалят се наново при нужда" text="ПОВЕРИТЕЛНОСТ" text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола 
+SWITCH state: absent /^(Събития|Events)$/
+STATE n-before-off-fire: REMINDERS (1): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET
+WORK: workdb missing
+STATE n-before-off-fire: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-before-off-fire: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-before-off-fire: app jobs in JobScheduler: 3 [JOB #u0a77/0: JOB #u0a77/6: JOB #u0a77/7: ]
+EVENT REMINDER NOTIFICATIONS: 0 
+device date now: Sat Dec 19 18:00:22 EET 2026
+EVENT REMINDER NOTIFICATIONS: 0 
+EVENT REMINDER NOTIFICATIONS: 0 
+EVENT REMINDER NOTIFICATIONS: 0 
+EVENT REMINDER NOTIFICATIONS: 0 
+EVENT REMINDER NOTIFICATIONS: 0 
+EVENT REMINDER NOTIFICATIONS: 0 
+OFF: after 60 s at the reminder time: event-reminder notifications 0 (before 0)
+STATE n-off-wait: REMINDERS (1): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET
+WORK: workdb missing
+STATE n-off-wait: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-off-wait: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-off-wait: app jobs in JobScheduler: 3 [JOB #u0a77/0: JOB #u0a77/6: JOB #u0a77/7: ]
+OFF: the Игнажден work is no longer ENQUEUED (ran on its own, or JobScheduler id unknown)
+EVENT REMINDER NOTIFICATIONS: 0 
+OFF RESULT: event-reminder notifications 0 (before 0) — expected none new
+STATE n-off-end: REMINDERS (1): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET
+WORK: workdb missing
+STATE n-off-end: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-off-end: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-off-end: app jobs in JobScheduler: 3 [JOB #u0a77/0: JOB #u0a77/6: JOB #u0a77/7: ]
+OFF: WM lines since the jump: 
+## 5d. Switch on; bell on „Нова година“ (21–23 Dec → reminder 20 Dec 18:00); clock → 20 Dec 2026 18:00:20: the reminder ARRIVES
+SWITCH: „Събития“ not found: text="Новините, събитията, каталогът, кориците и снимките, запазени за четене без интернет, и свалените документи. Свалят се наново при нужда" text="ПОВЕРИТЕЛНОСТ" text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола 
+SWITCH state: absent /^(Събития|Events)$/
+Игнажден bell after the silent reminder (informational): SET
+CAP notif/n-ignazhden-after-off: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026, Иг · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Премахни напомнянето
+CAP notif/n-bell-novagodina: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Понеделник, 21 декември 2026 · Нова година · 21–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Новогодишни тържества и прог · Добави в календара
+BELL 'Нова година': now SET; snackbar []; leaf: content-desc="Понеделник, 21 декември 2026, Ден на св. Юлиания, след 2 дни" text="Нова година" text="21–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Но
+STATE n-before-on-fire: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2026-12-21~2026-12-23:нова-година [Нова година] at 2026-12-20 18:00 EET
+WORK: workdb missing
+STATE n-before-on-fire: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-before-on-fire: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-before-on-fire: app jobs in JobScheduler: 3 [JOB #u0a77/10: JOB #u0a77/11: JOB #u0a77/9: ]
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+device date now: Sun Dec 20 18:00:22 EET 2026
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+ON: after up to 60 s at the reminder time: event-reminder notifications 1 (before 1)
+STATE n-on-wait: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2026-12-21~2026-12-23:нова-година [Нова година] at 2026-12-20 18:00 EET
+WORK: workdb missing
+STATE n-on-wait: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-on-wait: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-on-wait: app jobs in JobScheduler: 3 [JOB #u0a77/10: JOB #u0a77/11: JOB #u0a77/9: ]
+ON: the Нова година work is not ENQUEUED / no JobScheduler id
+EVENT REMINDER NOTIFICATIONS: 1 [Игнажден]
+ON RESULT: event-reminder notifications 1 (before 1) — expected one new for „Нова година“
+ON shade: text="Android" content-desc="Батерията се зарежда – 100 процента." text="100%" text="18:01" content-desc="18:01" text="Вкл." content-desc="Wi-Fi,Сигналът за Wi-Fi е пълен.,AndroidWifi" text="Изкл." content-desc="Не безпокойте." text="Изкл." content-desc="Задали сте Вертикален режим,Автоматично завъртане на екрана" text="Изкл." content-desc="Режим за запазване на батерията" text="Вкл." content-desc
+STATE n-on-end: REMINDERS (2): ev:2026-12-20:игнажден [Игнажден] at 2026-12-19 18:00 EET ; ev:2026-12-21~2026-12-23:нова-година [Нова година] at 2026-12-20 18:00 EET
+WORK: workdb missing
+STATE n-on-end: event-keys prefs [<boolean name="v2-done" value="true" /> ]; notify_events []
+STATE n-on-end: public cache — events:list absent, events:list#sha256 absent, events:v2 PRESENT (84563 bytes), events:v2#sha256 PRESENT; 13 files
+STATE n-on-end: app jobs in JobScheduler: 3 [JOB #u0a77/10: JOB #u0a77/11: JOB #u0a77/9: ]
+ON: WM lines since the jump: 
+timezone → Etc/UTC: prop Etc/UTC; device Sun 2026-12-20 16:01 UTC
+device date now: Sun Dec 13 15:55:04 UTC 2026
+## Z0. Crashes and ANRs of the whole part
+W29C w29n26 (API 26): FATAL(any process)=1 of the app=0 ANR=0; FATAL lines 1, ANR lines 0, app process deaths 0
+W29C w29n26 app FATAL blocks: 0; ANR of the app: 0
+12-13 17:43:12.104  1807  1807 E AndroidRuntime: FATAL EXCEPTION: main
+12-13 17:43:12.104  1807  1807 E AndroidRuntime: Process: com.android.systemui, PID: 1807
+12-13 17:43:12.104  1807  1807 E AndroidRuntime: java.lang.NullPointerException: id == null
+W29C w29n26 app log lines with events.key-migration / EventKey / WM errors: 
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни. | Версия 1.2.48 (2000800) | Профил: няма | Студен старт · 4 | Първи кадър: медиана 1050 мс, последен 1039 мс | Пълно показване: медиана 1353 мс, последно 1456 мс | Топъл старт · 2 | Първи кадър: медиана 159 мс, последен 148 мс | Насечени кадри по екрани | home:
+DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на това устройство — само имената на екраните, без лични данни." text="Версия 1.2.48 (2000800)" text="Профил: няма" text="Студен старт · 4" text="Първи кадър: медиана 1050 мс, последен 1039 мс" text="Пълно показване: медиана 1353 мс, последно 1456 мс" text="Топъл старт · 2" text="Първи кадър: медиана 159 мс, последен 148 мс" text="Насечени кадри по екрани" text="home: 75,0 % от 36 кадъра · най-бавен 636 мс" text="CPU време на кадъра (без видеокартата): средно 219 мс, най-бавен 681 мс" text="news: 64,8 % от 165 кадъра · най-бавен 145 мс" text="CPU време на кадъра (без видеокартата): средно 139 мс, най-бавен 286 мс" text="event: 
+APP W/E lines (pids ['5826', '7514', '8319', '11253']): 17 in 5 groups
+       4  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       4  E/ResourceType: Style contains key with bad entry: #
+       4  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=caed#fa#-#-#f#-b#ae-#e#ccedc, generation=#)
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5826', '7514', '8319', '11253']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=41 total=143
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 2 block(s) {'FATAL': 2} → crashes.txt

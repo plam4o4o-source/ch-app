@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.48 events hotfix check (70dfb4aa) against 1.2.47: upgrade path (bells, pinned shortcuts), the per-year calendar, clock changes, the „Събития“ switch; API 26/36: [v148check/index.md](v148check/index.md)
+
 1.2.46 fix check (323bc628): quick answers, „Стани член“ validation, tablet want-to-read grid; API 33/36: [v146fix/index.md](v146fix/index.md)
 
 Wave 27 check (b6584400, 1.2.46 candidate): library vs centre hours, widget line at the boundaries (A/B 1.2.45), „Стани член“ form (validation only), quick answers, catalogue typing, tablet panes, КБ/МБ, dialogs, list rows; API 33/36: [v146check/index.md](v146check/index.md)
