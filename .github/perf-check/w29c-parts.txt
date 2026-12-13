@@ -6,4 +6,6 @@
 # Run 1 (49128351280): all four. Run 2: w29n* again — in run 1 the „Събития“ switch was never reached (the settings
 # row was looked up by the group header „Известия“), the WorkManager db was not pulled, and on API 26 a bare
 # TIMEZONE_CHANGED broadcast of the harness crashed SystemUI.
-w29n26 w29n36x
+# Run 2 (49131284826): the candidate build failed to fetch a Gradle dependency (Maven Central) — nothing ran.
+# Run 3: all four again with the fixes (switch row, WorkManager db, SystemUI dialog, swipe-as-tap on API 26).
+w29u26 w29u36x w29n26 w29n36x

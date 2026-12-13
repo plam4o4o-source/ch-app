@@ -127,7 +127,7 @@ jobs:
           export SIGNING_STORE_FILE="$K/t.jks" SIGNING_STORE_PASSWORD="$P" SIGNING_KEY_ALIAS=t SIGNING_KEY_PASSWORD="$P" VERSION_CODE=${{ matrix.vc }}
           M="the real one (releases/latest)"
           if [ ${{ matrix.app }} = local ]; then export UPDATE_MANIFEST_URL=https://10.0.2.2:8443/update.json; M="$UPDATE_MANIFEST_URL (local test server)"; fi
-          ./gradlew --no-daemon assembleProdRelease || { echo "first attempt failed; once more"; sleep 60; ./gradlew --no-daemon assembleProdRelease; }
+          ./gradlew --no-daemon assembleProdRelease || { echo "first attempt failed; once more"; sleep 90; ./gradlew --no-daemon assembleProdRelease; } || { echo "second attempt failed (network?); a third time"; sleep 180; ./gradlew --no-daemon assembleProdRelease; }
           mkdir -p dist
           case ${{ matrix.app }} in
             new) O=app.apk; R=apk-ref.txt; MP=app-mapping.txt;;

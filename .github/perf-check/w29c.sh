@@ -88,15 +88,22 @@ w29_notif() {  # $1 — label → the count of event-reminder notifications (std
 ev_list_open() {
   local i
   w29_sysdlg
-  link_pkg "$EVENTS_URL" >/dev/null; sleep 5; cal_checked || segment calendar
+  link_pkg "$EVENTS_URL" >/dev/null; sleep 5
+  for i in 1 2 3; do dump; has "$RX_BACK" || break; back 1.5; done
+  cal_checked || segment calendar
   dump; has 'content-desc="(List view|Изглед списък)"' && { tap content-desc '=List view|=Изглед списък' >/dev/null; sleep 2; }
   for i in 1 2 3 4 5 6 7 8 9 10; do dump; has 'text="[^"]*(Игнажден|Коледа|Блага Димитрова|Силивистри|Празник на пелина)' && return 0; sleep 3; done
   log "EVENTS list: no known title after 30 s: $(texts 12 | cut -c1-300)"; debug_ui evlist; return 1
 }
+ev_top() {  # top of the list; a swipe read as a tap (slow API 26) opens a leaf → back to the list
+  local i
+  top_of; sleep 0.5
+  for i in 1 2; do dump; has "$RX_BACK" || return 0; log "(top_of opened a screen: $(texts 3 | cut -c1-100) → back)"; back 1.5; done
+}
 ev_collect() {  # $1 — label: the list from the top, scrolled slowly; rows → $OUT/events-$1.txt (+ shots)
   local i n same=0 top
   ev_list_open
-  top_of; sleep 1; dims
+  ev_top; sleep 1; dims
   : > $OUT/events-$1.txt
   mkdir -p $OUT/evlist
   top=$((H*10/100))
@@ -115,7 +122,7 @@ ev_collect() {  # $1 — label: the list from the top, scrolled slowly; rows →
 }
 ev_open() {  # $1 — title: scrolls the list to it and opens the leaf
   ev_list_open || return 1
-  top_of; sleep 0.5
+  ev_top
   scroll_find "$1" 16 || { log "EVENT '$1' not found in the list"; debug_ui ev-notfound; return 1; }
   a input tap $P_FOUND; sleep 4; dump; has "$RX_BACK"
 }

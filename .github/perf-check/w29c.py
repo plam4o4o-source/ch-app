@@ -115,10 +115,11 @@ DAYNUM = re.compile(r'(?<![\d.:])\d{1,2}(?:\s?[–-]\s?\d{1,2})?(?![\d.:])')
 
 
 def find(rows, title):
-    for i, r in enumerate(rows):
-        if title.lower() in r.lower() and not r.startswith('# '):
-            return i
-    return -1
+    # the most complete card with the title (a card cut by the screen edge is collected too, with fewer texts)
+    hits = [(i, r) for i, r in enumerate(rows) if title.lower() in r.lower() and not r.startswith('# ')]
+    if not hits:
+        return -1
+    return max(hits, key=lambda h: (len(h[1].split(' / ')), -h[0]))[0]
 
 
 def badge(row, title):
