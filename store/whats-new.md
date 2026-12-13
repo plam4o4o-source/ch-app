@@ -13,6 +13,20 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.48
+
+### bg
+- Събитията вече следват точно календара на сайта: показват се само предстоящите, с вярната година, а от декември — и програмата за новата година.
+- Многодневните събития (напр. Коледа, 18–23 декември) и тези без точен ден вече се виждат — последните под своя месец.
+- Напомнянията и преките пътища към събития остават вързани за същото събитие, дори когато календарът се промени.
+- Превключвателят „Събития“ в Настройки › Известия спира и напомнянията със звънчето.
+
+### en
+- Events now follow the website's calendar exactly: only upcoming ones, with the right year, and from December the programme for the new year too.
+- Events lasting several days (e.g. Christmas, 18–23 December) and those without an exact day are now shown — the latter under their month.
+- Reminders and shortcuts to events stay tied to the same event, even when the calendar changes.
+- The “Events” switch in Settings › Notifications now also stops the bell reminders.
+
 ## 1.2.47
 
 ### bg
