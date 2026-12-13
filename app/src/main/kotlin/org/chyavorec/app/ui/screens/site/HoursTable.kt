@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppCard
@@ -123,14 +124,14 @@ internal fun HoursTableCard(centre: OpeningHours, library: OpeningHours, modifie
                 fun width(t: String, style: TextStyle): Dp =
                     with(density) { t.lines().maxOf { measurer.measure(it, style, softWrap = false).size.width }.toDp() }
                 val todayMark = stringResource(R.string.hours_today).uppercase()
-                val markWidth = width(todayMark, MaterialTheme.typography.labelSmall) + TodayMarkExtra
+                val markWidth = width(todayMark, todayMarkStyle()) + TodayMarkExtra
                 fun dayWidth(names: List<String>) =
                     rows.maxOf { r -> width(names.getOrNull(r.day.value - 1).orEmpty(), boldStyle) + if (r.today) markWidth else 0.dp }
                 // Заглавките на колоните се пренасят по думи („COMMUNITY / CENTRE“) — мери се най-дългата дума.
                 val labelWords = (centreLabel + " " + libraryLabel).uppercase().split(' ').filter { it.isNotBlank() }
                 val cellWidth = maxOf(
                     rows.flatMap { listOf(text(it.centre, it.holiday), text(it.library, it.holiday)) }.maxOf { width(it, boldStyle) },
-                    labelWords.maxOf { width(it, MaterialTheme.typography.labelSmall) },
+                    labelWords.maxOf { width(it, columnLabelStyle()) },
                 )
                 val room = minOf(maxWidth, TableMaxWidth)
                 fun fits(names: List<String>) = dayWidth(names) + cellWidth * 2 + ColumnGap * 2 + RowPadding * 2 <= room
@@ -176,15 +177,22 @@ internal fun HoursTableCard(centre: OpeningHours, library: OpeningHours, modifie
 
 /** Отстъпът и полетата на „ДНЕС“ до името на деня (освен самия текст). */
 private val TodayMarkExtra = 20.dp
-private val ColumnGap = 10.dp
-private val RowPadding = 8.dp
+private val ColumnGap = 8.dp
+private val RowPadding = 6.dp
+
+@Composable
+private fun todayMarkStyle(): TextStyle = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.07.em)
+
+/** Заглавките на колоните — малки главни в злато, с по-малка разредка от етикетите (да се събира и на 360 dp). */
+@Composable
+private fun columnLabelStyle(): TextStyle = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.08.em)
 /** На таблет таблицата не се разтяга по цялата карта. */
 private val TableMaxWidth = 560.dp
 
 @Composable
 private fun ColumnHead(label: String, hours: OpeningHours, modifier: Modifier = Modifier) {
     Column(modifier) {
-        Text(label.uppercase(), style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold)
+        Text(label.uppercase(), style = columnLabelStyle(), color = LocalExtendedColors.current.gold)
         OpenNowBadge(hours, Modifier.padding(top = 2.dp))
     }
 }
@@ -232,7 +240,7 @@ private fun HoursRow(
 private fun TodayMark(text: String, modifier: Modifier = Modifier) {
     val (badge, onBadge) = paletteDateBadge(LocalThemeStyle.current.palette, LocalExtendedColors.current.isDark)
     Text(
-        text, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = MaterialTheme.typography.labelSmall.letterSpacing / 2),
+        text, style = todayMarkStyle(),
         color = onBadge, maxLines = 1,
         modifier = modifier.clip(RoundedCornerShape(50)).background(badge).padding(horizontal = 6.dp, vertical = 1.dp),
     )
