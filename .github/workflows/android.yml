@@ -152,7 +152,8 @@ jobs:
       - name: Shared core tests (JVM)
         working-directory: shared
         timeout-minutes: 10
-        run: bash ../.github/scripts/gradle-retry.sh ../gradlew test
+        # -PapiCheck=true: и проверката на API-то на Android 8 (shared/api-check.gradle.kts).
+        run: bash ../.github/scripts/gradle-retry.sh ../gradlew test -PapiCheck=true
 
       - name: Debug APKs
         run: bash .github/scripts/gradle-retry.sh ./gradlew assembleDevDebug assembleProdDebug
