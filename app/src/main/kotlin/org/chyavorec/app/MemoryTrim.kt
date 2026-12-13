@@ -1,6 +1,7 @@
 package org.chyavorec.app
 
 import android.content.ComponentCallbacks2
+import coil3.annotation.ExperimentalCoilApi
 import coil3.memory.MemoryCache
 import org.chyavorec.app.ui.components.FolkPlateBitmaps
 import org.chyavorec.app.ui.components.ShevitsaStill
@@ -26,6 +27,8 @@ internal object MemoryTrim {
      * освобождава); [releaseOther] — индексът на каталога и т.н. (само ако е стигнато до тях).
      * @return дали нещо е освобождавано (нивото е поне [ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN]).
      */
+    // initialMaxSize — максимумът от ImageLoader-а (без смаляването на Coil във фонов режим).
+    @OptIn(ExperimentalCoilApi::class)
     fun onTrimMemory(level: Int, images: MemoryCache?, releaseOther: () -> Unit = {}): Boolean {
         if (level < ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) return false
         images?.let { cache ->
