@@ -881,3 +881,22 @@ fun MacrobenchmarkScope.shareJourney() {
         if (inApp()) backUntil(EDIT_TEXT)
     }
 }
+
+// ——— За Macrobenchmark (AppBenchmarks.kt): същите стъпки като в пътищата на профила ———
+
+/** Отваря „Каталог“ и чака списъка (заглавката с броя резултати); false — не се е заредил. */
+fun MacrobenchmarkScope.openCatalogForBenchmark(): Boolean {
+    if (!openTab(TAB_CATALOG)) return false
+    if (waitFor(By.text(CATALOG_RESULTS), CONTENT_TIMEOUT) == null) {
+        note("catalog not loaded")
+        return false
+    }
+    device.waitForIdle()
+    return true
+}
+
+/** Превъртането на каталога за FrameTimingMetric: три бързи плъзгания надолу и три нагоре. */
+fun MacrobenchmarkScope.scrollCatalogForBenchmark() {
+    repeat(3) { flingUp() }
+    repeat(3) { flingDown() }
+}

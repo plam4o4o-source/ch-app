@@ -9,6 +9,7 @@ import androidx.work.Configuration
 import coil3.ImageLoader
 import coil3.PlatformContext
 import coil3.SingletonImageLoader
+import coil3.memoryCacheMaxSizePercentWhileInBackground
 import coil3.disk.DiskCache
 import coil3.memory.MemoryCache
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
@@ -221,13 +222,14 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
     }
 
     /**
-     * Приложението е скрито (или системата иска памет във фонов режим): освобождаваме
-     * индекса за търсене в каталога — при следващо търсене се зарежда отново от диска.
+     * Приложението е скрито (или системата иска памет във фонов режим): кешът на картинките в
+     * паметта се смалява (снимките — после от диска), плочките на шевицата се освобождават, а
+     * индексът за търсене в каталога — при следващо търсене се зарежда отново от диска. Виж [MemoryTrim].
      */
     override fun onTrimMemory(level: Int) {
         super.onTrimMemory(level)
-        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN && ::container.isInitialized) {
-            container.catalogRepository.trimMemory()
+        MemoryTrim.onTrimMemory(level, imageLoader?.memoryCache) {
+            if (::container.isInitialized) container.catalogRepository.trimMemory()
         }
     }
 
@@ -240,13 +242,22 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         WidgetUpdater.refreshIfLanguageChanged(this)
     }
 
-    /** Изображенията се кешират на диска — работят и офлайн (Coil 3 не зачита Cache-Control по подразбиране). */
+    /** Общият ImageLoader, щом е създаден (за [onTrimMemory] — без да го създава само заради това). */
+    @Volatile private var imageLoader: ImageLoader? = null
+
+    /**
+     * Изображенията се кешират на диска — работят и офлайн (Coil 3 не зачита Cache-Control по
+     * подразбиране). Докато интерфейсът не се вижда, кешът в паметта е до четвърт (Coil го връща
+     * при следващото отваряне на екран) — виж [MemoryTrim].
+     */
     override fun newImageLoader(context: PlatformContext): ImageLoader = ImageLoader.Builder(context)
         .components { add(OkHttpNetworkFetcherFactory(callFactory = { imageHttp })) }
         .memoryCache { MemoryCache.Builder().maxSizePercent(context, 0.15).build() }
+        .memoryCacheMaxSizePercentWhileInBackground(MemoryTrim.HIDDEN_IMAGE_SHARE)
         .diskCache { DiskCache.Builder().directory(cacheDir.resolve("image_cache").toOkioPath()).maxSizeBytes(80L * 1024 * 1024).build() }
         .crossfade(true)
         .build()
+        .also { imageLoader = it }
 
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().setMinimumLoggingLevel(android.util.Log.ERROR).build()

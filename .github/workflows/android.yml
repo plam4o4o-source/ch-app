@@ -353,6 +353,9 @@ jobs:
           done
           rm -rf "$DEX"
           echo "Play AAB dex OK (no self-update code)"
+          # Изискването на Play за DEX: R8 (shrinking, optimization, obfuscation) и mapping файлът в
+          # AAB-а, покритие поне 25 %; над 9 MB DEX — предупреждение в обобщението (границата е 10 MB).
+          python3 .github/scripts/play-dex-check.py "$AAB"
           # USE_BIOMETRIC — за отключването на личните екрани (по избор); старото USE_FINGERPRINT
           # не се ползва и AndroidManifest.xml го маха (tools:node="remove"); APK-ът — в следващата стъпка.
           # Атрибутите, не коментарите (коментарът в AndroidManifest.xml споменава и двете).

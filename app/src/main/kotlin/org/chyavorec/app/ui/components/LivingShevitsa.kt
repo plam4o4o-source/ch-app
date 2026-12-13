@@ -423,6 +423,12 @@ internal object ShevitsaStill {
         override fun removeEldestEntry(eldest: MutableMap.MutableEntry<TileKey, Tile>?) = size > MAX_TILES
     }
 
+    /** Колко плочки има в кеша (за тестове). */
+    internal val count: Int get() = synchronized(cache) { cache.size }
+
+    /** Интерфейсът е скрит (MemoryTrim): плочките се рисуват наново при следващото показване. */
+    fun trimMemory() = synchronized(cache) { cache.clear() }
+
     /** Плочката за [s] — от кеша или нарисувана сега (веднъж). */
     fun tile(s: WeaveSpec): Tile {
         val k = key(s)

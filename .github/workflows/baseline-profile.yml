@@ -28,9 +28,20 @@ name: Baseline profile
 # профила, показва броя правила за ключовите екрани и резултата на всеки път (logcat) и го
 # качва като artifact — без commit и без сливане в main (тогава се проверява и кодът, и
 # генераторът от този клон).
+#
+# Ръчно с „benchmark“ (отметката при Run workflow): вместо профила — Macrobenchmark на емулатора
+# (baselineprofile/…/AppBenchmarks.kt): студен старт без и с Baseline профила и времето на кадрите
+# при превъртане на каталога; числата — в лога и в обобщението. Без commit, без сливане и без
+# проверка на числата: пускането не става червено заради тях (на емулатор са само ориентир).
+#     gh workflow run baseline-profile.yml --ref <клон> -f benchmark=true
 
 on:
   workflow_dispatch:
+    inputs:
+      benchmark:
+        description: "Macrobenchmark вместо профила (старт без/с профила, превъртане на каталога) — само отчет"
+        type: boolean
+        default: false
   schedule:
     # Всяка неделя, 02:23 UTC (по-рано от седмичните Dependabot обновления в понеделник).
     - cron: "23 2 * * 0"
@@ -40,12 +51,14 @@ permissions:
 
 # Пусканията от main — едно по едно; проверка от друг клон — в собствена група (не измества
 # чакащо пускане от main, напр. това, което Auto release чака).
+# Измерването (benchmark) — винаги в собствена група: не чака и не бави профила от main.
 concurrency:
-  group: ${{ github.ref == 'refs/heads/main' && 'baseline-profile' || format('baseline-profile-{0}', github.run_id) }}
+  group: ${{ inputs.benchmark && format('macrobenchmark-{0}', github.run_id) || (github.ref == 'refs/heads/main' && 'baseline-profile' || format('baseline-profile-{0}', github.run_id)) }}
   cancel-in-progress: false
 
 jobs:
   generate:
+    if: ${{ !inputs.benchmark }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     # Само четене, и токенът не остава в .git/config: Gradle, тестовете и емулаторът изпълняват
@@ -220,3 +233,75 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PUSH_TOKEN: ${{ secrets.PROFILE_PUSH_TOKEN }}
         run: bash .github/scripts/baseline-profile-merge.sh
+
+  # Macrobenchmark (ръчно, „benchmark“ = true): build-ът benchmarkRelease на :app (минифициран като
+  # release) на същия емулатор като профила. Неуспешно измерване (емулаторът, мрежата) е само
+  # предупреждение — пускането остава зелено; числата не се сравняват с нищо.
+  benchmark:
+    if: ${{ inputs.benchmark }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+
+      - name: Build app and benchmarks
+        run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:assembleProdBenchmarkRelease :baselineprofile:assembleProdBenchmarkRelease
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Free memory for the emulator
+        run: |
+          pkill -f KotlinCompileDaemon || true
+          free -m
+
+      # Само тестовете с MacrobenchmarkRule (генераторът на профила се пропуска); на емулатор
+      # Macrobenchmark иначе спира с грешка EMULATOR — тук числата са ориентир, не мярка.
+      - name: Macrobenchmark on emulator
+        id: bench
+        continue-on-error: true
+        timeout-minutes: 90
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          cores: 4
+          disk-size: 6000M
+          disable-animations: false
+          emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: ./gradlew --no-daemon :baselineprofile:connectedProdBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=Macrobenchmark -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR
+
+      - name: Benchmark results
+        if: always()
+        run: |
+          python3 .github/scripts/macrobenchmark-report.py baselineprofile/build/outputs
+          if [ "${{ steps.bench.outcome }}" != "success" ]; then
+            echo "::warning::Macrobenchmark did not finish on the emulator (see the log above) — results may be partial."
+            bash .github/scripts/baseline-profile-diagnostics.sh
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: macrobenchmark-results
+          path: |
+            baselineprofile/build/outputs/
+            baselineprofile/build/reports/
+          if-no-files-found: ignore
