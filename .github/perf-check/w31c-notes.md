@@ -20,4 +20,6 @@ package org.chyavorec.app, versionCode 2001000; pixel_6 1080x2400 at 420 dpi, Bu
     a recording, the frames (`frames/pb-*`, `sheets/pb-*`, `shots/pb/`).
 - `w31f_26` / `w31f_36x` — crash crawl (`part_w30f`: every tab and target, catalogue, book actions, events, gallery,
   contacts, documents, settings, messages, „Стани член“ without sending, scanner, searches).
+- `w31h_26` / `w31h_36x` (run 2) — the `HS` section twice more, with the uiautomator dump retried (run 1 on API 36:
+  a failed dump while the search was open read as „did not open“).
 - `w31t_36x` — tablet 1600x2560 at 320 dpi: rotation on every main screen (`shots/tour/tablet-rot/`).

@@ -64,7 +64,7 @@ def ink_bands(im, box, inset=8):
         bands.append((start, end))
     out = []
     for y0, y1 in bands:
-        if y1 - y0 < 3:  # a dotted stitch / speck, not a text line
+        if y1 - y0 < 8:  # a border line, a dotted stitch or a speck — not a text line (run 1: read as an extra line)
             continue
         cols = np.where(mask[y0:y1 + 1].any(axis=0))[0]
         out.append((t + y0, t + y1, l + int(cols.min()), l + int(cols.max())))

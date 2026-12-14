@@ -1,4 +1,8 @@
 # Parts of the next run (one emulator job each); empty = publish the notes only.
 # v150final (1.2.50 final candidate 616e755e, wave31/integ): w31k* — the fixes since 28b78c0a (fact strip, Home search
 # and Back, double / single / predictive Back, chip row); w31f* — crash crawl; w31t_36x — tablet rotation.
-w31k_26 w31k_36x w31f_26 w31f_36x w31t_36x
+# Run 1 (49228850019): w31k_26 w31k_36x w31f_26 w31f_36x w31t_36x — all complete, no app crash / ANR. On API 36 the
+# uiautomator dump failed a few times while the Home search was open (not idle) — read as „did not open“ although the
+# screenshots show it open; the slow held gesture round did not run. Run 2: the Home search part again with a retried
+# dump (w31h_36x), and API 26 once more for the record (w31h_26).
+w31h_26 w31h_36x

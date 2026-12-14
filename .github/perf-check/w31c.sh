@@ -9,7 +9,7 @@
 # Loaded by run.sh after w30c.sh; uses the functions of the older parts. Build: prodRelease (minified) x86_64 of
 # 616e755e, package org.chyavorec.app, throwaway key, versionCode 2001000.
 # Parts: w31k_26 / w31k_36x — items 1–4; w31f_26 / w31f_36x — the crawl; w31t_36x — tablet rotation.
-W31C_PARTS=" w31k_26 w31k_36x w31f_26 w31f_36x w31t_36x "
+W31C_PARTS=" w31k_26 w31k_36x w31f_26 w31f_36x w31t_36x w31h_26 w31h_36x "
 W20_PARTS="$W20_PARTS $W31C_PARTS"
 W31=$H_/w31c.py
 # Books for the fact strip: 136 „Белият детството“ (the v149-150 break „българск / и“), 399560 (on the shelf), and the
@@ -63,9 +63,10 @@ chips_section() {
   mark chips
   cat_open; top_of; sleep 1.5; shot chips/01-default >/dev/null; dump; mkdir -p $OUT/chips; cp $OUT/ui.xml $OUT/chips/01-default.xml
   log "$(python3 $W31 chips $OUT/ui.xml $OUT/shots/chips/01-default.png $OUT/shots/chips/crops 01-default $W $DENS 2>&1 | cut -c1-900)"
+  local i=0 n
   for s in 'Нови постъпления' 'Година (стари първо)' 'Година (нови първо)' 'Заглавие (А–Я)' 'Автор (А–Я)' 'Най-подходящи'; do
-    sort_pick "=$s" || continue
-    top_of; sleep 1.5; local n; n=$(echo "$s" | tr ' ()–' '____' | tr -s _)
+    i=$((i + 1)); sort_pick "=$s" || continue
+    top_of; sleep 1.5; n=$i
     shot chips/sort-$n >/dev/null; dump; cp $OUT/ui.xml $OUT/chips/sort-$n.xml
     log "CHIPS sort „$s“: content-desc [$(grep -oE 'content-desc="Подреждане[^"]*"' $OUT/ui.xml | head -1)]"
     log "$(python3 $W31 chips $OUT/ui.xml $OUT/shots/chips/sort-$n.png $OUT/shots/chips/crops sort-$n $W $DENS 2>&1 | cut -c1-900)"
@@ -75,17 +76,20 @@ chips_section() {
 }
 
 # ---------------------------------------------------------------- 2. the Home search and Back
+# Run 1 (API 36): uiautomator dump failed now and then while the expanded search was open (the screen not idle), which
+# read as „closed“ / „did not open“ (the screenshots show it open) — the dump is retried, and a failed one is reported.
+dumpr() { dump && return 0; sleep 1; dump && return 0; sleep 2; dump && return 0; sleep 3; dump; }
 hs_open_home() {  # Начало at the top, tap the search pill → 0 when the expanded search is open
   leave; ready >/dev/null; tab home >/dev/null; sleep 2.5; top_of; sleep 1
   dump; hs_open && { log "(the Home search was already open)"; return 0; }
   tap text "$L_HOMESEARCH" >/dev/null || { log "HS: no Home search pill: $(texts 6 | cut -c1-160)"; return 1; }
-  sleep 2.5; dump; hs_open
+  sleep 2.5; dumpr; hs_open
 }
-hs_state() { dump; echo "search $(hs_open && echo OPEN || echo closed); IME $(ime_shown | sed 's/mInputShown=//'); tabs $(has 'text="(Начало|Home)"' && has 'text="(Още|More)"' && echo visible || echo hidden); field focused $(grep -oE 'class="android.widget.EditText"[^>]*focused="(true|false)"' $OUT/ui.xml | grep -oE 'focused="[a-z]+"' | head -1 | grep -oE 'true|false')"; }
+hs_state() { dumpr || { echo "UI DUMP FAILED (4 tries); IME $(ime_shown | sed 's/mInputShown=//')"; return; }; echo "search $(hs_open && echo OPEN || echo closed); IME $(ime_shown | sed 's/mInputShown=//'); tabs $(has 'text="(Начало|Home)"' && has 'text="(Още|More)"' && echo visible || echo hidden); field focused $(grep -oE 'class="android.widget.EditText"[^>]*focused="(true|false)"' $OUT/ui.xml | grep -oE 'focused="[a-z]+"' | head -1 | grep -oE 'true|false')"; }
 hs_reopen() {  # $1 — label: after closing, the pill opens the search again
   local s
   sleep 1.5; s=$(hs_state); log "HS $1 1.5 s later (no re-expand?): $s"
-  dump; if hs_open; then log "HS $1: RE-EXPANDED by itself — FAIL"; return 1; fi
+  dumpr; if hs_open; then log "HS $1: RE-EXPANDED by itself — FAIL"; return 1; fi
   tap text "$L_HOMESEARCH" >/dev/null || { log "HS $1: the pill not found to open again: $(texts 6 | cut -c1-160)"; return 1; }
   sleep 2.5; s=$(hs_state); shot hs/$1-reopened >/dev/null
   log "HS $1 opened again: $s $(echo "$s" | grep -q 'search OPEN' && echo '— OK' || echo '— did NOT open')"
@@ -105,7 +109,7 @@ hs_section() {
     for k in 1 2 3 4; do
       back 2; s=$(hs_state); shot hs/key-$r-$k >/dev/null
       log "HS key-$r after system Back #$k: $s"
-      echo "$s" | grep -q 'search OPEN' || { closed=$k; break; }
+      echo "$s" | grep -qE 'search OPEN|DUMP FAILED' || { closed=$k; break; }
     done
     log "HS key-$r RESULT: $([ $closed = 0 ] && echo 'NOT closed by 4 system Back presses — FAIL' || echo "closed by system Back #$closed (expected #2 with the keyboard up: #1 hides the keyboard)")"
     [ $closed = 0 ] && { p=$(xy content-desc '=Назад|=Back' --maxy $((H/4))); [ -n "$p" ] && a input tap $p; sleep 2; leave; continue; }
@@ -120,7 +124,7 @@ hs_section() {
       [ -n "$p" ] || { log "HS arrow-$r: no „Назад“ arrow on the search: $(texts 6 | cut -c1-160)"; break; }
       a input tap $p; sleep 2; s=$(hs_state); shot hs/arrow-$r-$k >/dev/null
       log "HS arrow-$r after the „Назад“ arrow #$k @ $p: $s"
-      echo "$s" | grep -q 'search OPEN' || { closed=$k; break; }
+      echo "$s" | grep -qE 'search OPEN|DUMP FAILED' || { closed=$k; break; }
     done
     log "HS arrow-$r RESULT: $([ $closed = 0 ] && echo 'NOT closed by the arrow — FAIL' || echo "closed by arrow tap #$closed")"
     [ $closed = 0 ] && { leave; continue; }
@@ -136,7 +140,7 @@ hs_section() {
         if [ $r = 2 ] && [ $k -ge 2 ]; then gback_held hs/gesture-$r-$k-held; sleep 2; else gback; fi
         s=$(hs_state); shot hs/gesture-$r-$k >/dev/null
         log "HS gesture-$r after back gesture #$k$( [ $r = 2 ] && [ $k -ge 2 ] && echo ' (slow, held for a shot)'): $s"
-        echo "$s" | grep -q 'search OPEN' || { closed=$k; break; }
+        echo "$s" | grep -qE 'search OPEN|DUMP FAILED' || { closed=$k; break; }
       done
       log "HS gesture-$r RESULT: $([ $closed = 0 ] && echo 'NOT closed by 4 back gestures — FAIL' || echo "closed by back gesture #$closed")"
       [ $closed = 0 ] && { leave; continue; }
@@ -301,12 +305,30 @@ part_w31t() {
   w30_end
 }
 
+part_w31h() {  # run 2: the Home search and Back again, with the retried dump (API 36: key, arrow, gesture ×2 each)
+  helper_install
+  [ "$SDK" -lt 33 ] && { dev_locale bg-BG || true; }
+  a am force-stop $PKG
+  anims 1
+  mark w30c
+  ime_init
+  warmup
+  w30_cfg h
+  hs_section
+  t_ok hs2 && { sec "K2b. The Home search and Back — a second pass"; hs_section; }
+  sec "K9. Summary lines"
+  grep -E '^HS .* (RESULT|opened again|RE-EXPANDED|did not open|DUMP FAILED)' $SUM | cut -c1-260 > $OUT/h-summary.txt
+  cat $OUT/h-summary.txt >> $SUM
+  w30_end
+}
+
 part_w31c() {
   case "$W31C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   case $PART in
     w31k*) part_w31k;;
     w31f*) part_w30f;;
     w31t*) part_w31t;;
+    w31h*) part_w31h;;
   esac
   return 0
 }
