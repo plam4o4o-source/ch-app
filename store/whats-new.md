@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.49
+
+### bg
+- Работното време знае официалните празници: на Коледа, 3 март, Великден и др. читалището и библиотеката са „Затворено“, а сроковете „върни до…“ прескачат празниците.
+- Без празна ивица над долното меню; клавиатурата вече не закрива резултатите в търсенето.
+- Документите и галерията не губят съдържание при лоша връзка; страница „в ремонт“ на сайта се показва така и в приложението.
+- Текстовете навсякъде са на „ти“, с еднакви думи и еднакъв вид на датите; английският е редактиран.
+- Дребни поправки: ISBN с „X“, заглавие на книга при много едър шрифт, двойно докосване, етикети за TalkBack.
+
+### en
+- Opening hours know the public holidays: on Christmas, 3 March, Easter and other holidays the community centre and the library show “Closed”, and “return by…” dates skip them.
+- No more empty strip above the bottom bar; the keyboard no longer covers search results.
+- Documents and the gallery no longer lose content on a poor connection; a page under maintenance on the website is shown as such in the app.
+- Consistent wording and date formats throughout; the English texts have been edited.
+- Small fixes: ISBNs ending in “X”, book titles at very large font sizes, double taps, TalkBack labels.
+
 ## 1.2.48
 
 ### bg
