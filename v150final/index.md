@@ -1,5 +1,75 @@
 # Final check of the 1.2.50 candidate 616e755e (wave31/integ)
 
+## Results (pass / fail, with the evidence)
+
+Candidate 616e755e built as 1.2.50 (versionCode 2001000). Runs 49228850019 (`w31k_*`, `w31f_*`, `w31t_36x`) and
+49237930209 (`w31h_*`). No app crash and no app ANR in any part.
+
+### Crashes and ANRs (app process)
+
+| part | API | what | FATAL of the app | ANR of the app | other |
+|---|---|---|---|---|---|
+| w31f_26 | 26 | crash crawl (47 targets + catalogue, book, events, gallery, misc, join, scanner, search) | 0 | 0 | — |
+| w31f_36x | 36 | crash crawl (52 targets + the same sections) | 0 | 0 | — |
+| w31k_26 | 26 | fixes 1–4 | 0 | 0 | one SIGSEGV of the `cmd` tool (harness `cmd locale` on API 26), not the app |
+| w31k_36x | 36 | fixes 1–4 + predictive back | 0 | 0 | — |
+| w31h_26 / w31h_36x | 26 / 36 | Home search ×2 passes | 0 | 0 | — |
+| w31t_36x | 36 | tablet 1600x2560 / 320 dpi, rotation on 17 screens | 0 | 0 | — |
+
+### 1. Book fact strip — PASS
+
+- Font 1.0 (1080x2400, 420 dpi, Bulgarian), 136 „Белият детството“: four columns, language „бълг.“ on one line, no
+  break (API 26 and 36: `w31k_*/shots/facts/crops/font100-136-strip.jpg`). 312 (German, 1955): four columns,
+  „немски“ whole.
+- Long call numbers at font 1.0 (399663 ЦБ/949.72.052.2/Б 26, 399657, 399665, 399514, 399633, 399560): the strip
+  goes 2×2, the call number on one line, „български“ whole (`font100-399*-strip.jpg`).
+- Font 2.0: 136 / 312 / 399560 / 399633 → 2×2 with the full „български“ / „немски“; the longest call numbers
+  (399663, 399657, 399665, 399514) → one column (1×4), every value whole (`font200-*-strip.jpg`).
+- Note (minor, not the language): at font 2.0 in the 2×2 strip the call number wraps at the slash — „ЦБ/820(73)/ |
+  Г 23“ (399560) and „Д/820(73)-93/ | Т 43“ (399633), both APIs (`font200-399560-strip.jpg`, `font200-399633-strip.jpg`).
+- The automatic `lines=` / „BROKEN“ verdict in the `FACTS` lines of run 1 is a false positive (the strip's border
+  read as a text line); judge by the crops. The OCR line is unreliable for the italic Cormorant.
+- Cosmetic: on API 26 the strip dividers are solid lines, on API 36 dotted.
+
+### 2. Home search and Back — PASS
+
+- API 26 (w31k_26 and w31h_26, 3 + 6 rounds of the system Back key, 2 + 4 rounds of the arrow): typed „12“ → Back #1
+  hides the keyboard, Back #2 closes the search (tabs back); 1.5 s later still closed (no re-expand); the pill opens
+  it again. The in-app arrow closes it with one tap, and it opens again. The crawl probe agrees (`HB` in w31f_26).
+  1.2.50 of v149-150check never closed it.
+- API 36 (w31h_36x, two passes): the same with the key and the arrow; the back gesture: #1 hides the keyboard, #2
+  closes the search (also a slow gesture held mid-way, `shots/hs/gesture-2-2-held.jpg`); opens again. In run 1
+  (w31k_36x) three „did not open“ lines were failed uiautomator dumps — the screenshots show it open.
+- Minor (API 36 only): when the search is opened again after closing, the field is focused but the keyboard is
+  sometimes not shown (8 of 20 re-openings, e.g. `w31h_36x/shots/hs/key-2-reopened.jpg`); the first opening
+  always shows it; API 26 always shows it.
+
+### 3. Back on Settings, single Back, predictive back — PASS
+
+- Fast double system Back on Settings → Още: API 26 3/3 (key), API 36 6/6 (key, 3-button and gesture navigation),
+  two back gestures one after the other 3/3; the double tap on the arrow 3/3 and 6/6 (`DBACK`, `shots/dback/`).
+  A double tap on the Settings row opens one screen.
+- A single Back: 14/14 checks on API 26 (key), 14/14 key + 14/14 gesture on API 36 — Settings, Contacts, Messages,
+  Documents → Още; photo → album → albums → Още; catalogue book → catalogue; event → events; article → news;
+  login → Моето; Search screen → Още; Каталог tab → Начало; Начало → leaves the app (`SB`, `shots/sb/`).
+- Predictive back gesture on API 36 from a catalogue book page: 3/3 back to the catalogue (Каталог selected, list
+  intact); mid-gesture the page shrinks and slides and the cover turns open as a book
+  (`w31k_36x/shots/pb/*-1-held-40pct.jpg`, `frames/pb-1/f078–f080.jpg`, `sheets/pb/sheet-01.jpg`).
+
+### 4. Catalogue chip row — PASS
+
+- Font 1.0: „Най-подходящи ▾ / Филтри / Полица“ fit, the row does not scroll; end margin after „Полица“ 52 px =
+  19.8 dp (API 36), 101 px = 38.5 dp (API 26).
+- „Нови постъпления“: the label whole (no „…“), end margin 49 px = 18.7 dp (API 36, with ▾), 87 px = 33.1 dp
+  (API 26, ▾ dropped by the fit rules). `w31k_*/shots/chips/crops/*-row.jpg`. (Run 1 lost the crops of three other
+  sort orders to a file-name bug of the harness; „Заглавие (А–Я)“ also fits.)
+
+### 5. Crash crawl and tablet — PASS
+
+- See the table: 0 app crashes, 0 app ANRs, no system ANR dialog; the tablet rotation (17 screens × land / port /
+  land) without a crash (one „Settings not found“ in the harness, the screen was skipped).
+
+
 TEMPORARY final check on debug/w30-check of the 1.2.50 candidate 616e755e (wave31/integ) before the release, after
 the check of 28b78c0a (emulator-results/v149-150check). Built as prodRelease (minified) x86_64 with a throwaway key,
 package org.chyavorec.app, versionCode 2001000; pixel_6 1080x2400 at 420 dpi, Bulgarian. No app code is changed.
