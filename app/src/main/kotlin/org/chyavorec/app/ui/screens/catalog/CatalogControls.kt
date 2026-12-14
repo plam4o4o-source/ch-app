@@ -62,47 +62,61 @@ internal fun catalogCountText(titles: Int, copies: Int): String {
 }
 
 /**
- * Как се събират трите бутона в реда (виж [controlsFit]): кои иконки отпред остават и дали редът
- * се превърта (без превъртане надписът на подредбата, ако все пак не стига, се скъсява с „…“).
+ * Как се събират трите бутона в реда (виж [controlsFit]): кои иконки остават, разстоянието между
+ * бутоните и дали редът се превърта (без превъртане надписът на подредбата, ако все пак не стига,
+ * се скъсява с „…“).
  */
-internal data class ControlsFit(val shelfIcon: Boolean, val filtersIcon: Boolean, val scroll: Boolean)
+internal data class ControlsFit(
+    val shelfIcon: Boolean,
+    val filtersIcon: Boolean,
+    val scroll: Boolean,
+    /** Стрелката „▾“ на подредбата. */
+    val sortArrow: Boolean = true,
+    /** Разстоянието между бутоните: 8 dp, а без иконките на „Филтри“ и „Полица“ — 6 dp. */
+    val gap: Dp = ControlsGap,
+)
 
-/** Отстъпите на реда отстрани и между бутоните. */
+/** Отстъпите на реда отстрани и между бутоните (по-тясно — когато иконките вече са махнати). */
 private val ControlsPadding = 16.dp
 private val ControlsGap = 8.dp
+private val ControlsGapCompact = 6.dp
 
 /** Отстъпите на чип по Material 3: 16 dp откъм страна без иконка, 8 + иконка 18 + 8 откъм страна с иконка. */
 private val ChipSide = 16.dp
 private val ChipIconSide = 8.dp + 18.dp + 8.dp
 
-/** Запас при сравнението (кернинг, закръгляне до пиксел на устройството). */
-private val ControlsSlack = 4.dp
+/** Запас при сравнението (закръгляне до пиксел на устройството). */
+private val ControlsSlack = 2.dp
 
 /** Надписът на подредбата се скъсява с „…“ най-много дотолкова (иначе — превъртане). */
 private const val SORT_MIN_SHARE = 0.85f
 
 /**
  * Решава подредбата на реда по истинските ширини на надписите ([sort], [filters], [shelf]; [badge] —
- * числото върху „Филтри“ или `null`) в ширината [width] (с полетата): първо без иконката на
- * „Полица“, после и без тази на „Филтри“ (стрелката „▾“ на подредбата остава — тя казва, че е меню);
- * после надписът на подредбата малко се скъсява; ако и така не стига (едър шрифт) — редът се превърта.
+ * числото върху „Филтри“ или `null`) в ширината [width] (с полетата). Целта — трите бутона с пълните
+ * си надписи, без превъртане: първо отпада иконката на „Полица“, после тази на „Филтри“ (и бутоните
+ * се сближават на 6 dp), после стрелката „▾“ на подредбата (бутонът пак отваря менюто); едва после
+ * надписът на подредбата малко се скъсява; ако и така не стига (едър шрифт) — редът се превърта.
  */
 internal fun controlsFit(width: Dp, sort: Dp, filters: Dp, shelf: Dp, badge: Dp?): ControlsFit {
-    val avail = width - ControlsPadding * 2 - ControlsGap * 2 - ControlsSlack
-    val sortChip = sort + ChipSide + ChipIconSide
+    val inner = width - ControlsPadding * 2 - ControlsSlack
     val filtersEnd = if (badge != null) ChipIconSide - 18.dp + badge else ChipSide
-    fun total(sortWidth: Dp, shelfIcon: Boolean, filtersIcon: Boolean): Dp =
-        sortWidth +
-            (if (filtersIcon) ChipIconSide else ChipSide) + filters + filtersEnd +
-            (if (shelfIcon) ChipIconSide else ChipSide) + shelf + ChipSide
-    return when {
-        total(sortChip, shelfIcon = true, filtersIcon = true) <= avail -> ControlsFit(shelfIcon = true, filtersIcon = true, scroll = false)
-        total(sortChip, shelfIcon = false, filtersIcon = true) <= avail -> ControlsFit(shelfIcon = false, filtersIcon = true, scroll = false)
-        total(sortChip, shelfIcon = false, filtersIcon = false) <= avail -> ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false)
-        total(sortChip - sort * (1 - SORT_MIN_SHARE), shelfIcon = false, filtersIcon = false) <= avail ->
-            ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false)
-        else -> ControlsFit(shelfIcon = true, filtersIcon = true, scroll = true)
+    fun fits(fit: ControlsFit, sortLabel: Dp = sort): Boolean {
+        val total = ChipSide + sortLabel + (if (fit.sortArrow) ChipIconSide else ChipSide) +
+            (if (fit.filtersIcon) ChipIconSide else ChipSide) + filters + filtersEnd +
+            (if (fit.shelfIcon) ChipIconSide else ChipSide) + shelf + ChipSide + fit.gap * 2
+        return total <= inner
     }
+    val compact = ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false, gap = ControlsGapCompact)
+    val candidates = listOf(
+        ControlsFit(shelfIcon = true, filtersIcon = true, scroll = false),
+        ControlsFit(shelfIcon = false, filtersIcon = true, scroll = false),
+        compact,
+        compact.copy(sortArrow = false),
+    )
+    return candidates.firstOrNull { fits(it) }
+        ?: compact.takeIf { fits(it, sortLabel = sort * SORT_MIN_SHARE) }
+        ?: ControlsFit(shelfIcon = true, filtersIcon = true, scroll = true)
 }
 
 /**
@@ -139,7 +153,7 @@ internal fun CatalogControls(
             (if (fit.scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier.width(maxWidth))
                 // Полетата — след превъртането, т.е. вътре в превъртаното съдържание (като contentPadding).
                 .padding(horizontal = ControlsPadding),
-            horizontalArrangement = Arrangement.spacedBy(ControlsGap),
+            horizontalArrangement = Arrangement.spacedBy(fit.gap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             var sortMenu by remember { mutableStateOf(false) }
@@ -149,8 +163,10 @@ internal fun CatalogControls(
                 AssistChip(
                     onClick = { sortMenu = true },
                     label = { Text(sortName, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis) },
-                    // Без иконка отпред — стрелката „▾“ стига.
-                    trailingIcon = { Icon(Icons.Outlined.ArrowDropDown, null, Modifier.size(AssistChipDefaults.IconSize)) },
+                    // Без иконка отпред — стрелката „▾“ стига (и тя отпада, ако иначе надписът не се събира).
+                    trailingIcon = if (fit.sortArrow) {
+                        { Icon(Icons.Outlined.ArrowDropDown, null, Modifier.size(AssistChipDefaults.IconSize)) }
+                    } else null,
                     modifier = Modifier.semantics { contentDescription = sortDescription },
                 )
                 AppDropdownMenu(sortMenu, onDismissRequest = { sortMenu = false }) {

@@ -309,28 +309,34 @@ class CatalogListScreenshotTest {
         openCatalog()
         shown("Най-подходящи")
         assertShelfChipHasEndMargin()
+        compose.assertNoMidWordBreak("Най-подходящи", maxLines = 1)
         shot("w31-fix-katalog-butoni-420dpi")
         compose.onAllNodes(hasContentDescription("Подреждане: Най-подходящи")).onFirst().performClick()
         waitFor("Нови постъпления")
         compose.onAllNodes(hasText("Нови постъпления") and hasClickAction()).onFirst().performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasContentDescription("Подреждане: Нови постъпления")).fetchSemanticsNodes().isNotEmpty() }
         assertShelfChipHasEndMargin()
+        // Целият надпис — без „…“.
+        compose.assertNoMidWordBreak("Нови постъпления", maxLines = 1)
         shot("w31-fix-katalog-butoni-420dpi-novi")
     }
 
-    /** Подредбата на реда: първо отпада иконката на „Полица“, после на „Филтри“, после — превъртане. */
+    /** Подредбата на реда: първо отпадат иконките, после „▾“, после надписът малко се скъсява, накрая — превъртане. */
     @Test fun controlsFitDropsDecorativeIconsFirst() {
         // Ширините на надписите (Raleway Bold 14 sp): „Най-подходящи“ ~116, „Нови постъпления“ ~133,
-        // „Филтри“ ~55, „Полица“ ~54 dp.
-        assertEquals(ControlsFit(shelfIcon = true, filtersIcon = true, scroll = false), controlsFit(480.dp, 116.dp, 55.dp, 54.dp, null))
-        assertEquals(ControlsFit(shelfIcon = false, filtersIcon = true, scroll = false), controlsFit(411.dp, 116.dp, 55.dp, 54.dp, null))
-        assertEquals(ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false), controlsFit(411.dp, 133.dp, 55.dp, 54.dp, null))
-        // „Година (стари първо)“ ~154 dp — надписът малко се скъсява, без превъртане.
-        assertEquals(ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false), controlsFit(411.dp, 154.dp, 55.dp, 54.dp, null))
+        // „Година (стари първо)“ ~154, „Филтри“ ~55, „Полица“ ~54 dp.
+        val full = ControlsFit(shelfIcon = true, filtersIcon = true, scroll = false)
+        val compact = ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false, gap = 6.dp)
+        assertEquals(full, controlsFit(480.dp, 116.dp, 55.dp, 54.dp, null))
+        assertEquals(full.copy(shelfIcon = false), controlsFit(411.dp, 116.dp, 55.dp, 54.dp, null))
+        assertEquals(compact, controlsFit(411.dp, 133.dp, 55.dp, 54.dp, null))
+        assertEquals(compact.copy(sortArrow = false), controlsFit(411.dp, 154.dp, 55.dp, 54.dp, null))
+        // Още по-дълъг надпис — със стрелката, леко скъсен („…“), без превъртане.
+        assertEquals(compact, controlsFit(411.dp, 165.dp, 55.dp, 54.dp, null))
         // Двоен шрифт — превъртане, с иконките.
-        assertEquals(ControlsFit(shelfIcon = true, filtersIcon = true, scroll = true), controlsFit(411.dp, 232.dp, 110.dp, 108.dp, null))
+        assertEquals(full.copy(scroll = true), controlsFit(411.dp, 232.dp, 110.dp, 108.dp, null))
         // Числото на избраните филтри взима място.
-        assertEquals(ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false), controlsFit(411.dp, 116.dp, 55.dp, 54.dp, 16.dp))
+        assertEquals(compact, controlsFit(411.dp, 116.dp, 55.dp, 54.dp, 16.dp))
     }
 
     /** Едър шрифт (2×): бутоните са на един ред, който се превърта настрани; „Изненадай ме“ е само иконка. */
