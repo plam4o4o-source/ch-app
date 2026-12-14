@@ -1,0 +1,288 @@
+part w31k_26; APK: 1.2.50 616e755 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4928170 bytes
+base APK:  size  bytes
+host: 4 cpu, 15700 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.50 616e755 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4928170 bytes
+installed:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 1660 ms
+K: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
+## K1-font100. Book fact strip (1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0): 136 399560 399663 399657 399514 399633 399665 312
+FACTS-BOOK font100 inv 136: text="Белият детството" text="Симеон Колев" text="Не е на рафта" 
+FACTS font100-136: 4 cells, layout 4 (cells per row); language BROKEN over 3 lines; all cells inside the screen | Година [53,856][296,1017] w=243 lines=3 ink-w=182 | Сигнатура [296,856][539,1017] w=243 lines=2 ink-w=194 | Раздел [539,856][783,1017] w=244 lines=2 ink-w=146 | Език [783,856][1027,1017] w=244 lines=4 ink-w=106
+    OCR of the language value: [aN]
+FACTS-BOOK font100 inv 399560: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" 
+FACTS font100-399560: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,769][540,930] w=487 lines=3 ink-w=136 | Сигнатура [540,769][1027,930] w=487 lines=3 ink-w=371 | Раздел [53,930][540,1091] w=487 lines=2 ink-w=300 | Език [540,930][1027,1091] w=487 lines=3 ink-w=230
+    OCR of the language value: [българсКи]
+FACTS-BOOK font100 inv 399663: text="Моите спомени от Балканските войни" text="Барбар, Отон" text="Налична" 
+FACTS font100-399663: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,856][540,1017] w=487 lines=3 ink-w=136 | Сигнатура [540,856][1027,1017] w=487 lines=3 ink-w=451 | Раздел [53,1017][540,1178] w=487 lines=2 ink-w=300 | Език [540,1017][1027,1178] w=487 lines=3 ink-w=230
+    OCR of the language value: [българсКи]
+FACTS-BOOK font100 inv 399657: text="Последната крепост" text="Карагеоргиев, Владислав" text="Налична" 
+FACTS font100-399657: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,859][540,1020] w=487 lines=3 ink-w=136 | Сигнатура [540,859][1027,1020] w=487 lines=3 ink-w=444 | Раздел [53,1020][540,1181] w=487 lines=2 ink-w=300 | Език [540,1020][1027,1181] w=487 lines=3 ink-w=230
+    OCR of the language value: [българсКи]
+FACTS-BOOK font100 inv 399514: text="Квантово лечение" text="Щаден, Сиранус Свен фон" text="Налична" 
+FACTS font100-399514: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,772][540,933] w=487 lines=3 ink-w=136 | Сигнатура [540,772][1027,933] w=487 lines=3 ink-w=432 | Раздел [53,933][540,1094] w=487 lines=2 ink-w=300 | Език [540,933][1027,1094] w=487 lines=3 ink-w=230
+    OCR of the language value: [българсКи]
+FACTS-BOOK font100 inv 399633: text="Приключенията на Хъкълбери Фин" text="Твен, Марк" text="Налична" 
+FACTS font100-399633: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,856][540,1017] w=487 lines=3 ink-w=136 | Сигнатура [540,856][1027,1017] w=487 lines=3 ink-w=418 | Раздел [53,1017][540,1178] w=487 lines=2 ink-w=300 | Език [540,1017][1027,1178] w=487 lines=3 ink-w=230
+    OCR of the language value: [българсКи]
+FACTS-BOOK font100 inv 399665: text="Спомени" text="Пешев, Димитър" text="Налична" 
+FACTS font100-399665: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,769][540,930] w=487 lines=3 ink-w=136 | Сигнатура [540,769][1027,930] w=487 lines=3 ink-w=443 | Раздел [53,930][540,1091] w=487 lines=2 ink-w=300 | Език [540,930][1027,1091] w=487 lines=3 ink-w=230
+    OCR of the language value: [българсКи]
+FACTS-BOOK font100 inv 312: text="Белият дома" text="Николай Симеонов" text="Налична" 
+FACTS font100-312: 4 cells, layout 4 (cells per row); language BROKEN over 3 lines; all cells inside the screen | Година [53,769][296,930] w=243 lines=3 ink-w=182 | Сигнатура [296,769][539,930] w=243 lines=2 ink-w=194 | Раздел [539,769][783,930] w=244 lines=2 ink-w=144 | Език [783,769][1027,930] w=244 lines=4 ink-w=164
+    OCR of the language value: [aN]
+FACTS font100: FATAL(any process)=0 of the app=0 ANR=0
+## K4. Catalogue chip row at font 1.0: „Най-подходящи ▾ / Филтри / Полица“, then each sort order
+CHIPS 01-default: row scrollable=no (754, 408, 979, 534); „Полица“ chip right 979 → end margin 101 px (38.5 dp) by the node, drawn edge at x=978 → 101 px (38.5 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Най-подходящи' node(42, 429, 480, 513) chip(42, 408, 480, 534) | filters: 'Филтри' node(496, 429, 738, 513) chip(496, 408, 738, 534) | shelf: 'Полица' node(796, 449, 937, 493) chip(754, 408, 979, 534)
+CHIPS sort „Нови постъпления“: content-desc [content-desc="Подреждане: Нови постъпления"]
+CHIPS sort-Нови_постъпления: row scrollable=no (768, 408, 993, 534); „Полица“ chip right 993 → end margin 87 px (33.1 dp) by the node, drawn edge at x=992 → 87 px (33.1 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Нови постъпления' node(42, 429, 494, 513) chip(42, 408, 494, 534) | filters: 'Филтри' node(510, 429, 752, 513) chip(510, 408, 752, 534) | shelf: 'Полица' node(810, 449, 951, 493) chip(768, 408, 993, 534)
+CHIPS sort „Година (стари първо)“: content-desc [content-desc="Подреждане: Година (стари първо)"]
+Traceback (most recent call last):
+  File "/home/runner/work/ch-app/ch-app/.github/perf-check/w31c.py", line 219, in <module>
+    {'facts': facts, 'chips': chips, 'ocr': ocr, 'screen': screen}[cmd](*a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/runner/work/ch-app/ch-app/.github/perf-check/w31c.py", line 165, in chips
+    im = Image.open(png).convert('RGB')
+         ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3/dist-packages/PIL/Image.py", line 3518, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'out/w31k_26/shots/chips/sort-\udcd0_одина_ста\udcd1_и_пъ\udcd1_во_.png'
+CHIPS sort „Година (нови първо)“: content-desc [content-desc="Подреждане: Година (нови първо)"]
+Traceback (most recent call last):
+  File "/home/runner/work/ch-app/ch-app/.github/perf-check/w31c.py", line 219, in <module>
+    {'facts': facts, 'chips': chips, 'ocr': ocr, 'screen': screen}[cmd](*a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/runner/work/ch-app/ch-app/.github/perf-check/w31c.py", line 165, in chips
+    im = Image.open(png).convert('RGB')
+         ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3/dist-packages/PIL/Image.py", line 3518, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'out/w31k_26/shots/chips/sort-\udcd0_одина_нови_пъ\udcd1_во_.png'
+CHIPS sort „Заглавие (А–Я)“: content-desc [content-desc="Подреждане: Заглавие (А–Я)"]
+CHIPS sort-Заглавие_А_Я_: row scrollable=no (789, 408, 1014, 534); „Полица“ chip right 1014 → end margin 66 px (25.1 dp) by the node, drawn edge at x=1013 → 66 px (25.1 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Заглавие (А–Я)' node(42, 429, 458, 513) chip(42, 408, 458, 534) | filters: 'Филтри' node(479, 429, 768, 513) chip(479, 408, 768, 534) | shelf: 'Полица' node(831, 449, 972, 493) chip(789, 408, 1014, 534)
+CHIPS sort „Автор (А–Я)“: content-desc [content-desc="Подреждане: Автор (А–Я)"]
+Traceback (most recent call last):
+  File "/home/runner/work/ch-app/ch-app/.github/perf-check/w31c.py", line 219, in <module>
+    {'facts': facts, 'chips': chips, 'ocr': ocr, 'screen': screen}[cmd](*a)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^
+  File "/home/runner/work/ch-app/ch-app/.github/perf-check/w31c.py", line 165, in chips
+    im = Image.open(png).convert('RGB')
+         ~~~~~~~~~~^^^^^
+  File "/usr/lib/python3/dist-packages/PIL/Image.py", line 3518, in open
+    fp = builtins.open(filename, "rb")
+FileNotFoundError: [Errno 2] No such file or directory: 'out/w31k_26/shots/chips/sort-Авто\udcd1_А_Я_.png'
+CHIPS sort „Най-подходящи“: content-desc [content-desc="Подреждане: Най-подходящи"]
+CHIPS sort-Най-подходящи: row scrollable=no (754, 408, 979, 534); „Полица“ chip right 979 → end margin 101 px (38.5 dp) by the node, drawn edge at x=978 → 101 px (38.5 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Най-подходящи' node(42, 429, 480, 513) chip(42, 408, 480, 534) | filters: 'Филтри' node(496, 429, 738, 513) chip(496, 408, 738, 534) | shelf: 'Полица' node(796, 449, 937, 493) chip(754, 408, 979, 534)
+CHIPS: FATAL(any process)=0 of the app=0 ANR=0
+## K2. Home search and Back (1.2.50, API 26): system Back key; the in-app arrow; opening again
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+HS key-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-1 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-1 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-2 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-2 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 open (nothing typed): search OPEN; IME true; tabs hidden; field focused true
+HS key-3 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-3 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-1 after the „Назад“ arrow #1 @ 95 149: search closed; IME false; tabs visible; field focused false
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-2 after the „Назад“ arrow #1 @ 95 149: search closed; IME false; tabs visible; field focused false
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS: FATAL(any process)=0 of the app=0 ANR=0
+## K3. Fast double Back on Settings (expected: Още), 1.2.50, API 26
+## D-150f. Double „Назад“ on Settings (expected: Още): the top-bar arrow (the guarded action) and the system Back key; double tap on the Settings row
+DBACK-ARROW 150f #1: two taps on „Назад“ @ 74 147 at once: front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-ARROW 150f #2: two taps on „Назад“ @ 74 147 at once: front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-ARROW 150f #3: two taps on „Назад“ @ 74 147 at once: front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-KEY 150f #1: two system Back key presses (one input command): front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-KEY 150f #2: two system Back key presses (one input command): front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-KEY 150f #3: two system Back key presses (one input command): front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DTAP 150f: after a double tap on „Настройки“: text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" 
+DTAP 150f: after ONE „Назад“: on the tab [Още] — one screen
+DBACK totals: arrow OK 3 / 3; key OK 3 / 3; gesture OK 0 / 0
+DBACK: FATAL(any process)=0 of the app=0 ANR=0
+## K3-key. A single system Back (key) on every kind of screen (1.2.50, API 26)
+SB key settings: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['ИЗГЛЕД', 'Тема', 'Както системата', 'Размер на текста', 'Стандартен'] | after: tab [Още] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Дари спомен', 'Стари снимки за фотоархива', 'Документи и архив', 'Устав, отчети, юбилейният вестник', 'ЗАНИМАНИЯ']
+SB key contacts: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['НЧ „Васил Левски – 1922“', 'Обади се', 'Имейл', 'Карта', 'Сайт'] | after: tab [Още] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Съобщения', 'Събития', 'Дейности', 'Контакти', 'ЧИТАЛИЩЕТО']
+SB key messages: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Няма съобщения от читалището', 'Някои съобщения са само за членове. Въведи читателскат | after: tab [Още] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Съобщения', 'Събития', 'Дейности', 'Контакти', 'ЧИТАЛИЩЕТО']
+SB key documents: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Документи', 'Исторически публикации', 'Декларации · 14.05.2026 · 1,8\xa0МБ', 'Декларац | after: tab [Още] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Съобщения', 'Събития', 'Дейности', 'Контакти', 'ЧИТАЛИЩЕТО']
+SB key photo: OK (expected: the album (photo viewer closed)) | before: tab [none selected] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[1 / 9] texts=['1 / 9'] | after: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Имаш стари снимки? Дари спомен', 'Фотодокументална изложба']
+SB key album: OK (expected: the album list) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Имаш стари снимки? Дари спомен', 'Фотодокументална изложба'] | after: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[9 снимки] viewer=[] texts=['9 снимки', 'Фотодокументална изложба', '4 снимки', 'Фолклорна група „Явор“', '4 снимки']
+SB key gallery: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[9 снимки] viewer=[] texts=['9 снимки', 'Фотодокументална изложба', '4 снимки', 'Фолклорна група „Явор“', ' | after: tab [Още] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Съобщения', 'Събития', 'Дейности', 'Контакти', 'ЧИТАЛИЩЕТО']
+SB key catalog-book: OK (expected: the catalogue list) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['"Ох..."', 'Джиан, Филип', 'Налична', 'Наличност към 09.12.2026', 'Отдел: за възрастни' | after: tab [Каталог] front app IME false back-arrow=no home-search=closed results=[764 резултата] gallery=[] viewer=[] texts=['Търси навсякъде', 'Най-подходящи', 'Филтри', 'Полица', '764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 09.12.2026']
+SB key event-leaf: OK (expected: the events list (Новини)) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Коледа — Дядо Коледа пристига', '18–23 декември 2026', 'НЧ „Васил Левски – 1922“, пл.  | after: tab [Новини] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Новини', 'Календар', 'Всички', 'Библиотека', 'Народен обичай']
+SB key article: OK (expected: the news list (Новини)) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['СЪБИТИЕ  ·  20 ноември 2026 г.', 'Деня на християнското семейство', 'На 21 ноември – Д | after: tab [Новини] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Новини', 'Календар', 'Търси в новините', 'Всички', 'Запазени']
+SB key login: OK (expected: Моето) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Така ще изглежда картата ти', 'Вход за читатели', 'Читателски номер', 'ПИН (от библиот | after: tab [Моето] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Така ще изглежда картата ти', 'Вход', 'Добави читателска карта', 'БИБЛИОТЕКА', 'Читателска карта']
+SB key search-screen: the first Back with the keyboard up → tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Всички', 'Книги', 'Новини', 'Събития', 'Страници']
+SB key search-screen: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Всички', 'Книги', 'Новини', 'Събития', 'Страници'] | after: tab [Още] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['Съобщения', 'Събития', 'Дейности', 'Контакти', 'ЧИТАЛИЩЕТО']
+SB key tab-catalog: OK (expected: Начало (the start tab)) | before: tab [Каталог] front app IME false back-arrow=no home-search=closed results=[764 резултата] gallery=[] viewer=[] texts=['Търси навсякъде', 'Най-подходящи', 'Филтри', 'Полица', '764 резултата  ·  2446 е | after: tab [Начало] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['НЧ „Васил Левски – 1922“', 'с. Яворец', 'Св. мъченици Тирс и Левкий', 'Честит имен ден на Снежана, Снежа, Снежка, Снежи и всички, които празнуват!', 'Всич
+SB key tab-home: OK (expected: the app leaves the screen (launcher)) | before: tab [Начало] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['НЧ „Васил Левски – 1922“', 'с. Яворец', 'Св. мъченици Тирс и Левкий', 'Честит имен ден на Снеж | after: tab [none selected] front OTHER com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['14 декември', 'ПОНЕДЕЛНИК, 2026 Г.', 'Maps', 'Т
+SB key TOTAL: 14 checks so far, 0 FAIL; FATAL(any process)=0 of the app=0 ANR=0
+## K1-font200. Book fact strip (1080x2400 px, density 420, font_scale 2.0, night no, app locale , rotation 0): 136 399560 399663 399657 399514 399633 399665 312
+FACTS-BOOK font200 inv 136: text="Белият детството" text="Симеон Колев" text="Не е на рафта" 
+FACTS font200-136: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1231][540,1467] w=487 lines=3 ink-w=276 | Сигнатура [540,1231][1027,1467] w=487 lines=3 ink-w=395 | Раздел [53,1467][540,1703] w=487 lines=3 ink-w=254 | Език [540,1467][1027,1703] w=487 lines=3 ink-w=367
+    OCR of the language value: [българсКи]
+FACTS-BOOK font200 inv 399560: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" 
+FACTS font200-399560: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1283][540,1620] w=487 lines=3 ink-w=276 | Сигнатура [540,1283][1027,1620] w=487 lines=4 ink-w=429 | Раздел [53,1620][540,1856] w=487 lines=3 ink-w=254 | Език [540,1620][1027,1856] w=487 lines=3 ink-w=367
+    OCR of the language value: [българсКи]
+FACTS-BOOK font200 inv 399663: text="Моите спомени от Балканските войни" text="Барбар, Отон" text="Налична" 
+FACTS font200-399663: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1125][1027,1361] w=974 lines=3 ink-w=957 | Сигнатура [53,1361][1027,1597] w=974 lines=2 ink-w=775 | Раздел [53,1597][1027,1833] w=974 lines=2 ink-w=254 | Език [53,1833][1027,2069] w=974 lines=3 ink-w=957
+    OCR of the language value: [българсКи]
+FACTS-BOOK font200 inv 399657: text="Карагеоргиев, Владислав" text="Налична" text="Наличност към 09.12.2026" 
+FACTS font200-399657: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,969][1027,1205] w=974 lines=3 ink-w=957 | Сигнатура [53,1205][1027,1441] w=974 lines=2 ink-w=782 | Раздел [53,1441][1027,1677] w=974 lines=2 ink-w=254 | Език [53,1677][1027,1913] w=974 lines=3 ink-w=957
+    OCR of the language value: [българсКи]
+FACTS-BOOK font200 inv 399514: text="Щаден, Сиранус Свен фон" text="Налична" text="Наличност към 09.12.2026" 
+FACTS font200-399514: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1047][1027,1283] w=974 lines=3 ink-w=957 | Сигнатура [53,1283][1027,1519] w=974 lines=2 ink-w=694 | Раздел [53,1519][1027,1755] w=974 lines=2 ink-w=273 | Език [53,1755][1027,1991] w=974 lines=3 ink-w=957
+    OCR of the language value: [българсКи]
+FACTS-BOOK font200 inv 399633: text="Приключенията на Хъкълбери Фин" text="Твен, Марк" text="Налична" 
+FACTS font200-399633: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1547][540,1856] w=487 lines=3 ink-w=276 | Сигнатура [540,1547][1027,1856] w=487 lines=4 ink-w=419 | Раздел [53,1856][540,2092] w=487 lines=3 ink-w=301 | Език [540,1856][1027,2092] w=487 lines=3 ink-w=367
+    OCR of the language value: [българсКи]
+FACTS-BOOK font200 inv 399665: text="Налична" text="Наличност към 09.12.2026" text="Отдел: за възрастни" 
+FACTS font200-399665: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,826][1027,1062] w=974 lines=3 ink-w=957 | Сигнатура [53,1062][1027,1298] w=974 lines=2 ink-w=730 | Раздел [53,1298][1027,1534] w=974 lines=2 ink-w=254 | Език [53,1534][1027,1770] w=974 lines=3 ink-w=957
+    OCR of the language value: [българсКи]
+FACTS-BOOK font200 inv 312: text="Белият дома" text="Николай Симеонов" text="Налична" 
+FACTS font200-312: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1283][540,1519] w=487 lines=3 ink-w=276 | Сигнатура [540,1283][1027,1519] w=487 lines=3 ink-w=395 | Раздел [53,1519][540,1755] w=487 lines=3 ink-w=254 | Език [540,1519][1027,1755] w=487 lines=3 ink-w=261
+    OCR of the language value: [немски]
+FACTS font200: FATAL(any process)=0 of the app=0 ANR=0
+## K9. Summary lines
+FACTS font100-136: 4 cells, layout 4 (cells per row); language BROKEN over 3 lines; all cells inside the screen | Година [53,856][296,1017] w=243 lines=3 ink-w=182 | Сигнатура [296,856][539,1017] w=243 lines=2 ink-w=194 | Раздел [539,856][783,1017] w=244 lines
+FACTS font100-399560: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,769][540,930] w=487 lines=3 ink-w=136 | Сигнатура [540,769][1027,930] w=487 lines=3 ink-w=371 | Раздел [53,930][540,1091] w=487
+FACTS font100-399663: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,856][540,1017] w=487 lines=3 ink-w=136 | Сигнатура [540,856][1027,1017] w=487 lines=3 ink-w=451 | Раздел [53,1017][540,1178] w=
+FACTS font100-399657: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,859][540,1020] w=487 lines=3 ink-w=136 | Сигнатура [540,859][1027,1020] w=487 lines=3 ink-w=444 | Раздел [53,1020][540,1181] w=
+FACTS font100-399514: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,772][540,933] w=487 lines=3 ink-w=136 | Сигнатура [540,772][1027,933] w=487 lines=3 ink-w=432 | Раздел [53,933][540,1094] w=487
+FACTS font100-399633: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,856][540,1017] w=487 lines=3 ink-w=136 | Сигнатура [540,856][1027,1017] w=487 lines=3 ink-w=418 | Раздел [53,1017][540,1178] w=
+FACTS font100-399665: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,769][540,930] w=487 lines=3 ink-w=136 | Сигнатура [540,769][1027,930] w=487 lines=3 ink-w=443 | Раздел [53,930][540,1091] w=487
+FACTS font100-312: 4 cells, layout 4 (cells per row); language BROKEN over 3 lines; all cells inside the screen | Година [53,769][296,930] w=243 lines=3 ink-w=182 | Сигнатура [296,769][539,930] w=243 lines=2 ink-w=194 | Раздел [539,769][783,930] w=244 lines=2 
+FACTS font100: FATAL(any process)=0 of the app=0 ANR=0
+CHIPS 01-default: row scrollable=no (754, 408, 979, 534); „Полица“ chip right 979 → end margin 101 px (38.5 dp) by the node, drawn edge at x=978 → 101 px (38.5 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Най-подходящи' node(42, 429, 480, 513) chip(42, 4
+CHIPS sort „Нови постъпления“: content-desc [content-desc="Подреждане: Нови постъпления"]
+CHIPS sort-Нови_постъпления: row scrollable=no (768, 408, 993, 534); „Полица“ chip right 993 → end margin 87 px (33.1 dp) by the node, drawn edge at x=992 → 87 px (33.1 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Нови постъпления' node(42, 429, 494, 513
+CHIPS sort „Година (стари първо)“: content-desc [content-desc="Подреждане: Година (стари първо)"]
+CHIPS sort „Година (нови първо)“: content-desc [content-desc="Подреждане: Година (нови първо)"]
+CHIPS sort „Заглавие (А–Я)“: content-desc [content-desc="Подреждане: Заглавие (А–Я)"]
+CHIPS sort-Заглавие_А_Я_: row scrollable=no (789, 408, 1014, 534); „Полица“ chip right 1014 → end margin 66 px (25.1 dp) by the node, drawn edge at x=1013 → 66 px (25.1 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Заглавие (А–Я)' node(42, 429, 458, 513) 
+CHIPS sort „Автор (А–Я)“: content-desc [content-desc="Подреждане: Автор (А–Я)"]
+CHIPS sort „Най-подходящи“: content-desc [content-desc="Подреждане: Най-подходящи"]
+CHIPS sort-Най-подходящи: row scrollable=no (754, 408, 979, 534); „Полица“ chip right 979 → end margin 101 px (38.5 dp) by the node, drawn edge at x=978 → 101 px (38.5 dp); END MARGIN OK (>= 16 dp) | sort: 'Подреждане: Най-подходящи' node(42, 429, 480, 513) ch
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+DBACK-ARROW 150f #1: two taps on „Назад“ @ 74 147 at once: front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-ARROW 150f #2: two taps on „Назад“ @ 74 147 at once: front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-ARROW 150f #3: two taps on „Назад“ @ 74 147 at once: front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-KEY 150f #1: two system Back key presses (one input command): front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-KEY 150f #2: two system Back key presses (one input command): front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK-KEY 150f #3: two system Back key presses (one input command): front app; selected tab [Още] — More (OK); text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" 
+DBACK totals: arrow OK 3 / 3; key OK 3 / 3; gesture OK 0 / 0
+SB key settings: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['ИЗГЛЕД', 'Тема', 'Както системата', 'Размер на текста', 'Стандартен'] | after: tab [Още] front app I
+SB key contacts: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['НЧ „Васил Левски – 1922“', 'Обади се', 'Имейл', 'Карта', 'Сайт'] | after: tab [Още] front app IME fa
+SB key messages: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Няма съобщения от читалището', 'Някои съобщения са само за членове. Въведи читателскат | after: tab 
+SB key documents: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Документи', 'Исторически публикации', 'Декларации · 14.05.2026 · 1,8\xa0МБ', 'Декларац | after: tab
+SB key photo: OK (expected: the album (photo viewer closed)) | before: tab [none selected] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[1 / 9] texts=['1 / 9'] | after: tab [none selected] front app IME false back-arrow=yes
+SB key album: OK (expected: the album list) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Имаш стари снимки? Дари спомен', 'Фотодокументална изложба'] | after: tab [none selected] fr
+SB key gallery: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[9 снимки] viewer=[] texts=['9 снимки', 'Фотодокументална изложба', '4 снимки', 'Фолклорна група „Явор“', ' | after: tab [
+SB key catalog-book: OK (expected: the catalogue list) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['"Ох..."', 'Джиан, Филип', 'Налична', 'Наличност към 09.12.2026', 'Отдел: за възра
+SB key event-leaf: OK (expected: the events list (Новини)) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Коледа — Дядо Коледа пристига', '18–23 декември 2026', 'НЧ „Васил Левски – 19
+SB key article: OK (expected: the news list (Новини)) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['СЪБИТИЕ  ·  20 ноември 2026 г.', 'Деня на християнското семейство', 'На 21 ноември
+SB key login: OK (expected: Моето) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Така ще изглежда картата ти', 'Вход за читатели', 'Читателски номер', 'ПИН (от библиот | after: tab [
+SB key search-screen: OK (expected: Още) | before: tab [none selected] front app IME false back-arrow=yes home-search=closed results=[] gallery=[] viewer=[] texts=['Всички', 'Книги', 'Новини', 'Събития', 'Страници'] | after: tab [Още] front app IME false back-
+SB key tab-catalog: OK (expected: Начало (the start tab)) | before: tab [Каталог] front app IME false back-arrow=no home-search=closed results=[764 резултата] gallery=[] viewer=[] texts=['Търси навсякъде', 'Най-подходящи', 'Филтри', 'Полица', '764 резултата  ·
+SB key tab-home: OK (expected: the app leaves the screen (launcher)) | before: tab [Начало] front app IME false back-arrow=no home-search=closed results=[] gallery=[] viewer=[] texts=['НЧ „Васил Левски – 1922“', 'с. Яворец', 'Св. мъченици Тирс и Левкий', 'Чест
+SB key TOTAL: 14 checks so far, 0 FAIL; FATAL(any process)=0 of the app=0 ANR=0
+FACTS font200-136: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1231][540,1467] w=487 lines=3 ink-w=276 | Сигнатура [540,1231][1027,1467] w=487 lines=3 ink-w=395 | Раздел [53,1467][540,1703] w=4
+FACTS font200-399560: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1283][540,1620] w=487 lines=3 ink-w=276 | Сигнатура [540,1283][1027,1620] w=487 lines=4 ink-w=429 | Раздел [53,1620][540,1856] 
+FACTS font200-399663: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1125][1027,1361] w=974 lines=3 ink-w=957 | Сигнатура [53,1361][1027,1597] w=974 lines=2 ink-w=775 | Раздел [53,1597][1027,1
+FACTS font200-399657: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,969][1027,1205] w=974 lines=3 ink-w=957 | Сигнатура [53,1205][1027,1441] w=974 lines=2 ink-w=782 | Раздел [53,1441][1027,16
+FACTS font200-399514: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1047][1027,1283] w=974 lines=3 ink-w=957 | Сигнатура [53,1283][1027,1519] w=974 lines=2 ink-w=694 | Раздел [53,1519][1027,1
+FACTS font200-399633: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1547][540,1856] w=487 lines=3 ink-w=276 | Сигнатура [540,1547][1027,1856] w=487 lines=4 ink-w=419 | Раздел [53,1856][540,2092] 
+FACTS font200-399665: 4 cells, layout 1x1x1x1 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,826][1027,1062] w=974 lines=3 ink-w=957 | Сигнатура [53,1062][1027,1298] w=974 lines=2 ink-w=730 | Раздел [53,1298][1027,15
+FACTS font200-312: 4 cells, layout 2x2 (cells per row); language on ONE line (no break); all cells inside the screen | Година [53,1283][540,1519] w=487 lines=3 ink-w=276 | Сигнатура [540,1283][1027,1519] w=487 lines=3 ink-w=395 | Раздел [53,1519][540,1755] w=4
+FACTS font200: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w31k_26 (API 26, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w31k_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 15 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: няма | Студен старт · 3 | Първи кадър: медиана 1046 мс, последен 1066 мс | Пълно показване: медиана 1233 мс, последно 1410 мс | Топъл старт · 1 | Първи кадър: медиана 321 мс, последен 321 мс | Пълно показване: медиана 579 мс, по
+DIAG SCREEN (scrolled): text="Версия 1.2.50 (2001000)" text="Профил: няма" text="Студен старт · 3" text="Първи кадър: медиана 1046 мс, последен 1066 мс" text="Пълно показване: медиана 1233 мс, последно 1410 мс" text="Топъл старт · 1" text="Първи кадър: медиана 321 мс, последен 321 мс" text="Пълно показване: медиана 579 мс, последно 579 мс" text="Насечени кадри по екрани" text="news: 72,7 % от 55 кадъра · най-бавен 193 мс" text="CPU време на кадъра (без видеокартата): средно 189 мс, най-бавен 406 мс" text="documents: 67,7 % от 31 кадъра · най-бавен 218 мс" text="CPU време на кадъра (без видеокартата): средно 167 мс, най-бавен 419 мс" text="home: 63,4 % от 584 кадъра · най-бавен 660 мс" text="CPU време на кадъра (без
+APP W/E lines (pids ['5248', '13899', '14668']): 95 in 79 groups
+       7  E/ResourceType: Style contains key with bad entry: #
+       3  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       3  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/BasicSecureTextField: 	at bs#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at ty#.d(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bae#-b#a-#e#d-#fab-e#d#d#aa#, generation=#)
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at rj#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at rj#.d(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at nf#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at iu#.c(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at iu#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at pw#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at pf#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at i#.f(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at iu#.e(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at iu#.f(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at g#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at bj#.I(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at rc#.n(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at qw#.j(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at sz#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       1  W/BasicSecureTextField: 	at pc#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+contact sheets: 16 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5248', '13899', '14668']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 3
+   skipped-frames events=3 max=39 total=110
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'SIGNAL': 1} → crashes.txt

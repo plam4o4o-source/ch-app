@@ -1,0 +1,34 @@
+APP W/E lines (pids ['4262', '5366']): 1254 in 33 groups
+     433  W/Codec2Client: query -- param skipped: index = #.
+     330  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     114  E/MediaCodec: Media Quality Service not found.
+     114  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     114  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      91  W/HWUI: Image decoding logging dropped!
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#cc#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#cf#
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#be#a#
+       2  W/g.chyavorec.app: Missing inline cache for void rw#.u()
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#a#c#-#ce#-#-b#-aad#ba#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object l#.t(java.lang.Object)
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at af# dh#.g(int)(r#-map-id-ea#d#cbfba#a#d#d
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object fp.t(java.lang.Object)
+       1  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner

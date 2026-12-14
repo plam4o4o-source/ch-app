@@ -1,0 +1,116 @@
+app pids seen: ['3802']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 109
+   skipped-frames events=109 max=119 total=4482
+   12-14 06:48:54.657  3802  3802 I Choreographer: Skipped 62 frames!  The application may be doing too much work on its main thread.
+   12-14 06:48:56.820  3802  3802 I Choreographer: Skipped 119 frames!  The application may be doing too much work on its main thread.
+   12-14 06:48:58.436  3802  3802 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+   12-14 06:48:59.063  3802  3802 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:00.187  3802  3802 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:00.850  3802  3802 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:02.121  3802  3802 I Choreographer: Skipped 75 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:02.746  3802  3802 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:11.985  3802  3802 I Choreographer: Skipped 109 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:13.348  3802  3802 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:14.182  3802  3802 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-14 06:49:14.830  3802  3802 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+== Davey: 369
+   davey events=369 max=2948ms median=877ms
+   12-14 06:48:54.752  3802  3810 I HWUI    : Davey! duration=1499ms; Flags=1, FrameTimelineVsyncId=7177, IntendedVsync=113765256883, Vsync=113965256875, InputEventId=0, HandleInputStart=113967897946, AnimationStart=113967898347, PerformTraver
+   12-14 06:48:56.764  3802  3898 I HWUI    : Davey! duration=2072ms; Flags=0, FrameTimelineVsyncId=7239, IntendedVsync=115281923489, Vsync=115348590153, InputEventId=0, HandleInputStart=115359975685, AnimationStart=115359976025, PerformTraver
+   12-14 06:48:57.565  3802  3816 I HWUI    : Davey! duration=2738ms; Flags=0, FrameTimelineVsyncId=7254, IntendedVsync=115431923483, Vsync=117415256737, InputEventId=0, HandleInputStart=117427958983, AnimationStart=117427959925, PerformTraver
+   12-14 06:48:58.860  3802  3915 I HWUI    : Davey! duration=1707ms; Flags=0, FrameTimelineVsyncId=7484, IntendedVsync=117431923403, Vsync=117465256735, InputEventId=0, HandleInputStart=117475054825, AnimationStart=117475055166, PerformTraver
+   12-14 06:48:59.929  3802  3898 I HWUI    : Davey! duration=1833ms; Flags=0, FrameTimelineVsyncId=7493, IntendedVsync=117481923401, Vsync=117815256721, InputEventId=0, HandleInputStart=117821271511, AnimationStart=117821271881, PerformTraver
+   12-14 06:49:00.774  3802  3898 I HWUI    : Davey! duration=2948ms; Flags=0, FrameTimelineVsyncId=7509, IntendedVsync=117831923387, Vsync=119031923339, InputEventId=0, HandleInputStart=119043503215, AnimationStart=119043503626, PerformTraver
+   12-14 06:49:01.512  3802  3898 I HWUI    : Davey! duration=2018ms; Flags=0, FrameTimelineVsyncId=7563, IntendedVsync=119048590005, Vsync=119665256647, InputEventId=0, HandleInputStart=119671450549, AnimationStart=119671450949, PerformTraver
+   12-14 06:49:02.385  3802  3915 I HWUI    : Davey! duration=2628ms; Flags=0, FrameTimelineVsyncId=7585, IntendedVsync=119681923313, Vsync=120781923269, InputEventId=0, HandleInputStart=120794182751, AnimationStart=120794183433, PerformTraver
+   12-14 06:49:02.816  3802  3915 I HWUI    : Davey! duration=1839ms; Flags=0, FrameTimelineVsyncId=7607, IntendedVsync=120798589935, Vsync=121448589909, InputEventId=0, HandleInputStart=121456888908, AnimationStart=121456889299, PerformTraver
+   12-14 06:49:03.071  3802  3915 I HWUI    : Davey! duration=1846ms; Flags=0, FrameTimelineVsyncId=7636, IntendedVsync=121465256575, Vsync=122715256525, InputEventId=0, HandleInputStart=122736258840, AnimationStart=122736259361, PerformTraver
+   12-14 06:49:03.373  3802  3915 I HWUI    : Davey! duration=1113ms; Flags=0, FrameTimelineVsyncId=7674, IntendedVsync=122748589857, Vsync=123348589833, InputEventId=0, HandleInputStart=123364419127, AnimationStart=123364419558, PerformTraver
+   12-14 06:49:07.939  3802  3898 I HWUI    : Davey! duration=767ms; Flags=0, FrameTimelineVsyncId=8052, IntendedVsync=127615256329, Vsync=127665256327, InputEventId=0, HandleInputStart=127668595451, AnimationStart=127668596313, PerformTravers
+== NativeLink: 1
+   12-14 06:49:18.660  3802  4183 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-14 06:48:48.351  3761  3761 I PERFCHECK: w30c
+   12-14 06:48:49.170  3794  3794 I PERFCHECK: section: W. First launch and warm-up
+   12-14 06:50:04.357  4976  4976 I PERFCHECK: section: F0. Tabs: Начало, Каталог, Моето, Новини, Още 1.2.50
+   12-14 06:52:04.417  6277  6277 I PERFCHECK: section: HB-1250. The Home search and the system Back key 1.2.50, API 36
+   12-14 06:52:04.556  6280  6280 I PERFCHECK: hb
+   12-14 06:52:48.885  6651  6651 I PERFCHECK: section: F1. Crawl: every tappable target on Начало, Моето guest, Новини and Още — where it leads, then back 1.2.50
+   12-14 06:53:03.731  6759  6759 I PERFCHECK: cr
+   12-14 06:53:24.474  6932  6932 I PERFCHECK: cr
+   12-14 06:53:49.323  7102  7102 I PERFCHECK: cr
+   12-14 06:54:09.807  7247  7247 I PERFCHECK: cr
+   12-14 06:54:34.567  7414  7414 I PERFCHECK: cr
+   12-14 06:54:58.835  7578  7578 I PERFCHECK: cr
+   12-14 06:55:23.169  7734  7734 I PERFCHECK: cr
+   12-14 06:55:44.244  7873  7873 I PERFCHECK: cr
+   12-14 06:56:04.607  8007  8007 I PERFCHECK: cr
+   12-14 06:56:25.565  8142  8142 I PERFCHECK: cr
+   12-14 06:56:50.724  8299  8299 I PERFCHECK: cr
+   12-14 06:57:13.069  8443  8443 I PERFCHECK: cr
+   12-14 06:57:35.294  8581  8581 I PERFCHECK: cr
+   12-14 06:57:57.507  8722  8722 I PERFCHECK: cr
+   12-14 06:58:19.595  8870  8870 I PERFCHECK: cr
+   12-14 06:58:42.499  9027  9027 I PERFCHECK: cr
+   12-14 06:59:08.302  9215  9215 I PERFCHECK: cr
+   12-14 06:59:35.325  9385  9385 I PERFCHECK: cr
+   12-14 07:00:03.512  9568  9568 I PERFCHECK: cr
+   12-14 07:00:32.284  9735  9735 I PERFCHECK: cr
+   12-14 07:01:03.166  9901  9901 I PERFCHECK: cr
+   12-14 07:01:34.078 10074 10074 I PERFCHECK: cr
+   12-14 07:02:05.193 10286 10286 I PERFCHECK: cr
+   12-14 07:02:36.747 10468 10468 I PERFCHECK: cr
+   12-14 07:03:04.118 10652 10652 I PERFCHECK: cr
+   12-14 07:03:28.090 10809 10809 I PERFCHECK: cr
+   12-14 07:03:52.124 10966 10966 I PERFCHECK: cr
+   12-14 07:04:15.607 11128 11128 I PERFCHECK: cr
+   12-14 07:04:41.884 11282 11282 I PERFCHECK: cr
+   12-14 07:05:08.831 11438 11438 I PERFCHECK: cr
+   12-14 07:05:37.544 11614 11614 I PERFCHECK: cr
+   12-14 07:06:03.896 11789 11789 I PERFCHECK: cr
+   12-14 07:06:31.421 11951 11951 I PERFCHECK: cr
+   12-14 07:06:51.889 12086 12086 I PERFCHECK: cr
+   12-14 07:07:15.748 12242 12242 I PERFCHECK: cr
+   12-14 07:07:39.291 12399 12399 I PERFCHECK: cr
+   12-14 07:08:03.098 12603 12603 I PERFCHECK: cr
+   12-14 07:08:26.855 12760 12760 I PERFCHECK: cr
+   12-14 07:08:52.335 12953 12953 I PERFCHECK: cr
+   12-14 07:09:16.060 13110 13110 I PERFCHECK: cr
+   12-14 07:09:39.892 13269 13269 I PERFCHECK: cr
+   12-14 07:10:07.905 13447 13447 I PERFCHECK: cr
+   12-14 07:10:34.026 13610 13610 I PERFCHECK: cr
+   12-14 07:10:56.641 13752 13752 I PERFCHECK: cr
+   12-14 07:11:22.147 13912 13912 I PERFCHECK: cr
+   12-14 07:11:47.939 14092 14092 I PERFCHECK: cr
+   12-14 07:12:17.563 14277 14277 I PERFCHECK: cr
+   12-14 07:13:03.965 14569 14569 I PERFCHECK: cr
+   12-14 07:13:23.386 14707 14707 I PERFCHECK: cr
+   12-14 07:13:43.358 14841 14841 I PERFCHECK: cr
+   12-14 07:14:04.386 14976 14976 I PERFCHECK: cr
+   12-14 07:14:24.479 15112 15112 I PERFCHECK: cr
+   12-14 07:14:33.188 15164 15164 I PERFCHECK: section: F2. Catalogue: Cyrillic search, clear, every sort order, filters 1.2.50
+   12-14 07:14:33.220 15169 15169 I PERFCHECK: section: F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
+   12-14 07:15:34.444 15558 15558 I PERFCHECK: section: C1. Catalogue: search, filter Само налични, sort, shelf view
+   12-14 07:18:29.738 16613 16613 I PERFCHECK: section: C2. Catalogue: shelf view, the alphabet scrubber tap / drag, grouped copies and a grouped book 1.2.50
+   12-14 07:18:29.769 16616 16616 I PERFCHECK: cat2
+   12-14 07:21:16.786 17734 17734 I PERFCHECK: section: B. Book page actions the hold is never tapped: details, „Искам да прочета“ on/off, share, more actions; a book off the shelf „Попитай“, „Кажи ми“; a grouped book 1.2.5
+   12-14 07:21:16.803 17737 17737 I PERFCHECK: book
+   12-14 07:23:29.563 18535 18535 I PERFCHECK: section: E. Events: the list month headers, „след N дни“, the calendar view, the next month, a leaf 1.2.50
+   12-14 07:23:29.579 18538 18538 I PERFCHECK: ev
+   12-14 07:24:48.721 19009 19009 I PERFCHECK: section: G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums 1.2.50
+   12-14 07:24:48.739 19012 19012 I PERFCHECK: gal
+   12-14 07:26:08.598 19621 19621 I PERFCHECK: section: M. Contacts, documents, settings rows, theme / language dialogs, notifications, messages 1.2.50
+   12-14 07:26:08.615 19624 19624 I PERFCHECK: misc
+   12-14 07:29:31.595 20893 20893 I PERFCHECK: section: 3e. „Стани член“ run 2, NO send tap: fields typed, kind adult → minor parent field → org org field → minor; light and dark
+   12-14 07:29:31.612 20896 20896 I PERFCHECK: join2
+   12-14 07:32:54.331 22140 22140 I PERFCHECK: section: SC. Scanner: manual entry of the ISBN-10 with X 080442957X 1.2.50
+   12-14 07:32:54.348 22143 22143 I PERFCHECK: scan
+   12-14 07:33:31.072 22375 22375 I PERFCHECK: section: 4. Global search on Home: the pill collapsed / expanded, quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+   12-14 07:33:31.088 22378 22378 I PERFCHECK: gs
+   12-14 07:36:45.280 23572 23572 I PERFCHECK: section: SS. The Search screen top bar of Още: „ва“ many results with the 280 dp test keyboard, then its Search key 1.2.50
+   12-14 07:36:45.298 23575 23575 I PERFCHECK: ss
+   12-14 07:37:32.909 23880 23880 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-14 07:37:46.912 23898 23898 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

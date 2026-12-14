@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3749', '19848', '20734']): 1305 in 162 groups
+     290  W/Codec2Client: query -- param skipped: index = #.
+     220  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      74  E/MediaCodec: Media Quality Service not found.
+      74  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      74  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      72  W/HWUI: Image decoding logging dropped!
+      24  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       9  W/BasicSecureTextField: 	at ty#.d(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       8  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void oh#.l()(r#-map-id-ea#d#cbfba#a#d#d#c
+       5  E/ImeBackDispatcher: Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: #
+       5  W/BasicSecureTextField: 	at fv#.d(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       5  W/BasicSecureTextField: 	at qk#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       5  W/BasicSecureTextField: 	at d#.c(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       5  W/BasicSecureTextField: 	at rk#.M#(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       5  W/BasicSecureTextField: 	at rk#.d(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       5  W/BasicSecureTextField: 	at z#.c(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       5  W/BasicSecureTextField: 	at s#.d(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@aa#c#fa
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       4  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       4  W/BasicSecureTextField: 	at rj#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at bs#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at nf#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at iu#.c(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at iu#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at pw#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at pf#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at i#.f(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at iu#.e(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       4  W/BasicSecureTextField: 	at iu#.f(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)

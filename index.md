@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.50 final candidate (616e755e): book fact strip, Home search and Back, double / single / predictive Back, catalogue chip row, crash crawl, tablet rotation; API 26/36: [v150final/index.md](v150final/index.md)
+
 1.2.49 (9c441463) and 1.2.50 (28b78c0a) candidates against 1.2.48: crash crawl, insets / keyboard / double Back, holidays, dates, the new design (owner screenshots), tablet, upgrade 1.2.48 → 1.2.50; API 26/36: [v149-150check/index.md](v149-150check/index.md)
 
 1.2.48 events hotfix check (70dfb4aa) against 1.2.47: upgrade path (bells, pinned shortcuts), the per-year calendar, clock changes, the „Събития“ switch; API 26/36: [v148check/index.md](v148check/index.md)

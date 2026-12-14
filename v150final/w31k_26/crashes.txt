@@ -1,0 +1,2 @@
+12-14 06:48:53.122  5932  5934 F libc    : Fatal signal 11 (SIGSEGV), code 1, fault addr 0xe0 in tid 5934 (Binder:5932_1)
+

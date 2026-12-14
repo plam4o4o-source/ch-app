@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3802']): 827 in 151 groups
+     199  W/Codec2Client: query -- param skipped: index = #.
+     146  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      67  W/HWUI: Image decoding logging dropped!
+      50  E/MediaCodec: Media Quality Service not found.
+      50  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      50  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      22  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#a#
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      12  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      10  W/VRI[MainActivity]: Dropping event (no window focus):KeyEvent { action=ACTION_MULTIPLE, keyCode=KEYCODE_UNKNOWN, scanCode=#, chara
+       5  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@dc#e
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/BasicSecureTextField: 	at ty#.d(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/InputMethodManager: Timeout waiting for IME to handle input event after # ms: com.google.android.inputmethod.latin/com.android.inp
+       2  W/g.chyavorec.app: Missing inline cache for void rw#.u()
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at rj#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at bs#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at nf#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at iu#.c(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at iu#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at pw#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at pf#.a(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at i#.f(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at iu#.e(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at iu#.f(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at g#.invoke(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at bj#.I(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at rc#.n(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)
+       2  W/BasicSecureTextField: 	at qw#.j(r#-map-id-ea#d#cbfba#a#d#d#c#a#f#bc#:#)

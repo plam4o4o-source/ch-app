@@ -1,0 +1,32 @@
+app pids seen: ['5248', '13899', '14668']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 3
+   skipped-frames events=3 max=39 total=110
+   12-14 06:48:23.754  5248  5248 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-14 07:03:35.769 13899 13899 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-14 07:05:39.119 14668 14668 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-14 06:48:21.107  5106  5106 I PERFCHECK: w30c
+   12-14 06:48:22.621  5241  5241 I PERFCHECK: section: W. First launch and warm-up
+   12-14 06:48:53.171  5948  5948 I PERFCHECK: section: K1-font100. Book fact strip 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0: 136 399560 399663 399657 399514 399633 399665 312
+   12-14 06:48:53.179  5951  5951 I PERFCHECK: facts-font100
+   12-14 06:50:25.072  6602  6602 I PERFCHECK: section: K4. Catalogue chip row at font 1.0: „Най-подходящи ▾ / Филтри / Полица“, then each sort order
+   12-14 06:50:25.080  6605  6605 I PERFCHECK: chips
+   12-14 06:52:24.725  7780  7780 I PERFCHECK: section: K2. Home search and Back 1.2.50, API 26: system Back key; the in-app arrow; opening again
+   12-14 06:52:24.733  7783  7783 I PERFCHECK: hs
+   12-14 06:56:05.670 10026 10026 I PERFCHECK: section: K3. Fast double Back on Settings expected: Още, 1.2.50, API 26
+   12-14 06:56:05.678 10029 10029 I PERFCHECK: dback
+   12-14 06:56:06.197 10034 10034 I PERFCHECK: section: D-150f. Double „Назад“ on Settings expected: Още: the top-bar arrow the guarded action and the system Back key; double tap on the Settings row
+   12-14 06:58:50.960 11376 11376 I PERFCHECK: section: K3-key. A single system Back key on every kind of screen 1.2.50, API 26
+   12-14 06:58:50.968 11379 11379 I PERFCHECK: sb-key
+   12-14 07:03:33.658  1621  1806 I ActivityManager: Killing 5248:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-14 07:03:46.230 14025 14025 I PERFCHECK: section: K1-font200. Book fact strip 1080x2400 px, density 420, font_scale 2.0, night no, app locale , rotation 0: 136 399560 399663 399657 399514 399633 399665 312
+   12-14 07:03:46.237 14028 14028 I PERFCHECK: facts-font200
+   12-14 07:05:36.963  1621  1812 I ActivityManager: Killing 13899:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-14 07:05:49.503 14760 14760 I PERFCHECK: section: K9. Summary lines
+   12-14 07:05:49.525 14765 14765 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-14 07:05:56.906 14778 14778 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
