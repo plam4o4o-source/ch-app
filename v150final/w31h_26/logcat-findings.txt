@@ -1,0 +1,18 @@
+app pids seen: ['5167']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-14 07:54:41.927  4946  4946 I PERFCHECK: w30c
+   12-14 07:54:43.801  5160  5160 I PERFCHECK: section: W. First launch and warm-up
+   12-14 07:55:13.434  5845  5845 I PERFCHECK: section: K2. Home search and Back 1.2.50, API 26: system Back key; the in-app arrow; opening again
+   12-14 07:55:13.442  5848  5848 I PERFCHECK: hs
+   12-14 07:58:55.420  8226  8226 I PERFCHECK: section: K2b. The Home search and Back — a second pass
+   12-14 07:58:55.437  8231  8231 I PERFCHECK: section: K2. Home search and Back 1.2.50, API 26: system Back key; the in-app arrow; opening again
+   12-14 07:58:55.445  8234  8234 I PERFCHECK: hs
+   12-14 08:02:35.247 10416 10416 I PERFCHECK: section: K9. Summary lines
+   12-14 08:02:35.268 10421 10421 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-14 08:02:39.183 10433 10433 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

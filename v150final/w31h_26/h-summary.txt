@@ -1,0 +1,20 @@
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK

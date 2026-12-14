@@ -22,16 +22,20 @@ package org.chyavorec.app, versionCode 2001000; pixel_6 1080x2400 at 420 dpi, Bu
     a recording, the frames (`frames/pb-*`, `sheets/pb-*`, `shots/pb/`).
 - `w31f_26` / `w31f_36x` — crash crawl (`part_w30f`: every tab and target, catalogue, book actions, events, gallery,
   contacts, documents, settings, messages, „Стани член“ without sending, scanner, searches).
+- `w31h_26` / `w31h_36x` (run 2) — the `HS` section twice more, with the uiautomator dump retried (run 1 on API 36:
+  a failed dump while the search was open read as „did not open“).
 - `w31t_36x` — tablet 1600x2560 at 320 dpi: rotation on every main screen (`shots/tour/tablet-rot/`).
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 49228850019 @ d766abc). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 49237930209 @ 2c08b07). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
 | w31f_26 | COMPLETE; part=w31f_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w31f_36x | COMPLETE; part=w31f_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w31h_26 | COMPLETE; part=w31h_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
+| w31h_36x | COMPLETE; part=w31h_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w31k_26 | COMPLETE; part=w31k_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w31k_36x | COMPLETE; part=w31k_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w31t_36x | COMPLETE; part=w31t_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
@@ -745,6 +749,337 @@ app pids seen: ['3802']
    skipped-frames events=109 max=119 total=4482
 == Davey: 369
    davey events=369 max=2948ms median=877ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w31h_26
+
+```
+part w31h_26; APK: 1.2.50 616e755 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4928170 bytes
+base APK:  size  bytes
+host: 4 cpu, 15700 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.50 616e755 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4928170 bytes
+installed:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 1605 ms
+## K2. Home search and Back (1.2.50, API 26): system Back key; the in-app arrow; opening again
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+HS key-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-1 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-1 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-2 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-2 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 open (nothing typed): search OPEN; IME true; tabs hidden; field focused true
+HS key-3 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-3 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-1 after the „Назад“ arrow #1 @ 95 149: search closed; IME false; tabs visible; field focused false
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-2 after the „Назад“ arrow #1 @ 95 149: search closed; IME false; tabs visible; field focused false
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS: FATAL(any process)=0 of the app=0 ANR=0
+## K2b. The Home search and Back — a second pass
+## K2. Home search and Back (1.2.50, API 26): system Back key; the in-app arrow; opening again
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+HS key-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-1 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-1 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-2 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-2 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 open (nothing typed): search OPEN; IME true; tabs hidden; field focused true
+HS key-3 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-3 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-1 after the „Назад“ arrow #1 @ 95 149: search closed; IME false; tabs visible; field focused false
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-2 after the „Назад“ arrow #1 @ 95 149: search closed; IME false; tabs visible; field focused false
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS: FATAL(any process)=0 of the app=0 ANR=0
+## K9. Summary lines
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w31h_26 (API 26, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w31h_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 543 мс, последен 543 мс | Пълно показване: медиана 543 мс, последно 543 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.50 (2001000)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 543 мс, последен 543 мс" text="Пълно показване: медиана 543 мс, последно 543 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5167']): 5 in 5 groups
+       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       1  E/ResourceType: Style contains key with bad entry: #
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ee#-aa#-#c#-#c#e-#d#b#bdc#, generation=#)
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5167']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w31h_36x
+
+```
+part w31h_36x; APK: 1.2.50 616e755 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4928170 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.50 616e755 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4928170 bytes
+installed:  versionCode=2001000 minSdk=26 targetSdk=37  versionName=1.2.50 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4114 ms
+## K2. Home search and Back (1.2.50, API 36): system Back key; the in-app arrow; the back gesture (predictive back); opening again
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+HS key-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-1 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-1 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-2 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-2 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-2 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS key-3 open (nothing typed): search OPEN; IME true; tabs hidden; field focused true
+HS key-3 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-3 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-1 after the „Назад“ arrow #1 @ 95 214: search closed; IME false; tabs visible; field focused false
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-1 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS arrow-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-2 after the „Назад“ arrow #1 @ 95 214: search closed; IME false; tabs visible; field focused false
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+NAV off: overlays [[ ] com.android.internal.systemui.navbar.threebutton [ ] com.android.internal.systemui.navbar.twobutton [ ] com.android.internal.systemui.navbar.transparent [x] com.android.internal.systemui.navbar.gestural ]; navigation_mode 2; bar [frame=[0,2337][1080,2400]]
+HS gesture-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS gesture-1 after back gesture #1: search OPEN; IME false; tabs hidden; field focused true
+HS gesture-1 after back gesture #2: search closed; IME false; tabs visible; field focused false
+HS gesture-1 RESULT: closed by back gesture #2
+HS gesture-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS gesture-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS gesture-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS gesture-2 after back gesture #1: search OPEN; IME false; tabs hidden; field focused true
+HS gesture-2 after back gesture #2 (slow, held for a shot): search closed; IME false; tabs visible; field focused false
+HS gesture-2 RESULT: closed by back gesture #2
+HS gesture-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS gesture-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS: FATAL(any process)=0 of the app=0 ANR=0
+## K2b. The Home search and Back — a second pass
+## K2. Home search and Back (1.2.50, API 36): system Back key; the in-app arrow; the back gesture (predictive back); opening again
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+HS key-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-1 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-1 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-1 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS key-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS key-2 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-2 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-2 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS key-3 open (nothing typed): search OPEN; IME true; tabs hidden; field focused true
+HS key-3 after system Back #1: search OPEN; IME false; tabs hidden; field focused true
+HS key-3 after system Back #2: search closed; IME false; tabs visible; field focused false
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS key-3 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS arrow-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-1 after the „Назад“ arrow #1 @ 95 214: search closed; IME false; tabs visible; field focused false
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-1 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS arrow-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS arrow-2 after the „Назад“ arrow #1 @ 95 214: search closed; IME false; tabs visible; field focused false
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+NAV off: overlays [[ ] com.android.internal.systemui.navbar.threebutton [ ] com.android.internal.systemui.navbar.twobutton [ ] com.android.internal.systemui.navbar.transparent [x] com.android.internal.systemui.navbar.gestural ]; navigation_mode 2; bar [frame=[0,2337][1080,2400]]
+HS gesture-1 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS gesture-1 after back gesture #1: search OPEN; IME false; tabs hidden; field focused true
+HS gesture-1 after back gesture #2: search closed; IME false; tabs visible; field focused false
+HS gesture-1 RESULT: closed by back gesture #2
+HS gesture-1 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS gesture-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS gesture-2 open, typed '12': search OPEN; IME true; tabs hidden; field focused true
+HS gesture-2 after back gesture #1: search OPEN; IME false; tabs hidden; field focused true
+HS gesture-2 after back gesture #2 (slow, held for a shot): search closed; IME false; tabs visible; field focused false
+HS gesture-2 RESULT: closed by back gesture #2
+HS gesture-2 1.5 s later (no re-expand?): search closed; IME false; tabs visible; field focused false
+HS gesture-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS: FATAL(any process)=0 of the app=0 ANR=0
+## K9. Summary lines
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS gesture-1 RESULT: closed by back gesture #2
+HS gesture-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS gesture-2 RESULT: closed by back gesture #2
+HS gesture-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS key-1 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-1 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS key-2 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-2 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS key-3 RESULT: closed by system Back #2 (expected #2 with the keyboard up: #1 hides the keyboard)
+HS key-3 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS arrow-1 RESULT: closed by arrow tap #1
+HS arrow-1 opened again: search OPEN; IME false; tabs hidden; field focused true — OK
+HS arrow-2 RESULT: closed by arrow tap #1
+HS arrow-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS gesture-1 RESULT: closed by back gesture #2
+HS gesture-1 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+HS gesture-2 RESULT: closed by back gesture #2
+HS gesture-2 opened again: search OPEN; IME true; tabs hidden; field focused true — OK
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w31h_36x (API 36, 1.2.50): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w31h_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.50 (2001000) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1992 мс, последен 1992 мс | Пълно показване: медиана 1992 мс, последно 1992 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.50 (2001000)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1992 мс, последен 1992 мс" text="Пълно показване: медиана 1992 мс, последно 1992 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4508']): 306 in 92 groups
+      55  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      32  W/Codec2Client: query -- param skipped: index = #.
+      23  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      21  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      12  E/ImeBackDispatcher: Ime callback not found. Ignoring unregisterReceivedCallback. callbackId: #
+      10  W/HWUI: Image decoding logging dropped!
+       8  E/MediaCodec: Media Quality Service not found.
+       8  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       8  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       8  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       8  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#cc#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#f#
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@df#d#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@bf#e#bd
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#f#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@a#f#c#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#afb#d
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@d#c#
+       2  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       2  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#e#b#f#
+       2  W/FrameTracker: Missed App frame:JANK_APPLICATION, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#d#b#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=v#@#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@b#fa#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#f#f#a
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#ccf#
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4508']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 18
+   skipped-frames events=18 max=73 total=694
+== Davey: 69
+   davey events=69 max=1840ms median=848ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
