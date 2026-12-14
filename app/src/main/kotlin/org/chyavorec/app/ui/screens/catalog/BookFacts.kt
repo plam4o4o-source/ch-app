@@ -35,6 +35,7 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
@@ -84,12 +85,13 @@ internal fun bookSummaryFields(b: CatalogBook): Set<BookField> =
 
 /**
  * Колко клетки на ред има лентата: всичките, ако и най-дългата дума на всяка се събира в своя
- * дял ([share] — ширината на [columns] колони); иначе две (2 × 2), иначе една.
- * [need] — нужната ширина на клетка (вече с отстъпите).
+ * дял ([inner] — вътрешната ширина на клетка при дадения брой колони); иначе две (2 × 2), иначе една.
+ * [need] — нужната вътрешна ширина на всяка клетка при дадения брой колони (най-дългата дума,
+ * смалена до долната граница; езикът може да е съкратен в тясната клетка).
  */
-internal fun factColumns(count: Int, width: Dp, need: List<Dp>): Int {
+internal fun factColumns(count: Int, need: (columns: Int) -> List<Dp>, inner: (columns: Int) -> Dp): Int {
     if (count <= 1) return count
-    fun fits(columns: Int) = need.all { it <= width / columns }
+    fun fits(columns: Int) = need(columns).all { it <= inner(columns) }
     return when {
         fits(count) -> count
         count > 2 && fits(2) -> 2
@@ -98,8 +100,16 @@ internal fun factColumns(count: Int, width: Dp, need: List<Dp>): Int {
 }
 
 /**
+ * Вътрешната ширина на клетка, както я реже редът на устройството: [widthPx] на [columns] равни дяла
+ * (по цели пиксели — най-тесният), без отстъпите [paddingPx] от двете страни.
+ */
+internal fun factCellInnerPx(widthPx: Int, columns: Int, paddingPx: Int): Int = widthPx / columns - paddingPx * 2
+
+/**
  * Мащабът на текста в клетка с ширина [inner]: цял на един ред ([full]), ако се събира поне при
  * [VALUE_MIN_SCALE]; иначе — по думи (до два реда), смален само ако и най-дългата дума ([word]) не се събира.
+ * [inner] е вече без запаса [FACT_SLACK] — текстът никога не стига точно до ръба (там закръглянето
+ * на устройството го пренасяше насред думата: „българск / и“).
  */
 internal fun factScale(full: Dp, word: Dp, inner: Dp): Float = when {
     full <= inner -> 1f
@@ -108,19 +118,39 @@ internal fun factScale(full: Dp, word: Dp, inner: Dp): Float = when {
     else -> (inner / word).coerceIn(VALUE_MIN_SCALE, 1f)
 }
 
+/**
+ * Съкращението на езика за тясната клетка, както в библиографията: до четири букви, без гласна
+ * накрая, с точка („български“ → „бълг.“, „испански“ → „исп.“, „Bulgarian“ → „Bulg.“). Кратко име
+ * (до 5 букви) или от няколко думи — без съкращение (`null`).
+ */
+internal fun abbreviateLanguage(name: String): String? {
+    val word = name.trim()
+    if (word.length <= 5 || word.any { !it.isLetter() }) return null
+    var cut = 4
+    while (cut > 2 && word[cut - 1].lowercaseChar() in VOWELS) cut--
+    return word.take(cut) + "."
+}
+
+private const val VOWELS = "аъоуеиюяыэaeiouy"
+
 /** Отстъпите на клетката отстрани. */
 private val CellPadding = 6.dp
+
+/** Запас до ръба на клетката: кернинг, закръгляне на мащаба и на ширината до пиксел. */
+internal val FACT_SLACK = 2.dp
 
 /** До толкова може да се смали стойността (дълга сигнатура) или етикетът, преди лентата да мине на 2 × 2. */
 internal const val VALUE_MIN_SCALE = 0.75f
 
-private class Fact(val label: String, val value: String, val spoken: String, val copyable: Boolean)
+private class Fact(val label: String, val value: String, val spoken: String, val copyable: Boolean, val short: String? = null)
 
 /**
  * Лентата с фактите: стойността с Cormorant, под нея малък етикет с главни букви в златно;
  * клетките — разделени с пунктир (бод). За TalkBack клетката е един възел: „Сигнатура, 3-К23“;
  * дълго натискане върху сигнатурата я копира (като реда в таблицата). При едър шрифт или тесен
- * екран — 2 × 2 (или една под друга), без думата да се къса.
+ * екран — 2 × 2 (или една под друга); езикът, ако не се събира цял — съкратен („бълг.“, както
+ * в макета; TalkBack го казва цял). Дума никога не се къса: всяка се мери с истинския шрифт в
+ * истинската ширина на клетката (със запас), а на един ред текстът е без пренасяне.
  */
 @Composable
 internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
@@ -133,7 +163,7 @@ internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
                 stringResource(R.string.book_genre), stringResource(R.string.book_udc_short, b.udc),
                 stringResource(R.string.book_genre_udc, udcSectionName(b.udcSection), b.udc), false,
             )
-            else -> labels.language(b.language).let { Fact(stringResource(R.string.book_language), it, it, false) }
+            else -> labels.language(b.language).let { Fact(stringResource(R.string.book_language), it, it, false, short = abbreviateLanguage(it)) }
         }
     }
     if (facts.isEmpty()) return
@@ -145,15 +175,11 @@ internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
     val labelStyle = MaterialTheme.typography.labelSmall
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
+    fun px(text: String, style: TextStyle): Int = measurer.measure(text, style, maxLines = 1, softWrap = false).size.width
     fun widest(text: String, style: TextStyle): Dp =
-        text.split(' ').filter { it.isNotEmpty() }.maxOfOrNull { word ->
-            with(density) { measurer.measure(word, style, maxLines = 1).size.width.toDp() }
-        } ?: 0.dp
-    fun full(text: String, style: TextStyle): Dp = with(density) { measurer.measure(text, style, maxLines = 1).size.width.toDp() }
-    val valueWords = facts.map { widest(it.value, valueStyle) }
-    val valueFull = facts.map { full(it.value, valueStyle) }
+        text.split(' ').filter { it.isNotEmpty() }.maxOfOrNull { word -> with(density) { px(word, style).toDp() } } ?: 0.dp
+    fun full(text: String, style: TextStyle): Dp = with(density) { px(text, style).toDp() }
     val labelWords = facts.map { widest(it.label.uppercase(), labelStyle) }
-    val need = facts.indices.map { i -> maxOf(labelWords[i], valueWords[i]) * VALUE_MIN_SCALE + CellPadding * 2 }
     BoxWithConstraints(
         modifier
             .fillMaxWidth()
@@ -161,8 +187,17 @@ internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
             .background(MaterialTheme.colorScheme.surfaceContainerLow)
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
     ) {
-        val columns = factColumns(facts.size, maxWidth, need)
-        val cellInner = maxWidth / columns - CellPadding * 2
+        val paddingPx = with(density) { CellPadding.roundToPx() }
+        fun inner(columns: Int): Dp = with(density) { factCellInnerPx(constraints.maxWidth, columns, paddingPx).toDp() } - FACT_SLACK
+        // Стойността за [columns] колони: езикът — съкратен, ако цял не се събира без смаляване.
+        fun value(i: Int, columns: Int): String {
+            val f = facts[i]
+            val short = f.short ?: return f.value
+            return if (widest(f.value, valueStyle) <= inner(columns)) f.value else short
+        }
+        fun need(columns: Int): List<Dp> = facts.indices.map { i -> maxOf(labelWords[i], widest(value(i, columns), valueStyle)) * VALUE_MIN_SCALE }
+        val columns = factColumns(facts.size, { need(it) }, { inner(it) })
+        val cellInner = inner(columns)
         Column(Modifier.fillMaxWidth()) {
             facts.indices.chunked(columns).forEachIndexed { row, indices ->
                 Row(
@@ -172,11 +207,20 @@ internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
                         .then(if (row > 0) Modifier.dottedEdge(dots, top = true) else Modifier),
                 ) {
                     indices.forEachIndexed { col, i ->
-                        val scale = factScale(valueFull[i], valueWords[i], cellInner)
-                        val labelScale = factScale(labelWords[i], labelWords[i], cellInner)
+                        val shown = value(i, columns)
+                        val valueFull = full(shown, valueStyle)
+                        val scale = factScale(valueFull, widest(shown, valueStyle), cellInner)
+                        val label = facts[i].label.uppercase()
+                        val labelFull = full(label, labelStyle)
+                        val labelScale = factScale(labelFull, labelWords[i], cellInner)
                         FactCell(
-                            facts[i], valueStyle.copy(fontSize = valueStyle.fontSize * scale, lineHeight = valueStyle.lineHeight * scale),
-                            labelStyle.copy(fontSize = labelStyle.fontSize * labelScale, lineHeight = labelStyle.lineHeight * labelScale), gold,
+                            facts[i], shown,
+                            valueStyle.copy(fontSize = valueStyle.fontSize * scale, lineHeight = valueStyle.lineHeight * scale),
+                            // На един ред (събира се цял) — без пренасяне; иначе само между думите (всяка се събира).
+                            valueWrap = valueFull * scale > cellInner && ' ' in shown,
+                            labelStyle.copy(fontSize = labelStyle.fontSize * labelScale, lineHeight = labelStyle.lineHeight * labelScale),
+                            labelWrap = labelFull * labelScale > cellInner && ' ' in label,
+                            gold,
                             Modifier
                                 .weight(1f)
                                 .fillMaxHeight()
@@ -190,7 +234,16 @@ internal fun BookFactStrip(b: CatalogBook, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun FactCell(fact: Fact, valueStyle: TextStyle, labelStyle: TextStyle, gold: Color, modifier: Modifier) {
+private fun FactCell(
+    fact: Fact,
+    value: String,
+    valueStyle: TextStyle,
+    valueWrap: Boolean,
+    labelStyle: TextStyle,
+    labelWrap: Boolean,
+    gold: Color,
+    modifier: Modifier,
+) {
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val copyLabel = stringResource(R.string.action_copy)
@@ -210,8 +263,12 @@ private fun FactCell(fact: Fact, valueStyle: TextStyle, labelStyle: TextStyle, g
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        Text(fact.value, style = valueStyle, textAlign = TextAlign.Center, maxLines = 2)
-        Text(fact.label.uppercase(), style = labelStyle, color = gold, textAlign = TextAlign.Center, maxLines = 2, modifier = Modifier.padding(top = 2.dp))
+        // Без пренасяне текстът не може да се скъса насред дума (а и не е нужно — събира се със запас).
+        Text(value, style = valueStyle, textAlign = TextAlign.Center, maxLines = 2, softWrap = valueWrap, overflow = TextOverflow.Visible)
+        Text(
+            fact.label.uppercase(), style = labelStyle, color = gold, textAlign = TextAlign.Center, maxLines = 2,
+            softWrap = labelWrap, overflow = TextOverflow.Visible, modifier = Modifier.padding(top = 2.dp),
+        )
     }
 }
 

@@ -1,10 +1,12 @@
 package org.chyavorec.app.ui.screens.catalog
 
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.chyavorec.domain.model.CatalogBook
 import org.junit.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -90,13 +92,34 @@ class BookPageLogicTest {
 
     @Test fun factColumnsFallBackToTwoByTwoThenOne() {
         val need = List(4) { 80.dp }
-        assertEquals(4, factColumns(4, 371.dp, need))
-        assertEquals(2, factColumns(4, 280.dp, need))
-        assertEquals(1, factColumns(4, 150.dp, need))
+        fun inner(width: Dp) = { columns: Int -> width / columns }
+        assertEquals(4, factColumns(4, { need }, inner(371.dp)))
+        assertEquals(2, factColumns(4, { need }, inner(280.dp)))
+        assertEquals(1, factColumns(4, { need }, inner(150.dp)))
         // Една широка клетка решава за всички.
-        assertEquals(2, factColumns(4, 371.dp, listOf(80.dp, 120.dp, 80.dp, 80.dp)))
-        assertEquals(3, factColumns(3, 300.dp, List(3) { 90.dp }))
-        assertEquals(1, factColumns(1, 50.dp, listOf(90.dp)))
+        assertEquals(2, factColumns(4, { listOf(80.dp, 120.dp, 80.dp, 80.dp) }, inner(371.dp)))
+        assertEquals(3, factColumns(3, { List(3) { 90.dp } }, inner(300.dp)))
+        assertEquals(1, factColumns(1, { listOf(90.dp) }, inner(50.dp)))
+        // Съкратеният език в тясната клетка задържа четирите колони („бълг.“ вместо 2 × 2).
+        assertEquals(4, factColumns(4, { c -> if (c == 4) List(4) { 60.dp } else listOf(60.dp, 60.dp, 60.dp, 90.dp) }, inner(300.dp)))
+    }
+
+    /** Ширината на клетката — по цели пиксели, както я реже редът (1080 px, 420 dpi: 411 dp, полета 20 dp). */
+    @Test fun factCellInnerIsTheNarrowestCellMinusPadding() {
+        // 1080 − 2 × 52,5 px полета ≈ 974 px; клетка 243 px, отстъпи 16 px от двете страни.
+        assertEquals(211, factCellInnerPx(974, 4, 16))
+        assertEquals(455, factCellInnerPx(974, 2, 16))
+    }
+
+    @Test fun languageAbbreviationKeepsTheConsonantStem() {
+        assertEquals("бълг.", abbreviateLanguage("български"))
+        assertEquals("англ.", abbreviateLanguage("английски"))
+        assertEquals("исп.", abbreviateLanguage("испански"))
+        assertEquals("итал.", abbreviateLanguage("италиански"))
+        assertEquals("Bulg.", abbreviateLanguage("Bulgarian"))
+        // Кратко или от няколко думи — без съкращение.
+        assertNull(abbreviateLanguage("руски"))
+        assertNull(abbreviateLanguage("на два езика"))
     }
 
     @Test fun connectedSlotsRoundOnlyTheOuterCorners() {
