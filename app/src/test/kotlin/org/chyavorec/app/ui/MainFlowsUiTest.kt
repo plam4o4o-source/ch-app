@@ -1,7 +1,9 @@
 package org.chyavorec.app.ui
 
 import android.app.Application
+import android.view.View
 import androidx.activity.ComponentDialog
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.assertIsNotFocused
@@ -25,6 +27,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -252,6 +255,58 @@ class MainFlowsUiTest {
         waitForText("45-ти общински фолклорен събор", substring = true)
         assertEquals(1, compose.onAllNodes(isRoot()).fetchSemanticsNodes().size, "търсенето не се разгръща")
         assertSearchBarCleared()
+    }
+
+    /**
+     * Android 8 (API 26–27): там View.clearFocus() веднага дава фокуса на първия елемент на прозореца
+     * (rootViewRequestFocus) — това е пак полето на „Начало“, и прибраното търсене се разгръщаше
+     * отново: системното „Назад“ само скриваше и показваше клавиатурата, стрелката — също (емулатор,
+     * API 26: HB в w30s26 / w30f50_26). Режимът на докосване — както на телефона (иначе полето не се
+     * разгръща от фокуса и грешката не се вижда).
+     */
+    @Config(sdk = [26])
+    @Test fun homeSearchBarClosesWithBackOnAndroid8() {
+        launch()
+        touchMode()
+        searchFor("Джиан")
+        systemBackInSearch()
+        assertStaysCollapsed()
+        // Стрелката „Назад“ в полето — също.
+        searchFor("Джиан")
+        compose.onAllNodes(hasContentDescription("Назад") and hasClickAction()).onLast().performClick()
+        assertStaysCollapsed()
+        // И след прибирането полето пак се отваря с докосване.
+        searchFor("Джиан")
+    }
+
+    /** Прибрано — и остава прибрано (не се разгръща отново от фокуса), с празно поле. */
+    private fun assertStaysCollapsed() {
+        compose.waitUntil(10_000) { compose.onAllNodes(isRoot()).fetchSemanticsNodes().size == 1 }
+        settle()
+        settle()
+        assertEquals(1, compose.onAllNodes(isRoot()).fetchSemanticsNodes().size, "търсенето се разгърна отново")
+        assertSearchBarCleared()
+    }
+
+    /** Прозорецът на приложението — в режим на докосване (Robolectric го пуска без него). */
+    private fun touchMode() {
+        runCatching { InstrumentationRegistry.getInstrumentation().setInTouchMode(true) }
+        compose.waitUntil(10_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().isNotEmpty() }
+        val view = (compose.onRoot().fetchSemanticsNode().root as ViewRootForTest).view
+        compose.runOnUiThread {
+            if (!view.isInTouchMode) {
+                val root = View::class.java.getMethod("getViewRootImpl").invoke(view)!!
+                val ensure = runCatching { root.javaClass.getDeclaredMethod("ensureTouchMode", Boolean::class.javaPrimitiveType) }
+                    .getOrElse { root.javaClass.getDeclaredMethod("ensureTouchModeLocally", Boolean::class.javaPrimitiveType) }
+                ensure.isAccessible = true
+                runCatching { ensure.invoke(root, true) }.onFailure {
+                    root.javaClass.getDeclaredMethod("ensureTouchModeLocally", Boolean::class.javaPrimitiveType)
+                        .apply { isAccessible = true }.invoke(root, true)
+                }
+            }
+        }
+        compose.waitForIdle()
+        check(view.isInTouchMode) { "прозорецът не е в режим на докосване" }
     }
 
     /** Разгръща полето на „Начало“ и търси [query]. */

@@ -317,6 +317,8 @@ room {
 // robolectric.properties — и тук (иначе тестът пада с „Unable to locate dependency:
 // …android-all-instrumented-…“). Проверка: DefaultSdkProvider.java в robolectric-<версия>-sources.jar.
 val robolectricSdks = mapOf(
+    // Android 8 — за грешките, които се виждат само там (напр. фокусът при прибиране на търсенето).
+    26 to "8.0.0_r4-robolectric-r1",
     30 to "11-robolectric-6757853",
     34 to "14-robolectric-10818077",
     35 to "15-robolectric-14663667-2",

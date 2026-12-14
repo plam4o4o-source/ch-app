@@ -1,6 +1,9 @@
 package org.chyavorec.app.ui
 
 import android.app.Application
+import androidx.activity.BackEventCompat
+import androidx.activity.OnBackPressedDispatcher
+import androidx.activity.compose.LocalOnBackPressedDispatcherOwner
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -64,6 +67,9 @@ class NavigationGuardUiTest {
 
     @After fun stop() = server.shutdown()
 
+    /** Системното „Назад“ (бутонът, жестът) — диспечерът на активността. */
+    private lateinit var backDispatcher: OnBackPressedDispatcher
+
     private fun launch() {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
@@ -75,6 +81,7 @@ class NavigationGuardUiTest {
             FixedClock(Instant.parse("2026-09-26T10:00:00Z")), XorTestCipher(), OkHttpClient(),
         )
         compose.setContent {
+            backDispatcher = LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
             ChitalishteTheme {
                 ChitalishteRoot(container, AppSettings(onboardingDone = true, introShown = true), MutableStateFlow(null), showIntro = false)
             }
@@ -129,6 +136,54 @@ class NavigationGuardUiTest {
         compose.waitUntil(10_000) { compose.onAllNodes(settingsHeading).fetchSemanticsNodes().isNotEmpty() }
         // Без пазача второто „Назад“ махаше и „Още“ (→ „Начало“).
         doubleTap(back)
+        assertOnMore()
+    }
+
+    /** Отваря „Още“ › „Настройки“ и изчаква прехода. */
+    private fun openSettings() {
+        openMore()
+        compose.onAllNodes(settingsTile).onFirst().performClick()
+        settle()
+        compose.waitUntil(10_000) { compose.onAllNodes(settingsHeading).fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    /**
+     * Две системни „Назад“ едно след друго (бутонът на Android 8, два удара по жеста) — като на
+     * емулатора (DBACK-KEY в w30s26 / w30s36x: 1.2.48 и 1.2.49 стигаха до „Начало“): второто идва
+     * в същия кадър, докато „Още“ още влиза, и се пренебрегва.
+     */
+    @Test fun fastDoubleSystemBackPopsOnlyOneScreen() {
+        openSettings()
+        compose.runOnUiThread {
+            backDispatcher.onBackPressed()
+            backDispatcher.onBackPressed()
+        }
+        settle()
+        assertOnMore()
+        // Преходът е свършил — следващото „Назад“ пак работи (към „Начало“).
+        compose.runOnUiThread { backDispatcher.onBackPressed() }
+        settle()
+        compose.onAllNodes(hasText("Начало") and isSelectable()).onFirst().assertIsSelected()
+    }
+
+    /** Предсказуемият жест „назад“ (Android 14+) не се спира от пазача: NavHost го води и маха един екран. */
+    @Test fun predictiveBackGesturePopsOneScreen() {
+        openSettings()
+        compose.runOnUiThread {
+            backDispatcher.dispatchOnBackStarted(BackEventCompat(0f, 800f, 0f, BackEventCompat.EDGE_LEFT))
+            backDispatcher.dispatchOnBackProgressed(BackEventCompat(300f, 800f, 0.5f, BackEventCompat.EDGE_LEFT))
+        }
+        compose.waitForIdle()
+        // Отказан жест — „Настройки“ остава.
+        compose.runOnUiThread { backDispatcher.dispatchOnBackCancelled() }
+        settle()
+        assertTrue(compose.onAllNodes(settingsHeading).fetchSemanticsNodes().isNotEmpty(), "отказаният жест затвори „Настройки“")
+        compose.runOnUiThread {
+            backDispatcher.dispatchOnBackStarted(BackEventCompat(0f, 800f, 0f, BackEventCompat.EDGE_LEFT))
+            backDispatcher.dispatchOnBackProgressed(BackEventCompat(300f, 800f, 0.6f, BackEventCompat.EDGE_LEFT))
+            backDispatcher.onBackPressed()
+        }
+        settle()
         assertOnMore()
     }
 
