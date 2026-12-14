@@ -13,7 +13,10 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import android.os.Looper
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.LifecycleRegistry
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -27,6 +30,7 @@ import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.ui.navigation.TransitionBackGuard
 import org.chyavorec.app.ui.navigation.navigationSettled
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.core.FixedClock
@@ -35,7 +39,9 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import java.time.Duration
 import java.time.Instant
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -195,6 +201,31 @@ class NavigationGuardUiTest {
         compose.onAllNodes(back).onFirst().performClick()
         settle()
         assertOnMore()
+    }
+
+    /** Пазачът на системното „Назад“: включен, докато новият екран не е RESUMED; най-много [maxMs]. */
+    @Test fun transitionBackGuardFollowsTheArrivingScreen() {
+        val owner = object : LifecycleOwner { override val lifecycle = LifecycleRegistry.createUnsafe(this) }
+        val host = LifecycleRegistry.createUnsafe(owner).apply { currentState = Lifecycle.State.RESUMED }
+        val top = LifecycleRegistry.createUnsafe(owner).apply { currentState = Lifecycle.State.STARTED }
+        val guard = TransitionBackGuard(host, maxMs = 1_000)
+        guard.arrived(top)
+        assertTrue(guard.isEnabled, "екранът още влиза")
+        top.currentState = Lifecycle.State.RESUMED
+        assertFalse(guard.isEnabled, "преходът свърши")
+        // Вече RESUMED — без пазач.
+        guard.arrived(top)
+        assertFalse(guard.isEnabled)
+        // Заседнал преход — пазачът се изключва сам.
+        val stuck = LifecycleRegistry.createUnsafe(owner).apply { currentState = Lifecycle.State.STARTED }
+        guard.arrived(stuck)
+        assertTrue(guard.isEnabled)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(1_100))
+        assertFalse(guard.isEnabled, "след най-много 1 s")
+        // Приложението не е на преден план — не е двойно натискане.
+        host.currentState = Lifecycle.State.STARTED
+        guard.arrived(LifecycleRegistry.createUnsafe(owner).apply { currentState = Lifecycle.State.STARTED })
+        assertFalse(guard.isEnabled)
     }
 
     @Test fun settledOnlyWhenTopIsResumedOrAppInBackground() {
