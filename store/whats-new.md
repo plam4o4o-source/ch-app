@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.50
+
+### bg
+- Нов изглед на книгата: най-важното най-отгоре — наличност, сигнатура, раздел и едно главно действие; подробностите се разгъват при нужда.
+- Каталог: екземплярите на една книга са в един ред („3 екземпляра · 2 на рафта“), бутони с надписи и азбучен плъзгач А–Я за бързо стигане до буква.
+- Заетите книги показват срока като ред шевици с голямо число на оставащите дни; „Най-търсени“ на „Начало“ е класация, а „Още“ се вижда почти целият на един екран.
+- Събитията са по месеци, с „след N дни“; работното време на читалището и библиотеката е в таблица, а снимката в галерията плавно „израства“ от плочката.
+- Дребни поправки: бутонът „назад“ и търсенето на „Начало“ на по-стари телефони, по-малко памет, когато приложението е скрито.
+
+### en
+- A new book page: the essentials first — availability, call number, section and one main action; the details expand when needed.
+- Catalogue: copies of the same book share one row (“3 copies · 2 on the shelf”), labelled buttons and an A–Я scrubber to jump to a letter.
+- Loans show the due date as a row of stitches with a large count of days left; “Most requested” on Home is a ranking, and “More” fits almost on one screen.
+- Events are grouped by month with “in N days”; the opening hours of the community centre and the library are in a table, and gallery photos grow smoothly from their tiles.
+- Small fixes: the back button and the Home search on older phones, and less memory used while the app is hidden.
+
 ## 1.2.49
 
 ### bg
