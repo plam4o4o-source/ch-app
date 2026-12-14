@@ -1,5 +1,69 @@
 # Check of the 1.2.49 (9c441463) and 1.2.50 (28b78c0a) candidates against 1.2.48 (7d9670db)
 
+## Results (pass / fail, with the evidence)
+
+Final parts: 1.2.49 — `w30f49b_26`, `w30f49b_36x` (crawl, run 3), `w30v49_26`, `w30v49_36x`, `w30s26`, `w30s36x`,
+`w30h36x`, the T1 section of `w30t36x` (run 2); 1.2.50 — `w30f50_26`, `w30f50_36x` (run 3), `w30v50_*`, `w30o36x`,
+`w30t36x` (run 2), `w30u26`, `w30u36x` (run 1). `w30f49_26` / `w30f49_36x` are the run-2 crawls of 1.2.49 with the
+older harness (Начало / Моето crawl blocked by the open Home search on API 26) — kept, also crash-free.
+
+### Crashes and ANRs (app process)
+
+| candidate | API | parts | FATAL of the app | ANR of the app | other |
+|---|---|---|---|---|---|
+| 1.2.49 | 26 | f49b_26, f49_26, v49_26, s26 | 0 | 0 | — |
+| 1.2.49 | 36 | f49b_36x, f49_36x, v49_36x, s36x, h36x, t36x (T1) | 0 | 0 | ANR of com.google.android.gms.persistent (system image) in f49b_36x, s36x, h36x |
+| 1.2.50 | 26 | f50_26, v50_26, u26 | 0 | 0 | — |
+| 1.2.50 | 36 | f50_36x, v50_36x, o36x, t36x, u36x | 0 | 0 | ANR of gms.persistent in v50_36x |
+
+No app crash, so nothing to retrace (crashes.txt empty in every part).
+
+### 1.2.49
+
+- PASS — strip above the bottom bar (3-button navigation, `STRIP` in w30s26 / w30s36x, shots in `shots/strip/`): 1.2.48
+  leaves the list 126 px (48 dp) above the bar on Каталог, Моето, Новини and Още; 1.2.49 list gap 0 on all four (API
+  36; API 26: Моето / Новини / Още 0, Каталог not measured there). Gesture navigation (w30s36x S2): gap 0.
+- PASS — Search screen keyboard (`SEARCH SCREEN`, 280 dp test keyboard, „ва“): 1.2.48 results run 735 px under the
+  keyboard and the keyboard's Search key leaves it up; 1.2.49 / 1.2.50 the list ends at the keyboard top (1539) and
+  the Search key hides it (mInputShown=false), on API 26 and 36. Login and card forms stay above the keyboard on all
+  versions; 1.2.49 drops the extra 48 dp gap above it on the login form (KB lines).
+- PASS for the guarded action, FAIL for the system Back key — double „Назад“ on Settings (`DBACK-ARROW`,
+  `DBACK-KEY`, shots `shots/dback/`): two taps on the top-bar arrow end on Още 3/3 on 1.2.49 (1.2.48 on API 26: Начало
+  2 of 3). Two system Back presses (key / gesture) end on Начало on 1.2.48 and 1.2.49 alike, 3/3 on both APIs — the
+  guard does not cover the system Back. Double tap on the Settings row opens one screen on 1.2.49 (1.2.48 on API 26
+  opened two in run 1).
+- PASS — holidays (w30h36x, `HOURS` / `WIDGET`, shots `shots/hours/`, `shots/widget/`): 25 Dec 2026 10:00 on 1.2.48
+  Home „Отворено до 16:00“, book „Отворено до 12:00“, widget „Отворено до 16:00“ (wrong); on 1.2.49 Home / book /
+  Contacts „Затворено · отваря във вторник в 08:00“, widget „Затворено · вт. 08:00“ (24 Dec the same; 28 Dec is the
+  moved day off); 23 Dec 10:00 „Отворено до 16:30 · библиотеката до 12:00“, widget „Отворено до 16:30“.
+- PASS — date formats (`DATES`): book „Наличност към 09.12.2026“, leaf / news „2 януари 2027 г.“, „25 ноември 2026 г.“
+  (1.2.48: „25 ноември 2026“ without „г.“), loans / history (demo sign-in) „Взета на 13.11.2026“ / „20.12.2026“,
+  Home loan card „11 ноември 2026 г.“; English „9 Dec 2026“, „2 January 2027“, „2 Jan“.
+- PASS — ISBN-10 with X: the manual entry takes „080442957X“ and answers „Няма я в библиотеката“ (no invalid-code
+  message), both candidates, both APIs.
+- PASS — upgrade path with data and no crash (w30h36x / w30s*: 1.2.48 → 1.2.49 in place).
+- Not testable here: „В ремонт“ (needs /data/maintenance.json switched on the live site).
+
+### 1.2.50
+
+- PASS — upgrade 1.2.48 → 1.2.50 (w30u26 / w30u36x): first launch without crash; the bells on Игнажден and
+  Силивистри still SET in the UI and in the DB / WorkManager (`state/before`, `state/after-open`); „Искам да прочета“
+  kept (2 books).
+- PASS — new design screens open and rotate without crash (owner set, tablet rotation on 17 screens for 1.2.50 and 1.2.49).
+- Scrubber: tap М / drag В→П / tap Я / tap # jump to the right titles (w30f50_*); drag bubble in the owner shots.
+
+### Problems found
+
+1. Book page fact strip (1.2.50, phone 411 dp, font 1.0): with four short facts the language value wraps mid-word
+   „българск / и“ (`w30o36x/shots/owner/phone-light/book-04-off-shelf-ask-notify.jpg`, also phone-dark).
+2. Home search on API 26 (pre-existing, 1.2.48 too): once open, the system Back key only toggles the keyboard — the
+   search never closes (5 presses, `HB` lines, `shots/hb/`); on API 36 the second Back closes it. A swipe that starts
+   on the search bar opens it on API 26.
+3. System Back pressed twice quickly on Settings still lands on Начало (see above) — only the arrow is guarded.
+4. Catalogue: the „Полица“ chip touches the right screen edge (no end margin) at font 1.0; at 2.0 the row scrolls.
+5. English locale, news list: one Bulgarian date „25 ноември 2026 г.“ among English ones (likely site text in a card).
+
+
 TEMPORARY check on debug/w30-check of two release candidates against release 1.2.48 (main 7d9670db):
 1.2.49 = 9c441463 (wave30/integ: insets, the navigation guard, holidays in the opening hours, „В ремонт“, updater /
 notification / locale fixes, „ти“ texts and the date formats, ISBN-10 with X, the book title at large fonts, TalkBack
