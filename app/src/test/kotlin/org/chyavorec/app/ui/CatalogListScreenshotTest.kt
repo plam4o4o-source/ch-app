@@ -69,6 +69,11 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import kotlin.test.assertTrue
+import kotlin.test.assertEquals
+import org.chyavorec.app.ui.screens.catalog.controlsFit
+import org.chyavorec.app.ui.screens.catalog.ControlsFit
+import androidx.compose.ui.test.SemanticsMatcher
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
@@ -274,6 +279,65 @@ class CatalogListScreenshotTest {
     @Test fun listLight() = catalogList(ThemeMode.LIGHT, "w31-katalog-butoni-light")
 
     @Test fun listDark() = catalogList(ThemeMode.DARK, "w31-katalog-butoni-dark")
+
+    /** Границите на възел в dp (спрямо корена). */
+    private fun boundsDp(matcher: SemanticsMatcher): androidx.compose.ui.geometry.Rect {
+        val node = compose.onAllNodes(matcher).onFirst().fetchSemanticsNode()
+        val d = node.layoutInfo.density.density
+        val r = node.boundsInRoot
+        return androidx.compose.ui.geometry.Rect(r.left / d, r.top / d, r.right / d, r.bottom / d)
+    }
+
+    private val shelfChip = hasText("Полица") and hasClickAction()
+
+    /** „Полица“ — изцяло на екрана, с поле поне 16 dp отдясно (без превъртане на реда). */
+    private fun assertShelfChipHasEndMargin() {
+        val chip = boundsDp(shelfChip)
+        val width = compose.onRoot().fetchSemanticsNode().let { it.boundsInRoot.width / it.layoutInfo.density.density }
+        assertTrue(chip.right <= width - 15.5f, "„Полица“ стига до ${chip.right} от $width dp (поле ${width - chip.right} dp)")
+        assertTrue(chip.left > boundsDp(hasText("Филтри") and hasClickAction()).right, "„Полица“ е след „Филтри“")
+    }
+
+    /**
+     * Емулаторът (1080 px, 420 dpi, шрифт 1,0; w30f50_36x/shots/tour/fn/c-01-list.jpg): „Полица“ стигаше
+     * до ръба на екрана — трите бутона не се събираха (редът се превърташе). Сега се събират на 411 dp
+     * с поле 16 dp отдясно — и с най-дългите обичайни подредби („Нови постъпления“).
+     */
+    @Config(qualifiers = "bg-w411dp-h914dp-420dpi")
+    @Test fun controlsFitAt411dp() {
+        launch()
+        openCatalog()
+        shown("Най-подходящи")
+        assertShelfChipHasEndMargin()
+        compose.assertNoMidWordBreak("Най-подходящи", maxLines = 1)
+        shot("w31-fix-katalog-butoni-420dpi")
+        compose.onAllNodes(hasContentDescription("Подреждане: Най-подходящи")).onFirst().performClick()
+        waitFor("Нови постъпления")
+        compose.onAllNodes(hasText("Нови постъпления") and hasClickAction()).onFirst().performClick()
+        compose.waitUntil(10_000) { compose.onAllNodes(hasContentDescription("Подреждане: Нови постъпления")).fetchSemanticsNodes().isNotEmpty() }
+        assertShelfChipHasEndMargin()
+        // Целият надпис — без „…“.
+        compose.assertNoMidWordBreak("Нови постъпления", maxLines = 1)
+        shot("w31-fix-katalog-butoni-420dpi-novi")
+    }
+
+    /** Подредбата на реда: първо отпадат иконките, после „▾“, после надписът малко се скъсява, накрая — превъртане. */
+    @Test fun controlsFitDropsDecorativeIconsFirst() {
+        // Ширините на надписите (Raleway Bold 14 sp): „Най-подходящи“ ~116, „Нови постъпления“ ~133,
+        // „Година (стари първо)“ ~154, „Филтри“ ~55, „Полица“ ~54 dp.
+        val full = ControlsFit(shelfIcon = true, filtersIcon = true, scroll = false)
+        val compact = ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false, gap = 6.dp)
+        assertEquals(full, controlsFit(480.dp, 116.dp, 55.dp, 54.dp, null))
+        assertEquals(full.copy(shelfIcon = false), controlsFit(411.dp, 116.dp, 55.dp, 54.dp, null))
+        assertEquals(compact, controlsFit(411.dp, 133.dp, 55.dp, 54.dp, null))
+        assertEquals(compact.copy(sortArrow = false), controlsFit(411.dp, 154.dp, 55.dp, 54.dp, null))
+        // Още по-дълъг надпис — със стрелката, леко скъсен („…“), без превъртане.
+        assertEquals(compact, controlsFit(411.dp, 165.dp, 55.dp, 54.dp, null))
+        // Двоен шрифт — превъртане, с иконките.
+        assertEquals(full.copy(scroll = true), controlsFit(411.dp, 232.dp, 110.dp, 108.dp, null))
+        // Числото на избраните филтри взима място.
+        assertEquals(compact, controlsFit(411.dp, 116.dp, 55.dp, 54.dp, 16.dp))
+    }
 
     /** Едър шрифт (2×): бутоните са на един ред, който се превърта настрани; „Изненадай ме“ е само иконка. */
     @Test fun listLargeFont() {

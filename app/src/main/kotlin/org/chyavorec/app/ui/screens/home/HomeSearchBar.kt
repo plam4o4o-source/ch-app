@@ -40,6 +40,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.lifecycle.compose.LifecycleResumeEffect
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
@@ -119,6 +121,24 @@ fun HomeSearchBar(
         state.animateToExpanded()
     }
 
+    // Android 8 (API 26–27): View.clearFocus() там веднага дава фокуса на първия елемент на прозореца
+    // (rootViewRequestFocus) — това е пак полето, и прибраното търсене се разгръщаше отново (системното
+    // „Назад“ само скриваше и показваше клавиатурата, стрелката — също). Докато се прибира и малко след
+    // това полето не взима фокус; докосване, което го разгръща отново (targetValue → Expanded), — да.
+    var settling by remember { mutableStateOf(false) }
+    LaunchedEffect(state) {
+        var previous = state.currentValue
+        snapshotFlow { state.currentValue }.collectLatest { now ->
+            val collapsed = previous == SearchBarValue.Expanded && now == SearchBarValue.Collapsed
+            previous = now
+            if (collapsed) {
+                settling = true
+                delay(COLLAPSE_SETTLE_MS)
+            }
+            settling = false
+        }
+    }
+
     // Прибрано („Назад“, жестът, стрелката) — без старото търсене; не и при отворен резултат.
     LaunchedEffect(state) {
         snapshotFlow { state.currentValue }.collect {
@@ -156,7 +176,11 @@ fun HomeSearchBar(
                 textFieldState = text,
                 onSearch = { searchVm.value?.commit() },
                 colors = fieldColors,
-                modifier = Modifier.focusProperties { canFocus = !quiet },
+                modifier = Modifier.focusProperties {
+                    val closing = state.targetValue == SearchBarValue.Collapsed &&
+                        (settling || state.currentValue == SearchBarValue.Expanded)
+                    canFocus = !quiet && !closing
+                },
                 placeholder = { Text(stringResource(R.string.home_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = {
                     if (expanded) {
@@ -217,3 +241,9 @@ fun HomeSearchBar(
         }
     }
 }
+
+/**
+ * Толкова след прибирането полето не взима фокус (виж settling): с запас над закъснението, с което
+ * Material 3 маха фокуса от прибраното поле (100 ms), и над смяната на фокуса на прозорците.
+ */
+private const val COLLAPSE_SETTLE_MS = 500L

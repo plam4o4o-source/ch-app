@@ -165,6 +165,7 @@ import org.chyavorec.app.ui.navigation.LinkTarget
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.navigation.TopTab
 import org.chyavorec.app.ui.navigation.navigateTab
+import org.chyavorec.app.ui.navigation.NavigationBackGuard
 import org.chyavorec.app.ui.navigation.navigationSettled
 import org.chyavorec.app.ui.navigation.openDetail
 import org.chyavorec.app.ui.navigation.openLinkTarget
@@ -931,6 +932,9 @@ private fun AppNavHost(
         screen(Routes.ABOUT) { AboutAppScreen(back) }
         screen(Routes.DIAGNOSTICS) { DiagnosticsScreen(back) }
     }
+    // Системното „Назад“ по време на преход — като стрелката (виж navigationSettled); след NavHost,
+    // за да е с предимство пред обработчика му.
+    NavigationBackGuard(nav)
     }
     }
 }

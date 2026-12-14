@@ -181,6 +181,36 @@ class BookDetailsScreenshotTest {
         assertTrue(cell.single().config.contains(SemanticsProperties.Text))
     }
 
+    /**
+     * Емулаторът (1080 × 2400 px, 420 dpi, шрифт 1,0 — w30o36x/shots/owner/phone-light|phone-dark/
+     * book-04-off-shelf-ask-notify.jpg): в лентата езикът се пренасяше насред думата („българск / и“) —
+     * смален точно до ширината на клетката, а закръглянето на устройството го пренасяше. Тук същата
+     * ширина и плътност (411 dp при 420 dpi): четирите факта на един ред, езикът съкратен („бълг.“, както
+     * в макета 01-kniga), TalkBack чете цялото име.
+     */
+    @Config(qualifiers = "bg-w411dp-h914dp-420dpi")
+    @Test fun factStripAt420dpi() {
+        launch(inv = 136)
+        waitFor(ask)
+        shot("w31-fix-kniga-420dpi")
+        assertFactsOnOneRow()
+    }
+
+    @Config(qualifiers = "bg-w411dp-h914dp-420dpi")
+    @Test fun factStripAt420dpiDark() {
+        launch(ThemeMode.DARK, inv = 136)
+        waitFor(ask)
+        shot("w31-fix-kniga-420dpi-dark")
+        assertFactsOnOneRow()
+    }
+
+    /** „Година“ и „Език“ — в един ред на лентата (четири колони), езикът за TalkBack — цял. */
+    private fun assertFactsOnOneRow() {
+        val year = dp(hasText("Година") and hasText("2010"))
+        val language = dp(hasText("Език") and hasText("български"))
+        assertTrue(kotlin.math.abs(year.top - language.top) < 1f && language.left > year.right, "четири колони: година $year, език $language")
+    }
+
     @Test fun notOnShelfDark() {
         launch(ThemeMode.DARK, inv = 136)
         waitFor(ask)
