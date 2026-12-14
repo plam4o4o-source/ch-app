@@ -1,16 +1,14 @@
-name: Emulator check of the 1.2.49 and 1.2.50 candidates (temporary)
-# TEMPORARY (branch debug/w30-check): emulator check of the release candidates 1.2.49 = 9c441463 (wave30/integ) and
-# 1.2.50 = 28b78c0a (wave31/integ, contains 1.2.49) against release 1.2.48 = main 7d9670db. No app code is changed.
+name: Final emulator check of the 1.2.50 candidate (temporary)
+# TEMPORARY (branch debug/w30-check): the final emulator check of the 1.2.50 candidate 616e755e (wave31/integ) — the
+# fixes since 28b78c0a (emulator-results/v149-150check) and a crash crawl. No app code is changed.
+# (Runs 1–3 of this branch checked 1.2.49 = 9c441463 and 1.2.50 = 28b78c0a against 1.2.48 → v149-150check.)
 # Results go to the emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
-# .github/perf-check/w30c.sh (new) and use the functions of the older files loaded by run.sh.
+# .github/perf-check/w31c.sh (new) and use the functions of the older files loaded by run.sh (w30c.sh …).
 # Runs ONLY on a push to debug/w30-check (or by hand). The jobs never fail the run: every job is continue-on-error
 # and a part that stops still uploads what it has.
-#   app.apk       — prodRelease (minified) x86_64 of NEW_REF (1.2.50), org.chyavorec.app, throwaway key, versionCode 2001000
-#   app49.apk     — prodRelease of N49_REF (1.2.49), the same applicationId and key, versionCode 2000900
-#   app-base.apk  — prodRelease of BASE_REF (1.2.48), the same applicationId and key, versionCode 2000800, so that
-#                   `adb install -r` of a candidate over it is a real update that keeps the data
-#   app-dev.apk / app-dev49.apk — devDebug of 1.2.50 / 1.2.49 (org.chyavorec.app.dev, demo sign-in DEMO-0001)
-# Which parts run: .github/perf-check/w30c-parts.txt (empty — only the notes are published).
+#   app.apk       — prodRelease (minified) x86_64 of NEW_REF (1.2.50 final candidate), org.chyavorec.app, throwaway
+#                   key, versionCode 2001000 (the only build of this check)
+# Which parts run: .github/perf-check/w31c-parts.txt (empty — only the notes are published).
 on:
   push:
     branches: [debug/w30-check]
@@ -19,12 +17,12 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 28b78c0a3feef0f8ccaded23c66dc6fa1a5cc2a0
+  NEW_REF: 616e755ee610376aef7e0d2613948fcb1fd1903c
   N49_REF: 9c441463a380d28776c9f12cb60bf6a08672ffb8
   BASE_REF: 7d9670dbdf1e1a77dfc53ac5d23c670964beaf02
   VN_NEW: "1.2.50"
   VC_NEW: "2001000"
-  V: v149-150check
+  V: v150final
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -36,9 +34,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w30c-parts.txt)
+        name: Parts of this run (from w31c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w30c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w31c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -92,10 +90,6 @@ jobs:
       matrix:
         include:
           - { app: new, vname: "1.2.50", vc: "2001000", suffix: "" }
-          - { app: n49, vname: "1.2.49", vc: "2000900", suffix: "" }
-          - { app: base, vname: "1.2.48", vc: "2000800", suffix: "" }
-          - { app: dev, vname: "1.2.50", vc: "1", suffix: "" }
-          - { app: dev49, vname: "1.2.49", vc: "1", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -234,7 +228,7 @@ jobs:
           ls -l *.apk || true; cat apk-*.txt | cut -c1-200 || true; ls -l dm dm-base 2>&1 | head || true
           python3 -c "import PIL, numpy, cv2" 2>/dev/null && command -v ffmpeg || { sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq python3-pil python3-numpy python3-opencv ffmpeg >/dev/null 2>&1; }
           python3 -c "import PIL; print('PIL', PIL.__version__)"; command -v ffmpeg
-          case "${{ matrix.part }}" in w27*)
+          case "${{ matrix.part }}" in w27*|w31k*)
             command -v tesseract >/dev/null || { sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-bul >/dev/null 2>&1 || true; }
             tesseract --version 2>&1 | head -1 || true;;
           esac
@@ -337,7 +331,7 @@ jobs:
               [ -s "$W/apks/apk-content.txt" ] && cp "$W/apks/apk-content.txt" "$V/size/apk-content.txt"
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (1.2.50 ${NEW_REF:0:8}, 1.2.49 ${N49_REF:0:8}, BASE 1.2.48 ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (1.2.50 final candidate ${NEW_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -347,9 +341,9 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Check of the 1.2.49 (${N49_REF:0:8}) and 1.2.50 (${NEW_REF:0:8}) candidates against 1.2.48 (${BASE_REF:0:8})"
+              echo "# Final check of the 1.2.50 candidate ${NEW_REF:0:8} (wave31/integ)"
               echo
-              cat "$W/.github/perf-check/w30c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w31c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
@@ -366,7 +360,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.49 (${N49_REF:0:8}) and 1.2.50 (${NEW_REF:0:8}) candidates against 1.2.48: crash crawl, insets / keyboard / double Back, holidays, dates, the new design (owner screenshots), tablet, upgrade 1.2.48 → 1.2.50; API 26/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.50 final candidate (${NEW_REF:0:8}): book fact strip, Home search and Back, double / single / predictive Back, catalogue chip row, crash crawl, tablet rotation; API 26/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }
