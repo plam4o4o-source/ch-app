@@ -334,6 +334,8 @@ class MainFlowsUiTest {
 
     @Test fun guestSeesHonestLoginMessageAndCanAddCard() {
         launch(useMock = false)
+        // Гостът без карта няма читателските бързи действия на „Начало“ — картата е в „Моето“.
+        clickTab("Моето")
         clickText("Читателска карта")
         waitForText("Дигитална карта")
         settle()
@@ -354,6 +356,7 @@ class MainFlowsUiTest {
     @Test fun demoLoginShowsLoansWithDueIndicators() {
         assumeTrue("демо данните съществуват само в dev flavor", BuildConfig.FLAVOR == "dev")
         launch(useMock = true)
+        clickTab("Моето")
         clickText("Читателска карта")
         clickText("Вход с читателски данни")
         waitForText("Читателски номер")

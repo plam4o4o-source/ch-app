@@ -770,14 +770,16 @@ fun MacrobenchmarkScope.embroideryJourney() {
 }
 
 /**
- * Читателската карта без вход: „Начало“ → „Читателска карта“ → (първия път — ръчно въведена
- * карта, както би я добавил читател без профил; остава и за следващите повторения) → „Покажи
- * картата“ → цял екран → обръщане и обратно → затваряне → към „Начало“.
+ * Читателската карта без вход: „Начало“ → „Читателска карта“ (гостът без карта няма това бързо
+ * действие — тогава плочката в „Моето“) → (първия път — ръчно въведена карта, както би я добавил
+ * читател без профил; остава и за следващите повторения) → „Покажи картата“ → цял екран →
+ * обръщане и обратно → затваряне → към „Начало“.
  */
 fun MacrobenchmarkScope.cardJourney() {
     if (!openTab(TAB_HOME)) return
     val label = findScrolling(By.text(CARD).pkg(packageName), swipes = 2)
         ?: run { repeat(2) { swipeDown() }; device.findObject(By.text(CARD).pkg(packageName)) }
+        ?: run { if (openTab(TAB_MY)) findScrolling(By.text(CARD).pkg(packageName), swipes = 2) else null }
         ?: return note("card quick action not found")
     label.clickableAncestor().click()
     // Картата вече е добавена („Покажи картата“) или формата за нея (полето за номера).

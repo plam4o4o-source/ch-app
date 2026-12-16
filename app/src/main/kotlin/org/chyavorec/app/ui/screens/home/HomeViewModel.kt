@@ -42,6 +42,7 @@ import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.CatalogHomeSummary
 import org.chyavorec.domain.model.DailyFeast
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.GalleryAlbum
 import org.chyavorec.domain.model.HistoryItem
 import org.chyavorec.domain.model.NewsArticle
 import org.chyavorec.domain.occasion.SiteOccasion
@@ -67,8 +68,17 @@ data class HomeUiState(
     val eventsPending: Boolean = true,
     val yearsSinceFounding: Int = 0,
     val eventsThisMonth: Int? = null,
+    /** Обичайното място на проявите (адресът на читалището — най-честото в календара): на картите не се повтаря. */
+    val commonPlace: String? = null,
     /** Местните празници от сайта (за украсата): кешът веднага, после — от сайта. */
     val occasions: List<SiteOccasion> = emptyList(),
+    /** Албумите на галерията (кешът, после сайтът — същото хранилище като „Галерия“); `null` — още няма. */
+    val gallery: List<GalleryAlbum>? = null,
+    /**
+     * Галерията още се зарежда (без кеш, с мрежа) — мястото на снимките е запазено (skeleton със
+     * същата подредба), за да не избутат после надолу новите книги. Без кеш и без мрежа — `false`.
+     */
+    val galleryPending: Boolean = true,
 )
 
 class HomeViewModel(
@@ -90,6 +100,8 @@ class HomeViewModel(
      * промяна. Тестовете подават минута — иначе резултатът им зависи от скоростта на диска.
      */
     private val coalesceMs: Long = COALESCE_MS,
+    /** Има ли мрежа — без нея и без кеш редът с галерията не чака (и не се показва). */
+    private val hasNetwork: () -> Boolean = { true },
 ) : ViewModel(), RefreshOnReconnect {
 
     private val _state = MutableStateFlow(HomeUiState(yearsSinceFounding = clock.today().year - FOUNDED))
@@ -133,6 +145,8 @@ class HomeViewModel(
             if (!cachedSummary.isCompleted) batch.flush()
             cachedSummary.await()?.let { c -> batch.add(summary = c.data) { it.withCatalog(c.data) } }
             batch.flush()
+            // Галерията — след първия кадър с новините (отделно, не забавя опресняването).
+            launch { loadCachedGallery() }
             refresh(force = false, started = true)
         }
         // Празникът — веднага щом е готов (от кеша или от сайта), независимо от останалото.
@@ -193,7 +207,22 @@ class HomeViewModel(
             }
             batch.flush()
             rest.complete(Unit)
+            // Последна: десетина страници от сайта (12 ч. кеш) — след новините, каталога и събитията.
+            loadGallery()
         }
+    }
+
+    /** Галерията от кеша (без мрежа). Без кеш мястото остава запазено само ако има мрежа. */
+    private suspend fun loadCachedGallery() {
+        val cached = orNull { site.cachedGallery()?.data }
+        // Мрежата може да е стигнала първа — по-новото не се заменя с кеша.
+        _state.update { s -> if (s.gallery != null) s else s.copy(gallery = cached, galleryPending = cached == null && s.galleryPending && hasNetwork()) }
+    }
+
+    /** Галерията от сайта (12 ч. кеш в хранилището). Грешка — остава каквото е имало (кешът), мястото се освобождава. */
+    private suspend fun loadGallery() {
+        val fresh = if (hasNetwork()) orNull { (site.gallery(false) as? Outcome.Success)?.value?.data } else null
+        _state.update { s -> if (fresh == null && !s.galleryPending) s else s.copy(gallery = fresh ?: s.gallery, galleryPending = false) }
     }
 
     /** Грешката (и изключение от хранилището) = `null`, за да не остане запазеното място завинаги. */
@@ -269,6 +298,7 @@ class HomeViewModel(
             // С ден в следващите 30 дни (и многодневните, които текат); без обявен ден — не се броят.
             eventsThisMonth = list.count { e -> org.chyavorec.domain.model.EventCalendar.overlaps(e, today, horizon) },
             eventsPending = eventsPending && !done && upcoming.isEmpty(),
+            commonPlace = EventPlace.common(list),
         )
     }
 

@@ -430,6 +430,14 @@
     <string name="home_for_you">For you</string>
     <string name="home_for_you_personal">Based on your reading</string>
     <string name="home_for_you_popular">Popular and new</string>
+    <string name="home_gallery_all">All photos</string>
+    <string name="home_gallery_title">From the gallery</string>
+    <string name="home_hello_day">Good afternoon</string>
+    <string name="home_hello_day_name">Good afternoon, %1$s</string>
+    <string name="home_hello_evening">Good evening</string>
+    <string name="home_hello_evening_name">Good evening, %1$s</string>
+    <string name="home_hello_morning">Good morning</string>
+    <string name="home_hello_morning_name">Good morning, %1$s</string>
     <string name="home_latest_news">More news</string>
     <string name="home_loans_label_next">Next due</string>
     <string name="home_loans_label_overdue">Overdue</string>
