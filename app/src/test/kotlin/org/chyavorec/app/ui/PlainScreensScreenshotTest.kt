@@ -242,10 +242,13 @@ class PlainScreensScreenshotTest {
         shot("w24-settings-palette")
     }
 
-    /** Шрифт 2.0: мострите — една под друга, без разкъсани думи („слонов/а кост“). */
+    /**
+     * Шрифт 2.0: мострите — по две в ред или една под друга (според най-дългата дума), без
+     * разкъсани думи („слонов/а кост“).
+     */
     @Test fun settingsFont2() {
         openSettings(fontScale = 2f)
-        assertTrue(paletteChipShare() > 0.7f, "при шрифт 2.0 мострите трябва да са една под друга")
+        assertTrue(paletteChipShare() > 0.4f, "при шрифт 2.0 мострите трябва да са по две в ред или една под друга")
         shot("w24-settings-font2-palette")
         compose.onAllNodes(hasText("Сезонни украси")).onFirst().performScrollTo()
         shot("w24-settings-font2-switches")
