@@ -58,7 +58,7 @@ import kotlin.test.assertTrue
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(application = WorkerTestApp::class, qualifiers = "bg-w411dp-h1500dp-xhdpi")
+@Config(application = WorkerTestApp::class, qualifiers = "bg-w411dp-h2000dp-xhdpi")
 class W32HomeScreenshotTest {
     @get:Rule val compose = createComposeRule()
     private val app get() = ApplicationProvider.getApplicationContext<WorkerTestApp>()
@@ -166,7 +166,7 @@ class W32HomeScreenshotTest {
     }
 
     private fun scrollTo(text: String) {
-        compose.waitUntil(15_000) {
+        compose.waitUntil(30_000) {
             runCatching { compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
         }
         compose.waitForIdle()
@@ -197,7 +197,8 @@ class W32HomeScreenshotTest {
         // Мястото — само необичайното („Площадът пред читалището“), не адресът на читалището.
         waitFor("Площадът пред читалището")
         assertEquals(0, count("9-ти септември", substring = true))
-        // Галерията: албумът и „Всички снимки“.
+        // Галерията: албумът (след скелета) и „Всички снимки“.
+        waitFor("Фотодокументална изложба", 30_000)
         shown("Из галерията")
         shown("Всички снимки")
         shown("Фотодокументална изложба")
@@ -206,7 +207,7 @@ class W32HomeScreenshotTest {
 
     @Test fun guestDark() {
         launch(mode = ThemeMode.DARK)
-        waitFor("Из галерията")
+        waitFor("Фотодокументална изложба", 30_000)
         shot("w32-home-guest-dark")
     }
 
@@ -214,9 +215,11 @@ class W32HomeScreenshotTest {
     @Config(qualifiers = "bg-w411dp-h2600dp-xhdpi")
     @Test fun guestFont2() {
         launch(fontScale = 2f)
-        waitFor("Из галерията")
+        waitFor("Добър ден")
         shown("Добър ден")
         shot("w32-home-font2")
+        scrollTo("Фотодокументална изложба")
+        shot("w32-home-font2-gallery")
     }
 
     // ——— Влязъл читател ———
@@ -272,14 +275,14 @@ class W32HomeScreenshotTest {
         launch()
         waitFor("Предстоящи събития")
         shown("Добър ден")
-        scrollTo("Из галерията")
+        scrollTo("Фотодокументална изложба")
         shot("w32-home-tablet-landscape")
     }
 
     @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
     @Test fun tabletPortraitDark() {
         launch(mode = ThemeMode.DARK)
-        waitFor("Из галерията")
+        scrollTo("Фотодокументална изложба")
         shot("w32-home-tablet-portrait-dark")
     }
 
