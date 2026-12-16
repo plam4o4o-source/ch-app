@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -112,35 +113,46 @@ internal fun rememberHomeGallery(albums: List<GalleryAlbum>?, pending: Boolean):
  */
 @Composable
 internal fun HomeGalleryPhotos(state: HomeGalleryState, navigate: (String) -> Unit, modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
-        val h = HomeGalleryPick.height(maxWidth)
-        // Ширините на плочките — за адреса на миниатюрата (по-малкият вариант от srcset за малките).
-        val largeWidth = (maxWidth - Gap) * LARGE_SHARE
-        val smallWidth = maxWidth - Gap - largeWidth
-        Row(Modifier.fillMaxWidth().height(h), horizontalArrangement = Arrangement.spacedBy(Gap)) {
-            val large = Modifier.weight(LARGE_WEIGHT).fillMaxHeight()
-            val side = Modifier.weight(1f).fillMaxHeight()
-            when (state) {
-                is HomeGalleryState.Shown -> {
-                    val (album, photos) = state.preview
-                    Box(large.clip(LargeShape)) {
-                        GalleryTile(album, photos[0], 0, largeWidth, LargeShape, navigate, Modifier.fillMaxSize())
-                        AlbumCaption(album, Modifier.align(Alignment.BottomStart))
+    // Много едър шрифт: заглавието на албума — под снимките, на цялата ширина (върху голямата
+    // снимка „Фотодокументална“ се пренасяше насред думата и закриваше снимката).
+    val captionBelow = LocalDensity.current.fontScale > CAPTION_OVERLAY_MAX_FONT
+    Column(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            val h = HomeGalleryPick.height(maxWidth)
+            // Ширините на плочките — за адреса на миниатюрата (по-малкият вариант от srcset за малките).
+            val largeWidth = (maxWidth - Gap) * LARGE_SHARE
+            val smallWidth = maxWidth - Gap - largeWidth
+            Row(Modifier.fillMaxWidth().height(h), horizontalArrangement = Arrangement.spacedBy(Gap)) {
+                val large = Modifier.weight(LARGE_WEIGHT).fillMaxHeight()
+                val side = Modifier.weight(1f).fillMaxHeight()
+                when (state) {
+                    is HomeGalleryState.Shown -> {
+                        val (album, photos) = state.preview
+                        Box(large.clip(LargeShape)) {
+                            GalleryTile(album, photos[0], 0, largeWidth, LargeShape, navigate, Modifier.fillMaxSize())
+                            if (!captionBelow) AlbumCaption(album, Modifier.align(Alignment.BottomStart))
+                        }
+                        Column(side, verticalArrangement = Arrangement.spacedBy(Gap)) {
+                            photos.drop(1).forEachIndexed { i, p ->
+                                GalleryTile(album, p, i + 1, smallWidth, SmallShape, navigate, Modifier.weight(1f).fillMaxWidth())
+                            }
+                        }
                     }
-                    Column(side, verticalArrangement = Arrangement.spacedBy(Gap)) {
-                        photos.drop(1).forEachIndexed { i, p ->
-                            GalleryTile(album, p, i + 1, smallWidth, SmallShape, navigate, Modifier.weight(1f).fillMaxWidth())
+                    else -> {
+                        val desc = stringResource(R.string.loading)
+                        Box(large.clip(LargeShape).shimmer().semantics { contentDescription = desc })
+                        Column(side.clearAndSetSemantics { }, verticalArrangement = Arrangement.spacedBy(Gap)) {
+                            repeat(2) { Box(Modifier.weight(1f).fillMaxWidth().clip(SmallShape).shimmer()) }
                         }
                     }
                 }
-                else -> {
-                    val desc = stringResource(R.string.loading)
-                    Box(large.clip(LargeShape).shimmer().semantics { contentDescription = desc })
-                    Column(side.clearAndSetSemantics { }, verticalArrangement = Arrangement.spacedBy(Gap)) {
-                        repeat(2) { Box(Modifier.weight(1f).fillMaxWidth().clip(SmallShape).shimmer()) }
-                    }
-                }
             }
+        }
+        if (captionBelow && state is HomeGalleryState.Shown) {
+            val album = state.preview.album
+            val count = album.photos.size
+            Text(album.name, style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Normal), modifier = Modifier.padding(top = 8.dp))
+            Text(pluralStringResource(R.plurals.photos_count, count, count), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }
@@ -173,6 +185,9 @@ private fun AlbumCaption(album: GalleryAlbum, modifier: Modifier) {
 }
 
 private val Gap = 8.dp
+
+/** До този мащаб на шрифта заглавието на албума е върху голямата снимка, над него — под снимките. */
+private const val CAPTION_OVERLAY_MAX_FONT = 1.3f
 private const val LARGE_WEIGHT = 1.75f
 private const val LARGE_SHARE = LARGE_WEIGHT / (LARGE_WEIGHT + 1f)
 private val LargeShape = RoundedCornerShape(FolkTokens.RadiusCard)
