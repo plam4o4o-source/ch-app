@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui
 
 import android.graphics.Bitmap
+import android.os.Looper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,6 +63,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
@@ -256,7 +258,13 @@ class W32LottieScreenshotTest {
         shot("w32-lottie-int-notifications-light")
         compose.onNode(hasText("Новини") and hasClickAction(), useUnmergedTree = false).performClick()
         compose.mainClock.autoAdvance = false
-        compose.waitUntil(10_000) { runBlocking { container.settings.current().notifyNews } }
+        // Записът е в DataStore (друга нишка) — чака се в реално време, кадър по кадър.
+        val deadline = System.currentTimeMillis() + 15_000
+        while (!runBlocking { container.settings.current().notifyNews } && System.currentTimeMillis() < deadline) {
+            Thread.sleep(20)
+            shadowOf(Looper.getMainLooper()).idle()
+            compose.mainClock.advanceTimeByFrame()
+        }
         // Звънчето удря (около върха на първия удар): кадър по кадър, с празен ход между тях.
         repeat(9) {
             compose.mainClock.advanceTimeByFrame()
