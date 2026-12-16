@@ -50,6 +50,9 @@ object DeepLinks {
     /** Страницата на електронния каталог на сайта (App Link към раздела „Каталог“). */
     private const val CATALOG_PATH = "/elektronen-katalog"
 
+    /** Страницата „За нас“ на сайта (екранът „За читалището“). */
+    private const val ABOUT_PATH = "/about"
+
     /** Страницата „Членство“ на сайта (формата „Стани член“). */
     private const val JOIN_PATH = "/chlenstvo"
 
@@ -141,6 +144,8 @@ object DeepLinks {
             path == "/kontakti" -> LinkTarget.Screen(Routes.HOME, listOf(Routes.CONTACTS))
             path == "/load" || path == "/istoricheski-publikacii" -> LinkTarget.Screen(Routes.MORE, listOf(Routes.DOCUMENTS))
             path == "/policy" -> LinkTarget.Screen(Routes.MORE, listOf(Routes.PRIVACY))
+            // „За нас“ — разказът „За читалището“ (историята, групите, проектите в една страница).
+            path == ABOUT_PATH -> LinkTarget.Screen(Routes.MORE, listOf(Routes.ABOUT_CHITALISHTE))
             // Заявлението за членство — формата в приложението (изпраща през същата функция на сайта).
             path == JOIN_PATH -> LinkTarget.Screen(Routes.MORE, listOf(Routes.JOIN))
             // Страницата се зарежда от адреса на сайта (произходът е от конфигурацията, не от връзката).
