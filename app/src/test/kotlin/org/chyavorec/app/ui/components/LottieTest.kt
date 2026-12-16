@@ -217,7 +217,11 @@ class LottieTest {
         val atPause = capture("live")
         assertTrue(!same(atPause, capture("rest"), "paused"), "на пауза не бива да е стигнала края")
         paused = false
-        compose.mainClock.advanceTimeBy(600)
+        // Кадър по кадър (с празен ход между тях), за да тръгне ефектът със старта още в първия кадър.
+        repeat(36) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
         val middle = capture("live")
         assertTrue(!same(middle, atPause, "moved"), "след паузата анимацията тръгва")
         assertTrue(!same(middle, capture("rest"), "middle"), "по средата — не е кадърът в покой")

@@ -225,7 +225,11 @@ class W32LottieScreenshotTest {
     @Test fun joinSentMidway() {
         compose.mainClock.autoAdvance = false
         join(ThemeMode.LIGHT)
-        compose.mainClock.advanceTimeBy(400)
+        // ~0,4 s: кадър по кадър (с празен ход между тях), за да тръгне анимацията още в първия кадър.
+        repeat(24) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
         shot("w32-lottie-int-join-sent-light-mid")
     }
 
@@ -250,8 +254,11 @@ class W32LottieScreenshotTest {
         compose.onNode(hasText("Новини") and hasClickAction(), useUnmergedTree = false).performClick()
         compose.mainClock.autoAdvance = false
         compose.waitUntil(10_000) { runBlocking { container.settings.current().notifyNews } }
-        // Звънчето удря (кадърът по средата на първия удар).
-        compose.mainClock.advanceTimeBy(160)
+        // Звънчето удря (около върха на първия удар): кадър по кадър, с празен ход между тях.
+        repeat(9) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
         shot("w32-lottie-int-notifications-ring-light")
         compose.mainClock.autoAdvance = true
         assertTrue(runBlocking { container.settings.current().notifyNews })
