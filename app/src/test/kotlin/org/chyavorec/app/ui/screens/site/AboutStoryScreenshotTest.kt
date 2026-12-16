@@ -11,6 +11,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollToKeyAction
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
@@ -22,10 +25,10 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
 import coil3.annotation.DelicateCoilApi
+import coil3.annotation.ExperimentalCoilApi
 import coil3.network.ConnectivityChecker
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import okhttp3.mockwebserver.MockResponse
-import okhttp3.mockwebserver.SocketPolicy
 import okio.Buffer
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
@@ -79,9 +82,10 @@ class AboutStoryScreenshotTest {
     private fun html(name: String): String =
         listOf(File("../shared/src/test/resources", name), File("shared/src/test/resources", name)).first { it.isFile }.readText()
 
+    @OptIn(DelicateCoilApi::class)
     @After fun tearDown() {
-        @OptIn(DelicateCoilApi::class) SingletonImageLoader.reset()
-        backend.shutdown()
+        SingletonImageLoader.reset()
+        runCatching { backend.shutdown() }
     }
 
     private enum class Site { ONLINE, OFFLINE, STOPPED }
@@ -93,10 +97,7 @@ class AboutStoryScreenshotTest {
         for ((p, file) in pages) {
             val text = html(file)
             backend.routes[p.path] = {
-                when (site) {
-                    Site.OFFLINE -> MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AT_START)
-                    else -> MockResponse().setHeader("Content-Type", "text/html; charset=utf-8").setBody(text)
-                }
+                MockResponse().setHeader("Content-Type", "text/html; charset=utf-8").setBody(text)
             }
             Regex("""src="(/(?:assets|pictures)/[^"]+)"""").findAll(text).forEach { images += it.groupValues[1] }
         }
@@ -105,6 +106,8 @@ class AboutStoryScreenshotTest {
         useImageLoader()
         val container = backend.container(app, FixedClock(Instant.parse("2026-12-16T08:00:00Z")))
         app.container = container
+        // Без връзка: сървърът го няма (връзката се отказва веднага — „Няма връзка“, не грешка на сайта).
+        if (site == Site.OFFLINE) backend.shutdown()
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalAppContainer provides container, LocalDensity provides Density(d.density, fontScale)) {
@@ -116,7 +119,7 @@ class AboutStoryScreenshotTest {
     }
 
     /** Coil през клиента на тестовия сървър (той има доверие на сертификата му). */
-    @OptIn(DelicateCoilApi::class)
+    @OptIn(DelicateCoilApi::class, ExperimentalCoilApi::class)
     private fun useImageLoader() {
         val online = object : ConnectivityChecker {
             override fun isOnline(): Boolean = true
@@ -170,11 +173,27 @@ class AboutStoryScreenshotTest {
         useUnmergedTree = true,
     ).fetchSemanticsNodes().isNotEmpty()
 
-    /** Висок прозорец: целият разказ на една снимка (за преглед); заглавките и описанията на снимките. */
-    @Config(qualifiers = "bg-w411dp-h5200dp-xhdpi")
+    private fun list() = compose.onAllNodes(hasScrollToKeyAction()).onFirst()
+
+    /** Раздел [key] от разказа (LazyColumn — съставя само видимото): превъртане до него. */
+    private fun scrollTo(key: String) {
+        list().performScrollToKey(key)
+        compose.waitForIdle()
+    }
+
+    /** Всички раздели са там (превъртане до всеки), после — обратно в началото. */
+    private fun allSections() {
+        waitFor("пазител на образованието")
+        for (key in listOf("history", "archive", "groups", "clubs", "achievements", "projects", "join")) scrollTo(key)
+        list().performScrollToIndex(0)
+        compose.waitForIdle()
+    }
+
+    /** Висок прозорец (mdpi — по-малка снимка): целият разказ на една снимка; заглавките и описанията на снимките. */
+    @Config(qualifiers = "bg-w411dp-h9000dp-mdpi")
     @Test fun wholeStoryLight() {
         render()
-        waitFor("Реализирани проекти")
+        allSections()
         waitFor("Стани част от нашата общност")
         val h = headings()
         for (t in listOf("За читалището", "Пътят ни през годините", "Групи и състави", "Клубове и кръжоци", "С какво се гордеем", "Реализирани проекти")) {
@@ -188,10 +207,10 @@ class AboutStoryScreenshotTest {
         shot("w32-about-story-light")
     }
 
-    @Config(qualifiers = "bg-w411dp-h5200dp-xhdpi")
+    @Config(qualifiers = "bg-w411dp-h9000dp-mdpi")
     @Test fun wholeStoryDark() {
         render(ThemeMode.DARK)
-        waitFor("Реализирани проекти")
+        allSections()
         shot("w32-about-story-dark")
     }
 
@@ -208,45 +227,55 @@ class AboutStoryScreenshotTest {
         shot("w32-about-phone-dark")
     }
 
+    /** На телефон, превъртяно до групите: картите със снимка, завеса и заглавие. */
+    @Test fun phoneGroups() {
+        render()
+        allSections()
+        scrollTo("groups")
+        shot("w32-about-phone-groups")
+    }
+
     /** Едър шрифт (1.5): малката лента, текстът над снимката расте с шрифта. */
-    @Config(qualifiers = "bg-w411dp-h5800dp-xhdpi")
+    @Config(qualifiers = "bg-w411dp-h13000dp-mdpi")
     @Test fun largeFont() {
         render(fontScale = 1.5f)
-        waitFor("Реализирани проекти")
+        allSections()
         shot("w32-about-story-font15")
     }
 
-    @Config(qualifiers = "bg-w411dp-h891dp-xhdpi")
     @Test fun phoneFont2() {
         render(fontScale = 2f)
         waitFor("пазител на образованието")
         shot("w32-about-phone-font2")
     }
 
-    /** Таблет: картите по две, текстът — в средна колона за четене. */
-    @Config(qualifiers = "bg-w840dp-h3400dp-xhdpi")
+    /** Таблет: картите по две, текстът — в колона за четене. */
+    @Config(qualifiers = "bg-w840dp-h6000dp-mdpi")
     @Test fun tablet() {
         render()
-        waitFor("Реализирани проекти")
+        allSections()
         shot("w32-about-story-tablet")
     }
 
     /** Докосване на група — страницата ѝ от сайта (същият кеш); „Цялата лента на времето“ — екранът на лентата. */
     @Test fun cardsOpenTheirPages() {
         render()
-        waitFor("Групи и състави")
-        compose.onAllNodes(hasText("Фолклорна група „Явор“", substring = true) and hasClickAction()).onFirst().performScrollTo().performClick()
+        waitFor("пазител на образованието")
+        scrollTo("groups")
+        compose.onAllNodes(hasText("Фолклорна група „Явор“", substring = true) and hasClickAction()).onFirst().performClick()
+        scrollTo("history")
         compose.onAllNodes(hasText("Цялата лента на времето") and hasClickAction()).onFirst().performScrollTo().performClick()
+        scrollTo("join")
         compose.onAllNodes(hasText("Стани член") and hasClickAction()).onFirst().performScrollTo().performClick()
         compose.waitForIdle()
         assertEquals(Routes.page(StoryPage.FOLKLORE.url(backend.base), "Фолклорна група „Явор“"), navigated[0])
         assertEquals(listOf(Routes.TIMELINE, Routes.JOIN), navigated.drop(1))
     }
 
-    /** Без връзка и без кеш — обичайната грешка „няма връзка“ (с „Опитай отново“). */
+    /** Без връзка и без кеш — обичайната грешка „Няма връзка“ (с „Опитай отново“). */
     @Test fun offlineWithoutCache() {
         render(site = Site.OFFLINE)
-        waitFor("Опитай отново")
+        waitFor("Няма връзка")
         shot("w32-about-offline")
     }
 
