@@ -194,6 +194,10 @@ internal fun AboutStoryContent(
                 item(key = "groups") {
                     Column(Modifier.animateEntrance(5)) {
                         Header(R.string.about_story_groups_label, R.string.about_story_groups_title)
+                        // Хоро от шевица (Lottie, веднъж при появата; при намалено движение — последният кадър).
+                        org.chyavorec.app.ui.components.FolkEnsembleAnimation(
+                            Modifier.align(Alignment.CenterHorizontally).padding(bottom = 8.dp).size(width = 128.dp, height = 96.dp),
+                        )
                         CardGrid(story.groups, columns, column) { g, m -> EntryCard(g, cardWidth, null, { open(g.url, g.title) }, m) }
                     }
                 }
