@@ -56,20 +56,20 @@ private data object SplashLogoTargetElement : ModifierNodeElement<SplashLogoTarg
 
 private class SplashLogoTargetNode :
     Modifier.Node(), CompositionLocalConsumerModifierNode, GlobalPositionAwareModifierNode, DrawModifierNode {
-    private var target: SplashLogoTarget? = null
-
-    override fun onAttach() {
-        target = currentValueOf(LocalSplashLogoTarget)
-    }
+    /** Целта, на която последно е съобщено мястото — за да се изчисти при махане от екрана. */
+    private var reported: SplashLogoTarget? = null
 
     override fun onDetach() {
         // Логото излезе от екрана (друг раздел, превъртане) — вече не е цел.
-        target?.report(null)
-        target = null
+        reported?.report(null)
+        reported = null
     }
 
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
-        val t = target ?: return
+        val t = currentValueOf(LocalSplashLogoTarget)
+        if (t !== reported) reported?.report(null)
+        reported = t
+        if (t == null) return
         if (!coordinates.isAttached) return t.report(null)
         // Без изрязване (boundsInWindow би го смалило под ръба) — частично видимото се отхвърля в плана.
         val p = coordinates.positionInWindow()
@@ -77,6 +77,6 @@ private class SplashLogoTargetNode :
     }
 
     override fun ContentDrawScope.draw() {
-        if (target?.covering != true) drawContent()
+        if (currentValueOf(LocalSplashLogoTarget)?.covering != true) drawContent()
     }
 }

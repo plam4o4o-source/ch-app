@@ -58,4 +58,24 @@ class SystemBarsTest {
         compose.waitForIdle()
         assertFalse(controller.isAppearanceLightStatusBars)
     }
+
+    /** Splash екранът (Android 12+) връща иконите по темата на активността — нов `reapply` ги поправя. */
+    @Test fun reapplyRestoresTheAppIconsAfterSomethingElseChangedThem() {
+        val reapply = mutableStateOf(0)
+        compose.setContent {
+            ChitalishteTheme(mode = ThemeMode.DARK) {
+                SystemBarsAppearance(reapply = reapply.value) {}
+            }
+        }
+        compose.waitForIdle()
+        assertFalse(controller.isAppearanceLightStatusBars)
+        compose.runOnUiThread {
+            controller.isAppearanceLightStatusBars = true
+            controller.isAppearanceLightNavigationBars = true
+        }
+        reapply.value++
+        compose.waitForIdle()
+        assertFalse(controller.isAppearanceLightStatusBars)
+        assertFalse(controller.isAppearanceLightNavigationBars)
+    }
 }

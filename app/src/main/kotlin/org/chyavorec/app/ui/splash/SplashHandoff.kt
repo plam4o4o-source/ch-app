@@ -44,8 +44,12 @@ internal class SplashHandoff(
     private val target: SplashLogoTarget,
     private val restored: Boolean,
     private val launchedToHome: () -> Boolean,
-    private val onRemoved: () -> Unit = {},
+    private val onBarsReset: () -> Unit = {},
 ) {
+    /** Последното решение (за тестовете). */
+    internal var lastExit: SplashExit? = null
+        private set
+
     fun install(splash: SplashScreen) {
         splash.setOnExitAnimationListener { provider ->
             val icon = runCatching { provider.iconView }.getOrNull()
@@ -55,6 +59,8 @@ internal class SplashHandoff(
 
     /** Започва прехода; [remove] маха splash изгледа (вика се точно веднъж — и при грешка). */
     fun start(splashView: View, iconView: View?, remove: () -> Unit) {
+        // core-splashscreen (Android 12+) току-що е задал иконите в лентите по темата на активността.
+        onBarsReset()
         val startedAt = SystemClock.uptimeMillis()
         var removed = false
         val removeOnce = {
@@ -66,6 +72,7 @@ internal class SplashHandoff(
         fun attempt() {
             val decision = runCatching { decide(iconView, SystemClock.uptimeMillis() - startedAt) }
                 .logFailure("splash.decide").getOrDefault(SplashExit.FADE)
+            lastExit = decision
             when (decision) {
                 SplashExit.REMOVE -> removeOnce()
                 SplashExit.WAIT -> Choreographer.getInstance().postFrameCallback { attempt() }
@@ -130,9 +137,10 @@ internal class SplashHandoff(
     }
 
     /**
-     * Android 12+: core-splashscreen връща иконите в лентите по темата на активността, а
-     * системният изглед — каквито бяха при показването му; а те са по темата на приложението
-     * (и „Тъмна“ тема в светла система). Запазват се и се връщат, а Compose ги задава наново ([onRemoved]).
+     * Android 12+: при показването и махането на splash изгледа core-splashscreen задава иконите в
+     * лентите по темата на активността, а те трябва да са по темата на приложението (и „Тъмна“
+     * тема в светла система, и екран с тъмен фон). Запазват се и се връщат веднага, а Compose ги
+     * задава наново в следващия кадър ([onBarsReset] → SystemBarsAppearance).
      */
     private fun removeKeepingBars(remove: () -> Unit) {
         val window = activity.window
@@ -144,7 +152,7 @@ internal class SplashHandoff(
             bars.isAppearanceLightStatusBars = lightStatus
             bars.isAppearanceLightNavigationBars = lightNavigation
         }
-        onRemoved()
+        onBarsReset()
     }
 
     private fun animateFraction(durationMs: Int, onFrame: (Float) -> Unit, onEnd: () -> Unit) {

@@ -48,7 +48,7 @@ private val LocalSystemBars = staticCompositionLocalOf<SystemBarsState?> { null 
 /**
  * Иконите в системните ленти следват темата на приложението ([LocalExtendedColors] — и при
  * „Тъмна“ тема в светла система), освен ако текущ екран не е заявил друго с [SystemBarIcons].
- * Нов [reapply] ги задава наново (след махането на splash екрана, който ги връща по темата на активността).
+ * Нов [reapply] ги задава наново (splash екранът на Android 12+ ги връща по темата на активността).
  */
 @Composable
 fun SystemBarsAppearance(@Suppress("UNUSED_PARAMETER") reapply: Int = 0, content: @Composable () -> Unit) {

@@ -57,8 +57,8 @@ class MainActivity : ComponentActivity() {
     private val splashTarget = SplashLogoTarget()
     /** Първите прочетени настройки водят направо към „Начало“ (без въведение и първо пускане); null — още не са прочетени. */
     private var homeFirst: Boolean? = null
-    /** Splash екранът е махнат — иконите в лентите се задават наново (виж SystemBarsAppearance). */
-    private var splashRemoved by mutableIntStateOf(0)
+    /** Splash екранът е върнал иконите в лентите по темата на активността — Compose ги задава наново (SystemBarsAppearance). */
+    private var barsReset by mutableIntStateOf(0)
 
     /** Избраният в настройките език (Android 8–12; на 13+ го прилага системата). */
     override fun attachBaseContext(newBase: Context) {
@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
         SplashHandoff(
             this, splashTarget, restored = savedInstanceState != null,
             launchedToHome = { homeFirst == true && !launchLink },
-            onRemoved = { splashRemoved++ },
+            onBarsReset = { barsReset++ },
         ).install(splash)
         val app = application as ChitalishteApp
         // Шрифтовете, мрежовият клиент и проверката на сесията — само при интерфейс, не при фонова задача.
@@ -103,7 +103,7 @@ class MainActivity : ComponentActivity() {
                 // Смяна на темата/палитрата в Настройки — кръгово разкриване от натиснатия контрол (ThemeReveal).
                 ThemeRevealHost(themeKey = ThemeKey(s.themeMode, s.themeStyle, s.dynamicColor)) {
                     ChitalishteTheme(mode = s.themeMode, dynamicColor = s.dynamicColor, style = s.themeStyle) {
-                        SystemBarsAppearance(reapply = splashRemoved) {
+                        SystemBarsAppearance(reapply = barsReset) {
                             CompositionLocalProvider(LocalSplashLogoTarget provides splashTarget) {
                                 ChitalishteRoot(container = container, settings = s, deepLink = deepLink, keyCommands = keyCommands)
                             }

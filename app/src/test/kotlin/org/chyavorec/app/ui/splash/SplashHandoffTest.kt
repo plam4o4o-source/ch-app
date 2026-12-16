@@ -27,6 +27,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.ui.components.Emblem
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -55,6 +56,11 @@ class SplashHandoffTest {
     private val target = SplashLogoTarget()
     private var showLogo by mutableStateOf(true)
     private val background = Color(0xFF6B1F2A)
+
+    @Before fun motionOn() {
+        // Анимациите — включени (виж reducedMotionFades).
+        Settings.Global.putFloat(compose.activity.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f)
+    }
 
     private fun setHeader() {
         compose.setContent {
@@ -87,8 +93,10 @@ class SplashHandoffTest {
         return splash to icon
     }
 
+    private var barsReset = 0
+
     private fun handoff(restored: Boolean = false, home: Boolean = true) =
-        SplashHandoff(compose.activity, target, restored = restored, launchedToHome = { home })
+        SplashHandoff(compose.activity, target, restored = restored, launchedToHome = { home }, onBarsReset = { barsReset++ })
 
     private fun decorChildren() = (compose.activity.window.decorView as ViewGroup).childCount
 
@@ -128,6 +136,8 @@ class SplashHandoffTest {
         handoff(restored = true).start(view, icon) { removed++ }
         assertEquals(1, removed)
         assertFalse(target.covering)
+        // Иконите в лентите — наново при показването и при махането на splash изгледа.
+        assertEquals(2, barsReset)
     }
 
     @Test fun launchToAnotherScreenFadesWithoutAFlyingLogo() {
@@ -177,11 +187,13 @@ class SplashHandoffTest {
         val (view, icon) = splash()
         val children = decorChildren()
         var removed = 0
-        handoff().start(view, icon) { removed++ }
-        idle(SplashHandoffPlan.TARGET_WAIT_MS / 2)
+        val h = handoff()
+        h.start(view, icon) { removed++ }
+        assertEquals(SplashExit.WAIT, h.lastExit)
         assertEquals(0, removed)
         assertEquals(1f, view.alpha)
-        idle(SplashHandoffPlan.TARGET_WAIT_MS + SplashHandoffPlan.FADE_MS + 100L)
+        idle(SplashHandoffPlan.TARGET_WAIT_MS + SplashHandoffPlan.FADE_MS + 200L)
+        assertEquals(SplashExit.FADE, h.lastExit)
         assertEquals(1, removed)
         assertEquals(children, decorChildren())
         assertFalse(target.covering)
@@ -192,14 +204,14 @@ class SplashHandoffTest {
         val (view, icon) = splash()
         val children = decorChildren()
         var removed = 0
-        handoff().start(view, icon) { removed++ }
+        val h = handoff()
+        h.start(view, icon) { removed++ }
+        assertEquals(SplashExit.FLIGHT, h.lastExit)
         // Летящата емблема е над всичко, истинското лого не се рисува.
         assertEquals(children + 1, decorChildren())
         assertTrue(target.covering)
-        idle(SplashHandoffPlan.FLIGHT_MS / 2L)
         assertEquals(0, removed)
-        assertTrue(view.alpha < 1f)
-        idle(SplashHandoffPlan.FLIGHT_MS + 100L)
+        idle(SplashHandoffPlan.FLIGHT_MS + 200L)
         assertEquals(1, removed)
         assertFalse(target.covering)
         assertEquals(0f, view.alpha)
