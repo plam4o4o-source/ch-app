@@ -291,13 +291,19 @@ class W32ReadingProgressScreenshotTest {
     /** Страница от сайта в четеца (списък) — същият конец по текста ѝ. */
     @Test fun sitePageMidLight() {
         sitePage(ThemeMode.LIGHT)
-        scrollTo(0.5f)
+        scrollPageBy(1800f)
         shot("w32-article-progress-11-page-light")
     }
 
     @Test fun sitePageMidDark() {
         sitePage(ThemeMode.DARK)
-        scrollTo(0.5f)
+        scrollPageBy(1800f)
         shot("w32-article-progress-12-page-dark")
+    }
+
+    /** Списъкът мери превъртането в елементи (не в пиксели) — затова с [px] (~средата на текста). */
+    private fun scrollPageBy(px: Float) {
+        article().performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, px) }
+        compose.waitForIdle()
     }
 }
