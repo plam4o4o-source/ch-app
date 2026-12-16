@@ -1,0 +1,54 @@
+A11Y tablet-land/tab-land-home-top: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-home-end: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-home-end-slow: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-about-01-hero: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-about-02-history: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-about-04-groups-horo: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-about-05-clubs: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-about-06-achievements: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-about-07-projects: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-about-09-bottom: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0
+   SAME-LABEL: 'Контакти' x2; 'Отвори в сайта' x2
+A11Y tablet-land/tab-land-about-from-more: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0
+   SAME-LABEL: 'Контакти' x2; 'Отвори в сайта' x2
+A11Y tablet-land/tab-land-article-0-top: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/tab-land-article-2-scrolled: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp; 'Четем заедно – мъдростта на по' 628x32dp
+A11Y tablet-land/tab-land-article-4-scrolled: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/tab-land-article-9-end: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/tab-land-history-0-top: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-history-2-scrolled: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-history-4-scrolled: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Историческа снимка на читалище' 600x26dp
+A11Y tablet-land/tab-land-history-9-end: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/tab-land-short-0-top: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/tab-land-short-2-scrolled: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/tab-land-short-4-scrolled: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/tab-land-short-9-end: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/r-home-top-land: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-home-top-port: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-home-top-land2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-home-end-land: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-home-end-port: targets=27 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-home-end-land2: targets=32 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-about-top-land: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-about-top-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-about-top-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-about-scrolled-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-about-scrolled-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-about-scrolled-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-article-mid-land: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/r-article-mid-port: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-article-mid-land2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Запази: Ден на четенето 2026 –' 48x25dp
+A11Y tablet-land/r-history-mid-land: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-history-mid-port: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-land/r-history-mid-land2: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

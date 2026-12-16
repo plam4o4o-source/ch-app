@@ -1,0 +1,41 @@
+337:    <0>org.chyavorec.app::timeout-reg:
+339:    <0>org.chyavorec.app::.schedulePersisted():
+341:    <0>org.chyavorec.app::anr:
+343:    <0>org.chyavorec.app::timeout-total:
+7095:  JOB androidx.work.systemjobscheduler:u0a218/4: 2396ab8 @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7096:    u0a218 tag=*job*r/@androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7097:    Source: uid=u0a218 user=0 pkg=org.chyavorec.app
+7099:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7130:  JOB androidx.work.systemjobscheduler:u0a218/5: 346b091 @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7131:    u0a218 tag=*job*r/@androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7132:    Source: uid=u0a218 user=0 pkg=org.chyavorec.app
+7134:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7165:  JOB androidx.work.systemjobscheduler:u0a218/6: d5c7182 @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7166:    u0a218 tag=*job*r/@androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7167:    Source: uid=u0a218 user=0 pkg=org.chyavorec.app
+7169:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7203:  JOB androidx.work.systemjobscheduler:u0a218/7: 56032ef @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7204:    u0a218 tag=*job*r/@androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7205:    Source: uid=u0a218 user=0 pkg=org.chyavorec.app
+7207:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+7561:    JobStatus{56032ef androidx.work.systemjobscheduler:u0a218/7 @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10218 TIME=+52m55s537ms:none NET BATNOTLOW satisfied:0x13600002 unsatisfied:0x80000000}: 25348203
+7651:    JobStatus{2396ab8 androidx.work.systemjobscheduler:u0a218/4 @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10218 TIME=+2d19h27m23s785ms:none satisfied:0x3600000 unsatisfied:0x80000000}: 265016455
+7652:    JobStatus{346b091 androidx.work.systemjobscheduler:u0a218/5 @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10218 TIME=+28d19h27m23s770ms:none satisfied:0x3600000 unsatisfied:0x80000000}: 2511416440
+7653:    JobStatus{d5c7182 androidx.work.systemjobscheduler:u0a218/6 @androidx.work.systemjobscheduler@org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService u=0 s=10218 TIME=+3h52m50s454ms:none NET BATNOTLOW satisfied:0x13600002 unsatisfied:0x80000000}: 36143124
+8184:    10218:org.chyavorec.app=false
+8214:    #androidx.work.systemjobscheduler:u0a218/6 from u0a218 active: org.chyavorec.app [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+8215:    #androidx.work.systemjobscheduler:u0a218/7 from u0a218 active: org.chyavorec.app [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+8216:    #androidx.work.systemjobscheduler:u0a218/5 from u0a218 active: org.chyavorec.app [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+8217:    #androidx.work.systemjobscheduler:u0a218/4 from u0a218 active: org.chyavorec.app [RUN_ANY_IN_BACKGROUND allowed] RUNNABLE
+8437:    #androidx.work.systemjobscheduler:u0a218/6 from u0a218: org.chyavorec.app RUNNABLE
+8438:    #androidx.work.systemjobscheduler:u0a218/7 from u0a218: org.chyavorec.app RUNNABLE
+8439:    #androidx.work.systemjobscheduler:u0a218/5 from u0a218: org.chyavorec.app RUNNABLE
+8440:    #androidx.work.systemjobscheduler:u0a218/4 from u0a218: org.chyavorec.app RUNNABLE
+9049:    Timer<REG>{<0>org.chyavorec.app} NOT active, 0 running bg jobs
+9070:    TopAppTimer{<0>org.chyavorec.app} started at 489166 (83520ms ago)
+9071:      org.chyavorec.app.MainActivity
+9115:      <0>org.chyavorec.app
+9145:      <0>org.chyavorec.app: ShrinkableDebits { debit tally: 0, bucket: 0 }
+9163:  0-ComponentInfo{org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService}: org.chyavorec.app
+9393:  10218: {org.chyavorec.app}
+9464:  u0a218 / org.chyavorec.app:

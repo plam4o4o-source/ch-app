@@ -12,91 +12,91 @@ HELPER installed: package:org.pc.helper
 DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 1757 ms
+first-install catalogue results after 1750 ms
 HOME splash-ready: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
 ## S-light-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-light-1x: FRAMES: 57 recorded frames (0.00–9.00 s) → 91 frames at 10 fps
-S-light-1x launch: Status: ok TotalTime: 1247 WaitTime: 1272 
+REC splash-light-1x: FRAMES: 52 frames, 52 timestamps, 0.00–8.97 s
+S-light-1x launch: Status: ok TotalTime: 1331 WaitTime: 1346 
 S-light-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-light-1x: 91 frames; splash-like frames 23–34 (1.10 s on screen); the exit from 3.40 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 172, 170, 170, 170, 181, 181]; FLASH: none
-SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5220 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5220 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 121, 5220 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 121, 5220 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 121, 5220 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 121, 5225 px)]
+SPLASH splash-light-1x: 52 frames; splash-like frames 8–17 (1.27 s on screen); the exit from 3.60 s; frames in the 320 ms flight window: 5; luminance there [240, 240, 172, 171, 186]; FLASH: none
+SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5186 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5186 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 121, 5186 px)] | 3-75pct@+0.226s [bg 247, DARK icons (mean 121, 5185 px)] | 4-landed@+0.304s [bg 247, DARK icons (mean 121, 5185 px)] | 5-after@+0.905s [bg 247, DARK icons (mean 121, 5190 px)]
 S-light-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-light-5x: FRAMES: 114 recorded frames (0.00–16.89 s) → 170 frames at 10 fps
-S-light-5x launch: Status: ok TotalTime: 1479 WaitTime: 1491 
+REC splash-light-5x: FRAMES: 27 frames, 105 timestamps, 0.00–16.86 s
+S-light-5x launch: Status: ok TotalTime: 1647 WaitTime: 1653 
 S-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-light-5x: 170 frames; splash-like frames 42–43 (0.10 s on screen); the exit from 4.30 s; frames in the 1600 ms flight window: 21; luminance there [238, 238, 223, 224, 208, 208, 208, 208, 188, 187, 187, 187, 187, 187, 187, 187, 187, 187, 187, 187, 187]; FLASH: none
-SPLASH splash-light-5x picks: 0-splash@+0.000s [bg 200, LIGHT icons (mean 252, 3455 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 197, 4093 px)] | 2-50pct@+0.800s [bg 247, no icons found] | 3-75pct@+1.200s [bg 247, no icons found] | 4-landed@+1.600s [bg 247, no icons found] | 5-after@+2.200s [bg 247, no icons found]
+SPLASH splash-light-5x: no splash-like frame found (27 frames); luminance [141, 141, 141, 141, 141, 141, 215, 183, 188]
 S-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-1x-b. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-light-1x-b: FRAMES: 56 recorded frames (0.00–8.84 s) → 89 frames at 10 fps
-S-light-1x-b launch: Status: ok TotalTime: 1606 WaitTime: 1613 
+REC splash-light-1x-b: FRAMES: 45 frames, 56 timestamps, 0.00–8.89 s
+S-light-1x-b launch: Status: ok TotalTime: 1263 WaitTime: 1268 
 S-light-1x-b then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-light-1x-b: 89 frames; splash-like frames 23–37 (1.40 s on screen); the exit from 3.70 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 172, 172, 170, 177, 177, 182]; FLASH: none
-SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5109 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5109 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 121, 5109 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 121, 5109 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 121, 5109 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 121, 5113 px)]
+SPLASH splash-light-1x-b: 45 frames; splash-like frames 8–15 (0.90 s on screen); the exit from 3.34 s; frames in the 320 ms flight window: 6; luminance there [240, 240, 172, 170, 187, 187]; FLASH: none
+SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5113 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5113 px)] | 2-50pct@+0.125s [bg 247, DARK icons (mean 121, 5119 px)] | 3-75pct@+0.232s [bg 247, DARK icons (mean 121, 5119 px)] | 4-landed@+0.232s [bg 247, DARK icons (mean 121, 5119 px)] | 5-after@+0.865s [bg 247, DARK icons (mean 120, 5127 px)]
 S-light-1x-b: FATAL(any process)=0 of the app=0 ANR=0
 ## S-D. Dark theme
 THEME (in-app, API 26) → yes
 ## S-dark-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-dark-1x: FRAMES: 57 recorded frames (0.00–8.94 s) → 91 frames at 10 fps
-S-dark-1x launch: Status: ok TotalTime: 1363 WaitTime: 1383 
+REC splash-dark-1x: FRAMES: 57 frames, 57 timestamps, 0.00–8.88 s
+S-dark-1x launch: Status: ok TotalTime: 1348 WaitTime: 1391 
 S-dark-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-1x: 91 frames; splash-like frames 23–34 (1.10 s on screen); the exit from 3.40 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 31, 31, 34, 34, 51, 53]; FLASH: none
-SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 247, no icons found] | 1-25pct@+0.000s [bg 247, no icons found] | 2-50pct@+0.100s [bg 19, LIGHT icons (mean 198, 5834 px)] | 3-75pct@+0.200s [bg 19, LIGHT icons (mean 198, 5834 px)] | 4-landed@+0.300s [bg 19, LIGHT icons (mean 197, 5872 px)] | 5-after@+0.900s [bg 19, LIGHT icons (mean 198, 5837 px)]
+SPLASH splash-dark-1x: 57 frames; splash-like frames 8–16 (1.02 s on screen); the exit from 3.33 s; frames in the 320 ms flight window: 5; luminance there [240, 240, 52, 34, 50]; FLASH: none
+SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 247, no icons found] | 1-25pct@+0.000s [bg 247, no icons found] | 2-50pct@+0.000s [bg 247, no icons found] | 3-75pct@+0.000s [bg 247, no icons found] | 4-landed@+0.365s [bg 19, LIGHT icons (mean 198, 6128 px)] | 5-after@+0.804s [bg 19, LIGHT icons (mean 198, 6116 px)]
 S-dark-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-dark-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-dark-5x: FRAMES: 114 recorded frames (0.00–16.85 s) → 170 frames at 10 fps
-S-dark-5x launch: Status: ok TotalTime: 1556 WaitTime: 1569 
+REC splash-dark-5x: FRAMES: 115 frames, 115 timestamps, 0.00–16.92 s
+S-dark-5x launch: Status: ok TotalTime: 1621 WaitTime: 1639 
 S-dark-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-5x: no splash-like frame found (170 frames); luminance [141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 209, 226, 231, 162, 36, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 52, 50, 45, 41, 40, 42, 43, 44, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45]
+SPLASH splash-dark-5x: 115 frames; splash-like frames 20–22 (0.27 s on screen); the exit from 4.45 s; frames in the 1600 ms flight window: 15; luminance there [239, 188, 139, 139, 51, 51, 51, 52, 52, 52, 53, 53, 53, 53, 53]; FLASH: none
+SPLASH splash-dark-5x picks: 0-splash@+0.000s [bg 200, LIGHT icons (mean 252, 3536 px)] | 1-25pct@+0.352s [bg 133, LIGHT icons (mean 221, 8846 px)] | 2-50pct@+0.610s [bg 19, LIGHT icons (mean 198, 6131 px)] | 3-75pct@+0.969s [bg 19, LIGHT icons (mean 204, 5864 px)] | 4-landed@+1.542s [bg 19, LIGHT icons (mean 201, 6016 px)] | 5-after@+2.179s [bg 19, LIGHT icons (mean 194, 6401 px)]
 S-dark-5x: FATAL(any process)=0 of the app=0 ANR=0
 THEME (in-app, API 26) → no
 ## S-link-kontakti-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-link-kontakti-1x: FRAMES: 33 recorded frames (0.00–5.55 s) → 56 frames at 10 fps
-S-link-kontakti-1x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1394 TotalTime: 139
+REC splash-link-kontakti-1x: FRAMES: 39 frames, 39 timestamps, 0.00–5.83 s
+S-link-kontakti-1x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1305 TotalTime: 130
 S-link-kontakti-1x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: 
-SPLASH splash-link-kontakti-1x: 56 frames; splash-like frames 23–35 (1.20 s on screen); the exit from 3.50 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 235, 235, 237, 237, 237, 237]; FLASH: none
-SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5071 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5071 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 121, 5071 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 121, 5071 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 121, 5071 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 121, 5071 px)]
+SPLASH splash-link-kontakti-1x: 39 frames; splash-like frames 11–18 (1.00 s on screen); the exit from 3.33 s; frames in the 320 ms flight window: 5; luminance there [240, 235, 235, 236, 237]; FLASH: none
+SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5215 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5215 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 121, 5215 px)] | 3-75pct@+0.181s [bg 247, DARK icons (mean 121, 5215 px)] | 4-landed@+0.253s [bg 247, DARK icons (mean 121, 5215 px)] | 5-after@+0.887s [bg 247, DARK icons (mean 121, 5215 px)]
 S-link-kontakti-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-kontakti-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-link-kontakti-5x: FRAMES: 65 recorded frames (0.00–15.50 s) → 156 frames at 10 fps
-S-link-kontakti-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1355 TotalTime: 135
+REC splash-link-kontakti-5x: FRAMES: 34 frames, 52 timestamps, 0.00–15.55 s
+S-link-kontakti-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1429 TotalTime: 142
 S-link-kontakti-5x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: 
-SPLASH splash-link-kontakti-5x: no splash-like frame found (156 frames); luminance [141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 194, 209, 229, 237, 237, 236, 239, 235, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 231]
+SPLASH splash-link-kontakti-5x: no splash-like frame found (34 frames); luminance [141, 141, 141, 141, 141, 184, 230, 233, 232, 232, 232, 232]
 S-link-kontakti-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-events-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-link-events-5x: FRAMES: 73 recorded frames (0.00–15.61 s) → 157 frames at 10 fps
-S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1597 TotalTime: 1597 WaitTime: 16
+REC splash-link-events-5x: FRAMES: 71 frames, 79 timestamps, 0.00–15.59 s
+S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1397 TotalTime: 1397 WaitTime: 14
 S-link-events-5x then: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; bars: 
-SPLASH splash-link-events-5x: 157 frames; splash-like frames 42–43 (0.10 s on screen); the exit from 4.30 s; frames in the 1600 ms flight window: 21; luminance there [233, 233, 237, 236, 236, 236, 234, 234, 234, 234, 234, 234, 234, 234, 234, 235, 234, 234, 232, 232, 229]; FLASH: none
-SPLASH splash-link-events-5x picks: 0-splash@+0.000s [bg 149, LIGHT icons (mean 246, 4269 px)] | 1-25pct@+0.400s [bg 200, LIGHT icons (mean 252, 3363 px)] | 2-50pct@+0.800s [bg 247, no icons found] | 3-75pct@+1.200s [bg 247, no icons found] | 4-landed@+1.600s [bg 247, no icons found] | 5-after@+2.200s [bg 247, no icons found]
+SPLASH splash-link-events-5x: 71 frames; splash-like frames 21–22 (0.12 s on screen); the exit from 4.38 s; frames in the 1600 ms flight window: 14; luminance there [238, 236, 234, 234, 234, 234, 234, 234, 234, 234, 235, 235, 234, 232]; FLASH: none
+SPLASH splash-link-events-5x picks: 0-splash@+0.000s [bg 200, LIGHT icons (mean 252, 3476 px)] | 1-25pct@+0.327s [bg 247, DARK icons (mean 199, 19256 px)] | 2-50pct@+0.722s [bg 247, no icons found] | 3-75pct@+1.071s [bg 247, no icons found] | 4-landed@+1.486s [bg 247, no icons found] | 5-after@+2.078s [bg 247, no icons found]
 S-link-events-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-R. Reduced motion
-REC splash-reduced: FRAMES: 15 recorded frames (0.00–3.49 s) → 36 frames at 10 fps
-SPLASH splash-reduced: 36 frames; splash-like frames 16–26 (1.00 s on screen); the exit from 2.60 s; frames in the 320 ms flight window: 8; luminance there [234, 234, 227, 227, 227, 169, 169, 169]; FLASH: none
-SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 120, 5066 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 120, 5066 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 120, 5071 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 120, 5071 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 120, 5071 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 120, 5071 px)]
+REC splash-reduced: FRAMES: 16 frames, 16 timestamps, 0.00–3.55 s
+SPLASH splash-reduced: 16 frames; splash-like frames 3–9 (0.87 s on screen); the exit from 2.58 s; frames in the 320 ms flight window: 5; luminance there [235, 234, 227, 169, 169]; FLASH: none
+SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5074 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5074 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 121, 5074 px)] | 3-75pct@+0.212s [bg 247, DARK icons (mean 121, 5079 px)] | 4-landed@+0.212s [bg 247, DARK icons (mean 121, 5079 px)] | 5-after@+0.853s [bg 247, DARK icons (mean 121, 5079 px)]
 S-R: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE on: low_power=1; mIsPowered=false mLowPowerModeEnabled=true 
 ## S-powersave-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-powersave-1x: FRAMES: 23 recorded frames (0.00–4.60 s) → 47 frames at 10 fps
-S-powersave-1x launch: Status: ok TotalTime: 944 WaitTime: 953 
+REC splash-powersave-1x: FRAMES: 22 frames, 22 timestamps, 0.00–4.46 s
+S-powersave-1x launch: Status: ok TotalTime: 911 WaitTime: 921 
 S-powersave-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-1x: 47 frames; splash-like frames 17–26 (0.90 s on screen); the exit from 2.60 s; frames in the 320 ms flight window: 8; luminance there [227, 227, 224, 224, 165, 165, 164, 164]; FLASH: none
-SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5008 px)] | 1-25pct@+0.000s [bg 76, LIGHT icons (mean 210, 5008 px)] | 2-50pct@+0.100s [bg 76, LIGHT icons (mean 210, 5008 px)] | 3-75pct@+0.200s [bg 76, LIGHT icons (mean 210, 5008 px)] | 4-landed@+0.300s [bg 76, LIGHT icons (mean 210, 5008 px)] | 5-after@+0.900s [bg 76, LIGHT icons (mean 210, 5008 px)]
+SPLASH splash-powersave-1x: 22 frames; splash-like frames 3–8 (0.76 s on screen); the exit from 2.47 s; frames in the 320 ms flight window: 3; luminance there [227, 224, 165]; FLASH: none
+SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 1-25pct@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 2-50pct@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 3-75pct@+0.196s [bg 76, LIGHT icons (mean 210, 5017 px)] | 4-landed@+0.196s [bg 76, LIGHT icons (mean 210, 5017 px)] | 5-after@+0.843s [bg 76, LIGHT icons (mean 210, 5017 px)]
 S-powersave-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-powersave-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-powersave-5x: FRAMES: 86 recorded frames (0.00–13.86 s) → 139 frames at 10 fps
-S-powersave-5x launch: Status: ok TotalTime: 965 WaitTime: 988 
+REC splash-powersave-5x: FRAMES: 45 frames, 82 timestamps, 0.00–13.32 s
+S-powersave-5x launch: Status: ok TotalTime: 855 WaitTime: 868 
 S-powersave-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-5x: 139 frames; splash-like frames 17–27 (1.00 s on screen); the exit from 2.70 s; frames in the 1600 ms flight window: 21; luminance there [227, 227, 224, 224, 166, 166, 165, 170, 170, 181, 183, 183, 182, 182, 181, 181, 181, 181, 180, 180, 180]; FLASH: none
-SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5008 px)] | 1-25pct@+0.400s [bg 76, LIGHT icons (mean 210, 5008 px)] | 2-50pct@+0.800s [bg 76, LIGHT icons (mean 210, 5008 px)] | 3-75pct@+1.200s [bg 76, LIGHT icons (mean 210, 5008 px)] | 4-landed@+1.600s [bg 76, LIGHT icons (mean 210, 5008 px)] | 5-after@+2.200s [bg 76, LIGHT icons (mean 210, 5008 px)]
+SPLASH splash-powersave-5x: 45 frames; splash-like frames 3–8 (0.70 s on screen); the exit from 2.45 s; frames in the 1600 ms flight window: 14; luminance there [227, 227, 224, 166, 166, 166, 165, 176, 182, 182, 181, 181, 181, 180]; FLASH: none
+SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 1-25pct@+0.158s [bg 76, LIGHT icons (mean 210, 5017 px)] | 2-50pct@+0.774s [bg 76, LIGHT icons (mean 210, 5017 px)] | 3-75pct@+1.178s [bg 76, LIGHT icons (mean 210, 5017 px)] | 4-landed@+1.593s [bg 76, LIGHT icons (mean 210, 5017 px)] | 5-after@+2.134s [bg 76, LIGHT icons (mean 210, 5017 px)]
 S-powersave-5x: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE off: low_power=0; mIsPowered=true mLowPowerModeEnabled=false 
 ## S-night-light-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-night-light-5x: FRAMES: 115 recorded frames (0.00–16.82 s) → 169 frames at 10 fps
-S-night-light-5x launch: Status: ok TotalTime: 1298 WaitTime: 1304 
+REC splash-night-light-5x: FRAMES: 115 frames, 115 timestamps, 0.00–16.83 s
+S-night-light-5x launch: Status: ok TotalTime: 1311 WaitTime: 1326 
 S-night-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-night-light-5x: no splash-like frame found (169 frames); luminance [141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 143, 200, 200, 202, 190, 189, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 184, 182, 175, 174, 175, 175, 176, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177]
+SPLASH splash-night-light-5x: no splash-like frame found (115 frames); luminance [141, 141, 141, 141, 141, 141, 192, 194, 189, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 185, 178, 174, 175, 176, 176, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177]
 S-night-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w32s_26 (API 26, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
@@ -106,27 +106,29 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 19 in sheets/
+contact sheets: 14 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 17 | Първи кадър: медиана 1202 мс, последен 1152 мс | Пълно показване: медиана 1527 мс, последно 1595 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 17" text="Първи кадър: медиана 1202 мс, последен 1152 мс" text="Пълно показване: медиана 1527 мс, последно 1595 мс" text="Няма записани грешки." content-desc="Назад
-APP W/E lines (pids ['5334', '6148', '6261', '6480', '6736', '7049', '7539', '7683', '7902', '8451', '8589', '8816', '9084', '9321', '9475', '9660', '10177']): 75 in 6 groups
-      19  E/eglCodecCommon: glUtilsParamSize: unknow param #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 17 | Първи кадър: медиана 1098 мс, последен 1076 мс | Пълно показване: медиана 1378 мс, последно 1378 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 17" text="Първи кадър: медиана 1098 мс, последен 1076 мс" text="Пълно показване: медиана 1378 мс, последно 1378 мс" text="Няма записани грешки." content-desc="Назад
+APP W/E lines (pids ['4912', '5980', '6094', '6253', '6488', '6780', '7268', '7405', '7634', '8183', '8327', '8558', '8810', '9057', '9214', '9394', '9905']): 79 in 8 groups
+      21  E/eglCodecCommon: glUtilsParamSize: unknow param #
       17  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
       17  E/ResourceType: Style contains key with bad entry: #
       17  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        4  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#c#a#-ba#-#bc-#-a#c#a#, generation=#)
-contact sheets: 20 in sheets/
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#f#a#-#d-#-a#-#d#ad#f#e#, generation=#)
+       1  W/zygote64: Long wait of #.#ms for Thread[#,tid=#,Native,Thread*=#,peer=#,"Jit thread pool worker thread #"] suspension!
+       1  W/zygote64: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void sun.nio.fs.UnixFileSystem.<init>(sun
+contact sheets: 15 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5334', '6148', '6261', '6480', '6736', '7049', '7539', '7683', '7902', '8451', '8589', '8816', '9084', '9321', '9475', '9660', '10177']
+app pids seen: ['4912', '5980', '6094', '6253', '6488', '6780', '7268', '7405', '7634', '8183', '8327', '8558', '8810', '9057', '9214', '9394', '9905']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 18
-   skipped-frames events=18 max=59 total=751
+== Skipped: 16
+   skipped-frames events=16 max=55 total=644
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)

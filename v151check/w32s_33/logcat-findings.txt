@@ -1,63 +1,63 @@
-app pids seen: ['5286', '6552', '6989', '7760', '8121', '8731', '8954', '9137', '9381', '9769', '9993', '10258', '10526', '10778', '10994', '11223', '11823']
+app pids seen: ['6278', '7482', '7729', '7966', '8225', '8556', '8799', '8982', '9262', '9570', '9911', '10226', '10533', '10799', '11017', '11256', '11935']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 77
-   skipped-frames events=77 max=298 total=5842
-   12-16 21:04:57.959  5286  5286 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:00.433  5286  5286 I Choreographer: Skipped 140 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:02.087  5286  5286 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:02.854  5286  5286 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:04.652  5286  5286 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:14.493  5286  5286 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:15.276  5286  5286 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:16.987  5286  5286 I Choreographer: Skipped 71 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:42.184  5286  5286 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
-   12-16 21:05:56.903  5286  5286 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
-   12-16 21:06:07.214  6552  6552 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
-   12-16 21:06:08.364  6552  6552 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
-== Davey: 136
-   davey events=136 max=6511ms median=1033ms
-   12-16 21:05:02.055  5286  5302 I OpenGLRenderer: Davey! duration=3796ms; Flags=1, FrameTimelineVsyncId=6205, IntendedVsync=109544052667, Vsync=110627385957, InputEventId=0, HandleInputStart=110643503751, AnimationStart=110643504895, Perform
-   12-16 21:05:02.055  5286  5302 I OpenGLRenderer: Davey! duration=931ms; Flags=0, FrameTimelineVsyncId=6730, IntendedVsync=113127391384, Vsync=113127391384, InputEventId=0, HandleInputStart=113130864955, AnimationStart=113130865356, PerformT
-   12-16 21:05:02.831  5286  5302 I OpenGLRenderer: Davey! duration=1258ms; Flags=0, FrameTimelineVsyncId=6742, IntendedVsync=113144058049, Vsync=113410724689, InputEventId=0, HandleInputStart=113421303890, AnimationStart=113421304403, Perform
-   12-16 21:05:03.316  5286  5302 I OpenGLRenderer: Davey! duration=1585ms; Flags=0, FrameTimelineVsyncId=6768, IntendedVsync=113427385845, Vsync=113910719159, InputEventId=0, HandleInputStart=113910912372, AnimationStart=113910912939, Perform
-   12-16 21:05:03.444  5286  5302 I OpenGLRenderer: Davey! duration=1362ms; Flags=0, FrameTimelineVsyncId=6820, IntendedVsync=113927385825, Vsync=114760719125, InputEventId=0, HandleInputStart=114771141910, AnimationStart=114771142778, Perform
-   12-16 21:05:03.589  5286  5302 I OpenGLRenderer: Davey! duration=1007ms; Flags=0, FrameTimelineVsyncId=6900, IntendedVsync=114777396886, Vsync=115527396766, InputEventId=0, HandleInputStart=115538339377, AnimationStart=115538339989, Perform
-   12-16 21:05:04.602  5286  5298 I OpenGLRenderer: Davey! duration=957ms; Flags=0, FrameTimelineVsyncId=7026, IntendedVsync=116110719071, Vsync=116127385737, InputEventId=0, HandleInputStart=116130855509, AnimationStart=116130856040, PerformT
-   12-16 21:05:04.880  5286  5298 I OpenGLRenderer: Davey! duration=1148ms; Flags=0, FrameTimelineVsyncId=7035, IntendedVsync=116144052403, Vsync=116277385731, InputEventId=0, HandleInputStart=116283636326, AnimationStart=116283637154, Perform
-   12-16 21:05:05.312  5286  5302 I OpenGLRenderer: Davey! duration=808ms; Flags=0, FrameTimelineVsyncId=7051, IntendedVsync=116294052397, Vsync=116594052385, InputEventId=0, HandleInputStart=116605324785, AnimationStart=116605325404, PerformT
-   12-16 21:05:05.535  5286  5302 I OpenGLRenderer: Davey! duration=1025ms; Flags=0, FrameTimelineVsyncId=7077, IntendedVsync=116610719051, Vsync=117327385689, InputEventId=0, HandleInputStart=117336511456, AnimationStart=117336512324, Perform
-   12-16 21:05:15.360  5286  5298 I OpenGLRenderer: Davey! duration=1878ms; Flags=0, FrameTimelineVsyncId=7895, IntendedVsync=125810718683, Vsync=126027385341, InputEventId=0, HandleInputStart=126037322800, AnimationStart=126037323248, Perform
-   12-16 21:05:15.478  5286  5298 I OpenGLRenderer: Davey! duration=1637ms; Flags=0, FrameTimelineVsyncId=7923, IntendedVsync=126044052007, Vsync=127160718629, InputEventId=0, HandleInputStart=127177208869, AnimationStart=127177209266, Perform
+== Skipped: 41
+   skipped-frames events=41 max=195 total=2618
+   12-16 20:35:29.477  6278  6278 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-16 20:35:30.800  6278  6278 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+   12-16 20:35:31.928  6278  6278 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-16 20:35:32.926  6278  6278 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-16 20:36:25.264  7482  7482 I Choreographer: Skipped 87 frames!  The application may be doing too much work on its main thread.
+   12-16 20:36:51.571  7729  7729 I Choreographer: Skipped 81 frames!  The application may be doing too much work on its main thread.
+   12-16 20:37:22.441  7966  7966 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-16 20:37:24.333  7966  7966 I Choreographer: Skipped 111 frames!  The application may be doing too much work on its main thread.
+   12-16 20:37:46.160  8225  8225 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-16 20:37:46.811  8225  8225 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-16 20:37:48.242  8225  8225 I Choreographer: Skipped 84 frames!  The application may be doing too much work on its main thread.
+   12-16 20:37:51.047  8225  8225 I Choreographer: Skipped 120 frames!  The application may be doing too much work on its main thread.
+== Davey: 57
+   davey events=57 max=3931ms median=1371ms
+   12-16 20:35:31.165  6278  6310 I OpenGLRenderer: Davey! duration=2206ms; Flags=1, FrameTimelineVsyncId=6601, IntendedVsync=80386458188, Vsync=81086458160, InputEventId=0, HandleInputStart=81091634635, AnimationStart=81091635256, PerformTrav
+   12-16 20:35:32.097  6278  6366 I OpenGLRenderer: Davey! duration=737ms; Flags=0, FrameTimelineVsyncId=6968, IntendedVsync=82836458090, Vsync=83536458062, InputEventId=0, HandleInputStart=83542283867, AnimationStart=83542284708, PerformTrave
+   12-16 20:36:25.201  7482  7497 I OpenGLRenderer: Davey! duration=1633ms; Flags=1, FrameTimelineVsyncId=13735, IntendedVsync=135003122670, Vsync=135319789324, InputEventId=0, HandleInputStart=135334352695, AnimationStart=135334353015, Perfor
+   12-16 20:36:25.484  7482  7496 I OpenGLRenderer: Davey! duration=1661ms; Flags=0, FrameTimelineVsyncId=13813, IntendedVsync=135419789320, Vsync=136869789262, InputEventId=0, HandleInputStart=136878106747, AnimationStart=136878107629, Perfor
+   12-16 20:36:26.338  7482  7497 I OpenGLRenderer: Davey! duration=814ms; Flags=0, FrameTimelineVsyncId=14281, IntendedVsync=136886455928, Vsync=137136455918, InputEventId=0, HandleInputStart=137153013572, AnimationStart=137153014423, Perform
+   12-16 20:36:51.595  7729  7742 I OpenGLRenderer: Davey! duration=1588ms; Flags=1, FrameTimelineVsyncId=18422, IntendedVsync=161486454944, Vsync=161753121600, InputEventId=0, HandleInputStart=161762441744, AnimationStart=161762442575, Perfor
+   12-16 20:36:51.903  7729  7741 I OpenGLRenderer: Davey! duration=1565ms; Flags=0, FrameTimelineVsyncId=18517, IntendedVsync=161819788264, Vsync=163169788210, InputEventId=0, HandleInputStart=163185439298, AnimationStart=163185439729, Perfor
+   12-16 20:36:52.522  7729  7743 I OpenGLRenderer: Davey! duration=819ms; Flags=0, FrameTimelineVsyncId=19018, IntendedVsync=163186454876, Vsync=163386454868, InputEventId=0, HandleInputStart=163391116659, AnimationStart=163391118312, Perform
+   12-16 20:37:24.500  7966  7980 I OpenGLRenderer: Davey! duration=2567ms; Flags=1, FrameTimelineVsyncId=23476, IntendedVsync=193353120336, Vsync=194053120308, InputEventId=0, HandleInputStart=194054999766, AnimationStart=194055000567, Perfor
+   12-16 20:37:24.768  7966  7978 I OpenGLRenderer: Davey! duration=1993ms; Flags=0, FrameTimelineVsyncId=23641, IntendedVsync=194086453640, Vsync=195936453566, InputEventId=0, HandleInputStart=195948226141, AnimationStart=195948226752, Perfor
+   12-16 20:37:25.388  7966  7980 I OpenGLRenderer: Davey! duration=754ms; Flags=0, FrameTimelineVsyncId=23887, IntendedVsync=195953125779, Vsync=196236459084, InputEventId=0, HandleInputStart=196247125485, AnimationStart=196247126346, Perform
+   12-16 20:37:48.400  8225  8242 I OpenGLRenderer: Davey! duration=2086ms; Flags=1, FrameTimelineVsyncId=27602, IntendedVsync=217786458234, Vsync=218419791504, InputEventId=0, HandleInputStart=218425599511, AnimationStart=218425599932, Perfor
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-16 21:04:54.677  5244  5244 I PERFCHECK: w30c
-   12-16 21:04:55.269  5272  5272 I PERFCHECK: section: W. First launch and warm-up
-   12-16 21:07:22.239  7668  7668 I PERFCHECK: section: S-light-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
-   12-16 21:07:22.263  7671  7671 I PERFCHECK: splash-light-1x
-   12-16 21:07:59.348  8020  8020 I PERFCHECK: section: S-light-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
-   12-16 21:07:59.371  8023  8023 I PERFCHECK: splash-light-5x
-   12-16 21:08:50.511  8673  8673 I PERFCHECK: section: S-light-1x-b. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
-   12-16 21:08:50.530  8676  8676 I PERFCHECK: splash-light-1x-b
-   12-16 21:09:23.084  8890  8890 I PERFCHECK: section: S-D. Dark theme
-   12-16 21:09:57.174  9078  9078 I PERFCHECK: section: S-dark-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night yes
-   12-16 21:09:57.267  9081  9081 I PERFCHECK: splash-dark-1x
-   12-16 21:10:30.942  9321  9321 I PERFCHECK: section: S-dark-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night yes
-   12-16 21:10:30.960  9324  9324 I PERFCHECK: splash-dark-5x
-   12-16 21:11:48.415  9936  9936 I PERFCHECK: section: S-link-kontakti-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
-   12-16 21:11:48.485  9939  9939 I PERFCHECK: splash-link-kontakti-1x
-   12-16 21:12:16.965 10179 10179 I PERFCHECK: section: S-link-kontakti-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
-   12-16 21:12:16.992 10181 10181 I PERFCHECK: splash-link-kontakti-5x
-   12-16 21:12:52.845 10445 10445 I PERFCHECK: section: S-link-events-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
-   12-16 21:12:52.911 10448 10448 I PERFCHECK: splash-link-events-5x
-   12-16 21:13:23.340 10719 10719 I PERFCHECK: section: S-R. Reduced motion
-   12-16 21:13:23.359 10722 10722 I PERFCHECK: sred
-   12-16 21:13:40.672 10934 10934 I PERFCHECK: section: S-powersave-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
-   12-16 21:13:40.708 10937 10937 I PERFCHECK: splash-powersave-1x
-   12-16 21:14:04.111 11163 11163 I PERFCHECK: section: S-powersave-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
-   12-16 21:14:04.129 11166 11166 I PERFCHECK: splash-powersave-5x
-   12-16 21:15:22.728 11763 11763 I PERFCHECK: section: S-night-light-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
-   12-16 21:15:22.747 11766 11766 I PERFCHECK: splash-night-light-5x
-   12-16 21:16:38.537 12304 12304 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-16 21:16:42.490 12319 12319 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-16 20:35:27.064  6264  6264 I PERFCHECK: w30c
+   12-16 20:35:27.628  6272  6272 I PERFCHECK: section: W. First launch and warm-up
+   12-16 20:37:16.861  7907  7907 I PERFCHECK: section: S-light-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
+   12-16 20:37:16.872  7910  7910 I PERFCHECK: splash-light-1x
+   12-16 20:37:40.174  8158  8158 I PERFCHECK: section: S-light-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
+   12-16 20:37:40.227  8162  8162 I PERFCHECK: splash-light-5x
+   12-16 20:38:15.953  8500  8500 I PERFCHECK: section: S-light-1x-b. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
+   12-16 20:38:15.999  8503  8503 I PERFCHECK: splash-light-1x-b
+   12-16 20:38:39.563  8736  8736 I PERFCHECK: section: S-D. Dark theme
+   12-16 20:39:10.945  8926  8926 I PERFCHECK: section: S-dark-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night yes
+   12-16 20:39:10.981  8929  8929 I PERFCHECK: splash-dark-1x
+   12-16 20:39:40.063  9192  9192 I PERFCHECK: section: S-dark-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night yes
+   12-16 20:39:40.108  9195  9195 I PERFCHECK: splash-dark-5x
+   12-16 20:40:43.120  9852  9852 I PERFCHECK: section: S-link-kontakti-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
+   12-16 20:40:43.141  9855  9855 I PERFCHECK: splash-link-kontakti-1x
+   12-16 20:41:07.596 10159 10159 I PERFCHECK: section: S-link-kontakti-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
+   12-16 20:41:07.625 10162 10162 I PERFCHECK: splash-link-kontakti-5x
+   12-16 20:41:40.951 10464 10464 I PERFCHECK: section: S-link-events-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
+   12-16 20:41:40.985 10467 10467 I PERFCHECK: splash-link-events-5x
+   12-16 20:42:08.030 10738 10738 I PERFCHECK: section: S-R. Reduced motion
+   12-16 20:42:08.041 10741 10741 I PERFCHECK: sred
+   12-16 20:42:23.769 10959 10959 I PERFCHECK: section: S-powersave-1x. Cold start with the screen recorded 1.2.51, API 33, animator scale 1, night no
+   12-16 20:42:23.808 10962 10962 I PERFCHECK: splash-powersave-1x
+   12-16 20:42:43.688 11195 11195 I PERFCHECK: section: S-powersave-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
+   12-16 20:42:43.730 11198 11198 I PERFCHECK: splash-powersave-5x
+   12-16 20:43:52.254 11868 11868 I PERFCHECK: section: S-night-light-5x. Cold start with the screen recorded 1.2.51, API 33, animator scale 5, night no
+   12-16 20:43:52.265 11871 11871 I PERFCHECK: splash-night-light-5x
+   12-16 20:45:02.732 12391 12391 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-16 20:45:06.457 12405 12405 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

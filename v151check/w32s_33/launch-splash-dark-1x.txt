@@ -1,1 +1,1 @@
-Status: ok LaunchState: COLD TotalTime: 2426 WaitTime: 2428 
+Status: ok LaunchState: COLD TotalTime: 1694 WaitTime: 1695 

@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4325', '5243', '5648', '5971', '6051', '6123', '6261', '6338', '6429', '6499', '6581', '6682', '6753', '6826', '7080', '7383', '7569', '7657', '7729', '7801', '7875', '7947', '8044', '8116', '8188', '8259', '8348', '8420', '8655', '8961', '9098', '9169', '9240', '9311', '9381', '9451', '9545', '9619', '9689', '9761', '9833', '9902', '10134', '10416', '10564', '10634', '10701', '10770', '10841', '10910', '11002', '11085', '11153', '11222', '11295', '11385']): 3123 in 42 groups
+     956  W/Codec2Client: query -- param skipped: index = #.
+     668  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     298  W/HWUI: Image decoding logging dropped!
+     239  E/MediaCodec: Media Quality Service not found.
+     239  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     239  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      56  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      56  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      56  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      56  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      56  W/HWUI: Unknown dataspace #
+      56  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      56  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       9  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#c#
+       8  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@#a#e#
+       6  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@a#f#fc
+       6  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@#d#ef
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#ff#e
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#d
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@#da
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@bfb#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@cf#a#f#
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object l#.t(java.lang.Object)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@a#b#ce
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@#d#b
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@f#fd#c
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#fc#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#fca#f
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@#ac#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-#-#-ad#-#aa#ee#c#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@#accec#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=h#@#b#e#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#a#b-ac#-#e#-#aa-eb#f#ac#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#dec-d#f-#c#-b#-#d#ef#d#b#, generation=#)

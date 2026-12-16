@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4296', '5356', '17087']): 2119 in 42 groups
+     739  W/Codec2Client: query -- param skipped: index = #.
+     528  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     188  E/MediaCodec: Media Quality Service not found.
+     188  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     188  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+     179  W/HWUI: Image decoding logging dropped!
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      11  W/AMessage: failed to deliver message as target handler # is gone.
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#d#a#
+       7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#f
+       3  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       3  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       3  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Unknown dataspace #
+       3  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#b#ed#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#a#d#
+       2  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/g.chyavorec.app: Missing inline cache for void u#.u()
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#a-#-#f#-#-d#aca#ab#, generation=#)
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
+       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       1  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       1  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@dc#d
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#a#b#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#cf#afc
+       1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#b#e
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object fr.t(java.lang.Object)
+       1  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>

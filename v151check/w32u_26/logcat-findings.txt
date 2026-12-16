@@ -1,0 +1,25 @@
+app pids seen: ['5548', '7728', '9537']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=33 total=128
+   12-16 20:24:39.589  5548  5548 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-16 20:28:21.993  7728  7728 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-16 20:32:08.957  9537  9537 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-16 20:32:09.519  9537  9537 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-16 20:24:33.425  5054  5054 I PERFCHECK: w30c
+   12-16 20:24:34.037  5153  5153 I PERFCHECK: section: U0. Install 1.2.50 1.2.50 10f56a2 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh
+   12-16 20:24:59.507  5762  5762 I PERFCHECK: section: W. First launch and warm-up
+   12-16 20:25:27.626  5914  5914 I PERFCHECK: section: U1. On 1.2.50: bells on Игнажден and Силивистри; „Искам да прочета“ on two books; palette Шевица
+   12-16 20:28:13.180  1632  4765 I ActivityManager: Killing 5548:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-16 20:28:15.632  7618  7618 I PERFCHECK: section: U2. adb install -r of 1.2.51 over 1.2.50, then the first launch
+   12-16 20:28:15.644  7621  7621 I PERFCHECK: upd-pre
+   12-16 20:28:20.359  7699  7699 I PERFCHECK: upd-first
+   12-16 20:29:21.002  8043  8043 I PERFCHECK: section: U3. After the update: the bells, „Искам да прочета“, the palette, every tab
+   12-16 20:32:02.209  1632  4424 I ActivityManager: Killing 7728:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-16 20:32:03.781  9514  9514 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-16 20:32:08.157  9529  9529 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

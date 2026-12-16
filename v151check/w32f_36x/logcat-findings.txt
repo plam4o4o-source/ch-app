@@ -1,0 +1,128 @@
+app pids seen: ['4249']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 39
+   skipped-frames events=39 max=63 total=1492
+   12-16 20:24:53.072  4249  4249 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-16 20:24:54.076  4249  4249 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-16 20:24:55.477  4249  4249 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-16 20:25:04.048  4249  4249 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-16 20:25:04.706  4249  4249 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-16 20:28:24.435  4249  4249 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-16 20:28:25.693  4249  4249 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-16 20:28:37.561  4249  4249 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-16 20:30:07.304  4249  4249 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-16 20:47:50.750  4249  4249 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-16 20:47:58.277  4249  4249 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-16 20:48:04.058  4249  4249 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 128
+   davey events=128 max=1776ms median=842ms
+   12-16 20:24:52.625  4249  4257 I HWUI    : Davey! duration=906ms; Flags=1, FrameTimelineVsyncId=7344, IntendedVsync=98318684862, Vsync=98452018190, InputEventId=0, HandleInputStart=98454019395, AnimationStart=98454019827, PerformTraversalsS
+   12-16 20:24:53.182  4249  4257 I HWUI    : Davey! duration=815ms; Flags=0, FrameTimelineVsyncId=7410, IntendedVsync=99102018164, Vsync=99102018164, InputEventId=0, HandleInputStart=99102175448, AnimationStart=99102175933, PerformTraversalsS
+   12-16 20:24:54.092  4249  4329 I HWUI    : Davey! duration=1363ms; Flags=0, FrameTimelineVsyncId=7424, IntendedVsync=99135351496, Vsync=99802018136, InputEventId=0, HandleInputStart=99811204539, AnimationStart=99811205342, PerformTraversals
+   12-16 20:24:55.517  4249  4329 I HWUI    : Davey! duration=738ms; Flags=0, FrameTimelineVsyncId=7580, IntendedVsync=101018684754, Vsync=101052018086, InputEventId=0, HandleInputStart=101067560432, AnimationStart=101067560759, PerformTravers
+   12-16 20:24:55.517  4249  4329 I HWUI    : Davey! duration=914ms; Flags=0, FrameTimelineVsyncId=7602, IntendedVsync=101068684752, Vsync=101235351412, InputEventId=0, HandleInputStart=101245632493, AnimationStart=101245633156, PerformTravers
+   12-16 20:24:56.255  4249  4329 I HWUI    : Davey! duration=802ms; Flags=0, FrameTimelineVsyncId=7647, IntendedVsync=101252018078, Vsync=101468684736, InputEventId=0, HandleInputStart=101485030270, AnimationStart=101485030768, PerformTravers
+   12-16 20:24:56.259  4249  4329 I HWUI    : Davey! duration=1182ms; Flags=0, FrameTimelineVsyncId=7687, IntendedVsync=101485351402, Vsync=102202018040, InputEventId=0, HandleInputStart=102214427529, AnimationStart=102214428180, PerformTraver
+   12-16 20:25:04.455  4249  4337 I HWUI    : Davey! duration=1332ms; Flags=0, FrameTimelineVsyncId=8524, IntendedVsync=109752017738, Vsync=109952017730, InputEventId=0, HandleInputStart=109968172971, AnimationStart=109968173414, PerformTraver
+   12-16 20:25:04.658  4249  4337 I HWUI    : Davey! duration=1041ms; Flags=0, FrameTimelineVsyncId=8553, IntendedVsync=109968684396, Vsync=110785351030, InputEventId=0, HandleInputStart=110785689472, AnimationStart=110785689824, PerformTraver
+   12-16 20:25:05.146  4249  4337 I HWUI    : Davey! duration=950ms; Flags=0, FrameTimelineVsyncId=8615, IntendedVsync=110852017694, Vsync=111435351004, InputEventId=0, HandleInputStart=111446032900, AnimationStart=111446034162, PerformTravers
+   12-16 20:25:26.919  4249  4337 I HWUI    : Davey! duration=738ms; Flags=0, FrameTimelineVsyncId=10979, IntendedVsync=132818683482, Vsync=133085350138, InputEventId=0, HandleInputStart=133094102751, AnimationStart=133094103802, PerformTraver
+   12-16 20:25:27.342  4249  4337 I HWUI    : Davey! duration=788ms; Flags=0, FrameTimelineVsyncId=11040, IntendedVsync=133235350132, Vsync=133585350118, InputEventId=0, HandleInputStart=133589451439, AnimationStart=133589452256, PerformTraver
+== NativeLink: 1
+   12-16 20:25:08.425  4249  4510 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-16 20:24:47.926  4202  4202 I PERFCHECK: w30c
+   12-16 20:24:48.638  4242  4242 I PERFCHECK: section: W. First launch and warm-up
+   12-16 20:25:46.111  5097  5097 I PERFCHECK: section: NH-fn. Начало: greeting, quick actions, then to the end 1.2.51, 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   12-16 20:25:46.142  5100  5100 I PERFCHECK: nh-fn
+   12-16 20:26:52.623  6051  6051 I PERFCHECK: section: NQ-fn. Quick actions on Начало → where they lead 1.2.51
+   12-16 20:26:52.640  6054  6054 I PERFCHECK: nq-fn
+   12-16 20:30:30.740  7650  7650 I PERFCHECK: section: NA-fn. „За читалището“ story 1.2.51
+   12-16 20:30:30.755  7653  7653 I PERFCHECK: na-fn
+   12-16 20:34:12.370  9050  9050 I PERFCHECK: section: NP-fn. The four palettes in Settings 1.2.51, 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   12-16 20:34:12.384  9053  9053 I PERFCHECK: np-fn
+   12-16 20:35:40.571  9699  9699 I PERFCHECK: section: NT-fn. The reading thread: the longest news article and the site page /history 1.2.51
+   12-16 20:35:40.586  9702  9702 I PERFCHECK: nt-fn
+   12-16 20:38:19.993 10453 10453 I PERFCHECK: section: NN-fn. Settings › Известия
+   12-16 20:38:20.008 10456 10456 I PERFCHECK: nn-fn
+   12-16 20:39:17.717 10863 10863 I PERFCHECK: section: NB-fn. „За приложението“: the bottom with the creator logo and phdigital.eu; the link 1.2.51
+   12-16 20:39:17.732 10866 10866 I PERFCHECK: nb-fn
+   12-16 20:40:23.564 11276 11276 I PERFCHECK: nb-link-fn
+   12-16 20:40:44.575 11507 11507 I PERFCHECK: section: F0. Tabs: Начало, Каталог, Моето, Новини, Още 1.2.51
+   12-16 20:42:31.757 12300 12300 I PERFCHECK: section: F1. Crawl: every tappable target on Начало, Моето guest, Новини and Още — where it leads, then back 1.2.51
+   12-16 20:42:47.423 12403 12403 I PERFCHECK: cr
+   12-16 20:43:17.579 12609 12609 I PERFCHECK: cr
+   12-16 20:43:48.036 12844 12844 I PERFCHECK: cr
+   12-16 20:44:12.178 13002 13002 I PERFCHECK: cr
+   12-16 20:44:32.690 13145 13145 I PERFCHECK: cr
+   12-16 20:44:56.338 13327 13327 I PERFCHECK: cr
+   12-16 20:45:20.082 13498 13498 I PERFCHECK: cr
+   12-16 20:45:43.488 13655 13655 I PERFCHECK: cr
+   12-16 20:46:07.680 13822 13822 I PERFCHECK: cr
+   12-16 20:46:32.953 13983 13983 I PERFCHECK: cr
+   12-16 20:46:58.393 14152 14152 I PERFCHECK: cr
+   12-16 20:47:24.728 14311 14311 I PERFCHECK: cr
+   12-16 20:47:52.754 14537 14537 I PERFCHECK: cr
+   12-16 20:48:28.465 14730 14730 I PERFCHECK: cr
+   12-16 20:48:59.521 14924 14924 I PERFCHECK: cr
+   12-16 20:49:26.756 15096 15096 I PERFCHECK: cr
+   12-16 20:49:51.407 15250 15250 I PERFCHECK: cr
+   12-16 20:50:19.130 15432 15432 I PERFCHECK: cr
+   12-16 20:50:44.463 15576 15576 I PERFCHECK: cr
+   12-16 20:51:13.166 15742 15742 I PERFCHECK: cr
+   12-16 20:51:42.401 15917 15917 I PERFCHECK: cr
+   12-16 20:52:11.849 16086 16086 I PERFCHECK: cr
+   12-16 20:52:45.933 16286 16286 I PERFCHECK: cr
+   12-16 20:53:17.996 16467 16467 I PERFCHECK: cr
+   12-16 20:53:50.828 16668 16668 I PERFCHECK: cr
+   12-16 20:54:24.535 16891 16891 I PERFCHECK: cr
+   12-16 20:54:48.266 17046 17046 I PERFCHECK: cr
+   12-16 20:55:11.637 17205 17205 I PERFCHECK: cr
+   12-16 20:55:35.059 17357 17357 I PERFCHECK: cr
+   12-16 20:56:01.099 17512 17512 I PERFCHECK: cr
+   12-16 20:56:27.279 17664 17664 I PERFCHECK: cr
+   12-16 20:56:54.663 17840 17840 I PERFCHECK: cr
+   12-16 20:57:20.930 18051 18051 I PERFCHECK: cr
+   12-16 20:57:46.641 18207 18207 I PERFCHECK: cr
+   12-16 20:58:07.236 18337 18337 I PERFCHECK: cr
+   12-16 20:58:30.847 18493 18493 I PERFCHECK: cr
+   12-16 20:58:54.413 18648 18648 I PERFCHECK: cr
+   12-16 20:59:18.288 18809 18809 I PERFCHECK: cr
+   12-16 20:59:41.669 18964 18964 I PERFCHECK: cr
+   12-16 21:00:05.563 19146 19146 I PERFCHECK: cr
+   12-16 21:00:29.091 19304 19304 I PERFCHECK: cr
+   12-16 21:00:52.234 19461 19461 I PERFCHECK: cr
+   12-16 21:01:19.725 19644 19644 I PERFCHECK: cr
+   12-16 21:01:44.810 19808 19808 I PERFCHECK: cr
+   12-16 21:02:10.035 19970 19970 I PERFCHECK: cr
+   12-16 21:02:35.344 20134 20134 I PERFCHECK: cr
+   12-16 21:03:00.782 20295 20295 I PERFCHECK: cr
+   12-16 21:03:26.047 20472 20472 I PERFCHECK: cr
+   12-16 21:04:28.067 20866 20866 I PERFCHECK: cr
+   12-16 21:04:47.324 21007 21007 I PERFCHECK: cr
+   12-16 21:05:07.207 21145 21145 I PERFCHECK: cr
+   12-16 21:05:27.021 21282 21282 I PERFCHECK: cr
+   12-16 21:05:46.602 21425 21425 I PERFCHECK: cr
+   12-16 21:05:55.219 21478 21478 I PERFCHECK: section: F2. Catalogue: Cyrillic search, clear, every sort order, filters 1.2.51
+   12-16 21:05:55.245 21483 21483 I PERFCHECK: section: F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
+   12-16 21:06:52.358 21867 21867 I PERFCHECK: section: C1. Catalogue: search, filter Само налични, sort, shelf view
+   12-16 21:09:40.544 22937 22937 I PERFCHECK: section: C2. Catalogue: shelf view, the alphabet scrubber tap / drag, grouped copies and a grouped book 1.2.51
+   12-16 21:09:40.559 22940 22940 I PERFCHECK: cat2
+   12-16 21:12:18.544 24067 24067 I PERFCHECK: section: B. Book page actions the hold is never tapped: details, „Искам да прочета“ on/off, share, more actions; a book off the shelf „Попитай“, „Кажи ми“; a grouped book 1.2.5
+   12-16 21:12:18.559 24070 24070 I PERFCHECK: book
+   12-16 21:14:26.903 24865 24865 I PERFCHECK: section: E. Events: the list month headers, „след N дни“, the calendar view, the next month, a leaf 1.2.51
+   12-16 21:14:26.918 24868 24868 I PERFCHECK: ev
+   12-16 21:15:42.957 25342 25342 I PERFCHECK: section: G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums 1.2.51
+   12-16 21:15:42.971 25345 25345 I PERFCHECK: gal
+   12-16 21:17:00.266 25901 25901 I PERFCHECK: section: M. Contacts, documents, settings rows, theme / language dialogs, notifications, messages 1.2.51
+   12-16 21:17:00.281 25904 25904 I PERFCHECK: misc
+   12-16 21:20:14.201 27174 27174 I PERFCHECK: section: 3e. „Стани член“ run 2, NO send tap: fields typed, kind adult → minor parent field → org org field → minor; light and dark
+   12-16 21:20:14.216 27177 27177 I PERFCHECK: join2
+   12-16 21:23:30.233 28401 28401 I PERFCHECK: section: SC. Scanner: manual entry of the ISBN-10 with X 080442957X 1.2.51
+   12-16 21:23:30.248 28404 28404 I PERFCHECK: scan
+   12-16 21:24:04.164 28637 28637 I PERFCHECK: section: 4. Global search on Home: the pill collapsed / expanded, quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+   12-16 21:24:04.178 28640 28640 I PERFCHECK: gs
+   12-16 21:27:09.562 29810 29810 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-16 21:27:20.224 29824 29824 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

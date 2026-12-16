@@ -1,0 +1,7 @@
+APP W/E lines (pids ['5548', '7728', '9537']): 15 in 6 groups
+       4  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       3  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       3  E/ResourceType: Style contains key with bad entry: #
+       3  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#d#-#-#d#-ae#-e#fa#f#bdd, generation=#)
+       1  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers

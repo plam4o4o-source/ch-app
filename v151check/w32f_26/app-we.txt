@@ -1,0 +1,41 @@
+APP W/E lines (pids ['5232']): 106 in 86 groups
+       6  E/ResourceType: Style contains key with bad entry: #
+       4  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+       4  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+       4  W/GoogleApiManager: The service for fk# is not available: xz#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message
+       2  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
+       2  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
+       2  W/BasicSecureTextField: 	at i#.a(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       2  W/BasicSecureTextField: 	at e#.d(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#-#-#ebe-#-dfeebf#d#be#, generation=#)
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at oq#.a(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at oq#.d(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at on#.invoke(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at qw#.c(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at qw#.invoke(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at t#.c(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at qn#.a(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at rb#.f(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at qw#.e(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at qw#.f(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at ua.invoke(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at zc#.y(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at uf#.n(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at xy#.j(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at l#.a(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at sf#.a(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at xy#.B(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at nb#.m(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at ib#.V(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at ei#.invoke(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
+       1  W/BasicSecureTextField: 	at kb#.c(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
