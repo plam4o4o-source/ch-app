@@ -364,8 +364,11 @@ class MainFlowsUiTest {
         compose.onAllNodes(hasSetTextAction())[1].performTextInput("demo")
         clickText("Вход")
         waitForText("Демо Читател")
-        // Влезлият читател има „Моите книги“ сред бързите действия на „Начало“.
-        clickTab("Начало")
+        // Картата е отворена от „Моето“: след входа е пак тя — „Назад“ към плочките („Моите книги“).
+        settle()
+        if (compose.onAllNodes(hasText("Моите книги") and hasClickAction()).fetchSemanticsNodes().isEmpty()) {
+            compose.onAllNodes(hasContentDescription("Назад") and hasClickAction()).onFirst().performClick()
+        }
         clickText("Моите книги")
         waitForText("Под игото")
         waitForText("остават 7 дни")
