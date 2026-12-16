@@ -124,13 +124,8 @@ class StitchingTest {
         assertTrue(CONFETTI_PARTICLES in 30..40)
     }
 
-    @Test fun articleReadingFractionAndToolbar() {
-        assertEquals(0f, ArticleReading.fraction(0, 1000))
-        assertEquals(0.25f, ArticleReading.fraction(250, 1000))
-        assertEquals(1f, ArticleReading.fraction(1000, 1000))
-        // Кратка статия (без превъртане) и още неизмерена — 0.
-        assertEquals(0f, ArticleReading.fraction(0, 0))
-        assertEquals(0f, ArticleReading.fraction(0, Int.MAX_VALUE))
+    /** Прочетената част от текста — виж ReadingProgressTest. */
+    @Test fun articleReadingHeroAndToolbar() {
         assertEquals(0.5f, ArticleReading.heroProgress(100f, 200f))
         assertEquals(1f, ArticleReading.heroProgress(900f, 200f))
         // Надолу (към края) — скрива се; нагоре — показва се; дребни движения не я местят.
