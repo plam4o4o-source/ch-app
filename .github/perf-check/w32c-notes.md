@@ -1,0 +1,31 @@
+TEMPORARY check on debug/w30-check of the 1.2.51 candidate 0690d960 (wave32/integ) against release 1.2.50 (main
+10f56a26). Built as prodRelease (minified) x86_64 with a throwaway key, package org.chyavorec.app, versionCode 2001100
+(1.2.50: 2001000, the same key); devDebug of 0690d960 for the demo sign-in. pixel_6 1080x2400 at 420 dpi, Bulgarian.
+No app code is changed. Nothing is sent: no hold, no renewal, no membership application (the „Стани член“ form of
+the crawl is filled but not sent); the event bell and „Искам да прочета“ are local only.
+
+- `w32f_26` / `w32f_36x` — crash crawl: the new screens first (`NH` Начало to the end with gfxinfo and the
+  „Из галерията“ section, `NQ` every quick action, a gallery photo, „Всички снимки“, `NA` the About story and a card,
+  `NP` the four palettes in turn, `NT` the reading thread on the longest article, the site page /history and a short
+  article, `NN` Settings › Известия, `NB` „За приложението“ and the creator link), then the crawl of part_w30f.
+- `w32t_36x` — tablet 1600x2560 at 320 dpi, landscape: Начало to the end (fast and slow swipes; uiautomator dump
+  failures = never idle; gfxinfo), the new screens, rotation of the new screens and of every main screen, portrait.
+- `w32s_26` / `w32s_33` / `w32s_36x` — splash: cold starts recorded (screenrecord, every frame with its time) in light
+  and dark, at normal speed and with the animator scale 5 (slow motion); a deep link to Контакти / Събития; reduced
+  motion; battery saver; the Night palette. `SPLASH` lines: the splash frames, the exit time, luminance per frame
+  (FLASH = a frame much brighter / darker than both neighbours), the status bar icons on each pick. Picks in
+  `shots/owner/splash/` (`-0-splash`, `-1-25pct`, `-2-50pct`, `-3-75pct`, `-4-landed`, `-5-after`), every frame
+  of the window in `frames/splash-*`, sheets in `sheets/splash-*`.
+- `w32c_36x` — cold start TotalTime (`am start -W`): 1.2.50 and 1.2.51 alternately (base, new, new, base), each a fresh
+  install, then 5 cold starts as installed and 5 after `cmd package compile -m speed-profile -f` (`START` lines).
+- `w32l_26` / `w32l_36x` — Lottie: global search for nonsense, Settings › Известия switch on (bell), event bell
+  (calendar), „Искам да прочета“ (open book), About horo, the error state offline; recorded, picks at 25 / 50 / 75 %
+  of the motion and 0.4 s after it (`shots/owner/lottie/`); then the same with the animator duration scale 0
+  (reduced motion: `MOTION … reduced` compares the first changed frame with the one 1 s later).
+- `w32o_36x` — owner screenshots (full size, `shots/owner/phone-light*/`): Начало as a guest (greeting, quick actions),
+  „Из галерията“, the article and /history with the thread, the About story sections, the palette picker,
+  „За приложението“ bottom; the greeting at 09:00 / 14:00 / 20:00 Sofia; the reader signed in with the devDebug demo
+  sign-in (greeting with the name, reader quick actions; emulator screenshots).
+- `w32n_36x` — the palette „Нощ“ in light and dark (and OLED, font 2.0): Начало, Каталог, book pages, events, Settings.
+- `w32u_26` / `w32u_36x` — 1.2.50 with bells, „Искам да прочета“ and the palette Шевица, then `adb install -r` of
+  1.2.51: the first launch, the data after it.

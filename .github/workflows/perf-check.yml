@@ -1,14 +1,17 @@
-name: Final emulator check of the 1.2.50 candidate (temporary)
-# TEMPORARY (branch debug/w30-check): the final emulator check of the 1.2.50 candidate 616e755e (wave31/integ) — the
-# fixes since 28b78c0a (emulator-results/v149-150check) and a crash crawl. No app code is changed.
-# (Runs 1–3 of this branch checked 1.2.49 = 9c441463 and 1.2.50 = 28b78c0a against 1.2.48 → v149-150check.)
+name: Emulator check of the 1.2.51 candidate (temporary)
+# TEMPORARY (branch debug/w30-check): emulator check of the 1.2.51 release candidate 0690d960 (wave32/integ) against
+# release 1.2.50 (main 10f56a26). No app code is changed.
+# (Earlier runs of this branch: 1.2.49 / 1.2.50 → emulator-results/v149-150check, the 1.2.50 final → v150final.)
 # Results go to the emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
-# .github/perf-check/w31c.sh (new) and use the functions of the older files loaded by run.sh (w30c.sh …).
+# .github/perf-check/w32c.sh (new) and use the functions of the older files loaded by run.sh (w31c.sh, w30c.sh …).
 # Runs ONLY on a push to debug/w30-check (or by hand). The jobs never fail the run: every job is continue-on-error
 # and a part that stops still uploads what it has.
-#   app.apk       — prodRelease (minified) x86_64 of NEW_REF (1.2.50 final candidate), org.chyavorec.app, throwaway
-#                   key, versionCode 2001000 (the only build of this check)
-# Which parts run: .github/perf-check/w31c-parts.txt (empty — only the notes are published).
+#   app.apk       — prodRelease (minified) x86_64 of NEW_REF (1.2.51 candidate), org.chyavorec.app, throwaway key,
+#                   versionCode 2001100
+#   app-base.apk  — prodRelease (minified) x86_64 of BASE_REF (1.2.50), the same key, versionCode 2001000 (upgrade,
+#                   cold start comparison)
+#   app-dev.apk   — devDebug of NEW_REF (org.chyavorec.app.dev, demo sign-in), shared debug keystore
+# Which parts run: .github/perf-check/w32c-parts.txt.
 on:
   push:
     branches: [debug/w30-check]
@@ -17,12 +20,11 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 616e755ee610376aef7e0d2613948fcb1fd1903c
-  N49_REF: 9c441463a380d28776c9f12cb60bf6a08672ffb8
-  BASE_REF: 7d9670dbdf1e1a77dfc53ac5d23c670964beaf02
-  VN_NEW: "1.2.50"
-  VC_NEW: "2001000"
-  V: v150final
+  NEW_REF: 0690d9600210cf10518aff532ddc082739155fbb
+  BASE_REF: 10f56a263e6dcca6a284f96d7cd3c40e74db55d5
+  VN_NEW: "1.2.51"
+  VC_NEW: "2001100"
+  V: v151check
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -34,9 +36,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w31c-parts.txt)
+        name: Parts of this run (from w32c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w31c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w32c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -89,11 +91,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.50", vc: "2001000", suffix: "" }
+          - { app: new, vname: "1.2.51", vc: "2001100", suffix: "" }
+          - { app: base, vname: "1.2.50", vc: "2001000", suffix: "" }
+          - { app: dev, vname: "1.2.51", vc: "2001100", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ matrix.app == 'base' && env.BASE_REF || ((matrix.app == 'n49' || matrix.app == 'dev49') && env.N49_REF || env.NEW_REF) }}
+          ref: ${{ matrix.app == 'base' && env.BASE_REF || env.NEW_REF }}
       - uses: actions/checkout@v7
         with:
           path: harness
@@ -262,7 +266,7 @@ jobs:
           python3 .github/perf-check/a6.py crashes $O/logcat-all.txt $O/crashes.txt | tee -a $O/summary.txt || true
           RT=$(ls $ANDROID_HOME/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
           if [ -n "$RT" ] && [ -s app-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-mapping.txt $O/crashes.txt > $O/crashes-retraced.txt 2>&1 || true; fi
-          if [ -n "$RT" ] && [ -s app-base-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-base-mapping.txt $O/crashes.txt > $O/crashes-retraced-base-1.2.48.txt 2>&1 || true; fi
+          if [ -n "$RT" ] && [ -s app-base-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-base-mapping.txt $O/crashes.txt > $O/crashes-retraced-base-1.2.50.txt 2>&1 || true; fi
           # ANR traces of the app (if any) for the record
           grep -E 'ANR in org\.chyavorec' -A12 $O/logcat-all.txt | head -80 > $O/anr-app.txt || true
           [ -s $O/anr-app.txt ] || rm -f $O/anr-app.txt
@@ -331,7 +335,7 @@ jobs:
               [ -s "$W/apks/apk-content.txt" ] && cp "$W/apks/apk-content.txt" "$V/size/apk-content.txt"
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (1.2.50 final candidate ${NEW_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (1.2.51 candidate ${NEW_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -341,13 +345,13 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Final check of the 1.2.50 candidate ${NEW_REF:0:8} (wave31/integ)"
+              echo "# Check of the 1.2.51 candidate ${NEW_REF:0:8} (wave32/integ) against 1.2.50 (main ${BASE_REF:0:8})"
               echo
-              cat "$W/.github/perf-check/w31c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w32c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
-              echo "debug/w30-check (runs in runs.txt, latest $RUN @ $SRC). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build)."
+              echo "debug/w30-check (runs in runs.txt, latest $RUN @ $SRC). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build)."
               echo; echo "| part | status |"; echo "|---|---|"
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
@@ -360,7 +364,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.50 final candidate (${NEW_REF:0:8}): book fact strip, Home search and Back, double / single / predictive Back, catalogue chip row, crash crawl, tablet rotation; API 26/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.51 candidate (${NEW_REF:0:8}) against 1.2.50: crash crawl, splash flight, cold start, Lottie, palette Нощ, owner screenshots, upgrade; API 26/33/36: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }
