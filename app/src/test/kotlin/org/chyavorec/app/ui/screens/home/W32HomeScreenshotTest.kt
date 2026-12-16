@@ -173,8 +173,22 @@ class W32HomeScreenshotTest {
      */
     private fun scrollTo(text: String) {
         val list = hasScrollToNodeAction() and SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Начало")
-        compose.waitUntil(45_000) {
-            runCatching { compose.onAllNodes(list).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
+        try {
+            compose.waitUntil(45_000) {
+                runCatching { compose.onAllNodes(list).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
+            }
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Разбор в лога на CI: списъкът, мястото на галерията и текстовете в дървото.
+            val diag = runCatching {
+                val lists = compose.onAllNodes(list).fetchSemanticsNodes().size
+                val scrollables = compose.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().size
+                val loading = compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Зареждане…")).fetchSemanticsNodes().size
+                val texts = compose.onAllNodes(SemanticsMatcher("текст") { it.config.contains(SemanticsProperties.Text) })
+                    .fetchSemanticsNodes().flatMap { n -> n.config[SemanticsProperties.Text].map { it.text } }
+                "lists=$lists scrollables=$scrollables loading=$loading texts=$texts"
+            }.getOrElse { "diag failed: $it" }
+            println("W32 DIAG $diag")
+            throw AssertionError("„$text“ не се появи: $diag", e)
         }
         compose.waitForIdle()
     }
