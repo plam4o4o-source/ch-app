@@ -194,28 +194,42 @@ fun SitePageScreen(
                 empty = { EmptyView(stringResource(R.string.page_empty), icon = Icons.AutoMirrored.Outlined.Article) },
                 errorSubject = stringResource(R.string.subject_page),
             ) { page ->
-                LazyColumn(contentPadding = PaddingValues(bottom = 32.dp)) {
-                    item { SyncBanner(state.fromCache, state.syncedAt, state.refreshError) }
-                    item {
-                        ReaderContent(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
-                            ContentBlocksView(
-                                page.blocks,
-                                onLink = openLink,
-                                onImage = { img ->
-                                    val alts = ArticleDetail.altsOf(page.blocks)
-                                    navigate(Routes.viewerUrls(page.images, page.images.indexOf(img), page.images.map { alts[it].orEmpty() }, page.url, title.ifBlank { page.title }))
-                                },
-                                imageFallbackDescription = title.ifBlank { page.title }.ifBlank { null },
-                            )
+                // „Конецът“ на прочетеното, както в статия: по текста на страницата (елемент 1 — след
+                // лентата за синхронизация), само за текст поне ~1.5 екрана. Имената — с пакета им
+                // (без нови import-и тук).
+                val list = androidx.compose.foundation.lazy.rememberLazyListState()
+                val read = org.chyavorec.app.ui.screens.news.rememberReadingProgress(list, index = 1)
+                Box(Modifier.fillMaxSize()) {
+                    LazyColumn(state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
+                        item { SyncBanner(state.fromCache, state.syncedAt, state.refreshError) }
+                        item {
+                            ReaderContent(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
+                                ContentBlocksView(
+                                    page.blocks,
+                                    onLink = openLink,
+                                    onImage = { img ->
+                                        val alts = ArticleDetail.altsOf(page.blocks)
+                                        navigate(Routes.viewerUrls(page.images, page.images.indexOf(img), page.images.map { alts[it].orEmpty() }, page.url, title.ifBlank { page.title }))
+                                    },
+                                    imageFallbackDescription = title.ifBlank { page.title }.ifBlank { null },
+                                )
+                            }
+                        }
+                        // Фотодокументалната изложба: „Имаш стари снимки? Дари спомен“.
+                        if (DonateEntry.isExhibitionPage(url)) {
+                            item { DonateMemoryLink(onClick = { navigate(Routes.DONATE) }, Modifier.padding(horizontal = 8.dp)) }
+                        }
+                        item {
+                            Text(stringResource(R.string.page_source, url), style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp))
                         }
                     }
-                    // Фотодокументалната изложба: „Имаш стари снимки? Дари спомен“.
-                    if (DonateEntry.isExhibitionPage(url)) {
-                        item { DonateMemoryLink(onClick = { navigate(Routes.DONATE) }, Modifier.padding(horizontal = 8.dp)) }
-                    }
-                    item {
-                        Text(stringResource(R.string.page_source, url), style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp))
+                    if (read.long.value) {
+                        org.chyavorec.app.ui.screens.news.ReadingThread(
+                            progress = { read.fraction.value },
+                            modifier = Modifier.align(Alignment.TopStart).fillMaxWidth()
+                                .height(org.chyavorec.app.ui.screens.news.ArticleReading.THREAD_HEIGHT),
+                        )
                     }
                 }
             }

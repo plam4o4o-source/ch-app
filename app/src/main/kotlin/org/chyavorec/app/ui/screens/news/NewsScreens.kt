@@ -457,6 +457,9 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
     // Заглавието в лентата се показва, щом заглавието в текста мине под нея.
     var headlineGone by remember { mutableStateOf(false) }
     val viewport = remember { arrayOfNulls<LayoutCoordinates>(1) }
+    // „Конецът“ на прочетеното — само по текста (без снимката отгоре и галерията отдолу).
+    val textSpan = remember { TextSpan() }
+    val read = rememberReadingProgress(reading, textSpan)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
@@ -507,7 +510,7 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                         )
                     }
                     // Текстът — в колона до ~680 dp в средата на широкия екран (на телефон — цялата ширина).
-                    Column(Modifier.centredColumn(ReadingMaxWidth).padding(horizontal = 20.dp, vertical = 16.dp)) {
+                    Column(Modifier.centredColumn(ReadingMaxWidth).readingText(textSpan).padding(horizontal = 20.dp, vertical = 16.dp)) {
                         MetaLine(a.category, a.publishedAtMillis)
                         Spacer(Modifier.height(6.dp))
                         Text(
@@ -556,11 +559,14 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                         }
                     }
                 }
-                // Прочетеното — бродиран „конец“ под лентата със заглавието (декоративен).
-                ReadingThread(
-                    progress = { ArticleReading.fraction(reading.value, reading.maxValue) },
-                    modifier = Modifier.align(Alignment.TopStart).fillMaxWidth().height(4.dp),
-                )
+                // Прочетеното — бродиран „конец“ под лентата със заглавието (декоративен); на таблет —
+                // горе в панела на статията. Само за текст поне ~1.5 екрана.
+                if (read.long.value) {
+                    ReadingThread(
+                        progress = { read.fraction.value },
+                        modifier = Modifier.align(Alignment.TopStart).fillMaxWidth().height(ArticleReading.THREAD_HEIGHT),
+                    )
+                }
                 // Действията — в плаваща лента долу (горе остава само „Назад“).
                 ArticleToolbar(
                     // Докато картинката се рисува — видима (индикаторът е в бутона).
