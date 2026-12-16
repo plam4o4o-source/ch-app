@@ -123,7 +123,10 @@ class W32LottieScreenshotTest {
                             Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(horizontal = 8.dp, vertical = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Text(look.label, style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(96.dp))
+                            Text(
+                                look.label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.width(96.dp),
+                            )
                             for (p in frames) {
                                 AppLottie(spec, Modifier.padding(4.dp).size(156.dp, 117.dp), stillProgress = p)
                             }

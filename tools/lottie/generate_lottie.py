@@ -331,25 +331,25 @@ def open_book():
 
 
 def empty_search():
-    """Няма резултати: лупа минава над ред кръстати бодове и спира над празното място. 1,4 s."""
+    """Няма резултати: лупа минава над ред кръстати бодове и спира над празното място. 1,4 s.
+    Всичко е горе вляво — долу вдясно в празното състояние стои бродираният медальон."""
     c = Comp("empty_search", 160, 120, 84)
-    halo(c, 70, 56, 112, 96)
-    c.layer("muted", [group("linen", [path([(14, 88), (108, 88)]), stroke("muted", 2.5, 45)])])
-    row = 70
-    xs = [22, 40, 58, 94]
+    halo(c, 66, 52, 112, 92)
+    row = 62
+    c.layer("muted", [group("linen", [path([(4, 76), (96, 76)]), stroke("muted", 2.5, 45)])])
+    xs = [10, 28, 46, 82]
     acc, ink = [], []
     for i, x in enumerate(xs):
-        g = group("x%d" % i, cross(x, row, 6) + [stroke("ink" if i % 2 == 0 else "accent", 3.5)], pop(i * 4, (x, row)))
+        g = group("x%d" % i, cross(x, row, 5.5) + [stroke("ink" if i % 2 == 0 else "accent", 3.5)], pop(i * 4, (x, row)))
         (ink if i % 2 == 0 else acc).append(g)
     c.layer("ink", ink)
     c.layer("accent", acc)
-    c.layer("muted", [group("gap", [rect(76, row, 13, 13, 2), stroke("muted", 2.5, anim((44, 0, "lin"), (56, 100)), dash=(3, 3))])])
+    c.layer("muted", [group("gap", [rect(64, row, 12, 12, 2), stroke("muted", 2.5, anim((44, 0, "lin"), (56, 100)), dash=(3, 3))])])
     # Лупата: идва отляво над бодовете, подминава празното място и се връща над него.
-    # Дръжката сочи надолу вдясно, но остава вляво от медальона на празното състояние.
-    lens = [group("glass", [ellipse(76, row, 36), stroke("accent", 4.5), fill("accent", 14)]),
-            group("handle", [path([(89, 83), (99, 93)]), stroke("accent", 7.5)])]
-    c.layer("accent", lens, Comp.ks(p=anim((10, [34, row - 4, 0], "std"), (50, [84, row - 2, 0], "soft"), (66, [74, row + 1, 0], "soft"), (78, [76, row, 0])),
-                                    a=(76, row), rot=anim((10, -14, "std"), (50, 6, "soft"), (66, -2, "soft"), (78, 0)),
+    lens = [group("glass", [ellipse(64, row, 32), stroke("accent", 4.5), fill("accent", 14)]),
+            group("handle", [path([(75.5, 73.5), (85, 83)]), stroke("accent", 7.5)])]
+    c.layer("accent", lens, Comp.ks(p=anim((10, [22, row - 4, 0], "std"), (50, [72, row - 2, 0], "soft"), (66, [62, row + 1, 0], "soft"), (78, [64, row, 0])),
+                                    a=(64, row), rot=anim((10, -14, "std"), (50, 6, "soft"), (66, -2, "soft"), (78, 0)),
                                     o=anim((10, 0, "lin"), (18, 100))))
     return c
 
@@ -409,7 +409,8 @@ def folk_music():
     стъпват два пъти надясно, а над тях изплуват ноти. 1,5 s (веднъж, после спокоен кадър)."""
     c = Comp("folk_music", 160, 120, 90)
     halo(c, 80, 60, 132, 100)
-    bounce = anim((14, [0, 0], "std"), (22, [3, -6]), (30, [6, 0]), (38, [9, -6]), (46, [12, 0], "soft"), (60, [12, 0]))
+    # Хорото пристъпва надясно: от −6 до +6 около средата (в покой — пак в средата на овала).
+    bounce = anim((14, [-6, 0], "std"), (22, [-3, -6]), (30, [0, 0]), (38, [3, -6]), (46, [6, 0], "soft"), (60, [6, 0]))
     rig = c.rig(Comp.ks(p=bounce, a=(0, 0)))
     xs = [46, 80, 114]
     # Ръцете: от рамото на всяка фигура до ръката на съседната (хващат се на хоро).
@@ -440,7 +441,7 @@ def folk_music():
         return group(name, items, tr(p=anim((t0, [x, y + 12], "out"), (t0 + 30, [x, y])), a=(x, y),
                                      rot=anim((t0, -8, "soft"), (t0 + 16, 6, "soft"), (t0 + 30, 0)),
                                      o=anim((t0, 0, "lin"), (t0 + 10, 100))))
-    c.layer("accent", [note("n1", 24, 34, 26), note("n2", 128, 26, 40, double=True)])
+    c.layer("accent", [note("n1", 22, 34, 26), note("n2", 124, 26, 40, double=True)])
     return c
 
 

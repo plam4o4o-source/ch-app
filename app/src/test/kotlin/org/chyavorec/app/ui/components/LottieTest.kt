@@ -140,12 +140,9 @@ class LottieTest {
 
     private fun capture(tag: String): Bitmap = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
 
-    private val outDir = java.io.File("build/reports/screenshots").apply { mkdirs() }
-
     /**
      * Дали двете снимки са един и същ кадър: под 1 % от пикселите се различават видимо (> 48 в
-     * някой канал — ръбовете може да се изгладят малко различно). Описанието на разликата е в
-     * лога, а двете снимки — в build/reports/screenshots (w32-lottie-test-*).
+     * някой канал — ръбовете може да се изгладят малко различно). Описанието на разликата е в лога.
      */
     private fun same(a: Bitmap, b: Bitmap, name: String): Boolean {
         if (a.width != b.width || a.height != b.height) return false
@@ -164,9 +161,6 @@ class LottieTest {
         }
         val fraction = differ.toFloat() / (a.width * a.height)
         println("LottieTest $name: ${a.width}x${a.height}, видимо различни $differ px (${"%.2f".format(fraction * 100)} %), най-голяма разлика $maxDiff")
-        listOf("a" to a, "b" to b).forEach { (k, bmp) ->
-            java.io.File(outDir, "w32-lottie-test-$name-$k.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        }
         return fraction < 0.01f
     }
 
