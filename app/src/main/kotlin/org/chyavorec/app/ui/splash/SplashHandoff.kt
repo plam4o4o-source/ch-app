@@ -46,8 +46,10 @@ internal class SplashHandoff(
     private val launchedToHome: () -> Boolean,
     private val onBarsReset: () -> Unit = {},
 ) {
-    /** Последното решение (за тестовете). */
+    /** Последното решение и неуспехът на полета, ако е имало (за тестовете). */
     internal var lastExit: SplashExit? = null
+        private set
+    internal var flightFailure: Throwable? = null
         private set
 
     fun install(splash: SplashScreen) {
@@ -78,8 +80,9 @@ internal class SplashHandoff(
                 SplashExit.WAIT -> Choreographer.getInstance().postFrameCallback { attempt() }
                 SplashExit.FADE -> fade(splashView, removeOnce)
                 SplashExit.FLIGHT -> {
-                    val ok = runCatching { fly(splashView, iconView!!, removeOnce) }.logFailure("splash.flight").isSuccess
-                    if (!ok) {
+                    val result = runCatching { fly(splashView, iconView!!, removeOnce) }.logFailure("splash.flight")
+                    flightFailure = result.exceptionOrNull()
+                    if (result.isFailure) {
                         target.covering = false
                         fade(splashView, removeOnce)
                     }

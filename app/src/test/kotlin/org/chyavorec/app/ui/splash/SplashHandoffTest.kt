@@ -207,6 +207,7 @@ class SplashHandoffTest {
         val h = handoff()
         h.start(view, icon) { removed++ }
         assertEquals(SplashExit.FLIGHT, h.lastExit)
+        assertNull(h.flightFailure, h.flightFailure?.stackTraceToString())
         // Летящата емблема е над всичко, истинското лого не се рисува.
         assertEquals(children + 1, decorChildren())
         assertTrue(target.covering)
