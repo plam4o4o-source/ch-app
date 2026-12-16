@@ -48,7 +48,7 @@ import org.chyavorec.app.ui.theme.AppMotion
  */
 val LocalReducedMotion = staticCompositionLocalOf<Boolean?> { null }
 
-private fun readReducedMotion(context: android.content.Context): Boolean =
+internal fun readReducedMotion(context: android.content.Context): Boolean =
     Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
 
 /**

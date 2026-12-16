@@ -486,7 +486,8 @@ private fun HomeHeader(
         Modifier.fillMaxWidth().statusBarsPadding().padding(start = ScreenGutter, end = 8.dp, top = 12.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Emblem(50.dp)
+        // Целта на логото от splash екрана при стартиране (ui/splash/SplashHandoff).
+        Emblem(50.dp, org.chyavorec.app.ui.splash.splashLogoTarget())
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }.then(titleModifier)) {
             // Пълното име трябва да се чете: до два реда, малко по-дребен шрифт.

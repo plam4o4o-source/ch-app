@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -48,9 +49,10 @@ private val LocalSystemBars = staticCompositionLocalOf<SystemBarsState?> { null 
 /**
  * Иконите в системните ленти следват темата на приложението ([LocalExtendedColors] — и при
  * „Тъмна“ тема в светла система), освен ако текущ екран не е заявил друго с [SystemBarIcons].
+ * Нов [reapply] ги задава наново (splash екранът на Android 12+ ги връща по темата на активността).
  */
 @Composable
-fun SystemBarsAppearance(content: @Composable () -> Unit) {
+fun SystemBarsAppearance(reapply: Int = 0, content: @Composable () -> Unit) {
     val state = remember { SystemBarsState() }
     val view = LocalView.current
     val dark = LocalExtendedColors.current.isDark
@@ -58,13 +60,15 @@ fun SystemBarsAppearance(content: @Composable () -> Unit) {
     val darkStatus = top?.darkStatus ?: dark
     val darkNavigation = top?.darkNavigation ?: dark
     if (!view.isInEditMode) {
-        SideEffect {
+        // Нов [reapply] — наново, дори ако нищо друго не се е сменило (компилаторът на Compose не
+        // сравнява неизползвани параметри, затова е ключ).
+        key(reapply) { SideEffect {
             val window = (view.context as? Activity)?.window ?: return@SideEffect
             WindowCompat.getInsetsController(window, view).apply {
                 isAppearanceLightStatusBars = !darkStatus
                 isAppearanceLightNavigationBars = !darkNavigation
             }
-        }
+        } }
     }
     CompositionLocalProvider(LocalSystemBars provides state, content = content)
 }
