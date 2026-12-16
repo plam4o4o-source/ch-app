@@ -32,6 +32,7 @@ import org.chyavorec.domain.model.GalleryPhoto
 import org.chyavorec.domain.model.NewsArticle
 import org.chyavorec.domain.model.SiteDocument
 import org.chyavorec.domain.model.SiteLink
+import org.chyavorec.domain.model.PageStory
 import org.chyavorec.domain.model.SitePage
 import org.chyavorec.domain.model.SiteSearchDoc
 import org.chyavorec.domain.model.SiteSection
@@ -89,6 +90,7 @@ class ChyavorecSiteService(
 
     private val parser = SiteJsonParser(baseUrl)
     private val extractor = HtmlContentExtractor(baseUrl)
+    private val storyExtractor = PageStoryExtractor(baseUrl, extractor)
     private val json = Json { ignoreUnknownKeys = true }
 
     private fun url(path: String) = baseUrl.trimEnd('/') + path
@@ -331,6 +333,8 @@ class ChyavorecSiteService(
                     blocks = blocks.dropWhile { it is ContentBlock.Heading && it.text == title }
                         .let { b -> if (b.firstOrNull() is ContentBlock.Heading && (b.first() as ContentBlock.Heading).text == title) b.drop(1) else b },
                     images = extractor.images(container),
+                    // Частите за „За читалището“; неразчетени — празен разказ, не грешка на страницата.
+                    story = runCatching { storyExtractor.extract(container) }.getOrElse { PageStory() },
                 )
             }
         }

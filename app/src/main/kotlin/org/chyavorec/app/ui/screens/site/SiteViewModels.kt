@@ -13,12 +13,13 @@ import org.chyavorec.core.AppError
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.TrustedLinks
 import org.chyavorec.data.http.FileDownloader
+import org.chyavorec.data.repository.AboutStoryLoader
 import org.chyavorec.data.repository.SiteRepository
+import org.chyavorec.domain.about.AboutStory
 import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.GalleryAlbum
 import org.chyavorec.domain.model.SiteLink
 import org.chyavorec.domain.model.SitePage
-import org.chyavorec.domain.model.SiteSection
 
 class LinksViewModel(private val repo: SiteRepository) : ViewModel(), RefreshOnReconnect {
     private val _state = MutableStateFlow(ScreenState<List<SiteLink>>())
@@ -47,42 +48,20 @@ class PageViewModel(private val url: String, private val repo: SiteRepository) :
 }
 
 /**
- * „За читалището“: страницата „За нас“ (или „История“) от сайта. Без връзка и без кеш на
- * навигацията — мрежовата грешка (с „Опитай отново“ и сама при връщане на връзката);
- * сайтът без такава страница — „няма я“ ([AppError.NotFound]), което мрежата не поправя.
+ * „За читалището“: разказът от страниците на сайта ([AboutStoryLoader] — през кеша на страниците).
+ * Без връзка — каквото е в кеша (и сам се опреснява при връщане на връзката); без нищо — грешката.
  */
-class AboutChitalishteViewModel(private val repo: SiteRepository) : ViewModel(), RefreshOnReconnect {
-    val link = MutableStateFlow<SiteLink?>(null)
-    val error = MutableStateFlow<AppError?>(null)
-    private val loading = MutableStateFlow(true)
-    init { load() }
-
-    fun retry() {
-        if (loading.value || link.value != null) return
-        load()
+class AboutStoryViewModel(private val loader: AboutStoryLoader) : ViewModel(), RefreshOnReconnect {
+    private val _state = MutableStateFlow(ScreenState<AboutStory>())
+    val state: StateFlow<ScreenState<AboutStory>> = _state.asStateFlow()
+    init { refresh(false) }
+    fun refresh(force: Boolean = true) = viewModelScope.launch {
+        _state.update { it.startRefresh() }
+        _state.update { it.with(loader.load(force)) }
     }
 
-    override val reconnectState: ScreenState<*>
-        get() = ScreenState(data = link.value, loading = loading.value, error = error.value)
-
-    override fun refreshOnReconnect() = retry()
-
-    private fun load() {
-        loading.value = true
-        error.value = null
-        viewModelScope.launch {
-            val r = repo.links(false)
-            val links = (r as? Outcome.Success)?.value?.data.orEmpty()
-            val l = links.firstOrNull { it.kind == SiteSection.ABOUT } ?: links.firstOrNull { it.kind == SiteSection.HISTORY }
-            link.value = l
-            error.value = when {
-                l != null -> null
-                r is Outcome.Failure -> r.error
-                else -> AppError.NotFound
-            }
-            loading.value = false
-        }
-    }
+    override val reconnectState: ScreenState<*> get() = _state.value
+    override fun refreshOnReconnect() { refresh(false) }
 }
 
 /**

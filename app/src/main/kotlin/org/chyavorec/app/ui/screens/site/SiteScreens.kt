@@ -2,8 +2,6 @@ package org.chyavorec.app.ui.screens.site
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -39,7 +37,6 @@ import androidx.compose.material.icons.outlined.Policy
 import androidx.compose.material.icons.outlined.Rocket
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.TheaterComedy
-import org.chyavorec.app.ui.components.ChLoadingIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -52,7 +49,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -79,7 +75,6 @@ import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.donate.DonateEntry
 import org.chyavorec.app.ui.screens.donate.DonateMemoryLink
 import org.chyavorec.app.util.Intents
-import org.chyavorec.core.AppError
 import org.chyavorec.core.TrustedLinks
 import org.chyavorec.domain.model.SiteLink
 import org.chyavorec.domain.model.SiteSection
@@ -123,6 +118,8 @@ fun openSiteLink(link: SiteLink, navigate: (String) -> Unit, openExternal: (Stri
         SiteSection.CONTACTS -> navigate(Routes.CONTACTS)
         SiteSection.CATALOG -> navigate(Routes.CATALOG)
         SiteSection.DOCUMENTS, SiteSection.PUBLICATIONS -> navigate(Routes.DOCUMENTS)
+        // „За нас“ — разказът „За читалището“ (от същата и съседните страници), не самата страница.
+        SiteSection.ABOUT -> navigate(Routes.ABOUT_CHITALISHTE)
         else -> navigate(Routes.page(link.url, link.title))
     }
 }
@@ -222,23 +219,4 @@ fun SitePageScreen(
         }
     }
     if (readerSheet) ReaderSettingsSheet(onDismiss = { readerSheet = false })
-}
-
-@Composable
-fun AboutChitalishteScreen(onBack: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit) {
-    val vm = appViewModel { AboutChitalishteViewModel(it.siteRepository) }
-    val link by vm.link.collectAsStateWithLifecycle()
-    val error by vm.error.collectAsStateWithLifecycle()
-    val l = link
-    val e = error
-    when {
-        l != null -> SitePageScreen(l.url, l.title, onBack, navigate, openLink)
-        // Без връзка — „Опитай отново“ (и сама при връщане на връзката); липсваща страница — не.
-        e != null -> Scaffold(topBar = { BackTopBar(stringResource(R.string.qa_about), onBack) }) { p ->
-            Column(Modifier.padding(p)) {
-                org.chyavorec.app.ui.components.ErrorView(e, onRetry = if (e == AppError.NotFound) null else vm::retry)
-            }
-        }
-        else -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { ChLoadingIndicator() }
-    }
 }

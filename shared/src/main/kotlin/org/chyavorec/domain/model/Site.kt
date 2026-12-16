@@ -20,6 +20,8 @@ data class SitePage(
     val title: String,
     val blocks: List<ContentBlock>,
     val images: List<String>,
+    /** Частите за разказа „За читалището“; `null` — страница от кеша на по-стара версия (без тях). */
+    val story: PageStory? = null,
 )
 
 /** Лице за контакт от сайта; [phone] — номерът, публикуван под името му (ако има). */

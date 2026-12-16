@@ -103,6 +103,9 @@ class DeepLinksTest {
         assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.JOIN)), DeepLinks.forUrl("$base/chlenstvo", base))
         assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.JOIN)), DeepLinks.forUrl("$base/chlenstvo/", base))
         assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.page("$base/history", ""))), DeepLinks.forUrl("$base/history", base))
+        // Старата връзка към „За нас“ отваря разказа „За читалището“ (и с наклонена черта накрая).
+        assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.ABOUT_CHITALISHTE)), DeepLinks.forUrl("$base/about", base))
+        assertEquals(LinkTarget.Screen(Routes.MORE, listOf(Routes.ABOUT_CHITALISHTE)), DeepLinks.forUrl("$base/about/", base))
     }
 
     @Test fun bookUrlOpensTheBookOverTheCatalog() {

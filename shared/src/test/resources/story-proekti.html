@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-I2Ll7xragNucowlIERqFwyGaF+/2TIjlO1tuIryP/WU=' 'sha256-MU6JzrXTupAfuevQy2GXBn2tjR1NdAqDu5mn0XW8UvA=' 'sha256-GNFEAOgXBodNpGpMXe8hOJFIRQtl3qaqVn2aphRMZas=' 'sha256-6Qy+ur0KXu47rWO/tNERhhdzd43iyhl6BwLx9WCITDo=' 'sha256-4ZC9C3D7sIR4W4nX/8SPJTNRIOTx68oSVdB/RvB7Jsw=' 'sha256-9kg34rD4kLskubWECF4K8ar3cp3TGDpd1yZYocyaFb0=' 'sha256-e2/s7MR5Jes/EjITalOZFbjFKvCRvcJ49RQrIUL6ii0=' 'sha256-z4vomnup+ZvQ6Kd9ffGJMXdfR37XCPaEh8XZ7us75Vs=' 'sha256-V3ciTdccxS2BfOEyjrU8a4hKAQpF6Dl6LfHBD7W9Id8=' https://www.googletagmanager.com https://www.google-analytics.com; object-src 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Основни мета тагове -->
+<title>Проекти | НЧ Васил Левски 1922 – Яворец</title>
+
+<meta name="keywords" content="читалище, читалище Яворец, НЧ Васил Левски 1922, Яворец, библиотека, култура, фолклор, събития, Габрово">
+<meta name="author" content="НЧ Васил Левски – 1922">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#1a1208">
+<!-- тъмен режим по настройката на устройството — виж scripts/darkmode.py -->
+<meta name="color-scheme" content="light dark">
+<!-- Избраната тема (бутона ☾/☀ в менюто) се прилага още тук, преди първото
+     изрисуване — иначе страницата би мигнала в другата тема. Без запис
+     сайтът следва настройката на устройството. -->
+<script>try{var yvT=localStorage.getItem('yv-theme');if(yvT==='light'||yvT==='dark')document.documentElement.setAttribute('data-theme',yvT);var yvF=localStorage.getItem('yv-fs');if(yvF==='1'||yvF==='2')document.documentElement.setAttribute('data-fs',yvF);}catch(e){/* localStorage е забранен (частен режим) — остават темата и размерът на текста по подразбиране */}</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="indexnow" content="6d16d8c7f40c42ba8f2d67e8e100556d">
+<meta name="google-site-verification" content="X-7s330AcD7UNKEd8h8EzjCr1a9O69-e4Si7Sjr_oAc">
+
+<!-- Open Graph -->
+<meta property="og:site_name" content="НЧ Васил Левски - 1922 | село Яворец">
+<meta property="og:title" content="НЧ Васил Левски - 1922 | село Яворец">
+
+<meta property="og:type" content="website">
+
+<meta property="og:image" content="https://chyavorec.org/assets/images/og-logo-1200-630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="bg_BG">
+<meta property="article:publisher" content="https://www.facebook.com/nchvasillevski1922">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Favicon. Няколко размера, за да няма какво да гадае Google: печатът
+     на читалището е знакът на сайта. -->
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/images/chitalishte/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/images/chitalishte/icon-512.png">
+<!-- Сайтът е на ЧИТАЛИЩЕТО. ЯВОРА е търсачката в него и има свой manifest,
+     стеснен до /search — страница със собствен manifest (така прави и
+     електронният каталог за InvLib) измества този при сглобяването.
+     Дотук тук стоеше манифестът на ЯВОРА с "scope":"/" — заради това
+     Google показваше в резултатите златното листо на търсачката вместо
+     печата на читалището. -->
+<!-- Предварително зареждане: когато посетителят задържи показалеца
+     върху връзка (или я докосне на телефон), Chrome и Edge подготвят
+     страницата отзад и тя се отваря мигновено при клика. Другите
+     браузъри просто пропускат правилата. Правилата НЕ са тук, а в
+     /speculation-rules.json, който браузърът получава от заглавието
+     Speculation-Rules (vercel.json). Вписани в страницата, шаблоните им
+     (/admin*, /api/*, /search* …) Google ги взимаше за адреси и ги
+     отчиташе като „Не е намерено (404)“. Изключени от зареждането: админ,
+     данни, файлове, търсачката (тегли голям индекс) и всичко, което се
+     отваря в нов прозорец или се сваля. -->
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="Новини — НЧ „Васил Левски – 1922“, с. Яворец" href="https://chyavorec.org/rss.xml">
+<link rel="apple-touch-icon" href="/assets/images/chitalishte/touch-180.png">
+<meta name="apple-mobile-web-app-title" content="НЧ Яворец">
+
+<!-- Резервен вид на липсваща снимка. Вместо inline onerror="…" (който
+     строгата CSP спира) снимките носят data-fallback="<стил>" или
+     data-hide-parent (скрива рамката около снимката); тук едно
+     слушане за грешки го прилага. Стои в <head>, за да е закачено преди
+     първата снимка. -->
+<script>document.addEventListener('error',function(e){var t=e.target;if(!t||t.tagName!=='IMG')return;if(t.hasAttribute('data-fallback')){t.style.cssText=t.getAttribute('data-fallback');t.removeAttribute('data-fallback');}if(t.hasAttribute('data-hide-parent')){var p=t.parentElement;if(p&&p.tagName==='PICTURE')p=p.parentElement;if(p)p.style.display='none';}},true);</script>
+
+<!-- ══ РЕЖИМ ПОДДРЪЖКА ══
+     Чете data/maintenance.json и пренасочва към /maintenance (цял сайт)
+     или /under-construction (отделна страница). Управлява се от
+     админ панела (/admin.html → таб „Поддръжка“).
+     По-рано страницата стоеше скрита (visibility:hidden), докато дойде
+     отговорът — до 1,2 s на всяко отваряне, при всеки посетител, заради
+     режим, който почти никога не е включен. Сега страницата се показва
+     веднага, а при включена поддръжка пренасочването става след
+     отговора (част от секундата). Съдържанието е публично и без друго. -->
+<script>
+(function(){
+  var path = location.pathname.replace(/\/+$/, '') || '/';
+
+  /* Тези никога не се заключват — иначе няма как да се отключи обратно */
+  if (path === '/maintenance' || path === '/under-construction' ||
+      path === '/admin.html' || path === '/admin') return;
+
+  /* no-cache, а не no-store: браузърът пита сървъра всеки път, но при
+     непроменен файл получава 304 без тяло. Свежестта идва от краткия
+     CDN кеш във vercel.json (s-maxage=30). */
+  fetch('/data/maintenance.json', {cache: 'no-cache'})
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(cfg){
+      if (!cfg) return;
+      if (cfg.siteOff){ location.replace('/maintenance'); return; }
+      var off = cfg.pagesOff || [];
+      for (var i = 0; i < off.length; i++){
+        var p = String(off[i]).replace(/\/+$/, '') || '/';
+        if (p === path){ location.replace('/under-construction'); return; }
+      }
+    })
+    .catch(function(){ /* без мрежа — страницата просто остава */ });
+})();
+</script>
+
+<!-- ══ БАНЕРИ В ГОРНАТА ЧАСТ НА СТРАНИЦАТА ══
+     Чете data/banners.json и слага активните банери най-отгоре в
+     съдържанието (#hp-inner), преди всичко останало. Управлява се от
+     админ панела (/admin.html → таб „Банери“): всеки банер пази своя
+     HTML, списък страници и дали е активен.
+     Банер с page "*" излиза на всички страници.
+     ВНИМАНИЕ: HTML-ът НЕ е безопасен сам по себе си. innerHTML
+     наистина не изпълнява <script>, но <img src=x onerror=…>,
+     <svg onload=…> и <iframe> се изпълняват без проблем. А
+     data/banners.json може да бъде редактиран и направо през GitHub,
+     без панела. Затова всеки банер минава през sanitizeBanner()
+     ПРИ ЧЕТЕНЕ, преди да стигне до innerHTML. -->
+
+
+<!-- Fonts -->
+<!-- Шрифтовете са на сайта (/fonts/; @font-face от fonts/fonts-v1.css влиза в
+     общия CSS при build-а). Предзареждат се
+     само двата, които първият екран ползва веднага: основният текст и курсивът
+     на заглавията. -->
+<link rel="preload" href="/fonts/raleway-normal-cyrillic.ac99ad1c.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond-italic-cyrillic.cb13c045.woff2" as="font" type="font/woff2" crossorigin>
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "НЧ Васил Левски - 1922 | село Яворец",
+    "alternateName": "Народно читалище Васил Левски 1922",
+    "url": "https://chyavorec.org/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "NGO",
+    "name": "НЧ Васил Левски - 1922 | село Яворец",
+    "url": "https://chyavorec.org",
+    "logo": "https://chyavorec.org/assets/images/chitalishte/icon-512.png",
+    "email": "chitalishte_yavorec@abv.bg",
+    "taxID": "000211969",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "пл. 9-ти септември 3",
+      "addressLocality": "Яворец",
+      "addressRegion": "Габрово",
+      "postalCode": "5334",
+      "addressCountry": "BG"
+    }
+  }
+]
+</script>
+
+<!-- ══ СЪГЛАСИЕ ЗА БИСКВИТКИ И АНАЛИТИКА ══
+     Google Analytics 4 се зарежда САМО след изрично съгласие на
+     посетителя (GDPR, чл. 6). До тогава не се пуска нито една заявка
+     към Google и не се записва нито една бисквитка.
+     Използва Google Consent Mode v2 със статут „отказано" по подразбиране.
+     „Приемам всички" разрешава САМО analytics_storage — банерът обещава
+     анонимна статистика, не реклама, затова ad_storage, ad_user_data и
+     ad_personalization остават отказани, а Google Signals и рекламното
+     персонализиране са изключени в config.
+     Зарежда се само gtag.js с измервателния номер на GA4. Контейнерът на
+     Tag Manager (GTM-NNWCBN) е махнат: GA4 е настроен направо тук, сайтът
+     не праща собствени събития към dataLayer, а двата скрипта заедно
+     удвояваха заявките и рискуваха двойно броене. Ако някой ден потрябва
+     GTM, той трябва да ЗАМЕНИ gtag.js, не да стои до него.
+     Банерът е част от сайта — не зависи от външен доставчик, така че
+     съгласие се иска и когато чужд сървър е недостъпен. -->
+<script>
+(function(w, d){
+  var KEY = 'yv_consent_v1';
+  var GA_ID = 'G-RZDRWL8B2H';
+
+  w.dataLayer = w.dataLayer || [];
+  function gtag(){ w.dataLayer.push(arguments); }
+  w.gtag = gtag;
+
+  /* Отказано по подразбиране — важи и ако скриптовете се заредят по-късно */
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied',
+    functionality_storage: 'granted',
+    security_storage: 'granted'
+  });
+
+  function read(){ try { return w.localStorage.getItem(KEY); } catch(e){ return null; } }
+  function write(v){ try { w.localStorage.setItem(KEY, v); } catch(e){} }
+
+  var loaded = false;
+  function loadAnalytics(){
+    if (loaded) return;
+    loaded = true;
+    /* Само статистика — ad_* остават „denied“ от consent default */
+    gtag('consent', 'update', { analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', GA_ID, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+    var a = d.createElement('script');
+    a.async = true;
+    a.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    d.head.appendChild(a);
+  }
+
+  w.yvConsent = {
+    /* 'granted' | 'denied' | null (още не е избрано) */
+    state: read,
+    accept: function(){ write('granted'); loadAnalytics(); w.yvConsent._hide(); },
+    /* Отказ след съгласие в същото посещение: GA спира да пише бисквитки */
+    reject: function(){
+      write('denied');
+      if (loaded) gtag('consent', 'update', { analytics_storage: 'denied' });
+      w.yvConsent._hide();
+    },
+    reopen: function(){ w.yvConsent._show(); },
+    _show: function(){}, /* презаписват се, щом банерът се построи */
+    _hide: function(){}
+  };
+
+  if (read() === 'granted') loadAnalytics();
+})(window, document);
+</script>
+<link rel="stylesheet" href="/assets/site-sub-1bc3a25646b0.css">
+<link rel="preload" href="/assets/site-9e71fbe7441d.js" as="script">
+
+
+<!-- Скриптът, който вдигаше чуждото бисквитково копче над долната
+     мобилна лента, е премахнат заедно с външния доставчик на
+     съгласие — собственият банер е широк колкото екрана и не
+     застъпва лентата. -->
+
+
+<script>
+(function(){
+  var p = window.location.pathname.replace(/\/+$/, '') || '/';
+  var isHome = (p === '' || p === '/' || /^\/(index(\.html?)?)?$/.test(p));
+  if(!isHome) document.documentElement.classList.add('sp');
+})();
+</script>
+
+<link rel="canonical" href="https://chyavorec.org/proekti">
+<meta property="og:url" content="https://chyavorec.org/proekti">
+<meta name="description" content="Реализирани проекти на читалището в Яворец по национални и европейски програми — дигитален клуб, библиотечно развитие и съхраняване на традициите.">
+<meta property="og:description" content="Реализирани проекти на читалището в Яворец по национални и европейски програми — дигитален клуб, библиотечно развитие и съхраняване на традициите.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Начало", "item": "https://chyavorec.org/"}, {"@type": "ListItem", "position": 2, "name": "Проекти", "item": "https://chyavorec.org/proekti"}]}</script>
+</head>
+<body>
+<!-- GTM noscript рамката е премахната нарочно: без JavaScript няма как да се
+     поиска съгласие, а тя зарежда Tag Manager безусловно. -->
+<a href="#hp" class="skip-link">Прескочи към съдържанието</a>
+<!-- Лентата за напредък горе е само зрителна подсказка — за екранния
+     четец е шум (и без име беше грешка в Lighthouse), затова е скрита от него. -->
+<div id="scroll-progress" aria-hidden="true"></div>
+<button id="back-top" aria-label="Обратно нагоре" title="Обратно нагоре">↑</button>
+<div id="mn-bd" aria-hidden="true"></div>
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Навигация" aria-hidden="true">
+<button class="mn-close" id="mnCloseBtn" aria-label="Затвори менюто"></button>
+<div class="mn-head">
+<a href="/" class="mn-brand">
+<picture><source type="image/avif" srcset="/assets/img/logo-256.39d535be49.w96.avif 96w, /assets/img/logo-256.39d535be49.w160.avif 160w, /assets/images/logo-256.webp 256w" sizes="(max-width: 600px) 14vw, (max-width: 1100px) 7vw, 78px"><img src="/assets/images/logo-256.webp" alt="НЧ Васил Левски – 1922" width="36" height="36" class="mn-brand-img"></picture>
+<div class="mn-brand-txt"><span class="mn-brand-name">НЧ „Васил Левски“</span><span class="mn-brand-sub">с. Яворец · 1922</span></div>
+</a>
+</div>
+<div class="mn-body">
+<ul class="mn-main">
+<li><a href="/" class="mn-lnk">Начало</a></li>
+<li><a href="/news" class="mn-lnk">Новини</a></li>
+<li><a href="/events" class="mn-lnk">Събития</a></li>
+<li><a href="/history" class="mn-lnk">История</a></li>
+<li><a href="/selo-yavorec" class="mn-lnk">с. Яворец</a></li>
+<li><a href="/darenija" class="mn-lnk">Дарения</a></li>
+<li><a href="/elektronen-katalog" class="mn-lnk">Електронен каталог</a></li>
+<li><a href="/search" class="mn-lnk">Търсене · ЯВОРА</a></li>
+</ul>
+<div class="mn-sep"><span class="mn-sep-line"></span><span class="mn-sep-txt">Дейности</span><span class="mn-sep-line"></span></div>
+<ul class="mn-sub">
+<li><a href="/library" class="mn-slnk"><span class="yv-ic-box mn-ico"><svg class="yv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="18" x="3" y="3" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/></svg></span>Библиотека</a></li>
+<li><a href="/folklorna-grupa" class="mn-slnk"><span class="yv-ic-box mn-ico"><svg class="yv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>Фолклорна група</a></li>
+<li><a href="/tancov-klub" class="mn-slnk"><span class="yv-ic-box mn-ico"><svg class="yv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></svg></span>Народни танци</a></li>
+<li><a href="/klubove-i-krzhoci" class="mn-slnk"><span class="yv-ic-box mn-ico"><svg class="yv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg></span>Клубове</a></li>
+<li><a href="/proekti" class="mn-slnk" aria-current="page"><span class="yv-ic-box mn-ico"><svg class="yv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg></span>Проекти</a></li>
+<li><a href="/load" class="mn-slnk"><span class="yv-ic-box mn-ico"><svg class="yv-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg></span>Документи</a></li>
+</ul>
+</div>
+<div class="mn-foot">
+<button type="button" class="mn-social mn-theme yv-fs-btn" aria-label="Размер на текста: нормален. Натиснете за по-едър"><span class="yv-fs-ico" aria-hidden="true">A<span>A</span></span><span class="yv-fs-txt">Текст 100%</span></button>
+<button type="button" class="mn-social mn-theme yv-theme-btn" aria-label="Тъмна тема"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg><span class="yv-theme-txt">Тъмна тема</span></button>
+<a href="https://www.facebook.com/nchvasillevski1922/" target="_blank" rel="noopener" class="mn-social"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg> Facebook</a>
+</div>
+</div>
+<nav id="mainNav" role="navigation" aria-label="Основна навигация">
+<a href="/" class="nav-logo">
+<picture><source type="image/avif" srcset="/assets/img/logo-256.39d535be49.w96.avif 96w, /assets/img/logo-256.39d535be49.w160.avif 160w, /assets/images/logo-256.webp 256w" sizes="(max-width: 600px) 14vw, (max-width: 1100px) 7vw, 78px"><img src="/assets/images/logo-256.webp"
+  alt="НЧ Васил Левски – 1922"
+  class="nav-logo-img"
+  width="78"
+  height="78"
+></picture>
+<div class="nav-logo-text">
+<span class="nav-logo-main">НЧ „Васил Левски – 1922“</span>
+<span class="nav-logo-sub">село Яворец</span>
+</div>
+</a>
+<ul class="nav-links">
+<li><a href="/news">Новини</a></li>
+<li><a href="/events">Събития</a></li>
+<li class="nav-has-dropdown nav-current">
+<a href="#">Дейности</a>
+<ul class="nav-dropdown">
+<li><a href="/library">Библиотека</a></li>
+<li><a href="/folklorna-grupa">Фолклорна група</a></li>
+<li><a href="/tancov-klub">Клуб за народни танци</a></li>
+<li><a href="/klubove-i-krzhoci">Клубове и кръжоци</a></li>
+<li><a href="/proekti" aria-current="page">Проекти</a></li>
+<li><a href="/istoricheski-publikacii">Исторически публикации</a></li>
+<li><a href="/yavorski-hlapeta">Сценичен ансамбъл<br>Яворски хлапета</a></li>
+<li><a href="/fotodokumentalna-izlozhba">Фотодокументална<br>изложба</a></li>
+</ul>
+</li>
+<li><a href="/history">История</a></li>
+<li><a href="/load">Документи</a></li>
+<li><a href="/selo-yavorec">с. Яворец</a></li>
+<li><a href="/darenija">Дарения</a></li>
+<li><a href="/elektronen-katalog" title="Електронен каталог на библиотеката">Каталог</a></li>
+</ul>
+<div style="display:flex;align-items:center;gap:.5rem;">
+<button type="button" class="nav-theme yv-fs-btn" aria-label="Размер на текста: нормален. Натиснете за по-едър" title="По-едър текст"><span class="yv-fs-ico" aria-hidden="true">A<span>A</span></span></button>
+<button type="button" class="nav-theme yv-theme-btn" aria-label="Тъмна тема" title="Тъмна тема"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+<a href="/search" class="nav-search" title="Търсене в библиотеката и Яворец (Ctrl+K)" aria-label="Търсене"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+<a href="/kontakti" class="nav-cta">Свържете се</a>
+</div>
+<button class="hamburger" id="mnHbr" aria-label="Отвори менюто" aria-expanded="false" aria-controls="mobileNav">
+<span class="hb-ln"></span><span class="hb-ln"></span><span class="hb-ln"></span>
+</button>
+</nav>
+<div id="hp" role="main" tabindex="-1" aria-label="Основно съдържание">
+<div id="hp-inner">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Project",
+  "name": "Проекти на НЧ „Васил Левски 1922“",
+  "url": "https://chyavorec.org/proekti",
+  "description": "Проектите на НЧ „Васил Левски 1922“ подпомагат развитието на културата, образованието и общността в с. Яворец.",
+  "sponsor": {
+    "@type": "GovernmentOrganization",
+    "name": "Министерство на културата"
+  },
+  "creator": {
+    "@type": "Organization",
+    "name": "НЧ „Васил Левски 1922“, с. Яворец",
+    "url": "https://chyavorec.org/"
+  },
+  "areaServed": "Gabrovo region"
+}
+</script>
+
+<script>(function(){ document.documentElement.classList.add('sp'); })();</script>
+
+<style>
+/* ══ ПРОЕКТИ ══ */
+.proj-page{font-family:'Raleway',sans-serif;color:#1a1208;color:light-dark(#1a1208,#f3e8d9);max-width:980px;}
+
+/* ── Hero ── */
+.proj-hero{background:#1a1208;padding:3rem;margin-bottom:4rem;position:relative;overflow:hidden;}
+.proj-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 80% at 90% 50%,rgba(29,53,87,.5) 0%,transparent 60%),radial-gradient(ellipse 60% 60% at 5% 80%,rgba(201,168,76,.1) 0%,transparent 55%);animation:heroBreath 7s ease-in-out 1 both;}
+@keyframes heroBreath{0%,100%{opacity:1}50%{opacity:.55}}
+.proj-hero-inner{position:relative;}
+.proj-hero-label{font-size:.55rem;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#c9a84c;display:flex;align-items:center;gap:.7rem;margin-bottom:.7rem;overflow:hidden;}
+.proj-hero-label::before{content:'';display:block;width:0;height:1px;background:#c9a84c;transition:width .9s .3s cubic-bezier(.16,1,.3,1);}
+.proj-hero-label.pj-in::before{width:1.5rem;}
+.proj-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;color:#f5f0e8;line-height:1.12;margin-bottom:.8rem;}
+.proj-hero-title em{font-style:italic;color:#e8d5a3;}
+.proj-hero-desc{font-size:1rem;font-weight:400;line-height:1.85;color:rgba(245,240,232,.5);max-width:58ch;margin-bottom:2rem;opacity:0;transform:translateY(16px);transition:opacity .8s .5s cubic-bezier(.16,1,.3,1),transform .8s .5s cubic-bezier(.16,1,.3,1);}
+.proj-hero-desc.pj-in{opacity:1;transform:translateY(0);}
+.proj-hero-pills{display:flex;gap:.6rem;flex-wrap:wrap;}
+.proj-hero-pill{font-size:.55rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .8rem;border:1px solid rgba(201,168,76,.25);color:rgba(201,168,76,.7);opacity:0;transform:translateY(8px) scale(.95);transition:opacity .5s cubic-bezier(.16,1,.3,1),transform .5s cubic-bezier(.34,1.56,.64,1),border-color .25s,color .25s;}
+.proj-hero-pill.pj-in{opacity:1;transform:translateY(0) scale(1);}
+.proj-hero-pill:hover{border-color:rgba(201,168,76,.55);color:#c9a84c;}
+
+/* ── Project block ── */
+.proj-block{
+  margin-bottom:5rem;border:1px solid rgba(201,168,76,.2);overflow:hidden;
+  opacity:0;transform:translateY(32px);
+  transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),border-color .3s,box-shadow .4s;
+  will-change:opacity,transform;
+}
+.proj-block.pj-in{opacity:1;transform:translateY(0);}
+.proj-block:hover{border-color:rgba(201,168,76,.38);box-shadow:0 12px 48px rgba(26,18,8,.12);}
+
+/* Header shimmer */
+.proj-block-header{padding:2rem 2.5rem;position:relative;overflow:hidden;}
+.proj-block-header::before{
+  content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(201,168,76,.07),transparent);
+  transition:left 0s;
+}
+.proj-block.pj-in .proj-block-header::before{left:150%;transition:left 1.2s .4s ease;}
+.proj-block-header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(to right,rgba(201,168,76,.4),transparent);}
+.ph-blue{background:#1d3557;}
+.ph-dark{background:#1a1208;}
+.ph-green{background:#1a3a2a;}
+
+/* Background number float */
+.proj-block-num{
+  position:absolute;right:2rem;top:50%;
+  font-family:'Cormorant Garamond',serif;font-size:6rem;font-weight:300;
+  color:rgba(255,255,255,.04);line-height:1;pointer-events:none;
+  animation:numDrift 12s ease-in-out 1 both;
+}
+.proj-block:nth-child(1) .proj-block-num{animation-delay:0s}
+.proj-block:nth-child(2) .proj-block-num{animation-delay:2s}
+.proj-block:nth-child(3) .proj-block-num{animation-delay:4s}
+@keyframes numDrift{0%,100%{transform:translateY(-50%) scale(1)}50%{transform:translateY(-52%) scale(1.04)}}
+
+.proj-block-label{font-size:.52rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(232,213,163,.92);margin-bottom:.5rem;opacity:0;transform:translateY(-6px);transition:opacity .5s .45s cubic-bezier(.16,1,.3,1),transform .5s .45s cubic-bezier(.16,1,.3,1);}
+.proj-block.pj-in .proj-block-label{opacity:1;transform:translateY(0);}
+.proj-block-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3vw,2.2rem);font-weight:300;color:#f5f0e8;line-height:1.2;margin-bottom:.3rem;opacity:0;transform:translateY(10px);transition:opacity .7s .5s cubic-bezier(.16,1,.3,1),transform .7s .5s cubic-bezier(.16,1,.3,1);}
+.proj-block.pj-in .proj-block-title{opacity:1;transform:translateY(0);}
+.proj-block-title em{font-style:italic;color:#e8d5a3;}
+.proj-block-funder{font-size:.62rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,213,163,.85);display:flex;align-items:center;gap:.5rem;margin-top:.5rem;opacity:0;transition:opacity .6s .65s cubic-bezier(.16,1,.3,1);}
+.proj-block-funder::before{content:'▸';font-size:.5rem;}
+.proj-block.pj-in .proj-block-funder{opacity:1;}
+
+/* Gallery — directional clip reveals */
+.proj-gallery{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:0;}
+.proj-gal-item{position:relative;overflow:hidden;}
+.proj-gal-item.main{clip-path:inset(0 0 100% 0);transition:clip-path 1s .6s cubic-bezier(.77,0,.175,1);}
+.proj-block.pj-in .proj-gal-item.main{clip-path:inset(0 0 0% 0);}
+.proj-gal-right .proj-gal-item{clip-path:inset(100% 0 0 0);transition:clip-path .8s cubic-bezier(.77,0,.175,1);}
+.proj-gal-right .proj-gal-item:nth-child(1){transition-delay:.85s;}
+.proj-gal-right .proj-gal-item:nth-child(2){transition-delay:1.05s;}
+.proj-block.pj-in .proj-gal-right .proj-gal-item{clip-path:inset(0% 0 0 0);}
+.proj-gal-item img{width:100%;height:220px;object-fit:cover;display:block;filter:sepia(8%) contrast(1.04);transition:transform .6s cubic-bezier(.16,1,.3,1),filter .4s;}
+.proj-gal-item:hover img{transform:scale(1.06);filter:sepia(0%) contrast(1.07);}
+.proj-gal-item.main{height:auto;}
+.proj-gal-item.main img{height:100%;min-height:220px;}
+.proj-gal-right{display:flex;flex-direction:column;}
+.proj-gal-right .proj-gal-item{flex:1;}
+.proj-gal-right .proj-gal-item img{height:100%;}
+.proj-gal-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,18,8,.7) 0%,transparent 50%);opacity:0;transition:opacity .35s;display:flex;align-items:flex-end;padding:.7rem .9rem;}
+.proj-gal-item:hover .proj-gal-overlay{opacity:1;}
+.proj-gal-overlay span{font-family:'Cormorant Garamond',serif;font-size:.85rem;font-style:italic;color:#f5f0e8;}
+
+/* Body */
+.proj-body{padding:2.5rem;}
+.proj-body-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-bottom:2rem;}
+.proj-body-text p{font-size:1rem;font-weight:400;line-height:1.9;color:#5a4d3d;color:light-dark(#5a4d3d,#cac1b6);margin-bottom:.9rem;opacity:0;transform:translateY(12px);transition:opacity .65s cubic-bezier(.16,1,.3,1),transform .65s cubic-bezier(.16,1,.3,1);}
+.proj-block.pj-in .proj-body-text p{opacity:1;transform:translateY(0);}
+.proj-block.pj-in .proj-body-text p:nth-child(1){transition-delay:.7s}
+.proj-block.pj-in .proj-body-text p:nth-child(2){transition-delay:.82s}
+.proj-block.pj-in .proj-body-text p:nth-child(3){transition-delay:.94s}
+.proj-block.pj-in .proj-body-text p:nth-child(4){transition-delay:1.06s}
+.proj-body-text p strong{color:#1a1208;color:light-dark(#1a1208,#f3e8d9);font-weight:500;}
+
+/* Info boxes */
+.proj-info-boxes{display:flex;flex-direction:column;gap:.7rem;}
+.proj-info-box{border:1px solid rgba(201,168,76,.2);padding:1rem 1.2rem;background:#faf7f2;background:light-dark(#faf7f2,#1e1910);opacity:0;transform:translateX(18px);transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .6s cubic-bezier(.16,1,.3,1),border-color .25s;}
+.proj-block.pj-in .proj-info-box{opacity:1;transform:translateX(0);}
+.proj-block.pj-in .proj-info-box:nth-child(1){transition-delay:.72s}
+.proj-block.pj-in .proj-info-box:nth-child(2){transition-delay:.83s}
+.proj-block.pj-in .proj-info-box:nth-child(3){transition-delay:.94s}
+.proj-block.pj-in .proj-info-box:nth-child(4){transition-delay:1.05s}
+.proj-block.pj-in .proj-info-box:nth-child(5){transition-delay:1.16s}
+.proj-info-box:hover{border-color:rgba(201,168,76,.38);}
+.proj-info-label{font-size:.52rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#866410;color:light-dark(#866410,#efd28d);margin-bottom:.3rem;}
+.proj-info-value{font-size:1rem;color:#1a1208;color:light-dark(#1a1208,#f3e8d9);font-weight:400;line-height:1.45;}
+.proj-info-value.code{font-size:.72rem;font-family:monospace;color:#6b1f2a;color:light-dark(#6b1f2a,#e4a0aa);font-weight:600;}
+
+/* Result pills */
+.proj-results{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem;}
+.proj-result{font-size:0.849rem;font-weight:400;color:#5a4d3d;color:light-dark(#5a4d3d,#cac1b6);padding:.35rem .8rem;border-left:2px solid #c9a84c;background:rgba(201,168,76,.05);opacity:0;transform:scale(.9) translateX(-6px);transition:opacity .45s cubic-bezier(.16,1,.3,1),transform .45s cubic-bezier(.34,1.56,.64,1);}
+.proj-block.pj-in .proj-result{opacity:1;transform:scale(1) translateX(0);}
+.proj-block.pj-in .proj-result:nth-child(1){transition-delay:1.1s}
+.proj-block.pj-in .proj-result:nth-child(2){transition-delay:1.2s}
+.proj-block.pj-in .proj-result:nth-child(3){transition-delay:1.3s}
+.proj-block.pj-in .proj-result:nth-child(4){transition-delay:1.4s}
+
+/* Status bar */
+.proj-status{display:flex;align-items:center;gap:1rem;padding:1rem 1.5rem;border-top:1px solid rgba(201,168,76,.15);background:#f5f0e8;background:light-dark(#f5f0e8,#231e14);flex-wrap:wrap;opacity:0;transform:translateY(8px);transition:opacity .6s 1.1s cubic-bezier(.16,1,.3,1),transform .6s 1.1s cubic-bezier(.16,1,.3,1);}
+.proj-block.pj-in .proj-status{opacity:1;transform:translateY(0);}
+.proj-status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.proj-status-dot.completed{background:#2f855a;}
+.proj-status-dot.active{background:#c9a84c;animation:pulseDot 2s ease-in-out 1 both;}
+.proj-status-dot.finished{background:#8a7e6e;}
+@keyframes pulseDot{0%,100%{opacity:1;box-shadow:0 0 0 3px rgba(201,168,76,.2)}50%{opacity:.4;box-shadow:none}}
+.proj-status-text{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#756a5c;color:light-dark(#756a5c,#b6afa7);}
+.proj-status-text strong{color:#1a1208;color:light-dark(#1a1208,#f3e8d9);}
+.proj-status-eu{margin-left:auto;display:flex;align-items:center;gap:.5rem;font-size:.58rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5a4d3d;color:light-dark(#5a4d3d,#cac1b6);}
+
+/* ── Тагове за индексиране ── */
+.proj-tags{padding:1.3rem 2.5rem 1.8rem;border-top:1px solid rgba(201,168,76,.12);background:#f5f0e8;background:light-dark(#f5f0e8,#231e14);}
+.proj-tags-label{font-size:.5rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#866410;color:light-dark(#866410,#efd28d);margin-bottom:.7rem;display:flex;align-items:center;gap:.5rem;opacity:0;transform:translateY(6px);transition:opacity .5s 1.15s cubic-bezier(.16,1,.3,1),transform .5s 1.15s cubic-bezier(.16,1,.3,1);}
+.proj-block.pj-in .proj-tags-label{opacity:1;transform:translateY(0);}
+.proj-tags-label::before{content:'#';font-size:.8rem;color:#c9a84c;font-weight:400;}
+.proj-tag-list{display:flex;flex-wrap:wrap;gap:.45rem;}
+.proj-tag{
+  display:inline-block;font-size:.62rem;font-weight:500;
+  padding:.32rem .8rem;color:#5a4d3d;color:light-dark(#5a4d3d,#cac1b6);text-decoration:none;
+  border:1px solid rgba(201,168,76,.25);background:#faf7f0;background:light-dark(#faf7f0,#1f1b10);
+  border-radius:2px;
+  opacity:0;transform:translateY(8px) scale(.94);
+  transition:opacity .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.34,1.56,.64,1),
+             border-color .2s,color .2s,background .2s;
+}
+.proj-block.pj-in .proj-tag{opacity:1;transform:translateY(0) scale(1);}
+.proj-block.pj-in .proj-tag:nth-child(1){transition-delay:1.2s}
+.proj-block.pj-in .proj-tag:nth-child(2){transition-delay:1.26s}
+.proj-block.pj-in .proj-tag:nth-child(3){transition-delay:1.32s}
+.proj-block.pj-in .proj-tag:nth-child(4){transition-delay:1.38s}
+.proj-block.pj-in .proj-tag:nth-child(5){transition-delay:1.44s}
+.proj-block.pj-in .proj-tag:nth-child(6){transition-delay:1.5s}
+.proj-block.pj-in .proj-tag:nth-child(7){transition-delay:1.56s}
+.proj-block.pj-in .proj-tag:nth-child(8){transition-delay:1.62s}
+.proj-block.pj-in .proj-tag:nth-child(9){transition-delay:1.68s}
+.proj-block.pj-in .proj-tag:nth-child(10){transition-delay:1.74s}
+.proj-tag:hover{border-color:#c9a84c;color:#1a1208;color:light-dark(#1a1208,#f3e8d9);background:rgba(201,168,76,.1);transform:translateY(-2px);}
+
+@media(max-width:768px){
+  .proj-gallery{grid-template-columns:1fr;}
+  .proj-gal-item img{height:200px!important;}
+  .proj-body-grid{grid-template-columns:1fr;}
+  .proj-body{padding:1.5rem;}
+  .proj-block-header{padding:1.5rem;}
+  .proj-hero{padding:2rem 1.5rem;}
+  .proj-status{flex-direction:column;align-items:flex-start;}
+  .proj-status-eu{margin-left:0;}
+  .proj-info-box{transform:translateY(12px)!important;}
+  .proj-tags{padding:1.2rem 1.5rem 1.5rem;}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;}
+}
+
+/* ══════════════════════════════════════════
+   LIGHTBOX — голям преглед на снимките
+   ══════════════════════════════════════════ */
+.lb-trigger{cursor:pointer;}
+.lb-trigger::after{
+  content:'⤢';position:absolute;top:.7rem;right:.7rem;width:2.1rem;height:2.1rem;
+  background:rgba(26,18,8,.65);color:#e8d5a3;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  opacity:0;transform:scale(.7);
+  transition:opacity .25s ease,transform .25s cubic-bezier(.34,1.56,.64,1);
+  pointer-events:none;z-index:2;
+}
+.lb-trigger:hover::after{opacity:1;transform:scale(1);}
+.lb-trigger:focus-visible{outline:2px solid #c9a84c;outline-offset:-2px;}
+
+.exh-lightbox{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(13,9,4,.96);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2rem;
+  opacity:0;visibility:hidden;
+  transition:opacity .35s cubic-bezier(.16,1,.3,1),visibility .35s;
+}
+.exh-lightbox.open{opacity:1;visibility:visible;}
+
+.lb-stage{position:relative;max-width:90vw;max-height:72vh;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.lb-image{
+  max-width:90vw;max-height:72vh;object-fit:contain;display:block;
+  box-shadow:0 24px 64px rgba(0,0,0,.55);
+  border:1px solid rgba(201,168,76,.25);
+  opacity:0;transform:scale(.96);
+  will-change:opacity,transform;
+}
+
+.lb-caption{margin-top:1.5rem;text-align:center;max-width:640px;padding:0 1rem;}
+.lb-counter{font-family:'Raleway',sans-serif;font-size:.6rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:rgba(201,168,76,.55);margin-bottom:.5rem;}
+.lb-title{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;color:#f5f0e8;line-height:1.35;margin-bottom:.45rem;}
+.lb-date{font-family:'Raleway',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.1em;color:#c9a84c;text-transform:uppercase;}
+
+.lb-close{
+  position:fixed;top:1.2rem;right:1.2rem;width:46px;height:46px;
+  border:1px solid rgba(201,168,76,.35);background:rgba(26,18,8,.75);color:#c9a84c;
+  font-size:1.15rem;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;z-index:2002;line-height:1;
+  transition:background .2s,transform .3s cubic-bezier(.16,1,.3,1),border-color .2s;
+}
+.lb-close:hover{background:rgba(201,168,76,.16);border-color:#c9a84c;transform:rotate(90deg);}
+
+.lb-nav{
+  position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;
+  border:1px solid rgba(201,168,76,.3);background:rgba(26,18,8,.6);color:#c9a84c;
+  font-size:1.7rem;display:flex;align-items:center;justify-content:center;line-height:1;
+  cursor:pointer;z-index:2002;
+  transition:background .2s,border-color .2s,transform .2s;
+}
+.lb-nav:hover{background:rgba(201,168,76,.18);border-color:#c9a84c;}
+.lb-prev{left:1.2rem;}
+.lb-next{right:1.2rem;}
+.lb-prev:active{transform:translateY(-50%) translateX(-3px);}
+.lb-next:active{transform:translateY(-50%) translateX(3px);}
+
+@media(max-width:640px){
+  .lb-nav{width:42px;height:42px;font-size:1.3rem;}
+  .lb-prev{left:.5rem;}
+  .lb-next{right:.5rem;}
+  .lb-close{width:40px;height:40px;top:.7rem;right:.7rem;font-size:1rem;}
+  .lb-title{font-size:1.05rem;}
+  .lb-caption{margin-top:1rem;}
+  .lb-stage{max-height:62vh;}
+  .lb-image{max-height:62vh;}
+}
+@media(prefers-reduced-motion:reduce){
+  .exh-lightbox,.lb-image,.lb-close,.lb-nav,.lb-trigger::after{transition-duration:.01ms!important;}
+}
+</style>
+
+<div class="proj-page">
+
+  <!-- ══ HERO ══ -->
+  <div class="proj-hero yv-has-ph"><picture class="yv-hero-pic" aria-hidden="true"><source type="image/avif" srcset="/assets/img/tehnika-DK.dc6bc06175.w480.avif 480w, /assets/img/tehnika-DK.dc6bc06175.w960.avif 960w, /assets/images/tehnika-DK.webp 1400w" sizes="(max-width: 1240px) 100vw, 1200px"><img class="yv-hero-ph" src="/assets/images/tehnika-DK.webp" srcset="/assets/images/tehnika-DK.webp 1400w" sizes="(max-width: 1240px) 100vw, 1200px" alt="" width="1400" height="654" decoding="async" fetchpriority="high" style="object-position:50% 50%"></picture><span class="yv-hero-shade" aria-hidden="true"></span>
+    <div class="proj-hero-inner">
+      <div class="proj-hero-label">НЧ „Васил Левски – 1922“ · с. Яворец</div>
+      <h1 class="proj-hero-title" id="projTitle"><em>Реализирани проекти</em></h1>
+      <p class="proj-hero-desc">НЧ „Васил Левски – 1922“ активно работи по национални и европейски програми за развитие на библиотечния и дигиталния капацитет и за съхраняване на народните традиции. Представяме нашите реализирани проекти.</p>
+      <div class="proj-hero-pills">
+        <div class="proj-hero-pill">Глобални библиотеки</div>
+        <div class="proj-hero-pill">Национален фонд „Култура“</div>
+        <div class="proj-hero-pill">МТСП · НПВУ</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ПРОЕКТ 01 ════ -->
+  <div class="proj-block">
+    <div class="proj-block-header ph-blue">
+      <div class="proj-block-num">01</div>
+      <div class="proj-block-label">Проект 01 · Библиотека</div>
+      <h2 class="proj-block-title"><em>Програма „Глобални библиотеки“</em></h2>
+      <div class="proj-block-funder">Фондация „Бил и Мелинда Гейтс“ · Министерство на културата · ПРООН</div>
+    </div>
+    <div class="proj-gallery">
+      <div class="proj-gal-item main">
+        <picture><source type="image/avif" srcset="/assets/img/logo-bg-rgb.745daeb4b2.w480.avif 480w, /assets/images/logo-bg-rgb.webp 827w" sizes="(max-width: 600px) 75vw, (max-width: 1100px) 87vw, 419px"><img width="827" height="827" src="/assets/images/logo-bg-rgb.webp" alt="Лого – Глобални библиотеки" data-fallback="width:100%;min-height:220px;display:block;background:linear-gradient(145deg,#1d3557 0%,#2c5282 100%)"></picture>
+        <div class="proj-gal-overlay"><span>Лого – Глобални библиотеки</span></div>
+      </div>
+      <div class="proj-gal-right">
+        <div class="proj-gal-item"><picture><source type="image/avif" srcset="/assets/img/DSC00104.ddbe67a6c6.w480.avif 480w, /assets/img/DSC00104.ddbe67a6c6.w960.avif 960w, /assets/images/DSC00104.webp 1215w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 280px"><img width="1215" height="911" src="/assets/images/DSC00104.webp" alt="ИТ оборудване" data-fallback="width:100%;height:100%;display:block;background:linear-gradient(145deg,#2a4365,#1d3557)" loading="lazy" decoding="async"></picture><div class="proj-gal-overlay"><span>ИТ оборудване</span></div></div>
+        <div class="proj-gal-item"><picture><source type="image/avif" srcset="/assets/img/DSC01460.df9bf473fa.w480.avif 480w, /assets/img/DSC01460.df9bf473fa.w960.avif 960w, /assets/images/DSC01460.webp 1215w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 280px"><img width="1215" height="911" src="/assets/images/DSC01460.webp" alt="Читатели в библиотеката" data-fallback="width:100%;height:100%;display:block;background:linear-gradient(145deg,#1a365d,#2c5282)" loading="lazy" decoding="async"></picture><div class="proj-gal-overlay"><span>Читателите ползват ИТ оборудване</span></div></div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-grid">
+        <div class="proj-body-text">
+          <p>Програма <strong>„Глоб@лни библиотеки – България“</strong> е национална инициатива, осъществена с финансиране от <strong>Фондация „Бил и Мелинда Гейтс“</strong> в партньорство с Министерство на културата и Програмата на ООН за развитие (ПРООН). Програмата осигури модерно ИТ оборудване, интернет достъп и обучение за <strong>960 обществени библиотеки</strong> в страната.</p>
+          <p>На <strong>17 юни 2011 г.</strong> в читалището беше открита нова компютърна зала — <strong>три компютърни работни места</strong>, мултимедиен проектор, мултифункционално устройство и стабилна интернет връзка. Откриването беше уважено от представители на Община Габрово, регионалната библиотека „Априлов – Палаузов“ и местната общност.</p>
+          <p>Това постави началото на <strong>дигиталното обновяване</strong> на читалището и даде възможност на хора от всички възрасти да използват съвременни технологии. На <strong>26 януари 2026 г.</strong> постигнатото беше надградено с новия Дигитален клуб по НПВУ — приемственост в над 15-годишната дигитална мисия на читалището.</p>
+        </div>
+        <div class="proj-info-boxes">
+          <div class="proj-info-box"><div class="proj-info-label">Финансираща организация</div><div class="proj-info-value">Фондация „Бил и Мелинда Гейтс“ — „Глобални библиотеки“</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Партньори</div><div class="proj-info-value">Министерство на културата · ПРООН</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Период</div><div class="proj-info-value">2009 – 2013 г. · компютърна зала открита на 17 юни 2011 г.</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Обхват на програмата</div><div class="proj-info-value">960 обществени библиотеки в цяла България</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Резултати за читалището</div><div class="proj-info-value"><div class="proj-results"><div class="proj-result">3 компютърни работни места</div><div class="proj-result">Мултимедиен проектор и МФУ</div><div class="proj-result">Стабилна интернет връзка</div><div class="proj-result">Безплатен достъп за жителите</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-status">
+      <div class="proj-status-dot completed"></div>
+      <div class="proj-status-text"><strong>Приключен</strong> · 2013 г.</div>
+      <div class="proj-status-eu">Международна програма · Фондация „Бил и Мелинда Гейтс“</div>
+    </div>
+    <div class="proj-tags">
+      <div class="proj-tags-label">Тагове за индексиране</div>
+      <div class="proj-tag-list">
+        <span class="proj-tag">Глобални библиотеки</span>
+        <span class="proj-tag">Фондация Гейтс</span>
+        <span class="proj-tag">компютърна зала</span>
+        <span class="proj-tag">интернет достъп</span>
+        <span class="proj-tag">ИТ оборудване</span>
+        <span class="proj-tag">дигитално развитие</span>
+        <span class="proj-tag">ПРООН</span>
+        <span class="proj-tag">безплатен интернет</span>
+        <span class="proj-tag">НЧ Васил Левски 1922</span>
+        <span class="proj-tag">Яворец читалище</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ПРОЕКТ 02 ════ -->
+  <div class="proj-block">
+    <div class="proj-block-header ph-dark">
+      <div class="proj-block-num">02</div>
+      <div class="proj-block-label">Проект 02 · Фолклор и традиции</div>
+      <h2 class="proj-block-title"><em>„Традиция, възродена в настоящето,<br>за да пребъде“</em></h2>
+      <div class="proj-block-funder">Национален фонд „Култура“ · Министерство на културата</div>
+    </div>
+    <div class="proj-gallery">
+      <div class="proj-gal-item main">
+        <picture><source type="image/avif" srcset="/assets/img/481051853_9172190259523601_5640546895090135523_n.dc980f26c6.w480.avif 480w, /assets/images/481051853_9172190259523601_5640546895090135523_n.jpg 1087w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 419px"><img width="1087" height="1600" src="/assets/images/481051853_9172190259523601_5640546895090135523_n.jpg" alt="Проект – афиш" data-fallback="width:100%;min-height:220px;display:block;background:linear-gradient(145deg,#6b1f2a 0%,#1a1208 100%)" loading="lazy" decoding="async"></picture>
+        <div class="proj-gal-overlay"><span>Представителен плакат по проекта</span></div>
+      </div>
+      <div class="proj-gal-right">
+        <div class="proj-gal-item"><picture><source type="image/avif" srcset="/assets/img/DIPLQNA-page-0001.57ac356523.w480.avif 480w, /assets/images/DIPLQNA-page-0001.webp 900w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 437px"><img width="900" height="636" src="/assets/images/DIPLQNA-page-0001.webp" alt="Дипляна" data-fallback="width:100%;height:100%;display:block;background:linear-gradient(145deg,#6b1f2a,#744210)" loading="lazy" decoding="async"></picture><div class="proj-gal-overlay"><span>Дипляна</span></div></div>
+        <div class="proj-gal-item"><picture><source type="image/avif" srcset="/assets/img/DIPLQNA-page-0002.e8fdb8e179.w480.avif 480w, /assets/images/DIPLQNA-page-0002.webp 900w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 437px"><img width="900" height="636" src="/assets/images/DIPLQNA-page-0002.webp" alt="Дипляна" data-fallback="width:100%;height:100%;display:block;background:linear-gradient(145deg,#2d1810,#6b1f2a)" loading="lazy" decoding="async"></picture><div class="proj-gal-overlay"><span>Дипляна</span></div></div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-grid">
+        <div class="proj-body-text">
+          <p>Проектът <strong>„Традиция, възродена в настоящето, за да пребъде“</strong> е реализиран с финансовата подкрепа на <strong>Национален фонд „Култура“</strong> и е насочен към съхраняване и популяризиране на местния обичай <strong>„Силивистри“</strong> — забравен празник, който е бил важна част от културната идентичност на яворчани.</p>
+          <p>Обичаят се празнува на <strong>2 януари — Деня на Св. Силвестър</strong>, известен още като <strong>Силвестровден, Риначовден и Волски празник</strong>. Традицията включва посещение на оборите от младежи, които <strong>почистват и вчесват животните</strong> и получават храна и напитки като благодарност. Обичаят е свързан с младостта, любовта, общността и грижата за животните — важни елементи от селския бит.</p>
+          <p>Проектът цели <strong>възстановяване на местната традиция</strong>, съхранение на нематериалното културно наследство, обмяна на знания между поколенията и утвърждаване на читалището като център за традиции и културно многообразие.</p>
+        </div>
+        <div class="proj-info-boxes">
+          <div class="proj-info-box"><div class="proj-info-label">Финансираща организация</div><div class="proj-info-value">Национален фонд „Култура“ към Министерство на културата</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Обичай</div><div class="proj-info-value">„Силивистри“ — Св. Силвестър: 2 януари по нов стил, 15 януари по стар стил (Силвестровден · Риначовден · Волски празник)</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Кандидат</div><div class="proj-info-value">НЧ „Васил Левски – 1922“ · с. Яворец</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Цели на проекта</div><div class="proj-info-value"><div class="proj-results"><div class="proj-result">Възстановяване на местна традиция</div><div class="proj-result">Съхранение на нематериалното наследство</div><div class="proj-result">Обмяна на знания между поколенията</div><div class="proj-result">Приобщаване на младите към традициите</div></div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-status">
+      <div class="proj-status-dot completed"></div>
+      <div class="proj-status-text"><strong>Приключен</strong> · НФК</div>
+      <div class="proj-status-eu">Национален фонд „Култура“ · Министерство на културата</div>
+    </div>
+    <div class="proj-tags">
+      <div class="proj-tags-label">Тагове за индексиране</div>
+      <div class="proj-tag-list">
+        <span class="proj-tag">Силивистри</span>
+        <span class="proj-tag">Силвестровден</span>
+        <span class="proj-tag">Волски празник</span>
+        <span class="proj-tag">народни обичаи</span>
+        <span class="proj-tag">нематериално наследство</span>
+        <span class="proj-tag">Национален фонд „Култура“</span>
+        <span class="proj-tag">традиции Яворец</span>
+        <span class="proj-tag">фолклор</span>
+        <span class="proj-tag">култура и традиции</span>
+        <span class="proj-tag">2 януари празник</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════ ПРОЕКТ 03 ════ -->
+  <div class="proj-block">
+    <div class="proj-block-header ph-green">
+      <div class="proj-block-num">03</div>
+      <div class="proj-block-label">Проект 03 · Дигитализация · НПВУ</div>
+      <h2 class="proj-block-title"><em>„Изграждане на мрежа<br>от дигитални клубове“</em></h2>
+      <div class="proj-block-funder">МТСП · Национален план за възстановяване и устойчивост · BG-RRP-1.024</div>
+    </div>
+    <div class="proj-gallery">
+      <div class="proj-gal-item main">
+        <picture><source type="image/avif" srcset="/assets/img/logo-proekt-DK.64848983c0.w480.avif 480w, /assets/img/logo-proekt-DK.64848983c0.w960.avif 960w, /assets/images/logo-proekt-DK.webp 1400w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 419px"><img width="2048" height="1448" src="/assets/images/logo-proekt-DK.webp" alt="Дигитален клуб — оборудване" data-fallback="width:100%;min-height:220px;display:block;background:linear-gradient(145deg,#1a3a2a 0%,#2f855a 60%,#1a3a2a 100%)" loading="lazy" decoding="async"></picture>
+        <div class="proj-gal-overlay"><span>Дигитален клуб – лого</span></div>
+      </div>
+      <div class="proj-gal-right">
+        <div class="proj-gal-item"><picture><source type="image/avif" srcset="/assets/img/proekt-tabela.7f96070683.w480.avif 480w, /assets/img/proekt-tabela.7f96070683.w960.avif 960w, /assets/images/proekt-tabela.webp 1400w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 279px"><img width="1800" height="1271" src="/assets/images/proekt-tabela.webp" alt="Проект – представяне" data-fallback="width:100%;height:100%;display:block;background:linear-gradient(145deg,#276749,#1a3a2a)" loading="lazy" decoding="async"></picture><div class="proj-gal-overlay"><span>Проект – представяне</span></div></div>
+        <div class="proj-gal-item"><picture><source type="image/avif" srcset="/assets/img/tehnika-DK.dc6bc06175.w480.avif 480w, /assets/img/tehnika-DK.dc6bc06175.w960.avif 960w, /assets/images/tehnika-DK.webp 1400w" sizes="auto, (max-width: 600px) 75vw, (max-width: 1100px) 87vw, 279px"><img width="2000" height="934" src="/assets/images/tehnika-DK.webp" alt="Дигитален клуб – техника" data-fallback="width:100%;height:100%;display:block;background:linear-gradient(145deg,#1a3a2a,#276749)" loading="lazy" decoding="async"></picture><div class="proj-gal-overlay"><span>Дигитален клуб – техника</span></div></div>
+      </div>
+    </div>
+    <div class="proj-body">
+      <div class="proj-body-grid">
+        <div class="proj-body-text">
+          <p>НЧ „Васил Левски – 1922“ реализира проект <strong>„Равен достъп до дигитални умения и учене през целия живот“</strong> с регистрационен номер <strong>BG-RRP-1.024-0402-C01</strong>, финансиран от Министерство на труда и социалната политика по <strong>Националния план за възстановяване и устойчивост</strong>.</p>
+          <p>Проектът е на обща стойност <strong>14 316,18 евро</strong>, със срок на приключване <strong>30.06.2026 г.</strong> Чрез него читалището изгражда <strong>Дигитален клуб</strong> — отворено пространство с модерно оборудване, високоскоростен интернет и достъп до платформи за онлайн обучение.</p>
+          <p>Инициативата е насочена към <strong>повишаване на дигиталните умения</strong> на хора в неравностойно положение, възрастни граждани и лица от уязвими общности, както и към насърчаване на <strong>ученето през целия живот</strong> и социалното приобщаване.</p>
+          <p>Използваното оборудване е <strong>енергийно ефективно</strong>, съобразено с принципа „не нанасяне на значителни вреди“ (Регламент (ЕС) 2020/852), в подкрепа на екологичния преход. В клуба е назначен <strong>наставник</strong>, който подпомага посетителите при работа с електронни услуги и ресурси.</p>
+        </div>
+        <div class="proj-info-boxes">
+          <div class="proj-info-box"><div class="proj-info-label">Финансираща организация</div><div class="proj-info-value">Министерство на труда и социалната политика (МТСП)</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Регистрационен номер</div><div class="proj-info-value code">BG-RRP-1.024-0402-C01</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Стойност и срок</div><div class="proj-info-value">14 316,18 евро · срок 30.06.2026 г.</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Финансиране</div><div class="proj-info-value">Национален план за възстановяване и устойчивост (НПВУ) · NextGenerationEU</div></div>
+          <div class="proj-info-box"><div class="proj-info-label">Резултати за читалището</div><div class="proj-info-value"><div class="proj-results"><div class="proj-result">Модерно компютърно оборудване</div><div class="proj-result">Високоскоростен интернет</div><div class="proj-result">Назначен наставник</div><div class="proj-result">Енергийно ефективна техника</div></div></div></div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;padding:1rem 0;border-top:1px solid rgba(201,168,76,.15);flex-wrap:wrap;">
+        <div style="font-size:.58rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#5a4d3d;color:light-dark(#5a4d3d,#cac1b6);">Финансиран от: Министерство на труда и социалната политика (МТСП)</div>
+        <div style="display:flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border:1px solid rgba(29,106,73,.3);border:1px solid light-dark(rgba(29,106,73,.3),rgba(161,229,200,0.3));background:rgba(29,106,73,.05);"><span style="font-size:.65rem;font-weight:700;color:#276749;color:light-dark(#276749,#a4ddc2);letter-spacing:.08em;text-transform:uppercase;">Европейски съюз · NextGenerationEU</span></div>
+        <div style="font-size:0.849rem;font-weight:400;color:#5a4d3d;color:light-dark(#5a4d3d,#cac1b6);">чрез Националния план за възстановяване и устойчивост</div>
+      </div>
+    </div>
+    <div class="proj-status">
+      <div class="proj-status-dot completed"></div>
+      <div class="proj-status-text"><strong>Приключен</strong> · НПВУ</div>
+      <div class="proj-status-eu">NextGenerationEU · НПВУ · МТСП</div>
+    </div>
+    <div class="proj-tags">
+      <div class="proj-tags-label">Тагове за индексиране</div>
+      <div class="proj-tag-list">
+        <span class="proj-tag">Дигитален клуб</span>
+        <span class="proj-tag">BG-RRP-1.024-0402-C01</span>
+        <span class="proj-tag">дигитални умения</span>
+        <span class="proj-tag">учене през целия живот</span>
+        <span class="proj-tag">НПВУ</span>
+        <span class="proj-tag">NextGenerationEU</span>
+        <span class="proj-tag">социално приобщаване</span>
+        <span class="proj-tag">МТСП</span>
+        <span class="proj-tag">безплатно обучение</span>
+        <span class="proj-tag">електронни услуги</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+const SP={threshold:.08, rootMargin:'0px 0px -20px 0px'};
+
+/* ── Counter ─────────────────────────── */
+function count(el){
+  const t=parseInt(el.dataset.target,10); if(isNaN(t)) return;
+  const sf=el.dataset.suffix||'', dur=800, s=performance.now();
+  function tick(n){ const p=Math.min((n-s)/dur,1), e=1-Math.pow(1-p,3); el.textContent=Math.round(e*t)+sf; if(p<1)requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+}
+
+/* ── Observer ─────────────────────────── */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting) return;
+    e.target.classList.add('pj-in');
+    obs.unobserve(e.target);
+  });
+},SP);
+
+/* ── Hero on load ────────────────────── */
+setTimeout(()=>{
+  document.querySelectorAll('.proj-hero-label').forEach(el=>el.classList.add('pj-in'));
+  document.querySelectorAll('.proj-hero-desc').forEach(el=>el.classList.add('pj-in'));
+  document.querySelectorAll('.proj-hero-pill').forEach((el,i)=>setTimeout(()=>el.classList.add('pj-in'),400+i*100));
+},180);
+
+/* ── Word split hero title ───────────── */
+const title=document.getElementById('projTitle');
+if(title){
+  const w=document.createTreeWalker(title,NodeFilter.SHOW_TEXT);
+  const ns=[]; while(w.nextNode()) ns.push(w.currentNode);
+  ns.forEach(n=>{
+    if(!n.textContent.trim()) return;
+    const frag=document.createDocumentFragment();
+    n.textContent.split(/(\s+)/).forEach(p=>{
+      if(/\S/.test(p)){
+        const wrap=document.createElement('span');
+        wrap.style.cssText='display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.15;';
+        const inn=document.createElement('span');
+        inn.style.cssText='display:inline-block;opacity:0;transform:translateY(110%);transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .65s;';
+        inn.textContent=p; wrap.appendChild(inn); frag.appendChild(wrap);
+      } else { frag.appendChild(document.createTextNode(p)); }
+    });
+    n.parentNode.replaceChild(frag,n);
+  });
+  setTimeout(()=>{ title.querySelectorAll('span>span').forEach((w,i)=>{ setTimeout(()=>{ w.style.opacity='1'; w.style.transform='translateY(0)'; },120+i*90); }); },100);
+}
+
+/* ── Project blocks ──────────────────── */
+document.querySelectorAll('.proj-block').forEach(block=>obs.observe(block));
+
+/* ── Subtle 3D tilt on hover (very gentle for large blocks) ── */
+if(window.matchMedia('(hover:hover)').matches && window.innerWidth>768){
+  document.querySelectorAll('.proj-block').forEach(block=>{
+    block.addEventListener('mousemove',e=>{
+      const r=block.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+      block.style.transform=`perspective(1400px) rotateY(${x*1.5}deg) rotateX(${-y*1}deg) translateY(-3px)`;
+      block.style.transition='transform .12s ease, border-color .3s, box-shadow .4s, opacity .9s';
+    });
+    block.addEventListener('mouseleave',()=>{
+      block.style.transform='';
+      block.style.transition='transform .7s cubic-bezier(.16,1,.3,1), border-color .3s, box-shadow .4s, opacity .9s';
+    });
+  });
+}
+
+})();
+</script>
+
+<!-- ══ LIGHTBOX — голям преглед на снимките ══ -->
+<div class="exh-lightbox" id="exhLightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Преглед на снимка в голям размер">
+  <button class="lb-close" id="lbClose" aria-label="Затвори преглед">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Предишна снимка">‹</button>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Следваща снимка">›</button>
+  <div class="lb-stage">
+    <img class="lb-image" id="lbImg" src="" alt="" loading="lazy" decoding="async">
+  </div>
+  <div class="lb-caption">
+    <div class="lb-counter" id="lbCounter"></div>
+    <div class="lb-title" id="lbTitle"></div>
+    <div class="lb-date" id="lbDate"></div>
+  </div>
+</div>
+
+<script>
+/* ══ Lightbox — снимки на голям екран ══
+   Клик върху снимка → отваря в същия слайдшоу с навигация. */
+(function(){
+  var containers=document.querySelectorAll('.proj-gal-item');
+  var slides=[];
+
+  containers.forEach(function(el){
+    var img=el.querySelector('img');
+    if(!img) return;
+
+    var title='', date='';
+    var ov=el.querySelector('.proj-gal-overlay span');
+    title=ov?ov.textContent.trim():(img.alt||'');
+
+    slides.push({src:img.src, alt:img.alt||title, title:title, date:date});
+
+    var idx=slides.length-1;
+    el.classList.add('lb-trigger');
+    if(getComputedStyle(el).position==='static') el.style.position='relative';
+    el.setAttribute('tabindex','0');
+    el.setAttribute('role','button');
+    el.setAttribute('aria-label','Виж в голям размер: '+title);
+    el.addEventListener('click',function(){ openLightbox(idx); });
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openLightbox(idx); }
+    });
+  });
+
+  if(!slides.length) return;
+
+  var lb=document.getElementById('exhLightbox');
+  var lbImg=document.getElementById('lbImg');
+  var lbTitle=document.getElementById('lbTitle');
+  var lbDate=document.getElementById('lbDate');
+  var lbCounter=document.getElementById('lbCounter');
+  var lbClose=document.getElementById('lbClose');
+  var lbPrev=document.getElementById('lbPrev');
+  var lbNext=document.getElementById('lbNext');
+
+  var current=0, savedScrollY=0, isOpen=false;
+
+  function renderSlide(i,dir){
+    var s=slides[i];
+    if(!s||!lbImg) return;
+    lbImg.style.transition='none';
+    lbImg.style.opacity='0';
+    lbImg.style.transform = dir==='next' ? 'translateX(26px) scale(.98)'
+                            : dir==='prev' ? 'translateX(-26px) scale(.98)'
+                            : 'scale(.96)';
+    void lbImg.offsetWidth;
+    lbImg.src=s.src;
+    lbImg.alt=s.alt;
+    if(lbTitle) lbTitle.textContent=s.title;
+    if(lbDate) lbDate.textContent=s.date;
+    if(lbCounter) lbCounter.textContent=(i+1)+' / '+slides.length;
+    requestAnimationFrame(function(){
+      lbImg.style.transition='opacity .4s ease, transform .4s cubic-bezier(.16,1,.3,1)';
+      lbImg.style.opacity='1';
+      lbImg.style.transform='translateX(0) scale(1)';
+    });
+  }
+
+  function openLightbox(i){
+    current=i; isOpen=true;
+    savedScrollY=window.scrollY;
+    document.body.style.position='fixed';
+    document.body.style.top='-'+savedScrollY+'px';
+    document.body.style.width='100%';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden','false');
+    renderSlide(current,null);
+    setTimeout(function(){ if(lbClose) lbClose.focus(); },60);
+  }
+  function closeLightbox(){
+    isOpen=false;
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden','true');
+    document.body.style.position='';
+    document.body.style.top='';
+    document.body.style.width='';
+    window.scrollTo(0,savedScrollY);
+  }
+  function next(){ current=(current+1)%slides.length; renderSlide(current,'next'); }
+  function prev(){ current=(current-1+slides.length)%slides.length; renderSlide(current,'prev'); }
+
+  if(lbClose) lbClose.addEventListener('click',closeLightbox);
+  if(lbNext) lbNext.addEventListener('click',next);
+  if(lbPrev) lbPrev.addEventListener('click',prev);
+  if(lb) lb.addEventListener('click',function(e){ if(e.target===lb) closeLightbox(); });
+
+  document.addEventListener('keydown',function(e){
+    if(!isOpen) return;
+    if(e.key==='Escape') closeLightbox();
+    else if(e.key==='ArrowRight') next();
+    else if(e.key==='ArrowLeft') prev();
+  });
+
+  var touchX=0;
+  if(lb){
+    lb.addEventListener('touchstart',function(e){ touchX=e.touches[0].clientX; },{passive:true});
+    lb.addEventListener('touchend',function(e){
+      var dx=e.changedTouches[0].clientX-touchX;
+      if(dx>50) prev();
+      else if(dx<-50) next();
+    },{passive:true});
+  }
+})();
+</script>
+
+</div>
+</div>
+
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div style="display:flex;align-items:center;gap:.8rem;margin-bottom:.6rem;">
+<picture><source type="image/avif" srcset="/assets/img/logo-256.39d535be49.w96.avif 96w, /assets/img/logo-256.39d535be49.w160.avif 160w, /assets/images/logo-256.webp 256w" sizes="(max-width: 600px) 14vw, (max-width: 1100px) 7vw, 78px"><img src="/assets/images/logo-256.webp" alt="НЧ Васил Левски – 1922" class="nav-logo-img" style="width:56px;height:56px;"></picture>
+<div>
+<div class="footer-brand-name">НЧ „Васил Левски – 1922“<br>с. Яворец</div>
+<div class="footer-brand-est"></div>
+</div>
+</div>
+<p class="footer-brand-desc">Повече от век пазим огъня на просветата, изкуството и общността в сърцето на Балкана.</p>
+<div style="margin-top:1.6rem;">
+<p style="font-size:.52rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#c9a84c;margin-bottom:.75rem;">Следете ни</p>
+<a href="https://www.facebook.com/nchvasillevski1922/"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Facebook страница на читалището"
+     style="display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.3rem;border:1px solid #c9a84c;color:#e8d5a3;background:rgba(201,168,76,.06);font-family:'Raleway',sans-serif;font-size:.68rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="#c9a84c" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    Facebook
+  </a>
+</div>
+</div>
+<div>
+<div class="footer-col-title">Навигация</div>
+<ul class="footer-links">
+<li><a href="/news">Новини</a></li>
+<li><a href="/about">За нас</a></li>
+<li><a href="/events">Събития</a></li>
+<li><a href="/nature">Забележителности</a></li>
+<li><a href="/history">История</a></li>
+<li><a href="/load">Документи</a></li>
+<li><a href="/selo-yavorec">с. Яворец</a></li>
+</ul>
+</div>
+<div>
+<div class="footer-col-title">Услуги</div>
+<ul class="footer-links">
+<li><a href="/library">Библиотека</a></li>
+<li><a href="/elektronen-katalog">Електронен каталог</a></li>
+<li><a href="/klubove-i-krzhoci">Клубове</a></li>
+<li><a href="/library">Интернет достъп</a></li>
+<li><a href="/chlenstvo">Членство</a></li>
+<li><a href="/#partners">Партньори</a></li>
+<li><a href="/kontakti">Записване</a></li>
+</ul>
+</div>
+<div>
+<div class="footer-col-title">Информация</div>
+<ul class="footer-links">
+<li><a href="/kontakti">Контакти</a></li>
+<li><a href="/kontakti">Работно време</a></li>
+<li><a href="/chlenstvo">Членство</a></li>
+<li><a href="/darenija">Дарения</a></li>
+<li><a href="/load">Документи</a></li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p class="footer-copyright"><strong>© <span id="ftYear">2026</span> НЧ „Васил Левски – 1922“, с. Яворец | Всички права запазени.</strong></p>
+
+<div class="footer-legal">
+<a href="/policy">Политика за поверителност</a>
+<a href="/policy#cookies">Бисквитки</a>
+<a href="/dostapnost">Достъпност</a>
+<a href="/app-privacy">Политика за приложението</a>
+<a href="/en" hreflang="en" lang="en">English</a>
+</div>
+</div>
+<!-- Авторски подпис на разработчика (знак „ПХ“) — води към сайта му,
+     phdigital.eu, в нов раздел (адресът /projects също пренасочва там).
+     width/height пазят мястото — без подскачане, докато снимката се зарежда. -->
+<a class="ftr-sig" href="https://phdigital.eu/" target="_blank" rel="noopener" aria-label="ПХ — Web &amp; Digital Projects (сайтът на разработчика, отваря се в нов раздел)">
+<picture><source type="image/avif" srcset="/assets/img/ph-signature.e742e58768.w96.avif 96w, /assets/img/ph-signature.e742e58768.w160.avif 160w, /assets/images/ph-signature.webp 245w" sizes="auto, (max-width: 600px) 16vw, (max-width: 1100px) 8vw, 74px"><img src="/assets/images/ph-signature.webp" width="245" height="120" alt="" loading="lazy" decoding="async" class="ftr-sig-mark"></picture>
+<span class="ftr-sig-txt">Web &amp; Digital Projects</span>
+</a>
+</div>
+</footer>
+
+<!-- IndexNow се изпраща от GitHub Action след deploy, не оттук.
+     Причини: (1) api.indexnow.org / bing.com не пращат CORS заглавия,
+     така че браузърна заявка винаги гърми с "Failed to fetch" — в
+     конзолата на всеки посетител; (2) този блок ползваше ключ
+     f3c7b8e2… , а хостнатият ключов файл е 6d16d8c7… — дори без CORS
+     проблема верификацията щеше да пропада.
+     Виж .github/workflows/build-site.yml → стъпка „IndexNow". -->
+
+
+<!-- ══ ENHANCEMENTS: animations + responsive ══ -->
+<!-- ══ / ENHANCEMENTS ══ -->
+
+<!-- ══ BOTTOM BAR ══ -->
+
+<div id="btm-bar" role="navigation" aria-label="Бърза навигация">
+  <a href="/" class="bti" data-href="/" aria-label="Начало">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12L12 4l9 8"/><path d="M5 10v9a1 1 0 001 1h4v-5h4v5h4a1 1 0 001-1v-9"/></svg>
+    <span>Начало</span>
+  </a>
+  <a href="/news" class="bti" data-href="/news" aria-label="Новини">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h7"/></svg>
+    <span>Новини</span>
+  </a>
+  <button class="bti" id="btmMenu" aria-label="Меню" aria-controls="mobileNav" aria-expanded="false">
+    <div class="bti-fab" aria-hidden="true">
+      <svg viewBox="0 0 24 24">
+        <line x1="4" y1="7" x2="20" y2="7" class="hml1"/>
+        <line x1="4" y1="12" x2="20" y2="12" class="hml2"/>
+        <line x1="4" y1="17" x2="20" y2="17" class="hml3"/>
+      </svg>
+    </div>
+    <span>Меню</span>
+  </button>
+  <a href="/events" class="bti" data-href="/events" aria-label="Събития">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 9h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg>
+    <span>Събития</span>
+  </a>
+  <a href="/kontakti" class="bti" data-href="/kontakti" aria-label="Контакти">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+    <span>Контакти</span>
+  </a>
+</div>
+
+
+
+<!-- ══ / BOTTOM BAR ══ -->
+
+<!-- Вторият IndexNow блок (дневно подаване на целия sitemap) също е
+     преместен в GitHub Action-а — по същите причини като горния. -->
+
+
+<!-- ══════════════════════════════════════════════════
+     СПОДЕЛЯНЕ В СОЦИАЛНИ МРЕЖИ · НЧ „Васил Левски – 1922“
+     Вграден в главния шаблон, преди </body>.
+     Появява се на ВСИЧКИ страници на сайта.
+     ══════════════════════════════════════════════════ -->
+
+<div class="yv-lnk-bar yv-lnk-top" id="yvLnkBar" aria-label="Споделяне в социални мрежи">
+  <span class="yv-lnk-label">Сподели</span>
+
+  <button type="button" class="yv-lnk-fab" id="yvLnkFab" aria-label="Отвори опции за споделяне" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="10.6" x2="15.4" y2="6.4"/><line x1="8.6" y1="13.4" x2="15.4" y2="17.6"/></svg>
+  </button>
+
+  <div class="yv-lnk-net" id="yvLnkNet">
+    <a class="yv-lnk-btn yv-lnk-a" id="yvLnkA" href="#" role="button" aria-label="Сподели във Facebook">
+      <span class="yv-lnk-tip">Facebook</span>
+      <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94z"/></svg>
+      <span class="yv-lnk-txt">FB</span>
+    </a>
+
+    <a class="yv-lnk-btn yv-lnk-b" id="yvLnkB" href="#" aria-label="Сподели във Viber">
+      <span class="yv-lnk-tip">Viber</span>
+      <svg viewBox="0 0 24 24"><path d="M12.9 2C8.4 1.9 4 3.4 3.6 8.9c-.1 2.1-.1 4.9 0 7.1.2 3 2.7 4.6 3.1 4.7.3.1 1.5.4 2.2 0v-2.1c.9.4 1.9.6 3.3.6 5.4 0 9.8-1.5 9.8-9.6C22 3.6 18.4 2.1 12.9 2zm.1 15.4c-1.2 0-2.1-.2-2.9-.5l-1.2 1.5v-1.9c-1.9-.4-3-1.7-3.1-3.8-.1-2 0-4.6.1-6.6.3-4.1 3.4-5.2 6.9-5.1 4.4.1 7.2 1.1 7.2 7C20 15.5 16.9 17.4 13 17.4zm2.9-8.6c-.2-.6-.6-1-1.2-1.3-.5-.2-1-.2-1.4 0l-.3.2c-.2.2-.2.4-.1.6l.5.9c.1.2.4.3.6.2.4-.1.9-.1 1.2.2.3.3.3.7.2 1.1-.1.2 0 .5.2.6l.9.5c.2.1.5.1.6-.1l.2-.3c.4-.5.4-1.1.1-1.6l-1.5-1zm-3.9-2.3c0-.2-.2-.4-.4-.4-.2 0-.4.2-.4.4 0 1.8 1.5 3.3 3.3 3.3.2 0 .4-.2.4-.4 0-.2-.2-.4-.4-.4-1.4 0-2.5-1.1-2.5-2.5z"/></svg>
+      <span class="yv-lnk-txt">Viber</span>
+    </a>
+
+    <a class="yv-lnk-btn yv-lnk-c" id="yvLnkC" href="#" role="button" aria-label="Сподели през WhatsApp">
+      <span class="yv-lnk-tip">WhatsApp</span>
+      <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 004.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91C21.96 6.45 17.5 2 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.93 1.38-.5.08-1.11.11-1.79-.11-.41-.13-.94-.3-1.62-.6-2.85-1.23-4.71-4.1-4.85-4.29-.14-.19-1.16-1.54-1.16-2.94s.73-2.09.99-2.37c.26-.28.56-.35.75-.35s.37 0 .54.01c.17.01.4-.06.63.48.24.56.81 1.96.88 2.1.07.14.12.31.02.5-.09.19-.14.31-.28.48-.14.17-.29.37-.42.5-.14.14-.28.29-.12.57.16.28.71 1.17 1.53 1.9 1.05.93 1.94 1.22 2.22 1.36.28.14.44.12.6-.07.16-.19.68-.79.86-1.06.18-.28.36-.23.6-.14.24.09 1.55.73 1.82.87.27.14.45.21.51.32.07.12.07.66-.17 1.34z"/></svg>
+      <span class="yv-lnk-txt">WA</span>
+    </a>
+
+    <a class="yv-lnk-btn yv-lnk-d" id="yvLnkD" href="#" aria-label="Сподели по имейл">
+      <span class="yv-lnk-tip">Имейл</span>
+      <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      <span class="yv-lnk-txt">Имейл</span>
+    </a>
+
+    <button type="button" class="yv-lnk-btn yv-lnk-copy" id="yvLnkCopy" aria-label="Копирай връзка">
+      <span class="yv-lnk-tip" id="yvLnkCopyTip">Копирай връзка</span>
+      <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+      <span class="yv-lnk-txt">Линк</span>
+    </button>
+  </div>
+</div>
+
+
+
+
+
+<!-- ══ БАНЕР ЗА СЪГЛАСИЕ ЗА БИСКВИТКИ ══
+     Строи се само ако посетителят още не е избрал. Изборът се пази
+     локално в браузъра и може да бъде променен от „Бисквитки" в долната
+     част на страницата. -->
+
+
+
+
+
+
+
+<script src="/assets/site-9e71fbe7441d.js"></script>
+</body>
+</html>

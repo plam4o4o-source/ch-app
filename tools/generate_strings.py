@@ -1694,6 +1694,36 @@ _W31_CATALOG_P = {
 S.update(_W31_CATALOG)
 P.update(_W31_CATALOG_P)
 
+# Вълна 32 „about“: „За читалището“ като един разказ от страниците на сайта — името върху снимката
+# на сградата, заглавките на разделите (историята, групите, клубовете, постиженията, проектите) и
+# поканата в края. Съдържанието е от сайта (на български); тук са само надписите на приложението.
+_W32_ABOUT = {
+"about_story_org_label": ("Народно читалище", "Community centre"),
+"about_story_org_name": ("„Васил Левски – 1922“", "“Vasil Levski – 1922”"),
+"about_story_place": ("с. Яворец", "Yavorets"),
+"about_story_founded": ("основано през %1$d г.", "founded in %1$d"),
+"about_story_history_label": ("История", "History"),
+"about_story_history_title": ("Пътят ни през годините", "Our path through the years"),
+"about_story_timeline": ("Цялата лента на времето", "The full timeline"),
+"about_story_read_page": ("Прочети цялата страница", "Read the full page"),
+"about_story_archive_label": ("Из архива", "From the archive"),
+"about_story_groups_label": ("Самодейност", "Folk arts"),
+"about_story_groups_title": ("Групи и състави", "Groups and ensembles"),
+"about_story_clubs_label": ("Общност", "Community"),
+"about_story_clubs_title": ("Клубове и кръжоци", "Clubs and circles"),
+"about_story_achievements_label": ("Успехи", "Achievements"),
+"about_story_achievements_title": ("С какво се гордеем", "What we are proud of"),
+"about_story_projects_label": ("Проекти", "Projects"),
+"about_story_projects_title": ("Реализирани проекти", "Completed projects"),
+"about_story_join_label": ("Присъедини се", "Join us"),
+"about_story_join_title": ("Стани част от нашата общност", "Become part of our community"),
+"about_story_join_text": ("Ела в читалището, пиши ни или подай заявление за членство направо от приложението.", "Visit the community centre, write to us or apply for membership right from the app."),
+# TalkBack: какво прави докосването на карта (група, клуб, проект) — като „покажи мястото на картата“.
+"about_story_open": ("отвори страницата", "open the page"),
+"about_story_bare": ("Не успяхме да подредим разказа от сайта на читалището — цялата страница е там.", "We couldn’t put the story together from the community centre’s website — the full page is there."),
+}
+S.update(_W32_ABOUT)
+
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     s = s.replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')

@@ -11,6 +11,7 @@ import org.chyavorec.app.ui.watchReconnect
 import org.chyavorec.core.AppError
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
+import org.chyavorec.data.repository.AboutStoryLoader
 import org.chyavorec.data.repository.SiteRepository
 import org.chyavorec.domain.model.AppMessage
 import org.chyavorec.domain.model.Contacts
@@ -96,7 +97,7 @@ class SiteReconnectTest {
         val documents = DocumentsViewModel(repo)
         val links = LinksViewModel(repo)
         val page = PageViewModel(ABOUT_URL, repo)
-        val about = AboutChitalishteViewModel(repo)
+        val about = AboutStoryViewModel(AboutStoryLoader(repo, SITE))
         val all = listOf(gallery, contacts, documents, links, page, about)
         created += all
         all.forEach { watchReconnect(it, reconnected) }
@@ -105,7 +106,7 @@ class SiteReconnectTest {
         // контактите — с вградените основни данни вместо грешка.
         waitUntil("грешките без връзка") {
             listOf(gallery.state.value, documents.state.value, links.state.value, page.state.value)
-                .all { it.error == AppError.Network } && about.error.value == AppError.Network &&
+                .all { it.error == AppError.Network } && about.state.value.error == AppError.Network &&
                 contacts.state.value.data == fallback && contacts.state.value.refreshError == AppError.Network
         }
         all.forEach { vm ->
@@ -117,12 +118,12 @@ class SiteReconnectTest {
         assertTrue(reconnected.tryEmit(Unit))
         waitUntil("данните след връщане на връзката") {
             gallery.state.value.data != null && contacts.state.value.data != null && documents.state.value.data != null &&
-                links.state.value.data != null && page.state.value.data != null && about.link.value != null
+                links.state.value.data != null && page.state.value.data != null && about.state.value.data != null
         }
         assertEquals("Празници", gallery.state.value.data!!.single().name)
         waitUntil("контактите от сайта") { contacts.state.value.data?.fromSite == true }
-        assertEquals(ABOUT_URL, about.link.value?.url)
-        assertEquals(null, about.error.value)
+        assertEquals("$SITE/about", about.state.value.data?.aboutUrl)
+        assertEquals(null, about.state.value.error)
         all.forEach { vm ->
             vm as RefreshOnReconnect
             assertTrue(!vm.reconnectState.wantsReconnectRefresh(), "${vm::class.simpleName} е зареден")
@@ -135,21 +136,22 @@ class SiteReconnectTest {
         assertEquals<Map<String, Int>>(before, HashMap(site.calls))
     }
 
-    /** Сайтът без страница „За нас“/„История“ — „няма я“, и връщането на връзката не я търси. */
-    @Test fun aboutWithoutSuchPageIsNotRetried() {
+    /** Сайтът без страниците на разказа — „няма я“, и връщането на връзката не я търси. */
+    @Test fun aboutWithoutSuchPagesIsNotRetried() {
         val site = FakeSite().apply { online = true }
         val repo = object : SiteContentService by site {
-            override suspend fun discoverLinks(): Outcome<List<SiteLink>> = Outcome.Success(emptyList())
+            override suspend fun fetchPage(url: String): Outcome<SitePage> = Outcome.Failure(AppError.NotFound)
         }
-        val about = AboutChitalishteViewModel(SiteRepository(repo, InMemoryPayloadCache(), clock))
+        val about = AboutStoryViewModel(AboutStoryLoader(SiteRepository(repo, InMemoryPayloadCache(), clock), SITE))
         created += about
-        waitUntil("„няма я“") { about.error.value != null }
-        assertEquals(AppError.NotFound, about.error.value)
+        waitUntil("„няма я“") { about.state.value.error != null }
+        assertEquals(AppError.NotFound, about.state.value.error)
         assertTrue(!about.reconnectState.wantsReconnectRefresh())
-        assertNotNull(about.error.value)
+        assertNotNull(about.state.value.error)
     }
 
     private companion object {
+        const val SITE = "https://example.org"
         const val ABOUT_URL = "https://example.org/za-nas"
     }
 }
