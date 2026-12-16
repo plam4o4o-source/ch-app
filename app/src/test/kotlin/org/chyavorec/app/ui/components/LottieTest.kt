@@ -3,6 +3,7 @@ package org.chyavorec.app.ui.components
 import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
+import android.os.Looper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -45,6 +46,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import kotlin.math.abs
@@ -212,10 +214,13 @@ class LottieTest {
         }
         compose.mainClock.advanceTimeBy(2_000)
         assertEquals(0, completed, "на пауза не върви")
-        assertTrue(!same(capture("live"), capture("rest"), "paused"), "на пауза не бива да е стигнала края")
+        val atPause = capture("live")
+        assertTrue(!same(atPause, capture("rest"), "paused"), "на пауза не бива да е стигнала края")
         paused = false
-        compose.mainClock.advanceTimeBy(300)
-        assertTrue(!same(capture("live"), capture("rest"), "middle"), "по средата — не е кадърът в покой")
+        compose.mainClock.advanceTimeBy(600)
+        val middle = capture("live")
+        assertTrue(!same(middle, atPause, "moved"), "след паузата анимацията тръгва")
+        assertTrue(!same(middle, capture("rest"), "middle"), "по средата — не е кадърът в покой")
         compose.mainClock.advanceTimeBy(1_500)
         assertEquals(1, completed)
         assertTrue(same(capture("live"), capture("rest"), "end"), "след края — кадърът в покой")
@@ -237,8 +242,17 @@ class LottieTest {
                 }
             }
         }
+        // Четенето е в нишката на Lottie, а резултатът идва през главния Looper — чака се в реално
+        // време (waitUntil би изтекъл по часовника на теста, преди нишката да е свършила).
+        val deadline = System.currentTimeMillis() + 10_000
+        while (!(fallback && completed == 1) && System.currentTimeMillis() < deadline) {
+            Thread.sleep(20)
+            shadowOf(Looper.getMainLooper()).idle()
+            compose.waitForIdle()
+        }
+        assertTrue(fallback, "резервната рисунка не се показа")
         // onComplete идва веднага щом е ясно, че няма да тръгне (грешка), а не след изиграване.
-        compose.waitUntil(10_000) { fallback && completed == 1 }
+        assertEquals(1, completed)
     }
 
     @Test fun themeColoursAreAppliedToTheRoles() {
