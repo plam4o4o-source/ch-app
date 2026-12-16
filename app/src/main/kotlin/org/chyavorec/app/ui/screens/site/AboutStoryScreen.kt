@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -144,11 +145,12 @@ internal fun AboutStoryContent(
         val inner = minOf(maxWidth, StoryMaxWidth) - ScreenGutter * 2
         val cardWidth = (inner - CardGap * (columns - 1)) / columns
         val column = Modifier.centredColumn(StoryMaxWidth).padding(horizontal = ScreenGutter)
-        val text = Modifier.centredColumn(StoryMaxWidth).padding(horizontal = ScreenGutter).widthIn(max = ReadingMaxWidth)
+        // Текстът — до [ReadingMaxWidth] (около 70 знака на ред), подравнен вляво с картите.
+        val text = Modifier.centredColumn(StoryMaxWidth).padding(horizontal = ScreenGutter).wrapContentWidth(Alignment.Start).widthIn(max = ReadingMaxWidth)
         fun open(url: String, title: String) = navigate(Routes.page(url, title))
         LazyColumn(modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 16.dp)) {
             item(key = "banner") { banner() }
-            item(key = "hero") { Hero(story, inner, column.padding(top = 4.dp).animateEntrance(0)) }
+            item(key = "hero") { Hero(story, inner, wide, column.padding(top = 4.dp).animateEntrance(0)) }
             story.intro?.let { intro ->
                 item(key = "intro") {
                     Text(intro, style = MaterialTheme.typography.bodyLarge, modifier = text.padding(top = 16.dp).animateEntrance(1))
@@ -274,7 +276,7 @@ private fun <T> CardGrid(items: List<T>, columns: Int, modifier: Modifier, card:
  * фирменият фон с логото. Височината расте с текста (едър шрифт), снимката я запълва.
  */
 @Composable
-private fun Hero(story: AboutStory, width: Dp, modifier: Modifier) {
+private fun Hero(story: AboutStory, width: Dp, wide: Boolean, modifier: Modifier) {
     Box(modifier.fillMaxWidth().clip(MaterialTheme.shapes.large)) {
         val image = story.heroImage
         if (image != null) {
@@ -282,16 +284,16 @@ private fun Hero(story: AboutStory, width: Dp, modifier: Modifier) {
         } else {
             BrandedImageFallback(Modifier.matchParentSize())
         }
-        Box(Modifier.matchParentSize().background(Scrim))
         Row(
-            Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 150.dp, bottom = 18.dp),
+            Modifier.fillMaxWidth().padding(top = if (wide) 200.dp else 140.dp).background(Scrim)
+                .padding(start = 18.dp, end = 18.dp, top = 36.dp, bottom = 18.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Emblem(56.dp)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
                 Text(stringResource(R.string.about_story_org_label).uppercase(), style = MaterialTheme.typography.labelSmall, color = Brand.GoldLight)
-                Text(stringResource(R.string.about_story_org_name), style = MaterialTheme.typography.headlineLarge, color = Brand.Parchment)
+                Text(stringResource(R.string.about_story_org_name), style = MaterialTheme.typography.headlineMedium, color = Brand.Parchment)
                 val place = stringResource(R.string.about_story_place)
                 val line = story.foundedYear?.let { "$place · " + stringResource(R.string.about_story_founded, it) } ?: place
                 Text(line, style = MaterialTheme.typography.bodyMedium, color = Brand.GoldLight)
@@ -300,8 +302,11 @@ private fun Hero(story: AboutStory, width: Dp, modifier: Modifier) {
     }
 }
 
-/** Завесата под текста върху снимка: отгоре прозрачна, отдолу — почти черна. */
-private val Scrim = Brush.verticalGradient(0.25f to Color.Transparent, 0.62f to Color.Black.copy(alpha = 0.5f), 1f to Color.Black.copy(alpha = 0.82f))
+/**
+ * Завесата зад текста върху снимка: само под самия текст (колкото и да расте с едрия шрифт) —
+ * отгоре прозрачна, под първия ред вече тъмна, отдолу почти черна.
+ */
+private val Scrim = Brush.verticalGradient(0f to Color.Transparent, 0.3f to Color.Black.copy(alpha = 0.55f), 1f to Color.Black.copy(alpha = 0.82f))
 
 /** Ключовите вехи — като лента: година в Cormorant, златна нишка, събитието и снимка (ако има). */
 @Composable
@@ -327,7 +332,7 @@ private fun Moments(moments: List<StoryMoment>, modifier: Modifier) {
                     m.image?.let { img ->
                         SiteImage(
                             img.url, width = 280.dp, contentDescription = img.alt,
-                            modifier = Modifier.padding(top = 8.dp).fillMaxWidth().widthIn(max = 280.dp).aspectRatio(1.6f).clip(MaterialTheme.shapes.small),
+                            modifier = Modifier.padding(top = 8.dp).widthIn(max = 280.dp).fillMaxWidth().aspectRatio(1.6f).clip(MaterialTheme.shapes.small),
                         )
                     }
                 }
@@ -347,8 +352,10 @@ private fun PhotoHeader(image: StoryImage?, title: String, label: String?, width
         } else {
             BrandedImageFallback(Modifier.matchParentSize())
         }
-        Box(Modifier.matchParentSize().background(Scrim))
-        Column(Modifier.align(Alignment.BottomStart).padding(start = 16.dp, end = 16.dp, top = 110.dp, bottom = 14.dp)) {
+        Column(
+            Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(top = 96.dp).background(Scrim)
+                .padding(start = 16.dp, end = 16.dp, top = 32.dp, bottom = 14.dp),
+        ) {
             label?.let { Text(it.uppercase(), style = MaterialTheme.typography.labelSmall, color = Brand.GoldLight) }
             Text(title, style = MaterialTheme.typography.headlineSmall, color = Brand.Parchment, modifier = Modifier.semantics { heading() })
         }
