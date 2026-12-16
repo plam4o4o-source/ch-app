@@ -51,6 +51,8 @@ internal class SplashHandoff(
         private set
     internal var flightFailure: Throwable? = null
         private set
+    internal var flight: SplashFlight? = null
+        private set
 
     fun install(splash: SplashScreen) {
         splash.setOnExitAnimationListener { provider ->
@@ -123,6 +125,7 @@ internal class SplashHandoff(
         val from = iconDisc(iconView)!!
         val to = target.bounds!!
         val flight = SplashFlight.create(decor, splashView, iconView, from, to)
+        this.flight = flight
         try {
             flight.show(0f)
             // Истинското лого не се рисува, докато летящото е над него — без двойно лого.
