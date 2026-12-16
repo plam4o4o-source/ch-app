@@ -251,8 +251,11 @@ internal fun ReadingThread(progress: () -> Float, modifier: Modifier = Modifier)
             val base = gold.copy(alpha = 0.22f)
             val baseHeight = maxOf(1f, h * 0.3f)
             onDrawBehind {
-                drawRect(base, Offset(0f, (h - baseHeight) / 2f), Size(size.width, baseHeight))
                 val end = size.width * progress().coerceIn(0f, 1f)
+                // Започнат текст — лентичката е плътна (редовете минават под нея, не през бодовете);
+                // в началото — само основата над снимката.
+                if (end > 0f) drawRect(background)
+                drawRect(base, Offset(0f, (h - baseHeight) / 2f), Size(size.width, baseHeight))
                 if (end <= 0f) return@onDrawBehind
                 if (reduced) {
                     drawRect(gold, Offset(0f, h * 0.2f), Size(end, h * 0.6f))

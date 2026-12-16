@@ -179,7 +179,7 @@ class W32ReadingProgressScreenshotTest {
     private fun article(): SemanticsNodeInteraction =
         compose.onAllNodes(
             hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and
-                hasAnyDescendant(hasText("Абзац 1.", substring = true)),
+                hasAnyDescendant(hasText("Абзац 2.", substring = true)),
         ).onFirst()
 
     /** Превърта текста до [part] от цялото превъртане (0 — начало, 1 — край). */
@@ -270,7 +270,7 @@ class W32ReadingProgressScreenshotTest {
         compose.onAllNodes(card).onFirst().performClick()
         waitFor("Абзац 14")
         compose.waitForIdle()
-        scrollTo(0.4f)
+        scrollTo(0.7f)
         shot("w32-article-progress-10-tablet")
     }
 
@@ -291,17 +291,13 @@ class W32ReadingProgressScreenshotTest {
     /** Страница от сайта в четеца (списък) — същият конец по текста ѝ. */
     @Test fun sitePageMidLight() {
         sitePage(ThemeMode.LIGHT)
-        compose.onAllNodes(hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst()
-            .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 1800f) }
-        compose.waitForIdle()
+        scrollTo(0.5f)
         shot("w32-article-progress-11-page-light")
     }
 
     @Test fun sitePageMidDark() {
         sitePage(ThemeMode.DARK)
-        compose.onAllNodes(hasScrollAction() and SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst()
-            .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 3600f) }
-        compose.waitForIdle()
+        scrollTo(0.5f)
         shot("w32-article-progress-12-page-dark")
     }
 }
