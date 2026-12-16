@@ -12,7 +12,8 @@ import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onFirst
-import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.Density
@@ -166,22 +167,14 @@ class W32HomeScreenshotTest {
         }
     }
 
-    /** Превърта списъка на „Начало“ до [text] (на таблет първият превъртаем възел може да е друг — опитва всеки). */
+    /**
+     * Превърта списъка на „Начало“ (възелът с името на раздела за TalkBack) до [text] — не
+     * въртележката и не реда със събитията, които също се превъртат.
+     */
     private fun scrollTo(text: String) {
-        try {
-            compose.waitUntil(45_000) {
-                val all = compose.onAllNodes(hasScrollToNodeAction())
-                (0 until all.fetchSemanticsNodes().size).any { i -> runCatching { all[i].performScrollToNode(hasText(text, substring = true)) }.isSuccess }
-            }
-        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
-            // Какво има в дървото (за разбор в лога на CI).
-            val texts = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("всички") { true }, useUnmergedTree = true).fetchSemanticsNodes()
-                .flatMap { n ->
-                    n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { it.text } +
-                        n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription).orEmpty()
-                }
-            println("W32 DIAG scrollables=${compose.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().size} texts=$texts")
-            throw e
+        val list = hasScrollToNodeAction() and SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Начало")
+        compose.waitUntil(45_000) {
+            runCatching { compose.onAllNodes(list).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
         }
         compose.waitForIdle()
     }

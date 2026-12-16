@@ -178,6 +178,12 @@ class HomeViewModel(
             val n = async { news.latest(force) }
             val c = async { catalog.refreshHomeSummary(force) }
             val e = async { orNull { (events.events(force) as? Outcome.Success)?.value?.data } }
+            // Галерията (десетина страници от сайта, 12 ч. кеш) — щом новините са тук (албумът
+            // „Новини“ е от тях), без да чака каталога (първото му теглене е дълго).
+            launch {
+                n.join()
+                loadGallery()
+            }
             // Събитията не чакат новините и каталога (първият каталог се тегли дълго) — влизат
             // веднага щом са готови; само ако новините и каталогът са на път (до [coalesceMs]),
             // всичко влиза в една промяна. Записват се веднъж — който стигне пръв.
@@ -207,8 +213,6 @@ class HomeViewModel(
             }
             batch.flush()
             rest.complete(Unit)
-            // Последна: десетина страници от сайта (12 ч. кеш) — след новините, каталога и събитията.
-            loadGallery()
         }
     }
 
