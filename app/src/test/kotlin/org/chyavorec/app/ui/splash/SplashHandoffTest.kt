@@ -202,24 +202,24 @@ class SplashHandoffTest {
     @Test fun logoFliesToTheHeaderAndTheRealOneTakesOver() {
         setHeader()
         val (view, icon) = splash()
-        val children = decorChildren()
+        // Без compose.activity между стъпките — четенето му изпълнява чакащите задачи на главната нишка.
+        val decor = compose.activity.window.decorView as ViewGroup
+        val children = decor.childCount
         var removed = 0
         val h = handoff()
         h.start(view, icon) { removed++ }
         assertEquals(SplashExit.FLIGHT, h.lastExit)
         assertNull(h.flightFailure, h.flightFailure?.stackTraceToString())
         val emblem = h.flight!!.emblem
-        val state = "removed=$removed covering=${target.covering} scale=${android.animation.ValueAnimator.getDurationScale()} " +
-            "parent=${emblem.parent?.javaClass?.simpleName} decor=${decorChildren()} attached=${emblem.isAttachedToWindow} " +
-            "ids parent=${System.identityHashCode(emblem.parent)} root=${System.identityHashCode(view.rootView)} " +
-            "splashParent=${System.identityHashCode(view.parent)} decorView=${System.identityHashCode(compose.activity.window.decorView)} " +
-            "splashAttached=${view.isAttachedToWindow} emblemInParent=${(emblem.parent as? ViewGroup)?.indexOfChild(emblem)} " +
-            "parentChildren=${(emblem.parent as? ViewGroup)?.childCount}"
         // Летящата емблема е над всичко, истинското лого не се рисува.
-        assertTrue(emblem.parent === view.rootView, state)
-        assertTrue(target.covering, state)
-        assertEquals(0, removed, state)
-        idle(SplashHandoffPlan.FLIGHT_MS + 200L)
+        assertTrue(emblem.parent === decor, "parent=${emblem.parent} decor=${decor.childCount}")
+        assertEquals(children + 1, decor.childCount)
+        assertTrue(target.covering)
+        assertEquals(0, removed)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(SplashHandoffPlan.FLIGHT_MS / 2L))
+        assertEquals(0, removed, "parent=${emblem.parent} decor=${decor.childCount}")
+        assertTrue(emblem.parent === decor, "по средата: parent=${emblem.parent} covering=${target.covering}")
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(SplashHandoffPlan.FLIGHT_MS + 200L))
         assertEquals(1, removed)
         assertFalse(target.covering)
         assertEquals(0f, view.alpha)
@@ -228,8 +228,8 @@ class SplashHandoffTest {
         assertEquals(b.width / (160 * density).roundToInt(), icon.scaleX, 0.001f)
         assertEquals(icon.scaleX, icon.scaleY)
         // Летящата емблема се маха след кадъра, в който истинското се е нарисувало.
-        idle(100L)
+        shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100L))
         assertNull(emblem.parent)
-        assertEquals(children, decorChildren())
+        assertEquals(children, decor.childCount)
     }
 }
