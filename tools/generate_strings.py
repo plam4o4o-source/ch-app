@@ -1693,6 +1693,12 @@ _W31_CATALOG_P = {
 }
 S.update(_W31_CATALOG)
 P.update(_W31_CATALOG_P)
+# Вълна 32 „credit“: сайтът на създателя под логото в „За приложението“ (логото води към него).
+_W32_CREDIT = {
+"about_creator_site": ("phdigital.eu", "phdigital.eu"),
+"about_creator_site_cd": ("Създател: phdigital.eu — отвори сайта", "Created by phdigital.eu — open the website"),
+}
+S.update(_W32_CREDIT)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

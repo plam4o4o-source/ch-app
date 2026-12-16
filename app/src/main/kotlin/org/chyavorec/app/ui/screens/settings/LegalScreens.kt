@@ -1,17 +1,16 @@
 package org.chyavorec.app.ui.screens.settings
 
-import org.chyavorec.app.ui.components.AppCard
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import org.chyavorec.app.ui.components.BrandImage
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -32,13 +31,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.BuildConfig
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.ui.components.BrandImage
 import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.util.Intents
@@ -139,8 +144,24 @@ fun AboutAppScreen(onBack: () -> Unit) {
             Spacer(Modifier.height(20.dp))
             // Създателят на приложението.
             Text(stringResource(R.string.about_creator).uppercase(), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            // Само логото на създателя — без изписано име.
-            BrandImage(R.drawable.logo_creator, stringResource(R.string.about_creator), Modifier.fillMaxWidth(0.55f).aspectRatio(2f))
+            // Логото на създателя и сайтът му (phdigital.eu) — едно докосване отваря сайта; за TalkBack — един бутон.
+            val creatorCd = stringResource(R.string.about_creator_site_cd)
+            Column(
+                Modifier.fillMaxWidth()
+                    .clickable(role = Role.Button) { Intents.openUrl(context, CREATOR_SITE) }
+                    .clearAndSetSemantics { contentDescription = creatorCd; role = Role.Button }
+                    .padding(vertical = 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                BrandImage(R.drawable.logo_creator, null, Modifier.fillMaxWidth(0.55f).aspectRatio(2f))
+                Text(
+                    stringResource(R.string.about_creator_site), style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(top = 4.dp),
+                )
+            }
         }
     }
 }
+
+/** Сайтът на създателя на приложението. */
+private const val CREATOR_SITE = "https://phdigital.eu/"

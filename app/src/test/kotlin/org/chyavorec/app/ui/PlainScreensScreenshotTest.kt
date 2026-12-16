@@ -197,6 +197,20 @@ class PlainScreensScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /* ---- „За приложението“: логото на създателя води към phdigital.eu ---- */
+
+    @Test fun aboutAppCreatorSite() {
+        launch()
+        tab("Още")
+        clickText("За приложението")
+        waitFor("Създател".uppercase())
+        scrollToEnd()
+        // Един бутон за TalkBack — с името на сайта; самият адрес се вижда под логото.
+        val creator = hasContentDescription("Създател: phdigital.eu — отвори сайта") and hasClickAction()
+        compose.waitUntil(5_000) { compose.onAllNodes(creator).fetchSemanticsNodes().isNotEmpty() }
+        shot("w32-about-app-creator")
+    }
+
     /* ---- Настройки: групи с етикет и карта, знакът в края ---- */
 
     private fun openSettings(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f) {
