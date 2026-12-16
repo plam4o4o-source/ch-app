@@ -80,7 +80,7 @@ class ReadingProgressTest {
         assertTrue(ColorMath.contrast(ArticleReading.threadColor(cream, cream, ink), cream) >= ArticleReading.THREAD_MIN_CONTRAST)
     }
 
-    /** Статия: снимка 300, текст 2000, галерия 500 в прозорец 1000 — мерките идват от подреждането. */
+    /** Статия: снимка 300, текст 2000, галерия 500 в прозорец 800 (по-нисък от екрана) — мерките идват от подреждането. */
     @Test fun articleMeasuresOnlyItsText() {
         val scroll = ScrollState(0)
         lateinit var read: ReadingProgress
@@ -88,7 +88,7 @@ class ReadingProgressTest {
             CompositionLocalProvider(LocalDensity provides Density(1f)) {
                 val span = remember { TextSpan() }
                 read = rememberReadingProgress(scroll, span)
-                Column(Modifier.size(400.dp, 1000.dp).verticalScroll(scroll)) {
+                Column(Modifier.size(400.dp, 800.dp).verticalScroll(scroll)) {
                     Spacer(Modifier.height(300.dp))
                     Column(Modifier.fillMaxWidth().readingText(span)) { Spacer(Modifier.height(2000.dp)) }
                     Spacer(Modifier.height(500.dp))
@@ -103,9 +103,9 @@ class ReadingProgressTest {
         compose.runOnIdle { assertTrue(read.long.value) }
         assertEquals(0f, at(0))
         assertEquals(0f, at(300))
-        assertEquals(0.5f, at(800))
-        assertEquals(1f, at(1300))
-        assertEquals(1f, at(1800), "краят на превъртането — след галерията")
+        assertEquals(0.5f, at(900))
+        assertEquals(1f, at(1500))
+        assertEquals(1f, at(2000), "краят на превъртането — след галерията")
     }
 
     @Test fun shortArticleHasNoThread() {
@@ -115,16 +115,16 @@ class ReadingProgressTest {
             CompositionLocalProvider(LocalDensity provides Density(1f)) {
                 val span = remember { TextSpan() }
                 read = rememberReadingProgress(scroll, span)
-                Column(Modifier.size(400.dp, 1000.dp).verticalScroll(scroll)) {
+                Column(Modifier.size(400.dp, 800.dp).verticalScroll(scroll)) {
                     Spacer(Modifier.height(300.dp))
-                    Column(Modifier.fillMaxWidth().readingText(span)) { Spacer(Modifier.height(1200.dp)) }
+                    Column(Modifier.fillMaxWidth().readingText(span)) { Spacer(Modifier.height(1100.dp)) }
                 }
             }
         }
         compose.runOnIdle { assertFalse(read.long.value) }
     }
 
-    /** Страница от сайта (списък): лента 50, текст 2000, източник 100 в прозорец 1000. */
+    /** Страница от сайта (списък): лента 50, текст 2000, източник 100 в прозорец 800. */
     @Test fun sitePageMeasuresItsTextItem() {
         val (list, read) = listPage(text = 2000.dp)
         fun by(px: Float): Float {
@@ -134,12 +134,12 @@ class ReadingProgressTest {
         }
         compose.runOnIdle { assertTrue(read().long.value) }
         assertEquals(0f, by(0f), "лентата над текста не се брои")
-        assertEquals(0.5f, by(550f))
-        assertEquals(1f, by(600f), "докрай — източникът под текста не се брои")
+        assertEquals(0.5f, by(650f))
+        assertEquals(1f, by(700f), "докрай — източникът под текста не се брои")
     }
 
     @Test fun shortSitePageHasNoThread() {
-        val (_, read) = listPage(text = 1200.dp)
+        val (_, read) = listPage(text = 1100.dp)
         compose.runOnIdle { assertFalse(read().long.value) }
     }
 
@@ -149,7 +149,7 @@ class ReadingProgressTest {
         compose.setContent {
             CompositionLocalProvider(LocalDensity provides Density(1f)) {
                 read = rememberReadingProgress(list, index = 1)
-                LazyColumn(Modifier.size(400.dp, 1000.dp), state = list) {
+                LazyColumn(Modifier.size(400.dp, 800.dp), state = list) {
                     item { Spacer(Modifier.height(50.dp)) }
                     item { Spacer(Modifier.height(text)) }
                     item { Spacer(Modifier.height(100.dp)) }
