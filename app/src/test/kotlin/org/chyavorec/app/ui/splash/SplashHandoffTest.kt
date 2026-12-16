@@ -212,7 +212,7 @@ class SplashHandoffTest {
         val state = "removed=$removed covering=${target.covering} scale=${android.animation.ValueAnimator.getDurationScale()} " +
             "parent=${emblem.parent?.javaClass?.simpleName} decor=${decorChildren()} attached=${emblem.isAttachedToWindow}"
         // Летящата емблема е над всичко, истинското лого не се рисува.
-        assertTrue(emblem.parent === compose.activity.window.decorView, state)
+        assertTrue(emblem.parent === view.rootView, state)
         assertTrue(target.covering, state)
         assertEquals(0, removed, state)
         idle(SplashHandoffPlan.FLIGHT_MS + 200L)

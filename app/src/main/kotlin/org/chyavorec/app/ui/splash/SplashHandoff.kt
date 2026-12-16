@@ -14,7 +14,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
 import android.view.animation.LinearInterpolator
-import android.widget.FrameLayout
 import android.widget.ImageView
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.core.splashscreen.SplashScreen
@@ -74,7 +73,7 @@ internal class SplashHandoff(
             }
         }
         fun attempt() {
-            val decision = runCatching { decide(iconView, SystemClock.uptimeMillis() - startedAt) }
+            val decision = runCatching { decide(splashView, iconView, SystemClock.uptimeMillis() - startedAt) }
                 .logFailure("splash.decide").getOrDefault(SplashExit.FADE)
             lastExit = decision
             when (decision) {
@@ -94,8 +93,12 @@ internal class SplashHandoff(
         attempt()
     }
 
-    private fun decide(iconView: View?, waitedMs: Long): SplashExit {
-        val decor = activity.window.decorView
+    /** Коренът на прозореца, в който е splash изгледът (DecorView) — там лети и емблемата. */
+    private fun rootOf(splashView: View): ViewGroup =
+        (splashView.rootView as? ViewGroup)?.takeIf { splashView.parent != null } ?: activity.window.decorView as ViewGroup
+
+    private fun decide(splashView: View, iconView: View?, waitedMs: Long): SplashExit {
+        val decor = rootOf(splashView)
         return SplashHandoffPlan.exit(
             restored = restored,
             reducedMotion = readReducedMotion(activity),
@@ -121,7 +124,7 @@ internal class SplashHandoff(
     }
 
     private fun fly(splashView: View, iconView: View, remove: () -> Unit) {
-        val decor = activity.window.decorView as ViewGroup
+        val decor = rootOf(splashView)
         val from = iconDisc(iconView)!!
         val to = target.bounds!!
         val flight = SplashFlight.create(decor, splashView, iconView, from, to)
@@ -233,7 +236,7 @@ internal class SplashFlight private constructor(
         fun create(decor: ViewGroup, splashView: View, iconView: View?, from: PxRect, to: PxRect): SplashFlight {
             val size = to.width.roundToInt()
             val emblem = emblemView(decor, size)
-            decor.addView(emblem, FrameLayout.LayoutParams(size, size))
+            decor.addView(emblem, ViewGroup.LayoutParams(size, size))
             return SplashFlight(decor, splashView, iconView, emblem, from, to)
         }
 
