@@ -29,3 +29,11 @@ the crawl is filled but not sent); the event bell and „Искам да про�
 - `w32n_36x` — the palette „Нощ“ in light and dark (and OLED, font 2.0): Начало, Каталог, book pages, events, Settings.
 - `w32u_26` / `w32u_36x` — 1.2.50 with bells, „Искам да прочета“ and the palette Шевица, then `adb install -r` of
   1.2.51: the first launch, the data after it.
+
+Run 2 (w32s_*, w32l_*, w32o_36x, w32n_36x again): in run 1 the frames of the recordings were extracted in passthrough
+mode and the image muxer dropped frames with close times, so the frame times (and the picks, the `SPLASH` / `MOTION`
+lines) were wrong — now the recording is resampled at a constant 60 fps (30 for Lottie); the reduced-motion verdict is
+the length of the motion after the tap (≤ 0.4 s = the final frame at once). The Home search was opened by the
+scroll-to-top swipes on API 36 too (the Night Home shots) — the swipes start lower and an open search is closed. The
+greeting hours use 16 Dec (17 Dec is a name day: the greeting gives way to it by design). The quick actions are
+looked for below a reader's loan card.

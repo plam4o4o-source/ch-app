@@ -1,5 +1,5 @@
 # Parts of the 1.2.51 check (w32c.sh); one emulator job each
-w32f_26 w32f_36x w32t_36x
-w32s_26 w32s_33 w32s_36x w32c_36x
+# run 1 (49894189804): w32f_26 w32f_36x w32t_36x w32s_26 w32s_33 w32s_36x w32c_36x w32l_26 w32l_36x w32o_36x w32n_36x w32u_26 w32u_36x
+# run 2: the recordings again (frames fixed), the owner set and the Night shots (Home search closed)
+w32s_26 w32s_33 w32s_36x
 w32l_26 w32l_36x w32o_36x w32n_36x
-w32u_26 w32u_36x

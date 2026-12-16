@@ -39,12 +39,32 @@ ABOUT_SECTIONS='Пътят ни през годините:02-history
 Стани част от нашата общност:08-end'
 
 sofia_hour() { TZ=Europe/Sofia date -d "@$(a date +%s | tr -d '\r')" +%H; }
-home_info() {  # $1 — label: the greeting line and the quick actions of Начало (scrolled to the top)
-  local g h
-  dump; g=$(grep -oE "text=\"($L_HELLO)[^\"]*\"" $OUT/ui.xml | head -1); h=$(sofia_hour)
-  log "HOME $1: greeting [${g:-NONE}] (Sofia $h h → expected „$(python3 $W32 part $h)…“); quick actions [$(python3 $W32 qa $OUT/ui.xml $H)]"
+QA_RX='text="(Събития|Галерия|За читалището|Контакти|Моите книги|Читателска карта|Искам да прочета)"'
+qa_scroll() {  # scrolls Начало down (short swipes) until the quick-action labels are on the screen → 0
+  local i
+  for i in 0 1 2 3 4; do
+    dump; [ "$(grep -oE "$QA_RX" $OUT/ui.xml | wc -l)" -ge 3 ] && return 0
+    a input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*45/100)) 600; sleep 1.2
+  done
+  return 1
 }
-home_top() { ready >/dev/null; tab home >/dev/null; sleep 3; top_of; sleep 1.5; }
+home_info() {  # $1 — label: the greeting line (at the top) and the quick actions (scrolled to them if needed)
+  local g h q
+  dump; g=$(grep -oE "text=\"($L_HELLO)[^\"]*\"" $OUT/ui.xml | head -1); h=$(sofia_hour)
+  qa_scroll; q=$(python3 $W32 qa $OUT/ui.xml $H)
+  log "HOME $1: greeting [${g:-NONE}] (Sofia $h h → expected „$(python3 $W32 part $h)…“); quick actions [$q]"
+}
+# Run 1: top_of()'s fast swipes from y = H/4 start on the Home search pill when Начало is already at the top and open
+# the search on API 36 too (the Night shots showed it open) — the swipes start lower, and an open search is closed.
+hs_close() { local p; dump; hs_open || return 0; p=$(xy content-desc '=Назад|=Back' --maxy $((H/4))); [ -n "$p" ] && { a input tap $p; sleep 1.5; dump; }; hs_open && { back 1.5; back 1.5; dump; }; ! hs_open; }
+home_top() {
+  local i
+  ready >/dev/null; tab home >/dev/null; sleep 3
+  for i in 1 2 3 4 5; do a input swipe $((W/2)) $((H*55/100)) $((W/2)) $((H*92/100)) 150; sleep 0.35; done
+  sleep 1; hs_close || log "HOME: the Home search stays open"
+  dump; has 'text="(Начало|Home)"' || { ready >/dev/null; tab home >/dev/null; sleep 2; hs_close; }
+  sleep 1
+}
 # Fast swipes to the end of the current list: until the dump repeats twice (or 40 swipes); dump failures are logged.
 SCROLL_N=0; SCROLL_FAIL=0
 scroll_end() {  # $1 — label, [$2 — capture function for each new screen: cap name]
@@ -69,7 +89,7 @@ home_gal_cap() {  # scroll_end hook: the „Из галерията“ section o
 home_walk() {  # $1 — label: Начало from the top to the end (gfxinfo, dump failures, the gallery section)
   sec "NH-$1. Начало: greeting, quick actions, then to the end ($CAND, $(cfg_desc))"
   mark nh-$1
-  home_top; home_info $1-top; cap $1-home-top 0
+  home_top; cap $1-home-top 0; home_info $1-top; home_top
   gfx_reset; GAL_DONE=""
   local t0; t0=$(now_ms)
   scroll_end home-$1 home_gal_cap
@@ -85,7 +105,7 @@ qa_walk() {  # $1 — label: each quick action → where it leads, back
   sec "NQ-$1. Quick actions on Начало → where they lead ($CAND)"
   mark nq-$1
   for l in Събития Галерия 'За читалището' Контакти 'Моите книги' 'Читателска карта' 'Искам да прочета'; do
-    home_top; dump; p=$(xy text "=$l" --maxy $((H*80/100)))
+    home_top; qa_scroll; p=$(xy text "=$l" --maxy $((H*85/100)))
     [ -n "$p" ] || continue
     a input tap $p; sleep 3.5; dump
     log "QA $1 „$l“ @ $p → front $(infront); back arrow $(has "$RX_BACK" && echo yes || echo no); $(texts 6 | cut -c1-170)"
@@ -308,7 +328,7 @@ rec_do() {  # $1 — name, $2 — seconds, $3 — command (eval'd 1.5 s into the
   wait $rp 2>/dev/null; sleep 1
   timeout 60 adb pull /sdcard/r.mp4 $d/r.mp4 >/dev/null 2>&1
   [ -s $d/r.mp4 ] || { log "REC $n: no recording"; return 1; }
-  log "REC $n: $(python3 $W32 frames $d/r.mp4 $d/f 2>&1 | tail -1)"
+  log "REC $n: $(python3 $W32 frames $d/r.mp4 $d/f ${REC_FPS:-60} 2>&1 | tail -1)"
 }
 sbar_flags() {  # the system bar appearance of the app window (dumpsys window)
   a dumpsys window windows 2>/dev/null | tr -d '\r' | awk -v p="$PKG/" 'index($0, "Window #") && index($0, p) {f=1} f && /LIGHT_STATUS|apr=|sysuil=|systemUiVisibility|mAppearance/ {print; n++} n >= 3 {exit}' | grep -oE 'apr=[A-Z_ ]*|LIGHT_STATUS_BARS?|sysuil=[^ ]*|vis=[^ ]*|mAppearance=[^ ]*' | sort -u | tr '\n' ' '
@@ -413,7 +433,7 @@ part_w32c() {
 # ---------------------------------------------------------------- part l: Lottie
 lottie_rec() {  # $1 — name, $2 — seconds, $3 — command (the action), [$4 — reduced]: frames → shots/owner/lottie/
   local n=lottie-$1
-  rec_do $n $2 "$3" || return 1
+  REC_FPS=30 rec_do $n $2 "$3" || return 1
   log "$(python3 $W32 motion $OUT/rec-tmp/$n/f 1.0 $OUT/shots/owner/lottie $1 $OUT/frames/$n ${4:-} 2>&1 | tail -1)"
   jsheets $OUT/frames/$n >/dev/null 2>&1
   rm -rf $OUT/rec-tmp/$n
@@ -532,11 +552,11 @@ o_home_gallery() {
   top_of
 }
 o_greeting_hours() {  # the greeting at 09:00 and 14:00 Sofia (the device clock moved; restored after)
-  sec "O-H. The greeting at 09:00 and 14:00 (Europe/Sofia): device clock moved"
+  sec "O-H. The greeting at 09:00, 14:00 and 20:00 on 16 Dec (Europe/Sofia; run 1 used 17 Dec, a name day — the greeting gives way to it by design): device clock moved"
   w29_tz
-  set_date 121709002026.00; ft_app_restart; home_top; home_info at-0900; ocap home-hello-0900 0
-  set_date 121714002026.00; ft_app_restart; home_top; home_info at-1400; ocap home-hello-1400 0
-  set_date 121720002026.00; ft_app_restart; home_top; home_info at-2000; ocap home-hello-2000 0
+  set_date 121609002026.00; ft_app_restart; home_top; ocap home-hello-0900 0; home_info at-0900
+  set_date 121614002026.00; ft_app_restart; home_top; ocap home-hello-1400 0; home_info at-1400
+  set_date 121620002026.00; ft_app_restart; home_top; ocap home-hello-2000 0; home_info at-2000
   ft_date_restore; ft_app_restart
 }
 part_w32o() {
@@ -549,7 +569,7 @@ part_w32o() {
   w30_cfg phone-light; DENS=$(dens)
   sec "O-$CFG. Owner screenshots ($(cfg_desc))"
   mark own
-  home_top; home_info guest; ocap home-01-guest-top 1
+  home_top; ocap home-01-guest-top 1; home_info guest
   a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 600; ocap home-02-guest-scrolled 1.5; top_of
   o_home_gallery
   thread_page article "$LONG_ART" ocap
@@ -563,9 +583,9 @@ part_w32o() {
     dev_install; ft_app_restart; warmup
     if dv_login; then
       w30_cfg phone-light-reader
-      home_top; home_info reader; oeshot home-04-reader-top
+      home_top; oeshot home-04-reader-top; home_info reader; oeshot home-05b-reader-quick-actions
       a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 600; sleep 1.5; oeshot home-05-reader-scrolled; top_of
-      ft_night yes; ft_app_restart; w30_cfg phone-dark-reader; home_top; home_info reader-dark; oeshot home-06-reader-top-dark; ft_night no; ft_app_restart
+      ft_night yes; ft_app_restart; w30_cfg phone-dark-reader; home_top; oeshot home-06-reader-top-dark; home_info reader-dark; oeshot home-07-reader-quick-actions-dark; ft_night no; ft_app_restart
       qa_walk reader
     else log "OWNER: the demo sign-in failed — no reader Home"; fi
     a am force-stop $PKG; use_pkg org.chyavorec.app

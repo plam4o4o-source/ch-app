@@ -66,25 +66,27 @@ def cmd_part(hour):
     print('Добро утро' if 4 <= h <= 11 else 'Добър ден' if 12 <= h <= 17 else 'Добър вечер')
 
 
-def cmd_frames(mp4, tmp):
-    """Every decoded frame with its presentation time (screenrecord writes a frame only when the screen changes)."""
+def cmd_frames(mp4, tmp, fps='60'):
+    """The recording at a constant rate (screenrecord writes a frame only when the screen changes; run 1 used the
+    passthrough mode, and the image muxer dropped frames with close times, so the times did not match the frames)."""
     os.makedirs(tmp, exist_ok=True)
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp4, '-vsync', '0', '-q:v', '3', os.path.join(tmp, 'f%05d.jpg')], check=False)
     r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-show_entries', 'frame=pts_time,best_effort_timestamp_time',
                         '-of', 'csv=p=0', mp4], capture_output=True, text=True)
     ts = []
     for line in r.stdout.splitlines():
-        vals = [v for v in line.split(',') if v and v != 'N/A']
-        if vals:
+        for v in line.split(','):
             try:
-                ts.append(float(vals[0]))
+                ts.append(float(v))
+                break
             except ValueError:
                 pass
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', mp4, '-vf', f'fps={fps}', '-q:v', '3', os.path.join(tmp, 'f%05d.jpg')], check=False)
     n = len([f for f in os.listdir(tmp) if f.endswith('.jpg')])
+    t0 = ts[0] if ts else 0.0
     with open(os.path.join(tmp, 'times.txt'), 'w') as f:
         for i in range(n):
-            f.write(f"{ts[i] if i < len(ts) else (ts[-1] if ts else 0) + 0.001 * i:.4f}\n")
-    print(f"FRAMES: {n} frames, {len(ts)} timestamps, {ts[0] if ts else 0:.2f}–{ts[-1] if ts else 0:.2f} s")
+            f.write(f"{t0 + i / float(fps):.4f}\n")
+    print(f"FRAMES: {len(ts)} recorded frames ({t0:.2f}–{ts[-1] if ts else 0:.2f} s) → {n} frames at {fps} fps")
 
 
 def _seq(tmp, size=(108, 240)):
@@ -140,6 +142,9 @@ def cmd_sbar(png, dens):
 
 
 def cmd_motion(tmp, tap_s, pick, prefix, small, mode=''):
+    """The first motion after the tap: its start, end and length (gaps up to 0.35 s belong to it — a snackbar's exit
+    ~4 s later does not). Picks: 25 / 50 / 75 % and 0.4 s after the end; reduced — the first changed frame, +0.2 s, the
+    end; the verdict: still within 0.4 s = the final frame at once."""
     import numpy as np
     fs, times, g = _seq(tmp)
     if len(fs) < 4:
@@ -152,10 +157,9 @@ def cmd_motion(tmp, tap_s, pick, prefix, small, mode=''):
     os.makedirs(pick, exist_ok=True)
     os.makedirs(small, exist_ok=True)
     if not moving:
-        print(f"MOTION {prefix}: no change after the tap (max diff {max(diffs[t0 + 1:] or [0]):.2f})")
+        print(f"MOTION {prefix}{' reduced' if mode else ''}: no change after the tap (max diff {max(diffs[t0 + 1:] or [0]):.2f})")
         shutil.copy(os.path.join(tmp, fs[-1]), os.path.join(pick, f'{prefix}-end.jpg'))
         return
-    # the first motion segment: gaps up to 0.35 s belong to it (a snackbar's exit ~4 s later does not)
     seg = [moving[0]]
     for i in moving[1:]:
         if times[i] - times[seg[-1]] <= 0.35:
@@ -165,25 +169,20 @@ def cmd_motion(tmp, tap_s, pick, prefix, small, mode=''):
     a, b = seg[0], seg[-1]
     ta, tb = times[a], times[b]
     if mode == 'reduced':
-        later = _at(times, ta + 1.0)
-        d = np.abs(g[later] - g[a])
-        ch = np.abs(g[a] - g[max(0, a - 1)]) > 12
-        region = float(d[ch].mean()) if ch.any() else float(d.mean())
-        verdict = 'STILL (final frame at once)' if region < 1.5 else 'CHANGES (animates)'
-        print(f"MOTION {prefix} reduced: first change at {ta - tap:+.2f} s after the tap, changed frames in the first "
-              f"segment {len(seg)} over {tb - ta:.2f} s; first changed frame vs +1 s: mean diff in the changed region "
-              f"{region:.2f} → {verdict}")
-        shutil.copy(os.path.join(tmp, fs[a]), os.path.join(pick, f'{prefix}-first.jpg'))
-        shutil.copy(os.path.join(tmp, fs[later]), os.path.join(pick, f'{prefix}-plus1s.jpg'))
-        return
-    picks = [('25', _at(times, ta + 0.25 * (tb - ta))), ('mid', _at(times, ta + 0.5 * (tb - ta))),
-             ('75', _at(times, ta + 0.75 * (tb - ta))), ('end', _at(times, tb + 0.4))]
+        picks = [('first', a), ('plus0.2s', _at(times, ta + 0.2)), ('end', _at(times, tb + 0.4))]
+        verdict = 'STILL within 0.4 s — the final frame at once' if tb - ta <= 0.4 else f'ANIMATES for {tb - ta:.2f} s'
+    else:
+        picks = [('25', _at(times, ta + 0.25 * (tb - ta))), ('mid', _at(times, ta + 0.5 * (tb - ta))),
+                 ('75', _at(times, ta + 0.75 * (tb - ta))), ('end', _at(times, tb + 0.4))]
+        verdict = ''
     for name, i in picks:
         shutil.copy(os.path.join(tmp, fs[i]), os.path.join(pick, f'{prefix}-{name}.jpg'))
-    for i in range(max(0, a - 3), min(len(fs), b + 8)):
+    step = 2 if b - a > 60 else 1
+    for i in range(max(0, a - 3), min(len(fs), b + 12), step):
         _small(os.path.join(tmp, fs[i]), os.path.join(small, f'{prefix}-{i:04d}-{times[i] - tap:+.2f}s.jpg'))
-    print(f"MOTION {prefix}: motion {ta - tap:+.2f} … {tb - tap:+.2f} s after the tap ({tb - ta:.2f} s, {len(seg)} changed "
-          f"frames, {len(fs)} frames in all); picks {[(n, f'{times[i] - tap:+.2f}s') for n, i in picks]}")
+    print(f"MOTION {prefix}{' reduced' if mode else ''}: motion {ta - tap:+.2f} … {tb - tap:+.2f} s after the tap "
+          f"({tb - ta:.2f} s, {len(seg)} changed frames of {len(fs)}){' → ' + verdict if verdict else ''}; "
+          f"picks {[(n, f'{times[i] - tap:+.2f}s') for n, i in picks]}")
 
 
 def cmd_splash(tmp, pick, prefix, small, dens, scale):
