@@ -166,7 +166,10 @@ class Comp:
         self.layers = []
 
     def layer(self, role, shapes, ks=None, parent=None):
-        """Слой с форми; [role] е името му (цветовата роля). Връща индекса (за parent)."""
+        """Слой с форми; [role] е името му (цветовата роля). Връща индекса (за parent).
+        Всяко запълване и контур в слоя трябва да е в цвета на ролята — приложението оцветява
+        целия слой (KeyPath(role, "**")), затова друг цвят в него би се изгубил."""
+        _check_role(role, shapes)
         ind = len(self.layers) + 1
         lay = {"ddd": 0, "ind": ind, "ty": 4, "nm": role, "sr": 1, "ks": ks or self.ks(), "ao": 0,
                "shapes": shapes, "ip": 0, "op": self.op + 1, "st": 0, "bm": 0}
@@ -193,6 +196,17 @@ class Comp:
         # Индексите (ind) остават — parent ги сочи; редът в масива определя кое е отгоре.
         return {"v": "5.7.0", "fr": FPS, "ip": 0, "op": self.op, "w": self.w, "h": self.h, "nm": self.name,
                 "ddd": 0, "assets": [], "layers": list(reversed(self.layers)), "markers": []}
+
+
+def _check_role(role, node):
+    if isinstance(node, dict):
+        if node.get("ty") in ("fl", "st") and node["c"]["k"] != r(rgba(role)):
+            raise SystemExit("Слой „%s“ съдържа %s в друг цвят" % (role, node["ty"]))
+        for v in node.values():
+            _check_role(role, v)
+    elif isinstance(node, list):
+        for v in node:
+            _check_role(role, v)
 
 
 def cross(cx, cy, half):
@@ -300,10 +314,11 @@ def open_book():
             parent=rig)
     left = path([(48, 30), (40, 24, 28, 22, 15, 24), (15, 70), (28, 68, 40, 70, 48, 76), (48, 30)], closed=True)
     right = path([(48, 30), (56, 24, 68, 22, 81, 24), (81, 70), (68, 68, 56, 70, 48, 76), (48, 30)], closed=True)
-    def page(name, shape, t0):
-        return group(name, [shape, stroke("accent", 4.5), fill("paper")],
-                     tr(p=(48, 50), a=(48, 50), s=anim((t0, [0, 100], "out"), (t0 + 18, [100, 100]))))
-    c.layer("paper", [page("left", left, 0), page("right", right, 2)], parent=rig)
+    def page(name, shape, paint, t0):
+        return group(name, [shape, paint], tr(p=(48, 50), a=(48, 50), s=anim((t0, [0, 100], "out"), (t0 + 18, [100, 100]))))
+    # Страницата: хартията и контурът в отделни слоеве (всеки слой е една цветова роля).
+    c.layer("paper", [page("left", left, fill("paper"), 0), page("right", right, fill("paper"), 2)], parent=rig)
+    c.layer("accent", [page("left", left, stroke("accent", 4.5), 0), page("right", right, stroke("accent", 4.5), 2)], parent=rig)
     lines = []
     rows = [((22, 35), (40, 38)), ((22, 45), (40, 48)), ((22, 55), (36, 57.5)),
             ((56, 38), (74, 35)), ((56, 48), (74, 45)), ((60, 57.5), (74, 55))]

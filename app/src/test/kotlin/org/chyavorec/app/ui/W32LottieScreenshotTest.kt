@@ -19,6 +19,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -109,34 +113,52 @@ class W32LottieScreenshotTest {
 
     @Config(qualifiers = "bg-w600dp-h560dp-xhdpi")
     @Test fun keyFrames() {
-        for (spec in LottieSpec.entries) {
-            compose.setContent {
-                Column {
-                    for (look in looks) {
-                        ChitalishteTheme(mode = look.mode, style = ThemeStyle(look.palette)) {
-                            Row(
-                                Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(horizontal = 8.dp, vertical = 6.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Text(look.label, style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(96.dp))
-                                for (p in frames) {
-                                    AppLottie(spec, Modifier.padding(4.dp).size(156.dp, 117.dp), stillProgress = p)
-                                }
+        var current by mutableStateOf(LottieSpec.entries.first())
+        compose.setContent {
+            val spec = current
+            Column {
+                for (look in looks) {
+                    ChitalishteTheme(mode = look.mode, style = ThemeStyle(look.palette)) {
+                        Row(
+                            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(horizontal = 8.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text(look.label, style = MaterialTheme.typography.labelMedium, modifier = Modifier.width(96.dp))
+                            for (p in frames) {
+                                AppLottie(spec, Modifier.padding(4.dp).size(156.dp, 117.dp), stillProgress = p)
                             }
                         }
                     }
                 }
             }
+        }
+        for (spec in LottieSpec.entries) {
+            current = spec
             shot("w32-lottie-${spec.name.lowercase()}-frames")
         }
     }
 
+    private var mode by mutableStateOf(ThemeMode.LIGHT)
+    private var fontScale by mutableFloatStateOf(1f)
+    private var palette by mutableStateOf(ThemePalette.YAVORETS)
+    private var body by mutableStateOf<(@Composable () -> Unit)?>(null)
+    private var shown = false
+
+    /** Екранът в темата [mode]/[palette] (setContent — само първия път, после се сменя съдържанието). */
     private fun screen(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f, palette: ThemePalette = ThemePalette.YAVORETS, content: @Composable () -> Unit) {
+        this.mode = mode
+        this.fontScale = fontScale
+        this.palette = palette
+        body = content
+        if (shown) return
+        shown = true
         compose.setContent {
             val d = LocalDensity.current
-            CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale), LocalReducedMotion provides false) {
-                ChitalishteTheme(mode = mode, style = ThemeStyle(palette)) {
-                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { Box(contentAlignment = Alignment.Center) { content() } }
+            CompositionLocalProvider(LocalDensity provides Density(d.density, this.fontScale), LocalReducedMotion provides false) {
+                ChitalishteTheme(mode = this.mode, style = ThemeStyle(this.palette)) {
+                    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+                        Box(contentAlignment = Alignment.Center) { body?.invoke() }
+                    }
                 }
             }
         }

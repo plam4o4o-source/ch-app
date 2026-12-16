@@ -138,10 +138,34 @@ class LottieTest {
 
     private fun capture(tag: String): Bitmap = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
 
-    private fun same(a: Bitmap, b: Bitmap): Boolean {
+    private val outDir = java.io.File("build/reports/screenshots").apply { mkdirs() }
+
+    /**
+     * Дали двете снимки са един и същ кадър: под 1 % от пикселите се различават видимо (> 48 в
+     * някой канал — ръбовете може да се изгладят малко различно). Описанието на разликата е в
+     * лога, а двете снимки — в build/reports/screenshots (w32-lottie-test-*).
+     */
+    private fun same(a: Bitmap, b: Bitmap, name: String): Boolean {
         if (a.width != b.width || a.height != b.height) return false
-        for (x in 0 until a.width) for (y in 0 until a.height) if (a.getPixel(x, y) != b.getPixel(x, y)) return false
-        return true
+        var differ = 0
+        var maxDiff = 0
+        for (x in 0 until a.width) for (y in 0 until a.height) {
+            val p = a.getPixel(x, y)
+            val q = b.getPixel(x, y)
+            val d = maxOf(
+                abs(android.graphics.Color.red(p) - android.graphics.Color.red(q)),
+                abs(android.graphics.Color.green(p) - android.graphics.Color.green(q)),
+                abs(android.graphics.Color.blue(p) - android.graphics.Color.blue(q)),
+            )
+            maxDiff = maxOf(maxDiff, d)
+            if (d > 48) differ++
+        }
+        val fraction = differ.toFloat() / (a.width * a.height)
+        println("LottieTest $name: ${a.width}x${a.height}, видимо различни $differ px (${"%.2f".format(fraction * 100)} %), най-голяма разлика $maxDiff")
+        listOf("a" to a, "b" to b).forEach { (k, bmp) ->
+            java.io.File(outDir, "w32-lottie-test-$name-$k.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+        return fraction < 0.01f
     }
 
     @Test fun reducedMotionShowsTheRestFrameAndNeverPlays() {
@@ -163,7 +187,7 @@ class LottieTest {
         }
         repeat(4) {
             compose.mainClock.advanceTimeBy(200)
-            assertTrue(same(capture("live"), capture("rest")), "кадър ${it + 1}: не е кадърът в покой")
+            assertTrue(same(capture("live"), capture("rest"), "reduced-$it"), "кадър ${it + 1}: не е кадърът в покой")
         }
         assertEquals(1, completed, "onComplete — веднага, анимацията няма да тръгне")
     }
@@ -188,13 +212,13 @@ class LottieTest {
         }
         compose.mainClock.advanceTimeBy(2_000)
         assertEquals(0, completed, "на пауза не върви")
-        assertTrue(!same(capture("live"), capture("rest")), "на пауза не бива да е стигнала края")
+        assertTrue(!same(capture("live"), capture("rest"), "paused"), "на пауза не бива да е стигнала края")
         paused = false
         compose.mainClock.advanceTimeBy(300)
-        assertTrue(!same(capture("live"), capture("rest")), "по средата — не е кадърът в покой")
+        assertTrue(!same(capture("live"), capture("rest"), "middle"), "по средата — не е кадърът в покой")
         compose.mainClock.advanceTimeBy(1_500)
         assertEquals(1, completed)
-        assertTrue(same(capture("live"), capture("rest")), "след края — кадърът в покой")
+        assertTrue(same(capture("live"), capture("rest"), "end"), "след края — кадърът в покой")
         compose.mainClock.advanceTimeBy(2_000)
         assertEquals(1, completed, "веднъж — без цикъл")
     }
@@ -203,12 +227,14 @@ class LottieTest {
         var fallback = false
         var completed = 0
         compose.setContent {
-            ChitalishteTheme(mode = ThemeMode.LIGHT) {
-                // Ресурс, който не е Lottie JSON (векторна рисунка) — четенето пада.
-                LottieView(
-                    org.chyavorec.app.R.drawable.ill_open_book, cacheKey = null, restProgress = 1f, modifier = Modifier.size(96.dp),
-                    onComplete = { completed++ }, fallback = { SideEffect { fallback = true } },
-                )
+            CompositionLocalProvider(LocalReducedMotion provides false) {
+                ChitalishteTheme(mode = ThemeMode.LIGHT) {
+                    // Ресурс, който не е Lottie JSON (векторна рисунка) — четенето пада.
+                    LottieView(
+                        org.chyavorec.app.R.drawable.ill_open_book, cacheKey = null, restProgress = 1f, modifier = Modifier.size(96.dp),
+                        onComplete = { completed++ }, fallback = { SideEffect { fallback = true } },
+                    )
+                }
             }
         }
         // onComplete идва веднага щом е ясно, че няма да тръгне (грешка), а не след изиграване.
@@ -235,6 +261,8 @@ class LottieTest {
             }
             return n
         }
+        println("LottieTest colours: " + LottieRoles.ALL.joinToString { "$it=${count(roles.of(it))}" } +
+            ", бордо=${count(Brand.Burgundy, 4)}, злато=${count(Brand.GoldText, 4)}")
         for (role in LottieRoles.ALL) assertTrue(count(roles.of(role)) > 40, "$role: ${count(roles.of(role))} px")
         // Цветовете по подразбиране от JSON-а (светла „Яворец“) не остават (най-много случаен пиксел по ръба).
         assertTrue(count(Brand.Burgundy, tolerance = 4) < 3, "бордото от файла")

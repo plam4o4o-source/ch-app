@@ -173,14 +173,19 @@ private fun distance(a: Color, b: Color): Float {
 
 /**
  * Динамичните свойства, които оцветяват слоевете по роли (KeyPath(<роля>, "**") — всички
- * запълвания и контури в слоя). Същото като rememberLottieDynamicProperties, но с ключ цветовете:
- * rememberLottieDynamicProperty прави нов KeyPath при всяка рекомпозиция (vararg масивът е ключ
- * на remember), а оттам LottieAnimation прилага свойствата наново при следващото рисуване.
+ * запълвания (COLOR) и контури (STROKE_COLOR) в слоя). Същото като rememberLottieDynamicProperties,
+ * но с ключ цветовете: rememberLottieDynamicProperty прави нов KeyPath при всяка рекомпозиция
+ * (vararg масивът е ключ на remember), а оттам LottieAnimation прилага свойствата наново при
+ * следващото рисуване.
  */
 @Composable
 internal fun rememberLottieThemeProperties(colors: LottieColors): LottieDynamicProperties = remember(colors) {
     LottieDynamicProperties(
-        LottieRoles.ALL.map { role -> LottieDynamicProperty(LottieProperty.COLOR, KeyPath(role, "**"), colors.of(role).toArgb()) },
+        LottieRoles.ALL.flatMap { role ->
+            val path = KeyPath(role, "**")
+            val argb = colors.of(role).toArgb()
+            listOf(LottieDynamicProperty(LottieProperty.COLOR, path, argb), LottieDynamicProperty(LottieProperty.STROKE_COLOR, path, argb))
+        },
     )
 }
 
@@ -250,6 +255,14 @@ internal fun LottieView(
     // Кой [play] вече е тръгнал — същият след пауза продължава, новият започва отначало.
     val started = remember { PlayMemo() }
     var done by remember(play) { mutableStateOf(false) }
+    // onComplete — веднъж за всяко [play] (и ако намаленото движение и грешката дойдат една след друга).
+    val notified = remember(play) { booleanArrayOf(false) }
+    val complete = {
+        if (!notified[0]) {
+            notified[0] = true
+            finishedOnce?.invoke()
+        }
+    }
     val still = stillProgress ?: if (reduced || play == null) restProgress else null
     val canPlay = still == null && !done && composition != null && !paused && visible && lifecycle.isAtLeast(Lifecycle.State.STARTED)
     LaunchedEffect(composition, play, canPlay) {
@@ -263,11 +276,11 @@ internal fun LottieView(
             initialProgress = if (resume) animatable.progress else 0f,
         )
         done = true
-        finishedOnce?.invoke()
+        complete()
     }
     // Няма да тръгне (намалено движение, грешка при четенето) — onComplete веднага, за да не чака никой.
     LaunchedEffect(play, reduced, failed) {
-        if (play != null && stillProgress == null && (reduced || failed)) finishedOnce?.invoke()
+        if (play != null && stillProgress == null && (reduced || failed)) complete()
     }
     var slow by remember { mutableStateOf(false) }
     if (composition == null && !failed) LaunchedEffect(Unit) { delay(FALLBACK_DELAY_MS); slow = true }
