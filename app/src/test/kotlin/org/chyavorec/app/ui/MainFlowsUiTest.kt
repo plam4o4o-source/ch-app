@@ -364,6 +364,8 @@ class MainFlowsUiTest {
         compose.onAllNodes(hasSetTextAction())[1].performTextInput("demo")
         clickText("Вход")
         waitForText("Демо Читател")
+        // Влезлият читател има „Моите книги“ сред бързите действия на „Начало“.
+        clickTab("Начало")
         clickText("Моите книги")
         waitForText("Под игото")
         waitForText("остават 7 дни")
