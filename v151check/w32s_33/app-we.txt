@@ -1,0 +1,12 @@
+APP W/E lines (pids ['5286', '6552', '6989', '7760', '8121', '8731', '8954', '9137', '9381', '9769', '9993', '10258', '10526', '10778', '10994', '11223', '11823']): 153 in 11 groups
+      19  W/Parcel: Expecting binder but got null!
+      17  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      17  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
+      17  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      17  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
+      17  W/Gralloc4: allocator #.x is not supported
+      17  E/OpenGLRenderer: Unable to match the desired swap behavior.
+      15  W/System: A resource failed to call release. 
+      14  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       2  E/FrameEvents: updateAcquireFence: Did not find frame.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ad#-e#-#-#de-a#c#c#a#f#, generation=#)

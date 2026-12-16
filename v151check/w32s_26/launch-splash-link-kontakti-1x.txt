@@ -1,0 +1,1 @@
+Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1394 TotalTime: 1394 WaitTime: 1423 Complete 

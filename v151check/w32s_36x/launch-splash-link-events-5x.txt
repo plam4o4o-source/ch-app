@@ -1,0 +1,1 @@
+Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 3950 WaitTime: 4104 Complete 

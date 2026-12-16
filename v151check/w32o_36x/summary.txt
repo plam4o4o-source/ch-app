@@ -1,0 +1,144 @@
+part w32o_36x; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
+host: 4 cpu, 15700 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+installed:  versionCode=2001100 minSdk=26 targetSdk=37  versionName=1.2.51 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4026 ms
+## O-phone-light. Owner screenshots (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
+OWNER phone-light/home-01-guest-top: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и нез
+HOME guest: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+OWNER phone-light/home-02-guest-scrolled: front app; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Събития" text="Галерия" text="За читалището" text="Конта
+OWNER phone-light/home-03-gallery-section: front app; text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="20" text="ДЕК" text="Традиционен народен обичай — Игнажден." text="НАРОДЕН ОБИЧАЙ" text="ГАЛЕРИЯ" text="Из галерията" text="Всички снимки" content-desc="Снимка 1" text="Фотодокументална изложба" text="30 снимки" content-desc="Сградата на читалищет
+THREAD article opened https://chyavorec.org/news/chetem-zaedno-madrostta-na-pokoleniyata: front app; content-desc="Четем заедно – мъдростта на поколенията" text="БИБЛИОТЕКА  ·  11 ноември 2026 г." text="Четем заедно – мъдростта на поколенията" text="НЧ „Васил Л
+OWNER phone-light/article-0-top: front app; content-desc="Четем заедно – мъдростта на поколенията" text="БИБЛИОТЕКА  ·  11 ноември 2026 г." text="Четем заедно – мъдростта на поколенията" text="НЧ „Васил Левски – 1922“ – с. Яворец се включва в инициативите, посветени на Деня на четенето и Деня на европейските автори с посланието #ReadForReal." text="На 25 ноември 2026 г. от 10:30 ч. в Народно читалище „Васил Левски – 1922
+OWNER phone-light/article-2-scrolled: front app; text="НЧ „Васил Левски – 1922“ – с. Яворец се включва в инициативите, посветени на Деня на четенето и Деня на европейските автори с посланието #ReadForReal." text="На 25 ноември 2026 г. от 10:30 ч. в Народно читалище „Васил Левски – 1922“ – с. Яворец ще се проведе литературна среща с участието на хора от третата възраст." text="Инициативата е посветена на силата на книгите, удо
+THREAD article after 2 swipes: THREAD: row y=296 (113 dp), drawn 39 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
+OWNER phone-light/article-4-scrolled: front app; text="Участниците ще имат възможност да споделят своите любими автори и книги, да разкажат за произведенията, оставили следа в живота им, и да си припомнят незабравими литературни моменти." text="Специално внимание ще бъде отделено на личните истории и спомените, свързани с книгите – онези произведения, които са вдъхновявали, учили и давали надежда през годините." text="Чрез та
+THREAD article after 4 swipes: THREAD: none found under the top bar
+OWNER phone-light/article-9-end: front app; text="Участниците ще имат възможност да споделят своите любими автори и книги, да разкажат за произведенията, оставили следа в живота им, и да си припомнят незабравими литературни моменти." text="Специално внимание ще бъде отделено на личните истории и спомените, свързани с книгите – онези произведения, които са вдъхновявали, учили и давали надежда през годините." text="Чрез та
+THREAD article at the end: THREAD: none found under the top bar
+THREAD article top: THREAD: none found under the top bar (expected none at the top)
+THREAD sitepage-history opened https://chyavorec.org/history: front app; text="Над 100 години история" text="Пазители на духа и паметта" text="Народно читалище „Васил Левски – 1922“ е едно от най-старите средища на просвета и култура
+OWNER phone-light/sitepage-history-0-top: front app; text="Над 100 години история" text="Пазители на духа и паметта" text="Народно читалище „Васил Левски – 1922“ е едно от най-старите средища на просвета и култура в с. Яворец. Неговата история минава през две войни, периоди на прекъсване и възстановяване, доброволен труд на цяло село — и днес продължава да живее като общностен и информационен център." content-desc="Историческа сн
+OWNER phone-light/sitepage-history-2-scrolled: front app; content-desc="Историческа снимка на читалището" text="Историческа снимка на читалището" text="Читалищната сграда — архивна снимка" text="Първите читалища не били само библиотеки — техните членове обсъждали културни, стопански и обществени въпроси, важни за цялата общност." text="Из историята на читалищното дело в Яворец" text="Читалището е наречено в чест на Васил Левски — имет
+THREAD sitepage-history after 2 swipes: THREAD: row y=296 (113 dp), drawn 5 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
+OWNER phone-light/sitepage-history-4-scrolled: front app; text="Из историята на читалищното дело в Яворец" text="Читалището е наречено в чест на Васил Левски — името, избрано от самите основатели след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Зараждането — театралният кръжец на учениците (1900 г.)" text="Идеята за читалище в Яворец се ражда сред младежта. Яворски ученици, учещи в Севлиевската гим
+THREAD sitepage-history after 4 swipes: THREAD: row y=296 (113 dp), drawn 9 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
+OWNER phone-light/sitepage-history-9-end: front app; text="Годините на прехода след 1989 г. са изпитание — субсидиите намаляват, а дейността на читалището за период остава предимно библиотечна. Въпреки трудностите, общността не позволява вратите да се затворят." text="В следващите десетилетия читалището постепенно възражда и разширява дейността си отвъд библиотеката — фолклорни групи, танцов клуб и нови формати на културен живот 
+THREAD sitepage-history at the end: THREAD: row y=296 (113 dp), drawn 46 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
+THREAD sitepage-history top: THREAD: none found under the top bar (expected none at the top)
+ABOUT about opened: front app; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител на образованието, културата и народната традиция в с. Яворец 
+OWNER phone-light/about-01-hero: front app; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител на образованието, културата и народната традиция в с. Яворец от 1922 година до днес." text="1922" text="Година на основаване" text="104" text
+OWNER phone-light/about-02-history: front app; text="7200+" text="Тома в библиотеката" text="2" text="Активни групи" text="ИСТОРИЯ" text="Пътят ни през годините" text="Народно читалище „Васил Левски – 1922“ е едно от най-старите средища на просвета и култура в с. Яворец. Неговата история минава през две войни, периоди на прекъсване и възстановяване, доброволен труд на цяло село — и днес продължава да живее като общностен и 
+OWNER phone-light/about-04-groups-horo: front app; content-desc="Сградата на читалището в Яворец" text="ИЗ АРХИВА" text="Фотодокументална изложба" text="Архивни фотографии и документален текст в четири раздела — читалището, стопанският двор (ТКЗС), село Яворец и училището в Яворец." text="САМОДЕЙНОСТ" text="Групи и състави" content-desc="Фолклорна група Явор — групова снимка" text="Фолклорна група „Явор“" text="Фолклорната груп
+OWNER phone-light/about-05-clubs: front app; text="Детски и младежки сценичен ансамбъл към НЧ „Васил Левски – 1922“, основан с вярата, че изкуството и сцената могат да формират характера и да вдъхновяват младите таланти на Яворец." text="ОБЩНОСТ" text="Клубове и кръжоци" text="Читалището е дом на общностния живот. Нашите клубове и кръжоци обединяват хора от всички възрасти около общи интереси, творчество и взаимопомощ — з
+OWNER phone-light/about-06-achievements: front app; content-desc="Кръжок Твори и рисувай" text="КРЪЖОК" text="„Твори и рисувай“ — съвместен кръжок с ДГ „Дъга“" text="Читалището и Детска градина „Дъга“, с. Яворец работят съвместно в рамките на специален кръжок, насочен към най-малките жители на Яворец." text="Прочети цялата страница" text="УСПЕХИ" text="С какво се гордеем" text="100-годишен юбилей" text="През 2022 г. отбелязахме 
+OWNER phone-light/about-07-projects: front app; text="Регионални участия" text="Представяне на читалището на регионални детски прегледи и общински тържества из Габровска област." text="Сценичен ансамбъл „Яворски хлапета“" text="ПРОЕКТИ" text="Реализирани проекти" content-desc="ИТ оборудване" text="ПРОЕКТ 01 · БИБЛИОТЕКА" text="Програма „Глобални библиотеки“" text="Програма „Глоб@лни библиотеки – България“ е национална инициа
+OWNER phone-light/about-09-bottom: front app; content-desc="Проект – представяне" text="ПРОЕКТ 03 · ДИГИТАЛИЗАЦИЯ · НПВУ" text="„Изграждане на мрежа от дигитални клубове“" text="НЧ „Васил Левски – 1922“ реализира проект „Равен достъп до дигитални умения и учене през целия живот“ с регистрационен номер BG-RRP-1.024-0402-C01, финансиран от Министерство на труда и социалната политика по Националния план за…" text="МТСП · Наци
+ABOUT about: 37 swipes; sections seen: 02-history 04-groups-horo 05-clubs 06-achievements 07-projects; bottom: content-desc="Проект – представяне" text="ПРОЕКТ 03 · ДИГИТАЛИЗАЦИЯ · НПВУ" text="„Изграждане на мрежа от дигитални клубове“" text="НЧ „Васил Левски – 1922“ реализира проект „Равен достъп до дигитални умения и учене през целия живот“ с регистрационен номер BG-RRP-1.024-0402-C01, финансиран от Минист
+OWNER phone-light/settings-01-palette-picker: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Яворец" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
+## NB-owner. „За приложението“: the bottom with the creator logo and phdigital.eu; the link (1.2.51)
+OWNER phone-light/owner-appabout-bottom: front app; text="Новини, събития, снимки, документи и страници — направо от данните, които публикува сайтът chyavorec.org. Библиотечният каталог — от публичния каталог на системата InvLib, която библиотеката използва. Нищо не се въвежда два пъти: служителите поддържат съдържанието само в сайта и в InvLib." text="Поверителност" text="Без реклами, без проследяване, без анализ на поведението
+APPABOUT owner bottom: phdigital.eu text absent; link node [content-desc="Създател: phdigital.eu — отвори сайта"] clickable 540 2094 | Създател: phdigital.eu — отвори сайта | (63, 1914, 1017, 2274) 
+APPABOUT owner tap on the creator link @ 540 2094: front now com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity; intent: 12-16 21:07:31.519   620  1958 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://phdigital.eu/... xflg=0x4 cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10216 (sr=10 12-16 21:07:31.520  1007  1046 V WindowManagerShell: Transition requested (#17): android.os.BinderProxy@e5de3c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act=a 
+APPABOUT owner: FATAL(any process)=0 of the app=0 ANR=0
+## O-H. The greeting at 09:00, 14:00 and 20:00 on 16 Dec (Europe/Sofia; run 1 used 17 Dec, a name day — the greeting gives way to it by design): device clock moved
+timezone → Europe/Sofia: prop Europe/Sofia; device Wed 2026-12-16 23:07 EET
+TZ: Wed 2026-12-16 23:07:55 EET; persist.sys.timezone Europe/Sofia
+device date now: Wed Dec 16 09:00:02 EET 2026
+OWNER phone-light/home-hello-0900: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" text="Няма интернет връзка. Показваме последно наличните данни." text="Последна синхронизация: току-що" content-desc="Последни но
+HOME at-0900: greeting [text="Добро утро"] (Sofia 09 h → expected „Добро утро…“); quick actions [ → MIXED / partial]
+device date now: Wed Dec 16 14:00:02 EET 2026
+OWNER phone-light/home-hello-1400: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незаб
+HOME at-1400: greeting [text="Добър ден"] (Sofia 14 h → expected „Добър ден…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+device date now: Wed Dec 16 20:00:02 EET 2026
+OWNER phone-light/home-hello-2000: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 20 ноември 2026 г." text="Деня на християнското семейство" text="Събития"
+HOME at-2000: greeting [text="Добър вечер"] (Sofia 20 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-16 18:01 UTC
+device date now: Wed Dec 16 21:11:18 UTC 2026
+## O-R. The reader signed in (devDebug of 0690d960, demo sign-in DEMO-0001)
+installed: devDebug 1.2.51 0690d96 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.51-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3097 ms
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1943 enabled=true class=android.view.View bounds=(63, 1875, 1017, 2012); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1917][586,1970]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+OWNER phone-light-reader/home-04-reader-top (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="По
+HOME reader: greeting [text="Добър вечер, Демо"] (Sofia 23 h → expected „Добър вечер…“); quick actions [ → MIXED / partial]
+OWNER phone-light-reader/home-05b-reader-quick-actions (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="По
+OWNER phone-light-reader/home-05-reader-scrolled (emulator screenshot): front app; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, 
+OWNER phone-dark-reader/home-06-reader-top-dark (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мч
+HOME reader-dark: greeting [text="Добър вечер, Демо"] (Sofia 23 h → expected „Добър вечер…“); quick actions [ → MIXED / partial]
+OWNER phone-dark-reader/home-07-reader-quick-actions-dark (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мч
+## NQ-reader. Quick actions on Начало → where they lead (1.2.51)
+QA reader gallery photo @ 352 1002 → content-desc="Снимка 1 от 30" content-desc="Затвори" text="1 / 30" content-desc="Сподели" content-desc="Отвори в сайта" ; text="1 / 30"
+QA reader „Всички снимки“ → text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
+QA reader: FATAL(any process)=0 of the app=0 ANR=0
+OWNER: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w32o_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w32o_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 8 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2674 мс, последен 2270 мс | Пълно показване: медиана 3226 мс, последно 2979 мс | Топъл старт · 4 | Първи кадър: медиана 440 мс, последен 471 мс | Насечени кадри по екрани | more: 5,
+DIAG SCREEN (scrolled): text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2674 мс, последен 2270 мс" text="Пълно показване: медиана 3226 мс, последно 2979 мс" text="Топъл старт · 4" text="Първи кадър: медиана 440 мс, последен 471 мс" text="Насечени кадри по екрани" text="more: 5,5 % от 73 кадъра · най-бавен 248 мс" text="CPU време на кадъра (без видеокартата): средно 225 мс, най-бавен 607 мс" text="about: 3,8 % от 52 кадъра · най-бавен 189 мс" text="CPU време на кадъра (без видеокартата): средно 212 мс, най-бавен 360 мс" text="article: 1,0 % от 196 кадъра · най-бавен 452 мс" text="CPU време на кадъра (без видеокартата): средно 235 мс, най-бавен 715 мс" text="home:
+APP W/E lines (pids ['4087', '9183', '9764', '10161', '10640', '10892', '11938', '12331']): 1421 in 138 groups
+     376  W/Codec2Client: query -- param skipped: index = #.
+     267  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     111  W/HWUI: Image decoding logging dropped!
+      94  E/MediaCodec: Media Quality Service not found.
+      94  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      66  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      28  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      16  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      16  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      16  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      11  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      11  W/HWUI: Unknown dataspace #
+       9  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       8  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       8  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       8  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#ad#a#
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#
+       5  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       4  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+contact sheets: 9 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4087', '9183', '9764', '10161', '10640']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 19
+   skipped-frames events=19 max=118 total=990
+== Davey: 38
+   davey events=38 max=2429ms median=936ms
+== NativeLink: 8
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

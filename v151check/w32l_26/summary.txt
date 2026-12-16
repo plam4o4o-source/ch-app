@@ -1,0 +1,125 @@
+part w32l_26; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+installed:  versionCode=2001100 minSdk=26 targetSdk=37  versionName=1.2.51 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 2565 ms
+## L1-normal. Global search for nonsense (the empty search Lottie)
+REC lottie-search-empty-normal: FRAMES: 42 recorded frames (0.00–8.98 s) → 284 frames at 30 fps
+MOTION search-empty-normal: motion +0.67 … +1.50 s after the tap (0.83 s, 6 changed frames of 284); picks [('25', '+0.87s'), ('mid', '+1.07s'), ('75', '+1.27s'), ('end', '+1.90s')]
+L1-normal: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
+## L2-normal. Settings › Известия: a notification switched on (the bell rings)
+540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
+540 786 checked=true Новини / Нова публикация в сайта
+540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие
+540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл срок на заета книга
+540 1483 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
+540 1752 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
+540 2049 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
+REC lottie-bell-normal: FRAMES: 13 recorded frames (0.00–5.91 s) → 181 frames at 30 fps
+MOTION bell-normal: motion +0.70 … +1.37 s after the tap (0.67 s, 6 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.03s'), ('75', '+1.20s'), ('end', '+1.77s')]
+L2-normal after: 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 786 checked=true Новини / Нова публикация в сайта;540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл 
+## L3-normal. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
+L3-normal bell before: off
+REC lottie-event-bell-normal: FRAMES: 21 recorded frames (0.00–6.33 s) → 192 frames at 30 fps
+MOTION event-bell-normal: motion +0.87 … +1.67 s after the tap (0.80 s, 6 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.27s'), ('75', '+1.47s'), ('end', '+2.07s')]
+L3-normal after: bell SET; snackbar []
+## L4-normal. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
+REC lottie-want-normal: FRAMES: 18 recorded frames (0.00–6.23 s) → 189 frames at 30 fps
+MOTION want-normal: motion +1.10 … +1.97 s after the tap (0.87 s, 7 changed frames of 189); picks [('25', '+1.30s'), ('mid', '+1.53s'), ('75', '+1.73s'), ('end', '+2.37s')]
+L4-normal after: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
+## L5-normal. „За читалището“: the horo (Lottie) above the groups
+L5-normal: the heading appears after 18 slow swipes at y=2208
+REC lottie-horo-normal: FRAMES: 65 recorded frames (0.00–12.06 s) → 364 frames at 30 fps
+MOTION horo-normal: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 364); picks [('25', '+1.10s'), ('mid', '+1.47s'), ('75', '+1.80s'), ('end', '+2.57s')]
+L5-normal after: 233 1252 | Групи и състави | (42, 1217, 424, 1287)
+## L6-normal. The error state offline (a site page not loaded before)
+offline: airplane=0
+REC lottie-error-normal: FRAMES: 8 recorded frames (0.00–2.57 s) → 80 frames at 30 fps
+MOTION error-normal: motion +0.53 … +0.53 s after the tap (0.00 s, 1 changed frames of 80); picks [('25', '+0.53s'), ('mid', '+0.53s'), ('75', '+0.53s'), ('end', '+0.93s')]
+L6-normal: text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Фотодокументална изложба" text="Архивни фотографии и документален текст в четири раздела — читалището, стопанският двор (ТКЗС), село Яворец и училището в Яворец." text="1922 Година на&#10;ос
+## LR. Reduced motion: animator duration scale 0 — the final frame at once
+## L1-reduced. Global search for nonsense (the empty search Lottie)
+REC lottie-search-empty-reduced: FRAMES: 29 recorded frames (0.00–8.62 s) → 274 frames at 30 fps
+MOTION search-empty-reduced reduced: motion +0.77 … +0.90 s after the tap (0.13 s, 2 changed frames of 274) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.30s')]
+L1-reduced: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
+## L2-reduced. Settings › Известия: a notification switched on (the bell rings)
+540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
+540 786 checked=true Новини / Нова публикация в сайта
+540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие
+540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл срок на заета книга
+540 1483 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
+540 1752 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
+540 2049 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
+REC lottie-bell-reduced: FRAMES: 8 recorded frames (0.00–5.87 s) → 178 frames at 30 fps
+MOTION bell-reduced reduced: motion +0.60 … +0.87 s after the tap (0.27 s, 3 changed frames of 178) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.27s')]
+L2-reduced after: 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 786 checked=true Новини / Нова публикация в сайта;540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл 
+## L3-reduced. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
+L3-reduced bell before: SET
+L3-reduced bell switched off first: off
+REC lottie-event-bell-reduced: FRAMES: 8 recorded frames (0.00–5.82 s) → 177 frames at 30 fps
+MOTION event-bell-reduced reduced: motion +0.67 … +0.90 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.30s')]
+L3-reduced after: bell SET; snackbar []
+## L4-reduced. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
+REC lottie-want-reduced: FRAMES: 7 recorded frames (0.00–5.79 s) → 176 frames at 30 fps
+MOTION want-reduced reduced: motion +0.70 … +0.93 s after the tap (0.23 s, 3 changed frames of 176) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.33s')]
+L4-reduced after: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
+## L5-reduced. „За читалището“: the horo (Lottie) above the groups
+L5-reduced: the heading appears after 18 slow swipes at y=2172
+REC lottie-horo-reduced: FRAMES: 67 recorded frames (0.00–11.96 s) → 360 frames at 30 fps
+MOTION horo-reduced reduced: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 360) → ANIMATES for 1.40 s; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+2.57s')]
+L5-reduced after: 233 1266 | Групи и състави | (42, 1231, 424, 1301)
+## L9. Summary lines
+MOTION search-empty-normal: motion +0.67 … +1.50 s after the tap (0.83 s, 6 changed frames of 284); picks [('25', '+0.87s'), ('mid', '+1.07s'), ('75', '+1.27s'), ('end', '+1.90s')]
+MOTION bell-normal: motion +0.70 … +1.37 s after the tap (0.67 s, 6 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.03s'), ('75', '+1.20s'), ('end', '+1.77s')]
+MOTION event-bell-normal: motion +0.87 … +1.67 s after the tap (0.80 s, 6 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.27s'), ('75', '+1.47s'), ('end', '+2.07s')]
+MOTION want-normal: motion +1.10 … +1.97 s after the tap (0.87 s, 7 changed frames of 189); picks [('25', '+1.30s'), ('mid', '+1.53s'), ('75', '+1.73s'), ('end', '+2.37s')]
+MOTION horo-normal: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 364); picks [('25', '+1.10s'), ('mid', '+1.47s'), ('75', '+1.80s'), ('end', '+2.57s')]
+MOTION error-normal: motion +0.53 … +0.53 s after the tap (0.00 s, 1 changed frames of 80); picks [('25', '+0.53s'), ('mid', '+0.53s'), ('75', '+0.53s'), ('end', '+0.93s')]
+MOTION search-empty-reduced reduced: motion +0.77 … +0.90 s after the tap (0.13 s, 2 changed frames of 274) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.30s')]
+MOTION bell-reduced reduced: motion +0.60 … +0.87 s after the tap (0.27 s, 3 changed frames of 178) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.27s')]
+MOTION event-bell-reduced reduced: motion +0.67 … +0.90 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.30s')]
+MOTION want-reduced reduced: motion +0.70 … +0.93 s after the tap (0.23 s, 3 changed frames of 176) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.33s')]
+MOTION horo-reduced reduced: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 360) → ANIMATES for 1.40 s; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+2.57s')]
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w32l_26 (API 26, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w32l_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 31 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 2 | Първи кадър: медиана 1033 мс, последен 940 мс | Пълно показване: медиана 1260 мс, последно 1394 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 2" text="Първи кадър: медиана 1033 мс, последен 940 мс" text="Пълно показване: медиана 1260 мс, последно 1394 мс" text="Няма записани грешки." content-desc="Назад" 
+APP W/E lines (pids ['5368', '8755']): 10 in 5 groups
+       3  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       2  E/ResourceType: Style contains key with bad entry: #
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#d#-bca#-#eeb-#f#-bf#c#f#, generation=#)
+contact sheets: 32 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5368', '8755']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=44 total=75
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

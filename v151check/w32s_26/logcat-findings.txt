@@ -1,0 +1,66 @@
+app pids seen: ['5334', '6148', '6261', '6480', '6736', '7049', '7539', '7683', '7902', '8451', '8589', '8816', '9084', '9321', '9475', '9660', '10177']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 18
+   skipped-frames events=18 max=59 total=751
+   12-16 20:58:24.929  6148  6148 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-16 20:58:41.885  6261  6261 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-16 20:59:04.491  6480  6480 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-16 20:59:28.203  6736  6736 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-16 20:59:29.816  6736  6736 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
+   12-16 21:00:00.225  7049  7049 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+   12-16 21:00:53.123  7539  7539 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-16 21:01:10.697  7683  7683 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-16 21:01:33.373  7902  7902 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-16 21:01:34.827  7902  7902 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   12-16 21:02:33.757  8451  8451 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-16 21:02:51.964  8589  8589 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-16 20:57:44.516  5253  5253 I PERFCHECK: w30c
+   12-16 20:57:45.115  5314  5314 I PERFCHECK: section: W. First launch and warm-up
+   12-16 20:58:22.767  1611  1633 I ActivityManager: Killing 5334:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 20:58:39.571  1611  4186 I ActivityManager: Killing 6148:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 20:58:58.944  6428  6428 I PERFCHECK: section: S-light-1x. Cold start with the screen recorded 1.2.51, API 26, animator scale 1, night no
+   12-16 20:58:58.976  6430  6430 I PERFCHECK: splash-light-1x
+   12-16 20:58:59.521  1611  1809 I ActivityManager: Killing 6261:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 20:59:22.679  6685  6685 I PERFCHECK: section: S-light-5x. Cold start with the screen recorded 1.2.51, API 26, animator scale 5, night no
+   12-16 20:59:22.707  6688  6688 I PERFCHECK: splash-light-5x
+   12-16 20:59:23.271  1611  2566 I ActivityManager: Killing 6480:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 20:59:54.417  7000  7000 I PERFCHECK: section: S-light-1x-b. Cold start with the screen recorded 1.2.51, API 26, animator scale 1, night no
+   12-16 20:59:54.429  7003  7003 I PERFCHECK: splash-light-1x-b
+   12-16 20:59:54.947  1611  4844 I ActivityManager: Killing 6736:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:00:17.029  7216  7216 I PERFCHECK: section: S-D. Dark theme
+   12-16 21:00:50.809  1611  4353 I ActivityManager: Killing 7049:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:01:05.091  7634  7634 I PERFCHECK: section: S-dark-1x. Cold start with the screen recorded 1.2.51, API 26, animator scale 1, night no
+   12-16 21:01:05.131  7637  7637 I PERFCHECK: splash-dark-1x
+   12-16 21:01:05.670  1611  2574 I ActivityManager: Killing 7539:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:01:27.845  7848  7848 I PERFCHECK: section: S-dark-5x. Cold start with the screen recorded 1.2.51, API 26, animator scale 5, night no
+   12-16 21:01:27.866  7850  7850 I PERFCHECK: splash-dark-5x
+   12-16 21:01:28.418  1611  4339 I ActivityManager: Killing 7683:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:02:31.490  1611  2430 I ActivityManager: Killing 7902:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:02:46.264  8540  8540 I PERFCHECK: section: S-link-kontakti-1x. Cold start with the screen recorded 1.2.51, API 26, animator scale 1, night no
+   12-16 21:02:46.286  8543  8543 I PERFCHECK: splash-link-kontakti-1x
+   12-16 21:02:46.829  1611  2430 I ActivityManager: Killing 8451:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:03:08.490  8760  8760 I PERFCHECK: section: S-link-kontakti-5x. Cold start with the screen recorded 1.2.51, API 26, animator scale 5, night no
+   12-16 21:03:08.516  8764  8764 I PERFCHECK: splash-link-kontakti-5x
+   12-16 21:03:09.069  1611  4339 I ActivityManager: Killing 8589:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:03:39.550  9030  9030 I PERFCHECK: section: S-link-events-5x. Cold start with the screen recorded 1.2.51, API 26, animator scale 5, night no
+   12-16 21:03:39.581  9033  9033 I PERFCHECK: splash-link-events-5x
+   12-16 21:03:40.135  1611  4339 I ActivityManager: Killing 8816:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:04:08.255  9268  9268 I PERFCHECK: section: S-R. Reduced motion
+   12-16 21:04:08.266  9271  9271 I PERFCHECK: sred
+   12-16 21:04:08.786  1611  1809 I ActivityManager: Killing 9084:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:04:23.784  9428  9428 I PERFCHECK: section: S-powersave-1x. Cold start with the screen recorded 1.2.51, API 26, animator scale 1, night no
+   12-16 21:04:23.796  9431  9431 I PERFCHECK: splash-powersave-1x
+   12-16 21:04:24.314  1611  4353 I ActivityManager: Killing 9321:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:04:43.617  9606  9606 I PERFCHECK: section: S-powersave-5x. Cold start with the screen recorded 1.2.51, API 26, animator scale 5, night no
+   12-16 21:04:43.628  9609  9609 I PERFCHECK: splash-powersave-5x
+   12-16 21:04:44.146  1611  1633 I ActivityManager: Killing 9475:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:05:41.998 10120 10120 I PERFCHECK: section: S-night-light-5x. Cold start with the screen recorded 1.2.51, API 26, animator scale 5, night no
+   12-16 21:05:42.010 10123 10123 I PERFCHECK: splash-night-light-5x
+   12-16 21:05:42.528  1611  4188 I ActivityManager: Killing 9660:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-16 21:06:38.391 10617 10617 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-16 21:06:42.264 10629 10629 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
