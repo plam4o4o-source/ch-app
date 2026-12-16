@@ -165,9 +165,11 @@ class W32HomeScreenshotTest {
         }
     }
 
+    /** Превърта списъка на „Начало“ до [text] (на таблет първият превъртаем възел може да е друг — опитва всеки). */
     private fun scrollTo(text: String) {
         compose.waitUntil(30_000) {
-            runCatching { compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
+            val all = compose.onAllNodes(hasScrollToNodeAction())
+            (0 until all.fetchSemanticsNodes().size).any { i -> runCatching { all[i].performScrollToNode(hasText(text, substring = true)) }.isSuccess }
         }
         compose.waitForIdle()
     }
