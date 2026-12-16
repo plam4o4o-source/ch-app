@@ -611,12 +611,16 @@ fun Emblem(size: Dp, modifier: Modifier = Modifier, description: String? = null)
 @Composable
 private fun smallLogoPainter(): androidx.compose.ui.graphics.painter.Painter {
     val res = androidx.compose.ui.platform.LocalResources.current
-    return remember {
-        val bitmap = smallLogo ?: androidx.compose.ui.graphics.ImageBitmap.imageResource(res, org.chyavorec.app.R.drawable.logo_chitalishte_small)
-            .also { smallLogo = it }
-        androidx.compose.ui.graphics.painter.BitmapPainter(bitmap)
-    }
+    return remember { androidx.compose.ui.graphics.painter.BitmapPainter(smallLogoBitmap(res)) }
 }
+
+/**
+ * Малкото лого — същият декодиран bitmap като в [Emblem]. Ползва го и преходът от splash екрана
+ * (ui/splash/SplashHandoff): летящото лого е същото изображение като това в заглавката.
+ */
+internal fun smallLogoBitmap(res: android.content.res.Resources): androidx.compose.ui.graphics.ImageBitmap =
+    smallLogo ?: androidx.compose.ui.graphics.ImageBitmap.imageResource(res, org.chyavorec.app.R.drawable.logo_chitalishte_small)
+        .also { smallLogo = it }
 
 /** Произволно лого от ресурсите (каталог, InvLib, създател) със запазени пропорции. */
 @Composable

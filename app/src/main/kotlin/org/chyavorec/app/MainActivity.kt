@@ -8,7 +8,9 @@ import android.view.KeyboardShortcutGroup
 import android.view.Menu
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
@@ -29,6 +31,9 @@ import org.chyavorec.app.ui.navigation.KeyCommand
 import org.chyavorec.app.ui.navigation.KeyboardShortcuts
 import org.chyavorec.app.ui.navigation.LaunchIntents
 import org.chyavorec.app.ui.components.ThemeRevealHost
+import org.chyavorec.app.ui.splash.LocalSplashLogoTarget
+import org.chyavorec.app.ui.splash.SplashHandoff
+import org.chyavorec.app.ui.splash.SplashLogoTarget
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.app.ui.theme.ThemeStyle
@@ -48,6 +53,12 @@ class MainActivity : ComponentActivity() {
     /** Клавишните комбинации (таблет, Chromebook) към интерфейса — виж [KeyboardShortcuts]. */
     private val keyCommands = MutableSharedFlow<KeyCommand>(extraBufferCapacity = 4)
     private var ready by mutableStateOf(false)
+    /** Логото в заглавката на „Начало“ — целта на прехода от splash екрана (SplashHandoff). */
+    private val splashTarget = SplashLogoTarget()
+    /** Първите прочетени настройки водят направо към „Начало“ (без въведение и първо пускане); null — още не са прочетени. */
+    private var homeFirst: Boolean? = null
+    /** Splash екранът е махнат — иконите в лентите се задават наново (виж SystemBarsAppearance). */
+    private var splashRemoved by mutableIntStateOf(0)
 
     /** Избраният в настройките език (Android 8–12; на 13+ го прилага системата). */
     override fun attachBaseContext(newBase: Context) {
@@ -68,6 +79,14 @@ class MainActivity : ComponentActivity() {
         deepLink.value = savedInstanceState?.getString(LaunchIntents.KEY_PENDING_LINK)
         if (LaunchIntents.shouldHandle(intent?.flags ?: 0, restored = savedInstanceState != null)) consumeDeepLink(intent)
         else intent?.let { setIntent(LaunchIntents.consumed(it)) }
+        // Логото от splash екрана „полита“ към логото в заглавката на „Начало“ — само ако се отваря
+        // „Начало“: известие, уиджет, пряк път или връзка водят другаде (тогава — избледняване).
+        val launchLink = deepLink.value != null
+        SplashHandoff(
+            this, splashTarget, restored = savedInstanceState != null,
+            launchedToHome = { homeFirst == true && !launchLink },
+            onRemoved = { splashRemoved++ },
+        ).install(splash)
         val app = application as ChitalishteApp
         // Шрифтовете, мрежовият клиент и проверката на сесията — само при интерфейс, не при фонова задача.
         app.onUiStart()
@@ -79,12 +98,15 @@ class MainActivity : ComponentActivity() {
             // Темата се създава едва с настройките — първият кадър е с избраната палитра
             // (без преход от палитрата по подразбиране); дотогава е splash екранът.
             if (s != null) {
+                if (homeFirst == null) homeFirst = s.onboardingDone && s.introShown
                 ready = true
                 // Смяна на темата/палитрата в Настройки — кръгово разкриване от натиснатия контрол (ThemeReveal).
                 ThemeRevealHost(themeKey = ThemeKey(s.themeMode, s.themeStyle, s.dynamicColor)) {
                     ChitalishteTheme(mode = s.themeMode, dynamicColor = s.dynamicColor, style = s.themeStyle) {
-                        SystemBarsAppearance {
-                            ChitalishteRoot(container = container, settings = s, deepLink = deepLink, keyCommands = keyCommands)
+                        SystemBarsAppearance(reapply = splashRemoved) {
+                            CompositionLocalProvider(LocalSplashLogoTarget provides splashTarget) {
+                                ChitalishteRoot(container = container, settings = s, deepLink = deepLink, keyCommands = keyCommands)
+                            }
                         }
                     }
                 }

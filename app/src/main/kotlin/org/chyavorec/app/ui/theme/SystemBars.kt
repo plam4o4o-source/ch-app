@@ -48,9 +48,10 @@ private val LocalSystemBars = staticCompositionLocalOf<SystemBarsState?> { null 
 /**
  * Иконите в системните ленти следват темата на приложението ([LocalExtendedColors] — и при
  * „Тъмна“ тема в светла система), освен ако текущ екран не е заявил друго с [SystemBarIcons].
+ * Нов [reapply] ги задава наново (след махането на splash екрана, който ги връща по темата на активността).
  */
 @Composable
-fun SystemBarsAppearance(content: @Composable () -> Unit) {
+fun SystemBarsAppearance(@Suppress("UNUSED_PARAMETER") reapply: Int = 0, content: @Composable () -> Unit) {
     val state = remember { SystemBarsState() }
     val view = LocalView.current
     val dark = LocalExtendedColors.current.isDark
@@ -58,6 +59,7 @@ fun SystemBarsAppearance(content: @Composable () -> Unit) {
     val darkStatus = top?.darkStatus ?: dark
     val darkNavigation = top?.darkNavigation ?: dark
     if (!view.isInEditMode) {
+        // Изпълнява се след всяко прекомпозиране — и когато се смени само [reapply].
         SideEffect {
             val window = (view.context as? Activity)?.window ?: return@SideEffect
             WindowCompat.getInsetsController(window, view).apply {

@@ -1,5 +1,7 @@
 package org.chyavorec.app.ui.theme
 
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.Easing
 import androidx.compose.animation.core.SpringSpec
 import androidx.compose.animation.core.spring
 
@@ -39,4 +41,10 @@ object AppMotion {
     const val LongMs = 520
     const val StitchMs = 900
     const val StaggerMs = 40
+
+    /**
+     * Стандартното ускорение/забавяне на Material 3 (0.2, 0, 0, 1) за `tween` — за движение,
+     * което не може да е пружина: с точно време и извън Compose (преходът от splash екрана).
+     */
+    val StandardEasing: Easing = CubicBezierEasing(0.2f, 0f, 0f, 1f)
 }
