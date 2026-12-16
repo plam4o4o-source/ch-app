@@ -31,7 +31,10 @@ import java.time.Instant
 import java.util.Collections
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 /**
@@ -62,6 +65,8 @@ class HomeViewModelTest {
                 "/rss.xml" -> MockResponse().setBody(TestResources.text("site-rss.xml"))
                 "/javora/index.json" -> MockResponse().setBody(TestResources.text("site-index.json"))
                 "/api/calendar" -> MockResponse().setBody("""{"date":"2026-9-26","line":"Преставяне на св. апостол и евангелист **Йоан Богослов**"}""")
+                // Страница от галерията (албумът „Фолклорна група „Явор““) с четири снимки.
+                "/folklorna-grupa" -> MockResponse().setBody(GALLERY_PAGE)
                 else -> MockResponse().setResponseCode(404)
             }
         }
@@ -85,10 +90,10 @@ class HomeViewModelTest {
     // Обобщението се чете на IO нишка, а изчакването му е по часовника на Robolectric,
     // който цикълът по-долу върти — с кратко изчакване на бавна машина новините от
     // кеша биха излезли сами. Минута (повече от целия цикъл) = винаги се изчаква.
-    private fun viewModel(c: AppContainer, coalesceMs: Long = 60_000) = HomeViewModel(
+    private fun viewModel(c: AppContainer, coalesceMs: Long = 60_000, network: Boolean = true) = HomeViewModel(
         c.newsRepository, c.eventsRepository, c.catalogRepository, c.siteRepository, c.clock,
         c.libraryRepository, c.authRepository, seasonal = flowOf(false), dismissedOccasion = flowOf(null),
-        coalesceMs = coalesceMs,
+        coalesceMs = coalesceMs, hasNetwork = { network },
     )
 
     /** Върти главната нишка (и часовника на Robolectric), докато [done] или до 15 с. */
@@ -185,11 +190,53 @@ class HomeViewModelTest {
         assertTrue(!s.feastPending && s.feast == null, "празникът: $s")
     }
 
+    /**
+     * Снимките от галерията: мястото им е запазено, докато се зареждат (без кеш, с мрежа); после —
+     * албумите от същото хранилище като „Галерия“, а при следващо отваряне — веднага от кеша.
+     */
+    @Test fun galleryKeepsItsPlaceAndComesFromTheGalleryRepository() {
+        val c = container()
+        val vm = viewModel(c, coalesceMs = 100)
+        assertTrue(vm.state.value.galleryPending, "мястото е запазено от първото състояние")
+        spinUntil { !vm.state.value.galleryPending }
+        val s = vm.state.value
+        val preview = HomeGalleryPick.pick(s.gallery)
+        assertNotNull(preview, "албумът: ${s.gallery?.map { it.name to it.photos.size }}")
+        assertEquals("Фолклорна група „Явор“", preview.album.name)
+        assertEquals(3, preview.photos.size)
+        // Ново отваряне без мрежа — от кеша, без да чака.
+        val offline = viewModel(container(), coalesceMs = 100, network = false)
+        spinUntil { offline.state.value.gallery != null }
+        assertEquals("Фолклорна група „Явор“", HomeGalleryPick.pick(offline.state.value.gallery)?.album?.name)
+        assertFalse(offline.state.value.galleryPending)
+    }
+
+    /** Без кеш и без мрежа редът с галерията не чака (и не се показва). */
+    @Test fun galleryWithoutCacheOfflineIsHidden() {
+        val vm = viewModel(container(), coalesceMs = 100, network = false)
+        spinUntil { !vm.state.value.galleryPending }
+        assertFalse(vm.state.value.galleryPending)
+        assertNull(vm.state.value.gallery)
+    }
+
     private fun assertLoaded(s: HomeUiState, label: String) {
         assertNotNull(s.news.data, label)
         assertTrue(s.news.data.isNotEmpty() && !s.news.refreshing, "$label — новините: $s")
         assertTrue(s.newBooks.isNotEmpty() && s.catalogCount != null, "$label — каталогът: $s")
         assertTrue(s.forYou.isNotEmpty(), "$label — „За теб“: $s")
         assertNotNull(s.feast, "$label — празникът")
+    }
+
+    private companion object {
+        val GALLERY_PAGE = """
+            <html><head><title>Фолклорна група „Явор“ | НЧ</title></head><body><main>
+            <h1>Фолклорна група „Явор“</h1>
+            <p>Фолклорната група при читалището пази песните и обичаите на Яворец от десетилетия.</p>
+            <img src="/assets/images/folk-1.jpg" alt="На сцената">
+            <img src="/assets/images/folk-2.jpg" alt="Носиите">
+            <img src="/assets/images/folk-3.jpg" alt="Събор">
+            <img src="/assets/images/folk-4.jpg" alt="Репетиция">
+            </main></body></html>
+        """.trimIndent()
     }
 }

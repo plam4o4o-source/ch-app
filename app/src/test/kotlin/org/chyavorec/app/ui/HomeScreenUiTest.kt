@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -77,7 +78,8 @@ class HomeScreenUiTest {
 
     @After fun stop() = server.shutdown()
 
-    private fun launch(fontScale: Float = 1f) {
+    /** [card] — въведена читателска карта (без вход): на „Начало“ са читателските бързи действия. */
+    private fun launch(fontScale: Float = 1f, card: Boolean = false) {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
             siteBaseUrl = base, catalogUrls = listOf("$base/katalog.json"), inflibApiUrl = "",
@@ -87,6 +89,7 @@ class HomeScreenUiTest {
             ApplicationProvider.getApplicationContext(), config,
             FixedClock(Instant.parse("2026-09-26T10:00:00Z")), XorTestCipher(), OkHttpClient(),
         )
+        if (card) runBlocking { assertTrue(container.selfCardRepository.save("R-0042", "")) }
         compose.setContent {
             val d = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = fontScale)) {
@@ -101,7 +104,7 @@ class HomeScreenUiTest {
         compose.waitUntil(15_000) { compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty() }
 
     @Test fun wantToReadQuickActionOpensTheList() {
-        launch()
+        launch(card = true)
         waitFor("45-ти")
         val action = hasText("Искам да прочета") and hasClickAction()
         compose.waitUntil(10_000) { compose.onAllNodes(action).fetchSemanticsNodes().isNotEmpty() }
@@ -109,11 +112,38 @@ class HomeScreenUiTest {
         waitFor("Списъкът е празен")
     }
 
-    /** „Много голям“ шрифт: етикетите на бързите действия се пренасят само между думите. */
-    @Test fun quickActionLabelsDoNotBreakInsideAWordAtLargeFont() {
-        launch(fontScale = 1.3f)
+    /**
+     * Гост (без вход и без карта): читалището — „Събития“, „Галерия“, „За читалището“, „Контакти“;
+     * без читателските „Читателска карта“ и „Искам да прочета“ (те са в „Моето“).
+     */
+    @Test fun guestQuickActionsShowTheCentre() {
+        launch()
         waitFor("45-ти")
+        val about = hasText("За читалището") and hasClickAction()
+        compose.waitUntil(10_000) { compose.onAllNodes(about).fetchSemanticsNodes().isNotEmpty() }
+        listOf("Събития", "Галерия", "Контакти").forEach { label ->
+            assertTrue(compose.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().isNotEmpty(), "„$label“ липсва")
+        }
         listOf("Читателска карта", "Искам да прочета").forEach { label ->
+            assertTrue(compose.onAllNodes(hasText(label) and hasClickAction()).fetchSemanticsNodes().isEmpty(), "„$label“ е за читател")
+        }
+        compose.onAllNodes(about).onFirst().performClick()
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "За читалището")).fetchSemanticsNodes().isNotEmpty() ||
+                compose.onAllNodes(hasText("За читалището") and hasClickAction()).fetchSemanticsNodes().isEmpty()
+        }
+    }
+
+    /** „Много голям“ шрифт: етикетите на бързите действия се пренасят само между думите (читател и гост). */
+    @Test fun quickActionLabelsDoNotBreakInsideAWordAtLargeFont() = labelsDoNotBreak(card = true, "Читателска карта", "Искам да прочета")
+
+    @Test fun guestQuickActionLabelsDoNotBreakInsideAWordAtLargeFont() = labelsDoNotBreak(card = false, "За читалището", "Контакти", "Галерия")
+
+    private fun labelsDoNotBreak(card: Boolean, vararg labels: String) {
+        launch(fontScale = 1.3f, card = card)
+        waitFor("45-ти")
+        compose.waitUntil(10_000) { compose.onAllNodes(hasText(labels.first()) and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
+        labels.forEach { label ->
             compose.waitForIdle()
             val nodes = compose.onAllNodes(hasText(label), useUnmergedTree = true).fetchSemanticsNodes()
                 .filter { it.config.getOrNull(SemanticsActions.GetTextLayoutResult) != null }

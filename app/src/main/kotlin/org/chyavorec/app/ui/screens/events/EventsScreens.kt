@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.events
 
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.LottieSpec
@@ -143,7 +144,7 @@ import org.chyavorec.app.ui.share.rememberShareImageState
  * „ПТ–СР“), а не месецът; период през два месеца и проява без ден остават с месеца.
  */
 @Composable
-private fun DateBadge(e: Event, modifier: Modifier = Modifier, weekday: Boolean = false) {
+internal fun DateBadge(e: Event, modifier: Modifier = Modifier, weekday: Boolean = false) {
     // Плътна значка (бордо с пергамент, като в уиджета), а не розовият secondaryContainer.
     val (badge, onBadge) = paletteDateBadge(LocalThemeStyle.current.palette, LocalExtendedColors.current.isDark)
     val context = LocalContext.current
@@ -219,9 +220,13 @@ fun EventCard(
     titleMaxLines: Int = 2,
     today: LocalDate? = null,
     underMonth: Boolean = false,
+    /** Най-малката височина (редът на „Начало“ със снимки — картите са еднакво високи, съдържанието е по средата). */
+    minHeight: Dp = Dp.Unspecified,
+    /** Мястото, ако не е обичайното (адресът на читалището) — ред с карфица под описанието. */
+    place: String? = null,
 ) {
     PressableCard(onClick = onClick, modifier = modifier) {
-        Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.heightIn(min = minHeight).padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
             DateBadge(e, weekday = underMonth)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
@@ -231,6 +236,7 @@ fun EventCard(
                 if (meta.isNotBlank()) {
                     Text(meta, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
+                if (place != null) EventPlaceLine(place, MaterialTheme.colorScheme.onSurfaceVariant, Modifier.padding(top = 2.dp))
                 val hint = today?.let { EventMonths.daysUntil(e, it) }?.let { daysHint(it) }
                 if (e.category != null || hint != null) {
                     Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -249,6 +255,16 @@ fun EventCard(
                 }
             }
         }
+    }
+}
+
+/** Мястото на проявата: карфица и един ред (TalkBack чете само текста). */
+@Composable
+internal fun EventPlaceLine(place: String, color: androidx.compose.ui.graphics.Color, modifier: Modifier = Modifier) {
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Icon(FolkIcons.Pin, contentDescription = null, tint = color, modifier = Modifier.size(14.dp))
+        Spacer(Modifier.width(4.dp))
+        Text(place, style = MaterialTheme.typography.bodySmall, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

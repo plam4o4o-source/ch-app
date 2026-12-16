@@ -21,6 +21,7 @@ import androidx.compose.material3.carousel.HorizontalCenteredHeroCarousel
 import androidx.compose.material3.carousel.rememberCarouselState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.hideFromAccessibility
@@ -187,18 +188,51 @@ import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.NewsArticle
 
 /** [motif] — формата на плочката: ромб за библиотеката и „моето“, осморъка за читалището. */
-private data class QuickAction(val labelRes: Int, val icon: ImageVector, val route: String, val motif: FolkMotif = FolkMotif.RHOMBUS)
+internal data class QuickAction(val labelRes: Int, val icon: ImageVector, val route: String, val motif: FolkMotif = FolkMotif.RHOMBUS)
+
+/** За кого са бързите действия: читател (влязъл или с въведена карта) или гост. */
+internal enum class QuickActionsFor { READER, GUEST }
 
 /**
- * Четири основни действия — останалите са в долната лента или в „Още“. Първото не е
- * „Каталог“ (той е и в долната лента), а [rememberQuickActions] — „Моите книги“ или скенерът.
- * Без „Събития“: те са точно отдолу („Предстоящи събития · Всички“) и в „Новини“.
+ * Четири основни действия — останалите са в долната лента или в „Още“ (и при двете групи по
+ * четири: редът не сменя височината си при смяна на групата).
+ *
+ * Читател — неговите преки пътища: „Моите книги“, картата, „Искам да прочета“, контактите (както
+ * досега). Гост (без вход и без карта) — читалището, което иначе е скрито под „Още“: събитията
+ * (целият календар — на „Начало“ са само следващите), галерията, „За читалището“ и контактите
+ * (работно време, адрес, телефон — най-честият въпрос на посетител). Без „Каталог“ и „Сканирай“:
+ * каталогът е в долната лента, а скенерът — в полето за търсене точно над действията.
  */
-private val quickActionsTail = listOf(
-    QuickAction(R.string.qa_card, FolkIcons.Card, Routes.CARD),
-    QuickAction(R.string.want_title, FolkIcons.Bookmark, Routes.WANT_TO_READ),
-    QuickAction(R.string.qa_contacts, FolkIcons.Pin, Routes.CONTACTS, FolkMotif.ROSETTE),
-)
+internal fun quickActions(target: QuickActionsFor): List<QuickAction> = when (target) {
+    QuickActionsFor.READER -> listOf(
+        QuickAction(R.string.my_books, FolkIcons.Books, Routes.LOANS),
+        QuickAction(R.string.qa_card, FolkIcons.Card, Routes.CARD),
+        QuickAction(R.string.want_title, FolkIcons.Bookmark, Routes.WANT_TO_READ),
+        QuickAction(R.string.qa_contacts, FolkIcons.Pin, Routes.CONTACTS, FolkMotif.ROSETTE),
+    )
+    QuickActionsFor.GUEST -> listOf(
+        QuickAction(R.string.events_title, FolkIcons.Events, Routes.EVENTS, FolkMotif.ROSETTE),
+        QuickAction(R.string.gallery_title, FolkIcons.Gallery, Routes.GALLERY, FolkMotif.ROSETTE),
+        QuickAction(R.string.qa_about, FolkIcons.Chitalishte, Routes.ABOUT_CHITALISHTE, FolkMotif.ROSETTE),
+        QuickAction(R.string.qa_contacts, FolkIcons.Pin, Routes.CONTACTS, FolkMotif.ROSETTE),
+    )
+}
+
+/**
+ * Групата бързи действия: читател — щом е известно, че е влязъл или има въведена карта; гост —
+ * едва когато и входът, и картата са прочетени; `null` — още не се знае (тогава редът пази
+ * мястото си невидим, вместо да покаже гостите и после да „прескочи“ към читателя).
+ */
+internal fun quickActionsFor(auth: AuthState, cardLoaded: Boolean, hasCard: Boolean): QuickActionsFor? = when {
+    auth is AuthState.SignedIn || hasCard -> QuickActionsFor.READER
+    auth is AuthState.Unknown || !cardLoaded -> null
+    else -> QuickActionsFor.GUEST
+}
+
+/** Последната известна група в процеса — при връщане към „Начало“ редът е готов още в първия кадър. */
+private object QuickActionsMemo {
+    @Volatile var last: QuickActionsFor? = null
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -209,6 +243,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             it.libraryRepository, it.authRepository,
             seasonal = it.settings.settings.map { s -> s.seasonal }, dismissedOccasion = it.settings.dismissedOccasion,
             diaryRatings = { org.chyavorec.app.data.local.ReadingDiaryStore(it.database.readingDiary(), it.clock).ratings() },
+            hasNetwork = it.connectivity::hasNetwork,
         )
     }
     val state by vm.state.collectAsStateWithLifecycle()
@@ -248,6 +283,8 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
     val paneLabel = stringResource(R.string.tab_home)
     // Таблет: плакатите във въртележката са цели; широк прозорец — въртележката и до нея събитията и бързите действия.
     val layout = homeLayout(windowWidth(), windowHeight())
+    // Редът със снимки от галерията (снимките, мястото им или нищо).
+    val gallery = rememberHomeGallery(state.gallery, state.galleryPending)
 
     LeafRefreshBox(isRefreshing = state.news.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.fillMaxSize()) {
         // На таблет/хоризонтално съдържанието е центрирано и не по-широко от 840 dp (в две колони — от HomeSplitMaxWidth).
@@ -299,6 +336,8 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                         titleModifier = if (decor.effect != OccasionEffect.NONE) Modifier.onPlaced { titleCoords = it } else Modifier,
                     )
                 }
+                // „Добър ден, Мария“ — тих ред под заглавката (в празник — само личният, с име).
+                HomeHello(holiday = greetingShown)
                 // „Жива шевица“: тънка везана лента под заглавката; снопът светлина минава
                 // ~24 s веднъж на процес и спира при първото превъртане.
                 LivingShevitsa(
@@ -355,7 +394,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
                         Box(Modifier.weight(HOME_SPLIT_HERO_WEIGHT)) { hero() }
                         Box(Modifier.weight(1f)) {
-                            if (restReady) HomeSidePanel(state.upcoming, state.eventsPending, navigate)
+                            if (restReady) HomeSidePanel(state.upcoming, state.eventsPending, state.commonPlace, navigate)
                         }
                     }
                 } else {
@@ -379,14 +418,31 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                         } else {
                             // Повторен id (стар кеш) хвърля „Key was already used“ — ключовете са уникални.
                             val upcoming = remember(state.upcoming) { state.upcoming.distinctBy { it.id } }
+                            // Има ли снимка — всички карти в реда са еднакво високи (текстовите — със съдържанието по средата).
+                            val rowHeight = if (upcoming.any { !it.imageUrl.isNullOrBlank() }) EventPhotoCardHeight * scale else Dp.Unspecified
                             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                                 items(upcoming, key = { it.id }) { e ->
-                                    EventCard(e, onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.width(cardWidth), titleMaxLines = 3)
+                                    HomeEventCard(
+                                        e, EventPlace.shown(e.place, state.commonPlace), onClick = { navigate(Routes.event(e.id)) },
+                                        modifier = Modifier.width(cardWidth), minHeight = rowHeight,
+                                    )
                                 }
                             }
                         }
                     }
                 }
+            }
+            // Снимки от галерията — след новините и събитията, преди библиотеката. Докато се зареждат —
+            // мястото им със същата подредба; без кеш и без мрежа — нищо.
+            if (gallery != HomeGalleryState.Hidden) {
+                item("gallery-h") {
+                    SectionHeader(
+                        stringResource(R.string.home_gallery_title), label = stringResource(R.string.gallery_title),
+                        actionLabel = stringResource(R.string.home_gallery_all), onAction = { navigate(Routes.GALLERY) },
+                        modifier = Modifier.animateItem().padding(top = 24.dp, bottom = 8.dp),
+                    )
+                }
+                item("gallery") { HomeGalleryPhotos(gallery, navigate, Modifier.animateItem()) }
             }
             if (state.newBooks.isNotEmpty()) {
                 item("new-h") {
@@ -848,7 +904,7 @@ private fun UpcomingHeader(navigate: (String) -> Unit, modifier: Modifier = Modi
  * зареждат — място с височината им) и бързите действия под тях — на телефона те са под въртележката.
  */
 @Composable
-private fun HomeSidePanel(upcoming: List<org.chyavorec.domain.model.Event>, pending: Boolean, navigate: (String) -> Unit) {
+private fun HomeSidePanel(upcoming: List<org.chyavorec.domain.model.Event>, pending: Boolean, commonPlace: String?, navigate: (String) -> Unit) {
     Column(Modifier.fillMaxWidth().padding(top = 4.dp)) {
         if (upcoming.isNotEmpty() || pending) {
             UpcomingHeader(navigate, Modifier.padding(top = 8.dp, bottom = 8.dp))
@@ -863,8 +919,15 @@ private fun HomeSidePanel(upcoming: List<org.chyavorec.domain.model.Event>, pend
                         )
                     }
                 } else {
+                    val photoHeight = if (shown.any { !it.imageUrl.isNullOrBlank() }) EventPhotoCardHeight * LocalDensity.current.fontScale.coerceIn(1f, 1.3f) else Dp.Unspecified
                     shown.forEach { e ->
-                        key(e.id) { EventCard(e, onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.fillMaxWidth()) }
+                        key(e.id) {
+                            // В колоната — само картите със снимка са по-високи (текстовите не се разтягат).
+                            HomeEventCard(
+                                e, EventPlace.shown(e.place, commonPlace), onClick = { navigate(Routes.event(e.id)) }, modifier = Modifier.fillMaxWidth(),
+                                minHeight = if (e.imageUrl.isNullOrBlank()) Dp.Unspecified else photoHeight, titleMaxLines = 2,
+                            )
+                        }
                     }
                 }
             }
@@ -1009,33 +1072,39 @@ private fun StatsRow(yearsSinceFounding: Int, catalogCount: Int?, eventsThisMont
 }
 
 /**
- * „Моите книги“ — за читател (влязъл или с въведена карта); иначе „Сканирай“ (ISBN или
- * етикет с инвентарен номер). И двете — от локалното състояние, без мрежа.
+ * Бързите действия за читателя или госта ([quickActionsFor]) — от локалното състояние, без мрежа;
+ * `null`, докато входът и картата още се четат (и в процеса няма известна група).
  */
 @Composable
-private fun rememberQuickActions(): List<QuickAction> {
+private fun rememberQuickActions(): QuickActionsFor? {
     val c = LocalAppContainer.current
     val auth by c.authRepository.state.collectAsStateWithLifecycle()
     val selfCard by c.selfCardRepository.card.collectAsStateWithLifecycle()
-    // Входът се възстановява от LoanSummaryViewModel („Следващ срок“); картата — тук.
-    LaunchedEffect(Unit) { c.selfCardRepository.load() }
-    val reader = auth is AuthState.SignedIn || selfCard != null
-    return remember(reader) {
-        val first = if (reader) QuickAction(R.string.my_books, FolkIcons.Books, Routes.LOANS)
-        else QuickAction(R.string.qa_scan, FolkIcons.Scan, Routes.SCAN)
-        listOf(first) + quickActionsTail
+    // Входът се възстановява от HomeViewModel / LoanSummaryViewModel; картата — тук.
+    var cardLoaded by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        runCatching { c.selfCardRepository.load() }
+        cardLoaded = true
     }
+    val known = quickActionsFor(auth, cardLoaded, selfCard != null)
+    if (known != null) QuickActionsMemo.last = known
+    return known ?: QuickActionsMemo.last
 }
 
 @Composable
-private fun QuickActionsGrid(quickActions: List<QuickAction>, navigate: (String) -> Unit) {
+private fun QuickActionsGrid(target: QuickActionsFor?, navigate: (String) -> Unit) {
     // При едър шрифт четирите в ред не се събират („Читателс/ка“ — пренасяне по букви) — 2 × 2.
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter, vertical = 8.dp)) {
         val perRow = quickActionsPerRow(maxWidth, LocalDensity.current.fontScale)
-        Column {
-            quickActions.chunked(perRow).forEachIndexed { r, row ->
-                Row(Modifier.fillMaxWidth()) {
-                    row.forEachIndexed { c, action -> QuickActionCell(action, r * perRow + c, navigate) }
+        // Още неизвестно за кого — същата решетка невидима (запазва височината, без докосване и без TalkBack);
+        // после — плочките с обичайната поява (key: новата група започва появата си отначало).
+        key(target) {
+            val hidden = target == null
+            Column(if (hidden) Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics { } else Modifier) {
+                quickActions(target ?: QuickActionsFor.GUEST).chunked(perRow).forEachIndexed { r, row ->
+                    Row(Modifier.fillMaxWidth()) {
+                        row.forEachIndexed { c, action -> QuickActionCell(action, r * perRow + c, navigate, enabled = !hidden) }
+                    }
                 }
             }
         }
@@ -1052,10 +1121,10 @@ internal fun quickActionsPerRow(width: Dp, fontScale: Float): Int =
 private val QuickActionMinWidth = 80.dp
 
 @Composable
-private fun RowScope.QuickActionCell(action: QuickAction, i: Int, navigate: (String) -> Unit) {
+private fun RowScope.QuickActionCell(action: QuickAction, i: Int, navigate: (String) -> Unit, enabled: Boolean = true) {
     Column(
-        Modifier.weight(1f).animateEntrance(i).clip(MaterialTheme.shapes.medium)
-            .clickable { navigate(action.route) }
+        Modifier.weight(1f).then(if (enabled) Modifier.animateEntrance(i) else Modifier).clip(MaterialTheme.shapes.medium)
+            .clickable(enabled = enabled) { navigate(action.route) }
             .semantics { role = Role.Button }
             .padding(vertical = 10.dp),
         horizontalAlignment = Alignment.CenterHorizontally,

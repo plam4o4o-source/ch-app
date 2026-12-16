@@ -334,6 +334,8 @@ class MainFlowsUiTest {
 
     @Test fun guestSeesHonestLoginMessageAndCanAddCard() {
         launch(useMock = false)
+        // Гостът без карта няма читателските бързи действия на „Начало“ — картата е в „Моето“.
+        clickTab("Моето")
         clickText("Читателска карта")
         waitForText("Дигитална карта")
         settle()
@@ -354,6 +356,7 @@ class MainFlowsUiTest {
     @Test fun demoLoginShowsLoansWithDueIndicators() {
         assumeTrue("демо данните съществуват само в dev flavor", BuildConfig.FLAVOR == "dev")
         launch(useMock = true)
+        clickTab("Моето")
         clickText("Читателска карта")
         clickText("Вход с читателски данни")
         waitForText("Читателски номер")
@@ -361,6 +364,11 @@ class MainFlowsUiTest {
         compose.onAllNodes(hasSetTextAction())[1].performTextInput("demo")
         clickText("Вход")
         waitForText("Демо Читател")
+        // Картата е отворена от „Моето“: след входа е пак тя — „Назад“ към плочките („Моите книги“).
+        settle()
+        if (compose.onAllNodes(hasText("Моите книги") and hasClickAction()).fetchSemanticsNodes().isEmpty()) {
+            compose.onAllNodes(hasContentDescription("Назад") and hasClickAction()).onFirst().performClick()
+        }
         clickText("Моите книги")
         waitForText("Под игото")
         waitForText("остават 7 дни")

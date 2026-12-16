@@ -454,6 +454,14 @@
     <string name="home_for_you">За теб</string>
     <string name="home_for_you_personal">По твоето четене</string>
     <string name="home_for_you_popular">Най-четени и нови</string>
+    <string name="home_gallery_all">Всички снимки</string>
+    <string name="home_gallery_title">Из галерията</string>
+    <string name="home_hello_day">Добър ден</string>
+    <string name="home_hello_day_name">Добър ден, %1$s</string>
+    <string name="home_hello_evening">Добър вечер</string>
+    <string name="home_hello_evening_name">Добър вечер, %1$s</string>
+    <string name="home_hello_morning">Добро утро</string>
+    <string name="home_hello_morning_name">Добро утро, %1$s</string>
     <string name="home_latest_news">Още новини</string>
     <string name="home_loans_label_next">Следващ срок</string>
     <string name="home_loans_label_overdue">Просрочено</string>

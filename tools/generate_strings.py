@@ -1735,6 +1735,19 @@ _W32_CREDIT = {
 "about_creator_site_cd": ("Създател: phdigital.eu — отвори сайта", "Created by phdigital.eu — open the website"),
 }
 S.update(_W32_CREDIT)
+# Вълна 32 „home“: поздравът на „Начало“ според часа (с малкото име на влязъл читател — на английски
+# на латиница) и снимките от галерията („Из галерията · Всички снимки“).
+_W32_HOME = {
+"home_hello_morning": ("Добро утро", "Good morning"),
+"home_hello_day": ("Добър ден", "Good afternoon"),
+"home_hello_evening": ("Добър вечер", "Good evening"),
+"home_hello_morning_name": ("Добро утро, %1$s", "Good morning, %1$s"),
+"home_hello_day_name": ("Добър ден, %1$s", "Good afternoon, %1$s"),
+"home_hello_evening_name": ("Добър вечер, %1$s", "Good evening, %1$s"),
+"home_gallery_title": ("Из галерията", "From the gallery"),
+"home_gallery_all": ("Всички снимки", "All photos"),
+}
+S.update(_W32_HOME)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
