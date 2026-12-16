@@ -210,7 +210,11 @@ class SplashHandoffTest {
         assertNull(h.flightFailure, h.flightFailure?.stackTraceToString())
         val emblem = h.flight!!.emblem
         val state = "removed=$removed covering=${target.covering} scale=${android.animation.ValueAnimator.getDurationScale()} " +
-            "parent=${emblem.parent?.javaClass?.simpleName} decor=${decorChildren()} attached=${emblem.isAttachedToWindow}"
+            "parent=${emblem.parent?.javaClass?.simpleName} decor=${decorChildren()} attached=${emblem.isAttachedToWindow} " +
+            "ids parent=${System.identityHashCode(emblem.parent)} root=${System.identityHashCode(view.rootView)} " +
+            "splashParent=${System.identityHashCode(view.parent)} decorView=${System.identityHashCode(compose.activity.window.decorView)} " +
+            "splashAttached=${view.isAttachedToWindow} emblemInParent=${(emblem.parent as? ViewGroup)?.indexOfChild(emblem)} " +
+            "parentChildren=${(emblem.parent as? ViewGroup)?.childCount}"
         // Летящата емблема е над всичко, истинското лого не се рисува.
         assertTrue(emblem.parent === view.rootView, state)
         assertTrue(target.covering, state)
