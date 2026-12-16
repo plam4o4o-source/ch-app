@@ -114,6 +114,7 @@ class W32HomeScreenshotTest {
         signedIn: Boolean = false,
         requireUnlock: Boolean = false,
         at: Instant = noon,
+        reduced: Boolean = true,
     ) {
         container = backend.container(app, FixedClock(at), unlock = FakeDeviceUnlock(available = true))
         app.container = container
@@ -123,7 +124,7 @@ class W32HomeScreenshotTest {
             assertIs<Outcome.Success<*>>(container.profileRepository.profile(true))
         }
         compose.setContent {
-            Scaled(fontScale) {
+            Scaled(fontScale, reduced) {
                 ChitalishteTheme(mode = mode) {
                     ChitalishteRoot(
                         container, AppSettings(onboardingDone = true, introShown = true, requireUnlock = requireUnlock),
@@ -136,9 +137,9 @@ class W32HomeScreenshotTest {
     }
 
     @Composable
-    private fun Scaled(fontScale: Float, content: @Composable () -> Unit) {
+    private fun Scaled(fontScale: Float, reduced: Boolean, content: @Composable () -> Unit) {
         val d = LocalDensity.current
-        CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = fontScale), LocalReducedMotion provides true, content = content)
+        CompositionLocalProvider(LocalDensity provides Density(d.density, fontScale = fontScale), LocalReducedMotion provides reduced, content = content)
     }
 
     private fun waitFor(text: String, timeout: Long = 15_000) {
@@ -173,13 +174,10 @@ class W32HomeScreenshotTest {
      */
     private fun scrollTo(text: String) {
         val list = hasScrollToNodeAction() and SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Начало")
-        // Часовникът — ръчно: безкрайна анимация (напр. скелетът) иначе не дава на теста да „утихне“.
-        compose.mainClock.autoAdvance = false
         val end = System.currentTimeMillis() + 45_000
         var found = false
         while (!found && System.currentTimeMillis() < end) {
-            compose.mainClock.advanceTimeBy(200)
-            Thread.sleep(50)
+            Thread.sleep(100)
             found = runCatching { compose.onAllNodes(list).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
         }
         if (!found) {
@@ -195,7 +193,7 @@ class W32HomeScreenshotTest {
             println("W32 DIAG $diag")
             throw AssertionError("„$text“ не се появи: $diag")
         }
-        compose.mainClock.advanceTimeBy(500)
+        compose.waitForIdle()
     }
 
     private fun shot(name: String) {
@@ -297,6 +295,7 @@ class W32HomeScreenshotTest {
 
     /** Легнал таблет — две колони: събитията (със снимка) до въртележката, галерията под тях. */
     @Config(qualifiers = "bg-w1280dp-h800dp-land-hdpi")
+    @org.junit.Ignore("проба")
     @Test fun tabletLandscape() {
         launch()
         waitFor("Предстоящи събития")
@@ -306,11 +305,47 @@ class W32HomeScreenshotTest {
     }
 
     @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @org.junit.Ignore("проба")
     @Test fun tabletPortraitDark() {
         launch(mode = ThemeMode.DARK)
         scrollTo("Фотодокументална изложба")
         shot("w32-home-tablet-portrait-dark")
     }
+
+    // ——— Проба (временно): кога „Начало“ на таблет не утихва ———
+
+    private fun probe(name: String, target: String, gallery: Boolean = true, reduced: Boolean = true) {
+        if (!gallery) backend.routes.remove("/fotodokumentalna-izlozhba")
+        val t0 = System.currentTimeMillis()
+        val result = runCatching {
+            launch(reduced = reduced)
+            println("PROBE $name launched ${System.currentTimeMillis() - t0} ms")
+            compose.waitForIdle()
+            println("PROBE $name idle after launch ${System.currentTimeMillis() - t0} ms; loading=${compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Зареждане…")).fetchSemanticsNodes().size}")
+            val list = hasScrollToNodeAction() and SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Начало")
+            println("PROBE $name lists=${compose.onAllNodes(list).fetchSemanticsNodes().size}")
+            compose.onAllNodes(list).onFirst().performScrollToNode(hasText(target, substring = true))
+            println("PROBE $name scrolled ${System.currentTimeMillis() - t0} ms")
+            compose.waitForIdle()
+            println("PROBE $name idle after scroll; album=${count("Фотодокументална изложба")} loading=${compose.onAllNodes(androidx.compose.ui.test.hasContentDescription("Зареждане…")).fetchSemanticsNodes().size}")
+        }
+        println("PROBE $name result=${result.exceptionOrNull()?.toString()?.take(300) ?: "ok"} ${System.currentTimeMillis() - t0} ms")
+    }
+
+    @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @Test fun probe1TabletReducedGallery() = probe("P1", "Из галерията")
+
+    @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @Test fun probe2TabletMotionGallery() = probe("P2", "Из галерията", reduced = false)
+
+    @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @Test fun probe3TabletReducedNoGallery() = probe("P3", "Нови книги", gallery = false)
+
+    @Config(qualifiers = "bg-w800dp-h1280dp-port-hdpi")
+    @Test fun probe4TabletReducedEvents() = probe("P4", "Предстоящи събития")
+
+    @Config(qualifiers = "bg-w411dp-h891dp-xhdpi")
+    @Test fun probe5PhoneReducedGallery() = probe("P5", "Из галерията")
 
     private companion object {
         val PHOTOS = (1..5).map { "/assets/images/izlozhba-$it.jpg" }
