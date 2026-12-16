@@ -173,11 +173,16 @@ class W32HomeScreenshotTest {
      */
     private fun scrollTo(text: String) {
         val list = hasScrollToNodeAction() and SemanticsMatcher.expectValue(SemanticsProperties.PaneTitle, "Начало")
-        try {
-            compose.waitUntil(45_000) {
-                runCatching { compose.onAllNodes(list).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
-            }
-        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+        // Часовникът — ръчно: безкрайна анимация (напр. скелетът) иначе не дава на теста да „утихне“.
+        compose.mainClock.autoAdvance = false
+        val end = System.currentTimeMillis() + 45_000
+        var found = false
+        while (!found && System.currentTimeMillis() < end) {
+            compose.mainClock.advanceTimeBy(200)
+            Thread.sleep(50)
+            found = runCatching { compose.onAllNodes(list).onFirst().performScrollToNode(hasText(text, substring = true)) }.isSuccess
+        }
+        if (!found) {
             // Разбор в лога на CI: списъкът, мястото на галерията и текстовете в дървото.
             val diag = runCatching {
                 val lists = compose.onAllNodes(list).fetchSemanticsNodes().size
@@ -188,9 +193,9 @@ class W32HomeScreenshotTest {
                 "lists=$lists scrollables=$scrollables loading=$loading texts=$texts"
             }.getOrElse { "diag failed: $it" }
             println("W32 DIAG $diag")
-            throw AssertionError("„$text“ не се появи: $diag", e)
+            throw AssertionError("„$text“ не се появи: $diag")
         }
-        compose.waitForIdle()
+        compose.mainClock.advanceTimeBy(500)
     }
 
     private fun shot(name: String) {
