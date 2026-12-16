@@ -433,6 +433,22 @@ fun paletteRevealEdge(palette: ThemePalette, dark: Boolean): Color = when (palet
 }
 
 /**
+ * Мастилото на голямата карта на „Начало“ (плоскостта под снимката, с текст в пергамент и светло
+ * злато): във всички палитри — мастилото на марката (в тъмна тема — по-светлото); в „Нощ“ —
+ * тъмносиньото на палитрата, за да не стои кафяво петно върху синия фон.
+ */
+fun paletteHeroInk(palette: ThemePalette, dark: Boolean): Color = when (palette) {
+    ThemePalette.NIGHT -> if (dark) Color(0xFF19243A) else Color(0xFF121A2B)
+    else -> if (dark) Brand.InkRaised else Brand.Ink
+}
+
+/** Фонът без снимка (с водния знак на логото): бордо → мастило; в „Нощ“ — виолетово → тъмносиньо. */
+fun paletteFallbackGradient(palette: ThemePalette): List<Color> = when (palette) {
+    ThemePalette.NIGHT -> listOf(Color(0xFF4A2E94), Color(0xFF1E1B4B), Color(0xFF0B1020))
+    else -> listOf(Brand.Burgundy, Color(0xFF3A1A18), Brand.Ink)
+}
+
+/**
  * Плътната значка за датата на събитие (фон to текст): в „Яворец“ — бордо с пергамент,
  * както в уиджета; в другите палитри — основният им цвят (в тъмна тема — контейнерът му).
  */

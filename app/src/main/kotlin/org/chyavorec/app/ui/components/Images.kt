@@ -77,6 +77,7 @@ import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.LocalThemeStyle
 import org.chyavorec.app.ui.theme.Raleway
 import org.chyavorec.app.ui.theme.UdcCoverColors
+import org.chyavorec.app.ui.theme.paletteFallbackGradient
 import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.domain.model.CatalogBook
 
@@ -134,13 +135,14 @@ fun RemoteImage(
 }
 
 /**
- * Фирмен фон вместо липсваща снимка: диагонален градиент бордо → мастило и
- * едва забележим воден знак с логото, изместен надясно. Текст върху него —
+ * Фирмен фон вместо липсваща снимка: диагонален градиент бордо → мастило (в „Нощ“ — виолетово →
+ * тъмносиньо) и едва забележим воден знак с логото, изместен надясно. Текст върху него —
  * в Parchment/GoldLight (контраст над 4.5:1).
  */
 @Composable
 fun BrandedImageFallback(modifier: Modifier = Modifier) {
-    Box(modifier.background(Brush.linearGradient(listOf(Brand.Burgundy, Color(0xFF3A1A18), Brand.Ink)))) {
+    val gradient = paletteFallbackGradient(LocalThemeStyle.current.palette)
+    Box(modifier.background(Brush.linearGradient(gradient))) {
         // Воден знак с 9% непрозрачност — малкият вариант (256 px) е достатъчен.
         androidx.compose.foundation.Image(
             painter = smallLogoPainter(),

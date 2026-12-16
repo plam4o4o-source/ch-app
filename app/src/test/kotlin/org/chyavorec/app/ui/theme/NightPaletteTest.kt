@@ -100,8 +100,23 @@ class NightPaletteTest {
                 assertNull(paletteThread(p, dark))
                 assertEquals(ShevitsaPalettes.ribbon(dark), ShevitsaPalettes.ribbon(dark, p))
                 assertEquals(Brand.Gold, paletteRevealEdge(p, dark))
+                assertEquals(if (dark) Brand.InkRaised else Brand.Ink, paletteHeroInk(p, dark))
+            }
+            assertEquals(listOf(Brand.Burgundy, Color(0xFF3A1A18), Brand.Ink), paletteFallbackGradient(p))
+        }
+    }
+
+    /** Текстът на голямата карта на „Начало“ (пергамент, светло злато, датата при 78 %) върху мастилото на всяка палитра. */
+    @Test fun heroCaptionIsReadableOnTheHeroInk() {
+        val failures = mutableListOf<String>()
+        for (p in ThemePalette.entries) for (dark in listOf(false, true)) {
+            val ink = paletteHeroInk(p, dark)
+            for ((n, fg) in listOf("parchment" to Brand.Parchment, "gold" to Brand.GoldLight, "date" to Brand.Parchment.copy(alpha = 0.78f).compositeOver(ink))) {
+                val c = ratio(fg, ink)
+                if (c < ColorMath.MIN_TEXT_CONTRAST) failures += "$p dark=$dark $n = ${"%.2f".format(c)}"
             }
         }
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
 
     /** „Нощ“ има свои конци и корици — не бордо и злато. */

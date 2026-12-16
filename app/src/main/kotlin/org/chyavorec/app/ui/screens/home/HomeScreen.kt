@@ -655,7 +655,7 @@ private fun HeroCarousel(
                 onClick = { onOpen(a) },
                 shape = shape,
                 // Мастило; в тъмна тема — малко по-светло, за да не се слее с фона (и плоскостта с него).
-                color = if (LocalExtendedColors.current.isDark) Brand.InkRaised else Brand.Ink,
+                color = org.chyavorec.app.ui.theme.paletteHeroInk(org.chyavorec.app.ui.theme.LocalThemeStyle.current.palette, LocalExtendedColors.current.isDark),
                 modifier = Modifier.fillMaxWidth().then(if (sideBySide || fixedHeight != null) Modifier.height(minHeight) else Modifier).maskClip(shape)
                     .heroTrack(anchor, shift, parallax)
                     .darkTopHighlight(shape)

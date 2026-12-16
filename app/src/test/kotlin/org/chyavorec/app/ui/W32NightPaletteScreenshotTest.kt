@@ -2,6 +2,8 @@ package org.chyavorec.app.ui
 
 import android.app.Application
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material3.MaterialTheme
@@ -46,8 +48,10 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
 import java.time.Instant
 import kotlin.test.assertTrue
@@ -79,6 +83,12 @@ class W32NightPaletteScreenshotTest {
             }
         }
         server.start()
+        // В мрежата (без лентата „Няма интернет връзка“ в снимките).
+        val cm = ApplicationProvider.getApplicationContext<Application>().getSystemService(ConnectivityManager::class.java)
+        val caps = ShadowNetworkCapabilities.newInstance()
+        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+        shadowOf(caps).addCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)
+        shadowOf(cm).setNetworkCapabilities(cm.activeNetwork, caps)
     }
 
     @After fun stop() = server.shutdown()
@@ -103,7 +113,10 @@ class W32NightPaletteScreenshotTest {
         val style = ThemeStyle(ThemePalette.NIGHT, oledBlack = oled)
         val mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT
         // Настройките четат избраната палитра от хранилището (отметката в мострите).
-        runBlocking { container.settings.setThemeStyle(style) }
+        runBlocking {
+            container.settings.setThemeStyle(style)
+            container.settings.setTheme(mode)
+        }
         val settings = AppSettings(onboardingDone = true, introShown = true, themeMode = mode, themeStyle = style)
         compose.setContent {
             FontScale(fontScale) {
@@ -143,6 +156,8 @@ class W32NightPaletteScreenshotTest {
     private fun home(dark: Boolean, oled: Boolean = false) {
         launch(dark, oled = oled)
         waitFor("Йоан Богослов")
+        waitFor("фолклорен събор")
+        waitFor("Световен ден")
         shown("Васил Левски – 1922")
     }
 
