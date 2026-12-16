@@ -5,6 +5,9 @@ import org.chyavorec.app.ui.components.AppCard
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.runtime.Stable
+import org.chyavorec.app.ui.components.AppSnackbarHost
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.theme.AppMotion
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -70,7 +73,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -237,13 +239,14 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
             // Заявката (удължава се при следващото обновяване) е по-дълъг текст — показва се по-дълго.
-            snackbar.showSnackbar(msg, duration = if (r.value.renewPending) SnackbarDuration.Long else SnackbarDuration.Short)
+            // С избродираната отметка (Lottie, веднъж) пред текста.
+            snackbar.showAnimated(msg, LottieSpec.SUCCESS_CHECK, duration = if (r.value.renewPending) SnackbarDuration.Long else SnackbarDuration.Short)
         }
     }
 
     val guest = rememberIsGuest()
 
-    Scaffold(topBar = { BackTopBar(stringResource(R.string.my_books), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
+    Scaffold(topBar = { BackTopBar(stringResource(R.string.my_books), onBack) }, snackbarHost = { AppSnackbarHost(snackbar) }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
             Column {
                 DemoBanner(vm.isDemo)

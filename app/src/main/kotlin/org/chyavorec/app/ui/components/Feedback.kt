@@ -37,6 +37,7 @@ import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Sync
@@ -132,6 +133,18 @@ fun illustrationFor(icon: ImageVector): Illustration = when (icon) {
     else -> Illustration.BOOK
 }
 
+/**
+ * Lottie анимацията за значката (Lottie.kt) — само там, където добавя смисъл, а досега беше
+ * обща статична книга: празната галерия (рамки и планина) и общата грешка (скъсан конец в
+ * гергефа). Търсенето без резултати я подава само (SearchScreen); останалите празни състояния
+ * пазят своите Canvas анимации (EmptyAnimations.kt) или илюстрацията. `null` — без Lottie.
+ */
+fun lottieFor(icon: ImageVector): LottieSpec? = when (icon) {
+    Icons.Outlined.PhotoLibrary -> LottieSpec.EMPTY_GALLERY
+    Icons.Outlined.ErrorOutline -> LottieSpec.ERROR_STATE
+    else -> null
+}
+
 @Composable
 fun MessageView(
     icon: ImageVector,
@@ -143,7 +156,9 @@ fun MessageView(
     illustration: Illustration = illustrationFor(icon),
     /** Анимирана илюстрация вместо статичната картинка (виж Illustrations.kt). */
     animation: (@Composable () -> Unit)? = null,
-    /** Лека анимация по значката (EmptyAnimations.kt), ако няма [animation]; `null` — статично. */
+    /** Lottie анимация (веднъж при появата, после кадърът в покой), ако няма [animation]. */
+    lottie: LottieSpec? = lottieFor(icon),
+    /** Лека анимация по значката (EmptyAnimations.kt), ако няма [animation] и [lottie]; `null` — статично. */
     motion: EmptyMotion? = emptyMotionFor(icon),
     /** Бродирана лента от ромбове под илюстрацията — избродира се веднъж при появата (празните състояния). */
     ornament: Boolean = false,
@@ -165,14 +180,12 @@ fun MessageView(
             Box(Modifier.size(160.dp, 120.dp)) {
                 if (animation != null) {
                     Box(Modifier.fillMaxSize()) { animation() }
+                } else if (lottie != null) {
+                    // Докато файлът се чете (рядко повече от кадър) или ако не се прочете — илюстрацията.
+                    AppLottie(lottie, Modifier.fillMaxSize(), fallback = { StaticIllustration(illustration) })
                 } else if (motion != null) {
                     EmptyAnimation(motion, Modifier.fillMaxSize())
-                } else androidx.compose.foundation.Image(
-                    painter = androidx.compose.ui.res.painterResource(illustration.res),
-                    contentDescription = null,
-                    colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalExtendedColors.current.gold),
-                    modifier = Modifier.fillMaxSize(),
-                )
+                } else StaticIllustration(illustration)
                 // Златният контейнер (като индикатора в лентата), не розовият secondaryContainer — в
                 // кръстат венец; в същия ъгъл и без да увеличава височината на илюстрацията.
                 EmbroideredMedallion(icon, Modifier.align(Alignment.BottomEnd), size = 56.dp)
@@ -212,6 +225,15 @@ fun MessageView(
     }
 }
 
+/** Статичната илюстрация в линейния стил на логото, в златото на темата. */
+@Composable
+private fun StaticIllustration(illustration: Illustration) = androidx.compose.foundation.Image(
+    painter = androidx.compose.ui.res.painterResource(illustration.res),
+    contentDescription = null,
+    colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(LocalExtendedColors.current.gold),
+    modifier = Modifier.fillMaxSize(),
+)
+
 @Composable
 fun ErrorView(error: AppError, onRetry: (() -> Unit)?, modifier: Modifier = Modifier, subject: String? = null) {
     val icon = when (error) {
@@ -244,9 +266,13 @@ fun EmptyView(
     icon: ImageVector = Icons.Outlined.Info,
     illustration: Illustration = illustrationFor(icon),
     animation: (@Composable () -> Unit)? = null,
+    lottie: LottieSpec? = lottieFor(icon),
     motion: EmptyMotion? = emptyMotionFor(icon),
     compact: Boolean = isCompactMessageHeight(windowHeight()),
-) = MessageView(icon, title, message, modifier, illustration = illustration, animation = animation, motion = motion, ornament = true, compact = compact)
+) = MessageView(
+    icon, title, message, modifier, illustration = illustration, animation = animation, lottie = lottie, motion = motion,
+    ornament = true, compact = compact,
+)
 
 /** Лентата под илюстрацията на празните състояния: четири ромба (33×7 бода). */
 private val EmptyBand: StitchChart = StitchCharts.band(4)

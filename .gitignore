@@ -29,3 +29,6 @@ keystore.properties
 google-services.json
 secrets.properties
 .claude/worktrees/
+
+# Python (tools/*.py)
+__pycache__/

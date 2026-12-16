@@ -66,6 +66,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableIntStateOf
+import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.LottieSpec
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -670,12 +673,23 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
         loansSupported.value = (c.authRepository.capabilitiesResult() as? org.chyavorec.core.Outcome.Success)?.value?.loans
     }
     val deniedMsg = stringResource(R.string.notifications_denied)
+    // Колко пъти е включено известие на този екран: всяко включване удря звънчето веднъж (Lottie).
+    var rings by remember { mutableIntStateOf(0) }
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.my_notifications), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
         Column(Modifier.padding(padding).verticalScroll(rememberScrollState())) {
             NotificationsBlockedBanner(status, Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp))
-            Text(stringResource(R.string.notifications_intro), style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp))
+            Row(Modifier.padding(start = 16.dp, end = 20.dp, top = 12.dp, bottom = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                // Звънчето стои спокойно и удря само при включено известие (не при изключване) —
+                // при намалено движение остава неподвижно. Декоративно: превключвателят казва всичко.
+                AppLottie(
+                    LottieSpec.NOTIFICATION_BELL, Modifier.size(48.dp), play = rings.takeIf { it > 0 },
+                    fallback = { Icon(Icons.Outlined.NotificationsNone, null, tint = LocalExtendedColors.current.gold) },
+                )
+                Spacer(Modifier.width(12.dp))
+                Text(stringResource(R.string.notifications_intro), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+            }
             // Включване — само с разрешение: при отказ превключвателят остава изключен.
             fun enable(on: Boolean, save: suspend (Boolean) -> Unit) {
                 if (!on) {
@@ -683,7 +697,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                     return
                 }
                 permission.requestWithResult { access ->
-                    if (access == NotificationAccess.GRANTED) scope.launch { save(true) }
+                    if (access == NotificationAccess.GRANTED) scope.launch { save(true); rings++ }
                     else scope.launch { snackbar.showNotificationsBlocked(context, access, deniedMsg) }
                 }
             }

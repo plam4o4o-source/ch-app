@@ -38,3 +38,7 @@
 # конструкторите им при всеки старт излиза NoSuchMethodException и сканирането може да не тръгне.
 -keep class com.google.mlkit.** implements com.google.firebase.components.ComponentRegistrar { <init>(); }
 -keep class com.google.mlkit.**.*Registrar { <init>(); }
+
+# Lottie: AppCompat е изключен от зависимостите (само LottieAnimationView го ползва — изгледът,
+# не Compose). Изгледът не е достижим от кода ни и R8 го маха; без това R8 спира с „Missing class“.
+-dontwarn androidx.appcompat.**

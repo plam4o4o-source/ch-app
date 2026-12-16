@@ -117,6 +117,11 @@ jobs:
           "$RUNNER_TEMP/fonttools/bin/pip" install --quiet fonttools==4.67.0
           "$RUNNER_TEMP/fonttools/bin/python" tools/subset_fonts.py --check
 
+      # Lottie анимациите (res/raw/lottie_*.json) са изход на генератора — ръчно променен или
+      # остарял файл спира тук (само стандартната библиотека на Python).
+      - name: Lottie files match the generator
+        run: python3 tools/lottie/generate_lottie.py --check
+
       - name: Lint
         run: bash .github/scripts/gradle-retry.sh ./gradlew lintDevDebug lintProdRelease
 
