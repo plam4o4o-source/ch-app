@@ -1,0 +1,380 @@
+package org.chyavorec.app.ui.components
+
+import android.content.Context
+import androidx.annotation.RawRes
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Snackbar
+import androidx.compose.material3.SnackbarDefaults
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarVisuals
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.currentStateAsState
+import com.airbnb.lottie.LottieComposition
+import com.airbnb.lottie.LottieCompositionFactory
+import com.airbnb.lottie.LottieProperty
+import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieCompositionSpec
+import com.airbnb.lottie.compose.LottieDynamicProperties
+import com.airbnb.lottie.compose.LottieDynamicProperty
+import com.airbnb.lottie.compose.rememberLottieAnimatable
+import com.airbnb.lottie.compose.rememberLottieComposition
+import com.airbnb.lottie.model.KeyPath
+import kotlinx.coroutines.delay
+import org.chyavorec.app.R
+import org.chyavorec.app.ui.theme.LocalExtendedColors
+
+/*
+ * Lottie анимациите на приложението (официалната библиотека на Airbnb, lottie-compose).
+ *
+ * Файловете са в res/raw/lottie_<раздел>_<име>.json — собствени рисунки, генерирани от
+ * tools/lottie/generate_lottie.py (ромбчета, кръстат бод, розетка, златни линии). Всяка е
+ * еднократна (0,9–1,5 s) и завършва в спокоен кадър — той е и статичният кадър при намалено
+ * движение. Безкрайни цикли няма: най-много [MAX_ITERATIONS] изигравания.
+ *
+ * Само за смислени моменти (успех, включено известие, отбелязан ден, празно състояние/грешка) —
+ * не за украса навсякъде. Индикаторът за зареждане остава народната форма (ChLoadingIndicator), а
+ * празните състояния с Canvas анимации (EmptyAnimations.kt) — както са. Lottie не се зарежда при
+ * старта: композицията се чете чак когато някой екран я покаже, после се пази в кеша на Lottie.
+ */
+
+/** Анимациите (по раздели — както са в res/raw). */
+enum class LottieSpec(@param:RawRes val res: Int) {
+    /** Успешно действие: заявка за членство, удължаване, заявена книга. */
+    SUCCESS_CHECK(R.raw.lottie_feedback_success_check),
+
+    /** Включено известие: звънчето удря и замира. */
+    NOTIFICATION_BELL(R.raw.lottie_notify_notification_bell),
+
+    /** Зададено напомняне за събитие: денят в календара се отбелязва с бод. */
+    CALENDAR_EVENT(R.raw.lottie_events_calendar_event),
+
+    /** Книга в „Искам да прочета“: разтваря се. */
+    OPEN_BOOK(R.raw.lottie_books_open_book),
+
+    /** Търсене без резултати. */
+    EMPTY_SEARCH(R.raw.lottie_states_empty_search),
+
+    /** Празна галерия. */
+    EMPTY_GALLERY(R.raw.lottie_states_empty_gallery),
+
+    /** Грешка: скъсан конец в гергефа. */
+    ERROR_STATE(R.raw.lottie_states_error_state),
+
+    /** Фолклорните състави: фигури от шевица на хоро и ноти. */
+    FOLK_MUSIC(R.raw.lottie_ensembles_folk_music),
+    ;
+
+    /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */
+    val cacheKey: String get() = "lottie_$name"
+
+    /** Кадърът в покой (и при намалено движение): краят — всяка анимация свършва в цялата рисунка. */
+    val restProgress: Float get() = 1f
+}
+
+/** Най-много изигравания подред — повече би било постоянен цикъл (батерия, разсейване). */
+const val MAX_ITERATIONS = 2
+
+/** Имената на слоевете в JSON-а — ролите на цветовете (виж tools/lottie/generate_lottie.py). */
+object LottieRoles {
+    const val ACCENT = "accent"
+    const val INK = "ink"
+    const val PAPER = "paper"
+    const val MUTED = "muted"
+    val ALL = listOf(ACCENT, INK, PAPER, MUTED)
+}
+
+/**
+ * Цветовете на ролите: [accent] — златните линии (акцентът на палитрата), [ink] — конецът на
+ * бодовете, [paper] — платното/хартията под тях, [muted] — второстепенните детайли.
+ */
+@Immutable
+data class LottieColors(val accent: Color, val ink: Color, val paper: Color, val muted: Color) {
+    fun of(role: String): Color = when (role) {
+        LottieRoles.ACCENT -> accent
+        LottieRoles.INK -> ink
+        LottieRoles.PAPER -> paper
+        else -> muted
+    }
+
+    companion object {
+        /** Цветовете на текущата палитра и тема (светла, тъмна, OLED, висок контраст, „Нощ“ …). */
+        @Composable
+        fun theme(): LottieColors {
+            val scheme = MaterialTheme.colorScheme
+            val accent = LocalExtendedColors.current.gold
+            return LottieColors(
+                accent = accent,
+                ink = inkFor(accent, scheme.primary, scheme.secondary),
+                paper = scheme.surface,
+                muted = scheme.onSurfaceVariant,
+            )
+        }
+
+        /** Върху обърнатата повърхност (снекбарът): светли линии на тъмно и обратно. */
+        @Composable
+        fun onInverse(): LottieColors {
+            val scheme = MaterialTheme.colorScheme
+            return LottieColors(
+                accent = scheme.inversePrimary,
+                ink = scheme.inverseOnSurface,
+                paper = scheme.inverseSurface,
+                muted = scheme.inverseOnSurface.copy(alpha = 0.7f),
+            )
+        }
+    }
+}
+
+/**
+ * Конецът на бодовете: от основния и вторичния цвят на палитрата — този, който е по-различен от
+ * акцента (в „Яворец“ акцентът е златото = основният, затова конецът е бордото; в „Левски“ —
+ * зеленото; в „Шевица“ — черното до червеното). Така двата цвята на шевицата не се сливат в никоя палитра.
+ */
+internal fun inkFor(accent: Color, primary: Color, secondary: Color): Color =
+    if (distance(primary, accent) >= distance(secondary, accent)) primary else secondary
+
+private fun distance(a: Color, b: Color): Float {
+    val dr = a.red - b.red
+    val dg = a.green - b.green
+    val db = a.blue - b.blue
+    return dr * dr + dg * dg + db * db
+}
+
+/**
+ * Динамичните свойства, които оцветяват слоевете по роли (KeyPath(<роля>, "**") — всички
+ * запълвания и контури в слоя). Същото като rememberLottieDynamicProperties, но с ключ цветовете:
+ * rememberLottieDynamicProperty прави нов KeyPath при всяка рекомпозиция (vararg масивът е ключ
+ * на remember), а оттам LottieAnimation прилага свойствата наново при следващото рисуване.
+ */
+@Composable
+internal fun rememberLottieThemeProperties(colors: LottieColors): LottieDynamicProperties = remember(colors) {
+    LottieDynamicProperties(
+        LottieRoles.ALL.map { role -> LottieDynamicProperty(LottieProperty.COLOR, KeyPath(role, "**"), colors.of(role).toArgb()) },
+    )
+}
+
+/** Колко чака разчитането, преди да покаже резервната рисунка (обикновено е от кеша — кадър-два). */
+private const val FALLBACK_DELAY_MS = 250L
+
+/**
+ * Lottie анимация в цветовете на темата.
+ *
+ * - [play]: всяка нова стойност изиграва анимацията отначало (веднъж или [iterations] пъти, най-много
+ *   [MAX_ITERATIONS]); `Unit` (подразбирането) — веднъж при появата; `null` — само кадърът в покой
+ *   (напр. звънчето в настройките, докато не се включи известие).
+ * - [paused] — спира на текущия кадър (и продължава оттам).
+ * - [onComplete] — след изиграването; веднага, ако анимацията изобщо няма да тръгне (намалено
+ *   движение, непрочетен файл).
+ * - Намалено движение / „Премахване на анимациите“ (мащаб 0): само кадърът в покой, без изиграване.
+ * - Не върви, докато е извън екрана (няма видима площ) или приложението е под STARTED — продължава,
+ *   когато се върне.
+ * - [fallback] — докато файлът се чете по-дълго от обичайното или ако не се прочете (обикновено
+ *   досегашната икона/илюстрация).
+ * - Декоративна по подразбиране (без семантика); с [contentDescription] — изображение с име.
+ * - [stillProgress] — точно този кадър без изиграване (снимките в тестовете).
+ *
+ * Дай ѝ размер в [modifier] — рисува се вписана в него.
+ */
+@Composable
+fun AppLottie(
+    spec: LottieSpec,
+    modifier: Modifier = Modifier,
+    play: Any? = Unit,
+    paused: Boolean = false,
+    iterations: Int = 1,
+    colors: LottieColors = LottieColors.theme(),
+    contentDescription: String? = null,
+    onComplete: (() -> Unit)? = null,
+    stillProgress: Float? = null,
+    fallback: @Composable () -> Unit = {},
+) = LottieView(
+    spec.res, spec.cacheKey, spec.restProgress, modifier, play, paused, iterations, colors, contentDescription, onComplete,
+    stillProgress, fallback,
+)
+
+/** [AppLottie] за произволен raw ресурс — само за тестовете (напр. непрочитаем файл → [fallback]). */
+@Composable
+internal fun LottieView(
+    @RawRes res: Int,
+    cacheKey: String?,
+    restProgress: Float,
+    modifier: Modifier = Modifier,
+    play: Any? = Unit,
+    paused: Boolean = false,
+    iterations: Int = 1,
+    colors: LottieColors = LottieColors.theme(),
+    contentDescription: String? = null,
+    onComplete: (() -> Unit)? = null,
+    stillProgress: Float? = null,
+    fallback: @Composable () -> Unit = {},
+) {
+    val result = rememberLottieComposition(LottieCompositionSpec.RawRes(res), cacheKey = cacheKey)
+    val composition = result.value
+    val failed = result.isFailure
+    val reduced = rememberReducedMotion()
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    var visible by remember { mutableStateOf(true) }
+    val animatable = rememberLottieAnimatable()
+    val finishedOnce by rememberUpdatedState(onComplete)
+    // Кой [play] вече е тръгнал — същият след пауза продължава, новият започва отначало.
+    val started = remember { PlayMemo() }
+    var done by remember(play) { mutableStateOf(false) }
+    val still = stillProgress ?: if (reduced || play == null) restProgress else null
+    val canPlay = still == null && !done && composition != null && !paused && visible && lifecycle.isAtLeast(Lifecycle.State.STARTED)
+    LaunchedEffect(composition, play, canPlay) {
+        if (!canPlay || composition == null) return@LaunchedEffect
+        val resume = started.key == play && animatable.progress < 1f
+        started.key = play
+        animatable.animate(
+            composition,
+            iteration = if (resume) animatable.iteration else 1,
+            iterations = iterations.coerceIn(1, MAX_ITERATIONS),
+            initialProgress = if (resume) animatable.progress else 0f,
+        )
+        done = true
+        finishedOnce?.invoke()
+    }
+    // Няма да тръгне (намалено движение, грешка при четенето) — onComplete веднага, за да не чака никой.
+    LaunchedEffect(play, reduced, failed) {
+        if (play != null && stillProgress == null && (reduced || failed)) finishedOnce?.invoke()
+    }
+    var slow by remember { mutableStateOf(false) }
+    if (composition == null && !failed) LaunchedEffect(Unit) { delay(FALLBACK_DELAY_MS); slow = true }
+
+    val semantics = if (contentDescription == null) Modifier.clearAndSetSemantics { }
+    else Modifier.clearAndSetSemantics { this.contentDescription = contentDescription; role = Role.Image }
+    Box(
+        modifier.then(semantics).onGloballyPositioned { c ->
+            // Извън екрана (превъртяно, под друг раздел) площта във прозореца е 0 — тогава не върви.
+            val b = c.boundsInWindow()
+            val now = b.width > 0f && b.height > 0f
+            if (now != visible) visible = now
+        },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (composition != null) {
+            LottieAnimation(
+                composition = composition,
+                progress = { still ?: animatable.progress },
+                modifier = Modifier.fillMaxSize(),
+                dynamicProperties = rememberLottieThemeProperties(colors),
+            )
+        } else if (failed || slow) {
+            fallback()
+        }
+    }
+}
+
+/** Кой [AppLottie] `play` е започнал (не е състояние — не предизвиква рекомпозиция). */
+private class PlayMemo {
+    var key: Any? = NONE
+
+    companion object {
+        val NONE = Any()
+    }
+}
+
+/**
+ * Чете композицията синхронно и я слага в кеша (под същия ключ като [AppLottie]) — за тестовете
+ * и за предварително зареждане извън главната нишка. `null` — файлът не се чете.
+ */
+fun LottieSpec.loadSync(context: Context): LottieComposition? =
+    LottieCompositionFactory.fromRawResSync(context, res, cacheKey).value
+
+/* ---- Снекбар с анимация ---- */
+
+/** Съобщение с малка анимация отпред (успех, звънче, календар) — показва го [AppSnackbarHost]. */
+class AnimatedSnackbarVisuals(
+    override val message: String,
+    val animation: LottieSpec,
+    override val duration: SnackbarDuration = SnackbarDuration.Short,
+    override val actionLabel: String? = null,
+) : SnackbarVisuals {
+    override val withDismissAction: Boolean get() = false
+}
+
+/** Снекбар с [animation] отпред (в хост [AppSnackbarHost]; в обикновения — само текстът). */
+suspend fun SnackbarHostState.showAnimated(
+    message: String,
+    animation: LottieSpec,
+    duration: SnackbarDuration = SnackbarDuration.Short,
+    actionLabel: String? = null,
+): SnackbarResult = showSnackbar(AnimatedSnackbarVisuals(message, animation, duration, actionLabel))
+
+/**
+ * SnackbarHost на приложението: обикновените съобщения — както досега; [AnimatedSnackbarVisuals] —
+ * с анимацията (веднъж, при намалено движение — кадърът в покой) пред текста. Анимацията е
+ * декоративна — TalkBack чете само съобщението.
+ */
+@Composable
+fun AppSnackbarHost(state: SnackbarHostState, modifier: Modifier = Modifier) {
+    SnackbarHost(state, modifier) { data ->
+        val animated = data.visuals as? AnimatedSnackbarVisuals
+        if (animated == null) Snackbar(data) else AnimatedSnackbar(animated, onAction = { data.performAction() })
+    }
+}
+
+/** Снекбарът на [AppSnackbarHost] с анимацията отпред ([stillProgress] — един кадър, за снимките). */
+@Composable
+internal fun AnimatedSnackbar(visuals: AnimatedSnackbarVisuals, onAction: () -> Unit, stillProgress: Float? = null) {
+    Snackbar(
+        action = visuals.actionLabel?.let { label ->
+            @Composable {
+                TextButton(
+                    onClick = onAction,
+                    colors = ButtonDefaults.textButtonColors(contentColor = SnackbarDefaults.actionColor),
+                ) { Text(label) }
+            }
+        },
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            AppLottie(
+                visuals.animation, Modifier.size(SnackbarAnimationSize), colors = LottieColors.onInverse(), stillProgress = stillProgress,
+            )
+            Spacer(Modifier.width(12.dp))
+            Text(visuals.message)
+        }
+    }
+}
+
+private val SnackbarAnimationSize = 36.dp
+
+/**
+ * Фолклорните състави: фигури от шевица на хоро и ноти (веднъж при появата, после спокойни).
+ * Готово за страницата „За читалището“ (ансамблите и групите); декоративно, ако няма [contentDescription].
+ */
+@Composable
+fun FolkEnsembleAnimation(modifier: Modifier = Modifier, contentDescription: String? = null) {
+    AppLottie(LottieSpec.FOLK_MUSIC, modifier, contentDescription = contentDescription)
+}

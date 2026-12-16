@@ -87,6 +87,7 @@ import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.EmptyView
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
@@ -356,7 +357,12 @@ private fun Results(
         if (ui.searching) {
             Box(Modifier.fillMaxSize().padding(top = 48.dp), contentAlignment = Alignment.TopCenter) { ChLoadingIndicator() }
         } else {
-            EmptyView(stringResource(R.string.search_no_results), stringResource(R.string.search_no_results_hint), icon = Icons.Outlined.SearchOff)
+            // Лупа над шевицата (Lottie), веднъж — докато се пише, празното състояние не се сменя и не се повтаря.
+            // Каталогът пази своите разлиствани страници (търсене в книгите).
+            EmptyView(
+                stringResource(R.string.search_no_results), stringResource(R.string.search_no_results_hint), icon = Icons.Outlined.SearchOff,
+                lottie = LottieSpec.EMPTY_SEARCH,
+            )
         }
         return
     }

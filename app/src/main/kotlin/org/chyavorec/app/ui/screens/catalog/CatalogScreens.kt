@@ -2,6 +2,9 @@ package org.chyavorec.app.ui.screens.catalog
 
 import android.os.Build
 import androidx.activity.compose.LocalActivity
+import org.chyavorec.app.ui.components.AppSnackbarHost
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import androidx.compose.foundation.shape.CircleShape
@@ -851,7 +854,7 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
     // Споделянето като картинка — на нивото на екрана (бутонът в лентата може да изчезне, докато се рисува).
     val share = rememberShareImageState()
     ShareImageHost(share)
-    Scaffold(snackbarHost = { androidx.compose.material3.SnackbarHost(snackbar) }, topBar = {
+    Scaffold(snackbarHost = { AppSnackbarHost(snackbar) }, topBar = {
         BackTopBar("", onBack, paneLabel = b?.title.orEmpty(), actions = {
             if (b != null) {
                 // Връзката води до самата книга — в сайта или (App Link) в приложението.
@@ -1027,8 +1030,8 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
         )
     }
 
-    // Изпратената заявка — успех: снекбар, вибрация и шевичено конфети (като удължаването);
-    // отказът се чете спокойно — в диалог.
+    // Изпратената заявка — успех: снекбар с избродираната отметка (Lottie), вибрация и шевичено
+    // конфети (като удължаването); отказът се чете спокойно — в диалог.
     val success = rememberSuccessFeedback()
     val scope = rememberCoroutineScope()
     LaunchedEffect(hold) {
@@ -1038,7 +1041,7 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
         // Снекбарът — извън ефекта: изчистеният резултат го рестартира (и би затворил съобщението).
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            snackbar.showSnackbar(resources.getString(R.string.hold_ok))
+            snackbar.showAnimated(resources.getString(R.string.hold_ok), LottieSpec.SUCCESS_CHECK)
         }
     }
     (hold as? Outcome.Failure)?.let { result ->

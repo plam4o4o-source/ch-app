@@ -66,8 +66,10 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.HapticSignature
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
+import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.screens.my.bookWantToReadViewModel
 import org.chyavorec.app.ui.screens.my.rememberNotifyRequest
 import org.chyavorec.app.ui.screens.my.showUndo
@@ -240,7 +242,8 @@ internal fun BookWantToReadButton(
                     scope.launch {
                         snackbar.currentSnackbarData?.dismiss()
                         if (removed == null) {
-                            snackbar.showSnackbar(resources.getString(R.string.want_added))
+                            // Книгата се разтваря в снекбара (Lottie, веднъж) — добавена е в списъка.
+                            snackbar.showAnimated(resources.getString(R.string.want_added), LottieSpec.OPEN_BOOK)
                         } else if (snackbar.showUndo(resources.getString(R.string.want_removed, removed.title), resources)) {
                             vm.restore(removed)
                         }

@@ -40,7 +40,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SwipeToDismissBox
@@ -94,15 +93,18 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppDropdownMenu
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.AvailableMark
 import org.chyavorec.app.ui.components.BookStatusPill
 import org.chyavorec.app.ui.components.EmptyView
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.coverGridFits
+import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.components.windowHeight
 import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.components.bookCoverShared
@@ -212,7 +214,7 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                     }
                 })
             },
-            snackbarHost = { SnackbarHost(snackbar) },
+            snackbarHost = { AppSnackbarHost(snackbar) },
         ) { padding ->
             when {
                 !ui.loaded -> SkeletonList(rows = 3, modifier = Modifier.padding(padding))
@@ -436,7 +438,8 @@ fun rememberNotifyRequest(snackbar: SnackbarHostState): (onAllowed: () -> Unit) 
                     onAllowed()
                     scope.launch {
                         if (c.settings.current().notifyLibrary) {
-                            snackbar.showSnackbar(resources.getString(R.string.want_notify_set))
+                            // Звънчето удря веднъж — известието е включено.
+                            snackbar.showAnimated(resources.getString(R.string.want_notify_set), LottieSpec.NOTIFICATION_BELL)
                         } else {
                             val r = snackbar.showSnackbar(
                                 resources.getString(R.string.want_library_off),

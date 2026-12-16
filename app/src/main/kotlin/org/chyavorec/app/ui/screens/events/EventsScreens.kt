@@ -1,6 +1,8 @@
 package org.chyavorec.app.ui.screens.events
 
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppSnackbarHost
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.appFilterChipColors
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -60,7 +62,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Text
@@ -98,6 +99,7 @@ import org.chyavorec.app.ui.components.ErrorView
 import org.chyavorec.app.ui.components.SkeletonCards
 import org.chyavorec.app.ui.components.PressableCard
 import org.chyavorec.app.ui.components.SiteImage
+import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.StateContent
@@ -644,10 +646,12 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
         if (result == true) success()
         when (result) {
             // Кога точно ще дойде напомнянето.
-            true -> snackbar.showSnackbar(
+            // Денят в календара се отбелязва с бод (Lottie, веднъж) пред текста.
+            true -> snackbar.showAnimated(
                 vm.event.value?.let { vm.remindAt(it) }
                     ?.let { resources.getString(R.string.reminder_set_at, Formatters.dateTime(context, java.time.Instant.ofEpochMilli(it))) }
                     ?: msgOn,
+                LottieSpec.CALENDAR_EVENT,
             )
             false -> snackbar.showSnackbar(if (vm.event.value?.let { vm.canRemind(it) } == false) msgPast else msgOff)
             null -> Unit
@@ -674,7 +678,7 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
                 }
             })
         },
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { AppSnackbarHost(snackbar) },
     ) { padding ->
         val e = event
         if (e == null) {

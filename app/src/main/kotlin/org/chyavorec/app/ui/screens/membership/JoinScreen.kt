@@ -86,6 +86,8 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.appFilterChipColors
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
+import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Intents
@@ -429,17 +431,21 @@ private fun Consent(state: JoinFormState, requester: FocusRequester, enabled: Bo
     }
 }
 
-/** Изпратено: шевичен медальон, благодарност, вноската и „Готово“. */
+/**
+ * Изпратено: избродираната отметка (Lottie — венец от ромбчета и бодове около отметката,
+ * веднъж), благодарност, вноската и „Готово“. Докато анимацията се чете или ако не се прочете —
+ * шевичният медальон на членството.
+ */
 @Composable
 private fun SentView(sent: JoinStatus.Sent, onOpenContacts: () -> Unit, onDone: () -> Unit) {
     val success = rememberSuccessFeedback(HapticSignature.SEAL)
     LaunchedEffect(Unit) { success() }
     Column(
-        Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 32.dp),
+        Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        EmbroideredMedallion(FolkIcons.Membership, size = 96.dp)
-        Spacer(Modifier.height(20.dp))
+        AppLottie(LottieSpec.SUCCESS_CHECK, Modifier.size(112.dp), fallback = { EmbroideredMedallion(FolkIcons.Membership, size = 96.dp) })
+        Spacer(Modifier.height(12.dp))
         Text(
             stringResource(R.string.join_sent_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,
             color = LocalExtendedColors.current.ok,

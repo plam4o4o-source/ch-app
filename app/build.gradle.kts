@@ -409,6 +409,12 @@ dependencies {
     implementation(libs.okhttp)
     implementation(libs.coil.compose)
     implementation(libs.coil.network.okhttp)
+    // Lottie: анимациите на смислените моменти (ui/components/Lottie.kt). Без AppCompat — той трябва
+    // само на LottieAnimationView (изгледите), а приложението е изцяло Compose; R8 маха изгледа
+    // (виж -dontwarn в proguard-rules.pro). Lottie е само Java/Kotlin — без .so (16 KB страници).
+    implementation(libs.lottie.compose) {
+        exclude(group = "androidx.appcompat")
+    }
     // ZXing: генериране на баркодовете на картата.
     implementation(libs.zxing.core)
     // Скенер на баркодове (ISBN / инвентарен номер): прозорецът и камерата са на Google Play
