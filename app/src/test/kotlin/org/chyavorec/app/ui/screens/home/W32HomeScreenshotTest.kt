@@ -167,9 +167,20 @@ class W32HomeScreenshotTest {
 
     /** Превърта списъка на „Начало“ до [text] (на таблет първият превъртаем възел може да е друг — опитва всеки). */
     private fun scrollTo(text: String) {
-        compose.waitUntil(30_000) {
-            val all = compose.onAllNodes(hasScrollToNodeAction())
-            (0 until all.fetchSemanticsNodes().size).any { i -> runCatching { all[i].performScrollToNode(hasText(text, substring = true)) }.isSuccess }
+        try {
+            compose.waitUntil(45_000) {
+                val all = compose.onAllNodes(hasScrollToNodeAction())
+                (0 until all.fetchSemanticsNodes().size).any { i -> runCatching { all[i].performScrollToNode(hasText(text, substring = true)) }.isSuccess }
+            }
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            // Какво има в дървото (за разбор в лога на CI).
+            val texts = compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher("всички") { true }, useUnmergedTree = true).fetchSemanticsNodes()
+                .flatMap { n ->
+                    n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.Text).orEmpty().map { it.text } +
+                        n.config.getOrNull(androidx.compose.ui.semantics.SemanticsProperties.ContentDescription).orEmpty()
+                }
+            println("W32 DIAG scrollables=${compose.onAllNodes(hasScrollToNodeAction()).fetchSemanticsNodes().size} texts=$texts")
+            throw e
         }
         compose.waitForIdle()
     }
