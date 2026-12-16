@@ -21,6 +21,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -279,18 +280,156 @@ private val ShevitsaDark = darkColorScheme(
     inversePrimary = Color(0xFF9C1C24),
 )
 
+/*
+ * ---- „Нощ“ — тъмносиньо и виолетово (по избор) ----
+ * Тоновете идват от „премиум тъмната“ мостра (фон #0B1020, виолетово #8B5CF6, електриковосиньо
+ * #38BDF8, смарагд #34D399), с корекции за контраста като в другите палитри: в тъмна тема
+ * основният е по-светлото виолетово #A78BFA (#8B5CF6 върху най-светлия контейнер е 3.25:1),
+ * а #8B5CF6 остава за канта на разкриването; в светла — синьото за текст е #0369A1 (#0284C7
+ * върху бяло е 4.1:1 — остава за конеца на украсите), основният — #6A42D0 (4.5:1 и върху
+ * червения контейнер). Повърхностите са фонът, а картите и листовете — контейнерите (#121A2B, #19243A).
+ */
+
+private val NightLight = lightColorScheme(
+    primary = Color(0xFF6A42D0),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFE9E1FF),
+    onPrimaryContainer = Color(0xFF250A63),
+    secondary = Color(0xFF0369A1),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFDCEEFB),
+    onSecondaryContainer = Color(0xFF04243A),
+    tertiary = Color(0xFF047857),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFD1F5E6),
+    onTertiaryContainer = Color(0xFF022C22),
+    background = Color(0xFFF6F7FB),
+    onBackground = Color(0xFF172033),
+    surface = Color(0xFFF6F7FB),
+    onSurface = Color(0xFF172033),
+    surfaceVariant = Color(0xFFEDF0F7),
+    // #64748B от мострата е 3.8:1 върху най-тъмния контейнер — тук малко по-плътен шисти.
+    onSurfaceVariant = Color(0xFF4F5D73),
+    surfaceTint = Color(0xFF6A42D0),
+    surfaceBright = Color(0xFFF6F7FB),
+    surfaceDim = Color(0xFFD8DCE6),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFF1F3F9),
+    surfaceContainer = Color(0xFFEDF0F7),
+    surfaceContainerHigh = Color(0xFFE8EBF3),
+    surfaceContainerHighest = Color(0xFFE2E6EF),
+    outline = Color(0xFF737F95),
+    outlineVariant = Color(0xFFE2E8F0),
+    error = StatusColors.BadLight,
+    onError = Color.White,
+    errorContainer = ErrorContainerLight,
+    onErrorContainer = OnErrorContainerLight,
+    inverseSurface = Color(0xFF172033),
+    inverseOnSurface = Color(0xFFEEF1F7),
+    inversePrimary = Color(0xFFC4B5FD),
+)
+
+private val NightDark = darkColorScheme(
+    primary = Color(0xFFA78BFA),
+    onPrimary = Color(0xFF1E0B4B),
+    primaryContainer = Color(0xFF4A2E94),
+    onPrimaryContainer = Color(0xFFEDE7FF),
+    secondary = Color(0xFF38BDF8),
+    onSecondary = Color(0xFF062538),
+    secondaryContainer = Color(0xFF0E4466),
+    onSecondaryContainer = Color(0xFFD6F0FF),
+    tertiary = Color(0xFF34D399),
+    onTertiary = Color(0xFF032B1F),
+    tertiaryContainer = Color(0xFF0B4A37),
+    onTertiaryContainer = Color(0xFFC9F7E3),
+    background = Color(0xFF0B1020),
+    onBackground = Color(0xFFF8FAFC),
+    surface = Color(0xFF0B1020),
+    onSurface = Color(0xFFF8FAFC),
+    surfaceVariant = Color(0xFF19243A),
+    onSurfaceVariant = Color(0xFFA7B2C5),
+    surfaceTint = Color(0xFFA78BFA),
+    surfaceBright = Color(0xFF2A3650),
+    surfaceDim = Color(0xFF0B1020),
+    // Дълбочината е в тона (сенките на тъмно не се виждат): от фона към #121A2B и #19243A.
+    surfaceContainerLowest = Color(0xFF070B17),
+    surfaceContainerLow = Color(0xFF0F1626),
+    surfaceContainer = Color(0xFF121A2B),
+    surfaceContainerHigh = Color(0xFF19243A),
+    surfaceContainerHighest = Color(0xFF212D45),
+    outline = Color(0xFF7C89A3),
+    outlineVariant = Color(0xFF26334A),
+    error = StatusColors.BadDark,
+    onError = Color(0xFF4A0008),
+    errorContainer = ErrorContainerDark,
+    onErrorContainer = OnErrorContainerDark,
+    inverseSurface = Color(0xFFE2E8F0),
+    inverseOnSurface = Color(0xFF172033),
+    inversePrimary = Color(0xFF6A42D0),
+)
+
 /** Схемата на палитрата (без OLED и висок контраст) — и за мострите в настройките. */
 fun paletteScheme(palette: ThemePalette, dark: Boolean): ColorScheme = when (palette) {
     ThemePalette.YAVORETS -> if (dark) YavoretsDark else YavoretsLight
     ThemePalette.LEVSKI -> if (dark) LevskiDark else LevskiLight
     ThemePalette.SHEVITSA -> if (dark) ShevitsaDark else ShevitsaLight
+    ThemePalette.NIGHT -> if (dark) NightDark else NightLight
 }
 
-/** Акцентът на палитрата (етикети, икони, точки): злато, сребро или червено — проверен за 4.5:1 върху фона. */
+/**
+ * Акцентът на палитрата (етикети, икони, точки, златната рамка): злато, сребро, червено или
+ * лавандула — проверен за 4.5:1 върху фона и всеки контейнер (SmallTextContrastTest).
+ */
 fun paletteAccent(palette: ThemePalette, dark: Boolean): Color = when (palette) {
     ThemePalette.YAVORETS -> if (dark) Brand.Gold else Brand.GoldText
     ThemePalette.LEVSKI -> if (dark) Color(0xFFC3CCD4) else Color(0xFF56616B)
     ThemePalette.SHEVITSA -> if (dark) Color(0xFFFFB3AD) else Color(0xFF9C1C24)
+    ThemePalette.NIGHT -> if (dark) NightAccentDark else NightAccentLight
+}
+
+private val NightAccentDark = Color(0xFFC4B5FD)
+private val NightAccentLight = Color(0xFF5E3FC0)
+
+/** Цветовете на статусите („Налична“, „Скоро срок“, „Просрочена“) за една палитра. */
+@Immutable
+data class StatusTones(val ok: Color, val warn: Color, val bad: Color)
+
+private val SharedStatusLight = StatusTones(StatusColors.OkLight, StatusColors.WarnLight, StatusColors.BadLight)
+private val SharedStatusDark = StatusTones(StatusColors.OkDark, StatusColors.WarnDark, StatusColors.BadDark)
+
+/*
+ * „Нощ“: в тъмна тема — смарагдът от палитрата, кехлибар и розово (студени като фона); в светла —
+ * по-плътни смарагд и кехлибар (споделените са топли за пергамент), червеното е общото.
+ */
+private val NightStatusLight = StatusTones(Color(0xFF065F46), Color(0xFF92400E), StatusColors.BadLight)
+private val NightStatusDark = StatusTones(Color(0xFF34D399), Color(0xFFFBBF24), Color(0xFFFDA4AF))
+
+/**
+ * Статусите на палитрата — проверени за 4.5:1 като текст и в етикета си върху всяка повърхност
+ * (SmallTextContrastTest). Общите [StatusColors] за всички палитри освен „Нощ“.
+ */
+fun paletteStatus(palette: ThemePalette, dark: Boolean): StatusTones = when (palette) {
+    ThemePalette.NIGHT -> if (dark) NightStatusDark else NightStatusLight
+    else -> if (dark) SharedStatusDark else SharedStatusLight
+}
+
+/**
+ * Конецът на украсите (медальони, бодове, кръстчета, конфети), ако палитрата има свой:
+ * в „Нощ“ — електриковосиньото на мострата (#38BDF8 / #0284C7), до лавандуловия акцент — както
+ * бордото е до златото в другите палитри. Декоративен (не текст). `null` — бордото на марката.
+ */
+fun paletteThread(palette: ThemePalette, dark: Boolean): Color? = when (palette) {
+    ThemePalette.NIGHT -> if (dark) NightThreadDark else NightThreadLight
+    else -> null
+}
+
+private val NightThreadDark = Color(0xFF38BDF8)
+private val NightThreadLight = Color(0xFF0284C7)
+
+/** Кантът на кръговото разкриване при смяна към палитрата: злато; в „Нощ“ — виолетово. */
+fun paletteRevealEdge(palette: ThemePalette, dark: Boolean): Color = when (palette) {
+    ThemePalette.NIGHT -> if (dark) NightAccentDark else Color(0xFF8B5CF6)
+    else -> Brand.Gold
 }
 
 /**
@@ -367,12 +506,20 @@ fun ChitalishteTheme(
         s
     }
     val accent = paletteAccent(style.palette, dark)
+    // Статусите на палитрата са проверени върху нейните повърхности; с цветовете от тапета — общите.
+    val status = paletteStatus(if (dynamic) ThemePalette.YAVORETS else style.palette, dark)
     val extended = if (dark) {
         // „Нощна черга“: заглавията в „Яворец“ са по-топли — между пергамент и светло злато (над 10:1 върху мастилото).
         val heading = if (!dynamic && style.palette == ThemePalette.YAVORETS) lerp(Brand.Parchment, Brand.GoldLight, 0.45f) else Color.Unspecified
-        ExtendedColors(StatusColors.OkDark, StatusColors.WarnDark, StatusColors.BadDark, accent, true, heading)
+        ExtendedColors(status.ok, status.warn, status.bad, accent, true, heading)
     } else {
-        ExtendedColors(StatusColors.OkLight, StatusColors.WarnLight, StatusColors.BadLight, accent, false)
+        ExtendedColors(status.ok, status.warn, status.bad, accent, false)
+    }
+    // Кантът на кръговото разкриване (Настройки) — в цвета на новата палитра.
+    val reveal = org.chyavorec.app.ui.components.LocalThemeReveal.current
+    if (reveal != null) {
+        val edge = paletteRevealEdge(if (dynamic) ThemePalette.YAVORETS else style.palette, dark)
+        SideEffect { reveal.edge = edge }
     }
     val colors = animateColorScheme(scheme)
     CompositionLocalProvider(LocalExtendedColors provides extended, LocalThemeStyle provides style) {
@@ -511,7 +658,7 @@ private fun animated(color: Color, spec: AnimationSpec<Color>, label: String): C
     animateColorAsState(color, spec, label = label).value
 
 /** Тъмна схема с чисто черен фон (OLED): фоновете стават черни, контейнерите — почти черни. */
-private fun ColorScheme.toOledBlack(): ColorScheme = copy(
+internal fun ColorScheme.toOledBlack(): ColorScheme = copy(
     background = Color.Black,
     surface = Color.Black,
     surfaceDim = Color.Black,
@@ -528,7 +675,7 @@ private fun ColorScheme.toOledBlack(): ColorScheme = copy(
  * Висок контраст (системната настройка): второстепенният текст става като основния,
  * очертанията — по-плътни, акцентите — по-близо до текста.
  */
-private fun ColorScheme.toHighContrast(dark: Boolean): ColorScheme {
+internal fun ColorScheme.toHighContrast(dark: Boolean): ColorScheme {
     val ink = onSurface
     return copy(
         onSurfaceVariant = ink,

@@ -235,10 +235,10 @@ class PlainScreensScreenshotTest {
         return chip.boundsInRoot.width / root.boundsInRoot.width
     }
 
-    /** Мострите на палитрите: при обичаен шрифт — три в ред (и редовете в картата — от една линия). */
+    /** Мострите на палитрите: при обичаен шрифт — по две в ред (четирите не се побират на телефон). */
     @Test fun settingsPaletteRow() {
         openSettings()
-        assertTrue(paletteChipShare() < 0.4f, "мострите трябва да са три в ред")
+        assertTrue(paletteChipShare() in 0.3f..0.5f, "мострите трябва да са по две в ред")
         shot("w24-settings-palette")
     }
 

@@ -3,7 +3,9 @@ package org.chyavorec.app.ui.theme
 /**
  * Палитрите на приложението (всяка — светла и тъмна):
  * „Яворец“ — злато и жито (по подразбиране, цветовете на сайта),
- * „Левски“ — тъмнозелено и сребро, „Шевица“ — червено, черно и слонова кост.
+ * „Левски“ — тъмнозелено и сребро, „Шевица“ — червено, черно и слонова кост,
+ * „Нощ“ — тъмносиньо и виолетово с електриковосини акценти (по избор; шевицата и шрифтовете
+ * остават същите — сменят се само цветовете).
  *
  * [coverAnchors] — тоновете (ARGB), от които се избира фонът на генерираните
  * корици; всички са достатъчно тъмни за светъл текст отгоре.
@@ -25,6 +27,14 @@ enum class ThemePalette(val coverAnchors: IntArray) {
         intArrayOf(
             ColorMath.of(0xFF9C1C24), ColorMath.of(0xFF2B2422), ColorMath.of(0xFF6B1F2A),
             ColorMath.of(0xFF7A2E1E), ColorMath.of(0xFF3A2A28), ColorMath.of(0xFF8C3A2E),
+        ),
+    ),
+
+    /** Тъмносиньо, виолетово, синьозелено, шисти и виненовиолетово. */
+    NIGHT(
+        intArrayOf(
+            ColorMath.of(0xFF1E2B5C), ColorMath.of(0xFF5A3AA6), ColorMath.of(0xFF1E5E6E),
+            ColorMath.of(0xFF3D4A63), ColorMath.of(0xFF5C2752), ColorMath.of(0xFF2F3A86),
         ),
     ),
 }

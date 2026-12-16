@@ -23,6 +23,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.ClipOp
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -56,6 +57,12 @@ class ThemeReveal internal constructor() {
     /** Темата под снимката се сменя наведнъж (чете се от [org.chyavorec.app.ui.theme.animateColorScheme]). */
     var instant by mutableStateOf(false)
         private set
+
+    /**
+     * Цветът на канта по ръба на кръга — задава го темата под разкриването (злато; в „Нощ“ —
+     * виолетово). Чете се само при рисуване.
+     */
+    var edge: Color = Brand.Gold
 
     internal var capturing by mutableStateOf(false)
     internal var snapshot by mutableStateOf<ImageBitmap?>(null)
@@ -169,8 +176,8 @@ fun ThemeRevealHost(themeKey: Any, content: @Composable () -> Unit) {
             hole.rewind()
             hole.addOval(Rect(o, r))
             clipPath(hole, ClipOp.Difference) { drawImage(image) }
-            // Златният кант по ръба на кръга — като конец, който „разшива“ старото.
-            if (r > 0f) drawCircle(Brand.Gold, r, o, alpha = 0.7f * (1f - reveal.progress.value), style = Stroke(2.dp.toPx()))
+            // Кантът по ръба (злато или конецът на новата палитра) на кръга — като конец, който „разшива“ старото.
+            if (r > 0f) drawCircle(reveal.edge, r, o, alpha = 0.7f * (1f - reveal.progress.value), style = Stroke(2.dp.toPx()))
         },
     ) {
         CompositionLocalProvider(LocalThemeReveal provides reveal, content = content)

@@ -1693,6 +1693,12 @@ _W31_CATALOG_P = {
 }
 S.update(_W31_CATALOG)
 P.update(_W31_CATALOG_P)
+# Вълна 32 „palette“: четвъртата палитра „Нощ“ — тъмносиньо и виолетово (по избор, до другите три).
+_W32_PALETTE = {
+"palette_night": ("Нощ", "Night"),
+"palette_night_desc": ("Тъмносиньо и виолетово", "Navy and violet"),
+}
+S.update(_W32_PALETTE)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

@@ -302,7 +302,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                 // „Жива шевица“: тънка везана лента под заглавката; снопът светлина минава
                 // ~24 s веднъж на процес и спира при първото превъртане.
                 LivingShevitsa(
-                    ShevitsaPalettes.ribbon(LocalExtendedColors.current.isDark),
+                    ShevitsaPalettes.ribbon(LocalExtendedColors.current.isDark, org.chyavorec.app.ui.theme.LocalThemeStyle.current.palette),
                     Modifier.fillMaxWidth().padding(top = 4.dp, bottom = 2.dp).height(HomeBandHeight),
                     period = HOME_BAND_PERIOD, ribbon = true, budget = WeaveSession.home,
                     stopWhen = { listState.isScrollInProgress || listState.firstVisibleItemIndex > 0 },

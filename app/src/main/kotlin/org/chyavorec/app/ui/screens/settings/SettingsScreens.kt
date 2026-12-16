@@ -452,6 +452,7 @@ fun paletteLabel(palette: ThemePalette): String = stringResource(
         ThemePalette.YAVORETS -> R.string.palette_yavorets
         ThemePalette.LEVSKI -> R.string.palette_levski
         ThemePalette.SHEVITSA -> R.string.palette_shevitsa
+        ThemePalette.NIGHT -> R.string.palette_night
     },
 )
 
@@ -461,6 +462,7 @@ private fun paletteDescription(palette: ThemePalette): String = stringResource(
         ThemePalette.YAVORETS -> R.string.palette_yavorets_desc
         ThemePalette.LEVSKI -> R.string.palette_levski_desc
         ThemePalette.SHEVITSA -> R.string.palette_shevitsa_desc
+        ThemePalette.NIGHT -> R.string.palette_night_desc
     },
 )
 
@@ -468,9 +470,10 @@ private fun paletteDescription(palette: ThemePalette): String = stringResource(
  * Избор на палитра: по една „мостра“ за всяка — фонът, основният, вторичният и
  * акцентният цвят на палитрата в текущия режим (светъл/тъмен). Радио група.
  *
- * Три мостри в ред, докато всяка дума на имената и описанията се побира в мострата. При едър
- * шрифт или тесен екран — една под друга, в цяла ширина: думите не се разкъсват по средата
- * („слонов/а кост“). Проверката е измерване на най-дългата дума, не праг на шрифта.
+ * Четирите мостри — в един ред, ако всяка дума на имената и описанията се побира в мострата
+ * (таблет, широк екран); иначе две по две; при едър шрифт или тесен екран — една под друга, в цяла
+ * ширина: думите не се разкъсват по средата („слонов/а кост“). Проверката е измерване на
+ * най-дългата дума, не праг на шрифта.
  */
 @Composable
 private fun PalettePicker(selected: ThemePalette, enabled: Boolean, onSelect: (ThemePalette, Offset?) -> Unit) {
@@ -481,26 +484,39 @@ private fun PalettePicker(selected: ThemePalette, enabled: Boolean, onSelect: (T
     val measurer = rememberTextMeasurer()
     val density = LocalDensity.current
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
-        // Вътрешната ширина на една от трите мостри (без отстъпите им).
-        val inner = (maxWidth - PALETTE_GAP * 2) / 3 - PALETTE_PAD * 2
-        val stacked = remember(labels, inner, nameStyle, descStyle, density) {
-            val room = with(density) { inner.toPx() }
+        val width = maxWidth
+        val columns = remember(labels, width, nameStyle, descStyle, density) {
             fun widest(text: String, style: TextStyle) =
                 text.split(' ').maxOf { measurer.measure(it, style, maxLines = 1, softWrap = false).size.width }
-            inner < SWATCHES_WIDTH || labels.any { (name, desc) -> widest(name, nameStyle) > room || widest(desc, descStyle) > room }
+            fun fits(n: Int): Boolean {
+                // Вътрешната ширина на една мостра в ред от n (без отстъпите ѝ).
+                val inner = (width - PALETTE_GAP * (n - 1)) / n - PALETTE_PAD * 2
+                val room = with(density) { inner.toPx() }
+                return inner >= SWATCHES_WIDTH && labels.none { (name, desc) -> widest(name, nameStyle) > room || widest(desc, descStyle) > room }
+            }
+            PalettePickerLayout.columns(ThemePalette.entries.size, ::fits)
         }
         val group = Modifier.fillMaxWidth().selectableGroup()
-        if (stacked) {
+        if (columns == 1) {
             Column(group, verticalArrangement = Arrangement.spacedBy(PALETTE_GAP)) {
                 ThemePalette.entries.forEach { PaletteSwatch(it, it == selected, enabled, dark, stacked = true, onSelect, Modifier.fillMaxWidth()) }
             }
         } else {
-            // Еднаква височина на мострите — описанието се пренася на редове при едър шрифт.
-            Row(group.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(PALETTE_GAP)) {
-                ThemePalette.entries.forEach { PaletteSwatch(it, it == selected, enabled, dark, stacked = false, onSelect, Modifier.weight(1f).fillMaxHeight()) }
+            Column(group, verticalArrangement = Arrangement.spacedBy(PALETTE_GAP)) {
+                ThemePalette.entries.chunked(columns).forEach { row ->
+                    // Еднаква височина на мострите в реда — описанието се пренася на редове при едър шрифт.
+                    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(PALETTE_GAP)) {
+                        row.forEach { PaletteSwatch(it, it == selected, enabled, dark, stacked = false, onSelect, Modifier.weight(1f).fillMaxHeight()) }
+                    }
+                }
             }
         }
     }
+}
+
+/** Колко мостри в ред: всички, ако се побират; иначе по две; иначе една под друга. */
+internal object PalettePickerLayout {
+    fun columns(count: Int, fits: (Int) -> Boolean): Int = listOf(count, 2).firstOrNull { it in 2..count && fits(it) } ?: 1
 }
 
 private val PALETTE_GAP = 10.dp

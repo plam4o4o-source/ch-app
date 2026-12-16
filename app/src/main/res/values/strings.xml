@@ -841,6 +841,8 @@
     <string name="palette_dynamic_note">Не се прилага, докато са включени цветовете от тапета</string>
     <string name="palette_levski">Левски</string>
     <string name="palette_levski_desc">Зелено и сребро</string>
+    <string name="palette_night">Нощ</string>
+    <string name="palette_night_desc">Тъмносиньо и виолетово</string>
     <string name="palette_shevitsa">Шевица</string>
     <string name="palette_shevitsa_desc">Червено, черно и слонова кост</string>
     <string name="palette_yavorets">Яворец</string>

@@ -28,7 +28,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import org.chyavorec.app.ui.theme.LocalThemeStyle
 import org.chyavorec.app.ui.theme.ShevitsaMotif
+import org.chyavorec.app.ui.theme.paletteThread
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
@@ -211,9 +213,15 @@ object StitchMath {
     }
 }
 
-/** Конецът в бордо: в тъмна тема — по-светъл, за да се вижда върху мастиления фон. */
+/**
+ * Конецът в бордо: в тъмна тема — по-светъл, за да се вижда върху мастиления фон. Палитра със свой
+ * конец ([paletteThread] — „Нощ“: електриковосиньо) го сменя.
+ */
 @Composable
-fun stitchBurgundy(): Color = if (LocalExtendedColors.current.isDark) DarkBurgundyThread else Brand.Burgundy
+fun stitchBurgundy(): Color {
+    val dark = LocalExtendedColors.current.isDark
+    return paletteThread(LocalThemeStyle.current.palette, dark) ?: if (dark) DarkBurgundyThread else Brand.Burgundy
+}
 
 internal val DarkBurgundyThread = Color(0xFFC25B6B)
 private val Sheen = Color.White

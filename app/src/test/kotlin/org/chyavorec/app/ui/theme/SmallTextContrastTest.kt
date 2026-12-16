@@ -33,11 +33,9 @@ class SmallTextContrastTest {
                     "lowest" to s.surfaceContainerLowest, "low" to s.surfaceContainerLow, "container" to s.surfaceContainer,
                     "high" to s.surfaceContainerHigh, "highest" to s.surfaceContainerHighest,
                 )
-                val status = if (dark) {
-                    listOf("ok" to StatusColors.OkDark, "warn" to StatusColors.WarnDark, "bad" to StatusColors.BadDark)
-                } else {
-                    listOf("ok" to StatusColors.OkLight, "warn" to StatusColors.WarnLight, "bad" to StatusColors.BadLight)
-                }
+                // Статусите на палитрата (общите StatusColors; в „Нощ“ — нейните).
+                val tones = paletteStatus(palette, dark)
+                val status = listOf("ok" to tones.ok, "warn" to tones.warn, "bad" to tones.bad)
                 for ((bgName, bg) in surfaces) {
                     failures.check("$p accent/$bgName", paletteAccent(palette, dark), bg)
                     failures.check("$p primary/$bgName", s.primary, bg)

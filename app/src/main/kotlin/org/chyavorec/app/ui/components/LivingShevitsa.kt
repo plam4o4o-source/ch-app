@@ -63,6 +63,7 @@ import org.chyavorec.app.ui.screens.my.Tilt
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.ShevitsaPattern
 import org.chyavorec.app.ui.theme.ShevitsaShaders
+import org.chyavorec.app.ui.theme.ThemePalette
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.max
@@ -94,12 +95,24 @@ data class ShevitsaColors(
 private val GoldGlow = Color(0xFFEED183)
 
 object ShevitsaPalettes {
-    /** Лентата на „Начало“: конците върху фона на екрана. */
-    fun ribbon(dark: Boolean) = if (dark) {
-        ShevitsaColors(fabric = Brand.Ink, red = Color(0xFFC0566A), ink = Brand.GoldLight, gold = Brand.Gold)
-    } else {
-        ShevitsaColors(fabric = Brand.Cream, red = Brand.Burgundy, ink = Brand.Ink, gold = Brand.Gold)
+    /**
+     * Лентата на „Начало“: конците върху фона на екрана. Шарката е същата във всички палитри; в
+     * „Нощ“ конците са виолетово, електриковосиньо и синкаво сребро върху тъмносиньото.
+     */
+    fun ribbon(dark: Boolean, palette: ThemePalette = ThemePalette.YAVORETS) = when {
+        palette == ThemePalette.NIGHT && dark -> NightRibbonDark
+        palette == ThemePalette.NIGHT -> NightRibbonLight
+        dark -> ShevitsaColors(fabric = Brand.Ink, red = Color(0xFFC0566A), ink = Brand.GoldLight, gold = Brand.Gold)
+        else -> ShevitsaColors(fabric = Brand.Cream, red = Brand.Burgundy, ink = Brand.Ink, gold = Brand.Gold)
     }
+
+    private val NightGlow = Color(0xFFC9D8FF)
+    private val NightRibbonDark = ShevitsaColors(
+        fabric = Color(0xFF0B1020), red = Color(0xFFA78BFA), ink = Color(0xFFC7D2E6), gold = Color(0xFF38BDF8), glow = NightGlow,
+    )
+    private val NightRibbonLight = ShevitsaColors(
+        fabric = Color(0xFFF6F7FB), red = Color(0xFF6A42D0), ink = Color(0xFF172033), gold = Color(0xFF0284C7), glow = NightGlow,
+    )
 
     /** Читателската карта: приглушени конци (20 %) върху мастилено-бордо — текстът се чете. */
     val card = ShevitsaColors(fabric = Brand.Ink, red = Color(0xFFB04A5C), ink = Brand.GoldLight, gold = Brand.Gold, threadAlpha = 0.2f)

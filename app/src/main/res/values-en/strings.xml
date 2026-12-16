@@ -841,6 +841,8 @@
     <string name="palette_dynamic_note">Not applied while “Colours from wallpaper” is on</string>
     <string name="palette_levski">Levski</string>
     <string name="palette_levski_desc">Green and silver</string>
+    <string name="palette_night">Night</string>
+    <string name="palette_night_desc">Navy and violet</string>
     <string name="palette_shevitsa">Shevitsa</string>
     <string name="palette_shevitsa_desc">Red, black and ivory</string>
     <string name="palette_yavorets">Yavorets</string>
