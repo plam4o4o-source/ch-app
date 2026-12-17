@@ -1,5 +1,94 @@
 # Check of the 1.2.51 candidate 0690d960 (wave32/integ) against 1.2.50 (main 10f56a26)
 
+## Results (pass / fail, with the evidence)
+
+Candidate 0690d960 built as 1.2.51 (versionCode 2001100); 1.2.50 = 10f56a26 (2001000), the same throwaway key. Runs:
+49894189804 (run 1: w32c, w32f_*, w32u_*), 49901234098 (run 2: w32n, w32o, w32s_26, w32s_33), 49981883326 (run 3:
+w32s_36x, w32t_36x, w32r_36x), 49989733753 (run 4: w32e_36x, w32l_*). Each folder holds the last run of that part.
+Note: run 1 published after run 2 and put its older copies of seven parts back; commit 5854a1d restored run 2's.
+
+### Crashes and ANRs (app process)
+
+| part | API | what | FATAL of the app | ANR of the app | other |
+|---|---|---|---|---|---|
+| w32f_26 | 26 | crawl: new screens + 53 targets, catalogue, book, events, gallery, misc, join (not sent), scanner, search | 0 | 0 | — |
+| w32f_36x | 36 | the same, 53 targets | 0 | 0 | — |
+| w32t_36x | 36 tablet | landscape Home to the end ×2, new screens, 4 palettes, rotation of 25 screens, portrait | 0 | 0 | 1 ANR of gms.persistent |
+| w32s_26 / w32s_33 / w32s_36x / w32e_36x | 26 / 33 / 36 | ~50 cold starts recorded | 0 | 0 | — |
+| w32c_36x | 36 | 20 + 20 cold starts | 0 | 0 | — |
+| w32l_26 / w32l_36x | 26 / 36 | Lottie, normal and reduced motion | 0 | 0 | — |
+| w32o_36x / w32r_36x / w32n_36x | 36 | owner sets, reader, Night | 0 | 0 | — |
+| w32u_26 / w32u_36x | 26 / 36 | upgrade 1.2.50 → 1.2.51 | 0 | 0 | 3 ANR of gms.persistent (u36x) |
+
+No app crash, so nothing to retrace (every crashes.txt is empty or holds only the gms ANR).
+
+### A. Crash crawl — PASS
+- 0 crashes / 0 ANRs of the app in every part (table). New screens on both phones (`NH`, `NQ`, `NA`, `NP`, `NT`, `NB`
+  in w32f_*): Home scrolled to the end in 8 swipes, no uiautomator dump failure; the 4 guest quick actions open Новини ›
+  Календар, Галерия, За читалището, Контакти; gallery photo → viewer „1 / 9“, „Всички снимки“ → albums; About story to
+  the end and from Още; palettes Яворец → Левски → Шевица → Нощ → Яворец (each marked selected); „За приложението“.
+- Tablet 1600x2560 / 320 dpi landscape (w32t_36x, run 3): Начало to the end in 13 fast swipes (62 s) and 60 slow
+  swipes, 0 dump failures (the screen idles — the Robolectric problem does not occur), no ANR; the „Из галерията“
+  section seen; rotation land/port/land on 25 screens incl. Home top/end, About, article, /history, palette picker →
+  no crash. gfxinfo shows ~98 % janky frames, as for every screen on this software-GPU emulator — not a measure.
+
+### B. Splash — PASS (with one note)
+- Flight to the header logo, light: API 36 `w32s_36x/frames/splash-light-5x`, `sheets/splash-light-5x` (run 2 picks in
+  `shots/owner/splash/splash-light-5x-*`), API 33 `w32s_33/.../splash-light-5x-*`, API 26 `w32s_26/frames/splash-light-5x`.
+  Dark: API 36 `w32s_36x/shots/owner/splash/splash-dark-5x-*` and `-dark-5x-b-*` (run 3), API 33 `w32s_33/frames/splash-dark-5x`.
+  The emblem travels on a straight line to the header logo; while it flies the header logo is not drawn (no double
+  logo); landing on the spot. FLASH (luminance jump in one frame): none in any 30/60 fps recording. Status bar icons:
+  dark on cream (light), light on ink (dark) before, during and after (`SPLASH … picks` lines; dumpsys LIGHT_STATUS_BARS).
+- Fade: deep links /kontakti and /events (26/33/36), the app's own notification / widget entry (OpenLink +
+  `deep_link` messages / events / my/loans) and the scan shortcut (`w32e_36x`), reduced motion (animator scale 0, a
+  near-instant swap), battery saver (Android 16 also switches to dark) — the logo fades in place, no flight.
+- Note (API 26, in-app dark theme): Android 8 has no system dark mode, so the splash is cream and the Home is dark — a
+  hard cream → dark switch with no flight (`w32s_26/frames/splash-dark-1x`). Expected for Android < 10.
+- Harness: API 36 device screenrecord stopped writing frames after the first change; run 3 used the emulator recorder.
+
+### Cold start (TotalTime of am start -W, API 36, ms; w32c_36x)
+| round | as installed (median of 5) | after speed-profile (median of 5) |
+|---|---|---|
+| 1.2.50 round 1 | 2564 | 2115 |
+| 1.2.51 round 1 | 2072 | 2226 |
+| 1.2.51 round 2 | 1912 | 2156 |
+| 1.2.50 round 2 | 2129 | 2047 |
+| all 10, 1.2.50 / 1.2.51 | 2248 / 1944 | 2109 / 2191 |
+No regression beyond the emulator noise (±300 ms between rounds of the same build).
+
+### C. Lottie — PASS
+Picks in `w32l_26/shots/owner/lottie/` and `w32l_36x/shots/owner/lottie/` (`-25`, `-mid`, `-75`, `-end`; reduced:
+`-first`, `-plus0.2s`, `-end`), frames in `frames/lottie-*`.
+- Empty search (API 26 mid/end: magnifier drawn over a row of cross-stitches), Известия bell (rings on switch-on,
+  API 36 frames tilt then settle), event bell → calendar snackbar (API 26 mid/end), „Искам да прочета“ → open book
+  (API 26 and 36), error state offline (/dostapnost: cloud + wifi), horo (end frame `w32o_36x/.../about-04-groups-horo.jpg`).
+- Reduced motion: the motion after the tap is ≤ 0.3 s on every snackbar / bell / search (`MOTION … reduced` lines): the
+  final frame at once. No hold, renewal or membership application was sent.
+
+### D. Night palette — PASS
+`w32n_36x/shots/owner/night-light/`, `night-dark/` (+ `night-dark-oled/`, `night-light-font200/`): Home, catalogue,
+book pages, events list and leaf, Settings picker, Още, Новини.
+
+### E. Owner screenshots — `w32o_36x/shots/owner/phone-light/`, `w32r_36x/shots/owner/phone-*-reader/`
+Home guest (greeting + Събития / Галерия / За читалището / Контакти), greeting at 09 / 14 / 20 h („Добро утро“ /
+„Добър ден“ / „Добър вечер“), „Из галерията“ (1 large + 2 small), article and /history with the thread, About story
+sections, palette picker, „За приложението“ with the creator logo and phdigital.eu (the tap opens
+https://phdigital.eu in the browser); reader via the devDebug demo sign-in: „Добро утро, Демо“ / „Добър вечер, Демо“
+and Моите книги / Читателска карта / Искам да прочета / Контакти.
+
+### F. Upgrade 1.2.50 → 1.2.51 — PASS
+w32u_26 / w32u_36x: first launch without crash; bells on Игнажден and Силивистри still SET (UI, DB, WorkManager),
+„Искам да прочета“ 2 books, palette Шевица kept; greeting and guest quick actions on the first screen.
+
+### Found
+- The horo starts when the first pixels of it enter the screen; at a normal scroll it has finished before it is fully
+  visible (every recording shows it complete while half off-screen).
+- Empty search: the Lottie magnifier plus the static magnifier badge on its circle — two magnifiers side by side
+  (`search-empty-normal-end.jpg`); the error state has the same badge over the Lottie cloud.
+- Night palette: the tear-off calendar header of an event leaf stays burgundy (`night-*/events-02-leaf.jpg`).
+- On 17 Dec (a name day) the guest greeting gives way to the name-day card, by design (tablet run).
+
+
 TEMPORARY check on debug/w30-check of the 1.2.51 candidate 0690d960 (wave32/integ) against release 1.2.50 (main
 10f56a26). Built as prodRelease (minified) x86_64 with a throwaway key, package org.chyavorec.app, versionCode 2001100
 (1.2.50: 2001000, the same key); devDebug of 0690d960 for the demo sign-in. pixel_6 1080x2400 at 420 dpi, Bulgarian.
