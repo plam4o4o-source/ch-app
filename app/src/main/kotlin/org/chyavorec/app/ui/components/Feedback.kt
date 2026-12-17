@@ -176,19 +176,26 @@ fun MessageView(
             EmbroideredMedallion(icon, size = 64.dp)
             Spacer(Modifier.height(12.dp))
         } else {
-            // Илюстрация (в стила на логото) + значката в бродиран медальон (EmbroideredMedallion).
+            // Илюстрация (в стила на логото) + значката в бродиран медальон (EmbroideredMedallion) —
+            // освен ако рисунката вече е самата значка (виж [medallionBeside]): една ясна точка.
             Box(Modifier.size(160.dp, 120.dp)) {
                 if (animation != null) {
                     Box(Modifier.fillMaxSize()) { animation() }
                 } else if (lottie != null) {
-                    // Докато файлът се чете (рядко повече от кадър) или ако не се прочете — илюстрацията.
-                    AppLottie(lottie, Modifier.fillMaxSize(), fallback = { StaticIllustration(illustration) })
+                    // Докато файлът се чете (рядко повече от кадър) или ако не се прочете — илюстрацията
+                    // (обща книга, полица…) и значката до нея, както без Lottie.
+                    AppLottie(lottie, Modifier.fillMaxSize(), fallback = {
+                        Box(Modifier.fillMaxSize()) {
+                            StaticIllustration(illustration)
+                            MessageMedallion(icon, Modifier.align(Alignment.BottomEnd))
+                        }
+                    })
                 } else if (motion != null) {
                     EmptyAnimation(motion, Modifier.fillMaxSize())
                 } else StaticIllustration(illustration)
-                // Златният контейнер (като индикатора в лентата), не розовият secondaryContainer — в
-                // кръстат венец; в същия ъгъл и без да увеличава височината на илюстрацията.
-                EmbroideredMedallion(icon, Modifier.align(Alignment.BottomEnd), size = 56.dp)
+                if (medallionBeside(hasAnimation = animation != null, lottie = lottie, motion = motion)) {
+                    MessageMedallion(icon, Modifier.align(Alignment.BottomEnd))
+                }
             }
         }
         if (!compact) {
@@ -224,6 +231,24 @@ fun MessageView(
         }
     }
 }
+
+/**
+ * Дали до илюстрацията на [MessageView] стои и значката в медальон. Не — когато рисунката сама
+ * казва същото и втора икона до нея би била дубликат (две лупи, облак до облак): Lottie
+ * анимацията (лупа над бодовете, скъсан конец, празни рамки) и облакът без сигнал ([EmptyMotion.OFFLINE]).
+ * Да — до общата статична илюстрация и там, където значката добавя смисъл (лупата до
+ * разлистваната книга, рупорът до плика…). Ако Lottie файлът не се прочете, резервната
+ * илюстрация пак е със значката. Ниският прозорец показва само медальона.
+ */
+internal fun medallionBeside(hasAnimation: Boolean, lottie: LottieSpec?, motion: EmptyMotion?): Boolean = when {
+    hasAnimation -> true
+    lottie != null -> false
+    else -> motion != EmptyMotion.OFFLINE
+}
+
+/** Значката в бродиран медальон: златният контейнер (като индикатора в лентата), в кръстат венец; в ъгъла на илюстрацията, без да я прави по-висока. */
+@Composable
+private fun MessageMedallion(icon: ImageVector, modifier: Modifier) = EmbroideredMedallion(icon, modifier, size = 56.dp)
 
 /** Статичната илюстрация в линейния стил на логото, в златото на темата. */
 @Composable

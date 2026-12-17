@@ -75,8 +75,10 @@ import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import org.chyavorec.app.ui.theme.LocalThemeStyle
 import org.chyavorec.app.ui.theme.ShevitsaCalendar
 import org.chyavorec.app.ui.theme.ShevitsaMotif
+import org.chyavorec.app.ui.theme.paletteLeafTones
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.core.BulgarianDates
@@ -186,7 +188,9 @@ internal fun EventLeaf(event: Event, date: LocalDate, today: LocalDate, modifier
     val scheme = MaterialTheme.colorScheme
     val paper = if (dark) scheme.surfaceContainerHigh else LeafPaper
     val ink = if (dark) scheme.onSurface else Brand.Ink
-    val accent = if (dark) Brand.GoldLight else Brand.GoldText
+    // Заглавката и акцентът следват палитрата („Нощ“ — виолетово, не бордо); в другите — бордо и злато.
+    val tones = paletteLeafTones(LocalThemeStyle.current.palette, dark)
+    val accent = tones.accent
     val weekday = remember(date, resources) { weekdayName(resources, date) }
     val monthYear = remember(date, context) {
         val m = if (Formatters.isBulgarian(context)) BulgarianDates.monthName(date.monthValue)
@@ -234,9 +238,9 @@ internal fun EventLeaf(event: Event, date: LocalDate, today: LocalDate, modifier
             .clearAndSetSemantics { contentDescription = description },
     ) {
         Column(Modifier.shadow(4.dp, topShape).background(paper)) {
-            // Заглавката: плетена бордо лента — шевица, месецът и годината, шевица.
-            Column(Modifier.fillMaxWidth().background(Brand.Burgundy).padding(vertical = 6.dp)) {
-                ShevitsaStrip(motif, Brand.Gold, Modifier.fillMaxWidth().height(20.dp))
+            // Заглавката: плетена бордо лента (в „Нощ“ — виолетова) — шевица, месецът и годината, шевица.
+            Column(Modifier.fillMaxWidth().background(tones.field).padding(vertical = 6.dp)) {
+                ShevitsaStrip(motif, tones.stitch, Modifier.fillMaxWidth().height(20.dp))
                 // Месецът и разделът — на един ред, ако се събират; иначе разделът слиза под месеца
                 // (тесен екран 320 dp, едър шрифт). Месецът никога не се реже.
                 FlowRow(
@@ -244,19 +248,19 @@ internal fun EventLeaf(event: Event, date: LocalDate, today: LocalDate, modifier
                     horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        monthYear, color = Brand.Parchment, fontFamily = Cormorant, fontWeight = FontWeight.SemiBold,
+                        monthYear, color = tones.title, fontFamily = Cormorant, fontWeight = FontWeight.SemiBold,
                         fontSize = 22.sp, lineHeight = 26.sp, modifier = Modifier.padding(end = 12.dp),
                     )
                     event.category?.takeIf { it.isNotBlank() }?.let {
                         Text(
-                            rememberDataLabels().category(it).uppercase(), color = Brand.GoldLight, style = MaterialTheme.typography.labelSmall,
+                            rememberDataLabels().category(it).uppercase(), color = tones.label, style = MaterialTheme.typography.labelSmall,
                             maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
-                ShevitsaStrip(motif, Brand.Gold, Modifier.fillMaxWidth().height(20.dp))
+                ShevitsaStrip(motif, tones.stitch, Modifier.fillMaxWidth().height(20.dp))
             }
-            Box(Modifier.fillMaxWidth().height(2.dp).background(Brand.Gold))
+            Box(Modifier.fillMaxWidth().height(2.dp).background(tones.stitch))
             Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 22.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
                     weekday.uppercase(), color = accent, style = MaterialTheme.typography.labelLarge, letterSpacing = 3.sp,

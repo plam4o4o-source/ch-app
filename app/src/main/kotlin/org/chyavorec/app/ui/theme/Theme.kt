@@ -442,9 +442,32 @@ fun paletteHeroInk(palette: ThemePalette, dark: Boolean): Color = when (palette)
     else -> if (dark) Brand.InkRaised else Brand.Ink
 }
 
+/**
+ * Цветовете на листа от стенния календар (събитие): заглавката — [field] с шевицата и чертата под
+ * нея в [stitch], месецът в [title], разделът в [label]; [accent] — денят от седмицата, ромбът,
+ * „след N дни“ и часът върху хартията.
+ */
+@Immutable
+data class LeafTones(val field: Color, val stitch: Color, val title: Color, val label: Color, val accent: Color)
+
+/**
+ * Листът на събитието в палитрата: бордо със злато, пергамент и светло злато (както досега) във
+ * всички палитри; в „Нощ“ — виолетовото на [paletteFallbackGradient] с електриковосиния конец,
+ * светъл текст и лавандуловия акцент, за да не стои бордо лист на тъмносиния фон.
+ */
+fun paletteLeafTones(palette: ThemePalette, dark: Boolean): LeafTones = when (palette) {
+    ThemePalette.NIGHT -> LeafTones(
+        field = NightLeafField, stitch = NightThreadDark, title = Color(0xFFF8FAFC), label = NightAccentDark,
+        accent = paletteAccent(palette, dark),
+    )
+    else -> LeafTones(Brand.Burgundy, Brand.Gold, Brand.Parchment, Brand.GoldLight, if (dark) Brand.GoldLight else Brand.GoldText)
+}
+
+private val NightLeafField = Color(0xFF4A2E94)
+
 /** Фонът без снимка (с водния знак на логото): бордо → мастило; в „Нощ“ — виолетово → тъмносиньо. */
 fun paletteFallbackGradient(palette: ThemePalette): List<Color> = when (palette) {
-    ThemePalette.NIGHT -> listOf(Color(0xFF4A2E94), Color(0xFF1E1B4B), Color(0xFF0B1020))
+    ThemePalette.NIGHT -> listOf(NightLeafField, Color(0xFF1E1B4B), Color(0xFF0B1020))
     else -> listOf(Brand.Burgundy, Color(0xFF3A1A18), Brand.Ink)
 }
 

@@ -29,9 +29,12 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.layout.boundsInWindow
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -54,6 +57,8 @@ import com.airbnb.lottie.model.KeyPath
 import kotlinx.coroutines.delay
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import kotlin.math.max
+import kotlin.math.min
 
 /*
  * Lottie анимациите на приложението (официалната библиотека на Airbnb, lottie-compose).
@@ -202,8 +207,10 @@ private const val FALLBACK_DELAY_MS = 250L
  * - [onComplete] — след изиграването; веднага, ако анимацията изобщо няма да тръгне (намалено
  *   движение, непрочетен файл).
  * - Намалено движение / „Премахване на анимациите“ (мащаб 0): само кадърът в покой, без изиграване.
- * - Не върви, докато е извън екрана (няма видима площ) или приложението е под STARTED — продължава,
- *   когато се върне.
+ * - Тръгва чак когато поне [START_VISIBLE_FRACTION] от рисунката се вижда — в прозореца и в
+ *   превъртащия се изглед (не при първия показал се пиксел: иначе хорото в „За читалището“
+ *   свършва, докато е наполовина под ръба) — и приложението е поне STARTED. Тръгнала, продължава,
+ *   докато се вижда някаква част; изцяло извън екрана или под STARTED спира и после продължава оттам.
  * - [fallback] — докато файлът се чете по-дълго от обичайното или ако не се прочете (обикновено
  *   досегашната икона/илюстрация).
  * - Декоративна по подразбиране (без семантика); с [contentDescription] — изображение с име.
@@ -249,12 +256,15 @@ internal fun LottieView(
     val failed = result.isFailure
     val reduced = rememberReducedMotion()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
-    var visible by remember { mutableStateOf(true) }
+    // Докато не е разположена (напр. елемент на LazyColumn, подготвен извън екрана) — „не се вижда“.
+    var inView by remember { mutableStateOf(InView.NONE) }
     val animatable = rememberLottieAnimatable()
     val finishedOnce by rememberUpdatedState(onComplete)
     // Кой [play] вече е тръгнал — същият след пауза продължава, новият започва отначало.
     val started = remember { PlayMemo() }
     var done by remember(play) { mutableStateOf(false) }
+    // Тръгнала ли е за това [play] — оттам нататък стига да се вижда частично.
+    var begun by remember(play) { mutableStateOf(false) }
     // onComplete — веднъж за всяко [play] (и ако намаленото движение и грешката дойдат една след друга).
     val notified = remember(play) { booleanArrayOf(false) }
     val complete = {
@@ -264,11 +274,13 @@ internal fun LottieView(
         }
     }
     val still = stillProgress ?: if (reduced || play == null) restProgress else null
+    val visible = if (begun) inView != InView.NONE else inView == InView.MOSTLY
     val canPlay = still == null && !done && composition != null && !paused && visible && lifecycle.isAtLeast(Lifecycle.State.STARTED)
     LaunchedEffect(composition, play, canPlay) {
         if (!canPlay || composition == null) return@LaunchedEffect
         val resume = started.key == play && animatable.progress < 1f
         started.key = play
+        begun = true
         animatable.animate(
             composition,
             iteration = if (resume) animatable.iteration else 1,
@@ -289,10 +301,10 @@ internal fun LottieView(
     else Modifier.clearAndSetSemantics { this.contentDescription = contentDescription; role = Role.Image }
     Box(
         modifier.then(semantics).onGloballyPositioned { c ->
-            // Извън екрана (превъртяно, под друг раздел) площта във прозореца е 0 — тогава не върви.
-            val b = c.boundsInWindow()
-            val now = b.width > 0f && b.height > 0f
-            if (now != visible) visible = now
+            // Колко от нея се вижда (превъртяно, под друг раздел, извън прозореца) — само прагът,
+            // не всеки пиксел на превъртането (иначе рекомпозиция на всеки кадър).
+            val now = InView.of(visibleFraction(c))
+            if (now != inView) inView = now
         },
         contentAlignment = Alignment.Center,
     ) {
@@ -307,6 +319,41 @@ internal fun LottieView(
             fallback()
         }
     }
+}
+
+/** Каква част от площта на анимацията трябва да се вижда, за да тръгне ([AppLottie]). */
+const val START_VISIBLE_FRACTION = 0.6f
+
+/** Колко от [AppLottie] се вижда: нищо, по-малко от [START_VISIBLE_FRACTION], поне толкова. */
+internal enum class InView {
+    NONE, PARTLY, MOSTLY;
+
+    companion object {
+        fun of(fraction: Float): InView = when {
+            fraction <= 0f -> NONE
+            fraction < START_VISIBLE_FRACTION -> PARTLY
+            else -> MOSTLY
+        }
+    }
+}
+
+/**
+ * Видимата част от площта на [c] (0–1): изрязаната от предците ѝ (превъртащият се изглед,
+ * LazyColumn, рамки с clip) и от корена (прозореца) площ спрямо цялата ѝ площ — и двете в
+ * координатите на корена, т.е. с мащаба на предците (снекбарът, който се появява с мащаб 0,8,
+ * пак е изцяло видим).
+ */
+internal fun visibleFraction(c: LayoutCoordinates): Float {
+    if (!c.isAttached) return 0f
+    val root = c.findRootCoordinates()
+    val a = root.localPositionOf(c, Offset.Zero)
+    val b = root.localPositionOf(c, Offset(c.size.width.toFloat(), c.size.height.toFloat()))
+    val whole = (max(a.x, b.x) - min(a.x, b.x)) * (max(a.y, b.y) - min(a.y, b.y))
+    if (whole <= 0f) return 0f
+    val window = Rect(0f, 0f, root.size.width.toFloat(), root.size.height.toFloat())
+    val shown = root.localBoundingBoxOf(c, clipBounds = true).intersect(window)
+    if (shown.isEmpty) return 0f
+    return (shown.width * shown.height / whole).coerceIn(0f, 1f)
 }
 
 /** Кой [AppLottie] `play` е започнал (не е състояние — не предизвиква рекомпозиция). */
