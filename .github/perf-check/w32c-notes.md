@@ -37,3 +37,10 @@ the length of the motion after the tap (≤ 0.4 s = the final frame at once). Th
 scroll-to-top swipes on API 36 too (the Night Home shots) — the swipes start lower and an open search is closed. The
 greeting hours use 16 Dec (17 Dec is a name day: the greeting gives way to it by design). The quick actions are
 looked for below a reader's loan card.
+
+Run 3 (w32s_36x, w32l_36x, w32t_36x, w32r_36x): on API 36 the device's screenrecord stopped writing frames soon after
+the first change (run 2: no snackbar in the Lottie picks, most 1× splash exits missing), so API 36 records with the
+emulator's own recorder (`REC … (emu)`); the splash recordings use 30 fps (run 2 inherited 10 fps from w26.sh); more
+dark cold starts on API 36 and the notification / widget entry (OpenLink with `deep_link`). The tablet again: run 1's
+scroll-to-top opened the Home search there too, and Още's list is the left pane (Settings was not reached). `w32r_36x`
+— the reader's Home with the quick actions on the screen.

@@ -19,7 +19,7 @@
 #       site page with the thread, About story, palette picker, „За приложението“ with phdigital.eu
 #   w32n_36x — the palette „Нощ“ in light and dark: Home, catalogue, book, events, Settings
 #   w32u_26 / w32u_36x — upgrade 1.2.50 → 1.2.51 with data (bells, „Искам да прочета“, palette Шевица)
-W32C_PARTS=" w32f_26 w32f_36x w32t_36x w32s_26 w32s_33 w32s_36x w32c_36x w32l_26 w32l_36x w32o_36x w32n_36x w32u_26 w32u_36x "
+W32C_PARTS=" w32r_36x w32f_26 w32f_36x w32t_36x w32s_26 w32s_33 w32s_36x w32c_36x w32l_26 w32l_36x w32o_36x w32n_36x w32u_26 w32u_36x "
 W20_PARTS="$W20_PARTS $W32C_PARTS"
 W32=$H_/w32c.py
 L_HELLO='Добро утро|Добър ден|Добър вечер|Good morning|Good afternoon|Good evening'
@@ -43,7 +43,7 @@ QA_RX='text="(Събития|Галерия|За читалището|Конта
 qa_scroll() {  # scrolls Начало down (short swipes) until the quick-action labels are on the screen → 0
   local i
   for i in 0 1 2 3 4; do
-    dump; [ "$(grep -oE "$QA_RX" $OUT/ui.xml | wc -l)" -ge 3 ] && return 0
+    dump; python3 $W32 qa $OUT/ui.xml $H | grep -qE ' / .* / ' && return 0
     a input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*45/100)) 600; sleep 1.2
   done
   return 1
@@ -166,6 +166,14 @@ about_walk() {  # crash walk: the story, a card, Още › За читалищ�
   log "ABOUT $1: $(since_fatal na-$1)"
 }
 
+# Run 1: on the tablet in landscape the list of Още is the left pane and the swipes at W/2 hit the empty detail pane.
+open_settings() {
+  local i p=""
+  ready; tab more; sleep 3; dims
+  for i in 1 2 3 4 5 6; do dump; p=$(xy text '=Settings|=Настройки'); [ -n "$p" ] && break; a input swipe $((W*30/100)) $((H*75/100)) $((W*30/100)) $((H*30/100)) 300; sleep 1; done
+  [ -n "$p" ] || { log "WARN: Settings not found"; debug_ui settings; return 1; }
+  a input tap $p; sleep 3
+}
 # ---------------------------------------------------------------- palettes
 pal_info() { dump; python3 $W32 pal $OUT/ui.xml; }
 pal_picker() {  # Settings, scrolled so that the whole picker is on the screen → 0
@@ -320,15 +328,27 @@ part_w32t() {
 
 # ---------------------------------------------------------------- splash
 rec_do() {  # $1 — name, $2 — seconds, $3 — command (eval'd 1.5 s into the recording) → $OUT/rec-tmp/$1/f (frames, times)
-  local n=$1 s=$2 d=$OUT/rec-tmp/$1 rp
-  rm -rf $d; mkdir -p $d; a rm -f /sdcard/r.mp4
-  adb shell screenrecord --time-limit $s --bit-rate 16000000 /sdcard/r.mp4 >/dev/null 2>&1 & rp=$!
-  sleep 1.5
-  eval "$3"
-  wait $rp 2>/dev/null; sleep 1
-  timeout 60 adb pull /sdcard/r.mp4 $d/r.mp4 >/dev/null 2>&1
-  [ -s $d/r.mp4 ] || { log "REC $n: no recording"; return 1; }
-  log "REC $n: $(python3 $W32 frames $d/r.mp4 $d/f ${REC_FPS:-60} 2>&1 | tail -1)"
+  # Run 2: on API 36 the device's screenrecord stopped writing frames soon after the first change (the snackbars and
+  # most splash exits were missing) — there the emulator's own recorder is used (host side, constant rate).
+  local n=$1 s=$2 d=$OUT/rec-tmp/$1 rp f t0 how=${REC_HOW:-dev}
+  [ "$SDK" -ge 34 ] && how=${REC_HOW:-emu}
+  rm -rf $d; mkdir -p $d
+  if [ $how = emu ]; then
+    f=$(realpath -m $d/r.webm)
+    timeout 10 adb emu screenrecord start --time-limit $((s + 4)) $f >/dev/null 2>&1; t0=$(now_ms); sleep 1.5
+    eval "$3"
+    while [ $(( $(now_ms) - t0 )) -lt $((s * 1000)) ]; do sleep 0.5; done
+    timeout 10 adb emu screenrecord stop >/dev/null 2>&1; sleep 3
+  else
+    f=$d/r.mp4; a rm -f /sdcard/r.mp4
+    adb shell screenrecord --time-limit $s --bit-rate 16000000 /sdcard/r.mp4 >/dev/null 2>&1 & rp=$!
+    sleep 1.5
+    eval "$3"
+    wait $rp 2>/dev/null; sleep 1
+    timeout 60 adb pull /sdcard/r.mp4 $f >/dev/null 2>&1
+  fi
+  [ -s $f ] || { log "REC $n ($how): no recording"; return 1; }
+  log "REC $n ($how): $(python3 $W32 frames $f $d/f ${REC_FPS:-30} 2>&1 | tail -1)"
 }
 sbar_flags() {  # the system bar appearance of the app window (dumpsys window)
   a dumpsys window windows 2>/dev/null | tr -d '\r' | awk -v p="$PKG/" 'index($0, "Window #") && index($0, p) {f=1} f && /LIGHT_STATUS|apr=|sysuil=|systemUiVisibility|mAppearance/ {print; n++} n >= 3 {exit}' | grep -oE 'apr=[A-Z_ ]*|LIGHT_STATUS_BARS?|sysuil=[^ ]*|vis=[^ ]*|mAppearance=[^ ]*' | sort -u | tr '\n' ' '
@@ -339,7 +359,7 @@ splash_rec() {  # $1 — name, $2 — animator scale (1 normal, 5 slow), [$3 —
   mark $n
   a am force-stop $PKG; sleep 2
   anims $2
-  rec_do $n $((7 + 2 * $2)) "$cmd | tr '\n' ' ' > $OUT/launch-$n.txt"
+  REC_FPS=30 rec_do $n $((7 + 2 * $2)) "$cmd | tr '\n' ' ' > $OUT/launch-$n.txt"
   log "S-$1 launch: $(cat $OUT/launch-$n.txt 2>/dev/null | cut -c1-200)"
   sleep 1; dump; log "S-$1 then: front $(infront); $(texts 5 | cut -c1-160); bars: $(sbar_flags)"
   shot owner/splash/$n-final-screen >/dev/null
@@ -372,15 +392,20 @@ part_w32s() {
   dark yes; ft_app_restart
   splash_rec dark-1x 1
   splash_rec dark-5x 5
+  splash_rec dark-5x-b 5
+  splash_rec dark-1x-b 1
   dark no; ft_app_restart
   # launched to another screen: a deep link (contacts, events) — a fade expected
   splash_rec link-kontakti-1x 1 "a am start -W -a android.intent.action.VIEW -d https://chyavorec.org/kontakti -n $ACT"
   splash_rec link-kontakti-5x 5 "a am start -W -a android.intent.action.VIEW -d https://chyavorec.org/kontakti -n $ACT"
   splash_rec link-events-5x 5 "a am start -W -a android.intent.action.VIEW -d https://chyavorec.org/events $PKG"
+  # the entry of the app's own notifications and widget (OpenLink with the extra „deep_link“) — a fade expected
+  splash_rec notif-messages-5x 5 "a am start -W -n $PKG/org.chyavorec.app.OpenLink --es deep_link messages"
+  splash_rec notif-events-1x 1 "a am start -W -n $PKG/org.chyavorec.app.OpenLink --es deep_link events"
   # reduced motion (animator duration scale 0) and battery saver — a fade expected
   sec "S-R. Reduced motion"
   mark sred; a am force-stop $PKG; sleep 2; anims 0
-  rec_do splash-reduced 8 "launch | tr '\n' ' ' > $OUT/launch-splash-reduced.txt"
+  REC_FPS=30 rec_do splash-reduced 8 "launch | tr '\n' ' ' > $OUT/launch-splash-reduced.txt"
   [ -d $OUT/rec-tmp/splash-reduced/f ] && log "$(python3 $W32 splash $OUT/rec-tmp/splash-reduced/f $OUT/shots/owner/splash splash-reduced $OUT/frames/splash-reduced $DENS 1 2>&1 | tail -2)"
   jsheets $OUT/frames/splash-reduced >/dev/null 2>&1; rm -rf $OUT/rec-tmp/splash-reduced; anims 1
   log "S-R: $(since_fatal sred)"
@@ -684,6 +709,26 @@ part_w32u() {
   w30_end
 }
 
+# ---------------------------------------------------------------- part r: the reader's Home (devDebug demo sign-in)
+part_w32r() {
+  helper_install
+  a am force-stop $PKG
+  anims 1
+  mark w30c
+  ime_init
+  [ -f app-dev.apk ] || { log "no app-dev.apk"; w30_end; return; }
+  dev_install; ft_app_restart; warmup
+  if dv_login; then
+    w30_cfg phone-light-reader; DENS=$(dens)
+    home_top; oeshot home-04-reader-top; home_info reader
+    oeshot home-05-reader-quick-actions
+    qa_walk reader
+    ft_night yes; ft_app_restart; w30_cfg phone-dark-reader; home_top; oeshot home-06-reader-top-dark; home_info reader-dark; oeshot home-07-reader-quick-actions-dark; ft_night no; ft_app_restart
+  else log "READER: the demo sign-in failed"; fi
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  w30_end
+}
+
 part_w32c_all() {
   case "$W32C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -696,6 +741,7 @@ part_w32c_all() {
     w32o*) part_w32o;;
     w32n*) part_w32n;;
     w32u*) part_w32u;;
+    w32r*) part_w32r;;
   esac
   return 0
 }
