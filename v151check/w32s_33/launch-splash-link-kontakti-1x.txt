@@ -1,1 +1,1 @@
-Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 3415 WaitTime: 3417 Complete 
+Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 3667 WaitTime: 3671 Complete 

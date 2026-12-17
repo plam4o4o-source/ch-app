@@ -1,1 +1,1 @@
-Status: ok TotalTime: 1331 WaitTime: 1346 
+Status: ok TotalTime: 1247 WaitTime: 1272 

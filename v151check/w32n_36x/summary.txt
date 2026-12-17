@@ -12,11 +12,11 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4557 ms
+first-install catalogue results after 4581 ms
 PALETTE now: current (under „Палитра“) [Нощ]; selected option ['Нощ']
 ## N-light. Палитра „Нощ“ (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
-OWNER night-light/home-01-top: front app; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Какво търсиш?" text="Търсенето обхваща каталога, новините, събитията и страниците на читалището." 
-OWNER night-light/home-02-scrolled: front app; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Какво търсиш?" text="Търсенето обхваща каталога, новините, събитията и страниците на читалището." 
+OWNER night-light/home-01-top: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и нез
+OWNER night-light/home-02-scrolled: front app; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Събития" text="Галерия" text="За читалището" text="Конта
 OWNER night-light/catalog-01: front app; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 14.12.2026" text="Джиан, Филип" text="налична  ·  2016 · книга · за възрастни" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="налична  ·  201
 OWNER night-light/book-01: front app; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря утре в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" 
 OWNER night-light/book-02-scrolled: front app; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря утре в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" 
@@ -24,7 +24,7 @@ OWNER night-light/book-03-off-shelf: front app; text="Белият детств�
 OWNER night-light/events-01-list: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" text="Библиотека" text="Народен обичай" text="Читалище" text="18–23" text="ПТ–СР" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="след 2 дни" text="20" text="НД" 
 OWNER night-light/events-02-leaf: front app; content-desc="Петък, 18 декември 2026 г., след 2 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Коледни тържества в читалището и ДГ „Дъга“." text="Добави в календара" text="Напомни ми" text="Маршрут" content-desc="Назад" content-desc="Сподели" content-desc="Още действия" 
 OWNER night-light/settings-01-palette: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
-OWNER night-light/settings-02-scrolled: front app; text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" text="Чисто черен фон в тъмната тема — пести батерия на OLED екрани" text="Цветове от тапета" text="Цветовете на телефона, взети от тапета, вместо тези н
+OWNER night-light/settings-02-scrolled: front app; text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" text="Чисто черен фон в тъмната тема — пести батерия на OLED екрани" text="Цветове от тапета" text="Цветовете на телефона, взети от тапета, вместо тези на читалището — и в
 OWNER night-light/more-01: front app; text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Стани член" text="Заявление · 2,00 € на година" text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="ЗАНИМАНИЯ" 
 OWNER night-light/news-01: front app; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Събитие" text="Библиотека" text="СЪБИТИЕ  ·  15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="В навечерието на най-светлите празници Народно читалище „Васил Левски – 1922“ – с. Яворец, съвместно с ДГ „Дъга“ – с. Яворец, организир
 NIGHT light: FATAL(any process)=0 of the app=0 ANR=0
@@ -38,12 +38,12 @@ OWNER night-dark/book-03-off-shelf: front app; text="Белият детство
 OWNER night-dark/events-01-list: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" text="Библиотека" text="Народен обичай" text="Читалище" text="18–23" text="ПТ–СР" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="след 2 дни" text="20" text="НД" 
 OWNER night-dark/events-02-leaf: front app; content-desc="Петък, 18 декември 2026 г., след 2 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Коледни тържества в читалището и ДГ „Дъга“." text="Добави в календара" text="Напомни ми" text="Маршрут" content-desc="Назад" content-desc="Сподели" content-desc="Още действия" 
 OWNER night-dark/settings-01-palette: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
-OWNER night-dark/settings-02-scrolled: front app; text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" text="Чисто черен фон в тъмната тема — пести батерия на OLED екрани" text="Цветове от тапета" 
+OWNER night-dark/settings-02-scrolled: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
 OWNER night-dark/more-01: front app; text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Стани член" text="Заявление · 2,00 € на година" text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="ЗАНИМАНИЯ" 
 OWNER night-dark/news-01: front app; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Събитие" text="Библиотека" text="СЪБИТИЕ  ·  15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="В навечерието на най-светлите празници Народно читалище „Васил Левски – 1922“ – с. Яворец, съвместно с ДГ „Дъга“ – с. Яворец, организир
 NIGHT dark: FATAL(any process)=0 of the app=0 ANR=0
 OWNER night-dark-oled/settings-oled: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
-OWNER night-dark-oled/home-oled: front app; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Какво търсиш?" text="Търсенето обхваща каталога, новините, събитията и страниците на читалището." 
+OWNER night-dark-oled/home-oled: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и нез
 OWNER night-light-font200/home-01-top: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15.12.2026" text="Коледна магия в Яворец – театър, усмивки и незабравима 
 OWNER night-light-font200/settings-01-palette: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
@@ -57,49 +57,49 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 contact sheets: 6 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 3359 мс, последен 2961 мс | Пълно показване: медиана 3548 мс, последно 3548 мс | Насечени кадри по екрани | home: 0,6 % от 344 кадъра · най-бавен 1136 мс | CPU време на кадъра (без 
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 3359 мс, последен 2961 мс" text="Пълно показване: медиана 3548 мс, последно 3548 мс" text="Насечени кадри по екрани" text="home: 0,6 %
-APP W/E lines (pids ['4313', '7239', '8917', '9094', '9691']): 440 in 33 groups
-     131  W/Codec2Client: query -- param skipped: index = #.
-      93  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      38  W/HWUI: Image decoding logging dropped!
-      33  E/MediaCodec: Media Quality Service not found.
-      33  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      33  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2360 мс, последен 2360 мс | Пълно показване: медиана 2997 мс, последно 2997 мс | Насечени кадри по екрани | more: 5,1 % от 39 кадъра · най-бавен 375 мс | CPU време на кадъра (без ви
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2360 мс, последен 2360 мс" text="Пълно показване: медиана 2997 мс, последно 2997 мс" text="Насечени кадри по екрани" text="more: 5,1 %
+APP W/E lines (pids ['4209', '7103', '8849', '9014', '9591']): 473 in 29 groups
+     147  W/Codec2Client: query -- param skipped: index = #.
+     104  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      42  W/HWUI: Image decoding logging dropped!
+      37  E/MediaCodec: Media Quality Service not found.
+      37  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      37  E/g.chyavorec.app: Failed to query component interface for required system resources: #
        5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        5  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
        5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Unknown dataspace #
        5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       5  W/HWUI: Unknown dataspace #
        5  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#aa#a#
-       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@e#b#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@eec#a#c
        3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       3  W/AMessage: failed to deliver message as target handler # is gone.
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#e
-       2  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
-       2  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#cfdcce-#ed-#-#c-f#e#bcadd#f, generation=#)
-       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
-       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void zj#.z()(r#-map-id-#b#e#c#b#b#f#c#aca
+       2  W/g.chyavorec.app: Missing inline cache for void u#.u()
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@bf#dfeb
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void zj#.l()(r#-map-id-#b#e#c#b#b#f#c#aca
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#c#be#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#df#a-#f#-#b#-#f#f-#c#d#, generation=#)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#ddf#b#
-       1  W/g.chyavorec.app: Missing inline cache for void u#.u()
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#dad#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#c#d#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#b#cdb
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@fd#
 contact sheets: 7 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4313', '7239', '8917', '9094', '9691']
+app pids seen: ['4209', '7103', '8849', '9014', '9591']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 27
-   skipped-frames events=27 max=160 total=1300
-== Davey: 62
-   davey events=62 max=1943ms median=826ms
+== Skipped: 16
+   skipped-frames events=16 max=100 total=747
+== Davey: 43
+   davey events=43 max=2106ms median=903ms
 == NativeLink: 5
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

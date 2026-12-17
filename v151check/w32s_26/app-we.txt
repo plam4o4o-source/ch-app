@@ -1,9 +1,7 @@
-APP W/E lines (pids ['4912', '5980', '6094', '6253', '6488', '6780', '7268', '7405', '7634', '8183', '8327', '8558', '8810', '9057', '9214', '9394', '9905']): 79 in 8 groups
-      21  E/eglCodecCommon: glUtilsParamSize: unknow param #
+APP W/E lines (pids ['5334', '6148', '6261', '6480', '6736', '7049', '7539', '7683', '7902', '8451', '8589', '8816', '9084', '9321', '9475', '9660', '10177']): 75 in 6 groups
+      19  E/eglCodecCommon: glUtilsParamSize: unknow param #
       17  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
       17  E/ResourceType: Style contains key with bad entry: #
       17  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        4  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#f#a#-#d-#-a#-#d#ad#f#e#, generation=#)
-       1  W/zygote64: Long wait of #.#ms for Thread[#,tid=#,Native,Thread*=#,peer=#,"Jit thread pool worker thread #"] suspension!
-       1  W/zygote64: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void sun.nio.fs.UnixFileSystem.<init>(sun
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#c#a#-ba#-#bc-#-a#c#a#, generation=#)

@@ -1,11 +1,11 @@
-MOTION search-empty-normal: motion +0.60 … +0.97 s after the tap (0.37 s, 4 changed frames, 51 frames in all); picks [('25', '+0.60s'), ('mid', '+0.70s'), ('75', '+0.80s'), ('end', '+1.36s')]
-MOTION bell-normal: motion +0.61 … +0.89 s after the tap (0.28 s, 4 changed frames, 6 frames in all); picks [('25', '+0.61s'), ('mid', '+0.68s'), ('75', '+0.76s'), ('end', '+0.89s')]
-MOTION event-bell-normal: motion +0.76 … +1.49 s after the tap (0.73 s, 9 changed frames, 13 frames in all); picks [('25', '+0.92s'), ('mid', '+1.10s'), ('75', '+1.26s'), ('end', '+1.49s')]
-MOTION want-normal: motion +0.76 … +0.97 s after the tap (0.21 s, 3 changed frames, 6 frames in all); picks [('25', '+0.76s'), ('mid', '+0.85s'), ('75', '+0.85s'), ('end', '+0.97s')]
-MOTION horo-normal: motion +0.69 … +1.99 s after the tap (1.30 s, 17 changed frames, 85 frames in all); picks [('25', '+1.01s'), ('mid', '+1.27s'), ('75', '+1.59s'), ('end', '+2.03s')]
-MOTION error-normal: motion +0.53 … +1.15 s after the tap (0.62 s, 6 changed frames, 9 frames in all); picks [('25', '+0.53s'), ('mid', '+0.78s'), ('75', '+0.88s'), ('end', '+1.20s')]
-MOTION search-empty-reduced reduced: first change at +0.67 s after the tap, changed frames in the first segment 2 over 0.09 s; first changed frame vs +1 s: mean diff in the changed region 8.15 → CHANGES (animates)
-MOTION bell-reduced reduced: first change at +0.57 s after the tap, changed frames in the first segment 4 over 0.21 s; first changed frame vs +1 s: mean diff in the changed region 21.36 → CHANGES (animates)
-MOTION event-bell-reduced reduced: first change at +0.61 s after the tap, changed frames in the first segment 2 over 0.09 s; first changed frame vs +1 s: mean diff in the changed region 24.76 → CHANGES (animates)
-MOTION want-reduced reduced: first change at +0.64 s after the tap, changed frames in the first segment 3 over 0.23 s; first changed frame vs +1 s: mean diff in the changed region 76.46 → CHANGES (animates)
-MOTION horo-reduced reduced: first change at +0.71 s after the tap, changed frames in the first segment 16 over 1.31 s; first changed frame vs +1 s: mean diff in the changed region 69.85 → CHANGES (animates)
+MOTION search-empty-normal: motion +0.67 … +1.50 s after the tap (0.83 s, 6 changed frames of 284); picks [('25', '+0.87s'), ('mid', '+1.07s'), ('75', '+1.27s'), ('end', '+1.90s')]
+MOTION bell-normal: motion +0.70 … +1.37 s after the tap (0.67 s, 6 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.03s'), ('75', '+1.20s'), ('end', '+1.77s')]
+MOTION event-bell-normal: motion +0.87 … +1.67 s after the tap (0.80 s, 6 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.27s'), ('75', '+1.47s'), ('end', '+2.07s')]
+MOTION want-normal: motion +1.10 … +1.97 s after the tap (0.87 s, 7 changed frames of 189); picks [('25', '+1.30s'), ('mid', '+1.53s'), ('75', '+1.73s'), ('end', '+2.37s')]
+MOTION horo-normal: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 364); picks [('25', '+1.10s'), ('mid', '+1.47s'), ('75', '+1.80s'), ('end', '+2.57s')]
+MOTION error-normal: motion +0.53 … +0.53 s after the tap (0.00 s, 1 changed frames of 80); picks [('25', '+0.53s'), ('mid', '+0.53s'), ('75', '+0.53s'), ('end', '+0.93s')]
+MOTION search-empty-reduced reduced: motion +0.77 … +0.90 s after the tap (0.13 s, 2 changed frames of 274) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.30s')]
+MOTION bell-reduced reduced: motion +0.60 … +0.87 s after the tap (0.27 s, 3 changed frames of 178) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.27s')]
+MOTION event-bell-reduced reduced: motion +0.67 … +0.90 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.30s')]
+MOTION want-reduced reduced: motion +0.70 … +0.93 s after the tap (0.23 s, 3 changed frames of 176) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.33s')]
+MOTION horo-reduced reduced: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 360) → ANIMATES for 1.40 s; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+2.57s')]
