@@ -1,0 +1,26 @@
+app pids seen: ['9496']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=37 total=69
+   12-17 05:34:39.067  9496  9496 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-17 05:34:41.484  9496  9496 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 7
+   davey events=7 max=1026ms median=849ms
+   12-17 05:34:39.305  9496  9549 I HWUI    : Davey! duration=717ms; Flags=0, FrameTimelineVsyncId=62520, IntendedVsync=739985885632, Vsync=740602552274, InputEventId=0, HandleInputStart=740614451923, AnimationStart=740614453115, PerformTraver
+   12-17 05:34:40.175  9496  9505 I HWUI    : Davey! duration=852ms; Flags=0, FrameTimelineVsyncId=62608, IntendedVsync=740785885600, Vsync=741119218920, InputEventId=0, HandleInputStart=741126569503, AnimationStart=741126569954, PerformTraver
+   12-17 05:34:40.601  9496  9554 I HWUI    : Davey! duration=849ms; Flags=0, FrameTimelineVsyncId=62693, IntendedVsync=741135885586, Vsync=741269218914, InputEventId=0, HandleInputStart=741271359749, AnimationStart=741271360540, PerformTraver
+   12-17 05:34:40.921  9496  9554 I HWUI    : Davey! duration=745ms; Flags=0, FrameTimelineVsyncId=62718, IntendedVsync=741285885580, Vsync=741385885576, InputEventId=0, HandleInputStart=741396269885, AnimationStart=741396270576, PerformTraver
+   12-17 05:34:41.237  9496  9554 I HWUI    : Davey! duration=986ms; Flags=0, FrameTimelineVsyncId=62734, IntendedVsync=741402552242, Vsync=741802552226, InputEventId=0, HandleInputStart=741811360408, AnimationStart=741811361059, PerformTraver
+   12-17 05:34:41.639  9496  9554 I HWUI    : Davey! duration=1026ms; Flags=0, FrameTimelineVsyncId=62770, IntendedVsync=741819218892, Vsync=742152552212, InputEventId=0, HandleInputStart=742165228271, AnimationStart=742165228692, PerformTrave
+   12-17 05:34:42.001  9496  9554 I HWUI    : Davey! duration=774ms; Flags=0, FrameTimelineVsyncId=62807, IntendedVsync=742485885532, Vsync=743019218844, InputEventId=0, HandleInputStart=743031463458, AnimationStart=743031463959, PerformTraver
+== NativeLink: 1
+   12-17 05:34:49.443  9496  9613 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-17 05:23:47.925  3975  3975 I PERFCHECK: w30c
+   12-17 05:24:36.921  4661  4661 I PERFCHECK: section: W. First launch and warm-up
+   12-17 05:27:07.071  6421  6421 I PERFCHECK: section: NQ-reader. Quick actions on Начало → where they lead 1.2.51
+   12-17 05:27:07.086  6424  6424 I PERFCHECK: nq-reader
+   12-17 05:34:31.787  9447  9447 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-17 05:34:36.376  9486  9486 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

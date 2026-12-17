@@ -1,0 +1,91 @@
+part w32r_36x; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+installed:  versionCode=2001100 minSdk=26 targetSdk=37  versionName=1.2.51 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed: devDebug 1.2.51 0690d96 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.51-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 4706 ms
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1943 enabled=true class=android.view.View bounds=(63, 1875, 1017, 2012); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1917][586,1970]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+OWNER phone-light-reader/home-04-reader-top (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро, Демо" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всички, които празнуват!" text="Всички имена (7)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 10
+HOME reader: greeting [text="Добро утро, Демо"] (Sofia 07 h → expected „Добро утро…“); quick actions [Моите книги / Читателска карта / Искам да прочета / Контакти → READER set]
+OWNER phone-light-reader/home-05-reader-quick-actions (emulator screenshot): front app; text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 104 години" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." 
+## NQ-reader. Quick actions on Начало → where they lead (1.2.51)
+QA reader „Контакти“ @ 914 1510 → front app; back arrow yes; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалищ
+QA reader „Моите книги“ @ 166 1830 → front app; back arrow yes; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" 
+QA reader „Читателска карта“ @ 415 1613 → front app; back arrow yes; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Демо Читател" text="Читателски № DEMO-0001" text="Актив
+QA reader „Искам да прочета“ @ 664 1537 → front app; back arrow yes; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет
+QA reader gallery photo @ 352 1243 → content-desc="Снимка 1 от 30" content-desc="Затвори" text="1 / 30" content-desc="Сподели" content-desc="Отвори в сайта" ; text="1 / 30"
+QA reader „Всички снимки“ → text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
+QA reader: FATAL(any process)=0 of the app=0 ANR=0
+OWNER phone-dark-reader/home-06-reader-top-dark (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добро утро, Демо" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всички, които празнуват!" text="Всички имена (7)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" text="На този ден · 1922 г." text="Възстановяване и официално у
+HOME reader-dark: greeting [text="Добро утро, Демо"] (Sofia 07 h → expected „Добро утро…“); quick actions [Моите книги / Читателска карта / Искам да прочета / Контакти → READER set]
+OWNER phone-dark-reader/home-07-reader-quick-actions-dark (emulator screenshot): front app; text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 104 години" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." 
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w32r_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w32r_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 4 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1554 мс, последен 1554 мс | Пълно показване: медиана 1554 мс, последно 1554 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1554 мс, последен 1554 мс" text="Пълно показване: медиана 1554 мс, последно 1554 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4130', '8853', '9297', '9496']): 631 in 127 groups
+     128  W/Codec2Client: query -- param skipped: index = #.
+      89  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      38  W/HWUI: Image decoding logging dropped!
+      32  E/MediaCodec: Media Quality Service not found.
+      32  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       4  W/HWUI: Unknown dataspace #
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       3  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       3  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+contact sheets: 5 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['9496']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=37 total=69
+== Davey: 7
+   davey events=7 max=1026ms median=849ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

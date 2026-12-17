@@ -1,61 +1,58 @@
-app pids seen: ['4097', '8388']
+app pids seen: ['4428', '7820']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 9
-   skipped-frames events=9 max=58 total=369
-   12-16 20:58:16.439  4097  4097 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:18.610  4097  4097 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:19.162  4097  4097 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:29.038  4097  4097 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:30.848  4097  4097 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:59.054  4097  4097 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
-   12-16 20:59:24.616  4097  4097 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
-   12-16 21:02:53.705  4097  4097 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-   12-16 21:06:29.445  8388  8388 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
-== Davey: 28
-   davey events=28 max=1493ms median=788ms
-   12-16 20:58:15.777  4097  4112 I HWUI    : Davey! duration=1452ms; Flags=1, FrameTimelineVsyncId=8396, IntendedVsync=108862548376, Vsync=109245881694, InputEventId=0, HandleInputStart=109252133268, AnimationStart=109252134159, PerformTraver
-   12-16 20:58:17.231  4097  4119 I HWUI    : Davey! duration=1276ms; Flags=0, FrameTimelineVsyncId=8467, IntendedVsync=110429214980, Vsync=111079214954, InputEventId=0, HandleInputStart=111094231884, AnimationStart=111094232675, PerformTraver
-   12-16 20:58:17.527  4097  4119 I HWUI    : Davey! duration=907ms; Flags=0, FrameTimelineVsyncId=8513, IntendedVsync=111095881620, Vsync=111379214942, InputEventId=0, HandleInputStart=111404262237, AnimationStart=111404263168, PerformTravers
-   12-16 20:58:19.160  4097  4191 I HWUI    : Davey! duration=1193ms; Flags=0, FrameTimelineVsyncId=8607, IntendedVsync=112212548242, Vsync=112245881574, InputEventId=0, HandleInputStart=112261214887, AnimationStart=112261215228, PerformTraver
-   12-16 20:58:19.672  4097  4113 I HWUI    : Davey! duration=1278ms; Flags=0, FrameTimelineVsyncId=8626, IntendedVsync=112345881570, Vsync=113262548200, InputEventId=0, HandleInputStart=113280760568, AnimationStart=113280761400, PerformTraver
-   12-16 20:58:19.729  4097  4113 I HWUI    : Davey! duration=902ms; Flags=0, FrameTimelineVsyncId=8727, IntendedVsync=113295881532, Vsync=113812548178, InputEventId=0, HandleInputStart=113816538640, AnimationStart=113816538991, PerformTravers
-   12-16 20:58:29.850  4097  4113 I HWUI    : Davey! duration=1493ms; Flags=0, FrameTimelineVsyncId=9494, IntendedVsync=122662547824, Vsync=122695881156, InputEventId=0, HandleInputStart=122702610353, AnimationStart=122702610693, PerformTraver
-   12-16 20:58:30.045  4097  4191 I HWUI    : Davey! duration=1363ms; Flags=0, FrameTimelineVsyncId=9509, IntendedVsync=122712547822, Vsync=123679214450, InputEventId=0, HandleInputStart=123692767859, AnimationStart=123692768190, PerformTraver
-   12-16 20:58:31.199  4097  4191 I HWUI    : Davey! duration=823ms; Flags=0, FrameTimelineVsyncId=9770, IntendedVsync=124679214410, Vsync=124862547736, InputEventId=0, HandleInputStart=124886571774, AnimationStart=124886572625, PerformTravers
-   12-16 20:58:31.412  4097  4119 I HWUI    : Davey! duration=1082ms; Flags=0, FrameTimelineVsyncId=9802, IntendedVsync=124895881068, Vsync=125495881044, InputEventId=0, HandleInputStart=125503968809, AnimationStart=125503969600, PerformTraver
-   12-16 20:58:34.983  4097  4113 I HWUI    : Davey! duration=702ms; Flags=0, FrameTimelineVsyncId=10245, IntendedVsync=128929214240, Vsync=129212547562, InputEventId=0, HandleInputStart=129223791131, AnimationStart=129223791822, PerformTraver
-   12-16 20:58:42.470  4097  4112 I HWUI    : Davey! duration=722ms; Flags=0, FrameTimelineVsyncId=10999, IntendedVsync=136179213950, Vsync=136395880608, InputEventId=0, HandleInputStart=136411388467, AnimationStart=136411389038, PerformTraver
+== Skipped: 6
+   skipped-frames events=6 max=61 total=237
+   12-17 05:23:56.694  4428  4428 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-17 05:23:57.274  4428  4428 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-17 05:23:58.291  4428  4428 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-17 05:23:59.173  4428  4428 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-17 05:24:06.749  4428  4428 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+   12-17 05:32:03.954  7820  7820 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 19
+   davey events=19 max=1505ms median=798ms
+   12-17 05:23:55.950  4428  4493 I HWUI    : Davey! duration=1505ms; Flags=1, FrameTimelineVsyncId=6742, IntendedVsync=101934819466, Vsync=102101486126, InputEventId=0, HandleInputStart=102107399909, AnimationStart=102107400299, PerformTraver
+   12-17 05:23:57.190  4428  4437 I HWUI    : Davey! duration=1122ms; Flags=0, FrameTimelineVsyncId=6807, IntendedVsync=103484819404, Vsync=103551486068, InputEventId=0, HandleInputStart=103555120326, AnimationStart=103555120733, PerformTraver
+   12-17 05:23:57.399  4428  4436 I HWUI    : Davey! duration=832ms; Flags=0, FrameTimelineVsyncId=6874, IntendedVsync=103768152726, Vsync=104434819366, InputEventId=0, HandleInputStart=104441699011, AnimationStart=104441699683, PerformTravers
+   12-17 05:23:57.560  4428  4438 I HWUI    : Davey! duration=791ms; Flags=0, FrameTimelineVsyncId=6936, IntendedVsync=104451486032, Vsync=105018152676, InputEventId=0, HandleInputStart=105036135820, AnimationStart=105036136795, PerformTravers
+   12-17 05:23:58.321  4428  4438 I HWUI    : Davey! duration=711ms; Flags=0, FrameTimelineVsyncId=7028, IntendedVsync=105234819334, Vsync=105301485998, InputEventId=0, HandleInputStart=105313267974, AnimationStart=105313268292, PerformTravers
+   12-17 05:23:59.157  4428  4530 I HWUI    : Davey! duration=733ms; Flags=0, FrameTimelineVsyncId=7066, IntendedVsync=105318152664, Vsync=105434819326, InputEventId=0, HandleInputStart=105442027637, AnimationStart=105442028042, PerformTravers
+   12-17 05:23:59.171  4428  4530 I HWUI    : Davey! duration=1287ms; Flags=0, FrameTimelineVsyncId=7125, IntendedVsync=105451485992, Vsync=106034819302, InputEventId=0, HandleInputStart=106040768212, AnimationStart=106040769250, PerformTraver
+   12-17 05:23:59.544  4428  4536 I HWUI    : Davey! duration=798ms; Flags=0, FrameTimelineVsyncId=7208, IntendedVsync=106334819290, Vsync=106918152600, InputEventId=0, HandleInputStart=106921800377, AnimationStart=106921801300, PerformTravers
+   12-17 05:24:06.954  4428  4437 I HWUI    : Davey! duration=1022ms; Flags=0, FrameTimelineVsyncId=7990, IntendedVsync=113451485672, Vsync=113451485672, InputEventId=0, HandleInputStart=113455034897, AnimationStart=113455035287, PerformTraver
+   12-17 05:24:07.315  4428  4437 I HWUI    : Davey! duration=1446ms; Flags=0, FrameTimelineVsyncId=7998, IntendedVsync=113468152338, Vsync=114484818964, InputEventId=0, HandleInputStart=114499092253, AnimationStart=114499093364, PerformTraver
+   12-17 05:24:08.504  4428  4438 I HWUI    : Davey! duration=977ms; Flags=0, FrameTimelineVsyncId=8262, IntendedVsync=115068152274, Vsync=115484818924, InputEventId=0, HandleInputStart=115504072598, AnimationStart=115504073910, PerformTravers
+   12-17 05:24:11.089  4428  4437 I HWUI    : Davey! duration=709ms; Flags=0, FrameTimelineVsyncId=8486, IntendedVsync=118068152154, Vsync=118218152148, InputEventId=0, HandleInputStart=118236333047, AnimationStart=118236333871, PerformTravers
 == NativeLink: 2
-   12-16 20:58:35.531  4097  4456 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:06:28.887  8388  8432 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:24:11.236  4428  4821 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:32:04.630  7820  7864 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-16 20:58:08.797  3966  3966 I PERFCHECK: w30c
-   12-16 20:58:09.882  4062  4062 I PERFCHECK: section: W. First launch and warm-up
-   12-16 20:59:29.220  5256  5256 I PERFCHECK: section: L1-normal. Global search for nonsense the empty search Lottie
-   12-16 20:59:29.261  5260  5260 I PERFCHECK: l1-normal
-   12-16 21:00:22.259  5958  5958 I PERFCHECK: section: L2-normal. Settings › Известия: a notification switched on the bell rings
-   12-16 21:00:22.275  5961  5961 I PERFCHECK: l2-normal
-   12-16 21:01:26.281  6481  6481 I PERFCHECK: section: L3-normal. An event: the bell the calendar Lottie in the snackbar — Игнажден
-   12-16 21:01:26.298  6484  6484 I PERFCHECK: l3-normal
-   12-16 21:02:22.293  6877  6877 I PERFCHECK: section: L4-normal. A book: „Искам да прочета“ the open book Lottie in the snackbar
-   12-16 21:02:22.311  6880  6880 I PERFCHECK: l4-normal
-   12-16 21:02:56.856  7127  7127 I PERFCHECK: section: L5-normal. „За читалището“: the horo Lottie above the groups
-   12-16 21:02:56.872  7130  7130 I PERFCHECK: l5-normal
-   12-16 21:05:46.854  7955  7955 I PERFCHECK: section: L6-normal. The error state offline a site page not loaded before
-   12-16 21:05:46.868  7958  7958 I PERFCHECK: l6-normal
-   12-16 21:06:21.361  8318  8318 I PERFCHECK: section: LR. Reduced motion: animator duration scale 0 — the final frame at once
-   12-16 21:06:40.914  8523  8523 I PERFCHECK: section: L1-reduced. Global search for nonsense the empty search Lottie
-   12-16 21:06:40.929  8526  8526 I PERFCHECK: l1-reduced
-   12-16 21:07:29.330  8832  8832 I PERFCHECK: section: L2-reduced. Settings › Известия: a notification switched on the bell rings
-   12-16 21:07:29.346  8835  8835 I PERFCHECK: l2-reduced
-   12-16 21:08:32.410  9246  9246 I PERFCHECK: section: L3-reduced. An event: the bell the calendar Lottie in the snackbar — Игнажден
-   12-16 21:08:32.425  9249  9249 I PERFCHECK: l3-reduced
-   12-16 21:09:37.107  9640  9640 I PERFCHECK: section: L4-reduced. A book: „Искам да прочета“ the open book Lottie in the snackbar
-   12-16 21:09:37.123  9643  9643 I PERFCHECK: l4-reduced
-   12-16 21:10:11.042  9812  9812 I PERFCHECK: section: L5-reduced. „За читалището“: the horo Lottie above the groups
-   12-16 21:10:11.058  9815  9815 I PERFCHECK: l5-reduced
-   12-16 21:13:03.138 10636 10636 I PERFCHECK: section: L9. Summary lines
-   12-16 21:13:03.179 10641 10641 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-16 21:13:07.145 10655 10655 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-17 05:23:50.556  4393  4393 I PERFCHECK: w30c
+   12-17 05:23:51.290  4422  4422 I PERFCHECK: section: W. First launch and warm-up
+   12-17 05:24:47.398  5111  5111 I PERFCHECK: section: L1-normal. Global search for nonsense the empty search Lottie
+   12-17 05:24:47.412  5114  5114 I PERFCHECK: l1-normal
+   12-17 05:25:41.241  5741  5741 I PERFCHECK: section: L2-normal. Settings › Известия: a notification switched on the bell rings
+   12-17 05:25:41.256  5744  5744 I PERFCHECK: l2-normal
+   12-17 05:26:48.813  6166  6166 I PERFCHECK: section: L3-normal. An event: the bell the calendar Lottie in the snackbar — Игнажден
+   12-17 05:26:48.828  6169  6169 I PERFCHECK: l3-normal
+   12-17 05:27:47.633  6526  6526 I PERFCHECK: section: L4-normal. A book: „Искам да прочета“ the open book Lottie in the snackbar
+   12-17 05:27:47.649  6529  6529 I PERFCHECK: l4-normal
+   12-17 05:28:26.179  6684  6684 I PERFCHECK: section: L5-normal. „За читалището“: the horo Lottie above the groups
+   12-17 05:28:26.195  6687  6687 I PERFCHECK: l5-normal
+   12-17 05:31:22.282  7415  7415 I PERFCHECK: section: L6-normal. The error state offline a site page not loaded before
+   12-17 05:31:22.297  7418  7418 I PERFCHECK: l6-normal
+   12-17 05:31:58.463  7743  7743 I PERFCHECK: section: LR. Reduced motion: animator duration scale 0 — the final frame at once
+   12-17 05:32:17.047  7966  7966 I PERFCHECK: section: L1-reduced. Global search for nonsense the empty search Lottie
+   12-17 05:32:17.063  7969  7969 I PERFCHECK: l1-reduced
+   12-17 05:33:08.354  8211  8211 I PERFCHECK: section: L2-reduced. Settings › Известия: a notification switched on the bell rings
+   12-17 05:33:08.368  8214  8214 I PERFCHECK: l2-reduced
+   12-17 05:34:14.661  8568  8568 I PERFCHECK: section: L3-reduced. An event: the bell the calendar Lottie in the snackbar — Игнажден
+   12-17 05:34:14.677  8571  8571 I PERFCHECK: l3-reduced
+   12-17 05:35:22.763  8916  8916 I PERFCHECK: section: L4-reduced. A book: „Искам да прочета“ the open book Lottie in the snackbar
+   12-17 05:35:22.778  8919  8919 I PERFCHECK: l4-reduced
+   12-17 05:36:00.288  9036  9036 I PERFCHECK: section: L5-reduced. „За читалището“: the horo Lottie above the groups
+   12-17 05:36:00.303  9039  9039 I PERFCHECK: l5-reduced
+   12-17 05:39:02.419  9797  9797 I PERFCHECK: section: L9. Summary lines
+   12-17 05:39:02.452  9802  9802 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-17 05:39:06.197  9817  9817 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

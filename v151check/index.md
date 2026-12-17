@@ -32,9 +32,24 @@ the crawl is filled but not sent); the event bell and „Искам да про�
 - `w32u_26` / `w32u_36x` — 1.2.50 with bells, „Искам да прочета“ and the palette Шевица, then `adb install -r` of
   1.2.51: the first launch, the data after it.
 
+Run 2 (w32s_*, w32l_*, w32o_36x, w32n_36x again): in run 1 the frames of the recordings were extracted in passthrough
+mode and the image muxer dropped frames with close times, so the frame times (and the picks, the `SPLASH` / `MOTION`
+lines) were wrong — now the recording is resampled at a constant 60 fps (30 for Lottie); the reduced-motion verdict is
+the length of the motion after the tap (≤ 0.4 s = the final frame at once). The Home search was opened by the
+scroll-to-top swipes on API 36 too (the Night Home shots) — the swipes start lower and an open search is closed. The
+greeting hours use 16 Dec (17 Dec is a name day: the greeting gives way to it by design). The quick actions are
+looked for below a reader's loan card.
+
+Run 3 (w32s_36x, w32l_36x, w32t_36x, w32r_36x): on API 36 the device's screenrecord stopped writing frames soon after
+the first change (run 2: no snackbar in the Lottie picks, most 1× splash exits missing), so API 36 records with the
+emulator's own recorder (`REC … (emu)`); the splash recordings use 30 fps (run 2 inherited 10 fps from w26.sh); more
+dark cold starts on API 36 and the notification / widget entry (OpenLink with `deep_link`). The tablet again: run 1's
+scroll-to-top opened the Home search there too, and Още's list is the left pane (Settings was not reached). `w32r_36x`
+— the reader's Home with the quick actions on the screen.
+
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 49894189804 @ 25adc93). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 49981883326 @ 1109d30). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
@@ -45,6 +60,7 @@ debug/w30-check (runs in runs.txt, latest 49894189804 @ 25adc93). google_apis x8
 | w32l_36x | COMPLETE; part=w32l_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w32n_36x | COMPLETE; part=w32n_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w32o_36x | COMPLETE; part=w32o_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w32r_36x | COMPLETE; part=w32r_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w32s_26 | COMPLETE; part=w32s_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w32s_33 | COMPLETE; part=w32s_33 target=google_apis api=33 gpu=swangle_indirect emulator-step=success |
 | w32s_36x | COMPLETE; part=w32s_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
@@ -1034,10 +1050,10 @@ DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 1522 ms
+first-install catalogue results after 2565 ms
 ## L1-normal. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-normal: FRAMES: 51 frames, 51 timestamps, 0.00–8.71 s
-MOTION search-empty-normal: motion +0.60 … +0.97 s after the tap (0.37 s, 4 changed frames, 51 frames in all); picks [('25', '+0.60s'), ('mid', '+0.70s'), ('75', '+0.80s'), ('end', '+1.36s')]
+REC lottie-search-empty-normal: FRAMES: 42 recorded frames (0.00–8.98 s) → 284 frames at 30 fps
+MOTION search-empty-normal: motion +0.67 … +1.50 s after the tap (0.83 s, 6 changed frames of 284); picks [('25', '+0.87s'), ('mid', '+1.07s'), ('75', '+1.27s'), ('end', '+1.90s')]
 L1-normal: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
 ## L2-normal. Settings › Известия: a notification switched on (the bell rings)
 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
@@ -1047,32 +1063,32 @@ L1-normal: text="Всички" text="Книги" text="Новини" text="Съ�
 540 1483 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1752 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2049 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-normal: FRAMES: 6 frames, 23 timestamps, 0.00–5.98 s
-MOTION bell-normal: motion +0.61 … +0.89 s after the tap (0.28 s, 4 changed frames, 6 frames in all); picks [('25', '+0.61s'), ('mid', '+0.68s'), ('75', '+0.76s'), ('end', '+0.89s')]
+REC lottie-bell-normal: FRAMES: 13 recorded frames (0.00–5.91 s) → 181 frames at 30 fps
+MOTION bell-normal: motion +0.70 … +1.37 s after the tap (0.67 s, 6 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.03s'), ('75', '+1.20s'), ('end', '+1.77s')]
 L2-normal after: 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 786 checked=true Новини / Нова публикация в сайта;540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-normal. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-normal bell before: off
-REC lottie-event-bell-normal: FRAMES: 13 frames, 27 timestamps, 0.00–6.09 s
-MOTION event-bell-normal: motion +0.76 … +1.49 s after the tap (0.73 s, 9 changed frames, 13 frames in all); picks [('25', '+0.92s'), ('mid', '+1.10s'), ('75', '+1.26s'), ('end', '+1.49s')]
+REC lottie-event-bell-normal: FRAMES: 21 recorded frames (0.00–6.33 s) → 192 frames at 30 fps
+MOTION event-bell-normal: motion +0.87 … +1.67 s after the tap (0.80 s, 6 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.27s'), ('75', '+1.47s'), ('end', '+2.07s')]
 L3-normal after: bell SET; snackbar []
 ## L4-normal. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-normal: FRAMES: 6 frames, 23 timestamps, 0.00–5.95 s
-MOTION want-normal: motion +0.76 … +0.97 s after the tap (0.21 s, 3 changed frames, 6 frames in all); picks [('25', '+0.76s'), ('mid', '+0.85s'), ('75', '+0.85s'), ('end', '+0.97s')]
+REC lottie-want-normal: FRAMES: 18 recorded frames (0.00–6.23 s) → 189 frames at 30 fps
+MOTION want-normal: motion +1.10 … +1.97 s after the tap (0.87 s, 7 changed frames of 189); picks [('25', '+1.30s'), ('mid', '+1.53s'), ('75', '+1.73s'), ('end', '+2.37s')]
 L4-normal after: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
 ## L5-normal. „За читалището“: the horo (Lottie) above the groups
-L5-normal: the heading appears after 18 slow swipes at y=2107
-REC lottie-horo-normal: FRAMES: 85 frames, 85 timestamps, 0.00–11.17 s
-MOTION horo-normal: motion +0.69 … +1.99 s after the tap (1.30 s, 17 changed frames, 85 frames in all); picks [('25', '+1.01s'), ('mid', '+1.27s'), ('75', '+1.59s'), ('end', '+2.03s')]
-L5-normal after: 233 1168 | Групи и състави | (42, 1133, 424, 1203)
+L5-normal: the heading appears after 18 slow swipes at y=2208
+REC lottie-horo-normal: FRAMES: 65 recorded frames (0.00–12.06 s) → 364 frames at 30 fps
+MOTION horo-normal: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 364); picks [('25', '+1.10s'), ('mid', '+1.47s'), ('75', '+1.80s'), ('end', '+2.57s')]
+L5-normal after: 233 1252 | Групи и състави | (42, 1217, 424, 1287)
 ## L6-normal. The error state offline (a site page not loaded before)
 offline: airplane=0
-REC lottie-error-normal: FRAMES: 9 frames, 9 timestamps, 0.00–2.20 s
-MOTION error-normal: motion +0.53 … +1.15 s after the tap (0.62 s, 6 changed frames, 9 frames in all); picks [('25', '+0.53s'), ('mid', '+0.78s'), ('75', '+0.88s'), ('end', '+1.20s')]
+REC lottie-error-normal: FRAMES: 8 recorded frames (0.00–2.57 s) → 80 frames at 30 fps
+MOTION error-normal: motion +0.53 … +0.53 s after the tap (0.00 s, 1 changed frames of 80); picks [('25', '+0.53s'), ('mid', '+0.53s'), ('75', '+0.53s'), ('end', '+0.93s')]
 L6-normal: text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Фотодокументална изложба" text="Архивни фотографии и документален текст в четири раздела — читалището, стопанският двор (ТКЗС), село Яворец и училището в Яворец." text="1922 Година на&#10;ос
 ## LR. Reduced motion: animator duration scale 0 — the final frame at once
 ## L1-reduced. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-reduced: FRAMES: 9 frames, 30 timestamps, 0.00–9.05 s
-MOTION search-empty-reduced reduced: first change at +0.67 s after the tap, changed frames in the first segment 2 over 0.09 s; first changed frame vs +1 s: mean diff in the changed region 8.15 → CHANGES (animates)
+REC lottie-search-empty-reduced: FRAMES: 29 recorded frames (0.00–8.62 s) → 274 frames at 30 fps
+MOTION search-empty-reduced reduced: motion +0.77 … +0.90 s after the tap (0.13 s, 2 changed frames of 274) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.30s')]
 L1-reduced: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
 ## L2-reduced. Settings › Известия: a notification switched on (the bell rings)
 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
@@ -1082,36 +1098,36 @@ L1-reduced: text="Всички" text="Книги" text="Новини" text="Съ
 540 1483 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1752 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2049 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-reduced: FRAMES: 8 frames, 8 timestamps, 0.00–5.75 s
-MOTION bell-reduced reduced: first change at +0.57 s after the tap, changed frames in the first segment 4 over 0.21 s; first changed frame vs +1 s: mean diff in the changed region 21.36 → CHANGES (animates)
+REC lottie-bell-reduced: FRAMES: 8 recorded frames (0.00–5.87 s) → 178 frames at 30 fps
+MOTION bell-reduced reduced: motion +0.60 … +0.87 s after the tap (0.27 s, 3 changed frames of 178) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.27s')]
 L2-reduced after: 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 786 checked=true Новини / Нова публикация в сайта;540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-reduced. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-reduced bell before: SET
 L3-reduced bell switched off first: off
-REC lottie-event-bell-reduced: FRAMES: 4 frames, 8 timestamps, 0.00–5.79 s
-MOTION event-bell-reduced reduced: first change at +0.61 s after the tap, changed frames in the first segment 2 over 0.09 s; first changed frame vs +1 s: mean diff in the changed region 24.76 → CHANGES (animates)
+REC lottie-event-bell-reduced: FRAMES: 8 recorded frames (0.00–5.82 s) → 177 frames at 30 fps
+MOTION event-bell-reduced reduced: motion +0.67 … +0.90 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.30s')]
 L3-reduced after: bell SET; snackbar []
 ## L4-reduced. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-reduced: FRAMES: 7 frames, 7 timestamps, 0.00–5.75 s
-MOTION want-reduced reduced: first change at +0.64 s after the tap, changed frames in the first segment 3 over 0.23 s; first changed frame vs +1 s: mean diff in the changed region 76.46 → CHANGES (animates)
+REC lottie-want-reduced: FRAMES: 7 recorded frames (0.00–5.79 s) → 176 frames at 30 fps
+MOTION want-reduced reduced: motion +0.70 … +0.93 s after the tap (0.23 s, 3 changed frames of 176) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.33s')]
 L4-reduced after: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
 ## L5-reduced. „За читалището“: the horo (Lottie) above the groups
-L5-reduced: the heading appears after 18 slow swipes at y=2104
-REC lottie-horo-reduced: FRAMES: 83 frames, 83 timestamps, 0.00–11.33 s
-MOTION horo-reduced reduced: first change at +0.71 s after the tap, changed frames in the first segment 16 over 1.31 s; first changed frame vs +1 s: mean diff in the changed region 69.85 → CHANGES (animates)
-L5-reduced after: 233 1210 | Групи и състави | (42, 1175, 424, 1245)
+L5-reduced: the heading appears after 18 slow swipes at y=2172
+REC lottie-horo-reduced: FRAMES: 67 recorded frames (0.00–11.96 s) → 360 frames at 30 fps
+MOTION horo-reduced reduced: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 360) → ANIMATES for 1.40 s; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+2.57s')]
+L5-reduced after: 233 1266 | Групи и състави | (42, 1231, 424, 1301)
 ## L9. Summary lines
-MOTION search-empty-normal: motion +0.60 … +0.97 s after the tap (0.37 s, 4 changed frames, 51 frames in all); picks [('25', '+0.60s'), ('mid', '+0.70s'), ('75', '+0.80s'), ('end', '+1.36s')]
-MOTION bell-normal: motion +0.61 … +0.89 s after the tap (0.28 s, 4 changed frames, 6 frames in all); picks [('25', '+0.61s'), ('mid', '+0.68s'), ('75', '+0.76s'), ('end', '+0.89s')]
-MOTION event-bell-normal: motion +0.76 … +1.49 s after the tap (0.73 s, 9 changed frames, 13 frames in all); picks [('25', '+0.92s'), ('mid', '+1.10s'), ('75', '+1.26s'), ('end', '+1.49s')]
-MOTION want-normal: motion +0.76 … +0.97 s after the tap (0.21 s, 3 changed frames, 6 frames in all); picks [('25', '+0.76s'), ('mid', '+0.85s'), ('75', '+0.85s'), ('end', '+0.97s')]
-MOTION horo-normal: motion +0.69 … +1.99 s after the tap (1.30 s, 17 changed frames, 85 frames in all); picks [('25', '+1.01s'), ('mid', '+1.27s'), ('75', '+1.59s'), ('end', '+2.03s')]
-MOTION error-normal: motion +0.53 … +1.15 s after the tap (0.62 s, 6 changed frames, 9 frames in all); picks [('25', '+0.53s'), ('mid', '+0.78s'), ('75', '+0.88s'), ('end', '+1.20s')]
-MOTION search-empty-reduced reduced: first change at +0.67 s after the tap, changed frames in the first segment 2 over 0.09 s; first changed frame vs +1 s: mean diff in the changed region 8.15 → CHANGES (animates)
-MOTION bell-reduced reduced: first change at +0.57 s after the tap, changed frames in the first segment 4 over 0.21 s; first changed frame vs +1 s: mean diff in the changed region 21.36 → CHANGES (animates)
-MOTION event-bell-reduced reduced: first change at +0.61 s after the tap, changed frames in the first segment 2 over 0.09 s; first changed frame vs +1 s: mean diff in the changed region 24.76 → CHANGES (animates)
-MOTION want-reduced reduced: first change at +0.64 s after the tap, changed frames in the first segment 3 over 0.23 s; first changed frame vs +1 s: mean diff in the changed region 76.46 → CHANGES (animates)
-MOTION horo-reduced reduced: first change at +0.71 s after the tap, changed frames in the first segment 16 over 1.31 s; first changed frame vs +1 s: mean diff in the changed region 69.85 → CHANGES (animates)
+MOTION search-empty-normal: motion +0.67 … +1.50 s after the tap (0.83 s, 6 changed frames of 284); picks [('25', '+0.87s'), ('mid', '+1.07s'), ('75', '+1.27s'), ('end', '+1.90s')]
+MOTION bell-normal: motion +0.70 … +1.37 s after the tap (0.67 s, 6 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.03s'), ('75', '+1.20s'), ('end', '+1.77s')]
+MOTION event-bell-normal: motion +0.87 … +1.67 s after the tap (0.80 s, 6 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.27s'), ('75', '+1.47s'), ('end', '+2.07s')]
+MOTION want-normal: motion +1.10 … +1.97 s after the tap (0.87 s, 7 changed frames of 189); picks [('25', '+1.30s'), ('mid', '+1.53s'), ('75', '+1.73s'), ('end', '+2.37s')]
+MOTION horo-normal: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 364); picks [('25', '+1.10s'), ('mid', '+1.47s'), ('75', '+1.80s'), ('end', '+2.57s')]
+MOTION error-normal: motion +0.53 … +0.53 s after the tap (0.00 s, 1 changed frames of 80); picks [('25', '+0.53s'), ('mid', '+0.53s'), ('75', '+0.53s'), ('end', '+0.93s')]
+MOTION search-empty-reduced reduced: motion +0.77 … +0.90 s after the tap (0.13 s, 2 changed frames of 274) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.30s')]
+MOTION bell-reduced reduced: motion +0.60 … +0.87 s after the tap (0.27 s, 3 changed frames of 178) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.27s')]
+MOTION event-bell-reduced reduced: motion +0.67 … +0.90 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.30s')]
+MOTION want-reduced reduced: motion +0.70 … +0.93 s after the tap (0.23 s, 3 changed frames of 176) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.33s')]
+MOTION horo-reduced reduced: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 360) → ANIMATES for 1.40 s; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+2.57s')]
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w32l_26 (API 26, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w32l_26 app FATAL blocks: 0; ANR of the app: 0
@@ -1120,26 +1136,26 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 9 in sheets/
+contact sheets: 31 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 2 | Първи кадър: медиана 545 мс, последен 520 мс | Пълно показване: медиана 686 мс, последно 801 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 2" text="Първи кадър: медиана 545 мс, последен 520 мс" text="Пълно показване: медиана 686 мс, последно 801 мс" text="Няма записани грешки." content-desc="Назад" tex
-APP W/E lines (pids ['5395', '8939']): 10 in 5 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 2 | Първи кадър: медиана 1033 мс, последен 940 мс | Пълно показване: медиана 1260 мс, последно 1394 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 2" text="Първи кадър: медиана 1033 мс, последен 940 мс" text="Пълно показване: медиана 1260 мс, последно 1394 мс" text="Няма записани грешки." content-desc="Назад" 
+APP W/E lines (pids ['5368', '8755']): 10 in 5 groups
        3  E/eglCodecCommon: glUtilsParamSize: unknow param #
        2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
        2  E/ResourceType: Style contains key with bad entry: #
        2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#b#f#-#f#-#d-a#b#-#a#b#a, generation=#)
-contact sheets: 10 in sheets/
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#d#-bca#-#eeb-#f#-bf#c#f#, generation=#)
+contact sheets: 32 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5395', '8939']
+app pids seen: ['5368', '8755']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 1
-   skipped-frames events=1 max=41 total=41
+== Skipped: 2
+   skipped-frames events=2 max=44 total=75
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
@@ -1151,7 +1167,7 @@ CRASHES: 0 block(s)  → crashes.txt
 ```
 part w32l_36x; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
 base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15700 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
@@ -1163,10 +1179,10 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4159 ms
+first-install catalogue results after 3751 ms
 ## L1-normal. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-normal: FRAMES: 18 frames, 36 timestamps, 0.00–8.86 s
-MOTION search-empty-normal: motion +0.51 … +0.51 s after the tap (0.00 s, 1 changed frames, 18 frames in all); picks [('25', '+0.51s'), ('mid', '+0.51s'), ('75', '+0.51s'), ('end', '+0.67s')]
+REC lottie-search-empty-normal (emu): FRAMES: 138 recorded frames (0.00–9.09 s) → 274 frames at 30 fps
+MOTION search-empty-normal: motion +0.00 … +0.03 s after the tap (0.03 s, 2 changed frames of 274); picks [('25', '+0.00s'), ('mid', '+0.00s'), ('75', '+0.00s'), ('end', '+0.43s')]
 L1-normal: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
 ## L2-normal. Settings › Известия: a notification switched on (the bell rings)
 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
@@ -1176,32 +1192,32 @@ L1-normal: text="Всички" text="Книги" text="Новини" text="Съ�
 540 1548 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1817 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2114 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-normal: FRAMES: 15 frames, 15 timestamps, 0.00–5.74 s
-MOTION bell-normal: motion +0.69 … +1.54 s after the tap (0.85 s, 6 changed frames, 15 frames in all); picks [('25', '+0.77s'), ('mid', '+1.07s'), ('75', '+1.16s'), ('end', '+1.76s')]
+REC lottie-bell-normal (emu): FRAMES: 134 recorded frames (0.00–6.06 s) → 183 frames at 30 fps
+MOTION bell-normal: motion +0.93 … +1.80 s after the tap (0.87 s, 5 changed frames of 183); picks [('25', '+1.13s'), ('mid', '+1.33s'), ('75', '+1.57s'), ('end', '+2.20s')]
 L2-normal after: 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 851 checked=true Новини / Нова публикация в сайта;540 1066 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1307 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-normal. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-normal bell before: off
-REC lottie-event-bell-normal: FRAMES: 20 frames, 20 timestamps, 0.00–6.21 s
-MOTION event-bell-normal: motion +0.55 … +0.55 s after the tap (0.00 s, 1 changed frames, 20 frames in all); picks [('25', '+0.55s'), ('mid', '+0.55s'), ('75', '+0.55s'), ('end', '+0.92s')]
+REC lottie-event-bell-normal (emu): FRAMES: 153 recorded frames (0.00–7.20 s) → 217 frames at 30 fps
+MOTION event-bell-normal: motion +1.07 … +1.27 s after the tap (0.20 s, 2 changed frames of 217); picks [('25', '+1.10s'), ('mid', '+1.17s'), ('75', '+1.20s'), ('end', '+1.67s')]
 L3-normal after: bell SET; snackbar []
 ## L4-normal. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-normal: FRAMES: 17 frames, 18 timestamps, 0.00–6.38 s
-MOTION want-normal: motion +1.13 … +2.29 s after the tap (1.17 s, 6 changed frames, 17 frames in all); picks [('25', '+1.13s'), ('mid', '+1.56s'), ('75', '+1.96s'), ('end', '+2.67s')]
+REC lottie-want-normal (emu): FRAMES: 136 recorded frames (0.00–7.20 s) → 217 frames at 30 fps
+MOTION want-normal: motion +1.27 … +2.53 s after the tap (1.27 s, 6 changed frames of 217); picks [('25', '+1.57s'), ('mid', '+1.90s'), ('75', '+2.20s'), ('end', '+2.93s')]
 L4-normal after: [checked=true selected=false bounds=[53,1198][1027,1335]]; snackbar []
 ## L5-normal. „За читалището“: the horo (Lottie) above the groups
-L5-normal: the heading appears after 18 slow swipes at y=2329
-REC lottie-horo-normal: FRAMES: 58 frames, 58 timestamps, 0.00–11.10 s
-MOTION horo-normal: motion +0.60 … +1.97 s after the tap (1.37 s, 11 changed frames, 58 frames in all); picks [('25', '+0.93s'), ('mid', '+1.23s'), ('75', '+1.57s'), ('end', '+1.97s')]
-L5-normal after: 233 1452 | Групи и състави | (42, 1417, 425, 1487)
+L5-normal: the heading appears after 18 slow swipes at y=2305
+REC lottie-horo-normal (emu): FRAMES: 248 recorded frames (0.00–14.20 s) → 427 frames at 30 fps
+MOTION horo-normal: motion +0.80 … +2.40 s after the tap (1.60 s, 10 changed frames of 427); picks [('25', '+1.20s'), ('mid', '+1.60s'), ('75', '+2.00s'), ('end', '+2.80s')]
+L5-normal after: 233 1457 | Групи и състави | (42, 1422, 425, 1492)
 ## L6-normal. The error state offline (a site page not loaded before)
 offline: airplane=1
-REC lottie-error-normal: FRAMES: 8 frames, 8 timestamps, 0.00–2.45 s
-MOTION error-normal: motion +0.52 … +0.52 s after the tap (0.00 s, 1 changed frames, 8 frames in all); picks [('25', '+0.52s'), ('mid', '+0.52s'), ('75', '+0.52s'), ('end', '+0.82s')]
+REC lottie-error-normal (emu): FRAMES: 215 recorded frames (0.00–9.20 s) → 277 frames at 30 fps
+MOTION error-normal: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 277); picks [('25', '+0.70s'), ('mid', '+0.70s'), ('75', '+0.70s'), ('end', '+1.10s')]
 L6-normal: text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Фотодокументална изложба" text="Архивни фотографии и документален текст в четири раздела — читалището, стопанският двор (ТКЗС), село Яворец и училището в Яворец." text="1922 Година на&#10;ос
 ## LR. Reduced motion: animator duration scale 0 — the final frame at once
 ## L1-reduced. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-reduced: FRAMES: 25 frames, 25 timestamps, 0.00–8.72 s
-MOTION search-empty-reduced reduced: first change at +0.57 s after the tap, changed frames in the first segment 2 over 0.16 s; first changed frame vs +1 s: mean diff in the changed region 11.90 → CHANGES (animates)
+REC lottie-search-empty-reduced (emu): FRAMES: 179 recorded frames (0.00–9.23 s) → 278 frames at 30 fps
+MOTION search-empty-reduced reduced: motion +0.70 … +0.97 s after the tap (0.27 s, 2 changed frames of 278) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.37s')]
 L1-reduced: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
 ## L2-reduced. Settings › Известия: a notification switched on (the bell rings)
 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
@@ -1211,36 +1227,36 @@ L1-reduced: text="Всички" text="Книги" text="Новини" text="Съ
 540 1548 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1817 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2114 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-reduced: FRAMES: 8 frames, 9 timestamps, 0.00–5.72 s
-MOTION bell-reduced reduced: first change at +0.55 s after the tap, changed frames in the first segment 2 over 0.12 s; first changed frame vs +1 s: mean diff in the changed region 46.12 → CHANGES (animates)
+REC lottie-bell-reduced (emu): FRAMES: 141 recorded frames (0.00–6.10 s) → 184 frames at 30 fps
+MOTION bell-reduced reduced: motion +1.00 … +1.17 s after the tap (0.17 s, 2 changed frames of 184) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.00s'), ('plus0.2s', '+1.20s'), ('end', '+1.57s')]
 L2-reduced after: 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 851 checked=true Новини / Нова публикация в сайта;540 1066 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1307 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-reduced. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-reduced bell before: SET
 L3-reduced bell switched off first: off
-REC lottie-event-bell-reduced: FRAMES: 9 frames, 9 timestamps, 0.00–5.68 s
-MOTION event-bell-reduced reduced: first change at +0.58 s after the tap, changed frames in the first segment 3 over 0.44 s; first changed frame vs +1 s: mean diff in the changed region 87.99 → CHANGES (animates)
+REC lottie-event-bell-reduced (emu): FRAMES: 163 recorded frames (0.00–7.18 s) → 217 frames at 30 fps
+MOTION event-bell-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 217) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s')]
 L3-reduced after: bell SET; snackbar []
 ## L4-reduced. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-reduced: FRAMES: 9 frames, 9 timestamps, 0.00–5.76 s
-MOTION want-reduced reduced: first change at +0.86 s after the tap, changed frames in the first segment 1 over 0.00 s; first changed frame vs +1 s: mean diff in the changed region 0.23 → STILL (final frame at once)
+REC lottie-want-reduced (emu): FRAMES: 158 recorded frames (0.00–7.17 s) → 216 frames at 30 fps
+MOTION want-reduced reduced: motion +0.97 … +0.97 s after the tap (0.00 s, 1 changed frames of 216) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+1.37s')]
 L4-reduced after: [checked=true selected=false bounds=[53,1198][1027,1335]]; snackbar []
 ## L5-reduced. „За читалището“: the horo (Lottie) above the groups
-L5-reduced: the heading appears after 18 slow swipes at y=2303
-REC lottie-horo-reduced: FRAMES: 58 frames, 58 timestamps, 0.00–10.89 s
-MOTION horo-reduced reduced: first change at +0.61 s after the tap, changed frames in the first segment 12 over 1.41 s; first changed frame vs +1 s: mean diff in the changed region 68.53 → CHANGES (animates)
-L5-reduced after: 233 1480 | Групи и състави | (42, 1445, 425, 1515)
+L5-reduced: the heading appears after 19 slow swipes at y=2127
+REC lottie-horo-reduced (emu): FRAMES: 243 recorded frames (0.00–14.37 s) → 432 frames at 30 fps
+MOTION horo-reduced reduced: motion +0.23 … +0.27 s after the tap (0.03 s, 2 changed frames of 432) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.23s'), ('plus0.2s', '+0.43s'), ('end', '+0.67s')]
+L5-reduced after: 233 1130 | Групи и състави | (42, 1095, 425, 1165)
 ## L9. Summary lines
-MOTION search-empty-normal: motion +0.51 … +0.51 s after the tap (0.00 s, 1 changed frames, 18 frames in all); picks [('25', '+0.51s'), ('mid', '+0.51s'), ('75', '+0.51s'), ('end', '+0.67s')]
-MOTION bell-normal: motion +0.69 … +1.54 s after the tap (0.85 s, 6 changed frames, 15 frames in all); picks [('25', '+0.77s'), ('mid', '+1.07s'), ('75', '+1.16s'), ('end', '+1.76s')]
-MOTION event-bell-normal: motion +0.55 … +0.55 s after the tap (0.00 s, 1 changed frames, 20 frames in all); picks [('25', '+0.55s'), ('mid', '+0.55s'), ('75', '+0.55s'), ('end', '+0.92s')]
-MOTION want-normal: motion +1.13 … +2.29 s after the tap (1.17 s, 6 changed frames, 17 frames in all); picks [('25', '+1.13s'), ('mid', '+1.56s'), ('75', '+1.96s'), ('end', '+2.67s')]
-MOTION horo-normal: motion +0.60 … +1.97 s after the tap (1.37 s, 11 changed frames, 58 frames in all); picks [('25', '+0.93s'), ('mid', '+1.23s'), ('75', '+1.57s'), ('end', '+1.97s')]
-MOTION error-normal: motion +0.52 … +0.52 s after the tap (0.00 s, 1 changed frames, 8 frames in all); picks [('25', '+0.52s'), ('mid', '+0.52s'), ('75', '+0.52s'), ('end', '+0.82s')]
-MOTION search-empty-reduced reduced: first change at +0.57 s after the tap, changed frames in the first segment 2 over 0.16 s; first changed frame vs +1 s: mean diff in the changed region 11.90 → CHANGES (animates)
-MOTION bell-reduced reduced: first change at +0.55 s after the tap, changed frames in the first segment 2 over 0.12 s; first changed frame vs +1 s: mean diff in the changed region 46.12 → CHANGES (animates)
-MOTION event-bell-reduced reduced: first change at +0.58 s after the tap, changed frames in the first segment 3 over 0.44 s; first changed frame vs +1 s: mean diff in the changed region 87.99 → CHANGES (animates)
-MOTION want-reduced reduced: first change at +0.86 s after the tap, changed frames in the first segment 1 over 0.00 s; first changed frame vs +1 s: mean diff in the changed region 0.23 → STILL (final frame at once)
-MOTION horo-reduced reduced: first change at +0.61 s after the tap, changed frames in the first segment 12 over 1.41 s; first changed frame vs +1 s: mean diff in the changed region 68.53 → CHANGES (animates)
+MOTION search-empty-normal: motion +0.00 … +0.03 s after the tap (0.03 s, 2 changed frames of 274); picks [('25', '+0.00s'), ('mid', '+0.00s'), ('75', '+0.00s'), ('end', '+0.43s')]
+MOTION bell-normal: motion +0.93 … +1.80 s after the tap (0.87 s, 5 changed frames of 183); picks [('25', '+1.13s'), ('mid', '+1.33s'), ('75', '+1.57s'), ('end', '+2.20s')]
+MOTION event-bell-normal: motion +1.07 … +1.27 s after the tap (0.20 s, 2 changed frames of 217); picks [('25', '+1.10s'), ('mid', '+1.17s'), ('75', '+1.20s'), ('end', '+1.67s')]
+MOTION want-normal: motion +1.27 … +2.53 s after the tap (1.27 s, 6 changed frames of 217); picks [('25', '+1.57s'), ('mid', '+1.90s'), ('75', '+2.20s'), ('end', '+2.93s')]
+MOTION horo-normal: motion +0.80 … +2.40 s after the tap (1.60 s, 10 changed frames of 427); picks [('25', '+1.20s'), ('mid', '+1.60s'), ('75', '+2.00s'), ('end', '+2.80s')]
+MOTION error-normal: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 277); picks [('25', '+0.70s'), ('mid', '+0.70s'), ('75', '+0.70s'), ('end', '+1.10s')]
+MOTION search-empty-reduced reduced: motion +0.70 … +0.97 s after the tap (0.27 s, 2 changed frames of 278) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.37s')]
+MOTION bell-reduced reduced: motion +1.00 … +1.17 s after the tap (0.17 s, 2 changed frames of 184) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.00s'), ('plus0.2s', '+1.20s'), ('end', '+1.57s')]
+MOTION event-bell-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 217) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s')]
+MOTION want-reduced reduced: motion +0.97 … +0.97 s after the tap (0.00 s, 1 changed frames of 216) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+1.37s')]
+MOTION horo-reduced reduced: motion +0.23 … +0.27 s after the tap (0.03 s, 2 changed frames of 432) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.23s'), ('plus0.2s', '+0.43s'), ('end', '+0.67s')]
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w32l_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w32l_36x app FATAL blocks: 0; ANR of the app: 0
@@ -1249,23 +1265,23 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 10 in sheets/
+contact sheets: 27 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2159 мс, последен 1696 мс | Пълно показване: медиана 2397 мс, последно 2172 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2159 мс, последен 1696 мс" text="Пълно показване: медиана 2397 мс, последно 2172 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4307', '8270']): 347 in 30 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2433 мс, последен 1798 мс | Пълно показване: медиана 2660 мс, последно 2253 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2433 мс, последен 1798 мс" text="Пълно показване: медиана 2660 мс, последно 2253 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4428', '7820']): 347 in 30 groups
      108  W/Codec2Client: query -- param skipped: index = #.
-      78  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      80  W/ColorUtils: expected specified color aspects (#:#:#:#)
       30  W/HWUI: Image decoding logging dropped!
       27  E/MediaCodec: Media Quality Service not found.
       27  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       27  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
        4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       4  W/g.chyavorec.app: Missing inline cache for void u#.u()
-       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/g.chyavorec.app: Missing inline cache for void u#.u()
        2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        2  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
@@ -1273,28 +1289,28 @@ APP W/E lines (pids ['4307', '8270']): 347 in 30 groups
        2  W/HWUI: Unknown dataspace #
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
        2  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@e#a#ef
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@a#
        2  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
        2  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#bb#d-#-#b-bf#a-#c#afddd, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#b#d#-ebd#-#-b#e#-db#abc#c#, generation=#)
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void zj#.z()(r#-map-id-#b#e#c#b#b#f#c#aca
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
-       1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@edfee#
-       1  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#bde#
-       1  E/FrameTracker: force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-contact sheets: 11 in sheets/
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#a#ae#
+       1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@e#a#f#
+contact sheets: 28 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4307', '8270']
+app pids seen: ['4428', '7820']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 11
-   skipped-frames events=11 max=61 total=429
-== Davey: 29
-   davey events=29 max=1404ms median=852ms
+== Skipped: 6
+   skipped-frames events=6 max=61 total=237
+== Davey: 19
+   davey events=19 max=1505ms median=798ms
 == NativeLink: 2
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
@@ -1317,11 +1333,11 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4557 ms
+first-install catalogue results after 4581 ms
 PALETTE now: current (under „Палитра“) [Нощ]; selected option ['Нощ']
 ## N-light. Палитра „Нощ“ (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
-OWNER night-light/home-01-top: front app; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Какво търсиш?" text="Търсенето обхваща каталога, новините, събитията и страниците на читалището." 
-OWNER night-light/home-02-scrolled: front app; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Какво търсиш?" text="Търсенето обхваща каталога, новините, събитията и страниците на читалището." 
+OWNER night-light/home-01-top: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и нез
+OWNER night-light/home-02-scrolled: front app; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Събития" text="Галерия" text="За читалището" text="Конта
 OWNER night-light/catalog-01: front app; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 14.12.2026" text="Джиан, Филип" text="налична  ·  2016 · книга · за възрастни" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="налична  ·  201
 OWNER night-light/book-01: front app; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря утре в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" 
 OWNER night-light/book-02-scrolled: front app; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря утре в 08:00" text="Година" text="Сигнатура" text="Раздел" text="Език" text="Искам да прочета" text="Библиографски данни" text="Всички" text="Вид" text="книга" text="Инвентарен номер" 
@@ -1329,7 +1345,7 @@ OWNER night-light/book-03-off-shelf: front app; text="Белият детств�
 OWNER night-light/events-01-list: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" text="Библиотека" text="Народен обичай" text="Читалище" text="18–23" text="ПТ–СР" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="след 2 дни" text="20" text="НД" 
 OWNER night-light/events-02-leaf: front app; content-desc="Петък, 18 декември 2026 г., след 2 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Коледни тържества в читалището и ДГ „Дъга“." text="Добави в календара" text="Напомни ми" text="Маршрут" content-desc="Назад" content-desc="Сподели" content-desc="Още действия" 
 OWNER night-light/settings-01-palette: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
-OWNER night-light/settings-02-scrolled: front app; text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" text="Чисто черен фон в тъмната тема — пести батерия на OLED екрани" text="Цветове от тапета" text="Цветовете на телефона, взети от тапета, вместо тези н
+OWNER night-light/settings-02-scrolled: front app; text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" text="Чисто черен фон в тъмната тема — пести батерия на OLED екрани" text="Цветове от тапета" text="Цветовете на телефона, взети от тапета, вместо тези на читалището — и в
 OWNER night-light/more-01: front app; text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Стани член" text="Заявление · 2,00 € на година" text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="ЗАНИМАНИЯ" 
 OWNER night-light/news-01: front app; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Събитие" text="Библиотека" text="СЪБИТИЕ  ·  15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="В навечерието на най-светлите празници Народно читалище „Васил Левски – 1922“ – с. Яворец, съвместно с ДГ „Дъга“ – с. Яворец, организир
 NIGHT light: FATAL(any process)=0 of the app=0 ANR=0
@@ -1343,12 +1359,12 @@ OWNER night-dark/book-03-off-shelf: front app; text="Белият детство
 OWNER night-dark/events-01-list: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" text="Библиотека" text="Народен обичай" text="Читалище" text="18–23" text="ПТ–СР" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="след 2 дни" text="20" text="НД" 
 OWNER night-dark/events-02-leaf: front app; content-desc="Петък, 18 декември 2026 г., след 2 дни" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Коледни тържества в читалището и ДГ „Дъга“." text="Добави в календара" text="Напомни ми" text="Маршрут" content-desc="Назад" content-desc="Сподели" content-desc="Още действия" 
 OWNER night-dark/settings-01-palette: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
-OWNER night-dark/settings-02-scrolled: front app; text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" text="Чисто черен фон в тъмната тема — пести батерия на OLED екрани" text="Цветове от тапета" 
+OWNER night-dark/settings-02-scrolled: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
 OWNER night-dark/more-01: front app; text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Стани член" text="Заявление · 2,00 € на година" text="Галерия" text="Снимки от сайта" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="ЗАНИМАНИЯ" 
 OWNER night-dark/news-01: front app; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Събитие" text="Библиотека" text="СЪБИТИЕ  ·  15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="В навечерието на най-светлите празници Народно читалище „Васил Левски – 1922“ – с. Яворец, съвместно с ДГ „Дъга“ – с. Яворец, организир
 NIGHT dark: FATAL(any process)=0 of the app=0 ANR=0
 OWNER night-dark-oled/settings-oled: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
-OWNER night-dark-oled/home-oled: front app; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Какво търсиш?" text="Търсенето обхваща каталога, новините, събитията и страниците на читалището." 
+OWNER night-dark-oled/home-oled: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и нез
 OWNER night-light-font200/home-01-top: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15.12.2026" text="Коледна магия в Яворец – театър, усмивки и незабравима 
 OWNER night-light-font200/settings-01-palette: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Нощ" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
@@ -1362,49 +1378,49 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 contact sheets: 6 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 3359 мс, последен 2961 мс | Пълно показване: медиана 3548 мс, последно 3548 мс | Насечени кадри по екрани | home: 0,6 % от 344 кадъра · най-бавен 1136 мс | CPU време на кадъра (без 
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 3359 мс, последен 2961 мс" text="Пълно показване: медиана 3548 мс, последно 3548 мс" text="Насечени кадри по екрани" text="home: 0,6 %
-APP W/E lines (pids ['4313', '7239', '8917', '9094', '9691']): 440 in 33 groups
-     131  W/Codec2Client: query -- param skipped: index = #.
-      93  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      38  W/HWUI: Image decoding logging dropped!
-      33  E/MediaCodec: Media Quality Service not found.
-      33  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      33  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2360 мс, последен 2360 мс | Пълно показване: медиана 2997 мс, последно 2997 мс | Насечени кадри по екрани | more: 5,1 % от 39 кадъра · най-бавен 375 мс | CPU време на кадъра (без ви
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2360 мс, последен 2360 мс" text="Пълно показване: медиана 2997 мс, последно 2997 мс" text="Насечени кадри по екрани" text="more: 5,1 %
+APP W/E lines (pids ['4209', '7103', '8849', '9014', '9591']): 473 in 29 groups
+     147  W/Codec2Client: query -- param skipped: index = #.
+     104  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      42  W/HWUI: Image decoding logging dropped!
+      37  E/MediaCodec: Media Quality Service not found.
+      37  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      37  E/g.chyavorec.app: Failed to query component interface for required system resources: #
        5  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        5  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        5  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
        5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Unknown dataspace #
        5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       5  W/HWUI: Unknown dataspace #
        5  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#aa#a#
-       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@e#b#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@eec#a#c
        3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       3  W/AMessage: failed to deliver message as target handler # is gone.
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#e
-       2  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
-       2  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#cfdcce-#ed-#-#c-f#e#bcadd#f, generation=#)
-       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
-       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void zj#.z()(r#-map-id-#b#e#c#b#b#f#c#aca
+       2  W/g.chyavorec.app: Missing inline cache for void u#.u()
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@bf#dfeb
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void zj#.l()(r#-map-id-#b#e#c#b#b#f#c#aca
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#c#be#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#df#a-#f#-#b#-#f#f-#c#d#, generation=#)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#ddf#b#
-       1  W/g.chyavorec.app: Missing inline cache for void u#.u()
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#dad#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#c#d#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#b#cdb
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@fd#
 contact sheets: 7 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4313', '7239', '8917', '9094', '9691']
+app pids seen: ['4209', '7103', '8849', '9014', '9591']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 27
-   skipped-frames events=27 max=160 total=1300
-== Davey: 62
-   davey events=62 max=1943ms median=826ms
+== Skipped: 16
+   skipped-frames events=16 max=100 total=747
+== Davey: 43
+   davey events=43 max=2106ms median=903ms
 == NativeLink: 5
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
@@ -1427,17 +1443,17 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 3930 ms
+first-install catalogue results after 4026 ms
 ## O-phone-light. Owner screenshots (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
-HOME guest: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
 OWNER phone-light/home-01-guest-top: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и нез
+HOME guest: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
 OWNER phone-light/home-02-guest-scrolled: front app; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Събития" text="Галерия" text="За читалището" text="Конта
-OWNER phone-light/home-03-gallery-section: front app; text="18–23" text="ДЕК" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="ДЕК" text="Традиционен народен обичай — Игнажден." text="НАРОДЕН ОБИЧАЙ" text="ГАЛЕРИЯ" text="Из галерията" text="Всички снимки" content-desc="Снимка 1" text="Фотодокументална изложба" text="30 снимки" content-desc="Сградата на читалището в Яворец" content-desc="Фолклорен състав при 
+OWNER phone-light/home-03-gallery-section: front app; text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="20" text="ДЕК" text="Традиционен народен обичай — Игнажден." text="НАРОДЕН ОБИЧАЙ" text="ГАЛЕРИЯ" text="Из галерията" text="Всички снимки" content-desc="Снимка 1" text="Фотодокументална изложба" text="30 снимки" content-desc="Сградата на читалищет
 THREAD article opened https://chyavorec.org/news/chetem-zaedno-madrostta-na-pokoleniyata: front app; content-desc="Четем заедно – мъдростта на поколенията" text="БИБЛИОТЕКА  ·  11 ноември 2026 г." text="Четем заедно – мъдростта на поколенията" text="НЧ „Васил Л
 OWNER phone-light/article-0-top: front app; content-desc="Четем заедно – мъдростта на поколенията" text="БИБЛИОТЕКА  ·  11 ноември 2026 г." text="Четем заедно – мъдростта на поколенията" text="НЧ „Васил Левски – 1922“ – с. Яворец се включва в инициативите, посветени на Деня на четенето и Деня на европейските автори с посланието #ReadForReal." text="На 25 ноември 2026 г. от 10:30 ч. в Народно читалище „Васил Левски – 1922
 OWNER phone-light/article-2-scrolled: front app; text="НЧ „Васил Левски – 1922“ – с. Яворец се включва в инициативите, посветени на Деня на четенето и Деня на европейските автори с посланието #ReadForReal." text="На 25 ноември 2026 г. от 10:30 ч. в Народно читалище „Васил Левски – 1922“ – с. Яворец ще се проведе литературна среща с участието на хора от третата възраст." text="Инициативата е посветена на силата на книгите, удо
-THREAD article after 2 swipes: THREAD: row y=296 (113 dp), drawn 30 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
-OWNER phone-light/article-4-scrolled: front app; text="В рамките на събитието ще се потопим в света на българската и европейската литература чрез четене на глас на любими стихотворения, разкази и откъси от литературни произведения." text="Участниците ще имат възможност да споделят своите любими автори и книги, да разкажат за произведенията, оставили следа в живота им, и да си припомнят незабравими литературни моменти." text="
+THREAD article after 2 swipes: THREAD: row y=296 (113 dp), drawn 39 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
+OWNER phone-light/article-4-scrolled: front app; text="Участниците ще имат възможност да споделят своите любими автори и книги, да разкажат за произведенията, оставили следа в живота им, и да си припомнят незабравими литературни моменти." text="Специално внимание ще бъде отделено на личните истории и спомените, свързани с книгите – онези произведения, които са вдъхновявали, учили и давали надежда през годините." text="Чрез та
 THREAD article after 4 swipes: THREAD: none found under the top bar
 OWNER phone-light/article-9-end: front app; text="Участниците ще имат възможност да споделят своите любими автори и книги, да разкажат за произведенията, оставили следа в живота им, и да си припомнят незабравими литературни моменти." text="Специално внимание ще бъде отделено на личните истории и спомените, свързани с книгите – онези произведения, които са вдъхновявали, учили и давали надежда през годините." text="Чрез та
 THREAD article at the end: THREAD: none found under the top bar
@@ -1446,55 +1462,57 @@ THREAD sitepage-history opened https://chyavorec.org/history: front app; text="�
 OWNER phone-light/sitepage-history-0-top: front app; text="Над 100 години история" text="Пазители на духа и паметта" text="Народно читалище „Васил Левски – 1922“ е едно от най-старите средища на просвета и култура в с. Яворец. Неговата история минава през две войни, периоди на прекъсване и възстановяване, доброволен труд на цяло село — и днес продължава да живее като общностен и информационен център." content-desc="Историческа сн
 OWNER phone-light/sitepage-history-2-scrolled: front app; content-desc="Историческа снимка на читалището" text="Историческа снимка на читалището" text="Читалищната сграда — архивна снимка" text="Първите читалища не били само библиотеки — техните членове обсъждали културни, стопански и обществени въпроси, важни за цялата общност." text="Из историята на читалищното дело в Яворец" text="Читалището е наречено в чест на Васил Левски — имет
 THREAD sitepage-history after 2 swipes: THREAD: row y=296 (113 dp), drawn 5 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
-OWNER phone-light/sitepage-history-4-scrolled: front app; text="Читалището е наречено в чест на Васил Левски — името, избрано от самите основатели след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Зараждането — театралният кръжец на учениците (1900 г.)" text="Идеята за читалище в Яворец се ражда сред младежта. Яворски ученици, учещи в Севлиевската гимназия, се завръщат през зимната ваканция на село 
-THREAD sitepage-history after 4 swipes: THREAD: row y=296 (113 dp), drawn 10 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
-OWNER phone-light/sitepage-history-9-end: front app; text="Днес — общностен и информационен център" text="Към днешна дата библиотеката на читалището разполага с над 7 200 тома литература. Към читалището работят „Клуб на доброволеца“, „Клуб на инвалида“, „Клуб на пенсионера“ и кръжокът „Твори и рисувай“." text="През 2010 година НЧ „Васил Левски“ печели националния проект „Глобални библиотеки – България“ — „Българските библиотеки –
-THREAD sitepage-history at the end: THREAD: row y=296 (113 dp), drawn 50 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
+OWNER phone-light/sitepage-history-4-scrolled: front app; text="Из историята на читалищното дело в Яворец" text="Читалището е наречено в чест на Васил Левски — името, избрано от самите основатели след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Зараждането — театралният кръжец на учениците (1900 г.)" text="Идеята за читалище в Яворец се ражда сред младежта. Яворски ученици, учещи в Севлиевската гим
+THREAD sitepage-history after 4 swipes: THREAD: row y=296 (113 dp), drawn 9 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
+OWNER phone-light/sitepage-history-9-end: front app; text="Годините на прехода след 1989 г. са изпитание — субсидиите намаляват, а дейността на читалището за период остава предимно библиотечна. Въпреки трудностите, общността не позволява вратите да се затворят." text="В следващите десетилетия читалището постепенно възражда и разширява дейността си отвъд библиотеката — фолклорни групи, танцов клуб и нови формати на културен живот 
+THREAD sitepage-history at the end: THREAD: row y=296 (113 dp), drawn 46 % of the width; thread colour (176, 158, 114), rest (250, 247, 242)
 THREAD sitepage-history top: THREAD: none found under the top bar (expected none at the top)
 ABOUT about opened: front app; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител на образованието, културата и народната традиция в с. Яворец 
 OWNER phone-light/about-01-hero: front app; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанска цел, пазител на образованието, културата и народната традиция в с. Яворец от 1922 година до днес." text="1922" text="Година на основаване" text="104" text
 OWNER phone-light/about-02-history: front app; text="7200+" text="Тома в библиотеката" text="2" text="Активни групи" text="ИСТОРИЯ" text="Пътят ни през годините" text="Народно читалище „Васил Левски – 1922“ е едно от най-старите средища на просвета и култура в с. Яворец. Неговата история минава през две войни, периоди на прекъсване и възстановяване, доброволен труд на цяло село — и днес продължава да живее като общностен и 
 OWNER phone-light/about-04-groups-horo: front app; content-desc="Сградата на читалището в Яворец" text="ИЗ АРХИВА" text="Фотодокументална изложба" text="Архивни фотографии и документален текст в четири раздела — читалището, стопанският двор (ТКЗС), село Яворец и училището в Яворец." text="САМОДЕЙНОСТ" text="Групи и състави" content-desc="Фолклорна група Явор — групова снимка" text="Фолклорна група „Явор“" text="Фолклорната груп
-OWNER phone-light/about-05-clubs: front app; content-desc="Спектакъл" text="Сценичен ансамбъл „Яворски хлапета“" text="Детски и младежки сценичен ансамбъл към НЧ „Васил Левски – 1922“, основан с вярата, че изкуството и сцената могат да формират характера и да вдъхновяват младите таланти на Яворец." text="ОБЩНОСТ" text="Клубове и кръжоци" text="Читалището е дом на общностния живот. Нашите клубове и кръжоци обединяват хора 
-OWNER phone-light/about-06-achievements: front app; content-desc="Кръжок Твори и рисувай" text="„Твори и рисувай“ — съвместен кръжок с ДГ „Дъга“" text="Читалището и Детска градина „Дъга“, с. Яворец работят съвместно в рамките на специален кръжок, насочен към най-малките жители на Яворец." text="Прочети цялата страница" text="УСПЕХИ" text="С какво се гордеем" text="100-годишен юбилей" text="През 2022 г. отбелязахме вековната годи
-OWNER phone-light/about-07-projects: front app; text="Сценичен ансамбъл „Яворски хлапета“" text="Изявени таланти" text="Повече от 30 деца открили любовта си към сцената, словото и изкуството — умения, останали с тях завинаги." text="Сценичен ансамбъл „Яворски хлапета“" text="Регионални участия" text="Представяне на читалището на регионални детски прегледи и общински тържества из Габровска област." text="Сценичен ансамбъл „Яв
+OWNER phone-light/about-05-clubs: front app; text="Детски и младежки сценичен ансамбъл към НЧ „Васил Левски – 1922“, основан с вярата, че изкуството и сцената могат да формират характера и да вдъхновяват младите таланти на Яворец." text="ОБЩНОСТ" text="Клубове и кръжоци" text="Читалището е дом на общностния живот. Нашите клубове и кръжоци обединяват хора от всички възрасти около общи интереси, творчество и взаимопомощ — з
+OWNER phone-light/about-06-achievements: front app; content-desc="Кръжок Твори и рисувай" text="КРЪЖОК" text="„Твори и рисувай“ — съвместен кръжок с ДГ „Дъга“" text="Читалището и Детска градина „Дъга“, с. Яворец работят съвместно в рамките на специален кръжок, насочен към най-малките жители на Яворец." text="Прочети цялата страница" text="УСПЕХИ" text="С какво се гордеем" text="100-годишен юбилей" text="През 2022 г. отбелязахме 
+OWNER phone-light/about-07-projects: front app; text="Регионални участия" text="Представяне на читалището на регионални детски прегледи и общински тържества из Габровска област." text="Сценичен ансамбъл „Яворски хлапета“" text="ПРОЕКТИ" text="Реализирани проекти" content-desc="ИТ оборудване" text="ПРОЕКТ 01 · БИБЛИОТЕКА" text="Програма „Глобални библиотеки“" text="Програма „Глоб@лни библиотеки – България“ е национална инициа
 OWNER phone-light/about-09-bottom: front app; content-desc="Проект – представяне" text="ПРОЕКТ 03 · ДИГИТАЛИЗАЦИЯ · НПВУ" text="„Изграждане на мрежа от дигитални клубове“" text="НЧ „Васил Левски – 1922“ реализира проект „Равен достъп до дигитални умения и учене през целия живот“ с регистрационен номер BG-RRP-1.024-0402-C01, финансиран от Министерство на труда и социалната политика по Националния план за…" text="МТСП · Наци
-ABOUT about: 36 swipes; sections seen: 02-history 04-groups-horo 05-clubs 06-achievements 07-projects; bottom: content-desc="Проект – представяне" text="ПРОЕКТ 03 · ДИГИТАЛИЗАЦИЯ · НПВУ" text="„Изграждане на мрежа от дигитални клубове“" text="НЧ „Васил Левски – 1922“ реализира проект „Равен достъп до дигитални умения и учене през целия живот“ с регистрационен номер BG-RRP-1.024-0402-C01, финансиран от Минист
+ABOUT about: 37 swipes; sections seen: 02-history 04-groups-horo 05-clubs 06-achievements 07-projects; bottom: content-desc="Проект – представяне" text="ПРОЕКТ 03 · ДИГИТАЛИЗАЦИЯ · НПВУ" text="„Изграждане на мрежа от дигитални клубове“" text="НЧ „Васил Левски – 1922“ реализира проект „Равен достъп до дигитални умения и учене през целия живот“ с регистрационен номер BG-RRP-1.024-0402-C01, финансиран от Минист
 OWNER phone-light/settings-01-palette-picker: front app; text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" text="Яворец" text="Яворец" text="Злато и жито" text="Левски" text="Зелено и сребро" text="Шевица" text="Червено, черно и слонова кост" text="Нощ" text="Тъмносиньо и виолетово" text="Черно (OLED)" 
 ## NB-owner. „За приложението“: the bottom with the creator logo and phdigital.eu; the link (1.2.51)
 OWNER phone-light/owner-appabout-bottom: front app; text="Новини, събития, снимки, документи и страници — направо от данните, които публикува сайтът chyavorec.org. Библиотечният каталог — от публичния каталог на системата InvLib, която библиотеката използва. Нищо не се въвежда два пъти: служителите поддържат съдържанието само в сайта и в InvLib." text="Поверителност" text="Без реклами, без проследяване, без анализ на поведението
 APPABOUT owner bottom: phdigital.eu text absent; link node [content-desc="Създател: phdigital.eu — отвори сайта"] clickable 540 2094 | Създател: phdigital.eu — отвори сайта | (63, 1914, 1017, 2274) 
-APPABOUT owner tap on the creator link @ 540 2094: front now com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity; intent: 12-16 20:34:36.705   582  1938 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://phdigital.eu/... xflg=0x4 cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10216 (sr=90 12-16 20:34:36.708  1003  1074 V WindowManagerShell: Transition requested (#17): android.os.BinderProxy@1ee1209 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act= 
+APPABOUT owner tap on the creator link @ 540 2094: front now com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity; intent: 12-16 21:07:31.519   620  1958 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://phdigital.eu/... xflg=0x4 cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10216 (sr=10 12-16 21:07:31.520  1007  1046 V WindowManagerShell: Transition requested (#17): android.os.BinderProxy@e5de3c TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act=a 
 APPABOUT owner: FATAL(any process)=0 of the app=0 ANR=0
-## O-H. The greeting at 09:00 and 14:00 (Europe/Sofia): device clock moved
-timezone → Europe/Sofia: prop Europe/Sofia; device Wed 2026-12-16 22:34 EET
-TZ: Wed 2026-12-16 22:35:01 EET; persist.sys.timezone Europe/Sofia
-device date now: Thu Dec 17 09:00:02 EET 2026
-HOME at-0900: greeting [NONE] (Sofia 09 h → expected „Добро утро…“); quick actions [ → MIXED / partial]
-OWNER phone-light/home-hello-0900: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всички, които празнуват!" text="Всички имена (7)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 104 години" content-desc="
-device date now: Thu Dec 17 14:00:02 EET 2026
-HOME at-1400: greeting [NONE] (Sofia 14 h → expected „Добър ден…“); quick actions [ → MIXED / partial]
-OWNER phone-light/home-hello-1400: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всички, които празнуват!" text="Всички имена (7)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 104 години" content-desc="
-device date now: Thu Dec 17 20:00:02 EET 2026
-HOME at-2000: greeting [NONE] (Sofia 20 h → expected „Добър вечер…“); quick actions [ → MIXED / partial]
-OWNER phone-light/home-hello-2000: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всички, които празнуват!" text="Всички имена (7)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 104 години" content-desc="
-timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-12-17 18:00 UTC
-device date now: Wed Dec 16 20:37:33 UTC 2026
+## O-H. The greeting at 09:00, 14:00 and 20:00 on 16 Dec (Europe/Sofia; run 1 used 17 Dec, a name day — the greeting gives way to it by design): device clock moved
+timezone → Europe/Sofia: prop Europe/Sofia; device Wed 2026-12-16 23:07 EET
+TZ: Wed 2026-12-16 23:07:55 EET; persist.sys.timezone Europe/Sofia
+device date now: Wed Dec 16 09:00:02 EET 2026
+OWNER phone-light/home-hello-0900: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" text="Няма интернет връзка. Показваме последно наличните данни." text="Последна синхронизация: току-що" content-desc="Последни но
+HOME at-0900: greeting [text="Добро утро"] (Sofia 09 h → expected „Добро утро…“); quick actions [ → MIXED / partial]
+device date now: Wed Dec 16 14:00:02 EET 2026
+OWNER phone-light/home-hello-1400: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незаб
+HOME at-1400: greeting [text="Добър ден"] (Sofia 14 h → expected „Добър ден…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+device date now: Wed Dec 16 20:00:02 EET 2026
+OWNER phone-light/home-hello-2000: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 20 ноември 2026 г." text="Деня на християнското семейство" text="Събития"
+HOME at-2000: greeting [text="Добър вечер"] (Sofia 20 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-12-16 18:01 UTC
+device date now: Wed Dec 16 21:11:18 UTC 2026
 ## O-R. The reader signed in (devDebug of 0690d960, demo sign-in DEMO-0001)
 installed: devDebug 1.2.51 0690d96 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.51-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 3372 ms
+first-install catalogue results after 3097 ms
 LOGIN try 1: card field OK
 LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1943 enabled=true class=android.view.View bounds=(63, 1875, 1017, 2012); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1917][586,1970]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
 MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
-HOME reader: greeting [text="Добър вечер, Демо"] (Sofia 22 h → expected „Добър вечер…“); quick actions [ → MIXED / partial]
 OWNER phone-light-reader/home-04-reader-top (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="По
+HOME reader: greeting [text="Добър вечер, Демо"] (Sofia 23 h → expected „Добър вечер…“); quick actions [ → MIXED / partial]
+OWNER phone-light-reader/home-05b-reader-quick-actions (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="По
 OWNER phone-light-reader/home-05-reader-scrolled (emulator screenshot): front app; content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мчк Марин" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, 
-HOME reader-dark: greeting [text="Добър вечер, Демо"] (Sofia 22 h → expected „Добър вечер…“); quick actions [ → MIXED / partial]
 OWNER phone-dark-reader/home-06-reader-top-dark (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мч
+HOME reader-dark: greeting [text="Добър вечер, Демо"] (Sofia 23 h → expected „Добър вечер…“); quick actions [ → MIXED / partial]
+OWNER phone-dark-reader/home-07-reader-quick-actions-dark (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="16 декември 2026 г. · Св. прор. Агей. Св. мч
 ## NQ-reader. Quick actions on Начало → where they lead (1.2.51)
-QA reader gallery photo @ 352 1314 → content-desc="Снимка 1 от 30" content-desc="Затвори" text="1 / 30" content-desc="Сподели" content-desc="Отвори в сайта" ; text="1 / 30"
+QA reader gallery photo @ 352 1002 → content-desc="Снимка 1 от 30" content-desc="Затвори" text="1 / 30" content-desc="Сподели" content-desc="Отвори в сайта" ; text="1 / 30"
 QA reader „Всички снимки“ → text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
 QA reader: FATAL(any process)=0 of the app=0 ANR=0
 OWNER: FATAL(any process)=0 of the app=0 ANR=0
@@ -1509,50 +1527,146 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 contact sheets: 8 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2092 мс, последен 3293 мс | Пълно показване: медиана 2340 мс, последно 3540 мс | Топъл старт · 4 | Първи кадър: медиана 369 мс, последен 601 мс | Насечени кадри по екрани | more: 9,
-DIAG SCREEN (scrolled): text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2092 мс, последен 3293 мс" text="Пълно показване: медиана 2340 мс, последно 3540 мс" text="Топъл старт · 4" text="Първи кадър: медиана 369 мс, последен 601 мс" text="Насечени кадри по екрани" text="more: 9,6 % от 73 кадъра · най-бавен 251 мс" text="CPU време на кадъра (без видеокартата): средно 213 мс, най-бавен 607 мс" text="news: 6,7 % от 30 кадъра · най-бавен 563 мс" text="CPU време на кадъра (без видеокартата): средно 335 мс, най-бавен 928 мс" text="onboarding: 2,2 % от 46 кадъра · най-бавен 690 мс" text="CPU време на кадъра (без видеокартата): средно 450 мс, най-бавен 1314 мс" text="abo
-APP W/E lines (pids ['4143', '9005', '9346', '9688', '10075', '10334', '11264', '11579']): 1421 in 139 groups
-     370  W/Codec2Client: query -- param skipped: index = #.
-     257  W/ColorUtils: expected specified color aspects (#:#:#:#)
-     108  W/HWUI: Image decoding logging dropped!
-      93  E/MediaCodec: Media Quality Service not found.
-      93  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 5 | Първи кадър: медиана 2674 мс, последен 2270 мс | Пълно показване: медиана 3226 мс, последно 2979 мс | Топъл старт · 4 | Първи кадър: медиана 440 мс, последен 471 мс | Насечени кадри по екрани | more: 5,
+DIAG SCREEN (scrolled): text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 5" text="Първи кадър: медиана 2674 мс, последен 2270 мс" text="Пълно показване: медиана 3226 мс, последно 2979 мс" text="Топъл старт · 4" text="Първи кадър: медиана 440 мс, последен 471 мс" text="Насечени кадри по екрани" text="more: 5,5 % от 73 кадъра · най-бавен 248 мс" text="CPU време на кадъра (без видеокартата): средно 225 мс, най-бавен 607 мс" text="about: 3,8 % от 52 кадъра · най-бавен 189 мс" text="CPU време на кадъра (без видеокартата): средно 212 мс, най-бавен 360 мс" text="article: 1,0 % от 196 кадъра · най-бавен 452 мс" text="CPU време на кадъра (без видеокартата): средно 235 мс, най-бавен 715 мс" text="home:
+APP W/E lines (pids ['4087', '9183', '9764', '10161', '10640', '10892', '11938', '12331']): 1421 in 138 groups
+     376  W/Codec2Client: query -- param skipped: index = #.
+     267  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     111  W/HWUI: Image decoding logging dropped!
+      94  E/MediaCodec: Media Quality Service not found.
+      94  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       66  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      20  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-      15  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-      15  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      28  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      16  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      16  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      16  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
       11  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
       11  W/HWUI: Unknown dataspace #
-       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       9  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
        8  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        8  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        8  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
        8  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-       7  W/AMessage: failed to deliver message as target handler # is gone.
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
        6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#ca#f#
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#ad#a#
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#
+       5  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
        4  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
        4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
 contact sheets: 9 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4143', '9005', '9346', '9688', '10075']
+app pids seen: ['4087', '9183', '9764', '10161', '10640']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 17
-   skipped-frames events=17 max=135 total=817
-== Davey: 36
-   davey events=36 max=2496ms median=932ms
+== Skipped: 19
+   skipped-frames events=19 max=118 total=990
+== Davey: 38
+   davey events=38 max=2429ms median=936ms
 == NativeLink: 8
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w32r_36x
+
+```
+part w32r_36x; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+installed:  versionCode=2001100 minSdk=26 targetSdk=37  versionName=1.2.51 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed: devDebug 1.2.51 0690d96 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key);  versionCode=1 minSdk=26 targetSdk=37  versionName=1.2.51-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 4706 ms
+LOGIN try 1: card field OK
+LOGIN: remember-me CHECKSTATE 'Запомни ме': checked=true (node itself/ancestor, clickable=true); the sign-in BUTTON: 540 1943 enabled=true class=android.view.View bounds=(63, 1875, 1017, 2012); all 'Вход' nodes: class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[495,1917][586,1970]"|class="android.widget.TextView" text="Вход" content-desc="" checkable="false" checked="false" clickable="false" selected="false" bounds="[148,177][261,247]"|
+MY after the sign-in: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛ
+OWNER phone-light-reader/home-04-reader-top (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро, Демо" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всички, които празнуват!" text="Всички имена (7)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 10
+HOME reader: greeting [text="Добро утро, Демо"] (Sofia 07 h → expected „Добро утро…“); quick actions [Моите книги / Читателска карта / Искам да прочета / Контакти → READER set]
+OWNER phone-light-reader/home-05-reader-quick-actions (emulator screenshot): front app; text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 104 години" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." 
+## NQ-reader. Quick actions on Начало → where they lead (1.2.51)
+QA reader „Контакти“ @ 914 1510 → front app; back arrow yes; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалищ
+QA reader „Моите книги“ @ 166 1830 → front app; back arrow yes; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" 
+QA reader „Читателска карта“ @ 415 1613 → front app; back arrow yes; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Демо Читател" text="Читателски № DEMO-0001" text="Актив
+QA reader „Искам да прочета“ @ 664 1537 → front app; back arrow yes; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет
+QA reader gallery photo @ 352 1243 → content-desc="Снимка 1 от 30" content-desc="Затвори" text="1 / 30" content-desc="Сподели" content-desc="Отвори в сайта" ; text="1 / 30"
+QA reader „Всички снимки“ → text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
+QA reader: FATAL(any process)=0 of the app=0 ANR=0
+OWNER phone-dark-reader/home-06-reader-top-dark (emulator screenshot): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добро утро, Демо" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всички, които празнуват!" text="Всички имена (7)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" text="На този ден · 1922 г." text="Възстановяване и официално у
+HOME reader-dark: greeting [text="Добро утро, Демо"] (Sofia 07 h → expected „Добро утро…“); quick actions [Моите книги / Читателска карта / Искам да прочета / Контакти → READER set]
+OWNER phone-dark-reader/home-07-reader-quick-actions-dark (emulator screenshot): front app; text="На този ден · 1922 г." text="Възстановяване и официално учредяване" text="Преди 104 години" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." 
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w32r_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w32r_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 4 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1554 мс, последен 1554 мс | Пълно показване: медиана 1554 мс, последно 1554 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1554 мс, последен 1554 мс" text="Пълно показване: медиана 1554 мс, последно 1554 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4130', '8853', '9297', '9496']): 631 in 127 groups
+     128  W/Codec2Client: query -- param skipped: index = #.
+      89  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      38  W/HWUI: Image decoding logging dropped!
+      32  E/MediaCodec: Media Quality Service not found.
+      32  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       4  W/HWUI: Unknown dataspace #
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       3  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       3  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       3  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+contact sheets: 5 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['9496']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=37 total=69
+== Davey: 7
+   davey events=7 max=1026ms median=849ms
+== NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
 ```
@@ -1574,91 +1688,91 @@ HELPER installed: package:org.pc.helper
 DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 1750 ms
+first-install catalogue results after 1757 ms
 HOME splash-ready: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
 ## S-light-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-light-1x: FRAMES: 52 frames, 52 timestamps, 0.00–8.97 s
-S-light-1x launch: Status: ok TotalTime: 1331 WaitTime: 1346 
+REC splash-light-1x: FRAMES: 57 recorded frames (0.00–9.00 s) → 91 frames at 10 fps
+S-light-1x launch: Status: ok TotalTime: 1247 WaitTime: 1272 
 S-light-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-light-1x: 52 frames; splash-like frames 8–17 (1.27 s on screen); the exit from 3.60 s; frames in the 320 ms flight window: 5; luminance there [240, 240, 172, 171, 186]; FLASH: none
-SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5186 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5186 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 121, 5186 px)] | 3-75pct@+0.226s [bg 247, DARK icons (mean 121, 5185 px)] | 4-landed@+0.304s [bg 247, DARK icons (mean 121, 5185 px)] | 5-after@+0.905s [bg 247, DARK icons (mean 121, 5190 px)]
+SPLASH splash-light-1x: 91 frames; splash-like frames 23–34 (1.10 s on screen); the exit from 3.40 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 172, 170, 170, 170, 181, 181]; FLASH: none
+SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5220 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5220 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 121, 5220 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 121, 5220 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 121, 5220 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 121, 5225 px)]
 S-light-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-light-5x: FRAMES: 27 frames, 105 timestamps, 0.00–16.86 s
-S-light-5x launch: Status: ok TotalTime: 1647 WaitTime: 1653 
+REC splash-light-5x: FRAMES: 114 recorded frames (0.00–16.89 s) → 170 frames at 10 fps
+S-light-5x launch: Status: ok TotalTime: 1479 WaitTime: 1491 
 S-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-light-5x: no splash-like frame found (27 frames); luminance [141, 141, 141, 141, 141, 141, 215, 183, 188]
+SPLASH splash-light-5x: 170 frames; splash-like frames 42–43 (0.10 s on screen); the exit from 4.30 s; frames in the 1600 ms flight window: 21; luminance there [238, 238, 223, 224, 208, 208, 208, 208, 188, 187, 187, 187, 187, 187, 187, 187, 187, 187, 187, 187, 187]; FLASH: none
+SPLASH splash-light-5x picks: 0-splash@+0.000s [bg 200, LIGHT icons (mean 252, 3455 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 197, 4093 px)] | 2-50pct@+0.800s [bg 247, no icons found] | 3-75pct@+1.200s [bg 247, no icons found] | 4-landed@+1.600s [bg 247, no icons found] | 5-after@+2.200s [bg 247, no icons found]
 S-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-1x-b. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-light-1x-b: FRAMES: 45 frames, 56 timestamps, 0.00–8.89 s
-S-light-1x-b launch: Status: ok TotalTime: 1263 WaitTime: 1268 
+REC splash-light-1x-b: FRAMES: 56 recorded frames (0.00–8.84 s) → 89 frames at 10 fps
+S-light-1x-b launch: Status: ok TotalTime: 1606 WaitTime: 1613 
 S-light-1x-b then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-light-1x-b: 45 frames; splash-like frames 8–15 (0.90 s on screen); the exit from 3.34 s; frames in the 320 ms flight window: 6; luminance there [240, 240, 172, 170, 187, 187]; FLASH: none
-SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5113 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5113 px)] | 2-50pct@+0.125s [bg 247, DARK icons (mean 121, 5119 px)] | 3-75pct@+0.232s [bg 247, DARK icons (mean 121, 5119 px)] | 4-landed@+0.232s [bg 247, DARK icons (mean 121, 5119 px)] | 5-after@+0.865s [bg 247, DARK icons (mean 120, 5127 px)]
+SPLASH splash-light-1x-b: 89 frames; splash-like frames 23–37 (1.40 s on screen); the exit from 3.70 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 172, 172, 170, 177, 177, 182]; FLASH: none
+SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5109 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5109 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 121, 5109 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 121, 5109 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 121, 5109 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 121, 5113 px)]
 S-light-1x-b: FATAL(any process)=0 of the app=0 ANR=0
 ## S-D. Dark theme
 THEME (in-app, API 26) → yes
 ## S-dark-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-dark-1x: FRAMES: 57 frames, 57 timestamps, 0.00–8.88 s
-S-dark-1x launch: Status: ok TotalTime: 1348 WaitTime: 1391 
+REC splash-dark-1x: FRAMES: 57 recorded frames (0.00–8.94 s) → 91 frames at 10 fps
+S-dark-1x launch: Status: ok TotalTime: 1363 WaitTime: 1383 
 S-dark-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-1x: 57 frames; splash-like frames 8–16 (1.02 s on screen); the exit from 3.33 s; frames in the 320 ms flight window: 5; luminance there [240, 240, 52, 34, 50]; FLASH: none
-SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 247, no icons found] | 1-25pct@+0.000s [bg 247, no icons found] | 2-50pct@+0.000s [bg 247, no icons found] | 3-75pct@+0.000s [bg 247, no icons found] | 4-landed@+0.365s [bg 19, LIGHT icons (mean 198, 6128 px)] | 5-after@+0.804s [bg 19, LIGHT icons (mean 198, 6116 px)]
+SPLASH splash-dark-1x: 91 frames; splash-like frames 23–34 (1.10 s on screen); the exit from 3.40 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 31, 31, 34, 34, 51, 53]; FLASH: none
+SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 247, no icons found] | 1-25pct@+0.000s [bg 247, no icons found] | 2-50pct@+0.100s [bg 19, LIGHT icons (mean 198, 5834 px)] | 3-75pct@+0.200s [bg 19, LIGHT icons (mean 198, 5834 px)] | 4-landed@+0.300s [bg 19, LIGHT icons (mean 197, 5872 px)] | 5-after@+0.900s [bg 19, LIGHT icons (mean 198, 5837 px)]
 S-dark-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-dark-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-dark-5x: FRAMES: 115 frames, 115 timestamps, 0.00–16.92 s
-S-dark-5x launch: Status: ok TotalTime: 1621 WaitTime: 1639 
+REC splash-dark-5x: FRAMES: 114 recorded frames (0.00–16.85 s) → 170 frames at 10 fps
+S-dark-5x launch: Status: ok TotalTime: 1556 WaitTime: 1569 
 S-dark-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-5x: 115 frames; splash-like frames 20–22 (0.27 s on screen); the exit from 4.45 s; frames in the 1600 ms flight window: 15; luminance there [239, 188, 139, 139, 51, 51, 51, 52, 52, 52, 53, 53, 53, 53, 53]; FLASH: none
-SPLASH splash-dark-5x picks: 0-splash@+0.000s [bg 200, LIGHT icons (mean 252, 3536 px)] | 1-25pct@+0.352s [bg 133, LIGHT icons (mean 221, 8846 px)] | 2-50pct@+0.610s [bg 19, LIGHT icons (mean 198, 6131 px)] | 3-75pct@+0.969s [bg 19, LIGHT icons (mean 204, 5864 px)] | 4-landed@+1.542s [bg 19, LIGHT icons (mean 201, 6016 px)] | 5-after@+2.179s [bg 19, LIGHT icons (mean 194, 6401 px)]
+SPLASH splash-dark-5x: no splash-like frame found (170 frames); luminance [141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 209, 226, 231, 162, 36, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 53, 52, 50, 45, 41, 40, 42, 43, 44, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45, 45]
 S-dark-5x: FATAL(any process)=0 of the app=0 ANR=0
 THEME (in-app, API 26) → no
 ## S-link-kontakti-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-link-kontakti-1x: FRAMES: 39 frames, 39 timestamps, 0.00–5.83 s
-S-link-kontakti-1x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1305 TotalTime: 130
+REC splash-link-kontakti-1x: FRAMES: 33 recorded frames (0.00–5.55 s) → 56 frames at 10 fps
+S-link-kontakti-1x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1394 TotalTime: 139
 S-link-kontakti-1x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: 
-SPLASH splash-link-kontakti-1x: 39 frames; splash-like frames 11–18 (1.00 s on screen); the exit from 3.33 s; frames in the 320 ms flight window: 5; luminance there [240, 235, 235, 236, 237]; FLASH: none
-SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5215 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5215 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 121, 5215 px)] | 3-75pct@+0.181s [bg 247, DARK icons (mean 121, 5215 px)] | 4-landed@+0.253s [bg 247, DARK icons (mean 121, 5215 px)] | 5-after@+0.887s [bg 247, DARK icons (mean 121, 5215 px)]
+SPLASH splash-link-kontakti-1x: 56 frames; splash-like frames 23–35 (1.20 s on screen); the exit from 3.50 s; frames in the 320 ms flight window: 8; luminance there [240, 240, 235, 235, 237, 237, 237, 237]; FLASH: none
+SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5071 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5071 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 121, 5071 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 121, 5071 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 121, 5071 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 121, 5071 px)]
 S-link-kontakti-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-kontakti-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-link-kontakti-5x: FRAMES: 34 frames, 52 timestamps, 0.00–15.55 s
-S-link-kontakti-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1429 TotalTime: 142
+REC splash-link-kontakti-5x: FRAMES: 65 recorded frames (0.00–15.50 s) → 156 frames at 10 fps
+S-link-kontakti-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1355 TotalTime: 135
 S-link-kontakti-5x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: 
-SPLASH splash-link-kontakti-5x: no splash-like frame found (34 frames); luminance [141, 141, 141, 141, 141, 184, 230, 233, 232, 232, 232, 232]
+SPLASH splash-link-kontakti-5x: no splash-like frame found (156 frames); luminance [141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 194, 209, 229, 237, 237, 236, 239, 235, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 232, 231]
 S-link-kontakti-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-events-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-link-events-5x: FRAMES: 71 frames, 79 timestamps, 0.00–15.59 s
-S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1397 TotalTime: 1397 WaitTime: 14
+REC splash-link-events-5x: FRAMES: 73 recorded frames (0.00–15.61 s) → 157 frames at 10 fps
+S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok Activity: org.chyavorec.app/.MainActivity ThisTime: 1597 TotalTime: 1597 WaitTime: 16
 S-link-events-5x then: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; bars: 
-SPLASH splash-link-events-5x: 71 frames; splash-like frames 21–22 (0.12 s on screen); the exit from 4.38 s; frames in the 1600 ms flight window: 14; luminance there [238, 236, 234, 234, 234, 234, 234, 234, 234, 234, 235, 235, 234, 232]; FLASH: none
-SPLASH splash-link-events-5x picks: 0-splash@+0.000s [bg 200, LIGHT icons (mean 252, 3476 px)] | 1-25pct@+0.327s [bg 247, DARK icons (mean 199, 19256 px)] | 2-50pct@+0.722s [bg 247, no icons found] | 3-75pct@+1.071s [bg 247, no icons found] | 4-landed@+1.486s [bg 247, no icons found] | 5-after@+2.078s [bg 247, no icons found]
+SPLASH splash-link-events-5x: 157 frames; splash-like frames 42–43 (0.10 s on screen); the exit from 4.30 s; frames in the 1600 ms flight window: 21; luminance there [233, 233, 237, 236, 236, 236, 234, 234, 234, 234, 234, 234, 234, 234, 234, 235, 234, 234, 232, 232, 229]; FLASH: none
+SPLASH splash-link-events-5x picks: 0-splash@+0.000s [bg 149, LIGHT icons (mean 246, 4269 px)] | 1-25pct@+0.400s [bg 200, LIGHT icons (mean 252, 3363 px)] | 2-50pct@+0.800s [bg 247, no icons found] | 3-75pct@+1.200s [bg 247, no icons found] | 4-landed@+1.600s [bg 247, no icons found] | 5-after@+2.200s [bg 247, no icons found]
 S-link-events-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-R. Reduced motion
-REC splash-reduced: FRAMES: 16 frames, 16 timestamps, 0.00–3.55 s
-SPLASH splash-reduced: 16 frames; splash-like frames 3–9 (0.87 s on screen); the exit from 2.58 s; frames in the 320 ms flight window: 5; luminance there [235, 234, 227, 169, 169]; FLASH: none
-SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 121, 5074 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 121, 5074 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 121, 5074 px)] | 3-75pct@+0.212s [bg 247, DARK icons (mean 121, 5079 px)] | 4-landed@+0.212s [bg 247, DARK icons (mean 121, 5079 px)] | 5-after@+0.853s [bg 247, DARK icons (mean 121, 5079 px)]
+REC splash-reduced: FRAMES: 15 recorded frames (0.00–3.49 s) → 36 frames at 10 fps
+SPLASH splash-reduced: 36 frames; splash-like frames 16–26 (1.00 s on screen); the exit from 2.60 s; frames in the 320 ms flight window: 8; luminance there [234, 234, 227, 227, 227, 169, 169, 169]; FLASH: none
+SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 120, 5066 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 120, 5066 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 120, 5071 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 120, 5071 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 120, 5071 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 120, 5071 px)]
 S-R: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE on: low_power=1; mIsPowered=false mLowPowerModeEnabled=true 
 ## S-powersave-1x. Cold start with the screen recorded (1.2.51, API 26, animator scale 1, night no)
-REC splash-powersave-1x: FRAMES: 22 frames, 22 timestamps, 0.00–4.46 s
-S-powersave-1x launch: Status: ok TotalTime: 911 WaitTime: 921 
+REC splash-powersave-1x: FRAMES: 23 recorded frames (0.00–4.60 s) → 47 frames at 10 fps
+S-powersave-1x launch: Status: ok TotalTime: 944 WaitTime: 953 
 S-powersave-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-1x: 22 frames; splash-like frames 3–8 (0.76 s on screen); the exit from 2.47 s; frames in the 320 ms flight window: 3; luminance there [227, 224, 165]; FLASH: none
-SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 1-25pct@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 2-50pct@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 3-75pct@+0.196s [bg 76, LIGHT icons (mean 210, 5017 px)] | 4-landed@+0.196s [bg 76, LIGHT icons (mean 210, 5017 px)] | 5-after@+0.843s [bg 76, LIGHT icons (mean 210, 5017 px)]
+SPLASH splash-powersave-1x: 47 frames; splash-like frames 17–26 (0.90 s on screen); the exit from 2.60 s; frames in the 320 ms flight window: 8; luminance there [227, 227, 224, 224, 165, 165, 164, 164]; FLASH: none
+SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5008 px)] | 1-25pct@+0.000s [bg 76, LIGHT icons (mean 210, 5008 px)] | 2-50pct@+0.100s [bg 76, LIGHT icons (mean 210, 5008 px)] | 3-75pct@+0.200s [bg 76, LIGHT icons (mean 210, 5008 px)] | 4-landed@+0.300s [bg 76, LIGHT icons (mean 210, 5008 px)] | 5-after@+0.900s [bg 76, LIGHT icons (mean 210, 5008 px)]
 S-powersave-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-powersave-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-powersave-5x: FRAMES: 45 frames, 82 timestamps, 0.00–13.32 s
-S-powersave-5x launch: Status: ok TotalTime: 855 WaitTime: 868 
+REC splash-powersave-5x: FRAMES: 86 recorded frames (0.00–13.86 s) → 139 frames at 10 fps
+S-powersave-5x launch: Status: ok TotalTime: 965 WaitTime: 988 
 S-powersave-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-5x: 45 frames; splash-like frames 3–8 (0.70 s on screen); the exit from 2.45 s; frames in the 1600 ms flight window: 14; luminance there [227, 227, 224, 166, 166, 166, 165, 176, 182, 182, 181, 181, 181, 180]; FLASH: none
-SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5017 px)] | 1-25pct@+0.158s [bg 76, LIGHT icons (mean 210, 5017 px)] | 2-50pct@+0.774s [bg 76, LIGHT icons (mean 210, 5017 px)] | 3-75pct@+1.178s [bg 76, LIGHT icons (mean 210, 5017 px)] | 4-landed@+1.593s [bg 76, LIGHT icons (mean 210, 5017 px)] | 5-after@+2.134s [bg 76, LIGHT icons (mean 210, 5017 px)]
+SPLASH splash-powersave-5x: 139 frames; splash-like frames 17–27 (1.00 s on screen); the exit from 2.70 s; frames in the 1600 ms flight window: 21; luminance there [227, 227, 224, 224, 166, 166, 165, 170, 170, 181, 183, 183, 182, 182, 181, 181, 181, 181, 180, 180, 180]; FLASH: none
+SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 76, LIGHT icons (mean 210, 5008 px)] | 1-25pct@+0.400s [bg 76, LIGHT icons (mean 210, 5008 px)] | 2-50pct@+0.800s [bg 76, LIGHT icons (mean 210, 5008 px)] | 3-75pct@+1.200s [bg 76, LIGHT icons (mean 210, 5008 px)] | 4-landed@+1.600s [bg 76, LIGHT icons (mean 210, 5008 px)] | 5-after@+2.200s [bg 76, LIGHT icons (mean 210, 5008 px)]
 S-powersave-5x: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE off: low_power=0; mIsPowered=true mLowPowerModeEnabled=false 
 ## S-night-light-5x. Cold start with the screen recorded (1.2.51, API 26, animator scale 5, night no)
-REC splash-night-light-5x: FRAMES: 115 frames, 115 timestamps, 0.00–16.83 s
-S-night-light-5x launch: Status: ok TotalTime: 1311 WaitTime: 1326 
+REC splash-night-light-5x: FRAMES: 115 recorded frames (0.00–16.82 s) → 169 frames at 10 fps
+S-night-light-5x launch: Status: ok TotalTime: 1298 WaitTime: 1304 
 S-night-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-night-light-5x: no splash-like frame found (115 frames); luminance [141, 141, 141, 141, 141, 141, 192, 194, 189, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 185, 178, 174, 175, 176, 176, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177]
+SPLASH splash-night-light-5x: no splash-like frame found (169 frames); luminance [141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 141, 143, 200, 200, 202, 190, 189, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 188, 184, 182, 175, 174, 175, 175, 176, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177]
 S-night-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w32s_26 (API 26, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
@@ -1668,29 +1782,27 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 14 in sheets/
+contact sheets: 19 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 17 | Първи кадър: медиана 1098 мс, последен 1076 мс | Пълно показване: медиана 1378 мс, последно 1378 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 17" text="Първи кадър: медиана 1098 мс, последен 1076 мс" text="Пълно показване: медиана 1378 мс, последно 1378 мс" text="Няма записани грешки." content-desc="Назад
-APP W/E lines (pids ['4912', '5980', '6094', '6253', '6488', '6780', '7268', '7405', '7634', '8183', '8327', '8558', '8810', '9057', '9214', '9394', '9905']): 79 in 8 groups
-      21  E/eglCodecCommon: glUtilsParamSize: unknow param #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 17 | Първи кадър: медиана 1202 мс, последен 1152 мс | Пълно показване: медиана 1527 мс, последно 1595 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 17" text="Първи кадър: медиана 1202 мс, последен 1152 мс" text="Пълно показване: медиана 1527 мс, последно 1595 мс" text="Няма записани грешки." content-desc="Назад
+APP W/E lines (pids ['5334', '6148', '6261', '6480', '6736', '7049', '7539', '7683', '7902', '8451', '8589', '8816', '9084', '9321', '9475', '9660', '10177']): 75 in 6 groups
+      19  E/eglCodecCommon: glUtilsParamSize: unknow param #
       17  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
       17  E/ResourceType: Style contains key with bad entry: #
       17  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        4  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#f#a#-#d-#-a#-#d#ad#f#e#, generation=#)
-       1  W/zygote64: Long wait of #.#ms for Thread[#,tid=#,Native,Thread*=#,peer=#,"Jit thread pool worker thread #"] suspension!
-       1  W/zygote64: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void sun.nio.fs.UnixFileSystem.<init>(sun
-contact sheets: 15 in sheets/
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#c#a#-ba#-#bc-#-a#c#a#, generation=#)
+contact sheets: 20 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4912', '5980', '6094', '6253', '6488', '6780', '7268', '7405', '7634', '8183', '8327', '8558', '8810', '9057', '9214', '9394', '9905']
+app pids seen: ['5334', '6148', '6261', '6480', '6736', '7049', '7539', '7683', '7902', '8451', '8589', '8816', '9084', '9321', '9475', '9660', '10177']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 16
-   skipped-frames events=16 max=55 total=644
+== Skipped: 18
+   skipped-frames events=18 max=59 total=751
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
@@ -1702,7 +1814,7 @@ CRASHES: 0 block(s)  → crashes.txt
 ```
 part w32s_33; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
 base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15982 MB RAM
 android 13 sdk 33; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
@@ -1713,91 +1825,92 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 3224 ms
-HOME splash-ready: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+first-install catalogue results after 4042 ms
+HOME splash-ready: greeting [text="Добър вечер"] (Sofia 23 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
 ## S-light-1x. Cold start with the screen recorded (1.2.51, API 33, animator scale 1, night no)
-REC splash-light-1x: FRAMES: 24 frames, 49 timestamps, 0.00–6.96 s
-S-light-1x launch: Status: ok LaunchState: COLD TotalTime: 3194 WaitTime: 3196 
+REC splash-light-1x: FRAMES: 22 recorded frames (0.00–4.61 s) → 47 frames at 10 fps
+S-light-1x launch: Status: ok LaunchState: COLD TotalTime: 4952 WaitTime: 4954 
 S-light-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-light-1x: 24 frames; splash-like frames 8–23 (1.36 s on screen); the exit from 3.62 s; frames in the 320 ms flight window: 1; luminance there [240]; FLASH: none
-SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 117, 1002 px)]
+SPLASH splash-light-1x: 47 frames; splash-like frames 32–46 (1.40 s on screen); the exit from 4.60 s; frames in the 320 ms flight window: 2; luminance there [240, 240]; FLASH: none
+SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 112, 1150 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 112, 1150 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 112, 1150 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 112, 1150 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 112, 1150 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 112, 1150 px)]
 S-light-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-5x. Cold start with the screen recorded (1.2.51, API 33, animator scale 5, night no)
-REC splash-light-5x: FRAMES: 69 frames, 84 timestamps, 0.00–14.82 s
-S-light-5x launch: Status: ok LaunchState: COLD TotalTime: 3555 WaitTime: 3556 
+REC splash-light-5x: FRAMES: 37 recorded frames (0.00–10.17 s) → 113 frames at 10 fps
+S-light-5x launch: Status: ok LaunchState: COLD TotalTime: 5682 WaitTime: 5687 
 S-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-light-5x: 69 frames; splash-like frames 12–48 (5.50 s on screen); the exit from 8.76 s; frames in the 1600 ms flight window: 9; luminance there [240, 230, 206, 197, 197, 193, 193, 193, 193]; FLASH: none
-SPLASH splash-light-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 119, 992 px)] | 1-25pct@+0.225s [bg 247, DARK icons (mean 119, 992 px)] | 2-50pct@+0.589s [bg 247, DARK icons (mean 119, 992 px)] | 3-75pct@+1.153s [bg 247, DARK icons (mean 118, 997 px)] | 4-landed@+1.595s [bg 247, DARK icons (mean 118, 997 px)] | 5-after@+2.050s [bg 247, DARK icons (mean 119, 991 px)]
+SPLASH splash-light-5x: 113 frames; splash-like frames 33–112 (7.90 s on screen); the exit from 11.20 s; frames in the 1600 ms flight window: 2; luminance there [242, 242]; FLASH: none
+SPLASH splash-light-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 112, 1148 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 112, 1148 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 112, 1148 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 112, 1148 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 112, 1148 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 112, 1148 px)]
 S-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-1x-b. Cold start with the screen recorded (1.2.51, API 33, animator scale 1, night no)
-REC splash-light-1x-b: FRAMES: 16 frames, 47 timestamps, 0.00–7.12 s
-S-light-1x-b launch: Status: ok LaunchState: COLD TotalTime: 2679 WaitTime: 2686 
+REC splash-light-1x-b: FRAMES: 22 recorded frames (0.00–4.42 s) → 45 frames at 10 fps
+S-light-1x-b launch: Status: ok LaunchState: COLD TotalTime: 4401 WaitTime: 4404 
 S-light-1x-b then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-light-1x-b: 16 frames; splash-like frames 9–15 (0.41 s on screen); the exit from 2.91 s; frames in the 320 ms flight window: 2; luminance there [240, 240]; FLASH: none
-SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 117, 1002 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 117, 1002 px)]
+SPLASH splash-light-1x-b: 45 frames; splash-like frames 30–44 (1.40 s on screen); the exit from 4.40 s; frames in the 320 ms flight window: 1; luminance there [240]; FLASH: none
+SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 113, 1140 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 113, 1140 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 113, 1140 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 113, 1140 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 113, 1140 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 113, 1140 px)]
 S-light-1x-b: FATAL(any process)=0 of the app=0 ANR=0
 ## S-D. Dark theme
 ## S-dark-1x. Cold start with the screen recorded (1.2.51, API 33, animator scale 1, night yes)
-REC splash-dark-1x: FRAMES: 54 frames, 54 timestamps, 0.00–8.04 s
-S-dark-1x launch: Status: ok LaunchState: COLD TotalTime: 1694 WaitTime: 1695 
+REC splash-dark-1x: FRAMES: 34 recorded frames (0.00–8.38 s) → 85 frames at 10 fps
+S-dark-1x launch: Status: ok LaunchState: COLD TotalTime: 2426 WaitTime: 2428 
 S-dark-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-1x: 54 frames; splash-like frames 7–25 (2.18 s on screen); the exit from 4.54 s; frames in the 320 ms flight window: 6; luminance there [25, 32, 47, 51, 51, 51]; FLASH: none
-SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 218, 1090 px)] | 1-25pct@+0.000s [bg 19, LIGHT icons (mean 218, 1090 px)] | 2-50pct@+0.000s [bg 19, LIGHT icons (mean 218, 1090 px)] | 3-75pct@+0.223s [bg 19, LIGHT icons (mean 218, 1091 px)] | 4-landed@+0.269s [bg 19, LIGHT icons (mean 176, 1546 px)] | 5-after@+0.833s [bg 19, LIGHT icons (mean 173, 1657 px)]
+SPLASH splash-dark-1x: 85 frames; splash-like frames 28–63 (3.50 s on screen); the exit from 6.30 s; frames in the 320 ms flight window: 8; luminance there [25, 25, 39, 51, 51, 51, 51, 51]; FLASH: none
+SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 227, 1199 px)] | 1-25pct@+0.000s [bg 19, LIGHT icons (mean 227, 1199 px)] | 2-50pct@+0.100s [bg 19, LIGHT icons (mean 227, 1200 px)] | 3-75pct@+0.200s [bg 19, LIGHT icons (mean 174, 1938 px)] | 4-landed@+0.300s [bg 19, LIGHT icons (mean 174, 1938 px)] | 5-after@+0.900s [bg 19, LIGHT icons (mean 167, 2118 px)]
 S-dark-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-dark-5x. Cold start with the screen recorded (1.2.51, API 33, animator scale 5, night yes)
-REC splash-dark-5x: FRAMES: 111 frames, 111 timestamps, 0.00–15.35 s
-S-dark-5x launch: Status: ok LaunchState: COLD TotalTime: 3581 WaitTime: 3583 
+REC splash-dark-5x: FRAMES: 66 recorded frames (0.00–15.01 s) → 153 frames at 10 fps
+S-dark-5x launch: Status: ok LaunchState: COLD TotalTime: 3832 WaitTime: 3843 
 S-dark-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-5x: 111 frames; splash-like frames 13–41 (3.14 s on screen); the exit from 6.32 s; frames in the 1600 ms flight window: 16; luminance there [25, 25, 30, 35, 38, 44, 44, 50, 51, 51, 51, 51, 51, 51, 52, 52]; FLASH: none
-SPLASH splash-dark-5x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 216, 1082 px)] | 1-25pct@+0.274s [bg 19, LIGHT icons (mean 215, 1082 px)] | 2-50pct@+0.572s [bg 19, LIGHT icons (mean 178, 1462 px)] | 3-75pct@+1.107s [bg 19, LIGHT icons (mean 168, 1693 px)] | 4-landed@+1.599s [bg 19, LIGHT icons (mean 157, 1973 px)] | 5-after@+2.190s [bg 19, LIGHT icons (mean 152, 2155 px)]
+SPLASH splash-dark-5x: 153 frames; splash-like frames 37–80 (4.30 s on screen); the exit from 8.00 s; frames in the 1600 ms flight window: 21; luminance there [27, 27, 30, 30, 38, 38, 38, 46, 46, 46, 46, 53, 53, 53, 53, 52, 52, 52, 52, 52, 52]; FLASH: none
+SPLASH splash-dark-5x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 227, 1200 px)] | 1-25pct@+0.400s [bg 19, LIGHT icons (mean 227, 1200 px)] | 2-50pct@+0.800s [bg 19, LIGHT icons (mean 165, 1996 px)] | 3-75pct@+1.200s [bg 19, LIGHT icons (mean 162, 2224 px)] | 4-landed@+1.600s [bg 19, LIGHT icons (mean 143, 3003 px)] | 5-after@+2.200s [bg 19, LIGHT icons (mean 148, 2752 px)]
 S-dark-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-kontakti-1x. Cold start with the screen recorded (1.2.51, API 33, animator scale 1, night no)
-REC splash-link-kontakti-1x: FRAMES: 59 frames, 59 timestamps, 0.00–8.65 s
+REC splash-link-kontakti-1x: FRAMES: 25 recorded frames (0.00–4.77 s) → 50 frames at 10 fps
 S-link-kontakti-1x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 
 S-link-kontakti-1x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-link-kontakti-1x: 59 frames; splash-like frames 11–38 (2.94 s on screen); the exit from 5.58 s; frames in the 320 ms flight window: 4; luminance there [240, 247, 242, 243]; FLASH: none
-SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 116, 978 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 116, 978 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 116, 978 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 116, 978 px)] | 4-landed@+0.259s [bg 247, DARK icons (mean 116, 978 px)] | 5-after@+0.746s [bg 247, DARK icons (mean 116, 978 px)]
+SPLASH splash-link-kontakti-1x: 50 frames; splash-like frames 23–49 (2.60 s on screen); the exit from 4.90 s; frames in the 320 ms flight window: 1; luminance there [240]; FLASH: none
+SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 111, 1103 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 111, 1103 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 111, 1103 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 111, 1103 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 111, 1103 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 111, 1103 px)]
 S-link-kontakti-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-kontakti-5x. Cold start with the screen recorded (1.2.51, API 33, animator scale 5, night no)
-REC splash-link-kontakti-5x: FRAMES: 22 frames, 83 timestamps, 0.00–12.08 s
+REC splash-link-kontakti-5x: FRAMES: 34 recorded frames (0.00–9.50 s) → 105 frames at 10 fps
 S-link-kontakti-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 
 S-link-kontakti-5x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-link-kontakti-5x: 22 frames; splash-like frames 11–21 (0.88 s on screen); the exit from 4.05 s; frames in the 1600 ms flight window: 2; luminance there [240, 240]; FLASH: none
-SPLASH splash-link-kontakti-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 116, 952 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 116, 952 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 116, 952 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 116, 952 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 116, 952 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 116, 952 px)]
+SPLASH splash-link-kontakti-5x: 105 frames; splash-like frames 69–104 (3.50 s on screen); the exit from 10.40 s; frames in the 1600 ms flight window: 2; luminance there [240, 240]; FLASH: none
+SPLASH splash-link-kontakti-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 112, 1127 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 112, 1127 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 112, 1127 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 112, 1127 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 112, 1127 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 112, 1127 px)]
 S-link-kontakti-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-events-5x. Cold start with the screen recorded (1.2.51, API 33, animator scale 5, night no)
-REC splash-link-events-5x: FRAMES: 12 frames, 73 timestamps, 0.00–16.12 s
-S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 2801 WaitTime:
+REC splash-link-events-5x: FRAMES: 49 recorded frames (0.00–14.06 s) → 142 frames at 10 fps
+S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 6332 WaitTime:
 S-link-events-5x then: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-link-events-5x: no splash-like frame found (12 frames); luminance [80, 80, 80, 165]
+SPLASH splash-link-events-5x: 142 frames; splash-like frames 39–136 (9.70 s on screen); the exit from 13.60 s; frames in the 1600 ms flight window: 7; luminance there [240, 240, 247, 247, 247, 239, 238]; FLASH: none
+SPLASH splash-link-events-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 112, 1123 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 112, 1123 px)] | 2-50pct@+0.500s [bg 247, DARK icons (mean 112, 1123 px)] | 3-75pct@+0.500s [bg 247, DARK icons (mean 112, 1123 px)] | 4-landed@+0.500s [bg 247, DARK icons (mean 112, 1123 px)] | 5-after@+0.500s [bg 247, DARK icons (mean 112, 1123 px)]
 S-link-events-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-R. Reduced motion
-REC splash-reduced: FRAMES: 34 frames, 34 timestamps, 0.00–4.53 s
-SPLASH splash-reduced: 34 frames; splash-like frames 6–20 (1.40 s on screen); the exit from 3.26 s; frames in the 320 ms flight window: 8; luminance there [240, 247, 235, 235, 235, 247, 247, 247]; FLASH: none
-SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 117, 968 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 117, 968 px)] | 2-50pct@+0.152s [bg 247, DARK icons (mean 117, 969 px)] | 3-75pct@+0.221s [bg 247, DARK icons (mean 117, 969 px)] | 4-landed@+0.346s [bg 247, DARK icons (mean 117, 969 px)] | 5-after@+0.895s [bg 247, DARK icons (mean 117, 969 px)]
+REC splash-reduced: FRAMES: 28 recorded frames (0.00–6.41 s) → 65 frames at 10 fps
+SPLASH splash-reduced: 65 frames; splash-like frames 27–54 (2.70 s on screen); the exit from 5.40 s; frames in the 320 ms flight window: 7; luminance there [240, 247, 247, 247, 247, 193, 193]; FLASH: -0.100s (247→175→240)
+SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 112, 1112 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 112, 1112 px)] | 2-50pct@+0.100s [bg 247, DARK icons (mean 112, 1112 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 112, 1112 px)] | 4-landed@+0.300s [bg 247, DARK icons (mean 112, 1112 px)] | 5-after@+0.900s [bg 247, DARK icons (mean 112, 1112 px)]
 S-R: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE on: low_power=1; mIsPowered=false mIsPowered=false 
 ## S-powersave-1x. Cold start with the screen recorded (1.2.51, API 33, animator scale 1, night no)
-REC splash-powersave-1x: FRAMES: 36 frames, 36 timestamps, 0.00–5.12 s
-S-powersave-1x launch: Status: ok LaunchState: COLD TotalTime: 1591 WaitTime: 1592 
+REC splash-powersave-1x: FRAMES: 31 recorded frames (0.00–7.33 s) → 76 frames at 10 fps
+S-powersave-1x launch: Status: ok LaunchState: COLD TotalTime: 2337 WaitTime: 2354 
 S-powersave-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-1x: 36 frames; splash-like frames 9–27 (1.76 s on screen); the exit from 4.07 s; frames in the 320 ms flight window: 6; luminance there [25, 25, 19, 50, 51, 51]; FLASH: none
-SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 204, 1081 px)] | 1-25pct@+0.078s [bg 19, LIGHT icons (mean 204, 1081 px)] | 2-50pct@+0.078s [bg 19, LIGHT icons (mean 204, 1081 px)] | 3-75pct@+0.078s [bg 19, LIGHT icons (mean 204, 1081 px)] | 4-landed@+0.078s [bg 19, LIGHT icons (mean 204, 1081 px)] | 5-after@+0.903s [bg 19, LIGHT icons (mean 175, 1443 px)]
+SPLASH splash-powersave-1x: 76 frames; splash-like frames 26–62 (3.60 s on screen); the exit from 6.20 s; frames in the 320 ms flight window: 7; luminance there [25, 19, 19, 19, 19, 49, 52]; FLASH: none
+SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 215, 1198 px)] | 1-25pct@+0.000s [bg 19, LIGHT icons (mean 215, 1198 px)] | 2-50pct@+0.100s [bg 19, LIGHT icons (mean 215, 1198 px)] | 3-75pct@+0.200s [bg 19, LIGHT icons (mean 215, 1198 px)] | 4-landed@+0.300s [bg 19, LIGHT icons (mean 215, 1198 px)] | 5-after@+0.900s [bg 19, LIGHT icons (mean 186, 1560 px)]
 S-powersave-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-powersave-5x. Cold start with the screen recorded (1.2.51, API 33, animator scale 5, night no)
-REC splash-powersave-5x: FRAMES: 107 frames, 107 timestamps, 0.00–15.91 s
-S-powersave-5x launch: Status: ok LaunchState: COLD TotalTime: 3550 WaitTime: 3560 
+REC splash-powersave-5x: FRAMES: 75 recorded frames (0.00–16.76 s) → 169 frames at 10 fps
+S-powersave-5x launch: Status: ok LaunchState: COLD TotalTime: 3898 WaitTime: 3978 
 S-powersave-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-5x: 107 frames; splash-like frames 14–36 (2.82 s on screen); the exit from 6.04 s; frames in the 1600 ms flight window: 16; luminance there [25, 25, 29, 37, 42, 45, 49, 49, 50, 51, 51, 51, 51, 51, 51, 51]; FLASH: none
-SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 204, 1080 px)] | 1-25pct@+0.386s [bg 19, LIGHT icons (mean 204, 1080 px)] | 2-50pct@+0.719s [bg 19, LIGHT icons (mean 174, 1431 px)] | 3-75pct@+1.104s [bg 19, LIGHT icons (mean 175, 1435 px)] | 4-landed@+1.496s [bg 19, LIGHT icons (mean 175, 1438 px)] | 5-after@+2.162s [bg 19, LIGHT icons (mean 175, 1439 px)]
+SPLASH splash-powersave-5x: 169 frames; splash-like frames 36–74 (3.80 s on screen); the exit from 7.40 s; frames in the 1600 ms flight window: 20; luminance there [25, 39, 39, 43, 43, 43, 43, 47, 50, 50, 51, 51, 51, 51, 51, 51, 51, 51, 52, 52]; FLASH: none
+SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 215, 1179 px)] | 1-25pct@+0.400s [bg 19, LIGHT icons (mean 184, 1501 px)] | 2-50pct@+0.800s [bg 19, LIGHT icons (mean 185, 1536 px)] | 3-75pct@+1.200s [bg 19, LIGHT icons (mean 185, 1536 px)] | 4-landed@+1.600s [bg 19, LIGHT icons (mean 185, 1537 px)] | 5-after@+2.200s [bg 19, LIGHT icons (mean 185, 1542 px)]
 S-powersave-5x: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE off: low_power=0; mIsPowered=true mIsPowered=true 
 ## S-night-light-5x. Cold start with the screen recorded (1.2.51, API 33, animator scale 5, night no)
-REC splash-night-light-5x: FRAMES: 77 frames, 77 timestamps, 0.00–14.70 s
-S-night-light-5x launch: Status: ok LaunchState: COLD TotalTime: 5220 WaitTime: 5226 
+REC splash-night-light-5x: FRAMES: 52 recorded frames (0.00–13.96 s) → 140 frames at 10 fps
+S-night-light-5x launch: Status: ok LaunchState: COLD TotalTime: 6234 WaitTime: 6240 
 S-night-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-night-light-5x: 77 frames; splash-like frames 37–66 (6.84 s on screen); the exit from 12.40 s; frames in the 1600 ms flight window: 8; luminance there [240, 207, 194, 194, 194, 194, 194, 194]; FLASH: none
-SPLASH splash-night-light-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 117, 943 px)] | 1-25pct@+0.226s [bg 247, DARK icons (mean 116, 944 px)] | 2-50pct@+0.799s [bg 247, DARK icons (mean 117, 943 px)] | 3-75pct@+0.984s [bg 247, DARK icons (mean 117, 943 px)] | 4-landed@+1.585s [bg 247, DARK icons (mean 116, 943 px)] | 5-after@+2.091s [bg 247, DARK icons (mean 116, 962 px)]
+SPLASH splash-night-light-5x: 140 frames; splash-like frames 38–137 (9.90 s on screen); the exit from 13.70 s; frames in the 1600 ms flight window: 4; luminance there [240, 240, 234, 230]; FLASH: none
+SPLASH splash-night-light-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 112, 1102 px)] | 1-25pct@+0.200s [bg 247, DARK icons (mean 112, 1102 px)] | 2-50pct@+0.200s [bg 247, DARK icons (mean 112, 1102 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 112, 1102 px)] | 4-landed@+0.200s [bg 247, DARK icons (mean 112, 1102 px)] | 5-after@+0.200s [bg 247, DARK icons (mean 112, 1102 px)]
 S-night-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w32s_33 (API 33, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
@@ -1807,12 +1920,12 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 17 in sheets/
+contact sheets: 18 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 17 | Първи кадър: медиана 2561 мс, последен 4926 мс | Пълно показване: медиана 3017 мс, последно 5670 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 17" text="Първи кадър: медиана 2561 мс, последен 4926 мс" text="Пълно показване: медиана 3017 мс, последно 5670 мс" text="Няма записани грешки." content-desc="Назад
-APP W/E lines (pids ['6278', '7482', '7729', '7966', '8225', '8556', '8799', '8982', '9262', '9570', '9911', '10226', '10533', '10799', '11017', '11256', '11935']): 173 in 25 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 17 | Първи кадър: медиана 3929 мс, последен 5955 мс | Пълно показване: медиана 4886 мс, последно 6754 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 17" text="Първи кадър: медиана 3929 мс, последен 5955 мс" text="Пълно показване: медиана 4886 мс, последно 6754 мс" text="Няма записани грешки." content-desc="Назад
+APP W/E lines (pids ['5286', '6552', '6989', '7760', '8121', '8731', '8954', '9137', '9381', '9769', '9993', '10258', '10526', '10778', '10994', '11223', '11823']): 153 in 11 groups
       19  W/Parcel: Expecting binder but got null!
       17  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
       17  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, kabylake, default
@@ -1820,35 +1933,21 @@ APP W/E lines (pids ['6278', '7482', '7729', '7966', '8225', '8556', '8799', '89
       17  W/OpenGLRenderer: Failed to initialize #-# format, error = EGL_SUCCESS
       17  W/Gralloc4: allocator #.x is not supported
       17  E/OpenGLRenderer: Unable to match the desired swap behavior.
-      17  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-      17  W/System: A resource failed to call release. 
-       2  W/FontsProvider: 	at android.content.ContentProviderClient.query(ContentProviderClient.java:#)
+      15  W/System: A resource failed to call release. 
+      14  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
        2  E/FrameEvents: updateAcquireFence: Did not find frame.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-e#d#-#f#e-#c#f-f#f#d#e#a#, generation=#)
-       1  W/FontsProvider: Unable to query the content provider
-       1  W/FontsProvider: android.os.DeadObjectException
-       1  W/FontsProvider: 	at android.os.BinderProxy.transactNative(Native Method)
-       1  W/FontsProvider: 	at android.os.BinderProxy.transact(BinderProxy.java:#)
-       1  W/FontsProvider: 	at android.content.ContentProviderProxy.query(ContentProviderNative.java:#)
-       1  W/FontsProvider: 	at a#.c(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
-       1  W/FontsProvider: 	at a#.a(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
-       1  W/FontsProvider: 	at c#.c(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
-       1  W/FontsProvider: 	at o#.run(r#-map-id-#b#e#c#b#b#f#c#aca#fabd#e#b#f#e#fd#e#a#:#)
-       1  W/FontsProvider: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
-       1  W/FontsProvider: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
-       1  W/FontsProvider: 	at java.lang.Thread.run(Thread.java:#)
-       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at g# t#.a(java.lang.Object, tg#, m#)(r#-map
-contact sheets: 18 in sheets/
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ad#-e#-#-#de-a#c#c#a#f#, generation=#)
+contact sheets: 19 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['6278', '7482', '7729', '7966', '8225', '8556', '8799', '8982', '9262', '9570', '9911', '10226', '10533', '10799', '11017', '11256', '11935']
+app pids seen: ['5286', '6552', '6989', '7760', '8121', '8731', '8954', '9137', '9381', '9769', '9993', '10258', '10526', '10778', '10994', '11223', '11823']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 41
-   skipped-frames events=41 max=195 total=2618
-== Davey: 57
-   davey events=57 max=3931ms median=1371ms
+== Skipped: 77
+   skipped-frames events=77 max=298 total=5842
+== Davey: 136
+   davey events=136 max=6511ms median=1033ms
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
@@ -1870,152 +1969,176 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4795 ms
-HOME splash-ready: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+first-install catalogue results after 4097 ms
+HOME splash-ready: greeting [NONE] (Sofia 07 h → expected „Добро утро…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
 ## S-light-1x. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night no)
-REC splash-light-1x: FRAMES: 28 frames, 28 timestamps, 0.00–4.67 s
-S-light-1x launch: Status: ok LaunchState: COLD TotalTime: 2839 WaitTime: 2880 
-S-light-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-light-1x: 28 frames; splash-like frames 13–27 (1.84 s on screen); the exit from 4.67 s; frames in the 320 ms flight window: 1; luminance there [240]; FLASH: none
-SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 111, 1123 px)]
+REC splash-light-1x (emu): FRAMES: 134 recorded frames (0.00–8.94 s) → 269 frames at 30 fps
+S-light-1x launch: Status: ok LaunchState: COLD TotalTime: 4197 WaitTime: 4263 
+S-light-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-light-1x: 269 frames; splash-like frames 100–268 (5.60 s on screen); the exit from 8.94 s; frames in the 320 ms flight window: 4; luminance there [240, 240, 240, 240]; FLASH: none
+SPLASH splash-light-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2644 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 49, 2644 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 49, 2644 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 49, 2644 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 49, 2644 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 49, 2644 px)]
 S-light-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
-REC splash-light-5x: FRAMES: 58 frames, 58 timestamps, 0.00–13.93 s
-S-light-5x launch: Status: ok LaunchState: COLD TotalTime: 4298 WaitTime: 4312 
-S-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-light-5x: 58 frames; splash-like frames 13–32 (3.96 s on screen); the exit from 7.76 s; frames in the 1600 ms flight window: 7; luminance there [240, 235, 221, 198, 197, 196, 193]; FLASH: none
-SPLASH splash-light-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 110, 1142 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 110, 1142 px)] | 2-50pct@+0.658s [bg 247, DARK icons (mean 110, 1142 px)] | 3-75pct@+1.091s [bg 247, DARK icons (mean 110, 1142 px)] | 4-landed@+1.638s [bg 247, DARK icons (mean 110, 1142 px)] | 5-after@+2.033s [bg 247, DARK icons (mean 110, 1142 px)]
+REC splash-light-5x (emu): FRAMES: 218 recorded frames (0.00–16.96 s) → 510 frames at 30 fps
+S-light-5x launch: Status: ok LaunchState: COLD TotalTime: 5546 WaitTime: 5785 
+S-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-light-5x: 510 frames; splash-like frames 119–425 (10.20 s on screen); the exit from 14.17 s; frames in the 1600 ms flight window: 60; luminance there [240, 240, 240, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 221, 221, 221, 221, 221, 221, 221, 221, 221, 221, 221, 222, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192, 192]; FLASH: none
+SPLASH splash-light-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2664 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 49, 2664 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2664 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2664 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 51, 2701 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 51, 2701 px)]
 S-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-light-1x-b. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night no)
-REC splash-light-1x-b: FRAMES: 24 frames, 24 timestamps, 0.00–4.51 s
-S-light-1x-b launch: Status: ok LaunchState: COLD TotalTime: 2988 WaitTime: 3035 
-S-light-1x-b then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-light-1x-b: 24 frames; splash-like frames 9–23 (1.83 s on screen); the exit from 4.51 s; frames in the 320 ms flight window: 1; luminance there [240]; FLASH: none
-SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 110, 1132 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 110, 1132 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 110, 1132 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 110, 1132 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 110, 1132 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 110, 1132 px)]
+REC splash-light-1x-b (emu): FRAMES: 122 recorded frames (0.00–8.84 s) → 266 frames at 30 fps
+S-light-1x-b launch: Status: ok LaunchState: COLD TotalTime: 4195 WaitTime: 4230 
+S-light-1x-b then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-light-1x-b: 266 frames; splash-like frames 101–259 (5.27 s on screen); the exit from 8.63 s; frames in the 320 ms flight window: 10; luminance there [240, 240, 240, 240, 240, 240, 240, 240, 240, 240]; FLASH: none
+SPLASH splash-light-1x-b picks: 0-splash@+0.000s [bg 247, DARK icons (mean 50, 2654 px)] | 1-25pct@+0.067s [bg 247, DARK icons (mean 50, 2654 px)] | 2-50pct@+0.133s [bg 247, DARK icons (mean 50, 2654 px)] | 3-75pct@+0.200s [bg 247, DARK icons (mean 50, 2654 px)] | 4-landed@+0.200s [bg 247, DARK icons (mean 50, 2654 px)] | 5-after@+0.200s [bg 247, DARK icons (mean 50, 2654 px)]
 S-light-1x-b: FATAL(any process)=0 of the app=0 ANR=0
 ## S-D. Dark theme
 ## S-dark-1x. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night yes)
-REC splash-dark-1x: FRAMES: 25 frames, 25 timestamps, 0.00–5.09 s
-S-dark-1x launch: Status: ok LaunchState: COLD TotalTime: 2621 WaitTime: 2638 
-S-dark-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-1x: 25 frames; splash-like frames 12–24 (2.12 s on screen); the exit from 5.09 s; frames in the 320 ms flight window: 1; luminance there [25]; FLASH: none
-SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 229, 1214 px)] | 1-25pct@+0.000s [bg 19, LIGHT icons (mean 229, 1214 px)] | 2-50pct@+0.000s [bg 19, LIGHT icons (mean 229, 1214 px)] | 3-75pct@+0.000s [bg 19, LIGHT icons (mean 229, 1214 px)] | 4-landed@+0.000s [bg 19, LIGHT icons (mean 229, 1214 px)] | 5-after@+0.000s [bg 19, LIGHT icons (mean 229, 1214 px)]
+REC splash-dark-1x (emu): FRAMES: 129 recorded frames (0.00–9.16 s) → 276 frames at 30 fps
+S-dark-1x launch: Status: ok LaunchState: COLD TotalTime: 3837 WaitTime: 3855 
+S-dark-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: 
+SPLASH splash-dark-1x: 276 frames; splash-like frames 115–244 (4.30 s on screen); the exit from 8.13 s; frames in the 320 ms flight window: 22; luminance there [26, 26, 26, 26, 20, 20, 20, 20, 20, 20, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38, 38]; FLASH: none
+SPLASH splash-dark-1x picks: 0-splash@+0.000s [bg 20, LIGHT icons (mean 230, 1219 px)] | 1-25pct@+0.067s [bg 20, LIGHT icons (mean 230, 1220 px)] | 2-50pct@+0.133s [bg 20, LIGHT icons (mean 230, 1220 px)] | 3-75pct@+0.233s [bg 20, LIGHT icons (mean 198, 1582 px)] | 4-landed@+0.367s [bg 20, LIGHT icons (mean 198, 1582 px)] | 5-after@+0.900s [bg 20, LIGHT icons (mean 198, 1582 px)]
 S-dark-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-dark-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night yes)
-REC splash-dark-5x: FRAMES: 37 frames, 67 timestamps, 0.00–14.05 s
-S-dark-5x launch: Status: ok LaunchState: COLD TotalTime: 3722 WaitTime: 3738 
-S-dark-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-dark-5x: 37 frames; splash-like frames 10–36 (4.49 s on screen); the exit from 7.61 s; frames in the 1600 ms flight window: 1; luminance there [25]; FLASH: none
-SPLASH splash-dark-5x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 231, 1215 px)] | 1-25pct@+0.000s [bg 19, LIGHT icons (mean 231, 1215 px)] | 2-50pct@+0.000s [bg 19, LIGHT icons (mean 231, 1215 px)] | 3-75pct@+0.000s [bg 19, LIGHT icons (mean 231, 1215 px)] | 4-landed@+0.000s [bg 19, LIGHT icons (mean 231, 1215 px)] | 5-after@+0.000s [bg 19, LIGHT icons (mean 231, 1215 px)]
+REC splash-dark-5x (emu): FRAMES: 210 recorded frames (0.00–16.96 s) → 510 frames at 30 fps
+S-dark-5x launch: Status: ok LaunchState: COLD TotalTime: 4868 WaitTime: 4896 
+S-dark-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: 
+SPLASH splash-dark-5x: 510 frames; splash-like frames 113–407 (9.80 s on screen); the exit from 13.57 s; frames in the 1600 ms flight window: 60; luminance there [26, 26, 26, 31, 31, 31, 31, 31, 31, 31, 31, 31, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 35, 36, 36, 36, 36, 36, 36, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 58, 58, 58, 58, 58, 58, 58, 58, 58, 58, 58, 58, 57, 57, 57, 57, 57, 57]; FLASH: none
+SPLASH splash-dark-5x picks: 0-splash@+0.000s [bg 20, LIGHT icons (mean 229, 1205 px)] | 1-25pct@+0.400s [bg 20, LIGHT icons (mean 229, 1205 px)] | 2-50pct@+0.800s [bg 20, LIGHT icons (mean 229, 1205 px)] | 3-75pct@+1.200s [bg 20, LIGHT icons (mean 144, 2690 px)] | 4-landed@+1.633s [bg 20, LIGHT icons (mean 152, 2693 px)] | 5-after@+2.200s [bg 20, LIGHT icons (mean 149, 2867 px)]
 S-dark-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-dark-5x-b. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night yes)
+REC splash-dark-5x-b (emu): FRAMES: 213 recorded frames (0.00–17.09 s) → 514 frames at 30 fps
+S-dark-5x-b launch: Status: ok LaunchState: COLD TotalTime: 5082 WaitTime: 5088 
+S-dark-5x-b then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: 
+SPLASH splash-dark-5x-b: 514 frames; splash-like frames 118–408 (9.67 s on screen); the exit from 13.60 s; frames in the 1600 ms flight window: 60; luminance there [26, 26, 26, 30, 30, 30, 30, 30, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 36, 37, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 55]; FLASH: none
+SPLASH splash-dark-5x-b picks: 0-splash@+0.000s [bg 20, LIGHT icons (mean 230, 1196 px)] | 1-25pct@+0.400s [bg 20, LIGHT icons (mean 230, 1196 px)] | 2-50pct@+0.800s [bg 20, LIGHT icons (mean 145, 2790 px)] | 3-75pct@+1.200s [bg 20, LIGHT icons (mean 148, 2844 px)] | 4-landed@+1.633s [bg 20, LIGHT icons (mean 153, 2682 px)] | 5-after@+2.200s [bg 20, LIGHT icons (mean 153, 2681 px)]
+S-dark-5x-b: FATAL(any process)=0 of the app=0 ANR=0
+## S-dark-1x-b. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night yes)
+REC splash-dark-1x-b (emu): FRAMES: 130 recorded frames (0.00–8.96 s) → 270 frames at 30 fps
+S-dark-1x-b launch: Status: ok LaunchState: COLD TotalTime: 3646 WaitTime: 3655 
+S-dark-1x-b then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: 
+SPLASH splash-dark-1x-b: 270 frames; splash-like frames 105–240 (4.50 s on screen); the exit from 8.00 s; frames in the 320 ms flight window: 21; luminance there [26, 26, 26, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 23, 38, 38, 38, 38, 38, 38, 38]; FLASH: none
+SPLASH splash-dark-1x-b picks: 0-splash@+0.000s [bg 20, LIGHT icons (mean 231, 1176 px)] | 1-25pct@+0.067s [bg 20, LIGHT icons (mean 231, 1176 px)] | 2-50pct@+0.133s [bg 20, LIGHT icons (mean 231, 1176 px)] | 3-75pct@+0.233s [bg 20, LIGHT icons (mean 231, 1176 px)] | 4-landed@+0.367s [bg 20, LIGHT icons (mean 231, 1176 px)] | 5-after@+0.900s [bg 20, LIGHT icons (mean 197, 1539 px)]
+S-dark-1x-b: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-kontakti-1x. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night no)
-REC splash-link-kontakti-1x: FRAMES: 32 frames, 32 timestamps, 0.00–5.14 s
+REC splash-link-kontakti-1x (emu): FRAMES: 131 recorded frames (0.00–9.29 s) → 280 frames at 30 fps
 S-link-kontakti-1x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 
 S-link-kontakti-1x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-link-kontakti-1x: 32 frames; splash-like frames 14–31 (2.28 s on screen); the exit from 5.14 s; frames in the 320 ms flight window: 1; luminance there [240]; FLASH: none
-SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 110, 1097 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 110, 1097 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 110, 1097 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 110, 1097 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 110, 1097 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 110, 1097 px)]
+SPLASH splash-link-kontakti-1x: 280 frames; splash-like frames 101–274 (5.77 s on screen); the exit from 9.13 s; frames in the 320 ms flight window: 9; luminance there [240, 240, 240, 240, 246, 246, 246, 246, 246]; FLASH: none
+SPLASH splash-link-kontakti-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 50, 2654 px)] | 1-25pct@+0.067s [bg 247, DARK icons (mean 50, 2654 px)] | 2-50pct@+0.133s [bg 247, DARK icons (mean 50, 2654 px)] | 3-75pct@+0.167s [bg 247, DARK icons (mean 50, 2654 px)] | 4-landed@+0.167s [bg 247, DARK icons (mean 50, 2654 px)] | 5-after@+0.167s [bg 247, DARK icons (mean 50, 2654 px)]
 S-link-kontakti-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-kontakti-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
-REC splash-link-kontakti-5x: FRAMES: 22 frames, 41 timestamps, 0.00–10.65 s
+REC splash-link-kontakti-5x (emu): FRAMES: 280 recorded frames (0.00–17.33 s) → 521 frames at 30 fps
 S-link-kontakti-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 
 S-link-kontakti-5x then: front app; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-link-kontakti-5x: 22 frames; splash-like frames 14–21 (0.65 s on screen); the exit from 4.41 s; frames in the 1600 ms flight window: 2; luminance there [240, 240]; FLASH: none
-SPLASH splash-link-kontakti-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 130, 980 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 130, 980 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 130, 980 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 130, 980 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 130, 980 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 130, 980 px)]
+SPLASH splash-link-kontakti-5x: 521 frames; splash-like frames 119–324 (6.83 s on screen); the exit from 10.80 s; frames in the 1600 ms flight window: 60; luminance there [240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 244, 244, 244, 244, 244, 244, 244, 244, 244, 243, 243, 243, 243, 243, 243, 243, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 242, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238, 238]; FLASH: none
+SPLASH splash-link-kontakti-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2662 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 50, 2662 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2662 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2662 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 50, 2662 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 49, 2662 px)]
 S-link-kontakti-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-link-events-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
-REC splash-link-events-5x: FRAMES: 55 frames, 55 timestamps, 0.00–10.14 s
-S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 4014 WaitTime:
+REC splash-link-events-5x (emu): FRAMES: 249 recorded frames (0.00–17.19 s) → 517 frames at 30 fps
+S-link-events-5x launch: Starting: Intent { act=android.intent.action.VIEW dat=https://chyavorec.org/... pkg=org.chyavorec.app } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 6187 WaitTime:
 S-link-events-5x then: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-link-events-5x: 55 frames; splash-like frames 11–39 (4.31 s on screen); the exit from 7.36 s; frames in the 1600 ms flight window: 9; luminance there [240, 240, 241, 240, 240, 237, 232, 232, 231]; FLASH: none
-SPLASH splash-link-events-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 110, 1134 px)] | 1-25pct@+0.077s [bg 247, DARK icons (mean 110, 1134 px)] | 2-50pct@+0.540s [bg 247, DARK icons (mean 110, 1134 px)] | 3-75pct@+0.894s [bg 247, DARK icons (mean 110, 1134 px)] | 4-landed@+1.587s [bg 247, DARK icons (mean 110, 1134 px)] | 5-after@+2.167s [bg 247, DARK icons (mean 110, 1134 px)]
+SPLASH splash-link-events-5x: 517 frames; splash-like frames 129–305 (5.87 s on screen); the exit from 10.17 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 239, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239, 239]; FLASH: none
+SPLASH splash-link-events-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 46, 2447 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 46, 2447 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 46, 2447 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 46, 2447 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 46, 2447 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 46, 2447 px)]
 S-link-events-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-notif-messages-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-notif-messages-5x (emu): FRAMES: 217 recorded frames (0.00–17.26 s) → 519 frames at 30 fps
+S-notif-messages-5x launch: Starting: Intent { cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 5242 WaitTime: 5272 Complete 
+S-notif-messages-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-messages-5x: 519 frames; splash-like frames 121–409 (9.60 s on screen); the exit from 13.63 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 236, 236, 236, 236, 236, 236, 236, 236, 236, 236, 236, 236, 236, 230, 230, 230, 230, 230, 230, 230, 230, 230, 230, 206, 206, 206, 206, 206, 207, 207, 207, 207, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 192, 192, 192, 192, 192, 192, 192, 192, 192, 190, 190, 190]; FLASH: none
+SPLASH splash-notif-messages-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2635 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 49, 2635 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2635 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2635 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 50, 2667 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 50, 2667 px)]
+S-notif-messages-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-notif-events-1x. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night no)
+REC splash-notif-events-1x (emu): FRAMES: 130 recorded frames (0.00–9.02 s) → 272 frames at 30 fps
+S-notif-events-1x launch: Starting: Intent { cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 3811 WaitTime: 3844 Complete 
+S-notif-events-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-events-1x: 272 frames; splash-like frames 96–260 (5.47 s on screen); the exit from 8.67 s; frames in the 320 ms flight window: 15; luminance there [240, 240, 240, 240, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246, 246]; FLASH: none
+SPLASH splash-notif-events-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2658 px)] | 1-25pct@+0.067s [bg 247, DARK icons (mean 49, 2658 px)] | 2-50pct@+0.133s [bg 247, DARK icons (mean 49, 2658 px)] | 3-75pct@+0.233s [bg 247, DARK icons (mean 50, 2662 px)] | 4-landed@+0.367s [bg 247, DARK icons (mean 49, 2658 px)] | 5-after@+0.367s [bg 247, DARK icons (mean 49, 2658 px)]
+S-notif-events-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-R. Reduced motion
-REC splash-reduced: FRAMES: 21 frames, 40 timestamps, 0.00–7.85 s
-SPLASH splash-reduced: 21 frames; splash-like frames 7–20 (1.90 s on screen); the exit from 4.15 s; frames in the 320 ms flight window: 1; luminance there [240]; FLASH: none
-SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 1-25pct@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 2-50pct@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 3-75pct@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 4-landed@+0.000s [bg 247, DARK icons (mean 111, 1123 px)] | 5-after@+0.000s [bg 247, DARK icons (mean 111, 1123 px)]
+REC splash-reduced (emu): FRAMES: 126 recorded frames (0.07–8.30 s) → 248 frames at 30 fps
+SPLASH splash-reduced: 248 frames; splash-like frames 100–232 (4.40 s on screen); the exit from 7.80 s; frames in the 320 ms flight window: 19; luminance there [240, 240, 240, 240, 246, 233, 233, 233, 233, 233, 233, 233, 233, 233, 233, 233, 233, 233, 233]; FLASH: none
+SPLASH splash-reduced picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2658 px)] | 1-25pct@+0.067s [bg 247, DARK icons (mean 49, 2658 px)] | 2-50pct@+0.133s [bg 247, DARK icons (mean 49, 2658 px)] | 3-75pct@+0.233s [bg 247, DARK icons (mean 49, 2658 px)] | 4-landed@+0.367s [bg 247, DARK icons (mean 49, 2658 px)] | 5-after@+0.500s [bg 247, DARK icons (mean 49, 2658 px)]
 S-R: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE on: low_power=1; mIsPowered=false mIsPowered=false 
 ## S-powersave-1x. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night no)
-REC splash-powersave-1x: FRAMES: 37 frames, 37 timestamps, 0.00–7.82 s
-S-powersave-1x launch: Status: ok LaunchState: COLD TotalTime: 2394 WaitTime: 2407 
-S-powersave-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-1x: 37 frames; splash-like frames 12–29 (3.55 s on screen); the exit from 6.38 s; frames in the 320 ms flight window: 3; luminance there [25, 19, 19]; FLASH: none
-SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 226, 1195 px)] | 1-25pct@+0.000s [bg 19, LIGHT icons (mean 226, 1195 px)] | 2-50pct@+0.000s [bg 19, LIGHT icons (mean 226, 1195 px)] | 3-75pct@+0.000s [bg 19, LIGHT icons (mean 226, 1195 px)] | 4-landed@+0.000s [bg 19, LIGHT icons (mean 226, 1195 px)] | 5-after@+0.779s [bg 19, LIGHT icons (mean 194, 1563 px)]
+REC splash-powersave-1x (emu): FRAMES: 139 recorded frames (0.00–9.06 s) → 273 frames at 30 fps
+S-powersave-1x launch: Status: ok LaunchState: COLD TotalTime: 3217 WaitTime: 3325 
+S-powersave-1x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: 
+SPLASH splash-powersave-1x: 273 frames; splash-like frames 97–254 (5.23 s on screen); the exit from 8.47 s; frames in the 320 ms flight window: 22; luminance there [26, 26, 26, 26, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20]; FLASH: none
+SPLASH splash-powersave-1x picks: 0-splash@+0.000s [bg 20, LIGHT icons (mean 225, 1169 px)] | 1-25pct@+0.067s [bg 20, LIGHT icons (mean 225, 1169 px)] | 2-50pct@+0.133s [bg 20, LIGHT icons (mean 225, 1169 px)] | 3-75pct@+0.233s [bg 20, LIGHT icons (mean 225, 1169 px)] | 4-landed@+0.367s [bg 20, LIGHT icons (mean 225, 1169 px)] | 5-after@+0.600s [bg 20, LIGHT icons (mean 225, 1170 px)]
 S-powersave-1x: FATAL(any process)=0 of the app=0 ANR=0
 ## S-powersave-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
-REC splash-powersave-5x: FRAMES: 46 frames, 78 timestamps, 0.00–16.47 s
-S-powersave-5x launch: Status: ok LaunchState: COLD TotalTime: 3784 WaitTime: 3791 
-S-powersave-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: 
-SPLASH splash-powersave-5x: 46 frames; splash-like frames 11–32 (3.70 s on screen); the exit from 7.18 s; frames in the 1600 ms flight window: 7; luminance there [25, 29, 31, 34, 34, 34, 49]; FLASH: none
-SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 19, LIGHT icons (mean 226, 1195 px)] | 1-25pct@+0.378s [bg 19, LIGHT icons (mean 226, 1198 px)] | 2-50pct@+0.465s [bg 19, LIGHT icons (mean 193, 1525 px)] | 3-75pct@+1.159s [bg 19, LIGHT icons (mean 193, 1557 px)] | 4-landed@+1.385s [bg 19, LIGHT icons (mean 193, 1558 px)] | 5-after@+2.003s [bg 19, LIGHT icons (mean 193, 1559 px)]
+REC splash-powersave-5x (emu): FRAMES: 207 recorded frames (0.00–17.29 s) → 520 frames at 30 fps
+S-powersave-5x launch: Status: ok LaunchState: COLD TotalTime: 5148 WaitTime: 5156 
+S-powersave-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: 
+SPLASH splash-powersave-5x: 520 frames; splash-like frames 111–408 (9.90 s on screen); the exit from 13.60 s; frames in the 1600 ms flight window: 61; luminance there [26, 26, 26, 26, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 49, 46, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 52, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56, 56]; FLASH: none
+SPLASH splash-powersave-5x picks: 0-splash@+0.000s [bg 20, LIGHT icons (mean 225, 1169 px)] | 1-25pct@+0.400s [bg 20, LIGHT icons (mean 192, 1493 px)] | 2-50pct@+0.800s [bg 20, LIGHT icons (mean 192, 1525 px)] | 3-75pct@+1.200s [bg 20, LIGHT icons (mean 193, 1534 px)] | 4-landed@+1.633s [bg 20, LIGHT icons (mean 193, 1531 px)] | 5-after@+2.200s [bg 20, LIGHT icons (mean 193, 1531 px)]
 S-powersave-5x: FATAL(any process)=0 of the app=0 ANR=0
 POWER SAVE off: low_power=0; mIsPowered=true mIsPowered=true 
 ## S-night-light-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
-REC splash-night-light-5x: FRAMES: 9 frames, 63 timestamps, 0.00–13.79 s
-S-night-light-5x launch: Status: ok LaunchState: COLD TotalTime: 4375 WaitTime: 4377 
-S-night-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
-SPLASH splash-night-light-5x: no splash-like frame found (9 frames); luminance [81, 81, 81]
+REC splash-night-light-5x (emu): FRAMES: 191 recorded frames (0.00–17.20 s) → 517 frames at 30 fps
+S-night-light-5x launch: Status: ok LaunchState: COLD TotalTime: 5557 WaitTime: 5592 
+S-night-light-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-night-light-5x: 517 frames; splash-like frames 131–410 (9.30 s on screen); the exit from 13.67 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 235, 228, 228, 228, 228, 228, 228, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 205, 194, 194, 194, 194, 194, 194, 194, 194, 194, 194, 192, 192, 192, 192, 192, 192, 192, 192, 192, 191, 191]; FLASH: none
+SPLASH splash-night-light-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 50, 2663 px)] | 1-25pct@+0.400s [bg 248, DARK icons (mean 50, 2664 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2659 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2659 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 50, 2661 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 51, 2683 px)]
 S-night-light-5x: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
-W30C w32s_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
+W30C w32s_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w32s_36x app FATAL blocks: 0; ANR of the app: 0
-12-16 20:24:32.631   655  2769 E ActivityManager: ANR in com.google.android.gms.persistent
-12-16 20:24:32.631   655  2769 E ActivityManager: PID: 1353
-12-16 20:24:32.631   655  2769 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has
 A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
 == MISSING: 0 distinct
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 14 in sheets/
+contact sheets: 65 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 17 | Първи кадър: медиана 2578 мс, последен 3741 мс | Пълно показване: медиана 3180 мс, последно 3931 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 17" text="Първи кадър: медиана 2578 мс, последен 3741 мс" text="Пълно показване: медиана 3180 мс, последно 3931 мс" text="Няма записани грешки." content-desc="Назад
-APP W/E lines (pids ['4083', '5249', '5553', '6019', '6316', '6619', '6862', '7084', '7333', '7622', '7819', '8099', '8372', '8603', '8851', '9090', '9702']): 1051 in 29 groups
-     320  W/Codec2Client: query -- param skipped: index = #.
-     224  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      98  W/HWUI: Image decoding logging dropped!
-      80  E/MediaCodec: Media Quality Service not found.
-      80  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      80  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-      17  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
-      17  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-      17  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-      17  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-      17  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-      17  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-      17  W/HWUI: Unknown dataspace #
-      16  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@dc#d
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@f#bc#
-       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#bce#
-       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 20 | Първи кадър: медиана 3686 мс, последен 5325 мс | Пълно показване: медиана 4393 мс, последно 5884 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 20" text="Първи кадър: медиана 3686 мс, последен 5325 мс" text="Пълно показване: медиана 4393 мс, последно 5884 мс" text="Няма записани грешки." content-desc="Назад
+APP W/E lines (pids ['4353', '5271', '5438', '6035', '6269', '6475', '6702', '6879', '7061', '7247', '7424', '7602', '7772', '7990', '8204', '8401', '8587', '8766', '8932', '9099', '9572']): 1316 in 27 groups
+     404  W/Codec2Client: query -- param skipped: index = #.
+     286  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     122  W/HWUI: Image decoding logging dropped!
+     101  E/MediaCodec: Media Quality Service not found.
+     101  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     101  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      21  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      21  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      21  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      21  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      21  W/HWUI: Unknown dataspace #
+      21  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      21  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      17  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#a#
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@d#bf#f
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@f#d#c
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@d#e
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#b#
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#fd#fa#
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@ecc#e#
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#c#
-       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void zj#.l()(r#-map-id-#b#e#c#b#b#f#c#aca
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=bb#c#a#-c#-#-a#-#a#c#, generation=#)
-       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#f
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bfcec#-a#-#f#-#e#d-#d#a#d#d#, generation=#)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#b#f#
-       1  W/AMessage: failed to deliver message as target handler # is gone.
-contact sheets: 15 in sheets/
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#ce#
+contact sheets: 66 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4083', '5249', '5553', '6019', '6316', '6619', '6862', '7084', '7333', '7622', '7819', '8099', '8372', '8603', '8851', '9090', '9702']
+app pids seen: ['4353', '5271', '5438', '6035', '6269', '6475', '6702', '6879', '7061', '7247', '7424', '7602', '7772', '7990', '8204', '8401', '8587', '8766', '8932', '9099', '9572']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 38
-   skipped-frames events=38 max=97 total=1523
-== Davey: 93
-   davey events=93 max=1877ms median=910ms
-== NativeLink: 16
+== Skipped: 127
+   skipped-frames events=127 max=248 total=7288
+== Davey: 314
+   davey events=314 max=5285ms median=1000ms
+== NativeLink: 20
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
+CRASHES: 0 block(s)  → crashes.txt
 ```
 
 ## w32t_36x
@@ -2035,58 +2158,72 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4249 ms
+first-install catalogue results after 3798 ms
 ## T0. Tablet 1600x2560 px at density 320 (800x1280 dp), landscape — 1.2.51 (1.2.51)
 TABLET: 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1
 ## NH-tab-land. Начало: greeting, quick actions, then to the end (1.2.51, 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1)
-HOME tab-land-top: greeting [NONE] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития → MIXED / partial]
-CAP tablet-land/tab-land-home-top: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
-CAP tablet-land/tab-land-home-end: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=1 [Търси книга, новина, събитие…] | Лента за търсене · Назад · Търси книга, новина, събитие · Сканирай баркод · Всички · Книги
-HOME-END tab-land: 3 swipes in 13 s, uiautomator dump failures 0; last texts: content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" ; front app
-GFX home-scroll-tab-land frames=   27  janky=27 (100.00%)  p50=30ms p90=38ms p95=81ms p99=117ms  slowUI=0 slowDraw=27 highInput=0
-HOME tab-land: the „Из галерията“ section NOT seen
+CAP tablet-land/tab-land-home-top: targets=20 MISSING=4 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=41 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+HOME tab-land-top: greeting [NONE] (Sofia 07 h → expected „Добро утро…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+CAP tablet-land/home-tab-land-gallery-section: targets=23 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=33 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Последни новини
+HOME gallery section (home-tab-land): header at y=202; nodes below it:  Начало , Каталог , Моето , Новини , Още , Всички снимки , Снимка 1 , Фотодокументална изложба ,
+CAP tablet-land/tab-land-home-end: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Място 1
+HOME-END tab-land: 13 swipes in 62 s, uiautomator dump failures 0; last texts: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Място 1" content-desc="Далечният морето" content-desc="Място 2" ; front app
+GFX home-scroll-tab-land frames=  103  janky=101 (98.06%)  p50=450ms p90=850ms p95=950ms p99=1000ms  slowUI=42 slowDraw=101 highInput=2
 HOME tab-land: FATAL(any process)=0 of the app=0 ANR=0
 ## T1. Начало on the tablet: slow scroll to the end (short swipes), gfxinfo
 CAP tablet-land/tab-land-home-end-slow: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Място 1
-GFX home-slow-tab-land frames=  489  janky=486 (99.39%)  p50=650ms p90=950ms p95=1000ms p99=1100ms  slowUI=259 slowDraw=486 highInput=3
+GFX home-slow-tab-land frames=  487  janky=484 (99.38%)  p50=600ms p90=900ms p95=950ms p99=1000ms  slowUI=240 slowDraw=484 highInput=3
 TSLOW: 60 swipes; FATAL(any process)=0 of the app=0 ANR=0
 ## NQ-tab-land. Quick actions on Начало → where they lead (1.2.51)
-QA tab-land gallery photo @ 1023 891 → content-desc="Снимка 1 от 30" content-desc="Затвори" text="1 / 30" content-desc="Сподели" content-desc="Отвори в сайта" ; text="1 / 30"
+QA tab-land „Събития“ @ 1836 1168 → front app; back arrow no; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Новини" 
+QA tab-land „Галерия“ @ 2034 1247 → front app; back arrow yes; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" text="Клуб за народни танци" 
+QA tab-land „За читалището“ @ 2231 1129 → front app; back arrow yes; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васи
+QA tab-land „Контакти“ @ 2429 1191 → front app; back arrow yes; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" content-desc="Покажи читалищ
+QA tab-land gallery photo @ 1023 985 → content-desc="Снимка 1 от 9" content-desc="Затвори" text="1 / 9" content-desc="Сподели" content-desc="Отвори в сайта" ; text="1 / 9"
 QA tab-land „Всички снимки“ → text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
 QA tab-land: FATAL(any process)=0 of the app=0 ANR=0
 ## NA-tab-land. „За читалището“ story (1.2.51)
 ABOUT tab-land-about opened: front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" 
 CAP tablet-land/tab-land-about-01-hero: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
-CAP tablet-land/tab-land-about-02-history: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=55 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-land/tab-land-about-02-history: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=56 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
 CAP tablet-land/tab-land-about-04-groups-horo: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=46 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
-CAP tablet-land/tab-land-about-05-clubs: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=57 ellipsized=1 [Клубът на доброволеца обединяв] | Начало · Каталог · Моето · Новини · Още · Съобщения
-CAP tablet-land/tab-land-about-06-achievements: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-land/tab-land-about-05-clubs: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=58 ellipsized=1 [Клубът на доброволеца обединяв] | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-land/tab-land-about-06-achievements: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=57 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
 CAP tablet-land/tab-land-about-07-projects: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=53 ellipsized=1 [Проектът „Традиция, възродена ] | Начало · Каталог · Моето · Новини · Още · Съобщения
 CAP tablet-land/tab-land-about-09-bottom: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0 | front: app | texts=46 ellipsized=1 [НЧ „Васил Левски – 1922“ реали] | Начало · Каталог · Моето · Новини · Още · Съобщения
-ABOUT tab-land-about: 34 swipes; sections seen: 02-history 04-groups-horo 05-clubs 06-achievements 07-projects; bottom: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" 
+ABOUT tab-land-about: 33 swipes; sections seen: 02-history 04-groups-horo 05-clubs 06-achievements 07-projects; bottom: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" 
 ABOUT tab-land from Още: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Съобщения" 
 CAP tablet-land/tab-land-about-from-more: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=2 SMALL(<48dp)=0 | front: app | texts=46 ellipsized=1 [НЧ „Васил Левски – 1922“ реали] | Начало · Каталог · Моето · Новини · Още · Съобщения
 ABOUT tab-land: FATAL(any process)=0 of the app=0 ANR=0
 ## NP-tab-land. The four palettes in Settings (1.2.51, 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1)
-WARN: Settings not found
-PALETTE tab-land: no picker
+CAP tablet-land/tab-land-pal-0-picker: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
+PALETTE tab-land at the start: current (under „Палитра“) [Яворец]; selected option ['Яворец']
+CAP tablet-land/tab-land-pal-levski: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
+PALETTE tab-land → levski: current (under „Палитра“) [Левски]; selected option ['Левски']
+CAP tablet-land/tab-land-pal-shevitsa: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
+PALETTE tab-land → shevitsa: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+CAP tablet-land/tab-land-pal-night: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
+PALETTE tab-land → night: current (under „Палитра“) [Нощ]; selected option ['Нощ']
+CAP tablet-land/tab-land-pal-yavorets: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
+PALETTE tab-land → yavorets: current (under „Палитра“) [Яворец]; selected option ['Яворец']
+PALETTE tab-land: FATAL(any process)=0 of the app=0 ANR=0
 ## NT-tab-land. The reading thread: the longest news article and the site page /history (1.2.51)
 THREAD tab-land-article opened https://chyavorec.org/news/chetem-zaedno-madrostta-na-pokoleniyata: front app; text="Начало" text="Каталог" text="Моето" text="Новини" 
 CAP tablet-land/tab-land-article-0-top: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=32 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
-CAP tablet-land/tab-land-article-2-scrolled: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
-THREAD tab-land-article after 2 swipes: THREAD: row y=176 (88 dp), drawn 75 % of the width; thread colour (245, 240, 232), rest (223, 203, 196)
+CAP tablet-land/tab-land-article-2-scrolled: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+THREAD tab-land-article after 2 swipes: THREAD: row y=176 (88 dp), drawn 95 % of the width; thread colour (245, 240, 232), rest (205, 191, 177)
 CAP tablet-land/tab-land-article-4-scrolled: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=35 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
 THREAD tab-land-article after 4 swipes: THREAD: none found under the top bar
 CAP tablet-land/tab-land-article-9-end: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=35 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
 THREAD tab-land-article at the end: THREAD: none found under the top bar
 THREAD tab-land-article top: THREAD: row y=202 (101 dp), drawn 30 % of the width; thread colour (245, 240, 232), rest (233, 222, 193) (expected none at the top)
 THREAD tab-land-history opened https://chyavorec.org/history: front app; text="Начало" text="Каталог" text="Моето" text="Новини" 
-CAP tablet-land/tab-land-history-0-top: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=40 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
-CAP tablet-land/tab-land-history-2-scrolled: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=44 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-land/tab-land-history-0-top: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=35 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
+CAP tablet-land/tab-land-history-2-scrolled: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=39 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
 THREAD tab-land-history after 2 swipes: THREAD: row y=94 (47 dp), drawn 8 % of the width; thread colour (245, 240, 232), rest (188, 181, 172)
-CAP tablet-land/tab-land-history-4-scrolled: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=47 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-land/tab-land-history-4-scrolled: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=40 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
 THREAD tab-land-history after 4 swipes: THREAD: row y=94 (47 dp), drawn 8 % of the width; thread colour (245, 240, 232), rest (188, 181, 172)
-CAP tablet-land/tab-land-history-9-end: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=50 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-land/tab-land-history-9-end: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=45 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
 THREAD tab-land-history at the end: THREAD: row y=94 (47 dp), drawn 8 % of the width; thread colour (245, 240, 232), rest (188, 181, 172)
 THREAD tab-land-history top: THREAD: row y=94 (47 dp), drawn 8 % of the width; thread colour (245, 240, 232), rest (188, 181, 172) (expected none at the top)
 THREAD tab-land-short opened https://chyavorec.org/news/s-horo-i-pesen-vav-voditsa: front app; text="Начало" text="Каталог" text="Моето" text="Новини" 
@@ -2100,18 +2237,20 @@ THREAD tab-land-short at the end: THREAD: row y=190 (95 dp), drawn 60 % of the w
 THREAD tab-land-short top: THREAD: row y=182 (91 dp), drawn 60 % of the width; thread colour (245, 240, 232), rest (207, 206, 205) (expected none at the top)
 THREAD tab-land: FATAL(any process)=0 of the app=0 ANR=0
 ## NB-tab-land. „За приложението“: the bottom with the creator logo and phdigital.eu; the link (1.2.51)
-WARN: Settings not found
-APPABOUT tab-land: not found
+CAP tablet-land/tab-land-appabout-bottom: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=38 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
+APPABOUT tab-land bottom: phdigital.eu text absent; link node [content-desc="Създател: phdigital.eu — отвори сайта"] clickable 1900 1283 | Създател: phdigital.eu — отвори сайта | (1289, 1078, 2512, 1488) 
+APPABOUT tab-land tap on the creator link @ 1900 1283: front now com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity; intent: 12-17 05:44:39.983   646  1094 I ActivityTaskManager: START u0 {act=android.intent.action.VIEW dat=https://phdigital.eu/... xflg=0x4 cmp=com.android.chrome/com.google.android.apps.chrome.IntentDispatcher (has extras)} with LAUNCH_MULTIPLE from uid 10216 (sr=23 12-17 05:44:39.983  1013  1045 V WindowManagerShell: Transition requested (#26): android.os.BinderProxy@bd50cff TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 effectiveUid=10216 displayId=0 isRunning=true baseIntent=Intent { act= 
+APPABOUT tab-land: FATAL(any process)=0 of the app=0 ANR=0
 ## T2. Rotation of the new screens
-CAP tablet-land/r-home-top-land: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
-CAP tablet-land/r-home-top-port: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=44 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
-CAP tablet-land/r-home-top-land2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-land/r-home-top-land: targets=20 MISSING=4 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=41 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-land/r-home-top-port: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=46 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-land/r-home-top-land2: targets=20 MISSING=4 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=41 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
 ROTATE home-top: front app; FATAL(any process)=0 of the app=0 ANR=0
 CAP tablet-land/r-home-end-land: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Място 1
 CAP tablet-land/r-home-end-port: targets=27 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=45 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Дъхът на спомените — том 3
 CAP tablet-land/r-home-end-land2: targets=32 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=47 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Дъхът на спомените — том 3
 ROTATE home-end: front app; FATAL(any process)=0 of the app=0 ANR=0
-CAP tablet-land/r-about-top-land: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-land/r-about-top-land: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=44 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимки от сайта
 CAP tablet-land/r-about-top-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=29 ellipsized=0 | Историческа снимка на читали · НАРОДНО ЧИТАЛИЩЕ · „Васил Левски – 1922“ · с. Яворец · основано през 19 · Народно читалище „Васил Левс · 1922
 CAP tablet-land/r-about-top-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Историческа снимка на читали · НАРОДНО ЧИТАЛИЩЕ · „Васил Левски – 1922“ · с. Яворец · основано през 19 · Народно читалище „Васил Левс · 1922
 ROTATE about-top: front app; FATAL(any process)=0 of the app=0 ANR=0
@@ -2127,7 +2266,14 @@ CAP tablet-land/r-history-mid-land: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 S
 CAP tablet-land/r-history-mid-port: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Над 100 години история · Пазители на духа и паметта · Народно читалище „Васил Левс · Историческа снимка на читали · Историческа снимка на читали · Читалищната сграда — архивна
 CAP tablet-land/r-history-mid-land2: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Над 100 години история · Пазители на духа и паметта · Народно читалище „Васил Левс · Историческа снимка на читали · Назад · История на читалището
 ROTATE history-mid: front app; FATAL(any process)=0 of the app=0 ANR=0
-WARN: Settings not found
+CAP tablet-land/r-palette-picker-land: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=48 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Дари спомен
+CAP tablet-land/r-palette-picker-port: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP tablet-land/r-palette-picker-land2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+ROTATE palette-picker: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-land/r-palette-night-land: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP tablet-land/r-palette-night-port: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP tablet-land/r-palette-night-land2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+ROTATE palette-night: front app; FATAL(any process)=0 of the app=0 ANR=0
 T2: FATAL(any process)=0 of the app=0 ANR=0
 ## TR-tablet-rot. Rotation on every main screen (1.2.51)
 CAP tablet-rot/r-home-land: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Снимка 1
@@ -2143,11 +2289,11 @@ CAP tablet-rot/r-shelf-port: targets=51 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<4
 CAP tablet-rot/r-shelf-land2: targets=47 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=17 | front: app | texts=54 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
 ROTATE shelf: front app; FATAL(any process)=0 of the app=0 ANR=0
 CAP tablet-rot/r-catalog-book-land: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
-CAP tablet-rot/r-catalog-book-port: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | "Ох..." · Джиан, Филип · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
+CAP tablet-rot/r-catalog-book-port: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | "Ох..." · Джиан, Филип · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
 CAP tablet-rot/r-catalog-book-land2: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
 ROTATE catalog-book: front app; FATAL(any process)=0 of the app=0 ANR=0
 CAP tablet-rot/r-book-land: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
-CAP tablet-rot/r-book-port: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря утре в 08
+CAP tablet-rot/r-book-port: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря днес в 08
 CAP tablet-rot/r-book-land2: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
 ROTATE book: front app; FATAL(any process)=0 of the app=0 ANR=0
 CAP tablet-rot/r-my-land: targets=12 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
@@ -2186,7 +2332,10 @@ CAP tablet-rot/r-photo-land: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48
 CAP tablet-rot/r-photo-port: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
 CAP tablet-rot/r-photo-land2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
 ROTATE photo: front app; FATAL(any process)=0 of the app=0 ANR=0
-WARN: Settings not found
+CAP tablet-rot/r-settings-land: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=48 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Дари спомен
+CAP tablet-rot/r-settings-port: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP tablet-rot/r-settings-land2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+ROTATE settings: front app; FATAL(any process)=0 of the app=0 ANR=0
 CAP tablet-rot/r-contacts-land: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
 CAP tablet-rot/r-contacts-port: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
 CAP tablet-rot/r-contacts-land2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
@@ -2201,29 +2350,38 @@ CAP tablet-rot/r-scanner-land2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(
 ROTATE scanner: front app; FATAL(any process)=0 of the app=0 ANR=0
 ROTATIONS tablet-rot: FATAL(any process)=0 of the app=0 ANR=0
 ## NH-tab-port. Начало: greeting, quick actions, then to the end (1.2.51, 1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
-HOME tab-port-top: greeting [text="Добър вечер"] (Sofia 22 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
-CAP tablet-port/tab-port-home-top: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=44 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
-CAP tablet-port/home-tab-port-gallery-section: targets=24 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=51 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Последни новини
-HOME gallery section (home-tab-port): header at y=1138; nodes below it:  Начало , Каталог , Моето , Новини , Още , Всички снимки , Снимка 1 , Фотодокументална изложба ,
+CAP tablet-port/tab-port-home-top: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=46 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+HOME tab-port-top: greeting [NONE] (Sofia 08 h → expected „Добро утро…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+CAP tablet-port/home-tab-port-gallery-section: targets=30 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=55 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Последни новини
+HOME gallery section (home-tab-port): header at y=889; nodes below it:  Начало , Каталог , Моето , Новини , Още , Всички снимки , Снимка 1 , Фотодокументална изложба ,
 CAP tablet-port/tab-port-home-end: targets=27 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=45 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Дъхът на спомените — том 3
-HOME-END tab-port: 9 swipes in 44 s, uiautomator dump failures 0; last texts: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Дъхът на спомените — том 3" content-desc="Гласът на реката" content-desc="Забравеният морето — том 3" ; front app
-GFX home-scroll-tab-port frames=   69  janky=69 (100.00%)  p50=500ms p90=900ms p95=950ms p99=1050ms  slowUI=32 slowDraw=69 highInput=0
+HOME-END tab-port: 9 swipes in 45 s, uiautomator dump failures 0; last texts: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Дъхът на спомените — том 3" content-desc="Гласът на реката" content-desc="Забравеният морето — том 3" ; front app
+GFX home-scroll-tab-port frames=   73  janky=73 (100.00%)  p50=500ms p90=950ms p95=950ms p99=1150ms  slowUI=35 slowDraw=73 highInput=0
 HOME tab-port: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
-W30C w32t_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w32t_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
 W30C w32t_36x app FATAL blocks: 0; ANR of the app: 0
-A11Y AGG: 95 screens analysed, 0 dumps failed; totals MISSING=12 DOUBLE=0 SAME-LABEL=4 SMALL(<48dp)=74
-== MISSING: 8 distinct
+12-17 05:23:23.401   646  2946 E ActivityManager: ANR in com.google.android.gms.persistent
+12-17 05:23:23.401   646  2946 E ActivityManager: PID: 1397
+12-17 05:23:23.401   646  2946 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+A11Y AGG: 111 screens analysed, 0 dumps failed; totals MISSING=25 DOUBLE=0 SAME-LABEL=4 SMALL(<48dp)=84
+== MISSING: 13 distinct
+   View@[1738,1519][1935,1600]  [3 screens: r-home-top-land, r-home-top-land2, tab-land-home-top]
+   View@[1935,1519][2132,1600]  [3 screens: r-home-top-land, r-home-top-land2, tab-land-home-top]
+   View@[2132,1519][2330,1600]  [3 screens: r-home-top-land, r-home-top-land2, tab-land-home-top]
+   View@[2330,1519][2528,1600]  [3 screens: r-home-top-land, r-home-top-land2, tab-land-home-top]
    View@[329,1521][1207,1600]  [2 screens: r-my-land, r-my-land2]
    View@[329,1274][1041,1536]  [2 screens: r-news-land, r-news-land2]
    View@[1073,1274][1785,1536]  [2 screens: r-news-land, r-news-land2]
    View@[1817,1274][2528,1536]  [2 screens: r-news-land, r-news-land2]
-   View@[160,2536][1600,2560]  [1 screens: r-home-port]
+   View@[393,0][1610,28]  [1 screens: home-tab-land-gallery-section]
+   View@[160,2539][1600,2560]  [1 screens: r-home-port]
    View@[1273,1460][1676,1556]  [1 screens: r-gallery-land]
    View@[1700,1460][2102,1556]  [1 screens: r-gallery-land]
    View@[2126,1460][2528,1556]  [1 screens: r-gallery-land]
 == SMALL: 16 distinct
    'Запази: Ден на четенето 2026 –'  [12 screens: r-article-land, r-article-land2, r-article-mid-land, r-article-mid-land2, tab-land-article-0-top, tab-land-article-2-scrolled …]
+   'Снимки от сайта'  [11 screens: r-about-top-land, tab-land-appabout-bottom, tab-land-history-0-top, tab-land-history-2-scrolled, tab-land-history-4-scrolled, tab-land-history-9-end …]
    '12 -те вятъра, Гарфилд, Джудит'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
    'Аз обичам Ню Йорк, Келк, Линдз'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
    'Ако върнеш времето назад, Потъ'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
@@ -2236,61 +2394,55 @@ A11Y AGG: 95 screens analysed, 0 dumps failed; totals MISSING=12 DOUBLE=0 SAME-L
    'Инвентарен номер 399666'  [3 screens: r-catalog-book-land, r-catalog-book-land2, r-catalog-book-port]
    'Инвентарен номер 399560'  [3 screens: r-book-land, r-book-land2, r-book-port]
    'Белият морето, Радост Георгиев'  [2 screens: r-shelf-land, r-shelf-land2]
-   'Четем заедно – мъдростта на по'  [1 screens: tab-land-article-2-scrolled]
-   'Историческа снимка на читалище'  [1 screens: tab-land-history-4-scrolled]
-   'Бевълстоук : Кн. 1 - 2, Куин, '  [1 screens: r-shelf-port]
-== SAME-LABEL: 2 distinct
-   'Контакти' x2  [2 screens: tab-land-about-09-bottom, tab-land-about-from-more]
-   'Отвори в сайта' x2  [2 screens: tab-land-about-09-bottom, tab-land-about-from-more]
-contact sheets: 13 in sheets/
+contact sheets: 14 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 3 | Първи кадър: медиана 2330 мс, последен 2199 мс | Пълно показване: медиана 2453 мс, последно 2453 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 3" text="Първи кадър: медиана 2330 мс, последен 2199 мс" text="Пълно показване: медиана 2453 мс, последно 2453 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4296', '5356', '17087']): 2119 in 42 groups
-     739  W/Codec2Client: query -- param skipped: index = #.
-     528  W/ColorUtils: expected specified color aspects (#:#:#:#)
-     188  E/MediaCodec: Media Quality Service not found.
-     188  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-     188  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-     179  W/HWUI: Image decoding logging dropped!
-      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-      11  W/AMessage: failed to deliver message as target handler # is gone.
-       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#d#a#
-       7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#b#f
+WARN: tab bar not reached
+WARN: Settings not found
+APP W/E lines (pids ['4438', '5516', '20314']): 2204 in 31 groups
+     776  W/Codec2Client: query -- param skipped: index = #.
+     543  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     199  W/HWUI: Image decoding logging dropped!
+     195  E/MediaCodec: Media Quality Service not found.
+     195  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     195  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      19  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#a#e#d
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/AMessage: failed to deliver message as target handler # is gone.
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@f#fe#
        3  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        3  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        3  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
        3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        3  W/HWUI: Unknown dataspace #
        3  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#b#ed#
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#a#d#
-       2  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       2  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       2  W/g.chyavorec.app: Missing inline cache for void u#.u()
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#a-#-#f#-#-d#aca#ab#, generation=#)
-       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#dbd#
+       2  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#ee#-#b-#c#d-abb#-ec#bd, generation=#)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
-       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
-contact sheets: 14 in sheets/
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object fr.t(java.lang.Object)
+       1  W/g.chyavorec.app: Missing inline cache for void u#.u()
+       1  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+contact sheets: 15 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4296', '5356', '17087']
+app pids seen: ['4438', '5516', '20314']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 52
-   skipped-frames events=52 max=132 total=2013
-== Davey: 328
-   davey events=328 max=2634ms median=860ms
+== Skipped: 44
+   skipped-frames events=44 max=57 total=1546
+== Davey: 340
+   davey events=340 max=1416ms median=830ms
 == NativeLink: 3
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 0 block(s)  → crashes.txt
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
 ```
 
 ## w32u_26

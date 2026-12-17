@@ -1,75 +1,83 @@
-app pids seen: ['3928', '5244', '5529', '5888', '6215', '6577', '6813', '7021', '7284', '7542', '7723', '8001', '8295', '8523', '8757', '9000', '9598']
+app pids seen: ['4353', '5271', '5438', '6035', '6269', '6475', '6702', '6879', '7061', '7247', '7424', '7602', '7772', '7990', '8204', '8401', '8587', '8766', '8932', '9099', '9572']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 67
-   skipped-frames events=67 max=207 total=3125
-   12-16 20:57:53.501  3928  3928 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
-   12-16 20:57:54.980  3928  3928 I Choreographer: Skipped 88 frames!  The application may be doing too much work on its main thread.
-   12-16 20:57:56.004  3928  3928 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-16 20:57:56.807  3928  3928 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:05.512  3928  3928 I Choreographer: Skipped 60 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:07.753  3928  3928 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:08.295  3928  3928 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:22.409  3928  3928 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:35.939  3928  3928 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:38.565  3928  3928 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:39.958  3928  3928 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
-   12-16 20:58:40.768  3928  3928 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
-== Davey: 199
-   davey events=199 max=2382ms median=884ms
-   12-16 20:57:52.276  3928  3985 I HWUI    : Davey! duration=1542ms; Flags=1, FrameTimelineVsyncId=6501, IntendedVsync=116196550510, Vsync=116363217170, InputEventId=0, HandleInputStart=116379580180, AnimationStart=116379580650, PerformTraver
-   12-16 20:57:52.871  3928  3985 I HWUI    : Davey! duration=814ms; Flags=0, FrameTimelineVsyncId=6570, IntendedVsync=117679883784, Vsync=117696550450, InputEventId=0, HandleInputStart=117702656566, AnimationStart=117702656787, PerformTravers
-   12-16 20:57:53.343  3928  3985 I HWUI    : Davey! duration=842ms; Flags=0, FrameTimelineVsyncId=6577, IntendedVsync=117713217116, Vsync=117713217116, InputEventId=0, HandleInputStart=117718151137, AnimationStart=117718151387, PerformTravers
-   12-16 20:57:55.037  3928  3936 I HWUI    : Davey! duration=2382ms; Flags=0, FrameTimelineVsyncId=6584, IntendedVsync=117729883782, Vsync=118163217098, InputEventId=0, HandleInputStart=118179680861, AnimationStart=118179681292, PerformTraver
-   12-16 20:57:55.338  3928  3976 I HWUI    : Davey! duration=1456ms; Flags=0, FrameTimelineVsyncId=6616, IntendedVsync=118196550430, Vsync=119163217058, InputEventId=0, HandleInputStart=119170986429, AnimationStart=119170987161, PerformTraver
-   12-16 20:57:55.501  3928  3976 I HWUI    : Davey! duration=1776ms; Flags=0, FrameTimelineVsyncId=6632, IntendedVsync=119179883724, Vsync=120646550332, InputEventId=0, HandleInputStart=120656079004, AnimationStart=120656079685, PerformTraver
-   12-16 20:57:56.435  3928  4083 I HWUI    : Davey! duration=1231ms; Flags=0, FrameTimelineVsyncId=6733, IntendedVsync=120663216998, Vsync=120863216990, InputEventId=0, HandleInputStart=120863757526, AnimationStart=120863757947, PerformTraver
-   12-16 20:57:56.716  3928  3937 I HWUI    : Davey! duration=908ms; Flags=0, FrameTimelineVsyncId=6778, IntendedVsync=120879883656, Vsync=121063216982, InputEventId=0, HandleInputStart=121075338798, AnimationStart=121075339189, PerformTravers
-   12-16 20:57:57.149  3928  4083 I HWUI    : Davey! duration=863ms; Flags=0, FrameTimelineVsyncId=6801, IntendedVsync=121079883648, Vsync=121663216958, InputEventId=0, HandleInputStart=121675002420, AnimationStart=121675002941, PerformTravers
-   12-16 20:57:57.239  3928  4083 I HWUI    : Davey! duration=1135ms; Flags=0, FrameTimelineVsyncId=6834, IntendedVsync=121679883624, Vsync=122463216926, InputEventId=0, HandleInputStart=122476904987, AnimationStart=122476905638, PerformTraver
-   12-16 20:58:02.915  3928  3937 I HWUI    : Davey! duration=749ms; Flags=0, FrameTimelineVsyncId=7308, IntendedVsync=127396550062, Vsync=127646550052, InputEventId=0, HandleInputStart=127659027625, AnimationStart=127659028016, PerformTravers
-   12-16 20:58:06.066  3928  3985 I HWUI    : Davey! duration=1573ms; Flags=0, FrameTimelineVsyncId=7461, IntendedVsync=129746549968, Vsync=130163216618, InputEventId=0, HandleInputStart=130165458834, AnimationStart=130165459184, PerformTraver
-== NativeLink: 16
-   12-16 20:58:14.177  3928  4378 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 20:59:16.819  5244  5310 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 20:59:54.934  5529  5608 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:00:35.200  5888  5948 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:01:11.619  6215  6285 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:01:54.073  6577  6645 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:02:32.269  6813  6866 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:03:04.397  7021  7075 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:03:40.307  7284  7341 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:04:25.460  7542  7585 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:05:14.596  7723  7882 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-16 21:05:51.837  8001  8158 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== Skipped: 127
+   skipped-frames events=127 max=248 total=7288
+   12-17 05:24:10.190  4353  4353 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   12-17 05:24:12.737  4353  4353 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-17 05:24:13.458  4353  4353 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-17 05:24:21.764  4353  4353 I Choreographer: Skipped 92 frames!  The application may be doing too much work on its main thread.
+   12-17 05:24:22.609  4353  4353 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-17 05:24:52.506  4353  4353 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+   12-17 05:25:47.921  5438  5438 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-17 05:26:26.687  6035  6035 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   12-17 05:26:27.279  6035  6035 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-17 05:26:28.759  6035  6035 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-17 05:26:29.711  6035  6035 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-17 05:26:30.319  6035  6035 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+== Davey: 314
+   davey events=314 max=5285ms median=1000ms
+   12-17 05:24:09.771  4353  4411 I HWUI    : Davey! duration=1024ms; Flags=1, FrameTimelineVsyncId=7165, IntendedVsync=111090646024, Vsync=111307312682, InputEventId=0, HandleInputStart=111311464159, AnimationStart=111311464860, PerformTraver
+   12-17 05:24:10.430  4353  4366 I HWUI    : Davey! duration=1023ms; Flags=0, FrameTimelineVsyncId=7225, IntendedVsync=111940645990, Vsync=111940645990, InputEventId=0, HandleInputStart=111941412718, AnimationStart=111941413480, PerformTraver
+   12-17 05:24:11.083  4353  4386 I HWUI    : Davey! duration=1254ms; Flags=0, FrameTimelineVsyncId=7239, IntendedVsync=111973979322, Vsync=112757312624, InputEventId=0, HandleInputStart=112765048333, AnimationStart=112765049164, PerformTraver
+   12-17 05:24:11.417  4353  4386 I HWUI    : Davey! duration=751ms; Flags=0, FrameTimelineVsyncId=7300, IntendedVsync=112773979290, Vsync=113107312610, InputEventId=0, HandleInputStart=113114964953, AnimationStart=113114965814, PerformTravers
+   12-17 05:24:12.567  4353  4367 I HWUI    : Davey! duration=1106ms; Flags=0, FrameTimelineVsyncId=7421, IntendedVsync=114007312574, Vsync=114290645896, InputEventId=0, HandleInputStart=114307732472, AnimationStart=114307733053, PerformTraver
+   12-17 05:24:13.041  4353  4386 I HWUI    : Davey! duration=975ms; Flags=0, FrameTimelineVsyncId=7481, IntendedVsync=114323979228, Vsync=114323979228, InputEventId=0, HandleInputStart=114335314277, AnimationStart=114335314757, PerformTravers
+   12-17 05:24:13.273  4353  4364 I HWUI    : Davey! duration=845ms; Flags=0, FrameTimelineVsyncId=7496, IntendedVsync=114340645894, Vsync=114657312548, InputEventId=0, HandleInputStart=114658682863, AnimationStart=114658683224, PerformTravers
+   12-17 05:24:13.588  4353  4364 I HWUI    : Davey! duration=1036ms; Flags=0, FrameTimelineVsyncId=7524, IntendedVsync=114673979214, Vsync=115307312522, InputEventId=0, HandleInputStart=115315608822, AnimationStart=115315609763, PerformTraver
+   12-17 05:24:13.694  4353  4364 I HWUI    : Davey! duration=933ms; Flags=0, FrameTimelineVsyncId=7567, IntendedVsync=115323979188, Vsync=116023979160, InputEventId=0, HandleInputStart=116032503184, AnimationStart=116032503765, PerformTravers
+   12-17 05:24:22.569  4353  4386 I HWUI    : Davey! duration=767ms; Flags=2, FrameTimelineVsyncId=8334, IntendedVsync=124323978828, Vsync=124323978828, InputEventId=0, HandleInputStart=124323978828, AnimationStart=124323978828, PerformTravers
+   12-17 05:24:22.799  4353  4366 I HWUI    : Davey! duration=1832ms; Flags=0, FrameTimelineVsyncId=8249, IntendedVsync=122790645556, Vsync=124323978828, InputEventId=0, HandleInputStart=124340955560, AnimationStart=124340956020, PerformTraver
+   12-17 05:24:22.959  4353  4366 I HWUI    : Davey! duration=1037ms; Flags=0, FrameTimelineVsyncId=8356, IntendedVsync=124423978824, Vsync=125173978794, InputEventId=0, HandleInputStart=125187493674, AnimationStart=125187494545, PerformTraver
+== NativeLink: 20
+   12-17 05:24:27.078  4353  4586 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:25:22.533  5271  5327 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:25:48.127  5438  5480 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:26:27.887  6035  6085 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:27:03.647  6269  6318 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:27:52.468  6475  6534 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:28:29.305  6702  6745 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:28:56.161  6879  6915 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:29:39.116  7061  7098 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:30:29.096  7247  7286 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:31:18.179  7424  7462 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 05:31:56.961  7602  7659 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-16 20:57:45.542  3901  3901 I PERFCHECK: w30c
-   12-16 20:57:46.146  3914  3914 I PERFCHECK: section: W. First launch and warm-up
-   12-16 21:00:26.200  5832  5832 I PERFCHECK: section: S-light-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
-   12-16 21:00:26.217  5835  5835 I PERFCHECK: splash-light-1x
-   12-16 21:01:00.112  6127  6127 I PERFCHECK: section: S-light-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
-   12-16 21:01:00.402  6134  6134 I PERFCHECK: splash-light-5x
-   12-16 21:01:44.801  6506  6506 I PERFCHECK: section: S-light-1x-b. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
-   12-16 21:01:44.818  6509  6509 I PERFCHECK: splash-light-1x-b
-   12-16 21:02:19.764  6771  6771 I PERFCHECK: section: S-D. Dark theme
-   12-16 21:02:55.187  6949  6949 I PERFCHECK: section: S-dark-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night yes
-   12-16 21:02:55.221  6952  6952 I PERFCHECK: splash-dark-1x
-   12-16 21:03:29.784  7221  7221 I PERFCHECK: section: S-dark-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night yes
-   12-16 21:03:29.868  7224  7224 I PERFCHECK: splash-dark-5x
-   12-16 21:04:52.605  7669  7669 I PERFCHECK: section: S-link-kontakti-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
-   12-16 21:04:52.622  7672  7672 I PERFCHECK: splash-link-kontakti-1x
-   12-16 21:05:20.806  7931  7931 I PERFCHECK: section: S-link-kontakti-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
-   12-16 21:05:20.884  7934  7934 I PERFCHECK: splash-link-kontakti-5x
-   12-16 21:05:58.012  8203  8203 I PERFCHECK: section: S-link-events-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
-   12-16 21:05:58.058  8212  8212 I PERFCHECK: splash-link-events-5x
-   12-16 21:06:29.610  8469  8469 I PERFCHECK: section: S-R. Reduced motion
-   12-16 21:06:29.627  8472  8472 I PERFCHECK: sred
-   12-16 21:06:46.561  8692  8692 I PERFCHECK: section: S-powersave-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
-   12-16 21:06:46.578  8695  8695 I PERFCHECK: splash-powersave-1x
-   12-16 21:07:10.646  8943  8943 I PERFCHECK: section: S-powersave-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
-   12-16 21:07:10.662  8946  8946 I PERFCHECK: splash-powersave-5x
-   12-16 21:08:30.840  9535  9535 I PERFCHECK: section: S-night-light-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
-   12-16 21:08:30.857  9538  9538 I PERFCHECK: splash-night-light-5x
-   12-16 21:09:49.160 10037 10037 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-16 21:09:53.315 10051 10051 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-17 05:24:04.083  4318  4318 I PERFCHECK: w30c
+   12-17 05:24:04.655  4342  4342 I PERFCHECK: section: W. First launch and warm-up
+   12-17 05:26:17.392  5987  5987 I PERFCHECK: section: S-light-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
+   12-17 05:26:17.408  5990  5990 I PERFCHECK: splash-light-1x
+   12-17 05:26:52.128  6233  6233 I PERFCHECK: section: S-light-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
+   12-17 05:26:52.171  6236  6236 I PERFCHECK: splash-light-5x
+   12-17 05:27:42.754  6445  6445 I PERFCHECK: section: S-light-1x-b. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
+   12-17 05:27:42.779  6448  6448 I PERFCHECK: splash-light-1x-b
+   12-17 05:28:17.253  6653  6653 I PERFCHECK: section: S-D. Dark theme
+   12-17 05:28:46.464  6849  6849 I PERFCHECK: section: S-dark-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night yes
+   12-17 05:28:46.534  6852  6852 I PERFCHECK: splash-dark-1x
+   12-17 05:29:27.973  7021  7021 I PERFCHECK: section: S-dark-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night yes
+   12-17 05:29:27.989  7024  7024 I PERFCHECK: splash-dark-5x
+   12-17 05:30:18.471  7213  7213 I PERFCHECK: section: S-dark-5x-b. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night yes
+   12-17 05:30:18.488  7216  7216 I PERFCHECK: splash-dark-5x-b
+   12-17 05:31:08.930  7391  7391 I PERFCHECK: section: S-dark-1x-b. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night yes
+   12-17 05:31:08.950  7394  7394 I PERFCHECK: splash-dark-1x-b
+   12-17 05:32:14.697  7742  7742 I PERFCHECK: section: S-link-kontakti-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
+   12-17 05:32:14.756  7745  7745 I PERFCHECK: splash-link-kontakti-1x
+   12-17 05:32:51.698  7957  7957 I PERFCHECK: section: S-link-kontakti-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
+   12-17 05:32:51.722  7960  7960 I PERFCHECK: splash-link-kontakti-5x
+   12-17 05:33:39.401  8167  8167 I PERFCHECK: section: S-link-events-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
+   12-17 05:33:39.443  8171  8171 I PERFCHECK: splash-link-events-5x
+   12-17 05:34:19.833  8362  8362 I PERFCHECK: section: S-notif-messages-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
+   12-17 05:34:19.848  8365  8365 I PERFCHECK: splash-notif-messages-5x
+   12-17 05:35:09.544  8553  8553 I PERFCHECK: section: S-notif-events-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
+   12-17 05:35:09.559  8556  8556 I PERFCHECK: splash-notif-events-1x
+   12-17 05:35:44.563  8733  8733 I PERFCHECK: section: S-R. Reduced motion
+   12-17 05:35:44.636  8736  8736 I PERFCHECK: sred
+   12-17 05:36:06.833  8895  8895 I PERFCHECK: section: S-powersave-1x. Cold start with the screen recorded 1.2.51, API 36, animator scale 1, night no
+   12-17 05:36:06.856  8899  8899 I PERFCHECK: splash-powersave-1x
+   12-17 05:36:35.361  9066  9066 I PERFCHECK: section: S-powersave-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
+   12-17 05:36:35.377  9069  9069 I PERFCHECK: splash-powersave-5x
+   12-17 05:38:04.482  9528  9528 I PERFCHECK: section: S-night-light-5x. Cold start with the screen recorded 1.2.51, API 36, animator scale 5, night no
+   12-17 05:38:04.499  9531  9531 I PERFCHECK: splash-night-light-5x
+   12-17 05:39:30.291  9948  9948 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-17 05:39:34.549  9962  9962 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

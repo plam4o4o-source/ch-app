@@ -1,0 +1,1 @@
+Starting: Intent { cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 5242 WaitTime: 5272 Complete 
