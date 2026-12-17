@@ -13,6 +13,24 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.51
+
+### bg
+- Ново „Начало“: поздрав според часа, бързи бутони (Събития, Галерия, За читалището, Контакти) и раздел „Из галерията“.
+- „За читалището“ е разказ със снимки — история, числа, състави и проекти.
+- Дългите статии имат тънка нишка отстрани, която показва докъде си стигнал.
+- Нова палитра „Нощ“ (тъмносиньо и виолетово) в Настройки → Палитра; при стартиране логото плавно отлита на мястото си.
+- Малки анимации при звънче, „Искам да я прочета“, празно търсене и грешка — изключват се, ако телефонът е с намалено движение.
+- В „За приложението“ — връзка към сайта на създателя phdigital.eu.
+
+### en
+- A new Home: a greeting by time of day, quick buttons (Events, Gallery, About, Contacts) and a “From the gallery” section.
+- “About the centre” is now a story with photos — history, figures, groups and projects.
+- Long articles show a thin thread at the side marking how far you have read.
+- A new “Night” palette (deep blue and violet) in Settings → Palette; at start-up the logo glides smoothly into place.
+- Small animations for the bell, “Want to read”, an empty search and errors — off when the phone uses reduced motion.
+- “About the app” links to the creator’s site, phdigital.eu.
+
 ## 1.2.50
 
 ### bg
