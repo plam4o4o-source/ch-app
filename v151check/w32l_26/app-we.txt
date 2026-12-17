@@ -1,6 +1,6 @@
-APP W/E lines (pids ['5368', '8755']): 10 in 5 groups
-       3  E/eglCodecCommon: glUtilsParamSize: unknow param #
+APP W/E lines (pids ['5197', '8469']): 9 in 5 groups
        2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
        2  E/ResourceType: Style contains key with bad entry: #
        2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#d#-bca#-#eeb-#f#-bf#c#f#, generation=#)
+       2  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#dd#a#e-#e#-#db-#c-cd#d#d#, generation=#)

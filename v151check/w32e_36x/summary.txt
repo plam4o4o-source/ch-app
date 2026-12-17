@@ -1,0 +1,106 @@
+part w32e_36x; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+installed:  versionCode=2001100 minSdk=26 targetSdk=37  versionName=1.2.51 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4131 ms
+## S-notif-messages-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-notif-messages-5x (emu): FRAMES: 250 recorded frames (0.00–17.00 s) → 511 frames at 30 fps
+S-notif-messages-5x launch: Starting: Intent { act=org.chyavorec.app.action.OPEN_LINK cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 6174 WaitTime
+S-notif-messages-5x then: front app; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc=; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-messages-5x: 511 frames; splash-like frames 150–406 (8.53 s on screen); the exit from 13.53 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 245, 245, 245, 245, 245, 245, 245, 245, 245, 245, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243]; FLASH: none
+SPLASH splash-notif-messages-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2640 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 49, 2640 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2640 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2640 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 49, 2640 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 49, 2640 px)]
+S-notif-messages-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-notif-events-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-notif-events-5x (emu): FRAMES: 270 recorded frames (0.00–17.12 s) → 515 frames at 30 fps
+S-notif-events-5x launch: Starting: Intent { act=org.chyavorec.app.action.OPEN_LINK cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 5992 WaitTime
+S-notif-events-5x then: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-events-5x: 515 frames; splash-like frames 134–319 (6.17 s on screen); the exit from 10.63 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 241, 241, 241, 241, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 239, 239, 239, 239, 239, 239, 239, 236, 236, 236, 236, 236, 236, 236, 236, 236, 231]; FLASH: none
+SPLASH splash-notif-events-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 45, 2429 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 45, 2429 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 45, 2429 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 45, 2429 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 45, 2429 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 45, 2429 px)]
+S-notif-events-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-notif-loans-1x. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night no)
+REC splash-notif-loans-1x (emu): FRAMES: 148 recorded frames (0.00–8.94 s) → 269 frames at 30 fps
+S-notif-loans-1x launch: Starting: Intent { act=org.chyavorec.app.action.OPEN_LINK cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 3906 WaitTime
+S-notif-loans-1x then: front app; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход"; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-loans-1x: 269 frames; splash-like frames 97–248 (5.03 s on screen); the exit from 8.27 s; frames in the 320 ms flight window: 22; luminance there [240, 240, 240, 240, 246, 246, 246, 246, 246, 246, 246, 246, 246, 241, 241, 241, 241, 241, 241, 241, 241, 241]; FLASH: none
+SPLASH splash-notif-loans-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2624 px)] | 1-25pct@+0.067s [bg 247, DARK icons (mean 49, 2624 px)] | 2-50pct@+0.133s [bg 247, DARK icons (mean 49, 2624 px)] | 3-75pct@+0.233s [bg 247, DARK icons (mean 49, 2624 px)] | 4-landed@+0.367s [bg 247, DARK icons (mean 49, 2624 px)] | 5-after@+0.667s [bg 247, DARK icons (mean 49, 2624 px)]
+S-notif-loans-1x: FATAL(any process)=0 of the app=0 ANR=0
+## S-shortcut-scan-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-shortcut-scan-5x (emu): FRAMES: 260 recorded frames (0.00–16.92 s) → 509 frames at 30 fps
+S-shortcut-scan-5x launch: Starting: Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 5883 W
+S-shortcut-scan-5x then: front app; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опи; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-shortcut-scan-5x: 509 frames; splash-like frames 131–291 (5.33 s on screen); the exit from 9.70 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 239, 239, 239, 239, 239, 239, 239, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171]; FLASH: none
+SPLASH splash-shortcut-scan-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2637 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 49, 2637 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2637 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2637 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 49, 2637 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 49, 2637 px)]
+S-shortcut-scan-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-home-control-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-home-control-5x (emu): FRAMES: 244 recorded frames (0.00–16.95 s) → 510 frames at 30 fps
+S-home-control-5x launch: Status: ok LaunchState: COLD TotalTime: 5496 WaitTime: 5510 
+S-home-control-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-home-control-5x: 510 frames; splash-like frames 129–401 (9.07 s on screen); the exit from 13.37 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 231, 231, 231, 231, 231, 231, 231, 231, 231, 231, 231, 231, 222, 222, 222, 222, 222, 222, 222, 222, 222, 222, 222, 223, 223, 223, 223, 223, 195, 195, 195, 195, 195, 195, 195, 195, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193]; FLASH: none
+SPLASH splash-home-control-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 48, 2628 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 48, 2628 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 48, 2628 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 48, 2628 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 48, 2630 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 48, 2630 px)]
+S-home-control-5x: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w32e_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w32e_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 27 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 4198 мс, последен 5111 мс | Пълно показване: медиана 4514 мс, последно 5886 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 4198 мс, последен 5111 мс" text="Пълно показване: медиана 4514 мс, последно 5886 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4157', '5136', '5353', '5791', '6164', '6436', '6621', '6937']): 407 in 32 groups
+     108  W/Codec2Client: query -- param skipped: index = #.
+      78  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      36  W/HWUI: Image decoding logging dropped!
+      27  E/MediaCodec: Media Quality Service not found.
+      27  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      27  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       8  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       8  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/HWUI: Unknown dataspace #
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#a#aa
+       7  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@ca#f#c
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#a
+       2  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#e#f#-#cc#-#c#-#-#d#e#acc#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#b#b#
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object x#.b(f#)(r#-map-id-#b#e#
+       1  W/AMessage: failed to deliver message as target handler # is gone.
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+contact sheets: 28 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4157', '5136', '5353', '5791', '6164', '6436', '6621', '6937']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 37
+   skipped-frames events=37 max=192 total=2066
+== Davey: 89
+   davey events=89 max=3696ms median=953ms
+== NativeLink: 5
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

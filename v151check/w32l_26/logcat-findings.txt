@@ -1,40 +1,39 @@
-app pids seen: ['5368', '8755']
+app pids seen: ['5197', '8469']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 2
-   skipped-frames events=2 max=44 total=75
-   12-16 20:57:49.901  5368  5368 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
-   12-16 20:57:58.426  5368  5368 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Skipped: 1
+   skipped-frames events=1 max=31 total=31
+   12-17 06:21:26.495  5197  5197 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-16 20:57:45.424  5202  5202 I PERFCHECK: w30c
-   12-16 20:57:48.163  5359  5359 I PERFCHECK: section: W. First launch and warm-up
-   12-16 20:58:28.229  6049  6049 I PERFCHECK: section: L1-normal. Global search for nonsense the empty search Lottie
-   12-16 20:58:28.248  6052  6052 I PERFCHECK: l1-normal
-   12-16 20:59:14.906  6388  6388 I PERFCHECK: section: L2-normal. Settings › Известия: a notification switched on the bell rings
-   12-16 20:59:14.930  6391  6391 I PERFCHECK: l2-normal
-   12-16 21:00:10.472  6827  6827 I PERFCHECK: section: L3-normal. An event: the bell the calendar Lottie in the snackbar — Игнажден
-   12-16 21:00:10.485  6830  6830 I PERFCHECK: l3-normal
-   12-16 21:00:57.914  7200  7200 I PERFCHECK: section: L4-normal. A book: „Искам да прочета“ the open book Lottie in the snackbar
-   12-16 21:00:57.925  7203  7203 I PERFCHECK: l4-normal
-   12-16 21:01:30.789  7364  7364 I PERFCHECK: section: L5-normal. „За читалището“: the horo Lottie above the groups
-   12-16 21:01:30.800  7367  7367 I PERFCHECK: l5-normal
-   12-16 21:04:07.464  8313  8313 I PERFCHECK: section: L6-normal. The error state offline a site page not loaded before
-   12-16 21:04:07.475  8316  8316 I PERFCHECK: l6-normal
-   12-16 21:04:35.075  8699  8699 I PERFCHECK: section: LR. Reduced motion: animator duration scale 0 — the final frame at once
-   12-16 21:04:36.426  1650  2420 I ActivityManager: Killing 5368:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
-   12-16 21:04:48.734  8853  8853 I PERFCHECK: section: L1-reduced. Global search for nonsense the empty search Lottie
-   12-16 21:04:48.746  8856  8856 I PERFCHECK: l1-reduced
-   12-16 21:05:29.840  9140  9140 I PERFCHECK: section: L2-reduced. Settings › Известия: a notification switched on the bell rings
-   12-16 21:05:29.852  9143  9143 I PERFCHECK: l2-reduced
-   12-16 21:06:25.454  9560  9560 I PERFCHECK: section: L3-reduced. An event: the bell the calendar Lottie in the snackbar — Игнажден
-   12-16 21:06:25.465  9563  9563 I PERFCHECK: l3-reduced
-   12-16 21:07:20.712  9948  9948 I PERFCHECK: section: L4-reduced. A book: „Искам да прочета“ the open book Lottie in the snackbar
-   12-16 21:07:20.724  9951  9951 I PERFCHECK: l4-reduced
-   12-16 21:07:52.770 10091 10091 I PERFCHECK: section: L5-reduced. „За читалището“: the horo Lottie above the groups
-   12-16 21:07:52.782 10094 10094 I PERFCHECK: l5-reduced
-   12-16 21:10:29.857 11041 11041 I PERFCHECK: section: L9. Summary lines
-   12-16 21:10:29.890 11046 11046 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-16 21:10:33.913 11058 11058 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-17 06:21:22.971  5009  5009 I PERFCHECK: w30c
+   12-17 06:21:25.091  5187  5187 I PERFCHECK: section: W. First launch and warm-up
+   12-17 06:21:59.360  5915  5915 I PERFCHECK: section: L1-normal. Global search for nonsense the empty search Lottie
+   12-17 06:21:59.377  5919  5919 I PERFCHECK: l1-normal
+   12-17 06:22:57.422  6429  6429 I PERFCHECK: section: L2-normal. Settings › Известия: a notification switched on the bell rings
+   12-17 06:22:57.433  6432  6432 I PERFCHECK: l2-normal
+   12-17 06:23:51.672  6878  6878 I PERFCHECK: section: L3-normal. An event: the bell the calendar Lottie in the snackbar — Игнажден
+   12-17 06:23:51.682  6881  6881 I PERFCHECK: l3-normal
+   12-17 06:24:38.211  7255  7255 I PERFCHECK: section: L4-normal. A book: „Искам да прочета“ the open book Lottie in the snackbar
+   12-17 06:24:38.223  7258  7258 I PERFCHECK: l4-normal
+   12-17 06:25:10.151  7427  7427 I PERFCHECK: section: L5-normal. „За читалището“: the horo Lottie above the groups
+   12-17 06:25:10.162  7430  7430 I PERFCHECK: l5-normal
+   12-17 06:26:25.076  7962  7962 I PERFCHECK: section: L6-normal. The error state offline a site page not loaded before
+   12-17 06:26:25.087  7965  7965 I PERFCHECK: l6-normal
+   12-17 06:26:55.598  8407  8407 I PERFCHECK: section: LR. Reduced motion: animator duration scale 0 — the final frame at once
+   12-17 06:26:56.879  1623  1635 I ActivityManager: Killing 5197:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-17 06:27:08.795  8563  8563 I PERFCHECK: section: L1-reduced. Global search for nonsense the empty search Lottie
+   12-17 06:27:08.806  8566  8566 I PERFCHECK: l1-reduced
+   12-17 06:28:02.454  8949  8949 I PERFCHECK: section: L2-reduced. Settings › Известия: a notification switched on the bell rings
+   12-17 06:28:02.465  8952  8952 I PERFCHECK: l2-reduced
+   12-17 06:28:56.309  9359  9359 I PERFCHECK: section: L3-reduced. An event: the bell the calendar Lottie in the snackbar — Игнажден
+   12-17 06:28:56.321  9362  9362 I PERFCHECK: l3-reduced
+   12-17 06:29:50.358  9750  9750 I PERFCHECK: section: L4-reduced. A book: „Искам да прочета“ the open book Lottie in the snackbar
+   12-17 06:29:50.370  9753  9753 I PERFCHECK: l4-reduced
+   12-17 06:30:21.812  9897  9897 I PERFCHECK: section: L5-reduced. „За читалището“: the horo Lottie above the groups
+   12-17 06:30:21.823  9900  9900 I PERFCHECK: l5-reduced
+   12-17 06:31:37.019 10423 10423 I PERFCHECK: section: L9. Summary lines
+   12-17 06:31:37.049 10428 10428 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-17 06:31:40.930 10440 10440 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

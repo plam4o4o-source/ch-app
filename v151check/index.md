@@ -47,13 +47,20 @@ dark cold starts on API 36 and the notification / widget entry (OpenLink with `d
 scroll-to-top opened the Home search there too, and Още's list is the left pane (Settings was not reached). `w32r_36x`
 — the reader's Home with the quick actions on the screen.
 
+Run 4 (w32e_36x, w32l_26, w32l_36x): `w32e_36x` — cold starts through the entry of the app's own notifications and
+widget (OpenLink with the action org.chyavorec.app.action.OPEN_LINK and `deep_link` messages / events / my/loans; run 3
+left the action out, so the link was ignored) and the launcher shortcut (scan), Начало as the control. Lottie: the
+search types a word with results first („книга“), then the nonsense is recorded; the horo is recorded on the swipe
+after its heading first shows; the error state on a page not opened before (/dostapnost, offline).
+
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 49981883326 @ 1109d30). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 49989733753 @ 51788bd). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, the rest scaled down; sheets/ = contact sheets. Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
 | w32c_36x | COMPLETE; part=w32c_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w32e_36x | COMPLETE; part=w32e_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w32f_26 | COMPLETE; part=w32f_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w32f_36x | COMPLETE; part=w32f_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w32l_26 | COMPLETE; part=w32l_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
@@ -189,6 +196,117 @@ app pids seen: ['4325', '5243', '5648', '5971', '6051', '6123', '6261', '6338', 
 == Davey: 160
    davey events=160 max=2445ms median=972ms
 == NativeLink: 56
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w32e_36x
+
+```
+part w32e_36x; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
+installed:  versionCode=2001100 minSdk=26 targetSdk=37  versionName=1.2.51 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4131 ms
+## S-notif-messages-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-notif-messages-5x (emu): FRAMES: 250 recorded frames (0.00–17.00 s) → 511 frames at 30 fps
+S-notif-messages-5x launch: Starting: Intent { act=org.chyavorec.app.action.OPEN_LINK cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 6174 WaitTime
+S-notif-messages-5x then: front app; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc=; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-messages-5x: 511 frames; splash-like frames 150–406 (8.53 s on screen); the exit from 13.53 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 245, 245, 245, 245, 245, 245, 245, 245, 245, 245, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243, 243]; FLASH: none
+SPLASH splash-notif-messages-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2640 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 49, 2640 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2640 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2640 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 49, 2640 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 49, 2640 px)]
+S-notif-messages-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-notif-events-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-notif-events-5x (emu): FRAMES: 270 recorded frames (0.00–17.12 s) → 515 frames at 30 fps
+S-notif-events-5x launch: Starting: Intent { act=org.chyavorec.app.action.OPEN_LINK cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 5992 WaitTime
+S-notif-events-5x then: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-events-5x: 515 frames; splash-like frames 134–319 (6.17 s on screen); the exit from 10.63 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 237, 241, 241, 241, 241, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 239, 239, 239, 239, 239, 239, 239, 236, 236, 236, 236, 236, 236, 236, 236, 236, 231]; FLASH: none
+SPLASH splash-notif-events-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 45, 2429 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 45, 2429 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 45, 2429 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 45, 2429 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 45, 2429 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 45, 2429 px)]
+S-notif-events-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-notif-loans-1x. Cold start with the screen recorded (1.2.51, API 36, animator scale 1, night no)
+REC splash-notif-loans-1x (emu): FRAMES: 148 recorded frames (0.00–8.94 s) → 269 frames at 30 fps
+S-notif-loans-1x launch: Starting: Intent { act=org.chyavorec.app.action.OPEN_LINK cmp=org.chyavorec.app/.OpenLink (has extras) } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 3906 WaitTime
+S-notif-loans-1x then: front app; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход"; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-notif-loans-1x: 269 frames; splash-like frames 97–248 (5.03 s on screen); the exit from 8.27 s; frames in the 320 ms flight window: 22; luminance there [240, 240, 240, 240, 246, 246, 246, 246, 246, 246, 246, 246, 246, 241, 241, 241, 241, 241, 241, 241, 241, 241]; FLASH: none
+SPLASH splash-notif-loans-1x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2624 px)] | 1-25pct@+0.067s [bg 247, DARK icons (mean 49, 2624 px)] | 2-50pct@+0.133s [bg 247, DARK icons (mean 49, 2624 px)] | 3-75pct@+0.233s [bg 247, DARK icons (mean 49, 2624 px)] | 4-landed@+0.367s [bg 247, DARK icons (mean 49, 2624 px)] | 5-after@+0.667s [bg 247, DARK icons (mean 49, 2624 px)]
+S-notif-loans-1x: FATAL(any process)=0 of the app=0 ANR=0
+## S-shortcut-scan-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-shortcut-scan-5x (emu): FRAMES: 260 recorded frames (0.00–16.92 s) → 509 frames at 30 fps
+S-shortcut-scan-5x launch: Starting: Intent { act=org.chyavorec.app.SHORTCUT dat=chyavorec://app/... cmp=org.chyavorec.app/.MainActivity } Status: ok LaunchState: COLD Activity: org.chyavorec.app/.MainActivity TotalTime: 5883 W
+S-shortcut-scan-5x then: front app; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опи; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-shortcut-scan-5x: 509 frames; splash-like frames 131–291 (5.33 s on screen); the exit from 9.70 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 240, 239, 239, 239, 239, 239, 239, 239, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 177, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171]; FLASH: none
+SPLASH splash-shortcut-scan-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 49, 2637 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 49, 2637 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 49, 2637 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 49, 2637 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 49, 2637 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 49, 2637 px)]
+S-shortcut-scan-5x: FATAL(any process)=0 of the app=0 ANR=0
+## S-home-control-5x. Cold start with the screen recorded (1.2.51, API 36, animator scale 5, night no)
+REC splash-home-control-5x (emu): FRAMES: 244 recorded frames (0.00–16.95 s) → 510 frames at 30 fps
+S-home-control-5x launch: Status: ok LaunchState: COLD TotalTime: 5496 WaitTime: 5510 
+S-home-control-5x then: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. пророк Даниил" text="Честит имен ден на Даниел, Даниела, Данаил, Дани и всич; bars: LIGHT_STATUS_BAR apr=LIGHT_STATUS_BARS LIGHT_NAVIGATION_BARS 
+SPLASH splash-home-control-5x: 510 frames; splash-like frames 129–401 (9.07 s on screen); the exit from 13.37 s; frames in the 1600 ms flight window: 61; luminance there [240, 240, 240, 240, 231, 231, 231, 231, 231, 231, 231, 231, 231, 231, 231, 231, 222, 222, 222, 222, 222, 222, 222, 222, 222, 222, 222, 223, 223, 223, 223, 223, 195, 195, 195, 195, 195, 195, 195, 195, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193, 193]; FLASH: none
+SPLASH splash-home-control-5x picks: 0-splash@+0.000s [bg 247, DARK icons (mean 48, 2628 px)] | 1-25pct@+0.400s [bg 247, DARK icons (mean 48, 2628 px)] | 2-50pct@+0.800s [bg 247, DARK icons (mean 48, 2628 px)] | 3-75pct@+1.200s [bg 247, DARK icons (mean 48, 2628 px)] | 4-landed@+1.633s [bg 247, DARK icons (mean 48, 2630 px)] | 5-after@+2.200s [bg 247, DARK icons (mean 48, 2630 px)]
+S-home-control-5x: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w32e_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w32e_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 27 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 4198 мс, последен 5111 мс | Пълно показване: медиана 4514 мс, последно 5886 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 4198 мс, последен 5111 мс" text="Пълно показване: медиана 4514 мс, последно 5886 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4157', '5136', '5353', '5791', '6164', '6436', '6621', '6937']): 407 in 32 groups
+     108  W/Codec2Client: query -- param skipped: index = #.
+      78  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      36  W/HWUI: Image decoding logging dropped!
+      27  E/MediaCodec: Media Quality Service not found.
+      27  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      27  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       8  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       8  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/HWUI: Unknown dataspace #
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#a#aa
+       7  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@ca#f#c
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#a
+       2  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#e#f#-#cc#-#c#-#-#d#e#acc#, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#b#b#
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object x#.b(f#)(r#-map-id-#b#e#
+       1  W/AMessage: failed to deliver message as target handler # is gone.
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+contact sheets: 28 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4157', '5136', '5353', '5791', '6164', '6436', '6621', '6937']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 37
+   skipped-frames events=37 max=192 total=2066
+== Davey: 89
+   davey events=89 max=3696ms median=953ms
+== NativeLink: 5
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
 ```
@@ -1050,11 +1168,14 @@ DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 2565 ms
+first-install catalogue results after 1802 ms
 ## L1-normal. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-normal: FRAMES: 42 recorded frames (0.00–8.98 s) → 284 frames at 30 fps
-MOTION search-empty-normal: motion +0.67 … +1.50 s after the tap (0.83 s, 6 changed frames of 284); picks [('25', '+0.87s'), ('mid', '+1.07s'), ('75', '+1.27s'), ('end', '+1.90s')]
-L1-normal: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
+IME now: org.pc.helper/.Ime
+L1-normal prefix: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="КНИГИ" text="Покажи всички (20)" text="Джиан, Филип" 
+REC lottie-search-empty-normal (dev): FRAMES: 39 recorded frames (0.00–8.91 s) → 282 frames at 30 fps
+MOTION search-empty-normal: motion +0.97 … +1.17 s after the tap (0.20 s, 2 changed frames of 282); picks [('25', '+1.00s'), ('mid', '+1.07s'), ('75', '+1.10s'), ('end', '+1.57s')]
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+L1-normal: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="книгаzqxj" 
 ## L2-normal. Settings › Известия: a notification switched on (the bell rings)
 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
 540 786 checked=true Новини / Нова публикация в сайта
@@ -1063,33 +1184,36 @@ L1-normal: text="Всички" text="Книги" text="Новини" text="Съ�
 540 1483 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1752 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2049 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-normal: FRAMES: 13 recorded frames (0.00–5.91 s) → 181 frames at 30 fps
-MOTION bell-normal: motion +0.70 … +1.37 s after the tap (0.67 s, 6 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.03s'), ('75', '+1.20s'), ('end', '+1.77s')]
+REC lottie-bell-normal (dev): FRAMES: 16 recorded frames (0.00–5.94 s) → 181 frames at 30 fps
+MOTION bell-normal: motion +0.67 … +1.37 s after the tap (0.70 s, 7 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.00s'), ('75', '+1.17s'), ('end', '+1.77s')]
 L2-normal after: 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 786 checked=true Новини / Нова публикация в сайта;540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-normal. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-normal bell before: off
-REC lottie-event-bell-normal: FRAMES: 21 recorded frames (0.00–6.33 s) → 192 frames at 30 fps
-MOTION event-bell-normal: motion +0.87 … +1.67 s after the tap (0.80 s, 6 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.27s'), ('75', '+1.47s'), ('end', '+2.07s')]
+REC lottie-event-bell-normal (dev): FRAMES: 23 recorded frames (0.00–6.33 s) → 192 frames at 30 fps
+MOTION event-bell-normal: motion +0.87 … +1.73 s after the tap (0.87 s, 7 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.30s'), ('75', '+1.50s'), ('end', '+2.13s')]
 L3-normal after: bell SET; snackbar []
 ## L4-normal. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-normal: FRAMES: 18 recorded frames (0.00–6.23 s) → 189 frames at 30 fps
-MOTION want-normal: motion +1.10 … +1.97 s after the tap (0.87 s, 7 changed frames of 189); picks [('25', '+1.30s'), ('mid', '+1.53s'), ('75', '+1.73s'), ('end', '+2.37s')]
+REC lottie-want-normal (dev): FRAMES: 20 recorded frames (0.00–6.08 s) → 184 frames at 30 fps
+MOTION want-normal: motion +0.90 … +1.83 s after the tap (0.93 s, 9 changed frames of 184); picks [('25', '+1.13s'), ('mid', '+1.33s'), ('75', '+1.57s'), ('end', '+2.23s')]
 L4-normal after: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
 ## L5-normal. „За читалището“: the horo (Lottie) above the groups
-L5-normal: the heading appears after 18 slow swipes at y=2208
-REC lottie-horo-normal: FRAMES: 65 recorded frames (0.00–12.06 s) → 364 frames at 30 fps
-MOTION horo-normal: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 364); picks [('25', '+1.10s'), ('mid', '+1.47s'), ('75', '+1.80s'), ('end', '+2.57s')]
-L5-normal after: 233 1252 | Групи и състави | (42, 1217, 424, 1287)
+L5-normal: the heading first seen after 15 swipes at y=2066 (of 2400)
+REC lottie-horo-normal (dev): FRAMES: 13 recorded frames (0.00–2.91 s) → 89 frames at 30 fps
+MOTION horo-normal: motion +0.67 … +1.87 s after the tap (1.20 s, 11 changed frames of 89); picks [('25', '+0.97s'), ('mid', '+1.27s'), ('75', '+1.57s'), ('end', '+1.93s')]
+L5-normal after: 233 1265 | Групи и състави | (42, 1230, 424, 1300)
 ## L6-normal. The error state offline (a site page not loaded before)
 offline: airplane=0
-REC lottie-error-normal: FRAMES: 8 recorded frames (0.00–2.57 s) → 80 frames at 30 fps
-MOTION error-normal: motion +0.53 … +0.53 s after the tap (0.00 s, 1 changed frames of 80); picks [('25', '+0.53s'), ('mid', '+0.53s'), ('75', '+0.53s'), ('end', '+0.93s')]
-L6-normal: text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Фотодокументална изложба" text="Архивни фотографии и документален текст в четири раздела — читалището, стопанският двор (ТКЗС), село Яворец и училището в Яворец." text="1922 Година на&#10;ос
+REC lottie-error-normal (dev): FRAMES: 75 recorded frames (0.00–8.89 s) → 270 frames at 30 fps
+MOTION error-normal: motion +0.57 … +1.60 s after the tap (1.03 s, 8 changed frames of 270); picks [('25', '+0.80s'), ('mid', '+1.07s'), ('75', '+1.33s'), ('end', '+2.00s')]
+L6-normal: text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" content-desc="Назад" content-desc="Режим за четене" text="Аа" content-desc="Отвори в сайта" text="Няма интернет връзка" 
 ## LR. Reduced motion: animator duration scale 0 — the final frame at once
 ## L1-reduced. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-reduced: FRAMES: 29 recorded frames (0.00–8.62 s) → 274 frames at 30 fps
-MOTION search-empty-reduced reduced: motion +0.77 … +0.90 s after the tap (0.13 s, 2 changed frames of 274) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.30s')]
-L1-reduced: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
+IME now: org.pc.helper/.Ime
+L1-reduced prefix: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="КНИГИ" text="Покажи всички (20)" text="Джиан, Филип" 
+REC lottie-search-empty-reduced (dev): FRAMES: 25 recorded frames (0.00–8.71 s) → 276 frames at 30 fps
+MOTION search-empty-reduced reduced: motion +0.97 … +1.17 s after the tap (0.20 s, 2 changed frames of 276) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+1.57s')]
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+L1-reduced: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="книгаzqxj" 
 ## L2-reduced. Settings › Известия: a notification switched on (the bell rings)
 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
 540 786 checked=true Новини / Нова публикация в сайта
@@ -1098,36 +1222,36 @@ L1-reduced: text="Всички" text="Книги" text="Новини" text="Съ
 540 1483 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1752 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2049 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-reduced: FRAMES: 8 recorded frames (0.00–5.87 s) → 178 frames at 30 fps
-MOTION bell-reduced reduced: motion +0.60 … +0.87 s after the tap (0.27 s, 3 changed frames of 178) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.27s')]
+REC lottie-bell-reduced (dev): FRAMES: 8 recorded frames (0.00–5.84 s) → 177 frames at 30 fps
+MOTION bell-reduced reduced: motion +0.63 … +0.87 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.27s')]
 L2-reduced after: 540 571 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 786 checked=true Новини / Нова публикация в сайта;540 1001 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1242 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-reduced. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-reduced bell before: SET
 L3-reduced bell switched off first: off
-REC lottie-event-bell-reduced: FRAMES: 8 recorded frames (0.00–5.82 s) → 177 frames at 30 fps
-MOTION event-bell-reduced reduced: motion +0.67 … +0.90 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.30s')]
+REC lottie-event-bell-reduced (dev): FRAMES: 9 recorded frames (0.00–5.74 s) → 174 frames at 30 fps
+MOTION event-bell-reduced reduced: motion +0.63 … +0.93 s after the tap (0.30 s, 4 changed frames of 174) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.33s')]
 L3-reduced after: bell SET; snackbar []
 ## L4-reduced. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-reduced: FRAMES: 7 recorded frames (0.00–5.79 s) → 176 frames at 30 fps
-MOTION want-reduced reduced: motion +0.70 … +0.93 s after the tap (0.23 s, 3 changed frames of 176) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.33s')]
+REC lottie-want-reduced (dev): FRAMES: 10 recorded frames (0.00–5.76 s) → 175 frames at 30 fps
+MOTION want-reduced reduced: motion +0.67 … +0.97 s after the tap (0.30 s, 3 changed frames of 175) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.37s')]
 L4-reduced after: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
 ## L5-reduced. „За читалището“: the horo (Lottie) above the groups
-L5-reduced: the heading appears after 18 slow swipes at y=2172
-REC lottie-horo-reduced: FRAMES: 67 recorded frames (0.00–11.96 s) → 360 frames at 30 fps
-MOTION horo-reduced reduced: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 360) → ANIMATES for 1.40 s; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+2.57s')]
-L5-reduced after: 233 1266 | Групи и състави | (42, 1231, 424, 1301)
+L5-reduced: the heading first seen after 15 swipes at y=2070 (of 2400)
+REC lottie-horo-reduced (dev): FRAMES: 13 recorded frames (0.00–2.91 s) → 89 frames at 30 fps
+MOTION horo-reduced reduced: motion +0.67 … +1.83 s after the tap (1.17 s, 11 changed frames of 89) → ANIMATES for 1.17 s; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.93s')]
+L5-reduced after: 233 1284 | Групи и състави | (42, 1249, 424, 1319)
 ## L9. Summary lines
-MOTION search-empty-normal: motion +0.67 … +1.50 s after the tap (0.83 s, 6 changed frames of 284); picks [('25', '+0.87s'), ('mid', '+1.07s'), ('75', '+1.27s'), ('end', '+1.90s')]
-MOTION bell-normal: motion +0.70 … +1.37 s after the tap (0.67 s, 6 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.03s'), ('75', '+1.20s'), ('end', '+1.77s')]
-MOTION event-bell-normal: motion +0.87 … +1.67 s after the tap (0.80 s, 6 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.27s'), ('75', '+1.47s'), ('end', '+2.07s')]
-MOTION want-normal: motion +1.10 … +1.97 s after the tap (0.87 s, 7 changed frames of 189); picks [('25', '+1.30s'), ('mid', '+1.53s'), ('75', '+1.73s'), ('end', '+2.37s')]
-MOTION horo-normal: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 364); picks [('25', '+1.10s'), ('mid', '+1.47s'), ('75', '+1.80s'), ('end', '+2.57s')]
-MOTION error-normal: motion +0.53 … +0.53 s after the tap (0.00 s, 1 changed frames of 80); picks [('25', '+0.53s'), ('mid', '+0.53s'), ('75', '+0.53s'), ('end', '+0.93s')]
-MOTION search-empty-reduced reduced: motion +0.77 … +0.90 s after the tap (0.13 s, 2 changed frames of 274) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.30s')]
-MOTION bell-reduced reduced: motion +0.60 … +0.87 s after the tap (0.27 s, 3 changed frames of 178) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.27s')]
-MOTION event-bell-reduced reduced: motion +0.67 … +0.90 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.30s')]
-MOTION want-reduced reduced: motion +0.70 … +0.93 s after the tap (0.23 s, 3 changed frames of 176) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.33s')]
-MOTION horo-reduced reduced: motion +0.77 … +2.17 s after the tap (1.40 s, 12 changed frames of 360) → ANIMATES for 1.40 s; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+2.57s')]
+MOTION search-empty-normal: motion +0.97 … +1.17 s after the tap (0.20 s, 2 changed frames of 282); picks [('25', '+1.00s'), ('mid', '+1.07s'), ('75', '+1.10s'), ('end', '+1.57s')]
+MOTION bell-normal: motion +0.67 … +1.37 s after the tap (0.70 s, 7 changed frames of 181); picks [('25', '+0.83s'), ('mid', '+1.00s'), ('75', '+1.17s'), ('end', '+1.77s')]
+MOTION event-bell-normal: motion +0.87 … +1.73 s after the tap (0.87 s, 7 changed frames of 192); picks [('25', '+1.07s'), ('mid', '+1.30s'), ('75', '+1.50s'), ('end', '+2.13s')]
+MOTION want-normal: motion +0.90 … +1.83 s after the tap (0.93 s, 9 changed frames of 184); picks [('25', '+1.13s'), ('mid', '+1.33s'), ('75', '+1.57s'), ('end', '+2.23s')]
+MOTION horo-normal: motion +0.67 … +1.87 s after the tap (1.20 s, 11 changed frames of 89); picks [('25', '+0.97s'), ('mid', '+1.27s'), ('75', '+1.57s'), ('end', '+1.93s')]
+MOTION error-normal: motion +0.57 … +1.60 s after the tap (1.03 s, 8 changed frames of 270); picks [('25', '+0.80s'), ('mid', '+1.07s'), ('75', '+1.33s'), ('end', '+2.00s')]
+MOTION search-empty-reduced reduced: motion +0.97 … +1.17 s after the tap (0.20 s, 2 changed frames of 276) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+1.57s')]
+MOTION bell-reduced reduced: motion +0.63 … +0.87 s after the tap (0.23 s, 3 changed frames of 177) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.27s')]
+MOTION event-bell-reduced reduced: motion +0.63 … +0.93 s after the tap (0.30 s, 4 changed frames of 174) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.33s')]
+MOTION want-reduced reduced: motion +0.67 … +0.97 s after the tap (0.30 s, 3 changed frames of 175) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.37s')]
+MOTION horo-reduced reduced: motion +0.67 … +1.83 s after the tap (1.17 s, 11 changed frames of 89) → ANIMATES for 1.17 s; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+1.93s')]
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w32l_26 (API 26, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w32l_26 app FATAL blocks: 0; ANR of the app: 0
@@ -1139,23 +1263,23 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 contact sheets: 31 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 2 | Първи кадър: медиана 1033 мс, последен 940 мс | Пълно показване: медиана 1260 мс, последно 1394 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 2" text="Първи кадър: медиана 1033 мс, последен 940 мс" text="Пълно показване: медиана 1260 мс, последно 1394 мс" text="Няма записани грешки." content-desc="Назад" 
-APP W/E lines (pids ['5368', '8755']): 10 in 5 groups
-       3  E/eglCodecCommon: glUtilsParamSize: unknow param #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: няма | Студен старт · 2 | Първи кадър: медиана 727 мс, последен 668 мс | Пълно показване: медиана 898 мс, последно 1011 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: няма" text="Студен старт · 2" text="Първи кадър: медиана 727 мс, последен 668 мс" text="Пълно показване: медиана 898 мс, последно 1011 мс" text="Няма записани грешки." content-desc="Назад" te
+APP W/E lines (pids ['5197', '8469']): 9 in 5 groups
        2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
        2  E/ResourceType: Style contains key with bad entry: #
        2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#d#-bca#-#eeb-#f#-bf#c#f#, generation=#)
+       2  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#dd#a#e-#e#-#db-#c-cd#d#d#, generation=#)
 contact sheets: 32 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5368', '8755']
+app pids seen: ['5197', '8469']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 2
-   skipped-frames events=2 max=44 total=75
+== Skipped: 1
+   skipped-frames events=1 max=31 total=31
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
@@ -1167,7 +1291,7 @@ CRASHES: 0 block(s)  → crashes.txt
 ```
 part w32l_36x; APK: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
 base APK: 1.2.50 10f56a2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001000; update manifest: the real one (releases/latest) size 4929134 bytes
-host: 4 cpu, 15700 MB RAM
+host: 4 cpu, 15983 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.51 0690d96 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001100; update manifest: the real one (releases/latest) size 5088266 bytes
@@ -1179,11 +1303,14 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 3751 ms
+first-install catalogue results after 3740 ms
 ## L1-normal. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-normal (emu): FRAMES: 138 recorded frames (0.00–9.09 s) → 274 frames at 30 fps
-MOTION search-empty-normal: motion +0.00 … +0.03 s after the tap (0.03 s, 2 changed frames of 274); picks [('25', '+0.00s'), ('mid', '+0.00s'), ('75', '+0.00s'), ('end', '+0.43s')]
-L1-normal: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
+IME now: org.pc.helper/.Ime
+L1-normal prefix: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="КНИГИ" text="Покажи всички (20)" text="Джиан, Филип" 
+REC lottie-search-empty-normal (emu): FRAMES: 159 recorded frames (0.00–9.27 s) → 279 frames at 30 fps
+MOTION search-empty-normal: motion +0.30 … +0.33 s after the tap (0.03 s, 2 changed frames of 279); picks [('25', '+0.30s'), ('mid', '+0.30s'), ('75', '+0.30s'), ('end', '+0.73s')]
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+L1-normal: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="книгаzqxj" 
 ## L2-normal. Settings › Известия: a notification switched on (the bell rings)
 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
 540 851 checked=true Новини / Нова публикация в сайта
@@ -1192,33 +1319,36 @@ L1-normal: text="Всички" text="Книги" text="Новини" text="Съ�
 540 1548 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1817 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2114 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-normal (emu): FRAMES: 134 recorded frames (0.00–6.06 s) → 183 frames at 30 fps
-MOTION bell-normal: motion +0.93 … +1.80 s after the tap (0.87 s, 5 changed frames of 183); picks [('25', '+1.13s'), ('mid', '+1.33s'), ('75', '+1.57s'), ('end', '+2.20s')]
+REC lottie-bell-normal (emu): FRAMES: 131 recorded frames (0.00–6.14 s) → 186 frames at 30 fps
+MOTION bell-normal: motion +1.40 … +1.97 s after the tap (0.57 s, 4 changed frames of 186); picks [('25', '+1.53s'), ('mid', '+1.67s'), ('75', '+1.80s'), ('end', '+2.37s')]
 L2-normal after: 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 851 checked=true Новини / Нова публикация в сайта;540 1066 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1307 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-normal. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-normal bell before: off
-REC lottie-event-bell-normal (emu): FRAMES: 153 recorded frames (0.00–7.20 s) → 217 frames at 30 fps
-MOTION event-bell-normal: motion +1.07 … +1.27 s after the tap (0.20 s, 2 changed frames of 217); picks [('25', '+1.10s'), ('mid', '+1.17s'), ('75', '+1.20s'), ('end', '+1.67s')]
+REC lottie-event-bell-normal (emu): FRAMES: 133 recorded frames (0.00–7.29 s) → 220 frames at 30 fps
+MOTION event-bell-normal: motion +1.20 … +1.20 s after the tap (0.00 s, 1 changed frames of 220); picks [('25', '+1.20s'), ('mid', '+1.20s'), ('75', '+1.20s'), ('end', '+1.60s')]
 L3-normal after: bell SET; snackbar []
 ## L4-normal. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-normal (emu): FRAMES: 136 recorded frames (0.00–7.20 s) → 217 frames at 30 fps
-MOTION want-normal: motion +1.27 … +2.53 s after the tap (1.27 s, 6 changed frames of 217); picks [('25', '+1.57s'), ('mid', '+1.90s'), ('75', '+2.20s'), ('end', '+2.93s')]
+REC lottie-want-normal (emu): FRAMES: 126 recorded frames (0.00–7.22 s) → 218 frames at 30 fps
+MOTION want-normal: motion +1.33 … +1.83 s after the tap (0.50 s, 3 changed frames of 218); picks [('25', '+1.43s'), ('mid', '+1.57s'), ('75', '+1.70s'), ('end', '+2.23s')]
 L4-normal after: [checked=true selected=false bounds=[53,1198][1027,1335]]; snackbar []
 ## L5-normal. „За читалището“: the horo (Lottie) above the groups
-L5-normal: the heading appears after 18 slow swipes at y=2305
-REC lottie-horo-normal (emu): FRAMES: 248 recorded frames (0.00–14.20 s) → 427 frames at 30 fps
-MOTION horo-normal: motion +0.80 … +2.40 s after the tap (1.60 s, 10 changed frames of 427); picks [('25', '+1.20s'), ('mid', '+1.60s'), ('75', '+2.00s'), ('end', '+2.80s')]
-L5-normal after: 233 1457 | Групи и състави | (42, 1422, 425, 1492)
+L5-normal: the heading first seen after 15 swipes at y=2197 (of 2400)
+REC lottie-horo-normal (emu): FRAMES: 187 recorded frames (0.00–8.21 s) → 247 frames at 30 fps
+MOTION horo-normal: motion +0.87 … +1.03 s after the tap (0.17 s, 2 changed frames of 247); picks [('25', '+0.90s'), ('mid', '+0.93s'), ('75', '+0.97s'), ('end', '+1.43s')]
+L5-normal after: 233 1666 | Групи и състави | (42, 1631, 425, 1701)
 ## L6-normal. The error state offline (a site page not loaded before)
 offline: airplane=1
-REC lottie-error-normal (emu): FRAMES: 215 recorded frames (0.00–9.20 s) → 277 frames at 30 fps
-MOTION error-normal: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 277); picks [('25', '+0.70s'), ('mid', '+0.70s'), ('75', '+0.70s'), ('end', '+1.10s')]
-L6-normal: text="НЧ „Васил Левски – 1922“ · с. Яворец" text="Фотодокументална изложба" text="Архивни фотографии и документален текст в четири раздела — читалището, стопанският двор (ТКЗС), село Яворец и училището в Яворец." text="1922 Година на&#10;ос
+REC lottie-error-normal (emu): FRAMES: 143 recorded frames (0.00–9.23 s) → 278 frames at 30 fps
+MOTION error-normal: motion +0.67 … +0.67 s after the tap (0.00 s, 1 changed frames of 278); picks [('25', '+0.67s'), ('mid', '+0.67s'), ('75', '+0.67s'), ('end', '+1.07s')]
+L6-normal: text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" content-desc="Назад" content-desc="Режим за четене" text="Аа" content-desc="Отвори в сайта" text="Няма интернет връзка" 
 ## LR. Reduced motion: animator duration scale 0 — the final frame at once
 ## L1-reduced. Global search for nonsense (the empty search Lottie)
-REC lottie-search-empty-reduced (emu): FRAMES: 179 recorded frames (0.00–9.23 s) → 278 frames at 30 fps
-MOTION search-empty-reduced reduced: motion +0.70 … +0.97 s after the tap (0.27 s, 2 changed frames of 278) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.37s')]
-L1-reduced: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="qqzzxjjwq" 
+IME now: org.pc.helper/.Ime
+L1-reduced prefix: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="КНИГИ" text="Покажи всички (20)" text="Джиан, Филип" 
+REC lottie-search-empty-reduced (emu): FRAMES: 185 recorded frames (0.00–9.28 s) → 280 frames at 30 fps
+MOTION search-empty-reduced reduced: motion -0.07 … -0.07 s after the tap (0.00 s, 1 changed frames of 280) → STILL within 0.4 s — the final frame at once; picks [('first', '-0.07s'), ('plus0.2s', '+0.13s'), ('end', '+0.33s')]
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+L1-reduced: text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Нищо не открихме" text="Опитай с друга дума или по-кратко търсене." text="книгаzqxj" 
 ## L2-reduced. Settings › Известия: a notification switched on (the bell rings)
 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението
 540 851 checked=true Новини / Нова публикация в сайта
@@ -1227,36 +1357,36 @@ L1-reduced: text="Всички" text="Книги" text="Новини" text="Съ
 540 1548 checked=true Отново на рафта / Книги от „Искам да прочета“, които отново са на рафта
 540 1817 checked=false Седмичен преглед / Едно тихо известие в неделя вечер: събития, нови книги и нови
 540 2114 checked=false Напомняне „Утре“ / Ден преди събитие на читалището с начален час — едно кратко и
-REC lottie-bell-reduced (emu): FRAMES: 141 recorded frames (0.00–6.10 s) → 184 frames at 30 fps
-MOTION bell-reduced reduced: motion +1.00 … +1.17 s after the tap (0.17 s, 2 changed frames of 184) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.00s'), ('plus0.2s', '+1.20s'), ('end', '+1.57s')]
+REC lottie-bell-reduced (emu): FRAMES: 136 recorded frames (0.00–6.11 s) → 185 frames at 30 fps
+MOTION bell-reduced reduced: motion +1.00 … +1.07 s after the tap (0.07 s, 2 changed frames of 185) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.00s'), ('plus0.2s', '+1.20s'), ('end', '+1.47s')]
 L2-reduced after: 540 636 checked=true Съобщения / Съобщения, изпратени от читалището до потребителите на приложението;540 851 checked=true Новини / Нова публикация в сайта;540 1066 checked=true Събития / Напомнянията, зададени със звънчето на събитие;540 1307 checked=true Срокове за връщане / Наближаващ или изтекъл 
 ## L3-reduced. An event: the bell (the calendar Lottie in the snackbar) — Игнажден
 L3-reduced bell before: SET
 L3-reduced bell switched off first: off
-REC lottie-event-bell-reduced (emu): FRAMES: 163 recorded frames (0.00–7.18 s) → 217 frames at 30 fps
-MOTION event-bell-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 217) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s')]
+REC lottie-event-bell-reduced (emu): FRAMES: 157 recorded frames (0.00–7.24 s) → 218 frames at 30 fps
+MOTION event-bell-reduced reduced: motion +0.77 … +1.00 s after the tap (0.23 s, 2 changed frames of 218) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.40s')]
 L3-reduced after: bell SET; snackbar []
 ## L4-reduced. A book: „Искам да прочета“ (the open book Lottie in the snackbar)
-REC lottie-want-reduced (emu): FRAMES: 158 recorded frames (0.00–7.17 s) → 216 frames at 30 fps
-MOTION want-reduced reduced: motion +0.97 … +0.97 s after the tap (0.00 s, 1 changed frames of 216) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+1.37s')]
+REC lottie-want-reduced (emu): FRAMES: 153 recorded frames (0.00–7.23 s) → 218 frames at 30 fps
+MOTION want-reduced reduced: motion +1.10 … +1.40 s after the tap (0.30 s, 2 changed frames of 218) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.10s'), ('plus0.2s', '+1.30s'), ('end', '+1.80s')]
 L4-reduced after: [checked=true selected=false bounds=[53,1198][1027,1335]]; snackbar []
 ## L5-reduced. „За читалището“: the horo (Lottie) above the groups
-L5-reduced: the heading appears after 19 slow swipes at y=2127
-REC lottie-horo-reduced (emu): FRAMES: 243 recorded frames (0.00–14.37 s) → 432 frames at 30 fps
-MOTION horo-reduced reduced: motion +0.23 … +0.27 s after the tap (0.03 s, 2 changed frames of 432) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.23s'), ('plus0.2s', '+0.43s'), ('end', '+0.67s')]
-L5-reduced after: 233 1130 | Групи и състави | (42, 1095, 425, 1165)
+L5-reduced: the heading first seen after 15 swipes at y=2295 (of 2400)
+REC lottie-horo-reduced (emu): FRAMES: 181 recorded frames (0.00–8.21 s) → 248 frames at 30 fps
+MOTION horo-reduced reduced: motion +0.97 … +2.10 s after the tap (1.13 s, 6 changed frames of 248) → ANIMATES for 1.13 s; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+2.50s')]
+L5-reduced after: 233 1761 | Групи и състави | (42, 1726, 425, 1796)
 ## L9. Summary lines
-MOTION search-empty-normal: motion +0.00 … +0.03 s after the tap (0.03 s, 2 changed frames of 274); picks [('25', '+0.00s'), ('mid', '+0.00s'), ('75', '+0.00s'), ('end', '+0.43s')]
-MOTION bell-normal: motion +0.93 … +1.80 s after the tap (0.87 s, 5 changed frames of 183); picks [('25', '+1.13s'), ('mid', '+1.33s'), ('75', '+1.57s'), ('end', '+2.20s')]
-MOTION event-bell-normal: motion +1.07 … +1.27 s after the tap (0.20 s, 2 changed frames of 217); picks [('25', '+1.10s'), ('mid', '+1.17s'), ('75', '+1.20s'), ('end', '+1.67s')]
-MOTION want-normal: motion +1.27 … +2.53 s after the tap (1.27 s, 6 changed frames of 217); picks [('25', '+1.57s'), ('mid', '+1.90s'), ('75', '+2.20s'), ('end', '+2.93s')]
-MOTION horo-normal: motion +0.80 … +2.40 s after the tap (1.60 s, 10 changed frames of 427); picks [('25', '+1.20s'), ('mid', '+1.60s'), ('75', '+2.00s'), ('end', '+2.80s')]
-MOTION error-normal: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 277); picks [('25', '+0.70s'), ('mid', '+0.70s'), ('75', '+0.70s'), ('end', '+1.10s')]
-MOTION search-empty-reduced reduced: motion +0.70 … +0.97 s after the tap (0.27 s, 2 changed frames of 278) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.37s')]
-MOTION bell-reduced reduced: motion +1.00 … +1.17 s after the tap (0.17 s, 2 changed frames of 184) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.00s'), ('plus0.2s', '+1.20s'), ('end', '+1.57s')]
-MOTION event-bell-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 217) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s')]
-MOTION want-reduced reduced: motion +0.97 … +0.97 s after the tap (0.00 s, 1 changed frames of 216) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+1.37s')]
-MOTION horo-reduced reduced: motion +0.23 … +0.27 s after the tap (0.03 s, 2 changed frames of 432) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.23s'), ('plus0.2s', '+0.43s'), ('end', '+0.67s')]
+MOTION search-empty-normal: motion +0.30 … +0.33 s after the tap (0.03 s, 2 changed frames of 279); picks [('25', '+0.30s'), ('mid', '+0.30s'), ('75', '+0.30s'), ('end', '+0.73s')]
+MOTION bell-normal: motion +1.40 … +1.97 s after the tap (0.57 s, 4 changed frames of 186); picks [('25', '+1.53s'), ('mid', '+1.67s'), ('75', '+1.80s'), ('end', '+2.37s')]
+MOTION event-bell-normal: motion +1.20 … +1.20 s after the tap (0.00 s, 1 changed frames of 220); picks [('25', '+1.20s'), ('mid', '+1.20s'), ('75', '+1.20s'), ('end', '+1.60s')]
+MOTION want-normal: motion +1.33 … +1.83 s after the tap (0.50 s, 3 changed frames of 218); picks [('25', '+1.43s'), ('mid', '+1.57s'), ('75', '+1.70s'), ('end', '+2.23s')]
+MOTION horo-normal: motion +0.87 … +1.03 s after the tap (0.17 s, 2 changed frames of 247); picks [('25', '+0.90s'), ('mid', '+0.93s'), ('75', '+0.97s'), ('end', '+1.43s')]
+MOTION error-normal: motion +0.67 … +0.67 s after the tap (0.00 s, 1 changed frames of 278); picks [('25', '+0.67s'), ('mid', '+0.67s'), ('75', '+0.67s'), ('end', '+1.07s')]
+MOTION search-empty-reduced reduced: motion -0.07 … -0.07 s after the tap (0.00 s, 1 changed frames of 280) → STILL within 0.4 s — the final frame at once; picks [('first', '-0.07s'), ('plus0.2s', '+0.13s'), ('end', '+0.33s')]
+MOTION bell-reduced reduced: motion +1.00 … +1.07 s after the tap (0.07 s, 2 changed frames of 185) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.00s'), ('plus0.2s', '+1.20s'), ('end', '+1.47s')]
+MOTION event-bell-reduced reduced: motion +0.77 … +1.00 s after the tap (0.23 s, 2 changed frames of 218) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.40s')]
+MOTION want-reduced reduced: motion +1.10 … +1.40 s after the tap (0.30 s, 2 changed frames of 218) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.10s'), ('plus0.2s', '+1.30s'), ('end', '+1.80s')]
+MOTION horo-reduced reduced: motion +0.97 … +2.10 s after the tap (1.13 s, 6 changed frames of 248) → ANIMATES for 1.13 s; picks [('first', '+0.97s'), ('plus0.2s', '+1.17s'), ('end', '+2.50s')]
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w32l_36x (API 36, 1.2.51): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w32l_36x app FATAL blocks: 0; ANR of the app: 0
@@ -1265,23 +1395,24 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 27 in sheets/
+contact sheets: 24 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2433 мс, последен 1798 мс | Пълно показване: медиана 2660 мс, последно 2253 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2433 мс, последен 1798 мс" text="Пълно показване: медиана 2660 мс, последно 2253 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4428', '7820']): 347 in 30 groups
-     108  W/Codec2Client: query -- param skipped: index = #.
-      80  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      30  W/HWUI: Image decoding logging dropped!
-      27  E/MediaCodec: Media Quality Service not found.
-      27  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      27  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.51 (2001100) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2100 мс, последен 2391 мс | Пълно показване: медиана 2267 мс, последно 2725 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.51 (2001100)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2100 мс, последен 2391 мс" text="Пълно показване: медиана 2267 мс, последно 2725 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4340', '7757']): 312 in 31 groups
+      92  W/Codec2Client: query -- param skipped: index = #.
+      66  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      26  W/HWUI: Image decoding logging dropped!
+      23  E/MediaCodec: Media Quality Service not found.
+      23  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      23  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
        4  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        4  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-       3  W/g.chyavorec.app: Missing inline cache for void u#.u()
+       4  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       4  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
        2  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        2  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        2  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
@@ -1289,28 +1420,27 @@ APP W/E lines (pids ['4428', '7820']): 347 in 30 groups
        2  W/HWUI: Unknown dataspace #
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
        2  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@a#
-       2  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@#d#
        2  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#b#d#-ebd#-#-b#e#-db#abc#c#, generation=#)
-       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void zj#.z()(r#-map-id-#b#e#c#b#b#f#c#aca
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@b#fdb
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#f#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#-bda#-#ef-b#-a#d#fe#a, generation=#)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object v#.t(java.lang.Object)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#a#ae#
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  E/FrameTracker: force finish cuj, time out: J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
        1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
        1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=cd#@e#a#f#
-contact sheets: 28 in sheets/
+contact sheets: 25 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4428', '7820']
+app pids seen: ['4340', '7757']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 6
-   skipped-frames events=6 max=61 total=237
-== Davey: 19
-   davey events=19 max=1505ms median=798ms
+== Skipped: 8
+   skipped-frames events=8 max=59 total=332
+== Davey: 32
+   davey events=32 max=1534ms median=814ms
 == NativeLink: 2
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
