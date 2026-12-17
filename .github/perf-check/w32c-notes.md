@@ -44,3 +44,9 @@ emulator's own recorder (`REC … (emu)`); the splash recordings use 30 fps (run
 dark cold starts on API 36 and the notification / widget entry (OpenLink with `deep_link`). The tablet again: run 1's
 scroll-to-top opened the Home search there too, and Още's list is the left pane (Settings was not reached). `w32r_36x`
 — the reader's Home with the quick actions on the screen.
+
+Run 4 (w32e_36x, w32l_26, w32l_36x): `w32e_36x` — cold starts through the entry of the app's own notifications and
+widget (OpenLink with the action org.chyavorec.app.action.OPEN_LINK and `deep_link` messages / events / my/loans; run 3
+left the action out, so the link was ignored) and the launcher shortcut (scan), Начало as the control. Lottie: the
+search types a word with results first („книга“), then the nonsense is recorded; the horo is recorded on the swipe
+after its heading first shows; the error state on a page not opened before (/dostapnost, offline).

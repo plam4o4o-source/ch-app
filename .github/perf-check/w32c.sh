@@ -19,7 +19,7 @@
 #       site page with the thread, About story, palette picker, „За приложението“ with phdigital.eu
 #   w32n_36x — the palette „Нощ“ in light and dark: Home, catalogue, book, events, Settings
 #   w32u_26 / w32u_36x — upgrade 1.2.50 → 1.2.51 with data (bells, „Искам да прочета“, palette Шевица)
-W32C_PARTS=" w32r_36x w32f_26 w32f_36x w32t_36x w32s_26 w32s_33 w32s_36x w32c_36x w32l_26 w32l_36x w32o_36x w32n_36x w32u_26 w32u_36x "
+W32C_PARTS=" w32e_36x w32r_36x w32f_26 w32f_36x w32t_36x w32s_26 w32s_33 w32s_36x w32c_36x w32l_26 w32l_36x w32o_36x w32n_36x w32u_26 w32u_36x "
 W20_PARTS="$W20_PARTS $W32C_PARTS"
 W32=$H_/w32c.py
 L_HELLO='Добро утро|Добър ден|Добър вечер|Good morning|Good afternoon|Good evening'
@@ -400,8 +400,8 @@ part_w32s() {
   splash_rec link-kontakti-5x 5 "a am start -W -a android.intent.action.VIEW -d https://chyavorec.org/kontakti -n $ACT"
   splash_rec link-events-5x 5 "a am start -W -a android.intent.action.VIEW -d https://chyavorec.org/events $PKG"
   # the entry of the app's own notifications and widget (OpenLink with the extra „deep_link“) — a fade expected
-  splash_rec notif-messages-5x 5 "a am start -W -n $PKG/org.chyavorec.app.OpenLink --es deep_link messages"
-  splash_rec notif-events-1x 1 "a am start -W -n $PKG/org.chyavorec.app.OpenLink --es deep_link events"
+  splash_rec notif-messages-5x 5 "a am start -W -a org.chyavorec.app.action.OPEN_LINK -n $PKG/org.chyavorec.app.OpenLink --es deep_link messages"
+  splash_rec notif-events-1x 1 "a am start -W -a org.chyavorec.app.action.OPEN_LINK -n $PKG/org.chyavorec.app.OpenLink --es deep_link events"
   # reduced motion (animator duration scale 0) and battery saver — a fade expected
   sec "S-R. Reduced motion"
   mark sred; a am force-stop $PKG; sleep 2; anims 0
@@ -470,7 +470,12 @@ lt_search() {  # $1 — suffix (normal | reduced), $2 — reduced?
   leave; ready >/dev/null; tab more >/dev/null; sleep 2.5; dump
   tap content-desc '=Търсене|=Search' >/dev/null || { log "L1: no „Търсене“ in the top bar of Още: $(texts 8 | cut -c1-200)"; return 1; }
   sleep 2.5; dump; tap class EditText >/dev/null; sleep 1.5
-  lottie_rec search-empty-$1 9 "a input text qqzzxjjwq" ${2:-}
+  # run 2: typing the whole nonsense word took most of the recording on API 26 — a prefix with results first, then
+  # the rest is recorded (the empty state, and its Lottie, appear only once the results run out)
+  ime_use pc; dump; tap class EditText >/dev/null; sleep 1
+  ime_type "книга" 80; sleep 5; dump; log "L1-$1 prefix: $(texts 8 | cut -c1-200)"
+  lottie_rec search-empty-$1 9 "ime_type zqxj 80" ${2:-}
+  ime_use default
   sleep 1; dump; log "L1-$1: $(texts 8 | cut -c1-240)"; shot owner/lottie/search-empty-$1-screen >/dev/null
   back 1.5; back 1.5; leave
 }
@@ -521,21 +526,21 @@ lt_want() {
   dump; p=$(xy text "$L_WANT" --maxy $((H*90/100))); [ -n "$p" ] && { sleep 4; a input tap $p; sleep 2; }   # off again
   back 2; leave
 }
-lt_horo() {  # the groups' horo in About: the scroll that brings it in is recorded (found by a first pass)
-  local i n=0 y
+lt_horo() {  # the groups' horo in About: normal swipes until the heading „Групи и състави“ first shows (the horo is
+  # under it, not yet on the screen), then the next swipe is recorded (run 2: replaying a count of slow swipes did not
+  # land in the same place, the horo was never reached)
+  local i y=""
   sec "L5-$1. „За читалището“: the horo (Lottie) above the groups"
   mark l5-$1
   leave; link "$ABOUT_URL" >/dev/null; sleep 6
   for i in $(seq 1 60); do
+    a input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*50/100)) 600; sleep 1.2
     dump; y=$(python3 $WY nodes $OUT/ui.xml 'Групи и състави' | head -1 | cut -d' ' -f2)
     [ -n "$y" ] && break
-    a input swipe $((W/2)) $((H*60/100)) $((W/2)) $((H*48/100)) 1200; sleep 1; n=$i
   done
   [ -n "$y" ] || { log "L5-$1: „Групи и състави“ not found"; leave; return 1; }
-  log "L5-$1: the heading appears after $n slow swipes at y=$y"
-  leave; link "$ABOUT_URL" >/dev/null; sleep 6
-  for i in $(seq 1 $((n > 2 ? n - 2 : 0))); do a input swipe $((W/2)) $((H*60/100)) $((W/2)) $((H*48/100)) 1200; sleep 1; done
-  lottie_rec horo-$1 14 "for k in 1 2 3 4; do a input swipe $((W/2)) $((H*60/100)) $((W/2)) $((H*48/100)) 1200; sleep 0.6; done; a input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*45/100)) 1200" ${2:-}
+  log "L5-$1: the heading first seen after $i swipes at y=$y (of $H)"
+  lottie_rec horo-$1 8 "a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*35/100)) 900" ${2:-}
   dump; log "L5-$1 after: $(python3 $WY nodes $OUT/ui.xml 'Групи и състави' | head -1)"
   shot owner/lottie/horo-$1-screen >/dev/null
   leave
@@ -544,7 +549,7 @@ lt_error() {  # offline, a page not opened before → the error state (Lottie)
   sec "L6-$1. The error state offline (a site page not loaded before)"
   mark l6-$1
   offline
-  lottie_rec error-$1 9 "a am start -a android.intent.action.VIEW -d https://chyavorec.org/fotodokumentalna-izlozhba -n $ACT >/dev/null 2>&1" ${2:-}
+  lottie_rec error-$1 9 "a am start -a android.intent.action.VIEW -d https://chyavorec.org/dostapnost -n $ACT >/dev/null 2>&1" ${2:-}
   dump; log "L6-$1: $(texts 8 | cut -c1-240)"; shot owner/lottie/error-$1-screen >/dev/null
   leave; online; sleep 4
 }
@@ -729,6 +734,25 @@ part_w32r() {
   w30_end
 }
 
+# ---------------------------------------------------------------- part e: the notification / widget / shortcut entries
+# Run 3: the OpenLink launches lacked the action org.chyavorec.app.action.OPEN_LINK, so the app ignored the link and
+# opened Начало (and flew, correctly for Начало). With the action — the path of the app's own notifications and widget.
+part_w32e() {
+  helper_install
+  a am force-stop $PKG
+  anims 1
+  mark w30c
+  warmup
+  w30_cfg splash; DENS=$(dens)
+  ft_app_restart; ft_app_restart
+  splash_rec notif-messages-5x 5 "a am start -W -a org.chyavorec.app.action.OPEN_LINK -n $PKG/org.chyavorec.app.OpenLink --es deep_link messages"
+  splash_rec notif-events-5x 5 "a am start -W -a org.chyavorec.app.action.OPEN_LINK -n $PKG/org.chyavorec.app.OpenLink --es deep_link events"
+  splash_rec notif-loans-1x 1 "a am start -W -a org.chyavorec.app.action.OPEN_LINK -n $PKG/org.chyavorec.app.OpenLink --es deep_link my/loans"
+  splash_rec shortcut-scan-5x 5 "a am start -W -a org.chyavorec.app.SHORTCUT -d chyavorec://app/scan -n $ACT"
+  splash_rec home-control-5x 5
+  w30_end
+}
+
 part_w32c_all() {
   case "$W32C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -742,6 +766,7 @@ part_w32c_all() {
     w32n*) part_w32n;;
     w32u*) part_w32u;;
     w32r*) part_w32r;;
+    w32e*) part_w32e;;
   esac
   return 0
 }
