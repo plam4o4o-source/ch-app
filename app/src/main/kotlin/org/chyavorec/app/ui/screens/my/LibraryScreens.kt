@@ -58,6 +58,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import org.chyavorec.app.ui.theme.LocalThemeStyle
+import org.chyavorec.app.ui.theme.paletteLeafTones
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Surface
 import androidx.compose.foundation.BorderStroke
@@ -723,7 +725,7 @@ private fun RenewedDueLine(leafFlip: LeafFlip, oldText: String, newText: String)
     }
 }
 
-/** Малкият лист с дата: бордо горен ръб, хартия, „прегризани“ долни ъгли и перфорация отдолу. */
+/** Малкият лист с дата: бордо горен ръб (в „Нощ“ — виолетов), хартия, „прегризани“ долни ъгли и перфорация отдолу. */
 @Composable
 private fun DueLeafChip(text: String, modifier: Modifier = Modifier) {
     val dark = LocalExtendedColors.current.isDark
@@ -737,7 +739,8 @@ private fun DueLeafChip(text: String, modifier: Modifier = Modifier) {
                 drawRunningStitch(ink.copy(alpha = 0.3f), 4.dp.toPx(), size.width - 4.dp.toPx(), size.height - 1.dp.toPx())
             },
     ) {
-        Box(Modifier.fillMaxWidth().height(4.dp).background(Brand.Burgundy))
+        // Горният ръб — като заглавката на листа на събитие (бордо; в „Нощ“ — виолетово).
+        Box(Modifier.fillMaxWidth().height(4.dp).background(paletteLeafTones(LocalThemeStyle.current.palette, dark).field))
         Text(
             text, style = MaterialTheme.typography.titleSmall, color = ink, maxLines = 1,
             modifier = Modifier.padding(start = 10.dp, end = 10.dp, top = 2.dp, bottom = 5.dp),

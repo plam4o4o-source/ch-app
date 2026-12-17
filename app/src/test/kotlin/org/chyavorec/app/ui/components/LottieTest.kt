@@ -4,10 +4,18 @@ import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
 import android.os.Looper
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -226,6 +234,80 @@ class LottieTest {
         assertEquals(1, completed, "веднъж — без цикъл")
     }
 
+    /** Кадър по кадър (с празен ход между тях) — [ms] милисекунди. */
+    private fun frames(ms: Long) {
+        repeat((ms / 16).toInt()) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
+    }
+
+    /**
+     * Превъртащ се изглед 300 dp: анимацията (100 dp) е наполовина под долния ръб — не тръгва;
+     * превъртяна изцяло в изгледа — изиграва се веднъж. (Хорото в „За читалището“ свършваше,
+     * докато е наполовина под ръба.)
+     */
+    @Test fun startsOnlyWhenMostlyInsideTheScrollingViewport() {
+        var completed = 0
+        val scroll = ScrollState(0)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            CompositionLocalProvider(LocalReducedMotion provides false) {
+                ChitalishteTheme(mode = ThemeMode.LIGHT) {
+                    Box(Modifier.size(200.dp, 300.dp)) {
+                        Column(Modifier.verticalScroll(scroll)) {
+                            Spacer(Modifier.height(250.dp))
+                            AppLottie(LottieSpec.FOLK_MUSIC, Modifier.size(128.dp, 100.dp), onComplete = { completed++ })
+                            Spacer(Modifier.height(600.dp))
+                        }
+                    }
+                }
+            }
+        }
+        frames(3_000)
+        assertEquals(0, completed, "наполовина под ръба (50 %) — не тръгва")
+        // 70 % вътре — тръгва и продължава, докато се вижда.
+        compose.runOnIdle { scroll.dispatchRawDelta(with(compose.density) { 20.dp.toPx() }) }
+        frames(300)
+        assertEquals(0, completed, "още върви")
+        compose.runOnIdle { scroll.dispatchRawDelta(with(compose.density) { 80.dp.toPx() }) }
+        frames(2_500)
+        assertEquals(1, completed, "изцяло в изгледа — изиграна")
+        frames(2_000)
+        assertEquals(1, completed, "веднъж")
+    }
+
+    /** И в прозореца: 40 % над долния ръб на екрана — не тръгва; изцяло на екрана — тръгва. */
+    @Test fun startsOnlyWhenMostlyInsideTheWindow() {
+        var completed = 0
+        var lift by mutableStateOf(40.dp)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            CompositionLocalProvider(LocalReducedMotion provides false) {
+                ChitalishteTheme(mode = ThemeMode.LIGHT) {
+                    // Цялата височина на прозореца (коренът на теста е на цял екран).
+                    BoxWithConstraints(Modifier.fillMaxSize()) {
+                        AppLottie(
+                            LottieSpec.CALENDAR_EVENT, Modifier.offset(y = maxHeight - lift).size(100.dp), onComplete = { completed++ },
+                        )
+                    }
+                }
+            }
+        }
+        frames(3_000)
+        assertEquals(0, completed, "40 % на екрана — не тръгва")
+        lift = 120.dp
+        frames(2_500)
+        assertEquals(1, completed, "изцяло на екрана — изиграна")
+    }
+
+    @Test fun visibleShareThresholds() {
+        assertEquals(InView.NONE, InView.of(0f))
+        assertEquals(InView.PARTLY, InView.of(0.5f))
+        assertEquals(InView.MOSTLY, InView.of(START_VISIBLE_FRACTION))
+        assertEquals(InView.MOSTLY, InView.of(1f))
+    }
+
     @Test fun unreadableFileShowsTheFallback() {
         var fallback = false
         var completed = 0
@@ -301,5 +383,19 @@ class LottieTest {
         assertEquals(null, lottieFor(Icons.Outlined.CloudOff))
         assertEquals(null, lottieFor(Icons.Outlined.SearchOff))
         assertEquals(null, lottieFor(Icons.Outlined.Info))
+    }
+
+    /** Една ясна точка: до Lottie рисунката и до облака без сигнал — без втора икона в медальон. */
+    @Test fun noDuplicateBadgeBesideTheIllustration() {
+        for (spec in listOf(LottieSpec.EMPTY_SEARCH, LottieSpec.EMPTY_GALLERY, LottieSpec.ERROR_STATE)) {
+            assertEquals(false, medallionBeside(hasAnimation = false, lottie = spec, motion = null), "$spec")
+            assertEquals(false, medallionBeside(hasAnimation = false, lottie = spec, motion = EmptyMotion.PAGES), "$spec + motion")
+        }
+        assertEquals(false, medallionBeside(hasAnimation = false, lottie = null, motion = EmptyMotion.OFFLINE))
+        // Значката добавя смисъл: лупата до разлистваната книга, рупорът до плика; общата илюстрация.
+        assertEquals(true, medallionBeside(hasAnimation = false, lottie = null, motion = EmptyMotion.PAGES))
+        assertEquals(true, medallionBeside(hasAnimation = false, lottie = null, motion = EmptyMotion.ENVELOPE))
+        assertEquals(true, medallionBeside(hasAnimation = false, lottie = null, motion = null))
+        assertEquals(true, medallionBeside(hasAnimation = true, lottie = null, motion = null))
     }
 }

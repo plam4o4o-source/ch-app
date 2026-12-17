@@ -101,6 +101,11 @@ class NightPaletteTest {
                 assertEquals(ShevitsaPalettes.ribbon(dark), ShevitsaPalettes.ribbon(dark, p))
                 assertEquals(Brand.Gold, paletteRevealEdge(p, dark))
                 assertEquals(if (dark) Brand.InkRaised else Brand.Ink, paletteHeroInk(p, dark))
+                // Листът на събитие — точно както преди: бордо заглавка, злато, пергамент, светло злато.
+                assertEquals(
+                    LeafTones(Brand.Burgundy, Brand.Gold, Brand.Parchment, Brand.GoldLight, if (dark) Brand.GoldLight else Brand.GoldText),
+                    paletteLeafTones(p, dark),
+                )
             }
             assertEquals(listOf(Brand.Burgundy, Color(0xFF3A1A18), Brand.Ink), paletteFallbackGradient(p))
         }
@@ -115,6 +120,25 @@ class NightPaletteTest {
                 val c = ratio(fg, ink)
                 if (c < ColorMath.MIN_TEXT_CONTRAST) failures += "$p dark=$dark $n = ${"%.2f".format(c)}"
             }
+        }
+        assertTrue(failures.isEmpty(), failures.joinToString("\n"))
+    }
+
+    /** Листът на събитие в „Нощ“: виолетова заглавка (не бордо), четими месец и раздел, акцентът на палитрата. */
+    @Test fun nightLeafFollowsThePalette() {
+        val failures = mutableListOf<String>()
+        for (dark in listOf(false, true)) {
+            val t = paletteLeafTones(ThemePalette.NIGHT, dark)
+            assertNotEquals(Brand.Burgundy, t.field)
+            assertNotEquals(Brand.Gold, t.stitch)
+            assertEquals(paletteAccent(ThemePalette.NIGHT, dark), t.accent)
+            for ((n, fg) in listOf("title" to t.title, "label" to t.label)) {
+                val c = ratio(fg, t.field)
+                if (c < ColorMath.MIN_TEXT_CONTRAST) failures += "dark=$dark $n = ${"%.2f".format(c)}"
+            }
+            // Акцентът (денят, „след N дни“) върху хартията на листа.
+            val paper = if (dark) paletteScheme(ThemePalette.NIGHT, true).surfaceContainerHigh else org.chyavorec.app.ui.screens.events.LeafPaper
+            if (ratio(t.accent, paper) < ColorMath.MIN_TEXT_CONTRAST) failures += "dark=$dark accent/paper"
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
