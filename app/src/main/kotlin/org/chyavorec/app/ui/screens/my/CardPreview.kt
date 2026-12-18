@@ -31,6 +31,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -92,10 +93,10 @@ internal object CardIssue {
 
     /**
      * Цветовете на анимацията — тези на самата карта, която е еднаква във всички палитри (тъмното
-     * бордо и златото на CardFrame): така краят ѝ се разтапя в истинската карта без смяна на цвета.
+     * бордо (средата на градиента на CardFrame) и златото): така краят ѝ се разтапя в истинската карта без смяна на цвета.
      * Чекмеджето — пергамент със златна рамка (чете се и на светъл, и на тъмен фон).
      */
-    val colors = LottieColors(accent = Brand.Gold, ink = Color(0xFF3A1A18), paper = Brand.Parchment, muted = Brand.Muted)
+    val colors = LottieColors(accent = Brand.Gold, ink = lerp(Brand.Ink, Brand.Burgundy, 0.5f), paper = Brand.Parchment, muted = Brand.Muted)
 }
 
 /**
