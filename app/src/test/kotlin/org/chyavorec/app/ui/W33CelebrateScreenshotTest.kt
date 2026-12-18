@@ -126,7 +126,7 @@ class W33CelebrateScreenshotTest {
         for ((_, date) in days) assertTrue(HolidayCalendar.decorFor(date).ornament != OccasionOrnament.NONE, "$date")
     }
 
-    /** Всеки празник: редове — видовете, колони — началото, средата, краят (голямо) и в заглавката (40 dp). */
+    /** Всеки празник: редове — видовете, колони — началото, средата, краят (голямо) и в заглавката (44 dp). */
     @Config(qualifiers = "bg-w720dp-h900dp-xhdpi")
     @Test fun festiveAnimations() {
         var current by mutableStateOf(FestiveDay.SURVACHKA)

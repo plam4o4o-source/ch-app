@@ -23,7 +23,7 @@ private object FestiveSession {
 }
 
 /** Страната на празничната анимация в заглавката (орнаментът в покой е 28 dp висок). */
-val FestiveOrnamentSize = 40.dp
+val FestiveOrnamentSize = 44.dp
 
 /**
  * Празничната анимация в заглавката на „Начало“, до поздрава — само в самия ден ([FestiveDay]):

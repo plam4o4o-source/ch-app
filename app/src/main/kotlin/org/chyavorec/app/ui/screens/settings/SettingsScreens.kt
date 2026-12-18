@@ -468,7 +468,7 @@ internal fun ThemeLamp(dark: Boolean, modifier: Modifier = Modifier, stillProgre
     }
 }
 
-private val ThemeLampSize = 36.dp
+private val ThemeLampSize = 40.dp
 
 @Composable
 fun textScaleLabel(scale: TextScale): String = stringResource(
