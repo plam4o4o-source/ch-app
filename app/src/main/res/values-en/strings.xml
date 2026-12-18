@@ -530,6 +530,7 @@
     <string name="join_place">Town or village and address</string>
     <string name="join_privacy_link">Privacy policy</string>
     <string name="join_rate_limited">Too many applications have been sent from this network. Try again later or call the community centre.</string>
+    <string name="join_ready">Everything is filled in — all that’s left is to press “Send the application”.</string>
     <string name="join_required">required</string>
     <string name="join_send">Send the application</string>
     <string name="join_send_note">The application goes as a letter only to the community centre (chitalishte_yavorec@abv.bg), via the chyavorec.org website. Neither the app nor the website stores it.</string>

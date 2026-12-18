@@ -27,6 +27,7 @@ res/raw не допуска подпапки.
 import json
 import math
 import os
+import re
 import sys
 
 FPS = 60
@@ -1629,6 +1630,250 @@ def timeline_quill():
     return c
 
 
+# ---- Вълна 34 „welcome“: въведението (вратата, книгата, хорото), „Стани член“, шевицата ----
+
+def _ellipse_arc(cx, cy, rx, ry, front):
+    """Половин елипса (две четвъртини с кубични криви): предната (долната) или задната."""
+    k = 0.5523
+    s = 1 if front else -1
+    return path([(cx - rx, cy), (cx - rx, cy + s * ry * k, cx - rx * k, cy + s * ry, cx, cy + s * ry),
+                 (cx + rx * k, cy + s * ry, cx + rx, cy + s * ry * k, cx + rx, cy)])
+
+
+def door_open():
+    """Въведението, „Добре дошли“: фасадата на читалището (фронтон с розетка, два прозореца) —
+    двукрилата врата се отваря навътре, отвътре блика светлина, прозорците светват, а по
+    прага се разлива сноп. 1,2 s. В покой: вратата е отворена и светла."""
+    c = Comp("door_open", 120, 120, 72)
+    ground = 104
+    # Снопът по земята пред вратата — под всичко.
+    spill = path([(48, ground), (72, ground), (96, 118), (24, 118), (48, ground)], closed=True)
+    c.layer("accent", [group("spill", [spill, fill("accent", 30)], tr(o=anim((14, 0, "out"), (40, 100))))])
+    walls = rect(60, 77, 72, 54)
+    pediment = path([(16, 50), (60, 20), (104, 50), (16, 50)], closed=True)
+    c.layer("paper", [group("house", [walls, pediment, fill("paper")])])
+    # Прозорците светват след вратата.
+    panes = [rect(36, 72, 12, 16, 1.5), rect(84, 72, 12, 16, 1.5)]
+    c.layer("accent", [group("lit", panes + [fill("accent", 70)], tr(o=anim((26, 0, "out"), (46, 100))))])
+    arch_pts = [(48, ground), (48, 64), (48, 57.4, 53.4, 52, 60, 52), (66.6, 52, 72, 57.4, 72, 64), (72, ground)]
+    doorway = path(arch_pts + [(48, ground)], closed=True)
+    c.layer("accent", [group("light", [doorway, fill("accent", 92)], tr(o=anim((6, 0, "out"), (30, 100))))])
+    c.layer("accent", [
+        group("ground", [path([(8, ground), (112, ground)]), stroke("accent", 2.5, 60)]),
+        group("house", [walls, pediment, stroke("accent", 3)]),
+        group("windows", panes + [path([(36, 64), (36, 80)]), path([(30, 72), (42, 72)]), stroke("accent", 2)]),
+        group("cornice", [path([(20, 56), (100, 56)]), stroke("accent", 1.8, 70)]),
+        group("doorway", [path(arch_pts), stroke("accent", 3)]),
+    ])
+    # Розетката във фронтона и два кръстати бода до нея.
+    c.layer("ink", [group("rosette", [rhomb(60, 38, 7, 3), rhomb(60, 38, 3, 7), fill("ink")]),
+                    group("stitches", cross(42, 44, 2.5) + cross(78, 44, 2.5) + [stroke("ink", 2)])])
+    # Крилата: всяко се „завърта“ около пантата си (свиване по x) — отпред към светлината.
+    left = path([(48, ground), (48, 64), (48, 57.4, 53.4, 52, 60, 52), (60, ground), (48, ground)], closed=True)
+    right = path([(72, ground), (72, 64), (72, 57.4, 66.6, 52, 60, 52), (60, ground), (72, ground)], closed=True)
+
+    def swing(hinge, t0):
+        return tr(p=(hinge, 80), a=(hinge, 80), s=anim((t0, [100, 100], "std"), (t0 + 26, [14, 100], "soft"), (t0 + 32, [18, 100])))
+    lt, rt = swing(48, 6), swing(72, 8)
+    c.layer("paper", [group("left", [left, fill("paper")], lt), group("right", [right, fill("paper")], rt)])
+    c.layer("accent", [group("left", [left, rhomb(54, 78, 5, 3.5), stroke("accent", 2)], lt),
+                       group("right", [right, rhomb(66, 78, 5, 3.5), stroke("accent", 2)], rt)])
+    # Лъчите от вратата и ромбче над фронтона.
+    rays = []
+    for ang in (-150, -115, -65, -30):
+        a = math.radians(ang)
+        rays.append(path([(60 + 18 * math.cos(a), 66 + 18 * math.sin(a)), (60 + 25 * math.cos(a), 66 + 25 * math.sin(a))]))
+    c.layer("accent", [group("rays", rays + [trim(anim((28, 0, "out"), (42, 100))), stroke("accent", 2.2)]),
+                       group("spark", [rhomb(60, 10, 5, 3.6), fill("accent")], pop(44, (60, 10), dur=12, peak=135))])
+    return c
+
+
+def book_flight():
+    """Въведението, „Удобно за теб“: от рафта (книгите леко се побутват) една книга изскача,
+    прелита надолу към теб, расте и се разтваря; редовете се изписват, над нея — ромбче. 1,25 s."""
+    c = Comp("book_flight", 120, 120, 75)
+    shelf = 44
+    c.layer("accent", [group("shelf", [path([(12, shelf + 2.5), (108, shelf + 2.5)]), stroke("accent", 4.5)]),
+                       group("brackets", [path([(24, shelf + 5), (24, shelf + 12)]), path([(96, shelf + 5), (96, shelf + 12)]),
+                                          stroke("accent", 3)])])
+    standing = [("a", 18, 29, 30, 0), ("b", 30, 39, 24, -6), ("c", 53, 64, 32, 6), ("d", 65, 73, 26, 0), ("e", 76, 88, 28, 0),
+                ("f", 89, 98, 22, 0)]
+    books = []
+    for name, x0, x1, h, angle in standing:
+        cx, cy, w = (x0 + x1) / 2, shelf - h / 2, x1 - x0
+        pivot = x1 if angle < 0 else x0
+        t = tr(p=(pivot, shelf), a=(pivot, shelf), rot=anim((6, 0, "out"), (11, angle, "soft"), (22, 0))) if angle else tr()
+        books.append(group(name, [rect(cx, cy, w, h, 1.5), fill("muted", 75)], t))
+    c.layer("muted", books)
+    # Летящата книга: котва долу в средата; накланя се навън, полита по дъга, расте и изчезва
+    # в мига, в който отдолу се разтваря голямата.
+    rig = c.rig(Comp.ks(
+        p=anim((0, [46, shelf, 0], "std"), (8, [47, shelf - 3, 0], "out"), (18, [40, 70, 0], "in"), (28, [60, 98, 0])),
+        a=(46, shelf),
+        rot=anim((0, 0, "std"), (8, -16, "out"), (18, 20, "std"), (28, 0)),
+        s=anim((0, [100, 100, 100], "std"), (8, [100, 100, 100], "in"), (28, [150, 150, 100]))))
+    gone = anim((25, 100, "lin"), (30, 0))
+    c.layer("ink", [group("book", [rect(46, shelf - 14, 12, 28, 1.5), fill("ink")])], Comp.ks(o=gone), parent=rig)
+    c.layer("accent", [group("bands", [path([(41, shelf - 23), (51, shelf - 23)]), path([(41, shelf - 5), (51, shelf - 5)]),
+                                       stroke("accent", 2)]),
+                       group("rhomb", [rhomb(46, shelf - 14, 4, 3), fill("accent")])], Comp.ks(o=gone), parent=rig)
+    # Разтворената книга: две страници от гръбчето навън.
+    sx, top, bot = 60, 70, 104
+    left = path([(sx, top + 5), (52, top - 1, 40, top - 2, 28, top), (28, bot - 4), (40, bot - 6, 52, bot - 5, sx, bot), (sx, top + 5)], closed=True)
+    right = path([(sx, top + 5), (68, top - 1, 80, top - 2, 92, top), (92, bot - 4), (80, bot - 6, 68, bot - 5, sx, bot), (sx, top + 5)], closed=True)
+
+    def page(name, shape, paint, t0):
+        return group(name, [shape, paint], tr(p=(sx, 88), a=(sx, 88), s=anim((t0, [0, 96], "out"), (t0 + 10, [106, 102], "soft"),
+                                                                          (t0 + 16, [100, 100]))))
+    c.layer("ink", [page("left", left, fill("ink", 22), 26), page("right", right, fill("ink", 22), 28)])
+    c.layer("accent", [page("left", left, stroke("accent", 2.5), 26), page("right", right, stroke("accent", 2.5), 28)])
+    # Редовете се изписват един след друг (trim „поотделно“ — като едно перо по страницата).
+    def lines(name, segs, t0):
+        t = trim(anim((t0, 0, "lin"), (t0 + 18, 100)))
+        t["m"] = 2
+        return group(name, [path(sg) for sg in segs] + [t, stroke("muted", 2.2)])
+    c.layer("muted", [lines("left", [[(34, 78), (54, 80)], [(34, 86), (54, 88)], [(34, 94), (49, 96)]], 40),
+                      lines("right", [[(66, 80), (86, 78)], [(66, 88), (86, 86)], [(71, 96), (86, 94)]], 44)],
+            Comp.ks(o=anim((39, 0, "lin"), (40, 100))))
+    c.layer("accent", [group("spark", [rhomb(sx, 60, 4, 2.8)] + cross(sx - 13, 63, 2.5) + cross(sx + 13, 63, 2.5)
+                             + [fill("accent"), stroke("accent", 2)], pop(52, (sx, 62), dur=12, peak=118))])
+    return c
+
+
+def horo_ring():
+    """Въведението, „Вход и читателска карта“: хоро — шест фигури от шевица, хванати за ръце в
+    кръг (виждан отстрани — елипса), пристъпват четири пъти надясно и подскачат; задните са
+    по-бледи. Всяка фигура върви по дъгата на елипсата (позиция с пространствени допирателни —
+    точна дъга, без завъртане и изкривяване). 1,4 s."""
+    c = Comp("horo_ring", 160, 96, 84)
+    cx, cy, rx, ry, hand = 80, 74, 54, 15, 22
+    n, steps, step = 6, 4, 22.5
+    times = [4, 21, 38, 55, 72]
+    c.layer("accent", [group("ground", [ellipse(cx, cy, 2 * rx + 8, 2 * ry + 4), stroke("accent", 1.8, 45, dash=(3, 4))])])
+    # Подскокът — по веднъж на всяка стъпка.
+    hops = [(4, 0)]
+    for t0, t1 in zip(times, times[1:]):
+        hops += [((t0 + t1) / 2, -3), (t1, 0)]
+    hop = c.rig(Comp.ks(p=_anim_compact(*[(t, [cx, cy + dy, 0], "soft") for t, dy in hops])))
+    c.layer("ink", [group("hands", [_ellipse_arc(0, -hand, rx, ry, front=False), stroke("ink", 2, 55)])], parent=hop)
+    k = 4 / 3 * math.tan(math.radians(step) / 4)
+    x1, y1, x2, y2 = EASE["std"]
+    # Всяка фигура — свой слой (позицията и прозрачността са на слоя); задните се рисуват първи.
+    for i in sorted(range(n), key=lambda i: math.sin(math.radians(90 + i * 360 / n))):
+        phi0 = 90 + i * 360 / n
+        role = "accent" if i % 2 == 0 else "ink"
+        pos, fade = [], []
+        for j, t in enumerate(times):
+            a = math.radians(phi0 + j * step)
+            pt = r([round(rx * math.cos(a), 1), round(ry * math.sin(a), 1), 0])
+            kf = {"t": t, "s": pt}
+            # Колкото по-назад (горната половина на елипсата), толкова по-бледа.
+            o = {"t": t, "s": [round(100 - 45 * (1 - math.sin(a)) / 2)]}
+            if j < steps:
+                b = math.radians(phi0 + (j + 1) * step)
+                kf["to"] = r([round(-rx * math.sin(a) * k, 1), round(ry * math.cos(a) * k, 1), 0])
+                kf["ti"] = r([round(rx * math.sin(b) * k, 1), round(-ry * math.cos(b) * k, 1), 0])
+                kf["o"], kf["i"] = {"x": r([x1]), "y": r([y1])}, {"x": r([x2]), "y": r([y2])}
+                o["o"], o["i"] = {"x": [0], "y": [0]}, {"x": [1], "y": [1]}
+            pos.append(kf)
+            if j % 2 == 0:
+                fade.append(o)
+        # Силует от шевица: глава-ромб и пола (запълнени), ръцете и краката (отворени пътища —
+        # запълването не ги закача).
+        shapes = [rhomb(0, -27, 5, 4), path([(-4, -21), (4, -21), (10, -4), (-10, -4), (-4, -21)], closed=True),
+                  path([(-10, -hand), (-3, -19), (3, -19), (10, -hand)]), path([(-5, 0), (-4, -4), (4, -4), (5, 0)]),
+                  fill(role), stroke(role, 2)]
+        c.layer(role, [group("d%d" % i, shapes)], Comp.ks(p={"a": 1, "k": pos}, o={"a": 1, "k": fade}), parent=hop)
+    c.layer("ink", [group("hands", [_ellipse_arc(0, -hand, rx, ry, front=True), stroke("ink", 2)])], parent=hop)
+    return c
+
+
+def handshake_heart():
+    """„Стани член“: две ръце (ръкави с бродирани маншети) се срещат и се ръкуват, после се
+    стопяват в сърце от кръстати бодове — ред по ред от върха нагоре, както се шие: първо
+    „////“, после обратно „\\\\“ (една нишка — trim „поотделно“). 1,4 s. В покой — сърцето."""
+    c = Comp("handshake_heart", 96, 96, 84)
+    shake = c.rig(Comp.ks(p=anim((12, [48, 56, 0], "soft"), (16, [48, 52, 0], "soft"), (20, [48, 59, 0], "soft"), (24, [48, 54, 0], "soft"),
+                                 (28, [48, 56, 0])),
+                          a=(48, 56), s=anim((26, [100, 100, 100], "in"), (36, [40, 40, 100]))))
+    fade = anim((0, 0, "lin"), (4, 100), (28, 100, "in"), (36, 0))
+    sleeve_l = path([(2, 70), (14, 84), (36, 64), (26, 52), (2, 70)], closed=True)
+    sleeve_r = path([(94, 70), (82, 84), (60, 64), (70, 52), (94, 70)], closed=True)
+    slide_l = tr(p=anim((0, [-14, 8], "out"), (12, [0, 0])))
+    slide_r = tr(p=anim((0, [14, 8], "out"), (12, [0, 0])))
+    clasp = rect(48, 56, 30, 20, 9)
+    clasp_tr = pop(9, (48, 56), dur=8, peak=108)
+    c.layer("paper", [group("l", [sleeve_l, fill("paper")], slide_l), group("r", [sleeve_r, fill("paper")], slide_r),
+                      group("clasp", [clasp, fill("paper")], clasp_tr)], Comp.ks(o=fade), parent=shake)
+    # Контурите, маншетите (ромбче) и пръстите — в един слой.
+    c.layer("accent", [group("l", [sleeve_l, rhomb(19, 70, 4, 3), stroke("accent", 2.4)], slide_l),
+                       group("r", [sleeve_r, rhomb(77, 70, 4, 3), stroke("accent", 2.4)], slide_r),
+                       group("clasp", [clasp, path([(42, 47), (46, 42, 53, 42, 56, 46)]), path([(42, 52), (42, 61)]),
+                                       path([(48, 51), (48, 62)]), path([(54, 52), (54, 61)]), stroke("accent", 2.2)], clasp_tr)],
+            Comp.ks(o=fade), parent=shake)
+    # Сърцето: редовете от върха нагоре; всеки ред — отиване („/“) и връщане („\\“) с една нишка.
+    rows = [".XX.XX.", "XXXXXXX", "XXXXXXX", ".XXXXX.", "..XXX..", "...X..."]
+    h = 4.4
+    groups = []
+    for order, ri in enumerate(reversed(range(len(rows)))):
+        y = 50 + (ri - 2.5) * 2 * h
+        runs = [(m.start(), m.end() - 1) for m in re.finditer("X+", rows[ri])]
+        there, back = [], []
+        for a, b in runs:
+            xl, cnt = 48 + (a - 3) * 2 * h - h, b - a + 1
+            there.append(path([(xl + 2 * h * k, y + h if k % 2 == 0 else y - h) for k in range(cnt + 1)]))
+            back.insert(0, path([(xl + 2 * h * k, y - h if k % 2 == 0 else y + h) for k in reversed(range(cnt + 1))]))
+        t0 = 30 + order * 6
+        thread = trim(anim((t0, 0, "lin"), (t0 + 10, 100)))
+        thread["m"] = 2
+        groups.append(group("row%d" % ri, there + back + [thread, stroke("ink", 2)]))
+    c.layer("ink", groups, Comp.ks(p=(48, 50), a=(48, 50), o=anim((29, 0, "lin"), (30, 100)), s=anim((68, [100, 100, 100], "out"), (72, [108, 108, 100], "soft"),
+                                                                 (78, [100, 100, 100]))))
+    c.layer("accent", [group("spark", [rhomb(14, 22, 4.5, 3.2), rhomb(82, 22, 4.5, 3.2), fill("accent")], pop(70, (48, 22), dur=10, peak=115))])
+    return c
+
+
+def needle_knot():
+    """Шевицата е готова (запазена): върху значка-платно иглата с червен конец прави последния
+    кръстат бод в средата на ромба — едното рамо, после другото — връзва възелче и отлита;
+    около значката светват ромбчета. 1,4 s. В покой — довършеният мотив с възела."""
+    c = Comp("needle_knot", 96, 96, 84)
+    c.layer("paper", [group("badge", [ellipse(48, 48, 88), fill("paper")])])
+    c.layer("accent", [group("ring", [ellipse(48, 48, 82), stroke("accent", 2.5)]),
+                       group("inner", [ellipse(48, 48, 74), stroke("accent", 1.2, 45, dash=(2, 3))])])
+    cell, half, mx, my = 9, 3.2, 46, 50
+    done = []
+    for dx, dy in ((0, -2), (-1, -1), (1, -1), (-2, 0), (2, 0), (-1, 1), (1, 1), (0, 2)):
+        done += cross(mx + dx * cell, my + dy * cell, half)
+    c.layer("red", [group("motif", done + [stroke("red", 2.4)])])
+    leg1 = path([(mx - half, my + half), (mx + half, my - half)])
+    leg2 = path([(mx - half, my - half), (mx + half, my + half)])
+    knot = ellipse(mx + 9, my + 8, 6)
+    tail = path([(mx + half, my + half), (mx + 6, my + 6)])
+    end = path([(mx + 11, my + 11), (mx + 15, my + 16, mx + 19, my + 13, mx + 22, my + 18)])
+    c.layer("red", [group("leg1", [leg1, trim(anim((12, 0, "out"), (20, 100))), stroke("red", 3)]),
+                    group("leg2", [leg2, trim(anim((28, 0, "out"), (36, 100))), stroke("red", 3)]),
+                    group("tail", [tail, trim(anim((38, 0, "out"), (42, 100))), stroke("red", 2.4)]),
+                    group("knot", [knot, trim(anim((40, 0, "out"), (50, 100))), stroke("red", 2.6)],
+                          tr(p=(mx + 9, my + 8), a=(mx + 9, my + 8), s=anim((50, [130, 130], "in"), (56, [70, 70], "out"), (62, [80, 80])))),
+                    group("end", [end, trim(anim((50, 0, "out"), (60, 100))), stroke("red", 2.2)])])
+    # Иглата: върхът е (0, 0), ухото — горе вдясно; движи се с върха по бода.
+    tip = [(0, [76, 14], "out"), (12, [mx - half, my + half], "std"), (20, [mx + half, my - half], "soft"),
+           (28, [mx - half, my - half], "std"), (36, [mx + half, my + half], "soft"), (42, [mx + 9, my + 14], "soft"),
+           (50, [mx + 13, my + 6], "std"), (56, [mx + 16, my + 12], "in"), (70, [94, 2], "lin")]
+    needle = c.rig(Comp.ks(p=anim(*[(t, v + [0], e) for t, v, e in tip]), a=(0, 0),
+                           rot=anim((0, 0, "soft"), (42, 0, "soft"), (50, -20, "soft"), (60, 10, "soft"), (70, 0))))
+    show = anim((0, 0, "lin"), (6, 100), (62, 100, "lin"), (70, 0))
+    c.layer("red", [group("thread", [path([(19, -19), (26, -24, 30, -16, 34, -22)]), stroke("red", 2)])], Comp.ks(o=show), parent=needle)
+    c.layer("muted", [group("needle", [path([(0, 0), (19, -19)]), stroke("muted", 2.6)]),
+                      group("eye", [ellipse(17, -17, 4.5, 2.5), stroke("muted", 1.4)], tr(p=(17, -17), a=(17, -17), rot=-45))],
+            Comp.ks(o=show), parent=needle)
+    # Ромбчета и бод около значката (запълването не закача отворените рамена на бода).
+    c.layer("accent", [group("spark", [rhomb(20, 26, 4, 2.8), rhomb(78, 66, 4, 2.8)] + cross(24, 70, 2.5) + [fill("accent"), stroke("accent", 2)],
+                             pop(60, (48, 48), dur=12, peak=112))])
+    return c
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -1666,6 +1911,11 @@ ANIMATIONS = [
     ("quiz", quiz_wreath),
     ("newspaper", newspaper_press),
     ("timeline", timeline_quill),
+    ("onboarding", door_open),
+    ("onboarding", book_flight),
+    ("onboarding", horo_ring),
+    ("membership", handshake_heart),
+    ("embroidery", needle_knot),
 ]
 
 

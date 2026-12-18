@@ -58,6 +58,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import kotlinx.coroutines.delay
+import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.theme.AppMotion
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -160,6 +173,9 @@ fun EmbroideryScreen(onBack: () -> Unit) {
     val share = rememberShareImageState()
     ShareImageHost(share)
     var mine by remember { mutableStateOf(false) }
+    // Довършена шевица (успешно „Запази“): иглата прави последния бод и връзва възел — веднъж за
+    // всяко запазване (не се пази при завъртане на екрана — не се повтаря).
+    var completed by remember { mutableIntStateOf(0) }
     val savedMsg = stringResource(R.string.embroidery_saved)
     val emptyMsg = stringResource(R.string.embroidery_save_empty)
     val fullMsg = stringResource(R.string.embroidery_save_full, EmbroideryStore.MAX_SAVED)
@@ -170,11 +186,12 @@ fun EmbroideryScreen(onBack: () -> Unit) {
         editor = vm.editor,
         snackbar = snackbar,
         onBack = onBack,
+        completed = completed,
         onSave = {
             scope.launch {
                 snackbar.showSnackbar(
                     when (vm.save()) {
-                        EmbroideryViewModel.SaveResult.SAVED -> savedMsg
+                        EmbroideryViewModel.SaveResult.SAVED -> savedMsg.also { completed++ }
                         EmbroideryViewModel.SaveResult.EMPTY -> emptyMsg
                         EmbroideryViewModel.SaveResult.FULL -> fullMsg
                     },
@@ -211,6 +228,7 @@ fun EmbroideryScaffold(
     onSave: () -> Unit,
     onOpenMine: () -> Unit,
     onShare: () -> Unit,
+    completed: Int = 0,
 ) {
     // Екранен четец: платното не се рисува с докосване, затова курсорът е включен от начало.
     val exploring = rememberIsTouchExplorationEnabled()
@@ -236,7 +254,7 @@ fun EmbroideryScaffold(
             if (wide) {
                 Row(Modifier.fillMaxSize().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                     Box(Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.TopCenter) {
-                        StitchEditorCanvas(editor, Modifier.widthIn(max = 520.dp).fillMaxWidth())
+                        StitchCanvasWithKnot(editor, completed, Modifier.widthIn(max = 520.dp).fillMaxWidth())
                     }
                     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                         EmbroideryControls(editor, onSave, onOpenMine, onShare)
@@ -248,11 +266,55 @@ fun EmbroideryScaffold(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    StitchEditorCanvas(editor, Modifier.widthIn(max = 520.dp).fillMaxWidth())
+                    StitchCanvasWithKnot(editor, completed, Modifier.widthIn(max = 520.dp).fillMaxWidth())
                     EmbroideryControls(editor, onSave, onOpenMine, onShare)
                 }
             }
         }
+    }
+}
+
+/** Платното и над него, в долния десен ъгъл — възелът на довършената шевица ([CompletionKnot]). */
+@Composable
+private fun StitchCanvasWithKnot(editor: EmbroideryEditor, completed: Int, modifier: Modifier = Modifier) {
+    Box(modifier) {
+        StitchEditorCanvas(editor, Modifier.fillMaxWidth())
+        CompletionKnot(completed, Modifier.align(Alignment.BottomEnd).padding(8.dp).fillMaxWidth(0.3f).aspectRatio(1f))
+    }
+}
+
+/** Колко остава възелът след края на анимацията (при намалено движение — колкото да се види). */
+private const val KNOT_HOLD_MS = 1_200L
+private const val KNOT_HOLD_REDUCED_MS = 2_000L
+
+/**
+ * Шевицата е довършена ([tick] расте при всяко успешно „Запази“): върху значка-платно иглата с
+ * червен конец прави последния кръстат бод, връзва възел и около нея светват ромбчета; после
+ * значката изчезва (платното остава свободно). Веднъж за всяко [tick]; 0 — нищо. Намалено
+ * движение — само крайният кадър за малко, без появяване и избледняване. Декоративна —
+ * TalkBack казва „Шевицата е запазена“ от снекбара. [stillProgress] — един кадър (снимките).
+ */
+@Composable
+internal fun CompletionKnot(tick: Int, modifier: Modifier = Modifier, stillProgress: Float? = null) {
+    val reduced = rememberReducedMotion()
+    var showing by remember { mutableStateOf(false) }
+    var finished by remember { mutableIntStateOf(0) }
+    val latest by rememberUpdatedState(tick)
+    LaunchedEffect(tick) { if (tick > 0) showing = true }
+    LaunchedEffect(finished) {
+        if (finished == 0 || stillProgress != null) return@LaunchedEffect
+        delay(if (reduced) KNOT_HOLD_REDUCED_MS else KNOT_HOLD_MS)
+        if (finished == latest) showing = false
+    }
+    AnimatedVisibility(
+        showing, modifier,
+        enter = if (reduced) EnterTransition.None else fadeIn(tween(AppMotion.QuickMs)) + scaleIn(tween(AppMotion.ShortMs), initialScale = 0.85f),
+        exit = if (reduced) ExitTransition.None else fadeOut(tween(AppMotion.MediumMs)),
+    ) {
+        AppLottie(
+            LottieSpec.EMBROIDERY_KNOT, Modifier.fillMaxSize(), play = tick, stillProgress = stillProgress,
+            onComplete = { finished = tick },
+        )
     }
 }
 

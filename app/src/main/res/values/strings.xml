@@ -530,6 +530,7 @@
     <string name="join_place">Населено място и адрес</string>
     <string name="join_privacy_link">Политика за поверителност</string>
     <string name="join_rate_limited">От тази мрежа са изпратени твърде много заявления. Опитай отново по-късно или се обади в читалището.</string>
+    <string name="join_ready">Всичко е попълнено — остава само да натиснеш „Изпрати заявлението“.</string>
     <string name="join_required">задължително</string>
     <string name="join_send">Изпрати заявлението</string>
     <string name="join_send_note">Заявлението отива като писмо само до читалището (chitalishte_yavorec@abv.bg), през сайта chyavorec.org. Нито приложението, нито сайтът го записват.</string>

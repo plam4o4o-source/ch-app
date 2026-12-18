@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FormatSize
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -24,9 +23,12 @@ import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.layout.size
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.ui.components.LocalReducedMotion
-import org.chyavorec.app.ui.components.WeaveBudget
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.loadSync
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
@@ -38,7 +40,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * Въведението показва истинската идентичност: печат в тъкана рамка, възли вместо плочки, нишка
+ * Въведението показва истинската идентичност: сцени (вратата на читалището …), възли вместо плочки, нишка
  * вместо точки и примерна читателска карта. Страниците на въведението са в снимките 07*, 54*, 55.
  */
 @RunWith(AndroidJUnit4::class)
@@ -68,8 +70,9 @@ class OnboardingDecorTest {
         compose.onAllNodesWithContentDescription("Баркод", substring = true).assertCountEquals(0)
     }
 
-    /** Снимка за преглед: печатът, възлите, нишката в три положения и примерната карта — тъмен фон като във въведението. */
+    /** Снимка за преглед: вратата на читалището (сцената на първата страница), възлите, нишката в три положения и примерната карта — тъмен фон като във въведението. */
     @Test fun decorPreview() {
+        checkNotNull(LottieSpec.ONBOARDING_DOOR.loadSync(ApplicationProvider.getApplicationContext<Application>()))
         compose.setContent {
             ChitalishteTheme(mode = ThemeMode.LIGHT) {
                 Column(
@@ -77,7 +80,7 @@ class OnboardingDecorTest {
                     verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     OnboardingRibbon()
-                    SealMedallion(200.dp, remember { WeaveBudget(cycles = 1) })
+                    OnboardingScene(LottieSpec.ONBOARDING_DOOR, current = false, Modifier.size(200.dp), stillProgress = 1f)
                     Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                         KnotPlate(Icons.Outlined.FormatSize, 52.dp)
                         KnotPlate(Icons.Outlined.FormatSize, 104.dp)

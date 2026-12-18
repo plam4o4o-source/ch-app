@@ -56,7 +56,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -69,10 +68,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.TextScale
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.ui.LocalAppContainer
-import org.chyavorec.app.ui.components.FolkIconPlate
-import org.chyavorec.app.ui.components.FolkIcons
-import org.chyavorec.app.ui.components.FolkMotif
-import org.chyavorec.app.ui.components.WeaveBudget
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.screens.settings.NotificationAccess
 import org.chyavorec.app.ui.screens.settings.rememberNotificationPermission
 import org.chyavorec.app.ui.screens.settings.textScaleLabel
@@ -112,8 +108,10 @@ fun OnboardingScreen(onFinish: (link: String?) -> Unit) {
         large -> MaterialTheme.typography.headlineMedium
         else -> MaterialTheme.typography.displaySmall
     }
-    // Снопът светлина по шевицата около печата минава веднъж (за целия екран, не при всяко връщане към страницата).
-    val weave = remember { WeaveBudget(cycles = 1) }
+    // Сцените на следващите страници се четат отрано (извън главната нишка и след първия кадър),
+    // за да са готови при плъзгането; първата се чете сама — страницата не я чака.
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { preloadOnboardingScenes(context.applicationContext) }
     Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Brand.Ink, Color(0xFF2E1612), Brand.Burgundy)))) {
         Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
             OnboardingRibbon(Modifier.padding(top = 6.dp))
@@ -129,10 +127,12 @@ fun OnboardingScreen(onFinish: (link: String?) -> Unit) {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
                     ) {
+                        // Сцената тръгва, щом страницата стане текуща (веднъж), а дотогава стои на първия кадър.
+                        val current = pager.currentPage == page
                         when (page) {
-                            0 -> WelcomePage(large, titleStyle, weave)
-                            1 -> SettingsPage(large, titleStyle)
-                            else -> SignInPage(large, titleStyle)
+                            0 -> WelcomePage(large, titleStyle, current)
+                            1 -> SettingsPage(large, titleStyle, current)
+                            else -> SignInPage(large, titleStyle, current)
                         }
                     }
                 }
@@ -180,9 +180,9 @@ private fun PageText(text: String) {
 
 /** Добре дошли: новини и събития, каталогът с „Искам да прочета“, читателската карта. */
 @Composable
-private fun WelcomePage(large: Boolean, titleStyle: TextStyle, weave: WeaveBudget) {
-    // Печатът е в тъкана рамка от шевица (като във въведението на логото), а не гол върху тъмния фон.
-    SealMedallion(if (large) 150.dp else 216.dp, weave)
+private fun WelcomePage(large: Boolean, titleStyle: TextStyle, current: Boolean) {
+    // Вратата на читалището се отваря и отвътре блика светлина.
+    OnboardingScene(LottieSpec.ONBOARDING_DOOR, current, Modifier.size(if (large) 140.dp else 200.dp))
     Spacer(Modifier.height(if (large) 12.dp else 20.dp))
     PageTitle(stringResource(R.string.onb_welcome_title), titleStyle)
     Text(
@@ -218,7 +218,7 @@ private fun Feature(icon: ImageVector, title: Int, text: Int, large: Boolean) {
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun SettingsPage(large: Boolean, titleStyle: TextStyle) {
+private fun SettingsPage(large: Boolean, titleStyle: TextStyle, current: Boolean) {
     val container = LocalAppContainer.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -227,11 +227,8 @@ private fun SettingsPage(large: Boolean, titleStyle: TextStyle) {
     val permission = rememberNotificationPermission()
     var access by remember { mutableStateOf(if (Notifier.canNotify(context)) NotificationAccess.GRANTED else null) }
 
-    // Плочката „Бод“ с голямо и малко „А“ — ромб: настройката е „моя“ (като плочките на „Моето“).
-    FolkIconPlate(
-        FolkIcons.TextSize, FolkMotif.RHOMBUS, Modifier.clearAndSetSemantics { }, size = if (large) 72.dp else 104.dp,
-        container = Brand.Gold.copy(alpha = 0.3f), content = Brand.GoldLight,
-    )
+    // Книга излита от рафта и се разтваря пред теб — четенето по твой вкус.
+    OnboardingScene(LottieSpec.ONBOARDING_BOOK, current, Modifier.size(if (large) 96.dp else 136.dp))
     Spacer(Modifier.height(if (large) 16.dp else 24.dp))
     PageTitle(stringResource(R.string.onb_settings_title), titleStyle)
     Spacer(Modifier.height(12.dp))
@@ -304,7 +301,10 @@ private fun SectionTitle(text: String) {
 
 /** Вход с читателските данни или читателската карта (бутоните са отдолу). */
 @Composable
-private fun SignInPage(large: Boolean, titleStyle: TextStyle) {
+private fun SignInPage(large: Boolean, titleStyle: TextStyle, current: Boolean) {
+    // Хорото пристъпва в кръг — читалището е хората му.
+    OnboardingScene(LottieSpec.ONBOARDING_HORO, current, Modifier.size(width = if (large) 140.dp else 180.dp, height = if (large) 84.dp else 108.dp))
+    Spacer(Modifier.height(if (large) 4.dp else 8.dp))
     // Примерна карта с шевицата и фолиото — както ще изглежда в телефона; наклони телефона и блести.
     SampleCard(large)
     Spacer(Modifier.height(if (large) 20.dp else 28.dp))

@@ -2,19 +2,15 @@ package org.chyavorec.app.ui.screens.onboarding
 
 import org.chyavorec.app.ui.components.StitchSpec
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Event
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -28,35 +24,51 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import android.content.Context
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
-import org.chyavorec.app.ui.components.Emblem
+import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.LottieColors
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.loadSync
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
-import org.chyavorec.app.ui.components.LivingShevitsa
-import org.chyavorec.app.ui.components.ShevitsaPalettes
-import org.chyavorec.app.ui.components.WeaveBudget
-import org.chyavorec.app.ui.components.drawGoldRing
 import org.chyavorec.app.ui.screens.my.SampleCardPreview
 import org.chyavorec.app.ui.theme.Brand
 import kotlin.math.max
 
 /**
- * Печатът в тъкана рамка — същият замисъл като във въведението на логото ([BrandIntro]):
- * „жива шевица“ с празен кръг в средата, златен пръстен и печатът вътре. Шевицата започва
- * от неподвижната плочка (първият кадър), снопът светлина минава веднъж ([budget]) и тя застива.
+ * Цветовете на сцените (Lottie) във въведението: фонът там е винаги тъмен (мастило → бордо),
+ * независимо от палитрата и темата — златните линии, светлото злато на бодовете и топло тъмно
+ * „платно“ (фасадата, крилата на вратата).
+ */
+internal val OnboardingLottieColors = LottieColors(accent = Brand.Gold, ink = Brand.GoldLight, paper = Brand.InkRaised, muted = Brand.Muted)
+
+/**
+ * Сцена от въведението ([LottieSpec.ONBOARDING_DOOR], [LottieSpec.ONBOARDING_BOOK],
+ * [LottieSpec.ONBOARDING_HORO]): докато страницата не е текуща — първият кадър; щом стане —
+ * изиграва се веднъж и остава на последния (при връщане — пак последният). Намалено движение —
+ * само последният кадър. Докато файлът се чете — празно място със същия размер (страницата не
+ * чака и не подскача). Декоративна: TalkBack чете заглавието и текста на страницата.
  */
 @Composable
-internal fun SealMedallion(size: Dp, budget: WeaveBudget, modifier: Modifier = Modifier) {
-    Box(modifier.size(size), contentAlignment = Alignment.Center) {
-        LivingShevitsa(
-            ShevitsaPalettes.card.copy(threadAlpha = 0.55f), Modifier.matchParentSize().clip(RoundedCornerShape(size * 0.14f)),
-            cell = 3.dp, clearCenter = 0.6f, budget = budget,
-        )
-        Canvas(Modifier.size(size * 0.7f).clearAndSetSemantics { }) { drawGoldRing(1f) }
-        Emblem(size * 0.58f)
+internal fun OnboardingScene(spec: LottieSpec, current: Boolean, modifier: Modifier = Modifier, stillProgress: Float? = null) {
+    AppLottie(spec, modifier, paused = !current, colors = OnboardingLottieColors, stillProgress = stillProgress)
+}
+
+/** Сцените на втората и третата страница — в кеша на Lottie, преди някой да плъзне към тях. */
+internal suspend fun preloadOnboardingScenes(context: Context) {
+    // След първите кадри на въведението — да не се бори с тях (вратата се чете сама).
+    delay(SCENE_PRELOAD_DELAY_MS)
+    withContext(Dispatchers.IO) {
+        listOf(LottieSpec.ONBOARDING_BOOK, LottieSpec.ONBOARDING_HORO).forEach { runCatching { it.loadSync(context) } }
     }
 }
+
+private const val SCENE_PRELOAD_DELAY_MS = 400L
 
 /**
  * Плочката с икона във въведението — същата [FolkIconPlate] като в приложението, в злато върху
