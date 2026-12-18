@@ -1434,8 +1434,8 @@ def name_day_geranium():
     c.layer("accent", [group("halo", [ellipse(48, 50, 84, 78), fill("accent", 12)],
                              tr(p=(48, 50), a=(48, 50), s=anim((46, [70, 70], "out"), (70, [100, 100])),
                                 o=anim((46, 0, "lin"), (58, 100))))])
-    stems = [path([(45, 90), (47, 74, 37, 52, 32, 38)]), path([(48, 91), (48, 70, 48, 50, 48, 28)]),
-             path([(51, 90), (49, 74, 59, 52, 64, 38)])]
+    stems = [path([(45, 90), (47, 74, 36, 54, 30, 40)]), path([(48, 91), (48, 70, 48, 50, 48, 28)]),
+             path([(51, 90), (49, 74, 60, 54, 66, 40)])]
     c.layer("accent", [group("stems", stems + [trim(anim((0, 0, "out"), (20, 100))), stroke("accent", 2.4)])])
     # Листата на здравеца — кръгли, с три жилки от дръжката; разтварят се от стръка.
     leaves = []
@@ -1447,7 +1447,7 @@ def name_day_geranium():
     c.layer("accent", leaves)
     # Цветовете: чадърче от пет венчелистчета около бяло сърце.
     blooms, hearts = [], []
-    for i, (x, y) in enumerate([(32, 36), (48, 27), (64, 36)]):
+    for i, (x, y) in enumerate([(30, 38), (48, 26), (66, 38)]):
         t0 = 22 + 5 * i
         petals = [ellipse(x + 5.2 * math.cos(math.radians(a)), y + 5.2 * math.sin(math.radians(a)), 7) for a in range(-90, 270, 72)]
         blooms.append(group("b%d" % i, petals + [fill("red")], _grow(t0, (x, y), dur=14, peak=122)))
@@ -1504,7 +1504,7 @@ def reading_kandilo():
     c.layer("ink", [group("band", [rhomb(x, 57, 3.4, 2.8) for x in (40, 48, 56)] + [fill("ink")])])
     # Искрите над пламъка — само на последната степен (8 и повече седмици).
     sparks = [group("s%d" % i, [rhomb(x, y, 2.6, 2), fill("accent")], _grow(f4 - 8 + 2 * i, (x, y), dur=8, peak=140))
-              for i, (x, y) in enumerate([(39, 14), (48, 9), (57, 14)])]
+              for i, (x, y) in enumerate([(37, 23), (48, 11), (59, 23)])]
     c.layer("accent", sparks)
     return c
 
@@ -1532,15 +1532,20 @@ def reading_tree():
         return math.degrees(math.atan2(dx, -dy))
 
     # Листата по реда, в който поникват: двете на фиданката, по три на всеки клон, четири на върха.
-    leaves = [((60, 97), -50, None), ((60, 95), 50, None)]
+    # Листата сочат навън и нагоре (не надолу): по клона — накъдето расте, отстрани — по-изправени.
+    leaves = [((60, 97), -45, None), ((60, 95), 45, None)]
     for b, ((bx, by), (tx, ty)) in enumerate(branches):
         h = heading(tx - bx, ty - by)
         side = 1 if tx > bx else -1
-        for t, turn in ((0.5, -40 * side), (0.8, 40 * side), (1.0, 0)):
-            leaves.append(((round(bx + (tx - bx) * t), round(by + (ty - by) * t)), h + turn, b))
-    leaves += [((60, 29), 0, None), ((60, 34), -55, None), ((60, 34), 55, None), ((60, 42), 100, None)]
+        for t, turn in ((0.45, -35 * side), (0.75, 30 * side), (1.0, -10 * side)):
+            rot = max(-80, min(80, h + turn))
+            leaves.append(((round(bx + (tx - bx) * t), round(by + (ty - by) * t)), rot, b))
+    leaves += [((60, 30), 0, None), ((59, 36), -45, None), ((61, 36), 45, None), ((60, 44), 70, None)]
     assert len(leaves) == TREE_LEAVES
-    first, step, grow = 12, 3, 7
+    # Всяко листо изскача за [grow] кадъра — точно до началото на следващото: в кадъра на N-тата
+    # книга N-тото листо е цяло, а (N+1)-вото още не е тръгнало.
+    first, step = 14, 3
+    grow = step
     appear = [first + step * k for k in range(TREE_LEAVES)]
     c.marker("leaf_first", appear[0] + grow)
     c.marker("leaf_last", appear[-1] + grow)
@@ -1550,27 +1555,29 @@ def reading_tree():
     c.layer("accent", [group("stitches", [path([(34, 110), (86, 110)]), stroke("accent", 2.4, 80, dash=(4, 4))])])
     # Стъблото расте нагоре точно колкото да стигне следващия клон, преди той да излезе.
     length = root[1] - top[1]
-    keys = [(0, 0), (first - 2, (root[1] - 97 + 3) / length * 100)]
+    keys = [(0, 0), (first, (root[1] - 97 + 3) / length * 100)]
     starts = []
     for b, ((bx, by), _) in enumerate(branches):
-        start = min(appear[k] for k, leaf in enumerate(leaves) if leaf[2] == b) - 5
+        # Клонът излиза заедно с първото си листо (не по-рано — без голи клонки между книгите).
+        start = min(appear[k] for k, leaf in enumerate(leaves) if leaf[2] == b)
         starts.append(start)
         keys.append((start, min(100, (root[1] - by + 3) / length * 100)))
     keys.append((appear[-4] - 2, 100))
     c.layer("muted", [group("trunk", [path([root, (59, 86, 61, 58, top[0], top[1])]), trim(_lin(*keys)), stroke("muted", 4.2)])])
-    # Клоните — един път след друг (подрязване „поред“, m = 2): всеки излиза за 6 кадъра.
+    # Клоните — един път след друг (подрязване „поред“, m = 2): всеки излиза за [grow] кадъра.
     lengths = [math.hypot(tx - bx, ty - by) for (bx, by), (tx, ty) in branches]
     total = sum(lengths)
     keys, done = [(0, 0)], 0.0
     for s0, ln in zip(starts, lengths):
         keys.append((s0, done / total * 100))
         done += ln
-        keys.append((s0 + 6, done / total * 100))
+        keys.append((s0 + grow, done / total * 100))
     twig_trim = {"ty": "tm", "s": static(0), "e": _lin(*keys), "o": static(0), "m": 2}
     c.layer("muted", [group("twigs", [path([base, tip]) for base, tip in branches] + [twig_trim, stroke("muted", 2.6)])])
-    # Листото: три дяла като на явора, с дръжката в началото на координатите (расте от клона).
+    # Листото: три дяла като на явора (широки странични дялове), с дръжката в началото на
+    # координатите (расте от клона).
     # Без имена и без криви на смекчаване (линейно за 7 кадъра) — 24 листа в малък файл.
-    shape = path([(0, 0), (-6, -5), (-3, -6), (0, -13), (3, -6), (6, -5), (0, 0)], closed=True)
+    shape = path([(0, 0), (-5, -3), (-8, -9), (-3, -8), (0, -14), (3, -8), (8, -9), (5, -3), (0, 0)], closed=True)
     by_role = {"accent": [], "red": []}
     for k, ((x, y), rot, _) in enumerate(leaves):
         role = "red" if k % 3 == 1 else "accent"
