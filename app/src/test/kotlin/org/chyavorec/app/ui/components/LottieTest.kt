@@ -102,7 +102,7 @@ class LottieTest {
         for (spec in LottieSpec.entries) {
             val layers = json(spec).getJSONArray("layers")
             val names = (0 until layers.length()).map { layers.getJSONObject(it).getString("nm") }.toSet()
-            assertTrue((names - LottieRoles.ALL.toSet() - "rig").isEmpty(), "$spec: непознати слоеве $names")
+            assertTrue((names - LottieRoles.ALL.toSet() - LottieRoles.FESTIVE.toSet() - "rig").isEmpty(), "$spec: непознати слоеве $names")
             assertTrue(LottieRoles.ACCENT in names, "$spec: без златото")
             val drawable = LottieDrawable().apply { setComposition(LottieCompositionFactory.fromRawResSync(context, spec.res, null).value) }
             for (role in names - "rig") {

@@ -6,10 +6,11 @@
 (шевица), розетка и златни линии като в илюстрациите ill_*.xml. Няма изтеглени файлове и
 чужди анимации — всичко тук е написано на ръка, затова лицензът е този на приложението.
 
-Слоевете носят ИМЕНАТА НА РОЛИТЕ на цветовете — `accent`, `ink`, `paper`, `muted` (и `rig`
-за невидимите „скелети“ без цвят). Цветовете в JSON-а са само подразбиране (светла „Яворец“):
-приложението ги сменя по време на работа с цветовете на текущата палитра и тема чрез
-rememberLottieDynamicProperties по KeyPath(<роля>, "**") — виж ui/components/Lottie.kt.
+Слоевете носят ИМЕНАТА НА РОЛИТЕ на цветовете — `accent`, `ink`, `paper`, `muted`, празничните
+`red` и `white` (мартеницата, яйцето, конфетито) и `rig` за невидимите „скелети“ без цвят.
+Цветовете в JSON-а са само подразбиране (светла „Яворец“): приложението ги сменя по време на
+работа с цветовете на текущата палитра и тема чрез rememberLottieDynamicProperties по
+KeyPath(<роля>, "**") — виж ui/components/Lottie.kt.
 
 Къде: app/src/main/res/raw/lottie_<раздел>_<име>.json — raw ресурси (R.raw.*: проверка при
 компилиране, свиването на ресурсите маха неизползваните), а разделът е в името, защото
@@ -39,6 +40,9 @@ DEFAULTS = {
     "ink": (0x6B, 0x1F, 0x2A),     # Brand.Burgundy
     "paper": (0xFA, 0xF7, 0xF2),   # Brand.Cream
     "muted": (0x8A, 0x7E, 0x6E),   # Brand.Muted
+    # Празничните роли (мартеница, яйце, конфети): червено и бяло — в тъмна тема по-меки (Lottie.kt).
+    "red": (0xC6, 0x28, 0x28),
+    "white": (0xFF, 0xFF, 0xFF),
 }
 
 # Кубичните криви на смекчаване (x1, y1, x2, y2) — като AppMotion / FastOutSlowIn.
@@ -1132,6 +1136,289 @@ def page_flip():
     return c
 
 
+# ---- Вълна 33 „celebrate“: конфети за постижение, празниците на „Начало“, лампата в „Настройки“ ----
+
+def _lcg(seed):
+    """Детерминиран генератор (без random — изходът е еднакъв на всяка машина и версия на Python)."""
+    state = [seed]
+
+    def nxt():
+        state[0] = (state[0] * 1103515245 + 12345) % 2147483648
+        return state[0] / 2147483648
+    return nxt
+
+
+def _anim_compact(*keys):
+    """Като anim(), но с точност 0,1 и без излишните „.0“ в кривите — за десетките частици."""
+    out = anim(*keys)
+    for kf in out["k"]:
+        kf["s"] = [round(v, 1) if isinstance(v, float) else v for v in kf["s"]]
+        kf["s"] = [int(v) if v == int(v) else v for v in kf["s"]]
+        for side in ("o", "i"):
+            if side in kf:
+                kf[side] = {ax: r(list(kf[side][ax])) for ax in ("x", "y")}
+    return out
+
+
+def milestone_confetti():
+    """Постижение (10-ата прочетена книга, краят на „Моята година“, първата книга в „Искам да
+    прочета“): ромбчета и кръстати бодове изскачат ветрилообразно нагоре от точката, въртят се
+    и падат, после изчезват. Краят е празен кадър — това е слой над съдържанието. 1,5 s."""
+    c = Comp("milestone_confetti", 320, 320, 90)
+    rnd = _lcg(1922)
+    ox, oy = 160, 196
+    roles = {"accent": [], "ink": [], "red": []}
+    order = ["accent", "ink", "red", "accent", "red", "ink"]
+    for i in range(24):
+        role = order[i % len(order)]
+        ang = math.radians(-160 + 140 * rnd())
+        sp = 70 + 70 * rnd()
+        ax, ay = ox + math.cos(ang) * sp * 1.3, oy + math.sin(ang) * sp * 1.25 - 12
+        ex = ax + math.cos(ang) * 26 + (rnd() - 0.5) * 24
+        ey = ay + 70 + 50 * rnd()
+        t_apex = 20 + int(8 * rnd())
+        r0 = int(360 * rnd())
+        spin = (1 if rnd() < 0.5 else -1) * (180 + int(300 * rnd()))
+        h = 6 + 3 * rnd()
+        p = _anim_compact((0, [ox, oy], "out"), (t_apex, [ax, ay], "soft"), (90, [ex, ey]))
+        # Само положение и завъртане (котвата, мащабът и плътността са по подразбиране) — по-малък файл.
+        t = {"ty": "tr", "p": p, "r": _anim_compact((0, r0, "lin"), (90, r0 + spin))}
+        if role == "accent" and i % 2 == 1:
+            shape = cross(0, 0, h * 0.55) + [stroke("accent", 2.4)]
+        else:
+            shape = [rhomb(0, 0, h, h * 0.62), fill(role)]
+        roles[role].append(group("c%d" % i, shape, t))
+    # Изскачане и затихване — общо за слоя (по-малък файл, отколкото за всяка частица).
+    fade = Comp.ks(o=anim((0, 0, "lin"), (3, 100), (58, 100, "in"), (90, 0)))
+    for role in ("red", "ink", "accent"):
+        c.layer(role, roles[role], fade)
+    return c
+
+
+def _along(points, step):
+    """Точки по пътя от сегменти (както в path()) през ~[step] единици: (x, y, ъгъл на посоката)."""
+    out = []
+    px, py = points[0]
+    for seg in points[1:]:
+        if len(seg) == 2:
+            c1x, c1y, c2x, c2y, x, y = px, py, seg[0], seg[1], seg[0], seg[1]
+        else:
+            c1x, c1y, c2x, c2y, x, y = seg
+        pts = []
+        for k in range(41):
+            t = k / 40
+            u = 1 - t
+            pts.append((u ** 3 * px + 3 * u * u * t * c1x + 3 * u * t * t * c2x + t ** 3 * x,
+                        u ** 3 * py + 3 * u * u * t * c1y + 3 * u * t * t * c2y + t ** 3 * y))
+        acc = step / 2
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            d = math.hypot(bx - ax, by - ay)
+            while acc <= d and d > 0:
+                f = acc / d
+                out.append((ax + (bx - ax) * f, ay + (by - ay) * f, math.atan2(by - ay, bx - ax)))
+                acc += step
+            acc -= d
+        px, py = x, y
+    return out
+
+
+def martenitsa():
+    """1 март: червен конец се извива в примка, по него се „усуква“ бялото (наклонени бодове),
+    двете пискюлчета (бяло и червено) падат и се полюшват; в средата — златно мънисто. 1,2 s."""
+    c = Comp("martenitsa", 96, 96, 72)
+    specs = [[(48, 38), (36, 32, 35, 12, 48, 12), (61, 12, 60, 32, 48, 38)],
+             [(48, 38), (44, 46, 37, 50, 32, 58)],
+             [(48, 38), (52, 46, 59, 50, 64, 58)]]
+    cords = [path(sp) for sp in specs]
+    draw = lambda: trim(anim((0, 0, "out"), (26, 100)))
+    # Контурът под конеца — за да се вижда бялото върху светлата хартия.
+    c.layer("muted", [group("edge", cords + [draw(), stroke("muted", 6.5, 45)])])
+    c.layer("red", [group("cord", cords + [draw(), stroke("red", 4.5)])])
+    # Усукването: къси наклонени бели бодове през червения конец (като на истинската мартеница).
+    twist = []
+    for sp in specs:
+        for x, y, a in _along(sp, 5):
+            dx, dy = math.cos(a + 0.9) * 2.0, math.sin(a + 0.9) * 2.0
+            twist.append(path([(x - dx, y - dy), (x + dx, y + dy)]))
+    c.layer("white", [group("twist", twist + [stroke("white", 2)], tr(o=anim((14, 0, "lin"), (28, 100))))])
+
+    def tassel(x, t0, swing):
+        zig = [(x - 4, 63), (x + 4, 63), (x + 9, 87)]
+        for k in range(6):
+            zig.append((x + 9 - 3.6 * (k + 1), 83 if k % 2 == 0 else 87))
+        zig.append((x - 4, 63))
+        shape = [ellipse(x, 60, 9, 8), path(zig, closed=True)]
+        t = tr(p=(x, 58), a=(x, 58), s=anim((t0, [100, 0], "out"), (t0 + 12, [100, 108]), (t0 + 18, [100, 100])),
+               rot=anim(*[(t0 + 14 + 9 * k, swing * v) for k, v in enumerate((0, 1, -0.6, 0.3, 0))]))
+        return shape, t
+    lw, lt = tassel(32, 20, 9)
+    rw, rt = tassel(64, 24, -9)
+    c.layer("muted", [group("pizho", lw + [stroke("muted", 2, 55)], lt)])
+    c.layer("white", [group("pizho", lw + [fill("white")], lt)])
+    c.layer("red", [group("penda", rw + [fill("red")], rt)])
+    c.layer("accent", [group("bead", [rhomb(48, 38, 6, 4.5), fill("accent")], pop(18, (48, 38), dur=12, peak=130))])
+    return c
+
+
+def survachka():
+    """1 януари: сурвачка — златна дренова пръчка се извива в сърце, накичват я червени мъниста и
+    бели пуканки, а дръжката се увива с кръстати бодове; накрая се полюшва. 1,2 s."""
+    c = Comp("survachka", 96, 96, 72)
+    rig = c.rig(Comp.ks(p=(48, 90), a=(48, 90), rot=anim((44, 0, "soft"), (52, 5, "soft"), (60, -3, "soft"), (66, 1.5), (72, 0))))
+    stem = path([(48, 90), (48, 56)])
+    heart = path([(48, 56), (30, 52, 16, 38, 24, 24), (30, 13, 43, 14, 48, 26), (53, 14, 66, 13, 72, 24), (80, 38, 66, 52, 48, 56)])
+    bar = path([(33, 40), (63, 40)])
+    # Пръчката расте отдолу: дръжката, после сърцето, накрая напречната клонка.
+    c.layer("accent", [group("stem", [stem, trim(anim((0, 0, "out"), (10, 100))), stroke("accent", 4)]),
+                       group("heart", [heart, trim(anim((8, 0, "out"), (28, 100))), stroke("accent", 4)]),
+                       group("bar", [bar, trim(anim((20, 0, "out"), (30, 100))), stroke("accent", 4)])], parent=rig)
+    wrap = []
+    for i, y in enumerate((65, 74, 83)):
+        wrap.append(group("w%d" % i, cross(48, y, 3) + [stroke("ink", 2.4)], pop(22 + 3 * i, (48, y), dur=10, peak=130)))
+    c.layer("ink", wrap, parent=rig)
+    beads = [(24, 25), (72, 25), (48, 40), (36, 49), (60, 49)]
+    pops = [(18, 36), (78, 36), (48, 22), (40, 40), (56, 40)]
+    c.layer("muted", [group("e%d" % i, [ellipse(x, y, 8), stroke("muted", 1.8, 55)], pop(30 + 3 * i, (x, y), dur=10, peak=125))
+                      for i, (x, y) in enumerate(pops)], parent=rig)
+    c.layer("white", [group("p%d" % i, [ellipse(x, y, 8), fill("white")], pop(30 + 3 * i, (x, y), dur=10, peak=125))
+                      for i, (x, y) in enumerate(pops)], parent=rig)
+    c.layer("red", [group("b%d" % i, [rhomb(x, y, 5, 4), fill("red")], pop(24 + 3 * i, (x, y), dur=10, peak=130))
+                    for i, (x, y) in enumerate(beads)], parent=rig)
+    return c
+
+
+def easter_egg():
+    """Великден: червено яйце изскача, леко се сплесква и се поклаща; по него се изписват златна
+    шевица (зигзаг между две линии) и бели ромбчета. 1,2 s."""
+    c = Comp("easter_egg", 96, 96, 72)
+    rig = c.rig(Comp.ks(p=(48, 86), a=(48, 86),
+                        s=anim((0, [0, 0, 100], "out"), (12, [106, 106, 100]), (18, [112, 90, 100], "out"), (26, [100, 100, 100])),
+                        rot=anim((28, 0, "soft"), (38, 8, "soft"), (48, -5, "soft"), (58, 2, "soft"), (66, 0))))
+    egg = path([(48, 18), (62, 18, 72, 40, 72, 56), (72, 73, 61, 86, 48, 86), (35, 86, 24, 73, 24, 56),
+                (24, 40, 34, 18, 48, 18)], closed=True)
+    c.layer("red", [group("egg", [egg, fill("red")])], parent=rig)
+    c.layer("white", [group("shine", [ellipse(37, 38, 6, 13), fill("white", 45)], tr(p=(37, 38), a=(37, 38), rot=20))], parent=rig)
+    zig = [(27, 54)] + [(27 + 4.6 * k, 50 if k % 2 else 58) for k in range(1, 10)] + [(69, 54)]
+    band = [path([(27, 46), (69, 46)]), path([(26, 62), (70, 62)]), path(zig)]
+    c.layer("accent", [group("band", band + [trim(anim((18, 0, "out"), (40, 100))), stroke("accent", 2.6)])], parent=rig)
+    dots = [(48, 31), (40, 73), (56, 73)]
+    c.layer("white", [group("r%d" % i, [rhomb(x, y, 5, 4), fill("white")], pop(34 + 4 * i, (x, y), dur=10, peak=130))
+                      for i, (x, y) in enumerate(dots)], parent=rig)
+    return c
+
+
+def _glyph(letter, x, y):
+    """Буквите А, Б, В (височина 18) с център (x, y) — пътища за конец."""
+    def P(*pts):
+        return path([tuple(v + (x if i % 2 == 0 else y) for i, v in enumerate(p)) for p in pts])
+    if letter == "А":
+        return [P((-6.5, 9), (0, -9), (6.5, 9)), P((-3.8, 3.5), (3.8, 3.5))]
+    if letter == "Б":
+        return [P((5.5, -9), (-5, -9), (-5, 9), (1, 9), (6, 9, 7, 6.5, 7, 4.5), (7, 2.5, 6, 0, 1, 0), (-5, 0))]
+    return [P((-5, 9), (-5, -9), (0.5, -9), (4.5, -9, 5.5, -7, 5.5, -4.8), (5.5, -2.5, 4, -0.5, 0.5, -0.5), (-5, -0.5)),
+            P((0.5, -0.5), (5, -0.5, 6.5, 1.8, 6.5, 4.2), (6.5, 7, 5, 9, 0.5, 9), (-5, 9))]
+
+
+def letters_day():
+    """24 май: книгата се разтваря и от нея изплуват буквите А, Б, В в дъга, над тях — златно
+    ромбче. 1,2 s."""
+    c = Comp("letters_day", 96, 96, 72)
+    left = path([(48, 64), (40, 59, 28, 58, 14, 60), (14, 84), (28, 82, 40, 83, 48, 88), (48, 64)], closed=True)
+    right = path([(48, 64), (56, 59, 68, 58, 82, 60), (82, 84), (68, 82, 56, 83, 48, 88), (48, 64)], closed=True)
+
+    def page(name, shape, paint, t0):
+        return group(name, [shape, paint], tr(p=(48, 74), a=(48, 74), s=anim((t0, [0, 100], "out"), (t0 + 16, [100, 100]))))
+    c.layer("paper", [page("l", left, fill("paper"), 0), page("r", right, fill("paper"), 2)])
+    c.layer("accent", [page("l", left, stroke("accent", 3.5), 0), page("r", right, stroke("accent", 3.5), 2)])
+    rows = [((20, 67), (40, 66)), ((20, 74), (40, 73.5)), ((56, 66), (76, 67)), ((56, 73.5), (76, 74))]
+    c.layer("muted", [group("l%d" % i, [path(list(ab)), trim(anim((12 + 2 * i, 0, "out"), (24 + 2 * i, 100))), stroke("muted", 2.4)])
+                      for i, ab in enumerate(rows)])
+    glyphs = []
+    for i, (ch, x, y) in enumerate((("А", 24, 36), ("Б", 48, 27), ("В", 72, 36))):
+        t0 = 14 + 6 * i
+        glyphs.append(group(ch, _glyph(ch, x, y) + [stroke("ink", 3.4)],
+                            tr(p=anim((t0, [48, 66], "out"), (t0 + 22, [x, y])), a=(x, y),
+                               s=anim((t0, [30, 30], "out"), (t0 + 16, [108, 108]), (t0 + 22, [100, 100])),
+                               o=anim((t0, 0, "lin"), (t0 + 6, 100)))))
+    c.layer("ink", glyphs)
+    c.layer("accent", [group("star", [rhomb(48, 9, 4.5, 3.6), fill("accent")], pop(46, (48, 9), dur=12, peak=135)),
+                       group("s1", cross(32, 14, 2.6) + [stroke("accent", 2)], pop(50, (32, 14), dur=10)),
+                       group("s2", cross(64, 14, 2.6) + [stroke("accent", 2)], pop(53, (64, 14), dur=10))])
+    return c
+
+
+def christmas_star():
+    """Коледа: осмолъчна звезда от шевицата (два квадрата) се завърта и разгръща, в средата
+    грейва ромб, около нея проблясват лъчи и малки бодове; накрая свети тихо. 1,2 s."""
+    c = Comp("christmas_star", 96, 96, 72)
+    cx, cy = 48, 48
+    c.layer("accent", [group("glow", [ellipse(cx, cy, 84), fill("accent", anim((0, 0, "lin"), (12, 14)))],
+                             tr(p=(cx, cy), a=(cx, cy), s=anim((10, [40, 40], "out"), (34, [100, 100]))))])
+    rays = []
+    for k in range(8):
+        a = math.radians(22.5 + 45 * k)
+        rays.append(path([(cx + 32 * math.cos(a), cy + 32 * math.sin(a)), (cx + 40 * math.cos(a), cy + 40 * math.sin(a))]))
+    c.layer("accent", [group("rays", rays + [stroke("accent", 2.6, anim((22, 0, "lin"), (28, 100), (52, 100, "soft"), (66, 55)))],
+                             tr(p=(cx, cy), a=(cx, cy), s=anim((22, [70, 70], "out"), (34, [100, 100]))))])
+    pts = []
+    for k in range(16):
+        a = math.radians(-90 + 22.5 * k)
+        rad = 29 if k % 2 == 0 else 29 * 0.765
+        pts.append((cx + rad * math.cos(a), cy + rad * math.sin(a)))
+    star = path(pts + [pts[0]], closed=True)
+    spin = tr(p=(cx, cy), a=(cx, cy), s=anim((0, [0, 0], "out"), (20, [112, 112]), (30, [100, 100])),
+              rot=anim((0, -135, "out"), (30, 0)))
+    c.layer("accent", [group("star", [star, fill("accent")], spin)])
+    inner = path([(cx, cy - 15), (cx + 15, cy), (cx, cy + 15), (cx - 15, cy), (cx, cy - 15)], closed=True)
+    c.layer("paper", [group("inner", [inner, fill("paper")], pop(16, (cx, cy), dur=12, peak=115))])
+    c.layer("ink", [group("heart", [rhomb(cx, cy, 8, 8), fill("ink")], pop(22, (cx, cy), dur=12, peak=130))] +
+            [group("x%d" % i, cross(x, y, 2.8) + [stroke("ink", 2)], pop(34 + 4 * i, (x, y), dur=10, peak=140))
+             for i, (x, y) in enumerate(((14, 16), (82, 78), (84, 18)))])
+    return c
+
+
+def _reading_lamp(name, on):
+    """Лампата за четене над разтворена книга: шнурчето се дръпва, абажурът кимва, крушката и
+    снопът светлина се включват ([on]) или изключват. Шевица от ромбчета по абажура. 0,9 s."""
+    c = Comp(name, 96, 96, 54)
+    lit = anim((10, 0, "out"), (20, 100)) if on else anim((10, 100, "in"), (22, 0))
+    cone_o = anim((12, 0, "out"), (26, 100)) if on else anim((8, 100, "in"), (22, 0))
+    c.layer("muted", [group("desk", [path([(6, 89), (90, 89)]), stroke("muted", 2.5, 50)])])
+    # Снопът светлина — под всичко (вижда се върху книгата).
+    beam = path([(36, 45), (60, 30), (94, 84), (40, 84), (36, 45)], closed=True)
+    c.layer("accent", [group("beam", [beam, fill("accent", 22)], tr(o=cone_o))])
+    book = path([(38, 77), (46, 74, 54, 75, 61, 78), (68, 75, 76, 74, 84, 77), (84, 85), (76, 83, 68, 84, 61, 87),
+                 (54, 84, 46, 83, 38, 85), (38, 77)], closed=True)
+    c.layer("paper", [group("book", [book, fill("paper")])])
+    c.layer("accent", [group("book", [book, stroke("accent", 2.4)])])
+    c.layer("muted", [group("lines", [path([(43, 79), (55, 80)]), path([(67, 80), (79, 79)]), stroke("muted", 1.8, 80)])])
+    arm = [path([(18, 86), (14, 56)]), path([(14, 56), (40, 28)])]
+    c.layer("ink", [group("base", [ellipse(18, 86, 22, 7), fill("ink")]), group("arm", arm + [stroke("ink", 3.4)])])
+    c.layer("accent", [group("joint", [ellipse(14, 56, 6), fill("accent")])])
+    # Абажурът: в собствени координати (отворът надолу), завъртян към книгата; кимва при дръпването.
+    hinge = c.rig(Comp.ks(p=(42, 28), a=(0, 0), rot=anim((0, -32, "std"), (8, -40, "soft"), (18, -27, "soft"), (28, -32))))
+    shade = path([(-5, -8), (5, -8), (15, 11), (-15, 11), (-5, -8)], closed=True)
+    c.layer("muted", [group("bulb", [ellipse(0, 12, 10, 7), fill("muted")])], parent=hinge)
+    c.layer("accent", [group("glow", [ellipse(0, 13, 26, 20), fill("accent", 30)], tr(o=lit)),
+                       group("bulb", [ellipse(0, 12, 10, 7), fill("accent")], tr(o=lit))], parent=hinge)
+    c.layer("ink", [group("shade", [shade, fill("ink")]),
+                    group("chain", [path([(10, 6), (12, 20)]), stroke("ink", 1.4)],
+                          tr(p=(10, 6), a=(10, 6), s=anim((0, [100, 100], "out"), (5, [100, 125]), (12, [100, 100]))))], parent=hinge)
+    c.layer("accent", [group("rim", [path([(-15, 11), (15, 11)]), stroke("accent", 2.6)]),
+                       group("motif", [rhomb(-6, 3, 2.8, 2.2), rhomb(0, 3, 2.8, 2.2), rhomb(6, 3, 2.8, 2.2), fill("accent")]),
+                       group("bead", [ellipse(12, 21, 4.5), fill("accent")],
+                             tr(p=anim((0, [0, 0], "out"), (5, [0.6, 3]), (12, [0, 0])), a=(0, 0)))], parent=hinge)
+    return c
+
+
+def reading_lamp_on():
+    return _reading_lamp("reading_lamp_on", True)
+
+
+def reading_lamp_off():
+    return _reading_lamp("reading_lamp_off", False)
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -1156,6 +1443,14 @@ ANIMATIONS = [
     ("loans", card_issue),
     ("refresh", shevitsa_row),
     ("loading", page_flip),
+    ("celebrate", milestone_confetti),
+    ("holiday", survachka),
+    ("holiday", martenitsa),
+    ("holiday", easter_egg),
+    ("holiday", letters_day),
+    ("holiday", christmas_star),
+    ("settings", reading_lamp_on),
+    ("settings", reading_lamp_off),
 ]
 
 

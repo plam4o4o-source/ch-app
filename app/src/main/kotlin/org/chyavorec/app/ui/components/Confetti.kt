@@ -3,11 +3,15 @@ package org.chyavorec.app.ui.components
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -29,12 +33,16 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.changedToDownIgnoreConsumed
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.dp
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.exp
+import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
 
@@ -71,6 +79,31 @@ class ConfettiState(internal val seed: Long? = null) {
     fun burst(at: Offset = Offset.Unspecified) {
         origin = if (at.isSpecified) at else lastTap
         bursts++
+    }
+
+    /** Колко постижения са поискани ([celebrate]) — по-голямото конфети (Lottie) над всичко. */
+    var celebrations by mutableIntStateOf(0)
+        private set
+
+    /** Откъде изскача конфетито за постижение; неуточнено — горе в средата на екрана. */
+    internal var celebrationOrigin: Offset = Offset.Unspecified
+
+    /** Цветовете му (напр. тъмната „Моята година“ в светла тема); `null` — тези на темата. */
+    internal var celebrationColors: LottieColors? = null
+
+    /** Колко постижения наистина са показани (за тестовете; при намалено движение — нито едно). */
+    internal var celebrated = 0
+
+    /**
+     * Постижение (10-ата прочетена книга, краят на „Моята година“, първата желана книга): ромбчетата
+     * от шевицата изскачат ветрилообразно и падат за 1,5 s — от последното докосване ([fromTap]) или
+     * горе в средата. Не спира докосванията; при намалено движение и пестене на батерията — нищо.
+     * Кога и дали — решава викащият (веднъж за постижение, [org.chyavorec.domain.model.Celebrations]).
+     */
+    fun celebrate(fromTap: Boolean = false, colors: LottieColors? = null) {
+        celebrationOrigin = if (fromTap) lastTap else Offset.Unspecified
+        celebrationColors = colors
+        celebrations++
     }
 }
 
@@ -131,6 +164,14 @@ fun ConfettiHost(
             state.isPlaying = false
         }
     }
+    val powerSave = rememberPowerSaveMode()
+    // Кое постижение е на екрана (0 — никое): новото заменя текущото, а след края слоят изчезва.
+    var celebrating by remember { mutableIntStateOf(0) }
+    LaunchedEffect(state, state.celebrations) {
+        if (state.celebrations == 0 || reduced || powerSave) return@LaunchedEffect
+        state.celebrated++
+        celebrating = state.celebrations
+    }
     Box(
         modifier.pointerInput(state) {
             awaitPointerEventScope {
@@ -146,6 +187,52 @@ fun ConfettiHost(
             val colors = confettiColors()
             ConfettiLayer(particles, { state.origin }, { progress.floatValue }, colors, Modifier.matchParentSize())
         }
+        if (celebrating > 0) {
+            key(celebrating) {
+                MilestoneConfetti(
+                    origin = state.celebrationOrigin, colors = state.celebrationColors ?: LottieColors.theme(),
+                    modifier = Modifier.matchParentSize(), onDone = { celebrating = 0 },
+                )
+            }
+        }
+    }
+}
+
+/** Страната на конфетито за постижение (dp) — по-малка само на тесен/нисък прозорец. */
+private val MilestoneSize = 320.dp
+
+/** Точката, от която изскачат частиците, в рисунката (160, 196 от 320) — като дял от страната. */
+private const val MILESTONE_ORIGIN_X = 0.5f
+private const val MILESTONE_ORIGIN_Y = 0.6125f
+
+/**
+ * Слоят с конфетито за постижение: [LottieSpec.MILESTONE_CONFETTI] веднъж, частиците — от [origin]
+ * (неуточнено — горе в средата, на ~40 % от височината); рисунката остава изцяло в прозореца (иначе
+ * не би тръгнала — [START_VISIBLE_FRACTION]). Без докосвания и без семантика (декорация).
+ * [stillProgress] — един кадър (снимките в тестовете).
+ */
+@Composable
+internal fun MilestoneConfetti(
+    origin: Offset,
+    colors: LottieColors,
+    modifier: Modifier = Modifier,
+    stillProgress: Float? = null,
+    onDone: () -> Unit = {},
+) {
+    BoxWithConstraints(modifier) {
+        val side = minOf(MilestoneSize, maxWidth, maxHeight)
+        val density = LocalDensity.current
+        val sidePx = with(density) { side.toPx() }
+        val wPx = constraints.maxWidth.toFloat()
+        val hPx = constraints.maxHeight.toFloat()
+        val from = if (origin.isSpecified) origin else Offset(wPx / 2f, hPx * 0.4f)
+        val x = (from.x - sidePx * MILESTONE_ORIGIN_X).coerceIn(0f, (wPx - sidePx).coerceAtLeast(0f))
+        val y = (from.y - sidePx * MILESTONE_ORIGIN_Y).coerceIn(0f, (hPx - sidePx).coerceAtLeast(0f))
+        AppLottie(
+            LottieSpec.MILESTONE_CONFETTI,
+            Modifier.offset { IntOffset(x.roundToInt(), y.roundToInt()) }.size(side),
+            colors = colors, onComplete = onDone, stillProgress = stillProgress,
+        )
     }
 }
 

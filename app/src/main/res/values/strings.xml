@@ -1237,6 +1237,7 @@
     <string name="want_cleared">Списъкът е изчистен.</string>
     <string name="want_empty">Списъкът е празен</string>
     <string name="want_empty_hint">Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта.</string>
+    <string name="want_first_added">Първата ти книга в „Искам да прочета“ — хубаво начало!</string>
     <string name="want_hint_swipe">Плъзни книга настрани, за да я премахнеш.</string>
     <string name="want_library_off">Известията „Отново на рафта“ са изключени в приложението.</string>
     <string name="want_library_turn_on">Включи</string>
@@ -1405,6 +1406,10 @@
     <plurals name="messages_unread">
         <item quantity="one">Съобщения (%1$d непрочетено)</item>
         <item quantity="other">Съобщения (%1$d непрочетени)</item>
+    </plurals>
+    <plurals name="milestone_read_books">
+        <item quantity="one">Прочете %1$d книга — браво!</item>
+        <item quantity="other">Прочете %1$d книги — браво!</item>
     </plurals>
     <plurals name="my_want_count">
         <item quantity="one">%1$d книга в списъка</item>

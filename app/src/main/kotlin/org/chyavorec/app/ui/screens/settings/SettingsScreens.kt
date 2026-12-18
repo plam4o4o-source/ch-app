@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
@@ -148,10 +149,17 @@ private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> 
 internal fun settingsItemColors() = ListItemDefaults.colors(containerColor = Color.Transparent)
 
 @Composable
-private fun NavItem(icon: ImageVector, title: String, subtitle: String? = null, modifier: Modifier = Modifier, onClick: () -> Unit) = AppListItem(
+private fun NavItem(
+    icon: ImageVector,
+    title: String,
+    subtitle: String? = null,
+    modifier: Modifier = Modifier,
+    leading: (@Composable () -> Unit)? = null,
+    onClick: () -> Unit,
+) = AppListItem(
     headlineContent = { Text(title) },
     supportingContent = subtitle?.let { { Text(it) } },
-    leadingContent = { Icon(icon, null) },
+    leadingContent = { if (leading != null) leading() else Icon(icon, null) },
     trailingContent = { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null) },
     modifier = modifier.clickable(onClick = onClick),
     colors = settingsItemColors(),
@@ -204,6 +212,8 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 NavItem(
                     Icons.Outlined.BrightnessMedium, stringResource(R.string.settings_theme), themeLabel(s.themeMode),
                     modifier = Modifier.revealAnchor(themeAnchor),
+                    // Лампата за четене: свети в тъмна тема, угасва в светла — само при смяна.
+                    leading = { ThemeLamp(LocalExtendedColors.current.isDark) },
                 ) { themeDialog = true }
                 NavItem(Icons.Outlined.FormatSize, stringResource(R.string.settings_text_size), textScaleLabel(s.textScale)) { textSizeDialog = true }
                 val dynamicOn = s.dynamicColor && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
@@ -429,6 +439,36 @@ private fun currentLanguageLabel(): String {
         else -> stringResource(R.string.language_system)
     }
 }
+
+/**
+ * Лампата за четене на реда „Тема“ (на мястото на иконата, 24 dp място — рисунката е малко по-голяма
+ * и излиза в отстъпа): в тъмна тема свети, в светла — угасена. При смяна на темата (вкл. „Както
+ * системата“, щом системата смени) светва/угасва веднъж, иначе стои спокойно; при намалено
+ * движение — само крайното състояние. Декоративна: редът казва темата.
+ */
+@Composable
+internal fun ThemeLamp(dark: Boolean, modifier: Modifier = Modifier, stillProgress: Float? = null) {
+    // Коя стойност на [dark] вече е показана: първата — само кадърът в покой, всяка следваща — изиграване.
+    val shown = remember { booleanArrayOf(dark) }
+    val changes = remember { intArrayOf(0) }
+    val play: Any? = remember(dark) {
+        if (shown[0] == dark) null else {
+            shown[0] = dark
+            ++changes[0]
+        }
+    }
+    Box(modifier.size(24.dp), contentAlignment = Alignment.Center) {
+        AppLottie(
+            if (dark) LottieSpec.READING_LAMP_ON else LottieSpec.READING_LAMP_OFF,
+            Modifier.requiredSize(ThemeLampSize),
+            play = play,
+            stillProgress = stillProgress,
+            fallback = { Icon(Icons.Outlined.BrightnessMedium, null) },
+        )
+    }
+}
+
+private val ThemeLampSize = 40.dp
 
 @Composable
 fun textScaleLabel(scale: TextScale): String = stringResource(

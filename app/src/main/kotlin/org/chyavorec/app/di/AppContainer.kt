@@ -34,6 +34,7 @@ import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import org.chyavorec.app.AppConfig
 import org.chyavorec.app.data.local.AppDatabase
 import org.chyavorec.app.data.local.CatalogDatabase
+import org.chyavorec.app.data.local.CelebrationStore
 import org.chyavorec.app.data.local.DataStoreThrottleStore
 import org.chyavorec.app.data.local.FilePayloadCache
 import org.chyavorec.app.data.local.FileUnreadableSessionCounter
@@ -288,6 +289,8 @@ class AppContainer(
     val timelineRepository by lazy { TimelineRepository(siteExtras, publicCache, clock) }
     val quizQuestionsRepository by lazy { QuizQuestionsRepository(siteExtras, publicCache, clock) }
     val quizStore by lazy { QuizStore(context) }
+    /** Отпразнуваните постижения (конфети веднъж) — виж [org.chyavorec.domain.model.Celebrations]. */
+    val celebrations by lazy { CelebrationStore(context) }
 
     val authRepository by lazy {
         AuthRepository(
@@ -541,6 +544,7 @@ class AppContainer(
         // Личните съобщения изчезват веднага и от паметта (кешът им е в readerCache).
         runCatching { messages.clearPersonal() }.logFailure("signout.messages")
         runCatching { settings.clearPersonal() }.logFailure("signout.settings")
+        runCatching { celebrations.clearReader() }.logFailure("signout.celebrations")
         // Читателският дневник (оценки и бележки) върви с историята на четенето — трие се при
         // изход, освен ако читателят изрично го е оставил (тогава се помни чий е).
         // Не се ли запише чий е, дневникът не остава (иначе би го видял и следващият читател).

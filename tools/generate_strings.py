@@ -1767,6 +1767,16 @@ _W33_REFRESH = {
 "loading_pages_news": ("Прелистваме новините…", "Leafing through the news…"),
 }
 S.update(_W33_REFRESH)
+# Вълна 33 „celebrate“: постиженията с конфети — първата книга в „Искам да прочета“ и кръглите
+# числа прочетени книги (10, 25, 50 …) в „Какво съм чел“; всяко веднъж.
+_W33_CELEBRATE = {
+"want_first_added": ("Първата ти книга в „Искам да прочета“ — хубаво начало!", "Your first book in “Want to read” — a fine start!"),
+}
+_W33_CELEBRATE_P = {
+"milestone_read_books": (("Прочете %1$d книга — браво!", "Прочете %1$d книги — браво!"), ("You’ve read %1$d book — well done!", "You’ve read %1$d books — well done!")),
+}
+S.update(_W33_CELEBRATE)
+P.update(_W33_CELEBRATE_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

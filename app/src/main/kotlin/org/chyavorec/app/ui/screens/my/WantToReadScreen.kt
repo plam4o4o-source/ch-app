@@ -118,6 +118,8 @@ import org.chyavorec.app.util.Formatters
 import org.chyavorec.core.Synced
 import org.chyavorec.core.logFailure
 import org.chyavorec.data.catalog.CatalogSearcher
+import kotlinx.coroutines.flow.first
+import org.chyavorec.domain.model.Celebrations
 import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.domain.model.CatalogBook
 
@@ -473,13 +475,17 @@ class BookWantToReadViewModel(private val inv: Long, private val c: AppContainer
     private fun entry(book: CatalogBook, notify: Boolean, addedAt: Long) =
         WantToReadEntity(book.inv, book.title, book.author, addedAt, notify, book.available)
 
-    /** Добавя/маха книгата; връща записа преди промяната (за „Отмени“), `null` — току-що добавена. */
-    fun toggle(book: CatalogBook, onDone: (removed: WantToReadEntity?) -> Unit) = viewModelScope.launch {
+    /**
+     * Добавя/маха книгата; връща записа преди промяната (за „Отмени“), `null` — току-що добавена, и
+     * дали това е първата книга в списъка изобщо ([Celebrations.firstWant] — празнува се веднъж).
+     */
+    fun toggle(book: CatalogBook, onDone: (removed: WantToReadEntity?, first: Boolean) -> Unit) = viewModelScope.launch {
         val current = runCatching { dao.get(inv) }.getOrNull()
         if (current != null) {
-            if (dbWrite { dao.delete(inv) }) onDone(current)
+            if (dbWrite { dao.delete(inv) }) onDone(current, false)
         } else if (dbWrite { dao.upsert(entry(book, notify = false, c.clock.now().toEpochMilli())) }) {
-            onDone(null)
+            val count = runCatching { dao.observeCount().first() }.getOrDefault(0)
+            onDone(null, c.celebrations.claim { Celebrations.firstWant(count, it) } != null)
         }
     }
 

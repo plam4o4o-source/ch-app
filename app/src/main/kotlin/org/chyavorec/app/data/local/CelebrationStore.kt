@@ -1,0 +1,58 @@
+package org.chyavorec.app.data.local
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringSetPreferencesKey
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import org.chyavorec.domain.model.Celebrations
+
+/** Отделен малък DataStore: кои постижения вече са отпразнувани (ключовете на [Celebrations]). */
+private val Context.celebrationsDataStore: DataStore<Preferences> by preferencesDataStore(
+    name = "celebrations",
+    corruptionHandler = resetOnCorruption("celebrations"),
+)
+
+/**
+ * Отпразнуваните постижения — всяко конфети веднъж: [claim] решава и записва в една транзакция
+ * (две бързи отваряния на екрана не празнуват два пъти). Само числа и години, без заглавия.
+ */
+class CelebrationStore(private val context: Context) {
+    private val key = stringSetPreferencesKey("celebrated")
+
+    suspend fun celebrated(): Set<String> = context.celebrationsDataStore.data.map { it[key].orEmpty() }.first()
+
+    /**
+     * Решението на [decide] над вече отпразнуваните и записът на новите му ключове — атомарно.
+     * Връща какво да се празнува сега (`null` — нищо). Грешка при четене/запис — нищо (тихо).
+     */
+    suspend fun claim(decide: (Set<String>) -> Celebrations.Claim): Int? {
+        var result: Int? = null
+        return try {
+            context.celebrationsDataStore.edit { prefs ->
+                val claim = decide(prefs[key].orEmpty())
+                result = claim.value
+                if (claim.keys.isNotEmpty()) prefs[key] = prefs[key].orEmpty() + claim.keys
+            }
+            result
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /**
+     * При изход на читателя: прочетените книги и годините са негови (следващият празнува своите).
+     * „Първата желана книга“ остава — списъкът „Искам да прочета“ е на телефона, не на читателя.
+     */
+    suspend fun clearReader() {
+        context.celebrationsDataStore.edit { prefs ->
+            val kept = prefs[key].orEmpty().filter { it == Celebrations.FIRST_WANT }.toSet()
+            if (kept.isEmpty()) prefs.remove(key) else prefs[key] = kept
+        }
+    }
+}

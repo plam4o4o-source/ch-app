@@ -1237,6 +1237,7 @@
     <string name="want_cleared">List cleared.</string>
     <string name="want_empty">Your list is empty</string>
     <string name="want_empty_hint">Mark a book with “Want to read” on its catalogue page — here you’ll see whether it’s on the shelf.</string>
+    <string name="want_first_added">Your first book in “Want to read” — a fine start!</string>
     <string name="want_hint_swipe">Swipe a book sideways to remove it.</string>
     <string name="want_library_off">“Back on the shelf” notifications are turned off in the app.</string>
     <string name="want_library_turn_on">Turn on</string>
@@ -1405,6 +1406,10 @@
     <plurals name="messages_unread">
         <item quantity="one">Messages (%1$d unread)</item>
         <item quantity="other">Messages (%1$d unread)</item>
+    </plurals>
+    <plurals name="milestone_read_books">
+        <item quantity="one">You’ve read %1$d book — well done!</item>
+        <item quantity="other">You’ve read %1$d books — well done!</item>
     </plurals>
     <plurals name="my_want_count">
         <item quantity="one">%1$d book on your list</item>
