@@ -85,6 +85,7 @@ def cmd_motion(tmp, tap_s, pick, prefix, sheetdir, mode=''):
     ch = [0] + [int((np.abs(g[i] - g[i - 1]) > 14).sum()) for i in range(1, len(g))]
     # the motion inside a box (W34_BOX, screen px of a W34_SW-wide screen) — the small Lottie view alone
     boxinfo = ''
+    boxseg = None
     if os.environ.get('W34_BOX') and os.environ.get('W34_SW'):
         im0 = Image.open(os.path.join(tmp, fs[0]))
         l, t, r, b = _box_scaled(os.environ['W34_BOX'], os.environ['W34_SW'], im0.width)
@@ -96,6 +97,19 @@ def cmd_motion(tmp, tap_s, pick, prefix, sheetdir, mode=''):
         if mv:
             boxinfo = (f"; in the box {os.environ['W34_BOX']}: changes {times[mv[0]] - tap:+.2f} … {times[mv[-1]] - tap:+.2f} s "
                        f"({len(mv)} changed frames, {times[mv[-1]] - times[mv[0]]:.2f} s)")
+            # run 2: the segments of change inside the box (gaps up to 1.2 s); the picks follow the LAST one with ≥ 2
+            # frames — on a cold start that is the small Lottie view after the splash, not the launcher or the splash
+            segs, cur = [], [mv[0]]
+            for i in mv[1:]:
+                if times[i] - times[cur[-1]] <= 1.2:
+                    cur.append(i)
+                else:
+                    segs.append(cur)
+                    cur = [i]
+            segs.append(cur)
+            good = [x for x in segs if len(x) >= 2] or segs
+            boxseg = (good[-1][0], good[-1][-1])
+            boxinfo += f"; {len(segs)} box segment(s), the picks follow the last: {times[boxseg[0]] - tap:+.2f} … {times[boxseg[1]] - tap:+.2f} s"
         else:
             boxinfo = f"; in the box {os.environ['W34_BOX']}: NO change"
     t0 = w33c._at(times, tap - 0.1)
@@ -103,6 +117,8 @@ def cmd_motion(tmp, tap_s, pick, prefix, sheetdir, mode=''):
     # software-rendered emulator answered only 1–3 s later — the motion starts with ≥ 60 changed px now
     moving = [i for i in range(t0 + 1, len(g)) if ch[i] > 60]
     step2 = max(1, int(round(0.5 / max(1e-3, (times[-1] - times[0]) / max(1, len(times) - 1)))))
+    if not moving and boxseg:
+        moving = [boxseg[0], boxseg[1]] if boxseg[1] != boxseg[0] else [boxseg[0]]
     if not moving:
         print(f"{tag}: NO CHANGE after the tap (max {max(ch[t0 + 1:] or [0])} px){boxinfo}")
         _save_small(os.path.join(tmp, fs[-1]), os.path.join(pick, f'{prefix}-end.jpg'))
@@ -117,6 +133,8 @@ def cmd_motion(tmp, tap_s, pick, prefix, sheetdir, mode=''):
         elif times[i] - times[seg[-1]] > gap:
             break
     a, b = seg[0], seg[-1]
+    if boxseg:
+        a, b = boxseg
     ta, tb = times[a], times[b]
     area = max(ch[i] for i in seg) / npx
     if mode == 'reduced':
@@ -140,7 +158,7 @@ def cmd_motion(tmp, tap_s, pick, prefix, sheetdir, mode=''):
             Image.open(os.path.join(tmp, fs[i])).convert('RGB').save(own_dst, quality=88, optimize=True)
     step = max(1, (b - a + 11) // 12)
     keep = sorted(set(range(0, len(fs), step2)) | set(range(max(0, a - 2), min(len(fs), b + 6), step)))
-    n = _sheet([os.path.join(tmp, fs[i]) for i in keep], [f'{times[i] - tap:+.2f}s' for i in keep], os.path.join(sheetdir, f'{prefix}.jpg'))
+    n = 0 if os.environ.get('W34_NOSHEET') == '1' else _sheet([os.path.join(tmp, fs[i]) for i in keep], [f'{times[i] - tap:+.2f}s' for i in keep], os.path.join(sheetdir, f'{prefix}.jpg'))
     print(f"{tag}: motion {ta - tap:+.2f} … {tb - tap:+.2f} s after the tap ({tb - ta:.2f} s, {len(seg)} changed "
           f"frames of {len(fs)}; largest change {area * 100:.1f} % of the screen){boxinfo}"
           f"{' → ' + verdict if verdict else ''}; picks {[(nm, f'{times[i] - tap:+.2f}s') for nm, i in picks]}; sheet {n} frames")

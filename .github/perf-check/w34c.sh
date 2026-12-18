@@ -66,6 +66,11 @@ an34() {
   [ "${AN34_KEEP:-0}" = 1 ] || rm -rf $OUT/rec-tmp/$n
   return 0
 }
+own_spec() {  # $1 — owner name → "PICK:path" (or nothing: no owner dir, reduced motion or not in OWN_ONLY)
+  [ -n "${1:-}" ] && [ -n "$OWN_DIR" ] && [ -z "${RM:-}" ] || return 0
+  [ -n "${OWN_ONLY:-}" ] && case " $OWN_ONLY " in *" $1 "*) ;; *) return 0;; esac
+  echo "${OWN_PICK:-mid}:$OUT/shots/owner/$OWN_DIR/$1.jpg"
+}
 dp() { echo $(( $1 * ${DENS:-420} / 160 )); }
 w34_cfg() { w33_cfg "$@"; DENS=$(dens); dims; }
 home_msg_box() {  # the messages icon of the Home header → "l t r b"
@@ -169,13 +174,17 @@ an_dates() {  # $1 — config, $2 — RM, $3 — kind (season | holiday | birthd
     set_date34 ${d%%:*}; w29_sysdlg
     a am force-stop $PKG; sleep 1
     n=$K-$L-$C
-    W33_PICKS="3 5 7 9 11" OWN_PICK=${OWN_PICK_DATES:-at9} AN34_KEEP=1 an34 $n 20 "launch >/dev/null" "$RM" $(case $K in season) echo "0${SEASON_NO:-1}-season-$L";; holiday) echo "1-holiday-$L";; *) echo 2-birthday;; esac)
+    local own_name; own_name=$(case $K in season) echo "0${SEASON_NO:-1}-season-$L";; holiday) echo "1-holiday-$L";; *) echo 2-birthday;; esac)
+    W33_PICKS="3 5 7 9 11" AN34_KEEP=1 an34 $n 20 "launch >/dev/null" "$RM"
     sleep 1; dump
     mb=$(home_msg_box)
     if [ -n "$mb" ] && [ -d $OUT/rec-tmp/an-$n/f ]; then
       read ml mt mr mbb <<< "$mb"
       sb="$((ml - $(dp 50))) $((mt + $(dp 1))) $((ml - $(dp 5))) $((mt + $(dp 47)))"
       log "SCENE $n: $(python3 $W34 sceneat $OUT/rec-tmp/an-$n/f 0.3 "$mb" "$sb" $W 2>&1 | tail -1) [messages icon $mb, scene box $sb]"
+      # run 2: the picks (and the owner shot) of the scene box itself — the middle of its last motion
+      log "$(W34_NOSHEET=1 W34_OWN="$(OWN_PICK=${OWN_PICK_DATES:-mid} own_spec $own_name)" W34_BOX="$sb" W34_SW=$W W33_PICKS="0.3 0.6 1.0" python3 $W34 motion $OUT/rec-tmp/an-$n/f 0.3 $OUT/shots/anim $n-scene $OUT/sheets $RM 2>&1 | tail -1)"
+      [ -n "$(own_spec $own_name)" ] && log "OWNER $OWN_DIR/$own_name.jpg ← the scene box ($sb), ${OWN_PICK_DATES:-mid} of its last motion"
       python3 - "$OUT/rec-tmp/an-$n/f" "$sb" $W $OUT/shots/anim/$n-header.jpg <<'EOF' 2>/dev/null || true
 import os, sys
 from PIL import Image
@@ -239,16 +248,17 @@ an_onb() {  # $1 — config, $2 — RM
   a am force-stop $PKG; a pm clear $PKG >/dev/null 2>&1
   a cmd locale set-app-locales $PKG --locales bg-BG >/dev/null 2>&1
   a pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; no_camera >/dev/null
-  W33_PICKS="1 2 3 4" OWN_PICK=at2 an34 onb-door-$C 12 "launch >/dev/null" "$RM" 30-onboarding-door
+  local ob="$((W*15/100)) $((H*8/100)) $((W*85/100)) $((H*48/100))"
+  W33_PICKS="0.5 1 2" OWN_PICK=mid an34 onb-door-$C 18 "launch >/dev/null" "$RM" 30-onboarding-door "$ob"
   dump; log "ONB-$C page 1: $(texts 8 | cut -c1-240)"
   rchk onb1-$C
   dump; p=$(xy text '=Напред|=Next')
   if [ -n "$p" ]; then
-    W33_PICKS="0.6 1.2 2" OWN_PICK=at1.2 an34 onb-book-$C 8 "a input tap $p" "$RM" 31-onboarding-book
+    W33_PICKS="0.6 1.2 2" OWN_PICK=mid an34 onb-book-$C 9 "a input tap $p" "$RM" 31-onboarding-book "$ob"
     dump; log "ONB-$C page 2: $(texts 6 | cut -c1-200)"
     p=$(xy text '=Напред|=Next')
     if [ -n "$p" ]; then
-      W33_PICKS="0.6 1.2 2" OWN_PICK=at1.2 an34 onb-horo-$C 8 "a input tap $p" "$RM" 32-onboarding-horo
+      W33_PICKS="0.6 1.2 2" OWN_PICK=mid an34 onb-horo-$C 9 "a input tap $p" "$RM" 32-onboarding-horo "$ob"
       dump; log "ONB-$C page 3: $(texts 6 | cut -c1-200)"
       rchk onb3-$C
     else log "ONB-$C: no „Напред“ on page 2"; fi
@@ -330,7 +340,7 @@ an_np() {  # $1 — config, $2 — RM
   for i in $(seq 1 10); do [ -n "$(np_rows | head -1)" ] && break; sleep 2; done
   p=$(np_rows | sed -n 1p); p2=$(np_rows | sed -n 2p)
   [ -n "$p" ] || { log "NP-$C: no article rows: $(texts 10 | cut -c1-200)"; leave; return 1; }
-  W33_PICKS="0.5 1.0 1.5" OWN_PICK=at0.5 an34 np-press-$C 12 "a input tap $p" "$RM" 43-newspaper-press
+  W33_PICKS="0.5 1.0 1.5" an34 np-press-$C 12 "a input tap $p" "$RM"
   dump; log "NP-$C first open: $(grep -oE 'Страница [0-9]+ от [0-9]+' $OUT/ui.xml | head -1); $(texts 6 | cut -c1-200)"
   rchk np-$C
   back 2
@@ -340,7 +350,7 @@ an_np() {  # $1 — config, $2 — RM
   back 2
   if [ -n "$p2" ]; then
     netslow
-    W33_PICKS="1 2 3 5 6" an34 np-press-slow-$C 14 "a input tap $p2; sleep 5; netfast" "$RM"
+    W33_PICKS="0.5 1 2 3" OWN_PICK=at1 an34 np-press-slow-$C 14 "a input tap $p2; sleep 5; netfast" "$RM" 43-newspaper-press
     dump; log "NP-$C second article (connections held 5 s): $(grep -oE 'Страница [0-9]+ от [0-9]+|Статията не се отвори[^\"]*' $OUT/ui.xml | head -1); $(texts 6 | cut -c1-200)"
     netfast; back 2
   fi
@@ -424,7 +434,10 @@ an_worm_home() {  # $1 — config, $2 — RM
   count_swipes "$L_FORYOU" 16; local k=$SW_N
   [ $k = 255 ] && { log "WORM-$C: „За теб“ not on Home: $(texts 12 | cut -c1-200)"; return 1; }
   dump; log "WORM-$C: „За теб“ after $k swipes; $(python3 $W34 below $OUT/ui.xml 'За теб')"
-  top_of; sleep 1.5; tab catalog >/dev/null; sleep 2; tab home >/dev/null; sleep 2; top_of; sleep 1
+  # run 1: re-selecting Начало opened the Home search (the swipes then typed on the keyboard) — a new process instead
+  a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 7; dismiss; ready >/dev/null; hs_close >/dev/null 2>&1
+  dump; has 'Лента за търсене' || log "WORM-$C: Home search bar not in the dump"
+  ime_shown | grep -q true && { hide_ime; back 1.5; }
   [ $k -gt 0 ] && swipes_n $((k - 1))
   W33_PICKS="0.8 1.2 1.8 2.5" OWN_PICK=at1.8 an34 worm-home-$C 8 "$SWIPE25" "$RM" 47-bookworm-home
   dump; log "WORM-$C after: $(python3 $W34 below $OUT/ui.xml 'За теб')"
@@ -473,7 +486,7 @@ part_w34b() {
     light|reduced) t_ok holidays && an_dates $C "$RM" holiday $HOLIDAYS34;;
     *) t_ok holidays && an_dates $C "$RM" holiday 030310002027.00:tricolor 120610002026.00:nikulden;;
   esac
-  t_ok birthday && OWN_PICK_DATES=at11 an_dates $C "$RM" birthday $BIRTHDAY34
+  t_ok birthday && OWN_PICK_DATES=at1.0 an_dates $C "$RM" birthday $BIRTHDAY34
   [ $C = light ] && [ "$SDK" -ge 34 ] && { t_ok easter40 && an_dates $C "" holiday $EASTER40; t_ok onthisday && an_onturn $C; }
   b34_set $C "$RM"
   if [ $C != night ] && t_ok onb; then an_onb $C "$RM"; w34_cfg $C; fi
@@ -652,7 +665,7 @@ an_renew() {  # $1 — config, $2 — RM
   w34_guard_demo || return 1
   open_link_dev my/loans 5
   bring_up "$L_RENEW" 6 || { log "RENEW-$C: no „Удължи срока“: $(texts 12 | cut -c1-200)"; back 2; return 1; }
-  W33_PICKS="0.4 0.8 1.2 1.8" OWN_PICK=at0.8 an34 renew-$C 9 "a input tap $P_FOUND" "$RM" 54-renew-clock
+  W33_PICKS="0.4 0.8 1.2 1.8" OWN_PICK=at1.2 an34 renew-$C 10 "a input tap $P_FOUND" "$RM" 54-renew-clock
   dump; shot anim/renew-$C-screen >/dev/null
   log "RENEW-$C: snackbar [$(grep -oE 'text="(Удължено до|Заявката е изпратена)[^"]*"' $OUT/ui.xml | head -1)]; $(texts 8 | cut -c1-200)"
   rchk renew-$C
