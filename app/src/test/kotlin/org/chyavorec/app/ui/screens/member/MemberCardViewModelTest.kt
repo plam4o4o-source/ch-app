@@ -158,7 +158,7 @@ class MemberCardViewModelTest {
         assertNull(ui.card?.qr, "в кеша няма QR код")
         assertNull(ui.qr, "без връзка — без код")
         assertEquals("unpaid", ui.dues?.status)
-        assertTrue(ui.reconnectState.fromCache, "при връщане на връзката — опресняване")
+        assertTrue(vm.reconnectState.fromCache, "при връщане на връзката — опресняване")
     }
 
     @Test fun revokedSessionGoesBackToSignIn() {
