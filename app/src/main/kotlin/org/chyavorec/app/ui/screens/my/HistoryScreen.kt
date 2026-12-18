@@ -29,6 +29,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import org.chyavorec.app.ui.components.LeafRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.ui.platform.LocalResources
+import org.chyavorec.app.ui.components.LocalConfetti
+import org.chyavorec.domain.model.Celebrations
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -193,10 +200,13 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
     // Прочетените книги са лични — не в „Скорошни“ и в снимки на екрана.
     SecureScreen()
     val guest = rememberIsGuest()
+    // 10-ата (25-ата, 50-ата …) прочетена книга: конфети и ред в снекбара — веднъж за всяко число.
+    val snackbar = remember { SnackbarHostState() }
+    ReadMilestone(state.data, snackbar)
 
     // Личен екран: корици само генерирани — заявки до Open Library по ISBN биха издали прочетеното.
     PersonalCovers {
-        Scaffold(topBar = { BackTopBar(stringResource(R.string.history_title), onBack) }) { padding ->
+        Scaffold(topBar = { BackTopBar(stringResource(R.string.history_title), onBack) }, snackbarHost = { SnackbarHost(snackbar) }) { padding ->
             LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
                 Column {
                     DemoBanner(vm.isDemo)
@@ -306,6 +316,31 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
                 recommend = null
                 share.share(recommendRequest(context, c.config.siteBaseUrl, e, include))
             }
+        }
+    }
+}
+
+/**
+ * Кръглото число прочетени книги ([Celebrations.readMilestone]): когато историята го достигне за
+ * пръв път — конфетито за постижение и ред в снекбара (TalkBack го чете; конфетито е украса).
+ * Решението и записът са в една транзакция — веднъж, колкото и пъти да се отвори екранът.
+ */
+@Composable
+private fun ReadMilestone(history: List<HistoryItem>?, snackbar: SnackbarHostState) {
+    val c = LocalAppContainer.current
+    val confetti = LocalConfetti.current
+    val resources = LocalResources.current
+    // В обхвата на екрана, не на ефекта: свежата история веднага след кешираната не бива да прекъсне
+    // вече решеното празнуване (записът е направен — второ няма да има).
+    val scope = rememberCoroutineScope()
+    LaunchedEffect(history) {
+        val items = history ?: return@LaunchedEffect
+        val count = Celebrations.readBooks(items)
+        if (count < Celebrations.READ_MILESTONES.first()) return@LaunchedEffect
+        scope.launch {
+            val milestone = c.celebrations.claim { Celebrations.readMilestone(count, it) } ?: return@launch
+            confetti?.celebrate()
+            snackbar.showSnackbar(resources.getQuantityString(R.plurals.milestone_read_books, milestone, milestone))
         }
     }
 }

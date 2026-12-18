@@ -99,6 +99,30 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** Фолклорните състави: фигури от шевица на хоро и ноти. */
     FOLK_MUSIC(R.raw.lottie_ensembles_folk_music),
+
+    /** Постижение (10-ата прочетена книга, краят на „Моята година“, първата желана книга): конфети от ромбчета. */
+    MILESTONE_CONFETTI(R.raw.lottie_celebrate_milestone_confetti),
+
+    /** 1 януари до поздрава на „Начало“: сурвачка. */
+    HOLIDAY_SURVACHKA(R.raw.lottie_holiday_survachka),
+
+    /** 1 март: мартеница. */
+    HOLIDAY_MARTENITSA(R.raw.lottie_holiday_martenitsa),
+
+    /** Великден: червено яйце с шевица. */
+    HOLIDAY_EASTER_EGG(R.raw.lottie_holiday_easter_egg),
+
+    /** 24 май: книга и буквите А, Б, В. */
+    HOLIDAY_LETTERS(R.raw.lottie_holiday_letters_day),
+
+    /** 25 декември: осмолъчна коледна звезда. */
+    HOLIDAY_CHRISTMAS_STAR(R.raw.lottie_holiday_christmas_star),
+
+    /** „Тема“ в Настройките: лампата за четене светва (тъмна тема) … */
+    READING_LAMP_ON(R.raw.lottie_settings_reading_lamp_on),
+
+    /** … и угасва (светла тема). */
+    READING_LAMP_OFF(R.raw.lottie_settings_reading_lamp_off),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */
@@ -118,6 +142,11 @@ object LottieRoles {
     const val PAPER = "paper"
     const val MUTED = "muted"
     val ALL = listOf(ACCENT, INK, PAPER, MUTED)
+
+    /** Празничните: червеното и бялото на мартеницата и яйцето (и в конфетито) — не са в палитрата. */
+    const val RED = "red"
+    const val WHITE = "white"
+    val FESTIVE = listOf(RED, WHITE)
 }
 
 /**
@@ -125,13 +154,27 @@ object LottieRoles {
  * бодовете, [paper] — платното/хартията под тях, [muted] — второстепенните детайли.
  */
 @Immutable
-data class LottieColors(val accent: Color, val ink: Color, val paper: Color, val muted: Color) {
+data class LottieColors(
+    val accent: Color,
+    val ink: Color,
+    val paper: Color,
+    val muted: Color,
+    /** Празничните [LottieRoles.FESTIVE]: червеното и бялото (в тъмна тема — по-меки, [festive]). */
+    val red: Color = FestiveRed,
+    val white: Color = Color.White,
+) {
     fun of(role: String): Color = when (role) {
         LottieRoles.ACCENT -> accent
         LottieRoles.INK -> ink
         LottieRoles.PAPER -> paper
+        LottieRoles.RED -> red
+        LottieRoles.WHITE -> white
         else -> muted
     }
+
+    /** Същите цветове с червеното и бялото за светла или тъмна повърхност. */
+    fun festive(dark: Boolean): LottieColors =
+        copy(red = if (dark) FestiveRedDark else FestiveRed, white = if (dark) FestiveWhiteDark else Color.White)
 
     companion object {
         /** Цветовете на текущата палитра и тема (светла, тъмна, OLED, висок контраст, „Нощ“ …). */
@@ -144,7 +187,7 @@ data class LottieColors(val accent: Color, val ink: Color, val paper: Color, val
                 ink = inkFor(accent, scheme.primary, scheme.secondary),
                 paper = scheme.surface,
                 muted = scheme.onSurfaceVariant,
-            )
+            ).festive(LocalExtendedColors.current.isDark)
         }
 
         /** Върху обърнатата повърхност (снекбарът): светли линии на тъмно и обратно. */
@@ -160,6 +203,13 @@ data class LottieColors(val accent: Color, val ink: Color, val paper: Color, val
         }
     }
 }
+
+/** Червеното на мартеницата: наситено върху светло, по-светло и меко върху тъмно (не „свети“). */
+private val FestiveRed = Color(0xFFC62828)
+private val FestiveRedDark = Color(0xFFE35D55)
+
+/** Бялото върху тъмно — леко топло (чисто бяло блести в „Нощ“ и OLED). */
+private val FestiveWhiteDark = Color(0xFFEFE8DC)
 
 /**
  * Конецът на бодовете: от основния и вторичния цвят на палитрата — този, който е по-различен от
@@ -186,7 +236,7 @@ private fun distance(a: Color, b: Color): Float {
 @Composable
 internal fun rememberLottieThemeProperties(colors: LottieColors): LottieDynamicProperties = remember(colors) {
     LottieDynamicProperties(
-        LottieRoles.ALL.flatMap { role ->
+        (LottieRoles.ALL + LottieRoles.FESTIVE).flatMap { role ->
             val path = KeyPath(role, "**")
             val argb = colors.of(role).toArgb()
             listOf(LottieDynamicProperty(LottieProperty.COLOR, path, argb), LottieDynamicProperty(LottieProperty.STROKE_COLOR, path, argb))

@@ -123,6 +123,9 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.RefreshOnReconnect
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.ChLoadingIndicator
+import org.chyavorec.app.ui.components.LocalConfetti
+import org.chyavorec.app.ui.components.LottieColors
+import org.chyavorec.domain.model.Celebrations
 import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.app.ui.components.ShevitsaStrip
 import org.chyavorec.app.ui.components.addShevitsaMotif
@@ -270,10 +273,31 @@ fun YearStoryScreen(year: Int, onClose: () -> Unit) {
                 onClose = onClose,
                 onRetry = vm::load,
             )
-            is YearStoryState.Ready -> YearStory(s.summary, onClose, siteUrl = LocalAppContainer.current.config.siteBaseUrl)
+            is YearStoryState.Ready -> {
+                val c = LocalAppContainer.current
+                val confetti = LocalConfetti.current
+                val scope = rememberCoroutineScope()
+                YearStory(
+                    s.summary, onClose, siteUrl = c.config.siteBaseUrl,
+                    // Последният слайд — конфети веднъж за годината (не при всяко отваряне на историята).
+                    onFinale = {
+                        scope.launch {
+                            if (c.celebrations.claim { Celebrations.yearEnd(s.summary.year, it) } != null) {
+                                confetti?.celebrate(colors = StoryConfettiColors)
+                            }
+                        }
+                    },
+                )
+            }
         }
     }
 }
+
+/**
+ * Конфетито на последния слайд: историята е винаги тъмна (и в светла тема) — злато, пергамент и
+ * мекото червено, а не цветовете на темата (бордото би потънало в тъмния фон).
+ */
+private val StoryConfettiColors = LottieColors(accent = Brand.Gold, ink = Brand.Parchment, paper = Brand.Ink, muted = Brand.GoldLight).festive(dark = true)
 
 /** Индикаторът — едва ако изчисляването трае (обикновено историята е готова за миг и не мигва). */
 @Composable
@@ -325,7 +349,13 @@ internal fun StoryMessage(title: String, text: String?, onClose: () -> Unit, onR
  * всеки слайд е един възел с описание, а „Напред“/„Назад“ са бутони и действия на възела.
  */
 @Composable
-fun YearStory(summary: ReadingYear.Summary, onClose: () -> Unit, siteUrl: String, initialSlide: Int = 0) {
+fun YearStory(
+    summary: ReadingYear.Summary,
+    onClose: () -> Unit,
+    siteUrl: String,
+    initialSlide: Int = 0,
+    onFinale: (() -> Unit)? = null,
+) {
     val slides = remember(summary) { yearSlides(summary) }
     var index by rememberSaveable { mutableStateOf(initialSlide.coerceIn(0, slides.lastIndex)) }
     val reduced = rememberReducedMotion()
@@ -385,6 +415,9 @@ fun YearStory(summary: ReadingYear.Summary, onClose: () -> Unit, siteUrl: String
     val nextLabel = stringResource(R.string.year_next)
     val previousLabel = stringResource(R.string.year_previous)
     val kind = slides[index]
+    // Краят на годината: [onFinale] — щом последният слайд стане текущ (екранът решава дали конфети).
+    val finale by rememberUpdatedState(onFinale)
+    LaunchedEffect(kind) { if (kind == YearSlideKind.OUTRO) finale?.invoke() }
     val shareSubject = stringResource(R.string.year_title_with, summary.year)
     val shareText = stringResource(R.string.year_share_text, summary.year, siteUrl)
 

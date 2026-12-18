@@ -66,7 +66,9 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.HapticSignature
+import org.chyavorec.app.ui.components.LocalConfetti
 import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.rememberAppHaptics
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.components.showAnimated
@@ -211,6 +213,10 @@ internal fun BookWantToReadButton(
     val resources = LocalResources.current
     val haptic = LocalHapticFeedback.current
     val success = rememberSuccessFeedback(HapticSignature.STITCH)
+    // При първата книга — само вибрацията (конфетито е голямото, за постижение).
+    val haptics = rememberAppHaptics()
+    val firstSuccess = { haptics.play(HapticSignature.STITCH) }
+    val confetti = LocalConfetti.current
     val isSaved = saved != null
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -237,13 +243,20 @@ internal fun BookWantToReadButton(
             .selectable(isSaved, interactionSource = interaction, indication = ripple(), role = Role.Checkbox) {
                 // Добавянето е успех — вибрацията (и конфетито) идват, щом книгата е записана.
                 if (isSaved) haptic.performHapticFeedback(HapticFeedbackType.ToggleOff)
-                vm.toggle(book) { removed ->
-                    if (removed == null) success()
+                vm.toggle(book) { removed, first ->
+                    if (removed == null && first) {
+                        // Първата книга в списъка изобщо — постижение: голямото конфети, веднъж.
+                        firstSuccess()
+                        confetti?.celebrate(fromTap = true)
+                    } else if (removed == null) {
+                        success()
+                    }
                     scope.launch {
                         snackbar.currentSnackbarData?.dismiss()
                         if (removed == null) {
                             // Книгата се разтваря в снекбара (Lottie, веднъж) — добавена е в списъка.
-                            snackbar.showAnimated(resources.getString(R.string.want_added), LottieSpec.OPEN_BOOK)
+                            val message = if (first) R.string.want_first_added else R.string.want_added
+                            snackbar.showAnimated(resources.getString(message), LottieSpec.OPEN_BOOK)
                         } else if (snackbar.showUndo(resources.getString(R.string.want_removed, removed.title), resources)) {
                             vm.restore(removed)
                         }

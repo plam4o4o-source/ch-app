@@ -47,10 +47,13 @@ import org.chyavorec.app.ui.components.windowWidth
 import androidx.compose.ui.draw.blur
 import org.chyavorec.app.ui.components.isGreetingShown
 import org.chyavorec.app.ui.components.HolidayOrnament
+import org.chyavorec.app.ui.components.FestiveOrnament
 import org.chyavorec.app.ui.components.HolidaySky
 import org.chyavorec.app.ui.components.rememberDayDecor
 import org.chyavorec.app.ui.components.rememberToday
 import kotlinx.coroutines.flow.map
+import org.chyavorec.domain.occasion.FestiveDay
+import org.chyavorec.domain.occasion.FestiveDays
 import org.chyavorec.domain.occasion.OccasionEffect
 import org.chyavorec.domain.occasion.OccasionOrnament
 import org.chyavorec.app.ui.components.WheatEdge
@@ -186,6 +189,7 @@ import org.chyavorec.domain.model.ShelfNames
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.NewsArticle
+import java.time.LocalDate
 
 /** [motif] — формата на плочката: ромб за библиотеката и „моето“, осморъка за читалището. */
 internal data class QuickAction(val labelRes: Int, val icon: ImageVector, val route: String, val motif: FolkMotif = FolkMotif.RHOMBUS)
@@ -334,6 +338,9 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                     HomeHeader(
                         onMessages = { navigate(Routes.MESSAGES) }, ornament = decor.ornament, quiet = decor.quiet,
                         titleModifier = if (decor.effect != OccasionEffect.NONE) Modifier.onPlaced { titleCoords = it } else Modifier,
+                        // Украсите изключени — няма и празнична анимация (тогава и орнаментът е NONE).
+                        festive = if (decor.ornament != OccasionOrnament.NONE) FestiveDays.of(today) else null,
+                        today = today,
                     )
                 }
                 // „Добър ден, Мария“ — тих ред под заглавката (в празник — само личният, с име).
@@ -519,6 +526,8 @@ private fun HomeHeader(
     ornament: OccasionOrnament = OccasionOrnament.NONE,
     quiet: Boolean = false,
     titleModifier: Modifier = Modifier,
+    festive: FestiveDay? = null,
+    today: LocalDate? = null,
 ) {
     val center = LocalAppContainer.current.messages
     // Самото опресняване на съобщенията е веднъж на процес (MessagesOnLaunch в корена), не тук:
@@ -554,7 +563,9 @@ private fun HomeHeader(
             )
             Text(stringResource(R.string.org_place), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        if (ornament != OccasionOrnament.NONE) HolidayOrnament(ornament, Modifier.padding(end = 6.dp), quiet = quiet)
+        // В самия празник (1.01, 1.03, Великден, 24.05, 25.12) — малката анимация вместо неподвижния орнамент.
+        if (festive != null && today != null && !quiet) FestiveOrnament(festive, today, ornament, Modifier.padding(end = 6.dp))
+        else if (ornament != OccasionOrnament.NONE) HolidayOrnament(ornament, Modifier.padding(end = 6.dp), quiet = quiet)
         // Съобщенията от читалището — същата икона (високоговорител) като в „Още › Съобщения“;
         // звънчето в приложението е само за настройките на известията.
         IconButton(onClick = onMessages, modifier = Modifier.size(48.dp)) {
