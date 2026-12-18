@@ -1,0 +1,39 @@
+app pids seen: ['9217']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=77 total=235
+   12-18 10:15:52.457  9217  9217 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-18 10:15:55.105  9217  9217 I Choreographer: Skipped 77 frames!  The application may be doing too much work on its main thread.
+   12-18 10:15:56.139  9217  9217 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-18 10:16:03.849  9217  9217 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-18 10:16:04.541  9217  9217 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+== Davey: 14
+   davey events=14 max=2103ms median=835ms
+   12-18 10:15:52.385  9217  9254 I HWUI    : Davey! duration=841ms; Flags=1, FrameTimelineVsyncId=51659, IntendedVsync=843040687058, Vsync=843107353722, InputEventId=0, HandleInputStart=843123178764, AnimationStart=843123179024, PerformTraver
+   12-18 10:15:53.129  9217  9256 I HWUI    : Davey! duration=1065ms; Flags=0, FrameTimelineVsyncId=51714, IntendedVsync=843624020368, Vsync=844157353680, InputEventId=0, HandleInputStart=844159768194, AnimationStart=844159768915, PerformTrave
+   12-18 10:15:55.091  9217  9227 I HWUI    : Davey! duration=882ms; Flags=0, FrameTimelineVsyncId=51894, IntendedVsync=845207353638, Vsync=845224020304, InputEventId=0, HandleInputStart=845229697434, AnimationStart=845229697775, PerformTraver
+   12-18 10:15:55.234  9217  9227 I HWUI    : Davey! duration=1391ms; Flags=0, FrameTimelineVsyncId=51901, IntendedVsync=845240686970, Vsync=845324020300, InputEventId=0, HandleInputStart=845326522171, AnimationStart=845326522502, PerformTrave
+   12-18 10:15:56.140  9217  9227 I HWUI    : Davey! duration=1009ms; Flags=0, FrameTimelineVsyncId=51925, IntendedVsync=845340686966, Vsync=845490686960, InputEventId=0, HandleInputStart=845504095602, AnimationStart=845504096013, PerformTrave
+   12-18 10:15:56.195  9217  9256 I HWUI    : Davey! duration=2103ms; Flags=0, FrameTimelineVsyncId=51962, IntendedVsync=845507353626, Vsync=846790686908, InputEventId=0, HandleInputStart=846807343932, AnimationStart=846807344333, PerformTrave
+   12-18 10:16:00.275  9217  9227 I HWUI    : Davey! duration=700ms; Flags=0, FrameTimelineVsyncId=52422, IntendedVsync=850974020074, Vsync=851207353398, InputEventId=0, HandleInputStart=851216786762, AnimationStart=851216787353, PerformTraver
+   12-18 10:16:04.278  9217  9225 I HWUI    : Davey! duration=723ms; Flags=0, FrameTimelineVsyncId=52653, IntendedVsync=854840686586, Vsync=854840686586, InputEventId=0, HandleInputStart=854853748986, AnimationStart=854853749347, PerformTraver
+   12-18 10:16:04.696  9217  9302 I HWUI    : Davey! duration=956ms; Flags=0, FrameTimelineVsyncId=52660, IntendedVsync=854857353252, Vsync=855540686558, InputEventId=0, HandleInputStart=855551861498, AnimationStart=855551861939, PerformTraver
+   12-18 10:16:04.760  9217  9226 I HWUI    : Davey! duration=825ms; Flags=0, FrameTimelineVsyncId=52698, IntendedVsync=855574019890, Vsync=856240686530, InputEventId=0, HandleInputStart=856243783800, AnimationStart=856243784130, PerformTraver
+   12-18 10:16:22.363  9217  9225 I HWUI    : Davey! duration=792ms; Flags=0, FrameTimelineVsyncId=54311, IntendedVsync=873190685852, Vsync=873274019182, InputEventId=0, HandleInputStart=873290199007, AnimationStart=873290199287, PerformTraver
+   12-18 10:16:22.635  9217  9254 I HWUI    : Davey! duration=829ms; Flags=0, FrameTimelineVsyncId=54320, IntendedVsync=873290685848, Vsync=873574019170, InputEventId=0, HandleInputStart=873581252889, AnimationStart=873581253330, PerformTraver
+== NativeLink: 1
+   12-18 10:16:07.704  9217  9339 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 10:03:42.114  3849  3849 I PERFCHECK: w30c
+   12-18 10:04:52.191  4875  4875 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:05:32.901  5412  5412 I PERFCHECK: section: D1. On 1.2.52 devDebug: the demo reader signed in remember me, a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
+   12-18 10:09:01.849  7226  7226 I PERFCHECK: section: D2. adb install -r of the 1.2.53 devDebug, the first launch recorded
+   12-18 10:09:01.908  7231  7231 I PERFCHECK: dupd
+   12-18 10:10:40.405  7707  7707 I PERFCHECK: section: D3. Data after the update: the bell, „Искам да прочета“, the palette
+   12-18 10:12:14.709  8331  8331 I PERFCHECK: section: D4. „Моите книги“ and „Прочетени книги“ after the update the History milestone: once, if at all — recorded
+   12-18 10:13:02.415  8379  8379 I PERFCHECK: section: D5. A third book into „Искам да прочета“: no first-book confetti
+   12-18 10:13:40.193  8542  8542 I PERFCHECK: section: D6. Sign out diary kept and sign in again after the update: NO card issue expected
+   12-18 10:15:44.107  9192  9192 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 10:15:48.907  9207  9207 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

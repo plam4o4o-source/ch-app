@@ -1,0 +1,13 @@
+APP W/E lines (pids ['5149', '6449', '6917', '10750', '10942', '11170']): 44 in 12 groups
+       8  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       8  E/ResourceType: Style contains key with bad entry: #
+       8  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+       2  W/GoogleApiManager: The service for dl# is not available: r#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#e#-bb#-#e#-ab#-#deb#c#dd#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#af#b#-ac#c-#d-#d#-#eaf#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#a-#-#c#-#aa#-#b#a#b, generation=#)
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       1  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
+       1  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR

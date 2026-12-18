@@ -1,0 +1,114 @@
+part w33r_26; APK: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
+base APK: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
+installed:  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed: devDebug 1.2.53 531f9d4 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001300);  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1910 ms
+THEME (in-app, API 26) → no
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
+## R1-light. The first sign-in of this install: the library card is issued (Lottie) — expected YES
+R1-light card_issue_shown before: 0
+REC an-login-first-light (emu): FRAMES: 194 recorded frames (0.00–11.11 s) → 335 frames at 30 fps
+MOTION login-first-light: motion +0.37 … +0.37 s after the tap (0.00 s, 1 changed frames of 335; largest change 0.0 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 2)); picks [('25', '+0.37s'), ('mid', '+0.37s'), ('75', '+0.37s'), ('end', '+0.77s'), ('at0.4', '+0.77s'), ('at0.8', '+1.17s'), ('at1.2', '+1.57s'), ('at1.6', '+1.97s'), ('at2.2', '+2.57s')]
+LOGIN first-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
+R1-light card_issue_shown after: 1 (expected 1)
+## R2-light. Начало: the due card with the hourglass (demo: one loan in 2 days, one overdue)
+REC an-due-home-light (emu): FRAMES: 184 recorded frames (0.00–10.23 s) → 308 frames at 30 fps
+MOTION due-home-light: motion +1.33 … +2.13 s after the tap (0.80 s, 7 changed frames of 308; largest change 73.9 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 106)); picks [('25', '+1.53s'), ('mid', '+1.73s'), ('75', '+1.93s'), ('end', '+2.53s'), ('at1.5', '+2.83s'), ('at2.5', '+3.83s'), ('at3.5', '+4.83s')]
+R2-light Начало: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър ден, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)
+## R3-light. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
+REC an-loans-light (emu): FRAMES: 176 recorded frames (0.00–8.28 s) → 250 frames at 30 fps
+MOTION loans-light: motion +1.03 … +1.03 s after the tap (0.00 s, 1 changed frames of 250; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+1.03s'), ('mid', '+1.03s'), ('75', '+1.03s'), ('end', '+1.43s'), ('at0.6', '+1.63s'), ('at1.2', '+2.23s')]
+R3-light loans: text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Срокът изтече на 15.12.2026" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
+REC an-refresh-loans-light (emu): FRAMES: 168 recorded frames (0.00–8.10 s) → 244 frames at 30 fps
+MOTION refresh-loans-light: motion +1.10 … +4.73 s after the tap (3.63 s, 21 changed frames of 244; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 6)); picks [('25', '+2.00s'), ('mid', '+2.90s'), ('75', '+3.80s'), ('end', '+5.13s')]
+## R4-light. „Прочетени книги“: the milestone confetti once (demo: ~29 books → 25), the snackbar; opened again — none
+REC an-history-light (emu): FRAMES: 199 recorded frames (0.00–9.24 s) → 278 frames at 30 fps
+MOTION history-light: motion +0.83 … +3.93 s after the tap (3.10 s, 15 changed frames of 278; largest change 41.4 % of the screen; CONFETTI-LIKE (13 frames with ≥ 12 scattered cells, max 107)); picks [('25', '+1.60s'), ('mid', '+2.37s'), ('75', '+3.13s'), ('end', '+4.33s'), ('at0.8', '+1.63s'), ('at1.2', '+2.03s'), ('at1.6', '+2.43s'), ('at2.0', '+2.83s')]
+R4-light snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" 
+REC an-history-again-light (emu): FRAMES: 187 recorded frames (0.00–8.24 s) → 248 frames at 30 fps
+MOTION history-again-light: motion +0.90 … +2.00 s after the tap (1.10 s, 7 changed frames of 248; largest change 42.0 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 115)); picks [('25', '+1.17s'), ('mid', '+1.43s'), ('75', '+1.70s'), ('end', '+2.40s')]
+R4-light again: snackbar [] (expected none)
+## R5-light. „Моята читателска година“: the confetti on the last slide (once a year)
+YEAR light: the story did not open: content-desc="Благодарим ти, че четеш с нас! Библиотеката на читалището те очаква и през 2027 г. Твоята шевица: лента, избродирана от 30 книги през годината." text="Моята читателска година" text="2026
+## R6-light. Sign out (diary kept) and sign in again: the card must NOT be issued again
+SIGNOUT so-light dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
+SIGNOUT so-light after a tap on the checkbox: [label not found]; the note „остават само на този телефон“ absent
+SIGNOUT so-light confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
+R6-light card_issue_shown: 1
+REC an-login-again-light (emu): FRAMES: 217 recorded frames (0.00–10.98 s) → 331 frames at 30 fps
+MOTION login-again-light: motion -0.03 … +0.47 s after the tap (0.50 s, 2 changed frames of 331; largest change 0.0 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 1)); picks [('25', '+0.07s'), ('mid', '+0.20s'), ('75', '+0.33s'), ('end', '+0.87s'), ('at0.4', '+0.37s'), ('at0.8', '+0.77s'), ('at1.2', '+1.17s'), ('at1.6', '+1.57s'), ('at2.2', '+2.17s')]
+LOGIN again-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
+## R7-light. Съобщения (demo: two personal messages)
+REC an-messages-reader-light (emu): FRAMES: 159 recorded frames (0.00–7.21 s) → 218 frames at 30 fps
+MOTION messages-reader-light: motion +0.87 … +2.67 s after the tap (1.80 s, 12 changed frames of 218; largest change 45.3 % of the screen; CONFETTI-LIKE (11 frames with ≥ 12 scattered cells, max 121)); picks [('25', '+1.30s'), ('mid', '+1.77s'), ('75', '+2.20s'), ('end', '+3.07s')]
+R7-light: text="18 декември 2026 г., 10:11" text="Ново" text="Запазената книга пристигна" text="Демо: книгата, която запазихте, ви чака на гишето до петък." text="Лично" text="13 декември 2026 г., 12:11" text="
+R-light: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w33r_26 (API 26, 1.2.53): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w33r_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 17 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 995 мс, последен 995 мс | Пълно показване: медиана 995 мс, последно 995 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 995 мс, последен 995 мс" text="Пълно показване: медиана 995 мс, последно 995 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5599', '6479', '7150', '8731']): 418 in 92 groups
+      12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      12  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      10  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      10  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       5  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       4  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       4  E/ResourceType: Style contains key with bad entry: #
+       4  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.PlatformPasswordVisibilitySettingImpl.getSystemShowPasswordSetting(BasicS
+       4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
+       4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
+contact sheets: 18 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['8731']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=33 total=33
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

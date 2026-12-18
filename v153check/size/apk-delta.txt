@@ -1,0 +1,15 @@
+group | 1.2.52 (bytes, compressed) | 1.2.53 | delta
+---|---|---|---
+dex | 4225926 | 4249189 | +23263
+res (other) | 429630 | 455274 | +25644
+resources.arsc | 348472 | 351884 | +3412
+assets | 23090 | 23222 | +132
+lib/arm64-v8a | 8498 | 8498 | +0
+lib/x86_64 | 6970 | 6970 | +0
+lib/armeabi-v7a | 6523 | 6523 | +0
+other | 5773 | 5773 | +0
+META-INF | 846 | 847 | +1
+APK file | 5083182 | 5137889 | +54707 (+53.4 KiB, +1.08 %)
+without lib/x86_64 (the shipped ABIs) | | | +54707 (+53.4 KiB)
+
+res/raw entries only in 1.2.53: 0, 0 bytes compressed, 0 uncompressed (R8 renames resources, so names may not match the source)

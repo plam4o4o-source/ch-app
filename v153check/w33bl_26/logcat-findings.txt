@@ -1,0 +1,58 @@
+app pids seen: ['5185', '6513', '7072', '11237', '11488', '11734', '11943', '12141', '12379']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 10
+   skipped-frames events=10 max=42 total=341
+   12-18 10:04:37.563  6513  6513 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-18 10:05:49.560  7072  7072 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-18 10:05:50.338  7072  7072 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:07.055 11237 11237 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   03-01 10:00:59.474 12141 12141 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   03-01 10:01:00.387 12141 12141 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 08:00:07.055 11237 11237 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   03-01 08:00:59.474 12141 12141 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   03-01 08:01:00.387 12141 12141 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-18 10:18:01.716 12379 12379 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 10:03:02.088  5110  5110 I PERFCHECK: w30c
+   12-18 10:03:03.330  5179  5179 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:04:35.488  1635  2971 I ActivityManager: Killing 5185:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:04:50.891  6686  6686 I PERFCHECK: section: B0-light. Every wave 33 animation of the release build, 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
+   12-18 10:04:50.936  6691  6691 I PERFCHECK: section: B6-light. „Искам да прочета“: the first book ever milestone confetti from the tap, the book onto the shelf in the snackbar and Back tapped during the confetti; then re
+   12-18 10:04:50.951  6694  6694 I PERFCHECK: b6-light
+   12-18 10:05:45.370  7019  7019 I PERFCHECK: section: B1-light. First loads no cache, slow network: maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gall
+   12-18 10:05:45.377  7022  7022 I PERFCHECK: b1-light
+   12-18 10:05:45.893  1635  2971 I ActivityManager: Killing 6513:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:07:43.269  7923  7923 I PERFCHECK: section: B2-light. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread home catalog news events gallery about
+   12-18 10:07:43.292  7926  7926 I PERFCHECK: b2-light
+   12-18 10:11:01.264  9128  9128 I PERFCHECK: section: B3-light. The village page „Яворец“, /selo-yavorec: the maple leaf falls above the text
+   12-18 10:11:01.272  9131  9131 I PERFCHECK: b3-light
+   12-18 10:11:20.140  9259  9259 I PERFCHECK: section: B4-light. „За читалището“ › Състави: bagpipe and drum beside the horo
+   12-18 10:11:20.148  9262  9262 I PERFCHECK: b4-light
+   12-18 10:12:34.584  9781  9781 I PERFCHECK: section: B5-light. „Съобщения“ the owl librarian when there are none
+   12-18 10:12:34.592  9784  9784 I PERFCHECK: b5-light
+   12-18 10:12:52.647  9919  9919 I PERFCHECK: section: B7-light. Settings › „Тема“: the reading lamp lights up / goes out on a theme change
+   12-18 10:12:52.655  9922  9922 I PERFCHECK: b7-light
+   12-18 10:14:03.709 10530 10530 I PERFCHECK: section: B8-light. Scanner: the beam while the Google scanner opens, the success frame for a found book manual 399560, rotation
+   12-18 10:14:03.717 10533 10533 I PERFCHECK: b8-light
+   12-18 10:14:50.445 10840 10840 I PERFCHECK: section: B9-light. „Дари спомен“: the photo developing in the intro; a shared test photo, consent, „Изпрати“ → the system chooser closed with Back airplane mode, nothing sent →
+   12-18 10:14:50.453 10843 10843 I PERFCHECK: b9-light
+   12-18 10:15:26.277 11056 11056 I PERFCHECK: section: B10-light. The holiday animation next to the Home greeting: the device date moved Europe/Sofia: 122510002026.00:christmas 010110002027.00:new-year 030110002027.00:mart
+   12-18 10:15:26.285 11059 11059 I PERFCHECK: b10-light
+   12-25 10:00:03.362  1635  1979 I ActivityManager: Killing 7072:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   01-01 10:00:03.291  1635  2698 I ActivityManager: Killing 11237:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 10:00:03.293  1635  4314 I ActivityManager: Killing 11488:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 10:00:29.215  1635  3508 I ActivityManager: Killing 11734:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 10:00:55.745  1635  1647 I ActivityManager: Killing 11943:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-25 08:00:03.362  1635  1979 I ActivityManager: Killing 7072:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   01-01 08:00:03.291  1635  2698 I ActivityManager: Killing 11237:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:00:03.293  1635  4314 I ActivityManager: Killing 11488:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:00:29.215  1635  3508 I ActivityManager: Killing 11734:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:00:55.745  1635  1647 I ActivityManager: Killing 11943:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:18:00.011  1635  2697 I ActivityManager: Killing 12141:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:18:14.321 12507 12507 I PERFCHECK: section: B99. Summary lines
+   12-18 10:18:14.378 12512 12512 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 10:18:18.496 12525 12525 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

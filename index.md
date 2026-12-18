@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.53 candidate (531f9d4a) against 1.2.52: the 15 wave 33 Lottie animations (light / dark / Нощ / reduced motion), crash crawl, cold start, upgrade, APK size, owner screenshots; API 26/36: [v153check/index.md](v153check/index.md)
+
 1.2.51 candidate (0690d960) against 1.2.50: crash crawl, splash flight, cold start, Lottie, palette Нощ, owner screenshots, upgrade; API 26/33/36: [v151check/index.md](v151check/index.md)
 
 1.2.50 final candidate (616e755e): book fact strip, Home search and Back, double / single / predictive Back, catalogue chip row, crash crawl, tablet rotation; API 26/36: [v150final/index.md](v150final/index.md)

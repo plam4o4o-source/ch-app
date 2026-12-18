@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4352', '5922', '11862', '12212', '12513']): 2036 in 175 groups
+     564  W/Codec2Client: query -- param skipped: index = #.
+     403  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     158  W/HWUI: Image decoding logging dropped!
+     141  E/MediaCodec: Media Quality Service not found.
+     141  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     141  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      30  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      28  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      24  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@e#b#
+      15  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      14  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+      12  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      12  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       7  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       7  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       7  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       7  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       7  W/HWUI: Unknown dataspace #
+       7  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       7  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#b#a
+       7  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       7  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@eb#c#
+       5  W/BasicSecureTextField: 	at w#.d(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@c#b#a#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#afece#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#a#
+       3  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       3  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/BasicSecureTextField: 	at f#.d(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       3  W/BasicSecureTextField: 	at mq#.a(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       3  W/BasicSecureTextField: 	at sb#.c(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       3  W/BasicSecureTextField: 	at nq#.O#(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       3  W/BasicSecureTextField: 	at nq#.d(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       3  W/BasicSecureTextField: 	at m#.c(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)

@@ -1,0 +1,149 @@
+app pids seen: ['5188', '6326', '13051', '13291', '13551']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 14
+   skipped-frames events=14 max=55 total=530
+   12-18 10:03:45.399  5188  5188 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-18 10:05:44.121  6326  6326 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-18 10:05:44.840  6326  6326 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-18 10:05:45.681  6326  6326 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-18 10:09:17.812  6326  6326 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-18 10:19:10.346  6326  6326 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:07.807 13051 13051 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+   12-25 10:00:08.396 13051 13051 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   03-01 10:00:08.430 13291 13291 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+   12-25 08:00:07.807 13051 13051 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+   12-25 08:00:08.396 13051 13051 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   03-01 08:00:08.430 13291 13291 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 10:03:41.004  4924  4924 I PERFCHECK: w30c
+   12-18 10:03:44.007  5174  5174 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:04:25.204  5862  5862 I PERFCHECK: section: N0. The wave 33 screens on a phone 1.2.53, 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; each screen turned to landscape and back
+   12-18 10:04:25.258  5867  5867 I PERFCHECK: section: B6-crawl. „Искам да прочета“: the first book ever milestone confetti from the tap, the book onto the shelf in the snackbar and Back tapped during the confetti; then re
+   12-18 10:04:25.295  5870  5870 I PERFCHECK: b6-crawl
+   12-18 10:05:21.481  6142  6142 I PERFCHECK: rot-want-crawl
+   12-18 10:05:39.996  6279  6279 I PERFCHECK: section: B1-crawl. First loads no cache, slow network: maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gall
+   12-18 10:05:40.008  6282  6282 I PERFCHECK: b1-crawl
+   12-18 10:05:40.529  1649  4079 I ActivityManager: Killing 5188:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:06:32.488  6613  6613 I PERFCHECK: rot-first-news-crawl
+   12-18 10:07:12.988  6834  6834 I PERFCHECK: rot-first-catalogue-crawl
+   12-18 10:08:10.519  7179  7179 I PERFCHECK: rot-first-gallery-crawl
+   12-18 10:08:46.744  7437  7437 I PERFCHECK: section: B2-crawl. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread home catalog news events gallery about
+   12-18 10:08:46.773  7440  7440 I PERFCHECK: b2-crawl
+   12-18 10:09:24.004  7648  7648 I PERFCHECK: rot-refresh-home-crawl
+   12-18 10:10:12.549  7951  7951 I PERFCHECK: rot-refresh-catalog-crawl
+   12-18 10:10:56.671  8227  8227 I PERFCHECK: rot-refresh-news-crawl
+   12-18 10:11:40.409  8452  8452 I PERFCHECK: rot-refresh-events-crawl
+   12-18 10:12:37.227  8814  8814 I PERFCHECK: rot-refresh-gallery-crawl
+   12-18 10:13:23.759  9058  9058 I PERFCHECK: rot-refresh-about-crawl
+   12-18 10:13:42.899  9203  9203 I PERFCHECK: section: B3-crawl. The village page „Яворец“, /selo-yavorec: the maple leaf falls above the text
+   12-18 10:13:42.911  9206  9206 I PERFCHECK: b3-crawl
+   12-18 10:14:00.050  9294  9294 I PERFCHECK: rot-village-crawl
+   12-18 10:14:18.499  9435  9435 I PERFCHECK: section: B4-crawl. „За читалището“ › Състави: bagpipe and drum beside the horo
+   12-18 10:14:18.511  9438  9438 I PERFCHECK: b4-crawl
+   12-18 10:15:34.309  9914  9914 I PERFCHECK: rot-ensemble-crawl
+   12-18 10:15:52.984 10059 10059 I PERFCHECK: section: B5-crawl. „Съобщения“ the owl librarian when there are none
+   12-18 10:15:52.996 10062 10062 I PERFCHECK: b5-crawl
+   12-18 10:16:09.420 10159 10159 I PERFCHECK: rot-messages-crawl
+   12-18 10:16:27.862 10303 10303 I PERFCHECK: section: B7-crawl. Settings › „Тема“: the reading lamp lights up / goes out on a theme change
+   12-18 10:16:27.875 10306 10306 I PERFCHECK: b7-crawl
+   12-18 10:17:06.620 10592 10592 I PERFCHECK: rot-lamp-crawl
+   12-18 10:18:00.364 11011 11011 I PERFCHECK: section: B8-crawl. Scanner: the beam while the Google scanner opens, the success frame for a found book manual 399560, rotation
+   12-18 10:18:00.376 11014 11014 I PERFCHECK: b8-crawl
+   12-18 10:18:23.159 11145 11145 I PERFCHECK: rot-scan-intro-crawl
+   12-18 10:19:01.997 11408 11408 I PERFCHECK: rot-scan-hit-crawl
+   12-18 10:19:22.269 11546 11546 I PERFCHECK: section: B9-crawl. „Дари спомен“: the photo developing in the intro; a shared test photo, consent, „Изпрати“ → the system chooser closed with Back airplane mode, nothing sent →
+   12-18 10:19:22.281 11549 11549 I PERFCHECK: b9-crawl
+   12-18 10:19:54.456 11721 11721 I PERFCHECK: rot-donate-crawl
+   12-18 10:20:12.836 11865 11865 I PERFCHECK: section: B2-crawl. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread kontakti load messages
+   12-18 10:20:12.849 11868 11868 I PERFCHECK: b2-crawl
+   12-18 10:20:39.720 11970 11970 I PERFCHECK: rot-refresh-kontakti-crawl
+   12-18 10:21:25.257 12213 12213 I PERFCHECK: rot-refresh-load-crawl
+   12-18 10:22:09.626 12426 12426 I PERFCHECK: rot-refresh-messages-crawl
+   12-18 10:22:28.192 12571 12571 I PERFCHECK: section: N1. Scanner opened and closed three times
+   12-18 10:22:28.206 12574 12574 I PERFCHECK: n1
+   12-18 10:23:13.906 12875 12875 I PERFCHECK: section: B10-crawl. The holiday animation next to the Home greeting: the device date moved Europe/Sofia: 122510002026.00:christmas 030110002027.00:martenitsa
+   12-18 10:23:13.920 12878 12878 I PERFCHECK: b10-crawl
+   12-25 10:00:03.618  1649  2537 I ActivityManager: Killing 6326:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 10:00:04.090  1649  1661 I ActivityManager: Killing 13051:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-25 08:00:03.618  1649  2537 I ActivityManager: Killing 6326:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:00:04.090  1649  1661 I ActivityManager: Killing 13051:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:24:34.520  1649 13014 I ActivityManager: Killing 13291:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:24:50.297 13664 13664 I PERFCHECK: section: F0. Tabs: Начало, Каталог, Моето, Новини, Още 1.2.53
+   12-18 10:26:27.472 14525 14525 I PERFCHECK: section: F1. Crawl: every tappable target on Начало, Моето guest, Новини and Още — where it leads, then back 1.2.53
+   12-18 10:26:40.036 14654 14654 I PERFCHECK: cr
+   12-18 10:27:03.743 14888 14888 I PERFCHECK: cr
+   12-18 10:27:30.468 15136 15136 I PERFCHECK: cr
+   12-18 10:27:52.165 15327 15327 I PERFCHECK: cr
+   12-18 10:28:10.542 15490 15490 I PERFCHECK: cr
+   12-18 10:28:32.232 15678 15678 I PERFCHECK: cr
+   12-18 10:28:53.893 15871 15871 I PERFCHECK: cr
+   12-18 10:29:14.500 16058 16058 I PERFCHECK: cr
+   12-18 10:29:35.948 16247 16247 I PERFCHECK: cr
+   12-18 10:29:59.705 16447 16447 I PERFCHECK: cr
+   12-18 10:30:20.431 16619 16619 I PERFCHECK: cr
+   12-18 10:30:41.311 16791 16791 I PERFCHECK: cr
+   12-18 10:31:04.925 16986 16986 I PERFCHECK: cr
+   12-18 10:31:32.073 17212 17212 I PERFCHECK: cr
+   12-18 10:31:57.945 17417 17417 I PERFCHECK: cr
+   12-18 10:32:23.664 17623 17623 I PERFCHECK: cr
+   12-18 10:32:47.648 17806 17806 I PERFCHECK: cr
+   12-18 10:33:10.576 17990 17990 I PERFCHECK: cr
+   12-18 10:33:37.265 18206 18206 I PERFCHECK: cr
+   12-18 10:34:05.365 18432 18432 I PERFCHECK: cr
+   12-18 10:34:33.683 18651 18651 I PERFCHECK: cr
+   12-18 10:35:05.273 18894 18894 I PERFCHECK: cr
+   12-18 10:35:35.627 19125 19125 I PERFCHECK: cr
+   12-18 10:36:05.904 19352 19352 I PERFCHECK: cr
+   12-18 10:36:29.162 19555 19555 I PERFCHECK: cr
+   12-18 10:36:50.056 19733 19733 I PERFCHECK: cr
+   12-18 10:37:11.404 19910 19910 I PERFCHECK: cr
+   12-18 10:37:32.073 20089 20089 I PERFCHECK: cr
+   12-18 10:37:54.007 20268 20268 I PERFCHECK: cr
+   12-18 10:38:16.623 20455 20455 I PERFCHECK: cr
+   12-18 10:38:41.147 20660 20660 I PERFCHECK: cr
+   12-18 10:39:03.390 20863 20863 I PERFCHECK: cr
+   12-18 10:39:24.472 21053 21053 I PERFCHECK: cr
+   12-18 10:39:43.087 21217 21217 I PERFCHECK: cr
+   12-18 10:40:03.984 21405 21405 I PERFCHECK: cr
+   12-18 10:40:25.106 21592 21592 I PERFCHECK: cr
+   12-18 10:40:46.410 21777 21777 I PERFCHECK: cr
+   12-18 10:41:07.355 21970 21970 I PERFCHECK: cr
+   12-18 10:41:28.746 22161 22161 I PERFCHECK: cr
+   12-18 10:41:50.725 22353 22353 I PERFCHECK: cr
+   12-18 10:42:11.787 22538 22538 I PERFCHECK: cr
+   12-18 10:42:36.259 22749 22749 I PERFCHECK: cr
+   12-18 10:42:59.475 22947 22947 I PERFCHECK: cr
+   12-18 10:43:22.641 23144 23144 I PERFCHECK: cr
+   12-18 10:43:45.660 23341 23341 I PERFCHECK: cr
+   12-18 10:44:08.636 23538 23538 I PERFCHECK: cr
+   12-18 10:44:31.817 23736 23736 I PERFCHECK: cr
+   12-18 10:45:29.770 24242 24242 I PERFCHECK: cr
+   12-18 10:45:47.213 24404 24404 I PERFCHECK: cr
+   12-18 10:46:05.774 24564 24564 I PERFCHECK: cr
+   12-18 10:46:24.502 24726 24726 I PERFCHECK: cr
+   12-18 10:46:43.104 24887 24887 I PERFCHECK: cr
+   12-18 10:46:50.264 24940 24940 I PERFCHECK: section: F2. Catalogue: Cyrillic search, clear, every sort order, filters 1.2.53
+   12-18 10:46:50.291 24945 24945 I PERFCHECK: section: F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
+   12-18 10:47:36.443 25309 25309 I PERFCHECK: section: C1. Catalogue: search, filter Само налични, sort, shelf view
+   12-18 10:49:45.638 26330 26330 I PERFCHECK: section: C2. Catalogue: shelf view, the alphabet scrubber tap / drag, grouped copies and a grouped book 1.2.53
+   12-18 10:49:45.652 26333 26333 I PERFCHECK: cat2
+   12-18 10:51:56.675 27406 27406 I PERFCHECK: section: B. Book page actions the hold is never tapped: details, „Искам да прочета“ on/off, share, more actions; a book off the shelf „Попитай“, „Кажи ми“; a grouped book 1.2.5
+   12-18 10:51:56.688 27409 27409 I PERFCHECK: book
+   12-18 10:53:47.350 28317 28317 I PERFCHECK: section: E. Events: the list month headers, „след N дни“, the calendar view, the next month, a leaf 1.2.53
+   12-18 10:53:47.362 28320 28320 I PERFCHECK: ev
+   12-18 10:54:52.533 28819 28819 I PERFCHECK: section: G. Gallery: albums, an album, a photo, swipe ×3, back to the album and to the albums 1.2.53
+   12-18 10:54:52.545 28822 28822 I PERFCHECK: gal
+   12-18 10:56:01.942 29394 29394 I PERFCHECK: section: M. Contacts, documents, settings rows, theme / language dialogs, notifications, messages 1.2.53
+   12-18 10:56:01.954 29397 29397 I PERFCHECK: misc
+   12-18 10:58:37.765 30758 30758 I PERFCHECK: section: 3e. „Стани член“ run 2, NO send tap: fields typed, kind adult → minor parent field → org org field → minor; light and dark
+   12-18 10:58:37.779 30761 30761 I PERFCHECK: join2
+   12-18 11:01:39.077 32295 32295 I PERFCHECK: section: SC. Scanner: manual entry of the ISBN-10 with X 080442957X 1.2.53
+   12-18 11:01:39.090 32298 32298 I PERFCHECK: scan
+   12-18 11:02:09.417 32534 32534 I PERFCHECK: section: 4. Global search on Home: the pill collapsed / expanded, quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+   12-18 11:02:09.431 32537 32537 I PERFCHECK: gs
+   12-18 11:04:44.939  1285  1285 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 11:05:00.035  1299  1299 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,0 +1,45 @@
+app pids seen: ['10997']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=39 total=72
+   12-18 10:22:58.234 10997 10997 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-18 10:23:04.498 10997 10997 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+== Davey: 1
+   davey events=1 max=1280ms median=1280ms
+   12-18 10:22:58.919 10997 11056 I HWUI    : Davey! duration=1280ms; Flags=0, FrameTimelineVsyncId=82650, IntendedVsync=1253068942162, Vsync=1253718942136, InputEventId=0, HandleInputStart=1253719645599, AnimationStart=1253719646029, PerformT
+== NativeLink: 1
+   12-18 10:23:07.318 10997 11122 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 10:03:38.397  4245  4245 I PERFCHECK: w30c
+   12-18 10:04:34.684  5033  5033 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:06:18.058  6078  6078 I PERFCHECK: section: R1-light. The first sign-in of this install: the library card is issued Lottie — expected YES
+   12-18 10:06:18.077  6082  6082 I PERFCHECK: r1-light
+   12-18 10:07:31.993  6528  6528 I PERFCHECK: section: R2-light. Начало: the due card with the hourglass demo: one loan in 2 days, one overdue
+   12-18 10:07:32.010  6531  6531 I PERFCHECK: r2-light
+   12-18 10:08:01.652  6682  6682 I PERFCHECK: section: R3-light. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
+   12-18 10:08:01.820  6685  6685 I PERFCHECK: r3-light
+   12-18 10:08:42.190  6826  6826 I PERFCHECK: section: R4-light. „Прочетени книги“: the milestone confetti once demo: ~29 books → 25, the snackbar; opened again — none
+   12-18 10:08:42.343  6829  6829 I PERFCHECK: r4-light
+   12-18 10:09:27.115  6893  6893 I PERFCHECK: section: R5-light. „Моята читателска година“: the confetti on the last slide once a year
+   12-18 10:09:27.130  6896  6896 I PERFCHECK: r5-light
+   12-18 10:11:17.242  7444  7444 I PERFCHECK: section: R6-light. Sign out diary kept and sign in again: the card must NOT be issued again
+   12-18 10:11:17.259  7447  7447 I PERFCHECK: r6-light
+   12-18 10:13:15.159  8197  8197 I PERFCHECK: section: R7-light. Съобщения demo: two personal messages
+   12-18 10:13:38.147  8249  8249 I PERFCHECK: section: R0-dark. The reader again from a cleared app, dark theme Back tapped during the History confetti
+   12-18 10:15:28.735  8978  8978 I PERFCHECK: section: R1-dark. The first sign-in of this install: the library card is issued Lottie — expected YES
+   12-18 10:15:28.751  8981  8981 I PERFCHECK: r1-dark
+   12-18 10:16:40.553  9363  9363 I PERFCHECK: section: R2-dark. Начало: the due card with the hourglass demo: one loan in 2 days, one overdue
+   12-18 10:16:40.567  9366  9366 I PERFCHECK: r2-dark
+   12-18 10:17:13.030  9485  9485 I PERFCHECK: section: R3-dark. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
+   12-18 10:17:13.080  9488  9488 I PERFCHECK: r3-dark
+   12-18 10:17:52.423  9549  9549 I PERFCHECK: section: R4-dark. „Прочетени книги“: the milestone confetti once demo: ~29 books → 25, the snackbar; opened again — none; Back tapped during the confetti
+   12-18 10:17:52.438  9552  9552 I PERFCHECK: r4-dark
+   12-18 10:18:36.308  9630  9630 I PERFCHECK: section: R5-dark. „Моята читателска година“: the confetti on the last slide once a year
+   12-18 10:18:36.321  9633  9633 I PERFCHECK: r5-dark
+   12-18 10:20:26.741 10170 10170 I PERFCHECK: section: R6-dark. Sign out diary kept and sign in again: the card must NOT be issued again
+   12-18 10:20:26.758 10173 10173 I PERFCHECK: r6-dark
+   12-18 10:22:24.586 10888 10888 I PERFCHECK: section: R7-dark. Съобщения demo: two personal messages
+   12-18 10:22:49.716 10971 10971 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 10:22:54.067 10988 10988 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

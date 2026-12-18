@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3861', '5745', '6587', '9800', '10152', '10472', '10800', '11143', '11456']): 1304 in 56 groups
+     392  W/Codec2Client: query -- param skipped: index = #.
+     286  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     110  W/HWUI: Image decoding logging dropped!
+      99  E/MediaCodec: Media Quality Service not found.
+      99  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      99  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      35  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      15  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      15  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      14  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      14  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      14  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      14  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      14  W/HWUI: Unknown dataspace #
+      14  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@b#e#b
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#b#
+       2  W/g.chyavorec.app: Long monitor contention with owner md# Dispatcher (#) at ek# ok#.i(long, java.lang.String)(r#-map-id-#a#acfc#f
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object z#.t(java.lang.Object)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@ebf#e#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#f#e#fa
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#dde-dacb-#d-aa#-c#fad#a#a#, generation=#)
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@f#ffe#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-c#e-#f#c-a#c#-#ef#fc#a, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@adb#a
+       2  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://github.com/... (#) at java.lang.Object eh#.getValue()(r#-map
+       2  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://raw.githubusercontent.com/... (#) at xd# k#.d(p#, java.util.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#af#ad#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#be#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#c#e#d#-d#f#-#-#fc-c#d#b#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@f#ffc#
+       2  W/AMessage: failed to deliver message as target handler # is gone.
+       2  W/g.chyavorec.app: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#e#f-f#d#-#c#-#f#-d#fbf#d, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ok#.f(ek#, boolean)(r#-map-id-#a#acf
+       1  W/g.chyavorec.app: Long monitor contention with owner RenderThread (#) at void android.hardware.display.DisplayManagerGlobal.regi

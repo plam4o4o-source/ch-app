@@ -1,0 +1,29 @@
+1032:  JOB #u0a79/4: 9397d23 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1033:    u0a79 tag=*job*/org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1034:    Source: uid=u0a79 user=0 pkg=org.chyavorec.app
+1036:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1049:  JOB #u0a79/5: dad2220 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1050:    u0a79 tag=*job*/org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1051:    Source: uid=u0a79 user=0 pkg=org.chyavorec.app
+1053:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1066:  JOB #u0a79/6: 7dd77d9 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1067:    u0a79 tag=*job*/org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1068:    Source: uid=u0a79 user=0 pkg=org.chyavorec.app
+1070:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1084:  JOB #u0a79/7: ea6559e org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1085:    u0a79 tag=*job*/org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1086:    Source: uid=u0a79 user=0 pkg=org.chyavorec.app
+1088:      Service: org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1229:  #u0a79/7 from u0a79: org.chyavorec.app RUNNABLE
+1230:  #u0a79/5 from u0a79: org.chyavorec.app RUNNABLE
+1231:  #u0a79/4 from u0a79: org.chyavorec.app RUNNABLE
+1232:  #u0a79/6 from u0a79: org.chyavorec.app RUNNABLE
+1310:  #u0a79/7 from u0a79: org.chyavorec.app RUNNABLE
+1311:  #u0a79/5 from u0a79: org.chyavorec.app RUNNABLE
+1312:  #u0a79/4 from u0a79: org.chyavorec.app RUNNABLE
+1313:  #u0a79/6 from u0a79: org.chyavorec.app RUNNABLE
+1390:  u0a79 / org.chyavorec.app: 2x pending 1x active-top
+1409:        -4m55s008ms START: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1410:        -4m54s855ms START: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1411:        -4m54s563ms  STOP: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService
+1412:        -4m53s846ms  STOP: u0a79 org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService

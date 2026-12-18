@@ -1,0 +1,130 @@
+part w33c_36x; APK: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
+base APK: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
+installed:  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## C-base-1. 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed base-1: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182;  versionCode=2001200 minSdk=26 targetSdk=37  versionName=1.2.52 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold base-1 installed n=5 min=5450ms median=6996ms max=8239ms  all=[5450, 6996, 8239, 5926, 7953]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold base-1 speed-prof n=5 min=4062ms median=4435ms max=5289ms  all=[5289, 4435, 5209, 4062, 4102]  states=['COLD']
+## C-new-1. 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed new-1: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889;  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold new-1 installed n=5 min=3835ms median=4184ms max=4740ms  all=[4184, 3835, 4291, 3909, 4740]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold new-1 speed-prof n=5 min=3579ms median=3872ms max=5488ms  all=[3821, 5488, 3579, 4149, 3872]  states=['COLD']
+## C-new-2. 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed new-2: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889;  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold new-2 installed n=5 min=3532ms median=3734ms max=4501ms  all=[4501, 4104, 3734, 3532, 3725]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold new-2 speed-prof n=5 min=3054ms median=3580ms max=4635ms  all=[3580, 3054, 4635, 3119, 4153]  states=['COLD']
+## C-base-2. 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed base-2: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182;  versionCode=2001200 minSdk=26 targetSdk=37  versionName=1.2.52 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold base-2 installed n=5 min=3307ms median=3613ms max=3938ms  all=[3443, 3307, 3613, 3938, 3872]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold base-2 speed-prof n=5 min=3522ms median=3574ms max=3731ms  all=[3574, 3596, 3731, 3522, 3572]  states=['COLD']
+## C-base-3. 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed base-3: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182;  versionCode=2001200 minSdk=26 targetSdk=37  versionName=1.2.52 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold base-3 installed n=5 min=3427ms median=3737ms max=4665ms  all=[4034, 4665, 3465, 3737, 3427]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold base-3 speed-prof n=5 min=2623ms median=3736ms max=4228ms  all=[3751, 4228, 3291, 3736, 2623]  states=['COLD']
+## C-new-3. 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed new-3: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889;  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold new-3 installed n=5 min=3034ms median=3821ms max=4187ms  all=[3821, 3611, 4187, 3850, 3034]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold new-3 speed-prof n=5 min=3332ms median=3992ms max=5537ms  all=[3332, 3992, 5537, 3905, 4220]  states=['COLD']
+## C-new-4. 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed new-4: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889;  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold new-4 installed n=5 min=3571ms median=3912ms max=4059ms  all=[4059, 3571, 3621, 3912, 3953]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold new-4 speed-prof n=5 min=3234ms median=3366ms max=3746ms  all=[3443, 3746, 3275, 3234, 3366]  states=['COLD']
+## C-base-4. 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed base-4: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182;  versionCode=2001200 minSdk=26 targetSdk=37  versionName=1.2.52 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold base-4 installed n=5 min=3442ms median=3812ms max=5018ms  all=[5018, 3812, 3442, 3729, 4354]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold base-4 speed-prof n=5 min=3392ms median=3970ms max=5566ms  all=[3392, 4337, 5566, 3970, 3850]  states=['COLD']
+## C9. Cold start summary (TotalTime of am start -W, ms; 20 per build and mode when every round ran)
+START base-installed-all n=20 min=3307ms median=3905ms max=8239ms  all=[5450, 6996, 8239, 5926, 7953, 3443, 3307, 3613, 3938, 3872, 4034, 4665, 3465, 3737, 3427, 5018, 3812, 3442, 3729, 4354]  states=['COLD']
+START new-installed-all  n=20 min=3034ms median=3880ms max=4740ms  all=[4184, 3835, 4291, 3909, 4740, 4501, 4104, 3734, 3532, 3725, 3821, 3611, 4187, 3850, 3034, 4059, 3571, 3621, 3912, 3953]  states=['COLD']
+START base-sp-all        n=20 min=2623ms median=3800ms max=5566ms  all=[5289, 4435, 5209, 4062, 4102, 3574, 3596, 3731, 3522, 3572, 3751, 4228, 3291, 3736, 2623, 3392, 4337, 5566, 3970, 3850]  states=['COLD']
+START new-sp-all         n=20 min=3054ms median=3784ms max=5537ms  all=[3821, 5488, 3579, 4149, 3872, 3580, 3054, 4635, 3119, 4153, 3332, 3992, 5537, 3905, 4220, 3443, 3746, 3275, 3234, 3366]  states=['COLD']
+## C8-base. Lottie on the startup path: heap dump 8 s after a cold start to Начало (caches warm, nothing touched)
+installed heap-base: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182;  versionCode=2001200 minSdk=26 targetSdk=37  versionName=1.2.52 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+HEAP base-home (50044893 B): LOTTIE heap-base-home.hprof: 33548 classes loaded; com.airbnb.lottie: 2; composition / parser / layer classes: 1 ['com.airbnb.lottie.parser.ValueParser']; first: ['com.airbnb.lottie.manager.ImageAssetManager', 'com.airbnb.lottie.parser.ValueParser']
+## C8-new. Lottie on the startup path: heap dump 8 s after a cold start to Начало (caches warm, nothing touched); then Settings open (the lamp: a Lottie — the control)
+installed heap-new: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889;  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+HEAP new-home (50255681 B): LOTTIE heap-new-home.hprof: 33581 classes loaded; com.airbnb.lottie: 2; composition / parser / layer classes: 1 ['com.airbnb.lottie.LottieComposition']; first: ['com.airbnb.lottie.LottieComposition', 'com.airbnb.lottie.manager.ImageAssetManager']
+HEAP new-settings (53725661 B): LOTTIE heap-new-settings.hprof: 34164 classes loaded; com.airbnb.lottie: 107; composition / parser / layer classes: 33 ['com.airbnb.lottie.LottieComposition', 'com.airbnb.lottie.LottieCompositionFactory', 'com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda0', 'com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda1', 'com.airbnb.lottie.compose.LottieCompositionResultImpl', 'com.airbnb.lottie.compose.LottieCompositionResultImpl$isComplete$2', 'com.airbnb.lottie.compose.LottieCompositionSpec$RawRes', 'com.airbnb.lottie.compose.RememberLottieCompositionKt$await$2$1']; first: ['com.airbnb.lottie.LottieComposition', 'com.airbnb.lottie.LottieCompositionFactory', 'com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda0', 'com.airbnb.lottie.LottieCompositionFactory$$ExternalSyntheticLambda1', 'com.airbnb.lottie.LottieDrawable', 'com.airbnb.lottie.LottieDrawable$$ExternalSyntheticLambda1']
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w33c_36x (API 36, 1.2.53): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w33c_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 3503 мс, последен 3945 мс | Пълно показване: медиана 3938 мс, последно 4814 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 3503 мс, последен 3945 мс" text="Пълно показване: медиана 3938 мс, последно 4814 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['3933', '5085', '5608', '5764', '5981', '6083', '6230', '6499', '6752', '6830', '6916', '6986', '7080', '7168', '7468', '7771', '7900', '7989', '8060', '8136', '8205', '8275', '8373', '8443', '8513', '8587', '8657', '8728', '8974', '9263', '9393', '9463', '9533', '9603', '9679', '9750', '9842', '9919', '9994', '10063', '10132', '10203', '10438', '10739', '10888', '10959', '11029', '11099', '11172', '11243', '11335', '11411', '11481', '11550', '11620', '11718', '11946', '12240', '12369', '12440', '12510', '12578', '12648', '12717', '12819', '12891', '12963', '13033', '13104', '13175', '13400', '13696', '13821', '13892', '13964', '14034', '14101', '14171', '14264', '14335', '14405', '14475', '14549', '14618', '14876', '15178', '15307', '15377', '15448', '15516', '15603', '15679', '15772', '15843', '15914', '15986', '16055', '16124', '16353', '16653', '16783', '16851', '16932', '17002', '17073', '17142', '17235', '17307', '17377', '17484', '17564', '17642', '17874', '18173', '18495', '18827']): 6778 in 62 groups
+    2047  W/Codec2Client: query -- param skipped: index = #.
+    1512  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     618  W/HWUI: Image decoding logging dropped!
+     516  E/MediaCodec: Media Quality Service not found.
+     516  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     516  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+     116  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+     116  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+     116  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+     116  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+     116  W/HWUI: Unknown dataspace #
+     116  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+     116  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      32  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+      20  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      16  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zc#@c#c#
+      16  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@b#add#
+      14  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zc#@e#f#ca
+      14  W/AMessage: failed to deliver message as target handler # is gone.
+      13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#d#
+      12  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@a#dfe#
+       9  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zc#@#fe#c
+       8  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zc#@f#b#f
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@dd#cd
+       5  W/g.chyavorec.app: Missing inline cache for java.lang.Object u#.t(java.lang.Object)
+       5  W/g.chyavorec.app: Missing inline cache for java.lang.Object z#.t(java.lang.Object)
+       4  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void wf#.run()(r#-map-id-#d#e#db#f#af#e#a
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zc#@#ed#
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3933', '5085', '5608', '5764', '5981', '6083', '6230', '6499', '6752', '6830', '6916', '6986', '7080', '7168', '7468', '7771', '7900', '7989', '8060', '8136', '8205', '8275', '8373', '8443', '8513', '8587', '8657', '8728', '8974', '9263', '9393', '9463', '9533', '9603', '9679', '9750', '9842', '9919', '9994', '10063', '10132', '10203', '10438', '10739', '10888', '10959', '11029', '11099', '11172', '11243', '11335', '11411', '11481', '11550', '11620', '11718', '11946', '12240', '12369', '12440', '12510', '12578', '12648', '12717', '12819', '12891', '12963', '13033', '13104', '13175', '13400', '13696', '13821', '13892', '13964', '14034', '14101', '14171', '14264', '14335', '14405', '14475', '14549', '14618', '14876', '15178', '15307', '15377', '15448', '15516', '15603', '15679', '15772', '15843', '15914', '15986', '16055', '16124', '16353', '16653', '16783', '16851', '16932', '17002', '17073', '17142', '17235', '17307', '17377', '17484', '17564', '17642', '17874', '18173', '18495', '18827']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 457
+   skipped-frames events=457 max=241 total=24917
+== Davey: 955
+   davey events=955 max=4259ms median=972ms
+== NativeLink: 116
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

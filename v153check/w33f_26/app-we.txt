@@ -1,0 +1,41 @@
+APP W/E lines (pids ['5188', '6326', '13051', '13291', '13551']): 283 in 88 groups
+      62  E/ResourceType: Style contains key with bad entry: #
+      12  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+      12  W/GoogleApiManager: The service for dl# is not available: r#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       7  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       7  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       7  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       6  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
+       6  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
+       4  W/BasicSecureTextField: 	at w#.d(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       3  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+       3  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#db#b#-a#fb-#bd#-#a#-#a#acd#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bc#fa#-f#d-#c#-acec-d#d#cbfb, generation=#)
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at jr#.a(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at d#.a(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at eo#.invoke(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at ix#.c(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at ix#.invoke(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at pd#.f(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at go#.a(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at ap#.f(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at ix#.e(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at ix#.f(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at g#.R(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at lg#.n(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at qz#.j(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at b#.a(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at jg#.a(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at qz#.B(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at bc#.m(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at wb#.V(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at wi#.invoke(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)
+       2  W/BasicSecureTextField: 	at yb#.c(r#-map-id-#a#acfc#f#eef#e#eeef#fcb#c#c#a#d#b#e:#)

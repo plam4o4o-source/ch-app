@@ -1,0 +1,23 @@
+app pids seen: ['5547', '7837', '9940']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=31 total=31
+   12-18 10:11:21.099  9940  9940 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 10:03:14.284  5109  5109 I PERFCHECK: w30c
+   12-18 10:03:14.908  5164  5164 I PERFCHECK: section: U0. Install 1.2.52 1.2.52 7b8eaa6 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh
+   12-18 10:03:38.210  5770  5770 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:04:04.429  5920  5920 I PERFCHECK: section: U1. On 1.2.52: bells on Игнажден and Силивистри; „Искам да прочета“ on two books; palette Шевица
+   12-18 10:06:57.659  1591  4699 I ActivityManager: Killing 5547:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-18 10:06:59.961  7727  7727 I PERFCHECK: section: U2. adb install -r of 1.2.53 over 1.2.52, the first launch recorded no card, no confetti expected
+   12-18 10:06:59.969  7730  7730 I PERFCHECK: upd-pre
+   12-18 10:07:04.382  7787  7787 I PERFCHECK: upd-first
+   12-18 10:08:13.586  8264  8264 I PERFCHECK: section: U3. After the update: the bells, „Искам да прочета“, the palette, every tab
+   12-18 10:10:48.737  9700  9700 I PERFCHECK: section: U4. A third book into „Искам да прочета“ after the update: the normal snackbar, NO first-book confetti
+   12-18 10:11:14.608  1591  2013 I ActivityManager: Killing 7837:org.chyavorec.app/u0a79 (adj 0): stop org.chyavorec.app
+   12-18 10:11:16.060  9920  9920 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 10:11:20.004  9932  9932 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

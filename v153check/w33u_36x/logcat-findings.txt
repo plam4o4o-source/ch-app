@@ -1,0 +1,48 @@
+app pids seen: ['4067', '7776', '9840']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 24
+   skipped-frames events=24 max=104 total=1115
+   12-18 10:03:43.726  4067  4067 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-18 10:03:44.970  4067  4067 I Choreographer: Skipped 66 frames!  The application may be doing too much work on its main thread.
+   12-18 10:03:45.653  4067  4067 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-18 10:03:46.287  4067  4067 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-18 10:03:47.344  4067  4067 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-18 10:03:49.515  4067  4067 I Choreographer: Skipped 88 frames!  The application may be doing too much work on its main thread.
+   12-18 10:03:50.154  4067  4067 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-18 10:03:53.365  4067  4067 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-18 10:04:00.950  4067  4067 I Choreographer: Skipped 80 frames!  The application may be doing too much work on its main thread.
+   12-18 10:04:01.557  4067  4067 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-18 10:04:03.665  4067  4067 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-18 10:04:49.817  4067  4067 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+== Davey: 84
+   davey events=84 max=3564ms median=812ms
+   12-18 10:03:45.110  4067  4076 I HWUI    : Davey! duration=1837ms; Flags=1, FrameTimelineVsyncId=7156, IntendedVsync=122698791879, Vsync=123315458521, InputEventId=0, HandleInputStart=123329369365, AnimationStart=123329370036, PerformTraver
+   12-18 10:03:45.953  4067  4076 I HWUI    : Davey! duration=971ms; Flags=0, FrameTimelineVsyncId=7217, IntendedVsync=124582125137, Vsync=124582125137, InputEventId=0, HandleInputStart=124593460536, AnimationStart=124593460756, PerformTravers
+   12-18 10:03:46.440  4067  4076 I HWUI    : Davey! duration=820ms; Flags=0, FrameTimelineVsyncId=7232, IntendedVsync=124598791803, Vsync=124598791803, InputEventId=0, HandleInputStart=124608709963, AnimationStart=124608710193, PerformTravers
+   12-18 10:03:47.219  4067  4175 I HWUI    : Davey! duration=1531ms; Flags=0, FrameTimelineVsyncId=7246, IntendedVsync=124615458469, Vsync=125248791777, InputEventId=0, HandleInputStart=125255598305, AnimationStart=125255598797, PerformTraver
+   12-18 10:03:47.407  4067  4175 I HWUI    : Davey! duration=1161ms; Flags=0, FrameTimelineVsyncId=7294, IntendedVsync=125265458443, Vsync=125882125085, InputEventId=0, HandleInputStart=125896661197, AnimationStart=125896662039, PerformTraver
+   12-18 10:03:47.581  4067  4076 I HWUI    : Davey! duration=777ms; Flags=0, FrameTimelineVsyncId=7310, IntendedVsync=125898791751, Vsync=126315458401, InputEventId=0, HandleInputStart=126324359082, AnimationStart=126324359413, PerformTravers
+   12-18 10:03:47.712  4067  4076 I HWUI    : Davey! duration=817ms; Flags=0, FrameTimelineVsyncId=7333, IntendedVsync=126332125067, Vsync=126832125047, InputEventId=0, HandleInputStart=126946157967, AnimationStart=126946159299, PerformTravers
+   12-18 10:03:48.414  4067  4145 I HWUI    : Davey! duration=1002ms; Flags=0, FrameTimelineVsyncId=7365, IntendedVsync=126948791709, Vsync=127098791703, InputEventId=0, HandleInputStart=127128084411, AnimationStart=127128084913, PerformTraver
+   12-18 10:03:49.951  4067  4175 I HWUI    : Davey! duration=1679ms; Flags=0, FrameTimelineVsyncId=7380, IntendedVsync=127132125035, Vsync=127198791699, InputEventId=0, HandleInputStart=127204646658, AnimationStart=127204646979, PerformTraver
+   12-18 10:03:50.361  4067  4076 I HWUI    : Davey! duration=1865ms; Flags=0, FrameTimelineVsyncId=7461, IntendedVsync=127648791681, Vsync=129115458289, InputEventId=0, HandleInputStart=129116905718, AnimationStart=129116906058, PerformTraver
+   12-18 10:03:50.849  4067  4076 I HWUI    : Davey! duration=1096ms; Flags=0, FrameTimelineVsyncId=7524, IntendedVsync=129132124955, Vsync=129748791597, InputEventId=0, HandleInputStart=129767102895, AnimationStart=129767104268, PerformTraver
+   12-18 10:04:01.462  4067  4175 I HWUI    : Davey! duration=1843ms; Flags=0, FrameTimelineVsyncId=8146, IntendedVsync=139198791219, Vsync=139198791219, InputEventId=0, HandleInputStart=139207088992, AnimationStart=139207089503, PerformTraver
+== NativeLink: 3
+   12-18 10:04:07.454  4067  4485 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 10:09:18.487  7776  7828 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 10:15:07.964  9840  9889 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 10:03:32.457  3766  3766 I PERFCHECK: w30c
+   12-18 10:03:33.045  3793  3793 I PERFCHECK: section: U0. Install 1.2.52 1.2.52 7b8eaa6 built prodRelease minified, x86_64 added, applicationId org.chyavorec.app — fresh
+   12-18 10:04:32.405  4930  4930 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:05:10.047  5568  5568 I PERFCHECK: section: U1. On 1.2.52: bells on Игнажден and Силивистри; „Искам да прочета“ on two books; palette Шевица
+   12-18 10:09:03.364  7687  7687 I PERFCHECK: section: U2. adb install -r of 1.2.53 over 1.2.52, the first launch recorded no card, no confetti expected
+   12-18 10:09:03.382  7690  7690 I PERFCHECK: upd-pre
+   12-18 10:09:07.814  7755  7755 I PERFCHECK: upd-first
+   12-18 10:10:40.988  8155  8155 I PERFCHECK: section: U3. After the update: the bells, „Искам да прочета“, the palette, every tab
+   12-18 10:14:17.559  9626  9626 I PERFCHECK: section: U4. A third book into „Искам да прочета“ after the update: the normal snackbar, NO first-book confetti
+   12-18 10:15:00.055  9817  9817 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 10:15:04.834  9831  9831 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,0 +1,41 @@
+app pids seen: ['5149', '6449', '6917', '10750', '10942', '11170']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 10:02:53.750  5053  5053 I PERFCHECK: w30c
+   12-18 10:02:55.297  5143  5143 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:04:26.045  1596  1944 I ActivityManager: Killing 5149:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:04:38.183  6624  6624 I PERFCHECK: section: B0-reduced. Every wave 33 animation of the release build, 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
+   12-18 10:04:38.202  6629  6629 I PERFCHECK: section: B6-reduced. „Искам да прочета“: the first book ever milestone confetti from the tap, the book onto the shelf in the snackbar and Back tapped during the confetti; then 
+   12-18 10:04:38.210  6632  6632 I PERFCHECK: b6-reduced
+   12-18 10:05:28.017  6866  6866 I PERFCHECK: section: B1-reduced. First loads no cache, slow network: maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the ga
+   12-18 10:05:28.025  6869  6869 I PERFCHECK: b1-reduced
+   12-18 10:05:28.540  1596  3233 I ActivityManager: Killing 6449:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:06:49.986  7559  7559 I PERFCHECK: section: B2-reduced. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread home catalog news events gallery about
+   12-18 10:06:49.994  7562  7562 I PERFCHECK: b2-reduced
+   12-18 10:09:52.243  8683  8683 I PERFCHECK: section: B3-reduced. The village page „Яворец“, /selo-yavorec: the maple leaf falls above the text
+   12-18 10:09:52.251  8686  8686 I PERFCHECK: b3-reduced
+   12-18 10:10:12.255  8814  8814 I PERFCHECK: section: B4-reduced. „За читалището“ › Състави: bagpipe and drum beside the horo
+   12-18 10:10:12.263  8817  8817 I PERFCHECK: b4-reduced
+   12-18 10:11:27.180  9326  9326 I PERFCHECK: section: B5-reduced. „Съобщения“ the owl librarian when there are none
+   12-18 10:11:27.188  9329  9329 I PERFCHECK: b5-reduced
+   12-18 10:11:43.864  9448  9448 I PERFCHECK: section: B7-reduced. Settings › „Тема“: the reading lamp lights up / goes out on a theme change
+   12-18 10:11:43.872  9451  9451 I PERFCHECK: b7-reduced
+   12-18 10:12:53.507 10020 10020 I PERFCHECK: section: B8-reduced. Scanner: the beam while the Google scanner opens, the success frame for a found book manual 399560, rotation
+   12-18 10:12:53.515 10023 10023 I PERFCHECK: b8-reduced
+   12-18 10:13:39.772 10337 10337 I PERFCHECK: section: B9-reduced. „Дари спомен“: the photo developing in the intro; a shared test photo, consent, „Изпрати“ → the system chooser closed with Back airplane mode, nothing sent
+   12-18 10:13:39.780 10340 10340 I PERFCHECK: b9-reduced
+   12-18 10:14:12.590 10536 10536 I PERFCHECK: section: B10-reduced. The holiday animation next to the Home greeting: the device date moved Europe/Sofia: 122510002026.00:christmas 030110002027.00:martenitsa
+   12-18 10:14:12.598 10539 10539 I PERFCHECK: b10-reduced
+   12-25 10:00:03.458  1596  1783 I ActivityManager: Killing 6917:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 10:00:03.354  1596  2412 I ActivityManager: Killing 10750:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-25 08:00:03.458  1596  1783 I ActivityManager: Killing 6917:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:00:03.354  1596  2412 I ActivityManager: Killing 10750:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:15:10.917  1596  1956 I ActivityManager: Killing 10942:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 10:15:22.382 11296 11296 I PERFCHECK: section: B99. Summary lines
+   12-18 10:15:22.403 11301 11301 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 10:15:25.779 11313 11313 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

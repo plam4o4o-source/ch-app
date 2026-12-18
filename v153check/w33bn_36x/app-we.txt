@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3997', '5773', '6588', '9962', '10329', '10689', '11136', '12254', '12498']): 1187 in 52 groups
+     363  W/Codec2Client: query -- param skipped: index = #.
+     266  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     100  W/HWUI: Image decoding logging dropped!
+      92  E/MediaCodec: Media Quality Service not found.
+      92  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      92  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      20  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      13  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      12  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      12  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      12  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      12  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      12  W/HWUI: Unknown dataspace #
+      12  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void pk#.l()(r#-map-id-#a#acfc#f#eef#e#ee
+       4  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#f#e#
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#e#a
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object z#.t(java.lang.Object)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#aef
+       2  W/AMessage: failed to deliver message as target handler # is gone.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#b#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#de#c#b-#bc#-#c#-b#cd-#dc#a#, generation=#)
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#c#f#
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at boolean ht#.d(nv#, ws#)(r#-map-id-#a#acfc
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#e#d#-f#-#e-be#a-#d#c#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#b#c#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#d#de
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=bdf#fd#-#a-#-a#-#f#, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@b#df#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#
+       1  W/g.chyavorec.app: Missing inline cache for void j#.u()
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@e#e#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@fd#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@eb#e#d#
