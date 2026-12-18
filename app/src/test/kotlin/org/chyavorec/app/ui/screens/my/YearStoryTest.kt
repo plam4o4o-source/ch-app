@@ -68,7 +68,7 @@ class YearStoryTest {
 
     @Test fun slidesWithoutDataAreSkipped() {
         val one = ReadingYear.compute(listOf(ShareFixtures.history.first()), emptyMap(), ShareFixtures.today.year)!!
-        assertEquals(listOf(YearSlideKind.INTRO, YearSlideKind.BOOKS, YearSlideKind.ARCHETYPE, YearSlideKind.OUTRO), yearSlides(one))
+        assertEquals(listOf(YearSlideKind.INTRO, YearSlideKind.BOOKS, YearSlideKind.TREE, YearSlideKind.ARCHETYPE, YearSlideKind.OUTRO), yearSlides(one))
     }
 
     @Test fun tapsMoveBetweenSlidesAndTheLastOneCloses() {

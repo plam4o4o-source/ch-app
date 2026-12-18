@@ -1792,6 +1792,23 @@ _W34_SEASONS = {
 "greeting_wish_chitalishte_birthday": ("От 17 декември 1922 г. — читалището на Яворец. За още много години с книги, песни и хора!", "Since 17 December 1922 — the community centre of Yavorets. Here’s to many more years of books, songs and people!"),
 }
 S.update(_W34_SEASONS)
+# Вълна 34 „reader“: именният ден на читателя в „Моето“ (китка здравец), серията на четене
+# (кандилото в „Моето четене“) и читателското дръвче в „Моята година“.
+_W34_READER = {
+"nameday_reader_greeting": ("Честит имен ден, %1$s!", "Happy name day, %1$s!"),
+"nameday_reader_wish": ("Читалището ти пожелава здраве, радост и много хубави книги.", "The community centre wishes you health, joy and many good books."),
+"reading_week_streak_note": ("Всяка седмица — поне една върната книга", "At least one book returned every week"),
+"year_tree_label": ("Читателското ти дръвче", "Your reading tree"),
+"year_tree_text": ("Всяка прочетена книга му даде ново листо.", "Every book you read gave it a new leaf."),
+}
+_W34_READER_P = {
+"reading_week_streak": (("%1$d седмица поред", "%1$d седмици поред"), ("%1$d week in a row", "%1$d weeks in a row")),
+"year_tree_leaves": (("%1$d листо", "%1$d листа"), ("%1$d leaf", "%1$d leaves")),
+"year_tree_cd": (("Читателското ти дръвче през %2$d г.: %1$d листо — по едно за всяка прочетена книга.", "Читателското ти дръвче през %2$d г.: %1$d листа — по едно за всяка прочетена книга."),
+                 ("Your reading tree in %2$d: %1$d leaf — one for every book you read.", "Your reading tree in %2$d: %1$d leaves — one for every book you read.")),
+}
+S.update(_W34_READER)
+P.update(_W34_READER_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

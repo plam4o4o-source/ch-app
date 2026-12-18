@@ -674,6 +674,8 @@
     <string name="nameday_card_wish">%1$s — честит имен ден на %2$s! Живи и здрави да сте и да носите името си с радост и гордост.</string>
     <string name="nameday_everyone">всички, които празнуват</string>
     <string name="nameday_home_line">Имен ден: %1$s</string>
+    <string name="nameday_reader_greeting">Честит имен ден, %1$s!</string>
+    <string name="nameday_reader_wish">Читалището ти пожелава здраве, радост и много хубави книги.</string>
     <string name="news_empty">Няма новини по този критерий.</string>
     <string name="news_events_title">Новини и събития</string>
     <string name="news_no_saved">Все още нямаш запазени новини.</string>
@@ -1005,6 +1007,7 @@
     <string name="reading_this_year">тази година</string>
     <string name="reading_title">Моето четене</string>
     <string name="reading_total">общо</string>
+    <string name="reading_week_streak_note">Всяка седмица — поне една върната книга</string>
     <string name="reminder_blocked">Известията за събития са изключени — напомнянето няма да се покаже.</string>
     <string name="reminder_events_switch_off">Напомнянията за събития са изключени в Настройки › Известия.</string>
     <string name="reminder_events_switch_on">Включи</string>
@@ -1312,6 +1315,8 @@
     <string name="year_streak_text">Всеки месец — поне по една книга.</string>
     <string name="year_title">Моята читателска година</string>
     <string name="year_title_with">Моята читателска година %1$d</string>
+    <string name="year_tree_label">Читателското ти дръвче</string>
+    <string name="year_tree_text">Всяка прочетена книга му даде ново листо.</string>
     <string name="year_type_bookworm">Книжен дракон</string>
     <string name="year_type_bookworm_text">Поглъщаш книга след книга — рафтовете едва смогват.</string>
     <string name="year_type_cd">Твоят читателски тип: %1$s. %2$s</string>
@@ -1436,6 +1441,10 @@
         <item quantity="one">%1$d месец</item>
         <item quantity="other">%1$d месеца</item>
     </plurals>
+    <plurals name="reading_week_streak">
+        <item quantity="one">%1$d седмица поред</item>
+        <item quantity="other">%1$d седмици поред</item>
+    </plurals>
     <plurals name="share_card_quiz_streak">
         <item quantity="one">Серия: %1$d ден подред</item>
         <item quantity="other">Серия: %1$d дни подред</item>
@@ -1531,5 +1540,13 @@
     <plurals name="year_streak_unit">
         <item quantity="one">месец подред</item>
         <item quantity="other">месеца подред</item>
+    </plurals>
+    <plurals name="year_tree_cd">
+        <item quantity="one">Читателското ти дръвче през %2$d г.: %1$d листо — по едно за всяка прочетена книга.</item>
+        <item quantity="other">Читателското ти дръвче през %2$d г.: %1$d листа — по едно за всяка прочетена книга.</item>
+    </plurals>
+    <plurals name="year_tree_leaves">
+        <item quantity="one">%1$d листо</item>
+        <item quantity="other">%1$d листа</item>
     </plurals>
 </resources>

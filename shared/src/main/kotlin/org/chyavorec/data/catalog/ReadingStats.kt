@@ -48,6 +48,8 @@ object ReadingStats {
         val longestStreak: Int,
         /** Всички записи в историята. */
         val total: Int,
+        /** Поредните седмици с върната книга ([ReadingStreak]); 0 — няма жива серия. */
+        val weekStreak: Int = 0,
     ) {
         /** Книгите за последните [MONTHS] месеца. */
         val lastMonthsTotal: Int get() = months.sumOf { it.count }
@@ -87,6 +89,7 @@ object ReadingStats {
             favouriteAuthorCount = authorCount,
             longestStreak = longestStreak(perMonth.keys),
             total = items.size,
+            weekStreak = ReadingStreak.weeks(items, today, zone),
         )
     }
 

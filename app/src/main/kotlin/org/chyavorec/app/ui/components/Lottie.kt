@@ -172,21 +172,6 @@ enum class LottieSpec(@param:RawRes val res: Int) {
     /** … и угасва (светла тема). */
     READING_LAMP_OFF(R.raw.lottie_settings_reading_lamp_off),
 
-    /** Викторината, верен отговор: кавалът засвирва и от него изплуват ноти. */
-    QUIZ_KAVAL(R.raw.lottie_quiz_kaval),
-
-    /** Викторината, грешен отговор: стомната се олюлява, но не пада. */
-    QUIZ_JUG(R.raw.lottie_quiz_jug),
-
-    /** Резултатът от викторината: венец — повече листа за повече верни, злато при всички верни (спира по-рано — QuizWreath). */
-    QUIZ_WREATH(R.raw.lottie_quiz_wreath),
-
-    /** Статия от вестника се сваля: печатната преса притиска листа и той се изплъзва (само докато се сваля). */
-    NEWSPAPER_PRESS(R.raw.lottie_newspaper_press),
-
-    /** Лентата на времето: перото изписва годината в медалията (TimelineQuill — една композиция за списъка). */
-    TIMELINE_QUILL(R.raw.lottie_timeline_quill),
-
     /** Въведението, „Добре дошли“: вратата на читалището се отваря и отвътре блика светлина. */
     ONBOARDING_DOOR(R.raw.lottie_onboarding_door_open),
 
@@ -240,6 +225,30 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** Рожденият ден на читалището (17 декември): перо изписва „1922“, свещта се запалва (в поздрава). */
     CHITALISHTE_BIRTHDAY(R.raw.lottie_holiday_chitalishte_birthday),
+
+    /** Именният ден на читателя в „Моето“: китка здравец, вързана с панделка (NameDayGreeting). */
+    NAME_DAY_GERANIUM(R.raw.lottie_reader_name_day_geranium),
+
+    /** Серията на четене: пламъкът на кандилото расте на степени — маркерите flame_1 … flame_4 (ReadingFlame). */
+    READING_KANDILO(R.raw.lottie_reader_reading_kandilo),
+
+    /** „Моята година“: дръвчето — по листо за книга; маркерите leaf_first / leaf_last (ReadingTree). */
+    READING_TREE(R.raw.lottie_reader_reading_tree),
+
+    /** Викторината, верен отговор: кавалът засвирва и от него изплуват ноти. */
+    QUIZ_KAVAL(R.raw.lottie_quiz_kaval),
+
+    /** Викторината, грешен отговор: стомната се олюлява, но не пада. */
+    QUIZ_JUG(R.raw.lottie_quiz_jug),
+
+    /** Резултатът от викторината: венец — повече листа за повече верни, злато при всички верни (спира по-рано — QuizWreath). */
+    QUIZ_WREATH(R.raw.lottie_quiz_wreath),
+
+    /** Статия от вестника се сваля: печатната преса притиска листа и той се изплъзва (само докато се сваля). */
+    NEWSPAPER_PRESS(R.raw.lottie_newspaper_press),
+
+    /** Лентата на времето: перото изписва годината в медалията (TimelineQuill — една композиция за списъка). */
+    TIMELINE_QUILL(R.raw.lottie_timeline_quill),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */
@@ -414,6 +423,8 @@ private const val FALLBACK_DELAY_MS = 250L
  *   досегашната икона/илюстрация).
  * - Декоративна по подразбиране (без семантика); с [contentDescription] — изображение с име.
  * - [stillProgress] — точно този кадър без изиграване (снимките в тестовете).
+ * - [endProgress] — изиграва се само до този кадър и спира в него (и при намалено движение е той):
+ *   една рисунка за няколко степени (напр. пламъкът на кандилото). `null` — до края.
  *
  * Дай ѝ размер в [modifier] — рисува се вписана в него.
  */
@@ -429,9 +440,10 @@ fun AppLottie(
     onComplete: (() -> Unit)? = null,
     stillProgress: Float? = null,
     fallback: @Composable () -> Unit = {},
+    endProgress: Float? = null,
 ) = LottieView(
-    spec.res, spec.cacheKey, spec.restProgress, modifier, play, paused, iterations, colors, contentDescription, onComplete,
-    stillProgress, fallback,
+    spec.res, spec.cacheKey, endProgress?.coerceIn(0f, 1f) ?: spec.restProgress, modifier, play, paused, iterations, colors,
+    contentDescription, onComplete, stillProgress, fallback,
 )
 
 /** [AppLottie] за произволен raw ресурс — само за тестовете (напр. непрочитаем файл → [fallback]). */
@@ -484,9 +496,9 @@ internal fun LottieView(
             composition,
             iteration = if (resume) animatable.iteration else 1,
             iterations = iterations.coerceIn(1, MAX_ITERATIONS),
-            initialProgress = if (resume) animatable.progress else 0f,
-            // Кадърът в покой преди края (венецът на викторината спира според резултата) — дотам.
+            // Кадърът в покой преди края (една от степените) — изиграва се само дотам.
             clipSpec = if (restProgress < 1f) LottieClipSpec.Progress(0f, restProgress) else null,
+            initialProgress = if (resume) animatable.progress else 0f,
         )
         done = true
         complete()

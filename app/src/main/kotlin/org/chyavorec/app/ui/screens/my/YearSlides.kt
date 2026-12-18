@@ -88,11 +88,12 @@ import org.chyavorec.data.catalog.ReadingYear.Archetype
 import org.chyavorec.domain.model.ReadingDiary
 
 /** Слайдовете на „Моята читателска година“ — показват се само тези, за които има данни ([yearSlides]). */
-enum class YearSlideKind { INTRO, BOOKS, AUTHOR, FAVOURITE, SECTION, MONTH, STREAK, ARCHETYPE, OUTRO }
+enum class YearSlideKind { INTRO, BOOKS, AUTHOR, FAVOURITE, SECTION, MONTH, STREAK, TREE, ARCHETYPE, OUTRO }
 
 /**
  * Слайдовете за [s]: любим автор — при поне 2 книги от него; най-харесана книга — ако в дневника
  * има оценена с поне 4 розетки; раздел — ако каталогът го знае; поредица — от 2 месеца.
+ * Читателското дръвче — винаги (всяка година с книги има поне едно листо).
  */
 fun yearSlides(s: ReadingYear.Summary): List<YearSlideKind> = buildList {
     add(YearSlideKind.INTRO)
@@ -102,6 +103,7 @@ fun yearSlides(s: ReadingYear.Summary): List<YearSlideKind> = buildList {
     if (s.topSection != null) add(YearSlideKind.SECTION)
     if (s.books >= 2 && s.peakMonth != null) add(YearSlideKind.MONTH)
     if (s.longestStreak >= 2) add(YearSlideKind.STREAK)
+    add(YearSlideKind.TREE)
     add(YearSlideKind.ARCHETYPE)
     add(YearSlideKind.OUTRO)
 }
@@ -124,6 +126,8 @@ internal fun lookOf(kind: YearSlideKind, s: ReadingYear.Summary): SlideLook = wh
     }
     YearSlideKind.MONTH -> SlideLook(Brand.Ink, Color(0xFF33240F), ShevitsaMotif.ZIGZAG)
     YearSlideKind.STREAK -> SlideLook(Color(0xFF5A1A24), Color(0xFF1E0A0D), ShevitsaMotif.RHOMBUS)
+    // Дръвчето: мастило отгоре, топла „пръст“ отдолу, с дървото на живота.
+    YearSlideKind.TREE -> SlideLook(lerp(Brand.Ink, Brand.Burgundy, 0.35f), lerp(Brand.Ink, Brand.Gold, 0.14f), ShevitsaMotif.TREE_OF_LIFE)
     YearSlideKind.ARCHETYPE -> SlideLook(Color(0xFF1F160B), Color(0xFF45320F), archetypeMotif(s.archetype))
     YearSlideKind.OUTRO -> SlideLook(Brand.Burgundy, Brand.Ink, ShevitsaMotif.ROSETTE)
 }
@@ -215,6 +219,7 @@ internal fun SlideBody(s: ReadingYear.Summary, kind: YearSlideKind, appear: () -
                     YearSlideKind.SECTION -> SectionSlide(s, appear)
                     YearSlideKind.MONTH -> MonthSlide(s, appear)
                     YearSlideKind.STREAK -> StreakSlide(s, appear)
+                    YearSlideKind.TREE -> TreeSlide(s, appear)
                     YearSlideKind.ARCHETYPE -> ArchetypeSlide(s, appear)
                     YearSlideKind.OUTRO -> OutroSlide(s, appear)
                 }
@@ -624,6 +629,53 @@ private fun StreakSlide(s: ReadingYear.Summary, appear: () -> Float) {
     Text(stringResource(R.string.year_streak_text), style = sans(17.sp, GoldSoft), textAlign = TextAlign.Center, modifier = Modifier.rise(appear, 0.6f, 1f))
 }
 
+/**
+ * Читателското дръвче: фиданката израства и ѝ поникват листа — по едно за книга (до 24, после е
+ * цялото дърво), заедно с броенето под нея. Хоризонтално — дръвчето вляво, текстът вдясно.
+ */
+@Composable
+private fun TreeSlide(s: ReadingYear.Summary, appear: () -> Float) {
+    val landscape = LocalSlideLandscape.current
+    val share = LocalSlideShare.current
+    val tree: @Composable (Modifier) -> Unit = { m ->
+        ReadingTree(
+            s.books, grow = { ((appear() - 0.12f) / 0.76f).coerceIn(0f, 1f) },
+            modifier = m.graphicsLayer { alpha = part(appear(), 0f, 0.15f) },
+            share = share,
+        )
+    }
+    val texts: @Composable () -> Unit = {
+        Text(
+            pluralStringResource(R.plurals.year_tree_leaves, s.books, s.books),
+            style = serif(36.sp, Paper),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.rise(appear, 0.55f, 0.85f),
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(
+            stringResource(R.string.year_tree_text),
+            style = sans(17.sp, GoldSoft),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.rise(appear, 0.7f, 1f),
+        )
+    }
+    if (landscape) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            // Ниският екран: дръвчето в квадрат, който се побира в наличната височина.
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { tree(Modifier.size(200.dp)) }
+            Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
+                SlideLabel(stringResource(R.string.year_tree_label), appear)
+                texts()
+            }
+        }
+        return
+    }
+    SlideLabel(stringResource(R.string.year_tree_label), appear)
+    tree(Modifier.size((260 * LocalNumeralScale.current).dp))
+    Spacer(Modifier.height(8.dp))
+    texts()
+}
+
 /** Името и описанието на читателския тип. */
 internal fun archetypeTexts(a: Archetype): Pair<Int, Int> = when (a) {
     Archetype.BOOKWORM -> R.string.year_type_bookworm to R.string.year_type_bookworm_text
@@ -744,6 +796,7 @@ internal fun slideDescription(s: ReadingYear.Summary, kind: YearSlideKind): Stri
     }.orEmpty()
     YearSlideKind.MONTH -> s.peakMonth?.let { pluralStringResource(R.plurals.year_month_cd, s.peakCount, s.peakCount, monthName(it)) }.orEmpty()
     YearSlideKind.STREAK -> pluralStringResource(R.plurals.year_streak_cd, s.longestStreak, s.longestStreak)
+    YearSlideKind.TREE -> pluralStringResource(R.plurals.year_tree_cd, s.books, s.books, s.year)
     YearSlideKind.ARCHETYPE -> archetypeTexts(s.archetype).let { (t, d) -> stringResource(R.string.year_type_cd, stringResource(t), stringResource(d)) }
     YearSlideKind.OUTRO -> stringResource(R.string.year_outro_title) + " " + stringResource(R.string.year_outro_text, s.year + 1) + " " +
         pluralStringResource(R.plurals.year_shevitsa_cd, s.books, s.books)
