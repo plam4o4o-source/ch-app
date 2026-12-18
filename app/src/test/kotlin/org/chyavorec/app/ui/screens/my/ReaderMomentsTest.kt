@@ -46,7 +46,8 @@ class ReaderMomentsTest {
 
     @Test fun kandiloMarkersAreTheFlameStages() {
         val c = assertNotNull(LottieSpec.READING_KANDILO.loadSync(context))
-        assertEquals(KANDILO_FRAMES, c.endFrame - c.startFrame, 0.01f)
+        // Lottie свършва 0,01 кадъра преди края (op − 0,01).
+        assertEquals(KANDILO_FRAMES, c.endFrame - c.startFrame, 0.05f)
         for (stage in 1..ReadingStreak.MAX_STAGE) {
             val marker = assertNotNull(c.getMarker("flame_$stage"), "flame_$stage")
             assertEquals(c.getProgressForFrame(marker.startFrame), kandiloProgress(stage), 0.001f)
