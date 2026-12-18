@@ -384,6 +384,9 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                             BoxWithConstraints(Modifier.padding(16.dp).fillMaxWidth()) {
                                 val h = fixed ?: heroSkeletonHeight(maxWidth, windowH, LocalDensity.current.fontScale)
                                 Box(Modifier.fillMaxWidth().height(h).clip(MaterialTheme.shapes.large).shimmer())
+                                // Първото зареждане (без кеш): яворовото листо пада в мястото — едва след
+                                // първия кадър и прехода от splash екрана (LoadingMapleLeaf), не при старта.
+                                org.chyavorec.app.ui.components.LoadingMapleLeaf(Modifier.align(Alignment.Center).size(HomeLeafSize))
                             }
                         }
                         state.news.error != null -> ErrorView(state.news.error!!, onRetry = { vm.refresh() }, subject = stringResource(R.string.subject_news))
@@ -1026,6 +1029,9 @@ private fun FeastLine(feast: DailyFeast?, modifier: Modifier = Modifier) {
 
 /** Приблизителната височина на картата на събитие ([EventCard]: заглавие и описание по два реда, раздел). */
 private val EventSkeletonHeight = 124.dp
+
+/** Яворовото листо над мястото на въртележката при първото зареждане (LoadingMapleLeaf). */
+private val HomeLeafSize = 72.dp
 
 /** Мястото на предстоящите събития, докато се зареждат — като реда с картите, без превъртане. */
 @Composable

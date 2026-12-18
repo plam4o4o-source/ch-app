@@ -66,6 +66,7 @@ import org.chyavorec.app.messages.MessageInbox
 import org.chyavorec.app.ui.RefreshOnReconnect
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.EmptyView
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.SkeletonList
@@ -153,7 +154,8 @@ fun MessagesScreen(onBack: () -> Unit, openLink: (String) -> Unit, focusId: Stri
                     EmptyView(
                         stringResource(R.string.messages_empty),
                         if (!member) stringResource(R.string.messages_members_hint) else null,
-                        icon = Icons.Outlined.Campaign,
+                        // Совата библиотекар (Lottie) вместо плика — без втора значка до нея.
+                        icon = Icons.Outlined.Campaign, lottie = LottieSpec.LIBRARY_OWL,
                     )
                 },
                 errorSubject = stringResource(R.string.subject_messages),

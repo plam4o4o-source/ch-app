@@ -109,7 +109,6 @@ import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.DuePill
 import org.chyavorec.app.ui.components.dueColor
 import org.chyavorec.app.ui.components.EmptyView
-import org.chyavorec.app.ui.components.OpeningBook
 import org.chyavorec.app.ui.components.ErrorView
 import org.chyavorec.app.ui.components.InfoRow
 import org.chyavorec.app.ui.components.MembershipPill
@@ -270,7 +269,8 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
                     empty = {
                         EmptyView(
                             stringResource(R.string.loans_empty), stringResource(R.string.loans_empty_hint),
-                            icon = Icons.Outlined.CollectionsBookmark, animation = { OpeningBook(Modifier.fillMaxSize()) },
+                            // Совата библиотекар (Lottie) — без втора значка до нея.
+                            icon = Icons.Outlined.CollectionsBookmark, lottie = LottieSpec.LIBRARY_OWL,
                         )
                     },
                     errorSubject = stringResource(R.string.subject_loans),

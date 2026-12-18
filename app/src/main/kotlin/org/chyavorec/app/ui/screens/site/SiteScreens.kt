@@ -158,6 +158,13 @@ fun ActivitiesScreen(onBack: () -> Unit, navigate: (String) -> Unit, openExterna
     }
 }
 
+/** Страницата за селото („Яворец“) — по адреса ѝ в сайта (SiteLinkClassifier). */
+internal fun isVillagePage(url: String): Boolean =
+    org.chyavorec.data.site.SiteLinkClassifier.classify("", android.net.Uri.parse(url).path.orEmpty()) == SiteSection.VILLAGE
+
+/** Височината на яворовото листо над страницата „Яворец“ — малък знак, не илюстрация. */
+private val VillageLeafHeight = 64.dp
+
 @Composable
 fun SitePageScreen(
     url: String, title: String, onBack: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit,
@@ -197,10 +204,19 @@ fun SitePageScreen(
                 // лентата за синхронизация), само за текст поне ~1.5 екрана. Имената — с пакета им
                 // (без нови import-и тук).
                 val list = androidx.compose.foundation.lazy.rememberLazyListState()
+                val village = androidx.compose.runtime.remember(url) { isVillagePage(url) }
                 val read = org.chyavorec.app.ui.screens.news.rememberReadingProgress(list, index = 1)
                 Box(Modifier.fillMaxSize()) {
                     LazyColumn(state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
                         item { SyncBanner(state.fromCache, state.syncedAt, state.refreshError) }
+                        // „Яворец“: над текста за селото пада яворовото листо — знакът, на който е кръстено.
+                        if (village) {
+                            item {
+                                org.chyavorec.app.ui.components.MapleLeafMark(
+                                    Modifier.fillMaxWidth().padding(top = 12.dp).height(VillageLeafHeight),
+                                )
+                            }
+                        }
                         item {
                             ReaderContent(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
                                 ContentBlocksView(

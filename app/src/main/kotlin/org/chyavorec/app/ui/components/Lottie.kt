@@ -99,6 +99,18 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** Фолклорните състави: фигури от шевица на хоро и ноти. */
     FOLK_MUSIC(R.raw.lottie_ensembles_folk_music),
+
+    /** Яворовото листо (селото носи името на явора): пада, завърта се и ляга — знакът на марката. */
+    MAPLE_LEAF(R.raw.lottie_brand_maple_leaf),
+
+    /** Гайда: мехът се надува, от ручилото излитат ноти (до хорото в „За читалището“). */
+    BAGPIPE(R.raw.lottie_ensembles_bagpipe),
+
+    /** Тъпан: кукудата удря два пъти (до хорото в „За читалището“). */
+    DRUM(R.raw.lottie_ensembles_drum),
+
+    /** Совата библиотекар: примигва и върти глава — празните списъци на библиотеката и съобщенията. */
+    LIBRARY_OWL(R.raw.lottie_states_library_owl),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */

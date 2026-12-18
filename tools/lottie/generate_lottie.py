@@ -445,6 +445,202 @@ def folk_music():
     return c
 
 
+# ---- Вълна 33 · марката: яворовото листо, гайда и тъпан, совата библиотекар ----
+
+def _maple_outline(cx, cy, k=1.0):
+    """Яворово листо (пет дяла със зъбци) около (cx, cy) — правите линии на шевицата, без
+    криви. k — мащаб. Връща (пътя, върховете на дяловете) — жилките отиват към върховете."""
+    # (ъгъл в градуси, радиус) — по часовника от горния дял; 90° е дръжката (надолу).
+    lobes = [(-90, 33), (-33, 30), (24, 22)]
+    pts, tips = [], []
+
+    def at(deg, rad):
+        a = math.radians(deg)
+        return (cx + rad * k * math.cos(a), cy + rad * k * math.sin(a))
+
+    # Дясната половина: върхът горе → зъбец → вдлъбнатина → зъбец → … → дръжката.
+    right = [(-90, 33), (-79, 23), (-62, 13), (-46, 23), (-33, 30), (-20, 21), (-3, 13), (11, 17), (24, 22), (40, 14), (62, 9)]
+    for deg, rad in right:
+        pts.append(at(deg, rad))
+    pts.append(at(90, 6))
+    for deg, rad in reversed(right[1:]):
+        pts.append(at(180 - deg, rad))
+    pts.append(pts[0])
+    for deg, rad in lobes:
+        tips.append(at(deg, rad * 0.78))
+        if deg != -90:
+            tips.append(at(180 - deg, rad * 0.78))
+    return path(pts, closed=True), tips
+
+
+def maple_leaf():
+    """Яворовото листо — селото носи името на явора: листо пада отгоре, полюшва се и се
+    завърта, а когато легне, в средата му се избродира ромбче. Малък знак на марката: едно
+    кратко падане и покой. 1,2 s."""
+    c = Comp("maple_leaf", 96, 96, 72)
+    cx, cy = 48, 44
+    c.layer("accent", [group("halo", [ellipse(cx, 50, 80, 72), fill("accent", 12)],
+                             tr(p=(cx, 50), a=(cx, 50), s=anim((40, [70, 70], "out"), (64, [100, 100])),
+                                o=anim((40, 0, "lin"), (52, 100))))])
+    rig = c.rig(Comp.ks(
+        p=anim((0, [36, -6, 0], "soft"), (16, [60, 14, 0], "soft"), (32, [38, 30, 0], "soft"), (48, [52, 42, 0], "out"),
+               (60, [cx, cy, 0])),
+        a=(cx, cy),
+        rot=anim((0, -150, "soft"), (16, -40, "soft"), (32, 30, "soft"), (48, -10, "out"), (60, 0)),
+        s=anim((0, [70, 70], "out"), (48, [100, 100]), (54, [106, 94], "soft"), (62, [100, 100])),
+        o=anim((0, 0, "lin"), (8, 100))))
+    outline, tips = _maple_outline(cx, cy)
+    c.layer("accent", [group("leaf", [outline, fill("accent", 30)])], parent=rig)
+    c.layer("accent", [group("edge", [outline, stroke("accent", 3)])], parent=rig)
+    veins = [path([(cx, cy + 6), t]) for t in tips] + [path([(cx, cy + 6), (cx + 2, cy + 30)])]
+    c.layer("ink", [group("veins", veins + [stroke("ink", 2.5)])], parent=rig)
+    c.layer("ink", [group("stitch", [rhomb(cx, cy + 3, 6, 4.8), fill("ink")], pop(52, (cx, cy + 3), dur=12, peak=130))],
+            parent=rig)
+    return c
+
+
+def _note(name, x, y, t0, rise=12):
+    """Нота (осминка), която изплува нагоре и се успокоява — като в хорото."""
+    items = [group("head", [ellipse(x, y, 9, 7), fill("accent")], tr(p=(x, y), a=(x, y), rot=-20)),
+             group("stem", [path([(x + 4, y - 1), (x + 4, y - 18)]), stroke("accent", 2.5)]),
+             group("flag", [path([(x + 4, y - 18), (x + 10, y - 15, x + 13, y - 10, x + 11, y - 6)]), stroke("accent", 2.5)])]
+    return group(name, items, tr(p=anim((t0, [x, y + rise], "out"), (t0 + 28, [x, y])), a=(x, y),
+                                 rot=anim((t0, -8, "soft"), (t0 + 14, 6, "soft"), (t0 + 28, 0)),
+                                 o=anim((t0, 0, "lin"), (t0 + 10, 100))))
+
+
+def bagpipe():
+    """Гайда: мехът се надува на два дъха (въздухът минава по духалото), ручилото леко
+    трепва и от него излитат ноти. Същият овал и мащаб като хорото. 1,5 s."""
+    c = Comp("bagpipe", 160, 120, 90)
+    halo(c, 80, 60, 132, 100)
+    bx, by = 76, 68
+    # Ручилото (дългата свирка над рамото): от меха нагоре вдясно, с камбанка накрая.
+    drone_tr = lambda: tr(p=(98, 58), a=(98, 58), rot=anim((30, 0, "soft"), (36, 3, "soft"), (42, -2, "soft"), (48, 1, "soft"), (54, 0)))
+    c.layer("accent", [group("drone", [path([(98, 58), (126, 22)]), stroke("accent", 5)], drone_tr())])
+    c.layer("ink", [group("drone", [path([(105, 49), (110, 53)]), path([(114, 38), (119, 42)]),
+                                    rhomb(128, 19, 6, 5), stroke("ink", 2.5)], drone_tr())])
+    # Духалото: от устата (горе вляво) до меха; въздухът — две ромбчета, които се спускат по него.
+    c.layer("ink", [group("blow", [path([(40, 26), (60, 52)]), stroke("ink", 4)]),
+                    group("mouth", [rhomb(39, 24, 5, 4), fill("ink")])])
+    puffs = []
+    for i, t0 in enumerate((0, 26)):
+        puffs.append(group("air%d" % i, [rhomb(0, 0, 3.5, 3), fill("accent")],
+                           tr(p=anim((t0, [42, 29], "in"), (t0 + 12, [58, 50])),
+                              o=anim((t0, 0, "lin"), (t0 + 3, 100), (t0 + 10, 100, "lin"), (t0 + 13, 0)))))
+    c.layer("accent", puffs)
+    # Гайдуницата (свирката с дупките): надолу от меха.
+    c.layer("accent", [group("chanter", [path([(62, 80), (54, 108)]), stroke("accent", 5.5)])])
+    # Мехът: надува се на два пъти и леко „сяда“.
+    bag_s = anim((0, [74, 70], "out"), (14, [96, 94], "soft"), (22, [92, 89], "out"), (38, [106, 104], "soft"), (50, [100, 100]))
+    bag = lambda items: group("bag", items, tr(p=(bx, by), a=(bx, by), rot=-14, s=bag_s))
+    c.layer("accent", [bag([ellipse(bx, by, 60, 40), stroke("accent", 3.5), fill("accent", 30)])])
+    c.layer("ink", [bag([rhomb(bx - 14, by, 5, 4), rhomb(bx, by, 6, 5), rhomb(bx + 14, by, 5, 4), fill("ink")]),
+                    bag(cross(bx - 7, by + 11, 2.5) + cross(bx + 7, by + 11, 2.5) + cross(bx - 7, by - 11, 2.5)
+                        + cross(bx + 7, by - 11, 2.5) + [stroke("ink", 2)])])
+    c.layer("ink", [group("holes", [ellipse(59.6, 88.4, 3.5), ellipse(57.9, 94.4, 3.5), ellipse(56.2, 100.4, 3.5), fill("ink")])])
+    c.layer("accent", [_note("n1", 132, 44, 36), _note("n2", 28, 62, 52)])
+    return c
+
+
+def drum():
+    """Тъпан: кукудата се засилва и удря два пъти — кожата трепва, отстрани трептят дъги и
+    отскачат ромбчета; накрая палката спира малко над тъпана. Опънът е зигзаг като на шевица. 1,5 s."""
+    c = Comp("drum", 160, 120, 90)
+    halo(c, 80, 60, 132, 100)
+    hits = (18, 46)
+    # Тъпанът трепва при всеки удар (пружинира от долния ръб).
+    squash = anim((0, [100, 100]), (hits[0], [100, 100], "out"), (hits[0] + 4, [103, 95], "soft"), (hits[0] + 12, [100, 100]),
+                  (hits[1], [100, 100], "out"), (hits[1] + 4, [103, 95], "soft"), (hits[1] + 12, [100, 100]))
+    rig = c.rig(Comp.ks(p=(76, 100), a=(76, 100), s=squash))
+    body = path([(38, 52), (38, 90), (38, 104, 114, 104, 114, 90), (114, 52)])
+    c.layer("accent", [group("body", [path([(38, 52), (38, 90), (38, 104, 114, 104, 114, 90), (114, 52), (38, 52)], closed=True),
+                                      fill("accent", 30)])], parent=rig)
+    c.layer("accent", [group("side", [body, stroke("accent", 3.5)]),
+                       group("rim", [path([(38, 86), (38, 98, 114, 98, 114, 86)]), stroke("accent", 3)])], parent=rig)
+    zig = [(42, 60)]
+    for i in range(1, 9):
+        zig.append((42 + i * 8.5, 86 if i % 2 else 60))
+    c.layer("ink", [group("rope", [path(zig), trim(anim((0, 0, "out"), (16, 100))), stroke("ink", 2.5)])], parent=rig)
+    c.layer("paper", [group("head", [ellipse(76, 52, 76, 22), fill("paper")])], parent=rig)
+    c.layer("accent", [group("head", [ellipse(76, 52, 76, 22), stroke("accent", 3.5)]),
+                       group("skin", [ellipse(76, 52, 56, 13), stroke("accent", 2, 50)])], parent=rig)
+    # Дъгите на звука — отляво, при всеки удар.
+    def boom(t0, peak):
+        return anim((0, 0, "lin"), (t0, 0, "lin"), (t0 + 2, peak), (t0 + 14, 0))
+    for i, t0 in enumerate(hits):
+        pk = 100 if i == 0 else 80
+        c.layer("accent", [group("b%d" % i, [path([(28, 50), (20, 60, 20, 76, 28, 86)]), path([(19, 44), (8, 58, 8, 78, 19, 92)]),
+                                             stroke("accent", 3.5, boom(t0, pk))],
+                                 tr(p=(28, 68), a=(28, 68), s=anim((t0, [80, 80], "out"), (t0 + 14, [110, 110]))))])
+    # Искрите при удара: три ромбчета отскачат от кожата и гаснат.
+    sparks = []
+    for i, t0 in enumerate(hits):
+        for j, (dx, dy) in enumerate([(-12, -12), (2, -18), (14, -10)]):
+            sparks.append(group("s%d%d" % (i, j), [rhomb(0, 0, 3.5, 2.8), fill("ink")],
+                                tr(p=anim((t0, [92, 44], "out"), (t0 + 12, [92 + dx, 44 + dy])),
+                                   o=anim((0, 0, "lin"), (t0, 0, "lin"), (t0 + 1, 100), (t0 + 6, 100, "lin"), (t0 + 13, 0)))))
+    c.layer("ink", sparks)
+    # Кукудата: дръжка от горе вдясно и топка, която докосва кожата при 0°; в покой — вдигната.
+    pivot = (140, 12)
+    swing = anim((0, 18, "soft"), (10, 34, "in"), (hits[0], 0, "out"), (hits[0] + 8, 14, "soft"), (hits[0] + 18, 32, "in"),
+                 (hits[1], 0, "out"), (hits[1] + 10, 14, "soft"), (hits[1] + 24, 18))
+    stick_tr = lambda: tr(p=pivot, a=pivot, rot=swing)
+    c.layer("accent", [group("handle", [path([pivot, (100, 38)]), stroke("accent", 4.5)], stick_tr())])
+    c.layer("ink", [group("ball", [ellipse(96, 40, 15), fill("ink")], stick_tr()),
+                    group("grip", [rhomb(141, 11, 5, 4), fill("ink")], stick_tr())])
+    return c
+
+
+def library_owl():
+    """Совата библиотекар: седи на затворена книга, примигва и върти глава наляво и надясно
+    (очите — ромбчета от бод в кръгли очила), гърдите — кръстат бод. Талисманът на
+    библиотеката за празните ѝ списъци. 1,5 s."""
+    c = Comp("library_owl", 160, 120, 90)
+    halo(c, 80, 62, 112, 96)
+    appear = Comp.ks(p=(80, 108), a=(80, 108), s=anim((0, [84, 84], "out"), (14, [103, 103]), (22, [100, 100])),
+                     o=anim((0, 0, "lin"), (6, 100)))
+    rig = c.rig(appear)
+    # Книгата под нея.
+    c.layer("paper", [group("book", [rect(80, 106, 66, 11, 2), fill("paper")])], parent=rig)
+    c.layer("accent", [group("book", [rect(80, 106, 66, 11, 2), stroke("accent", 3)]),
+                       group("pages", [path([(52, 106), (108, 106)]), stroke("accent", 1.5, 60)])], parent=rig)
+    c.layer("ink", [group("ribbon", [path([(100, 111), (100, 118), (103, 115), (106, 118), (106, 111)]), fill("ink")])],
+            parent=rig)
+    # Тялото: овал с крила-дъги и кръстат бод на гърдите.
+    c.layer("accent", [group("body", [ellipse(80, 78, 50, 52), fill("accent", 30), stroke("accent", 3)]),
+                       group("wings", [path([(58, 66), (50, 80, 54, 92, 64, 98)]), path([(102, 66), (110, 80, 106, 92, 96, 98)]),
+                                       stroke("accent", 3)])], parent=rig)
+    chest = []
+    for x, y in [(73, 74), (87, 74), (80, 82), (73, 90), (87, 90)]:
+        chest += cross(x, y, 2.6)
+    c.layer("ink", [group("chest", chest + [stroke("ink", 2)]),
+                    group("feet", [path([(72, 99), (72, 103)]), path([(76, 99), (76, 103)]), path([(84, 99), (84, 103)]),
+                                   path([(88, 99), (88, 103)]), stroke("ink", 2.5)])], parent=rig)
+    # Главата: обръща се наляво, после надясно и пак напред.
+    turn = Comp.ks(p=anim((18, [80, 58, 0], "soft"), (28, [76, 58, 0], "soft"), (44, [76, 58, 0], "soft"), (56, [84, 58, 0], "soft"),
+                          (70, [84, 58, 0], "soft"), (80, [80, 58, 0])),
+                   a=(80, 58), rot=anim((18, 0, "soft"), (28, -9, "soft"), (44, -9, "soft"), (56, 8, "soft"), (70, 8, "soft"), (80, 0)))
+    head = c.rig(turn)
+    c.layers[-1]["parent"] = rig  # главата се появява заедно с тялото
+    shape = path([(58, 26), (67, 33), (93, 33), (102, 26), (104, 44), (104, 56, 94, 62, 80, 62), (66, 62, 56, 56, 56, 44), (58, 26)],
+                 closed=True)
+    c.layer("paper", [group("head", [shape, fill("paper")])], parent=head)
+    c.layer("accent", [group("head", [path([(58, 26), (67, 33), (93, 33), (102, 26), (104, 44), (104, 56, 94, 62, 80, 62),
+                                            (66, 62, 56, 56, 56, 44), (58, 26)], closed=True), stroke("accent", 3)]),
+                       group("glasses", [ellipse(70, 45, 17), ellipse(90, 45, 17), path([(78.5, 45), (81.5, 45)]),
+                                         stroke("accent", 2.5)])], parent=head)
+    # Зениците — ромбчета, които гледат натам, накъдето е главата, и примигват два пъти.
+    look = anim((18, [0, 0], "soft"), (28, [-2, 0], "soft"), (44, [-2, 0], "soft"), (56, [2, 0], "soft"), (70, [2, 0], "soft"), (80, [0, 0]))
+    blink = anim((0, [100, 100]), (34, [100, 100], "in"), (37, [110, 8], "out"), (41, [100, 100]),
+                 (62, [100, 100], "in"), (65, [110, 8], "out"), (69, [100, 100]))
+    eyes = [group("e%d" % i, [rhomb(x, 45, 5, 4), fill("ink")], tr(p=(x, 45), a=(x, 45), s=blink)) for i, x in enumerate((70, 90))]
+    c.layer("ink", [group("eyes", eyes, tr(p=look)),
+                    group("beak", [path([(77, 52), (83, 52), (80, 57), (77, 52)], closed=True), fill("ink")]),
+                    group("tufts", [rhomb(60, 30, 3, 2.4), rhomb(100, 30, 3, 2.4), fill("ink")])], parent=head)
+    return c
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -454,6 +650,10 @@ ANIMATIONS = [
     ("states", empty_gallery),
     ("states", error_state),
     ("ensembles", folk_music),
+    ("brand", maple_leaf),
+    ("ensembles", bagpipe),
+    ("ensembles", drum),
+    ("states", library_owl),
 ]
 
 
