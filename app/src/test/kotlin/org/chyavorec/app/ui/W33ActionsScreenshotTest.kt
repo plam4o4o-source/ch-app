@@ -210,7 +210,7 @@ class W33ActionsScreenshotTest {
 
     @Test fun scanner() {
         screen { Intro(opening = true) }
-        compose.onNodeWithText("Сканирай баркод", substring = true).assertExists()
+        compose.onNodeWithText("Сканирай баркода на книгата").assertExists()
         shot("w33-actions-int-scan-waiting-light")
         screen { Intro(found = true) }
         shot("w33-actions-int-scan-found-light")
