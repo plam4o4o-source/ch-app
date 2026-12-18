@@ -170,6 +170,15 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** … и угасва (светла тема). */
     READING_LAMP_OFF(R.raw.lottie_settings_reading_lamp_off),
+
+    /** Червейчето книгояд (до совата): наднича от книга до препоръките — „За теб“, „Подобни книги“, „Книга на седмицата“ ([BookwormMascot]). */
+    BOOKWORM(R.raw.lottie_books_bookworm),
+
+    /** Заявена книга: лентичката пада по корицата и се завързва на панделка (снекбарът и „Заявена“). */
+    HOLD_PLACED(R.raw.lottie_books_hold_placed),
+
+    /** Удължен срок: стрелките на часовника се връщат назад, листът на календара се обръща (снекбарът). */
+    RENEW_CLOCK(R.raw.lottie_loans_renew_clock),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */

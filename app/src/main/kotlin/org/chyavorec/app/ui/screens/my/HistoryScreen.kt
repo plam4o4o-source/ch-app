@@ -85,7 +85,7 @@ import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.ScreenState
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.SecureScreen
-import org.chyavorec.app.ui.components.SectionHeader
+import org.chyavorec.app.ui.components.BookwormSectionHeader
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.StateContent
 import org.chyavorec.app.ui.components.SyncBanner
@@ -292,7 +292,8 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
                             }
                             if (recs.isNotEmpty()) {
                                 item("similar-h") {
-                                    SectionHeader(
+                                    // Подбраните книги — с червейчето книгояд вдясно.
+                                    BookwormSectionHeader(
                                         stringResource(R.string.history_similar), label = stringResource(R.string.label_library),
                                         modifier = Modifier.padding(top = 16.dp, bottom = 8.dp),
                                     )

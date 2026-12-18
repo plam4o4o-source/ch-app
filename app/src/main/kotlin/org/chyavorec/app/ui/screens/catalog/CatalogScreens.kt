@@ -4,6 +4,7 @@ import android.os.Build
 import androidx.activity.compose.LocalActivity
 import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -962,7 +963,11 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                 val primaryModifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp)
                 when (plan.primary) {
                     // Вече заявена от този телефон — не втори път; обяснение какво следва.
-                    BookPrimaryAction.HELD -> HeldNotice(ui.heldAt?.let { Formatters.millisDate(context, it.toEpochMilli()) } ?: "—", primaryModifier)
+                    BookPrimaryAction.HELD -> {
+                        // Току-що заявена (от този екран) — лентичката пада и се завързва; иначе — завързаната панделка.
+                        val fresh = rememberSaveable(b.inv) { ui.heldAt?.let { holdIsFresh(it, container.clock.now()) } ?: false }
+                        HeldNotice(ui.heldAt?.let { Formatters.millisDate(context, it.toEpochMilli()) } ?: "—", primaryModifier, play = fresh)
+                    }
                     BookPrimaryAction.HOLD -> Button(onClick = { vm.placeHold() }, modifier = primaryModifier.heightIn(min = BookPrimaryMinHeight)) {
                         Icon(Icons.Outlined.BookmarkAdd, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.book_hold))
                     }
@@ -1042,7 +1047,8 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
         // Снекбарът — извън ефекта: изчистеният резултат го рестартира (и би затворил съобщението).
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            snackbar.showAnimated(resources.getString(R.string.hold_ok), LottieSpec.SUCCESS_CHECK)
+            // Лентичката пада в книгата и се завързва на панделка (вместо общата отметка).
+            snackbar.showAnimated(resources.getString(R.string.hold_ok), LottieSpec.HOLD_PLACED)
         }
     }
     (hold as? Outcome.Failure)?.let { result ->
@@ -1059,21 +1065,32 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
 
 /**
  * „Заявена“: изключеният бутон (на мястото на „Заяви книгата“ — втора заявка няма) и под него
- * кога е заявена и какво следва.
+ * кога е заявена и какво следва — до книгата с лентичка и панделка (HOLD_PLACED). [play] — току-що
+ * заявена: лентичката пада и се завързва (веднъж); иначе — само завързаната панделка.
  */
 @Composable
-private fun HeldNotice(date: String, modifier: Modifier = Modifier) {
+internal fun HeldNotice(date: String, modifier: Modifier = Modifier, play: Boolean = false, stillProgress: Float? = null) {
     val note = stringResource(R.string.book_held_note, date)
     Column(modifier) {
         OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
             Icon(Icons.Outlined.BookmarkAdded, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.book_held))
         }
-        Text(
-            note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp),
-        )
+        Row(Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            AppLottie(LottieSpec.HOLD_PLACED, Modifier.size(HeldRibbonSize), play = if (play) Unit else null, stillProgress = stillProgress)
+            Spacer(Modifier.width(8.dp))
+            Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
     }
 }
+
+private val HeldRibbonSize = 40.dp
+
+/** Колко след заявката книгата още се смята за „току-що заявена“ (лентичката пада при показването). */
+private val HoldFreshFor: java.time.Duration = java.time.Duration.ofSeconds(30)
+
+/** Заявката е от последните [HoldFreshFor] — т.е. от този екран, не от по-рано. */
+internal fun holdIsFresh(heldAt: java.time.Instant, now: java.time.Instant): Boolean =
+    !heldAt.isAfter(now.plusSeconds(1)) && java.time.Duration.between(heldAt, now) < HoldFreshFor
 
 /**
  * „Библиографски данни“: свити — до три най-полезни реда ([bookSummaryFields]) и другите автори;

@@ -33,4 +33,18 @@ class ShelfNamesTest {
         assertFalse(ShelfNames.isRanking("Нови постъпления"))
         assertFalse(ShelfNames.isRanking("Препоръчани"))
     }
+
+    /** Червейчето книгояд наднича само до витрините с препоръка на библиотеката. */
+    @Test fun recommendationShelves() {
+        assertTrue(ShelfNames.isRecommendation("Книга на седмицата"))
+        assertTrue(ShelfNames.isRecommendation("книгата на седмицата"))
+        assertTrue(ShelfNames.isRecommendation("Книгата на месеца"))
+        assertTrue(ShelfNames.isRecommendation("Препоръчани"))
+        assertTrue(ShelfNames.isRecommendation("препоръки"))
+        assertTrue(ShelfNames.isRecommendation("Найденов препоръчва"))
+        assertFalse(ShelfNames.isRecommendation("най търсени"))
+        assertFalse(ShelfNames.isRecommendation("Нови постъпления"))
+        assertFalse(ShelfNames.isRecommendation("Седмицата на детската книга"))
+        assertFalse(ShelfNames.isRecommendation(""))
+    }
 }

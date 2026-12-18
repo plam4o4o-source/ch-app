@@ -472,7 +472,8 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
             // във ViewModel-а след първия кадър — затова се появява плавно (animateItem).
             if (state.forYou.isNotEmpty()) {
                 item("for-you-h") {
-                    SectionHeader(
+                    // Препоръките — с червейчето книгояд вдясно (върху реда, не под него).
+                    org.chyavorec.app.ui.components.BookwormSectionHeader(
                         stringResource(R.string.home_for_you),
                         label = stringResource(if (state.forYouPersonal) R.string.home_for_you_personal else R.string.home_for_you_popular),
                         modifier = Modifier.animateItem().padding(top = 24.dp, bottom = 8.dp),
@@ -486,7 +487,14 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                     // Името на витрината е от каталога („най търсени“) — на български с тирето („Най-търсени“),
                     // на английски се превеждат познатите.
                     val title = rememberDataLabels().shelf(name)
-                    SectionHeader(title.replaceFirstChar { it.uppercase() }, label = stringResource(R.string.label_shelf), modifier = Modifier.padding(top = 24.dp, bottom = 8.dp))
+                    val shelfTitle = title.replaceFirstChar { it.uppercase() }
+                    val headerModifier = Modifier.padding(top = 24.dp, bottom = 8.dp)
+                    // „Книга на седмицата“, „Препоръчани“…: препоръка на библиотеката — с червейчето книгояд.
+                    if (ShelfNames.isRecommendation(name)) {
+                        org.chyavorec.app.ui.components.BookwormSectionHeader(shelfTitle, headerModifier, label = stringResource(R.string.label_shelf))
+                    } else {
+                        SectionHeader(shelfTitle, label = stringResource(R.string.label_shelf), modifier = headerModifier)
+                    }
                     // „Най-търсени“ — класация с големи цифри (подредбата е на библиотекаря); другите — ред корици.
                     if (ShelfNames.isRanking(name)) RankedShelf(books) { navigate(Routes.book(it.inv)) }
                     else BookRow(books) { navigate(Routes.book(it.inv)) }
