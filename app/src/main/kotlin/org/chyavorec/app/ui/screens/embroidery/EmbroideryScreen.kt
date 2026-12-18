@@ -70,6 +70,7 @@ import kotlinx.coroutines.delay
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.theme.AppMotion
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
@@ -307,8 +308,8 @@ internal fun CompletionKnot(tick: Int, modifier: Modifier = Modifier, stillProgr
     }
     AnimatedVisibility(
         showing, modifier,
-        enter = if (reduced) EnterTransition.None else fadeIn(tween(150)) + scaleIn(tween(220), initialScale = 0.85f),
-        exit = if (reduced) ExitTransition.None else fadeOut(tween(400)),
+        enter = if (reduced) EnterTransition.None else fadeIn(tween(AppMotion.QuickMs)) + scaleIn(tween(AppMotion.ShortMs), initialScale = 0.85f),
+        exit = if (reduced) ExitTransition.None else fadeOut(tween(AppMotion.MediumMs)),
     ) {
         AppLottie(
             LottieSpec.EMBROIDERY_KNOT, Modifier.fillMaxSize(), play = tick, stillProgress = stillProgress,

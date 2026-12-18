@@ -197,22 +197,27 @@ class W34WelcomeScreenshotTest {
                 }
             }
         }
-        compose.mainClock.advanceTimeBy(2_000)
-        compose.waitForIdle()
+        frames(500)
         assertFalse(differs(capture("scene"), capture("first")), "не текуща → затворената врата")
         current = true
-        compose.mainClock.advanceTimeBy(600)
-        compose.waitForIdle()
+        // Кадър по кадър (с празен ход между тях), за да тръгне ефектът със старта още в първия кадър.
+        frames(600)
         assertTrue(differs(capture("scene"), capture("first")), "тръгва, щом страницата стане текуща")
-        compose.mainClock.advanceTimeBy(2_000)
-        compose.waitForIdle()
+        frames(1_500)
         assertFalse(differs(capture("scene"), capture("last")), "свършва в отворената врата")
         current = false
-        compose.mainClock.advanceTimeBy(500)
+        frames(200)
         current = true
-        compose.mainClock.advanceTimeBy(300)
-        compose.waitForIdle()
+        frames(300)
         assertFalse(differs(capture("scene"), capture("last")), "при връщане — не започва отново")
+    }
+
+    /** Кадър по кадър (с празен ход между тях) — [ms] милисекунди. */
+    private fun frames(ms: Long) {
+        repeat((ms / 16).toInt()) {
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
     }
 
     /** Намалено движение: направо последният кадър (и на страница, която още не е текуща). */
@@ -287,15 +292,13 @@ class W34WelcomeScreenshotTest {
         val state = filled(agree = false)
         compose.mainClock.autoAdvance = false
         screen { Join(state) }
-        compose.mainClock.advanceTimeBy(500)
+        frames(500)
         compose.onNodeWithText("Всичко е попълнено", substring = true).assertDoesNotExist()
         state.agree = true
-        compose.mainClock.advanceTimeBy(700)
-        compose.waitForIdle()
+        frames(700)
         compose.onNodeWithText("Всичко е попълнено", substring = true).assertExists()
         shot("w34-welcome-int-join-ready-mid")
-        compose.mainClock.advanceTimeBy(2_000)
-        compose.waitForIdle()
+        frames(2_000)
         shot("w34-welcome-int-join-ready-end")
         assertEquals(0, sends, "тестът не изпраща нищо")
     }
@@ -307,14 +310,11 @@ class W34WelcomeScreenshotTest {
         compose.mainClock.autoAdvance = false
         screen { Join(sent()) }
         compose.onNodeWithText("Заявлението е изпратено").assertExists()
-        compose.mainClock.advanceTimeBy(800)
-        compose.waitForIdle()
+        frames(800)
         shot("w34-welcome-int-join-sent-envelope")
-        compose.mainClock.advanceTimeBy(1_400)
-        compose.waitForIdle()
+        frames(1_400)
         shot("w34-welcome-int-join-sent-heart-mid")
-        compose.mainClock.advanceTimeBy(2_500)
-        compose.waitForIdle()
+        frames(2_500)
         shot("w34-welcome-int-join-sent-heart-light")
         assertEquals(0, sends)
     }
@@ -338,18 +338,14 @@ class W34WelcomeScreenshotTest {
         screen {
             EmbroideryScaffold(editor, remember { SnackbarHostState() }, onBack = {}, onSave = {}, onOpenMine = {}, onShare = {}, completed = completed)
         }
-        compose.mainClock.advanceTimeBy(500)
-        compose.waitForIdle()
+        frames(500)
         completed = 1
-        compose.mainClock.advanceTimeBy(600)
-        compose.waitForIdle()
+        frames(600)
         shot("w34-welcome-int-embroidery-knot-mid")
-        compose.mainClock.advanceTimeBy(1_000)
-        compose.waitForIdle()
+        frames(1_000)
         shot("w34-welcome-int-embroidery-knot-end")
         // След задържането значката си отива — платното е свободно.
-        compose.mainClock.advanceTimeBy(2_000)
-        compose.waitForIdle()
+        frames(2_000)
         shot("w34-welcome-int-embroidery-knot-gone")
     }
 
