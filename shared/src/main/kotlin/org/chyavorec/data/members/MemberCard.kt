@@ -1,0 +1,280 @@
+package org.chyavorec.data.members
+
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.serialization.KSerializer
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import org.chyavorec.core.AppClock
+import org.chyavorec.core.AppError
+import org.chyavorec.core.Outcome
+import org.chyavorec.data.http.HttpFetcher
+import org.chyavorec.domain.repository.PayloadCache
+import java.time.LocalDate
+
+/*
+ * Електронна членска карта на читалището (НЕ читателската карта на библиотеката).
+ * Мостът: chyavorec.org/api/members/{организация}/v1/… (site-yavorec, api/_lib/members/service.js).
+ * Източникът е регистърът на членовете в CHITALIUM. Входът е отделен: членски номер + 6-цифрен ПИН.
+ */
+
+/** Сесия на член — шифрована на устройството ([MemberSessionStore]). */
+@Serializable
+data class MemberSession(
+    val accessToken: String,
+    val refreshToken: String,
+    val expiresAtMillis: Long,
+    val memberNumber: String,
+)
+
+interface MemberSessionStore {
+    suspend fun load(): MemberSession?
+    suspend fun save(session: MemberSession)
+    suspend fun clear()
+}
+
+/** Само в паметта — за тестовете и когато няма шифроване. */
+class InMemoryMemberSessionStore : MemberSessionStore {
+    @Volatile private var value: MemberSession? = null
+    override suspend fun load() = value
+    override suspend fun save(session: MemberSession) { value = session }
+    override suspend fun clear() { value = null }
+}
+
+@Serializable
+data class MemberQr(val payload: String, val expiresAt: String)
+
+/** Картата, както я връща мостът (`GET v1/me/card`). */
+@Serializable
+data class MemberCard(
+    val organization: String,
+    val memberNumber: String,
+    val fullName: String,
+    val kind: String,
+    val kindText: String,
+    val since: String,
+    /** `active` | `inactive` */
+    val status: String,
+    val statusText: String,
+    val duesYear: Int,
+    /** `paid` | `unpaid` за [duesYear] */
+    val duesStatus: String,
+    val qr: MemberQr? = null,
+    /** Кога CHITALIUM е изпратил данните (ISO). */
+    val generated: String? = null,
+) {
+    val isActive: Boolean get() = status == "active"
+    val duesPaid: Boolean get() = duesStatus == "paid"
+}
+
+@Serializable
+data class DuesYear(val year: Int, val status: String, val amount: Double? = null, val paidOn: String? = null)
+
+@Serializable
+data class DuesPayment(val iban: String? = null, val holder: String? = null, val bank: String? = null, val reason: String = "")
+
+/** Членският внос (`GET v1/me/dues`). Срокът за година Г е 31.12.Г. */
+@Serializable
+data class MemberDues(
+    val year: Int,
+    val amount: Double,
+    val currency: String = "EUR",
+    val deadline: String,
+    /** `paid` | `unpaid` (текущата година, в срок) | `overdue` (има неплатени минали години) */
+    val status: String,
+    val overdueYears: List<Int> = emptyList(),
+    val years: List<DuesYear> = emptyList(),
+    val payment: DuesPayment = DuesPayment(),
+    val generated: String? = null,
+) {
+    val currentYearPaid: Boolean get() = years.firstOrNull { it.year == year }?.status == "paid" || status == "paid"
+}
+
+@Serializable
+private data class LoginBody(val memberNumber: String, val pin: String)
+
+@Serializable
+private data class RefreshBody(val refreshToken: String)
+
+@Serializable
+internal data class TokensDto(val accessToken: String, val refreshToken: String, val expiresIn: Long, val memberNumber: String)
+
+/** HTTP клиент на моста. Не пази ПИН-а; без HTTP кеш (отговорите са лични — мостът връща и `no-store`). */
+class MemberCardClient(private val http: HttpFetcher, baseUrl: String) {
+    private val api = baseUrl.trimEnd('/')
+    private val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
+
+    internal suspend fun login(number: String, pin: String): Outcome<TokensDto> =
+        post("/v1/auth/login", json.encodeToString(LoginBody.serializer(), LoginBody(number, pin)), TokensDto.serializer())
+
+    internal suspend fun refresh(refreshToken: String): Outcome<TokensDto> =
+        post("/v1/auth/refresh", json.encodeToString(RefreshBody.serializer(), RefreshBody(refreshToken)), TokensDto.serializer())
+
+    suspend fun logout(session: MemberSession) {
+        http.postJson(api + "/v1/auth/logout", json.encodeToString(RefreshBody.serializer(), RefreshBody(session.refreshToken)),
+            mapOf("Authorization" to "Bearer ${session.accessToken}", "Cache-Control" to "no-store"))
+    }
+
+    suspend fun card(accessToken: String): Outcome<MemberCard> = get("/v1/me/card", accessToken, MemberCard.serializer())
+
+    suspend fun dues(accessToken: String): Outcome<MemberDues> = get("/v1/me/dues", accessToken, MemberDues.serializer())
+
+    private suspend fun <T> get(path: String, token: String, serializer: KSerializer<T>): Outcome<T> =
+        when (val r = http.get(api + path, mapOf("Authorization" to "Bearer $token", "Cache-Control" to "no-store"))) {
+            is Outcome.Failure -> r
+            is Outcome.Success -> decode(r.value.text(), serializer)
+        }
+
+    private suspend fun <T> post(path: String, body: String, serializer: KSerializer<T>): Outcome<T> =
+        when (val r = http.postJson(api + path, body, mapOf("Cache-Control" to "no-store"))) {
+            is Outcome.Failure -> r
+            is Outcome.Success -> {
+                val reply = r.value
+                if (!reply.isSuccessful) {
+                    Outcome.Failure(HttpFetcher.mapHttpError(reply.code, null, HttpFetcher.errorCode(reply.body)))
+                } else decode(reply.body, serializer)
+            }
+        }
+
+    private fun <T> decode(text: String, serializer: KSerializer<T>): Outcome<T> =
+        runCatching { json.decodeFromString(serializer, text) }
+            .fold({ Outcome.Success(it) }, { Outcome.Failure(AppError.Parse("members api")) })
+}
+
+/** Състояние на членския вход за UI. */
+data class MemberCardData(val card: MemberCard?, val dues: MemberDues?, val fromCache: Boolean)
+
+/**
+ * Членският вход и данните на картата. Сесията е отделна от читателската ([MemberSessionStore]).
+ * Изтекъл токен се подновява веднъж; ако и подновяването е отказано (отписан член, оттеглено
+ * съгласие, нов ПИН) — сесията се изтрива и UI показва входа.
+ * [cache] (шифрован) пази последната карта и вноса за показване без връзка — без QR кода, който важи 5 минути.
+ */
+class MemberCardRepository(
+    private val client: MemberCardClient,
+    private val store: MemberSessionStore,
+    private val clock: AppClock,
+    private val cache: PayloadCache? = null,
+) {
+    private val json = Json { ignoreUnknownKeys = true; explicitNulls = false }
+    private val lock = Mutex()
+    private val _session = MutableStateFlow<MemberSession?>(null)
+    @Volatile private var loaded = false
+
+    /** Влезлият член (или `null`). Първо [ensureLoaded]. */
+    val session: StateFlow<MemberSession?> = _session.asStateFlow()
+
+    suspend fun ensureLoaded(): MemberSession? {
+        if (!loaded) lock.withLock {
+            if (!loaded) {
+                _session.value = runCatching { store.load() }.getOrNull()
+                loaded = true
+            }
+        }
+        return _session.value
+    }
+
+    suspend fun login(memberNumber: String, pin: String): Outcome<Unit> {
+        val number = memberNumber.filter(Char::isDigit)
+        if (number.isEmpty() || !PIN.matches(pin)) return Outcome.Failure(AppError.Unauthorized)
+        return when (val r = client.login(number, pin)) {
+            is Outcome.Failure -> r
+            is Outcome.Success -> {
+                save(r.value)
+                Outcome.Success(Unit)
+            }
+        }
+    }
+
+    suspend fun logout() {
+        val s = ensureLoaded()
+        lock.withLock {
+            store.clear()
+            _session.value = null
+        }
+        cache?.remove(CARD_KEY)
+        cache?.remove(DUES_KEY)
+        if (s != null) runCatching { client.logout(s) }
+    }
+
+    suspend fun card(): Outcome<MemberCard> = authorized { client.card(it) }.also { r ->
+        if (r is Outcome.Success) cache?.write(CARD_KEY, json.encodeToString(MemberCard.serializer(), r.value.copy(qr = null)))
+    }
+
+    suspend fun dues(): Outcome<MemberDues> = authorized { client.dues(it) }.also { r ->
+        if (r is Outcome.Success) cache?.write(DUES_KEY, json.encodeToString(MemberDues.serializer(), r.value))
+    }
+
+    /** Последните запазени данни (без QR) — за показване без връзка. */
+    suspend fun cached(): MemberCardData? {
+        val c = cache ?: return null
+        val card = c.read(CARD_KEY)?.let { p -> runCatching { json.decodeFromString(MemberCard.serializer(), p.text) }.getOrNull() }
+        val dues = c.read(DUES_KEY)?.let { p -> runCatching { json.decodeFromString(MemberDues.serializer(), p.text) }.getOrNull() }
+        return if (card == null && dues == null) null else MemberCardData(card, dues, fromCache = true)
+    }
+
+    private suspend fun <T> authorized(call: suspend (String) -> Outcome<T>): Outcome<T> {
+        var s = ensureLoaded() ?: return Outcome.Failure(AppError.Unauthorized)
+        if (s.expiresAtMillis - EXPIRY_MARGIN_MS <= clock.now().toEpochMilli()) {
+            s = renew(s) ?: return Outcome.Failure(_lastRenewError ?: AppError.Unauthorized)
+        }
+        val first = call(s.accessToken)
+        if (first !is Outcome.Failure || first.error != AppError.Unauthorized) return first
+        val renewed = renew(s) ?: return Outcome.Failure(_lastRenewError ?: AppError.Unauthorized)
+        return call(renewed.accessToken)
+    }
+
+    @Volatile private var _lastRenewError: AppError? = null
+
+    /** Подновяване; при отказ (401) сесията се изтрива, при мрежова грешка остава. */
+    private suspend fun renew(old: MemberSession): MemberSession? = lock.withLock {
+        val current = _session.value
+        if (current != null && current.accessToken != old.accessToken) return@withLock current // друг вече я поднови
+        when (val r = client.refresh(old.refreshToken)) {
+            is Outcome.Success -> saveLocked(r.value)
+            is Outcome.Failure -> {
+                _lastRenewError = r.error
+                if (r.error == AppError.Unauthorized) {
+                    store.clear()
+                    _session.value = null
+                    cache?.remove(CARD_KEY)
+                    cache?.remove(DUES_KEY)
+                }
+                null
+            }
+        }
+    }
+
+    private suspend fun save(t: TokensDto) = lock.withLock { saveLocked(t) }
+
+    private suspend fun saveLocked(t: TokensDto): MemberSession {
+        val s = MemberSession(t.accessToken, t.refreshToken, clock.now().toEpochMilli() + t.expiresIn * 1000, t.memberNumber)
+        store.save(s)
+        _session.value = s
+        loaded = true
+        return s
+    }
+
+    companion object {
+        private val PIN = Regex("^\\d{6}$")
+        private const val EXPIRY_MARGIN_MS = 60_000L
+        internal const val CARD_KEY = "members:card"
+        internal const val DUES_KEY = "members:dues"
+    }
+}
+
+/**
+ * Напомняне за членския внос: срокът е 31.12 на годината. От 1 декември, ако вносът за текущата
+ * година не е платен — едно известие годишно (и още едно от 20 декември, ако пак не е платен).
+ */
+object DuesReminder {
+    /** Кое напомняне (1 или 2) се дължи днес, или `null`. [sent] — колко напомняния вече са пратени за [MemberDues.year]. */
+    fun due(dues: MemberDues, today: LocalDate, sent: Int): Int? {
+        if (dues.currentYearPaid || today.year != dues.year || today.monthValue != 12) return null
+        val step = if (today.dayOfMonth >= 20) 2 else 1
+        return if (sent < step) step else null
+    }
+}
