@@ -82,6 +82,7 @@ class BrandLottieTest {
         assertEquals(0, compose.onAllNodesWithContentDescription("", substring = true).fetchSemanticsNodes().size)
     }
 
+    @Config(qualifiers = "bg-w720dp-h740dp-xhdpi")
     @Test fun ensembleRowKeepsTheHoroSizeOnAWideScreen() {
         compose.setContent {
             ChitalishteTheme {
