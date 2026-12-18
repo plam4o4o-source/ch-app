@@ -17,18 +17,18 @@
 
 ### bg
 - „Начало“ следва сезона: падащи яворови листа, снежинка, кокичета и слънчогледи; нови празници — 3 март, Гергьовден, Еньовден, Будителите и Никулден, а Пижо и Пенда се завъртат на Баба Марта.
+- Ново: членска карта на читалището в „Моето“ — вход с членския номер и ПИН от читалището, карта с QR код и членският внос с данни за плащане.
 - На 17 декември читалището има рожден ден — перо изписва „1922“ и свещичка светва.
 - В „Моето“: китка здравец за именния ти ден, кандило, което расте със серията ти на четене, а в „Моята година“ — дръвче с по листо за всяка прочетена книга.
-- Червейчето книгояд наднича при препоръките; при запазване на книга лентичка се връзва на фльонга, а при удължаване часовникът се връща назад.
-- Викторината: кавал за верен отговор, стомна за грешен и венец за резултата; печатарска преса във вестника и перо, което изписва годините в историята.
+- Червейчето книгояд наднича при препоръките; лентичка при запазване на книга и часовник при удължаване; кавал, стомна и венец във викторината, преса във вестника и перо в историята.
 - Ново въведение с отваряща се врата, летяща книга и хоро; сърце от шевица при „Стани член“ и игла, която връзва възел в „Извези шевица“.
 
 ### en
 - Home follows the season: falling maple leaves, a snowflake, snowdrops and sunflowers; new holidays — 3 March, St George's Day, Midsummer, the Enlighteners and St Nicholas' Day, and Pizho and Penda twirl on Baba Marta.
+- New: the chitalishte membership card in “My library” — sign in with your member number and PIN from the chitalishte, a card with a QR code and your membership dues with payment details.
 - On 17 December the chitalishte has its birthday — a quill writes “1922” and a candle lights up.
 - In “My library”: a geranium posy on your name day, an oil lamp that grows with your reading streak, and in “My year” a sapling with a leaf for every book you read.
-- The bookworm peeks out by recommendations; placing a hold ties a ribbon bookmark into a bow, and renewing turns the clock back.
-- Quiz: a kaval for a right answer, a jug for a wrong one and a wreath for your score; a printing press in the newspaper and a quill writing the years in the history.
+- The bookworm peeks out by recommendations; a ribbon bookmark for holds and a clock for renewals; a kaval, a jug and a wreath in the quiz, a printing press in the newspaper and a quill in the history.
 - A new intro with an opening door, a flying book and a horo; a shevitsa heart on “Become a member” and a needle tying a knot in “Embroider a pattern”.
 
 ## 1.2.53
