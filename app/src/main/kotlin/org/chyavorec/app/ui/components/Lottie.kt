@@ -227,9 +227,13 @@ object LottieRoles {
     /** Зеленото на знамето (3 март) — и стъблата и листата в сезонните сцени. Не е в палитрата. */
     const val GREEN = "green"
 
+    /** Слънчогледът (лятната сцена): жълтите листенца и слънцето, кафявата среда — не са в палитрата. */
+    const val YELLOW = "yellow"
+    const val BROWN = "brown"
+
     /** Трите цвята на знамето — истинските, независими от палитрата. */
     val FLAG = listOf(WHITE, GREEN, RED)
-    val FESTIVE = listOf(RED, WHITE, GREEN)
+    val FESTIVE = listOf(RED, WHITE, GREEN, YELLOW, BROWN)
 }
 
 /**
@@ -247,6 +251,9 @@ data class LottieColors(
     val white: Color = Color.White,
     /** Зеленото на знамето и на стъблата ([LottieRoles.GREEN]). */
     val green: Color = FlagGreen,
+    /** Жълтото и кафявото на слънчогледа ([LottieRoles.YELLOW], [LottieRoles.BROWN]). */
+    val yellow: Color = SunflowerYellow,
+    val brown: Color = SunflowerBrown,
 ) {
     fun of(role: String): Color = when (role) {
         LottieRoles.ACCENT -> accent
@@ -255,6 +262,8 @@ data class LottieColors(
         LottieRoles.RED -> red
         LottieRoles.WHITE -> white
         LottieRoles.GREEN -> green
+        LottieRoles.YELLOW -> yellow
+        LottieRoles.BROWN -> brown
         else -> muted
     }
 
@@ -262,6 +271,8 @@ data class LottieColors(
     fun festive(dark: Boolean): LottieColors = copy(
         red = if (dark) FestiveRedDark else FestiveRed, white = if (dark) FestiveWhiteDark else Color.White,
         green = if (dark) FlagGreenDark else FlagGreen,
+        yellow = if (dark) SunflowerYellowDark else SunflowerYellow,
+        brown = if (dark) SunflowerBrownDark else SunflowerBrown,
     )
 
     companion object {
@@ -302,6 +313,12 @@ private val FestiveWhiteDark = Color(0xFFEFE8DC)
 /** Зеленото на знамето (и на стъблата): истинското върху светло, по-светло и меко върху тъмно. */
 private val FlagGreen = Color(0xFF00966E)
 private val FlagGreenDark = Color(0xFF3FAE8A)
+
+/** Слънчогледът: наситено жълто и кафяво върху светло; върху тъмно — по-меко жълто и по-светло кафяво. */
+private val SunflowerYellow = Color(0xFFE8A300)
+private val SunflowerYellowDark = Color(0xFFE0B54A)
+private val SunflowerBrown = Color(0xFF6B4226)
+private val SunflowerBrownDark = Color(0xFF8A5A3A)
 
 /**
  * Конецът на бодовете: от основния и вторичния цвят на палитрата — този, който е по-различен от

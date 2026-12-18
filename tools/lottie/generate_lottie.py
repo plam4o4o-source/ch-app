@@ -45,6 +45,9 @@ DEFAULTS = {
     "white": (0xFF, 0xFF, 0xFF),
     # Зеленото на знамето (3 март) — и стъблата и листата на сезонните сцени (Lottie.kt, FlagGreen).
     "green": (0x00, 0x96, 0x6E),
+    # Слънчогледът (лятната сцена): жълтите листенца и слънцето, кафявата среда — във всяка палитра (Lottie.kt).
+    "yellow": (0xE8, 0xA3, 0x00),
+    "brown": (0x6B, 0x42, 0x26),
 }
 
 # Кубичните криви на смекчаване (x1, y1, x2, y2) — като AppMotion / FastOutSlowIn.
@@ -1645,25 +1648,26 @@ def _sunflower(c, cx, cy, rad, t0, stem_to, leaf_side=1):
         a = math.radians(15 * k)
         rr = rad if k % 2 == 0 else rad * 0.52
         star.append((rr * math.cos(a), rr * math.sin(a)))
-    c.layer("accent", [group("petals", [path(star + [star[0]], closed=True), fill("accent")])], parent=rig)
-    c.layer("ink", [group("heart", [ellipse(0, 0, rad), fill("ink")])], parent=rig)
+    # Истинските цветове на слънчогледа (роли „yellow“ и „brown“) — не тези на палитрата.
+    c.layer("yellow", [group("petals", [path(star + [star[0]], closed=True), fill("yellow")])], parent=rig)
+    c.layer("brown", [group("heart", [ellipse(0, 0, rad), fill("brown")])], parent=rig)
     d = rad * 0.2
-    c.layer("paper", [group("seeds", cross(0, 0, d * 0.7) + [ellipse(0, 0, rad * 0.62), stroke("paper", 1.3, 75)])], parent=rig)
+    c.layer("yellow", [group("seeds", cross(0, 0, d * 0.7) + [ellipse(0, 0, rad * 0.62), stroke("yellow", 1.3, 70)])], parent=rig)
 
 
 def season_summer():
-    """Лято: в ъгъла изгрява златно слънце с лъчи от шевицата, а два слънчогледа израстват и
-    обръщат главите си към него. 1,3 s."""
+    """Лято: в ъгъла изгрява жълто слънце с лъчи от шевицата, а два слънчогледа израстват и
+    обръщат главите си към него; земята е златна линия от палитрата. 1,3 s."""
     c = Comp("summer", 96, 96, 78)
-    c.layer("muted", [group("ground", [path([(6, 90), (34, 86, 62, 86, 90, 90)]), trim(anim((0, 0, "out"), (14, 100))),
-                                       stroke("muted", 2, 55)])])
+    c.layer("accent", [group("ground", [path([(6, 90), (34, 86, 62, 86, 90, 90)]), trim(anim((0, 0, "out"), (14, 100))),
+                                        stroke("accent", 2, 60)])])
     sx, sy = 80, 15
     rays = []
     for k in range(8):
         a = math.radians(45 * k)
         rays.append(path([(sx + 10 * math.cos(a), sy + 10 * math.sin(a)), (sx + 15 * math.cos(a), sy + 15 * math.sin(a))]))
-    c.layer("accent", [group("sun", [ellipse(sx, sy, 13), fill("accent")], pop(0, (sx, sy), dur=14, peak=120)),
-                       group("rays", rays + [stroke("accent", 2.4)],
+    c.layer("yellow", [group("sun", [ellipse(sx, sy, 13), fill("yellow")], pop(0, (sx, sy), dur=14, peak=120)),
+                       group("rays", rays + [stroke("yellow", 2.4)],
                              tr(p=(sx, sy), a=(sx, sy), rot=anim((6, -45, "out"), (40, 0)), o=anim((6, 0, "lin"), (14, 100))))])
     _sunflower(c, 34, 38, 18, 4, (32, 90), leaf_side=1)
     _sunflower(c, 64, 56, 12, 14, (66, 90), leaf_side=-1)
