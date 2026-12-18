@@ -479,21 +479,21 @@ def shevitsa_row():
         arms.append(path([(x - half, y - half), (x + half, y + half)]))
     # Подрязването „поотделно“ (m = 2) изтегля пътищата един след друг — бод по бод.
     c.layer("ink", [group("row", arms + [{"ty": "tm", "s": static(0), "e": anim((0, 0, "lin"), (34, 100)), "o": static(0), "m": 2},
-                                         stroke("ink", 3)])])
+                                         stroke("ink", 3.8)])])
     tips = []
     for col in (4, 8):
         for row in (0, 4):
             x, y = at(col, row)
             tips += cross(x, y, half)
     c.layer("accent", [group("tips", tips + [{"ty": "tm", "s": static(0), "e": anim((24, 0, "lin"), (36, 100)), "o": static(0), "m": 2},
-                                             stroke("accent", 3)])])
+                                             stroke("accent", 3.8)])])
     # Средите: изскачат при бродирането и трепват, когато конецът мине през тях.
     mids = []
     for i, col in enumerate(centres):
         x, y = at(col, 2)
         t0 = 30 + 3 * i
         beat = REFRESH_STITCHED + 5 + 10 * i
-        mids.append(group("m%d" % i, cross(x, y, 3.9) + [stroke("accent", 3.4)],
+        mids.append(group("m%d" % i, cross(x, y, 3.9) + [stroke("accent", 4.2)],
                           tr(p=(x, y), a=(x, y),
                              s=anim((t0, [0, 0], "out"), (t0 + 5, [120, 120]), (t0 + 9, [100, 100], "lin"), (beat, [100, 100]),
                                     (beat + 5, [138, 138]), (beat + 13, [100, 100])),
@@ -505,7 +505,7 @@ def shevitsa_row():
     b = REFRESH_STITCHED
     c.layer("accent", [group("thread", [path(upper), path(lower),
                                         trim(anim((b, 0, "lin"), (b + 30, 100)), anim((b + 12, 0, "lin"), (b + 42, 100))),
-                                        stroke("accent", 2.6, 90)])])
+                                        stroke("accent", 3, 90)])])
     return c
 
 

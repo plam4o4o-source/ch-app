@@ -228,8 +228,8 @@ internal object RefreshMotifTag {
     const val ROSETTE = "refresh-rosette"
 }
 
-/** Редицата шевица в диска: 3 ромба (13 бода) — ~2,8 dp на бод, колкото в осморъката. */
-internal val RefreshRowWidth = 36.dp
+/** Редицата шевица в диска: 3 ромба (13 бода) — ~2,9 dp на бод, колкото в осморъката. */
+internal val RefreshRowWidth = 38.dp
 
 /**
  * Докъде е бродирана редицата в [LottieSpec.REFRESH_STITCH] (маркерът „stitched“ в JSON-а, кадър
