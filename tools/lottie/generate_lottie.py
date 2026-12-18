@@ -445,6 +445,222 @@ def folk_music():
     return c
 
 
+# ---- Вълна 33 „actions“: книгата на рафта, баркодът, пликът, снимката в проявителя ----
+
+def book_shelf():
+    """„Искам да прочета“: книга прелита по дъга и застава в празното място на рафта между
+    другите (те леко се побутват), а над нея светва ромбче. За снекбара (36 dp). 1,0 s."""
+    c = Comp("book_shelf", 96, 96, 60)
+    shelf_y = 78
+    c.layer("accent", [group("shelf", [path([(8, shelf_y + 2.5), (88, shelf_y + 2.5)]), stroke("accent", 5)]),
+                       group("brackets", [path([(20, shelf_y + 5), (20, shelf_y + 12)]), path([(76, shelf_y + 5), (76, shelf_y + 12)]),
+                                          stroke("accent", 3.5)])])
+
+    def nudge(x_pivot, angle, t0=31):
+        """Съседната книга се побутва при приземяването и се връща."""
+        return tr(p=(x_pivot, shelf_y), a=(x_pivot, shelf_y),
+                  rot=anim((t0, 0, "out"), (t0 + 5, angle, "soft"), (t0 + 14, 0)))
+    # Книгите на рафта (по-бледите корици) и тънките гръбчета в цвета на фона.
+    standing = [("a", 13, 27, 40, 0), ("b", 29, 40, 33, -5), ("c", 60, 73, 44, 5), ("d", 75, 85, 28, 0)]
+    books, spines = [], []
+    for name, x0, x1, h, angle in standing:
+        cx, cy, w = (x0 + x1) / 2, shelf_y - h / 2, x1 - x0
+        pivot = x1 if angle < 0 else x0
+        t = nudge(pivot, angle) if angle else tr()
+        books.append(group(name, [rect(cx, cy, w, h, 2), fill("muted", 70)], t))
+        spines.append(group(name, [path([(x0 + 2.5, shelf_y - h + 7), (x1 - 2.5, shelf_y - h + 7)]),
+                                   path([(x0 + 2.5, shelf_y - 7), (x1 - 2.5, shelf_y - 7)]), stroke("paper", 2)], t))
+    c.layer("muted", books)
+    c.layer("paper", spines)
+    # Прелитащата книга: скелет с котва долу в средата (за „приклякането“ при кацането).
+    land = (50, shelf_y)
+    rig = c.rig(Comp.ks(
+        p=anim((0, [88, 48, 0], "out"), (16, [70, 40, 0], "in"), (29, [50, shelf_y, 0], "lin"), (31, [50, shelf_y, 0])),
+        a=land,
+        rot=anim((0, 38, "std"), (27, -6, "out"), (33, 3, "soft"), (40, 0)),
+        s=anim((0, [62, 62, 100], "std"), (28, [100, 100, 100], "out"), (31, [110, 90, 100], "out"), (38, [97, 103, 100], "soft"),
+               (44, [100, 100, 100]))))
+    appear = anim((0, 0, "lin"), (5, 100))
+    c.layer("ink", [group("book", [rect(50, shelf_y - 19, 14, 38, 2), fill("ink")])], Comp.ks(o=appear), parent=rig)
+    c.layer("accent", [group("bands", [path([(45, shelf_y - 31), (55, shelf_y - 31)]), path([(45, shelf_y - 7), (55, shelf_y - 7)]),
+                                       stroke("accent", 2.5)]),
+                       group("rhomb", [rhomb(50, shelf_y - 19, 6, 4), fill("accent")])], Comp.ks(o=appear), parent=rig)
+    # Ромбче и два бода светват над новата книга.
+    c.layer("accent", [group("spark", [rhomb(50, 27, 6, 4.6), fill("accent")], pop(33, (50, 27), dur=12, peak=135)),
+                       group("x1", cross(37, 31, 3) + [stroke("accent", 2.5)], pop(37, (37, 31), dur=10, peak=130)),
+                       group("x2", cross(63, 31, 3) + [stroke("accent", 2.5)], pop(39, (63, 31), dur=10, peak=130))])
+    return c
+
+
+SCAN_W, SCAN_H = 120, 90
+SCAN_BOX = (16, 12, 104, 78)  # рамката на скенера: x0, y0, x1, y1
+# Чертите на баркода: (x, ширина) — неравни, като истински EAN.
+SCAN_BARS = [(28, 3), (33, 1.6), (37, 4), (43, 1.6), (47, 2.4), (52, 4), (58, 1.6), (62, 3), (67, 1.6), (71, 4), (77, 2.4),
+             (82, 1.6), (86, 3), (91, 1.6)]
+
+
+def _scan_frame(c, transform=None):
+    """Рамката (ъглите) и ромбчетата в тях — обща за лъча и за успеха."""
+    x0, y0, x1, y1 = SCAN_BOX
+    arm = 15
+    corners = [path([(x0, y0 + arm), (x0, y0), (x0 + arm, y0)]), path([(x1 - arm, y0), (x1, y0), (x1, y0 + arm)]),
+               path([(x1, y1 - arm), (x1, y1), (x1 - arm, y1)]), path([(x0 + arm, y1), (x0, y1), (x0, y1 - arm)])]
+    c.layer("accent", [group("corners", corners + [stroke("accent", 5)], transform)])
+
+
+def _scan_bars(opacity=100):
+    bars = [rect(x + w / 2, 41, w, 34) for x, w in SCAN_BARS]
+    return [group("bars", bars + [fill("ink", opacity)]),
+            group("digits", [path([(28, 66), (92.6, 66)]), stroke("muted", 3, 80, dash=(4, 2.6))])]
+
+
+def barcode_sweep():
+    """Скенерът чака: светъл лъч минава отгоре надолу през рамката с баркода (с ореол) и
+    угасва долу. Повтаря се само докато скенерът се отваря; в покой (и при намалено
+    движение) — рамката и баркодът без лъча. 1,2 s."""
+    c = Comp("barcode_sweep", SCAN_W, SCAN_H, 72)
+    _scan_frame(c)
+    bars = _scan_bars(85)
+    c.layer("ink", [bars[0]])
+    c.layer("muted", [bars[1]])
+    x0, y0, x1, y1 = SCAN_BOX
+    sweep = tr(p=anim((0, [60, y0 + 6], "soft"), (68, [60, y1 - 6])), a=(60, 0),
+               o=anim((0, 0, "lin"), (10, 100), (56, 100, "lin"), (70, 0)))
+    c.layer("accent", [group("beam", [
+        group("glow", [rect(60, -5, x1 - x0 - 10, 12, 6), fill("accent", 22)]),
+        group("line", [path([(x0 + 6, 0), (x1 - 6, 0)]), stroke("accent", 3)]),
+    ], sweep)])
+    return c
+
+
+def barcode_success():
+    """Разчетено: ъглите на рамката „щракват“ навътре, рамката светва (в цвета на успеха —
+    приложението подава зеленото като `accent`), чертите избледняват под отметка и в ъглите
+    изскачат ромбчета. 0,8 s."""
+    c = Comp("barcode_success", SCAN_W, SCAN_H, 48)
+    cx, cy = 60, 45
+    x0, y0, x1, y1 = SCAN_BOX
+    c.layer("accent", [group("glow", [rect(cx, cy, x1 - x0, y1 - y0, 10), fill("accent", anim((4, 0, "out"), (10, 34, "soft"), (34, 14)))]),
+                       group("ring", [rect(cx, cy, x1 - x0, y1 - y0, 10), stroke("accent", 2.5, anim((8, 70, "out"), (30, 0)))],
+                             tr(p=(cx, cy), a=(cx, cy), s=anim((8, [100, 100], "out"), (30, [118, 124]))))])
+    bars = _scan_bars(anim((6, 85, "std"), (18, 28)))
+    c.layer("ink", [bars[0]])
+    c.layer("muted", [bars[1]])
+    _scan_frame(c, tr(p=(cx, cy), a=(cx, cy), s=anim((0, [114, 114], "in"), (7, [92, 92], "out"), (16, [102, 102], "soft"), (24, [100, 100]))))
+    c.layer("accent", [group("check", [path([(44, 46), (55, 57), (77, 34)]), trim(anim((12, 0, "out"), (28, 100))), stroke("accent", 7)])])
+    pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    c.layer("ink", [group("r%d" % i, [rhomb(x, y, 4.5, 3.6), fill("ink")], pop(14 + 2 * i, (x, y), dur=10, peak=140))
+                    for i, (x, y) in enumerate(pts)])
+    return c
+
+
+def envelope_seal():
+    """Изпратено: писмото влиза в плика, капакът се затваря, отгоре се „удря“ восъчен печат с
+    розетка и пликът отлита нагоре вдясно по пунктирна следа — в покой е малък, на път. 1,5 s."""
+    c = Comp("envelope_seal", 160, 120, 90)
+    cx, cy, w, h = 80, 74, 84, 54
+    left, right, top, bottom = cx - w / 2, cx + w / 2, cy - h / 2, cy + h / 2
+    # Следата на полета (под плика): пунктир от долу вляво до мястото, където пликът спира.
+    trail = path([(20, 108), (52, 104, 84, 90, 100, 66), (110, 51, 118, 42, 126, 37)])
+    c.layer("accent", [group("trail", [trail, trim(anim((52, 0, "out"), (80, 100))), stroke("accent", 2.5, 70, dash=(4, 5))]),
+                       group("puff", cross(22, 98, 3) + cross(32, 110, 2.5) + [stroke("accent", 2.2)], pop(54, (27, 104), dur=10, peak=130))])
+    # Скелетът на плика: кацва (0–8), леко се снишава при печата (40–46) и отлита (52–80).
+    rig = c.rig(Comp.ks(
+        p=anim((0, [cx, cy + 8, 0], "out"), (8, [cx, cy, 0]), (40, [cx, cy, 0], "out"), (43, [cx, cy + 2.5, 0], "soft"), (48, [cx, cy, 0], "in"),
+               (54, [cx - 3, cy + 3, 0], "std"), (80, [128, 34, 0], "soft"), (88, [126, 36, 0])),
+        a=(cx, cy),
+        s=anim((0, [92, 92, 100], "out"), (8, [100, 100, 100]), (52, [100, 100, 100], "std"), (80, [46, 46, 100], "soft"), (88, [50, 50, 100])),
+        rot=anim((52, 0, "std"), (72, -16, "soft"), (88, -10))))
+    show = anim((0, 0, "lin"), (5, 100))
+    # Задният капак (отворен, сочи нагоре) — зад писмото; до кадър 29 се свива към ръба.
+    back_flap = path([(left, top), (cx, top - 30), (right, top), (left, top)], closed=True)
+    flap_back_tr = tr(p=(cx, top), a=(cx, top), s=anim((20, [100, 100], "in"), (29, [100, 0])))
+    c.layer("paper", [group("flap", [back_flap, fill("paper")], flap_back_tr)], Comp.ks(o=anim((0, 0, "lin"), (5, 100), (29, 100, "lin"), (30, 0))), parent=rig)
+    c.layer("accent", [group("flap", [back_flap, stroke("accent", 3)], flap_back_tr)],
+            Comp.ks(o=anim((0, 0, "lin"), (5, 100), (29, 100, "lin"), (30, 0))), parent=rig)
+    c.layer("paper", [group("back", [rect(cx, cy, w, h, 4), fill("paper")])], Comp.ks(o=show), parent=rig)
+    # Писмото: влиза отгоре в джоба.
+    letter_tr = tr(p=anim((2, [cx, cy - 34], "std"), (22, [cx, cy - 4])), a=(cx, cy - 12))
+    c.layer("paper", [group("letter", [rect(cx, cy - 12, 64, 46, 3), fill("paper")], letter_tr)], Comp.ks(o=show), parent=rig)
+    c.layer("muted", [group("letter", [rect(cx, cy - 12, 64, 46, 3), stroke("muted", 2),
+                                       path([(cx - 22, cy - 26), (cx + 22, cy - 26)]), path([(cx - 22, cy - 17), (cx + 16, cy - 17)]),
+                                       path([(cx - 22, cy - 8), (cx + 8, cy - 8)])], letter_tr)],
+            Comp.ks(o=show), parent=rig)
+    # Предният джоб (закрива долната част на писмото) и контурът на плика.
+    pocket = path([(left, top + 6), (cx, cy + 6), (right, top + 6), (right, bottom), (left, bottom), (left, top + 6)], closed=True)
+    c.layer("paper", [group("pocket", [pocket, fill("paper")])], Comp.ks(o=show), parent=rig)
+    c.layer("accent", [group("edge", [rect(cx, cy, w, h, 4), stroke("accent", 3.5)]),
+                       group("folds", [path([(left + 2, bottom - 2), (cx - 12, cy + 2)]), path([(right - 2, bottom - 2), (cx + 12, cy + 2)]),
+                                       stroke("accent", 2.5, 55)]),
+                       group("pocket", [path([(left, top + 6), (cx, cy + 6), (right, top + 6)]), stroke("accent", 2.5, 70)])],
+            Comp.ks(o=show), parent=rig)
+    # Предният капак: от ръба надолу до печата.
+    front_flap = path([(left, top), (cx, cy + 8), (right, top), (left, top)], closed=True)
+    flap_tr = tr(p=(cx, top), a=(cx, top), s=anim((29, [100, 0], "out"), (37, [100, 106], "soft"), (41, [100, 100])))
+    front_o = anim((29, 0, "lin"), (30, 100))
+    c.layer("paper", [group("flap", [front_flap, fill("paper")], flap_tr)], Comp.ks(o=front_o), parent=rig)
+    c.layer("accent", [group("flap", [front_flap, stroke("accent", 3)], flap_tr)], Comp.ks(o=front_o), parent=rig)
+    # Восъчният печат с розетка — „удря“ се на върха на капака.
+    sx, sy = cx, cy + 8
+
+    def stamp(t0):
+        return tr(p=(sx, sy), a=(sx, sy), s=anim((t0, [170, 170], "in"), (t0 + 5, [88, 88], "out"), (t0 + 10, [106, 106], "soft"), (t0 + 15, [100, 100])),
+                  o=anim((t0, 0, "lin"), (t0 + 3, 100)))
+    wax = path([(sx, sy - 11), (sx + 7, sy - 9, sx + 11, sy - 6, sx + 11, sy), (sx + 11, sy + 7, sx + 6, sy + 11, sx, sy + 11),
+                (sx - 7, sy + 11, sx - 11, sy + 6, sx - 11, sy), (sx - 11, sy - 6, sx - 7, sy - 10, sx, sy - 11)], closed=True)
+    c.layer("ink", [group("wax", [wax, fill("ink")], stamp(38))], parent=rig)
+    petals = []
+    for i in range(4):
+        a = i * math.pi / 2
+        px, py = sx + 4.4 * math.cos(a), sy + 4.4 * math.sin(a)
+        petals.append(rhomb(px, py, 2.8, 1.7) if i % 2 == 0 else rhomb(px, py, 1.7, 2.8))
+    c.layer("accent", [group("rosette", petals + [ellipse(sx, sy, 3), fill("accent")], stamp(38))], parent=rig)
+    return c
+
+
+def photo_develop():
+    """Стара снимка се проявява: лежи в тавата с проявител, по течността минава вълничка, а
+    образът излиза от бледа сепия (небе, хълмове) към ясните линии (къщата, слънцето); накрая
+    снимката се надига и в ъглите ѝ светват ромбчета. Като заместител, не като чакане. 1,5 s."""
+    c = Comp("photo_develop", 160, 120, 90)
+    cx, cy = 80, 60
+    # Тавата: заоблен правоъгълник с бледа течност.
+    c.layer("accent", [group("tray", [rect(cx, cy + 2, 148, 108, 14), stroke("accent", 3), fill("accent", 10)])])
+    # Вълничките по течността: минават отляво надясно и утихват.
+    wave = path([(-20, 0), (-13, -3, -7, -3, 0, 0), (7, 3, 13, 3, 20, 0)])
+    c.layer("muted", [group("w%d" % i, [wave, stroke("muted", 2.2, anim((t0, 0, "lin"), (t0 + 8, 70), (t0 + 34, 0)))],
+                            tr(p=anim((t0, [x, y], "soft"), (t0 + 40, [x + 26, y]))))
+                      for i, (x, y, t0) in enumerate([(30, 21, 0), (100, 104, 10), (34, 100, 24)])])
+    # Снимката (с лек наклон): надига се в края.
+    rig = c.rig(Comp.ks(p=anim((0, [cx, cy + 2, 0], "soft"), (66, [cx, cy + 2, 0], "std"), (84, [cx, cy - 2, 0])), a=(cx, cy),
+                        rot=anim((0, -3, "soft"), (66, -3, "std"), (84, -5)),
+                        s=anim((0, [96, 96, 100], "soft"), (66, [96, 96, 100], "std"), (84, [100, 100, 100]))))
+    pw, ph = 100, 76
+    iw, ih = 86, 60
+    ix0, iy0 = cx - iw / 2, cy - ih / 2
+    ix1, iy1 = cx + iw / 2, cy + ih / 2
+    c.layer("paper", [group("photo", [rect(cx, cy, pw, ph, 3), fill("paper")])], parent=rig)
+    c.layer("muted", [group("edge", [rect(cx, cy, pw, ph, 3), stroke("muted", 1.6, 60)]),
+                      # Сепията: първо бледото небе, после хълмовете.
+                      group("sky", [rect(cx, cy, iw, ih, 1), fill("muted", anim((6, 0, "soft"), (40, 26)))]),
+                      group("hills", [path([(ix0, iy1 - 14), (ix0 + 18, iy1 - 28, ix0 + 30, iy1 - 26, ix0 + 42, iy1 - 18),
+                                            (ix0 + 54, iy1 - 30, ix0 + 70, iy1 - 30, ix1, iy1 - 20), (ix1, iy1), (ix0, iy1), (ix0, iy1 - 14)], closed=True),
+                                      fill("muted", anim((14, 0, "soft"), (52, 62)))])], parent=rig)
+    # Ясните линии: къщата (читалището) и слънцето.
+    hx, hy = cx - 12, iy1 - 14
+    house = path([(hx - 11, hy + 8), (hx - 11, hy - 6), (hx, hy - 15), (hx + 11, hy - 6), (hx + 11, hy + 8), (hx - 11, hy + 8)], closed=True)
+    c.layer("ink", [group("house", [house, fill("ink", anim((30, 0, "soft"), (66, 100)))])], parent=rig)
+    c.layer("paper", [group("window", [rhomb(hx, hy - 5, 3.2, 2.6), rect(hx, hy + 3.5, 5, 9, 1), fill("paper", anim((40, 0, "soft"), (70, 100)))])],
+            parent=rig)
+    c.layer("accent", [group("sun", [ellipse(cx + 24, iy0 + 16, 13), fill("accent", anim((24, 0, "soft"), (60, 100)))]),
+                       group("frame", [rect(cx, cy, iw, ih, 1), stroke("accent", 1.6, anim((20, 0, "soft"), (60, 80)))])], parent=rig)
+    # Ромбчетата в ъглите на снимката — накрая, като закачалки на албума.
+    pts = [(cx - pw / 2, cy - ph / 2), (cx + pw / 2, cy - ph / 2), (cx + pw / 2, cy + ph / 2), (cx - pw / 2, cy + ph / 2)]
+    c.layer("ink", [group("r%d" % i, [rhomb(x, y, 5, 4), fill("ink")], pop(70 + 3 * i, (x, y), dur=12, peak=130)) for i, (x, y) in enumerate(pts)],
+            parent=rig)
+    return c
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -454,6 +670,11 @@ ANIMATIONS = [
     ("states", empty_gallery),
     ("states", error_state),
     ("ensembles", folk_music),
+    ("books", book_shelf),
+    ("scan", barcode_sweep),
+    ("scan", barcode_success),
+    ("feedback", envelope_seal),
+    ("gallery", photo_develop),
 ]
 
 

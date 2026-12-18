@@ -99,6 +99,21 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** Фолклорните състави: фигури от шевица на хоро и ноти. */
     FOLK_MUSIC(R.raw.lottie_ensembles_folk_music),
+
+    /** „Искам да прочета“: книгата прелита и застава на рафта между другите (снекбарът). */
+    BOOK_SHELF(R.raw.lottie_books_book_shelf),
+
+    /** Скенерът чака: лъч минава през рамката с баркода (повтаря се само докато скенерът се отваря). */
+    BARCODE_SWEEP(R.raw.lottie_scan_barcode_sweep),
+
+    /** Разчетен код: рамката „щраква“ и светва в цвета на успеха ([successLottieColors]). */
+    BARCODE_SUCCESS(R.raw.lottie_scan_barcode_success),
+
+    /** Изпратено заявление и писмо от „Дари спомен“: пликът се запечатва с восък и отлита. */
+    ENVELOPE_SEAL(R.raw.lottie_feedback_envelope_seal),
+
+    /** Стара снимка се проявява в тавата: галерията, докато се зарежда, и „Дари спомен“. */
+    PHOTO_DEVELOP(R.raw.lottie_gallery_photo_develop),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */

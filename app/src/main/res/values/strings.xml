@@ -235,6 +235,8 @@
     <string name="donate_contact">Твоето име и телефон (по желание)</string>
     <string name="donate_contact_label">Връзка с теб</string>
     <string name="donate_exhibit_link">Имаш стари снимки? Дари спомен</string>
+    <string name="donate_handed_text">Довърши го в приложението си за имейл — щом го изпратиш, снимките тръгват към читалището. Благодарим ти, че пазиш спомените на Яворец!</string>
+    <string name="donate_handed_title">Писмото е готово</string>
     <string name="donate_intro">Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото.</string>
     <string name="donate_mail_footer">Изпратено от приложението „Читалище Яворец“.</string>
     <string name="donate_mail_from">Изпраща</string>

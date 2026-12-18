@@ -432,7 +432,7 @@ private fun Consent(state: JoinFormState, requester: FocusRequester, enabled: Bo
 }
 
 /**
- * Изпратено: избродираната отметка (Lottie — венец от ромбчета и бодове около отметката,
+ * Изпратено: заявлението влиза в плик, който се запечатва с восъчна розетка и отлита (Lottie,
  * веднъж), благодарност, вноската и „Готово“. Докато анимацията се чете или ако не се прочете —
  * шевичният медальон на членството.
  */
@@ -444,7 +444,7 @@ private fun SentView(sent: JoinStatus.Sent, onOpenContacts: () -> Unit, onDone: 
         Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        AppLottie(LottieSpec.SUCCESS_CHECK, Modifier.size(112.dp), fallback = { EmbroideredMedallion(FolkIcons.Membership, size = 96.dp) })
+        AppLottie(LottieSpec.ENVELOPE_SEAL, Modifier.size(160.dp, 120.dp), fallback = { EmbroideredMedallion(FolkIcons.Membership, size = 96.dp) })
         Spacer(Modifier.height(12.dp))
         Text(
             stringResource(R.string.join_sent_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,

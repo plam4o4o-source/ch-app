@@ -235,6 +235,8 @@
     <string name="donate_contact">Your name and phone (optional)</string>
     <string name="donate_contact_label">How to reach you</string>
     <string name="donate_exhibit_link">Have old photos? Donate a memory</string>
+    <string name="donate_handed_text">Finish it in your email app — once you send it, the photos are on their way to the community centre. Thank you for keeping the memories of Yavorets!</string>
+    <string name="donate_handed_title">Your letter is ready</string>
     <string name="donate_intro">Do you keep old photos of Yavorets — people, feasts, houses, streets? Send them to the community centre and they will stay in the village’s photo archive.</string>
     <string name="donate_mail_footer">Sent from the “Chitalishte Yavorets” app.</string>
     <string name="donate_mail_from">From</string>

@@ -242,8 +242,8 @@ internal fun BookWantToReadButton(
                     scope.launch {
                         snackbar.currentSnackbarData?.dismiss()
                         if (removed == null) {
-                            // Книгата се разтваря в снекбара (Lottie, веднъж) — добавена е в списъка.
-                            snackbar.showAnimated(resources.getString(R.string.want_added), LottieSpec.OPEN_BOOK)
+                            // Книгата прелита и застава на рафта в снекбара (Lottie, веднъж) — добавена е в списъка.
+                            snackbar.showAnimated(resources.getString(R.string.want_added), LottieSpec.BOOK_SHELF)
                         } else if (snackbar.showUndo(resources.getString(R.string.want_removed, removed.title), resources)) {
                             vm.restore(removed)
                         }
