@@ -75,7 +75,9 @@ import org.chyavorec.app.notifications.LoanReminderWorker
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.rememberLibraryHours
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -337,11 +339,16 @@ internal fun hourglassFor(daysLeft: Long?): LottieSpec? = when {
 @Composable
 internal fun DueHourglass(spec: LottieSpec?, modifier: Modifier = Modifier) {
     if (spec == null) return
-    AppLottie(spec, modifier.size(HourglassWidth, HourglassHeight), play = spec)
+    Box(modifier.size(HourglassWidth, HourglassHeight), contentAlignment = Alignment.Center) {
+        // Обръщащият се е на квадратно платно (да не се реже по диагонала) — излиза извън мястото си, без да го мени.
+        val overdue = spec == LottieSpec.HOURGLASS_OVERDUE
+        AppLottie(spec, Modifier.requiredSize(if (overdue) HourglassFlipSize else HourglassWidth, if (overdue) HourglassFlipSize else HourglassHeight), play = spec)
+    }
 }
 
 internal val HourglassWidth = 24.dp
 internal val HourglassHeight = 32.dp
+private val HourglassFlipSize = 36.dp
 
 private val DueNumeralStyle = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = 40.sp, lineHeight = 40.sp)
 private val DueNumeralTodayStyle = DueNumeralStyle.copy(fontSize = 28.sp, lineHeight = 32.sp)
