@@ -102,6 +102,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppTopBar
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.ui.components.BookSkeletonList
 import org.chyavorec.app.ui.components.ContentBlocksView
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.ReaderContent
@@ -111,7 +112,6 @@ import org.chyavorec.app.ui.components.SearchInput
 import org.chyavorec.app.ui.components.SiteImage
 import org.chyavorec.app.ui.components.SkeletonBox
 import org.chyavorec.app.ui.components.SkeletonCards
-import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.StateContent
 import org.chyavorec.app.ui.components.rememberTabContentReady
 import org.chyavorec.app.ui.components.SyncBanner
@@ -242,7 +242,7 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
                     state = ui.state.map { ui.visible },
                     onRetry = { vm.refresh() },
                     isEmpty = { it.isEmpty() },
-                    skeleton = { SkeletonList() },
+                    skeleton = { BookSkeletonList(stringResource(R.string.loading_pages_news)) },
                     empty = {
                         EmptyView(
                             if (ui.filter.favoritesOnly) stringResource(R.string.news_no_saved) else stringResource(R.string.news_empty),

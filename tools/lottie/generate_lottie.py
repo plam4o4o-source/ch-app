@@ -164,6 +164,11 @@ class Comp:
     def __init__(self, name, w, h, frames):
         self.name, self.w, self.h, self.op = name, w, h, frames
         self.layers = []
+        self.markers = []
+
+    def marker(self, name, frame):
+        """Именуван кадър (composition.getMarker(name) в приложението) — напр. докъде е бродирано."""
+        self.markers.append({"tm": frame, "cm": name, "dr": 0})
 
     def layer(self, role, shapes, ks=None, parent=None):
         """Слой с форми; [role] е името му (цветовата роля). Връща индекса (за parent).
@@ -195,7 +200,7 @@ class Comp:
         # Слоевете в Lottie са отгоре надолу — тук се добавят отдолу нагоре (по реда на рисуване).
         # Индексите (ind) остават — parent ги сочи; редът в масива определя кое е отгоре.
         return {"v": "5.7.0", "fr": FPS, "ip": 0, "op": self.op, "w": self.w, "h": self.h, "nm": self.name,
-                "ddd": 0, "assets": [], "layers": list(reversed(self.layers)), "markers": []}
+                "ddd": 0, "assets": [], "layers": list(reversed(self.layers)), "markers": self.markers}
 
 
 def _check_role(role, node):
@@ -1014,6 +1019,119 @@ def card_issue():
     return c
 
 
+# Докъде е бродирана редицата при опресняването (кадър; в приложението — маркерът „stitched“).
+REFRESH_STITCHED = 45
+
+
+def shevitsa_row():
+    """Дърпане за опресняване: ред шевица — три ромба от кръстати бодове с общи върхове — се
+    бродира бод по бод (първата половина; приложението я „превърта“ с дърпането), в средите и
+    между ромбовете изскачат златни бодове. Втората половина (при опресняването): златен конец
+    минава по двете зигзаг линии и средите трепват, когато ги подмине; накрая — спокойната
+    готова редица. 1,5 s (две половини по 0,75 s)."""
+    c = Comp("shevitsa_row", 120, 60, 90)
+    c.marker("stitched", REFRESH_STITCHED)
+    cell = 9.0
+
+    def at(col, row):
+        return 6 + cell * col, 12 + cell * row
+
+    centres = [2, 6, 10]
+    cells = sorted({(cc + dx, 2 + dy) for cc in centres for dx in range(-2, 3) for dy in range(-2, 3)
+                    if abs(dx) + abs(dy) == 2})
+    half = 3.4
+    arms = []
+    for col, row in cells:
+        x, y = at(col, row)
+        # Първо „/“, после „\“ — както се бродира кръстат бод; по колони отляво надясно.
+        arms.append(path([(x - half, y + half), (x + half, y - half)]))
+        arms.append(path([(x - half, y - half), (x + half, y + half)]))
+    # Подрязването „поотделно“ (m = 2) изтегля пътищата един след друг — бод по бод.
+    c.layer("ink", [group("row", arms + [{"ty": "tm", "s": static(0), "e": anim((0, 0, "lin"), (34, 100)), "o": static(0), "m": 2},
+                                         stroke("ink", 3.8)])])
+    tips = []
+    for col in (4, 8):
+        for row in (0, 4):
+            x, y = at(col, row)
+            tips += cross(x, y, half)
+    c.layer("accent", [group("tips", tips + [{"ty": "tm", "s": static(0), "e": anim((24, 0, "lin"), (36, 100)), "o": static(0), "m": 2},
+                                             stroke("accent", 3.8)])])
+    # Средите: изскачат при бродирането и трепват, когато конецът мине през тях.
+    mids = []
+    for i, col in enumerate(centres):
+        x, y = at(col, 2)
+        t0 = 30 + 3 * i
+        beat = REFRESH_STITCHED + 5 + 10 * i
+        mids.append(group("m%d" % i, cross(x, y, 3.9) + [stroke("accent", 4.2)],
+                          tr(p=(x, y), a=(x, y),
+                             s=anim((t0, [0, 0], "out"), (t0 + 5, [120, 120]), (t0 + 9, [100, 100], "lin"), (beat, [100, 100]),
+                                    (beat + 5, [138, 138]), (beat + 13, [100, 100])),
+                             o=anim((t0, 0, "lin"), (t0 + 3, 100)))))
+    c.layer("accent", mids)
+    # Конецът: къс златен отрязък тича по горната и долната зигзаг линия на редицата и излиза вдясно.
+    upper = [at(col, 2 if col % 4 == 0 else 0) for col in range(0, 13, 2)]
+    lower = [at(col, 2 if col % 4 == 0 else 4) for col in range(0, 13, 2)]
+    b = REFRESH_STITCHED
+    c.layer("accent", [group("thread", [path(upper), path(lower),
+                                        trim(anim((b, 0, "lin"), (b + 30, 100)), anim((b + 12, 0, "lin"), (b + 42, 100))),
+                                        stroke("accent", 3, 90)])])
+    return c
+
+
+def page_flip():
+    """Първо зареждане (каталогът, новините): разтворена книга, чиито три страници се прелистват
+    една по една отдясно наляво; накрая пада лентичката и над гръбчето изскача ромбче — и
+    книгата остава отворена (спокойният кадър). 1,4 s, веднъж."""
+    c = Comp("page_flip", 120, 90, 84)
+    sp = 60
+    rig = c.rig(Comp.ks(p=(sp, 50), a=(sp, 50), s=anim((0, [90, 90], "out"), (16, [100, 100])), o=anim((0, 0, "lin"), (8, 100))))
+    cover = path([(12, 28), (12, 76), (32, 74, 48, 76, sp, 82), (72, 76, 88, 74, 108, 76), (108, 28)])
+    c.layer("accent", [group("cover", [cover, stroke("accent", 4.5, 75)])], parent=rig)
+    ribbon = path([(56, 76), (56, 89), (60, 85), (64, 89), (64, 76), (56, 76)], closed=True)
+    c.layer("ink", [group("ribbon", [ribbon, fill("ink")],
+                          tr(p=(sp, 76), a=(sp, 76), s=anim((60, [100, 0], "out"), (70, [100, 112]), (76, [100, 100]))))],
+            parent=rig)
+
+    def page_shape(mirror=False):
+        pts = [(sp, 30), (68, 24, 82, 22, 100, 24), (100, 72), (82, 70, 68, 72, sp, 78), (sp, 30)]
+        if mirror:
+            pts = [tuple(2 * sp - v if k % 2 == 0 else v for k, v in enumerate(p)) for p in pts]
+        return path(pts, closed=True)
+
+    def lines(mirror=False):
+        rows = [((68, 36), (92, 34)), ((68, 46), (92, 44)), ((68, 56), (86, 54.5))]
+        out = []
+        for a, b2 in rows:
+            if mirror:
+                a, b2 = (2 * sp - a[0], a[1]), (2 * sp - b2[0], b2[1])
+            out.append(path([a, b2]))
+        return out
+
+    # Неподвижните страници: лявата и дясната.
+    c.layer("paper", [group("left", [page_shape(True), fill("paper")]), group("right", [page_shape(), fill("paper")])], parent=rig)
+    c.layer("accent", [group("left", [page_shape(True), stroke("accent", 3.5)]), group("right", [page_shape(), stroke("accent", 3.5)])],
+            parent=rig)
+
+    # Прелистваните страници: обръщат се около гръбчето (мащаб по x от 100 до −100), леко
+    # повдигнати в средата. Хартията, позлатата и контурът — в слоевете на ролите си, закачени за
+    # един невидим слой с движението; по-късната страница е над по-ранната.
+    for i in range(3):
+        t0 = 12 + 15 * i
+        turn = c.rig(Comp.ks(p=(sp, 50), a=(sp, 50),
+                             s=anim((t0, [100, 100, 100], "in"), (t0 + 7, [55, 108, 100], "lin"), (t0 + 13, [-55, 108, 100], "out"),
+                                    (t0 + 20, [-100, 100, 100]))))
+        c.layers[-1]["parent"] = rig
+        c.layer("paper", [group("p%d" % i, [page_shape(), fill("paper")])], parent=turn)
+        # Докато се обръща, страницата е леко позлатена — иначе на светло не се различава от другите.
+        c.layer("accent", [group("p%d" % i, [page_shape(), fill("accent", anim((t0, 0, "out"), (t0 + 10, 26), (t0 + 20, 0)))])], parent=turn)
+        c.layer("accent", [group("p%d" % i, [page_shape(), stroke("accent", 3.5)])], parent=turn)
+    # Редовете — над страниците: при обръщането „текстът“ остава на мястото си.
+    c.layer("muted", [group("text", lines(True) + lines() + [stroke("muted", 2.6, 80)])], parent=rig)
+    c.layer("ink", [group("stitch", [rhomb(sp, 16, 5.5, 4.5), fill("ink")], pop(64, (sp, 16), dur=12))], parent=rig)
+    c.layer("accent", [group("spine", [path([(sp, 30), (sp, 78)]), stroke("accent", 2.5, 70)])], parent=rig)
+    return c
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -1036,6 +1154,8 @@ ANIMATIONS = [
     ("loans", hourglass_running),
     ("loans", hourglass_overdue),
     ("loans", card_issue),
+    ("refresh", shevitsa_row),
+    ("loading", page_flip),
 ]
 
 

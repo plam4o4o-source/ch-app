@@ -132,6 +132,7 @@ import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.appViewModelWithState
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BookCover
+import org.chyavorec.app.ui.components.BookSkeletonList
 import org.chyavorec.app.ui.theme.CoverTintedTheme
 import org.chyavorec.app.ui.components.BookStatusPill
 import org.chyavorec.app.ui.components.CopyStatus
@@ -460,7 +461,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                         state = state.engine,
                         onRetry = { vm.refresh() },
                         isEmpty = { false },
-                        skeleton = { SkeletonList() },
+                        skeleton = { BookSkeletonList(stringResource(R.string.loading_pages_catalog)) },
                         empty = {},
                         errorSubject = stringResource(R.string.subject_catalog),
                     ) { engine ->
