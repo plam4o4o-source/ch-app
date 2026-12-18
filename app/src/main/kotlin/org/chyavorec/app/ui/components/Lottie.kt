@@ -48,6 +48,7 @@ import com.airbnb.lottie.LottieComposition
 import com.airbnb.lottie.LottieCompositionFactory
 import com.airbnb.lottie.LottieProperty
 import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieClipSpec
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieDynamicProperties
 import com.airbnb.lottie.compose.LottieDynamicProperty
@@ -170,6 +171,21 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** … и угасва (светла тема). */
     READING_LAMP_OFF(R.raw.lottie_settings_reading_lamp_off),
+
+    /** Викторината, верен отговор: кавалът засвирва и от него изплуват ноти. */
+    QUIZ_KAVAL(R.raw.lottie_quiz_kaval),
+
+    /** Викторината, грешен отговор: стомната се олюлява, но не пада. */
+    QUIZ_JUG(R.raw.lottie_quiz_jug),
+
+    /** Резултатът от викторината: венец — повече листа за повече верни, злато при висок резултат (спира по-рано — QuizWreath). */
+    QUIZ_WREATH(R.raw.lottie_quiz_wreath),
+
+    /** Статия от вестника се отваря: печатната преса притиска листа и той се изплъзва. */
+    NEWSPAPER_PRESS(R.raw.lottie_newspaper_press),
+
+    /** Лентата на времето: перото изписва годината в медалията (TimelineQuill — една композиция за списъка). */
+    TIMELINE_QUILL(R.raw.lottie_timeline_quill),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */
@@ -375,7 +391,7 @@ internal fun LottieView(
     val canPlay = still == null && !done && composition != null && !paused && visible && lifecycle.isAtLeast(Lifecycle.State.STARTED)
     LaunchedEffect(composition, play, canPlay) {
         if (!canPlay || composition == null) return@LaunchedEffect
-        val resume = started.key == play && animatable.progress < 1f
+        val resume = started.key == play && animatable.progress < restProgress
         started.key = play
         begun = true
         animatable.animate(
@@ -383,6 +399,8 @@ internal fun LottieView(
             iteration = if (resume) animatable.iteration else 1,
             iterations = iterations.coerceIn(1, MAX_ITERATIONS),
             initialProgress = if (resume) animatable.progress else 0f,
+            // Кадърът в покой преди края (венецът на викторината спира според резултата) — дотам.
+            clipSpec = if (restProgress < 1f) LottieClipSpec.Progress(0f, restProgress) else null,
         )
         done = true
         complete()

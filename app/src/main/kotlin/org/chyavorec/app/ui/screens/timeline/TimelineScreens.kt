@@ -305,6 +305,8 @@ fun Timeline(
     // Конецът се „избродира“ с превъртането (при намалено движение — целият, неподвижен).
     val stitches = remember(listState, entries.size) { ThreadStitches(listState, entries.size) }
     stitches.all = rememberReducedMotion()
+    // Перото, което изписва годините в медалиите — една композиция за целия списък (TimelineQuill.kt).
+    val quill = rememberTimelineQuill(enabled = !staticFrame && !stitches.all)
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val wide = maxWidth >= WideTimeline
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -319,7 +321,7 @@ fun Timeline(
                 }
                 TimelineItem(
                     "$i-${e.label}", e, last = i == entries.lastIndex, staticFrame = staticFrame, side = side, plates = plates,
-                    stitches = stitches, entry = i,
+                    stitches = stitches, entry = i, quill = quill,
                 )
             }
         }
@@ -361,9 +363,10 @@ private enum class Side { START, END }
 @Composable
 private fun TimelineItem(
     key: String, e: TimelineEntry, last: Boolean, staticFrame: Boolean, side: Side?, plates: RosettePlates,
-    stitches: ThreadStitches, entry: Int,
+    stitches: ThreadStitches, entry: Int, quill: TimelineQuill? = null,
 ) {
     val reduced = rememberReducedMotion()
+    val ink = rememberQuillStroke(key, quill)
     // Показана веднъж — оцелява при превъртане и при връщане към екрана (rememberSaveable по ключа на реда).
     var shown by rememberSaveable(key) { mutableStateOf(false) }
     val progress = remember { Animatable(if (shown || reduced || staticFrame) 1f else 0f) }
@@ -408,14 +411,14 @@ private fun TimelineItem(
         }
         if (side == null) {
             Spacer(Modifier.width(ScrubGutter))
-            Box(Modifier.width(MedallionRail), contentAlignment = Alignment.TopCenter) { Medallion(e, plates, medallion) }
+            Box(Modifier.width(MedallionRail), contentAlignment = Alignment.TopCenter) { Medallion(e, plates, medallion, ink, quill) }
             EntryCard(e, Modifier.weight(1f).padding(end = ScreenGutter, top = 6.dp, bottom = 22.dp).then(cardMotion))
         } else {
             // Отляво остава поле за дръжката на плъзгача.
             Box(Modifier.weight(1f).padding(start = ScrubGutter + 4.dp, top = 6.dp, bottom = 22.dp), contentAlignment = Alignment.TopEnd) {
                 if (side == Side.START) EntryCard(e, Modifier.widthIn(max = WideCardMax).then(cardMotion))
             }
-            Box(Modifier.width(WideRail), contentAlignment = Alignment.TopCenter) { Medallion(e, plates, medallion) }
+            Box(Modifier.width(WideRail), contentAlignment = Alignment.TopCenter) { Medallion(e, plates, medallion, ink, quill) }
             Box(Modifier.weight(1f).padding(end = ScreenGutter, top = 6.dp, bottom = 22.dp), contentAlignment = Alignment.TopStart) {
                 if (side == Side.END) EntryCard(e, Modifier.widthIn(max = WideCardMax).then(cardMotion))
             }
@@ -426,13 +429,16 @@ private fun TimelineItem(
 /**
  * Медалията: само годината, едро (Cormorant 18 sp), върху готовата осморъка. Украса — TalkBack не я
  * чете, а надписът не расте с шрифта (цялата дата е в картата и расте там): така не прелива никога.
+ * С [ink] годината се изписва с перо, щом медалията се покаже ([QuillOverlay]); без него — написана.
  */
 @Composable
-private fun Medallion(e: TimelineEntry, plates: RosettePlates, modifier: Modifier = Modifier) {
+private fun Medallion(
+    e: TimelineEntry, plates: RosettePlates, modifier: Modifier = Modifier, ink: QuillStroke? = null, quill: TimelineQuill? = null,
+) {
     val d = LocalDensity.current
     val text = TimelineScrub.medallionText(e)
     Box(
-        modifier.padding(top = MedallionTop).size(MedallionSize).clearAndSetSemantics { }.rosettePlate(plates),
+        modifier.padding(top = MedallionTop).size(MedallionSize).clearAndSetSemantics { }.rosettePlate(plates).quillWatch(ink),
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(LocalDensity provides Density(d.density, 1f)) {
@@ -444,9 +450,10 @@ private fun Medallion(e: TimelineEntry, plates: RosettePlates, modifier: Modifie
             Text(
                 text, style = TextStyle(fontFamily = Cormorant, fontSize = fontSize, lineHeight = lineHeight),
                 color = MaterialTheme.colorScheme.onPrimaryContainer, textAlign = TextAlign.Center,
-                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 9.dp),
+                maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 9.dp).inkReveal(ink),
             )
         }
+        if (ink != null && quill != null) QuillOverlay(ink, quill)
     }
 }
 

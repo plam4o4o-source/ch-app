@@ -1419,6 +1419,216 @@ def reading_lamp_off():
     return _reading_lamp("reading_lamp_off", False)
 
 
+# ---- Вълна 34 „screens“: кавалът и стомната във викторината, венецът за резултата, печатната
+# преса на вестника и перото на лентата на времето ----
+
+def _quiz_note(name, x, y, t0, dx=0):
+    """Малка нота (за 96 × 96): изплува от кавала с полюшване и остава горе."""
+    items = [group("head", [ellipse(x, y, 7, 5.5), fill("ink")], tr(p=(x, y), a=(x, y), rot=-20)),
+             group("stem", [path([(x + 3, y - 1), (x + 3, y - 13)]), path([(x + 3, y - 13), (x + 9, y - 9)]), stroke("ink", 2.2)])]
+    return group(name, items, tr(p=anim((t0, [x - dx, y + 16], "out"), (t0 + 24, [x, y])), a=(x, y),
+                                 rot=anim((t0, -10, "soft"), (t0 + 12, 8, "soft"), (t0 + 24, 0)),
+                                 o=anim((t0, 0, "lin"), (t0 + 6, 100))))
+
+
+def quiz_kaval():
+    """Верен отговор: кавалът (овчарската свирка) поема дъх и леко се накланя, а от края му
+    изплуват три ноти, които се полюшват и остават горе. 1,0 s."""
+    c = Comp("kaval", 96, 96, 60)
+    halo(c, 48, 52, 84, 76)
+    # Кавалът: дълга дървена тръба по диагонала (духалото горе вляво), с резбовани пояси.
+    a, b = (14, 34), (74, 82)
+    lean = c.rig(Comp.ks(p=(44, 58), a=(44, 58), rot=anim((0, -6, "soft"), (14, 3, "soft"), (28, -1, "soft"), (40, 0))))
+    c.layer("accent", [group("tube", [path([a, b]), stroke("accent", 7)])], parent=lean)
+    ux, uy = (b[0] - a[0]) / 76.8, (b[1] - a[1]) / 76.8  # единичната посока (дължината е 76,8)
+
+    def at(d):
+        return a[0] + ux * d, a[1] + uy * d
+    bands = []
+    for d in (5, 62, 70):
+        x, y = at(d)
+        bands.append(path([(x - uy * 5, y + ux * 5), (x + uy * 5, y - ux * 5)]))
+    c.layer("ink", [group("bands", bands + [stroke("ink", 2.2)])], parent=lean)
+    holes = [rhomb(*at(d), 2.6, 2.2) for d in (24, 32, 40, 48)]
+    c.layer("paper", [group("holes", holes + [fill("paper")])], parent=lean)
+    # Въздухът излиза от края: три ноти една след друга, полюшват се и застават горе вдясно.
+    c.layer("ink", [_quiz_note("n1", 64, 36, 10, dx=-6), _quiz_note("n2", 80, 24, 20, dx=-4), _quiz_note("n3", 50, 18, 30, dx=6)])
+    c.layer("accent", [group("x1", cross(86, 46, 2.6) + [stroke("accent", 2)], pop(34, (86, 46), dur=10, peak=140)),
+                       group("x2", cross(36, 16, 2.6) + [stroke("accent", 2)], pop(42, (36, 16), dur=10, peak=140))])
+    return c
+
+
+def quiz_jug():
+    """Грешен отговор: глинената стомна (с пояс от шевица) се олюлява насам-натам по дъното си —
+    все по-слабо — и застава права; не пада. До нея трепват две чертички. 1,0 s."""
+    c = Comp("jug", 96, 96, 60)
+    halo(c, 48, 52, 84, 76)
+    c.layer("muted", [group("floor", [path([(18, 88), (78, 88)]), stroke("muted", 2.4, 60)])])
+    # Олюляването: около ръба на дъното — първо наляво (около левия ръб), после надясно.
+    rock = c.rig(Comp.ks(p=(48, 88), a=(48, 88),
+                         rot=anim((0, 0, "out"), (7, -11, "soft"), (17, 8, "soft"), (27, -5, "soft"), (36, 3, "soft"), (44, -1, "soft"), (50, 0))))
+    body = path([(40, 22), (40, 30), (28, 38, 22, 50, 24, 62), (26, 76, 34, 86, 40, 87), (56, 87), (62, 86, 70, 76, 72, 62),
+                 (74, 50, 68, 38, 56, 30), (56, 22), (40, 22)], closed=True)
+    handle = path([(56, 30), (70, 26, 78, 34, 70, 50)])
+    c.layer("accent", [group("handle", [handle, stroke("accent", 4)])], parent=rock)
+    c.layer("paper", [group("body", [body, fill("paper")])], parent=rock)
+    c.layer("accent", [group("body", [body, fill("accent", 22)]), group("rim", [rect(48, 21, 20, 5, 2.5), fill("accent")])], parent=rock)
+    c.layer("accent", [group("outline", [body, stroke("accent", 3)])], parent=rock)
+    zig = [(27, 58)] + [(27 + 4.5 * k, 54 if k % 2 else 62) for k in range(1, 10)] + [(69, 58)]
+    c.layer("ink", [group("band", [path(zig), stroke("ink", 2.4)]),
+                    group("dots", [rhomb(40, 72, 3.5, 2.8), rhomb(48, 74, 3.5, 2.8), rhomb(56, 72, 3.5, 2.8), fill("ink")])], parent=rock)
+    # Чертичките на трептенето — при двете най-големи люлеения.
+    def shake(name, pts, t0):
+        return group(name, [path(pts[0]), path(pts[1]), stroke("muted", 2.2)],
+                     tr(o=anim((t0, 0, "lin"), (t0 + 3, 100), (t0 + 8, 100, "lin"), (t0 + 12, 0))))
+    c.layer("muted", [shake("l", (((12, 40), (8, 46)), ((14, 50), (9, 54))), 4),
+                      shake("r", (((84, 40), (88, 46)), ((82, 50), (87, 54))), 14)])
+    return c
+
+
+# Венецът: клонките до кадър 18, после по една двойка листа на 6 кадъра (5 двойки до 48), а златото
+# (розетката и звездичката) — 48–72. Приложението спира на кадъра, който отговаря на резултата
+# (виж QuizWreath в ui/screens/quiz) — маркерите са същите числа.
+WREATH_BRANCH = 18
+WREATH_PAIR = 6
+WREATH_PAIRS = 5
+WREATH_FULL = WREATH_BRANCH + WREATH_PAIR * WREATH_PAIRS
+WREATH_END = 72
+
+
+def quiz_wreath():
+    """Резултатът от викторината: венец от две клонки, по които израстват двойки листа — колкото
+    повече верни отговори, толкова повече двойки (приложението спира по-рано); при висок резултат
+    накрая се връзва златна розетка и над венеца грейва звездичка. 1,2 s."""
+    c = Comp("wreath", 120, 120, WREATH_END)
+    c.marker("branch", WREATH_BRANCH)
+    c.marker("full", WREATH_FULL)
+    cx, cy, rad = 60, 58, 40
+
+    def arc_pt(deg):
+        a = math.radians(deg)
+        return cx + rad * math.cos(a), cy + rad * math.sin(a)
+    # Клонките: от дъното (90°) нагоре до 215° (лявата) и −35° (дясната) — венецът е отворен горе.
+    def branch(sign):
+        degs = [90 + sign * k * 31.25 for k in range(5)]
+        pts = [arc_pt(degs[0])]
+        for d0, d1 in zip(degs, degs[1:]):
+            # Дъга с кубична крива (κ = 4/3·tg(θ/4)).
+            k = 4 / 3 * math.tan(math.radians(d1 - d0) / 4)
+            x0, y0 = arc_pt(d0)
+            x1, y1 = arc_pt(d1)
+            a0, a1 = math.radians(d0), math.radians(d1)
+            pts.append((x0 - k * rad * math.sin(a0), y0 + k * rad * math.cos(a0),
+                        x1 + k * rad * math.sin(a1), y1 - k * rad * math.cos(a1), x1, y1))
+        return path(pts)
+    c.layer("ink", [group("branches", [branch(1), branch(-1), trim(anim((0, 0, "out"), (WREATH_BRANCH, 100))), stroke("ink", 3)])])
+    leaves = []
+    leaf = path([(0, -11), (5.5, -6, 5.5, 4, 0, 10), (-5.5, 4, -5.5, -6, 0, -11)], closed=True)
+    for k in range(WREATH_PAIRS):
+        t0 = WREATH_BRANCH + WREATH_PAIR * k
+        for side, sign in (("l", 1), ("r", -1)):
+            deg = 90 + sign * (22 + 26 * k)
+            x, y = arc_pt(deg)
+            # Листото (заострен овал) сочи нагоре по клонката (към отвора) и леко навън.
+            along = deg + 180 if sign > 0 else deg
+            g = group("%s%d" % (side, k), [leaf, fill("ink")],
+                      tr(p=(x, y), a=(0, 2), rot=along + sign * 32,
+                         s=anim((t0, [0, 0], "out"), (t0 + WREATH_PAIR * 0.6, [118, 118]), (t0 + WREATH_PAIR, [100, 100]))))
+            leaves.append(g)
+    c.layer("ink", leaves)
+    # Златото: розетката, която връзва клонките долу, и звездичката горе в отвора.
+    g0 = WREATH_FULL
+    bx, by = arc_pt(90)
+    petals = [rhomb(bx + 7 * math.cos(math.radians(a)), by + 7 * math.sin(math.radians(a)), 4.5, 3.2) for a in (0, 90, 180, 270)]
+    c.layer("accent", [group("glow", [ellipse(cx, cy, 104), fill("accent", anim((g0, 0, "lin"), (g0 + 10, 14), (WREATH_END, 9)))]),
+                       group("rosette", petals + [fill("accent")], pop(g0, (bx, by), dur=12, peak=130)),
+                       group("star", [rhomb(cx, 12, 6, 4.5), fill("accent")], pop(g0 + 8, (cx, 12), dur=12, peak=140)),
+                       group("x1", cross(cx - 14, 18, 2.6) + [stroke("accent", 2)], pop(g0 + 12, (cx - 14, 18), dur=10, peak=140)),
+                       group("x2", cross(cx + 14, 18, 2.6) + [stroke("accent", 2)], pop(g0 + 14, (cx + 14, 18), dur=10, peak=140))])
+    c.layer("ink", [group("knot", [rhomb(bx, by, 3.2, 3.2), fill("ink")], pop(g0 + 4, (bx, by), dur=10, peak=140))])
+    return c
+
+
+def newspaper_press():
+    """Вестникът се отваря: ръчната печатна преса — дръжката на винта се завърта, плочата слиза и
+    притиска листа, вдига се, и отпечатаният лист (със заглавна шевица и редове) се изплъзва
+    вдясно и ляга; над него проблясва златен бод. 1,1 s."""
+    c = Comp("press", 160, 120, 66)
+    c.layer("muted", [group("desk", [path([(8, 106), (152, 106)]), stroke("muted", 2.4, 60)])])
+    # Листът — под пресата: излиза изпод плочата (тънък) и се разгръща вдясно.
+    # (Плътността на родителя не се наследява — до кадър 29 листът е с мащаб 0.)
+    slide = c.rig(Comp.ks(p=anim((30, [56, 92, 0], "out"), (50, [122, 66, 0], "soft"), (58, [122, 68, 0])),
+                          s=anim((29, [0, 0, 100], "lin"), (30, [30, 10, 100], "out"), (50, [100, 100, 100])),
+                          rot=anim((30, 0, "out"), (46, -8, "soft"), (58, 0))))
+    sheet = rect(0, 0, 42, 54, 1.5)
+    c.layer("paper", [group("sheet", [sheet, fill("paper")])], parent=slide)
+    c.layer("accent", [group("sheet", [sheet, stroke("accent", 2.4)])], parent=slide)
+    head = [rhomb(-12, -18, 3.4, 2.6), rhomb(-4, -18, 3.4, 2.6), rhomb(4, -18, 3.4, 2.6), rhomb(12, -18, 3.4, 2.6)]
+    c.layer("ink", [group("head", head + [fill("ink")])], parent=slide)
+    rows = [path([(-14, y), (14 if i % 3 != 2 else 6, y)]) for i, y in enumerate((-8, -1, 6, 13, 20))]
+    c.layer("muted", [group("rows", rows + [stroke("muted", 2, 85)])], parent=slide)
+    # Пресата: две колони, горна греда, легло (долу) и винт с плоча.
+    c.layer("ink", [group("frame", [path([(30, 104), (30, 26)]), path([(90, 104), (90, 26)]), path([(24, 26), (96, 26)]),
+                                     stroke("ink", 5)]),
+                    group("feet", [path([(22, 104), (38, 104)]), path([(82, 104), (98, 104)]), stroke("ink", 4)]),
+                    group("bed", [rect(60, 96, 66, 7, 1.5), fill("ink")])])
+    press = anim((0, [0, 0, 0], "in"), (12, [0, 34, 0], "lin"), (14, [0, 36, 0], "out"), (20, [0, 34, 0], "std"), (32, [0, 0, 0]))
+    # Винтът: от гредата (26) до плочата (горе 48), удължава се заедно с нея.
+    c.layer("accent", [group("screw", [rect(60, 37, 6, 22), fill("accent")],
+                             tr(p=(60, 26), a=(60, 26), s=anim((0, [100, 100], "in"), (12, [100, 255], "lin"), (14, [100, 264], "out"),
+                                                                (20, [100, 255], "std"), (32, [100, 100]))))])
+    plate = c.rig(Comp.ks(p=press))
+    c.layer("accent", [group("platen", [rect(60, 52, 48, 8, 2), fill("accent")])], parent=plate)
+    c.layer("ink", [group("platen_rim", [path([(38, 57), (82, 57)]), stroke("ink", 2)])], parent=plate)
+    # Дръжката на винта: прът над гредата, който „се върти“ (мащаб по x 100 → −100 → 100).
+    spin = c.rig(Comp.ks(p=(60, 14), a=(60, 14), s=anim((0, [100, 100, 100], "soft"), (6, [-100, 100, 100], "soft"), (12, [100, 100, 100], "soft"),
+                                                        (20, [100, 100, 100], "soft"), (26, [-100, 100, 100], "soft"), (32, [100, 100, 100]))))
+    c.layer("accent", [group("handle", [path([(40, 14), (80, 14)]), stroke("accent", 4)]),
+                       group("knobs", [ellipse(40, 14, 6), ellipse(80, 14, 6), fill("accent")])], parent=spin)
+    c.layer("accent", [group("hub", [rect(60, 18, 8, 10, 1.5), fill("accent")])])
+    # Ударът: две кръстчета мастило отскачат от двете страни на леглото.
+    c.layer("ink", [group("hit", cross(20, 88, 3) + cross(100, 88, 3) + [stroke("ink", 2)],
+                          tr(o=anim((13, 0, "lin"), (15, 100), (22, 100, "lin"), (28, 0))))])
+    c.layer("accent", [group("spark", cross(147, 36, 3) + [rhomb(139, 24, 3.6, 2.8), stroke("accent", 2.2)], pop(52, (143, 30), dur=12, peak=135))])
+    return c
+
+
+# Перото: върхът пише от x = 16 до 48 (по линията на годината в медалията 64 × 64) между кадри 6 и 38
+# — приложението открива текста със същото темпо (виж TimelineQuill в ui/screens/timeline).
+QUILL_WRITE_FROM, QUILL_WRITE_TO = 6, 38
+QUILL_END = 48
+
+
+def timeline_quill():
+    """Лентата на времето: перо от шевица влиза над медалията, върхът му „изписва“ годината
+    отляво надясно (малки подскоци като при цифрите), накрая перото се вдига и изчезва — остава
+    само написаното (то е текст в приложението). Краят е празен кадър. 0,8 s."""
+    c = Comp("quill", 80, 64, QUILL_END)
+    steps = 8
+    keys = []
+    for i in range(steps + 1):
+        t = QUILL_WRITE_FROM + (QUILL_WRITE_TO - QUILL_WRITE_FROM) * i / steps
+        x = 16 + 32 * i / steps
+        y = 37 if i % 2 == 0 else 28
+        keys.append((t, [x, y], "lin"))
+    pos = anim((0, [22, 30], "out"), *keys, (QUILL_END, [56, 20]))
+    tip = c.rig(Comp.ks(p=pos, a=(0, 0), rot=anim((0, 6, "soft"), (QUILL_WRITE_FROM, 0, "soft"), (QUILL_WRITE_TO, 0, "soft"), (QUILL_END, -10)),
+                        o=anim((0, 0, "lin"), (QUILL_WRITE_FROM, 100), (QUILL_WRITE_TO + 2, 100, "lin"), (QUILL_END, 0))))
+    # В собствени координати: върхът е (0, 0), перото се издига нагоре вдясно.
+    vane = path([(2.5, -5), (5, -16, 11, -23, 17, -28), (15.5, -20, 11, -11, 2.5, -5)], closed=True)
+    # Светло перо с тъмен контур — вижда се и върху златната медалия, и върху фона до нея.
+    c.layer("paper", [group("vane", [vane, fill("paper")])], parent=tip)
+    c.layer("accent", [group("barbs", [rhomb(7.5, -12.5, 2.2, 1.7), rhomb(11.5, -19, 2.2, 1.7), fill("accent")])], parent=tip)
+    c.layer("ink", [group("vane_line", [vane, stroke("ink", 1.5)]),
+                    group("shaft", [path([(0, 0), (18, -29)]), stroke("ink", 1.6)]),
+                    group("nib", [path([(0, 0), (1.5, -6), (4.5, -5), (0, 0)], closed=True), fill("ink")])], parent=tip)
+    # Мастилото: капчица на върха, докато пише.
+    c.layer("ink", [group("drop", [ellipse(0, 0, 2.4), fill("ink")], tr(o=anim((QUILL_WRITE_FROM, 0, "lin"), (QUILL_WRITE_FROM + 2, 100),
+                                                                               (QUILL_WRITE_TO, 100, "lin"), (QUILL_WRITE_TO + 2, 0))))],
+            parent=tip)
+    return c
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -1451,6 +1661,11 @@ ANIMATIONS = [
     ("holiday", christmas_star),
     ("settings", reading_lamp_on),
     ("settings", reading_lamp_off),
+    ("quiz", quiz_kaval),
+    ("quiz", quiz_jug),
+    ("quiz", quiz_wreath),
+    ("newspaper", newspaper_press),
+    ("timeline", timeline_quill),
 ]
 
 

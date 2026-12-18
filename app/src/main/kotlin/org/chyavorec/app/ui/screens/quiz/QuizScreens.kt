@@ -72,8 +72,6 @@ import org.chyavorec.app.ui.components.CrossStitchSpec
 import org.chyavorec.app.ui.components.MessageView
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SiteImage
-import org.chyavorec.app.ui.components.StitchCharts
-import org.chyavorec.app.ui.components.StitchedMotif
 import org.chyavorec.app.ui.components.crossStitch
 import org.chyavorec.app.ui.components.stitchBurgundy
 import org.chyavorec.app.ui.share.ContentShareCards
@@ -355,17 +353,16 @@ private fun WrongMark(color: Color, modifier: Modifier = Modifier) {
     )
 }
 
-/** Знакът на бележката — готова шевица (неподвижна: движението е в лентата). */
-private val RightSign = StitchCharts.rosette(6)
-private val WrongSign = StitchCharts.rhombus(6)
-
-/** „Вярно!“ / „Не точно“ с бродирания знак и бележката; обявява се от екранния четец. */
+/**
+ * „Вярно!“ / „Не точно“ със знака (кавалът засвирва / стомната се олюлява — [AnswerSign]) и
+ * бележката; обявява се от екранния четец (знакът е украса).
+ */
 @Composable
 private fun Feedback(q: QuizQuestion, correct: Boolean, modifier: Modifier = Modifier) {
     val ext = LocalExtendedColors.current
     Column(modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            StitchedMotif(if (correct) RightSign else WrongSign, progress = { 1f }, modifier = Modifier.size(40.dp))
+            AnswerSign(correct, Modifier.size(FeedbackSignSize))
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(
@@ -378,6 +375,9 @@ private fun Feedback(q: QuizQuestion, correct: Boolean, modifier: Modifier = Mod
         q.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
     }
 }
+
+/** Знакът до „Вярно!“ / „Не точно“ (досега шевицата беше 40 dp — кавалът и стомната искат малко повече). */
+private val FeedbackSignSize = 48.dp
 
 @Composable
 private fun ResultContent(f: QuizUi.Finished, onShare: () -> Unit, onBack: () -> Unit) {
@@ -399,6 +399,8 @@ private fun ResultContent(f: QuizUi.Finished, onShare: () -> Unit, onBack: () ->
                 Spacer(Modifier.height(0.dp))
                 AppCard(Modifier.fillMaxWidth().padding(vertical = 16.dp), accent = true) {
                     Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        // Венецът: колкото повече верни, толкова повече листа; при висок резултат — златото.
+                        QuizWreath(score, total, Modifier.size(WreathSize))
                         Text(stringResource(headline), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
                         Text("$score/$total", style = MaterialTheme.typography.displayLarge, color = LocalExtendedColors.current.gold)
                         Text(stringResource(R.string.share_card_quiz_score, score, total), style = MaterialTheme.typography.bodyLarge)
@@ -432,3 +434,4 @@ private fun ResultContent(f: QuizUi.Finished, onShare: () -> Unit, onBack: () ->
 }
 
 private val ResultMaxWidth = 560.dp
+private val WreathSize = 104.dp
