@@ -1,0 +1,8 @@
+# Parts of the 1.2.54 check (w34c.sh); one emulator job each
+# A crash crawl: w34f_26 w34f_36x w34t_36x · B guest: w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26
+# B reader (devstamp): w34r_36x w34rn_36x w34rm_36x w34r_26 · C: w34c_36x · D: w34u_36x w34d_26 w34d_36x
+# run 1: all 16
+w34f_26 w34f_36x w34t_36x
+w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26
+w34r_36x w34rn_36x w34rm_36x w34r_26
+w34c_36x w34u_36x w34d_26 w34d_36x

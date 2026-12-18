@@ -1528,10 +1528,12 @@ EOF
 . $H_/w32c.sh
 # Check of the 1.2.53 candidate 531f9d4a against 1.2.52 (debug/w30-check, results in emulator-results/v153check)
 . $H_/w33c.sh
+# Check of the 1.2.54 candidate 49cb38b1 against 1.2.53 (debug/w30-check, results in emulator-results/v154check)
+. $H_/w34c.sh
 # ================================================================= main
 NEW_VC=${VC_NEW:-1507400}
 setup
-if part_w33c_all; then :; elif part_w32c_all; then :; elif part_w31c; then :; elif part_w30c; then :; elif part_w29c; then :; elif part_w27c; then :; elif part_w26c; then :; elif part_ft; then :; elif part_w28; then :; elif part_w27; then :; elif part_w26; then :; elif part_w25; then :; elif part_w24; then :; elif part_a7; then :; elif part_w22; then :; elif part_a6; then :; elif part_w21; then :; elif part_final; then :; elif part_card; then :; elif part_w20; then :; elif part_w19; then :; elif part_w18; then :; elif part_w16; then :; else
+if part_w34c_all; then :; elif part_w33c_all; then :; elif part_w32c_all; then :; elif part_w31c; then :; elif part_w30c; then :; elif part_w29c; then :; elif part_w27c; then :; elif part_w26c; then :; elif part_ft; then :; elif part_w28; then :; elif part_w27; then :; elif part_w26; then :; elif part_w25; then :; elif part_w24; then :; elif part_a7; then :; elif part_w22; then :; elif part_a6; then :; elif part_w21; then :; elif part_final; then :; elif part_card; then :; elif part_w20; then :; elif part_w19; then :; elif part_w18; then :; elif part_w16; then :; else
 case $PART in
   abstart-*) part_abstart;;
   jank-*) part_jank;;
