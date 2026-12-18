@@ -259,16 +259,22 @@ fun DonateMemoryContent(
             }
             // Писмото е в приложението за имейл: пликът се запечатва и отлита, с благодарност.
             if (state.handedOff) HandedOff()
-            // Защо бутонът е неактивен — или какво ще стане при натискане.
+            // Защо бутонът е неактивен — или какво ще стане при натискане (след подаденото писмо
+            // това вече казва пликът).
             val note = when {
                 state.photos.isEmpty() && state.preparing == 0 -> stringResource(R.string.donate_need_photos)
                 !state.consent -> stringResource(R.string.donate_need_consent)
+                state.handedOff -> null
                 else -> stringResource(R.string.donate_send_note)
             }
-            Text(
-                note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = ScreenGutter + 4.dp, vertical = 10.dp).semantics { liveRegion = LiveRegionMode.Polite },
-            )
+            if (note != null) {
+                Text(
+                    note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = ScreenGutter + 4.dp, vertical = 10.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            } else {
+                Spacer(Modifier.height(16.dp))
+            }
             PageEndMark()
         }
     }
