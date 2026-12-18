@@ -1594,9 +1594,8 @@ def _snowdrop(c, base, top, flower, t0, size=1.0, mirror=False, bud=False):
     stem = path([(bx, by), (bx, by - (by - ty) * 0.5, tx, ty + 10, tx, ty), (tx, ty - 6, fx, fy - 8, fx, fy)])
     draw = trim(anim((t0, 0, "out"), (t0 + 20, 100)))
     c.layer("green", [group("stem", [stem, draw, stroke("green", 2.6 * size)]),
-                      group("leaf", [_leaf_shape(30 * size, 7 * size), fill("green")],
-                            tr(p=(bx, by), a=(0, 0), rot=(18 if mirror else -18),
-                               s=anim((t0 + 4, [0, 0], "out"), (t0 + 18, [100, 100]))))])
+                      group("leaf", [_leaf_shape(30 * size, 7 * size, bx, by, 18 if mirror else -18), fill("green")],
+                            _tr(p=(bx, by), a=(bx, by), s=anim((t0 + 4, [0, 0], "out"), (t0 + 18, [100, 100]))))])
     rig = c.rig(Comp.ks(p=(fx, fy), s=anim((t0 + 16, [0, 0, 100], "out"), (t0 + 26, [100 * size, 100 * size, 100])),
                         rot=anim((t0 + 26, 0, "soft"), (t0 + 44, -8 if mirror else 8, "soft"), (t0 + 58, 0))))
     petal = path([(0, 2), (6, 5, 7, 14, 0, 19), (-7, 14, -6, 5, 0, 2)], closed=True)
@@ -1767,16 +1766,16 @@ def enyovden():
     heads = [tops[0], tops[2], tops[4], tops[6]]
 
     def yarrow(paint):
-        return [group("y%d" % i, [ellipse(x + dx, y + dy, 5) for dx, dy in ((0, -2), (-3.4, 2), (3.4, 2))] + [paint],
-                      pop(26 + 4 * i, (x, y), dur=12, peak=130)) for i, (x, y) in enumerate(heads)]
+        # Всички глави на равнеца — в една група (по-малък файл): разцъфват заедно над китката.
+        dots = [ellipse(x + dx, y + dy, 5) for x, y in heads for dx, dy in ((0, -2), (-3.4, 2), (3.4, 2))]
+        return [group("yarrow", dots + [paint], pop(26, (48, 26), dur=14, peak=112))]
     c.layer("muted", yarrow(stroke("muted", 1.2, 65)))
     c.layer("white", yarrow(fill("white")))
     wrap = [path([(42, 64), (54, 67)]), path([(42, 68), (54, 71)]), path([(42, 72), (54, 75)])]
     c.layer("red", [group("tie", wrap + [{"ty": "tm", "s": static(0), "e": anim((24, 0, "lin"), (40, 100)), "o": static(0), "m": 2},
                                          stroke("red", 2.6)])])
-    c.layer("accent", [group("dew", cross(70, 52, 3) + [stroke("accent", 2)],
-                             tr(p=(70, 52), a=(70, 52), s=anim((56, [0, 0], "out"), (64, [140, 140]), (74, [100, 100])),
-                                rot=anim((56, -45, "out"), (74, 0)), o=anim((56, 0, "lin"), (60, 100))))])
+    # Росата: златна капчица проблясва на листото.
+    c.layer("accent", [group("dew", [rhomb(64, 45, 3.4, 2.6), fill("accent")], pop(56, (64, 45), dur=14, peak=150))])
     return _slim(c)
 
 
@@ -1816,7 +1815,7 @@ def nikulden():
 def _quill(c, keys, scale=100):
     """Перото: бяло перо със златна тръбичка; върхът му (0, 0) следва [keys] — (кадър, x, y)."""
     t0, t1 = keys[0][0], keys[-1][0]
-    wiggle = [(t, -4 if i % 2 else 3, "soft") for i, t in enumerate(range(t0, t1 - 5, 6))] + [(t1, 0)]
+    wiggle = [(t, -4 if i % 2 else 3, "soft") for i, t in enumerate(range(t0, t1 - 8, 10))] + [(t1, 0)]
     rig = c.rig(Comp.ks(p=anim(*[(t, [x, y, 0], "lin") for t, x, y in keys]), rot=anim(*wiggle),
                         s=(scale, scale), o=anim((t0, 0, "lin"), (t0 + 5, 100))))
     vane = path([(4, -6), (10, -22, 22, -34, 34, -42), (28, -30, 18, -14, 4, -6)], closed=True)
@@ -1839,7 +1838,7 @@ def _writing(segments, t0, t1, gap=3):
     for seg, ln in zip(segments, lengths):
         d = max(4, round(span * ln / total))
         trims.append(trim(anim((t, 0, "lin"), (t + d, 100))))
-        m = max(2, d // 5)
+        m = max(2, d // 7)
         pts = _along(seg, ln / m)
         keys.append((t, seg[0][0], seg[0][1]))
         for k, (x, y, _) in enumerate(pts[1:-1] if len(pts) > 2 else [], start=1):
