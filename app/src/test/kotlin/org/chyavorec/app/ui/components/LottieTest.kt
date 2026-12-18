@@ -337,6 +337,8 @@ class LottieTest {
 
     @Test fun themeColoursAreAppliedToTheRoles() {
         val roles = LottieColors(accent = Color(0xFFFF0000), ink = Color(0xFF00FF00), paper = Color(0xFF0000FF), muted = Color(0xFFFF00FF))
+        // Кешът на Lottie пази последните 20 композиции — след preload() на всички тази може да е изместена.
+        assertNotNull(LottieSpec.CALENDAR_EVENT.loadSync(context))
         compose.setContent {
             Box(Modifier.testTag("anim").background(Color.White)) {
                 AppLottie(LottieSpec.CALENDAR_EVENT, Modifier.size(192.dp), colors = roles, stillProgress = 1f)
