@@ -1,17 +1,15 @@
-APP W/E lines (pids ['4053', '7335', '9217']): 724 in 138 groups
-      74  W/Codec2Client: query -- param skipped: index = #.
-      55  W/ColorUtils: expected specified color aspects (#:#:#:#)
+APP W/E lines (pids ['4284', '7029', '8923']): 689 in 134 groups
+      68  W/Codec2Client: query -- param skipped: index = #.
+      48  W/ColorUtils: expected specified color aspects (#:#:#:#)
       22  W/HWUI: Image decoding logging dropped!
-      19  E/MediaCodec: Media Quality Service not found.
-      19  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      14  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      17  E/MediaCodec: Media Quality Service not found.
+      17  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      12  E/yavorec.app.dev: Failed to query component interface for required system resources: #
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      12  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-      12  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
        8  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
        8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
@@ -22,6 +20,7 @@ APP W/E lines (pids ['4053', '7335', '9217']): 724 in 138 groups
        8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
        8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
        8  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
        5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
        4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
@@ -39,3 +38,4 @@ APP W/E lines (pids ['4053', '7335', '9217']): 724 in 138 groups
        4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
        4  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:#)
        4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField-XvU#IwQ(SecureTextField.kt:#)
+       4  W/BasicSecureTextField: 	at org.chyavorec.app.ui.screens.my.LoginScreenKt.LoginScreen$lambda$#(LoginScreen.kt:#)

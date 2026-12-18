@@ -1,4 +1,4 @@
-app pids seen: ['9342']
+app pids seen: ['9677']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
@@ -6,16 +6,16 @@ app pids seen: ['9342']
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 10:03:25.617  4949  4949 I PERFCHECK: w30c
-   12-18 10:04:00.310  5847  5847 I PERFCHECK: section: W. First launch and warm-up
-   12-18 10:04:28.045  6029  6029 I PERFCHECK: section: D1. On 1.2.52 devDebug: the demo reader signed in remember me, a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
-   12-18 10:06:47.141  1621  2486 I ActivityManager: Killing 5563:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
-   12-18 10:06:49.266  7355  7355 I PERFCHECK: section: D2. adb install -r of the 1.2.53 devDebug, the first launch recorded
-   12-18 10:06:49.276  7358  7358 I PERFCHECK: dupd
-   12-18 10:08:09.318  7791  7791 I PERFCHECK: section: D3. Data after the update: the bell, „Искам да прочета“, the palette
-   12-18 10:09:19.124  8420  8420 I PERFCHECK: section: D4. „Моите книги“ and „Прочетени книги“ after the update the History milestone: once, if at all — recorded
-   12-18 10:09:59.703  8480  8480 I PERFCHECK: section: D5. A third book into „Искам да прочета“: no first-book confetti
-   12-18 10:10:29.397  8600  8600 I PERFCHECK: section: D6. Sign out diary kept and sign in again after the update: NO card issue expected
-   12-18 10:11:58.243  1621  3529 I ActivityManager: Killing 7470:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
-   12-18 10:11:58.417  9314  9314 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 10:12:02.126  9334  9334 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 10:55:37.296  5197  5197 I PERFCHECK: w30c
+   12-18 10:56:39.301  6218  6218 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:57:08.880  6418  6418 I PERFCHECK: section: D1. On 1.2.52 devDebug: the demo reader signed in remember me, a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
+   12-18 10:59:46.073  1681  4190 I ActivityManager: Killing 6022:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 10:59:48.170  7686  7686 I PERFCHECK: section: D2. adb install -r of the 1.2.53 devDebug, the first launch recorded
+   12-18 10:59:48.184  7689  7689 I PERFCHECK: dupd
+   12-18 11:01:32.395  8107  8107 I PERFCHECK: section: D3. Data after the update: the bell, „Искам да прочета“, the palette
+   12-18 11:02:48.316  8755  8755 I PERFCHECK: section: D4. „Моите книги“ and „Прочетени книги“ after the update the History milestone: once, if at all — recorded
+   12-18 11:03:39.147  8822  8822 I PERFCHECK: section: D5. A third book into „Искам да прочета“: no first-book confetti
+   12-18 11:04:14.081  8946  8946 I PERFCHECK: section: D6. Sign out diary kept and sign in again after the update: NO card issue expected
+   12-18 11:05:57.702  1681  2026 I ActivityManager: Killing 7786:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 11:05:57.831  9642  9642 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 11:06:01.837  9669  9669 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

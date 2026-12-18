@@ -10,52 +10,57 @@ camera permission:
 screen 1080x2400
 HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
-installed: devDebug 1.2.53 531f9d4 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001300);  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53-dev 
+app-dev.apk := app-dev-ns.apk (devDebug without FLAG_SECURE — run 1: the emulator recorder drew the secure screens black)
+installed: devDebug 1.2.53 531f9d4 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001300, no FLAG_SECURE (w33-devstamp.py --nosecure));  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 4377 ms
+first-install catalogue results after 8585 ms
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 ## R1-light. The first sign-in of this install: the library card is issued (Lottie) — expected YES
 R1-light card_issue_shown before: 0
-REC an-login-first-light (emu): FRAMES: 202 recorded frames (0.00–11.00 s) → 331 frames at 30 fps
-MOTION login-first-light: motion +0.17 … +0.17 s after the tap (0.00 s, 1 changed frames of 331; largest change 0.0 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 1)); picks [('25', '+0.17s'), ('mid', '+0.17s'), ('75', '+0.17s'), ('end', '+0.57s'), ('at0.4', '+0.57s'), ('at0.8', '+0.97s'), ('at1.2', '+1.37s'), ('at1.6', '+1.77s'), ('at2.2', '+2.37s')]
+REC an-login-first-light (emu): FRAMES: 166 recorded frames (0.00–11.35 s) → 342 frames at 30 fps
+MOTION login-first-light: motion -0.03 … +7.90 s after the tap (7.93 s, 27 changed frames of 342; largest change 16.5 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 85)); picks [('25', '+1.93s'), ('mid', '+3.93s'), ('75', '+5.90s'), ('end', '+8.30s'), ('at0.4', '+0.37s'), ('at0.8', '+0.77s'), ('at1.2', '+1.17s'), ('at1.6', '+1.57s'), ('at2.2', '+2.17s')]
 OWNER phone-light/20-card-issue.jpg ← login-first-light-at0.8
 LOGIN first-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
 R1-light card_issue_shown after: 1 (expected 1)
 ## R2-light. Начало: the due card with the hourglass (demo: one loan in 2 days, one overdue)
-REC an-due-home-light (emu): FRAMES: 180 recorded frames (0.00–10.27 s) → 309 frames at 30 fps
-MOTION due-home-light: motion +0.33 … +0.47 s after the tap (0.13 s, 2 changed frames of 309; largest change 0.3 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.33s'), ('mid', '+0.40s'), ('75', '+0.43s'), ('end', '+0.87s'), ('at1.5', '+1.83s'), ('at2.5', '+2.83s'), ('at3.5', '+3.83s')]
+REC an-due-home-light (emu): FRAMES: 144 recorded frames (0.00–10.13 s) → 305 frames at 30 fps
+MOTION due-home-light: motion -0.03 … +6.10 s after the tap (6.13 s, 18 changed frames of 305; largest change 92.2 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.50s'), ('mid', '+3.04s'), ('75', '+4.54s'), ('end', '+6.50s'), ('at1.5', '+1.47s'), ('at2.5', '+2.47s'), ('at3.5', '+3.47s')]
 OWNER phone-light/21-hourglass-home.jpg ← due-home-light-mid
 R2-light Начало: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър ден, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)
 ## R3-light. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
-REC an-loans-light (emu): FRAMES: 121 recorded frames (0.00–7.99 s) → 241 frames at 30 fps
-MOTION loans-light: motion +0.07 … +1.67 s after the tap (1.60 s, 8 changed frames of 241; largest change 20.2 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 71)); picks [('25', '+0.47s'), ('mid', '+0.87s'), ('75', '+1.27s'), ('end', '+2.07s'), ('at0.6', '+0.67s'), ('at1.2', '+1.27s')]
+REC an-loans-light (emu): FRAMES: 133 recorded frames (0.00–8.41 s) → 254 frames at 30 fps
+MOTION loans-light: motion -0.07 … +5.23 s after the tap (5.30 s, 12 changed frames of 254; largest change 50.3 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.23s'), ('mid', '+2.57s'), ('75', '+3.90s'), ('end', '+5.63s'), ('at0.6', '+0.53s'), ('at1.2', '+1.13s')]
 OWNER phone-light/22-hourglass-loans.jpg ← loans-light-mid
 R3-light loans: text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Срокът изтече на 15.12.2026" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
-REC an-refresh-loans-light (emu): FRAMES: 160 recorded frames (0.00–8.31 s) → 251 frames at 30 fps
-MOTION refresh-loans-light: motion +1.07 … +2.93 s after the tap (1.87 s, 9 changed frames of 251; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 7)); picks [('25', '+1.53s'), ('mid', '+2.00s'), ('75', '+2.43s'), ('end', '+3.33s')]
+REC an-refresh-loans-light (emu): FRAMES: 112 recorded frames (0.00–8.23 s) → 248 frames at 30 fps
+MOTION refresh-loans-light: motion +1.87 … +7.90 s after the tap (6.03 s, 16 changed frames of 248; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 6)); picks [('25', '+3.37s'), ('mid', '+4.87s'), ('75', '+6.37s'), ('end', '+7.93s')]
 ## R4-light. „Прочетени книги“: the milestone confetti once (demo: ~29 books → 25), the snackbar; opened again — none
-REC an-history-light (emu): FRAMES: 179 recorded frames (0.00–9.36 s) → 282 frames at 30 fps
-MOTION history-light: motion +0.77 … +2.33 s after the tap (1.57 s, 6 changed frames of 282; largest change 41.8 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 111)); picks [('25', '+1.13s'), ('mid', '+1.53s'), ('75', '+1.93s'), ('end', '+2.73s'), ('at0.8', '+1.57s'), ('at1.2', '+1.97s'), ('at1.6', '+2.37s'), ('at2.0', '+2.77s')]
+REC an-history-light (emu): FRAMES: 160 recorded frames (0.00–9.28 s) → 280 frames at 30 fps
+MOTION history-light: motion +1.53 … +5.13 s after the tap (3.60 s, 10 changed frames of 280; largest change 41.3 % of the screen; CONFETTI-LIKE (8 frames with ≥ 12 scattered cells, max 111)); picks [('25', '+2.43s'), ('mid', '+3.33s'), ('75', '+4.23s'), ('end', '+5.53s'), ('at0.8', '+2.33s'), ('at1.2', '+2.73s'), ('at1.6', '+3.13s'), ('at2.0', '+3.53s')]
 OWNER phone-light/23-history-confetti.jpg ← history-light-at1.6
 R4-light snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Всички години" text="2026" text="2025" text="2026" text="30 книги" 
-REC an-history-again-light (emu): FRAMES: 180 recorded frames (0.00–8.23 s) → 248 frames at 30 fps
-MOTION history-again-light: motion +0.77 … +2.27 s after the tap (1.50 s, 6 changed frames of 248; largest change 44.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 114)); picks [('25', '+1.13s'), ('mid', '+1.50s'), ('75', '+1.87s'), ('end', '+2.67s')]
+REC an-history-again-light (emu): FRAMES: 166 recorded frames (0.00–8.24 s) → 248 frames at 30 fps
+MOTION history-again-light: motion +1.57 … +2.97 s after the tap (1.40 s, 6 changed frames of 248; largest change 42.0 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 111)); picks [('25', '+1.90s'), ('mid', '+2.27s'), ('75', '+2.60s'), ('end', '+3.37s')]
 R4-light again: snackbar [] (expected none)
 ## R5-light. „Моята читателска година“: the confetti on the last slide (once a year)
-YEAR light: the story did not open: content-desc="Благодарим ти, че четеш с нас! Библиотеката на читалището те очаква и през 2027 г. Твоята шевица: лента, избродирана от 30 книги през годината." text="Моята читателска година" text="2026
+YEAR light: after 5 steps the slide on the screen: archetype (content-desc="|content-desc="|content-desc="|)
+REC an-year-finale-light (emu): FRAMES: 124 recorded frames (0.00–8.26 s) → 249 frames at 30 fps
+MOTION year-finale-light: motion -0.03 … +4.83 s after the tap (4.87 s, 13 changed frames of 249; largest change 79.0 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.17s'), ('mid', '+2.40s'), ('75', '+3.60s'), ('end', '+5.23s'), ('at0.5', '+0.47s'), ('at0.9', '+0.87s'), ('at1.3', '+1.27s')]
+OWNER phone-light/24-year-confetti.jpg ← year-finale-light-at0.9
+YEAR light after the tap: OUTRO on the screen no
 ## R6-light. Sign out (diary kept) and sign in again: the card must NOT be issued again
 SIGNOUT so-light dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
 SIGNOUT so-light after a tap on the checkbox: [label not found]; the note „остават само на този телефон“ absent
 SIGNOUT so-light confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
 R6-light card_issue_shown: 1
-REC an-login-again-light (emu): FRAMES: 240 recorded frames (0.00–11.44 s) → 344 frames at 30 fps
-MOTION login-again-light: motion +0.23 … +0.80 s after the tap (0.57 s, 3 changed frames of 344; largest change 5.0 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 2)); picks [('25', '+0.37s'), ('mid', '+0.50s'), ('75', '+0.63s'), ('end', '+1.20s'), ('at0.4', '+0.63s'), ('at0.8', '+1.03s'), ('at1.2', '+1.43s'), ('at1.6', '+1.83s'), ('at2.2', '+2.43s')]
+REC an-login-again-light (emu): FRAMES: 215 recorded frames (0.00–11.43 s) → 344 frames at 30 fps
+MOTION login-again-light: motion -0.03 … +5.30 s after the tap (5.33 s, 13 changed frames of 344; largest change 50.2 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 126)); picks [('25', '+1.30s'), ('mid', '+2.63s'), ('75', '+3.93s'), ('end', '+5.70s'), ('at0.4', '+0.37s'), ('at0.8', '+0.77s'), ('at1.2', '+1.17s'), ('at1.6', '+1.57s'), ('at2.2', '+2.17s')]
 LOGIN again-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
 ## R7-light. Съобщения (demo: two personal messages)
-REC an-messages-reader-light (emu): FRAMES: 158 recorded frames (0.00–7.25 s) → 219 frames at 30 fps
-MOTION messages-reader-light: motion +0.77 … +1.80 s after the tap (1.03 s, 5 changed frames of 219; largest change 47.4 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 122)); picks [('25', '+1.00s'), ('mid', '+1.27s'), ('75', '+1.53s'), ('end', '+2.20s')]
-R7-light: text="18 декември 2026 г., 10:12" text="Ново" text="Запазената книга пристигна" text="Демо: книгата, която запазихте, ви чака на гишето до петък." text="Лично" text="13 декември 2026 г., 12:12" text="
+REC an-messages-reader-light (emu): FRAMES: 143 recorded frames (0.00–7.24 s) → 219 frames at 30 fps
+MOTION messages-reader-light: motion +1.53 … +4.00 s after the tap (2.47 s, 10 changed frames of 219; largest change 48.3 % of the screen; CONFETTI-LIKE (8 frames with ≥ 12 scattered cells, max 121)); picks [('25', '+2.13s'), ('mid', '+2.73s'), ('75', '+3.37s'), ('end', '+4.40s')]
+R7-light: text="18 декември 2026 г., 11:04" text="Ново" text="Запазената книга пристигна" text="Демо: книгата, която запазихте, ви чака на гишето до петък." text="Лично" text="13 декември 2026 г., 13:04" text="
 R-light: FATAL(any process)=0 of the app=0 ANR=0
 ## R0-dark. The reader again from a cleared app, dark theme (Back tapped during the History confetti)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
@@ -63,97 +68,101 @@ FRESH: org.chyavorec.app.dev data cleared, first launch: text="НЧ „Васи�
 CONFIG dark: 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0; animator 1
 ## R1-dark. The first sign-in of this install: the library card is issued (Lottie) — expected YES
 R1-dark card_issue_shown before: 0
-REC an-login-first-dark (emu): FRAMES: 209 recorded frames (0.00–10.98 s) → 331 frames at 30 fps
-MOTION login-first-dark: motion +0.20 … +0.20 s after the tap (0.00 s, 1 changed frames of 331; largest change 0.0 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 1)); picks [('25', '+0.20s'), ('mid', '+0.20s'), ('75', '+0.20s'), ('end', '+0.60s'), ('at0.4', '+0.60s'), ('at0.8', '+1.00s'), ('at1.2', '+1.40s'), ('at1.6', '+1.80s'), ('at2.2', '+2.40s')]
+REC an-login-first-dark (emu): FRAMES: 154 recorded frames (0.00–10.91 s) → 329 frames at 30 fps
+MOTION login-first-dark: motion +0.00 … +7.60 s after the tap (7.60 s, 23 changed frames of 329; largest change 47.2 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 121)); picks [('25', '+1.90s'), ('mid', '+3.80s'), ('75', '+5.70s'), ('end', '+8.00s'), ('at0.4', '+0.40s'), ('at0.8', '+0.80s'), ('at1.2', '+1.20s'), ('at1.6', '+1.60s'), ('at2.2', '+2.20s')]
 LOGIN first-dark: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
 R1-dark card_issue_shown after: 1 (expected 1)
 ## R2-dark. Начало: the due card with the hourglass (demo: one loan in 2 days, one overdue)
-REC an-due-home-dark (emu): FRAMES: 166 recorded frames (0.00–9.92 s) → 299 frames at 30 fps
-MOTION due-home-dark: motion +0.13 … +0.43 s after the tap (0.30 s, 2 changed frames of 299; largest change 0.3 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.20s'), ('mid', '+0.27s'), ('75', '+0.33s'), ('end', '+0.83s'), ('at1.5', '+1.63s'), ('at2.5', '+2.63s'), ('at3.5', '+3.63s')]
+REC an-due-home-dark (emu): FRAMES: 142 recorded frames (0.00–10.11 s) → 305 frames at 30 fps
+MOTION due-home-dark: motion +0.17 … +4.20 s after the tap (4.03 s, 10 changed frames of 305; largest change 36.8 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 55)); picks [('25', '+1.17s'), ('mid', '+2.17s'), ('75', '+3.17s'), ('end', '+4.60s'), ('at1.5', '+1.67s'), ('at2.5', '+2.67s'), ('at3.5', '+3.67s')]
 R2-dark Начало: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър ден, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просрочено" text="1 книга е просрочена" text="Демо заглавие (просрочено)
 ## R3-dark. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
-REC an-loans-dark (emu): FRAMES: 113 recorded frames (0.00–8.28 s) → 249 frames at 30 fps
-MOTION loans-dark: motion +0.60 … +1.80 s after the tap (1.20 s, 5 changed frames of 249; largest change 11.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 27)); picks [('25', '+0.90s'), ('mid', '+1.20s'), ('75', '+1.50s'), ('end', '+2.20s'), ('at0.6', '+1.20s'), ('at1.2', '+1.80s')]
+REC an-loans-dark (emu): FRAMES: 124 recorded frames (0.00–8.33 s) → 251 frames at 30 fps
+MOTION loans-dark: motion +0.43 … +5.93 s after the tap (5.50 s, 16 changed frames of 251; largest change 48.7 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.80s'), ('mid', '+3.17s'), ('75', '+4.53s'), ('end', '+6.33s'), ('at0.6', '+1.03s'), ('at1.2', '+1.63s')]
 R3-dark loans: text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Срокът изтече на 15.12.2026" text="Демо заглавие (наближава срок)" text="остават 2 дни" text="Удължи срока" 
-REC an-refresh-loans-dark (emu): FRAMES: 150 recorded frames (0.00–8.03 s) → 242 frames at 30 fps
-MOTION refresh-loans-dark: motion +0.83 … +3.57 s after the tap (2.73 s, 11 changed frames of 242; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+1.50s'), ('mid', '+2.20s'), ('75', '+2.87s'), ('end', '+3.97s')]
+REC an-refresh-loans-dark (emu): FRAMES: 110 recorded frames (0.00–8.40 s) → 253 frames at 30 fps
+MOTION refresh-loans-dark: motion +0.43 … +4.83 s after the tap (4.40 s, 12 changed frames of 253; largest change 0.8 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+1.53s'), ('mid', '+2.63s'), ('75', '+3.73s'), ('end', '+5.23s')]
 ## R4-dark. „Прочетени книги“: the milestone confetti once (demo: ~29 books → 25), the snackbar; opened again — none; Back tapped during the confetti
-REC an-history-dark (emu): FRAMES: 194 recorded frames (0.00–9.32 s) → 281 frames at 30 fps
-MOTION history-dark: motion +0.77 … +2.00 s after the tap (1.23 s, 7 changed frames of 281; largest change 43.2 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 120)); picks [('25', '+1.07s'), ('mid', '+1.37s'), ('75', '+1.67s'), ('end', '+2.40s'), ('at0.5', '+1.27s'), ('at1.0', '+1.77s'), ('at1.5', '+2.27s')]
+REC an-history-dark (emu): FRAMES: 174 recorded frames (0.00–9.35 s) → 282 frames at 30 fps
+MOTION history-dark: motion +1.50 … +5.30 s after the tap (3.80 s, 12 changed frames of 282; largest change 46.7 % of the screen; CONFETTI-LIKE (9 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+2.43s'), ('mid', '+3.40s'), ('75', '+4.33s'), ('end', '+5.70s'), ('at0.5', '+2.00s'), ('at1.0', '+2.50s'), ('at1.5', '+3.00s')]
 R4-dark TOUCH-THROUGH (the back arrow tapped @ 74 212 1.6 s after opening, during the confetti): History closed — the tap went through
-REC an-history-again-dark (emu): FRAMES: 182 recorded frames (0.00–8.26 s) → 249 frames at 30 fps
-MOTION history-again-dark: motion +0.73 … +1.97 s after the tap (1.23 s, 6 changed frames of 249; largest change 40.3 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 116)); picks [('25', '+1.03s'), ('mid', '+1.33s'), ('75', '+1.63s'), ('end', '+2.37s')]
+REC an-history-again-dark (emu): FRAMES: 166 recorded frames (0.00–8.30 s) → 250 frames at 30 fps
+MOTION history-again-dark: motion +1.50 … +2.90 s after the tap (1.40 s, 5 changed frames of 250; largest change 40.0 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 116)); picks [('25', '+1.83s'), ('mid', '+2.20s'), ('75', '+2.53s'), ('end', '+3.30s')]
 R4-dark again: snackbar [] (expected none)
 ## R5-dark. „Моята читателска година“: the confetti on the last slide (once a year)
-YEAR dark: the story did not open: content-desc="Благодарим ти, че четеш с нас! Библиотеката на читалището те очаква и през 2027 г. Твоята шевица: лента, избродирана от 30 книги през годината." text="Моята читателска година" text="2026
+YEAR dark: after 5 steps the slide on the screen: outro (content-desc="|content-desc="|content-desc="|)
+YEAR dark: the last but one slide not reached — no recording
 ## R6-dark. Sign out (diary kept) and sign in again: the card must NOT be issued again
 SIGNOUT so-dark dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
 SIGNOUT so-dark after a tap on the checkbox: [label not found]; the note „остават само на този телефон“ absent
 SIGNOUT so-dark confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
 R6-dark card_issue_shown: 1
-REC an-login-again-dark (emu): FRAMES: 238 recorded frames (0.00–11.41 s) → 343 frames at 30 fps
-MOTION login-again-dark: motion +0.23 … +0.23 s after the tap (0.00 s, 1 changed frames of 343; largest change 0.0 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 1)); picks [('25', '+0.23s'), ('mid', '+0.23s'), ('75', '+0.23s'), ('end', '+0.63s'), ('at0.4', '+0.63s'), ('at0.8', '+1.03s'), ('at1.2', '+1.43s'), ('at1.6', '+1.83s'), ('at2.2', '+2.43s')]
+REC an-login-again-dark (emu): FRAMES: 198 recorded frames (0.00–11.42 s) → 344 frames at 30 fps
+MOTION login-again-dark: motion +0.07 … +6.30 s after the tap (6.23 s, 18 changed frames of 344; largest change 53.2 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 125)); picks [('25', '+1.60s'), ('mid', '+3.17s'), ('75', '+4.73s'), ('end', '+6.70s'), ('at0.4', '+0.47s'), ('at0.8', '+0.87s'), ('at1.2', '+1.27s'), ('at1.6', '+1.67s'), ('at2.2', '+2.27s')]
 LOGIN again-dark: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
 ## R7-dark. Съобщения (demo: two personal messages)
-REC an-messages-reader-dark (emu): FRAMES: 153 recorded frames (0.00–7.23 s) → 218 frames at 30 fps
-MOTION messages-reader-dark: motion +0.73 … +0.73 s after the tap (0.00 s, 1 changed frames of 218; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.73s'), ('mid', '+0.73s'), ('75', '+0.73s'), ('end', '+1.13s')]
-R7-dark: text="18 декември 2026 г., 10:21" text="Ново" text="Запазената книга пристигна" text="Демо: книгата, която запазихте, ви чака на гишето до петък." text="Лично" text="13 декември 2026 г., 12:21" text="
+REC an-messages-reader-dark (emu): FRAMES: 138 recorded frames (0.00–7.24 s) → 218 frames at 30 fps
+MOTION messages-reader-dark: motion +1.57 … +4.07 s after the tap (2.50 s, 8 changed frames of 218; largest change 37.7 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 123)); picks [('25', '+2.17s'), ('mid', '+2.80s'), ('75', '+3.43s'), ('end', '+4.47s')]
+R7-dark: text="18 декември 2026 г., 11:13" text="Ново" text="Запазената книга пристигна" text="Демо: книгата, която запазихте, ви чака на гишето до петък." text="Лично" text="13 декември 2026 г., 13:13" text="
 R-dark: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
-W30C w33r_36x (API 36, 1.2.53): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w33r_36x (API 36, 1.2.53): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
 W30C w33r_36x app FATAL blocks: 0; ANR of the app: 0
+12-18 10:54:31.863   643  2689 E ActivityManager: ANR in com.google.android.gms.persistent
+12-18 10:54:31.863   643  2689 E ActivityManager: PID: 1328
+12-18 10:54:31.863   643  2689 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
 A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
 == MISSING: 0 distinct
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 35 in sheets/
+contact sheets: 74 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1532 мс, последен 1532 мс | Пълно показване: медиана 1532 мс, последно 1532 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1532 мс, последен 1532 мс" text="Пълно показване: медиана 1532 мс, последно 1532 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4464', '5841', '6560', '8344', '8808', '9380', '10997']): 1410 in 137 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1925 мс, последен 1925 мс | Пълно показване: медиана 1925 мс, последно 1925 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1925 мс, последен 1925 мс" text="Пълно показване: медиана 1925 мс, последно 1925 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4387', '6080', '6802', '8287', '8760', '9330', '10621', '10663']): 1392 in 141 groups
      148  W/Codec2Client: query -- param skipped: index = #.
-     107  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     104  W/ColorUtils: expected specified color aspects (#:#:#:#)
       51  W/HWUI: Image decoding logging dropped!
       37  E/MediaCodec: Media Quality Service not found.
       37  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       32  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      30  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
       28  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
       24  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       24  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      21  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      21  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-      21  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      24  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      23  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
       16  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      16  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
       16  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-      13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
-      13  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+      15  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      14  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        8  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        8  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        8  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
        8  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-contact sheets: 36 in sheets/
+contact sheets: 75 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['10997']
+app pids seen: ['10663']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 2
-   skipped-frames events=2 max=39 total=72
-== Davey: 1
-   davey events=1 max=1280ms median=1280ms
+== Skipped: 5
+   skipped-frames events=5 max=63 total=229
+== Davey: 10
+   davey events=10 max=1374ms median=966ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 0 block(s)  → crashes.txt
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt

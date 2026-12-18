@@ -1,31 +1,28 @@
-app pids seen: ['9561']
+app pids seen: ['9653']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 3
-   skipped-frames events=3 max=41 total=110
-   12-18 10:18:04.881  9561  9561 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
-   12-18 10:18:06.560  9561  9561 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
-   12-18 10:18:07.493  9561  9561 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
-== Davey: 6
-   davey events=6 max=1319ms median=872ms
-   12-18 10:18:06.476  9561  9613 I HWUI    : Davey! duration=917ms; Flags=0, FrameTimelineVsyncId=61000, IntendedVsync=941766061871, Vsync=942116061857, InputEventId=0, HandleInputStart=942117349498, AnimationStart=942117349969, PerformTraver
-   12-18 10:18:06.808  9561  9613 I HWUI    : Davey! duration=1147ms; Flags=0, FrameTimelineVsyncId=61181, IntendedVsync=942132728523, Vsync=942316061849, InputEventId=0, HandleInputStart=942320757330, AnimationStart=942320757570, PerformTrave
-   12-18 10:18:07.488  9561  9613 I HWUI    : Davey! duration=827ms; Flags=0, FrameTimelineVsyncId=61261, IntendedVsync=942332728515, Vsync=942432728511, InputEventId=0, HandleInputStart=942435187593, AnimationStart=942435187853, PerformTraver
-   12-18 10:18:07.707  9561  9613 I HWUI    : Davey! duration=1319ms; Flags=0, FrameTimelineVsyncId=61333, IntendedVsync=942449395177, Vsync=943132728483, InputEventId=0, HandleInputStart=943143990013, AnimationStart=943143990273, PerformTrave
-   12-18 10:18:07.933  9561  9571 I HWUI    : Davey! duration=782ms; Flags=0, FrameTimelineVsyncId=61824, IntendedVsync=943466061803, Vsync=944066061779, InputEventId=0, HandleInputStart=944075411674, AnimationStart=944075411965, PerformTraver
-   12-18 10:18:14.219  9561  9613 I HWUI    : Davey! duration=815ms; Flags=0, FrameTimelineVsyncId=63867, IntendedVsync=949982728209, Vsync=950316061529, InputEventId=0, HandleInputStart=950324490253, AnimationStart=950324490763, PerformTraver
+== Skipped: 1
+   skipped-frames events=1 max=39 total=39
+   12-18 11:08:21.334  9653  9653 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+== Davey: 5
+   davey events=5 max=844ms median=811ms
+   12-18 11:08:13.621  9653  9707 I HWUI    : Davey! duration=811ms; Flags=0, FrameTimelineVsyncId=66662, IntendedVsync=901868060567, Vsync=902184727221, InputEventId=0, HandleInputStart=902191184279, AnimationStart=902191184860, PerformTraver
+   12-18 11:08:13.661  9653  9707 I HWUI    : Davey! duration=717ms; Flags=0, FrameTimelineVsyncId=66692, IntendedVsync=902201393887, Vsync=902601393871, InputEventId=0, HandleInputStart=902611700695, AnimationStart=902611701076, PerformTraver
+   12-18 11:08:14.898  9653  9707 I HWUI    : Davey! duration=844ms; Flags=0, FrameTimelineVsyncId=66870, IntendedVsync=903434727171, Vsync=903568060499, InputEventId=0, HandleInputStart=903589975314, AnimationStart=903589976456, PerformTraver
+   12-18 11:08:15.259  9653  9707 I HWUI    : Davey! duration=844ms; Flags=0, FrameTimelineVsyncId=66887, IntendedVsync=903601393831, Vsync=903784727157, InputEventId=0, HandleInputStart=903786210863, AnimationStart=903786211994, PerformTraver
+   12-18 11:08:21.629  9653  9709 I HWUI    : Davey! duration=779ms; Flags=0, FrameTimelineVsyncId=67718, IntendedVsync=910218060233, Vsync=910868060207, InputEventId=0, HandleInputStart=910881204797, AnimationStart=910881206189, PerformTraver
 == NativeLink: 1
-   12-18 10:18:16.669  9561  9680 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 11:08:23.356  9653  9765 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 10:04:00.795  4054  4054 I PERFCHECK: w30c
-   12-18 10:04:59.479  4921  4921 I PERFCHECK: section: W. First launch and warm-up
-   12-18 10:06:52.678  6168  6168 I PERFCHECK: section: S1-light. „Моите книги“ of the demo reader; „Под игото“ returned flag → pull to refresh → the „Върната“ stamp
-   12-18 10:06:52.692  6171  6171 I PERFCHECK: s1-light
-   12-18 10:09:03.611  6796  6796 I PERFCHECK: section: S2-light. No loans flag → the owl of „Нямаш заети книги“; no personal messages flag → „Няма съобщения“
-   12-18 10:11:55.225  7719  7719 I PERFCHECK: section: S1-dark. „Моите книги“ of the demo reader; „Под игото“ returned flag → pull to refresh → the „Върната“ stamp
-   12-18 10:11:55.239  7722  7722 I PERFCHECK: s1-dark
-   12-18 10:15:47.602  9002  9002 I PERFCHECK: section: S1-reduced. „Моите книги“ of the demo reader; „Под игото“ returned flag → pull to refresh → the „Върната“ stamp
-   12-18 10:15:47.616  9005  9005 I PERFCHECK: s1-reduced
-   12-18 10:17:57.305  9534  9534 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 10:18:01.429  9552  9552 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 10:54:45.911  4212  4212 I PERFCHECK: w30c
+   12-18 10:55:37.896  5020  5020 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:57:22.508  6074  6074 I PERFCHECK: section: S1-light. „Моите книги“ of the demo reader; „Под игото“ returned flag → pull to refresh → the „Върната“ stamp
+   12-18 10:57:22.550  6077  6077 I PERFCHECK: s1-light
+   12-18 10:59:29.847  6804  6804 I PERFCHECK: section: S2-light. No loans flag → the owl of „Нямаш заети книги“; no personal messages flag → „Няма съобщения“
+   12-18 11:02:16.967  7764  7764 I PERFCHECK: section: S1-dark. „Моите книги“ of the demo reader; „Под игото“ returned flag → pull to refresh → the „Върната“ stamp
+   12-18 11:02:16.986  7767  7767 I PERFCHECK: s1-dark
+   12-18 11:05:58.837  9053  9053 I PERFCHECK: section: S1-reduced. „Моите книги“ of the demo reader; „Под игото“ returned flag → pull to refresh → the „Върната“ stamp
+   12-18 11:05:58.854  9056  9056 I PERFCHECK: s1-reduced
+   12-18 11:08:06.379  9626  9626 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 11:08:10.046  9644  9644 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

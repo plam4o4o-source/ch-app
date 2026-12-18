@@ -1,0 +1,2 @@
+12-18 10:54:05.660  5460  5463 F libc    : Fatal signal 11 (SIGSEGV), code 1, fault addr 0xe0 in tid 5463 (Binder:5460_1)
+

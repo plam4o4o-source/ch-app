@@ -1,6 +1,6 @@
 part w33d_26; APK: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
 base APK: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182 bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15982 MB RAM
 android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
@@ -11,10 +11,11 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
-installed 1.2.52 devDebug: devDebug 1.2.52 7b8eaa6 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001200);  versionCode=2001200 minSdk=26 targetSdk=37  versionName=1.2.52-dev 
+app-dev.apk := app-dev-ns.apk (devDebug without FLAG_SECURE); 1.2.52: devDebug 1.2.52 7b8eaa6 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001200, no FLAG_SECURE (w33-devstamp.py --nosecure))
+installed 1.2.52 devDebug: devDebug 1.2.52 7b8eaa6 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001200, no FLAG_SECURE (w33-devstamp.py --nosecure));  versionCode=2001200 minSdk=26 targetSdk=37  versionName=1.2.52-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 1769 ms
+first-install catalogue results after 2207 ms
 ## D1. On 1.2.52 devDebug: the demo reader signed in (remember me), a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
 LOGIN base: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
 CAP dev-base/d-bell-ignazhden: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026 г., · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Премахни напомнянето
@@ -25,8 +26,8 @@ PALETTE on 1.2.52: current (under „Палитра“) [Шевица]; selected
 D1 card_issue_shown on 1.2.52: 0 (the key does not exist there)
 ## D2. adb install -r of the 1.2.53 devDebug, the first launch recorded
 adb install -r: Success; now:  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53-dev 
-REC an-dev-upgrade-first (emu): FRAMES: 260 recorded frames (0.00–12.07 s) → 363 frames at 30 fps
-MOTION dev-upgrade-first: motion +1.13 … +1.67 s after the tap (0.53 s, 6 changed frames of 363; largest change 82.5 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 117)); picks [('25', '+1.23s'), ('mid', '+1.40s'), ('75', '+1.53s'), ('end', '+2.07s')]
+REC an-dev-upgrade-first (emu): FRAMES: 175 recorded frames (0.00–12.28 s) → 370 frames at 30 fps
+MOTION dev-upgrade-first: motion +2.47 … +2.87 s after the tap (0.40 s, 4 changed frames of 370; largest change 62.6 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 81)); picks [('25', '+2.57s'), ('mid', '+2.67s'), ('75', '+2.77s'), ('end', '+3.27s')]
 WHATS-NEW d-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър ден, Демо" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-d
 D2 card_issue_shown after the first launch of 1.2.53: 1 (expected 1: the signed-in reader is marked)
 D2 Моето: still SIGNED IN; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
@@ -36,21 +37,21 @@ OWNER dev-upgraded/d-want-list (emulator screenshot): front app; text="Нали�
 D3 want list: text="Наличност към 14.12.2026" text="Плъзни книга настрани, за да я премахнеш." text="Белият дома" text="Николай Симеонов" text="налична" content-desc="Още действия: Белият дома" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="налична" content-desc="Още действия: 12 -те вятъра" content-desc
 D3 palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
 ## D4. „Моите книги“ and „Прочетени книги“ after the update (the History milestone: once, if at all — recorded)
-REC an-dev-upgrade-loans (emu): FRAMES: 193 recorded frames (0.00–8.18 s) → 247 frames at 30 fps
-MOTION dev-upgrade-loans: motion +0.73 … +2.67 s after the tap (1.93 s, 12 changed frames of 247; largest change 30.7 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 125)); picks [('25', '+1.20s'), ('mid', '+1.70s'), ('75', '+2.17s'), ('end', '+3.07s')]
-REC an-dev-upgrade-history (emu): FRAMES: 222 recorded frames (0.00–9.21 s) → 278 frames at 30 fps
-MOTION dev-upgrade-history: motion +0.73 … +3.17 s after the tap (2.43 s, 22 changed frames of 278; largest change 18.4 % of the screen; CONFETTI-LIKE (20 frames with ≥ 12 scattered cells, max 108)); picks [('25', '+1.33s'), ('mid', '+1.93s'), ('75', '+2.53s'), ('end', '+3.57s')]
+REC an-dev-upgrade-loans (emu): FRAMES: 150 recorded frames (0.00–8.28 s) → 249 frames at 30 fps
+MOTION dev-upgrade-loans: motion +1.67 … +4.50 s after the tap (2.83 s, 8 changed frames of 249; largest change 31.7 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)); picks [('25', '+2.37s'), ('mid', '+3.07s'), ('75', '+3.77s'), ('end', '+4.90s')]
+REC an-dev-upgrade-history (emu): FRAMES: 160 recorded frames (0.00–9.24 s) → 278 frames at 30 fps
+MOTION dev-upgrade-history: motion +1.60 … +4.77 s after the tap (3.17 s, 12 changed frames of 278; largest change 17.8 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 118)); picks [('25', '+2.37s'), ('mid', '+3.17s'), ('75', '+3.97s'), ('end', '+5.17s')]
 D4 History snackbar []
 ## D5. A third book into „Искам да прочета“: no first-book confetti
-REC an-dev-upgrade-want-third (emu): FRAMES: 201 recorded frames (0.00–8.35 s) → 252 frames at 30 fps
-MOTION dev-upgrade-want-third: motion +0.97 … +2.23 s after the tap (1.27 s, 12 changed frames of 252; largest change 11.7 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 25)); picks [('25', '+1.27s'), ('mid', '+1.60s'), ('75', '+1.90s'), ('end', '+2.63s')]
+REC an-dev-upgrade-want-third (emu): FRAMES: 133 recorded frames (0.00–7.89 s) → 238 frames at 30 fps
+MOTION dev-upgrade-want-third: motion +2.87 … +4.97 s after the tap (2.10 s, 10 changed frames of 238; largest change 6.6 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 24)); picks [('25', '+3.37s'), ('mid', '+3.90s'), ('75', '+4.43s'), ('end', '+5.37s')]
 D5 snackbar []
 ## D6. Sign out (diary kept) and sign in again after the update: NO card issue expected
 SIGNOUT d-so dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
 SIGNOUT d-so after a tap on the checkbox: [label not found]; the note „остават само на този телефон“ absent
 SIGNOUT d-so confirmed: guest (Вход on the screen); content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Добави читателска карта" text="БИБЛИОТЕКА" text="Читателска карта" text="Добави номера от своята карта" text="Моите книги" 
-REC an-login-after-upgrade (emu): FRAMES: 254 recorded frames (0.00–10.98 s) → 331 frames at 30 fps
-MOTION login-after-upgrade: motion +0.03 … +0.53 s after the tap (0.50 s, 2 changed frames of 331; largest change 0.0 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 1)); picks [('25', '+0.13s'), ('mid', '+0.27s'), ('75', '+0.40s'), ('end', '+0.93s'), ('at0.4', '+0.43s'), ('at0.8', '+0.83s'), ('at1.2', '+1.23s'), ('at1.6', '+1.63s'), ('at2.2', '+2.23s')]
+REC an-login-after-upgrade (emu): FRAMES: 174 recorded frames (0.00–11.32 s) → 341 frames at 30 fps
+MOTION login-after-upgrade: motion +0.13 … +2.27 s after the tap (2.13 s, 5 changed frames of 341; largest change 5.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 11)); picks [('25', '+0.63s'), ('mid', '+1.20s'), ('75', '+1.73s'), ('end', '+2.67s'), ('at0.4', '+0.53s'), ('at0.8', '+0.93s'), ('at1.2', '+1.33s'), ('at1.6', '+1.73s'), ('at2.2', '+2.33s')]
 LOGIN after-upgrade: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ДЧ" text="Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, любимият ав
 D6 card_issue_shown: 1
 DEV UPGRADE: FATAL(any process)=0 of the app=0 ANR=0
@@ -63,28 +64,30 @@ A11Y AGG: 1 screens analysed, 0 dumps failed; totals MISSING=0 DOUBLE=0 SAME-LAB
    'Виж публикацията'  [1 screens: d-bell-ignazhden]
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 15 in sheets/
+contact sheets: 26 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 503 мс, последен 503 мс | Пълно показване: медиана 503 мс, последно 503 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 503 мс, последен 503 мс" text="Пълно показване: медиана 503 мс, последно 503 мс" text="Няма записани грешки." content-desc="Назад" tex
-APP W/E lines (pids ['5563', '7470', '9342']): 449 in 109 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 1041 мс, последен 1041 мс | Пълно показване: медиана 1041 мс, последно 1041 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 1041 мс, последен 1041 мс" text="Пълно показване: медиана 1041 мс, последно 1041 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['6022', '7786', '9677']): 429 in 106 groups
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      11  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       9  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       8  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
-       7  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+       8  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       4  E/eglCodecCommon: glUtilsParamSize: unknow param #
        4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
@@ -97,12 +100,10 @@ APP W/E lines (pids ['5563', '7470', '9342']): 449 in 109 groups
        4  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:#)
        4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField-XvU#IwQ(SecureTextField.kt:#)
        4  W/BasicSecureTextField: 	at org.chyavorec.app.ui.screens.my.LoginScreenKt.LoginScreen$lambda$#(LoginScreen.kt:#)
-       4  W/BasicSecureTextField: 	at org.chyavorec.app.ui.screens.my.LoginScreenKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt.ScaffoldLayout_FMILGgc$lambda$#$#$#(Scaffold.kt:#)
-contact sheets: 16 in sheets/
+contact sheets: 27 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['9342']
+app pids seen: ['9677']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0

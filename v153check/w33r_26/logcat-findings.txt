@@ -1,30 +1,30 @@
-app pids seen: ['8731']
+app pids seen: ['8693']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
 == Skipped: 1
-   skipped-frames events=1 max=33 total=33
-   12-18 10:12:55.007  8731  8731 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   skipped-frames events=1 max=31 total=31
+   12-18 11:02:20.789  8693  8693 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 10:03:55.880  4959  4959 I PERFCHECK: w30c
-   12-18 10:04:39.114  5757  5757 I PERFCHECK: section: W. First launch and warm-up
-   12-18 10:06:06.682  1638  4416 I ActivityManager: Killing 5599:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
-   12-18 10:06:23.765  6627  6627 I PERFCHECK: section: R1-light. The first sign-in of this install: the library card is issued Lottie — expected YES
-   12-18 10:06:23.794  6630  6630 I PERFCHECK: r1-light
-   12-18 10:07:29.656  7122  7122 I PERFCHECK: section: R2-light. Начало: the due card with the hourglass demo: one loan in 2 days, one overdue
-   12-18 10:07:29.666  7125  7125 I PERFCHECK: r2-light
-   12-18 10:07:30.185  1638  1954 I ActivityManager: Killing 6479:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
-   12-18 10:07:59.681  7234  7234 I PERFCHECK: section: R3-light. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
-   12-18 10:07:59.692  7237  7237 I PERFCHECK: r3-light
-   12-18 10:08:42.360  7295  7295 I PERFCHECK: section: R4-light. „Прочетени книги“: the milestone confetti once demo: ~29 books → 25, the snackbar; opened again — none
-   12-18 10:08:42.381  7298  7298 I PERFCHECK: r4-light
-   12-18 10:09:29.151  7374  7374 I PERFCHECK: section: R5-light. „Моята читателска година“: the confetti on the last slide once a year
-   12-18 10:09:29.160  7377  7377 I PERFCHECK: r5-light
-   12-18 10:10:51.433  7917  7917 I PERFCHECK: section: R6-light. Sign out diary kept and sign in again: the card must NOT be issued again
-   12-18 10:10:51.444  7920  7920 I PERFCHECK: r6-light
-   12-18 10:12:28.709  8636  8636 I PERFCHECK: section: R7-light. Съобщения demo: two personal messages
-   12-18 10:12:50.555  1638  2049 I ActivityManager: Killing 7150:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
-   12-18 10:12:50.682  8702  8702 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 10:12:54.139  8723  8723 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 10:53:57.797  4911  4911 I PERFCHECK: w30c
+   12-18 10:54:26.844  5740  5740 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:55:51.292  1604  1943 I ActivityManager: Killing 5513:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 10:56:07.069  6717  6717 I PERFCHECK: section: R1-light. The first sign-in of this install: the library card is issued Lottie — expected YES
+   12-18 10:56:07.093  6721  6721 I PERFCHECK: r1-light
+   12-18 10:57:12.362  7218  7218 I PERFCHECK: section: R2-light. Начало: the due card with the hourglass demo: one loan in 2 days, one overdue
+   12-18 10:57:12.370  7221  7221 I PERFCHECK: r2-light
+   12-18 10:57:12.887  1604  4640 I ActivityManager: Killing 6565:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 10:57:41.790  7322  7322 I PERFCHECK: section: R3-light. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
+   12-18 10:57:41.798  7325  7325 I PERFCHECK: r3-light
+   12-18 10:58:24.286  7388  7388 I PERFCHECK: section: R4-light. „Прочетени книги“: the milestone confetti once demo: ~29 books → 25, the snackbar; opened again — none
+   12-18 10:58:24.294  7391  7391 I PERFCHECK: r4-light
+   12-18 10:59:10.557  7470  7470 I PERFCHECK: section: R5-light. „Моята читателска година“: the confetti on the last slide once a year
+   12-18 10:59:10.565  7473  7473 I PERFCHECK: r5-light
+   12-18 11:00:16.766  7874  7874 I PERFCHECK: section: R6-light. Sign out diary kept and sign in again: the card must NOT be issued again
+   12-18 11:00:16.775  7877  7877 I PERFCHECK: r6-light
+   12-18 11:01:54.180  8596  8596 I PERFCHECK: section: R7-light. Съобщения demo: two personal messages
+   12-18 11:02:16.066  1604  2391 I ActivityManager: Killing 7242:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 11:02:16.157  8663  8663 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 11:02:19.631  8685  8685 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

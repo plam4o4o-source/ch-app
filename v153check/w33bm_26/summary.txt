@@ -1,6 +1,6 @@
 part w33bm_26; APK: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
 base APK: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182 bytes
-host: 4 cpu, 15700 MB RAM
+host: 4 cpu, 15983 MB RAM
 android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
@@ -13,134 +13,137 @@ DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 1747 ms
+first-install catalogue results after 1906 ms
 THEME (in-app, API 26) → no
 CONFIG reduced: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 0
 ## B0-reduced. Every wave 33 animation of the release build, 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
 ## B6-reduced. „Искам да прочета“: the first book ever (milestone confetti from the tap, the book onto the shelf in the snackbar) and Back tapped during the confetti; then removed and added again (no confetti)
 B6-reduced before: [checked=false selected=false bounds=[53,1133][1027,1270]]
-REC an-want-first-reduced (dev): FRAMES: 8 recorded frames (0.00–5.85 s) → 177 frames at 30 fps
-MOTION want-first-reduced reduced: motion +0.63 … +0.93 s after the tap (0.30 s, 4 changed frames of 177; largest change 13.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.33s')]
+REC an-want-first-reduced (dev): FRAMES: 8 recorded frames (0.00–5.76 s) → 175 frames at 30 fps
+MOTION want-first-reduced reduced: motion +1.37 … +1.67 s after the tap (0.30 s, 4 changed frames of 175; largest change 13.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+2.07s')]
 B6-reduced first book: snackbar []
 B6-reduced the book again: [checked=true selected=false bounds=[53,1133][1027,1270]] (expected checked=true)
 B6-reduced removed: [checked=false selected=false bounds=[53,1133][1027,1270]]
-REC an-want-again-reduced (dev): FRAMES: 7 recorded frames (0.00–5.75 s) → 174 frames at 30 fps
-MOTION want-again-reduced reduced: motion +0.63 … +0.90 s after the tap (0.27 s, 4 changed frames of 174; largest change 15.7 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.30s'), ('at0.5', '+1.13s'), ('at1.0', '+1.63s')]
+REC an-want-again-reduced (dev): FRAMES: 7 recorded frames (0.00–5.71 s) → 173 frames at 30 fps
+MOTION want-again-reduced reduced: motion +1.33 … +1.57 s after the tap (0.23 s, 4 changed frames of 173; largest change 12.5 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+1.97s'), ('at0.5', '+1.83s'), ('at1.0', '+2.33s')]
 B6-reduced added again: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
 B6-reduced: FATAL(any process)=0 of the app=0 ANR=0
-## B1-reduced. First loads (no cache, slow network): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton
+## B1-reduced. First loads (no cache, the app's connections hanging): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton
 NOCACHE: left . ./files ./files/datastore ./no_backup ./no_backup/androidx.work.workdb ./no_backup/androidx.work.workdb-shm ./no_backup/androidx.work.workdb-wal ./no_backup/diagnostics ./shared_prefs ./shared_prefs/app_language.xml ./shared_prefs/app_shortcuts.xml ./shared_prefs/event-keys.xml 
-NET slow (emulator: speed gsm, delay gprs):  
-REC an-leaf-home-reduced (dev): FRAMES: 16 recorded frames (0.00–3.50 s) → 108 frames at 30 fps
-MOTION leaf-home-reduced reduced: motion +0.63 … +0.63 s after the tap (0.00 s, 1 changed frames of 108; largest change 97.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.03s')]
+NET the app's connections DROPPED (uid 10077): 1 rule(s)
+REC an-leaf-home-reduced (dev): FRAMES: 16 recorded frames (0.00–3.59 s) → 110 frames at 30 fps
+MOTION leaf-home-reduced reduced: motion +1.30 … +3.20 s after the tap (1.90 s, 6 changed frames of 110; largest change 97.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)) → changes for 1.90 s (see the frames); picks [('first', '+1.30s'), ('plus0.2s', '+1.50s'), ('end', '+3.33s')]
 B1-reduced Начало, cold start without cache: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г." text="Събития" text="Г
-REC an-book-news-reduced (dev): FRAMES: 5 recorded frames (0.00–1.98 s) → 61 frames at 30 fps
-MOTION book-news-reduced reduced: motion +0.63 … +0.93 s after the tap (0.30 s, 3 changed frames of 61; largest change 38.2 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 125)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.00s')]
+REC an-book-news-reduced (dev): FRAMES: 10 recorded frames (0.00–1.96 s) → 60 frames at 30 fps
+MOTION book-news-reduced reduced: motion +0.80 … +1.60 s after the tap (0.80 s, 6 changed frames of 60; largest change 31.8 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 105)) → changes for 0.80 s (see the frames); picks [('first', '+0.80s'), ('plus0.2s', '+1.00s'), ('end', '+1.67s')]
 B1-reduced Новини: caption []; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" content-desc="Зареждане…" text="Новини и събития" content-desc="Търсене" 
-REC an-book-catalogue-reduced (dev): FRAMES: 8 recorded frames (0.00–1.96 s) → 62 frames at 30 fps
-MOTION book-catalogue-reduced reduced: motion +0.60 … +0.83 s after the tap (0.23 s, 3 changed frames of 62; largest change 29.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.03s')]
-B1-reduced Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" content-desc="Зареждане…" 
-B1-reduced Галерия: content-desc="Зареждане…" content-desc="Назад" content-desc="Отвори в сайта" text="За читалището" 
-NET full speed
-B1-reduced catalogue loaded after 1388 ms (full speed)
+REC an-book-catalogue-reduced (dev): FRAMES: 8 recorded frames (0.00–7.41 s) → 299 frames at 30 fps
+MOTION book-catalogue-reduced reduced: motion +1.33 … +1.60 s after the tap (0.27 s, 3 changed frames of 299; largest change 29.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+2.00s')]
+B1-reduced Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="Няма връзка" 
+REC an-photo-develop-gallery-reduced (dev): FRAMES: 5 recorded frames (0.00–1.87 s) → 59 frames at 30 fps
+MOTION photo-develop-gallery-reduced reduced: motion +1.30 … +1.47 s after the tap (0.17 s, 3 changed frames of 59; largest change 29.1 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 122)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.30s'), ('plus0.2s', '+1.50s'), ('end', '+1.63s')]
+B1-reduced Галерия: content-desc="Зареждане…" content-desc="Назад" text="Галерия" 
+NET the app's connections allowed again: 0 rule(s) left
+B1-reduced catalogue loaded after 1541 ms (full speed)
 B1-reduced: FATAL(any process)=0 of the app=0 ANR=0
 ## B2-reduced. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread (home catalog news events gallery about)
-REC an-refresh-home-reduced (dev): FRAMES: 21 recorded frames (0.00–3.85 s) → 119 frames at 30 fps
-MOTION refresh-home-reduced reduced: motion +0.90 … +2.73 s after the tap (1.83 s, 16 changed frames of 119; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → ANIMATES for 1.83 s; picks [('first', '+0.90s'), ('plus0.2s', '+1.10s'), ('end', '+2.93s')]
+REC an-refresh-home-reduced (dev): FRAMES: 22 recorded frames (0.00–3.77 s) → 116 frames at 30 fps
+MOTION refresh-home-reduced reduced: motion +1.47 … +3.37 s after the tap (1.90 s, 18 changed frames of 116; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → changes for 1.90 s (see the frames); picks [('first', '+1.47s'), ('plus0.2s', '+1.67s'), ('end', '+3.53s')]
 B2-reduced home after the pull: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" 
-REC an-refresh-catalog-reduced (dev): FRAMES: 24 recorded frames (0.00–3.82 s) → 116 frames at 30 fps
-MOTION refresh-catalog-reduced reduced: motion +0.73 … +2.77 s after the tap (2.03 s, 20 changed frames of 116; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → ANIMATES for 2.03 s; picks [('first', '+0.73s'), ('plus0.2s', '+0.93s'), ('end', '+2.83s')]
+REC an-refresh-catalog-reduced (dev): FRAMES: 25 recorded frames (0.00–3.70 s) → 113 frames at 30 fps
+MOTION refresh-catalog-reduced reduced: motion +1.37 … +3.33 s after the tap (1.97 s, 21 changed frames of 113; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → changes for 1.97 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.43s')]
 B2-reduced catalog after the pull: front app; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" 
-REC an-refresh-news-reduced (dev): FRAMES: 1 recorded frames (0.00–0.00 s) → 0 frames at 30 fps
-MOTION refresh-news-reduced reduced: only 0 frames
+REC an-refresh-news-reduced (dev): FRAMES: 25 recorded frames (0.00–3.70 s) → 114 frames at 30 fps
+MOTION refresh-news-reduced reduced: motion +1.40 … +3.30 s after the tap (1.90 s, 21 changed frames of 114; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → changes for 1.90 s (see the frames); picks [('first', '+1.40s'), ('plus0.2s', '+1.60s'), ('end', '+3.47s')]
 B2-reduced news after the pull: front app; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" 
-REC an-refresh-events-reduced (dev): FRAMES: 23 recorded frames (0.00–3.76 s) → 116 frames at 30 fps
-MOTION refresh-events-reduced reduced: motion +0.70 … +2.67 s after the tap (1.97 s, 20 changed frames of 116; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → ANIMATES for 1.97 s; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+2.83s')]
+REC an-refresh-events-reduced (dev): FRAMES: 25 recorded frames (0.00–3.73 s) → 113 frames at 30 fps
+MOTION refresh-events-reduced reduced: motion +1.37 … +3.37 s after the tap (2.00 s, 22 changed frames of 113; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → changes for 2.00 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.43s')]
 B2-reduced events after the pull: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" 
-REC an-refresh-gallery-reduced (dev): FRAMES: 24 recorded frames (0.00–4.03 s) → 122 frames at 30 fps
-MOTION refresh-gallery-reduced reduced: motion +0.70 … +2.97 s after the tap (2.27 s, 21 changed frames of 122; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → ANIMATES for 2.27 s; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+3.03s')]
+REC an-refresh-gallery-reduced (dev): FRAMES: 28 recorded frames (0.00–4.00 s) → 122 frames at 30 fps
+MOTION refresh-gallery-reduced reduced: motion +1.33 … +3.63 s after the tap (2.30 s, 22 changed frames of 122; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → changes for 2.30 s (see the frames); picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+3.73s')]
 B2-reduced gallery after the pull: front app; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
-REC an-refresh-about-reduced (dev): FRAMES: 24 recorded frames (0.00–3.91 s) → 119 frames at 30 fps
-MOTION refresh-about-reduced reduced: motion +0.67 … +2.83 s after the tap (2.17 s, 21 changed frames of 119; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)) → ANIMATES for 2.17 s; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+2.93s')]
+REC an-refresh-about-reduced (dev): FRAMES: 26 recorded frames (0.00–3.85 s) → 117 frames at 30 fps
+MOTION refresh-about-reduced reduced: motion +1.37 … +3.50 s after the tap (2.13 s, 23 changed frames of 117; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)) → changes for 2.13 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.57s')]
 B2-reduced about after the pull: front app; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно чита
 B2-reduced: FATAL(any process)=0 of the app=0 ANR=0
 ## B3-reduced. The village page („Яворец“, /selo-yavorec): the maple leaf falls above the text
-REC an-leaf-village-reduced (dev): FRAMES: 21 recorded frames (0.00–6.11 s) → 185 frames at 30 fps
-MOTION leaf-village-reduced reduced: motion +0.53 … +1.03 s after the tap (0.50 s, 4 changed frames of 185; largest change 41.7 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)) → ANIMATES for 0.50 s; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+1.43s')]
+REC an-leaf-village-reduced (dev): FRAMES: 15 recorded frames (0.00–2.68 s) → 82 frames at 30 fps
+MOTION leaf-village-reduced reduced: motion +1.20 … +1.73 s after the tap (0.53 s, 4 changed frames of 82; largest change 41.7 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)) → changes for 0.53 s (see the frames); picks [('first', '+1.20s'), ('plus0.2s', '+1.40s'), ('end', '+2.13s')]
 B3-reduced: front app; text="Община Габрово · Централен Балкан" text="Село Яворец" text="Едно от най-старите и живописни селища в община Габрово — в подножието на Витата стена, край реките Лопушница и Лъкавец, с богата история, уникална етнография и съхранена при
 ## B4-reduced. „За читалището“ › Състави: bagpipe and drum beside the horo
-B4-reduced: the heading first seen after 15 swipes at y=1994 (of 2400)
-REC an-ensemble-reduced (dev): FRAMES: 13 recorded frames (0.00–2.77 s) → 85 frames at 30 fps
-MOTION ensemble-reduced reduced: motion +0.63 … +1.70 s after the tap (1.07 s, 11 changed frames of 85; largest change 52.0 % of the screen; CONFETTI-LIKE (11 frames with ≥ 12 scattered cells, max 117)) → ANIMATES for 1.07 s; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.80s')]
-B4-reduced after: 233 1266 | Групи и състави | (42, 1231, 424, 1301)
+B4-reduced: the heading first seen after 15 swipes at y=1975 (of 2400)
+REC an-ensemble-reduced (dev): FRAMES: 14 recorded frames (0.00–2.76 s) → 85 frames at 30 fps
+MOTION ensemble-reduced reduced: motion +1.33 … +2.47 s after the tap (1.13 s, 13 changed frames of 85; largest change 52.3 % of the screen; CONFETTI-LIKE (12 frames with ≥ 12 scattered cells, max 117)) → changes for 1.13 s (see the frames); picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+2.50s')]
+B4-reduced after: 233 1226 | Групи и състави | (42, 1191, 424, 1261)
 ## B5-reduced. „Съобщения“ (the owl librarian when there are none)
-REC an-owl-messages-reduced (dev): FRAMES: 7 recorded frames (0.00–1.96 s) → 61 frames at 30 fps
-MOTION owl-messages-reduced reduced: motion +0.53 … +0.90 s after the tap (0.37 s, 3 changed frames of 61; largest change 39.8 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 125)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+1.00s')]
+REC an-owl-messages-reduced (dev): FRAMES: 7 recorded frames (0.00–1.93 s) → 60 frames at 30 fps
+MOTION owl-messages-reduced reduced: motion +1.23 … +1.57 s after the tap (0.33 s, 3 changed frames of 60; largest change 39.8 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 125)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.23s'), ('plus0.2s', '+1.43s'), ('end', '+1.67s')]
 B5-reduced Съобщения: empty state SHOWN; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" text="Съобщения" 
 ## B7-reduced. Settings › „Тема“: the reading lamp lights up / goes out on a theme change
-REC an-lamp-on-reduced (dev): FRAMES: 7 recorded frames (0.00–2.20 s) → 69 frames at 30 fps
-MOTION lamp-on-reduced reduced: motion +0.80 … +1.20 s after the tap (0.40 s, 5 changed frames of 69; largest change 91.2 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → ANIMATES for 0.40 s; picks [('first', '+0.80s'), ('plus0.2s', '+1.00s'), ('end', '+1.27s')]
+REC an-lamp-on-reduced (dev): FRAMES: 7 recorded frames (0.00–2.14 s) → 66 frames at 30 fps
+MOTION lamp-on-reduced reduced: motion +1.40 … +1.83 s after the tap (0.43 s, 5 changed frames of 66; largest change 84.3 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → changes for 0.43 s (see the frames); picks [('first', '+1.40s'), ('plus0.2s', '+1.60s'), ('end', '+1.87s')]
 B7-reduced after =Тъмна|=Dark: text="ИЗГЛЕД" text="Тема" text="Тъмна" text="Размер на текста" text="Стандартен" text="Палитра" 
-REC an-lamp-off-reduced (dev): FRAMES: 7 recorded frames (0.00–2.09 s) → 64 frames at 30 fps
-MOTION lamp-off-reduced reduced: motion +0.77 … +1.07 s after the tap (0.30 s, 4 changed frames of 64; largest change 99.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.10s')]
+REC an-lamp-off-reduced (dev): FRAMES: 6 recorded frames (0.00–2.04 s) → 64 frames at 30 fps
+MOTION lamp-off-reduced reduced: motion +1.43 … +1.73 s after the tap (0.30 s, 4 changed frames of 64; largest change 98.5 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.43s'), ('plus0.2s', '+1.63s'), ('end', '+1.80s')]
 B7-reduced theme back to the system: text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" 
 B7-reduced: FATAL(any process)=0 of the app=0 ANR=0
 ## B8-reduced. Scanner: the beam while the Google scanner opens, the success frame for a found book (manual 399560), rotation
-REC an-scan-open-reduced (dev): FRAMES: 31 recorded frames (0.00–9.09 s) → 288 frames at 30 fps
-MOTION scan-open-reduced reduced: motion +0.53 … +8.10 s after the tap (7.57 s, 23 changed frames of 288; largest change 81.5 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 126)) → ANIMATES for 7.57 s; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+8.50s')]
+REC an-scan-open-reduced (dev): FRAMES: 31 recorded frames (0.00–9.07 s) → 287 frames at 30 fps
+MOTION scan-open-reduced reduced: motion +1.20 … +8.77 s after the tap (7.57 s, 24 changed frames of 287; largest change 81.5 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 126)) → changes for 7.57 s (see the frames); picks [('first', '+1.20s'), ('plus0.2s', '+1.40s'), ('end', '+9.17s')]
 B8-reduced after opening: fg org.chyavorec.app/org.chyavorec.app.MainActivity; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (1
 B8-reduced the scan screen: front app; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (1
-REC an-scan-success-reduced (dev): FRAMES: 11 recorded frames (0.00–2.22 s) → 69 frames at 30 fps
-MOTION scan-success-reduced reduced: motion +0.13 … +1.17 s after the tap (1.03 s, 5 changed frames of 69; largest change 46.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 91)) → ANIMATES for 1.03 s; picks [('first', '+0.13s'), ('plus0.2s', '+0.33s'), ('end', '+1.27s'), ('at0.4', '+0.53s'), ('at0.8', '+0.93s')]
+REC an-scan-success-reduced (dev): FRAMES: 12 recorded frames (0.00–2.37 s) → 74 frames at 30 fps
+MOTION scan-success-reduced reduced: motion +0.37 … +1.97 s after the tap (1.60 s, 8 changed frames of 74; largest change 53.6 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 91)) → changes for 1.60 s (see the frames); picks [('first', '+0.37s'), ('plus0.2s', '+0.57s'), ('end', '+2.13s'), ('at0.4', '+0.77s'), ('at0.8', '+1.17s')]
 B8-reduced after the manual code: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="2011" text="Налична" text="инв. № 399560" text="Затвори" text="Отвори книгата" ; hit sheet SHOWN
 B8-reduced: FATAL(any process)=0 of the app=0 ANR=0
 ## B9-reduced. „Дари спомен“: the photo developing in the intro; a shared test photo, consent, „Изпрати“ → the system chooser closed with Back (airplane mode, nothing sent) → the envelope
-SHARE: test photo 190442 B → content://media/external/images/media/34
-REC an-photo-develop-donate-reduced (dev): FRAMES: 5 recorded frames (0.00–1.80 s) → 56 frames at 30 fps
-MOTION photo-develop-donate-reduced reduced: motion +0.53 … +0.73 s after the tap (0.20 s, 3 changed frames of 56; largest change 26.5 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+0.83s')]
+SHARE: test photo 190442 B → content://media/external/images/media/33
+REC an-photo-develop-donate-reduced (dev): FRAMES: 5 recorded frames (0.00–1.80 s) → 57 frames at 30 fps
+MOTION photo-develop-donate-reduced reduced: motion +1.27 … +1.40 s after the tap (0.13 s, 3 changed frames of 57; largest change 26.5 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.27s'), ('plus0.2s', '+1.47s'), ('end', '+1.57s')]
 B9-reduced donate: front app; photo none; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." tex
 ## B10-reduced. The holiday animation next to the Home greeting: the device date moved (Europe/Sofia): 122510002026.00:christmas 030110002027.00:martenitsa
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 12:14 EET
-TZ: Fri 2026-12-18 12:14:17 EET; persist.sys.timezone Europe/Sofia
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 13:06 EET
+TZ: Fri 2026-12-18 13:06:10 EET; persist.sys.timezone Europe/Sofia
 device date now: Fri Dec 25 10:00:02 EET 2026
-REC an-festive-christmas-reduced (dev): FRAMES: 19 recorded frames (0.00–3.80 s) → 116 frames at 30 fps
-MOTION festive-christmas-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 116; largest change 97.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s'), ('at1.5', '+2.20s'), ('at2.5', '+2.83s'), ('at3.5', '+2.83s')]
+REC an-festive-christmas-reduced (dev): FRAMES: 19 recorded frames (0.00–4.21 s) → 140 frames at 30 fps
+MOTION festive-christmas-reduced reduced: motion +1.37 … +3.37 s after the tap (2.00 s, 10 changed frames of 140; largest change 97.1 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 126)) → changes for 2.00 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.77s'), ('at1.5', '+2.87s'), ('at2.5', '+3.87s'), ('at3.5', '+4.33s')]
 B10-reduced christmas (2026-12-25 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честито Рождество Христово!" text="Весела Коледа на всички от читалището!" text="Имен ден: Христо, Христина, Емил, Младен, Радослав и Радослава" text="Всички имена (16)" content-de
 device date now: Mon Mar  1 10:00:02 EET 2027
-REC an-festive-martenitsa-reduced (dev): FRAMES: 17 recorded frames (0.00–3.62 s) → 117 frames at 30 fps
-MOTION festive-martenitsa-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 117; largest change 97.3 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s'), ('at1.5', '+2.20s'), ('at2.5', '+2.87s'), ('at3.5', '+2.87s')]
+REC an-festive-martenitsa-reduced (dev): FRAMES: 19 recorded frames (0.00–3.82 s) → 117 frames at 30 fps
+MOTION festive-martenitsa-reduced reduced: motion +1.37 … +3.30 s after the tap (1.93 s, 10 changed frames of 117; largest change 97.3 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 126)) → changes for 1.93 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.57s'), ('at1.5', '+2.87s'), ('at2.5', '+3.57s'), ('at3.5', '+3.57s')]
 B10-reduced martenitsa (2027-03-01 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Баба Марта!" text="Първа пролет! Закичи се с мартеница за здраве и късмет." text="Имен ден: Евдокия, Марта и Мартин" content-desc="Изпрати честитка" content-desc="Скрий поз
 timezone → Etc/UTC: prop Etc/UTC; device Mon 2027-03-01 08:00 UTC
-device date now: Fri Dec 18 10:15:06 UTC 2026
+device date now: Fri Dec 18 11:06:59 UTC 2026
 B10-reduced: FATAL(any process)=0 of the app=0 ANR=0
 ## B99. Summary lines
-MOTION want-first-reduced reduced: motion +0.63 … +0.93 s after the tap (0.30 s, 4 changed frames of 177; largest change 13.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.33s')]
+MOTION want-first-reduced reduced: motion +1.37 … +1.67 s after the tap (0.30 s, 4 changed frames of 175; largest change 13.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+2.07s')]
 B6-reduced first book: snackbar []
-MOTION want-again-reduced reduced: motion +0.63 … +0.90 s after the tap (0.27 s, 4 changed frames of 174; largest change 15.7 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.30s'), ('at0.5', '+1.13s'), ('at1.0', '+1.63s')]
+MOTION want-again-reduced reduced: motion +1.33 … +1.57 s after the tap (0.23 s, 4 changed frames of 173; largest change 12.5 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 18)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+1.97s'), ('at0.5', '+1.83s'), ('at1.0', '+2.33s')]
 B6-reduced added again: [checked=true selected=false bounds=[53,1133][1027,1270]]; snackbar []
-MOTION leaf-home-reduced reduced: motion +0.63 … +0.63 s after the tap (0.00 s, 1 changed frames of 108; largest change 97.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.03s')]
-MOTION book-news-reduced reduced: motion +0.63 … +0.93 s after the tap (0.30 s, 3 changed frames of 61; largest change 38.2 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 125)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.00s')]
+MOTION leaf-home-reduced reduced: motion +1.30 … +3.20 s after the tap (1.90 s, 6 changed frames of 110; largest change 97.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)) → changes for 1.90 s (see the frames); picks [('first', '+1.30s'), ('plus0.2s', '+1.50s'), ('end', '+3.33s')]
+MOTION book-news-reduced reduced: motion +0.80 … +1.60 s after the tap (0.80 s, 6 changed frames of 60; largest change 31.8 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 105)) → changes for 0.80 s (see the frames); picks [('first', '+0.80s'), ('plus0.2s', '+1.00s'), ('end', '+1.67s')]
 B1-reduced Новини: caption []; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" content-desc="Зареждане…" text="Новини и събития" content-desc="Търсене" 
-MOTION book-catalogue-reduced reduced: motion +0.60 … +0.83 s after the tap (0.23 s, 3 changed frames of 62; largest change 29.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.60s'), ('plus0.2s', '+0.80s'), ('end', '+1.03s')]
-B1-reduced Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" content-desc="Зареждане…" 
-MOTION refresh-home-reduced reduced: motion +0.90 … +2.73 s after the tap (1.83 s, 16 changed frames of 119; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → ANIMATES for 1.83 s; picks [('first', '+0.90s'), ('plus0.2s', '+1.10s'), ('end', '+2.93s')]
-MOTION refresh-catalog-reduced reduced: motion +0.73 … +2.77 s after the tap (2.03 s, 20 changed frames of 116; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → ANIMATES for 2.03 s; picks [('first', '+0.73s'), ('plus0.2s', '+0.93s'), ('end', '+2.83s')]
-MOTION refresh-news-reduced reduced: only 0 frames
-MOTION refresh-events-reduced reduced: motion +0.70 … +2.67 s after the tap (1.97 s, 20 changed frames of 116; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → ANIMATES for 1.97 s; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+2.83s')]
-MOTION refresh-gallery-reduced reduced: motion +0.70 … +2.97 s after the tap (2.27 s, 21 changed frames of 122; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → ANIMATES for 2.27 s; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+3.03s')]
-MOTION refresh-about-reduced reduced: motion +0.67 … +2.83 s after the tap (2.17 s, 21 changed frames of 119; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)) → ANIMATES for 2.17 s; picks [('first', '+0.67s'), ('plus0.2s', '+0.87s'), ('end', '+2.93s')]
-MOTION leaf-village-reduced reduced: motion +0.53 … +1.03 s after the tap (0.50 s, 4 changed frames of 185; largest change 41.7 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)) → ANIMATES for 0.50 s; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+1.43s')]
-MOTION ensemble-reduced reduced: motion +0.63 … +1.70 s after the tap (1.07 s, 11 changed frames of 85; largest change 52.0 % of the screen; CONFETTI-LIKE (11 frames with ≥ 12 scattered cells, max 117)) → ANIMATES for 1.07 s; picks [('first', '+0.63s'), ('plus0.2s', '+0.83s'), ('end', '+1.80s')]
-MOTION owl-messages-reduced reduced: motion +0.53 … +0.90 s after the tap (0.37 s, 3 changed frames of 61; largest change 39.8 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 125)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+1.00s')]
+MOTION book-catalogue-reduced reduced: motion +1.33 … +1.60 s after the tap (0.27 s, 3 changed frames of 299; largest change 29.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+2.00s')]
+B1-reduced Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="Няма връзка" 
+MOTION photo-develop-gallery-reduced reduced: motion +1.30 … +1.47 s after the tap (0.17 s, 3 changed frames of 59; largest change 29.1 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 122)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.30s'), ('plus0.2s', '+1.50s'), ('end', '+1.63s')]
+MOTION refresh-home-reduced reduced: motion +1.47 … +3.37 s after the tap (1.90 s, 18 changed frames of 116; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → changes for 1.90 s (see the frames); picks [('first', '+1.47s'), ('plus0.2s', '+1.67s'), ('end', '+3.53s')]
+MOTION refresh-catalog-reduced reduced: motion +1.37 … +3.33 s after the tap (1.97 s, 21 changed frames of 113; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → changes for 1.97 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.43s')]
+MOTION refresh-news-reduced reduced: motion +1.40 … +3.30 s after the tap (1.90 s, 21 changed frames of 114; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → changes for 1.90 s (see the frames); picks [('first', '+1.40s'), ('plus0.2s', '+1.60s'), ('end', '+3.47s')]
+MOTION refresh-events-reduced reduced: motion +1.37 … +3.37 s after the tap (2.00 s, 22 changed frames of 113; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 5)) → changes for 2.00 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.43s')]
+MOTION refresh-gallery-reduced reduced: motion +1.33 … +3.63 s after the tap (2.30 s, 22 changed frames of 122; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)) → changes for 2.30 s (see the frames); picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+3.73s')]
+MOTION refresh-about-reduced reduced: motion +1.37 … +3.50 s after the tap (2.13 s, 23 changed frames of 117; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)) → changes for 2.13 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.57s')]
+MOTION leaf-village-reduced reduced: motion +1.20 … +1.73 s after the tap (0.53 s, 4 changed frames of 82; largest change 41.7 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)) → changes for 0.53 s (see the frames); picks [('first', '+1.20s'), ('plus0.2s', '+1.40s'), ('end', '+2.13s')]
+MOTION ensemble-reduced reduced: motion +1.33 … +2.47 s after the tap (1.13 s, 13 changed frames of 85; largest change 52.3 % of the screen; CONFETTI-LIKE (12 frames with ≥ 12 scattered cells, max 117)) → changes for 1.13 s (see the frames); picks [('first', '+1.33s'), ('plus0.2s', '+1.53s'), ('end', '+2.50s')]
+MOTION owl-messages-reduced reduced: motion +1.23 … +1.57 s after the tap (0.33 s, 3 changed frames of 60; largest change 39.8 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 125)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.23s'), ('plus0.2s', '+1.43s'), ('end', '+1.67s')]
 B5-reduced Съобщения: empty state SHOWN; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" text="Съобщения" 
-MOTION lamp-on-reduced reduced: motion +0.80 … +1.20 s after the tap (0.40 s, 5 changed frames of 69; largest change 91.2 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → ANIMATES for 0.40 s; picks [('first', '+0.80s'), ('plus0.2s', '+1.00s'), ('end', '+1.27s')]
-MOTION lamp-off-reduced reduced: motion +0.77 … +1.07 s after the tap (0.30 s, 4 changed frames of 64; largest change 99.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.77s'), ('plus0.2s', '+0.97s'), ('end', '+1.10s')]
-MOTION scan-open-reduced reduced: motion +0.53 … +8.10 s after the tap (7.57 s, 23 changed frames of 288; largest change 81.5 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 126)) → ANIMATES for 7.57 s; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+8.50s')]
-MOTION scan-success-reduced reduced: motion +0.13 … +1.17 s after the tap (1.03 s, 5 changed frames of 69; largest change 46.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 91)) → ANIMATES for 1.03 s; picks [('first', '+0.13s'), ('plus0.2s', '+0.33s'), ('end', '+1.27s'), ('at0.4', '+0.53s'), ('at0.8', '+0.93s')]
+MOTION lamp-on-reduced reduced: motion +1.40 … +1.83 s after the tap (0.43 s, 5 changed frames of 66; largest change 84.3 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → changes for 0.43 s (see the frames); picks [('first', '+1.40s'), ('plus0.2s', '+1.60s'), ('end', '+1.87s')]
+MOTION lamp-off-reduced reduced: motion +1.43 … +1.73 s after the tap (0.30 s, 4 changed frames of 64; largest change 98.5 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.43s'), ('plus0.2s', '+1.63s'), ('end', '+1.80s')]
+MOTION scan-open-reduced reduced: motion +1.20 … +8.77 s after the tap (7.57 s, 24 changed frames of 287; largest change 81.5 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 126)) → changes for 7.57 s (see the frames); picks [('first', '+1.20s'), ('plus0.2s', '+1.40s'), ('end', '+9.17s')]
+MOTION scan-success-reduced reduced: motion +0.37 … +1.97 s after the tap (1.60 s, 8 changed frames of 74; largest change 53.6 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 91)) → changes for 1.60 s (see the frames); picks [('first', '+0.37s'), ('plus0.2s', '+0.57s'), ('end', '+2.13s'), ('at0.4', '+0.77s'), ('at0.8', '+1.17s')]
 B8-reduced after the manual code: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="2011" text="Налична" text="инв. № 399560" text="Затвори" text="Отвори книгата" ; hit sheet SHOWN
-MOTION photo-develop-donate-reduced reduced: motion +0.53 … +0.73 s after the tap (0.20 s, 3 changed frames of 56; largest change 26.5 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.53s'), ('plus0.2s', '+0.73s'), ('end', '+0.83s')]
-MOTION festive-christmas-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 116; largest change 97.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s'), ('at1.5', '+2.20s'), ('at2.5', '+2.83s'), ('at3.5', '+2.83s')]
-MOTION festive-martenitsa-reduced reduced: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 117; largest change 97.3 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)) → STILL within 0.4 s — the final frame at once; picks [('first', '+0.70s'), ('plus0.2s', '+0.90s'), ('end', '+1.10s'), ('at1.5', '+2.20s'), ('at2.5', '+2.87s'), ('at3.5', '+2.87s')]
+MOTION photo-develop-donate-reduced reduced: motion +1.27 … +1.40 s after the tap (0.13 s, 3 changed frames of 57; largest change 26.5 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 118)) → STILL within 0.4 s — the final frame at once; picks [('first', '+1.27s'), ('plus0.2s', '+1.47s'), ('end', '+1.57s')]
+MOTION festive-christmas-reduced reduced: motion +1.37 … +3.37 s after the tap (2.00 s, 10 changed frames of 140; largest change 97.1 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 126)) → changes for 2.00 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.77s'), ('at1.5', '+2.87s'), ('at2.5', '+3.87s'), ('at3.5', '+4.33s')]
+MOTION festive-martenitsa-reduced reduced: motion +1.37 … +3.30 s after the tap (1.93 s, 10 changed frames of 117; largest change 97.3 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 126)) → changes for 1.93 s (see the frames); picks [('first', '+1.37s'), ('plus0.2s', '+1.57s'), ('end', '+3.57s'), ('at1.5', '+2.87s'), ('at2.5', '+3.57s'), ('at3.5', '+3.57s')]
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w33bm_26 (API 26, 1.2.53): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w33bm_26 app FATAL blocks: 0; ANR of the app: 0
@@ -149,28 +152,29 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 38 in sheets/
+contact sheets: 63 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: няма | Студен старт · 6 | Първи кадър: медиана 648 мс, последен 472 мс | Пълно показване: медиана 951 мс, последно 791 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: няма" text="Студен старт · 6" text="Първи кадър: медиана 648 мс, последен 472 мс" text="Пълно показване: медиана 951 мс, последно 791 мс" text="Няма записани грешки." content-desc="Назад" tex
-APP W/E lines (pids ['5149', '6449', '6917', '10750', '10942', '11170']): 44 in 12 groups
-       8  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
-       8  E/ResourceType: Style contains key with bad entry: #
-       8  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       8  E/eglCodecCommon: glUtilsParamSize: unknow param #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: няма | Студен старт · 7 | Първи кадър: медиана 661 мс, последен 661 мс | Пълно показване: медиана 1244 мс, последно 1000 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: няма" text="Студен старт · 7" text="Първи кадър: медиана 661 мс, последен 661 мс" text="Пълно показване: медиана 1244 мс, последно 1000 мс" text="Няма записани грешки." content-desc="Назад" t
+APP W/E lines (pids ['5370', '6606', '7115', '7616', '11012', '11203', '11425']): 51 in 13 groups
+      11  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       9  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       9  E/ResourceType: Style contains key with bad entry: #
+       9  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        2  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
        2  W/GoogleApiManager: The service for dl# is not available: r#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#e#-bb#-#e#-ab#-#deb#c#dd#, generation=#)
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#af#b#-ac#c-#d-#d#-#eaf#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#a-#-#c#-#aa#-#b#a#b, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bf-#-#b#-#-#ff#e#f#b, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#b#-aecf-#b#a-#d#-#ebcb#b#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#a#c#-e#b#-#b#-#-fd#afb#, generation=#)
+       1  W/zygote64: Long wait of #.#ms for Thread[#,tid=#,Suspended,Thread*=#,peer=#,"Jit thread pool worker thread #"] suspension
        1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
        1  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
        1  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
-contact sheets: 39 in sheets/
+contact sheets: 64 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5149', '6449', '6917', '10750', '10942', '11170']
+app pids seen: ['5370', '6606', '7115', '7616', '11012', '11203', '11425']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0

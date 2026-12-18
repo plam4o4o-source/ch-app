@@ -1,15 +1,16 @@
-APP W/E lines (pids ['5185', '6513', '7072', '11237', '11488', '11734', '11943', '12141', '12379']): 72 in 14 groups
-      15  E/eglCodecCommon: glUtilsParamSize: unknow param #
-      14  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
-      14  E/ResourceType: Style contains key with bad entry: #
-      14  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+APP W/E lines (pids ['5260', '6572', '7128', '7898', '11451', '11708', '11966', '12182', '12380', '12614']): 81 in 15 groups
+      17  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      15  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+      15  E/ResourceType: Style contains key with bad entry: #
+      15  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        3  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#d#e#-fa#-#-#b#-#fea#dbf, generation=#)
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#b#fb-#aa-#-#-#c#affdc#, generation=#)
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#deb-#-#cc-ac#-cea#edd#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#-#ddc-#f#-#eb-f#c#d#c, generation=#)
-       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
-       1  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
-       1  W/GoogleApiManager: The service for dl# is not available: r#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       2  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+       2  W/GoogleApiManager: The service for dl# is not available: r#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       2  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-b#a#-#d#a-a#-c#c#fbd#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#e#-#-#-#-#da#f#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#e#e#f-#f#c-#a-b#-d#b#e#a#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-a#e-#f-#c-#defe#af, generation=#)
+       1  W/zygote64: No such thread id for suspend: #
        1  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
        1  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR

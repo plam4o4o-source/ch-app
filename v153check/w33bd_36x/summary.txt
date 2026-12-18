@@ -1,6 +1,6 @@
 part w33bd_36x; APK: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
 base APK: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182 bytes
-host: 4 cpu, 15700 MB RAM
+host: 4 cpu, 15982 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
@@ -12,136 +12,136 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4034 ms
+first-install catalogue results after 5771 ms
 CONFIG dark: 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0; animator 1
 ## B0-dark. Every wave 33 animation of the release build, 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0
 ## B6-dark. „Искам да прочета“: the first book ever (milestone confetti from the tap, the book onto the shelf in the snackbar) and Back tapped during the confetti; then removed and added again (no confetti)
 B6-dark before: [checked=false selected=false bounds=[53,1198][1027,1335]]
-REC an-want-first-dark (emu): FRAMES: 149 recorded frames (0.00–8.02 s) → 242 frames at 30 fps
-MOTION want-first-dark: motion +0.83 … +2.03 s after the tap (1.20 s, 6 changed frames of 242; largest change 7.7 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 18)); picks [('25', '+1.13s'), ('mid', '+1.43s'), ('75', '+1.73s'), ('end', '+2.43s'), ('at0.3', '+1.13s'), ('at0.5', '+1.33s'), ('at0.8', '+1.63s')]
+REC an-want-first-dark (emu): FRAMES: 112 recorded frames (0.00–8.11 s) → 244 frames at 30 fps
+MOTION want-first-dark: motion +2.37 … +7.70 s after the tap (5.33 s, 12 changed frames of 244; largest change 35.4 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+3.70s'), ('mid', '+5.03s'), ('75', '+6.33s'), ('end', '+7.80s'), ('at0.3', '+2.67s'), ('at0.5', '+2.87s'), ('at0.8', '+3.17s')]
 B6-dark TOUCH-THROUGH: Back tapped ~0.9 s after „Искам да прочета“ (during the confetti) → the book page CLOSED — the tap went through the confetti
 B6-dark the book again: [checked=true selected=false bounds=[53,1198][1027,1335]] (expected checked=true)
 B6-dark removed: [checked=false selected=false bounds=[53,1198][1027,1335]]
-REC an-want-again-dark (emu): FRAMES: 135 recorded frames (0.00–7.18 s) → 217 frames at 30 fps
-MOTION want-again-dark: motion +0.80 … +2.80 s after the tap (2.00 s, 9 changed frames of 217; largest change 13.5 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 31)); picks [('25', '+1.30s'), ('mid', '+1.80s'), ('75', '+2.30s'), ('end', '+3.20s'), ('at0.5', '+1.30s'), ('at1.0', '+1.80s')]
+REC an-want-again-dark (emu): FRAMES: 92 recorded frames (0.00–7.26 s) → 219 frames at 30 fps
+MOTION want-again-dark: motion +1.60 … +4.50 s after the tap (2.90 s, 7 changed frames of 219; largest change 13.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 29)); picks [('25', '+2.30s'), ('mid', '+3.03s'), ('75', '+3.77s'), ('end', '+4.90s'), ('at0.5', '+2.10s'), ('at1.0', '+2.60s')]
 B6-dark added again: [checked=true selected=false bounds=[53,1198][1027,1335]]; snackbar []
 B6-dark: FATAL(any process)=0 of the app=0 ANR=0
-## B1-dark. First loads (no cache, slow network): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton
+## B1-dark. First loads (no cache, the app's connections hanging): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton
 NOCACHE: left . ./files ./files/datastore ./no_backup ./no_backup/androidx.work.workdb ./no_backup/androidx.work.workdb-shm ./no_backup/androidx.work.workdb-wal ./no_backup/diagnostics ./shared_prefs ./shared_prefs/app_shortcuts.xml ./shared_prefs/event-keys.xml ./shared_prefs/widget_preview.xml 
-NET slow (emulator: speed gsm, delay gprs):  
-REC an-leaf-home-dark (emu): FRAMES: 144 recorded frames (0.00–10.28 s) → 310 frames at 30 fps
-MOTION leaf-home-dark: motion +0.20 … +0.40 s after the tap (0.20 s, 2 changed frames of 310; largest change 0.3 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.23s'), ('mid', '+0.30s'), ('75', '+0.33s'), ('end', '+0.80s')]
-B1-dark Начало, cold start without cache: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йер
-REC an-book-news-dark (emu): FRAMES: 177 recorded frames (0.00–8.25 s) → 249 frames at 30 fps
-MOTION book-news-dark: motion +0.87 … +0.87 s after the tap (0.00 s, 1 changed frames of 249; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.87s'), ('mid', '+0.87s'), ('75', '+0.87s'), ('end', '+1.27s')]
-B1-dark Новини: caption []; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Събитие" text="Библиотека" text="СЪБИТИЕ  ·  15 декември 2026 г." 
-REC an-book-catalogue-dark (emu): FRAMES: 180 recorded frames (0.00–8.23 s) → 248 frames at 30 fps
-MOTION book-catalogue-dark: motion +0.67 … +0.67 s after the tap (0.00 s, 1 changed frames of 248; largest change 0.2 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.67s'), ('mid', '+0.67s'), ('75', '+0.67s'), ('end', '+1.07s')]
-B1-dark Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем
-REC an-photo-develop-gallery-dark (emu): FRAMES: 177 recorded frames (0.00–8.23 s) → 248 frames at 30 fps
-MOTION photo-develop-gallery-dark: motion +0.77 … +0.77 s after the tap (0.00 s, 1 changed frames of 248; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.77s'), ('mid', '+0.77s'), ('75', '+0.77s'), ('end', '+1.17s')]
-B1-dark Галерия: text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" text="Клуб за народни танци" text="7 снимки" text="Ансамбъл „Яворски хлапета“" 
-NET full speed
-B1-dark catalogue loaded after 2854 ms (full speed)
+NET the app's connections DROPPED (uid 10216): 1 rule(s)
+REC an-leaf-home-dark (emu): FRAMES: 132 recorded frames (0.00–10.30 s) → 310 frames at 30 fps
+MOTION leaf-home-dark: motion +3.43 … +5.07 s after the tap (1.63 s, 4 changed frames of 310; largest change 36.9 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 55)); picks [('25', '+3.83s'), ('mid', '+4.23s'), ('75', '+4.63s'), ('end', '+5.47s')]
+B1-dark Начало, cold start without cache: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма връзка" text="Провери интернет връзкат
+REC an-book-news-dark (emu): FRAMES: 102 recorded frames (0.00–7.89 s) → 238 frames at 30 fps
+MOTION book-news-dark: motion +0.67 … +7.57 s after the tap (6.90 s, 19 changed frames of 238; largest change 28.3 % of the screen; CONFETTI-LIKE (12 frames with ≥ 12 scattered cells, max 105)); picks [('25', '+2.37s'), ('mid', '+4.10s'), ('75', '+5.83s'), ('end', '+7.60s')]
+B1-dark Новини: caption []; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" 
+REC an-book-catalogue-dark (emu): FRAMES: 110 recorded frames (0.00–8.25 s) → 249 frames at 30 fps
+MOTION book-catalogue-dark: motion +1.47 … +7.70 s after the tap (6.23 s, 17 changed frames of 249; largest change 32.2 % of the screen; CONFETTI-LIKE (13 frames with ≥ 12 scattered cells, max 111)); picks [('25', '+3.00s'), ('mid', '+4.57s'), ('75', '+6.13s'), ('end', '+7.97s')]
+B1-dark Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" content-desc="Зареждане…" 
+REC an-photo-develop-gallery-dark (emu): FRAMES: 104 recorded frames (0.00–8.27 s) → 249 frames at 30 fps
+MOTION photo-develop-gallery-dark: motion +1.43 … +7.77 s after the tap (6.33 s, 15 changed frames of 249; largest change 39.6 % of the screen; CONFETTI-LIKE (13 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+3.00s'), ('mid', '+4.60s'), ('75', '+6.17s'), ('end', '+7.97s')]
+B1-dark Галерия: content-desc="Зареждане…" content-desc="Назад" text="Галерия" 
+NET the app's connections allowed again: 0 rule(s) left
+B1-dark catalogue loaded after 3368 ms (full speed)
 B1-dark: FATAL(any process)=0 of the app=0 ANR=0
 ## B2-dark. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread (home catalog news events gallery about)
-REC an-refresh-home-dark (emu): FRAMES: 161 recorded frames (0.00–8.50 s) → 256 frames at 30 fps
-MOTION refresh-home-dark: motion +0.80 … +3.13 s after the tap (2.33 s, 11 changed frames of 256; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 2)); picks [('25', '+1.37s'), ('mid', '+1.93s'), ('75', '+2.53s'), ('end', '+3.53s')]
+REC an-refresh-home-dark (emu): FRAMES: 132 recorded frames (0.00–7.93 s) → 239 frames at 30 fps
+MOTION refresh-home-dark: motion +1.50 … +5.30 s after the tap (3.80 s, 10 changed frames of 239; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 1)); picks [('25', '+2.43s'), ('mid', '+3.40s'), ('75', '+4.33s'), ('end', '+5.70s')]
 B2-dark home after the pull: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" 
-REC an-refresh-catalog-dark (emu): FRAMES: 157 recorded frames (0.00–8.31 s) → 251 frames at 30 fps
-MOTION refresh-catalog-dark: motion +0.97 … +3.40 s after the tap (2.43 s, 9 changed frames of 251; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+1.57s'), ('mid', '+2.17s'), ('75', '+2.77s'), ('end', '+3.80s')]
+REC an-refresh-catalog-dark (emu): FRAMES: 120 recorded frames (0.00–8.23 s) → 248 frames at 30 fps
+MOTION refresh-catalog-dark: motion +2.33 … +4.73 s after the tap (2.40 s, 7 changed frames of 248; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+2.93s'), ('mid', '+3.53s'), ('75', '+4.13s'), ('end', '+5.13s')]
 B2-dark catalog after the pull: front app; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" 
-REC an-refresh-news-dark (emu): FRAMES: 199 recorded frames (0.00–8.16 s) → 246 frames at 30 fps
-MOTION refresh-news-dark: NO CHANGE after the tap (max 0 px)
+REC an-refresh-news-dark (emu): FRAMES: 193 recorded frames (0.00–8.10 s) → 244 frames at 30 fps
+MOTION refresh-news-dark: NO CHANGE after the tap (max 1 px)
 B2-dark news after the pull: front app; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" 
-REC an-refresh-events-dark (emu): FRAMES: 161 recorded frames (0.00–8.15 s) → 246 frames at 30 fps
-MOTION refresh-events-dark: motion +0.77 … +3.40 s after the tap (2.63 s, 12 changed frames of 246; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+1.40s'), ('mid', '+2.07s'), ('75', '+2.73s'), ('end', '+3.80s')]
+REC an-refresh-events-dark (emu): FRAMES: 136 recorded frames (0.00–8.05 s) → 243 frames at 30 fps
+MOTION refresh-events-dark: motion +1.63 … +5.27 s after the tap (3.63 s, 11 changed frames of 243; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+2.53s'), ('mid', '+3.43s'), ('75', '+4.33s'), ('end', '+5.67s')]
 B2-dark events after the pull: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" 
-REC an-refresh-gallery-dark (emu): FRAMES: 134 recorded frames (0.00–8.42 s) → 254 frames at 30 fps
-MOTION refresh-gallery-dark: motion +0.73 … +3.23 s after the tap (2.50 s, 12 changed frames of 254; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+1.33s'), ('mid', '+1.97s'), ('75', '+2.60s'), ('end', '+3.63s')]
+REC an-refresh-gallery-dark (emu): FRAMES: 104 recorded frames (0.00–7.96 s) → 240 frames at 30 fps
+MOTION refresh-gallery-dark: motion +0.43 … +0.47 s after the tap (0.03 s, 2 changed frames of 240; largest change 1.3 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 78)); picks [('25', '+0.43s'), ('mid', '+0.43s'), ('75', '+0.43s'), ('end', '+0.87s')]
 B2-dark gallery after the pull: front app; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
-REC an-refresh-about-dark (emu): FRAMES: 141 recorded frames (0.00–8.24 s) → 248 frames at 30 fps
-MOTION refresh-about-dark: motion +0.80 … +3.03 s after the tap (2.23 s, 10 changed frames of 248; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+1.33s'), ('mid', '+1.90s'), ('75', '+2.47s'), ('end', '+3.43s')]
+REC an-refresh-about-dark (emu): FRAMES: 123 recorded frames (0.00–8.19 s) → 247 frames at 30 fps
+MOTION refresh-about-dark: motion +1.60 … +3.63 s after the tap (2.03 s, 8 changed frames of 247; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+2.10s'), ('mid', '+2.60s'), ('75', '+3.10s'), ('end', '+4.03s')]
 B2-dark about after the pull: front app; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно чита
 B2-dark: FATAL(any process)=0 of the app=0 ANR=0
 ## B3-dark. The village page („Яворец“, /selo-yavorec): the maple leaf falls above the text
-REC an-leaf-village-dark (emu): FRAMES: 149 recorded frames (0.00–8.30 s) → 250 frames at 30 fps
-MOTION leaf-village-dark: motion +0.73 … +4.47 s after the tap (3.73 s, 18 changed frames of 250; largest change 50.3 % of the screen; CONFETTI-LIKE (11 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+1.63s'), ('mid', '+2.60s'), ('75', '+3.53s'), ('end', '+4.87s')]
+REC an-leaf-village-dark (emu): FRAMES: 115 recorded frames (0.00–8.25 s) → 249 frames at 30 fps
+MOTION leaf-village-dark: motion +1.47 … +6.17 s after the tap (4.70 s, 16 changed frames of 249; largest change 59.1 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+2.63s'), ('mid', '+3.80s'), ('75', '+4.97s'), ('end', '+6.57s')]
 B3-dark: front app; text="Община Габрово · Централен Балкан" text="Село Яворец" text="Едно от най-старите и живописни селища в община Габрово — в подножието на Витата стена, край реките Лопушница и Лъкавец, с богата история, уникална етнография и съхранена при
 ## B4-dark. „За читалището“ › Състави: bagpipe and drum beside the horo
-B4-dark: the heading first seen after 15 swipes at y=2162 (of 2400)
-REC an-ensemble-dark (emu): FRAMES: 181 recorded frames (0.00–9.16 s) → 276 frames at 30 fps
-MOTION ensemble-dark: motion +1.00 … +3.83 s after the tap (2.83 s, 12 changed frames of 276; largest change 51.7 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 120)); picks [('25', '+1.70s'), ('mid', '+2.40s'), ('75', '+3.10s'), ('end', '+4.23s')]
-B4-dark after: 233 1515 | Групи и състави | (42, 1480, 425, 1550)
+B4-dark: the heading first seen after 15 swipes at y=2322 (of 2400)
+REC an-ensemble-dark (emu): FRAMES: 157 recorded frames (0.00–9.01 s) → 272 frames at 30 fps
+MOTION ensemble-dark: motion +1.77 … +4.87 s after the tap (3.10 s, 10 changed frames of 272; largest change 46.2 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 117)); picks [('25', '+2.53s'), ('mid', '+3.30s'), ('75', '+4.07s'), ('end', '+5.27s')]
+B4-dark after: 233 1815 | Групи и състави | (42, 1780, 425, 1850)
 ## B5-dark. „Съобщения“ (the owl librarian when there are none)
-REC an-owl-messages-dark (emu): FRAMES: 146 recorded frames (0.00–7.18 s) → 217 frames at 30 fps
-MOTION owl-messages-dark: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 217; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.70s'), ('mid', '+0.70s'), ('75', '+0.70s'), ('end', '+1.10s')]
+REC an-owl-messages-dark (emu): FRAMES: 135 recorded frames (0.00–7.25 s) → 219 frames at 30 fps
+MOTION owl-messages-dark: motion +1.53 … +4.30 s after the tap (2.77 s, 8 changed frames of 219; largest change 56.3 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 121)); picks [('25', '+2.20s'), ('mid', '+2.90s'), ('75', '+3.60s'), ('end', '+4.70s')]
 B5-dark Съобщения: empty state SHOWN; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" text="Съобщения" 
 ## B7-dark. Settings › „Тема“: the reading lamp lights up / goes out on a theme change
-REC an-lamp-off-dark (emu): FRAMES: 106 recorded frames (0.00–6.17 s) → 186 frames at 30 fps
-MOTION lamp-off-dark: motion +0.90 … +0.90 s after the tap (0.00 s, 1 changed frames of 186; largest change 84.9 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 120)); picks [('25', '+0.90s'), ('mid', '+0.90s'), ('75', '+0.90s'), ('end', '+1.30s')]
+REC an-lamp-off-dark (emu): FRAMES: 86 recorded frames (0.00–6.08 s) → 184 frames at 30 fps
+MOTION lamp-off-dark: motion +1.73 … +1.73 s after the tap (0.00 s, 1 changed frames of 184; largest change 84.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 120)); picks [('25', '+1.73s'), ('mid', '+1.73s'), ('75', '+1.73s'), ('end', '+2.13s')]
 B7-dark after =Светла|=Light: text="ИЗГЛЕД" text="Тема" text="Светла" text="Размер на текста" text="Стандартен" text="Палитра" 
-REC an-lamp-on-dark (emu): FRAMES: 107 recorded frames (0.00–6.19 s) → 187 frames at 30 fps
-MOTION lamp-on-dark: motion +1.03 … +3.07 s after the tap (2.03 s, 9 changed frames of 187; largest change 91.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)); picks [('25', '+1.53s'), ('mid', '+2.03s'), ('75', '+2.53s'), ('end', '+3.47s')]
+REC an-lamp-on-dark (emu): FRAMES: 88 recorded frames (0.00–6.18 s) → 187 frames at 30 fps
+MOTION lamp-on-dark: motion +1.87 … +4.97 s after the tap (3.10 s, 9 changed frames of 187; largest change 91.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)); picks [('25', '+2.63s'), ('mid', '+3.40s'), ('75', '+4.17s'), ('end', '+5.37s')]
 B7-dark theme back to the system: text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" 
 B7-dark: FATAL(any process)=0 of the app=0 ANR=0
 ## B8-dark. Scanner: the beam while the Google scanner opens, the success frame for a found book (manual 399560), rotation
-REC an-scan-open-dark (emu): FRAMES: 168 recorded frames (0.00–9.34 s) → 281 frames at 30 fps
-MOTION scan-open-dark: motion +0.73 … +5.87 s after the tap (5.13 s, 18 changed frames of 281; largest change 66.6 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.00s'), ('mid', '+3.30s'), ('75', '+4.57s'), ('end', '+6.27s')]
+REC an-scan-open-dark (emu): FRAMES: 137 recorded frames (0.00–9.27 s) → 279 frames at 30 fps
+MOTION scan-open-dark: motion +1.57 … +8.90 s after the tap (7.33 s, 21 changed frames of 279; largest change 68.4 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+3.40s'), ('mid', '+5.23s'), ('75', '+7.03s'), ('end', '+8.97s')]
 B8-dark after opening: fg org.chyavorec.app/org.chyavorec.app.MainActivity; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (1
 B8-dark the scan screen: front app; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (1
-REC an-scan-success-dark (emu): FRAMES: 114 recorded frames (0.00–7.24 s) → 218 frames at 30 fps
-MOTION scan-success-dark: motion +0.40 … +0.73 s after the tap (0.33 s, 2 changed frames of 218; largest change 41.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 93)); picks [('25', '+0.47s'), ('mid', '+0.53s'), ('75', '+0.63s'), ('end', '+1.13s'), ('at0.4', '+0.80s'), ('at0.8', '+1.20s')]
+REC an-scan-success-dark (emu): FRAMES: 88 recorded frames (0.00–7.20 s) → 217 frames at 30 fps
+MOTION scan-success-dark: motion +0.17 … +1.60 s after the tap (1.43 s, 4 changed frames of 217; largest change 41.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 93)); picks [('25', '+0.50s'), ('mid', '+0.87s'), ('75', '+1.23s'), ('end', '+2.00s'), ('at0.4', '+0.57s'), ('at0.8', '+0.97s')]
 B8-dark after the manual code: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="2011" text="Налична" text="инв. № 399560" text="Затвори" text="Отвори книгата" ; hit sheet SHOWN
 B8-dark: FATAL(any process)=0 of the app=0 ANR=0
 ## B9-dark. „Дари спомен“: the photo developing in the intro; a shared test photo, consent, „Изпрати“ → the system chooser closed with Back (airplane mode, nothing sent) → the envelope
 SHARE: test photo 190442 B → content://media/external/images/media/20
-REC an-photo-develop-donate-dark (emu): FRAMES: 169 recorded frames (0.00–8.16 s) → 246 frames at 30 fps
-MOTION photo-develop-donate-dark: motion +0.80 … +0.80 s after the tap (0.00 s, 1 changed frames of 246; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.80s'), ('mid', '+0.80s'), ('75', '+0.80s'), ('end', '+1.20s')]
+REC an-photo-develop-donate-dark (emu): FRAMES: 147 recorded frames (0.00–8.23 s) → 248 frames at 30 fps
+MOTION photo-develop-donate-dark: motion +1.63 … +4.40 s after the tap (2.77 s, 8 changed frames of 248; largest change 41.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 122)); picks [('25', '+2.30s'), ('mid', '+3.00s'), ('75', '+3.70s'), ('end', '+4.80s')]
 B9-dark donate: front app; photo none; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки от галерията на телефона." tex
 ## B10-dark. The holiday animation next to the Home greeting: the device date moved (Europe/Sofia): 122510002026.00:christmas 030110002027.00:martenitsa
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 12:19 EET
-TZ: Fri 2026-12-18 12:19:35 EET; persist.sys.timezone Europe/Sofia
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 13:13 EET
+TZ: Fri 2026-12-18 13:13:17 EET; persist.sys.timezone Europe/Sofia
 device date now: Fri Dec 25 10:00:02 EET 2026
-REC an-festive-christmas-dark (emu): FRAMES: 166 recorded frames (0.00–10.88 s) → 328 frames at 30 fps
-MOTION festive-christmas-dark: motion +0.03 … +0.43 s after the tap (0.40 s, 3 changed frames of 328; largest change 4.0 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 18)); picks [('25', '+0.13s'), ('mid', '+0.23s'), ('75', '+0.33s'), ('end', '+0.83s'), ('at1.5', '+1.53s'), ('at2.5', '+2.53s'), ('at3.5', '+3.53s')]
+REC an-festive-christmas-dark (emu): FRAMES: 123 recorded frames (0.00–10.89 s) → 328 frames at 30 fps
+MOTION festive-christmas-dark: motion +0.07 … +1.93 s after the tap (1.87 s, 8 changed frames of 328; largest change 43.6 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 118)); picks [('25', '+0.53s'), ('mid', '+1.00s'), ('75', '+1.43s'), ('end', '+2.33s'), ('at1.5', '+1.57s'), ('at2.5', '+2.57s'), ('at3.5', '+3.57s')]
 B10-dark christmas (2026-12-25 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честито Рождество Христово!" text="Весела Коледа на всички от читалището!" text="Имен ден: Христо, Христина, Емил, Младен, Радослав и Радослава" text="Всички имена (16)" content-de
-device date now: Mon Mar  1 10:00:03 EET 2027
-REC an-festive-martenitsa-dark (emu): FRAMES: 166 recorded frames (0.00–11.19 s) → 337 frames at 30 fps
-MOTION festive-martenitsa-dark: motion -0.03 … +0.40 s after the tap (0.43 s, 2 changed frames of 337; largest change 2.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 17)); picks [('25', '+0.07s'), ('mid', '+0.17s'), ('75', '+0.27s'), ('end', '+0.80s'), ('at1.5', '+1.47s'), ('at2.5', '+2.47s'), ('at3.5', '+3.47s')]
+device date now: Mon Mar  1 10:00:02 EET 2027
+REC an-festive-martenitsa-dark (emu): FRAMES: 123 recorded frames (0.00–11.15 s) → 336 frames at 30 fps
+MOTION festive-martenitsa-dark: motion -0.03 … +1.87 s after the tap (1.90 s, 5 changed frames of 336; largest change 65.2 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 124)); picks [('25', '+0.43s'), ('mid', '+0.90s'), ('75', '+1.37s'), ('end', '+2.27s'), ('at1.5', '+1.47s'), ('at2.5', '+2.47s'), ('at3.5', '+3.47s')]
 B10-dark martenitsa (2027-03-01 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Баба Марта!" text="Първа пролет! Закичи се с мартеница за здраве и късмет." text="Имен ден: Евдокия, Марта и Мартин" content-desc="Изпрати честитка" content-desc="Скрий поз
 timezone → Etc/UTC: prop Etc/UTC; device Mon 2027-03-01 08:00 UTC
-device date now: Fri Dec 18 10:20:57 UTC 2026
+device date now: Fri Dec 18 11:14:50 UTC 2026
 B10-dark: FATAL(any process)=0 of the app=0 ANR=0
 ## B99. Summary lines
-MOTION want-first-dark: motion +0.83 … +2.03 s after the tap (1.20 s, 6 changed frames of 242; largest change 7.7 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 18)); picks [('25', '+1.13s'), ('mid', '+1.43s'), ('75', '+1.73s'), ('end', '+2.43s'), ('at0.3', '+1.13s'), ('at0.5', '+1.33s'), ('at0.8', '+1.63s')]
+MOTION want-first-dark: motion +2.37 … +7.70 s after the tap (5.33 s, 12 changed frames of 244; largest change 35.4 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+3.70s'), ('mid', '+5.03s'), ('75', '+6.33s'), ('end', '+7.80s'), ('at0.3', '+2.67s'), ('at0.5', '+2.87s'), ('at0.8', '+3.17s')]
 B6-dark TOUCH-THROUGH: Back tapped ~0.9 s after „Искам да прочета“ (during the confetti) → the book page CLOSED — the tap went through the confetti
-MOTION want-again-dark: motion +0.80 … +2.80 s after the tap (2.00 s, 9 changed frames of 217; largest change 13.5 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 31)); picks [('25', '+1.30s'), ('mid', '+1.80s'), ('75', '+2.30s'), ('end', '+3.20s'), ('at0.5', '+1.30s'), ('at1.0', '+1.80s')]
+MOTION want-again-dark: motion +1.60 … +4.50 s after the tap (2.90 s, 7 changed frames of 219; largest change 13.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 29)); picks [('25', '+2.30s'), ('mid', '+3.03s'), ('75', '+3.77s'), ('end', '+4.90s'), ('at0.5', '+2.10s'), ('at1.0', '+2.60s')]
 B6-dark added again: [checked=true selected=false bounds=[53,1198][1027,1335]]; snackbar []
-MOTION leaf-home-dark: motion +0.20 … +0.40 s after the tap (0.20 s, 2 changed frames of 310; largest change 0.3 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.23s'), ('mid', '+0.30s'), ('75', '+0.33s'), ('end', '+0.80s')]
-MOTION book-news-dark: motion +0.87 … +0.87 s after the tap (0.00 s, 1 changed frames of 249; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.87s'), ('mid', '+0.87s'), ('75', '+0.87s'), ('end', '+1.27s')]
-B1-dark Новини: caption []; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Събитие" text="Библиотека" text="СЪБИТИЕ  ·  15 декември 2026 г." 
-MOTION book-catalogue-dark: motion +0.67 … +0.67 s after the tap (0.00 s, 1 changed frames of 248; largest change 0.2 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.67s'), ('mid', '+0.67s'), ('75', '+0.67s'), ('end', '+1.07s')]
-B1-dark Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем
-MOTION photo-develop-gallery-dark: motion +0.77 … +0.77 s after the tap (0.00 s, 1 changed frames of 248; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.77s'), ('mid', '+0.77s'), ('75', '+0.77s'), ('end', '+1.17s')]
-MOTION refresh-home-dark: motion +0.80 … +3.13 s after the tap (2.33 s, 11 changed frames of 256; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 2)); picks [('25', '+1.37s'), ('mid', '+1.93s'), ('75', '+2.53s'), ('end', '+3.53s')]
-MOTION refresh-catalog-dark: motion +0.97 … +3.40 s after the tap (2.43 s, 9 changed frames of 251; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+1.57s'), ('mid', '+2.17s'), ('75', '+2.77s'), ('end', '+3.80s')]
-MOTION refresh-news-dark: NO CHANGE after the tap (max 0 px)
-MOTION refresh-events-dark: motion +0.77 … +3.40 s after the tap (2.63 s, 12 changed frames of 246; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+1.40s'), ('mid', '+2.07s'), ('75', '+2.73s'), ('end', '+3.80s')]
-MOTION refresh-gallery-dark: motion +0.73 … +3.23 s after the tap (2.50 s, 12 changed frames of 254; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+1.33s'), ('mid', '+1.97s'), ('75', '+2.60s'), ('end', '+3.63s')]
-MOTION refresh-about-dark: motion +0.80 … +3.03 s after the tap (2.23 s, 10 changed frames of 248; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+1.33s'), ('mid', '+1.90s'), ('75', '+2.47s'), ('end', '+3.43s')]
-MOTION leaf-village-dark: motion +0.73 … +4.47 s after the tap (3.73 s, 18 changed frames of 250; largest change 50.3 % of the screen; CONFETTI-LIKE (11 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+1.63s'), ('mid', '+2.60s'), ('75', '+3.53s'), ('end', '+4.87s')]
-MOTION ensemble-dark: motion +1.00 … +3.83 s after the tap (2.83 s, 12 changed frames of 276; largest change 51.7 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 120)); picks [('25', '+1.70s'), ('mid', '+2.40s'), ('75', '+3.10s'), ('end', '+4.23s')]
-MOTION owl-messages-dark: motion +0.70 … +0.70 s after the tap (0.00 s, 1 changed frames of 217; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.70s'), ('mid', '+0.70s'), ('75', '+0.70s'), ('end', '+1.10s')]
+MOTION leaf-home-dark: motion +3.43 … +5.07 s after the tap (1.63 s, 4 changed frames of 310; largest change 36.9 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 55)); picks [('25', '+3.83s'), ('mid', '+4.23s'), ('75', '+4.63s'), ('end', '+5.47s')]
+MOTION book-news-dark: motion +0.67 … +7.57 s after the tap (6.90 s, 19 changed frames of 238; largest change 28.3 % of the screen; CONFETTI-LIKE (12 frames with ≥ 12 scattered cells, max 105)); picks [('25', '+2.37s'), ('mid', '+4.10s'), ('75', '+5.83s'), ('end', '+7.60s')]
+B1-dark Новини: caption []; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" 
+MOTION book-catalogue-dark: motion +1.47 … +7.70 s after the tap (6.23 s, 17 changed frames of 249; largest change 32.2 % of the screen; CONFETTI-LIKE (13 frames with ≥ 12 scattered cells, max 111)); picks [('25', '+3.00s'), ('mid', '+4.57s'), ('75', '+6.13s'), ('end', '+7.97s')]
+B1-dark Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" content-desc="Зареждане…" 
+MOTION photo-develop-gallery-dark: motion +1.43 … +7.77 s after the tap (6.33 s, 15 changed frames of 249; largest change 39.6 % of the screen; CONFETTI-LIKE (13 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+3.00s'), ('mid', '+4.60s'), ('75', '+6.17s'), ('end', '+7.97s')]
+MOTION refresh-home-dark: motion +1.50 … +5.30 s after the tap (3.80 s, 10 changed frames of 239; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 1)); picks [('25', '+2.43s'), ('mid', '+3.40s'), ('75', '+4.33s'), ('end', '+5.70s')]
+MOTION refresh-catalog-dark: motion +2.33 … +4.73 s after the tap (2.40 s, 7 changed frames of 248; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+2.93s'), ('mid', '+3.53s'), ('75', '+4.13s'), ('end', '+5.13s')]
+MOTION refresh-news-dark: NO CHANGE after the tap (max 1 px)
+MOTION refresh-events-dark: motion +1.63 … +5.27 s after the tap (3.63 s, 11 changed frames of 243; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+2.53s'), ('mid', '+3.43s'), ('75', '+4.33s'), ('end', '+5.67s')]
+MOTION refresh-gallery-dark: motion +0.43 … +0.47 s after the tap (0.03 s, 2 changed frames of 240; largest change 1.3 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 78)); picks [('25', '+0.43s'), ('mid', '+0.43s'), ('75', '+0.43s'), ('end', '+0.87s')]
+MOTION refresh-about-dark: motion +1.60 … +3.63 s after the tap (2.03 s, 8 changed frames of 247; largest change 0.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+2.10s'), ('mid', '+2.60s'), ('75', '+3.10s'), ('end', '+4.03s')]
+MOTION leaf-village-dark: motion +1.47 … +6.17 s after the tap (4.70 s, 16 changed frames of 249; largest change 59.1 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 119)); picks [('25', '+2.63s'), ('mid', '+3.80s'), ('75', '+4.97s'), ('end', '+6.57s')]
+MOTION ensemble-dark: motion +1.77 … +4.87 s after the tap (3.10 s, 10 changed frames of 272; largest change 46.2 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 117)); picks [('25', '+2.53s'), ('mid', '+3.30s'), ('75', '+4.07s'), ('end', '+5.27s')]
+MOTION owl-messages-dark: motion +1.53 … +4.30 s after the tap (2.77 s, 8 changed frames of 219; largest change 56.3 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 121)); picks [('25', '+2.20s'), ('mid', '+2.90s'), ('75', '+3.60s'), ('end', '+4.70s')]
 B5-dark Съобщения: empty state SHOWN; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" text="Съобщения" 
-MOTION lamp-off-dark: motion +0.90 … +0.90 s after the tap (0.00 s, 1 changed frames of 186; largest change 84.9 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 120)); picks [('25', '+0.90s'), ('mid', '+0.90s'), ('75', '+0.90s'), ('end', '+1.30s')]
-MOTION lamp-on-dark: motion +1.03 … +3.07 s after the tap (2.03 s, 9 changed frames of 187; largest change 91.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)); picks [('25', '+1.53s'), ('mid', '+2.03s'), ('75', '+2.53s'), ('end', '+3.47s')]
-MOTION scan-open-dark: motion +0.73 … +5.87 s after the tap (5.13 s, 18 changed frames of 281; largest change 66.6 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.00s'), ('mid', '+3.30s'), ('75', '+4.57s'), ('end', '+6.27s')]
-MOTION scan-success-dark: motion +0.40 … +0.73 s after the tap (0.33 s, 2 changed frames of 218; largest change 41.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 93)); picks [('25', '+0.47s'), ('mid', '+0.53s'), ('75', '+0.63s'), ('end', '+1.13s'), ('at0.4', '+0.80s'), ('at0.8', '+1.20s')]
+MOTION lamp-off-dark: motion +1.73 … +1.73 s after the tap (0.00 s, 1 changed frames of 184; largest change 84.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 120)); picks [('25', '+1.73s'), ('mid', '+1.73s'), ('75', '+1.73s'), ('end', '+2.13s')]
+MOTION lamp-on-dark: motion +1.87 … +4.97 s after the tap (3.10 s, 9 changed frames of 187; largest change 91.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 126)); picks [('25', '+2.63s'), ('mid', '+3.40s'), ('75', '+4.17s'), ('end', '+5.37s')]
+MOTION scan-open-dark: motion +1.57 … +8.90 s after the tap (7.33 s, 21 changed frames of 279; largest change 68.4 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+3.40s'), ('mid', '+5.23s'), ('75', '+7.03s'), ('end', '+8.97s')]
+MOTION scan-success-dark: motion +0.17 … +1.60 s after the tap (1.43 s, 4 changed frames of 217; largest change 41.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 93)); picks [('25', '+0.50s'), ('mid', '+0.87s'), ('75', '+1.23s'), ('end', '+2.00s'), ('at0.4', '+0.57s'), ('at0.8', '+0.97s')]
 B8-dark after the manual code: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="2011" text="Налична" text="инв. № 399560" text="Затвори" text="Отвори книгата" ; hit sheet SHOWN
-MOTION photo-develop-donate-dark: motion +0.80 … +0.80 s after the tap (0.00 s, 1 changed frames of 246; largest change 0.1 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+0.80s'), ('mid', '+0.80s'), ('75', '+0.80s'), ('end', '+1.20s')]
-MOTION festive-christmas-dark: motion +0.03 … +0.43 s after the tap (0.40 s, 3 changed frames of 328; largest change 4.0 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 18)); picks [('25', '+0.13s'), ('mid', '+0.23s'), ('75', '+0.33s'), ('end', '+0.83s'), ('at1.5', '+1.53s'), ('at2.5', '+2.53s'), ('at3.5', '+3.53s')]
-MOTION festive-martenitsa-dark: motion -0.03 … +0.40 s after the tap (0.43 s, 2 changed frames of 337; largest change 2.1 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 17)); picks [('25', '+0.07s'), ('mid', '+0.17s'), ('75', '+0.27s'), ('end', '+0.80s'), ('at1.5', '+1.47s'), ('at2.5', '+2.47s'), ('at3.5', '+3.47s')]
+MOTION photo-develop-donate-dark: motion +1.63 … +4.40 s after the tap (2.77 s, 8 changed frames of 248; largest change 41.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 122)); picks [('25', '+2.30s'), ('mid', '+3.00s'), ('75', '+3.70s'), ('end', '+4.80s')]
+MOTION festive-christmas-dark: motion +0.07 … +1.93 s after the tap (1.87 s, 8 changed frames of 328; largest change 43.6 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 118)); picks [('25', '+0.53s'), ('mid', '+1.00s'), ('75', '+1.43s'), ('end', '+2.33s'), ('at1.5', '+1.57s'), ('at2.5', '+2.57s'), ('at3.5', '+3.57s')]
+MOTION festive-martenitsa-dark: motion -0.03 … +1.87 s after the tap (1.90 s, 5 changed frames of 336; largest change 65.2 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 124)); picks [('25', '+0.43s'), ('mid', '+0.90s'), ('75', '+1.37s'), ('end', '+2.27s'), ('at1.5', '+1.47s'), ('at2.5', '+2.47s'), ('at3.5', '+3.47s')]
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w33bd_36x (API 36, 1.2.53): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w33bd_36x app FATAL blocks: 0; ANR of the app: 0
@@ -150,52 +150,52 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 38 in sheets/
+contact sheets: 86 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: чака | Студен старт · 6 | Първи кадър: медиана 2544 мс, последен 1768 мс | Пълно показване: медиана 2946 мс, последно 2289 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: чака" text="Студен старт · 6" text="Първи кадър: медиана 2544 мс, последен 1768 мс" text="Пълно показване: медиана 2946 мс, последно 2289 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4231', '5665', '6256', '9513', '9871', '10221']): 854 in 42 groups
-     266  W/Codec2Client: query -- param skipped: index = #.
-     191  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      74  W/HWUI: Image decoding logging dropped!
-      67  E/MediaCodec: Media Quality Service not found.
-      67  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      67  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: чака | Студен старт · 7 | Първи кадър: медиана 4130 мс, последен 1552 мс | Пълно показване: медиана 5397 мс, последно 2616 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: чака" text="Студен старт · 7" text="Първи кадър: медиана 4130 мс, последен 1552 мс" text="Пълно показване: медиана 5397 мс, последно 2616 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4101', '5539', '6443', '7014', '10027', '10388', '10714']): 973 in 47 groups
+     294  W/Codec2Client: query -- param skipped: index = #.
+     219  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      82  W/HWUI: Image decoding logging dropped!
+      74  E/MediaCodec: Media Quality Service not found.
+      74  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      74  E/g.chyavorec.app: Failed to query component interface for required system resources: #
       15  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       8  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
-       8  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       8  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       8  W/HWUI: Unknown dataspace #
-       8  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
-       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@f#a#a
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#f#
-       2  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+      11  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      11  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       9  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       9  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       9  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       9  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       9  W/HWUI: Unknown dataspace #
+       9  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       6  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void pk#.l()(r#-map-id-#a#acfc#f#eef#e#ee
+       5  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       4  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ab#d#e-#a#-#-#f#b-#cd#cefcf#, generation=#)
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#a#
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#ce#c-ccec-#d#-#-#ee#b#c, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#e#c#
        2  W/g.chyavorec.app: Missing inline cache for java.lang.Object z#.t(java.lang.Object)
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#aa#bdf
-       2  W/g.chyavorec.app: Missing inline cache for void j#.u()
-       2  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#e-#f#e-#e#f-#-#cd#ddbc#f, generation=#)
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#
-       2  W/JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override 
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@b#cc#
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=fd#d#a#-da#-#b#-aacc-#e#ff#c#, generation=#)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#f#dd
-contact sheets: 39 in sheets/
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@a#f#f#
+       2  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@c#f#de
+contact sheets: 87 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4231', '5665', '6256', '9513', '9871', '10221']
+app pids seen: ['4101', '5539', '6443', '7014', '10027', '10388', '10714']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 45
-   skipped-frames events=45 max=156 total=2249
-== Davey: 107
-   davey events=107 max=3622ms median=987ms
-== NativeLink: 8
+== Skipped: 85
+   skipped-frames events=85 max=192 total=4403
+== Davey: 370
+   davey events=370 max=3824ms median=878ms
+== NativeLink: 9
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

@@ -1,46 +1,37 @@
-app pids seen: ['8336']
+app pids seen: ['8282']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 6
-   skipped-frames events=6 max=58 total=268
-   12-18 10:14:30.466  8336  8336 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
-   12-18 10:14:32.088  8336  8336 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
-   12-18 10:14:33.236  8336  8336 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
-   12-18 10:14:34.308  8336  8336 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-   12-18 10:14:40.140  8336  8336 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
-   12-18 10:14:40.667  8336  8336 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
-== Davey: 14
-   davey events=14 max=1643ms median=942ms
-   12-18 10:14:29.778  8336  8345 I HWUI    : Davey! duration=818ms; Flags=1, FrameTimelineVsyncId=27509, IntendedVsync=741478476534, Vsync=741628476528, InputEventId=0, HandleInputStart=741642578524, AnimationStart=741642579099, PerformTraver
-   12-18 10:14:30.648  8336  8345 I HWUI    : Davey! duration=934ms; Flags=0, FrameTimelineVsyncId=27597, IntendedVsync=742345143166, Vsync=742345143166, InputEventId=0, HandleInputStart=742346189707, AnimationStart=742346190155, PerformTraver
-   12-18 10:14:31.716  8336  8384 I HWUI    : Davey! duration=1475ms; Flags=0, FrameTimelineVsyncId=27612, IntendedVsync=742378476498, Vsync=743145143134, InputEventId=0, HandleInputStart=743169665683, AnimationStart=743169666635, PerformTrave
-   12-18 10:14:32.180  8336  8394 I HWUI    : Davey! duration=1419ms; Flags=0, FrameTimelineVsyncId=27652, IntendedVsync=743178476466, Vsync=743561809784, InputEventId=0, HandleInputStart=743563866997, AnimationStart=743563867735, PerformTrave
-   12-18 10:14:32.374  8336  8384 I HWUI    : Davey! duration=1147ms; Flags=0, FrameTimelineVsyncId=27704, IntendedVsync=743811809774, Vsync=744778476402, InputEventId=0, HandleInputStart=744785385609, AnimationStart=744785386098, PerformTrave
-   12-18 10:14:33.567  8336  8384 I HWUI    : Davey! duration=1241ms; Flags=0, FrameTimelineVsyncId=27775, IntendedVsync=744928476396, Vsync=745045143058, InputEventId=0, HandleInputStart=745050863345, AnimationStart=745050863986, PerformTrave
-   12-18 10:14:34.003  8336  8384 I HWUI    : Davey! duration=753ms; Flags=0, FrameTimelineVsyncId=27791, IntendedVsync=745061809724, Vsync=745078476390, InputEventId=0, HandleInputStart=745079321725, AnimationStart=745079322276, PerformTraver
-   12-18 10:14:34.484  8336  8384 I HWUI    : Davey! duration=1643ms; Flags=0, FrameTimelineVsyncId=27800, IntendedVsync=745095143056, Vsync=745911809690, InputEventId=0, HandleInputStart=746073044608, AnimationStart=746073045786, PerformTrave
-   12-18 10:14:34.563  8336  8384 I HWUI    : Davey! duration=783ms; Flags=0, FrameTimelineVsyncId=27889, IntendedVsync=746078476350, Vsync=746445143002, InputEventId=0, HandleInputStart=746448170139, AnimationStart=746448170752, PerformTraver
-   12-18 10:14:34.840  8336  8384 I HWUI    : Davey! duration=885ms; Flags=0, FrameTimelineVsyncId=27918, IntendedVsync=746461809668, Vsync=746995142980, InputEventId=0, HandleInputStart=747000699926, AnimationStart=747000700596, PerformTraver
-   12-18 10:14:37.478  8336  8384 I HWUI    : Davey! duration=781ms; Flags=0, FrameTimelineVsyncId=28215, IntendedVsync=749111809562, Vsync=749478476214, InputEventId=0, HandleInputStart=749480968816, AnimationStart=749480969297, PerformTraver
-   12-18 10:14:40.355  8336  8344 I HWUI    : Davey! duration=859ms; Flags=0, FrameTimelineVsyncId=28404, IntendedVsync=751778476122, Vsync=751911809450, InputEventId=0, HandleInputStart=751924105739, AnimationStart=751924106368, PerformTraver
+== Skipped: 2
+   skipped-frames events=2 max=44 total=87
+   12-18 11:04:05.819  8282  8282 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-18 11:04:12.600  8282  8282 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+== Davey: 7
+   davey events=7 max=1240ms median=855ms
+   12-18 11:04:04.244  8282  8323 I HWUI    : Davey! duration=1240ms; Flags=0, FrameTimelineVsyncId=27580, IntendedVsync=679565328854, Vsync=679681995516, InputEventId=0, HandleInputStart=679698170054, AnimationStart=679698170725, PerformTrave
+   12-18 11:04:04.483  8282  8325 I HWUI    : Davey! duration=855ms; Flags=0, FrameTimelineVsyncId=27611, IntendedVsync=679715328848, Vsync=680115328832, InputEventId=0, HandleInputStart=680123505672, AnimationStart=680123506302, PerformTraver
+   12-18 11:04:04.714  8282  8325 I HWUI    : Davey! duration=838ms; Flags=0, FrameTimelineVsyncId=27663, IntendedVsync=680131995498, Vsync=680581995480, InputEventId=0, HandleInputStart=680595525006, AnimationStart=680595525497, PerformTraver
+   12-18 11:04:05.874  8282  8293 I HWUI    : Davey! duration=900ms; Flags=0, FrameTimelineVsyncId=27799, IntendedVsync=681365328782, Vsync=681498662110, InputEventId=0, HandleInputStart=681506748805, AnimationStart=681506749166, PerformTraver
+   12-18 11:04:06.400  8282  8323 I HWUI    : Davey! duration=1109ms; Flags=0, FrameTimelineVsyncId=27849, IntendedVsync=681665328770, Vsync=682398662074, InputEventId=0, HandleInputStart=682401937262, AnimationStart=682401937592, PerformTrave
+   12-18 11:04:12.726  8282  8293 I HWUI    : Davey! duration=811ms; Flags=0, FrameTimelineVsyncId=28479, IntendedVsync=688231995174, Vsync=688448661832, InputEventId=0, HandleInputStart=688464230854, AnimationStart=688464231214, PerformTraver
+   12-18 11:04:12.981  8282  8293 I HWUI    : Davey! duration=839ms; Flags=0, FrameTimelineVsyncId=28503, IntendedVsync=688465328498, Vsync=689181995136, InputEventId=0, HandleInputStart=689183647870, AnimationStart=689183648851, PerformTraver
 == NativeLink: 1
-   12-18 10:14:43.760  8336  8455 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 11:04:15.724  8282  8398 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 10:03:57.159  3681  3681 I PERFCHECK: w30c
-   12-18 10:05:07.803  4806  4806 I PERFCHECK: section: W. First launch and warm-up
-   12-18 10:06:54.463  6171  6171 I PERFCHECK: section: R1-reduced. The first sign-in of this install: the library card is issued Lottie — expected NOT under reduced motion sign-in at once
-   12-18 10:06:54.488  6174  6174 I PERFCHECK: r1-reduced
-   12-18 10:08:13.091  6622  6622 I PERFCHECK: section: R2-reduced. Начало: the due card with the hourglass demo: one loan in 2 days, one overdue
-   12-18 10:08:13.110  6625  6625 I PERFCHECK: r2-reduced
-   12-18 10:08:38.194  6781  6781 I PERFCHECK: section: R3-reduced. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
-   12-18 10:08:38.214  6784  6784 I PERFCHECK: r3-reduced
-   12-18 10:09:23.276  6860  6860 I PERFCHECK: section: R4-reduced. „Прочетени книги“: the milestone confetti once demo: ~29 books → 25, the snackbar; opened again — none
-   12-18 10:09:23.297  6863  6863 I PERFCHECK: r4-reduced
-   12-18 10:10:13.946  6958  6958 I PERFCHECK: section: R5-reduced. „Моята читателска година“: the confetti on the last slide once a year
-   12-18 10:10:13.966  6961  6961 I PERFCHECK: r5-reduced
-   12-18 10:11:51.637  7519  7519 I PERFCHECK: section: R6-reduced. Sign out diary kept and sign in again: the card must NOT be issued again
-   12-18 10:11:51.658  7522  7522 I PERFCHECK: r6-reduced
-   12-18 10:13:57.598  8216  8216 I PERFCHECK: section: R7-reduced. Съобщения demo: two personal messages
-   12-18 10:14:21.888  8310  8310 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 10:14:26.514  8327  8327 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 10:54:25.078  4093  4093 I PERFCHECK: w30c
+   12-18 10:55:22.129  5025  5025 I PERFCHECK: section: W. First launch and warm-up
+   12-18 10:57:00.773  6095  6095 I PERFCHECK: section: R1-reduced. The first sign-in of this install: the library card is issued Lottie — expected NOT under reduced motion sign-in at once
+   12-18 10:57:00.788  6098  6098 I PERFCHECK: r1-reduced
+   12-18 10:58:16.290  6631  6631 I PERFCHECK: section: R2-reduced. Начало: the due card with the hourglass demo: one loan in 2 days, one overdue
+   12-18 10:58:16.305  6634  6634 I PERFCHECK: r2-reduced
+   12-18 10:58:42.663  6784  6784 I PERFCHECK: section: R3-reduced. „Моите книги“: the hourglass beside the days of the loan due in 2 days and of the overdue one
+   12-18 10:58:42.954  6786  6786 I PERFCHECK: r3-reduced
+   12-18 10:59:28.907  6947  6947 I PERFCHECK: section: R4-reduced. „Прочетени книги“: the milestone confetti once demo: ~29 books → 25, the snackbar; opened again — none
+   12-18 10:59:28.922  6950  6950 I PERFCHECK: r4-reduced
+   12-18 11:00:21.262  7041  7041 I PERFCHECK: section: R5-reduced. „Моята читателска година“: the confetti on the last slide once a year
+   12-18 11:00:21.277  7044  7044 I PERFCHECK: r5-reduced
+   12-18 11:01:31.659  7418  7418 I PERFCHECK: section: R6-reduced. Sign out diary kept and sign in again: the card must NOT be issued again
+   12-18 11:01:31.673  7421  7421 I PERFCHECK: r6-reduced
+   12-18 11:03:30.784  8157  8157 I PERFCHECK: section: R7-reduced. Съобщения demo: two personal messages
+   12-18 11:03:56.452  8252  8252 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 11:04:00.664  8272  8272 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

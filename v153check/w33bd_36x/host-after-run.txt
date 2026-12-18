@@ -1,5 +1,5 @@
 == free
                total        used        free      shared  buff/cache   available
-Mem:           15700         992        4911          49       10181       14708
+Mem:           15982        1032        4513          50       10829       14949
 Swap:           3071           0        3071
 == host kernel: oom / kvm / segfault
