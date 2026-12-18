@@ -26,7 +26,7 @@
 #       after signing out and in again), no unexpected confetti, data kept
 # Nothing is sent: no hold, no renewal, no membership application; „Дари спомен“ stops at the system chooser (closed
 # with Back, airplane mode on) — the app only hands the letter to an e-mail app, and none is chosen.
-W33C_PARTS=" w33f_26 w33f_36x w33t_36x w33bl_36x w33bd_36x w33bn_36x w33bm_36x w33bl_26 w33bm_26 w33r_36x w33r_26 w33rm_36x w33s_36x w33c_36x w33u_26 w33u_36x w33d_26 w33d_36x "
+W33C_PARTS=" w33o_36x w33f_26 w33f_36x w33t_36x w33bl_36x w33bd_36x w33bn_36x w33bm_36x w33bl_26 w33bm_26 w33r_36x w33r_26 w33rm_36x w33s_36x w33c_36x w33u_26 w33u_36x w33d_26 w33d_36x "
 W20_PARTS="$W20_PARTS $W33C_PARTS"
 W33=$H_/w33c.py
 VILLAGE_URL="$SITE/selo-yavorec"
@@ -107,7 +107,7 @@ an_first_loads() {  # B1
   sec "B1-$C. First loads (no cache, the app's connections hanging): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton"
   mark b1-$C
   w33_nocache; netslow
-  an_rec leaf-home-$C 10 "launch >/dev/null" "$RM" 04-leaf-home
+  W33_PICKS="5 6 7 8 9" OWN_PICK=at7 an_rec leaf-home-$C 14 "launch >/dev/null" "$RM" 04-leaf-home
   dump; log "B1-$C Начало, cold start without cache: $(texts 10 | cut -c1-240)"
   p=$(tabxy news); [ -n "$p" ] && an_rec book-news-$C 8 "a input tap $p" "$RM" 03-book-news
   dump; log "B1-$C Новини: caption [$(grep -oE 'text="Прелистваме[^"]*"' $OUT/ui.xml | head -1)]; $(texts 8 | cut -c1-200)"
@@ -152,7 +152,7 @@ an_village() {  # B3
   sec "B3-$C. The village page („Яворец“, /selo-yavorec): the maple leaf falls above the text"
   mark b3-$C
   leave
-  an_rec leaf-village-$C 8 "link $VILLAGE_URL >/dev/null" "$RM" 05-leaf-village
+  OWN_PICK=end an_rec leaf-village-$C 8 "link $VILLAGE_URL >/dev/null" "$RM" 05-leaf-village
   dump; log "B3-$C: front $(infront); $(texts 8 | cut -c1-240)"
   rchk village-$C
   leave
@@ -169,7 +169,7 @@ an_ensemble() {  # B4: the heading „Групи и състави“ first on t
   done
   [ -n "$y" ] || { log "B4-$C: „Групи и състави“ not found"; leave; return 1; }
   log "B4-$C: the heading first seen after $i swipes at y=$y (of $H)"
-  an_rec ensemble-$C 9 "a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*35/100)) 900" "$RM" 06-ensemble
+  OWN_PICK=end an_rec ensemble-$C 9 "a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*35/100)) 900" "$RM" 06-ensemble
   dump; log "B4-$C after: $(python3 $WY nodes $OUT/ui.xml 'Групи и състави' | head -1)"
   shot owner/anim/ensemble-$C-screen >/dev/null
   rchk ensemble-$C
@@ -180,7 +180,7 @@ an_owl_msgs() {  # B5
   sec "B5-$C. „Съобщения“ (the owl librarian when there are none)"
   mark b5-$C
   leave
-  an_rec owl-messages-$C 7 "open_link_any messages" "$RM" 07-owl-messages
+  OWN_PICK=end an_rec owl-messages-$C 7 "open_link_any messages" "$RM" 07-owl-messages
   dump; log "B5-$C Съобщения: empty state $(has 'Няма съобщения' && echo SHOWN || echo 'not shown (the list has messages)'); $(texts 8 | cut -c1-240)"
   rchk messages-$C
   leave
@@ -195,7 +195,7 @@ an_want() {  # B6
   log "B6-$C before: [$(xy --state text "$L_WANT")]"
   bk=$(xy content-desc '=Назад|=Back' --maxy $((H/5)))
   if [ -z "$RM" ] && [ -n "$bk" ]; then
-    W33_PICKS="0.3 0.5 0.8" OWN_PICK=at0.5 an_rec want-first-$C 8 "a input tap $p; sleep 0.9; a input tap $bk" "" 08-want-first-confetti
+    W33_PICKS="0.5 1.0 1.5 2.0 2.5" OWN_PICK=at1.5 an_rec want-first-$C 8 "a input tap $p; sleep 0.9; a input tap $bk" "" 08-want-first-confetti
     sleep 1; dump
     log "B6-$C TOUCH-THROUGH: Back tapped ~0.9 s after „Искам да прочета“ (during the confetti) → the book page $(has 'text="(Начало|Home)"' && has 'text="(Още|More)"' && ! has "$RX_BACK" && echo 'CLOSED — the tap went through the confetti' || echo "still open? $(texts 6 | cut -c1-160)")"
     leave; link "$BOOK_URL" >/dev/null; sleep 5; p=$(want_xy)
@@ -244,7 +244,7 @@ an_scan() {  # B8
   if tap text "$L_MANUAL" >/dev/null; then
     sleep 2; dump; p=$(xy class EditText); [ -n "$p" ] && { a input tap $p; sleep 1; }
     a input text $INV; sleep 1.5; dump; p=$(xy text '=Търси|=Search' --last)
-    if [ -n "$p" ]; then W33_PICKS="0.4 0.8" an_rec scan-success-$C 7 "a input tap $p" "$RM" 12-scan-success
+    if [ -n "$p" ]; then W33_PICKS="0.4 0.8" OWN_PICK=end an_rec scan-success-$C 7 "a input tap $p" "$RM" 12-scan-success
     else W33_PICKS="0.4 0.8" an_rec scan-success-$C 7 "a input keyevent 66" "$RM" 12-scan-success; fi
     dump; log "B8-$C after the manual code: $(texts 12 | cut -c1-300); hit sheet $(has 'Отвори книгата|Open book' && echo SHOWN || echo absent)"
     rchk scan-hit-$C
@@ -258,7 +258,9 @@ an_donate() {  # B9
   mark b9-$C
   [ -n "$SHARE_URI" ] || share_prep || { log "B9-$C: no test photo"; return 1; }
   leave
-  an_rec photo-develop-donate-$C 8 "a am start -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM $SHARE_URI --grant-read-uri-permission -n $ACT >/dev/null 2>&1" "$RM" 15-photo-develop-donate
+  # run 2: `am start SEND` with --grant-read-uri-permission → „1 снимка не се прочете“; the helper shares it as a
+  # gallery does (ClipData + FLAG_GRANT_READ_URI_PERMISSION)
+  OWN_PICK=end an_rec photo-develop-donate-$C 9 "a am start -n org.pc.helper/.Send --es uri $SHARE_URI --es pkg $PKG >/dev/null 2>&1" "$RM" 15-photo-develop-donate
   for i in 1 2 3 4 5 6; do dump; has "$RX_DONATE_PHOTO1" && break; sleep 1.5; done
   log "B9-$C donate: front $(infront); photo $(has "$RX_DONATE_PHOTO1" && echo SHOWN || echo none); $(texts 8 | cut -c1-200)"
   rchk donate-$C
@@ -286,7 +288,8 @@ an_festive() {  # B10: $1 — config, $2 — RM, then dates MMDDhhmmYYYY.ss:labe
     t_ok "festive $d" || break
     set_date ${d%%:*}; w29_sysdlg
     a am force-stop $PKG; sleep 1
-    W33_PICKS="1.5 2.5 3.5" an_rec festive-${d#*:}-$C 11 "launch >/dev/null" "$RM" 16-festive-${d#*:}
+    # run 2: after the date jump the cold start reached Начало only after ~9 s on API 36 — 20 s recorded
+    W33_PICKS="4 5 6 7 8 9 10 11 12 13" OWN_PICK=at9 an_rec festive-${d#*:}-$C 20 "launch >/dev/null" "$RM" 16-festive-${d#*:}
     sleep 1; dump; shot owner/anim/festive-${d#*:}-$C-screen >/dev/null
     log "B10-$C ${d#*:} ($(a "date '+%Y-%m-%d %H:%M %Z'" | tr -d '\r')): $(texts 8 | cut -c1-260)"
   done
@@ -737,11 +740,33 @@ part_w33d() {
   w30_end
 }
 
+# ---------------------------------------------------------------- run 3: owner set and the holidays on API 36
+part_w33o() {
+  helper_install
+  a am force-stop $PKG
+  anims 1; mark w30c; ime_init
+  warmup
+  OWN_DIR=phone-light; w33_cfg light
+  sec "O0. The owner set (phone, light, Яворец), the holidays recorded for 20 s, „Дари спомен“ through the helper"
+  b_set light ""
+  t_ok festive && an_festive light "" $FESTIVE_ALL
+  if t_ok nightdark; then
+    OWN_DIR=phone-night-dark; w33_cfg nightdark
+    REFRESH_SCREENS="home" an_refresh nightdark ""
+    an_lamp nightdark ""; an_ensemble nightdark ""; an_owl_msgs nightdark ""
+    an_festive nightdark "" 122510002026.00:christmas 030110002027.00:martenitsa
+    dark no; pal_picker && { pal_set yavorets; leave; }
+  fi
+  grep -E '^MOTION |TOUCH-THROUGH|^OWNER |^B9-' $SUM | cut -c1-400 > $OUT/o-summary.txt
+  w30_end
+}
+
 part_w33c_all() {
   case "$W33C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
   case $PART in
     w33f*) part_w33f;;
+    w33o*) part_w33o;;
     w33t*) part_w33t;;
     w33b*) part_w33b;;
     w33rm*|w33r_*) part_w33r;;

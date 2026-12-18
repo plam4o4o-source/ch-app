@@ -48,3 +48,8 @@ iptables while the first loads are recorded. The emulator recorder draws FLAG_SE
 Моето, „Моите книги“, History were black), so the reader parts use devDebug builds without FLAG_SECURE
 (`w33-devstamp.py --nosecure`: devns = 1.2.53, devbase = 1.2.52; devstamp has it too). The year story is walked by its
 slides (the last but one is „Твоят читателски тип“). „Дари спомен“: the remove-photo label is „Премахни снимка 1“ now.
+
+Run 3 (`w33o_36x`): the owner set again with the picks where the animation is (run 2's middle of the motion was often
+the splash or the skeleton), the five holidays on API 36 recorded for 20 s (run 2: after the date jump Начало came
+only after ~9 s, past the end of the 11 s recordings), „Дари спомен“ with the test photo shared through the helper
+(run 2: `am start SEND` → „1 снимка не се прочете“, so the envelope was not reached), Нощ dark.

@@ -2,7 +2,9 @@
 # A crash crawl: w33f_26 w33f_36x w33t_36x · B animations: w33bl_36x w33bd_36x w33bn_36x w33bm_36x w33bl_26 w33bm_26
 # (reader) w33r_36x w33r_26 w33rm_36x w33s_36x · C cold start: w33c_36x · D upgrade: w33u_26 w33u_36x w33d_26 w33d_36x
 # run 1 (50270433492): all 18
-# run 2: the animations again (motion from the start of the video, gaps up to 1.2 s, frames of the whole recording;
+# run 2 (50278785716): the animations again (motion from the start of the video, gaps up to 1.2 s, frames of the whole recording;
 # first loads with the app's connections dropped; devDebug without FLAG_SECURE; the year story by its slides)
-w33bl_36x w33bd_36x w33bn_36x w33bm_36x w33bl_26 w33bm_26
-w33r_36x w33r_26 w33rm_36x w33s_36x w33d_26 w33d_36x
+# w33bl_36x w33bd_36x w33bn_36x w33bm_36x w33bl_26 w33bm_26
+# w33r_36x w33r_26 w33rm_36x w33s_36x w33d_26 w33d_36x
+# run 3: the owner set and the holidays on API 36 (20 s recordings), „Дари спомен“ through the helper
+w33o_36x
