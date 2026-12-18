@@ -1,0 +1,45 @@
+app pids seen: ['11428']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=37 total=37
+   12-18 20:51:08.094 11428 11428 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 20:34:30.331  5187  5187 I PERFCHECK: w30c
+   12-18 20:35:30.056  6023  6023 I PERFCHECK: section: W. First launch and warm-up
+   12-18 20:37:01.446  1693  3831 I ActivityManager: Killing 5821:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:37:26.153  6915  6915 I PERFCHECK: section: R0-rot. The demo readers wave 34 animations 1.2.54-devstamp, 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
+   12-18 20:38:17.160  7405  7405 I PERFCHECK: section: R-nameday-rot. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
+   12-18 20:38:17.172  7408  7408 I PERFCHECK: nd-rot
+   01-04 10:00:04.951  1693  3642 I ActivityManager: Killing 6716:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 10:01:17.455  1693  4446 I ActivityManager: Killing 7560:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 10:01:59.482  7998  7998 I PERFCHECK: rot-nameday-rot
+   01-05 10:00:04.905  1693  1834 I ActivityManager: Killing 7869:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 08:00:04.951  1693  3642 I ActivityManager: Killing 6716:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 08:01:17.455  1693  4446 I ActivityManager: Killing 7560:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 08:01:59.482  7998  7998 I PERFCHECK: rot-nameday-rot
+   01-05 08:00:04.905  1693  1834 I ActivityManager: Killing 7869:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:41:21.267  1693  2279 I ActivityManager: Killing 8172:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:41:49.484  8588  8588 I PERFCHECK: section: R-streak-rot. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
+   12-18 20:41:49.497  8591  8591 I PERFCHECK: st-rot
+   12-18 20:42:59.023  8985  8985 I PERFCHECK: rot-streak-rot
+   12-18 20:43:15.085  1693  3831 I ActivityManager: Killing 8436:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:44:12.032  1693  4435 I ActivityManager: Killing 9121:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:44:32.678  9583  9583 I PERFCHECK: section: R-tree-rot. „Моята читателска година“: the reading tree slide one leaf per book
+   12-18 20:44:32.716  9586  9586 I PERFCHECK: tree-rot
+   12-18 20:45:49.272  9972  9972 I PERFCHECK: rot-tree-rot
+   12-18 20:46:11.413 10115 10115 I PERFCHECK: section: R-hold-rot. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
+   12-18 20:46:11.425 10118 10118 I PERFCHECK: hold-rot
+   12-18 20:46:49.752 10268 10268 I PERFCHECK: rot-hold-rot
+   12-18 20:48:09.316 10480 10480 I PERFCHECK: section: R-renew-rot. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
+   12-18 20:48:09.327 10483 10483 I PERFCHECK: renew-rot
+   12-18 20:48:50.396 10643 10643 I PERFCHECK: rot-renew-rot
+   12-18 20:49:08.616 10769 10769 I PERFCHECK: section: R-worm-rot. „Прочетени книги“: the bookworm by „Подобни книги“
+   12-18 20:49:08.628 10772 10772 I PERFCHECK: hworm-rot
+   12-18 20:50:44.370 11251 11251 I PERFCHECK: rot-hworm-rot
+   12-18 20:51:02.728  1693  1957 I ActivityManager: Killing 9488:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:51:02.915 11391 11391 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 20:51:07.089 11420 11420 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

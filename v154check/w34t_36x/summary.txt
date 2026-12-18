@@ -1,0 +1,288 @@
+part w34t_36x; APK: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 3458 ms
+## T0. Tablet 1600x2560 px at density 320 (800x1280 dp), landscape — 1.2.54
+TABLET: 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1
+## B-worm-tablet. The bookworm by „За теб“ on Home (the swipe that brings it into view recorded)
+WORM-tablet: „За теб“ after 6 swipes; HDR 'За теб': text 1081..1135 (h 54 px), next node top 1167 (gap 32 px)
+REC an-worm-home-tablet (emu): FRAMES: 169 recorded frames (0.00–7.99 s) → 161 frames at 20 fps
+MOTION worm-home-tablet: motion +1.40 … +3.30 s after the tap (1.90 s, 9 changed frames of 161; largest change 13.9 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.35s'), ('75', '+2.80s'), ('end', '+3.70s'), ('at0.8', '+2.20s'), ('at1.2', '+2.60s'), ('at1.8', '+3.20s'), ('at2.5', '+3.90s')]; sheet 27 frames
+WORM-tablet after: HDR 'За теб': not on the screen
+ROT worm-home-tablet: turned (1 → 0): front app; content-desc="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="СЪБИТИЕ  ·  15 декември 2026 г." text="Коледна магия 
+ROT worm-home-tablet: back (1): front app; content-desc="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="СЪБИТИЕ  ·  15 декември; FATAL(any process)=0 of the app=0 ANR=0
+## B-surprise-tablet. „Изненадай ме“ in the catalogue: the bookworm by „Предложение“
+REC an-worm-surprise-tablet (emu): FRAMES: 142 recorded frames (0.00–10.33 s) → 207 frames at 20 fps
+MOTION worm-surprise-tablet: motion +1.80 … +1.80 s after the tap (0.00 s, 1 changed frames of 207; largest change 6.3 % of the screen); picks [('25', '+1.80s'), ('mid', '+1.80s'), ('75', '+1.80s'), ('end', '+2.20s'), ('at2', '+3.80s'), ('at3', '+4.80s'), ('at4', '+5.80s')]; sheet 28 frames
+SURPRISE-tablet: text="Още една" text="Към книгата" 
+ROT surprise-tablet: turned (1 → 0): front app; content-desc="Предложение: Гласът на горите — Катя Тонева" text="Още една" text="Към книгата" content-desc="Затвори" 
+ROT surprise-tablet: back (1): front app; content-desc="Предложение: Гласът на горите — Катя Тонева" text="Още една" text="Към книгата" content-desc="Затвори" ; FATAL(any process)=0 of the app=0 ANR=0
+## B-quiz-tablet. „Познай Яворец“: kaval on a right answer, jug on a wrong one, the wreath on the result (gold only at 5 of 5)
+QUIZ-tablet q1: no answer buttons: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" 
+QUIZ-tablet answers learned: 
+QUIZ-tablet: one pass only
+## B-np-tablet. „Старият вестник“: the printing press while an article downloads (first open; then a second article with the app's connections held for 5 s); a cached article opens at once
+REC an-np-press-tablet (emu): FRAMES: 250 recorded frames (0.00–12.34 s) → 248 frames at 20 fps
+MOTION np-press-tablet: motion +1.50 … +5.30 s after the tap (3.80 s, 10 changed frames of 248; largest change 56.6 % of the screen); picks [('25', '+2.45s'), ('mid', '+3.40s'), ('75', '+4.35s'), ('end', '+5.70s'), ('at0.5', '+2.00s'), ('at1.0', '+2.50s'), ('at1.5', '+3.00s')]; sheet 36 frames
+NP-tablet first open: Страница 1 от 1; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" text="Баба Дамяна разказва" content-desc="Отвори във външно приложение" content-
+ROT np-tablet: turned (1 → 0): front app; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" text="Баба Дамяна разказва" co
+ROT np-tablet: back (1): front app; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" ; FATAL(any process)=0 of the app=0 ANR=0
+NP-tablet CACHED article reopened: page label after [ 2986 2943 3004 ] ms (dump polling, ~0.3–1 s per dump)
+REC an-np-cached-tablet (emu): FRAMES: 108 recorded frames (0.00–6.25 s) → 126 frames at 20 fps
+MOTION np-cached-tablet: motion +1.50 … +3.85 s after the tap (2.35 s, 6 changed frames of 126; largest change 12.5 % of the screen); picks [('25', '+2.05s'), ('mid', '+2.65s'), ('75', '+3.25s'), ('end', '+4.25s')]; sheet 25 frames
+NET the app's connections DROPPED (uid 10216): 1 rule(s)
+NET the app's connections allowed again: 0 rule(s) left
+REC an-np-press-slow-tablet (emu): FRAMES: 243 recorded frames (0.00–14.25 s) → 286 frames at 20 fps
+MOTION np-press-slow-tablet: motion +1.65 … +9.25 s after the tap (7.60 s, 35 changed frames of 286; largest change 56.6 % of the screen); picks [('25', '+3.55s'), ('mid', '+5.45s'), ('75', '+7.35s'), ('end', '+9.65s'), ('at1', '+2.65s'), ('at2', '+3.65s'), ('at3', '+4.65s'), ('at5', '+6.65s'), ('at6', '+7.65s')]; sheet 40 frames
+NP-tablet second article (connections held 5 s): Страница 1 от 2; content-desc="Баба Дамяна разказва (продължение). Страница 1 от 2. Щипни или докосни двукратно, за да увеличиш." content-desc="Предишна страница" text="Страница 1 от 2" content-desc="Следваща страница
+NET the app's connections allowed again: 0 rule(s) left
+NP-tablet: FATAL(any process)=0 of the app=0 ANR=0
+## B-tl-tablet. „Лента на времето“: the quill writes the year in each medallion as it scrolls into view (and the jank of the scroll)
+REC an-tl-tablet (emu): FRAMES: 178 recorded frames (0.00–12.19 s) → 245 frames at 20 fps
+MOTION tl-tablet: motion +1.55 … +9.50 s after the tap (7.95 s, 26 changed frames of 245; largest change 10.8 % of the screen); picks [('25', '+3.50s'), ('mid', '+5.50s'), ('75', '+7.50s'), ('end', '+9.90s'), ('at0.9', '+2.45s'), ('at1.3', '+2.85s'), ('at2.2', '+3.75s')]; sheet 37 frames
+TIMELINE-tablet jank (4 recorded swipes): frames 42, janky 42 (100.00%), p50 600ms, p90 650ms, p95 700ms, p99 800ms, slow UI thread 33
+ROT tl-tablet: turned (1 → 0): front app; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основав
+ROT tl-tablet: back (1): front app; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от; FATAL(any process)=0 of the app=0 ANR=0
+## B-join-tablet. „Стани член“: handshake → shevitsa heart when the form is complete, BEFORE sending (airplane mode on; „Изпрати заявлението“ never tapped)
+offline: airplane=1
+IME now: org.pc.helper/.Ime
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+JOIN-tablet before: consent [checkable=true checked=false bounds=[169,1007][2528,1127]]; ready line absent
+REC an-join-heart-tablet (emu): FRAMES: 176 recorded frames (0.00–9.26 s) → 186 frames at 20 fps
+MOTION join-heart-tablet: motion +1.40 … +3.85 s after the tap (2.45 s, 10 changed frames of 186; largest change 12.8 % of the screen); picks [('25', '+2.00s'), ('mid', '+2.60s'), ('75', '+3.20s'), ('end', '+4.25s'), ('at0.6', '+2.00s'), ('at1.2', '+2.60s'), ('at2', '+3.40s')]; sheet 31 frames
+JOIN-tablet after the consent tap: consent [checkable=true checked=true bounds=[169,1007][2528,1127]]; ready line „Всичко е попълнено…“ SHOWN; sent no; airplane 1
+ROT join-tablet: turned (1 → 0): front app; text="Тест Тестов Тестов" text="с. Яворец, ул. Тестова 1" text="Населено място и адрес *" text="0888000000" text="Телефон *" 
+ROT join-tablet: back (1): front app; text="с. Яворец, ул. Тестова 1" text="Населено място и адрес *" text="0888000000" text="Телефон *" ; FATAL(any process)=0 of the app=0 ANR=0
+JOIN-tablet: FATAL(any process)=0 of the app=0 ANR=0
+## B-emb-tablet. „Извези шевица“: the needle ties a knot badge after a successful „Запази шевицата“
+EMB-tablet: save @ 1870 1395, the canvas on the screen [1381 176 2421 853]
+REC an-emb-knot-tablet (emu): FRAMES: 144 recorded frames (0.00–8.32 s) → 167 frames at 20 fps
+MOTION emb-knot-tablet: motion +2.10 … +3.75 s after the tap (1.65 s, 7 changed frames of 167; largest change 3.7 % of the screen); in the box 1381 176 2421 853: NO change; picks [('25', '+2.50s'), ('mid', '+2.90s'), ('75', '+3.30s'), ('end', '+4.15s'), ('at0.4', '+2.50s'), ('at0.8', '+2.90s'), ('at1.2', '+3.30s'), ('at1.6', '+3.70s')]; sheet 30 frames
+EMB-tablet after save: snackbar []; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Съобщения" 
+ROT emb-tablet: turned (1 → 0): front app; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="
+ROT emb-tablet: back (1): front app; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="; FATAL(any process)=0 of the app=0 ANR=0
+EMB-tablet: FATAL(any process)=0 of the app=0 ANR=0
+## B-season-tablet. Home after a cold start on: 070810002027.00:summer (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:46 EET
+TZ: Fri 2026-12-18 22:46:33 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Jul  8 10:00:02 EEST 2027
+REC an-season-summer-tablet (emu): FRAMES: 253 recorded frames (0.00–20.29 s) → 407 frames at 20 fps
+MOTION season-summer-tablet: motion -0.10 … +2.45 s after the tap (2.55 s, 8 changed frames of 407; largest change 71.9 % of the screen); picks [('25', '+0.50s'), ('mid', '+1.15s'), ('75', '+1.80s'), ('end', '+2.85s'), ('at3', '+2.90s'), ('at5', '+4.90s'), ('at7', '+6.90s'), ('at9', '+8.90s'), ('at11', '+10.90s')]; sheet 53 frames
+SCENE season-summer-tablet: SCENEAT: the messages icon box looks the same in the first frame (the header was already drawn?) [messages icon 2472 98 2520 146, scene box 2372 100 2462 192]
+SCENE season-summer-tablet colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
+DATE season-summer-tablet (2027-07-08 10:00 EEST): greeting []; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" 
+ROT dates-summer-tablet: turned (1 → 0): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT dates-summer-tablet: back (1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" ; FATAL(any process)=0 of the app=0 ANR=0
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2027-07-08 07:01 UTC
+device date now: Fri Dec 18 20:47:49 UTC 2026
+B-season-tablet: FATAL(any process)=0 of the app=0 ANR=0
+## B-birthday-tablet. Home after a cold start on: 121710002026.00:birthday (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:48 EET
+TZ: Fri 2026-12-18 22:48:31 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Dec 17 10:00:02 EET 2026
+REC an-birthday-birthday-tablet (emu): FRAMES: 256 recorded frames (0.00–20.30 s) → 407 frames at 20 fps
+MOTION birthday-birthday-tablet: motion -0.05 … +4.95 s after the tap (5.00 s, 17 changed frames of 407; largest change 70.2 % of the screen); picks [('25', '+1.20s'), ('mid', '+2.45s'), ('75', '+3.70s'), ('end', '+5.35s'), ('at3', '+2.95s'), ('at5', '+4.95s'), ('at7', '+6.95s'), ('at9', '+8.95s'), ('at11', '+10.95s')]; sheet 52 frames
+SCENE birthday-birthday-tablet: SCENEAT: the messages icon box looks the same in the first frame (the header was already drawn?) [messages icon 2472 98 2520 146, scene box 2372 100 2462 192]
+SCENE birthday-birthday-tablet colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
+DATE birthday-birthday-tablet (2026-12-17 10:00 EET): greeting [text="Честит рожден ден, читалище!" ]; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" 
+BIRTHDAY tablet: title SHOWN; years [навършва 104 години] (expected 104 in 2026)
+BIRTHDAY tablet: „На този ден“ hidden (expected)
+ROT dates-birthday-tablet: turned (1 → 0): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT dates-birthday-tablet: back (1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" ; FATAL(any process)=0 of the app=0 ANR=0
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-12-17 08:01 UTC
+device date now: Fri Dec 18 20:49:55 UTC 2026
+B-birthday-tablet: FATAL(any process)=0 of the app=0 ANR=0
+## B-onb-tablet. Onboarding on a fresh install (pm clear): door (page 1), book off the shelf (page 2), horo (page 3)
+REC an-onb-door-tablet (emu): FRAMES: 155 recorded frames (0.00–12.33 s) → 247 frames at 20 fps
+MOTION onb-door-tablet: motion +1.05 … +5.00 s after the tap (3.95 s, 13 changed frames of 247; largest change 70.0 % of the screen); picks [('25', '+2.00s'), ('mid', '+3.00s'), ('75', '+4.00s'), ('end', '+5.40s'), ('at1', '+2.05s'), ('at2', '+3.05s'), ('at3', '+4.05s'), ('at4', '+5.05s')]; sheet 37 frames
+ONB-tablet page 1: text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — винаги актуално от сайта chyavorec.org." text="Новини и събития" text="Концерти, празници и срещи — с напомняне и добавяне в
+ROT onb1-tablet: turned (1 → 0): front app; text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — винаги актуално от сайта chyavorec
+ROT onb1-tablet: back (1): front app; text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — вина; FATAL(any process)=0 of the app=0 ANR=0
+REC an-onb-book-tablet (emu): FRAMES: 156 recorded frames (0.00–8.33 s) → 167 frames at 20 fps
+MOTION onb-book-tablet: motion +1.95 … +3.45 s after the tap (1.50 s, 6 changed frames of 167; largest change 5.1 % of the screen); picks [('25', '+2.30s'), ('mid', '+2.70s'), ('75', '+3.05s'), ('end', '+3.85s'), ('at0.6', '+2.55s'), ('at1.2', '+3.15s'), ('at2', '+3.95s')]; sheet 29 frames
+ONB-tablet page 2: text="Пропусни" text="Удобно за теб" text="Размерът на текста и известията — можеш да ги смениш и по-късно от „Настройки“." text="Размер на текста" text="Малък" text="Стандартен" 
+REC an-onb-horo-tablet (emu): FRAMES: 144 recorded frames (0.00–8.26 s) → 166 frames at 20 fps
+MOTION onb-horo-tablet: motion +2.90 … +5.40 s after the tap (2.50 s, 6 changed frames of 166; largest change 15.6 % of the screen); picks [('25', '+3.50s'), ('mid', '+4.15s'), ('75', '+4.75s'), ('end', '+5.80s'), ('at0.6', '+3.50s'), ('at1.2', '+4.10s'), ('at2', '+4.90s')]; sheet 29 frames
+ONB-tablet page 3: text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телефона. Наклони го — фолиото блести." text="Вход и читателска карта" content-desc="
+ROT onb3-tablet: turned (1 → 0): front app; text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телефона. Наклони го — фолиото блес
+ROT onb3-tablet: back (1): front app; text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телеф; FATAL(any process)=0 of the app=0 ANR=0
+ONB-tablet: FATAL(any process)=0 of the app=0 ANR=0
+## TR-tablet-rot. Rotation on every main screen (1.2.54)
+CAP tablet-rot/r-home-land: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-rot/r-home-port: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=44 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+CAP tablet-rot/r-home-land2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=42 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+ROTATE home: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-catalog-land: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+CAP tablet-rot/r-catalog-port: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=53 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+CAP tablet-rot/r-catalog-land2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+ROTATE catalog: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-shelf-land: targets=47 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=17 | front: app | texts=54 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+CAP tablet-rot/r-shelf-port: targets=51 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=20 | front: app | texts=57 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+CAP tablet-rot/r-shelf-land2: targets=47 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=17 | front: app | texts=54 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+ROTATE shelf: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-catalog-book-land: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+CAP tablet-rot/r-catalog-book-port: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | "Ох..." · Джиан, Филип · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря в понедел
+CAP tablet-rot/r-catalog-book-land2: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+ROTATE catalog-book: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-book-land: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+CAP tablet-rot/r-book-port: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря в понедел
+CAP tablet-rot/r-book-land2: targets=25 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=58 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+ROTATE book: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-my-land: targets=12 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
+CAP tablet-rot/r-my-port: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
+CAP tablet-rot/r-my-land2: targets=12 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Примерна читателска карта с 
+ROTATE my: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-news-land: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-news-port: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=35 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-news-land2: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+ROTATE news: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-article-land: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-article-port: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Групата за народни танци при · СЪБИТИЕ  ·  25 юли 2026 г. · Групата за народни танци при · Групата за народни танци при · С много настроение, талант и · Нашите танцьори представиха 
+CAP tablet-rot/r-article-land2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+ROTATE article: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-events-land: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=47 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-events-port: targets=24 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=73 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-events-land2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=47 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+ROTATE events: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-event-leaf-land: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Добави в календара · Маршрут · Виж публикацията · Коледа — Дядо Коледа пристиг · 18–23 декември 2026
+CAP tablet-rot/r-event-leaf-port: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Добави в календара · Маршрут · Виж публикацията · Коледа — Дядо Коледа пристиг · 18–23 декември 2026
+CAP tablet-rot/r-event-leaf-land2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Добави в календара · Маршрут · Виж публикацията · Коледа — Дядо Коледа пристиг · 18–23 декември 2026
+ROTATE event-leaf: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-more-land: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=32 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-rot/r-more-port: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=36 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-rot/r-more-land2: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=32 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+ROTATE more: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-gallery-land: targets=28 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=45 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-rot/r-gallery-port: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP tablet-rot/r-gallery-land2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+ROTATE gallery: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-album-land: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP tablet-rot/r-album-port: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP tablet-rot/r-album-land2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+ROTATE album: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-photo-land: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP tablet-rot/r-photo-port: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP tablet-rot/r-photo-land2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+ROTATE photo: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-settings-land: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=50 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Галерия
+CAP tablet-rot/r-settings-port: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP tablet-rot/r-settings-land2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+ROTATE settings: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-contacts-land: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+CAP tablet-rot/r-contacts-port: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+CAP tablet-rot/r-contacts-land2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+ROTATE contacts: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-search-land: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=1 [Книги, автори, новини, събития] | Всички · Книги · Новини · Събития · Страници · Какво търсиш?
+CAP tablet-rot/r-search-port: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=1 [Книги, автори, новини, събития] | Всички · Книги · Новини · Събития · Страници · Какво търсиш?
+CAP tablet-rot/r-search-land2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=1 [Книги, автори, новини, събития] | Всички · Книги · Новини · Събития · Страници · Какво търсиш?
+ROTATE search: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-scanner-land: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+CAP tablet-rot/r-scanner-port: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+CAP tablet-rot/r-scanner-land2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+ROTATE scanner: front app; FATAL(any process)=0 of the app=0 ANR=0
+ROTATIONS tablet-rot: FATAL(any process)=0 of the app=0 ANR=0
+## NH-tab-port. Начало: greeting, quick actions, then to the end (1.2.54, 1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
+CAP tablet-port/tab-port-home-top: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=44 ellipsized=1 [Търси книга, новина, събитие…] | Начало · Каталог · Моето · Новини · Още · НЧ „Васил Левски – 1922“
+HOME tab-port-top: greeting [text="Добър вечер"] (Sofia 23 h → expected „Добър вечер…“); quick actions [Събития / Галерия / За читалището / Контакти → GUEST set]
+CAP tablet-port/home-tab-port-gallery-section: targets=24 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=49 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Последни новини
+HOME gallery section (home-tab-port): header at y=1275; nodes below it:  Каталог , Моето , Новини , Още , Всички снимки , Снимка 1 , Фотодокументална изложба , 9 снимки ,
+CAP tablet-port/tab-port-home-end: targets=27 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=45 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Дъхът на спомените — том 3
+HOME-END tab-port: 10 swipes in 52 s, uiautomator dump failures 0; last texts: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Дъхът на спомените — том 3" content-desc="Гласът на реката" content-desc="Забравеният морето — том 3" ; front app
+GFX home-scroll-tab-port frames=   84  janky=84 (100.00%)  p50=650ms p90=1250ms p95=1350ms p99=1550ms  slowUI=30 slowDraw=84 highInput=0
+HOME tab-port: FATAL(any process)=0 of the app=0 ANR=0
+## B-worm-tablet-port. The bookworm by „За теб“ on Home (the swipe that brings it into view recorded)
+WARN: tab bar not reached
+WORM-tablet-port: „За теб“ after 3 swipes; HDR 'За теб': text 2077..2131 (h 54 px), next node top 2163 (gap 32 px)
+REC an-worm-home-tablet-port (emu): FRAMES: 200 recorded frames (0.00–8.21 s) → 165 frames at 20 fps
+MOTION worm-home-tablet-port: NO CHANGE after the tap (max 0 px)
+WORM-tablet-port after: HDR 'За теб': not on the screen
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w34t_36x (API 36, 1.2.54): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w34t_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 57 screens analysed, 0 dumps failed; totals MISSING=11 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=63
+== MISSING: 7 distinct
+   View@[329,1521][1207,1600]  [2 screens: r-my-land, r-my-land2]
+   View@[329,1274][1041,1536]  [2 screens: r-news-land, r-news-land2]
+   View@[1073,1274][1785,1536]  [2 screens: r-news-land, r-news-land2]
+   View@[1817,1274][2528,1536]  [2 screens: r-news-land, r-news-land2]
+   View@[1273,1460][1676,1556]  [1 screens: r-gallery-land]
+   View@[1700,1460][2102,1556]  [1 screens: r-gallery-land]
+   View@[2126,1460][2528,1556]  [1 screens: r-gallery-land]
+== SMALL: 15 distinct
+   '12 -те вятъра, Гарфилд, Джудит'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Аз обичам Ню Йорк, Келк, Линдз'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Ако върнеш времето назад, Потъ'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Алтъна, Никова, Ивелина'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Анатомът, Андахази, Федерико'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Безсрамна добродетел, Робъртс,'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Белият звездите, Диана Христов'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Белият здрача, Мартин Тонев'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Белият изгрева, Георги Тодоров'  [3 screens: r-shelf-land, r-shelf-land2, r-shelf-port]
+   'Инвентарен номер 399666'  [3 screens: r-catalog-book-land, r-catalog-book-land2, r-catalog-book-port]
+   'Инвентарен номер 399560'  [3 screens: r-book-land, r-book-land2, r-book-port]
+   'Белият морето, Радост Георгиев'  [2 screens: r-shelf-land, r-shelf-land2]
+   'Запази: Ден на четенето 2026 –'  [2 screens: r-article-land, r-article-land2]
+   'Бевълстоук : Кн. 1 - 2, Куин, '  [1 screens: r-shelf-port]
+   'Галерия Снимки от сайта'  [1 screens: r-settings-land]
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 24 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2997 мс, последен 2710 мс | Пълно показване: медиана 3200 мс, последно 3115 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2997 мс, последен 2710 мс" text="Пълно показване: медиана 3200 мс, последно 3115 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4182', '5386', '7206', '10111', '10640', '10967', '11488', '11817', '16641']): 3475 in 45 groups
+    1189  W/Codec2Client: query -- param skipped: index = #.
+     887  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     311  E/MediaCodec: Media Quality Service not found.
+     311  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     311  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+     270  W/HWUI: Image decoding logging dropped!
+      14  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      14  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      14  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      13  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void cl#.l()(r#-map-id-#caf#a#f#ee#a#bd#f
+      11  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      11  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      11  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      11  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      11  W/HWUI: Unknown dataspace #
+      10  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+      10  W/AMessage: failed to deliver message as target handler # is gone.
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@d#d#d
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@ffc#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#d#bc#
+       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@f#d#c#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#e#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#d#f
+       2  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#ebe#
+contact sheets: 25 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4182', '5386', '7206', '10111', '10640', '10967', '11488', '11817', '16641']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 126
+   skipped-frames events=126 max=243 total=6213
+== Davey: 508
+   davey events=508 max=4486ms median=867ms
+== NativeLink: 11
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

@@ -1,0 +1,241 @@
+part w34bd_36x; APK: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 5689 ms
+CONFIG dark: 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0; animator 1
+## B0-dark. Every wave 34 animation of the release build (guest), 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0
+## B-season-dark. Home after a cold start on: 111810002026.00:autumn (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:36 EET
+TZ: Fri 2026-12-18 22:36:28 EET; persist.sys.timezone Europe/Sofia
+device date now: Wed Nov 18 10:00:02 EET 2026
+REC an-season-autumn-dark (emu): FRAMES: 246 recorded frames (0.00–20.36 s) → 408 frames at 20 fps
+MOTION season-autumn-dark: motion +0.35 … +1.30 s after the tap (0.95 s, 4 changed frames of 408; largest change 6.0 % of the screen); picks [('25', '+0.55s'), ('mid', '+0.80s'), ('75', '+1.05s'), ('end', '+1.70s'), ('at3', '+3.35s'), ('at5', '+5.35s'), ('at7', '+7.35s'), ('at9', '+9.35s'), ('at11', '+11.35s')]; sheet 55 frames
+SCENE season-autumn-dark: SCENEAT header +11.15 s, scene +11.65 s, delay 0.50 s (expected ≥ 0.9 s); final scene ink 7.5 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-autumn-dark colours: final frame, scene box: yellow 0.9 %, red 0.1 %, green 0.0 %
+DATE season-autumn-dark (2026-11-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-11-18 08:00 UTC
+device date now: Fri Dec 18 20:37:30 UTC 2026
+B-season-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-season-dark. Home after a cold start on: 121810002026.00:winter (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:38 EET
+TZ: Fri 2026-12-18 22:38:09 EET; persist.sys.timezone Europe/Sofia
+device date now: Fri Dec 18 10:00:02 EET 2026
+REC an-season-winter-dark (emu): FRAMES: 245 recorded frames (0.00–20.15 s) → 404 frames at 20 fps
+MOTION season-winter-dark: motion -0.05 … +3.80 s after the tap (3.85 s, 12 changed frames of 404; largest change 65.9 % of the screen); picks [('25', '+0.90s'), ('mid', '+1.85s'), ('75', '+2.80s'), ('end', '+4.20s'), ('at3', '+2.95s'), ('at5', '+4.95s'), ('at7', '+6.95s'), ('at9', '+8.95s'), ('at11', '+10.95s')]; sheet 52 frames
+SCENE season-winter-dark: SCENEAT header +9.10 s, scene +10.10 s, delay 1.00 s (expected ≥ 0.9 s); final scene ink 17.6 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-winter-dark colours: final frame, scene box: yellow 1.2 %, red 0.0 %, green 0.0 %
+DATE season-winter-dark (2026-12-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк 
+timezone → Etc/UTC: prop Etc/UTC; device Fri 2026-12-18 08:00 UTC
+device date now: Fri Dec 18 20:39:10 UTC 2026
+B-season-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-season-dark. Home after a cold start on: 041510002027.00:spring (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:39 EET
+TZ: Fri 2026-12-18 22:39:48 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Apr 15 10:00:02 EEST 2027
+REC an-season-spring-dark (emu): FRAMES: 251 recorded frames (0.00–20.28 s) → 407 frames at 20 fps
+MOTION season-spring-dark: motion +0.10 … +3.50 s after the tap (3.40 s, 9 changed frames of 407; largest change 32.5 % of the screen); picks [('25', '+0.95s'), ('mid', '+1.80s'), ('75', '+2.65s'), ('end', '+3.90s'), ('at3', '+3.10s'), ('at5', '+5.10s'), ('at7', '+7.10s'), ('at9', '+9.10s'), ('at11', '+11.10s')]; sheet 52 frames
+SCENE season-spring-dark: SCENEAT header +8.10 s, scene +11.35 s, delay 3.25 s (expected ≥ 0.9 s); final scene ink 15.1 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-spring-dark colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 6.2 %
+DATE season-spring-dark (2027-04-15 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2027-04-15 07:00 UTC
+device date now: Fri Dec 18 20:40:49 UTC 2026
+B-season-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-season-dark. Home after a cold start on: 070810002027.00:summer (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:41 EET
+TZ: Fri 2026-12-18 22:41:28 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Jul  8 10:00:02 EEST 2027
+REC an-season-summer-dark (emu): FRAMES: 250 recorded frames (0.00–20.05 s) → 402 frames at 20 fps
+MOTION season-summer-dark: motion +0.25 … +1.80 s after the tap (1.55 s, 6 changed frames of 402; largest change 13.8 % of the screen); picks [('25', '+0.60s'), ('mid', '+1.00s'), ('75', '+1.40s'), ('end', '+2.20s'), ('at3', '+3.25s'), ('at5', '+5.25s'), ('at7', '+7.25s'), ('at9', '+9.25s'), ('at11', '+11.25s')]; sheet 53 frames
+SCENE season-summer-dark: SCENEAT header +7.45 s, scene +10.80 s, delay 3.35 s (expected ≥ 0.9 s); final scene ink 13.4 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-summer-dark colours: final frame, scene box: yellow 3.3 %, red 0.0 %, green 3.8 %
+DATE season-summer-dark (2027-07-08 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2027-07-08 07:00 UTC
+device date now: Fri Dec 18 20:42:28 UTC 2026
+B-season-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-holiday-dark. Home after a cold start on: 030310002027.00:tricolor 120610002026.00:nikulden (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:43 EET
+TZ: Fri 2026-12-18 22:43:07 EET; persist.sys.timezone Europe/Sofia
+device date now: Wed Mar  3 10:00:02 EET 2027
+REC an-holiday-tricolor-dark (emu): FRAMES: 242 recorded frames (0.00–20.27 s) → 406 frames at 20 fps
+MOTION holiday-tricolor-dark: motion -0.05 … +1.40 s after the tap (1.45 s, 5 changed frames of 406; largest change 60.6 % of the screen); picks [('25', '+0.30s'), ('mid', '+0.65s'), ('75', '+1.00s'), ('end', '+1.80s'), ('at3', '+2.95s'), ('at5', '+4.95s'), ('at7', '+6.95s'), ('at9', '+8.95s'), ('at11', '+10.95s')]; sheet 53 frames
+SCENE holiday-tricolor-dark: SCENEAT: the messages icon box looks the same in the first frame (the header was already drawn?) [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE holiday-tricolor-dark colours: final frame, scene box: yellow 0.2 %, red 0.0 %, green 9.1 %
+DATE holiday-tricolor-dark (2027-03-03 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="3 март – Ден на Освобождението" text="Национален празник на България. Честит празник!" text="Към книгите" content-desc="Изпрати честитка" content-desc="Скрий поздрава" 
+device date now: Sun Dec  6 10:00:02 EET 2026
+REC an-holiday-nikulden-dark (emu): FRAMES: 233 recorded frames (0.00–20.01 s) → 401 frames at 20 fps
+MOTION holiday-nikulden-dark: motion +0.15 … +3.50 s after the tap (3.35 s, 9 changed frames of 401; largest change 74.0 % of the screen); picks [('25', '+0.95s'), ('mid', '+1.80s'), ('75', '+2.65s'), ('end', '+3.90s'), ('at3', '+3.15s'), ('at5', '+5.15s'), ('at7', '+7.15s'), ('at9', '+9.15s'), ('at11', '+11.15s')]; sheet 54 frames
+SCENE holiday-nikulden-dark: SCENEAT: the messages icon box looks the same in the first frame (the header was already drawn?) [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE holiday-nikulden-dark colours: final frame, scene box: yellow 1.0 %, red 0.0 %, green 0.0 %
+DATE holiday-nikulden-dark (2026-12-06 10:00 EET): greeting [text="Честит Никулден!" text="Ден на рибарите и моряците." ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Никулден!" text="Ден на рибарите и моряците." text="Имен ден: Никола, Николай, Николина, Нина и Никол" text="Всички имена (12)" content-desc="Изпрати честитка" 
+timezone → Etc/UTC: prop Etc/UTC; device Sun 2026-12-06 08:00 UTC
+device date now: Fri Dec 18 20:44:59 UTC 2026
+B-holiday-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-birthday-dark. Home after a cold start on: 121710002026.00:birthday (device date moved, Europe/Sofia)
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:45 EET
+TZ: Fri 2026-12-18 22:45:39 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Dec 17 10:00:02 EET 2026
+REC an-birthday-birthday-dark (emu): FRAMES: 235 recorded frames (0.00–20.08 s) → 402 frames at 20 fps
+MOTION birthday-birthday-dark: motion +0.00 … +1.45 s after the tap (1.45 s, 5 changed frames of 402; largest change 36.6 % of the screen); picks [('25', '+0.35s'), ('mid', '+0.70s'), ('75', '+1.05s'), ('end', '+1.85s'), ('at3', '+3.00s'), ('at5', '+5.00s'), ('at7', '+7.00s'), ('at9', '+9.00s'), ('at11', '+11.00s')]; sheet 52 frames
+SCENE birthday-birthday-dark: SCENEAT header +8.55 s, scene +9.10 s, delay 0.55 s (expected ≥ 0.9 s); final scene ink 20.5 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE birthday-birthday-dark colours: final frame, scene box: yellow 1.2 %, red 0.0 %, green 0.0 %
+DATE birthday-birthday-dark (2026-12-17 10:00 EET): greeting [text="Честит рожден ден, читалище!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит рожден ден, читалище!" text="Днес читалището в Яворец навършва 104 години — от 17 декември 1922 г. Благодарим ти, че си част от него!" text="Имен ден: Даниел, Даниела, Данаи
+BIRTHDAY dark: title SHOWN; years [навършва 104 години] (expected 104 in 2026)
+BIRTHDAY dark: „На този ден“ hidden (expected)
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-12-17 08:01 UTC
+device date now: Fri Dec 18 20:46:46 UTC 2026
+B-birthday-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-worm-dark. The bookworm by „За теб“ on Home (the swipe that brings it into view recorded)
+WORM-dark: „За теб“ after 5 swipes; HDR 'За теб': text 1949..2019 (h 70 px), next node top 2061 (gap 42 px)
+REC an-worm-home-dark (emu): FRAMES: 76 recorded frames (0.01–8.32 s) → 167 frames at 20 fps
+MOTION worm-home-dark: motion +0.21 … +7.86 s after the tap (7.65 s, 24 changed frames of 167; largest change 4.6 % of the screen); picks [('25', '+2.11s'), ('mid', '+4.01s'), ('75', '+5.91s'), ('end', '+8.01s'), ('at0.8', '+1.01s'), ('at1.2', '+1.41s'), ('at1.8', '+2.01s'), ('at2.5', '+2.71s')]; sheet 29 frames
+WORM-dark after: HDR 'За теб': not on the screen
+## B-surprise-dark. „Изненадай ме“ in the catalogue: the bookworm by „Предложение“
+REC an-worm-surprise-dark (emu): FRAMES: 128 recorded frames (0.00–10.34 s) → 208 frames at 20 fps
+MOTION worm-surprise-dark: motion +2.85 … +6.05 s after the tap (3.20 s, 7 changed frames of 208; largest change 34.0 % of the screen); picks [('25', '+3.65s'), ('mid', '+4.45s'), ('75', '+5.25s'), ('end', '+6.45s'), ('at2', '+4.85s'), ('at3', '+5.85s'), ('at4', '+6.85s')]; sheet 33 frames
+SURPRISE-dark: text="Още една" text="Към книгата" 
+## B-quiz-dark. „Познай Яворец“: kaval on a right answer, jug on a wrong one, the wreath on the result (gold only at 5 of 5)
+REC an-quiz-q1-dark (emu): FRAMES: 124 recorded frames (0.00–6.24 s) → 126 frames at 20 fps
+MOTION quiz-q1-dark: motion +1.45 … +2.95 s after the tap (1.50 s, 7 changed frames of 126; largest change 7.3 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.20s'), ('75', '+2.55s'), ('end', '+3.35s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 25 frames
+QUIZ-dark q1: RIGHT (recording quiz-q1-dark: kaval expected)
+REC an-quiz-q2-dark (emu): FRAMES: 120 recorded frames (0.00–6.20 s) → 125 frames at 20 fps
+MOTION quiz-q2-dark: motion +1.50 … +3.80 s after the tap (2.30 s, 7 changed frames of 125; largest change 9.4 % of the screen); picks [('25', '+2.05s'), ('mid', '+2.65s'), ('75', '+3.20s'), ('end', '+4.20s'), ('at0.5', '+2.00s'), ('at1.0', '+2.50s')]; sheet 25 frames
+QUIZ-dark q2: WRONG (recording quiz-q2-dark: jug expected)
+REC an-quiz-q3-dark (emu): FRAMES: 124 recorded frames (0.00–6.22 s) → 125 frames at 20 fps
+MOTION quiz-q3-dark: motion +1.60 … +2.90 s after the tap (1.30 s, 6 changed frames of 125; largest change 7.8 % of the screen); picks [('25', '+1.90s'), ('mid', '+2.25s'), ('75', '+2.55s'), ('end', '+3.30s'), ('at0.5', '+2.10s'), ('at1.0', '+2.60s')]; sheet 24 frames
+QUIZ-dark q3: WRONG (recording quiz-q3-dark: jug expected)
+REC an-quiz-q4-dark (emu): FRAMES: 124 recorded frames (0.00–6.25 s) → 126 frames at 20 fps
+MOTION quiz-q4-dark: motion +1.50 … +2.70 s after the tap (1.20 s, 5 changed frames of 126; largest change 9.8 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.10s'), ('75', '+2.40s'), ('end', '+3.10s'), ('at0.5', '+2.00s'), ('at1.0', '+2.50s')]; sheet 26 frames
+QUIZ-dark q4: WRONG (recording quiz-q4-dark: jug expected)
+REC an-quiz-q5-dark (emu): FRAMES: 121 recorded frames (0.00–6.21 s) → 125 frames at 20 fps
+MOTION quiz-q5-dark: motion +1.45 … +4.05 s after the tap (2.60 s, 6 changed frames of 125; largest change 10.1 % of the screen); picks [('25', '+2.10s'), ('mid', '+2.75s'), ('75', '+3.40s'), ('end', '+4.45s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 25 frames
+QUIZ-dark q5: WRONG (recording quiz-q5-dark: jug expected)
+REC an-quiz-result-partial-dark (emu): FRAMES: 202 recorded frames (0.00–9.30 s) → 187 frames at 20 fps
+MOTION quiz-result-partial-dark: motion +2.10 … +3.20 s after the tap (1.10 s, 3 changed frames of 187; largest change 28.8 % of the screen); picks [('25', '+2.35s'), ('mid', '+2.65s'), ('75', '+2.90s'), ('end', '+3.60s'), ('at0.8', '+2.90s'), ('at1.5', '+3.60s')]; sheet 31 frames
+QUIZ-dark result (pass 1): text="Утре ще е по-добре — Яворец има още какво да разкаже." text="1/5" text="1 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" 
+QUIZ-dark answers learned: Град на демони|Дружество „Воля“|Джулия Стаг|1922|1900|
+REC an-quiz-right-dark (emu): FRAMES: 124 recorded frames (0.00–6.26 s) → 126 frames at 20 fps
+MOTION quiz-right-dark: motion +1.50 … +3.05 s after the tap (1.55 s, 7 changed frames of 126; largest change 7.3 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.25s'), ('75', '+2.65s'), ('end', '+3.45s'), ('at0.5', '+2.00s'), ('at1.0', '+2.50s')]; sheet 24 frames
+QUIZ-dark pass 2 q1: RIGHT
+QUIZ-dark pass 2 q2: RIGHT
+QUIZ-dark pass 2 q3: RIGHT
+QUIZ-dark pass 2 q4: RIGHT
+QUIZ-dark pass 2 q5: RIGHT
+REC an-quiz-result-full-dark (emu): FRAMES: 219 recorded frames (0.00–10.32 s) → 207 frames at 20 fps
+MOTION quiz-result-full-dark: motion +2.05 … +3.85 s after the tap (1.80 s, 7 changed frames of 207; largest change 27.2 % of the screen); picks [('25', '+2.50s'), ('mid', '+2.95s'), ('75', '+3.40s'), ('end', '+4.25s'), ('at0.8', '+2.85s'), ('at1.5', '+3.55s'), ('at2.5', '+4.55s')]; sheet 35 frames
+QUIZ-dark result (pass 2): text="Отлично! Познаваш Яворец!" text="5/5" text="5 верни от 5" text="Шевицата е цяла!" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори"  (expected 5 от 5 — the gold wreath)
+QUIZ-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-np-dark. „Старият вестник“: the printing press while an article downloads (first open; then a second article with the app's connections held for 5 s); a cached article opens at once
+REC an-np-press-dark (emu): FRAMES: 271 recorded frames (0.00–12.36 s) → 248 frames at 20 fps
+MOTION np-press-dark: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 248; largest change 0.0 % of the screen); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s'), ('at0.5', '+0.95s'), ('at1.0', '+1.45s'), ('at1.5', '+1.95s')]; sheet 33 frames
+NP-dark first open: Страница 1 от 1; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" text="Баба Дамяна разказва" content-desc="Отвори във външно приложение" content-
+NP-dark CACHED article reopened: page label after [ 2667 2810 2788 ] ms (dump polling, ~0.3–1 s per dump)
+REC an-np-cached-dark (emu): FRAMES: 126 recorded frames (0.00–6.21 s) → 125 frames at 20 fps
+MOTION np-cached-dark: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 125; largest change 0.0 % of the screen); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s')]; sheet 21 frames
+NET the app's connections DROPPED (uid 10216): 1 rule(s)
+NET the app's connections allowed again: 0 rule(s) left
+REC an-np-press-slow-dark (emu): FRAMES: 251 recorded frames (0.00–14.13 s) → 283 frames at 20 fps
+MOTION np-press-slow-dark: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 283; largest change 0.0 % of the screen); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s'), ('at1', '+1.45s'), ('at2', '+2.45s'), ('at3', '+3.45s'), ('at5', '+5.45s'), ('at6', '+6.45s')]; sheet 37 frames
+NP-dark second article (connections held 5 s): Страница 1 от 2; content-desc="Баба Дамяна разказва (продължение). Страница 1 от 2. Щипни или докосни двукратно, за да увеличиш." content-desc="Предишна страница" text="Страница 1 от 2" content-desc="Следваща страница
+NET the app's connections allowed again: 0 rule(s) left
+NP-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-tl-dark. „Лента на времето“: the quill writes the year in each medallion as it scrolls into view (and the jank of the scroll)
+REC an-tl-dark (emu): FRAMES: 162 recorded frames (0.00–12.28 s) → 246 frames at 20 fps
+MOTION tl-dark: motion +1.50 … +3.25 s after the tap (1.75 s, 7 changed frames of 246; largest change 25.4 % of the screen); picks [('25', '+1.90s'), ('mid', '+2.35s'), ('75', '+2.80s'), ('end', '+3.65s'), ('at0.9', '+2.40s'), ('at1.3', '+2.80s'), ('at2.2', '+3.70s')]; sheet 38 frames
+TIMELINE-dark jank (4 recorded swipes): frames 47, janky 47 (100.00%), p50 600ms, p90 750ms, p95 750ms, p99 900ms, slow UI thread 33
+## B-join-dark. „Стани член“: handshake → shevitsa heart when the form is complete, BEFORE sending (airplane mode on; „Изпрати заявлението“ never tapped)
+offline: airplane=1
+IME now: org.pc.helper/.Ime
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+JOIN-dark before: consent [checkable=true checked=false bounds=[42,1445][1038,1709]]; ready line absent
+REC an-join-heart-dark (emu): FRAMES: 161 recorded frames (0.00–9.25 s) → 186 frames at 20 fps
+MOTION join-heart-dark: motion +1.45 … +4.15 s after the tap (2.70 s, 10 changed frames of 186; largest change 19.9 % of the screen); picks [('25', '+2.10s'), ('mid', '+2.80s'), ('75', '+3.45s'), ('end', '+4.55s'), ('at0.6', '+2.05s'), ('at1.2', '+2.65s'), ('at2', '+3.45s')]; sheet 32 frames
+JOIN-dark after the consent tap: consent [checkable=true checked=true bounds=[42,1445][1038,1709]]; ready line „Всичко е попълнено…“ SHOWN; sent no; airplane 1
+JOIN-dark consent unticked again: [checkable=true checked=false bounds=[42,1445][1038,1709]]; ready line hidden
+JOIN-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-emb-dark. „Извези шевица“: the needle ties a knot badge after a successful „Запази шевицата“
+EMB-dark: save @ 779 2023, the canvas on the screen [42 317 1038 1313]
+REC an-emb-knot-dark (emu): FRAMES: 145 recorded frames (0.00–8.33 s) → 167 frames at 20 fps
+MOTION emb-knot-dark: motion +2.25 … +4.00 s after the tap (1.75 s, 8 changed frames of 167; largest change 7.1 % of the screen); in the box 42 317 1038 1313: changes +2.45 … +6.50 s (8 changed frames, 4.05 s); picks [('25', '+2.65s'), ('mid', '+3.10s'), ('75', '+3.55s'), ('end', '+4.40s'), ('at0.4', '+2.65s'), ('at0.8', '+3.05s'), ('at1.2', '+3.45s'), ('at1.6', '+3.85s')]; sheet 31 frames
+EMB-dark after save: snackbar []; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" con
+EMB-dark: FATAL(any process)=0 of the app=0 ANR=0
+## B-onb-dark. Onboarding on a fresh install (pm clear): door (page 1), book off the shelf (page 2), horo (page 3)
+REC an-onb-door-dark (emu): FRAMES: 145 recorded frames (0.00–11.85 s) → 238 frames at 20 fps
+MOTION onb-door-dark: motion +1.05 … +3.90 s after the tap (2.85 s, 9 changed frames of 238; largest change 36.7 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.45s'), ('75', '+3.15s'), ('end', '+4.30s'), ('at1', '+2.05s'), ('at2', '+3.05s'), ('at3', '+4.05s'), ('at4', '+5.05s')]; sheet 31 frames
+ONB-dark page 1: text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — винаги актуално от сайта chyavorec.org." text="Новини и събития" text="Концерти, празници и срещи — с напомняне и добавяне в
+REC an-onb-book-dark (emu): FRAMES: 157 recorded frames (0.00–8.23 s) → 165 frames at 20 fps
+MOTION onb-book-dark: motion +1.95 … +4.85 s after the tap (2.90 s, 8 changed frames of 165; largest change 15.2 % of the screen); picks [('25', '+2.65s'), ('mid', '+3.40s'), ('75', '+4.10s'), ('end', '+5.25s'), ('at0.6', '+2.55s'), ('at1.2', '+3.15s'), ('at2', '+3.95s')]; sheet 31 frames
+ONB-dark page 2: text="Пропусни" text="Удобно за теб" text="Размерът на текста и известията — можеш да ги смениш и по-късно от „Настройки“." text="Размер на текста" text="Малък" text="Стандартен" 
+REC an-onb-horo-dark (emu): FRAMES: 150 recorded frames (0.00–8.27 s) → 166 frames at 20 fps
+MOTION onb-horo-dark: motion +2.55 … +4.90 s after the tap (2.35 s, 7 changed frames of 166; largest change 33.7 % of the screen); picks [('25', '+3.10s'), ('mid', '+3.70s'), ('75', '+4.30s'), ('end', '+5.30s'), ('at0.6', '+3.15s'), ('at1.2', '+3.75s'), ('at2', '+4.55s')]; sheet 31 frames
+ONB-dark page 3: text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телефона. Наклони го — фолиото блести." text="Вход и читателска карта" text="Влез с д
+ONB-dark: FATAL(any process)=0 of the app=0 ANR=0
+CONFIG dark: 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0; animator 1
+## B99. Summary lines
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w34bd_36x (API 36, 1.2.54): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w34bd_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 27 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 2765 мс, последен 2058 мс | Пълно показване: медиана 2936 мс, последно 2400 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 2765 мс, последен 2058 мс" text="Пълно показване: медиана 2936 мс, последно 2400 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['3945', '5618', '6260', '6682', '6969', '7282', '7668', '7961', '8303', '8614', '8915', '9170', '9451', '9723', '10025', '10976', '11640', '14191', '14777']): 1878 in 54 groups
+     563  W/Codec2Client: query -- param skipped: index = #.
+     397  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     166  W/HWUI: Image decoding logging dropped!
+     142  E/MediaCodec: Media Quality Service not found.
+     142  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     142  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      35  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      26  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      26  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      26  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      26  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      26  W/HWUI: Unknown dataspace #
+      26  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      26  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      25  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/AMessage: failed to deliver message as target handler # is gone.
+       7  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@c#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#fd#a
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void cl#.l()(r#-map-id-#caf#a#f#ee#a#bd#f
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#c#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#e#a#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@aaa#db#
+       2  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at java.util.Set com.android.org.consc
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ac#e#-b#-#a-b#bb-#bb#f#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=eb#d#e#-d#-#-a#-#b#aea#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@ad#da#
+contact sheets: 28 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['3945', '5618', '6260', '6682', '6969', '7282', '7668', '7961', '8303', '8614', '8915', '9170', '9451', '9723', '10025', '10976', '11640', '14191', '14777']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 158
+   skipped-frames events=158 max=167 total=7853
+== Davey: 499
+   davey events=499 max=4135ms median=947ms
+== NativeLink: 26
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

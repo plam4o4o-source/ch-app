@@ -1,0 +1,31 @@
+app pids seen: ['10517']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 20:33:11.052  4952  4952 I PERFCHECK: w30c
+   12-18 20:33:51.011  5824  5824 I PERFCHECK: section: W. First launch and warm-up
+   12-18 20:34:18.465  6003  6003 I PERFCHECK: section: D1. On 1.2.53 devDebug: the demo reader „Тихомир Демо Читател“ signed in remember me, a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
+   12-18 20:36:39.747  1649  2315 I ActivityManager: Killing 5644:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:36:41.803  7287  7287 I PERFCHECK: section: D2. adb install -r of the 1.2.54 devDebug, the first launch recorded an ordinary day: no name day, no celebration
+   12-18 20:36:41.813  7290  7290 I PERFCHECK: dupd
+   12-18 20:38:34.461  7933  7933 I PERFCHECK: section: D3. Data after the update: the bell, „Искам да прочета“, the palette
+   12-18 20:39:42.392  8548  8548 I PERFCHECK: section: D4. „Моите книги“ and „Прочетени книги“ after the update
+   12-18 20:40:22.405  8620  8620 I PERFCHECK: section: D5. A third book into „Искам да прочета“: no first-book confetti
+   12-18 20:40:51.153  8739  8739 I PERFCHECK: section: D6. The name day after the update: the device date → 4.01.2027 — the posy once; a restart — static; back to today — none
+   12-18 20:40:51.173  8744  8744 I PERFCHECK: section: R-nameday-upgraded. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
+   12-18 20:40:51.182  8747  8747 I PERFCHECK: nd-upgraded
+   01-04 10:00:04.723  1649  4307 I ActivityManager: Killing 7395:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 10:01:04.547  1649  3166 I ActivityManager: Killing 8915:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-05 10:00:04.625  1649  1831 I ActivityManager: Killing 9165:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 08:00:04.723  1649  4307 I ActivityManager: Killing 7395:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-04 08:01:04.547  1649  3166 I ActivityManager: Killing 8915:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   01-05 08:00:04.625  1649  1831 I ActivityManager: Killing 9165:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:43:09.608  1649  2315 I ActivityManager: Killing 9363:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:43:31.375  9777  9777 I PERFCHECK: section: D7. Sign out diary kept and sign in again after the update
+   12-18 20:44:48.411  1649  1995 I ActivityManager: Killing 9615:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-18 20:44:48.498 10484 10484 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 20:44:52.290 10509 10509 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

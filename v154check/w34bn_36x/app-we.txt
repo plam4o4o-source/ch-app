@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4197', '5668', '6074', '6445', '6747', '7028', '7429', '7717', '8075', '8371', '8629', '8892', '9182', '9445', '9747', '10681', '11334', '14070', '14393', '14593', '14862', '15129', '15385', '15561', '16210', '18321']): 2497 in 55 groups
+     748  W/Codec2Client: query -- param skipped: index = #.
+     534  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     225  W/HWUI: Image decoding logging dropped!
+     187  E/MediaCodec: Media Quality Service not found.
+     187  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     187  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      47  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      36  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      36  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      36  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      36  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      36  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      36  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      36  W/HWUI: Unknown dataspace #
+      36  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       7  W/AMessage: failed to deliver message as target handler # is gone.
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@e#fcc#
+       5  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#ba#f#
+       4  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void cl#.l()(r#-map-id-#caf#a#f#ee#a#bd#f
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#a#e
+       3  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#baf#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#e#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@ddfa#e#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#fade-d#f-#ca#-a#d-bf#c#faca#e, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#c#eb#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#be#f#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#a#c#f
+       2  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@c#cd
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#c#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=bcc#ea#-#e-#b-be#-#b#ffa#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@fa#f#fb
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-#-#b#-#e#a-fb#a#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@a#f#f#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#dc#e#ed-c#dd-#e-a#-ec#f#c#e#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-#f#e-#e-#-c#a#d#b#, generation=#)

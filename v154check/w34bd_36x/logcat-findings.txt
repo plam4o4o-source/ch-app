@@ -1,0 +1,80 @@
+app pids seen: ['3945', '5618', '6260', '6682', '6969', '7282', '7668', '7961', '8303', '8614', '8915', '9170', '9451', '9723', '10025', '10976', '11640', '14191', '14777']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 158
+   skipped-frames events=158 max=167 total=7853
+   12-18 20:34:13.375  3945  3945 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:14.467  3945  3945 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:15.464  3945  3945 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:16.865  3945  3945 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:24.963  3945  3945 I Choreographer: Skipped 81 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:26.297  3945  3945 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:26.987  3945  3945 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:50.626  3945  3945 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:51.893  3945  3945 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-18 20:35:05.725  3945  3945 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-18 20:35:23.535  3945  3945 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-18 20:35:58.988  5618  5618 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+== Davey: 499
+   davey events=499 max=4135ms median=947ms
+   12-18 20:34:12.515  3945  4001 I HWUI    : Davey! duration=859ms; Flags=1, FrameTimelineVsyncId=7994, IntendedVsync=105106769763, Vsync=105106769763, InputEventId=0, HandleInputStart=105106962469, AnimationStart=105106963260, PerformTravers
+   12-18 20:34:13.386  3945  4001 I HWUI    : Davey! duration=1001ms; Flags=0, FrameTimelineVsyncId=8010, IntendedVsync=105790103069, Vsync=105790103069, InputEventId=0, HandleInputStart=105793243897, AnimationStart=105793244538, PerformTraver
+   12-18 20:34:13.788  3945  3957 I HWUI    : Davey! duration=1055ms; Flags=0, FrameTimelineVsyncId=8025, IntendedVsync=105806769735, Vsync=106090103057, InputEventId=0, HandleInputStart=106097818836, AnimationStart=106097819588, PerformTraver
+   12-18 20:34:15.624  3945  3956 I HWUI    : Davey! duration=2849ms; Flags=0, FrameTimelineVsyncId=8063, IntendedVsync=106106769723, Vsync=106956769689, InputEventId=0, HandleInputStart=106967571907, AnimationStart=106967572818, PerformTraver
+   12-18 20:34:15.720  3945  4084 I HWUI    : Davey! duration=1332ms; Flags=0, FrameTimelineVsyncId=8104, IntendedVsync=106973436355, Vsync=108056769645, InputEventId=0, HandleInputStart=108060151789, AnimationStart=108060152550, PerformTraver
+   12-18 20:34:15.874  3945  3956 I HWUI    : Davey! duration=1146ms; Flags=0, FrameTimelineVsyncId=8153, IntendedVsync=108073436311, Vsync=109040102939, InputEventId=0, HandleInputStart=109054393961, AnimationStart=109054394872, PerformTraver
+   12-18 20:34:16.293  3945  3956 I HWUI    : Davey! duration=807ms; Flags=0, FrameTimelineVsyncId=8234, IntendedVsync=109056769605, Vsync=109390102925, InputEventId=0, HandleInputStart=109396117738, AnimationStart=109396118459, PerformTravers
+   12-18 20:34:17.117  3945  3956 I HWUI    : Davey! duration=1082ms; Flags=0, FrameTimelineVsyncId=8252, IntendedVsync=109406769591, Vsync=109473436255, InputEventId=0, HandleInputStart=109488231615, AnimationStart=109488231935, PerformTraver
+   12-18 20:34:17.461  3945  3956 I HWUI    : Davey! duration=710ms; Flags=0, FrameTimelineVsyncId=8259, IntendedVsync=109490102921, Vsync=109640102915, InputEventId=0, HandleInputStart=109645662091, AnimationStart=109645662732, PerformTravers
+   12-18 20:34:17.805  3945  3956 I HWUI    : Davey! duration=1271ms; Flags=0, FrameTimelineVsyncId=8275, IntendedVsync=109656769581, Vsync=110440102883, InputEventId=0, HandleInputStart=110456053436, AnimationStart=110456054047, PerformTraver
+   12-18 20:34:25.454  3945  3957 I HWUI    : Davey! duration=1631ms; Flags=0, FrameTimelineVsyncId=8751, IntendedVsync=117190102613, Vsync=118540102559, InputEventId=0, HandleInputStart=118560573078, AnimationStart=118560573939, PerformTraver
+   12-18 20:34:26.257  3945  4001 I HWUI    : Davey! duration=753ms; Flags=0, FrameTimelineVsyncId=8896, IntendedVsync=118973435875, Vsync=119040102539, InputEventId=0, HandleInputStart=119044871844, AnimationStart=119044872454, PerformTravers
+== NativeLink: 26
+   12-18 20:34:30.756  3945  4355 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:36:00.973  5618  5661 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   11-18 10:00:13.165  6260  6323 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:37:42.624  6682  6729 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 10:00:12.688  6969  7035 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:39:22.325  7282  7337 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   04-15 10:00:13.058  7668  7725 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:41:01.646  7961  8006 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   07-08 10:00:12.569  8303  8388 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:42:40.224  8614  8669 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   03-03 10:00:12.275  8915  8971 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-06 10:00:11.994  9170  9229 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 20:34:07.278  3910  3910 I PERFCHECK: w30c
+   12-18 20:34:08.080  3938  3938 I PERFCHECK: section: W. First launch and warm-up
+   12-18 20:36:22.588  5842  5842 I PERFCHECK: section: B0-dark. Every wave 34 animation of the release build guest, 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0
+   12-18 20:36:22.841  5847  5847 I PERFCHECK: section: B-season-dark. Home after a cold start on: 111810002026.00:autumn device date moved, Europe/Sofia
+   12-18 20:36:22.920  5851  5851 I PERFCHECK: bd-season-dark
+   12-18 20:38:04.594  6836  6836 I PERFCHECK: section: B-season-dark. Home after a cold start on: 121810002026.00:winter device date moved, Europe/Sofia
+   12-18 20:38:04.771  6839  6839 I PERFCHECK: bd-season-dark
+   12-18 20:39:42.823  7437  7437 I PERFCHECK: section: B-season-dark. Home after a cold start on: 041510002027.00:spring device date moved, Europe/Sofia
+   12-18 20:39:42.915  7440  7440 I PERFCHECK: bd-season-dark
+   12-18 20:41:23.594  8105  8105 I PERFCHECK: section: B-season-dark. Home after a cold start on: 070810002027.00:summer device date moved, Europe/Sofia
+   12-18 20:41:23.733  8108  8108 I PERFCHECK: bd-season-dark
+   12-18 20:43:01.526  8767  8767 I PERFCHECK: section: B-holiday-dark. Home after a cold start on: 030310002027.00:tricolor 120610002026.00:nikulden device date moved, Europe/Sofia
+   12-18 20:43:01.729  8770  8770 I PERFCHECK: bd-holiday-dark
+   12-18 20:45:34.082  9608  9608 I PERFCHECK: section: B-birthday-dark. Home after a cold start on: 121710002026.00:birthday device date moved, Europe/Sofia
+   12-18 20:45:34.145  9611  9611 I PERFCHECK: bd-birthday-dark
+   12-18 20:47:18.057 10183 10183 I PERFCHECK: section: B-worm-dark. The bookworm by „За теб“ on Home the swipe that brings it into view recorded
+   12-18 20:47:18.128 10186 10186 I PERFCHECK: worm-dark
+   12-18 20:48:46.864 10683 10683 I PERFCHECK: section: B-surprise-dark. „Изненадай ме“ in the catalogue: the bookworm by „Предложение“
+   12-18 20:48:46.881 10686 10686 I PERFCHECK: surp-dark
+   12-18 20:49:40.998 10958 10958 I PERFCHECK: section: B-quiz-dark. „Познай Яворец“: kaval on a right answer, jug on a wrong one, the wreath on the result gold only at 5 of 5
+   12-18 20:49:41.016 10961 10961 I PERFCHECK: quiz-dark
+   12-18 20:54:55.996 12301 12301 I PERFCHECK: section: B-np-dark. „Старият вестник“: the printing press while an article downloads first open; then a second article with the apps connections held for 5 s; a cached article 
+   12-18 20:54:56.010 12304 12304 I PERFCHECK: np-dark
+   12-18 20:56:53.460 12690 12690 I PERFCHECK: section: B-tl-dark. „Лента на времето“: the quill writes the year in each medallion as it scrolls into view and the jank of the scroll
+   12-18 20:56:53.474 12693 12693 I PERFCHECK: tl-dark
+   12-18 20:57:40.577 12989 12989 I PERFCHECK: section: B-join-dark. „Стани член“: handshake → shevitsa heart when the form is complete, BEFORE sending airplane mode on; „Изпрати заявлението“ never tapped
+   12-18 20:57:40.591 12992 12992 I PERFCHECK: join-dark
+   12-18 20:59:54.662 13846 13846 I PERFCHECK: section: B-emb-dark. „Извези шевица“: the needle ties a knot badge after a successful „Запази шевицата“
+   12-18 20:59:54.677 13849 13849 I PERFCHECK: emb-dark
+   12-18 21:00:40.727 14113 14113 I PERFCHECK: section: B-onb-dark. Onboarding on a fresh install pm clear: door page 1, book off the shelf page 2, horo page 3
+   12-18 21:00:40.742 14116 14116 I PERFCHECK: onb-dark
+   12-18 21:03:22.117 14977 14977 I PERFCHECK: section: B99. Summary lines
+   12-18 21:03:22.207 14982 14982 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 21:03:27.870 14998 14998 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

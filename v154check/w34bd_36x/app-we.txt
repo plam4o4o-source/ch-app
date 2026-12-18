@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3945', '5618', '6260', '6682', '6969', '7282', '7668', '7961', '8303', '8614', '8915', '9170', '9451', '9723', '10025', '10976', '11640', '14191', '14777']): 1878 in 54 groups
+     563  W/Codec2Client: query -- param skipped: index = #.
+     397  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     166  W/HWUI: Image decoding logging dropped!
+     142  E/MediaCodec: Media Quality Service not found.
+     142  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     142  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      35  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      26  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      26  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      26  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      26  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      26  W/HWUI: Unknown dataspace #
+      26  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      26  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      25  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/AMessage: failed to deliver message as target handler # is gone.
+       7  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@c#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#fd#a
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+       3  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void cl#.l()(r#-map-id-#caf#a#f#ee#a#bd#f
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#c#
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#e#a#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@aaa#db#
+       2  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at java.util.Set com.android.org.consc
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ac#e#-b#-#a-b#bb-#bb#f#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=eb#d#e#-d#-#-a#-#b#aea#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@ad#da#
+       2  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://github.com/... (#) at void bl#.n()(r#-map-id-#caf#a#f#ee#a#b
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-#ec#-#a#-bbce-f#c#c#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#-a#e-#-a#b#-b#f#efc#a#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@b#cc#c#
+       2  W/g.chyavorec.app: Long monitor contention with owner ke# TaskRunner (#) at void u#.run()(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#d
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#f#f
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#adc#
+       2  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-e#bb-#a-ba#-#e#e#f#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@ebb#af
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@d#d#

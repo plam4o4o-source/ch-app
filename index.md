@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.54 candidate (49cb38b1) against 1.2.53: the 15 wave 34 Lottie animations (seasons, holidays, birthday, name day, streak, tree, bookworm, hold, renewal, quiz, press, quill, onboarding, join heart, knot; light / dark / Нощ / reduced motion), crash crawl, cold start, upgrade, APK size, owner screenshots; API 26/36: [v154check/index.md](v154check/index.md)
+
 1.2.53 candidate (531f9d4a) against 1.2.52: the 15 wave 33 Lottie animations (light / dark / Нощ / reduced motion), crash crawl, cold start, upgrade, APK size, owner screenshots; API 26/36: [v153check/index.md](v153check/index.md)
 
 1.2.51 candidate (0690d960) against 1.2.50: crash crawl, splash flight, cold start, Lottie, palette Нощ, owner screenshots, upgrade; API 26/33/36: [v151check/index.md](v151check/index.md)

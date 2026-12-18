@@ -1,0 +1,80 @@
+app pids seen: ['5257', '6655', '7009', '7338', '7565', '7870', '8099', '8395', '8599', '8889', '9129', '9362', '9595', '9823', '10045', '10332', '10603', '10832', '11188', '12106', '12936', '16095', '16977']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 54
+   skipped-frames events=54 max=66 total=2173
+   12-18 20:34:42.780  5257  5257 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:44.786  5257  5257 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-18 20:36:34.293  6655  6655 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-18 20:38:04.810  7338  7338 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   12-18 20:39:27.785  7870  7870 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-18 22:39:57.821  8099  8099 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+   12-18 22:40:20.765  8099  8099 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-18 20:40:49.689  8395  8395 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-18 22:41:19.535  8599  8599 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-18 22:41:20.405  8599  8599 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-18 22:41:40.059  8599  8599 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-18 22:41:42.831  8599  8599 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 20:34:39.165  5124  5124 I PERFCHECK: w30c
+   12-18 20:34:41.800  5250  5250 I PERFCHECK: section: W. First launch and warm-up
+   12-18 20:36:31.561  1692  2896 I ActivityManager: Killing 5257:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:36:54.858  6863  6863 I PERFCHECK: section: B0-light. Every wave 34 animation of the release build guest, 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
+   12-18 20:36:54.976  6868  6868 I PERFCHECK: section: B-season-light. Home after a cold start on: 111810002026.00:autumn device date moved, Europe/Sofia
+   12-18 20:36:55.035  6871  6871 I PERFCHECK: bd-season-light
+   12-18 20:38:02.140  1692  2490 I ActivityManager: Killing 7009:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:38:21.121  7444  7444 I PERFCHECK: section: B-season-light. Home after a cold start on: 121810002026.00:winter device date moved, Europe/Sofia
+   12-18 20:38:21.152  7447  7447 I PERFCHECK: bd-season-light
+   12-18 20:39:25.067  1692  2490 I ActivityManager: Killing 7565:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:39:43.814  7983  7983 I PERFCHECK: section: B-season-light. Home after a cold start on: 041510002027.00:spring device date moved, Europe/Sofia
+   12-18 20:39:43.850  7986  7986 I PERFCHECK: bd-season-light
+   12-18 22:39:53.495  1692  2409 I ActivityManager: Killing 7870:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:40:47.159  1692  2997 I ActivityManager: Killing 8099:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:41:05.944  8483  8483 I PERFCHECK: section: B-season-light. Home after a cold start on: 070810002027.00:summer device date moved, Europe/Sofia
+   12-18 20:41:06.000  8486  8486 I PERFCHECK: bd-season-light
+   12-18 22:41:15.948  1692  4457 I ActivityManager: Killing 8395:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:42:09.585  1692  3424 I ActivityManager: Killing 8599:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:42:27.722  8981  8981 I PERFCHECK: section: B-holiday-light. Home after a cold start on: 030310002027.00:tricolor 030110002027.00:martenitsa 050610002027.00:gergyovden 062410002027.00:enyovden 110110002026.00:en
+   12-18 20:42:27.754  8984  8984 I PERFCHECK: bd-holiday-light
+   03-03 10:00:03.766  1692  3218 I ActivityManager: Killing 8889:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   11-18 08:00:04.204  1692  2896 I ActivityManager: Killing 6655:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 08:00:03.648  1692  4287 I ActivityManager: Killing 7338:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:39:53.495  1692  2409 I ActivityManager: Killing 7870:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:41:15.948  1692  4457 I ActivityManager: Killing 8395:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-03 08:00:03.766  1692  3218 I ActivityManager: Killing 8889:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:00:03.539  1692  2055 I ActivityManager: Killing 9129:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:00:49.703  1692  4370 I ActivityManager: Killing 9362:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   03-01 08:01:35.399  1692  3486 I ActivityManager: Killing 9595:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   11-01 08:00:03.557  1692  3346 I ActivityManager: Killing 9823:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-06 08:00:03.560  1692  1703 I ActivityManager: Killing 10045:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:47:22.691  1692  2009 I ActivityManager: Killing 10332:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:47:39.658 10715 10715 I PERFCHECK: section: B-birthday-light. Home after a cold start on: 121710002026.00:birthday device date moved, Europe/Sofia
+   12-18 20:47:39.692 10718 10718 I PERFCHECK: bd-birthday-light
+   12-17 08:00:04.228  1692  3462 I ActivityManager: Killing 10603:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:48:51.239  1692  2054 I ActivityManager: Killing 10832:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:49:09.755 11299 11299 I PERFCHECK: section: B-worm-light. The bookworm by „За теб“ on Home the swipe that brings it into view recorded
+   12-18 20:49:09.802 11302 11302 I PERFCHECK: worm-light
+   12-18 20:50:30.750 11870 11870 I PERFCHECK: section: B-surprise-light. „Изненадай ме“ in the catalogue: the bookworm by „Предложение“
+   12-18 20:50:30.764 11873 11873 I PERFCHECK: surp-light
+   12-18 20:51:02.439 12081 12081 I PERFCHECK: section: B-quiz-light. „Познай Яворец“: kaval on a right answer, jug on a wrong one, the wreath on the result gold only at 5 of 5
+   12-18 20:51:02.453 12084 12084 I PERFCHECK: quiz-light
+   12-18 20:51:02.976  1692  2490 I ActivityManager: Killing 11188:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:53:15.423  1692  4235 I ActivityManager: Killing 12106:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 20:54:58.686 13608 13608 I PERFCHECK: section: B-np-light. „Старият вестник“: the printing press while an article downloads first open; then a second article with the apps connections held for 5 s; a cached article
+   12-18 20:54:58.698 13611 13611 I PERFCHECK: np-light
+   12-18 20:56:31.351 14187 14187 I PERFCHECK: section: B-tl-light. „Лента на времето“: the quill writes the year in each medallion as it scrolls into view and the jank of the scroll
+   12-18 20:56:31.363 14190 14190 I PERFCHECK: tl-light
+   12-18 20:57:11.969 14477 14477 I PERFCHECK: section: B-join-light. „Стани член“: handshake → shevitsa heart when the form is complete, BEFORE sending airplane mode on; „Изпрати заявлението“ never tapped
+   12-18 20:57:11.980 14480 14480 I PERFCHECK: join-light
+   12-18 20:59:12.804 15556 15556 I PERFCHECK: section: B-emb-light. „Извези шевица“: the needle ties a knot badge after a successful „Запази шевицата“
+   12-18 20:59:12.816 15559 15559 I PERFCHECK: emb-light
+   12-18 20:59:50.884 15874 15874 I PERFCHECK: section: B-onb-light. Onboarding on a fresh install pm clear: door page 1, book off the shelf page 2, horo page 3
+   12-18 20:59:50.896 15877 15877 I PERFCHECK: onb-light
+   12-18 20:59:51.419  1692  2490 I ActivityManager: Killing 12936:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 21:02:04.679  1692  3486 I ActivityManager: Killing 16095:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-18 21:02:26.431 17163 17163 I PERFCHECK: section: B99. Summary lines
+   12-18 21:02:26.578 17168 17168 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 21:02:30.805 17180 17180 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

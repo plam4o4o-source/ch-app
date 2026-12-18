@@ -1,0 +1,21 @@
+A11Y join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'test@ Имейл (ако имаш)' 347x5dp
+A11Y join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Индивидуално — спомагателен чл' 347x21dp
+A11Y join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Народни танци' 148x40dp; '„Яворски хлапета“' 173x40dp
+A11Y join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   SMALL: 'Клубове и кръжоци' 175x20dp; 'Доброволчество' 160x20dp
+A11Y join2/54-minor-parent: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2
+   MISSING: View@[84,2271][408,2274]; View@[429,2271][842,2274]
+   SMALL: '' 123x1dp; '' 157x1dp
+A11Y join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'test@ Имейл (ако имаш)' 347x5dp
+A11Y join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y join2/62-dark-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   SMALL: 'Тест Тестов Тестов' 347x20dp; 'Клубове и кръжоци' 175x21dp; 'Доброволчество' 160x21dp
+A11Y join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Политика за поверителност' 244x30dp
+A11Y join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y join2/s-02-typed: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y join2/s-03-result: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

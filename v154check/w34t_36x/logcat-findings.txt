@@ -1,0 +1,88 @@
+app pids seen: ['4182', '5386', '7206', '10111', '10640', '10967', '11488', '11817', '16641']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 126
+   skipped-frames events=126 max=243 total=6213
+   12-18 20:33:52.343  4182  4182 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-18 20:33:53.633  4182  4182 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-18 20:33:54.622  4182  4182 I Choreographer: Skipped 55 frames!  The application may be doing too much work on its main thread.
+   12-18 20:33:58.021  4182  4182 I Choreographer: Skipped 85 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:05.904  4182  4182 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:06.669  4182  4182 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:40.614  4182  4182 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:48.013  4182  4182 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:54.130  4182  4182 I Choreographer: Skipped 76 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:55.961  4182  4182 I Choreographer: Skipped 95 frames!  The application may be doing too much work on its main thread.
+   12-18 20:34:59.012  4182  4182 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-18 20:35:00.547  4182  4182 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+== Davey: 508
+   davey events=508 max=4486ms median=867ms
+   12-18 20:33:53.652  4182  4190 I HWUI    : Davey! duration=890ms; Flags=1, FrameTimelineVsyncId=6606, IntendedVsync=104297632422, Vsync=104497632414, InputEventId=0, HandleInputStart=104500232325, AnimationStart=104500233517, PerformTravers
+   12-18 20:33:54.514  4182  4193 I HWUI    : Davey! duration=1219ms; Flags=0, FrameTimelineVsyncId=6661, IntendedVsync=104680965740, Vsync=105230965718, InputEventId=0, HandleInputStart=105232233631, AnimationStart=105232234322, PerformTraver
+   12-18 20:33:55.027  4182  4237 I HWUI    : Davey! duration=896ms; Flags=0, FrameTimelineVsyncId=6685, IntendedVsync=105247632384, Vsync=105264299050, InputEventId=0, HandleInputStart=105280951386, AnimationStart=105280951827, PerformTravers
+   12-18 20:33:55.265  4182  4237 I HWUI    : Davey! duration=1406ms; Flags=0, FrameTimelineVsyncId=6708, IntendedVsync=105297632382, Vsync=106214299012, InputEventId=0, HandleInputStart=106221019706, AnimationStart=106221020457, PerformTraver
+   12-18 20:33:56.559  4182  4237 I HWUI    : Davey! duration=1005ms; Flags=0, FrameTimelineVsyncId=6869, IntendedVsync=107080965644, Vsync=107280965636, InputEventId=0, HandleInputStart=107288670155, AnimationStart=107288671036, PerformTraver
+   12-18 20:33:57.258  4182  4237 I HWUI    : Davey! duration=966ms; Flags=0, FrameTimelineVsyncId=6885, IntendedVsync=107297632302, Vsync=107297632302, InputEventId=0, HandleInputStart=107310880870, AnimationStart=107310881131, PerformTravers
+   12-18 20:33:57.309  4182  4190 I HWUI    : Davey! duration=1082ms; Flags=0, FrameTimelineVsyncId=6893, IntendedVsync=107314298968, Vsync=107730965618, InputEventId=0, HandleInputStart=107732984192, AnimationStart=107732984652, PerformTraver
+   12-18 20:33:57.559  4182  4237 I HWUI    : Davey! duration=736ms; Flags=0, FrameTimelineVsyncId=6928, IntendedVsync=107747632284, Vsync=108180965600, InputEventId=0, HandleInputStart=108195221718, AnimationStart=108195222208, PerformTravers
+   12-18 20:33:58.146  4182  4237 I HWUI    : Davey! duration=1542ms; Flags=0, FrameTimelineVsyncId=6964, IntendedVsync=108197632266, Vsync=109614298876, InputEventId=0, HandleInputStart=109620507215, AnimationStart=109620508567, PerformTraver
+   12-18 20:34:06.727  4182  4191 I HWUI    : Davey! duration=1422ms; Flags=0, FrameTimelineVsyncId=7548, IntendedVsync=116197631946, Vsync=117497631894, InputEventId=0, HandleInputStart=117503367624, AnimationStart=117503367994, PerformTraver
+   12-18 20:34:07.217  4182  4191 I HWUI    : Davey! duration=1178ms; Flags=0, FrameTimelineVsyncId=7639, IntendedVsync=117514298560, Vsync=118264298530, InputEventId=0, HandleInputStart=118269703529, AnimationStart=118269704281, PerformTraver
+   12-18 20:34:07.813  4182  4190 I HWUI    : Davey! duration=818ms; Flags=0, FrameTimelineVsyncId=7819, IntendedVsync=118514298520, Vsync=118680965180, InputEventId=0, HandleInputStart=118684855736, AnimationStart=118684856728, PerformTravers
+== NativeLink: 11
+   12-18 20:34:10.668  4182  4460 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:35:18.718  5386  5454 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:38:54.001  7206  7255 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   07-08 10:00:13.878 10111 10180 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:48:01.779 10640 10694 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 10:00:13.300 10967 11037 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:50:07.427 11488 11553 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 20:52:18.357 11817 12267 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 21:04:18.590 16641 16695 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   07-08 07:00:13.878 10111 10180 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-17 08:00:13.300 10967 11037 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-18 20:33:47.832  4114  4114 I PERFCHECK: w30c
+   12-18 20:33:48.654  4169  4169 I PERFCHECK: section: W. First launch and warm-up
+   12-18 20:34:52.509  5119  5119 I PERFCHECK: section: T0. Tablet 1600x2560 px at density 320 800x1280 dp, landscape — 1.2.54
+   12-18 20:35:48.228  6029  6029 I PERFCHECK: section: B-worm-tablet. The bookworm by „За теб“ on Home the swipe that brings it into view recorded
+   12-18 20:35:48.375  6031  6031 I PERFCHECK: worm-tablet
+   12-18 20:37:28.890  6692  6692 I PERFCHECK: rot-worm-home-tablet
+   12-18 20:37:44.652  6797  6797 I PERFCHECK: section: B-surprise-tablet. „Изненадай ме“ in the catalogue: the bookworm by „Предложение“
+   12-18 20:37:44.668  6800  6800 I PERFCHECK: surp-tablet
+   12-18 20:38:26.808  7028  7028 I PERFCHECK: rot-surprise-tablet
+   12-18 20:38:48.508  7189  7189 I PERFCHECK: section: B-quiz-tablet. „Познай Яворец“: kaval on a right answer, jug on a wrong one, the wreath on the result gold only at 5 of 5
+   12-18 20:38:48.526  7192  7192 I PERFCHECK: quiz-tablet
+   12-18 20:39:46.164  7588  7588 I PERFCHECK: section: B-np-tablet. „Старият вестник“: the printing press while an article downloads first open; then a second article with the apps connections held for 5 s; a cached articl
+   12-18 20:39:46.181  7591  7591 I PERFCHECK: np-tablet
+   12-18 20:40:31.910  7770  7770 I PERFCHECK: rot-np-tablet
+   12-18 20:41:58.476  8086  8086 I PERFCHECK: section: B-tl-tablet. „Лента на времето“: the quill writes the year in each medallion as it scrolls into view and the jank of the scroll
+   12-18 20:41:58.492  8089  8089 I PERFCHECK: tl-tablet
+   12-18 20:42:39.564  8328  8328 I PERFCHECK: rot-tl-tablet
+   12-18 20:43:00.571  8475  8475 I PERFCHECK: section: B-join-tablet. „Стани член“: handshake → shevitsa heart when the form is complete, BEFORE sending airplane mode on; „Изпрати заявлението“ never tapped
+   12-18 20:43:00.587  8478  8478 I PERFCHECK: join-tablet
+   12-18 20:44:49.156  9127  9127 I PERFCHECK: rot-join-tablet
+   12-18 20:45:19.453  9440  9440 I PERFCHECK: section: B-emb-tablet. „Извези шевица“: the needle ties a knot badge after a successful „Запази шевицата“
+   12-18 20:45:19.469  9443  9443 I PERFCHECK: emb-tablet
+   12-18 20:46:07.563  9696  9696 I PERFCHECK: rot-emb-tablet
+   12-18 20:46:28.933  9839  9839 I PERFCHECK: section: B-season-tablet. Home after a cold start on: 070810002027.00:summer device date moved, Europe/Sofia
+   12-18 20:46:28.949  9842  9842 I PERFCHECK: bd-season-tablet
+   07-08 10:00:54.244 10326 10326 I PERFCHECK: rot-dates-summer-tablet
+   12-18 20:48:26.429 10821 10821 I PERFCHECK: section: B-birthday-tablet. Home after a cold start on: 121710002026.00:birthday device date moved, Europe/Sofia
+   12-18 20:48:26.506 10824 10824 I PERFCHECK: bd-birthday-tablet
+   12-17 10:01:01.298 11208 11208 I PERFCHECK: rot-dates-birthday-tablet
+   12-18 20:50:33.348 11674 11674 I PERFCHECK: section: B-onb-tablet. Onboarding on a fresh install pm clear: door page 1, book off the shelf page 2, horo page 3
+   12-18 20:50:33.366 11677 11677 I PERFCHECK: onb-tablet
+   12-18 20:51:01.037 11930 11930 I PERFCHECK: rot-onb1-tablet
+   12-18 20:51:57.019 12107 12107 I PERFCHECK: rot-onb3-tablet
+   12-18 20:52:36.381 12397 12397 I PERFCHECK: section: TR-tablet-rot. Rotation on every main screen 1.2.54
+   12-18 20:52:36.438 12400 12400 I PERFCHECK: rot
+   12-18 21:04:43.604 16867 16867 I PERFCHECK: section: NH-tab-port. Начало: greeting, quick actions, then to the end 1.2.54, 1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   12-18 21:04:43.694 16870 16870 I PERFCHECK: nh-tab-port
+   12-18 21:06:47.946 17754 17754 I PERFCHECK: section: B-worm-tablet-port. The bookworm by „За теб“ on Home the swipe that brings it into view recorded
+   12-18 21:06:48.104 17756 17756 I PERFCHECK: worm-tablet-port
+   12-18 21:08:58.156 18448 18448 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 21:09:09.300 18505 18505 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   07-08 07:00:54.244 10326 10326 I PERFCHECK: rot-dates-summer-tablet
+   12-17 08:01:01.298 11208 11208 I PERFCHECK: rot-dates-birthday-tablet

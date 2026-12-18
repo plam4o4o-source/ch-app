@@ -1,0 +1,12 @@
+335:    <0>org.chyavorec.app::timeout-reg:
+337:    <0>org.chyavorec.app::.schedulePersisted():
+339:    <0>org.chyavorec.app::anr:
+341:    <0>org.chyavorec.app::timeout-total:
+7786:    10218:org.chyavorec.app=false
+8607:    Timer<REG>{<0>org.chyavorec.app} NOT active, 0 running bg jobs
+8627:    TopAppTimer{<0>org.chyavorec.app} NOT active
+8672:      <0>org.chyavorec.app
+8702:      <0>org.chyavorec.app: ShrinkableDebits { debit tally: 0, bucket: 0 }
+8720:  0-ComponentInfo{org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService}: org.chyavorec.app
+8946:  10218: {org.chyavorec.app}
+9013:  u0a218 / org.chyavorec.app:

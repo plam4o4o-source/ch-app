@@ -1,0 +1,41 @@
+APP W/E lines (pids ['5371', '7081', '10906', '11325', '11757', '11960', '12407', '12878', '13092', '13599', '13869']): 200 in 87 groups
+      60  E/ResourceType: Style contains key with bad entry: #
+      17  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      14  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+      14  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
+       4  W/GoogleApiManager: The service for sm# is not available: z#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       2  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
+       2  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
+       2  W/BasicSecureTextField: 	at q#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       2  W/BasicSecureTextField: 	at g#.d(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#d#-e#-#eca-#d#c-#bb#e#c#ea#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ec#e#-#b#-#c-#c#-b#d#b#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#b-#e#e-#a#a-aa#-#b#b#e#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ce#-#-#b-a#a-#e#baa#c, generation=#)
+       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at hs#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at hs#.d(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at qp#.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at px#.c(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at px#.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at y#.c(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at sp#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at qp#.f(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at px#.e(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at px#.f(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at z#.X(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at gh#.n(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at yz#.j(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at x#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at eh#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at yz#.B(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at vc#.m(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       1  W/BasicSecureTextField: 	at qc#.V(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)

@@ -1,0 +1,138 @@
+MOTION season-autumn-night: motion +0.05 … +5.35 s after the tap (5.30 s, 18 changed frames of 402; largest change 77.0 % of the screen); picks [('25', '+1.35s'), ('mid', '+2.70s'), ('75', '+4.00s'), ('end', '+5.75s'), ('at3', '+3.05s'), ('at5', '+5.05s'), ('at7', '+7.05s'), ('at9', '+9.05s'), ('at11', '+11.05s')]; sheet 53 frames
+SCENE season-autumn-night: SCENEAT header +9.00 s, scene +11.40 s, delay 2.40 s (expected ≥ 0.9 s); final scene ink 7.5 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-autumn-night colours: final frame, scene box: yellow 0.0 %, red 0.3 %, green 0.0 %
+DATE season-autumn-night (2026-11-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+MOTION season-winter-night: motion -0.05 … +3.90 s after the tap (3.95 s, 16 changed frames of 408; largest change 83.8 % of the screen); picks [('25', '+0.90s'), ('mid', '+1.90s'), ('75', '+2.90s'), ('end', '+4.30s'), ('at3', '+2.95s'), ('at5', '+4.95s'), ('at7', '+6.95s'), ('at9', '+8.95s'), ('at11', '+10.95s')]; sheet 52 frames
+OWNER phone-night/02-season-winter.jpg ← season-winter-night-at9
+SCENE season-winter-night: SCENEAT header +7.85 s, scene +8.20 s, delay 0.35 s (expected ≥ 0.9 s); final scene ink 12.0 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-winter-night colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
+DATE season-winter-night (2026-12-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк 
+MOTION season-spring-night: motion +0.00 … +6.35 s after the tap (6.35 s, 23 changed frames of 409; largest change 89.5 % of the screen); picks [('25', '+1.55s'), ('mid', '+3.15s'), ('75', '+4.75s'), ('end', '+6.75s'), ('at3', '+3.00s'), ('at5', '+5.00s'), ('at7', '+7.00s'), ('at9', '+9.00s'), ('at11', '+11.00s')]; sheet 53 frames
+SCENE season-spring-night: SCENEAT header +10.20 s, scene +12.40 s, delay 2.20 s (expected ≥ 0.9 s); final scene ink 10.5 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-spring-night colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 8.1 %
+DATE season-spring-night (2027-04-15 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+MOTION season-summer-night: motion +0.00 … +4.75 s after the tap (4.75 s, 15 changed frames of 401; largest change 89.4 % of the screen); picks [('25', '+1.15s'), ('mid', '+2.35s'), ('75', '+3.55s'), ('end', '+5.15s'), ('at3', '+3.00s'), ('at5', '+5.00s'), ('at7', '+7.00s'), ('at9', '+9.00s'), ('at11', '+11.00s')]; sheet 51 frames
+OWNER phone-night/04-season-summer.jpg ← season-summer-night-at9
+SCENE season-summer-night: SCENEAT header +7.75 s, scene +10.15 s, delay 2.40 s (expected ≥ 0.9 s); final scene ink 13.2 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-summer-night colours: final frame, scene box: yellow 3.4 %, red 0.0 %, green 4.5 %
+DATE season-summer-night (2027-07-08 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+MOTION holiday-tricolor-night: motion +0.35 … +4.15 s after the tap (3.80 s, 17 changed frames of 398; largest change 85.4 % of the screen); picks [('25', '+1.30s'), ('mid', '+2.25s'), ('75', '+3.20s'), ('end', '+4.55s'), ('at3', '+3.35s'), ('at5', '+5.35s'), ('at7', '+7.35s'), ('at9', '+9.35s'), ('at11', '+11.35s')]; sheet 51 frames
+OWNER phone-night/1-holiday-tricolor.jpg ← holiday-tricolor-night-at9
+SCENE holiday-tricolor-night: SCENEAT header +8.10 s, scene +11.95 s, delay 3.85 s (expected ≥ 0.9 s); final scene ink 23.7 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE holiday-tricolor-night colours: final frame, scene box: yellow 0.0 %, red 8.3 %, green 9.2 %
+DATE holiday-tricolor-night (2027-03-03 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="3 март – Ден на Освобождението" text="Национален празник на България. Честит празник!" text="Към книгите" content-desc="Изпрати честитка" content-desc="Скрий поздрава" 
+MOTION holiday-nikulden-night: motion +0.15 … +1.85 s after the tap (1.70 s, 7 changed frames of 409; largest change 7.8 % of the screen); picks [('25', '+0.55s'), ('mid', '+1.00s'), ('75', '+1.40s'), ('end', '+2.25s'), ('at3', '+3.15s'), ('at5', '+5.15s'), ('at7', '+7.15s'), ('at9', '+9.15s'), ('at11', '+11.15s')]; sheet 53 frames
+SCENE holiday-nikulden-night: SCENEAT header +9.60 s, scene +10.35 s, delay 0.75 s (expected ≥ 0.9 s); final scene ink 18.5 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE holiday-nikulden-night colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
+DATE holiday-nikulden-night (2026-12-06 10:00 EET): greeting [text="Честит Никулден!" text="Ден на рибарите и моряците." ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Никулден!" text="Ден на рибарите и моряците." text="Имен ден: Никола, Николай, Николина, Нина и Никол" text="Всички имена (12)" content-desc="Изпрати честитка" 
+MOTION birthday-birthday-night: motion +0.00 … +1.30 s after the tap (1.30 s, 6 changed frames of 399; largest change 9.0 % of the screen); picks [('25', '+0.30s'), ('mid', '+0.65s'), ('75', '+0.95s'), ('end', '+1.70s'), ('at3', '+3.00s'), ('at5', '+5.00s'), ('at7', '+7.00s'), ('at9', '+9.00s'), ('at11', '+11.00s')]; sheet 51 frames
+OWNER phone-night/2-birthday.jpg ← birthday-birthday-night-at11
+SCENE birthday-birthday-night: SCENEAT header +9.35 s, scene +9.70 s, delay 0.35 s (expected ≥ 0.9 s); final scene ink 15.7 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE birthday-birthday-night colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
+DATE birthday-birthday-night (2026-12-17 10:00 EET): greeting [text="Честит рожден ден, читалище!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит рожден ден, читалище!" text="Днес читалището в Яворец навършва 104 години — от 17 декември 1922 г. Благодарим ти, че си част от него!" text="Имен ден: Даниел, Даниела, Данаи
+BIRTHDAY night: title SHOWN; years [навършва 104 години] (expected 104 in 2026)
+BIRTHDAY night: „На този ден“ hidden (expected)
+WORM-night: „За теб“ after 5 swipes; HDR 'За теб': text 1720..1790 (h 70 px), next node top 1832 (gap 42 px)
+MOTION worm-home-night: motion -0.05 … +7.50 s after the tap (7.55 s, 23 changed frames of 157; largest change 7.8 % of the screen); picks [('25', '+1.80s'), ('mid', '+3.70s'), ('75', '+5.60s'), ('end', '+7.50s'), ('at0.8', '+0.75s'), ('at1.2', '+1.15s'), ('at1.8', '+1.75s'), ('at2.5', '+2.45s')]; sheet 27 frames
+WORM-night after: HDR 'За теб': not on the screen
+MOTION worm-surprise-night: motion +0.05 … +0.05 s after the tap (0.00 s, 1 changed frames of 205; largest change 0.0 % of the screen); picks [('25', '+0.05s'), ('mid', '+0.05s'), ('75', '+0.05s'), ('end', '+0.45s'), ('at2', '+2.05s'), ('at3', '+3.05s'), ('at4', '+4.05s')]; sheet 28 frames
+SURPRISE-night: text="Още една" text="Към книгата" 
+MOTION quiz-q1-night: motion +1.40 … +2.80 s after the tap (1.40 s, 9 changed frames of 124; largest change 12.9 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.10s'), ('75', '+2.45s'), ('end', '+3.20s'), ('at0.5', '+1.90s'), ('at1.0', '+2.40s')]; sheet 24 frames
+OWNER phone-night/quiz-q1.jpg ← quiz-q1-night-at0.5
+QUIZ-night q1: RIGHT (recording quiz-q1-night: kaval expected)
+MOTION quiz-q2-night: motion +1.50 … +2.70 s after the tap (1.20 s, 7 changed frames of 125; largest change 19.7 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.10s'), ('75', '+2.40s'), ('end', '+3.10s'), ('at0.5', '+2.00s'), ('at1.0', '+2.50s')]; sheet 26 frames
+OWNER phone-night/quiz-q2.jpg ← quiz-q2-night-at0.5
+QUIZ-night q2: WRONG (recording quiz-q2-night: jug expected)
+MOTION quiz-q3-night: motion +1.45 … +2.90 s after the tap (1.45 s, 7 changed frames of 125; largest change 18.4 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.15s'), ('75', '+2.50s'), ('end', '+3.30s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 25 frames
+OWNER phone-night/quiz-q3.jpg ← quiz-q3-night-at0.5
+QUIZ-night q3: WRONG (recording quiz-q3-night: jug expected)
+MOTION quiz-q4-night: motion +1.45 … +2.50 s after the tap (1.05 s, 6 changed frames of 124; largest change 20.8 % of the screen); picks [('25', '+1.70s'), ('mid', '+1.95s'), ('75', '+2.20s'), ('end', '+2.90s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 28 frames
+OWNER phone-night/quiz-q4.jpg ← quiz-q4-night-at0.5
+QUIZ-night q4: WRONG (recording quiz-q4-night: jug expected)
+MOTION quiz-q5-night: motion +1.45 … +2.95 s after the tap (1.50 s, 7 changed frames of 124; largest change 21.1 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.20s'), ('75', '+2.55s'), ('end', '+3.35s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 25 frames
+OWNER phone-night/quiz-q5.jpg ← quiz-q5-night-at0.5
+QUIZ-night q5: WRONG (recording quiz-q5-night: jug expected)
+MOTION quiz-result-partial-night: motion +1.45 … +2.40 s after the tap (0.95 s, 4 changed frames of 186; largest change 30.2 % of the screen); picks [('25', '+1.65s'), ('mid', '+1.90s'), ('75', '+2.15s'), ('end', '+2.80s'), ('at0.8', '+2.25s'), ('at1.5', '+2.95s')]; sheet 33 frames
+QUIZ-night result (pass 1): text="Утре ще е по-добре — Яворец има още какво да разкаже." text="1/5" text="1 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" 
+QUIZ-night answers learned: Град на демони|Дружество „Воля“|Джулия Стаг|1922|1900|
+QUIZ-night pass 2 q1: RIGHT
+QUIZ-night pass 2 q2: RIGHT
+QUIZ-night pass 2 q3: RIGHT
+QUIZ-night pass 2 q4: RIGHT
+QUIZ-night pass 2 q5: RIGHT
+MOTION quiz-result-full-night: motion +1.50 … +3.00 s after the tap (1.50 s, 8 changed frames of 206; largest change 25.0 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.25s'), ('75', '+2.60s'), ('end', '+3.40s'), ('at0.8', '+2.30s'), ('at1.5', '+3.00s'), ('at2.5', '+4.00s')]; sheet 32 frames
+QUIZ-night result (pass 2): text="Отлично! Познаваш Яворец!" text="5/5" text="5 верни от 5" text="Шевицата е цяла!" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори"  (expected 5 от 5 — the gold wreath)
+QUIZ-night: FATAL(any process)=0 of the app=0 ANR=0
+MOTION np-press-night: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 247; largest change 0.0 % of the screen); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s'), ('at0.5', '+0.95s'), ('at1.0', '+1.45s'), ('at1.5', '+1.95s')]; sheet 33 frames
+NP-night first open: Страница 1 от 1; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" text="Баба Дамяна разказва" content-desc="Отвори във външно приложение" content-
+NP-night CACHED article reopened: page label after [ 2703 2701 2939 ] ms (dump polling, ~0.3–1 s per dump)
+MOTION np-cached-night: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 125; largest change 0.0 % of the screen); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s')]; sheet 21 frames
+MOTION np-press-slow-night: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 290; largest change 0.0 % of the screen); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s'), ('at1', '+1.45s'), ('at2', '+2.45s'), ('at3', '+3.45s'), ('at5', '+5.45s'), ('at6', '+6.45s')]; sheet 37 frames
+NP-night second article (connections held 5 s): Страница 1 от 2; content-desc="Баба Дамяна разказва (продължение). Страница 1 от 2. Щипни или докосни двукратно, за да увеличиш." content-desc="Предишна страница" text="Страница 1 от 2" content-desc="Следваща страница
+NP-night: FATAL(any process)=0 of the app=0 ANR=0
+MOTION tl-night: motion +1.40 … +9.35 s after the tap (7.95 s, 35 changed frames of 244; largest change 21.6 % of the screen); picks [('25', '+3.35s'), ('mid', '+5.35s'), ('75', '+7.35s'), ('end', '+9.75s'), ('at0.9', '+2.30s'), ('at1.3', '+2.70s'), ('at2.2', '+3.60s')]; sheet 35 frames
+OWNER phone-night/44-timeline-quill.jpg ← tl-night-at1.3
+TIMELINE-night jank (4 recorded swipes): frames 54, janky 54 (100.00%), p50 400ms, p90 500ms, p95 550ms, p99 600ms, slow UI thread 42
+JOIN-night before: consent [checkable=true checked=false bounds=[42,1445][1038,1709]]; ready line absent
+MOTION join-heart-night: motion +1.45 … +3.90 s after the tap (2.45 s, 11 changed frames of 186; largest change 19.8 % of the screen); picks [('25', '+2.05s'), ('mid', '+2.65s'), ('75', '+3.25s'), ('end', '+4.30s'), ('at0.6', '+2.05s'), ('at1.2', '+2.65s'), ('at2', '+3.45s')]; sheet 31 frames
+OWNER phone-night/45-join-heart.jpg ← join-heart-night-at1.2
+JOIN-night after the consent tap: consent [checkable=true checked=true bounds=[42,1445][1038,1709]]; ready line „Всичко е попълнено…“ SHOWN; sent no; airplane 1
+JOIN-night consent unticked again: [checkable=true checked=false bounds=[42,1445][1038,1709]]; ready line hidden
+JOIN-night: FATAL(any process)=0 of the app=0 ANR=0
+EMB-night: save @ 779 2023, the canvas on the screen [42 317 1038 1313]
+MOTION emb-knot-night: motion +1.85 … +3.35 s after the tap (1.50 s, 7 changed frames of 165; largest change 9.7 % of the screen); in the box 42 317 1038 1313: changes +2.05 … +5.40 s (7 changed frames, 3.35 s); picks [('25', '+2.20s'), ('mid', '+2.60s'), ('75', '+2.95s'), ('end', '+3.75s'), ('at0.4', '+2.25s'), ('at0.8', '+2.65s'), ('at1.2', '+3.05s'), ('at1.6', '+3.45s')]; sheet 29 frames
+EMB-night after save: snackbar []; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" con
+EMB-night: FATAL(any process)=0 of the app=0 ANR=0
+MOTION season-winter-nightdark: motion +0.45 … +3.15 s after the tap (2.70 s, 11 changed frames of 408; largest change 30.2 % of the screen); picks [('25', '+1.10s'), ('mid', '+1.80s'), ('75', '+2.45s'), ('end', '+3.55s'), ('at3', '+3.45s'), ('at5', '+5.45s'), ('at7', '+7.45s'), ('at9', '+9.45s'), ('at11', '+11.45s')]; sheet 54 frames
+SCENE season-winter-nightdark: SCENEAT header +7.05 s, scene +7.10 s, delay 0.05 s (expected ≥ 0.9 s); final scene ink 18.0 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-winter-nightdark colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
+DATE season-winter-nightdark (2026-12-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк 
+MOTION season-summer-nightdark: motion +0.30 … +3.05 s after the tap (2.75 s, 10 changed frames of 401; largest change 34.0 % of the screen); picks [('25', '+0.95s'), ('mid', '+1.65s'), ('75', '+2.35s'), ('end', '+3.45s'), ('at3', '+3.30s'), ('at5', '+5.30s'), ('at7', '+7.30s'), ('at9', '+9.30s'), ('at11', '+11.30s')]; sheet 47 frames
+SCENE season-summer-nightdark: SCENEAT header +8.10 s, scene +8.40 s, delay 0.30 s (expected ≥ 0.9 s); final scene ink 13.6 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE season-summer-nightdark colours: final frame, scene box: yellow 2.8 %, red 0.0 %, green 3.7 %
+DATE season-summer-nightdark (2027-07-08 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+MOTION holiday-tricolor-nightdark: motion +0.25 … +3.50 s after the tap (3.25 s, 12 changed frames of 407; largest change 32.3 % of the screen); picks [('25', '+1.05s'), ('mid', '+1.85s'), ('75', '+2.65s'), ('end', '+3.90s'), ('at3', '+3.25s'), ('at5', '+5.25s'), ('at7', '+7.25s'), ('at9', '+9.25s'), ('at11', '+11.25s')]; sheet 54 frames
+SCENE holiday-tricolor-nightdark: SCENEAT header +7.40 s, scene +8.15 s, delay 0.75 s (expected ≥ 0.9 s); final scene ink 28.3 % [messages icon 965 195 1028 258, scene box 834 197 952 318]
+SCENE holiday-tricolor-nightdark colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 9.1 %
+DATE holiday-tricolor-nightdark (2027-03-03 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="3 март – Ден на Освобождението" text="Национален празник на България. Честит празник!" text="Към книгите" content-desc="Изпрати честитка" content-desc="Скрий поздрава" 
+MOTION quiz-q1-nightdark: motion +1.40 … +2.95 s after the tap (1.55 s, 8 changed frames of 124; largest change 7.4 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.15s'), ('75', '+2.55s'), ('end', '+3.35s'), ('at0.5', '+1.90s'), ('at1.0', '+2.40s')]; sheet 25 frames
+QUIZ-nightdark q1: RIGHT (recording quiz-q1-nightdark: kaval expected)
+MOTION quiz-q2-nightdark: motion +1.45 … +2.75 s after the tap (1.30 s, 5 changed frames of 125; largest change 14.2 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.10s'), ('75', '+2.40s'), ('end', '+3.15s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 24 frames
+QUIZ-nightdark q2: WRONG (recording quiz-q2-nightdark: jug expected)
+MOTION quiz-q3-nightdark: motion +1.45 … +2.80 s after the tap (1.35 s, 6 changed frames of 124; largest change 13.1 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.10s'), ('75', '+2.45s'), ('end', '+3.20s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 24 frames
+QUIZ-nightdark q3: WRONG (recording quiz-q3-nightdark: jug expected)
+MOTION quiz-q4-nightdark: motion +1.45 … +2.80 s after the tap (1.35 s, 6 changed frames of 124; largest change 15.4 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.10s'), ('75', '+2.45s'), ('end', '+3.20s'), ('at0.5', '+1.95s'), ('at1.0', '+2.45s')]; sheet 24 frames
+QUIZ-nightdark q4: WRONG (recording quiz-q4-nightdark: jug expected)
+MOTION quiz-q5-nightdark: motion +1.50 … +2.75 s after the tap (1.25 s, 6 changed frames of 124; largest change 15.9 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.10s'), ('75', '+2.40s'), ('end', '+3.15s'), ('at0.5', '+2.00s'), ('at1.0', '+2.50s')]; sheet 23 frames
+QUIZ-nightdark q5: WRONG (recording quiz-q5-nightdark: jug expected)
+MOTION quiz-result-partial-nightdark: motion +1.70 … +2.60 s after the tap (0.90 s, 3 changed frames of 185; largest change 26.9 % of the screen); picks [('25', '+1.90s'), ('mid', '+2.15s'), ('75', '+2.35s'), ('end', '+3.00s'), ('at0.8', '+2.50s'), ('at1.5', '+3.20s')]; sheet 29 frames
+QUIZ-nightdark result (pass 1): text="Утре ще е по-добре — Яворец има още какво да разкаже." text="1/5" text="1 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" 
+QUIZ-nightdark answers learned: Град на демони|Дружество „Воля“|Джулия Стаг|1922|1900|
+MOTION quiz-right-nightdark: motion +1.40 … +2.85 s after the tap (1.45 s, 7 changed frames of 124; largest change 7.4 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.10s'), ('75', '+2.45s'), ('end', '+3.25s'), ('at0.5', '+1.90s'), ('at1.0', '+2.40s')]; sheet 25 frames
+QUIZ-nightdark pass 2 q1: RIGHT
+QUIZ-nightdark pass 2 q2: RIGHT
+QUIZ-nightdark pass 2 q3: RIGHT
+QUIZ-nightdark pass 2 q4: RIGHT
+QUIZ-nightdark pass 2 q5: RIGHT
+MOTION quiz-result-full-nightdark: motion +1.90 … +3.70 s after the tap (1.80 s, 7 changed frames of 206; largest change 21.9 % of the screen); picks [('25', '+2.35s'), ('mid', '+2.80s'), ('75', '+3.25s'), ('end', '+4.10s'), ('at0.8', '+2.70s'), ('at1.5', '+3.40s'), ('at2.5', '+4.40s')]; sheet 35 frames
+QUIZ-nightdark result (pass 2): text="Отлично! Познаваш Яворец!" text="5/5" text="5 верни от 5" text="Шевицата е цяла!" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори"  (expected 5 от 5 — the gold wreath)
+QUIZ-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+JOIN-nightdark before: consent [checkable=true checked=false bounds=[42,1445][1038,1709]]; ready line absent
+MOTION join-heart-nightdark: motion +1.45 … +3.85 s after the tap (2.40 s, 10 changed frames of 185; largest change 20.3 % of the screen); picks [('25', '+2.05s'), ('mid', '+2.65s'), ('75', '+3.25s'), ('end', '+4.25s'), ('at0.6', '+2.05s'), ('at1.2', '+2.65s'), ('at2', '+3.45s')]; sheet 33 frames
+OWNER phone-night-dark/45-join-heart.jpg ← join-heart-nightdark-at1.2
+JOIN-nightdark after the consent tap: consent [checkable=true checked=true bounds=[42,1445][1038,1709]]; ready line „Всичко е попълнено…“ SHOWN; sent no; airplane 1
+JOIN-nightdark consent unticked again: [checkable=true checked=false bounds=[42,1445][1038,1709]]; ready line hidden
+JOIN-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+EMB-nightdark: save @ 779 2023, the canvas on the screen [42 317 1038 1313]
+MOTION emb-knot-nightdark: motion +1.85 … +2.00 s after the tap (0.15 s, 2 changed frames of 165; largest change 6.9 % of the screen); in the box 42 317 1038 1313: NO change; picks [('25', '+1.85s'), ('mid', '+1.90s'), ('75', '+1.95s'), ('end', '+2.40s'), ('at0.4', '+2.25s'), ('at0.8', '+2.65s'), ('at1.2', '+3.05s'), ('at1.6', '+3.45s')]; sheet 27 frames
+EMB-nightdark after save: snackbar []; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" con
+EMB-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+MOTION tl-nightdark: motion +1.50 … +8.55 s after the tap (7.05 s, 24 changed frames of 241; largest change 24.9 % of the screen); picks [('25', '+3.25s'), ('mid', '+5.00s'), ('75', '+6.75s'), ('end', '+8.95s'), ('at0.9', '+2.40s'), ('at1.3', '+2.80s'), ('at2.2', '+3.70s')]; sheet 36 frames
+TIMELINE-nightdark jank (4 recorded swipes): frames 47, janky 47 (100.00%), p50 550ms, p90 700ms, p95 750ms, p99 750ms, slow UI thread 34
+MOTION onb-door-night: motion -0.05 … +5.15 s after the tap (5.20 s, 20 changed frames of 247; largest change 69.4 % of the screen); picks [('25', '+1.25s'), ('mid', '+2.55s'), ('75', '+3.85s'), ('end', '+5.55s'), ('at1', '+0.95s'), ('at2', '+1.95s'), ('at3', '+2.95s'), ('at4', '+3.95s')]; sheet 37 frames
+ONB-night page 1: text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — винаги актуално от сайта chyavorec.org." text="Новини и събития" text="Концерти, празници и срещи — с напомняне и добавяне в
+MOTION onb-book-night: motion +1.50 … +3.60 s after the tap (2.10 s, 7 changed frames of 166; largest change 14.7 % of the screen); picks [('25', '+2.00s'), ('mid', '+2.55s'), ('75', '+3.05s'), ('end', '+4.00s'), ('at0.6', '+2.10s'), ('at1.2', '+2.70s'), ('at2', '+3.50s')]; sheet 28 frames
+ONB-night page 2: text="Пропусни" text="Удобно за теб" text="Размерът на текста и известията — можеш да ги смениш и по-късно от „Настройки“." text="Размер на текста" text="Малък" text="Стандартен" 
+MOTION onb-horo-night: motion +2.45 … +4.50 s after the tap (2.05 s, 7 changed frames of 165; largest change 32.2 % of the screen); picks [('25', '+2.95s'), ('mid', '+3.45s'), ('75', '+3.95s'), ('end', '+4.90s'), ('at0.6', '+3.05s'), ('at1.2', '+3.65s'), ('at2', '+4.45s')]; sheet 30 frames
+ONB-night page 3: text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телефона. Наклони го — фолиото блести." text="Вход и читателска карта" text="Влез с д
+ONB-night: FATAL(any process)=0 of the app=0 ANR=0

@@ -1,0 +1,178 @@
+part w34rn_36x; APK: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed devstamp: devDebug 1.2.54 49cb38b (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001400, w34-devstamp.py applied (demo reader Тихомир, renewal confirmed at once, flags, no FLAG_SECURE));  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 4866 ms
+PALETTE: current (under „Палитра“) [Нощ]; selected option ['Нощ']
+CONFIG night: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+## R0-night. The demo reader's wave 34 animations (1.2.54-devstamp, 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0)
+LOGIN r-night: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
+## R-nameday-night. The device date → 4.01.2027 (Тихомир): „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again (static); the next day — none
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:37 EET
+TZ: Fri 2026-12-18 22:37:42 EET; persist.sys.timezone Europe/Sofia
+device date now: Mon Jan  4 10:00:02 EET 2027
+REC an-nameday-night (emu): FRAMES: 177 recorded frames (0.00–9.40 s) → 189 frames at 20 fps
+MOTION nameday-night: motion +0.45 … +6.05 s after the tap (5.60 s, 12 changed frames of 189; largest change 50.8 % of the screen); picks [('25', '+1.85s'), ('mid', '+3.25s'), ('75', '+4.65s'), ('end', '+6.45s'), ('at0.8', '+1.25s'), ('at1.4', '+1.85s'), ('at2.0', '+2.45s')]; sheet 31 frames
+OWNER phone-night/50-nameday-geranium.jpg ← nameday-night-at1.4
+NAMEDAY-night 4.01: greeting [text="Честит имен ден, Тихомир!"] (expected „Честит имен ден, Тихомир!“); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="Честит имен ден, Тихомир!" text="Читалището ти пожелава зд
+NAMEDAY-night posy box [58 788 258 986]
+REC an-nameday-again-night (emu): FRAMES: 125 recorded frames (0.00–7.26 s) → 146 frames at 20 fps
+MOTION nameday-again-night: motion +0.45 … +3.25 s after the tap (2.80 s, 5 changed frames of 146; largest change 54.8 % of the screen); in the box 58 788 258 986: changes +2.45 … +3.25 s (2 changed frames, 0.80 s); picks [('25', '+1.15s'), ('mid', '+1.85s'), ('75', '+2.55s'), ('end', '+3.65s')]; sheet 28 frames
+REC an-nameday-restart-night (emu): FRAMES: 138 recorded frames (0.00–7.26 s) → 146 frames at 20 fps
+MOTION nameday-restart-night: motion +1.65 … +3.70 s after the tap (2.05 s, 6 changed frames of 146; largest change 57.3 % of the screen); in the box 58 788 258 986: changes +2.65 … +2.90 s (2 changed frames, 0.25 s); picks [('25', '+2.15s'), ('mid', '+2.65s'), ('75', '+3.15s'), ('end', '+4.10s')]; sheet 28 frames
+NAMEDAY-night celebrations store: nameday:2027-01-04 
+device date now: Tue Jan  5 10:00:02 EET 2027
+NAMEDAY-night 5.01: greeting none (expected)
+timezone → Etc/UTC: prop Etc/UTC; device Tue 2027-01-05 08:00 UTC
+device date now: Fri Dec 18 20:40:48 UTC 2026
+NAMEDAY-night today (18.12.2026): greeting none (expected)
+NAMEDAY-night: FATAL(any process)=0 of the app=0 ANR=0
+## R-streak-night. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak (flag) — nothing
+STREAK-night: [text="6 седмици поред"] after 4 swipes
+REC an-kandilo-night (emu): FRAMES: 188 recorded frames (0.00–8.15 s) → 164 frames at 20 fps
+MOTION kandilo-night: motion +1.50 … +2.40 s after the tap (0.90 s, 5 changed frames of 164; largest change 11.4 % of the screen); picks [('25', '+1.70s'), ('mid', '+1.95s'), ('75', '+2.15s'), ('end', '+2.80s'), ('at0.8', '+2.30s'), ('at1.4', '+2.90s'), ('at2.0', '+3.50s'), ('at2.8', '+4.30s')]; sheet 28 frames
+OWNER phone-night/51-streak-kandilo.jpg ← kandilo-night-at2.0
+STREAK-night: FATAL(any process)=0 of the app=0 ANR=0
+## R-tree-night. „Моята читателска година“: the reading tree slide (one leaf per book)
+TREE-night: the tree slide after 5 taps: tree; []
+REC an-tree-night (emu): FRAMES: 106 recorded frames (0.00–9.13 s) → 183 frames at 20 fps
+MOTION tree-night: motion -0.05 … +1.00 s after the tap (1.05 s, 6 changed frames of 183; largest change 1.0 % of the screen); picks [('25', '+0.20s'), ('mid', '+0.45s'), ('75', '+0.70s'), ('end', '+1.40s'), ('at0.8', '+0.75s'), ('at1.5', '+1.45s'), ('at2.5', '+2.45s'), ('at3.5', '+3.45s')]; sheet 34 frames
+TREE-night after: on the screen no; 
+## R-hold-night. Hold placed (devDebug demo only): the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
+HOLD: book https://chyavorec.org/elektronen-katalog?inv=399560 has „Заяви книгата“
+REC an-hold-night (emu): FRAMES: 180 recorded frames (0.00–9.29 s) → 187 frames at 20 fps
+MOTION hold-night: motion +1.65 … +3.60 s after the tap (1.95 s, 9 changed frames of 187; largest change 17.6 % of the screen); picks [('25', '+2.10s'), ('mid', '+2.60s'), ('75', '+3.10s'), ('end', '+4.00s'), ('at0.4', '+2.05s'), ('at0.8', '+2.45s'), ('at1.2', '+2.85s'), ('at1.8', '+3.45s')]; sheet 31 frames
+HOLD-night: snackbar []; „Заявена“ SHOWN; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
+REC an-hold-again-night (emu): FRAMES: 163 recorded frames (0.01–8.26 s) → 166 frames at 20 fps
+MOTION hold-again-night: motion +1.61 … +4.71 s after the tap (3.10 s, 9 changed frames of 166; largest change 22.3 % of the screen); picks [('25', '+2.36s'), ('mid', '+3.16s'), ('75', '+3.91s'), ('end', '+5.11s')]; sheet 27 frames
+HOLD-night reopened after 35 s: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
+HOLD-night: FATAL(any process)=0 of the app=0 ANR=0
+## R-renew-night. Renewal (devDebug demo only, confirmed at once by the test patch): the clock spins back + the calendar flips in the snackbar
+REC an-renew-night (emu): FRAMES: 181 recorded frames (0.00–9.30 s) → 187 frames at 20 fps
+MOTION renew-night: motion +0.45 … +4.60 s after the tap (4.15 s, 11 changed frames of 187; largest change 22.7 % of the screen); picks [('25', '+1.45s'), ('mid', '+2.50s'), ('75', '+3.55s'), ('end', '+5.00s'), ('at0.4', '+0.85s'), ('at0.8', '+1.25s'), ('at1.2', '+1.65s'), ('at1.8', '+2.25s')]; sheet 30 frames
+RENEW-night: snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 08.11.2026" tex
+RENEW-night: FATAL(any process)=0 of the app=0 ANR=0
+## R-worm-night. „Прочетени книги“: the bookworm by „Подобни книги“
+HWORM-night: „Подобни книги“ after 14 swipes; HDR 'Подобни книги': text 1689..1759 (h 70 px), next node top 1801 (gap 42 px)
+REC an-worm-history-night (emu): FRAMES: 180 recorded frames (0.00–8.26 s) → 166 frames at 20 fps
+MOTION worm-history-night: motion +0.05 … +0.25 s after the tap (0.20 s, 2 changed frames of 166; largest change 0.1 % of the screen); picks [('25', '+0.10s'), ('mid', '+0.15s'), ('75', '+0.20s'), ('end', '+0.65s'), ('at0.8', '+0.85s'), ('at1.2', '+1.25s'), ('at1.8', '+1.85s'), ('at2.5', '+2.55s')]; sheet 28 frames
+## R0-nightdark. Again from a cleared app, nightdark
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+FRESH: org.chyavorec.app.dev data cleared, first launch: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…
+PALETTE: current (under „Палитра“) [Нощ]; selected option ['Нощ']
+CONFIG nightdark: 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0; animator 1
+LOGIN r-nightdark: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
+## R-nameday-nightdark. The device date → 4.01.2027 (Тихомир): „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again (static); the next day — none
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:51 EET
+TZ: Fri 2026-12-18 22:51:31 EET; persist.sys.timezone Europe/Sofia
+device date now: Mon Jan  4 10:00:02 EET 2027
+REC an-nameday-nightdark (emu): FRAMES: 172 recorded frames (0.00–9.39 s) → 189 frames at 20 fps
+MOTION nameday-nightdark: motion +0.45 … +5.65 s after the tap (5.20 s, 14 changed frames of 189; largest change 44.5 % of the screen); picks [('25', '+1.75s'), ('mid', '+3.05s'), ('75', '+4.35s'), ('end', '+6.05s'), ('at0.8', '+1.25s'), ('at1.4', '+1.85s'), ('at2.0', '+2.45s')]; sheet 31 frames
+OWNER phone-night-dark/50-nameday-geranium.jpg ← nameday-nightdark-at1.4
+NAMEDAY-nightdark 4.01: greeting [text="Честит имен ден, Тихомир!"] (expected „Честит имен ден, Тихомир!“); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="Честит имен ден, Тихомир!" text="Читалището ти пожелава зд
+NAMEDAY-nightdark posy box [58 788 258 986]
+REC an-nameday-again-nightdark (emu): FRAMES: 126 recorded frames (0.00–7.31 s) → 147 frames at 20 fps
+MOTION nameday-again-nightdark: motion +0.45 … +2.65 s after the tap (2.20 s, 6 changed frames of 147; largest change 46.6 % of the screen); in the box 58 788 258 986: changes +2.35 … +2.65 s (2 changed frames, 0.30 s); picks [('25', '+1.00s'), ('mid', '+1.55s'), ('75', '+2.10s'), ('end', '+3.05s')]; sheet 28 frames
+REC an-nameday-restart-nightdark (emu): FRAMES: 115 recorded frames (0.00–7.22 s) → 145 frames at 20 fps
+MOTION nameday-restart-nightdark: motion +0.45 … +4.50 s after the tap (4.05 s, 13 changed frames of 145; largest change 49.1 % of the screen); in the box 58 788 258 986: changes +3.35 … +3.95 s (2 changed frames, 0.60 s); picks [('25', '+1.45s'), ('mid', '+2.45s'), ('75', '+3.45s'), ('end', '+4.90s')]; sheet 26 frames
+NAMEDAY-nightdark celebrations store: nameday:2027-01-04 
+device date now: Tue Jan  5 10:00:02 EET 2027
+NAMEDAY-nightdark 5.01: greeting none (expected)
+timezone → Etc/UTC: prop Etc/UTC; device Tue 2027-01-05 08:00 UTC
+device date now: Fri Dec 18 20:54:37 UTC 2026
+NAMEDAY-nightdark today (18.12.2026): greeting none (expected)
+NAMEDAY-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+## R-streak-nightdark. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak (flag) — nothing
+STREAK-nightdark: [text="6 седмици поред"] after 5 swipes
+REC an-kandilo-nightdark (emu): FRAMES: 185 recorded frames (0.00–8.03 s) → 161 frames at 20 fps
+MOTION kandilo-nightdark: motion +1.50 … +2.50 s after the tap (1.00 s, 5 changed frames of 161; largest change 17.7 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.00s'), ('75', '+2.25s'), ('end', '+2.90s'), ('at0.8', '+2.30s'), ('at1.4', '+2.90s'), ('at2.0', '+3.50s'), ('at2.8', '+4.30s')]; sheet 28 frames
+STREAK-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+## R-tree-nightdark. „Моята читателска година“: the reading tree slide (one leaf per book)
+TREE-nightdark: the tree slide after 14 taps: NOT FOUND; []
+## R-hold-nightdark. Hold placed (devDebug demo only): the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
+HOLD: book https://chyavorec.org/elektronen-katalog?inv=399560 has „Заяви книгата“
+REC an-hold-nightdark (emu): FRAMES: 181 recorded frames (0.00–9.28 s) → 186 frames at 20 fps
+MOTION hold-nightdark: motion +1.80 … +3.80 s after the tap (2.00 s, 9 changed frames of 186; largest change 18.7 % of the screen); picks [('25', '+2.30s'), ('mid', '+2.80s'), ('75', '+3.30s'), ('end', '+4.20s'), ('at0.4', '+2.20s'), ('at0.8', '+2.60s'), ('at1.2', '+3.00s'), ('at1.8', '+3.60s')]; sheet 28 frames
+HOLD-nightdark: snackbar []; „Заявена“ SHOWN; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
+REC an-hold-again-nightdark (emu): FRAMES: 169 recorded frames (0.01–8.25 s) → 166 frames at 20 fps
+MOTION hold-again-nightdark: motion +1.51 … +4.16 s after the tap (2.65 s, 7 changed frames of 166; largest change 27.7 % of the screen); picks [('25', '+2.16s'), ('mid', '+2.81s'), ('75', '+3.46s'), ('end', '+4.56s')]; sheet 30 frames
+HOLD-nightdark reopened after 35 s: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
+HOLD-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+## R-renew-nightdark. Renewal (devDebug demo only, confirmed at once by the test patch): the clock spins back + the calendar flips in the snackbar
+REC an-renew-nightdark (emu): FRAMES: 164 recorded frames (0.00–9.33 s) → 187 frames at 20 fps
+MOTION renew-nightdark: motion +0.45 … +4.45 s after the tap (4.00 s, 11 changed frames of 187; largest change 24.1 % of the screen); picks [('25', '+1.45s'), ('mid', '+2.45s'), ('75', '+3.45s'), ('end', '+4.85s'), ('at0.4', '+0.85s'), ('at0.8', '+1.25s'), ('at1.2', '+1.65s'), ('at1.8', '+2.25s')]; sheet 30 frames
+RENEW-nightdark: snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 08.11.2026" tex
+RENEW-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+## R-worm-nightdark. „Прочетени книги“: the bookworm by „Подобни книги“
+HWORM-nightdark: „Подобни книги“ after 14 swipes; HDR 'Подобни книги': text 1576..1646 (h 70 px), next node top 1688 (gap 42 px)
+REC an-worm-history-nightdark (emu): FRAMES: 174 recorded frames (0.00–8.32 s) → 167 frames at 20 fps
+MOTION worm-history-nightdark: motion +0.05 … +2.65 s after the tap (2.60 s, 10 changed frames of 167; largest change 25.0 % of the screen); picks [('25', '+0.70s'), ('mid', '+1.35s'), ('75', '+2.00s'), ('end', '+3.05s'), ('at0.8', '+0.85s'), ('at1.2', '+1.25s'), ('at1.8', '+1.85s'), ('at2.5', '+2.55s')]; sheet 23 frames
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w34rn_36x (API 36, 1.2.54-devstamp): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w34rn_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 18 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2164 мс, последен 2164 мс | Пълно показване: медиана 2164 мс, последно 2164 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2164 мс, последен 2164 мс" text="Пълно показване: медиана 2164 мс, последно 2164 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4331', '5845', '6862', '7397', '7671', '7989', '9953', '10481', '11206', '11536', '11796', '12099', '14160']): 1746 in 143 groups
+     388  W/Codec2Client: query -- param skipped: index = #.
+     267  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     124  W/HWUI: Image decoding logging dropped!
+      97  E/MediaCodec: Media Quality Service not found.
+      97  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      92  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      43  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      25  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      19  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      19  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      19  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      19  W/HWUI: Unknown dataspace #
+      18  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      18  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      11  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+contact sheets: 19 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['14160']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=41 total=76
+== Davey: 5
+   davey events=5 max=1563ms median=894ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

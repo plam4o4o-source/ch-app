@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4270', '5640', '6019', '6400', '6652', '6977', '7329', '7619', '7982', '8298', '8537', '8764', '9058', '9296', '9512', '9723', '9986', '10245', '10570', '11350', '12044', '14556', '15107']): 1973 in 48 groups
+     572  W/Codec2Client: query -- param skipped: index = #.
+     407  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     179  W/HWUI: Image decoding logging dropped!
+     143  E/MediaCodec: Media Quality Service not found.
+     143  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     143  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      48  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      34  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      34  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      34  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      34  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      34  W/HWUI: Unknown dataspace #
+      34  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      34  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      34  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/AMessage: failed to deliver message as target handler # is gone.
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@d#ed
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#e#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#e#e
+       3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@c#a#f
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#fa#d#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#be#ca
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#c#-#f#-#-#c#b-#b#d#c#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#f#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#ffb#c-aca#-#a#-#ea#-#bc#df#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@f#b
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ea#c#ce-#c-#d#-b#d-#e#ffab#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#acf-#e-#ec-#-#c#c#ebbe#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@c#b#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cc#c#ae-#-#-afb#-#c#e#a#e#, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-fd#d-#c#-b#b-c#c#e#, generation=#)
+       2  W/g.chyavorec.app: Missing inline cache for void k#.u()
+       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void bl#.f(rk#, boolean)(r#-map-id-#caf#a
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#ff#ae
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-#-#ea#-#cbf-dc#c#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@acee#be
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#bd#

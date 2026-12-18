@@ -1,0 +1,25 @@
+LOGIN base: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
+BELL 'Игнажден': now SET; snackbar []; leaf: content-desc="Неделя, 20 декември 2026 г., Игнажден, след 2 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен народен обичай — Игнажден." tex
+MOTION dev-upgrade-first: motion +1.90 … +2.40 s after the tap (0.50 s, 5 changed frames of 280; largest change 73.1 % of the screen); picks [('25', '+2.00s'), ('mid', '+2.15s'), ('75', '+2.25s'), ('end', '+2.80s'), ('at2', '+3.90s'), ('at4', '+5.90s'), ('at6', '+7.90s'), ('at8', '+9.90s')]; sheet 45 frames
+MOTION dev-upgrade-my: motion +1.40 … +3.05 s after the tap (1.65 s, 9 changed frames of 161; largest change 58.2 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.20s'), ('75', '+2.60s'), ('end', '+3.45s')]; sheet 30 frames
+D2 Моето (18.12.2026): still SIGNED IN; name-day greeting none (expected); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
+D2 streak: [text="6 седмици поред"]
+D3 bell Игнажден: SET (expected SET)
+D3 want list: text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛИОТЕКА" text="Читателска карта" text="Покажи картата на гишето" text="Моите книги" text="1 книга е просрочена" text="Искам да прочета" text="2 книги в списъка" text="Моето
+D3 palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+MOTION dev-upgrade-loans: motion +1.40 … +3.30 s after the tap (1.90 s, 12 changed frames of 165; largest change 45.4 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.35s'), ('75', '+2.80s'), ('end', '+3.70s')]; sheet 27 frames
+D4 loans: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 08.11.2026" text="Срокът изтече на 15.12.2026" text="Уд
+MOTION dev-upgrade-history: motion +1.45 … +2.50 s after the tap (1.05 s, 7 changed frames of 185; largest change 19.1 % of the screen); picks [('25', '+1.70s'), ('mid', '+1.95s'), ('75', '+2.20s'), ('end', '+2.90s')]; sheet 34 frames
+D4 History snackbar []
+MOTION dev-upgrade-want-third: motion +1.80 … +3.40 s after the tap (1.60 s, 14 changed frames of 168; largest change 8.6 % of the screen); picks [('25', '+2.20s'), ('mid', '+2.60s'), ('75', '+3.00s'), ('end', '+3.80s')]; sheet 29 frames
+D5 snackbar []
+MOTION nameday-upgraded: motion +0.45 … +4.00 s after the tap (3.55 s, 17 changed frames of 189; largest change 58.0 % of the screen); picks [('25', '+1.30s'), ('mid', '+2.20s'), ('75', '+3.10s'), ('end', '+4.40s'), ('at0.8', '+1.25s'), ('at1.4', '+1.85s'), ('at2.0', '+2.45s')]; sheet 33 frames
+NAMEDAY-upgraded 4.01: greeting [text="Честит имен ден, Тихомир!"] (expected „Честит имен ден, Тихомир!“); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="Честит имен ден, Тихомир!" text="Читалището ти пожелава зд
+NAMEDAY-upgraded posy box [58 723 258 921]
+MOTION nameday-again-upgraded: motion +0.45 … +2.65 s after the tap (2.20 s, 6 changed frames of 149; largest change 58.8 % of the screen); in the box 58 723 258 921: changes +2.30 … +2.65 s (2 changed frames, 0.35 s); picks [('25', '+1.00s'), ('mid', '+1.55s'), ('75', '+2.10s'), ('end', '+3.05s')]; sheet 28 frames
+MOTION nameday-restart-upgraded: motion +0.00 … +3.30 s after the tap (3.30 s, 18 changed frames of 144; largest change 58.9 % of the screen); in the box 58 723 258 921: changes +2.75 … +3.30 s (2 changed frames, 0.55 s); picks [('25', '+0.80s'), ('mid', '+1.65s'), ('75', '+2.45s'), ('end', '+3.70s')]; sheet 25 frames
+NAMEDAY-upgraded celebrations store: nameday:2027-01-04 
+NAMEDAY-upgraded 5.01: greeting none (expected)
+NAMEDAY-upgraded today (18.12.2026): greeting none (expected)
+NAMEDAY-upgraded: FATAL(any process)=0 of the app=0 ANR=0
+LOGIN after-upgrade: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
