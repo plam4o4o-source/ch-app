@@ -284,7 +284,7 @@ object DonationMail {
     fun hasTarget(context: Context, send: Intent): Boolean {
         val pm = context.packageManager
         if (Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).resolveActivity(pm) != null) return true
-        return pm.queryIntentActivities(Intent(send).setSelector(null), 0)
+        return pm.queryIntentActivities(Intent(send).apply { selector = null }, 0)
             .any { it.activityInfo?.packageName != context.packageName }
     }
 
