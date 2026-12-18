@@ -32,6 +32,8 @@ W33=$H_/w33c.py
 VILLAGE_URL="$SITE/selo-yavorec"
 L_SEND='=Изпрати|=Send'
 L_CONSENT='Съгласен/съгласна|I agree'
+RX_DONATE_PHOTO1='(Премахни|Махни) снимка 1|Remove photo 1'
+APP_UID=""
 OWN_DIR=""; OWN_PICK=mid; ROTCHK=0; RM=""; RBK=""
 DEV_PKG=org.chyavorec.app.dev
 
@@ -48,16 +50,28 @@ w33_nocache() {  # every cache and database gone, the settings (DataStore: intro
   a "cd /data/data/$PKG && rm -rf databases cache code_cache no_backup/cache app_webview && for f in files/*; do case \$f in files/datastore) ;; *) rm -rf \$f;; esac; done"
   log "NOCACHE: left $(a "cd /data/data/$PKG && find . -maxdepth 2 | sort | head -24" | tr -d '\r' | tr '\n' ' ' | cut -c1-360)"
 }
-netslow() { log "NET slow (emulator: speed gsm, delay gprs): $(emu network speed gsm) $(emu network delay gprs)"; }
-netfast() { emu network speed full >/dev/null; emu network delay none >/dev/null; log "NET full speed"; }
+# Run 1: the emulator's „network speed gsm“ did not slow the Wi-Fi of the API 36 image (every first load was instant),
+# so the app's own connections are dropped (iptables, root): they hang, and each screen stays on its first-load skeleton.
+netslow() {
+  [ -n "$APP_UID" ] || APP_UID=$(a "stat -c %u /data/data/$PKG" | tr -d '\r')
+  a "iptables -I OUTPUT -m owner --uid-owner $APP_UID -j DROP; ip6tables -I OUTPUT -m owner --uid-owner $APP_UID -j DROP" >/dev/null 2>&1
+  log "NET the app's connections DROPPED (uid $APP_UID): $(a "iptables -S OUTPUT 2>&1" | tr -d '\r' | grep -c "owner $APP_UID") rule(s)"
+}
+netfast() {
+  local i
+  for i in 1 2 3; do a "iptables -D OUTPUT -m owner --uid-owner $APP_UID -j DROP; ip6tables -D OUTPUT -m owner --uid-owner $APP_UID -j DROP" >/dev/null 2>&1; done
+  log "NET the app's connections allowed again: $(a "iptables -S OUTPUT 2>&1" | tr -d '\r' | grep -c "owner $APP_UID") rule(s) left"
+}
 tabxy() { local ref='=More|=Още'; [ $1 = more ] && ref='=Home|=Начало'; dump || return 1; xy --tab "$(tablabel $1)" "$ref"; }
 open_link_any() { a am start -a org.chyavorec.app.action.OPEN_LINK -n $PKG/org.chyavorec.app.OpenLink --es deep_link "$1" >/dev/null 2>&1; }
 # A recording around one command and its motion. $1 — name, $2 — seconds, $3 — command (eval'd 1.5 s into the
-# recording), [$4 — reduced], [$5 — owner name: the OWN_PICK pick → shots/owner/$OWN_DIR/$5.jpg]
+# recording), [$4 — reduced], [$5 — owner name: the OWN_PICK pick → shots/owner/$OWN_DIR/$5.jpg]. Run 1 measured the
+# motion from 1.0 s of the video, but the action shows up earlier in the emulator's recordings (the video starts later
+# than the command that starts it) — the motion is now measured from 0.3 s: nothing else moves before the action.
 an_rec() {
   local n=an-$1 r
   REC_FPS=30 rec_do $n $2 "$3" || { rm -rf $OUT/rec-tmp/$n; return 1; }
-  r=$(W33_HALF=$([ -n "$OWN_DIR" ] && echo 0 || echo 1) python3 $W33 motion $OUT/rec-tmp/$n/f 1.0 $OUT/shots/owner/anim $1 $OUT/frames/$n ${4:-} 2>&1 | tail -1)
+  r=$(W33_HALF=$([ -n "$OWN_DIR" ] && echo 0 || echo 1) python3 $W33 motion $OUT/rec-tmp/$n/f 0.3 $OUT/shots/owner/anim $1 $OUT/frames/$n ${4:-} 2>&1 | tail -1)
   log "$r"
   if [ -n "${5:-}" ] && [ -n "$OWN_DIR" ] && [ -z "${4:-}" ] && [ -f $OUT/shots/owner/anim/$1-$OWN_PICK.jpg ]; then
     mkdir -p $OUT/shots/owner/$OWN_DIR; cp $OUT/shots/owner/anim/$1-$OWN_PICK.jpg $OUT/shots/owner/$OWN_DIR/$5.jpg
@@ -90,7 +104,7 @@ w33_cfg() {  # $1 — light | dark | night | nightdark | reduced
 # ---------------------------------------------------------------- B: the animations of the release build (guest)
 an_first_loads() {  # B1
   local C=$1 RM=${2:-} p i
-  sec "B1-$C. First loads (no cache, slow network): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton"
+  sec "B1-$C. First loads (no cache, the app's connections hanging): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton"
   mark b1-$C
   w33_nocache; netslow
   an_rec leaf-home-$C 10 "launch >/dev/null" "$RM" 04-leaf-home
@@ -106,7 +120,7 @@ an_first_loads() {  # B1
   [ -n "$p" ] && an_rec photo-develop-gallery-$C 8 "a input tap $p" "$RM" 14-photo-develop-gallery
   dump; log "B1-$C Галерия: $(texts 8 | cut -c1-200)"
   rchk first-gallery-$C
-  netfast; sleep 4; leave
+  netfast; sleep 2; ft_app_restart
   # the catalogue needs its data for the rest (book page, scanner)
   ready >/dev/null; tab catalog >/dev/null; waitfor "$RX_RESULTS" 120 >/dev/null && log "B1-$C catalogue loaded after ${WAITED} ms (full speed)"; tab home >/dev/null; sleep 2
   log "B1-$C: $(since_fatal b1-$C)"
@@ -245,10 +259,10 @@ an_donate() {  # B9
   [ -n "$SHARE_URI" ] || share_prep || { log "B9-$C: no test photo"; return 1; }
   leave
   an_rec photo-develop-donate-$C 8 "a am start -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM $SHARE_URI --grant-read-uri-permission -n $ACT >/dev/null 2>&1" "$RM" 15-photo-develop-donate
-  for i in 1 2 3 4 5 6; do dump; has "$RX_DONATE_PHOTO" && break; sleep 1.5; done
-  log "B9-$C donate: front $(infront); photo $(has "$RX_DONATE_PHOTO" && echo SHOWN || echo none); $(texts 8 | cut -c1-200)"
+  for i in 1 2 3 4 5 6; do dump; has "$RX_DONATE_PHOTO1" && break; sleep 1.5; done
+  log "B9-$C donate: front $(infront); photo $(has "$RX_DONATE_PHOTO1" && echo SHOWN || echo none); $(texts 8 | cut -c1-200)"
   rchk donate-$C
-  has "$RX_DONATE_PHOTO" || { leave; return 1; }
+  has "$RX_DONATE_PHOTO1" || { leave; return 1; }
   offline
   scroll_find "$L_CONSENT" 10 && { a input tap $P_FOUND; sleep 1.2; }
   scroll_find "$L_SEND" 6; send=$P_FOUND
@@ -408,23 +422,28 @@ w33_signin() {  # $1 — label, $2 — rec | no, [$3 — owner name]: DEMO-0001 
 card_flag() {  # „card_issue_shown“ in the settings DataStore (root)
   a "cat /data/data/$PKG/files/datastore/settings.preferences_pb 2>/dev/null" | grep -c card_issue_shown | tr -d '\r'
 }
-year_finale() {  # $1 — label, [$2 — owner name]: the year story to its last but one slide, the tap to the last recorded
-  local i s x y k
+year_finale() {  # $1 — label, [$2 — owner name]: the year story to the slide before the last (ARCHETYPE, „Твоят
+  # читателски тип“, always the last but one), then the tap to the last slide (OUTRO) recorded. The pager composes the
+  # neighbouring slides off the screen, so a slide counts only when its node is centred on the screen.
+  local i k st=""
   ready >/dev/null; tab my >/dev/null; sleep 2; top_of
   year_card_find || { log "YEAR $1: no year card on Моето"; return 1; }
   tap text "$L_YEAR" >/dev/null
-  for i in $(seq 1 25); do sleep 1; dump; s=$(python3 $W33 slide $OUT/ui.xml); [ -n "$s" ] && break; done
-  [ -n "$s" ] || { log "YEAR $1: the story did not open: $(texts 8 | cut -c1-200)"; back 2; return 1; }
-  log "YEAR $1: open at slide $s"
-  for k in $(seq 1 16); do
-    read x y <<< "$s"; [ $((x + 1)) -ge $y ] && break
-    a input tap $((W*88/100)) $((H/2)); sleep 1.3; dump; s=$(python3 $W33 slide $OUT/ui.xml); [ -n "$s" ] || { sleep 1; dump; s=$(python3 $W33 slide $OUT/ui.xml); }
-    [ -n "$s" ] || break
+  for i in $(seq 1 20); do sleep 1; dump && has 'Затвори|Твоят читателски тип|Благодарим ти, че четеш' && break; done
+  mkdir -p $OUT/debug; cp $OUT/ui.xml $OUT/debug/year-$1-open.xml 2>/dev/null
+  for k in $(seq 1 14); do
+    dump
+    if [ "$(python3 $W33 onscreen $OUT/ui.xml $W $H 'Твоят читателски тип' | cut -d' ' -f1)" = yes ]; then st=archetype; break; fi
+    if [ "$(python3 $W33 onscreen $OUT/ui.xml $W $H 'Благодарим ти, че четеш' | cut -d' ' -f1)" = yes ]; then st=outro; break; fi
+    a input tap $((W*88/100)) $((H/2)); sleep 1.5
   done
-  log "YEAR $1: at slide $s — the next tap is the last slide (recorded)"
-  W33_PICKS="0.5 0.9 1.3" OWN_PICK=at0.9 an_rec year-finale-$1 8 "a input tap $((W*88/100)) $((H/2))" "$RM" ${2:-}
-  dump; log "YEAR $1 last slide: $(python3 $W33 slide $OUT/ui.xml); $(texts 6 | cut -c1-200)"
-  back 2; sleep 1; dump; [ -n "$(python3 $W33 slide $OUT/ui.xml)" ] && back 2
+  cp $OUT/ui.xml $OUT/debug/year-$1-before.xml 2>/dev/null
+  log "YEAR $1: after $k steps the slide on the screen: ${st:-unknown} ($(grep -oE 'content-desc="[^"]{0,70}' $OUT/ui.xml | head -3 | tr '\n' '|'))"
+  if [ "$st" = archetype ]; then
+    W33_PICKS="0.5 0.9 1.3" OWN_PICK=at0.9 an_rec year-finale-$1 8 "a input tap $((W*88/100)) $((H/2))" "$RM" ${2:-}
+    dump; log "YEAR $1 after the tap: OUTRO on the screen $(python3 $W33 onscreen $OUT/ui.xml $W $H 'Благодарим ти, че четеш')"
+  else log "YEAR $1: the last but one slide not reached — no recording"; fi
+  back 2; sleep 1; dump; has 'Затвори' && back 2
 }
 r_set() {  # $1 — config label, [$2 — touch: Back tapped during the History confetti]
   local C=$1 bk
@@ -476,6 +495,7 @@ part_w33r() {
   helper_install
   [ "$SDK" -lt 33 ] && { dev_locale bg-BG || true; }
   anims 1; mark w30c; ime_init
+  [ -f app-dev-ns.apk ] && { cp app-dev-ns.apk app-dev.apk; cp apk-dev-ns-ref.txt apk-dev-ref.txt; log "app-dev.apk := app-dev-ns.apk (devDebug without FLAG_SECURE — run 1: the emulator recorder drew the secure screens black)"; }
   [ -f app-dev.apk ] || { log "no app-dev.apk"; w30_end; return; }
   REC_HOW=emu
   dev_install; ft_app_restart; warmup
@@ -662,6 +682,7 @@ part_w33d() {
   helper_install
   [ "$SDK" -lt 33 ] && { dev_locale bg-BG || true; }
   anims 1; mark w30c; ime_init
+  [ -f app-dev-ns.apk ] && { cp app-dev-ns.apk app-dev.apk; cp apk-dev-ns-ref.txt apk-dev-ref.txt; log "app-dev.apk := app-dev-ns.apk (devDebug without FLAG_SECURE); 1.2.52: $(cat apk-dev-base-ref.txt 2>/dev/null)"; }
   [ -f app-dev-base.apk ] && [ -f app-dev.apk ] || { log "app-dev-base.apk / app-dev.apk missing"; w30_end; return; }
   REC_HOW=emu
   use_pkg $DEV_PKG

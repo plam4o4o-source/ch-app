@@ -38,3 +38,13 @@ motion) in `shots/owner/anim/`, the frames (small) in `frames/an-*`, contact she
   `w33d_26` / `w33d_36x` — the same with the devDebug builds and the demo reader signed in on 1.2.52: no card issue,
   `card_issue_shown` set on the first launch, sign out + sign in again (no card), History, a third book.
 - E — `size/apk-delta.txt` (publish step): the two release builds by group; without lib/x86_64 = the shipped ABIs.
+
+Run 2 (the B parts, w33r*, w33s_36x, w33d*): run 1 measured the motion from 1.0 s of the video and ended it at the
+first pause over 0.5 s, so on the software-rendered emulator most motions were cut to one frame, and only the frames
+around it were kept — now the motion is measured from 0.3 s, pauses up to 1.2 s belong to it, and the small frames
+cover the whole recording (~4 per second, `frames/an-*`, sheets in `sheets/an-*`). Run 1's first loads were instant
+(the emulator's „network speed gsm“ does not slow the API 36 Wi-Fi): now the app's own connections are dropped with
+iptables while the first loads are recorded. The emulator recorder draws FLAG_SECURE windows black (run 1: sign-in,
+Моето, „Моите книги“, History were black), so the reader parts use devDebug builds without FLAG_SECURE
+(`w33-devstamp.py --nosecure`: devns = 1.2.53, devbase = 1.2.52; devstamp has it too). The year story is walked by its
+slides (the last but one is „Твоят читателски тип“). „Дари спомен“: the remove-photo label is „Премахни снимка 1“ now.

@@ -4,7 +4,8 @@
         the motion after TAP_S s in the frames of a recording (TMP/fNNNNN.jpg + TMP/times.txt, from w32c.py frames):
         per frame the number of pixels that changed (270x600 grey, |d| > 14) — small Lottie views count too (the
         1.2.51 check used the mean difference, which missed them). The motion = the first changed frame after the
-        tap and every changed frame up to 0.5 s after the previous one (at most 8 s). Picks (full size → PICK):
+        tap and every changed frame up to W33_GAP (1.2) s after the previous one (at most 8 s); the small frames
+        (→ SMALL) cover the whole recording at ~4 per second. Picks (full size → PICK):
         25 / mid / 75 % and 0.4 s after its end; reduced — the first changed frame, +0.2 s and the end, with the
         verdict STILL (≤ 0.4 s) or ANIMATES. W33_HALF=1 — the picks at half size. The largest share of the screen that changed in one frame, and the
         scattered change (CONFETTI-LIKE: ≥ 4 frames with ≥ 12 changed 30 px cells between 8 and 80 % of the height).
@@ -15,6 +16,7 @@
   w33c.py apkdelta NEW.apk BASE.apk         the APKs by group (dex, lib/<abi>, res/raw, res, arsc, assets, …),
                                             compressed sizes and the difference; without lib/x86_64 = the shipped ABIs
   w33c.py slide UI                          „Слайд X от Y“ of the year story in a dump → "X Y"
+  w33c.py onscreen UI W H TEXT              a node with TEXT centred on the screen? → "yes x y" / "no"
 """
 import os
 import re
@@ -53,7 +55,7 @@ def _at(times, t):
 def _small(src, dst):
     from PIL import Image
     im = Image.open(src).convert('RGB')
-    s = 360 / max(1, min(im.size))
+    s = 300 / max(1, min(im.size))
     im.resize((max(1, int(im.width * s)), max(1, int(im.height * s)))).save(dst, quality=78)
 
 
@@ -76,11 +78,14 @@ def cmd_motion(tmp, tap_s, pick, prefix, small, mode=''):
         print(f"{tag}: NO CHANGE after the tap (max {max(ch[t0 + 1:] or [0])} px)")
         shutil.copy(os.path.join(tmp, fs[-1]), os.path.join(pick, f'{prefix}-end.jpg'))
         return
+    # run 1: with a gap of 0.5 s most motions ended after their first frame — the software-rendered emulator draws a
+    # new frame only every few hundred ms while loading; now gaps up to W33_GAP (1.2 s) belong to the motion
+    gap = float(os.environ.get('W33_GAP', '1.2'))
     seg = [moving[0]]
     for i in moving[1:]:
-        if times[i] - times[seg[-1]] <= 0.5 and times[i] - times[seg[0]] <= 8.0:
+        if times[i] - times[seg[-1]] <= gap and times[i] - times[seg[0]] <= 8.0:
             seg.append(i)
-        elif times[i] - times[seg[-1]] > 0.5:
+        elif times[i] - times[seg[-1]] > gap:
             break
     a, b = seg[0], seg[-1]
     ta, tb = times[a], times[b]
@@ -104,7 +109,7 @@ def cmd_motion(tmp, tap_s, pick, prefix, small, mode=''):
             else f'no scattered motion ({big} frames with ≥ 12 cells, max {max(sc)})')
     if mode == 'reduced':
         picks = [('first', a), ('plus0.2s', _at(times, ta + 0.2)), ('end', _at(times, tb + 0.4))]
-        verdict = 'STILL within 0.4 s — the final frame at once' if tb - ta <= 0.4 else f'ANIMATES for {tb - ta:.2f} s'
+        verdict = 'STILL within 0.4 s — the final frame at once' if tb - ta <= 0.4 else f'changes for {tb - ta:.2f} s (see the frames)'
     else:
         picks = [('25', _at(times, ta + 0.25 * (tb - ta))), ('mid', _at(times, ta + 0.5 * (tb - ta))),
                  ('75', _at(times, ta + 0.75 * (tb - ta))), ('end', _at(times, tb + 0.4))]
@@ -123,8 +128,10 @@ def cmd_motion(tmp, tap_s, pick, prefix, small, mode=''):
             im.resize((im.width // 2, im.height // 2)).save(os.path.join(pick, f'{prefix}-{name}.jpg'), quality=80)
         else:
             shutil.copy(os.path.join(tmp, fs[i]), os.path.join(pick, f'{prefix}-{name}.jpg'))
+    # the small frames: the whole recording at ~4 per second, and the changed frames of the motion (at most ~24)
     step = max(1, (b - a + 15) // 24)
-    for i in range(max(0, a - 3), min(len(fs), b + 12), step):
+    keep = set(range(0, len(fs), 8)) | set(range(max(0, a - 3), min(len(fs), b + 12), step))
+    for i in sorted(keep):
         _small(os.path.join(tmp, fs[i]), os.path.join(small, f'{prefix}-{i:04d}-{times[i] - tap:+.2f}s.jpg'))
     print(f"{tag}: motion {ta - tap:+.2f} … {tb - tap:+.2f} s after the tap ({tb - ta:.2f} s, {len(seg)} changed "
           f"frames of {len(fs)}; largest change {area * 100:.1f} % of the screen; {conf})"
@@ -225,6 +232,30 @@ def cmd_apkdelta(new, base):
           f"{sum(i.file_size for i in newraw)} uncompressed (R8 renames resources, so names may not match the source)")
 
 
+def cmd_onscreen(ui, w, h, text):
+    """Is a node whose text / content-desc contains TEXT centred on the screen (a pager composes its neighbours off
+    the screen)? → "yes x y" / "no"."""
+    import xml.etree.ElementTree as ET
+    try:
+        root = ET.parse(ui).getroot()
+    except Exception:  # noqa: BLE001
+        print('no')
+        return
+    w, h = int(w), int(h)
+    for n in root.iter('node'):
+        if text not in (n.get('text') or '') and text not in (n.get('content-desc') or ''):
+            continue
+        m = re.match(r'\[(-?\d+),(-?\d+)\]\[(-?\d+),(-?\d+)\]', n.get('bounds', ''))
+        if not m:
+            continue
+        x1, y1, x2, y2 = map(int, m.groups())
+        cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+        if 0 <= cx < w and 0 <= cy < h and x1 > -w // 4:
+            print(f'yes {cx} {cy}')
+            return
+    print('no')
+
+
 def cmd_slide(ui):
     s = open(ui, encoding='utf-8', errors='replace').read() if os.path.exists(ui) else ''
     m = re.search(r'Слайд (\d+) от (\d+)|Slide (\d+) of (\d+)', s)
@@ -235,4 +266,5 @@ def cmd_slide(ui):
 
 if __name__ == '__main__':
     c, args = sys.argv[1], sys.argv[2:]
-    {'motion': cmd_motion, 'pickat': cmd_pickat, 'hprof': cmd_hprof, 'apkdelta': cmd_apkdelta, 'slide': cmd_slide}[c](*args)
+    {'motion': cmd_motion, 'pickat': cmd_pickat, 'hprof': cmd_hprof, 'apkdelta': cmd_apkdelta, 'slide': cmd_slide,
+     'onscreen': cmd_onscreen}[c](*args)

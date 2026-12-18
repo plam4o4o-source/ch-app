@@ -6,7 +6,12 @@ applied only in the workflow's devstamp build, never committed to the app branch
   - DemoInvLibServices reads flag files in the app's files/ (created by the harness with run-as):
       demo-return  — the loan demo-1 („Под игото“) is gone from the loans and in the history, returned today;
       demo-noloans — no loans (the owl of „Нямаш заети книги“);
-      demo-nomsgs  — no personal messages (the owl of „Няма съобщения“, if the site has none either).
+      demo-nomsgs  — no personal messages (the owl of „Няма съобщения“, if the site has none either);
+  - no FLAG_SECURE (run 1: the emulator's recorder draws the reader's secure screens — sign-in, Моето, „Моите книги“,
+    History — black, so the card, the hourglass and the confetti there could not be seen).
+
+  w33-devstamp.py               all of the above (devstamp: the reader's animations)
+  w33-devstamp.py --nosecure    only the FLAG_SECURE change (devbase: 1.2.52 for the upgrade with the reader)
 
 Run from the root of the app checkout; every replacement must match exactly once (else exit 1).
 """
@@ -27,6 +32,14 @@ def rep(path, old, new):
 
 VM = 'app/src/main/kotlin/org/chyavorec/app/ui/screens/my/MyViewModels.kt'
 DEMO = 'app/src/dev/kotlin/org/chyavorec/app/di/DemoInvLibServices.kt'
+SEC = 'app/src/main/kotlin/org/chyavorec/app/ui/components/SecureScreen.kt'
+
+rep(SEC, '        val window = activity.window ?: return\n',
+    '        if (secure) return // TEMPORARY test build: no FLAG_SECURE (the emulator recorder blacks out secure windows)\n'
+    '        val window = activity.window ?: return\n')
+if '--nosecure' in sys.argv[1:]:
+    print("devstamp patch: only FLAG_SECURE — done")
+    sys.exit(0)
 
 rep(VM, 'if (isDemo || c.authRepository.state.value !is AuthState.SignedIn) return',
     'if (c.authRepository.state.value !is AuthState.SignedIn) return // TEMPORARY devstamp: the demo reader too')

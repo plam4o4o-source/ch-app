@@ -12,9 +12,11 @@ name: Emulator check of the 1.2.53 candidate (temporary)
 #   app-base.apk  — prodRelease (minified) x86_64 of BASE_REF (1.2.52), the same key, versionCode 2001200 (upgrade,
 #                   cold start comparison)
 #   app-dev.apk   — devDebug of NEW_REF (org.chyavorec.app.dev, demo sign-in), shared debug keystore
-#   app-dev-base.apk — devDebug of BASE_REF (1.2.52; upgrade with the demo reader signed in), the same debug keystore
+#   app-dev-base.apk — devDebug of BASE_REF (1.2.52; upgrade with the demo reader signed in), the same debug keystore,
+#                   without FLAG_SECURE (w33-devstamp.py --nosecure; the emulator recorder blacks out secure windows)
+#   app-dev-ns.apk — devDebug of NEW_REF without FLAG_SECURE (the reader's animations, the upgrade target)
 #   app-devstamp.apk — devDebug of NEW_REF with .github/perf-check/w33-devstamp.py applied (the demo reader can return
-#                   a book: the „Върната“ stamp; flag files for empty loans / messages) — test build only
+#                   a book: the „Върната“ stamp; flag files for empty loans / messages; no FLAG_SECURE) — test build only
 # Which parts run: .github/perf-check/w33c-parts.txt.
 on:
   push:
@@ -100,6 +102,7 @@ jobs:
           - { app: dev, vname: "1.2.53", vc: "2001300", suffix: "" }
           - { app: devbase, vname: "1.2.52", vc: "2001200", suffix: "" }
           - { app: devstamp, vname: "1.2.53", vc: "2001300", suffix: "" }
+          - { app: devns, vname: "1.2.53", vc: "2001300", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -119,10 +122,10 @@ jobs:
           sed -i 's/versionName = ".*"/versionName = "${{ matrix.vname }}"/' app/build.gradle.kts
           grep -nE '^val releaseAbis|versionName = ' app/build.gradle.kts
           git log --oneline -1
-      - name: The devstamp patch (test build only — the demo reader can return a book)
-        if: matrix.app == 'devstamp'
+      - name: The test patch (devstamp — the demo reader can return a book; devstamp / devns / devbase — no FLAG_SECURE)
+        if: matrix.app == 'devstamp' || matrix.app == 'devns' || matrix.app == 'devbase'
         run: |
-          python3 harness/.github/perf-check/w33-devstamp.py
+          case ${{ matrix.app }} in devstamp) python3 harness/.github/perf-check/w33-devstamp.py;; *) python3 harness/.github/perf-check/w33-devstamp.py --nosecure;; esac
           git diff --stat
       - uses: actions/setup-java@v6
         with:
@@ -197,9 +200,9 @@ jobs:
           ./gradlew --no-daemon assembleDevDebug || { echo "first attempt failed; once more, with the mirror"; sleep 60; ./gradlew --no-daemon --init-script "$I" assembleDevDebug; } || { echo "second attempt failed; a third time"; sleep 150; ./gradlew --no-daemon --init-script "$I" assembleDevDebug; } || { echo "third attempt failed; a last one"; sleep 300; ./gradlew --no-daemon --init-script "$I" assembleDevDebug; }
           mkdir -p dist
           case ${{ matrix.app }} in dev) O=app-dev.apk; R=apk-dev-ref.txt;; dev49) O=app-dev49.apk; R=apk-dev49-ref.txt;;
-            devbase) O=app-dev-base.apk; R=apk-dev-base-ref.txt;; devstamp) O=app-devstamp.apk; R=apk-devstamp-ref.txt;; esac
+            devbase) O=app-dev-base.apk; R=apk-dev-base-ref.txt;; devstamp) O=app-devstamp.apk; R=apk-devstamp-ref.txt;; devns) O=app-dev-ns.apk; R=apk-dev-ns-ref.txt;; esac
           cp app/build/outputs/apk/dev/debug/app-dev-debug.apk dist/$O
-          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode ${{ matrix.vc }}$([ ${{ matrix.app }} = devstamp ] && echo ', w33-devstamp.py applied'))" > dist/$R
+          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode ${{ matrix.vc }}$(case ${{ matrix.app }} in devstamp) echo ', w33-devstamp.py applied (stamp flags, no FLAG_SECURE)';; devns|devbase) echo ', no FLAG_SECURE (w33-devstamp.py --nosecure)';; esac))" > dist/$R
           ls -l dist
       - uses: actions/upload-artifact@v7
         with:
