@@ -189,6 +189,11 @@ fun DonateMemoryScreen(onBack: () -> Unit) {
 private fun send(context: Context, to: String, state: DonateFormState) {
     val uris = runCatching { state.photos.map { DonationPhotos.uri(context, it.file) } }.getOrNull() ?: return
     val intent = DonationMail.sendIntent(context, to, state.form(), uris) ?: return
+    // Без приложение, което да приеме писмото, изборът е празен — плик „готово“ не показваме.
+    if (!DonationMail.hasTarget(context, intent)) {
+        Toast.makeText(context, R.string.error_no_app, Toast.LENGTH_SHORT).show()
+        return
+    }
     try {
         context.startActivity(DonationMail.chooser(context, intent))
         state.handedOff = true

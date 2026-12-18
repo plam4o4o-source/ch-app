@@ -121,6 +121,19 @@ class DonateMemoryTest {
         assertEquals(Intent.ACTION_SENDTO, toMail.selector?.action)
     }
 
+    @Test fun withoutAnyAppTheLetterIsNotReady() {
+        val send = assertNotNull(DonationMail.sendIntent(context, to, filled, uris(1)))
+        assertFalse(DonationMail.hasTarget(context, send), "празен избор — няма плик „готово“")
+        registerActivityFor(context, Intent(Intent.ACTION_SEND_MULTIPLE).setType("image/jpeg"), "org.example.photos")
+        assertTrue(DonationMail.hasTarget(context, send), "приложение, което приема снимки")
+    }
+
+    @Test fun anEmailAppIsATarget() {
+        val send = assertNotNull(DonationMail.sendIntent(context, to, filled, uris(1)))
+        registerActivityFor(context, Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")), "org.example.mail")
+        assertTrue(DonationMail.hasTarget(context, send))
+    }
+
     /* ---- „Сподели → Читалище Яворец“ ---- */
 
     @Test fun sharedPhotosFromAnotherAppOpenTheScreen() {

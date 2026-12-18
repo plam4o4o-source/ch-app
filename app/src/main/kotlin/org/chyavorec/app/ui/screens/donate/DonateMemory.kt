@@ -276,5 +276,17 @@ object DonationMail {
             .putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(context, MainActivity::class.java)))
     }
 
+    /**
+     * Има ли на телефона къде да отиде писмото: приложение за имейл или друго (не самото
+     * приложение), което приема снимките. Без такова системният избор е празен („Няма приложения“)
+     * и писмото не е готово никъде — тогава не показваме плика „Писмото е готово“.
+     */
+    fun hasTarget(context: Context, send: Intent): Boolean {
+        val pm = context.packageManager
+        if (Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")).resolveActivity(pm) != null) return true
+        return pm.queryIntentActivities(Intent(send).setSelector(null), 0)
+            .any { it.activityInfo?.packageName != context.packageName }
+    }
+
     private const val SUBJECT_MAX = 60
 }
