@@ -1,0 +1,256 @@
+part w33o_36x; APK: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
+base APK: 1.2.52 7b8eaa6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001200; update manifest: the real one (releases/latest) size 5083182 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.53 531f9d4 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5137889 bytes
+installed:  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4068 ms
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+## O0. The owner set (phone, light, Яворец), the holidays recorded for 20 s, „Дари спомен“ through the helper
+## B6-light. „Искам да прочета“: the first book ever (milestone confetti from the tap, the book onto the shelf in the snackbar) and Back tapped during the confetti; then removed and added again (no confetti)
+B6-light before: [checked=false selected=false bounds=[53,1198][1027,1335]]
+REC an-want-first-light (emu): FRAMES: 165 recorded frames (0.00–8.47 s) → 255 frames at 30 fps
+MOTION want-first-light: motion +1.73 … +5.67 s after the tap (3.93 s, 13 changed frames of 255; largest change 21.8 % of the screen; CONFETTI-LIKE (8 frames with ≥ 12 scattered cells, max 118)); picks [('25', '+2.70s'), ('mid', '+3.70s'), ('75', '+4.67s'), ('end', '+6.07s'), ('at0.5', '+2.23s'), ('at1.0', '+2.73s'), ('at1.5', '+3.23s'), ('at2.0', '+3.73s'), ('at2.5', '+4.23s')]
+OWNER phone-light/08-want-first-confetti.jpg ← want-first-light-at1.5
+B6-light TOUCH-THROUGH: Back tapped ~0.9 s after „Искам да прочета“ (during the confetti) → the book page CLOSED — the tap went through the confetti
+B6-light the book again: [checked=true selected=false bounds=[53,1198][1027,1335]] (expected checked=true)
+B6-light removed: [checked=false selected=false bounds=[53,1198][1027,1335]]
+REC an-want-again-light (emu): FRAMES: 146 recorded frames (0.00–7.32 s) → 221 frames at 30 fps
+MOTION want-again-light: motion +1.70 … +3.30 s after the tap (1.60 s, 8 changed frames of 221; largest change 12.5 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 34)); picks [('25', '+2.10s'), ('mid', '+2.50s'), ('75', '+2.90s'), ('end', '+3.70s'), ('at0.5', '+2.20s'), ('at1.0', '+2.70s')]
+OWNER phone-light/09-want-shelf.jpg ← want-again-light-mid
+B6-light added again: [checked=true selected=false bounds=[53,1198][1027,1335]]; snackbar []
+B6-light: FATAL(any process)=0 of the app=0 ANR=0
+## B1-light. First loads (no cache, the app's connections hanging): maple leaf over the Home hero skeleton, page-flip book over the news and catalogue skeleton, photo developing in the gallery skeleton
+NOCACHE: left . ./files ./files/datastore ./no_backup ./no_backup/androidx.work.workdb ./no_backup/androidx.work.workdb-shm ./no_backup/androidx.work.workdb-wal ./no_backup/diagnostics ./shared_prefs ./shared_prefs/app_shortcuts.xml ./shared_prefs/event-keys.xml ./shared_prefs/widget_preview.xml 
+NET the app's connections DROPPED (uid 10216): 1 rule(s)
+REC an-leaf-home-light (emu): FRAMES: 226 recorded frames (0.00–14.22 s) → 428 frames at 30 fps
+MOTION leaf-home-light: motion +2.67 … +4.17 s after the tap (1.50 s, 6 changed frames of 428; largest change 83.5 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 126)); picks [('25', '+3.03s'), ('mid', '+3.40s'), ('75', '+3.77s'), ('end', '+4.57s'), ('at5', '+7.67s'), ('at6', '+8.67s'), ('at7', '+9.67s'), ('at8', '+10.67s'), ('at9', '+11.67s')]
+OWNER phone-light/04-leaf-home.jpg ← leaf-home-light-at7
+B1-light Начало, cold start without cache: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г." text="Няма връзка" tex
+REC an-book-news-light (emu): FRAMES: 142 recorded frames (0.00–8.34 s) → 252 frames at 30 fps
+MOTION book-news-light: motion +1.47 … +7.90 s after the tap (6.43 s, 26 changed frames of 252; largest change 24.3 % of the screen; CONFETTI-LIKE (18 frames with ≥ 12 scattered cells, max 105)); picks [('25', '+3.07s'), ('mid', '+4.67s'), ('75', '+6.27s'), ('end', '+8.07s')]
+OWNER phone-light/03-book-news.jpg ← book-news-light-mid
+B1-light Новини: caption []; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" 
+REC an-book-catalogue-light (emu): FRAMES: 146 recorded frames (0.00–8.26 s) → 249 frames at 30 fps
+MOTION book-catalogue-light: motion +1.47 … +7.97 s after the tap (6.50 s, 28 changed frames of 249; largest change 25.6 % of the screen; CONFETTI-LIKE (19 frames with ≥ 12 scattered cells, max 111)); picks [('25', '+3.07s'), ('mid', '+4.70s'), ('75', '+6.33s'), ('end', '+7.97s')]
+OWNER phone-light/02-book-catalogue.jpg ← book-catalogue-light-mid
+B1-light Каталог: caption []; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" content-desc="Зареждане…" 
+REC an-photo-develop-gallery-light (emu): FRAMES: 133 recorded frames (0.00–8.31 s) → 250 frames at 30 fps
+MOTION photo-develop-gallery-light: motion +1.40 … +7.90 s after the tap (6.50 s, 24 changed frames of 250; largest change 22.4 % of the screen; CONFETTI-LIKE (18 frames with ≥ 12 scattered cells, max 113)); picks [('25', '+3.00s'), ('mid', '+4.63s'), ('75', '+6.27s'), ('end', '+8.00s')]
+OWNER phone-light/14-photo-develop-gallery.jpg ← photo-develop-gallery-light-mid
+B1-light Галерия: content-desc="Зареждане…" content-desc="Назад" text="Галерия" 
+NET the app's connections allowed again: 0 rule(s) left
+B1-light catalogue loaded after 2828 ms (full speed)
+B1-light: FATAL(any process)=0 of the app=0 ANR=0
+## B2-light. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread (home catalog news events gallery about)
+REC an-refresh-home-light (emu): FRAMES: 172 recorded frames (0.00–8.48 s) → 256 frames at 30 fps
+MOTION refresh-home-light: motion +1.40 … +5.07 s after the tap (3.67 s, 18 changed frames of 256; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+2.30s'), ('mid', '+3.23s'), ('75', '+4.13s'), ('end', '+5.47s')]
+OWNER phone-light/01-refresh-home.jpg ← refresh-home-light-mid
+B2-light home after the pull: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" 
+REC an-refresh-catalog-light (emu): FRAMES: 168 recorded frames (0.00–8.48 s) → 256 frames at 30 fps
+MOTION refresh-catalog-light: motion +1.63 … +4.63 s after the tap (3.00 s, 12 changed frames of 256; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+2.37s'), ('mid', '+3.13s'), ('75', '+3.87s'), ('end', '+5.03s')]
+B2-light catalog after the pull: front app; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" 
+REC an-refresh-news-light (emu): FRAMES: 199 recorded frames (0.00–8.14 s) → 246 frames at 30 fps
+MOTION refresh-news-light: NO CHANGE after the tap (max 2 px)
+B2-light news after the pull: front app; text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" 
+REC an-refresh-events-light (emu): FRAMES: 177 recorded frames (0.00–8.48 s) → 256 frames at 30 fps
+MOTION refresh-events-light: motion +1.40 … +5.33 s after the tap (3.93 s, 20 changed frames of 256; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+2.37s'), ('mid', '+3.33s'), ('75', '+4.33s'), ('end', '+5.73s')]
+B2-light events after the pull: front app; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" 
+REC an-refresh-gallery-light (emu): FRAMES: 137 recorded frames (0.00–8.01 s) → 241 frames at 30 fps
+MOTION refresh-gallery-light: motion +0.43 … +6.80 s after the tap (6.37 s, 23 changed frames of 241; largest change 1.3 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 74)); picks [('25', '+2.00s'), ('mid', '+3.60s'), ('75', '+5.20s'), ('end', '+7.20s')]
+B2-light gallery after the pull: front app; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" 
+REC an-refresh-about-light (emu): FRAMES: 155 recorded frames (0.00–8.27 s) → 249 frames at 30 fps
+MOTION refresh-about-light: motion +1.10 … +6.13 s after the tap (5.03 s, 21 changed frames of 249; largest change 0.9 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+2.33s'), ('mid', '+3.60s'), ('75', '+4.87s'), ('end', '+6.53s')]
+B2-light about after the pull: front app; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно чита
+B2-light: FATAL(any process)=0 of the app=0 ANR=0
+## B3-light. The village page („Яворец“, /selo-yavorec): the maple leaf falls above the text
+REC an-leaf-village-light (emu): FRAMES: 169 recorded frames (0.00–8.28 s) → 250 frames at 30 fps
+MOTION leaf-village-light: motion +1.33 … +4.37 s after the tap (3.03 s, 16 changed frames of 250; largest change 28.6 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 105)); picks [('25', '+2.07s'), ('mid', '+2.83s'), ('75', '+3.60s'), ('end', '+4.77s')]
+OWNER phone-light/05-leaf-village.jpg ← leaf-village-light-end
+B3-light: front app; text="Община Габрово · Централен Балкан" text="Село Яворец" text="Едно от най-старите и живописни селища в община Габрово — в подножието на Витата стена, край реките Лопушница и Лъкавец, с богата история, уникална етнография и съхранена при
+## B4-light. „За читалището“ › Състави: bagpipe and drum beside the horo
+B4-light: the heading first seen after 15 swipes at y=2160 (of 2400)
+REC an-ensemble-light (emu): FRAMES: 201 recorded frames (0.00–9.21 s) → 277 frames at 30 fps
+MOTION ensemble-light: motion +1.60 … +3.90 s after the tap (2.30 s, 12 changed frames of 277; largest change 55.6 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 121)); picks [('25', '+2.17s'), ('mid', '+2.73s'), ('75', '+3.30s'), ('end', '+4.30s')]
+OWNER phone-light/06-ensemble.jpg ← ensemble-light-end
+B4-light after: 233 1514 | Групи и състави | (42, 1479, 425, 1549)
+## B5-light. „Съобщения“ (the owl librarian when there are none)
+REC an-owl-messages-light (emu): FRAMES: 150 recorded frames (0.00–7.19 s) → 217 frames at 30 fps
+MOTION owl-messages-light: motion +1.33 … +3.80 s after the tap (2.47 s, 12 changed frames of 217; largest change 12.9 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 108)); picks [('25', '+1.93s'), ('mid', '+2.53s'), ('75', '+3.17s'), ('end', '+4.20s')]
+OWNER phone-light/07-owl-messages.jpg ← owl-messages-light-end
+B5-light Съобщения: empty state SHOWN; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" text="Съобщения" 
+## B7-light. Settings › „Тема“: the reading lamp lights up / goes out on a theme change
+REC an-lamp-on-light (emu): FRAMES: 118 recorded frames (0.00–6.19 s) → 187 frames at 30 fps
+MOTION lamp-on-light: motion +1.53 … +5.13 s after the tap (3.60 s, 14 changed frames of 187; largest change 91.6 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)); picks [('25', '+2.43s'), ('mid', '+3.33s'), ('75', '+4.23s'), ('end', '+5.53s')]
+OWNER phone-light/10-lamp-on.jpg ← lamp-on-light-mid
+B7-light after =Тъмна|=Dark: text="ИЗГЛЕД" text="Тема" text="Тъмна" text="Размер на текста" text="Стандартен" text="Палитра" 
+REC an-lamp-off-light (emu): FRAMES: 121 recorded frames (0.00–6.23 s) → 188 frames at 30 fps
+MOTION lamp-off-light: motion +1.60 … +1.60 s after the tap (0.00 s, 1 changed frames of 188; largest change 84.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 120)); picks [('25', '+1.60s'), ('mid', '+1.60s'), ('75', '+1.60s'), ('end', '+2.00s')]
+OWNER phone-light/10b-lamp-off.jpg ← lamp-off-light-mid
+B7-light theme back to the system: text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" 
+B7-light: FATAL(any process)=0 of the app=0 ANR=0
+## B8-light. Scanner: the beam while the Google scanner opens, the success frame for a found book (manual 399560), rotation
+REC an-scan-open-light (emu): FRAMES: 173 recorded frames (0.00–9.40 s) → 283 frames at 30 fps
+MOTION scan-open-light: motion +1.37 … +8.90 s after the tap (7.53 s, 31 changed frames of 283; largest change 50.8 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 120)); picks [('25', '+3.23s'), ('mid', '+5.13s'), ('75', '+7.00s'), ('end', '+9.10s')]
+OWNER phone-light/11-scan-beam.jpg ← scan-open-light-mid
+B8-light after opening: fg org.chyavorec.app/org.chyavorec.app.MainActivity; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (1
+B8-light the scan screen: front app; text="Въведи номера на ръка" text="Скенерът на баркодове идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Въведи номера на ръка или опитай отново след малко." text="ISBN-ът (1
+REC an-scan-success-light (emu): FRAMES: 124 recorded frames (0.00–7.34 s) → 222 frames at 30 fps
+MOTION scan-success-light: motion +0.10 … +1.60 s after the tap (1.50 s, 4 changed frames of 222; largest change 20.5 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 91)); picks [('25', '+0.47s'), ('mid', '+0.83s'), ('75', '+1.20s'), ('end', '+2.00s'), ('at0.4', '+0.50s'), ('at0.8', '+0.90s')]
+OWNER phone-light/12-scan-success.jpg ← scan-success-light-end
+B8-light after the manual code: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="12 -те вятъра" text="Гарфилд, Джудит и др." text="2011" text="Налична" text="инв. № 399560" text="Затвори" text="Отвори книгата" ; hit sheet SHOWN
+B8-light: FATAL(any process)=0 of the app=0 ANR=0
+## B9-light. „Дари спомен“: the photo developing in the intro; a shared test photo, consent, „Изпрати“ → the system chooser closed with Back (airplane mode, nothing sent) → the envelope
+SHARE: test photo 190442 B → content://media/external/images/media/19
+REC an-photo-develop-donate-light (emu): FRAMES: 205 recorded frames (0.00–9.32 s) → 281 frames at 30 fps
+MOTION photo-develop-donate-light: motion +1.83 … +4.17 s after the tap (2.33 s, 12 changed frames of 281; largest change 23.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 113)); picks [('25', '+2.40s'), ('mid', '+3.00s'), ('75', '+3.57s'), ('end', '+4.57s')]
+OWNER phone-light/15-photo-develop-donate.jpg ← photo-develop-donate-light-end
+B9-light donate: front app; photo SHOWN; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" content-desc="Снимка 1" content-desc="Премахни сн
+offline: airplane=1
+B9-light consent [CHECKSTATE 'Съгласен': checked=true (node itself/ancestor, clickable=true)]; „Изпрати“ @ 580 2116 enabled enabled="true"
+REC an-envelope-donate-light (emu): FRAMES: 202 recorded frames (0.00–11.99 s) → 361 frames at 30 fps
+MOTION envelope-donate-light: motion +1.77 … +1.90 s after the tap (0.13 s, 2 changed frames of 361; largest change 1.2 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+1.80s'), ('mid', '+1.83s'), ('75', '+1.83s'), ('end', '+2.30s')]
+OWNER phone-light/13-envelope-donate.jpg ← envelope-donate-light-mid
+B9-light after „Изпрати“: the window in front 3 s after the tap [com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher] (closed with Back); now front app; „Писмото е готово“ SHOWN; text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже снимки
+B9-light: FATAL(any process)=0 of the app=0 ANR=0
+## B10-light. The holiday animation next to the Home greeting: the device date moved (Europe/Sofia): 122510002026.00:christmas 010110002027.00:new-year 030110002027.00:martenitsa 050210002027.00:easter 052410002027.00:may24
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 13:58 EET
+TZ: Fri 2026-12-18 13:58:11 EET; persist.sys.timezone Europe/Sofia
+device date now: Fri Dec 25 10:00:02 EET 2026
+REC an-festive-christmas-light (emu): FRAMES: 326 recorded frames (0.00–20.17 s) → 606 frames at 30 fps
+MOTION festive-christmas-light: motion +0.00 … +1.33 s after the tap (1.33 s, 7 changed frames of 606; largest change 6.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+0.33s'), ('mid', '+0.63s'), ('75', '+0.97s'), ('end', '+1.73s'), ('at4', '+4.00s'), ('at5', '+5.00s'), ('at6', '+6.00s'), ('at7', '+7.00s'), ('at8', '+8.00s'), ('at9', '+9.00s'), ('at10', '+10.00s'), ('at11', '+11.00s'), ('at12', '+12.00s'), ('at13', '+13.00s')]
+OWNER phone-light/16-festive-christmas.jpg ← festive-christmas-light-at9
+B10-light christmas (2026-12-25 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честито Рождество Христово!" text="Весела Коледа на всички от читалището!" text="Имен ден: Христо, Христина, Емил, Младен, Радослав и Радослава" text="Всички имена (16)" content-de
+device date now: Fri Jan  1 10:00:02 EET 2027
+REC an-festive-new-year-light (emu): FRAMES: 326 recorded frames (0.00–20.36 s) → 612 frames at 30 fps
+MOTION festive-new-year-light: motion +0.37 … +4.73 s after the tap (4.37 s, 17 changed frames of 612; largest change 83.4 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.43s'), ('mid', '+2.53s'), ('75', '+3.63s'), ('end', '+5.13s'), ('at4', '+4.37s'), ('at5', '+5.37s'), ('at6', '+6.37s'), ('at7', '+7.37s'), ('at8', '+8.37s'), ('at9', '+9.37s'), ('at10', '+10.37s'), ('at11', '+11.37s'), ('at12', '+12.37s'), ('at13', '+13.37s')]
+OWNER phone-light/16-festive-new-year.jpg ← festive-new-year-light-at9
+B10-light new-year (2027-01-01 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Нова година!" text="Сурва, сурва година, весела година! Здраве и много хубави книги." text="Имен ден: Васил, Василка, Веселин, Весела и Веселина" text="Всички имена (12)" c
+device date now: Mon Mar  1 10:00:02 EET 2027
+REC an-festive-martenitsa-light (emu): FRAMES: 310 recorded frames (0.00–20.14 s) → 605 frames at 30 fps
+MOTION festive-martenitsa-light: motion +0.07 … +3.67 s after the tap (3.60 s, 18 changed frames of 605; largest change 87.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+0.97s'), ('mid', '+1.87s'), ('75', '+2.77s'), ('end', '+4.07s'), ('at4', '+4.07s'), ('at5', '+5.07s'), ('at6', '+6.07s'), ('at7', '+7.07s'), ('at8', '+8.07s'), ('at9', '+9.07s'), ('at10', '+10.07s'), ('at11', '+11.07s'), ('at12', '+12.07s'), ('at13', '+13.07s')]
+OWNER phone-light/16-festive-martenitsa.jpg ← festive-martenitsa-light-at9
+B10-light martenitsa (2027-03-01 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Баба Марта!" text="Първа пролет! Закичи се с мартеница за здраве и късмет." text="Имен ден: Евдокия, Марта и Мартин" content-desc="Изпрати честитка" content-desc="Скрий поз
+device date now: Sun May  2 10:00:02 EEST 2027
+REC an-festive-easter-light (emu): FRAMES: 311 recorded frames (0.00–20.01 s) → 602 frames at 30 fps
+MOTION festive-easter-light: motion +0.33 … +1.13 s after the tap (0.80 s, 6 changed frames of 602; largest change 6.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+0.53s'), ('mid', '+0.73s'), ('75', '+0.93s'), ('end', '+1.53s'), ('at4', '+4.33s'), ('at5', '+5.33s'), ('at6', '+6.33s'), ('at7', '+7.33s'), ('at8', '+8.33s'), ('at9', '+9.33s'), ('at10', '+10.33s'), ('at11', '+11.33s'), ('at12', '+12.33s'), ('at13', '+13.33s')]
+OWNER phone-light/16-festive-easter.jpg ← festive-easter-light-at9
+B10-light easter (2027-05-02 10:00 EEST): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Христос воскресе!" text="Воистина воскресе! Честит Великден на всички!" text="Имен ден: Борис, Борислав, Борислава, Боряна, Велико, Велика, Величко, Величка и Велин" text="Всички и
+device date now: Mon May 24 10:00:02 EEST 2027
+REC an-festive-may24-light (emu): FRAMES: 325 recorded frames (0.00–20.20 s) → 607 frames at 30 fps
+MOTION festive-may24-light: motion +0.07 … +4.37 s after the tap (4.30 s, 20 changed frames of 607; largest change 83.3 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.13s'), ('mid', '+2.20s'), ('75', '+3.27s'), ('end', '+4.77s'), ('at4', '+4.07s'), ('at5', '+5.07s'), ('at6', '+6.07s'), ('at7', '+7.07s'), ('at8', '+8.07s'), ('at9', '+9.07s'), ('at10', '+10.07s'), ('at11', '+11.07s'), ('at12', '+12.07s'), ('at13', '+13.07s')]
+OWNER phone-light/16-festive-may24.jpg ← festive-may24-light-at9
+B10-light may24 (2027-05-24 10:00 EEST): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="24 май – Ден на светите Кирил и Методий" text="Ден на българската азбука, просвета и култура и на славянската книжовност. Честит празник!" text="Към книгите" content-desc="Изпрати 
+timezone → Etc/UTC: prop Etc/UTC; device Mon 2027-05-24 07:00 UTC
+device date now: Fri Dec 18 12:02:25 UTC 2026
+B10-light: FATAL(any process)=0 of the app=0 ANR=0
+PALETTE: current (under „Палитра“) [Нощ]; selected option ['Нощ']
+CONFIG nightdark: 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0; animator 1
+## B2-nightdark. Pull-to-refresh: the shevitsa row stitched while pulling, then the gold thread (home)
+REC an-refresh-home-nightdark (emu): FRAMES: 171 recorded frames (0.00–8.15 s) → 246 frames at 30 fps
+MOTION refresh-home-nightdark: motion +0.43 … +4.70 s after the tap (4.27 s, 17 changed frames of 246; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+1.47s'), ('mid', '+2.53s'), ('75', '+3.63s'), ('end', '+5.10s')]
+OWNER phone-night-dark/01-refresh-home.jpg ← refresh-home-nightdark-mid
+B2-nightdark home after the pull: front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър ден" content-desc="Лента за търсене" 
+B2-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+## B7-nightdark. Settings › „Тема“: the reading lamp lights up / goes out on a theme change
+REC an-lamp-off-nightdark (emu): FRAMES: 124 recorded frames (0.00–6.20 s) → 187 frames at 30 fps
+MOTION lamp-off-nightdark: motion +1.50 … +4.60 s after the tap (3.10 s, 13 changed frames of 187; largest change 82.3 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.27s'), ('mid', '+3.03s'), ('75', '+3.80s'), ('end', '+5.00s')]
+OWNER phone-night-dark/10b-lamp-off.jpg ← lamp-off-nightdark-mid
+B7-nightdark after =Светла|=Light: text="ИЗГЛЕД" text="Тема" text="Светла" text="Размер на текста" text="Стандартен" text="Палитра" 
+REC an-lamp-on-nightdark (emu): FRAMES: 121 recorded frames (0.00–6.24 s) → 188 frames at 30 fps
+MOTION lamp-on-nightdark: motion +1.50 … +4.73 s after the tap (3.23 s, 16 changed frames of 188; largest change 99.1 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.30s'), ('mid', '+3.10s'), ('75', '+3.90s'), ('end', '+5.13s')]
+OWNER phone-night-dark/10-lamp-on.jpg ← lamp-on-nightdark-mid
+B7-nightdark theme back to the system: text="ИЗГЛЕД" text="Тема" text="Както системата" text="Размер на текста" text="Стандартен" text="Палитра" 
+B7-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+## B4-nightdark. „За читалището“ › Състави: bagpipe and drum beside the horo
+B4-nightdark: the heading first seen after 15 swipes at y=2253 (of 2400)
+REC an-ensemble-nightdark (emu): FRAMES: 197 recorded frames (0.00–9.33 s) → 281 frames at 30 fps
+MOTION ensemble-nightdark: motion +1.50 … +4.23 s after the tap (2.73 s, 13 changed frames of 281; largest change 53.2 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 117)); picks [('25', '+2.17s'), ('mid', '+2.83s'), ('75', '+3.53s'), ('end', '+4.63s')]
+OWNER phone-night-dark/06-ensemble.jpg ← ensemble-nightdark-end
+B4-nightdark after: 233 1460 | Групи и състави | (42, 1425, 425, 1495)
+## B5-nightdark. „Съобщения“ (the owl librarian when there are none)
+REC an-owl-messages-nightdark (emu): FRAMES: 151 recorded frames (0.00–7.25 s) → 219 frames at 30 fps
+MOTION owl-messages-nightdark: motion +1.30 … +4.17 s after the tap (2.87 s, 13 changed frames of 219; largest change 48.0 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.00s'), ('mid', '+2.73s'), ('75', '+3.43s'), ('end', '+4.57s')]
+OWNER phone-night-dark/07-owl-messages.jpg ← owl-messages-nightdark-end
+B5-nightdark Съобщения: empty state SHOWN; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" text="Съобщения" 
+## B10-nightdark. The holiday animation next to the Home greeting: the device date moved (Europe/Sofia): 122510002026.00:christmas 030110002027.00:martenitsa
+timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 14:08 EET
+TZ: Fri 2026-12-18 14:08:25 EET; persist.sys.timezone Europe/Sofia
+device date now: Fri Dec 25 10:00:02 EET 2026
+REC an-festive-christmas-nightdark (emu): FRAMES: 312 recorded frames (0.00–20.13 s) → 605 frames at 30 fps
+MOTION festive-christmas-nightdark: motion +0.44 … +3.54 s after the tap (3.10 s, 12 changed frames of 605; largest change 33.4 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 55)); picks [('25', '+1.20s'), ('mid', '+1.97s'), ('75', '+2.74s'), ('end', '+3.94s'), ('at4', '+4.44s'), ('at5', '+5.44s'), ('at6', '+6.44s'), ('at7', '+7.44s'), ('at8', '+8.44s'), ('at9', '+9.44s'), ('at10', '+10.44s'), ('at11', '+11.44s'), ('at12', '+12.44s'), ('at13', '+13.44s')]
+OWNER phone-night-dark/16-festive-christmas.jpg ← festive-christmas-nightdark-at9
+B10-nightdark christmas (2026-12-25 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честито Рождество Христово!" text="Весела Коледа на всички от читалището!" text="Имен ден: Христо, Христина, Емил, Младен, Радослав и Радослава" text="Всички имена (16)" content-de
+device date now: Mon Mar  1 10:00:02 EET 2027
+REC an-festive-martenitsa-nightdark (emu): FRAMES: 302 recorded frames (0.00–19.92 s) → 599 frames at 30 fps
+MOTION festive-martenitsa-nightdark: motion +0.13 … +3.00 s after the tap (2.87 s, 12 changed frames of 599; largest change 30.6 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 55)); picks [('25', '+0.83s'), ('mid', '+1.53s'), ('75', '+2.27s'), ('end', '+3.40s'), ('at4', '+4.13s'), ('at5', '+5.13s'), ('at6', '+6.13s'), ('at7', '+7.13s'), ('at8', '+8.13s'), ('at9', '+9.13s'), ('at10', '+10.13s'), ('at11', '+11.13s'), ('at12', '+12.13s'), ('at13', '+13.13s')]
+OWNER phone-night-dark/16-festive-martenitsa.jpg ← festive-martenitsa-nightdark-at9
+B10-nightdark martenitsa (2027-03-01 10:00 EET): text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Баба Марта!" text="Първа пролет! Закичи се с мартеница за здраве и късмет." text="Имен ден: Евдокия, Марта и Мартин" content-desc="Изпрати честитка" content-desc="Скрий поз
+timezone → Etc/UTC: prop Etc/UTC; device Mon 2027-03-01 08:00 UTC
+device date now: Fri Dec 18 12:10:10 UTC 2026
+B10-nightdark: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w33o_36x (API 36, 1.2.53): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w33o_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 155 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.53 (2001300) | Профил: чака | Студен старт · 14 | Първи кадър: медиана 2650 мс, последен 1025 мс | Пълно показване: медиана 3296 мс, последно 1721 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.53 (2001300)" text="Профил: чака" text="Студен старт · 14" text="Първи кадър: медиана 2650 мс, последен 1025 мс" text="Пълно показване: медиана 3296 мс, последно 1721 мс" text="Няма записани грешки." content-desc="Назад
+APP W/E lines (pids ['4279', '5763', '6293', '6935', '10250', '10628', '11045', '11293', '11567', '11846', '12283', '13854', '14046', '14291']): 1789 in 58 groups
+     548  W/Codec2Client: query -- param skipped: index = #.
+     381  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     160  W/HWUI: Image decoding logging dropped!
+     137  E/MediaCodec: Media Quality Service not found.
+     137  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     137  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      42  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      23  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      23  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      21  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      21  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      21  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      21  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      21  W/HWUI: Unknown dataspace #
+      21  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#d#e
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@ea#a#
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object z#.t(java.lang.Object)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#c#c#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#
+       2  W/g.chyavorec.app: Missing inline cache for void j#.u()
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#cc#
+       2  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#cf#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#cfe#-#-#-#eb-#d#bd#f, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=sd#@#cd#f#
+contact sheets: 156 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4279', '5763', '6293', '6935', '10250', '10628', '11045', '11293', '11567', '11846', '12283', '13854', '14046', '14291']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 82
+   skipped-frames events=82 max=84 total=3743
+== Davey: 279
+   davey events=279 max=2324ms median=891ms
+== NativeLink: 21
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

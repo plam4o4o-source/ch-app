@@ -1,0 +1,66 @@
+MOTION want-first-light: motion +1.73 … +5.67 s after the tap (3.93 s, 13 changed frames of 255; largest change 21.8 % of the screen; CONFETTI-LIKE (8 frames with ≥ 12 scattered cells, max 118)); picks [('25', '+2.70s'), ('mid', '+3.70s'), ('75', '+4.67s'), ('end', '+6.07s'), ('at0.5', '+2.23s'), ('at1.0', '+2.73s'), ('at1.5', '+3.23s'), ('at2.0', '+3.73s'), ('at2.5', '+4.23s')]
+OWNER phone-light/08-want-first-confetti.jpg ← want-first-light-at1.5
+B6-light TOUCH-THROUGH: Back tapped ~0.9 s after „Искам да прочета“ (during the confetti) → the book page CLOSED — the tap went through the confetti
+MOTION want-again-light: motion +1.70 … +3.30 s after the tap (1.60 s, 8 changed frames of 221; largest change 12.5 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 34)); picks [('25', '+2.10s'), ('mid', '+2.50s'), ('75', '+2.90s'), ('end', '+3.70s'), ('at0.5', '+2.20s'), ('at1.0', '+2.70s')]
+OWNER phone-light/09-want-shelf.jpg ← want-again-light-mid
+MOTION leaf-home-light: motion +2.67 … +4.17 s after the tap (1.50 s, 6 changed frames of 428; largest change 83.5 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 126)); picks [('25', '+3.03s'), ('mid', '+3.40s'), ('75', '+3.77s'), ('end', '+4.57s'), ('at5', '+7.67s'), ('at6', '+8.67s'), ('at7', '+9.67s'), ('at8', '+10.67s'), ('at9', '+11.67s')]
+OWNER phone-light/04-leaf-home.jpg ← leaf-home-light-at7
+MOTION book-news-light: motion +1.47 … +7.90 s after the tap (6.43 s, 26 changed frames of 252; largest change 24.3 % of the screen; CONFETTI-LIKE (18 frames with ≥ 12 scattered cells, max 105)); picks [('25', '+3.07s'), ('mid', '+4.67s'), ('75', '+6.27s'), ('end', '+8.07s')]
+OWNER phone-light/03-book-news.jpg ← book-news-light-mid
+MOTION book-catalogue-light: motion +1.47 … +7.97 s after the tap (6.50 s, 28 changed frames of 249; largest change 25.6 % of the screen; CONFETTI-LIKE (19 frames with ≥ 12 scattered cells, max 111)); picks [('25', '+3.07s'), ('mid', '+4.70s'), ('75', '+6.33s'), ('end', '+7.97s')]
+OWNER phone-light/02-book-catalogue.jpg ← book-catalogue-light-mid
+MOTION photo-develop-gallery-light: motion +1.40 … +7.90 s after the tap (6.50 s, 24 changed frames of 250; largest change 22.4 % of the screen; CONFETTI-LIKE (18 frames with ≥ 12 scattered cells, max 113)); picks [('25', '+3.00s'), ('mid', '+4.63s'), ('75', '+6.27s'), ('end', '+8.00s')]
+OWNER phone-light/14-photo-develop-gallery.jpg ← photo-develop-gallery-light-mid
+MOTION refresh-home-light: motion +1.40 … +5.07 s after the tap (3.67 s, 18 changed frames of 256; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+2.30s'), ('mid', '+3.23s'), ('75', '+4.13s'), ('end', '+5.47s')]
+OWNER phone-light/01-refresh-home.jpg ← refresh-home-light-mid
+MOTION refresh-catalog-light: motion +1.63 … +4.63 s after the tap (3.00 s, 12 changed frames of 256; largest change 0.6 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+2.37s'), ('mid', '+3.13s'), ('75', '+3.87s'), ('end', '+5.03s')]
+MOTION refresh-news-light: NO CHANGE after the tap (max 2 px)
+MOTION refresh-events-light: motion +1.40 … +5.33 s after the tap (3.93 s, 20 changed frames of 256; largest change 0.5 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 8)); picks [('25', '+2.37s'), ('mid', '+3.33s'), ('75', '+4.33s'), ('end', '+5.73s')]
+MOTION refresh-gallery-light: motion +0.43 … +6.80 s after the tap (6.37 s, 23 changed frames of 241; largest change 1.3 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 74)); picks [('25', '+2.00s'), ('mid', '+3.60s'), ('75', '+5.20s'), ('end', '+7.20s')]
+MOTION refresh-about-light: motion +1.10 … +6.13 s after the tap (5.03 s, 21 changed frames of 249; largest change 0.9 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+2.33s'), ('mid', '+3.60s'), ('75', '+4.87s'), ('end', '+6.53s')]
+MOTION leaf-village-light: motion +1.33 … +4.37 s after the tap (3.03 s, 16 changed frames of 250; largest change 28.6 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 105)); picks [('25', '+2.07s'), ('mid', '+2.83s'), ('75', '+3.60s'), ('end', '+4.77s')]
+OWNER phone-light/05-leaf-village.jpg ← leaf-village-light-end
+MOTION ensemble-light: motion +1.60 … +3.90 s after the tap (2.30 s, 12 changed frames of 277; largest change 55.6 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 121)); picks [('25', '+2.17s'), ('mid', '+2.73s'), ('75', '+3.30s'), ('end', '+4.30s')]
+OWNER phone-light/06-ensemble.jpg ← ensemble-light-end
+MOTION owl-messages-light: motion +1.33 … +3.80 s after the tap (2.47 s, 12 changed frames of 217; largest change 12.9 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 108)); picks [('25', '+1.93s'), ('mid', '+2.53s'), ('75', '+3.17s'), ('end', '+4.20s')]
+OWNER phone-light/07-owl-messages.jpg ← owl-messages-light-end
+MOTION lamp-on-light: motion +1.53 … +5.13 s after the tap (3.60 s, 14 changed frames of 187; largest change 91.6 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 126)); picks [('25', '+2.43s'), ('mid', '+3.33s'), ('75', '+4.23s'), ('end', '+5.53s')]
+OWNER phone-light/10-lamp-on.jpg ← lamp-on-light-mid
+MOTION lamp-off-light: motion +1.60 … +1.60 s after the tap (0.00 s, 1 changed frames of 188; largest change 84.8 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 120)); picks [('25', '+1.60s'), ('mid', '+1.60s'), ('75', '+1.60s'), ('end', '+2.00s')]
+OWNER phone-light/10b-lamp-off.jpg ← lamp-off-light-mid
+MOTION scan-open-light: motion +1.37 … +8.90 s after the tap (7.53 s, 31 changed frames of 283; largest change 50.8 % of the screen; CONFETTI-LIKE (7 frames with ≥ 12 scattered cells, max 120)); picks [('25', '+3.23s'), ('mid', '+5.13s'), ('75', '+7.00s'), ('end', '+9.10s')]
+OWNER phone-light/11-scan-beam.jpg ← scan-open-light-mid
+MOTION scan-success-light: motion +0.10 … +1.60 s after the tap (1.50 s, 4 changed frames of 222; largest change 20.5 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 91)); picks [('25', '+0.47s'), ('mid', '+0.83s'), ('75', '+1.20s'), ('end', '+2.00s'), ('at0.4', '+0.50s'), ('at0.8', '+0.90s')]
+OWNER phone-light/12-scan-success.jpg ← scan-success-light-end
+MOTION photo-develop-donate-light: motion +1.83 … +4.17 s after the tap (2.33 s, 12 changed frames of 281; largest change 23.6 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 113)); picks [('25', '+2.40s'), ('mid', '+3.00s'), ('75', '+3.57s'), ('end', '+4.57s')]
+OWNER phone-light/15-photo-develop-donate.jpg ← photo-develop-donate-light-end
+B9-light donate: front app; photo SHOWN; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" content-desc="Снимка 1" content-desc="Премахни сн
+B9-light consent [CHECKSTATE 'Съгласен': checked=true (node itself/ancestor, clickable=true)]; „Изпрати“ @ 580 2116 enabled enabled="true"
+MOTION envelope-donate-light: motion +1.77 … +1.90 s after the tap (0.13 s, 2 changed frames of 361; largest change 1.2 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 0)); picks [('25', '+1.80s'), ('mid', '+1.83s'), ('75', '+1.83s'), ('end', '+2.30s')]
+OWNER phone-light/13-envelope-donate.jpg ← envelope-donate-light-mid
+B9-light after „Изпрати“: the window in front 3 s after the tap [com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher] (closed with Back); now front app; „Писмото е готово“ SHOWN; text="ЗА СНИМКИТЕ" text="Кой е на снимката" text="Кога (приблизително)" text="Къде" text="ВРЪЗКА С ТЕБ" text="Твоето име и телефон (по желание)" text="Съгласен/съгласна съм читалището да покаже с
+B9-light: FATAL(any process)=0 of the app=0 ANR=0
+MOTION festive-christmas-light: motion +0.00 … +1.33 s after the tap (1.33 s, 7 changed frames of 606; largest change 6.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+0.33s'), ('mid', '+0.63s'), ('75', '+0.97s'), ('end', '+1.73s'), ('at4', '+4.00s'), ('at5', '+5.00s'), ('at6', '+6.00s'), ('at7', '+7.00s'), ('at8', '+8.00s'), ('at9', '+9.00s'), ('at10', '
+OWNER phone-light/16-festive-christmas.jpg ← festive-christmas-light-at9
+MOTION festive-new-year-light: motion +0.37 … +4.73 s after the tap (4.37 s, 17 changed frames of 612; largest change 83.4 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.43s'), ('mid', '+2.53s'), ('75', '+3.63s'), ('end', '+5.13s'), ('at4', '+4.37s'), ('at5', '+5.37s'), ('at6', '+6.37s'), ('at7', '+7.37s'), ('at8', '+8.37s'), ('at9', '+9.37s'), ('a
+OWNER phone-light/16-festive-new-year.jpg ← festive-new-year-light-at9
+MOTION festive-martenitsa-light: motion +0.07 … +3.67 s after the tap (3.60 s, 18 changed frames of 605; largest change 87.9 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+0.97s'), ('mid', '+1.87s'), ('75', '+2.77s'), ('end', '+4.07s'), ('at4', '+4.07s'), ('at5', '+5.07s'), ('at6', '+6.07s'), ('at7', '+7.07s'), ('at8', '+8.07s'), ('at9', '+9.07s'), (
+OWNER phone-light/16-festive-martenitsa.jpg ← festive-martenitsa-light-at9
+MOTION festive-easter-light: motion +0.33 … +1.13 s after the tap (0.80 s, 6 changed frames of 602; largest change 6.7 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 4)); picks [('25', '+0.53s'), ('mid', '+0.73s'), ('75', '+0.93s'), ('end', '+1.53s'), ('at4', '+4.33s'), ('at5', '+5.33s'), ('at6', '+6.33s'), ('at7', '+7.33s'), ('at8', '+8.33s'), ('at9', '+9.33s'), ('at10', '+10
+OWNER phone-light/16-festive-easter.jpg ← festive-easter-light-at9
+MOTION festive-may24-light: motion +0.07 … +4.37 s after the tap (4.30 s, 20 changed frames of 607; largest change 83.3 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+1.13s'), ('mid', '+2.20s'), ('75', '+3.27s'), ('end', '+4.77s'), ('at4', '+4.07s'), ('at5', '+5.07s'), ('at6', '+6.07s'), ('at7', '+7.07s'), ('at8', '+8.07s'), ('at9', '+9.07s'), ('at10
+OWNER phone-light/16-festive-may24.jpg ← festive-may24-light-at9
+MOTION refresh-home-nightdark: motion +0.43 … +4.70 s after the tap (4.27 s, 17 changed frames of 246; largest change 0.4 % of the screen; no scattered motion (0 frames with ≥ 12 cells, max 3)); picks [('25', '+1.47s'), ('mid', '+2.53s'), ('75', '+3.63s'), ('end', '+5.10s')]
+OWNER phone-night-dark/01-refresh-home.jpg ← refresh-home-nightdark-mid
+MOTION lamp-off-nightdark: motion +1.50 … +4.60 s after the tap (3.10 s, 13 changed frames of 187; largest change 82.3 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.27s'), ('mid', '+3.03s'), ('75', '+3.80s'), ('end', '+5.00s')]
+OWNER phone-night-dark/10b-lamp-off.jpg ← lamp-off-nightdark-mid
+MOTION lamp-on-nightdark: motion +1.50 … +4.73 s after the tap (3.23 s, 16 changed frames of 188; largest change 99.1 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.30s'), ('mid', '+3.10s'), ('75', '+3.90s'), ('end', '+5.13s')]
+OWNER phone-night-dark/10-lamp-on.jpg ← lamp-on-nightdark-mid
+MOTION ensemble-nightdark: motion +1.50 … +4.23 s after the tap (2.73 s, 13 changed frames of 281; largest change 53.2 % of the screen; CONFETTI-LIKE (10 frames with ≥ 12 scattered cells, max 117)); picks [('25', '+2.17s'), ('mid', '+2.83s'), ('75', '+3.53s'), ('end', '+4.63s')]
+OWNER phone-night-dark/06-ensemble.jpg ← ensemble-nightdark-end
+MOTION owl-messages-nightdark: motion +1.30 … +4.17 s after the tap (2.87 s, 13 changed frames of 219; largest change 48.0 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 126)); picks [('25', '+2.00s'), ('mid', '+2.73s'), ('75', '+3.43s'), ('end', '+4.57s')]
+OWNER phone-night-dark/07-owl-messages.jpg ← owl-messages-nightdark-end
+MOTION festive-christmas-nightdark: motion +0.44 … +3.54 s after the tap (3.10 s, 12 changed frames of 605; largest change 33.4 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 55)); picks [('25', '+1.20s'), ('mid', '+1.97s'), ('75', '+2.74s'), ('end', '+3.94s'), ('at4', '+4.44s'), ('at5', '+5.44s'), ('at6', '+6.44s'), ('at7', '+7.44s'), ('at8', '+8.44s'), ('at9', '+9.44s'), ('a
+OWNER phone-night-dark/16-festive-christmas.jpg ← festive-christmas-nightdark-at9
+MOTION festive-martenitsa-nightdark: motion +0.13 … +3.00 s after the tap (2.87 s, 12 changed frames of 599; largest change 30.6 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 55)); picks [('25', '+0.83s'), ('mid', '+1.53s'), ('75', '+2.27s'), ('end', '+3.40s'), ('at4', '+4.13s'), ('at5', '+5.13s'), ('at6', '+6.13s'), ('at7', '+7.13s'), ('at8', '+8.13s'), ('at9', '+9.13s')
+OWNER phone-night-dark/16-festive-martenitsa.jpg ← festive-martenitsa-nightdark-at9
