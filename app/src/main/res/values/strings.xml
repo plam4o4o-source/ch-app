@@ -373,6 +373,7 @@
     <string name="greeting_title_book_day">Честит Ден на книгата!</string>
     <string name="greeting_title_children_book">Ден на детската книга</string>
     <string name="greeting_title_children_day">Честит Ден на детето!</string>
+    <string name="greeting_title_chitalishte_birthday">Честит рожден ден, читалище!</string>
     <string name="greeting_title_christmas">Христос се роди!</string>
     <string name="greeting_title_christmas_eve">Весела Бъдни вечер!</string>
     <string name="greeting_title_dimitrovden">Честит Димитровден!</string>
@@ -406,6 +407,7 @@
     <string name="greeting_wish_book_day">Нека до вас винаги има хубава книга. Приятно четене!</string>
     <string name="greeting_wish_children_book">Нека всяко дете открие книга, която да обикне. Приятно четене!</string>
     <string name="greeting_wish_children_day">Усмивки, игри, приказки и много обич за всички деца!</string>
+    <string name="greeting_wish_chitalishte_birthday">От 17 декември 1922 г. — читалището на Яворец. За още много години с книги, песни и хора!</string>
     <string name="greeting_wish_christmas">Честито Рождество Христово! Мир, здраве и радост за вас и близките ви.</string>
     <string name="greeting_wish_christmas_eve">Нека трапезата е богата, а домът — топъл и пълен с обич.</string>
     <string name="greeting_wish_dimitrovden">Здраве и берекет! Нека есента е щедра, а зимата — мека и спокойна.</string>
@@ -773,6 +775,8 @@
     <string name="occ_children_book_title">Ден на детската книга</string>
     <string name="occ_children_day_text">Усмивки, игри и книжки за всички деца!</string>
     <string name="occ_children_day_title">Честит Ден на детето!</string>
+    <string name="occ_chitalishte_birthday_text">Днес читалището в Яворец навършва %1$d години — от 17 декември 1922 г. Благодарим ти, че си част от него!</string>
+    <string name="occ_chitalishte_birthday_title">Честит рожден ден, читалище!</string>
     <string name="occ_christmas_eve_text">Нека трапезата е богата, а домът — топъл. Весели празници!</string>
     <string name="occ_christmas_eve_title">Бъдни вечер</string>
     <string name="occ_christmas_text">Весела Коледа на всички от читалището!</string>

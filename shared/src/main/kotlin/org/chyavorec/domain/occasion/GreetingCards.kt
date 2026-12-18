@@ -18,7 +18,7 @@ object GreetingCards {
         "unification", "independence", "easter", "christmas_eve", "christmas", "levski_birth", "enlighteners",
         "children_book", "book_day", "children_day", "jordan", "babinden", "trifon", "baba_marta", "lazarovden",
         "tsvetnitsa", "forgiveness", "ascension", "enyovden", "ilinden", "assumption", "dimitrovden", "nikulden",
-        "ignazhden", HolidayCalendar.NAMEDAY_ID,
+        "ignazhden", HolidayCalendar.NAMEDAY_ID, ChitalishteBirthday.ID,
     )
 
     /** Има ли за днешната украса [decor] картичка (весел повод с текст; празниците от сайта — с техния текст). */

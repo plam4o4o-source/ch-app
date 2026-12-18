@@ -11,7 +11,7 @@ import java.time.MonthDay
 /**
  * Кой празник, сезон или обичай се пада на дадена дата и как се украсява денят.
  *
- * Важност (по-високото печели): паметни дни 100 → Великден 90 → 24 май 85 →
+ * Важност (по-високото печели): паметни дни 100 → Великден 90 → 24 май и рожденият ден на читалището 85 →
  * официални празници 80 → празници от сайта 75 → дни на книгата 60 → народни
  * празници 50 → имен ден 45 → начало на сезон 40 → периоди без поздрав (мартеничка,
  * яйца, сняг, листа, цветчета) 10–21.
@@ -35,6 +35,7 @@ object HolidayCalendar {
     fun occasionsOn(date: LocalDate, site: List<SiteOccasion> = emptyList()): List<Occasion> {
         val list = ArrayList<Occasion>()
         fixed(date, list)
+        birthday(date, list)
         easterCycle(date, list)
         seasons(date, list)
         periods(date, list)
@@ -134,6 +135,15 @@ object HolidayCalendar {
             }
             else -> Unit
         }
+    }
+
+    /**
+     * Рожденият ден на читалището ([ChitalishteBirthday]): поздрав с годините, без орнамент
+     * (анимацията е в самия поздрав) — по-важен от народните празници и имения ден.
+     */
+    private fun birthday(date: LocalDate, out: MutableList<Occasion>) {
+        val years = ChitalishteBirthday.yearsOn(date) ?: return
+        out += Occasion(ChitalishteBirthday.ID, CULTURE, years = years)
     }
 
     private fun easterCycle(date: LocalDate, out: MutableList<Occasion>) {

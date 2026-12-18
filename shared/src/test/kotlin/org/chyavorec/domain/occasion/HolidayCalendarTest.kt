@@ -145,6 +145,22 @@ class HolidayCalendarTest {
         assertEquals(E.NONE, on(2, 29, 2028))
     }
 
+    @Test fun chitalishteBirthdayOnlyOnTheDayWithTheYears() {
+        val day = decor(2026, 12, 17)
+        assertEquals(ChitalishteBirthday.ID, day.greeting?.id)
+        assertEquals(104, day.greeting?.years)
+        // Без собствен орнамент (анимацията е в поздрава); снегът на декември остава.
+        assertEquals(O.NONE, day.ornament)
+        assertEquals(E.SNOW, day.effect)
+        assertEquals(105, decor(2027, 12, 17).greeting?.years)
+        for (other in listOf(decor(2026, 12, 16), decor(2026, 12, 18))) {
+            assertTrue(other.greeting?.id != ChitalishteBirthday.ID)
+        }
+        assertEquals(104, ChitalishteBirthday.yearsOn(LocalDate.of(2026, 12, 17)))
+        assertNull(ChitalishteBirthday.yearsOn(LocalDate.of(2026, 12, 18)))
+        assertNull(ChitalishteBirthday.yearsOn(LocalDate.of(1922, 12, 17)))
+    }
+
     @Test fun everyGreetingIdIsKnown() {
         val ids = HashSet<String>()
         var d = LocalDate.of(2024, 1, 1)
@@ -231,6 +247,8 @@ class HolidayCalendarTest {
             "enyovden", "ilinden", "assumption", "dimitrovden", "nikulden", "ignazhden",
             // Чистият имен ден — текстовете са от имената (nameday_* в приложението).
             "nameday",
+            // Рожденият ден на читалището (17 декември) — текстът е с броя на годините.
+            "chitalishte_birthday",
         )
     }
 }

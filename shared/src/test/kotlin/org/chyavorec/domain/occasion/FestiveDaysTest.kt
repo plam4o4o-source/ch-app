@@ -1,9 +1,11 @@
 package org.chyavorec.domain.occasion
 
+import org.chyavorec.core.OrthodoxEaster
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class FestiveDaysTest {
     private fun d(y: Int, m: Int, day: Int) = LocalDate.of(y, m, day)
@@ -14,6 +16,11 @@ class FestiveDaysTest {
             assertEquals(FestiveDay.MARTENITSA, FestiveDays.of(d(y, 3, 1)))
             assertEquals(FestiveDay.LETTERS, FestiveDays.of(d(y, 5, 24)))
             assertEquals(FestiveDay.CHRISTMAS_STAR, FestiveDays.of(d(y, 12, 25)))
+            assertEquals(FestiveDay.LIBERATION, FestiveDays.of(d(y, 3, 3)))
+            assertEquals(FestiveDay.ENYOVDEN, FestiveDays.of(d(y, 6, 24)))
+            assertEquals(FestiveDay.ENLIGHTENERS, FestiveDays.of(d(y, 11, 1)))
+            assertEquals(FestiveDay.NIKULDEN, FestiveDays.of(d(y, 12, 6)))
+            if (OrthodoxEaster.of(y) != d(y, 5, 6)) assertEquals(FestiveDay.GERGYOVDEN, FestiveDays.of(d(y, 5, 6)))
             // Денят преди и след — нищо (мартеницата като орнамент е целия март, анимацията — не).
             assertNull(FestiveDays.of(d(y, 1, 2)))
             assertNull(FestiveDays.of(d(y - 1, 12, 31)))
@@ -23,6 +30,10 @@ class FestiveDaysTest {
             assertNull(FestiveDays.of(d(y, 5, 25)))
             assertNull(FestiveDays.of(d(y, 12, 24)))
             assertNull(FestiveDays.of(d(y, 12, 26)))
+            assertNull(FestiveDays.of(d(y, 3, 4)))
+            assertNull(FestiveDays.of(d(y, 6, 23)))
+            assertNull(FestiveDays.of(d(y, 10, 31)))
+            assertNull(FestiveDays.of(d(y, 12, 7)))
         }
     }
 
@@ -40,7 +51,8 @@ class FestiveDaysTest {
         for ((_, day) in easter) {
             assertEquals(FestiveDay.EASTER_EGG, FestiveDays.of(day), "$day")
             assertNull(FestiveDays.of(day.minusDays(1)), "Велика събота $day")
-            assertNull(FestiveDays.of(day.plusDays(1)), "Велики понеделник $day")
+            // Велики понеделник — без великденска анимация (6 май 2024 е и Гергьовден — тогава неговата).
+            assertTrue(FestiveDays.of(day.plusDays(1)) != FestiveDay.EASTER_EGG, "Велики понеделник $day")
         }
         // Западният Великден 2026 (5 април) не е празник тук.
         assertNull(FestiveDays.of(d(2026, 4, 5)))
@@ -48,7 +60,33 @@ class FestiveDaysTest {
 
     @Test fun ordinaryDays() {
         assertNull(FestiveDays.of(d(2026, 12, 18)))
-        assertNull(FestiveDays.of(d(2026, 3, 3)))
-        assertNull(FestiveDays.of(d(2026, 11, 1)))
+        assertNull(FestiveDays.of(d(2026, 3, 2)))
+        assertNull(FestiveDays.of(d(2026, 11, 2)))
+        // Рожденият ден на читалището е с анимация в самия поздрав, не до името.
+        assertNull(FestiveDays.of(d(2026, 12, 17)))
+    }
+
+    @Test fun easterOnStGeorgesDayIsEaster() {
+        // Великден може да се падне на 6 май — тогава поздравът и орнаментът са великденските.
+        val years = (1990..2100).filter { OrthodoxEaster.of(it) == d(it, 5, 6) }
+        assertTrue(years.isNotEmpty())
+        for (y in years) {
+            assertEquals(FestiveDay.EASTER_EGG, FestiveDays.of(d(y, 5, 6)), "$y")
+            assertEquals(OccasionOrnament.EASTER_EGGS, HolidayCalendar.decorFor(d(y, 5, 6)).ornament, "$y")
+        }
+    }
+
+    @Test fun everyFestiveDayHasAnOrnamentInTheDecor() {
+        // Анимацията стои на мястото на орнамента — значи в деня ѝ украсата има орнамент.
+        var day = d(2026, 1, 1)
+        val seen = HashSet<FestiveDay>()
+        while (day.year < 2028) {
+            FestiveDays.of(day)?.let { f ->
+                seen += f
+                assertTrue(HolidayCalendar.decorFor(day).ornament != OccasionOrnament.NONE, "$day $f")
+            }
+            day = day.plusDays(1)
+        }
+        assertEquals(FestiveDay.entries.toSet(), seen)
     }
 }
