@@ -63,6 +63,9 @@ class DeepLinksTest {
         assertEquals(LinkTarget.Screen(Routes.NEWS, segment = Routes.SEGMENT_CALENDAR), target("events"))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.LOANS)), target("my/loans"))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.CARD)), target("my/card"))
+        // Членската карта на читалището и вносът (от напомнянето) — над картата, където е входът.
+        assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD)), target(DeepLinks.MEMBER_CARD))
+        assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD, Routes.MEMBER_DUES)), target(DeepLinks.MEMBER_DUES))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.HISTORY)), target("my/history"))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.LOGIN)), target("login"))
         assertEquals(LinkTarget.Screen(Routes.CATALOG), target("catalog"))

@@ -40,6 +40,7 @@ import org.chyavorec.app.data.local.FilePayloadCache
 import org.chyavorec.app.data.local.FileUnreadableSessionCounter
 import org.chyavorec.app.data.local.KeptDiary
 import org.chyavorec.app.data.local.RoomCatalogIndexStore
+import org.chyavorec.app.data.local.SecureMemberSessionStore
 import org.chyavorec.app.data.local.SecureSelfCardStore
 import org.chyavorec.app.data.local.SecureSessionStore
 import org.chyavorec.app.data.local.SettingsStore
@@ -76,6 +77,8 @@ import org.chyavorec.core.TrustedLinks
 import org.chyavorec.data.catalog.GitHubCatalogService
 import org.chyavorec.data.http.FileDownloader
 import org.chyavorec.data.http.HttpFetcher
+import org.chyavorec.data.members.MemberCardClient
+import org.chyavorec.data.members.MemberCardRepository
 import org.chyavorec.data.invlib.RemoteInvLibClient
 import org.chyavorec.data.invlib.UnavailableInvLibServices
 import org.chyavorec.app.ui.screens.quiz.QuizStore
@@ -328,6 +331,22 @@ class AppContainer(
     /** Отключени ли са личните екрани в този процес (до фонов режим над минута или угаснал екран). */
     val personalUnlock by lazy { PersonalUnlock(android.os.SystemClock::elapsedRealtime) }
     val selfCardRepository by lazy { SelfCardRepository(SecureSelfCardStore(File(context.noBackupFilesDir, "secure/card.bin"), cipher)) }
+
+    /**
+     * Електронната членска карта на ЧИТАЛИЩЕТО (не читателската карта): отделен вход с членски
+     * номер и ПИН към моста в сайта (`/api/members/yavorec/v1/…`). Без HTTP кеш (отговорите са
+     * лични); сесията — в свой шифрован файл, картата и вносът — в свой шифрован кеш (без QR кода).
+     */
+    private val membersHttp by lazy { HttpFetcher(okHttp.newBuilder().cache(null).build(), userAgent) }
+    val memberCache: PayloadCache by lazy { FilePayloadCache(File(context.noBackupFilesDir, "cache/member"), cipher) }
+    val memberCardRepository by lazy {
+        MemberCardRepository(
+            MemberCardClient(membersHttp, "${config.siteBaseUrl.trimEnd('/')}/api/members/yavorec"),
+            SecureMemberSessionStore(File(context.noBackupFilesDir, "secure/member-session.bin"), cipher),
+            clock,
+            memberCache,
+        )
+    }
 
     val messagesRepository by lazy { MessagesRepository(siteService, publicCache, clock) }
     /** Лични съобщения от библиотеката — в шифрования читателски кеш (изтрива се при изход). */

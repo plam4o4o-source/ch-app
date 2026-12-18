@@ -39,6 +39,9 @@ object Routes {
     /** „Искам да прочета“ — списъкът само на устройството. */
     const val WANT_TO_READ = "want-to-read"
     const val MEMBERSHIP = "membership"
+    /** Електронната членска карта на читалището (отделна от читателската) и членският внос. */
+    const val MEMBER_CARD = "my/member"
+    const val MEMBER_DUES = "my/member/dues"
     /** „Стани член“ — заявлението за членство (както chyavorec.org/chlenstvo). */
     const val JOIN = "join"
     const val NOTIFICATIONS = "notifications"

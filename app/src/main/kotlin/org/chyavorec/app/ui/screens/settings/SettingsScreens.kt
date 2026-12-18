@@ -694,7 +694,7 @@ internal fun <T> ChoiceDialog(
 private val ChoiceDialogPadding = 24.dp
 
 /** Каналите, които се управляват от превключвателите на [NotificationSettingsScreen]. */
-private val settingsChannels = listOf(Channel.LOANS, Channel.EVENTS, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT, Channel.NEWS, Channel.LIBRARY, Channel.DIGEST)
+private val settingsChannels = listOf(Channel.LOANS, Channel.EVENTS, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT, Channel.NEWS, Channel.LIBRARY, Channel.DIGEST, Channel.MEMBER_DUES)
 
 @Composable
 fun NotificationSettingsScreen(onBack: () -> Unit) {
@@ -757,6 +757,10 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 s.notifyLoans,
             ) { enable(it, { v -> c.settings.setNotifyLoans(v) }) }
             SwitchItem(stringResource(R.string.channel_library), stringResource(R.string.notifications_library_desc), s.notifyLibrary) { enable(it, { v -> c.settings.setNotifyLibrary(v) }) }
+            // Членският внос на читалището — през декември, само за член с вход в „Членска карта“.
+            SwitchItem(stringResource(R.string.channel_member_dues), stringResource(R.string.notifications_member_dues_desc), s.notifyMemberDues) {
+                enable(it, { v -> c.settings.setNotifyMemberDues(v) })
+            }
             // Седмичен преглед (изключен по подразбиране): разрешението за известия се иска чак при включването.
             val digestDepartments by produceState(emptyList<String>()) {
                 value = runCatching {

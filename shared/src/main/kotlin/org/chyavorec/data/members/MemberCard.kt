@@ -133,8 +133,9 @@ class MemberCardClient(private val http: HttpFetcher, baseUrl: String) {
             is Outcome.Failure -> r
             is Outcome.Success -> {
                 val reply = r.value
+                // 429 — колко да се чака (Retry-After, 5 опита за номер на 15 минути); 503 — мостът още не е включен.
                 if (!reply.isSuccessful) {
-                    Outcome.Failure(HttpFetcher.mapHttpError(reply.code, null, HttpFetcher.errorCode(reply.body)))
+                    Outcome.Failure(HttpFetcher.mapHttpError(reply.code, reply.retryAfter, HttpFetcher.errorCode(reply.body)))
                 } else decode(reply.body, serializer)
             }
         }
@@ -183,6 +184,9 @@ class MemberCardRepository(
         return when (val r = client.login(number, pin)) {
             is Outcome.Failure -> r
             is Outcome.Success -> {
+                // Нов вход (може и друг член на същия телефон) — без запазената карта на предишния.
+                cache?.remove(CARD_KEY)
+                cache?.remove(DUES_KEY)
                 save(r.value)
                 Outcome.Success(Unit)
             }
@@ -219,31 +223,36 @@ class MemberCardRepository(
     private suspend fun <T> authorized(call: suspend (String) -> Outcome<T>): Outcome<T> {
         var s = ensureLoaded() ?: return Outcome.Failure(AppError.Unauthorized)
         if (s.expiresAtMillis - EXPIRY_MARGIN_MS <= clock.now().toEpochMilli()) {
-            s = renew(s) ?: return Outcome.Failure(_lastRenewError ?: AppError.Unauthorized)
+            s = when (val r = renew(s)) {
+                is Outcome.Failure -> return r
+                is Outcome.Success -> r.value
+            }
         }
         val first = call(s.accessToken)
         if (first !is Outcome.Failure || first.error != AppError.Unauthorized) return first
-        val renewed = renew(s) ?: return Outcome.Failure(_lastRenewError ?: AppError.Unauthorized)
-        return call(renewed.accessToken)
+        return when (val r = renew(s)) {
+            is Outcome.Failure -> r
+            is Outcome.Success -> call(r.value.accessToken)
+        }
     }
 
-    @Volatile private var _lastRenewError: AppError? = null
-
-    /** Подновяване; при отказ (401) сесията се изтрива, при мрежова грешка остава. */
-    private suspend fun renew(old: MemberSession): MemberSession? = lock.withLock {
-        val current = _session.value
-        if (current != null && current.accessToken != old.accessToken) return@withLock current // друг вече я поднови
+    /**
+     * Подновяване. При отказ (401 — отписан член, оттеглено съгласие, нов ПИН) сесията и кешът се
+     * изтриват; при мрежова грешка или временна грешка на моста сесията остава (грешката се връща).
+     */
+    private suspend fun renew(old: MemberSession): Outcome<MemberSession> = lock.withLock {
+        val current = _session.value ?: return@withLock Outcome.Failure(AppError.Unauthorized) // междувременно изход
+        if (current.accessToken != old.accessToken) return@withLock Outcome.Success(current) // друг вече я поднови
         when (val r = client.refresh(old.refreshToken)) {
-            is Outcome.Success -> saveLocked(r.value)
+            is Outcome.Success -> Outcome.Success(saveLocked(r.value))
             is Outcome.Failure -> {
-                _lastRenewError = r.error
                 if (r.error == AppError.Unauthorized) {
                     store.clear()
                     _session.value = null
                     cache?.remove(CARD_KEY)
                     cache?.remove(DUES_KEY)
                 }
-                null
+                r
             }
         }
     }
@@ -271,10 +280,46 @@ class MemberCardRepository(
  * година не е платен — едно известие годишно (и още едно от 20 декември, ако пак не е платен).
  */
 object DuesReminder {
+    /** Второто напомняне — от този ден на декември. */
+    const val SECOND_FROM_DAY = 20
+
+    /**
+     * Най-много колко напомняния може да има към [today] (без данните за вноса): 0 извън декември,
+     * 1 до 19 декември, 2 от 20-ти. По него фоновата задача решава дали изобщо да пита моста.
+     */
+    fun stepFor(today: LocalDate): Int = when {
+        today.monthValue != 12 -> 0
+        today.dayOfMonth >= SECOND_FROM_DAY -> 2
+        else -> 1
+    }
+
     /** Кое напомняне (1 или 2) се дължи днес, или `null`. [sent] — колко напомняния вече са пратени за [MemberDues.year]. */
     fun due(dues: MemberDues, today: LocalDate, sent: Int): Int? {
-        if (dues.currentYearPaid || today.year != dues.year || today.monthValue != 12) return null
-        val step = if (today.dayOfMonth >= 20) 2 else 1
-        return if (sent < step) step else null
+        if (dues.currentYearPaid || today.year != dues.year) return null
+        val step = stepFor(today)
+        return if (step > 0 && sent < step) step else null
     }
+}
+
+/**
+ * Колко време е валиден QR кодът. Мостът казва до кога ([MemberQr.expiresAt], обикновено 5 минути);
+ * ако часовникът на телефона е разминат с този на моста (срокът е минал или е твърде далеч),
+ * се приема обичайният срок от получаването — така кодът не изчезва веднага, нито остава с часове.
+ */
+object MemberQrTiming {
+    const val DEFAULT_LIFETIME_MS = 5 * 60_000L
+    private const val MAX_LIFETIME_MS = 10 * 60_000L
+    /** Новият код се иска толкова преди изтичането на стария. */
+    const val RENEW_BEFORE_MS = 45_000L
+    private const val MIN_RENEW_AFTER_MS = 15_000L
+
+    fun lifetimeMillis(expiresAt: String, nowMillis: Long): Long {
+        val until = runCatching { java.time.Instant.parse(expiresAt).toEpochMilli() }.getOrNull() ?: return DEFAULT_LIFETIME_MS
+        val left = until - nowMillis
+        return if (left in 1..MAX_LIFETIME_MS) left else DEFAULT_LIFETIME_MS
+    }
+
+    /** След колко време от получаването да се поиска нов код (преди изтичането, но не веднага). */
+    fun renewAfterMillis(lifetimeMillis: Long): Long =
+        (lifetimeMillis - RENEW_BEFORE_MS).coerceAtLeast(minOf(MIN_RENEW_AFTER_MS, lifetimeMillis / 2))
 }

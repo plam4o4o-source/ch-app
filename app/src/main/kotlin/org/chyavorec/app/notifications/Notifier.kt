@@ -46,6 +46,8 @@ enum class Channel(val id: String, val nameRes: Int, val descRes: Int, val impor
     MESSAGES_IMPORTANT("messages_important", R.string.channel_messages_important, R.string.channel_messages_important_desc, NotificationManager.IMPORTANCE_HIGH, ChannelGroup.CENTRE),
     /** „Тази седмица в Яворец“ — тих седмичен преглед: без звук и вибрация. */
     DIGEST("digest", R.string.channel_digest, R.string.channel_digest_desc, NotificationManager.IMPORTANCE_LOW, ChannelGroup.CENTRE),
+    /** Членският внос на читалището — най-много две напомняния през декември ([MemberDuesStep]). */
+    MEMBER_DUES("member_dues", R.string.channel_member_dues, R.string.channel_member_dues_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
     UPDATES("updates", R.string.channel_updates, R.string.channel_updates_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.APP),
 }
 
@@ -59,6 +61,8 @@ object NotificationIds {
     const val NEWS = 500
     /** Седмичният преглед „Тази седмица в Яворец“ — най-много един; следващият подменя предишния. */
     const val DIGEST = 510
+    /** Напомнянето за членския внос — едно; второто (от 20 декември) подменя първото. */
+    const val MEMBER_DUES = 520
     const val UPDATE = 700
     /** Хода на изтеглянето на нова версия ([org.chyavorec.app.update.UpdateDownloadWorker]); резултатът е под [UPDATE]. */
     const val UPDATE_PROGRESS = 701

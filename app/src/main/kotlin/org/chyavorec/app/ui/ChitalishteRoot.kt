@@ -162,6 +162,8 @@ import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.navigation.KeyCommand
 import org.chyavorec.app.ui.navigation.ListDetail
 import org.chyavorec.app.ui.navigation.LinkTarget
+import org.chyavorec.app.ui.screens.member.MemberCardScreen
+import org.chyavorec.app.ui.screens.member.MemberDuesScreen
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.navigation.TopTab
 import org.chyavorec.app.ui.navigation.navigateTab
@@ -273,7 +275,10 @@ fun ChitalishteRoot(
 private val topLevelRoutes = TopTab.entries.map { it.route }.toSet()
 
 /** Екраните зад „Искай отключване за личните екрани“ (виж UnlockGate). */
-private val personalRoutes = setOf(Routes.CARD, Routes.CARD_FULL, Routes.LOANS, Routes.HISTORY, Routes.YEAR, Routes.MESSAGES, Routes.MESSAGE)
+private val personalRoutes = setOf(
+    Routes.CARD, Routes.CARD_FULL, Routes.LOANS, Routes.HISTORY, Routes.YEAR, Routes.MESSAGES, Routes.MESSAGE,
+    Routes.MEMBER_CARD, Routes.MEMBER_DUES,
+)
 
 /** Най-едрият мащаб на шрифта: нелинейните таблици на Android стигат до 2×, над него заглавията „избухват“. */
 internal const val MAX_FONT_SCALE = 2f
@@ -857,6 +862,13 @@ private fun AppNavHost(
             ListDetailPane(it.savedStateHandle, navigateNow, detail = { r, close -> PaneDetail(r, close, navigate, openLink) }) {
                 org.chyavorec.app.ui.screens.my.WantToReadScreen(back, navigate)
             }
+        }
+        screen(Routes.MEMBER_CARD) {
+            UnlockGate(leavePersonal) { MemberCardScreen(back, onOpenDues = { navigate(Routes.MEMBER_DUES) }) }
+        }
+        screen(Routes.MEMBER_DUES) {
+            // Без вход (сесията е приключила) — назад към картата, където е входът.
+            UnlockGate(leavePersonal) { MemberDuesScreen(back, onSignIn = { nav.popBackStack() }) }
         }
         screen(Routes.MEMBERSHIP) { MembershipScreen(back, onLogin = { nav.navigate(Routes.LOGIN) }, onJoin = { navigate(Routes.JOIN) }) }
         screen(Routes.NOTIFICATIONS) { NotificationSettingsScreen(back) }

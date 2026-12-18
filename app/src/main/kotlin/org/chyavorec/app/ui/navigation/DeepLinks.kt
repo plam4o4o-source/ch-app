@@ -36,6 +36,9 @@ object DeepLinks {
     const val MESSAGES = "messages"
     const val UPDATE = "update"
     const val WANT_TO_READ = "my/want-to-read"
+    /** Електронната членска карта на читалището и „Членски внос“ (напомнянето през декември). */
+    const val MEMBER_CARD = "my/member-card"
+    const val MEMBER_DUES = "my/member-dues"
     /** „Извези шевица“ — само за закачен пряк път ([LaunchIntents.ACTION_PIN]). */
     const val EMBROIDERY = "embroidery"
     /** „Дари спомен“ — снимки, споделени към приложението от галерията (виж DonateIntake). */
@@ -78,6 +81,9 @@ object DeepLinks {
             link == "login" -> LinkTarget.Screen(Routes.MY, listOf(Routes.LOGIN))
             link == "my/loans" -> LinkTarget.Screen(Routes.MY, listOf(Routes.LOANS))
             link == "my/card" -> LinkTarget.Screen(Routes.MY, listOf(Routes.CARD))
+            link == MEMBER_CARD -> LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD))
+            // Напомнянето за вноса: „Членски внос“ над картата („Назад“ — към нея, там е и входът).
+            link == MEMBER_DUES -> LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD, Routes.MEMBER_DUES))
             link == "my/history" -> LinkTarget.Screen(Routes.MY, listOf(Routes.HISTORY))
             link == WANT_TO_READ -> LinkTarget.Screen(Routes.MY, listOf(Routes.WANT_TO_READ))
             link == "catalog" -> LinkTarget.Screen(Routes.CATALOG)
