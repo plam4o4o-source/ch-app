@@ -1,19 +1,17 @@
 A11Y fn/tab-home: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Всички' 76x35dp
-A11Y fn/tab-home-2: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Фолклорен състав при читалищет' 135x37dp
+A11Y fn/tab-home-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/tab-catalog: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/tab-catalog-2: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
-   MISSING: View@[0,471][1001,577]
+   MISSING: View@[0,471][1001,558]
    SMALL: 'Подреждане: Най-подходящи Най-' 167x24dp; 'Филтри' 92x24dp; 'Полица' 86x24dp
 A11Y fn/tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Известия' 379x24dp
-A11Y fn/tab-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/tab-my-2: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/tab-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Запази: Ден на четенето 2026 –' 48x45dp
-A11Y fn/tab-news-2: targets=20 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4
-   MISSING: View@[913,2037][1039,2082]
-   SMALL: 'Всички' 83x24dp; 'Запазени' 118x24dp; 'Събитие' 100x24dp; '' 48x17dp
+A11Y fn/tab-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3
+   SMALL: 'Всички' 83x24dp; 'Запазени' 118x24dp; 'Събитие' 100x24dp
 A11Y fn/tab-more: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/tab-more-2: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    MISSING: View@[42,231][1038,245]
@@ -41,12 +39,12 @@ A11Y fn/b-21-grouped-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=
 A11Y fn/e-01-list: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    MISSING: View@[1045,390][1080,516]
    SMALL: '2 Блага Димитрова 105 г. от ро' 379x35dp
-A11Y fn/e-02-list-2: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   MISSING: View@[1045,222][1080,348]
-   SMALL: '20 НД Традиционен народен обич' 379x41dp
-A11Y fn/e-03-list-3: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4
-   MISSING: View@[1045,222][1080,348]
-   SMALL: 'Всички' 83x28dp; 'Библиотека' 123x28dp; 'Народен обичай' 151x28dp; 'ДЕК „Празник на пелина“ Участи' 379x24dp
+A11Y fn/e-02-list-2: targets=19 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5
+   MISSING: View@[1045,222][1080,348]; View@[42,2040][1038,2064]
+   SMALL: 'Всички' 83x28dp; 'Библиотека' 123x28dp; 'Народен обичай' 151x28dp; 'ПТ–СР Коледни тържества в чита' 379x24dp; '' 379x9dp
+A11Y fn/e-03-list-3: targets=19 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5
+   MISSING: View@[1045,222][1080,348]; View@[42,296][1038,359]
+   SMALL: 'Всички' 83x28dp; 'Библиотека' 123x28dp; 'Народен обичай' 151x28dp; '' 379x24dp; 'ДЕК Участие на фолклорната гру' 379x45dp
 A11Y fn/e-04-calendar: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/e-05-calendar-next: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/e-06-leaf: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
@@ -54,7 +52,7 @@ A11Y fn/e-07-leaf-2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/g-01-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=0
    SAME-LABEL: '6 снимки' x2
 A11Y fn/g-02-albums-scrolled: targets=9 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-   MISSING: View@[42,1938][524,2274]; View@[556,1938][1038,2274]
+   MISSING: View@[42,1994][524,2274]; View@[556,1994][1038,2274]
 A11Y fn/g-03-album: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/g-04-photo: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/g-05-photo-swiped: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
@@ -67,12 +65,12 @@ A11Y fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Сезонни украси' 379x17dp
-A11Y fn/m-06-settings-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Добави уиджета „Читалище Яворе' 379x20dp
 A11Y fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y fn/m-10-notifications: targets=9 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-   MISSING: View@[0,2243][1080,2274]
+A11Y fn/m-10-notifications: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y fn/m-11-about: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Отвори сайта' 158x37dp
 A11Y fn/m-12-messages: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

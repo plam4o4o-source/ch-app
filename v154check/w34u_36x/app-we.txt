@@ -1,27 +1,24 @@
-APP W/E lines (pids ['4198', '7507', '9663']): 256 in 26 groups
-      77  W/Codec2Client: query -- param skipped: index = #.
-      57  W/ColorUtils: expected specified color aspects (#:#:#:#)
+APP W/E lines (pids ['4203', '7692', '9769']): 247 in 23 groups
+      74  W/Codec2Client: query -- param skipped: index = #.
+      54  W/ColorUtils: expected specified color aspects (#:#:#:#)
       21  W/HWUI: Image decoding logging dropped!
-      20  E/MediaCodec: Media Quality Service not found.
-      20  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      20  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      19  E/MediaCodec: Media Quality Service not found.
+      19  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      19  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=le#@#
        3  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        3  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        3  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
        3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Unknown dataspace #
        3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       3  W/HWUI: Unknown dataspace #
-       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=le#@#f#a#
        3  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       3  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#c#f#
-       2  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#b#-#f#d-#d#-#d#d-#b#, generation=#)
-       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at n# b#.a(java.lang.Object, bi#, i#)(r#-map
+       2  W/AMessage: failed to deliver message as target handler # is gone.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=xg#@#a#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#f#db-#f-#-b#b#-#e#e#d#, generation=#)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object g#.t(java.lang.Object)
-       1  W/g.chyavorec.app: Weak pointer dereference blocked for # milliseconds.
-       1  W/AMessage: failed to deliver message as target handler # is gone.
-       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object li#.getValue()(r#-map-id
-       1  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void cl#.l()(r#-map-id-#caf#a#f#ee#a#bd#f
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=qe#@#b#e#
+       1  W/g.chyavorec.app: Missing inline cache for void d#.u()
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=xg#@#edb#ae

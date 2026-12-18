@@ -1,39 +1,34 @@
-app pids seen: ['10896']
+app pids seen: ['11038']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 4
-   skipped-frames events=4 max=47 total=148
-   12-18 20:49:31.274 10896 10896 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
-   12-18 20:49:32.725 10896 10896 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-   12-18 20:49:33.712 10896 10896 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-18 20:49:34.323 10896 10896 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-== Davey: 10
-   davey events=10 max=1605ms median=1010ms
-   12-18 20:49:31.456 10896 10904 I HWUI    : Davey! duration=1244ms; Flags=0, FrameTimelineVsyncId=63950, IntendedVsync=1058533340729, Vsync=1058783340719, InputEventId=0, HandleInputStart=1058791408425, AnimationStart=1058791409005, PerformT
-   12-18 20:49:32.565 10896 10952 I HWUI    : Davey! duration=1605ms; Flags=0, FrameTimelineVsyncId=63982, IntendedVsync=1058816674051, Vsync=1059600007353, InputEventId=0, HandleInputStart=1059611134785, AnimationStart=1059611135185, PerformT
-   12-18 20:49:32.799 10896 10952 I HWUI    : Davey! duration=1020ms; Flags=0, FrameTimelineVsyncId=64034, IntendedVsync=1059616674019, Vsync=1060016674003, InputEventId=0, HandleInputStart=1060031285921, AnimationStart=1060031286663, PerformT
-   12-18 20:49:34.239 10896 10952 I HWUI    : Davey! duration=1267ms; Flags=0, FrameTimelineVsyncId=64124, IntendedVsync=1061150007291, Vsync=1061300007285, InputEventId=0, HandleInputStart=1061320461673, AnimationStart=1061320462685, PerformT
-   12-18 20:49:34.720 10896 10952 I HWUI    : Davey! duration=1016ms; Flags=0, FrameTimelineVsyncId=64147, IntendedVsync=1061333340617, Vsync=1061433340613, InputEventId=0, HandleInputStart=1061443616072, AnimationStart=1061443616623, PerformT
-   12-18 20:49:34.776 10896 10952 I HWUI    : Davey! duration=1003ms; Flags=0, FrameTimelineVsyncId=64182, IntendedVsync=1061450007279, Vsync=1062033340589, InputEventId=0, HandleInputStart=1062052380772, AnimationStart=1062052381253, PerformT
-   12-18 20:49:35.061 10896 10905 I HWUI    : Davey! duration=880ms; Flags=0, FrameTimelineVsyncId=64266, IntendedVsync=1062066673921, Vsync=1062650007231, InputEventId=0, HandleInputStart=1062660548988, AnimationStart=1062660549359, PerformTr
-   12-18 20:49:38.849 10896 10906 I HWUI    : Davey! duration=705ms; Flags=0, FrameTimelineVsyncId=64570, IntendedVsync=1066233340421, Vsync=1066633340405, InputEventId=0, HandleInputStart=1066641037253, AnimationStart=1066641037494, PerformTr
-   12-18 20:49:54.211 10896 11060 I HWUI    : Davey! duration=730ms; Flags=0, FrameTimelineVsyncId=66047, IntendedVsync=1081816673131, Vsync=1082250006447, InputEventId=0, HandleInputStart=1082254803240, AnimationStart=1082254804031, PerformTr
-   12-18 20:50:13.125 10896 10943 I HWUI    : Davey! duration=741ms; Flags=0, FrameTimelineVsyncId=67616, IntendedVsync=1100700005709, Vsync=1101133339025, InputEventId=0, HandleInputStart=1101140094876, AnimationStart=1101140095437, PerformTr
+== Skipped: 2
+   skipped-frames events=2 max=38 total=72
+   12-18 22:36:49.048 11038 11038 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-18 22:36:51.080 11038 11038 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+== Davey: 7
+   davey events=7 max=1388ms median=908ms
+   12-18 22:36:49.339 11038 11079 I HWUI    : Davey! duration=1125ms; Flags=0, FrameTimelineVsyncId=66417, IntendedVsync=1049505402106, Vsync=1049772068762, InputEventId=0, HandleInputStart=1049786818602, AnimationStart=1049786819213, PerformT
+   12-18 22:36:49.479 11038 11046 I HWUI    : Davey! duration=841ms; Flags=0, FrameTimelineVsyncId=66455, IntendedVsync=1049805402094, Vsync=1050022068752, InputEventId=0, HandleInputStart=1050032728677, AnimationStart=1050032729178, PerformTr
+   12-18 22:36:49.868 11038 11046 I HWUI    : Davey! duration=802ms; Flags=0, FrameTimelineVsyncId=66538, IntendedVsync=1050622068728, Vsync=1051055402044, InputEventId=0, HandleInputStart=1051063799712, AnimationStart=1051063800333, PerformTr
+   12-18 22:36:51.052 11038 11046 I HWUI    : Davey! duration=1015ms; Flags=0, FrameTimelineVsyncId=66582, IntendedVsync=1051088735376, Vsync=1051405402030, InputEventId=0, HandleInputStart=1051411782869, AnimationStart=1051411783309, PerformT
+   12-18 22:36:51.116 11038 11048 I HWUI    : Davey! duration=844ms; Flags=0, FrameTimelineVsyncId=66649, IntendedVsync=1051422068696, Vsync=1051605402022, InputEventId=0, HandleInputStart=1051625400639, AnimationStart=1051625401581, PerformTr
+   12-18 22:36:51.653 11038 11079 I HWUI    : Davey! duration=908ms; Flags=0, FrameTimelineVsyncId=66689, IntendedVsync=1051638735354, Vsync=1051988735340, InputEventId=0, HandleInputStart=1052001038571, AnimationStart=1052001039373, PerformTr
+   12-18 22:36:52.178 11038 11088 I HWUI    : Davey! duration=1388ms; Flags=0, FrameTimelineVsyncId=66705, IntendedVsync=1052005402006, Vsync=1052638735314, InputEventId=0, HandleInputStart=1052644852143, AnimationStart=1052644852514, PerformT
 == NativeLink: 1
-   12-18 20:49:41.384 10896 11011 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:36:58.092 11038 11153 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 20:33:41.092  4126  4126 I PERFCHECK: w30c
-   12-18 20:34:36.228  4946  4946 I PERFCHECK: section: W. First launch and warm-up
-   12-18 20:35:15.054  5581  5581 I PERFCHECK: section: D1. On 1.2.53 devDebug: the demo reader „Тихомир Демо Читател“ signed in remember me, a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
-   12-18 20:38:20.942  7045  7045 I PERFCHECK: section: D2. adb install -r of the 1.2.54 devDebug, the first launch recorded an ordinary day: no name day, no celebration
-   12-18 20:38:21.027  7048  7048 I PERFCHECK: dupd
-   12-18 20:40:29.497  7705  7705 I PERFCHECK: section: D3. Data after the update: the bell, „Искам да прочета“, the palette
-   12-18 20:42:00.142  8312  8312 I PERFCHECK: section: D4. „Моите книги“ and „Прочетени книги“ after the update
-   12-18 20:42:46.790  8427  8427 I PERFCHECK: section: D5. A third book into „Искам да прочета“: no first-book confetti
-   12-18 20:43:21.733  8554  8554 I PERFCHECK: section: D6. The name day after the update: the device date → 4.01.2027 — the posy once; a restart — static; back to today — none
-   12-18 20:43:21.765  8559  8559 I PERFCHECK: section: R-nameday-upgraded. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
-   12-18 20:43:21.781  8562  8562 I PERFCHECK: nd-upgraded
-   12-18 20:47:34.895 10186 10186 I PERFCHECK: section: D7. Sign out diary kept and sign in again after the update
-   12-18 20:49:23.294 10873 10873 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 20:49:28.004 10887 10887 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 22:21:07.018  4098  4098 I PERFCHECK: w30c
+   12-18 22:22:04.287  4908  4908 I PERFCHECK: section: W. First launch and warm-up
+   12-18 22:22:43.013  5392  5392 I PERFCHECK: section: D1. On 1.2.53 devDebug: the demo reader „Тихомир Демо Читател“ signed in remember me, a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
+   12-18 22:25:49.908  6969  6969 I PERFCHECK: section: D2. adb install -r of the 1.2.54 devDebug, the first launch recorded an ordinary day: no name day, no celebration
+   12-18 22:25:49.970  6971  6971 I PERFCHECK: dupd
+   12-18 22:28:02.046  7614  7614 I PERFCHECK: section: D3. Data after the update: the bell, „Искам да прочета“, the palette
+   12-18 22:29:31.099  8227  8227 I PERFCHECK: section: D4. „Моите книги“ and „Прочетени книги“ after the update
+   12-18 22:30:16.013  8333  8333 I PERFCHECK: section: D5. A third book into „Искам да прочета“: no first-book confetti
+   12-18 22:30:50.947  8465  8465 I PERFCHECK: section: D6. The name day after the update: the device date → 4.01.2027 — the posy once; a restart — static; back to today — none
+   12-18 22:30:50.981  8470  8470 I PERFCHECK: section: R-nameday-upgraded. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
+   12-18 22:30:50.998  8473  8473 I PERFCHECK: nd-upgraded
+   12-18 22:34:54.049 10327 10327 I PERFCHECK: section: D7. Sign out diary kept and sign in again after the update
+   12-18 22:36:41.252 11014 11014 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 22:36:45.871 11029 11029 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

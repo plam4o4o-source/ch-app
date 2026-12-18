@@ -1,9 +1,9 @@
-part w34f_26; APK: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+part w34f_26; APK: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
 base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15700 MB RAM
 android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
-APK for this part: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+APK for this part: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
 installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
 app locale: 
 camera permission: 
@@ -13,64 +13,72 @@ DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 1718 ms
+first-install catalogue results after 1683 ms
 ## N0. The wave 34 screens on a phone (1.2.54, 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0); each screen turned to landscape and back
+## M-crawl. „Моето“ › „Читалището“ › „Членска карта“: the tile and the member sign-in screen
+MEMBER-crawl tile: section „Читалището“ ?; description [text="Вход с членски номер и ПИН"]
+ROT member-tile-crawl: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT member-tile-crawl: back (0): front app; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Доба; FATAL(any process)=0 of the app=0 ANR=0
+MEMBER-crawl sign-in screen: heading SHOWN; fields 2; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят 
+ROT member-signin-crawl: turned (0 → 1): front app; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалище
+ROT member-signin-crawl: back (0): front app; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската к; FATAL(any process)=0 of the app=0 ANR=0
+MEMBER-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## B-worm-crawl. The bookworm by „За теб“ on Home (the swipe that brings it into view recorded)
-WORM-crawl: „За теб“ after 5 swipes; HDR 'За теб': text 1580..1650 (h 70 px), next node top 1692 (gap 42 px)
-REC an-worm-home-crawl (dev): FRAMES: 17 recorded frames (0.00–3.85 s) → 78 frames at 20 fps
-MOTION worm-home-crawl: motion +1.40 … +3.20 s after the tap (1.80 s, 13 changed frames of 78; largest change 58.9 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.30s'), ('75', '+2.75s'), ('end', '+3.55s'), ('at0.8', '+2.20s'), ('at1.2', '+2.60s'), ('at1.8', '+3.20s'), ('at2.5', '+3.55s')]; sheet 22 frames
-WORM-crawl after: HDR 'За теб': text 1625..1695 (h 70 px), next node top 1737 (gap 42 px)
+WORM-crawl: „За теб“ after 5 swipes; HDR 'За теб': text 1592..1662 (h 70 px), next node top 1704 (gap 42 px)
+REC an-worm-home-crawl (dev): FRAMES: 17 recorded frames (0.00–2.63 s) → 54 frames at 20 fps
+MOTION worm-home-crawl: motion +0.10 … +1.90 s after the tap (1.80 s, 8 changed frames of 54; largest change 57.4 % of the screen); picks [('25', '+0.55s'), ('mid', '+1.00s'), ('75', '+1.45s'), ('end', '+2.30s'), ('at0.8', '+0.90s'), ('at1.2', '+1.30s'), ('at1.8', '+1.90s'), ('at2.5', '+2.35s')]; sheet 20 frames
+WORM-crawl after: HDR 'За теб': text 1501..1571 (h 70 px), next node top 1613 (gap 42 px)
 ROT worm-home-crawl: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
-ROT worm-home-crawl: back (0): front app; text="Из галерията" text="Всички снимки" content-desc="Снимка 1" text="Фотодокументална изложба" ; FATAL(any process)=0 of the app=0 ANR=0
+ROT worm-home-crawl: back (0): front app; content-desc="Снимка 1" text="Фотодокументална изложба" text="30 снимки" content-desc="Сградата на читалището в Яворец" ; FATAL(any process)=0 of the app=0 ANR=0
 ## B-surprise-crawl. „Изненадай ме“ in the catalogue: the bookworm by „Предложение“
-REC an-worm-surprise-crawl (dev): FRAMES: 36 recorded frames (0.00–6.87 s) → 139 frames at 20 fps
-MOTION worm-surprise-crawl: motion +1.95 … +6.50 s after the tap (4.55 s, 22 changed frames of 139; largest change 86.4 % of the screen); picks [('25', '+3.05s'), ('mid', '+4.20s'), ('75', '+5.35s'), ('end', '+6.60s'), ('at2', '+3.95s'), ('at3', '+4.95s'), ('at4', '+5.95s')]; sheet 26 frames
+REC an-worm-surprise-crawl (dev): FRAMES: 38 recorded frames (0.00–6.64 s) → 135 frames at 20 fps
+MOTION worm-surprise-crawl: motion +1.90 … +6.15 s after the tap (4.25 s, 22 changed frames of 135; largest change 86.5 % of the screen); picks [('25', '+2.95s'), ('mid', '+4.00s'), ('75', '+5.05s'), ('end', '+6.40s'), ('at2', '+3.90s'), ('at3', '+4.90s'), ('at4', '+5.90s')]; sheet 23 frames
 SURPRISE-crawl: text="Още една" text="Към книгата" 
-ROT surprise-crawl: turned (0 → 1): front app; content-desc="Предложение: Сянката на войната — Ивана Пенчева" text="Още една" text="Към книгата" content-desc="Затвори" 
-ROT surprise-crawl: back (0): front app; content-desc="Предложение: Сянката на войната — Ивана Пенчева" text="Още една" text="Към книгата" content-desc="Затвори"; FATAL(any process)=0 of the app=0 ANR=0
+ROT surprise-crawl: turned (0 → 1): front app; content-desc="Предложение: Студеният детството — Николай Димитров" text="Още една" text="Към книгата" content-desc="Затвори" 
+ROT surprise-crawl: back (0): front app; content-desc="Предложение: Студеният детството — Николай Димитров" text="Още една" text="Към книгата" content-desc="Затв; FATAL(any process)=0 of the app=0 ANR=0
 ## B-quiz-crawl. „Познай Яворец“: kaval on a right answer, jug on a wrong one, the wreath on the result (gold only at 5 of 5)
-REC an-quiz-q1-crawl (dev): FRAMES: 19 recorded frames (0.00–4.54 s) → 92 frames at 20 fps
-MOTION quiz-q1-crawl: motion +1.35 … +2.55 s after the tap (1.20 s, 12 changed frames of 92; largest change 12.9 % of the screen); picks [('25', '+1.65s'), ('mid', '+1.95s'), ('75', '+2.25s'), ('end', '+2.95s'), ('at0.5', '+1.85s'), ('at1.0', '+2.35s')]; sheet 26 frames
-QUIZ-crawl q1: RIGHT (recording quiz-q1-crawl: kaval expected)
-ROT quiz-crawl: turned (0 → 1): front app; text="Въпрос 1 от 5" text="Коя от тези книги е написана от Нора Робъртс?" text="Град на демони" text="Мечтатели" text="Лятно щастие по време на път" 
-ROT quiz-crawl: back (0): front app; text="Въпрос 1 от 5" text="Коя от тези книги е написана от Нора Робъртс?" text="Град на демони" text="Мечтатели" ; FATAL(any process)=0 of the app=0 ANR=0
-REC an-quiz-q2-crawl (dev): FRAMES: 15 recorded frames (0.00–2.95 s) → 60 frames at 20 fps
-MOTION quiz-q2-crawl: motion +1.35 … +2.40 s after the tap (1.05 s, 10 changed frames of 60; largest change 19.9 % of the screen); picks [('25', '+1.60s'), ('mid', '+1.85s'), ('75', '+2.10s'), ('end', '+2.65s'), ('at0.5', '+1.85s'), ('at1.0', '+2.35s')]; sheet 21 frames
+REC an-quiz-q1-crawl (dev): FRAMES: 17 recorded frames (0.00–2.99 s) → 62 frames at 20 fps
+MOTION quiz-q1-crawl: motion +1.30 … +2.40 s after the tap (1.10 s, 10 changed frames of 62; largest change 19.7 % of the screen); picks [('25', '+1.55s'), ('mid', '+1.85s'), ('75', '+2.10s'), ('end', '+2.75s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 19 frames
+QUIZ-crawl q1: WRONG (recording quiz-q1-crawl: jug expected)
+ROT quiz-crawl: turned (0 → 1): front app; text="Въпрос 1 от 5" text="Какво се случва в читалището през 1958 г.?" text="Прекъсване от войните" text="Проект „Глобални библиотеки“" text="Общносте
+ROT quiz-crawl: back (0): front app; text="Въпрос 1 от 5" text="Какво се случва в читалището през 1958 г.?" text="Прекъсване от войните" text="Проект „Глобал; FATAL(any process)=0 of the app=0 ANR=0
+REC an-quiz-q2-crawl (dev): FRAMES: 17 recorded frames (0.00–2.95 s) → 61 frames at 20 fps
+MOTION quiz-q2-crawl: motion +1.30 … +2.35 s after the tap (1.05 s, 10 changed frames of 61; largest change 18.4 % of the screen); picks [('25', '+1.55s'), ('mid', '+1.80s'), ('75', '+2.05s'), ('end', '+2.70s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 19 frames
 QUIZ-crawl q2: WRONG (recording quiz-q2-crawl: jug expected)
-REC an-quiz-q3-crawl (dev): FRAMES: 15 recorded frames (0.00–2.92 s) → 60 frames at 20 fps
-MOTION quiz-q3-crawl: motion +1.35 … +2.35 s after the tap (1.00 s, 10 changed frames of 60; largest change 18.3 % of the screen); picks [('25', '+1.60s'), ('mid', '+1.85s'), ('75', '+2.10s'), ('end', '+2.65s'), ('at0.5', '+1.85s'), ('at1.0', '+2.35s')]; sheet 20 frames
+REC an-quiz-q3-crawl (dev): FRAMES: 16 recorded frames (0.00–2.92 s) → 60 frames at 20 fps
+MOTION quiz-q3-crawl: motion +1.30 … +2.30 s after the tap (1.00 s, 10 changed frames of 60; largest change 20.5 % of the screen); picks [('25', '+1.55s'), ('mid', '+1.80s'), ('75', '+2.05s'), ('end', '+2.65s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 17 frames
 QUIZ-crawl q3: WRONG (recording quiz-q3-crawl: jug expected)
-REC an-quiz-q4-crawl (dev): FRAMES: 17 recorded frames (0.00–4.54 s) → 92 frames at 20 fps
-MOTION quiz-q4-crawl: motion +1.30 … +2.25 s after the tap (0.95 s, 9 changed frames of 92; largest change 20.9 % of the screen); picks [('25', '+1.50s'), ('mid', '+1.75s'), ('75', '+2.00s'), ('end', '+2.65s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 21 frames
+REC an-quiz-q4-crawl (dev): FRAMES: 16 recorded frames (0.00–2.92 s) → 60 frames at 20 fps
+MOTION quiz-q4-crawl: motion +1.35 … +2.30 s after the tap (0.95 s, 10 changed frames of 60; largest change 21.0 % of the screen); picks [('25', '+1.55s'), ('mid', '+1.80s'), ('75', '+2.05s'), ('end', '+2.65s'), ('at0.5', '+1.85s'), ('at1.0', '+2.35s')]; sheet 20 frames
 QUIZ-crawl q4: WRONG (recording quiz-q4-crawl: jug expected)
-REC an-quiz-q5-crawl (dev): FRAMES: 15 recorded frames (0.00–2.96 s) → 60 frames at 20 fps
-MOTION quiz-q5-crawl: motion +1.35 … +2.35 s after the tap (1.00 s, 10 changed frames of 60; largest change 21.1 % of the screen); picks [('25', '+1.60s'), ('mid', '+1.85s'), ('75', '+2.10s'), ('end', '+2.65s'), ('at0.5', '+1.85s'), ('at1.0', '+2.35s')]; sheet 20 frames
+REC an-quiz-q5-crawl (dev): FRAMES: 17 recorded frames (0.00–3.02 s) → 62 frames at 20 fps
+MOTION quiz-q5-crawl: motion +1.30 … +2.35 s after the tap (1.05 s, 10 changed frames of 62; largest change 18.4 % of the screen); picks [('25', '+1.55s'), ('mid', '+1.80s'), ('75', '+2.05s'), ('end', '+2.75s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 19 frames
 QUIZ-crawl q5: WRONG (recording quiz-q5-crawl: jug expected)
-REC an-quiz-result-partial-crawl (dev): FRAMES: 10 recorded frames (0.00–2.42 s) → 50 frames at 20 fps
-MOTION quiz-result-partial-crawl: motion +1.35 … +2.05 s after the tap (0.70 s, 6 changed frames of 50; largest change 31.0 % of the screen); picks [('25', '+1.50s'), ('mid', '+1.70s'), ('75', '+1.85s'), ('end', '+2.15s'), ('at0.8', '+2.15s'), ('at1.5', '+2.15s')]; sheet 15 frames
-QUIZ-crawl result (pass 1): text="Утре ще е по-добре — Яворец има още какво да разкаже." text="1/5" text="1 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" 
-QUIZ-crawl answers learned: Град на демони|Дружество „Воля“|Джулия Стаг|1922|1900|
+REC an-quiz-result-partial-crawl (dev): FRAMES: 9 recorded frames (0.00–2.23 s) → 46 frames at 20 fps
+MOTION quiz-result-partial-crawl: motion +1.30 … +1.70 s after the tap (0.40 s, 3 changed frames of 46; largest change 29.1 % of the screen); picks [('25', '+1.40s'), ('mid', '+1.50s'), ('75', '+1.60s'), ('end', '+1.95s'), ('at0.8', '+1.95s'), ('at1.5', '+1.95s')]; sheet 19 frames
+QUIZ-crawl result (pass 1): text="Утре ще е по-добре — Яворец има още какво да разкаже." text="0/5" text="0 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" 
+QUIZ-crawl answers learned: Първа копка|Пролетта на варварите|Организирано читалищно дело|Театрален кръжец и зараждане на идеята|Нора Робъртс|
 QUIZ-crawl: one pass only
 ## B-np-crawl. „Старият вестник“: the printing press while an article downloads (first open; then a second article with the app's connections held for 5 s); a cached article opens at once
-REC an-np-press-crawl (dev): FRAMES: 14 recorded frames (0.00–5.27 s) → 107 frames at 20 fps
-MOTION np-press-crawl: motion +1.60 … +2.60 s after the tap (1.00 s, 7 changed frames of 107; largest change 53.2 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.10s'), ('75', '+2.35s'), ('end', '+3.00s'), ('at0.5', '+2.10s'), ('at1.0', '+2.60s'), ('at1.5', '+3.10s')]; sheet 22 frames
+REC an-np-press-crawl (dev): FRAMES: 14 recorded frames (0.00–11.93 s) → 240 frames at 20 fps
+MOTION np-press-crawl: motion +1.75 … +2.50 s after the tap (0.75 s, 6 changed frames of 240; largest change 53.2 % of the screen); picks [('25', '+1.90s'), ('mid', '+2.10s'), ('75', '+2.30s'), ('end', '+2.90s'), ('at0.5', '+2.25s'), ('at1.0', '+2.75s'), ('at1.5', '+3.25s')]; sheet 36 frames
 NP-crawl first open: Страница 1 от 1; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" text="Баба Дамяна разказва" content-desc="Отвори във външно приложение" content-
 ROT np-crawl: turned (0 → 1): front app; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" text="Баба Дамяна разказва" co
 ROT np-crawl: back (0): front app; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" ; FATAL(any process)=0 of the app=0 ANR=0
-NP-crawl CACHED article reopened: page label after [ 1754 1771 1669 ] ms (dump polling, ~0.3–1 s per dump)
-REC an-np-cached-crawl (dev): FRAMES: 9 recorded frames (0.00–2.67 s) → 55 frames at 20 fps
-MOTION np-cached-crawl: motion +1.90 … +2.30 s after the tap (0.40 s, 3 changed frames of 55; largest change 52.4 % of the screen); picks [('25', '+2.00s'), ('mid', '+2.10s'), ('75', '+2.20s'), ('end', '+2.40s')]; sheet 18 frames
+NP-crawl CACHED article reopened: page label after [ 1699 1738 1757 ] ms (dump polling, ~0.3–1 s per dump)
+REC an-np-cached-crawl (dev): FRAMES: 9 recorded frames (0.00–2.56 s) → 52 frames at 20 fps
+MOTION np-cached-crawl: motion +1.85 … +2.20 s after the tap (0.35 s, 4 changed frames of 52; largest change 52.4 % of the screen); picks [('25', '+1.90s'), ('mid', '+2.00s'), ('75', '+2.10s'), ('end', '+2.25s')]; sheet 16 frames
 NET the app's connections DROPPED (uid 10077): 1 rule(s)
 NET the app's connections allowed again: 0 rule(s) left
-REC an-np-press-slow-crawl (dev): FRAMES: 75 recorded frames (0.00–9.00 s) → 181 frames at 20 fps
-MOTION np-press-slow-crawl: motion +1.80 … +8.65 s after the tap (6.85 s, 67 changed frames of 181; largest change 57.9 % of the screen); picks [('25', '+3.50s'), ('mid', '+5.20s'), ('75', '+6.90s'), ('end', '+8.70s'), ('at1', '+2.80s'), ('at2', '+3.80s'), ('at3', '+4.80s'), ('at5', '+6.80s'), ('at6', '+7.80s')]; sheet 28 frames
+REC an-np-press-slow-crawl (dev): FRAMES: 85 recorded frames (0.00–10.12 s) → 204 frames at 20 fps
+MOTION np-press-slow-crawl: motion +1.80 … +8.55 s after the tap (6.75 s, 57 changed frames of 204; largest change 57.9 % of the screen); picks [('25', '+3.45s'), ('mid', '+5.15s'), ('75', '+6.85s'), ('end', '+8.95s'), ('at0.5', '+2.30s'), ('at1', '+2.80s'), ('at2', '+3.80s'), ('at3', '+4.80s')]; sheet 30 frames
 NP-crawl second article (connections held 5 s): Страница 1 от 2; content-desc="Баба Дамяна разказва (продължение). Страница 1 от 2. Щипни или докосни двукратно, за да увеличиш." content-desc="Предишна страница" text="Страница 1 от 2" content-desc="Следваща страница
 NET the app's connections allowed again: 0 rule(s) left
 NP-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## B-tl-crawl. „Лента на времето“: the quill writes the year in each medallion as it scrolls into view (and the jank of the scroll)
-REC an-tl-crawl (dev): FRAMES: 100 recorded frames (0.00–11.96 s) → 241 frames at 20 fps
-MOTION tl-crawl: motion +1.35 … +9.30 s after the tap (7.95 s, 57 changed frames of 241; largest change 24.3 % of the screen); picks [('25', '+3.30s'), ('mid', '+5.30s'), ('75', '+7.30s'), ('end', '+9.70s'), ('at0.9', '+2.25s'), ('at1.3', '+2.65s'), ('at2.2', '+3.55s')]; sheet 37 frames
-TIMELINE-crawl jank (4 recorded swipes): frames 100, janky 98 (98.00%), p50 150ms, p90 200ms, p95 200ms, p99 200ms, slow UI thread 61
+REC an-tl-crawl (dev): FRAMES: 105 recorded frames (0.00–11.55 s) → 232 frames at 20 fps
+MOTION tl-crawl: motion +1.35 … +9.30 s after the tap (7.95 s, 63 changed frames of 232; largest change 23.6 % of the screen); picks [('25', '+3.30s'), ('mid', '+5.30s'), ('75', '+7.30s'), ('end', '+9.70s'), ('at0.9', '+2.25s'), ('at1.3', '+2.65s'), ('at2.2', '+3.55s')]; sheet 36 frames
+TIMELINE-crawl jank (4 recorded swipes): frames 104, janky 102 (98.08%), p50 150ms, p90 150ms, p95 200ms, p99 200ms, slow UI thread 54
 ROT tl-crawl: turned (0 → 1): front app; content-desc="1927. Въздържателно дружество „Борба“. Основано от активни читалищни дейци с председател Илия Христов. Беседи, реферати и театрални пост
 ROT tl-crawl: back (0): front app; content-desc="1927. Въздържателно дружество „Борба“. Основано от активни читалищни дейци с председател Илия Христов. Бес; FATAL(any process)=0 of the app=0 ANR=0
 ## B-join-crawl. „Стани член“: handshake → shevitsa heart when the form is complete, BEFORE sending (airplane mode on; „Изпрати заявлението“ never tapped)
@@ -78,8 +86,8 @@ offline: airplane=0
 IME now: org.pc.helper/.Ime
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 JOIN-crawl before: consent [checkable=true checked=false bounds=[42,1261][1038,1525]]; ready line absent
-REC an-join-heart-crawl (dev): FRAMES: 36 recorded frames (0.00–8.68 s) → 184 frames at 20 fps
-MOTION join-heart-crawl: motion +1.45 … +3.20 s after the tap (1.75 s, 16 changed frames of 184; largest change 12.7 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.30s'), ('75', '+2.75s'), ('end', '+3.60s'), ('at0.6', '+2.05s'), ('at1.2', '+2.65s'), ('at2', '+3.45s')]; sheet 33 frames
+REC an-join-heart-crawl (dev): FRAMES: 36 recorded frames (0.00–8.61 s) → 182 frames at 20 fps
+MOTION join-heart-crawl: motion +1.35 … +3.15 s after the tap (1.80 s, 18 changed frames of 182; largest change 12.9 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.25s'), ('75', '+2.70s'), ('end', '+3.55s'), ('at0.6', '+1.95s'), ('at1.2', '+2.55s'), ('at2', '+3.35s')]; sheet 32 frames
 JOIN-crawl after the consent tap: consent [checkable=true checked=true bounds=[42,1261][1038,1525]]; ready line „Всичко е попълнено…“ SHOWN; sent no; airplane 0
 ROT join-crawl: turned (0 → 1): front app; text="Библиотека" text="Фолклорна група" text="Народни танци" text="„Яворски хлапета“" text="Клубове и кръжоци" 
 ROT join-crawl: back (0): front app; text="ИНТЕРЕСУВА МЕ (ПО ЖЕЛАНИЕ)" text="Библиотека" text="Фолклорна група" text="Народни танци" ; FATAL(any process)=0 of the app=0 ANR=0
@@ -87,63 +95,68 @@ JOIN-crawl consent unticked again: [checkable=true checked=false bounds=[42,1261
 JOIN-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## B-emb-crawl. „Извези шевица“: the needle ties a knot badge after a successful „Запази шевицата“
 EMB-crawl: save @ 778 1958, the canvas on the screen [42 252 1038 1248]
-REC an-emb-knot-crawl (dev): FRAMES: 28 recorded frames (0.00–6.11 s) → 123 frames at 20 fps
-MOTION emb-knot-crawl: motion +1.70 … +3.30 s after the tap (1.60 s, 13 changed frames of 123; largest change 6.2 % of the screen); in the box 42 252 1038 1248: changes +1.95 … +5.35 s (12 changed frames, 3.40 s); picks [('25', '+2.10s'), ('mid', '+2.50s'), ('75', '+2.90s'), ('end', '+3.70s'), ('at0.4', '+2.10s'), ('at0.8', '+2.50s'), ('at1.2', '+2.90s'), ('at1.6', '+3.30s')]; sheet 26 frames
+REC an-emb-knot-crawl (dev): FRAMES: 30 recorded frames (0.00–6.12 s) → 123 frames at 20 fps
+MOTION emb-knot-crawl: motion +4.85 … +4.95 s after the tap (0.10 s, 18 changed frames of 123; largest change 6.2 % of the screen); in the box 42 252 1038 1248: changes +1.75 … +4.95 s (13 changed frames, 3.20 s); 2 box segment(s), the picks follow the last: +4.85 … +4.95 s; picks [('25', '+4.85s'), ('mid', '+4.90s'), ('75', '+4.90s'), ('end', '+5.35s'), ('at0.4', '+5.25s'), ('at0.8', '+5.65s'), ('at1.2', '+5.80s'), ('at1.6', '+5.80s')]; sheet 22 frames
 EMB-crawl after save: snackbar []; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" con
 ROT emb-crawl: turned (0 → 1): front app; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="
 ROT emb-crawl: back (0): front app; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="; FATAL(any process)=0 of the app=0 ANR=0
 EMB-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## B-season-crawl. Home after a cold start on: 041510002027.00:spring 070810002027.00:summer (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:44 EET
-TZ: Fri 2026-12-18 22:44:15 EET; persist.sys.timezone Europe/Sofia
-device date now: Fri Dec 18 22:44:17 EET 2026
-REC an-season-spring-crawl (dev): FRAMES: 138 recorded frames (0.00–19.88 s) → 400 frames at 20 fps
-MOTION season-spring-crawl: motion +1.90 … +9.90 s after the tap (8.00 s, 52 changed frames of 400; largest change 87.1 % of the screen); picks [('25', '+3.90s'), ('mid', '+5.90s'), ('75', '+7.90s'), ('end', '+10.30s'), ('at3', '+4.90s'), ('at5', '+6.90s'), ('at7', '+8.90s'), ('at9', '+10.90s'), ('at11', '+12.90s')]; sheet 50 frames
-SCENE season-spring-crawl: SCENEAT header +3.65 s, scene +3.95 s, delay 0.30 s (expected ≥ 0.9 s); final scene ink 12.0 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
-SCENE season-spring-crawl colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
-DATE season-spring-crawl (2026-12-18 22:44 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:32 EET
+TZ: Sat 2026-12-19 00:32:02 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Apr 15 10:00:02 EEST 2027 (set as UTC 041507002027.00 for 041510002027.00 Europe/Sofia)
+REC an-season-spring-crawl (dev): FRAMES: 57 recorded frames (0.00–16.99 s) → 341 frames at 20 fps
+MOTION season-spring-crawl: motion +1.85 … +4.10 s after the tap (2.25 s, 14 changed frames of 341; largest change 82.8 % of the screen); picks [('25', '+2.40s'), ('mid', '+2.95s'), ('75', '+3.50s'), ('end', '+4.50s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 49 frames
+SCENE season-spring-crawl: SCENEAT header +3.05 s, scene +3.75 s, delay 0.70 s (expected ≥ 0.9 s); final scene ink 10.4 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION season-spring-crawl-scene: motion +3.75 … +4.80 s after the tap (1.05 s, 14 changed frames of 341; largest change 82.8 % of the screen); in the box 834 132 952 253: changes +2.15 … +4.80 s (9 changed frames, 2.65 s); 2 box segment(s), the picks follow the last: +3.75 … +4.80 s; picks [('25', '+4.00s'), ('mid', '+4.25s'), ('75', '+4.50s'), ('end', '+5.20s'), ('at0.3', '+4.05s'), ('at0.6', '+4.35s'), ('at1.0', '+4.75s')]; sheet 0 frames
+SCENE season-spring-crawl colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 7.3 %
+DATE season-spring-crawl (2027-04-15 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
 ROT dates-spring-crawl: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
-ROT dates-spring-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" ; FATAL(any process)=0 of the app=0 ANR=0
-device date now: Fri Dec 18 22:45:14 EET 2026
-REC an-season-summer-crawl (dev): FRAMES: 138 recorded frames (0.00–19.96 s) → 402 frames at 20 fps
-MOTION season-summer-crawl: motion +1.80 … +9.80 s after the tap (8.00 s, 53 changed frames of 402; largest change 52.7 % of the screen); picks [('25', '+3.80s'), ('mid', '+5.80s'), ('75', '+7.80s'), ('end', '+10.20s'), ('at3', '+4.80s'), ('at5', '+6.80s'), ('at7', '+8.80s'), ('at9', '+10.80s'), ('at11', '+12.80s')]; sheet 50 frames
-SCENE season-summer-crawl: SCENEAT header +3.30 s, scene +3.50 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 11.8 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
-SCENE season-summer-crawl colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
-DATE season-summer-crawl (2026-12-18 22:45 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк
+ROT dates-spring-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" ; FATAL(any process)=0 of the app=0 ANR=0
+device date now: Thu Jul  8 10:00:02 EEST 2027 (set as UTC 070807002027.00 for 070810002027.00 Europe/Sofia)
+REC an-season-summer-crawl (dev): FRAMES: 59 recorded frames (0.00–17.04 s) → 342 frames at 20 fps
+MOTION season-summer-crawl: motion +1.75 … +4.30 s after the tap (2.55 s, 19 changed frames of 342; largest change 77.6 % of the screen); picks [('25', '+2.35s'), ('mid', '+3.00s'), ('75', '+3.65s'), ('end', '+4.70s'), ('at3', '+4.75s'), ('at5', '+6.75s'), ('at7', '+8.75s'), ('at9', '+10.75s'), ('at11', '+12.75s')]; sheet 47 frames
+SCENE season-summer-crawl: SCENEAT header +3.00 s, scene +3.85 s, delay 0.85 s (expected ≥ 0.9 s); final scene ink 13.0 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION season-summer-crawl-scene: motion +3.85 … +4.70 s after the tap (0.85 s, 19 changed frames of 342; largest change 77.6 % of the screen); in the box 834 132 952 253: changes +2.05 … +4.70 s (9 changed frames, 2.65 s); 2 box segment(s), the picks follow the last: +3.85 … +4.70 s; picks [('25', '+4.05s'), ('mid', '+4.25s'), ('75', '+4.45s'), ('end', '+5.10s'), ('at0.3', '+4.15s'), ('at0.6', '+4.45s'), ('at1.0', '+4.85s')]; sheet 0 frames
+SCENE season-summer-crawl colours: final frame, scene box: yellow 3.6 %, red 0.0 %, green 4.4 %
+DATE season-summer-crawl (2027-07-08 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
 ROT dates-summer-crawl: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
-ROT dates-summer-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" ; FATAL(any process)=0 of the app=0 ANR=0
-timezone → Etc/UTC: prop Etc/UTC; device Fri 2026-12-18 20:46 UTC
-device date now: Fri Dec 18 20:46:13 UTC 2026
+ROT dates-summer-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" ; FATAL(any process)=0 of the app=0 ANR=0
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2027-07-08 07:01 UTC
+device date now: Fri Dec 18 22:34:03 UTC 2026
 B-season-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## B-holiday-crawl. Home after a cold start on: 050610002027.00:gergyovden 110110002026.00:enlighteners (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:46 EET
-TZ: Fri 2026-12-18 22:46:39 EET; persist.sys.timezone Europe/Sofia
-device date now: Fri Dec 18 22:46:41 EET 2026
-REC an-holiday-gergyovden-crawl (dev): FRAMES: 137 recorded frames (0.00–19.81 s) → 399 frames at 20 fps
-MOTION holiday-gergyovden-crawl: motion +1.85 … +9.85 s after the tap (8.00 s, 54 changed frames of 399; largest change 86.5 % of the screen); picks [('25', '+3.85s'), ('mid', '+5.85s'), ('75', '+7.85s'), ('end', '+10.25s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 52 frames
-SCENE holiday-gergyovden-crawl: SCENEAT header +3.35 s, scene +3.55 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 12.2 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
-SCENE holiday-gergyovden-crawl colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
-DATE holiday-gergyovden-crawl (2026-12-18 22:47 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:34 EET
+TZ: Sat 2026-12-19 00:34:28 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu May  6 10:00:02 EEST 2027 (set as UTC 050607002027.00 for 050610002027.00 Europe/Sofia)
+REC an-holiday-gergyovden-crawl (dev): FRAMES: 154 recorded frames (0.00–19.85 s) → 400 frames at 20 fps
+MOTION holiday-gergyovden-crawl: motion +1.85 … +4.15 s after the tap (2.30 s, 16 changed frames of 400; largest change 82.5 % of the screen); picks [('25', '+2.40s'), ('mid', '+3.00s'), ('75', '+3.55s'), ('end', '+4.55s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 54 frames
+SCENE holiday-gergyovden-crawl: SCENEAT header +3.45 s, scene +3.60 s, delay 0.15 s (expected ≥ 0.9 s); final scene ink 13.5 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-gergyovden-crawl-scene: motion +2.10 … +4.35 s after the tap (2.25 s, 16 changed frames of 400; largest change 82.5 % of the screen); in the box 834 132 952 253: changes +2.10 … +4.35 s (10 changed frames, 2.25 s); 1 box segment(s), the picks follow the last: +2.10 … +4.35 s; picks [('25', '+2.65s'), ('mid', '+3.20s'), ('75', '+3.75s'), ('end', '+4.75s'), ('at0.3', '+2.40s'), ('at0.6', '+2.70s'), ('at1.0', '+3.10s')]; sheet 0 frames
+SCENE holiday-gergyovden-crawl colours: final frame, scene box: yellow 0.0 %, red 0.1 %, green 6.2 %
+DATE holiday-gergyovden-crawl (2027-05-06 10:00 EEST): greeting [text="Честит Гергьовден!" text="Ден на храбростта и празник на Българската армия." ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Гергьовден!" text="Ден на храбростта и празник на Българската армия." text="Имен ден: Георги, Гергана, Галя, Ганка, Гинка и Генчо" text="Всички имена (18)" content-desc="Изп
 ROT dates-gergyovden-crawl: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
-ROT dates-gergyovden-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" ; FATAL(any process)=0 of the app=0 ANR=0
-device date now: Sun Nov  1 10:00:02 EET 2026
-REC an-holiday-enlighteners-crawl (dev): FRAMES: 136 recorded frames (0.00–19.95 s) → 402 frames at 20 fps
-MOTION holiday-enlighteners-crawl: motion +1.95 … +4.55 s after the tap (2.60 s, 16 changed frames of 402; largest change 94.3 % of the screen); picks [('25', '+2.60s'), ('mid', '+3.25s'), ('75', '+3.90s'), ('end', '+4.95s'), ('at3', '+4.95s'), ('at5', '+6.95s'), ('at7', '+8.95s'), ('at9', '+10.95s'), ('at11', '+12.95s')]; sheet 53 frames
-SCENE holiday-enlighteners-crawl: SCENEAT header +3.25 s, scene +3.50 s, delay 0.25 s (expected ≥ 0.9 s); final scene ink 11.2 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+ROT dates-gergyovden-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Гергьовден!" ; FATAL(any process)=0 of the app=0 ANR=0
+device date now: Sun Nov  1 10:00:02 EET 2026 (set as UTC 110108002026.00 for 110110002026.00 Europe/Sofia)
+REC an-holiday-enlighteners-crawl (dev): FRAMES: 156 recorded frames (0.00–19.91 s) → 399 frames at 20 fps
+MOTION holiday-enlighteners-crawl: motion +1.90 … +3.80 s after the tap (1.90 s, 13 changed frames of 399; largest change 78.1 % of the screen); picks [('25', '+2.35s'), ('mid', '+2.85s'), ('75', '+3.30s'), ('end', '+4.20s'), ('at3', '+4.90s'), ('at5', '+6.90s'), ('at7', '+8.90s'), ('at9', '+10.90s'), ('at11', '+12.90s')]; sheet 50 frames
+SCENE holiday-enlighteners-crawl: SCENEAT header +2.85 s, scene +3.10 s, delay 0.25 s (expected ≥ 0.9 s); final scene ink 11.2 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-enlighteners-crawl-scene: motion +2.00 … +3.85 s after the tap (1.85 s, 13 changed frames of 399; largest change 78.1 % of the screen); in the box 834 132 952 253: changes +2.00 … +3.85 s (10 changed frames, 1.85 s); 1 box segment(s), the picks follow the last: +2.00 … +3.85 s; picks [('25', '+2.45s'), ('mid', '+2.90s'), ('75', '+3.35s'), ('end', '+4.25s'), ('at0.3', '+2.30s'), ('at0.6', '+2.60s'), ('at1.0', '+3.00s')]; sheet 0 frames
 SCENE holiday-enlighteners-crawl colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
 DATE holiday-enlighteners-crawl (2026-11-01 10:00 EET): greeting [text="Ден на народните будители" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Ден на народните будители" text="Почит към будителите — и към всички, които и днес пазят читалището живо. Честит празник!" text="Имен ден: Аргир" content-desc="Изпрати честитка" co
 ROT dates-enlighteners-crawl: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT dates-enlighteners-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Ден на народните будители" ; FATAL(any process)=0 of the app=0 ANR=0
-timezone → Etc/UTC: prop Etc/UTC; device Sun 2026-11-01 08:00 UTC
-device date now: Fri Dec 18 20:48:38 UTC 2026
+timezone → Etc/UTC: prop Etc/UTC; device Sun 2026-11-01 08:01 UTC
+device date now: Fri Dec 18 22:36:36 UTC 2026
 B-holiday-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## B-birthday-crawl. Home after a cold start on: 121710002026.00:birthday (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:49 EET
-TZ: Fri 2026-12-18 22:49:04 EET; persist.sys.timezone Europe/Sofia
-device date now: Thu Dec 17 10:00:02 EET 2026
-REC an-birthday-birthday-crawl (dev): FRAMES: 137 recorded frames (0.00–19.93 s) → 401 frames at 20 fps
-MOTION birthday-birthday-crawl: motion +1.90 … +9.90 s after the tap (8.00 s, 54 changed frames of 401; largest change 83.4 % of the screen); picks [('25', '+3.90s'), ('mid', '+5.90s'), ('75', '+7.90s'), ('end', '+10.30s'), ('at3', '+4.90s'), ('at5', '+6.90s'), ('at7', '+8.90s'), ('at9', '+10.90s'), ('at11', '+12.90s')]; sheet 51 frames
-SCENE birthday-birthday-crawl: SCENEAT header +3.35 s, scene +3.40 s, delay 0.05 s (expected ≥ 0.9 s); final scene ink 15.8 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:36 EET
+TZ: Sat 2026-12-19 00:37:00 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Dec 17 10:00:02 EET 2026 (set as UTC 121708002026.00 for 121710002026.00 Europe/Sofia)
+REC an-birthday-birthday-crawl (dev): FRAMES: 155 recorded frames (0.00–19.96 s) → 402 frames at 20 fps
+MOTION birthday-birthday-crawl: motion +1.80 … +5.55 s after the tap (3.75 s, 27 changed frames of 402; largest change 83.2 % of the screen); picks [('25', '+2.70s'), ('mid', '+3.65s'), ('75', '+4.60s'), ('end', '+5.95s'), ('at3', '+4.80s'), ('at5', '+6.80s'), ('at7', '+8.80s'), ('at9', '+10.80s'), ('at11', '+12.80s')]; sheet 51 frames
+SCENE birthday-birthday-crawl: SCENEAT header +3.00 s, scene +3.25 s, delay 0.25 s (expected ≥ 0.9 s); final scene ink 16.0 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION birthday-birthday-crawl-scene: motion +12.90 … +19.55 s after the tap (6.65 s, 27 changed frames of 402; largest change 83.2 % of the screen); in the box 834 132 952 253: changes +2.10 … +19.55 s (49 changed frames, 17.45 s); 2 box segment(s), the picks follow the last: +12.90 … +19.55 s; picks [('25', '+14.55s'), ('mid', '+16.20s'), ('75', '+17.85s'), ('end', '+19.75s'), ('at0.3', '+13.20s'), ('at0.6', '+13.50s'), ('at1.0', '+13.90s')]; sheet 0 frames
 SCENE birthday-birthday-crawl colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
 DATE birthday-birthday-crawl (2026-12-17 10:00 EET): greeting [text="Честит рожден ден, читалище!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит рожден ден, читалище!" text="Днес читалището в Яворец навършва 104 години — от 17 декември 1922 г. Благодарим ти, че си част от него!" text="Имен ден: Даниел, Даниела, Данаи
 BIRTHDAY crawl: title SHOWN; years [навършва 104 години] (expected 104 in 2026)
@@ -151,32 +164,32 @@ BIRTHDAY crawl: „На този ден“ hidden (expected)
 ROT dates-birthday-crawl: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT dates-birthday-crawl: back (0): front app; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит рожден ден, читалище!" ; FATAL(any process)=0 of the app=0 ANR=0
 timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-12-17 08:01 UTC
-device date now: Fri Dec 18 20:50:11 UTC 2026
+device date now: Fri Dec 18 22:38:12 UTC 2026
 B-birthday-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## B-onb-crawl. Onboarding on a fresh install (pm clear): door (page 1), book off the shelf (page 2), horo (page 3)
-REC an-onb-door-crawl (dev): FRAMES: 31 recorded frames (0.00–5.31 s) → 107 frames at 20 fps
-MOTION onb-door-crawl: motion +1.80 … +5.00 s after the tap (3.20 s, 17 changed frames of 107; largest change 99.2 % of the screen); picks [('25', '+2.60s'), ('mid', '+3.40s'), ('75', '+4.20s'), ('end', '+5.00s'), ('at1', '+2.80s'), ('at2', '+3.80s'), ('at3', '+4.80s'), ('at4', '+5.00s')]; sheet 20 frames
+REC an-onb-door-crawl (dev): FRAMES: 32 recorded frames (0.00–4.91 s) → 99 frames at 20 fps
+MOTION onb-door-crawl: motion +2.00 … +4.25 s after the tap (2.25 s, 16 changed frames of 99; largest change 99.1 % of the screen); in the box 162 192 918 1152: changes +2.00 … +4.25 s (13 changed frames, 2.25 s); 1 box segment(s), the picks follow the last: +2.00 … +4.25 s; picks [('25', '+2.55s'), ('mid', '+3.10s'), ('75', '+3.65s'), ('end', '+4.60s'), ('at0.5', '+2.50s'), ('at1', '+3.00s'), ('at2', '+4.00s')]; sheet 22 frames
 ONB-crawl page 1: text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — винаги актуално от сайта chyavorec.org." text="Новини и събития" text="Концерти, празници и срещи — с напомняне и добавяне в
 ROT onb1-crawl: turned (0 → 1): front app; text="Пропусни" content-desc="Страница 1 от 3" text="Напред" 
 ROT onb1-crawl: back (0): front app; text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — вина; FATAL(any process)=0 of the app=0 ANR=0
-REC an-onb-book-crawl (dev): FRAMES: 18 recorded frames (0.00–4.98 s) → 125 frames at 20 fps
-MOTION onb-book-crawl: motion +1.50 … +2.95 s after the tap (1.45 s, 11 changed frames of 125; largest change 16.5 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.20s'), ('75', '+2.55s'), ('end', '+3.35s'), ('at0.6', '+2.10s'), ('at1.2', '+2.70s'), ('at2', '+3.50s')]; sheet 24 frames
+REC an-onb-book-crawl (dev): FRAMES: 20 recorded frames (0.00–3.62 s) → 74 frames at 20 fps
+MOTION onb-book-crawl: motion +1.55 … +2.85 s after the tap (1.30 s, 13 changed frames of 74; largest change 15.9 % of the screen); in the box 162 192 918 1152: changes +1.55 … +2.85 s (13 changed frames, 1.30 s); 1 box segment(s), the picks follow the last: +1.55 … +2.85 s; picks [('25', '+1.85s'), ('mid', '+2.20s'), ('75', '+2.50s'), ('end', '+3.25s'), ('at0.6', '+2.15s'), ('at1.2', '+2.75s'), ('at2', '+3.35s')]; sheet 19 frames
 ONB-crawl page 2: text="Пропусни" text="Удобно за теб" text="Размерът на текста и известията — можеш да ги смениш и по-късно от „Настройки“." text="Размер на текста" text="Малък" text="Стандартен" 
-REC an-onb-horo-crawl (dev): FRAMES: 15 recorded frames (0.00–3.91 s) → 79 frames at 20 fps
-MOTION onb-horo-crawl: motion +1.60 … +3.60 s after the tap (2.00 s, 13 changed frames of 79; largest change 31.9 % of the screen); picks [('25', '+2.10s'), ('mid', '+2.60s'), ('75', '+3.10s'), ('end', '+3.60s'), ('at0.6', '+2.20s'), ('at1.2', '+2.80s'), ('at2', '+3.60s')]; sheet 17 frames
+REC an-onb-horo-crawl (dev): FRAMES: 16 recorded frames (0.00–3.83 s) → 78 frames at 20 fps
+MOTION onb-horo-crawl: motion +1.65 … +3.55 s after the tap (1.90 s, 12 changed frames of 78; largest change 28.2 % of the screen); in the box 162 192 918 1152: changes +1.65 … +3.55 s (14 changed frames, 1.90 s); 1 box segment(s), the picks follow the last: +1.65 … +3.55 s; picks [('25', '+2.10s'), ('mid', '+2.60s'), ('75', '+3.05s'), ('end', '+3.55s'), ('at0.6', '+2.25s'), ('at1.2', '+2.85s'), ('at2', '+3.55s')]; sheet 19 frames
 ONB-crawl page 3: text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телефона. Наклони го — фолиото блести." text="Вход и читателска карта" text="Влез с д
 ROT onb3-crawl: turned (0 → 1): front app; text="Пропусни" content-desc="Страница 3 от 3" text="Вход с читателски данни" text="Продължи без вход" 
 ROT onb3-crawl: back (0): front app; text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телеф; FATAL(any process)=0 of the app=0 ANR=0
 ONB-crawl: FATAL(any process)=0 of the app=0 ANR=0
 ## F0. Tabs: Начало, Каталог, Моето, Новини, Още (1.2.54)
 CAP fn/tab-home: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=1 [Търси книга, новина, събитие…] | НЧ „Васил Левски – 1922“ · с. Яворец · Съобщения · Добър вечер · Лента за търсене · Търси книга, новина, събитие
-CAP fn/tab-home-2: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=33 ellipsized=0 | Последни новини · СЪСТАВИ · · 14 ноември 2026 г. · 20 години - Празник на райск · Събития · Галерия
+CAP fn/tab-home-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=0 | Последни новини · СЪСТАВИ · · 14 ноември 2026 г. · 20 години - Празник на райск · Събития · Галерия
 CAP fn/tab-catalog: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
 CAP fn/tab-catalog-2: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=37 ellipsized=0 | Търси навсякъде · Сканирай баркод · Подреждане: Най-подходящи · Най-подходящи · Филтри · Филтри
 CAP fn/tab-my: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
-CAP fn/tab-my-2: targets=12 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
+CAP fn/tab-my-2: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Примерна читателска карта с  · Така ще изглежда картата ти · Вход · Добави читателска карта · БИБЛИОТЕКА · Читателска карта
 CAP fn/tab-news: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=20 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Събитие
-CAP fn/tab-news-2: targets=20 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=25 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Събитие
+CAP fn/tab-news-2: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=27 ellipsized=0 | Новини · Календар · Търси в новините · Всички · Запазени · Събитие
 CAP fn/tab-more: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=0 | Съобщения · Събития · Дейности · Контакти · ЧИТАЛИЩЕТО · За читалището
 CAP fn/tab-more-2: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=25 ellipsized=0 | Дари спомен · Стари снимки за фотоархива · Документи и архив · Устав, отчети, юбилейният ве · ЗАНИМАНИЯ · Извези шевица
 ## F1. Crawl: every tappable target on Начало, Моето (guest), Новини and Още — where it leads, then back (1.2.54)
@@ -190,25 +203,26 @@ CRAWL home/0 'За читалището' @ 664 1730 → app; back arrow yes; tab
 CRAWL home/0 'Контакти' @ 913 1709 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL home/0 'Всички' @ 969 2018 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL home page 1: 11 targets: СЪБИТИЕ|Събития|Галерия|За читалището|Контакти|Всички|18–23|20|Всички снимки|Снимка 1|Сградата на читалището в Яворец|
-CRAWL home/1 '18–23' @ 409 1429 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., днес" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 '20' @ 944 1400 → app; back arrow yes; tabs hidden; content-desc="Неделя, 20 декември 2026 г., Игнажден, след 2 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен н; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 'Всички снимки' @ 895 1731 → app; back arrow yes; tabs hidden; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 'Снимка 1' @ 352 1939 → app; back arrow no; tabs hidden; content-desc="Снимка 1 от 9" content-desc="Затвори" text="1 / 9" content-desc="Сподели" content-desc="Отвори в сайта" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/1 'Сградата на читалището в Яворец' @ 860 1939 → app; back arrow no; tabs hidden; content-desc="Сградата на читалището в Яворец" content-desc="Затвори" text="2 / 9  ·  Сградата на читалището в Яворец" content-desc="Сподели" content-desc="Отвори в сайта; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home page 2: 10 targets: 18–23|20|Всички снимки|Снимка 1|Сградата на читалището в Яворец|Фолклорен състав при читалището|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
-CRAWL home/2 'Фолклорен състав при читалището' @ 860 1282 → app; back arrow no; tabs hidden; content-desc="Фолклорен състав при читалището" content-desc="Затвори" text="3 / 9  ·  Фолклорен състав при читалището" content-desc="Сподели" content-desc="Отвори в сайта; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/2 'Към каталога' @ 900 1580 → app; back arrow no; tabs visible; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/2 'Дъхът на спомените — том 3' @ 194 1903 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/2 'Гласът на реката' @ 536 1903 → app; back arrow yes; tabs hidden; text="Гласът на реката" text="Петър Георгиев" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/2 'Забравеният морето — том 3' @ 878 1903 → app; back arrow no; tabs visible; text="Събития" text="Галерия" text="За читалището" text="Контакти" text="КАЛЕНДАР" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home page 3: 10 targets: Снимка 1|Сградата на читалището в Яворец|Фолклорен състав при читалището|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
-CRAWL home/3 'Пътят на пътя' @ 194 1922 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Огънят на здрача' @ 536 1922 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/3 'Дъхът на любовта' @ 878 1922 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 14.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home page 4: 9 targets: Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|
-CRAWL home/4 'Място 1' @ 230 1797 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/4 'Място 2' @ 636 1797 → app; back arrow no; tabs visible; content-desc="Дъхът на спомените — том 3" content-desc="Гласът на реката" content-desc="Забравеният морето — том 3" content-desc="Черният изгрева" text="НАЙ-ЧЕТЕНИ И НОВИ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL home/4 'Място 3' @ 962 1797 → app; back arrow no; tabs visible; content-desc="Снимка 1" text="Фотодокументална изложба" text="9 снимки" content-desc="Фолклорен състав при читалището" text="БИБЛИОТЕКА" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '18–23' @ 409 1444 → app; back arrow yes; tabs hidden; content-desc="Петък, 18 декември 2026 г., днес" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 '20' @ 944 1415 → app; back arrow yes; tabs hidden; content-desc="Неделя, 20 декември 2026 г., Игнажден, след 1 ден" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен н; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Всички снимки' @ 895 1746 → app; back arrow no; tabs hidden; content-desc="Сградата на читалището в Яворец" content-desc="Затвори" text="2 / 9  ·  Сградата на читалището в Яворец" content-desc="Сподели" content-desc="Отвори в сайта; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Снимка 1' @ 352 1947 → app; back arrow no; tabs hidden; content-desc="Снимка 1 от 9" content-desc="Затвори" text="1 / 9" content-desc="Сподели" content-desc="Отвори в сайта" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/1 'Сградата на читалището в Яворец' @ 860 1947 → app; back arrow no; tabs hidden; content-desc="Сградата на читалището в Яворец" content-desc="Затвори" text="2 / 9  ·  Сградата на читалището в Яворец" content-desc="Сподели" content-desc="Отвори в сайта; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 2: 11 targets: Всички|18–23|20|Всички снимки|Снимка 1|Сградата на читалището в Яворец|Фолклорен състав при читалището|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|
+CRAWL home/2 'Фолклорен състав при читалището' @ 860 1344 → app; back arrow no; tabs hidden; content-desc="Фолклорен състав при читалището" content-desc="Затвори" text="3 / 9  ·  Фолклорен състав при читалището" content-desc="Сподели" content-desc="Отвори в сайта; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Към каталога' @ 900 1642 → app; back arrow no; tabs visible; text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Дъхът на спомените — том 3' @ 194 1934 → app; back arrow yes; tabs hidden; text="Дъхът на спомените — том 3" text="Анета Ангелова" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Гласът на реката' @ 536 1934 → app; back arrow yes; tabs hidden; text="Гласът на реката" text="Петър Георгиев" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/2 'Забравеният морето — том 3' @ 878 1934 → app; back arrow yes; tabs hidden; text="Забравеният морето — том 3" text="Анета Георгиева" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 3: 9 targets: Снимка 1|Фолклорен състав при читалището|Към каталога|Дъхът на спомените — том 3|Гласът на реката|Забравеният морето — том 3|Пътят на пътя|Огънят на здрача|Дъхът на любовта|
+CRAWL home/3 'Пътят на пътя' @ 194 1853 → app; back arrow yes; tabs hidden; text="Пътят на пътя" text="Георги Георгиев" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Огънят на здрача' @ 536 1853 → app; back arrow yes; tabs hidden; text="Огънят на здрача" text="Радост Георгиева" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/3 'Дъхът на любовта' @ 878 1853 → app; back arrow yes; tabs hidden; text="Дъхът на любовта" text="разказ за пътя" text="Анета Ангелова" text="Налична" text="Наличност към 14.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home page 4: 8 targets: Пътят на пътя|Огънят на здрача|Дъхът на любовта|Място 1|Място 2|Място 3|Всички|СЪБИТИЕ  ·  16 октомври 2026 г.|
+CRAWL home/4 'Място 1' @ 230 1538 → app; back arrow yes; tabs hidden; text="Далечният морето" text="Анета Пенчева" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'Място 2' @ 636 1538 → app; back arrow yes; tabs hidden; text="Дългият пътя" text="Димитър Димитров" text="Налична" text="Наличност към 14.12.2026" text="Отдел: за деца" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'Място 3' @ 962 1538 → app; back arrow yes; tabs hidden; text="Дъхът на планините" text="разказ за дома" text="Ангел Василев" text="Налична" text="Наличност към 14.12.2026" ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL home/4 'СЪБИТИЕ  ·  16 октомври 2026 г.' @ 540 2016 → app; back arrow yes; tabs hidden; content-desc="Фолклорно пътешествие из Пиринска, Родопска и Тракийска област в Яворец." text="СЪБИТИЕ  ·  16 октомври 2026 г." text="Фолклорно пътешествие из Пиринска, Ро; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL my page 0: 6 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|
 CRAWL my/0 'Вход' @ 540 935 → app; back arrow yes; tabs hidden; content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход за читатели" text="Читателски номер" text="ПИН (от библиотека; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL my/0 'Добави читателска карта' @ 540 1061 → app; back arrow yes; tabs hidden; text="Дигитална карта" text="Въведи номера от своята читателска карта. Приложението ще покаже баркод в същия формат (Code 39), в който библиотеката печата картите." text=; FATAL(any process)=0 of the app=0 ANR=0
@@ -216,27 +230,28 @@ CRAWL my/0 'Читателска карта' @ 283 1408 → app; back arrow yes;
 CRAWL my/0 'Моите книги' @ 797 1408 → app; back arrow yes; tabs hidden; text="Влез, за да видиш книгите си" text="След вход тук са заетите ти книги и сроковете им — с напомняне преди срока и удължаване с едно докосване." text="Вход" text="Чит; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL my/0 'Искам да прочета' @ 283 1792 → app; back arrow yes; tabs hidden; text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата ѝ в каталога — тук ще виждаш дали е на рафта." content-desc="Назад" text="Искам да прочет; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL my/0 'Моето членство' @ 797 1792 → app; back arrow yes; tabs hidden; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL my page 1: 7 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|
-CRAWL my/1 'Известия' @ 540 1880 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самия телефон — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на прил; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my page 1: 8 targets: Вход|Добави читателска карта|Читателска карта|Моите книги|Искам да прочета|Моето членство|Известия|Членска карта|
+CRAWL my/1 'Известия' @ 540 1572 → app; back arrow yes; tabs hidden; text="Известията се подготвят на самия телефон — без рекламни или проследяващи услуги." text="Съобщения" text="Съобщения, изпратени от читалището до потребителите на прил; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL my/1 'Членска карта' @ 540 1880 → app; back arrow yes; tabs hidden; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски н; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more page 0: 13 targets: Съобщения|Събития|Дейности|Контакти|За читалището|Стани член|Галерия|Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|
 CRAWL more/0 'Съобщения' @ 154 366 → app; back arrow yes; tabs hidden; text="Няма съобщения от читалището" text="Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш." content-desc="Назад" te; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/0 'Събития' @ 411 366 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васи; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Събития' @ 411 366 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед календар" text="Всички" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Дейности' @ 668 366 → app; back arrow yes; tabs hidden; text="Дейностите, групите, проектите и историята на читалището — съдържанието идва директно от сайта chyavorec.org." text="За нас" text="Клубове и кръжоци" text="Клуб за ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Контакти' @ 925 366 → app; back arrow yes; tabs hidden; text="НЧ „Васил Левски – 1922“" content-desc="Обади се на читалището" text="Обади се" content-desc="Изпрати имейл на читалището" text="Имейл" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'За читалището' @ 540 666 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васи; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Стани член' @ 540 818 → app; back arrow yes; tabs hidden; text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членс; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Галерия' @ 540 970 → app; back arrow yes; tabs hidden; text="9 снимки" text="Фотодокументална изложба" text="4 снимки" text="Фолклорна група „Явор“" text="4 снимки" ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/0 'Дари спомен' @ 540 1122 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васи; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Дари спомен' @ 540 1122 → app; back arrow yes; tabs hidden; text="Пазиш ли стари снимки от Яворец — хора, празници, къщи, улици? Изпрати ги на читалището и те ще останат във фотоархива на селото." text="СНИМКИ" text="До 10 снимки ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/0 'Документи и архив' @ 540 1274 → app; back arrow yes; tabs hidden; text="Документи" text="Исторически публикации" text="Декларации · 14.05.2026 · 1,8 МБ" text="Декларации за частни интереси" text="Декларациите по чл. 19а от Закона за нар; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/0 'Извези шевица' @ 540 1544 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васи; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/0 'Извези шевица' @ 540 1544 → app; back arrow yes; tabs hidden; content-desc="Платно за шевица, 15 на 15 клетки, 0 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" content-desc=; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more page 0: stopped after 10 targets
 CRAWL more page 1: 10 targets: Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
 CRAWL more/1 'Лента на времето' @ 540 1049 → app; back arrow yes; tabs hidden; text="Лента на времето" text="От 1900 г. до днес" content-desc="1900. Театрален кръжец и зараждане на идеята. Ученици от Севлиевската гимназия основават театрална група. ; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Познай Яворец' @ 540 1201 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="НАРОДНО ЧИТАЛИЩЕ" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васи; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Настройки' @ 540 1471 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е общес; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'Политика за поверителност' @ 540 1623 → app; back arrow yes; tabs hidden; text="Виж и: Политика за поверителност" text="Последна актуализация: 13 декември 2026 г." text="Кой обработва данните" text="Приложението „Читалище Яворец“ е официалното ; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Познай Яворец' @ 540 1201 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е общес; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Настройки' @ 540 1471 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанс; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'Политика за поверителност' @ 540 1623 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="„Васил Левски – 1922“" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е общес; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more/1 'Добави на началния екран' @ 540 1775 → app; back arrow no; tabs hidden; content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Добави на началния екран" text="Пряк път на началния екран на телефона, к; FATAL(any process)=0 of the app=0 ANR=0
-CRAWL more/1 'За приложението' @ 540 1927 → app; back arrow yes; tabs hidden; text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Версия 1.2.54 (2001400)" text="Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Я; FATAL(any process)=0 of the app=0 ANR=0
+CRAWL more/1 'За приложението' @ 540 1927 → app; back arrow yes; tabs hidden; content-desc="Историческа снимка на читалището" text="с. Яворец · основано през 1922 г." text="Народно читалище „Васил Левски – 1922“ е обществена организация с нестопанс; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL more page 2: 10 targets: Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
 CRAWL more page 3: 10 targets: Дари спомен|Документи и архив|Извези шевица|Старият вестник|Лента на времето|Познай Яворец|Настройки|Политика за поверителност|Добави на началния екран|За приложението|
 CRAWL news page 0: 11 targets: Новини|Абонирай се за календара|Изглед календар|Всички|Библиотека|Народен обичай|18–23|20|21–23|ДЕК|2|
@@ -246,7 +261,7 @@ CRAWL news/0 'Изглед календар' @ 997 306 → app; back arrow no; t
 CRAWL news/0 'Всички' @ 151 453 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL news/0 'Библиотека' @ 444 453 → app; back arrow no; tabs visible; text="Новини" text="Календар" content-desc="Абонирай се за календара" content-desc="Изглед списък" content-desc="Предишен месец" ; FATAL(any process)=0 of the app=0 ANR=0
 CRAWL news page 0: stopped after 5 targets
-CRAWL total: 52 targets opened; left the app: 0; FATAL lines 0
+CRAWL total: 54 targets opened; left the app: 0; FATAL lines 0
 ## F2. Catalogue: Cyrillic search, clear, every sort order, filters (1.2.54)
 ## F2. Catalogue: Cyrillic search through the test IME, clear, no results, filter, every sort order, shelf
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
@@ -289,9 +304,9 @@ BOOK grouped: text="Затворено · отваря в понеделник �
 BOOK: FATAL(any process)=0 of the app=0 ANR=0
 ## E. Events: the list (month headers, „след N дни“), the calendar view, the next month, a leaf (1.2.54)
 CAP fn/e-01-list: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=43 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
-EVENTS list: hints [text="след 2 дни" text="след 3 дни" ]; month headers [text="Януари 2027" text="Декември 2026" ]
-CAP fn/e-02-list-2: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=46 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
-CAP fn/e-03-list-3: targets=18 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=4 | front: app | texts=50 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+EVENTS list: hints [text="след 2 дни" ]; month headers [text="Януари 2027" text="Декември 2026" ]
+CAP fn/e-02-list-2: targets=19 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5 | front: app | texts=48 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
+CAP fn/e-03-list-3: targets=19 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=5 | front: app | texts=46 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед календар · Всички · Библиотека
 CAP fn/e-04-calendar: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=101 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Декември 2026
 CAP fn/e-05-calendar-next: targets=20 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=101 ellipsized=0 | Новини · Календар · Абонирай се за календара · Изглед списък · Предишен месец · Декември 2026
 CAP fn/e-06-leaf: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
@@ -309,15 +324,15 @@ CAP fn/g-07-back-albums: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=1 SMALL(<48dp)=
 GALLERY: FATAL(any process)=0 of the app=0 ANR=0
 ## M. Contacts, documents, settings (rows, theme / language dialogs, notifications), messages (1.2.54)
 CAP fn/m-01-contacts: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=27 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
-CAP fn/m-02-contacts-hours: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=24 ellipsized=0 | Адрес · пл. „9-ти септември“ 3, с. Я · Лица за контакт · Председател: Пламен Христов · Обади се на Пламен Христов:  · 0897 284 168
+CAP fn/m-02-contacts-hours: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | Адрес · пл. „9-ти септември“ 3, с. Я · Лица за контакт · Председател: Пламен Христов · Обади се на Пламен Христов:  · 0897 284 168
 CAP fn/m-03-documents: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
 CAP fn/m-04-documents-2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=16 ellipsized=0 | Документи · Исторически публикации · Декларации · 14.05.2026 · 1, · Декларации за частни интерес · Декларациите по чл. 19а от З · Отвори с приложение за PDF: 
 CAP fn/m-05-settings: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
-CAP fn/m-06-settings-2: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Палитра · Яворец · Яворец · Злато и жито · Левски · Зелено и сребро
+CAP fn/m-06-settings-2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=22 ellipsized=0 | Палитра · Яворец · Яворец · Злато и жито · Левски · Зелено и сребро
 CAP fn/m-07-theme: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Тема · Както системата · Светла · Тъмна · Затвори
 CAP fn/m-08-language: targets=4 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Език · Както системата · Български · English · Затвори
 CAP fn/m-09-text-size: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Размер на текста · Умножава размера на шрифта о · Малък · Стандартен · Голям · Много голям
-CAP fn/m-10-notifications: targets=9 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=17 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
+CAP fn/m-10-notifications: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Известията се подготвят на с · Съобщения · Съобщения, изпратени от чита · Новини · Нова публикация в сайта · Събития
 CAP fn/m-11-about: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Читалище Яворец · НЧ „Васил Левски – 1922“ · Версия 1.2.54 (2001400) · Официалното мобилно приложен · Откъде идват данните · Новини, събития, снимки, док
 CAP fn/m-12-messages: targets=1 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=4 ellipsized=0 | Няма съобщения от читалището · Някои съобщения са само за ч · Назад · Съобщения
 MISC: FATAL(any process)=0 of the app=0 ANR=0
@@ -326,20 +341,20 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 IME now: org.pc.helper/.Ime
 CAP join2/50-fields-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
 JOIN filled: FIELD [Тест Тестов Тестов] focused=false y=1667|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1865|FIELD [0888000000] focused=false y=2063|FIELD [test@] focused=true y=2261|; parent field absent; org field absent; offline notice absent; sent no; consent absent
-CAP join2/51-fields: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=21 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
-JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1125|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1323|FIELD [0888000000] focused=false y=1521|FIELD [test@] focused=true y=1719|; parent field absent; org field absent; offline notice absent; sent no; consent absent
-CAP join2/52-minor: targets=13 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=21 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
-JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=387|FIELD [0888000000] focused=false y=585|FIELD [test@] focused=true y=783|FIELD [] focused=false y=1669|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
-CAP join2/53-org: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=22 ellipsized=0 | Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон *
-JOIN org: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=422|FIELD [0888000000] focused=false y=620|FIELD [test@] focused=true y=818|FIELD [] focused=false y=1596|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
-CAP join2/54-minor-parent: targets=11 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=19 ellipsized=0 | ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000
-JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=417|FIELD [с. Яворец, ул. Тестова 1] focused=false y=615|FIELD [0888000000] focused=false y=813|FIELD [test@] focused=false y=1011|FIELD [Родител Тестов] focused=true y=1897|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/51-fields: targets=7 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=20 ellipsized=0 | ЗАЩО ДА СТАНЕШ ЧЛЕН · Безплатен достъп до библиоте · Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот 
+JOIN filled-2: FIELD [Тест Тестов Тестов] focused=false y=1143|FIELD [с. Яворец, ул. Тестова 1] focused=false y=1341|FIELD [0888000000] focused=false y=1539|FIELD [test@] focused=true y=1737|; parent field absent; org field absent; offline notice absent; sent no; consent absent
+CAP join2/52-minor: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=22 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
+JOIN minor: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=300|FIELD [0888000000] focused=false y=498|FIELD [test@] focused=true y=696|FIELD [] focused=false y=1582|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
+CAP join2/53-org: targets=16 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=2 | front: app | texts=21 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
+JOIN org: FIELD [Тест Тестов Тестов] focused=false y=231|FIELD [с. Яворец, ул. Тестова 1] focused=false y=306|FIELD [0888000000] focused=false y=504|FIELD [test@] focused=true y=702|FIELD [] focused=false y=1480|FIELD [] focused=false y=2258|; parent field absent; org field SHOWN; offline notice absent; sent no; consent absent
+CAP join2/54-minor-parent: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=20 ellipsized=0 | Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО · Тест Тестов Тестов · Име, презиме и фамилия * · с. Яворец, ул. Тестова 1 · Населено място и адрес *
+JOIN minor-parent: FIELD [Тест Тестов Тестов] focused=false y=473|FIELD [с. Яворец, ул. Тестова 1] focused=false y=671|FIELD [0888000000] focused=false y=869|FIELD [test@] focused=false y=1067|FIELD [Родител Тестов] focused=true y=1953|; parent field SHOWN; org field absent; offline notice absent; sent no; consent absent
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 CAP join2/60-dark-top: targets=5 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=24 ellipsized=0 | Стани член на читалището · Попълни заявлението — то оти · 2,00 € · годишен членски внос · от 1922 · в служба на Яворец
 CAP join2/61-dark-1: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=21 ellipsized=0 | Участие в самодейните групи, · Ранна информация за предстоя · Право на глас в Общото събра · Принос към общностния живот  · Членовете са индивидуални —  · ЗАЯВЛЕНИЕ ЗА ЧЛЕНСТВО
 CAP join2/62-dark-2: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=3 | front: app | texts=23 ellipsized=0 | Тест Тестов Тестов · с. Яворец, ул. Тестова 1 · Населено място и адрес * · 0888000000 · Телефон * · test@
 CAP join2/63-dark-3: targets=14 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=18 ellipsized=0 | Индивидуално — действителен  · Индивидуално — спомагателен  · Колективно — организация · За член до 18 г. заявлението · Родител Тестов · Име на родител / настойник *
-JOIN dark: FIELD [Родител Тестов] focused=true y=765|FIELD [] focused=false y=1543|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,1931][1038,2195]
+JOIN dark: FIELD [Родител Тестов] focused=true y=743|FIELD [] focused=false y=1521|; parent field SHOWN; org field absent; offline notice absent; sent no; consent checkable=true checked=false bounds=[42,1909][1038,2173]
 JOIN2 (no send tap): FATAL(any process)=0 of the app=0 ANR=0
 ## SC. Scanner: manual entry of the ISBN-10 with X (080442957X) (1.2.54)
 CAP join2/s-01-scanner: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
@@ -352,13 +367,13 @@ SCAN: FATAL(any process)=0 of the app=0 ANR=0
 ## 4. Global search on Home: the pill (collapsed / expanded), quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 IME now: org.pc.helper/.Ime
-CAP gsearch/01-home-collapsed: targets=8 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=27 ellipsized=0 | Гласът на реката · Петър Георгиев · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря в понедел
+CAP gsearch/01-home-collapsed: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Предстоящи събития · Всички · 18–23 · ДЕК · Коледа — Дядо Коледа пристиг · Коледни тържества в читалище
 SEARCH collapsed: field none for /Търси книга|Search books/
-CAP gsearch/02-expanded-empty: targets=8 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=27 ellipsized=0 | Гласът на реката · Петър Георгиев · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря в понедел
+CAP gsearch/02-expanded-empty: targets=16 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | Предстоящи събития · Всички · 18–23 · ДЕК · Коледа — Дядо Коледа пристиг · Коледни тържества в читалище
 SEARCH expanded: field none for /Търси книга|Search books/; IME mInputShown=false
-CAP gsearch/03-qa-library: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=31 ellipsized=0 | Снимка 1 · Фотодокументална изложба · 9 снимки · Фолклорен състав при читалищ · БИБЛИОТЕКА · Нови постъпления
-SEARCH 'кога работи библиотеката': quick answer absent; [Новини] cx=760 (70% of W) bounds=(699, 2190, 822, 2232)|
-    texts: content-desc="Снимка 1" text="Фотодокументална изложба" text="9 снимки" content-desc="Фолклорен състав при читалището" text="БИБЛИОТЕКА" text="Нови постъпления" text="Към каталога" text="Читалище · Затворено · отваря в понеделник в 08:00" content-desc="Дъхът на спомените — том 3" content-desc="Гласът на реката" content-desc="Забравеният морето — том 3" content-desc="Черният изгрева" text="НАЙ-ЧЕТЕНИ И НОВИ" text="За теб" content-desc="Пътят на пътя" content-desc="Огънят на здрача" 
+CAP gsearch/03-qa-library: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Петък, 18 декември 2026 г.,  · Коледа — Дядо Коледа пристиг · 18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл · Коледни тържества в читалище · Добави в календара
+SEARCH 'кога работи библиотеката': quick answer absent; none for /^(Бърз отговор|БЪРЗ ОТГОВОР|Quick answer|QUICK ANSWER|Източник:|Source:|Книги|Страници|Новини|Събития|Автори|КНИГИ|СТРАНИЦИ|НОВИНИ|СЪБИТИЯ|АВТОРИ)/|
+    texts: content-desc="Петък, 18 декември 2026 г., днес" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Коледни тържества в читалището и ДГ „Дъга“." text="Добави в календара" text="Маршрут" content-desc="Назад" content-desc="Сподели" content-desc="Още действия" 
 SEARCH 04-qa-library-source: no „Източник:“
 SEARCH reopened: expanded=yes query-12=no hint=yes tabbar=no app-in-front=yes IME mInputShown=true
 CAP gsearch/05-qa-chairman: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=13 ellipsized=0 | кой е председателят · Лента за търсене · Назад · Изчисти · Всички · Книги
@@ -381,27 +396,28 @@ SEARCH: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w34f_26 (API 26, 1.2.54): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w34f_26 app FATAL blocks: 0; ANR of the app: 0
-A11Y AGG: 68 screens analysed, 0 dumps failed; totals MISSING=13 DOUBLE=0 SAME-LABEL=5 SMALL(<48dp)=45
-== MISSING: 11 distinct
+A11Y AGG: 68 screens analysed, 0 dumps failed; totals MISSING=11 DOUBLE=0 SAME-LABEL=5 SMALL(<48dp)=46
+== MISSING: 10 distinct
    View@[1045,222][1080,348]  [2 screens: e-02-list-2, e-03-list-3]
-   View@[860,2267][1059,2274]  [2 screens: 01-home-collapsed, 02-expanded-empty]
-   View@[0,471][1001,577]  [1 screens: tab-catalog-2]
-   View@[913,2037][1039,2082]  [1 screens: tab-news-2]
+   View@[0,471][1001,558]  [1 screens: tab-catalog-2]
    View@[42,231][1038,245]  [1 screens: tab-more-2]
    View@[1045,390][1080,516]  [1 screens: e-01-list]
-   View@[42,1938][524,2274]  [1 screens: g-02-albums-scrolled]
-   View@[556,1938][1038,2274]  [1 screens: g-02-albums-scrolled]
-   View@[0,2243][1080,2274]  [1 screens: m-10-notifications]
-   View@[84,2271][408,2274]  [1 screens: 54-minor-parent]
-   View@[429,2271][842,2274]  [1 screens: 54-minor-parent]
-== SMALL: 29 distinct
-   'Всички'  [5 screens: 11-collapsed-dark, b-10-off-shelf, e-03-list-3, tab-home, tab-news-2]
-   ''  [5 screens: 01-home-collapsed, 02-expanded-empty, 54-minor-parent, tab-more-2, tab-news-2]
+   View@[42,2040][1038,2064]  [1 screens: e-02-list-2]
+   View@[42,296][1038,359]  [1 screens: e-03-list-3]
+   View@[42,1994][524,2274]  [1 screens: g-02-albums-scrolled]
+   View@[556,1994][1038,2274]  [1 screens: g-02-albums-scrolled]
+   View@[84,2237][996,2274]  [1 screens: 51-fields]
+   EditText@[84,2258][996,2274]  [1 screens: 53-org]
+== SMALL: 26 distinct
+   'Всички'  [6 screens: 11-collapsed-dark, b-10-off-shelf, e-02-list-2, e-03-list-3, tab-home, tab-news-2]
+   ''  [5 screens: 51-fields, 53-org, e-02-list-2, e-03-list-3, tab-more-2]
    'Инвентарен номер 399560'  [5 screens: b-01-on-shelf, b-02-on-shelf-2, b-03-details, b-05-want-on, b-06-want-off]
+   'Тест Тестов Тестов'  [3 screens: 52-minor, 53-org, 62-dark-2]
+   'Библиотека'  [2 screens: e-02-list-2, e-03-list-3]
+   'Народен обичай'  [2 screens: e-02-list-2, e-03-list-3]
    'test@ Имейл (ако имаш)'  [2 screens: 50-fields-top, 60-dark-top]
-   'Клубове и кръжоци'  [2 screens: 53-org, 62-dark-2]
-   'Доброволчество'  [2 screens: 53-org, 62-dark-2]
-   'Фолклорен състав при читалищет'  [1 screens: tab-home-2]
+   'Клубове и кръжоци'  [2 screens: 52-minor, 62-dark-2]
+   'Доброволчество'  [2 screens: 52-minor, 62-dark-2]
    'Подреждане: Най-подходящи Най-'  [1 screens: tab-catalog-2]
    'Филтри'  [1 screens: tab-catalog-2]
    'Полица'  [1 screens: tab-catalog-2]
@@ -410,52 +426,51 @@ A11Y AGG: 68 screens analysed, 0 dumps failed; totals MISSING=13 DOUBLE=0 SAME-L
    'Запазени'  [1 screens: tab-news-2]
    'Събитие'  [1 screens: tab-news-2]
    'Белият дома'  [1 screens: b-20-grouped]
-   'Времето на спомените'  [1 screens: b-20-grouped]
 contact sheets: 41 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 803 мс, последен 803 мс | Пълно показване: медиана 803 мс, последно 803 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 803 мс, последен 803 мс" text="Пълно показване: медиана 803 мс, последно 803 мс" text="Няма записани грешки." content-desc="Назад" tex
-APP W/E lines (pids ['5371', '7081', '10906', '11325', '11757', '11960', '12407', '12878', '13092', '13599', '13869']): 200 in 87 groups
-      60  E/ResourceType: Style contains key with bad entry: #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 445 мс, последен 445 мс | Пълно показване: медиана 445 мс, последно 445 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 445 мс, последен 445 мс" text="Пълно показване: медиана 445 мс, последно 445 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5249', '6837', '7571', '11512', '11877', '12267', '12484', '12944', '13435', '13651', '14186', '14489']): 360 in 91 groups
+      57  E/ResourceType: Style contains key with bad entry: #
       17  E/eglCodecCommon: glUtilsParamSize: unknow param #
       14  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
       14  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/BasicSecureTextField: 	at j#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       6  W/BasicSecureTextField: 	at rb#.d(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       6  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/BasicSecureTextField: 	at q#.h(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
        4  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
-       4  W/GoogleApiManager: The service for sm# is not available: z#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
-       2  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
-       2  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
-       2  W/BasicSecureTextField: 	at q#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       2  W/BasicSecureTextField: 	at g#.d(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#d#-e#-#eca-#d#c-#bb#e#c#ea#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ec#e#-#b#-#c-#c#-b#d#b#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#b-#e#e-#a#a-aa#-#b#b#e#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ce#-#-#b-a#a-#e#baa#c, generation=#)
-       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
-       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       1  W/BasicSecureTextField: 	at hs#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at hs#.d(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at qp#.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at px#.c(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at px#.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at y#.c(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at sp#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at qp#.f(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       4  W/GoogleApiManager: The service for gp# is not available: g#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       3  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       3  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       3  W/BasicSecureTextField: 	at pu#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at pu#.d(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at cs#.invoke(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.c(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.invoke(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at l#.c(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at es#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.e(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.f(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at m#.X(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at sh#.n(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at f#.j(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at fb#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
 contact sheets: 42 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5371', '7081', '10906', '11325', '11757', '11960', '12407', '12878', '13092', '13599', '13869']
+app pids seen: ['5249', '6837', '7571', '11512', '11877', '12267', '12484', '12944', '13435', '13651', '14186', '14489']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 16
-   skipped-frames events=16 max=49 total=599
+== Skipped: 9
+   skipped-frames events=9 max=43 total=335
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 2 block(s) {'SIGNAL': 2} → crashes.txt
+CRASHES: 0 block(s)  → crashes.txt

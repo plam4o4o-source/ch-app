@@ -1,48 +1,47 @@
-app pids seen: ['14160']
+app pids seen: ['14449']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 2
-   skipped-frames events=2 max=41 total=76
-   12-18 21:03:10.719 14160 14160 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
-   12-18 21:03:11.756 14160 14160 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+== Skipped: 1
+   skipped-frames events=1 max=35 total=35
+   12-18 22:50:41.293 14449 14449 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
 == Davey: 5
-   davey events=5 max=1563ms median=894ms
-   12-18 21:03:10.740 14160 14169 I HWUI    : Davey! duration=962ms; Flags=0, FrameTimelineVsyncId=121707, IntendedVsync=1853503864044, Vsync=1853703864036, InputEventId=0, HandleInputStart=1853719746937, AnimationStart=1853719747621, PerformT
-   12-18 21:03:11.855 14160 14215 I HWUI    : Davey! duration=1563ms; Flags=0, FrameTimelineVsyncId=121745, IntendedVsync=1853753864034, Vsync=1854437197340, InputEventId=0, HandleInputStart=1854455258677, AnimationStart=1854455259786, Perform
-   12-18 21:03:12.231 14160 14215 I HWUI    : Davey! duration=894ms; Flags=0, FrameTimelineVsyncId=121806, IntendedVsync=1854470530672, Vsync=1854887197322, InputEventId=0, HandleInputStart=1854903171835, AnimationStart=1854903173075, PerformT
-   12-18 21:03:12.241 14160 14215 I HWUI    : Davey! duration=763ms; Flags=0, FrameTimelineVsyncId=121824, IntendedVsync=1854903863988, Vsync=1855487197298, InputEventId=0, HandleInputStart=1855489595511, AnimationStart=1855489596177, PerformT
-   12-18 21:03:13.344 14160 14170 I HWUI    : Davey! duration=797ms; Flags=0, FrameTimelineVsyncId=121976, IntendedVsync=1855987197278, Vsync=1856137197272, InputEventId=0, HandleInputStart=1856147462345, AnimationStart=1856147462987, PerformT
+   davey events=5 max=1078ms median=800ms
+   12-18 22:50:40.898 14449 14458 I HWUI    : Davey! duration=1078ms; Flags=0, FrameTimelineVsyncId=131784, IntendedVsync=1903785025899, Vsync=1904235025881, InputEventId=0, HandleInputStart=1904247288973, AnimationStart=1904247289393, Perform
+   12-18 22:50:41.388 14449 14458 I HWUI    : Davey! duration=804ms; Flags=0, FrameTimelineVsyncId=131824, IntendedVsync=1904251692547, Vsync=1904318359211, InputEventId=0, HandleInputStart=1904327812195, AnimationStart=1904327812609, PerformT
+   12-18 22:50:41.734 14449 14501 I HWUI    : Davey! duration=741ms; Flags=0, FrameTimelineVsyncId=131871, IntendedVsync=1904785025859, Vsync=1905368359169, InputEventId=0, HandleInputStart=1905377083774, AnimationStart=1905377084458, PerformT
+   12-18 22:50:42.727 14449 14457 I HWUI    : Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=131992, IntendedVsync=1905618359159, Vsync=1905801692485, InputEventId=0, HandleInputStart=1905821325960, AnimationStart=1905821326486, PerformT
+   12-18 22:50:43.123 14449 14457 I HWUI    : Davey! duration=717ms; Flags=0, FrameTimelineVsyncId=132085, IntendedVsync=1906368359129, Vsync=1906801692445, InputEventId=0, HandleInputStart=1906812443182, AnimationStart=1906812443970, PerformT
 == NativeLink: 1
-   12-18 21:03:19.397 14160 14277 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:50:49.483 14449 14568 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 20:33:57.691  4123  4123 I PERFCHECK: w30c
-   12-18 20:34:52.131  4908  4908 I PERFCHECK: section: W. First launch and warm-up
-   12-18 20:36:37.260  6056  6056 I PERFCHECK: section: R0-night. The demo readers wave 34 animations 1.2.54-devstamp, 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0
-   12-18 20:37:37.275  6548  6548 I PERFCHECK: section: R-nameday-night. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
-   12-18 20:37:37.291  6551  6551 I PERFCHECK: nd-night
-   12-18 20:41:34.179  8183  8183 I PERFCHECK: section: R-streak-night. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
-   12-18 20:41:34.197  8186  8186 I PERFCHECK: st-night
-   12-18 20:42:42.427  8542  8542 I PERFCHECK: section: R-tree-night. „Моята читателска година“: the reading tree slide one leaf per book
-   12-18 20:42:42.443  8545  8545 I PERFCHECK: tree-night
-   12-18 20:44:01.733  8865  8865 I PERFCHECK: section: R-hold-night. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
-   12-18 20:44:01.750  8868  8868 I PERFCHECK: hold-night
-   12-18 20:45:49.907  9160  9160 I PERFCHECK: section: R-renew-night. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
-   12-18 20:45:49.923  9163  9163 I PERFCHECK: renew-night
-   12-18 20:46:38.705  9356  9356 I PERFCHECK: section: R-worm-night. „Прочетени книги“: the bookworm by „Подобни книги“
-   12-18 20:46:38.723  9359  9359 I PERFCHECK: hworm-night
-   12-18 20:48:36.952  9840  9840 I PERFCHECK: section: R0-nightdark. Again from a cleared app, nightdark
-   12-18 20:51:26.830 11046 11046 I PERFCHECK: section: R-nameday-nightdark. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
-   12-18 20:51:26.846 11049 11049 I PERFCHECK: nd-nightdark
-   12-18 20:55:25.158 12300 12300 I PERFCHECK: section: R-streak-nightdark. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
-   12-18 20:55:25.174 12303 12303 I PERFCHECK: st-nightdark
-   12-18 20:56:38.262 12626 12626 I PERFCHECK: section: R-tree-nightdark. „Моята читателска година“: the reading tree slide one leaf per book
-   12-18 20:56:38.279 12629 12629 I PERFCHECK: tree-nightdark
-   12-18 20:58:24.014 13120 13120 I PERFCHECK: section: R-hold-nightdark. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
-   12-18 20:58:24.031 13123 13123 I PERFCHECK: hold-nightdark
-   12-18 21:00:12.002 13421 13421 I PERFCHECK: section: R-renew-nightdark. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
-   12-18 21:00:12.019 13424 13424 I PERFCHECK: renew-nightdark
-   12-18 21:01:01.819 13619 13619 I PERFCHECK: section: R-worm-nightdark. „Прочетени книги“: the bookworm by „Подобни книги“
-   12-18 21:01:01.834 13622 13622 I PERFCHECK: hworm-nightdark
-   12-18 21:03:03.255 14132 14132 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 21:03:07.292 14150 14150 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 22:20:35.540  4181  4181 I PERFCHECK: w30c
+   12-18 22:21:26.246  5024  5024 I PERFCHECK: section: W. First launch and warm-up
+   12-18 22:23:12.434  6101  6101 I PERFCHECK: section: R0-night. The demo readers wave 34 animations 1.2.54-devstamp, 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   12-18 22:24:11.576  6592  6592 I PERFCHECK: section: R-nameday-night. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
+   12-18 22:24:11.626  6595  6595 I PERFCHECK: nd-night
+   12-18 22:28:06.392  8257  8257 I PERFCHECK: section: R-streak-night. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
+   12-18 22:28:06.409  8260  8260 I PERFCHECK: st-night
+   12-18 22:29:20.382  8634  8634 I PERFCHECK: section: R-tree-night. „Моята читателска година“: the reading tree slide one leaf per book
+   12-18 22:29:20.400  8637  8637 I PERFCHECK: tree-night
+   12-18 22:31:18.659  9168  9168 I PERFCHECK: section: R-hold-night. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
+   12-18 22:31:18.675  9171  9171 I PERFCHECK: hold-night
+   12-18 22:33:06.246  9464  9464 I PERFCHECK: section: R-renew-night. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
+   12-18 22:33:06.263  9467  9467 I PERFCHECK: renew-night
+   12-18 22:33:56.624  9663  9663 I PERFCHECK: section: R-worm-night. „Прочетени книги“: the bookworm by „Подобни книги“
+   12-18 22:33:56.640  9666  9666 I PERFCHECK: hworm-night
+   12-18 22:35:54.407 10152 10152 I PERFCHECK: section: R0-nightdark. Again from a cleared app, nightdark
+   12-18 22:38:45.209 11355 11355 I PERFCHECK: section: R-nameday-nightdark. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
+   12-18 22:38:45.225 11358 11358 I PERFCHECK: nd-nightdark
+   12-18 22:42:39.315 12557 12557 I PERFCHECK: section: R-streak-nightdark. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
+   12-18 22:42:39.331 12560 12560 I PERFCHECK: st-nightdark
+   12-18 22:43:53.740 12881 12881 I PERFCHECK: section: R-tree-nightdark. „Моята читателска година“: the reading tree slide one leaf per book
+   12-18 22:43:53.757 12884 12884 I PERFCHECK: tree-nightdark
+   12-18 22:45:53.540 13408 13408 I PERFCHECK: section: R-hold-nightdark. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
+   12-18 22:45:53.557 13411 13411 I PERFCHECK: hold-nightdark
+   12-18 22:47:41.171 13706 13706 I PERFCHECK: section: R-renew-nightdark. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
+   12-18 22:47:41.187 13709 13709 I PERFCHECK: renew-nightdark
+   12-18 22:48:32.756 13902 13902 I PERFCHECK: section: R-worm-nightdark. „Прочетени книги“: the bookworm by „Подобни книги“
+   12-18 22:48:32.773 13905 13905 I PERFCHECK: hworm-nightdark
+   12-18 22:50:33.671 14417 14417 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 22:50:37.891 14439 14439 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

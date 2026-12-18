@@ -1,29 +1,29 @@
 Applications Graphics Acceleration Info:
-Uptime: 904993 Realtime: 904993
+Uptime: 856443 Realtime: 856443
 
-** Graphics info for pid 9791 [org.chyavorec.app] **
+** Graphics info for pid 9506 [org.chyavorec.app] **
 
-Stats since: 894461197847ns
-Total frames rendered: 88
-Janky frames: 86 (97.73%)
-Janky frames (legacy): 87 (98.86%)
-50th percentile: 250ms
-90th percentile: 350ms
-95th percentile: 350ms
-99th percentile: 400ms
-Number Missed Vsync: 79
+Stats since: 846188224901ns
+Total frames rendered: 118
+Janky frames: 116 (98.31%)
+Janky frames (legacy): 117 (99.15%)
+50th percentile: 150ms
+90th percentile: 200ms
+95th percentile: 250ms
+99th percentile: 250ms
+Number Missed Vsync: 106
 Number High input latency: 2
-Number Slow UI thread: 58
-Number Slow bitmap uploads: 0
-Number Slow issue draw commands: 86
-Number Frame deadline missed: 86
-Number Frame deadline missed (legacy): 87
-HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=1 89ms=0 93ms=1 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=8 200ms=12 250ms=36 300ms=20 350ms=9 400ms=1 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Number Slow UI thread: 80
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 116
+Number Frame deadline missed: 116
+Number Frame deadline missed (legacy): 117
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=1 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=1 113ms=1 117ms=0 121ms=3 125ms=0 129ms=0 133ms=0 150ms=59 200ms=45 250ms=7 300ms=1 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
 50th gpu percentile: 4950ms
 90th gpu percentile: 4950ms
 95th gpu percentile: 4950ms
 99th gpu percentile: 4950ms
-GPU HISTOGRAM: 1ms=0 2ms=1 3ms=1 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=86
+GPU HISTOGRAM: 1ms=0 2ms=1 3ms=1 4ms=0 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 4950ms=116
 
 Pipeline=Skia (OpenGL)
 Memory policy:
@@ -33,42 +33,42 @@ Memory policy:
   GPU Context timeout: 10
 Contexts: 1 (stopped = 0)
 CPU Caches:
-  Glyph Cache: 419.48 KB (1 entry)
-  Glyph Count: 69 
+  Glyph Cache: 417.33 KB (1 entry)
+  Glyph Count: 70 
 Total CPU memory usage:
-  429552 bytes, 419.48 KB (0.00 bytes is purgeable)
+  427347 bytes, 417.33 KB (0.00 bytes is purgeable)
 GPU Caches:
   Other:
-    Other: 26.67 KB (1 entry)
+    Other: 26.91 KB (1 entry)
     Buffer Object: 11.94 KB (7 entries)
-    StencilAttachment: 2.85 MB (12 entries)
+    StencilAttachment: 2.91 MB (13 entries)
   Image:
-    Texture: 5.93 MB (39 entries)
+    Texture: 5.04 MB (37 entries)
   Scratch:
-    RenderTarget: 28.64 MB (20 entries)
+    RenderTarget: 7.47 MB (13 entries)
     Buffer Object: 382.00 KB (10 entries)
     Texture: 2.00 MB (3 entries)
 Total GPU memory usage:
-  41772496 bytes, 39.84 MB (35.72 MB is purgeable)
+  18694996 bytes, 17.83 MB (13.72 MB is purgeable)
 
 GraphicBufferAllocator buffers:
             Handle |         Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
-    0x7e5bba741000 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
-    0x7e5bba7414d0 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
-    0x7e5bba744f00 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
+    0x7d65e12f3630 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
+    0x7d65e12f71b0 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
+    0x7d65e13009f0 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
 Total allocated by GraphicBufferAllocator (estimate): 0.00 KB
 Imported gralloc buffers:
-+ name:VRI[MainActivity]#0(BLAST Consumer)0, id:762, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[MainActivity]#0(BLAST Consumer)0, id:761, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
-+ name:VRI[MainActivity]#0(BLAST Consumer)0, id:760, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:782, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:781, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:780, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x0, compressed: false
 Total imported by gralloc: 30375.94KiB
 
 Profile data in ms:
 
-	org.chyavorec.app/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@6aa7b4e (visibility=0)
+	org.chyavorec.app/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@d192d86 (visibility=0)
 View hierarchy:
 
-  org.chyavorec.app/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@6aa7b4e
+  org.chyavorec.app/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@d192d86
   11 views, 19,57 kB of render nodes
 
 

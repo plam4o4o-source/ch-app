@@ -1,85 +1,85 @@
-app pids seen: ['4117', '5376', '5819', '5955', '6130', '6237', '6385', '6698', '6825', '6941', '7048', '7118', '7189', '7262', '8494', '8782', '8928', '9001', '9072', '9143', '9215', '9311', '9404', '9487', '9576', '9646', '9719', '9791', '10970', '11266', '11401', '11471', '11549', '11644', '11716', '11787', '11879', '11952', '12022', '12094', '12167', '12244', '12473', '12759', '12888', '12959', '13031', '13103', '13175', '13245', '13340', '13411', '13480', '13549', '13619', '13690', '13921', '14214', '14342', '14415', '14487', '14566', '14651', '14720', '14815', '14888', '14958', '15029', '15112', '15184', '15419', '15710', '15842', '15914', '15986', '16056', '16128', '16200', '16294', '16368', '16441', '16512', '16583', '16654', '16874', '17162', '17325', '17415', '17486', '17558', '17629', '17698', '17792', '17864', '17934', '18012', '18085', '18153', '18383', '18674', '18805', '18875', '18955', '19025', '19096', '19164', '19259', '19329', '19400', '19471', '19540', '19610', '19831', '19932', '20057', '20160', '20282', '20438', '20637', '20735', '20843', '20968', '21073', '21209', '21427', '21528', '21651', '21775', '21899', '22021', '22247', '22347', '22471', '22606', '22731', '22852']
+app pids seen: ['4392', '5188', '5492', '5786', '5956', '6055', '6132', '6251', '6346', '6418', '6522', '6630', '6701', '6772', '8223', '8527', '8658', '8732', '8822', '8894', '8970', '9051', '9147', '9219', '9291', '9362', '9435', '9506', '10683', '10984', '11114', '11186', '11258', '11358', '11429', '11499', '11593', '11666', '11736', '11807', '11879', '11951', '12183', '12470', '12602', '12680', '12750', '12821', '12894', '12965', '13061', '13131', '13203', '13272', '13343', '13414', '13634', '13921', '14048', '14119', '14191', '14260', '14330', '14402', '14496', '14567', '14642', '14712', '14782', '14851', '15066', '15360', '15489', '15559', '15630', '15701', '15772', '15844', '15935', '16010', '16082', '16152', '16223', '16294', '16519', '16816', '16943', '17016', '17087', '17159', '17230', '17300', '17413', '17483', '17551', '17622', '17694', '17768', '17991', '18282', '18418', '18490', '18567', '18641', '18710', '18798', '18888', '18960', '19030', '19101', '19171', '19241', '19466', '19568', '19675', '19782', '19894', '20000', '20212', '20311', '20416', '20522', '20639', '20748', '20954', '21073', '21180', '21286', '21394', '21502', '21701', '21799', '21905', '22013', '22119', '22222']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 390
-   skipped-frames events=390 max=199 total=19174
-   12-18 20:33:30.414  4117  4117 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:34.339  4117  4117 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:36.054  4117  4117 I Choreographer: Skipped 78 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:37.714  4117  4117 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:38.452  4117  4117 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:39.318  4117  4117 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:51.038  4117  4117 I Choreographer: Skipped 122 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:51.869  4117  4117 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:52.547  4117  4117 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:53.613  4117  4117 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
-   12-18 20:33:56.932  4117  4117 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-18 20:34:21.973  4117  4117 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-== Davey: 869
-   davey events=869 max=3609ms median=981ms
-   12-18 20:33:34.740  4117  4127 I HWUI    : Davey! duration=1995ms; Flags=1, FrameTimelineVsyncId=8002, IntendedVsync=123935945942, Vsync=124235945930, InputEventId=0, HandleInputStart=124247807656, AnimationStart=124247808318, PerformTraver
-   12-18 20:33:36.176  4117  4125 I HWUI    : Davey! duration=1813ms; Flags=0, FrameTimelineVsyncId=8125, IntendedVsync=125969279194, Vsync=126035945858, InputEventId=0, HandleInputStart=126046140388, AnimationStart=126046140648, PerformTraver
-   12-18 20:33:36.559  4117  4260 I HWUI    : Davey! duration=1579ms; Flags=0, FrameTimelineVsyncId=8164, IntendedVsync=126369279178, Vsync=127669279126, InputEventId=0, HandleInputStart=127689483107, AnimationStart=127689483778, PerformTraver
-   12-18 20:33:38.183  4117  4127 I HWUI    : Davey! duration=1717ms; Flags=0, FrameTimelineVsyncId=8262, IntendedVsync=128069279110, Vsync=128435945762, InputEventId=0, HandleInputStart=128450264954, AnimationStart=128450265255, PerformTraver
-   12-18 20:33:39.315  4117  4127 I HWUI    : Davey! duration=1558ms; Flags=0, FrameTimelineVsyncId=8344, IntendedVsync=128452612428, Vsync=128452612428, InputEventId=0, HandleInputStart=128466623468, AnimationStart=128466623688, PerformTraver
-   12-18 20:33:39.489  4117  4126 I HWUI    : Davey! duration=1939ms; Flags=0, FrameTimelineVsyncId=8358, IntendedVsync=128469279094, Vsync=129319279060, InputEventId=0, HandleInputStart=129339040921, AnimationStart=129339041392, PerformTraver
-   12-18 20:33:39.760  4117  4291 I HWUI    : Davey! duration=1176ms; Flags=0, FrameTimelineVsyncId=8394, IntendedVsync=129352612392, Vsync=130052612364, InputEventId=0, HandleInputStart=130069366125, AnimationStart=130069366436, PerformTraver
-   12-18 20:33:51.758  4117  4430 I HWUI    : Davey! duration=2653ms; Flags=0, FrameTimelineVsyncId=9046, IntendedVsync=140335945286, Vsync=140602611942, InputEventId=0, HandleInputStart=140616076566, AnimationStart=140616077327, PerformTraver
-   12-18 20:33:52.042  4117  4430 I HWUI    : Davey! duration=2725ms; Flags=0, FrameTimelineVsyncId=9075, IntendedVsync=140619278608, Vsync=142652611860, InputEventId=0, HandleInputStart=142655071564, AnimationStart=142655072015, PerformTraver
-   12-18 20:33:52.450  4117  4430 I HWUI    : Davey! duration=1307ms; Flags=0, FrameTimelineVsyncId=9161, IntendedVsync=142735945190, Vsync=143469278494, InputEventId=0, HandleInputStart=143486189610, AnimationStart=143486190051, PerformTraver
-   12-18 20:33:53.440  4117  4260 I HWUI    : Davey! duration=1190ms; Flags=0, FrameTimelineVsyncId=9294, IntendedVsync=143619278488, Vsync=144152611800, InputEventId=0, HandleInputStart=144173860603, AnimationStart=144173861144, PerformTraver
-   12-18 20:33:53.797  4117  4260 I HWUI    : Davey! duration=1002ms; Flags=0, FrameTimelineVsyncId=9341, IntendedVsync=144185945132, Vsync=144452611788, InputEventId=0, HandleInputStart=144456178398, AnimationStart=144456179250, PerformTraver
+== Skipped: 154
+   skipped-frames events=154 max=149 total=6431
+   12-18 22:20:42.037  4392  4392 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+   12-18 22:20:46.190  4392  4392 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-18 22:20:57.915  4392  4392 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+   12-18 22:20:58.566  4392  4392 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-18 22:21:00.395  4392  4392 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-18 22:21:04.333  4392  4392 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-18 22:21:26.595  4392  4392 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-18 22:21:41.838  5188  5188 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+   12-18 22:21:43.145  5188  5188 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-18 22:21:44.028  5188  5188 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-18 22:22:27.455  5492  5492 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-18 22:22:39.049  5786  5786 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+== Davey: 382
+   davey events=382 max=1804ms median=861ms
+   12-18 22:20:43.962  4392  4401 I HWUI    : Davey! duration=1021ms; Flags=1, FrameTimelineVsyncId=6439, IntendedVsync=107341968887, Vsync=107608635543, InputEventId=0, HandleInputStart=107618763354, AnimationStart=107618764751, PerformTraver
+   12-18 22:20:45.206  4392  4401 I HWUI    : Davey! duration=774ms; Flags=0, FrameTimelineVsyncId=6592, IntendedVsync=108908635491, Vsync=109375302139, InputEventId=0, HandleInputStart=109461986135, AnimationStart=109461987402, PerformTravers
+   12-18 22:20:46.213  4392  4470 I HWUI    : Davey! duration=897ms; Flags=0, FrameTimelineVsyncId=6670, IntendedVsync=109508635467, Vsync=109675302127, InputEventId=0, HandleInputStart=109732988065, AnimationStart=109732989102, PerformTravers
+   12-18 22:20:46.769  4392  4470 I HWUI    : Davey! duration=709ms; Flags=0, FrameTimelineVsyncId=6733, IntendedVsync=109758635457, Vsync=110075302111, InputEventId=0, HandleInputStart=110082032073, AnimationStart=110082032799, PerformTravers
+   12-18 22:20:46.772  4392  4470 I HWUI    : Davey! duration=1128ms; Flags=0, FrameTimelineVsyncId=6780, IntendedVsync=110091968777, Vsync=110708635419, InputEventId=0, HandleInputStart=110722750212, AnimationStart=110722750749, PerformTraver
+   12-18 22:20:47.070  4392  4402 I HWUI    : Davey! duration=729ms; Flags=0, FrameTimelineVsyncId=6845, IntendedVsync=110858635413, Vsync=111308635395, InputEventId=0, HandleInputStart=111312859981, AnimationStart=111312860972, PerformTravers
+   12-18 22:20:58.662  4392  4485 I HWUI    : Davey! duration=1681ms; Flags=0, FrameTimelineVsyncId=7699, IntendedVsync=121291968329, Vsync=122441968283, InputEventId=0, HandleInputStart=122449363467, AnimationStart=122449364186, PerformTraver
+   12-18 22:20:59.075  4392  4402 I HWUI    : Davey! duration=1006ms; Flags=0, FrameTimelineVsyncId=7791, IntendedVsync=122525301613, Vsync=123091968257, InputEventId=0, HandleInputStart=123103898770, AnimationStart=123103899803, PerformTraver
+   12-18 22:21:00.412  4392  4485 I HWUI    : Davey! duration=737ms; Flags=0, FrameTimelineVsyncId=7988, IntendedVsync=124091968217, Vsync=124241968211, InputEventId=0, HandleInputStart=124253549089, AnimationStart=124253549989, PerformTravers
+   12-18 22:21:00.732  4392  4485 I HWUI    : Davey! duration=783ms; Flags=0, FrameTimelineVsyncId=8020, IntendedVsync=124408634871, Vsync=124925301517, InputEventId=0, HandleInputStart=124936198196, AnimationStart=124936199475, PerformTravers
+   12-18 22:21:04.604  4392  4485 I HWUI    : Davey! duration=806ms; Flags=0, FrameTimelineVsyncId=8415, IntendedVsync=128258634717, Vsync=128858634693, InputEventId=0, HandleInputStart=128866287724, AnimationStart=128866288973, PerformTravers
+   12-18 22:21:26.984  4392  4402 I HWUI    : Davey! duration=817ms; Flags=0, FrameTimelineVsyncId=10726, IntendedVsync=150575300491, Vsync=151125300469, InputEventId=0, HandleInputStart=151133997174, AnimationStart=151133998810, PerformTraver
 == NativeLink: 113
-   12-18 20:33:57.282  4117  4590 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:34:42.497  5376  5438 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:35:34.398  5819  5886 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:35:49.586  5955  6095 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:36:02.066  6130  6190 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:36:15.693  6237  6276 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:36:29.618  6385  6466 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:36:44.469  6698  6757 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:37:15.660  6825  6894 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:37:28.764  6941  7002 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:37:40.386  7048  7087 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
-   12-18 20:37:52.072  7118  7157 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:21:03.004  4392  4792 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:21:43.371  5188  5234 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:22:26.907  5492  5539 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:22:39.766  5786  5916 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:22:51.059  5956  5996 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:23:02.747  6055  6099 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:23:15.179  6132  6170 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:23:27.190  6251  6290 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:23:47.514  6346  6385 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:23:58.747  6418  6465 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:24:09.755  6522  6560 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:24:21.696  6630  6672 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 20:33:19.704  3891  3891 I PERFCHECK: w30c
-   12-18 20:33:20.639  3932  3932 I PERFCHECK: section: C-base-1. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 20:38:23.607  7335  7335 I PERFCHECK: section: C-x-base-1. The cached newspaper article 3 reopenings, the timeline jank 2 × 6 swipes, the „За теб“ header geometry
-   12-18 20:40:57.280  8330  8330 I PERFCHECK: section: C-new-1. 1.2.54 49cb38b built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 20:45:10.728  9867  9867 I PERFCHECK: section: C-x-new-1. The cached newspaper article 3 reopenings, the timeline jank 2 × 6 swipes, the „За теб“ header geometry
-   12-18 20:47:45.543 10789 10789 I PERFCHECK: section: C-new-2. 1.2.54 49cb38b built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 20:52:04.729 12317 12317 I PERFCHECK: section: C-base-2. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 20:56:17.313 13772 13772 I PERFCHECK: section: C-base-3. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 21:00:33.817 15259 15259 I PERFCHECK: section: C-new-3. 1.2.54 49cb38b built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 21:04:52.642 16733 16733 I PERFCHECK: section: C-new-4. 1.2.54 49cb38b built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 21:09:18.973 18239 18239 I PERFCHECK: section: C-base-4. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
-   12-18 21:13:41.421 19682 19682 I PERFCHECK: section: C9. Cold start summary TotalTime of am start -W, ms; 20 per build and mode when every round ran
-   12-18 21:13:41.901 19693 19693 I PERFCHECK: section: C-onb-base-a. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
-   12-18 21:14:05.406 19926 19926 I PERFCHECK: onbt-base-a-1
-   12-18 21:14:25.721 20051 20051 I PERFCHECK: onbt-base-a-2
-   12-18 21:14:46.068 20154 20154 I PERFCHECK: onbt-base-a-3
-   12-18 21:15:07.047 20276 20276 I PERFCHECK: onbt-base-a-4
-   12-18 21:15:30.165 20432 20432 I PERFCHECK: onbt-base-a-5
-   12-18 21:15:45.346 20511 20511 I PERFCHECK: section: C-onb-new-a. 1.2.54 49cb38b built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
-   12-18 21:16:10.462 20729 20729 I PERFCHECK: onbt-new-a-1
-   12-18 21:16:26.869 20837 20837 I PERFCHECK: onbt-new-a-2
-   12-18 21:16:45.314 20962 20962 I PERFCHECK: onbt-new-a-3
-   12-18 21:17:02.277 21067 21067 I PERFCHECK: onbt-new-a-4
-   12-18 21:17:21.498 21203 21203 I PERFCHECK: onbt-new-a-5
-   12-18 21:17:35.730 21301 21301 I PERFCHECK: section: C-onb-new-b. 1.2.54 49cb38b built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
-   12-18 21:17:59.278 21522 21522 I PERFCHECK: onbt-new-b-1
-   12-18 21:18:17.932 21645 21645 I PERFCHECK: onbt-new-b-2
-   12-18 21:18:37.072 21769 21769 I PERFCHECK: onbt-new-b-3
-   12-18 21:18:55.274 21893 21893 I PERFCHECK: onbt-new-b-4
-   12-18 21:19:14.088 22015 22015 I PERFCHECK: onbt-new-b-5
-   12-18 21:19:28.403 22115 22115 I PERFCHECK: section: C-onb-base-b. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
-   12-18 21:19:52.629 22341 22341 I PERFCHECK: onbt-base-b-1
-   12-18 21:20:13.228 22465 22465 I PERFCHECK: onbt-base-b-2
-   12-18 21:20:36.162 22600 22600 I PERFCHECK: onbt-base-b-3
-   12-18 21:20:56.542 22725 22725 I PERFCHECK: onbt-base-b-4
-   12-18 21:21:17.367 22846 22846 I PERFCHECK: onbt-base-b-5
-   12-18 21:21:34.319 22941 22941 I PERFCHECK: section: C10. Onboarding first page on a fresh install TotalTime and the first dump with page 1
-   12-18 21:21:34.457 22946 22946 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 21:21:38.932 22960 22960 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 22:20:33.527  4163  4163 I PERFCHECK: w30c
+   12-18 22:20:34.310  4200  4200 I PERFCHECK: section: C-base-1. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:24:51.000  6849  6849 I PERFCHECK: section: C-x-base-1. The cached newspaper article 3 reopenings, the timeline jank 2 × 6 swipes, the „За теб“ header geometry
+   12-18 22:27:54.687  8060  8060 I PERFCHECK: section: C-new-1. 1.2.54 dd9c0a6 built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:31:53.646  9580  9580 I PERFCHECK: section: C-x-new-1. The cached newspaper article 3 reopenings, the timeline jank 2 × 6 swipes, the „За теб“ header geometry
+   12-18 22:34:17.098 10492 10492 I PERFCHECK: section: C-new-2. 1.2.54 dd9c0a6 built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:38:12.684 12029 12029 I PERFCHECK: section: C-base-2. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:42:10.681 13485 13485 I PERFCHECK: section: C-base-3. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:45:59.041 14921 14921 I PERFCHECK: section: C-new-3. 1.2.54 dd9c0a6 built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:49:47.925 16367 16367 I PERFCHECK: section: C-new-4. 1.2.54 dd9c0a6 built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:53:39.867 17843 17843 I PERFCHECK: section: C-base-4. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+   12-18 22:57:30.098 19311 19311 I PERFCHECK: section: C9. Cold start summary TotalTime of am start -W, ms; 20 per build and mode when every round ran
+   12-18 22:57:30.331 19317 19317 I PERFCHECK: section: C-onb-base-a. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
+   12-18 22:57:51.494 19562 19562 I PERFCHECK: onbt-base-a-1
+   12-18 22:58:07.335 19669 19669 I PERFCHECK: onbt-base-a-2
+   12-18 22:58:23.626 19776 19776 I PERFCHECK: onbt-base-a-3
+   12-18 22:58:39.115 19888 19888 I PERFCHECK: onbt-base-a-4
+   12-18 22:58:55.043 19994 19994 I PERFCHECK: onbt-base-a-5
+   12-18 22:59:09.488 20086 20086 I PERFCHECK: section: C-onb-new-a. 1.2.54 dd9c0a6 built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
+   12-18 22:59:29.826 20305 20305 I PERFCHECK: onbt-new-a-1
+   12-18 22:59:43.949 20410 20410 I PERFCHECK: onbt-new-a-2
+   12-18 22:59:58.840 20516 20516 I PERFCHECK: onbt-new-a-3
+   12-18 23:00:13.737 20633 20633 I PERFCHECK: onbt-new-a-4
+   12-18 23:00:29.107 20742 20742 I PERFCHECK: onbt-new-a-5
+   12-18 23:00:41.500 20822 20822 I PERFCHECK: section: C-onb-new-b. 1.2.54 dd9c0a6 built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
+   12-18 23:01:02.390 21067 21067 I PERFCHECK: onbt-new-b-1
+   12-18 23:01:18.121 21174 21174 I PERFCHECK: onbt-new-b-2
+   12-18 23:01:32.992 21280 21280 I PERFCHECK: onbt-new-b-3
+   12-18 23:01:48.300 21388 21388 I PERFCHECK: onbt-new-b-4
+   12-18 23:02:02.648 21496 21496 I PERFCHECK: onbt-new-b-5
+   12-18 23:02:13.669 21572 21572 I PERFCHECK: section: C-onb-base-b. 1.2.53 0fe631d built prodRelease minified, x86_64 added, a: the onboardings first page on a fresh install pm clear, 5 times
+   12-18 23:02:34.557 21793 21793 I PERFCHECK: onbt-base-b-1
+   12-18 23:02:49.934 21899 21899 I PERFCHECK: onbt-base-b-2
+   12-18 23:03:05.385 22007 22007 I PERFCHECK: onbt-base-b-3
+   12-18 23:03:20.947 22113 22113 I PERFCHECK: onbt-base-b-4
+   12-18 23:03:36.963 22216 22216 I PERFCHECK: onbt-base-b-5
+   12-18 23:03:49.063 22296 22296 I PERFCHECK: section: C10. Onboarding first page on a fresh install TotalTime and the first dump with page 1
+   12-18 23:03:49.163 22301 22301 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 23:03:53.228 22315 22315 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

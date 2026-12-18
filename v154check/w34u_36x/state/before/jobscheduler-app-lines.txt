@@ -1,11 +1,11 @@
-335:    <0>org.chyavorec.app::timeout-reg:
-337:    <0>org.chyavorec.app::.schedulePersisted():
-339:    <0>org.chyavorec.app::anr:
-341:    <0>org.chyavorec.app::timeout-total:
-7826:    10218:org.chyavorec.app=false
-8681:    Timer<REG>{<0>org.chyavorec.app} NOT active, 0 running bg jobs
-8701:    TopAppTimer{<0>org.chyavorec.app} NOT active
-8774:      <0>org.chyavorec.app: ShrinkableDebits { debit tally: 0, bucket: 0 }
-8792:  0-ComponentInfo{org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService}: org.chyavorec.app
-9018:  10218: {org.chyavorec.app}
-9085:  u0a218 / org.chyavorec.app:
+337:    <0>org.chyavorec.app::timeout-reg:
+339:    <0>org.chyavorec.app::.schedulePersisted():
+341:    <0>org.chyavorec.app::anr:
+343:    <0>org.chyavorec.app::timeout-total:
+7966:    10218:org.chyavorec.app=false
+8837:    Timer<REG>{<0>org.chyavorec.app} NOT active, 0 running bg jobs
+8857:    TopAppTimer{<0>org.chyavorec.app} NOT active
+8929:      <0>org.chyavorec.app: ShrinkableDebits { debit tally: 0, bucket: 0 }
+8946:  0-ComponentInfo{org.chyavorec.app/androidx.work.impl.background.systemjob.SystemJobService}: org.chyavorec.app
+9174:  10218: {org.chyavorec.app}
+9245:  u0a218 / org.chyavorec.app:

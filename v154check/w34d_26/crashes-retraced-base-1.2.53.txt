@@ -1,4 +1,0 @@
-12-18 22:40:51.742  8760  8762 F libc    : Fatal signal 11 (SIGSEGV), code 1, fault addr 0xe0 in tid 8762 (Binder:8760_1)
-
-12-18 20:40:51.742  8760  8762 F libc    : Fatal signal 11 (SIGSEGV), code 1, fault addr 0xe0 in tid 8762 (Binder:8760_1)
-

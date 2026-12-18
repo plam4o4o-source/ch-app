@@ -1,4 +1,0 @@
-12-18 22:48:59.503 12991 12993 F libc    : Fatal signal 11 (SIGSEGV), code 1, fault addr 0xe0 in tid 12993 (Binder:12991_1)
-
-12-18 20:48:59.503 12991 12993 F libc    : Fatal signal 11 (SIGSEGV), code 1, fault addr 0xe0 in tid 12993 (Binder:12991_1)
-

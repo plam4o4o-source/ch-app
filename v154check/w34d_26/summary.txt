@@ -1,9 +1,9 @@
-part w34d_26; APK: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+part w34d_26; APK: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
 base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15700 MB RAM
 android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
-APK for this part: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+APK for this part: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
 installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
 app locale: 
 camera permission: 
@@ -14,56 +14,56 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed 1.2.53 devDebug: devDebug 1.2.53 0fe631d (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001300, w34-devstamp.py --nosecure (no FLAG_SECURE, demo reader Тихомир));  versionCode=2001300 minSdk=26 targetSdk=37  versionName=1.2.53-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 1770 ms
+first-install catalogue results after 1544 ms
 ## D1. On 1.2.53 devDebug: the demo reader („Тихомир Демо Читател“) signed in (remember me), a bell, „Искам да прочета“ ×2, palette Шевица, Моето / loans / history opened
 LOGIN base: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
 CAP dev-base/d-bell-ignazhden: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Неделя, 20 декември 2026 г., · Игнажден · НЧ „Васил Левски – 1922“, пл · Традиционен народен обичай — · Добави в календара · Премахни напомнянето
-BELL 'Игнажден': now SET; snackbar []; leaf: content-desc="Неделя, 20 декември 2026 г., Игнажден, след 2 дни" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен народен обичай — Игнажден." tex
+BELL 'Игнажден': now SET; snackbar []; leaf: content-desc="Неделя, 20 декември 2026 г., Игнажден, след 1 ден" text="Игнажден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен народен обичай — Игнажден." tex
 WANT: 399560 added
 WANT: 312 added
 PALETTE on 1.2.53: current (under „Палитра“) [Шевица]; selected option ['Шевица']
 ## D2. adb install -r of the 1.2.54 devDebug, the first launch recorded (an ordinary day: no name day, no celebration)
 adb install -r: Success; now:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54-dev 
-REC an-dev-upgrade-first (emu): FRAMES: 292 recorded frames (0.00–13.94 s) → 280 frames at 20 fps
-MOTION dev-upgrade-first: motion +1.90 … +2.40 s after the tap (0.50 s, 5 changed frames of 280; largest change 73.1 % of the screen); picks [('25', '+2.00s'), ('mid', '+2.15s'), ('75', '+2.25s'), ('end', '+2.80s'), ('at2', '+3.90s'), ('at4', '+5.90s'), ('at6', '+7.90s'), ('at8', '+9.90s')]; sheet 45 frames
+REC an-dev-upgrade-first (emu): FRAMES: 258 recorded frames (0.00–14.16 s) → 284 frames at 20 fps
+MOTION dev-upgrade-first: motion +2.05 … +9.95 s after the tap (7.90 s, 34 changed frames of 284; largest change 70.7 % of the screen); picks [('25', '+4.00s'), ('mid', '+6.00s'), ('75', '+7.95s'), ('end', '+10.35s'), ('at2', '+4.05s'), ('at4', '+6.05s'), ('at6', '+8.05s'), ('at8', '+10.05s')]; sheet 41 frames
 WHATS-NEW d-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" cont
-REC an-dev-upgrade-my (emu): FRAMES: 187 recorded frames (0.00–8.01 s) → 161 frames at 20 fps
-MOTION dev-upgrade-my: motion +1.40 … +3.05 s after the tap (1.65 s, 9 changed frames of 161; largest change 58.2 % of the screen); picks [('25', '+1.80s'), ('mid', '+2.20s'), ('75', '+2.60s'), ('end', '+3.45s')]; sheet 30 frames
+REC an-dev-upgrade-my (emu): FRAMES: 178 recorded frames (0.00–8.00 s) → 161 frames at 20 fps
+MOTION dev-upgrade-my: motion +1.75 … +3.10 s after the tap (1.35 s, 7 changed frames of 161; largest change 58.7 % of the screen); picks [('25', '+2.05s'), ('mid', '+2.40s'), ('75', '+2.75s'), ('end', '+3.50s')]; sheet 28 frames
 D2 Моето (18.12.2026): still SIGNED IN; name-day greeting none (expected); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
 D2 streak: [text="6 седмици поред"]
 ## D3. Data after the update: the bell, „Искам да прочета“, the palette
 D3 bell Игнажден: SET (expected SET)
-D3 want list: text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" text="БИБЛИОТЕКА" text="Читателска карта" text="Покажи картата на гишето" text="Моите книги" text="1 книга е просрочена" text="Искам да прочета" text="2 книги в списъка" text="Моето
+D3 want list: text="БИБЛИОТЕКА" text="Читателска карта" text="Покажи картата на гишето" text="Моите книги" text="1 книга е просрочена" text="Искам да прочета" text="2 книги в списъка" text="Моето членство" text="Статус и валидност" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят про
 D3 palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
 ## D4. „Моите книги“ and „Прочетени книги“ after the update
-REC an-dev-upgrade-loans (emu): FRAMES: 193 recorded frames (0.00–8.21 s) → 165 frames at 20 fps
-MOTION dev-upgrade-loans: motion +1.40 … +3.30 s after the tap (1.90 s, 12 changed frames of 165; largest change 45.4 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.35s'), ('75', '+2.80s'), ('end', '+3.70s')]; sheet 27 frames
-D4 loans: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 08.11.2026" text="Срокът изтече на 15.12.2026" text="Уд
-REC an-dev-upgrade-history (emu): FRAMES: 221 recorded frames (0.00–9.20 s) → 185 frames at 20 fps
-MOTION dev-upgrade-history: motion +1.45 … +2.50 s after the tap (1.05 s, 7 changed frames of 185; largest change 19.1 % of the screen); picks [('25', '+1.70s'), ('mid', '+1.95s'), ('75', '+2.20s'), ('end', '+2.90s')]; sheet 34 frames
+REC an-dev-upgrade-loans (emu): FRAMES: 185 recorded frames (0.00–8.20 s) → 165 frames at 20 fps
+MOTION dev-upgrade-loans: motion +1.45 … +3.60 s after the tap (2.15 s, 10 changed frames of 165; largest change 29.8 % of the screen); picks [('25', '+1.95s'), ('mid', '+2.50s'), ('75', '+3.05s'), ('end', '+4.00s')]; sheet 30 frames
+D4 loans: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 09.11.2026" text="Срокът изтече на 16.12.2026" text="Уд
+REC an-dev-upgrade-history (emu): FRAMES: 215 recorded frames (0.00–9.18 s) → 185 frames at 20 fps
+MOTION dev-upgrade-history: motion +1.40 … +2.65 s after the tap (1.25 s, 8 changed frames of 185; largest change 13.8 % of the screen); picks [('25', '+1.70s'), ('mid', '+2.00s'), ('75', '+2.30s'), ('end', '+3.05s')]; sheet 29 frames
 D4 History snackbar []
 ## D5. A third book into „Искам да прочета“: no first-book confetti
-REC an-dev-upgrade-want-third (emu): FRAMES: 200 recorded frames (0.00–8.38 s) → 168 frames at 20 fps
-MOTION dev-upgrade-want-third: motion +1.80 … +3.40 s after the tap (1.60 s, 14 changed frames of 168; largest change 8.6 % of the screen); picks [('25', '+2.20s'), ('mid', '+2.60s'), ('75', '+3.00s'), ('end', '+3.80s')]; sheet 29 frames
+REC an-dev-upgrade-want-third (emu): FRAMES: 196 recorded frames (0.00–8.41 s) → 169 frames at 20 fps
+MOTION dev-upgrade-want-third: motion +1.85 … +3.25 s after the tap (1.40 s, 9 changed frames of 169; largest change 11.7 % of the screen); picks [('25', '+2.20s'), ('mid', '+2.55s'), ('75', '+2.90s'), ('end', '+3.65s')]; sheet 28 frames
 D5 snackbar []
 ## D6. The name day after the update: the device date → 4.01.2027 — the posy once; a restart — static; back to today — none
 ## R-nameday-upgraded. The device date → 4.01.2027 (Тихомир): „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again (static); the next day — none
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:40 EET
-TZ: Fri 2026-12-18 22:40:55 EET; persist.sys.timezone Europe/Sofia
-device date now: Mon Jan  4 10:00:02 EET 2027
-REC an-nameday-upgraded (emu): FRAMES: 220 recorded frames (0.00–9.41 s) → 189 frames at 20 fps
-MOTION nameday-upgraded: motion +0.45 … +4.00 s after the tap (3.55 s, 17 changed frames of 189; largest change 58.0 % of the screen); picks [('25', '+1.30s'), ('mid', '+2.20s'), ('75', '+3.10s'), ('end', '+4.40s'), ('at0.8', '+1.25s'), ('at1.4', '+1.85s'), ('at2.0', '+2.45s')]; sheet 33 frames
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:27 EET
+TZ: Sat 2026-12-19 00:27:33 EET; persist.sys.timezone Europe/Sofia
+device date now: Mon Jan  4 10:00:02 EET 2027 (set as UTC 010408002027.00 for 010410002027.00 Europe/Sofia)
+REC an-nameday-upgraded (emu): FRAMES: 190 recorded frames (0.00–9.05 s) → 182 frames at 20 fps
+MOTION nameday-upgraded: motion +1.40 … +4.65 s after the tap (3.25 s, 14 changed frames of 182; largest change 58.0 % of the screen); picks [('25', '+2.20s'), ('mid', '+3.00s'), ('75', '+3.80s'), ('end', '+5.05s'), ('at0.8', '+2.20s'), ('at1.4', '+2.80s'), ('at2.0', '+3.40s')]; sheet 30 frames
 NAMEDAY-upgraded 4.01: greeting [text="Честит имен ден, Тихомир!"] (expected „Честит имен ден, Тихомир!“); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="Честит имен ден, Тихомир!" text="Читалището ти пожелава зд
 NAMEDAY-upgraded posy box [58 723 258 921]
-REC an-nameday-again-upgraded (emu): FRAMES: 174 recorded frames (0.00–7.39 s) → 149 frames at 20 fps
-MOTION nameday-again-upgraded: motion +0.45 … +2.65 s after the tap (2.20 s, 6 changed frames of 149; largest change 58.8 % of the screen); in the box 58 723 258 921: changes +2.30 … +2.65 s (2 changed frames, 0.35 s); picks [('25', '+1.00s'), ('mid', '+1.55s'), ('75', '+2.10s'), ('end', '+3.05s')]; sheet 28 frames
-REC an-nameday-restart-upgraded (emu): FRAMES: 161 recorded frames (0.00–7.16 s) → 144 frames at 20 fps
-MOTION nameday-restart-upgraded: motion +0.00 … +3.30 s after the tap (3.30 s, 18 changed frames of 144; largest change 58.9 % of the screen); in the box 58 723 258 921: changes +2.75 … +3.30 s (2 changed frames, 0.55 s); picks [('25', '+0.80s'), ('mid', '+1.65s'), ('75', '+2.45s'), ('end', '+3.70s')]; sheet 25 frames
+REC an-nameday-again-upgraded (emu): FRAMES: 155 recorded frames (0.00–7.28 s) → 146 frames at 20 fps
+MOTION nameday-again-upgraded: motion +2.95 … +3.20 s after the tap (0.25 s, 9 changed frames of 146; largest change 59.0 % of the screen); in the box 58 723 258 921: changes +2.95 … +3.20 s (2 changed frames, 0.25 s); 1 box segment(s), the picks follow the last: +2.95 … +3.20 s; picks [('25', '+3.00s'), ('mid', '+3.05s'), ('75', '+3.10s'), ('end', '+3.60s')]; sheet 27 frames
+REC an-nameday-restart-upgraded (emu): FRAMES: 139 recorded frames (0.01–7.06 s) → 142 frames at 20 fps
+MOTION nameday-restart-upgraded: motion +2.61 … +3.11 s after the tap (0.50 s, 12 changed frames of 142; largest change 59.1 % of the screen); in the box 58 723 258 921: changes +2.61 … +3.11 s (2 changed frames, 0.50 s); 1 box segment(s), the picks follow the last: +2.61 … +3.11 s; picks [('25', '+2.71s'), ('mid', '+2.86s'), ('75', '+2.96s'), ('end', '+3.51s')]; sheet 31 frames
 NAMEDAY-upgraded celebrations store: nameday:2027-01-04 
-device date now: Tue Jan  5 10:00:02 EET 2027
+device date now: Tue Jan  5 10:00:02 EET 2027 (set as UTC 010508002027.00 for 010510002027.00 Europe/Sofia)
 NAMEDAY-upgraded 5.01: greeting none (expected)
 timezone → Etc/UTC: prop Etc/UTC; device Tue 2027-01-05 08:00 UTC
-device date now: Fri Dec 18 20:43:04 UTC 2026
+device date now: Fri Dec 18 22:29:46 UTC 2026
 NAMEDAY-upgraded today (18.12.2026): greeting none (expected)
 NAMEDAY-upgraded: FATAL(any process)=0 of the app=0 ANR=0
 ## D7. Sign out (diary kept) and sign in again after the update
@@ -85,30 +85,29 @@ contact sheets: 12 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 724 мс, последен 724 мс | Пълно показване: медиана 724 мс, последно 724 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 724 мс, последен 724 мс" text="Пълно показване: медиана 724 мс, последно 724 мс" text="Няма записани грешки." content-desc="Назад" tex
-APP W/E lines (pids ['5644', '7395', '8915', '9165', '9363', '9615', '10517']): 484 in 109 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 929 мс, последен 929 мс | Пълно показване: медиана 929 мс, последно 929 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 929 мс, последен 929 мс" text="Пълно показване: медиана 929 мс, последно 929 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5551', '7403', '8954', '9211', '9407', '9654', '10564']): 456 in 112 groups
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      11  E/eglCodecCommon: glUtilsParamSize: unknow param #
-      11  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
       10  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
       10  E/ResourceType: Style contains key with bad entry: #
       10  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-      10  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      10  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       9  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       9  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
-       6  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
-       6  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+       5  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
        4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
@@ -117,10 +116,11 @@ APP W/E lines (pids ['5644', '7395', '8915', '9165', '9363', '9615', '10517']): 
        4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
        4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
        4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
 contact sheets: 13 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['10517']
+app pids seen: ['10564']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
@@ -128,4 +128,4 @@ app pids seen: ['10517']
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 2 block(s) {'SIGNAL': 2} → crashes.txt
+CRASHES: 0 block(s)  → crashes.txt

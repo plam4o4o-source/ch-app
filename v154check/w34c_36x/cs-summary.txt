@@ -1,54 +1,54 @@
-START cold base-1 installed n=5 min=3669ms median=4311ms max=4865ms  all=[4442, 3669, 4090, 4311, 4865]  states=['COLD']
-START cold base-1 speed-prof n=5 min=2250ms median=2713ms max=3449ms  all=[3449, 2890, 2541, 2713, 2250]  states=['COLD']
-CX base-1 newspaper first open: page after 3020 ms
-CX base-1 NEWSPAPER cached reopen: [ 3020 2926 3008 ] ms
-CX base-1 TIMELINE jank pass 1: frames 64, janky 63 (98.44%), p50 250ms, p90 300ms, p95 300ms, p99 450ms, slow UI thread 29
-CX base-1 TIMELINE jank pass 2: frames 66, janky 65 (98.48%), p50 250ms, p90 350ms, p95 400ms, p99 550ms, slow UI thread 32
-CX base-1 HOME „За теб“: HDR 'За теб': text 1537..1607 (h 70 px), next node top 1649 (gap 42 px)
-START cold new-1 installed n=5 min=2375ms median=2666ms max=2832ms  all=[2816, 2580, 2832, 2375, 2666]  states=['COLD']
-START cold new-1 speed-prof n=5 min=2476ms median=2598ms max=2984ms  all=[2476, 2476, 2984, 2881, 2598]  states=['COLD']
-CX new-1 newspaper first open: page after 2902 ms
-CX new-1 NEWSPAPER cached reopen: [ 2945 3039 3241 ] ms
-CX new-1 TIMELINE jank pass 1: frames 88, janky 86 (97.73%), p50 250ms, p90 350ms, p95 350ms, p99 400ms, slow UI thread 58
-CX new-1 TIMELINE jank pass 2: frames 73, janky 71 (97.26%), p50 250ms, p90 350ms, p95 400ms, p99 500ms, slow UI thread 40
-CX new-1 HOME „За теб“: HDR 'За теб': text 1805..1875 (h 70 px), next node top 1917 (gap 42 px)
-START cold new-2 installed n=5 min=2660ms median=3419ms max=3586ms  all=[2855, 3536, 3586, 3419, 2660]  states=['COLD']
-START cold new-2 speed-prof n=5 min=2082ms median=2574ms max=3032ms  all=[2319, 2082, 2744, 2574, 3032]  states=['COLD']
-START cold base-2 installed n=5 min=2353ms median=2656ms max=3001ms  all=[2542, 2656, 3001, 2678, 2353]  states=['COLD']
-START cold base-2 speed-prof n=5 min=2481ms median=2531ms max=2949ms  all=[2949, 2531, 2520, 2481, 2739]  states=['COLD']
-START cold base-3 installed n=5 min=2674ms median=2864ms max=3031ms  all=[2864, 2768, 2996, 3031, 2674]  states=['COLD']
-START cold base-3 speed-prof n=5 min=2386ms median=2536ms max=3046ms  all=[2594, 2386, 3046, 2536, 2454]  states=['COLD']
-START cold new-3 installed n=5 min=2578ms median=2921ms max=3198ms  all=[3198, 2578, 3040, 2921, 2877]  states=['COLD']
-START cold new-3 speed-prof n=5 min=2197ms median=2877ms max=3161ms  all=[3161, 2877, 2815, 3014, 2197]  states=['COLD']
-START cold new-4 installed n=5 min=2924ms median=3076ms max=3557ms  all=[3076, 3355, 2965, 3557, 2924]  states=['COLD']
-START cold new-4 speed-prof n=5 min=2101ms median=2888ms max=3260ms  all=[2101, 2888, 2684, 3260, 3095]  states=['COLD']
-START cold base-4 installed n=5 min=2680ms median=2800ms max=3255ms  all=[3255, 2680, 2800, 3080, 2795]  states=['COLD']
-START cold base-4 speed-prof n=5 min=2536ms median=2863ms max=3078ms  all=[2536, 2863, 2941, 2564, 3078]  states=['COLD']
-START base-installed-all n=20 min=2353ms median=2930ms max=4865ms  all=[4442, 3669, 4090, 4311, 4865, 2542, 2656, 3001, 2678, 2353, 2864, 2768, 2996, 3031, 2674, 3255, 2680, 2800, 3080, 2795]  states=['COLD']
-START new-installed-all  n=20 min=2375ms median=2922ms max=3586ms  all=[2816, 2580, 2832, 2375, 2666, 2855, 3536, 3586, 3419, 2660, 3198, 2578, 3040, 2921, 2877, 3076, 3355, 2965, 3557, 2924]  states=['COLD']
-START base-sp-all        n=20 min=2250ms median=2579ms max=3449ms  all=[3449, 2890, 2541, 2713, 2250, 2949, 2531, 2520, 2481, 2739, 2594, 2386, 3046, 2536, 2454, 2536, 2863, 2941, 2564, 3078]  states=['COLD']
-START new-sp-all         n=20 min=2082ms median=2780ms max=3260ms  all=[2476, 2476, 2984, 2881, 2598, 2319, 2082, 2744, 2574, 3032, 3161, 2877, 2815, 3014, 2197, 2101, 2888, 2684, 3260, 3095]  states=['COLD']
-ONBT base-a #1: TotalTime 3172 ms; page 1 („Пропусни“) in a dump after 11141 ms; page 1 yes
-ONBT base-a #2: TotalTime 3440 ms; page 1 („Пропусни“) in a dump after 12016 ms; page 1 yes
-ONBT base-a #3: TotalTime 3334 ms; page 1 („Пропусни“) in a dump after 12296 ms; page 1 yes
-ONBT base-a #4: TotalTime 2966 ms; page 1 („Пропусни“) in a dump after 14339 ms; page 1 yes
-ONBT base-a #5: TotalTime 3267 ms; page 1 („Пропусни“) in a dump after 10584 ms; page 1 yes
-ONBT new-a #1: TotalTime 2721 ms; page 1 („Пропусни“) in a dump after 8190 ms; page 1 yes
-ONBT new-a #2: TotalTime 2800 ms; page 1 („Пропусни“) in a dump after 10060 ms; page 1 yes
-ONBT new-a #3: TotalTime 2797 ms; page 1 („Пропусни“) in a dump after 8494 ms; page 1 yes
-ONBT new-a #4: TotalTime 3098 ms; page 1 („Пропусни“) in a dump after 10363 ms; page 1 yes
-ONBT new-a #5: TotalTime 2851 ms; page 1 („Пропусни“) in a dump after 9668 ms; page 1 yes
-ONBT new-b #1: TotalTime 3416 ms; page 1 („Пропусни“) in a dump after 10435 ms; page 1 yes
-ONBT new-b #2: TotalTime 3193 ms; page 1 („Пропусни“) in a dump after 10344 ms; page 1 yes
-ONBT new-b #3: TotalTime 3029 ms; page 1 („Пропусни“) in a dump after 9847 ms; page 1 yes
-ONBT new-b #4: TotalTime 2628 ms; page 1 („Пропусни“) in a dump after 9828 ms; page 1 yes
-ONBT new-b #5: TotalTime 2578 ms; page 1 („Пропусни“) in a dump after 9752 ms; page 1 yes
-ONBT base-b #1: TotalTime 3947 ms; page 1 („Пропусни“) in a dump after 11965 ms; page 1 yes
-ONBT base-b #2: TotalTime 3178 ms; page 1 („Пропусни“) in a dump after 14547 ms; page 1 yes
-ONBT base-b #3: TotalTime 3129 ms; page 1 („Пропусни“) in a dump after 12509 ms; page 1 yes
-ONBT base-b #4: TotalTime 2652 ms; page 1 („Пропусни“) in a dump after 12531 ms; page 1 yes
-ONBT base-b #5: TotalTime 3413 ms; page 1 („Пропусни“) in a dump after 12360 ms; page 1 yes
-START onboarding base TotalTime n=10 min=2652ms median=3222ms max=3947ms  all=[3172, 3440, 3334, 2966, 3267, 3947, 3178, 3129, 2652, 3413]  states=[]
-ONB-FIRST base: 10584 11141 11965 12016 12296 12360 12509 12531 14339 14547  → median 12328 ms
-START onboarding new TotalTime n=10 min=2578ms median=2826ms max=3416ms  all=[2721, 2800, 2797, 3098, 2851, 3416, 3193, 3029, 2628, 2578]  states=[]
-ONB-FIRST new: 8190 8494 9668 9752 9828 9847 10060 10344 10363 10435  → median 9837.5 ms
+START cold base-1 installed n=5 min=2307ms median=2365ms max=2836ms  all=[2836, 2353, 2307, 2645, 2365]  states=['COLD']
+START cold base-1 speed-prof n=5 min=1714ms median=2115ms max=2402ms  all=[2115, 1925, 2402, 1714, 2222]  states=['COLD']
+CX base-1 newspaper first open: page after 2807 ms
+CX base-1 NEWSPAPER cached reopen: [ 2754 2888 2728 ] ms
+CX base-1 TIMELINE jank pass 1: frames 83, janky 83 (100.00%), p50 150ms, p90 200ms, p95 200ms, p99 250ms, slow UI thread 46
+CX base-1 TIMELINE jank pass 2: frames 79, janky 79 (100.00%), p50 150ms, p90 250ms, p95 350ms, p99 400ms, slow UI thread 40
+CX base-1 HOME „За теб“: HDR 'За теб': not on the screen
+START cold new-1 installed n=5 min=1904ms median=2024ms max=2530ms  all=[2024, 1904, 2530, 2286, 2023]  states=['COLD']
+START cold new-1 speed-prof n=5 min=1917ms median=2104ms max=2269ms  all=[2269, 2104, 1979, 1917, 2269]  states=['COLD']
+CX new-1 newspaper first open: page after 2831 ms
+CX new-1 NEWSPAPER cached reopen: [ 2735 2659 2823 ] ms
+CX new-1 TIMELINE jank pass 1: frames 118, janky 116 (98.31%), p50 150ms, p90 200ms, p95 250ms, p99 250ms, slow UI thread 80
+CX new-1 TIMELINE jank pass 2: frames 85, janky 85 (100.00%), p50 150ms, p90 300ms, p95 300ms, p99 300ms, slow UI thread 49
+CX new-1 HOME „За теб“: HDR 'За теб': text 1741..1811 (h 70 px), next node top 1853 (gap 42 px)
+START cold new-2 installed n=5 min=2026ms median=2117ms max=2500ms  all=[2468, 2500, 2081, 2026, 2117]  states=['COLD']
+START cold new-2 speed-prof n=5 min=1621ms median=1983ms max=2050ms  all=[1983, 2050, 2047, 1964, 1621]  states=['COLD']
+START cold base-2 installed n=5 min=1999ms median=2259ms max=2447ms  all=[2082, 2259, 2361, 1999, 2447]  states=['COLD']
+START cold base-2 speed-prof n=5 min=1569ms median=2150ms max=2522ms  all=[2522, 1919, 2150, 2499, 1569]  states=['COLD']
+START cold base-3 installed n=5 min=1931ms median=2067ms max=2515ms  all=[2273, 2067, 1931, 1951, 2515]  states=['COLD']
+START cold base-3 speed-prof n=5 min=1891ms median=2056ms max=2238ms  all=[2019, 1891, 2238, 2056, 2140]  states=['COLD']
+START cold new-3 installed n=5 min=1917ms median=2078ms max=2442ms  all=[2078, 2013, 1917, 2356, 2442]  states=['COLD']
+START cold new-3 speed-prof n=5 min=1657ms median=1685ms max=2005ms  all=[1788, 1684, 1657, 2005, 1685]  states=['COLD']
+START cold new-4 installed n=5 min=1901ms median=2272ms max=2407ms  all=[1940, 2272, 1901, 2407, 2284]  states=['COLD']
+START cold new-4 speed-prof n=5 min=1805ms median=1934ms max=2162ms  all=[2162, 1934, 1870, 2148, 1805]  states=['COLD']
+START cold base-4 installed n=5 min=1889ms median=2089ms max=2719ms  all=[2719, 2301, 2089, 1919, 1889]  states=['COLD']
+START cold base-4 speed-prof n=5 min=1708ms median=1855ms max=2017ms  all=[1855, 1940, 2017, 1841, 1708]  states=['COLD']
+START base-installed-all n=20 min=1889ms median=2287ms max=2836ms  all=[2836, 2353, 2307, 2645, 2365, 2082, 2259, 2361, 1999, 2447, 2273, 2067, 1931, 1951, 2515, 2719, 2301, 2089, 1919, 1889]  states=['COLD']
+START new-installed-all  n=20 min=1901ms median=2099ms max=2530ms  all=[2024, 1904, 2530, 2286, 2023, 2468, 2500, 2081, 2026, 2117, 2078, 2013, 1917, 2356, 2442, 1940, 2272, 1901, 2407, 2284]  states=['COLD']
+START base-sp-all        n=20 min=1569ms median=2018ms max=2522ms  all=[2115, 1925, 2402, 1714, 2222, 2522, 1919, 2150, 2499, 1569, 2019, 1891, 2238, 2056, 2140, 1855, 1940, 2017, 1841, 1708]  states=['COLD']
+START new-sp-all         n=20 min=1621ms median=1972ms max=2269ms  all=[2269, 2104, 1979, 1917, 2269, 1983, 2050, 2047, 1964, 1621, 1788, 1684, 1657, 2005, 1685, 2162, 1934, 1870, 2148, 1805]  states=['COLD']
+ONBT base-a #1: TotalTime 2104 ms; page 1 („Пропусни“) in a dump after 7297 ms; page 1 yes
+ONBT base-a #2: TotalTime 2257 ms; page 1 („Пропусни“) in a dump after 8280 ms; page 1 yes
+ONBT base-a #3: TotalTime 1937 ms; page 1 („Пропусни“) in a dump after 6771 ms; page 1 yes
+ONBT base-a #4: TotalTime 2103 ms; page 1 („Пропусни“) in a dump after 7336 ms; page 1 yes
+ONBT base-a #5: TotalTime 2233 ms; page 1 („Пропусни“) in a dump after 9891 ms; page 1 yes
+ONBT new-a #1: TotalTime 2134 ms; page 1 („Пропусни“) in a dump after 6074 ms; page 1 yes
+ONBT new-a #2: TotalTime 2343 ms; page 1 („Пропусни“) in a dump after 6830 ms; page 1 yes
+ONBT new-a #3: TotalTime 2453 ms; page 1 („Пропусни“) in a dump after 6875 ms; page 1 yes
+ONBT new-a #4: TotalTime 2247 ms; page 1 („Пропусни“) in a dump after 7214 ms; page 1 yes
+ONBT new-a #5: TotalTime 2910 ms; page 1 („Пропусни“) in a dump after 7840 ms; page 1 yes
+ONBT new-b #1: TotalTime 2208 ms; page 1 („Пропусни“) in a dump after 7311 ms; page 1 yes
+ONBT new-b #2: TotalTime 2337 ms; page 1 („Пропусни“) in a dump after 7108 ms; page 1 yes
+ONBT new-b #3: TotalTime 2257 ms; page 1 („Пропусни“) in a dump after 6597 ms; page 1 yes
+ONBT new-b #4: TotalTime 2182 ms; page 1 („Пропусни“) in a dump after 6123 ms; page 1 yes
+ONBT new-b #5: TotalTime 2040 ms; page 1 („Пропусни“) in a dump after 6469 ms; page 1 yes
+ONBT base-b #1: TotalTime 2035 ms; page 1 („Пропусни“) in a dump after 6804 ms; page 1 yes
+ONBT base-b #2: TotalTime 1904 ms; page 1 („Пропусни“) in a dump after 7382 ms; page 1 yes
+ONBT base-b #3: TotalTime 2186 ms; page 1 („Пропусни“) in a dump after 6718 ms; page 1 yes
+ONBT base-b #4: TotalTime 2078 ms; page 1 („Пропусни“) in a dump after 7705 ms; page 1 yes
+ONBT base-b #5: TotalTime 2064 ms; page 1 („Пропусни“) in a dump after 7520 ms; page 1 yes
+START onboarding base TotalTime n=10 min=1904ms median=2090ms max=2257ms  all=[2104, 2257, 1937, 2103, 2233, 2035, 1904, 2186, 2078, 2064]  states=[]
+ONB-FIRST base: 6718 6771 6804 7297 7336 7382 7520 7705 8280 9891  → median 7359 ms
+START onboarding new TotalTime n=10 min=2040ms median=2252ms max=2910ms  all=[2134, 2343, 2453, 2247, 2910, 2208, 2337, 2257, 2182, 2040]  states=[]
+ONB-FIRST new: 6074 6123 6469 6597 6830 6875 7108 7214 7311 7840  → median 6852.5 ms

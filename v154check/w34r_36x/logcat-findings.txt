@@ -1,58 +1,60 @@
-app pids seen: ['14801']
+app pids seen: ['16361']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 5
-   skipped-frames events=5 max=67 total=232
-   12-18 21:07:24.130 14801 14801 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-18 21:07:25.257 14801 14801 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
-   12-18 21:07:26.221 14801 14801 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-18 21:07:27.042 14801 14801 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
-   12-18 21:07:27.917 14801 14801 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-== Davey: 13
-   davey events=13 max=1994ms median=1003ms
-   12-18 21:07:23.395 14801 14841 I HWUI    : Davey! duration=737ms; Flags=1, FrameTimelineVsyncId=123567, IntendedVsync=2129117820953, Vsync=2129234487615, InputEventId=0, HandleInputStart=2129242409165, AnimationStart=2129242409946, PerformT
-   12-18 21:07:24.282 14801 14811 I HWUI    : Davey! duration=1429ms; Flags=0, FrameTimelineVsyncId=123591, IntendedVsync=2129451154273, Vsync=2129884487589, InputEventId=0, HandleInputStart=2129902417523, AnimationStart=2129902417633, Perform
-   12-18 21:07:25.255 14801 14841 I HWUI    : Davey! duration=1321ms; Flags=0, FrameTimelineVsyncId=123644, IntendedVsync=2129917820921, Vsync=2130067820915, InputEventId=0, HandleInputStart=2130082377083, AnimationStart=2130082377483, Perform
-   12-18 21:07:25.370 14801 14841 I HWUI    : Davey! duration=898ms; Flags=0, FrameTimelineVsyncId=123681, IntendedVsync=2130084487581, Vsync=2130734487555, InputEventId=0, HandleInputStart=2130742656062, AnimationStart=2130742656734, PerformT
-   12-18 21:07:25.500 14801 14809 I HWUI    : Davey! duration=1271ms; Flags=0, FrameTimelineVsyncId=123712, IntendedVsync=2130751154221, Vsync=2131867820843, InputEventId=0, HandleInputStart=2131872080206, AnimationStart=2131872080908, Perform
-   12-18 21:07:27.041 14801 14854 I HWUI    : Davey! duration=1128ms; Flags=0, FrameTimelineVsyncId=123799, IntendedVsync=2131917820841, Vsync=2132001154171, InputEventId=0, HandleInputStart=2132008641836, AnimationStart=2132008642487, Perform
-   12-18 21:07:27.116 14801 14854 I HWUI    : Davey! duration=973ms; Flags=0, FrameTimelineVsyncId=123814, IntendedVsync=2132017820837, Vsync=2132151154165, InputEventId=0, HandleInputStart=2132157206574, AnimationStart=2132157207196, PerformT
-   12-18 21:07:27.905 14801 14854 I HWUI    : Davey! duration=1450ms; Flags=0, FrameTimelineVsyncId=123830, IntendedVsync=2132167820831, Vsync=2132817820805, InputEventId=0, HandleInputStart=2132832814878, AnimationStart=2132832815269, Perform
-   12-18 21:07:28.508 14801 14854 I HWUI    : Davey! duration=1994ms; Flags=0, FrameTimelineVsyncId=123862, IntendedVsync=2132851154137, Vsync=2133651154105, InputEventId=0, HandleInputStart=2133658162674, AnimationStart=2133658163105, Perform
-   12-18 21:07:28.726 14801 14841 I HWUI    : Davey! duration=1000ms; Flags=0, FrameTimelineVsyncId=123903, IntendedVsync=2133667820771, Vsync=2133851154097, InputEventId=0, HandleInputStart=2133860154691, AnimationStart=2133860155191, Perform
-   12-18 21:07:31.477 14801 14841 I HWUI    : Davey! duration=747ms; Flags=0, FrameTimelineVsyncId=124110, IntendedVsync=2137167820631, Vsync=2137651153945, InputEventId=0, HandleInputStart=2137655831971, AnimationStart=2137655832642, PerformT
-   12-18 21:07:32.190 14801 14841 I HWUI    : Davey! duration=1003ms; Flags=0, FrameTimelineVsyncId=124147, IntendedVsync=2137667820611, Vsync=2137917820601, InputEventId=0, HandleInputStart=2137924130059, AnimationStart=2137924130921, Perform
+== Skipped: 6
+   skipped-frames events=6 max=44 total=212
+   12-18 22:56:53.190 16361 16361 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-18 22:56:53.767 16361 16361 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-18 22:56:54.479 16361 16361 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-18 22:56:55.176 16361 16361 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-18 22:56:55.704 16361 16361 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-18 22:56:56.243 16361 16361 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 10
+   davey events=10 max=1591ms median=1021ms
+   12-18 22:56:52.530 16361 16371 I HWUI    : Davey! duration=962ms; Flags=0, FrameTimelineVsyncId=140393, IntendedVsync=2259601946789, Vsync=2259935280109, InputEventId=0, HandleInputStart=2259950094706, AnimationStart=2259950095747, PerformT
+   12-18 22:56:53.508 16361 16370 I HWUI    : Davey! duration=1285ms; Flags=0, FrameTimelineVsyncId=140410, IntendedVsync=2259951946775, Vsync=2260035280105, InputEventId=0, HandleInputStart=2260047014062, AnimationStart=2260047014673, Perform
+   12-18 22:56:54.243 16361 16370 I HWUI    : Davey! duration=1591ms; Flags=0, FrameTimelineVsyncId=140455, IntendedVsync=2260051946771, Vsync=2260485280087, InputEventId=0, HandleInputStart=2260495854154, AnimationStart=2260495854915, Perform
+   12-18 22:56:54.490 16361 16416 I HWUI    : Davey! duration=1555ms; Flags=0, FrameTimelineVsyncId=140485, IntendedVsync=2260501946753, Vsync=2261235280057, InputEventId=0, HandleInputStart=2261252456379, AnimationStart=2261252457300, Perform
+   12-18 22:56:54.629 16361 16370 I HWUI    : Davey! duration=865ms; Flags=0, FrameTimelineVsyncId=140527, IntendedVsync=2261268613389, Vsync=2261818613367, InputEventId=0, HandleInputStart=2261827917413, AnimationStart=2261827917944, PerformT
+   12-18 22:56:54.837 16361 16370 I HWUI    : Davey! duration=1006ms; Flags=0, FrameTimelineVsyncId=140556, IntendedVsync=2261835280033, Vsync=2262535280005, InputEventId=0, HandleInputStart=2262544207512, AnimationStart=2262544208023, Perform
+   12-18 22:56:55.530 16361 16370 I HWUI    : Davey! duration=1031ms; Flags=0, FrameTimelineVsyncId=140610, IntendedVsync=2262551946671, Vsync=2262685279999, InputEventId=0, HandleInputStart=2262685863974, AnimationStart=2262685865125, Perform
+   12-18 22:56:56.180 16361 16370 I HWUI    : Davey! duration=1011ms; Flags=0, FrameTimelineVsyncId=140627, IntendedVsync=2262701946665, Vsync=2262701946665, InputEventId=0, HandleInputStart=2262703875849, AnimationStart=2262703876530, Perform
+   12-18 22:56:56.457 16361 16416 I HWUI    : Davey! duration=1157ms; Flags=0, FrameTimelineVsyncId=140635, IntendedVsync=2262718613331, Vsync=2263235279977, InputEventId=0, HandleInputStart=2263237576153, AnimationStart=2263237576674, Perform
+   12-18 22:56:56.523 16361 16416 I HWUI    : Davey! duration=734ms; Flags=0, FrameTimelineVsyncId=140708, IntendedVsync=2263251946643, Vsync=2263751946623, InputEventId=0, HandleInputStart=2263764621519, AnimationStart=2263764621909, PerformT
 == NativeLink: 1
-   12-18 21:07:34.306 14801 14921 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-18 22:57:01.948 16361 16473 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-18 20:33:48.587  3990  3990 I PERFCHECK: w30c
-   12-18 20:34:47.448  4977  4977 I PERFCHECK: section: W. First launch and warm-up
-   12-18 20:36:54.504  6316  6316 I PERFCHECK: section: R0-light. The demo readers wave 34 animations 1.2.54-devstamp, 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0
-   12-18 20:38:01.031  6768  6768 I PERFCHECK: section: R-nameday-light. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
-   12-18 20:38:01.049  6771  6771 I PERFCHECK: nd-light
-   12-18 20:42:30.187  8369  8369 I PERFCHECK: section: R-streak-light. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
-   12-18 20:42:30.204  8372  8372 I PERFCHECK: st-light
-   12-18 20:45:43.424  9275  9275 I PERFCHECK: section: R-tree-light. „Моята читателска година“: the reading tree slide one leaf per book
-   12-18 20:45:43.442  9278  9278 I PERFCHECK: tree-light
-   12-18 20:47:07.849  9586  9586 I PERFCHECK: section: R-hold-light. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
-   12-18 20:47:07.870  9589  9589 I PERFCHECK: hold-light
-   12-18 20:49:00.211  9899  9899 I PERFCHECK: section: R-renew-light. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
-   12-18 20:49:00.228  9902  9902 I PERFCHECK: renew-light
-   12-18 20:49:51.813 10100 10100 I PERFCHECK: section: R-worm-light. „Прочетени книги“: the bookworm by „Подобни книги“
-   12-18 20:49:51.831 10103 10103 I PERFCHECK: hworm-light
-   12-18 20:52:07.205 10633 10633 I PERFCHECK: section: R0-dark. Again from a cleared app, dark
-   12-18 20:55:16.980 11910 11910 I PERFCHECK: section: R-nameday-dark. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
-   12-18 20:55:16.998 11913 11913 I PERFCHECK: nd-dark
-   12-18 20:59:40.521 13129 13129 I PERFCHECK: section: R-streak-dark. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
-   12-18 20:59:40.539 13132 13132 I PERFCHECK: st-dark
-   12-18 21:00:54.186 13435 13435 I PERFCHECK: section: R-tree-dark. „Моята читателска година“: the reading tree slide one leaf per book
-   12-18 21:00:54.204 13438 13438 I PERFCHECK: tree-dark
-   12-18 21:02:17.518 13734 13734 I PERFCHECK: section: R-hold-dark. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
-   12-18 21:02:17.536 13737 13737 I PERFCHECK: hold-dark
-   12-18 21:04:10.535 14032 14032 I PERFCHECK: section: R-renew-dark. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
-   12-18 21:04:10.555 14035 14035 I PERFCHECK: renew-dark
-   12-18 21:05:02.354 14236 14236 I PERFCHECK: section: R-worm-dark. „Прочетени книги“: the bookworm by „Подобни книги“
-   12-18 21:05:02.374 14239 14239 I PERFCHECK: hworm-dark
-   12-18 21:07:14.700 14777 14777 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-18 21:07:19.793 14792 14792 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-18 22:20:54.109  3994  3994 I PERFCHECK: w30c
+   12-18 22:21:50.321  4820  4820 I PERFCHECK: section: W. First launch and warm-up
+   12-18 22:23:43.395  5988  5988 I PERFCHECK: section: R-nostreak-light. A reader with no book returned in the last 21 days flag before the first sign-in: no streak line, no flame
+   12-18 22:27:40.939  7704  7704 I PERFCHECK: section: R0-light. The demo readers wave 34 animations 1.2.54-devstamp, 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0
+   12-18 22:28:40.463  8088  8088 I PERFCHECK: section: M-light. „Моето“ › „Читалището“ › „Членска карта“: the tile and the member sign-in screen
+   12-18 22:28:40.481  8091  8091 I PERFCHECK: mem-light
+   12-18 22:29:20.702  8349  8349 I PERFCHECK: section: R-nameday-light. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
+   12-18 22:29:20.719  8352  8352 I PERFCHECK: nd-light
+   12-18 22:33:28.706 10014 10014 I PERFCHECK: section: R-streak-light. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
+   12-18 22:33:28.724 10017 10017 I PERFCHECK: st-light
+   12-18 22:34:43.881 10344 10344 I PERFCHECK: section: R-tree-light. „Моята читателска година“: the reading tree slide one leaf per book
+   12-18 22:34:43.898 10347 10347 I PERFCHECK: tree-light
+   12-18 22:36:48.395 10884 10884 I PERFCHECK: section: R-hold-light. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
+   12-18 22:36:48.412 10887 10887 I PERFCHECK: hold-light
+   12-18 22:38:38.408 11232 11232 I PERFCHECK: section: R-renew-light. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
+   12-18 22:38:38.424 11235 11235 I PERFCHECK: renew-light
+   12-18 22:39:29.771 11430 11430 I PERFCHECK: section: R-worm-light. „Прочетени книги“: the bookworm by „Подобни книги“
+   12-18 22:39:29.788 11433 11433 I PERFCHECK: hworm-light
+   12-18 22:41:33.791 11939 11939 I PERFCHECK: section: R0-dark. Again from a cleared app, dark
+   12-18 22:44:25.984 13118 13118 I PERFCHECK: section: R-nameday-dark. The device date → 4.01.2027 Тихомир: „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again static; the next day — none
+   12-18 22:44:25.999 13121 13121 I PERFCHECK: nd-dark
+   12-18 22:48:25.713 14310 14310 I PERFCHECK: section: R-streak-dark. „Моето четене“: the кандило flame of the reading streak and „N седмици поред“; with no streak flag — nothing
+   12-18 22:48:25.729 14313 14313 I PERFCHECK: st-dark
+   12-18 22:49:42.290 14635 14635 I PERFCHECK: section: R-tree-dark. „Моята читателска година“: the reading tree slide one leaf per book
+   12-18 22:49:42.309 14638 14638 I PERFCHECK: tree-dark
+   12-18 22:51:49.474 15188 15188 I PERFCHECK: section: R-hold-dark. Hold placed devDebug demo only: the ribbon bookmark ties a bow in the snackbar and in „Заявена“; reopened after 35 s — the tied bow, no replay
+   12-18 22:51:49.491 15191 15191 I PERFCHECK: hold-dark
+   12-18 22:53:39.379 15522 15522 I PERFCHECK: section: R-renew-dark. Renewal devDebug demo only, confirmed at once by the test patch: the clock spins back + the calendar flips in the snackbar
+   12-18 22:53:39.395 15525 15525 I PERFCHECK: renew-dark
+   12-18 22:54:31.135 15736 15736 I PERFCHECK: section: R-worm-dark. „Прочетени книги“: the bookworm by „Подобни книги“
+   12-18 22:54:31.154 15739 15739 I PERFCHECK: hworm-dark
+   12-18 22:56:44.559 16336 16336 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-18 22:56:49.351 16352 16352 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

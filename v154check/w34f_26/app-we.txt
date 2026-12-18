@@ -1,41 +1,41 @@
-APP W/E lines (pids ['5371', '7081', '10906', '11325', '11757', '11960', '12407', '12878', '13092', '13599', '13869']): 200 in 87 groups
-      60  E/ResourceType: Style contains key with bad entry: #
+APP W/E lines (pids ['5249', '6837', '7571', '11512', '11877', '12267', '12484', '12944', '13435', '13651', '14186', '14489']): 360 in 91 groups
+      57  E/ResourceType: Style contains key with bad entry: #
       17  E/eglCodecCommon: glUtilsParamSize: unknow param #
       14  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
       14  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/BasicSecureTextField: 	at j#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       6  W/BasicSecureTextField: 	at rb#.d(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       6  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/BasicSecureTextField: 	at q#.h(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
        4  W/GooglePlayServicesUtil: Google Play services out of date for org.chyavorec.app.  Requires # but found #
-       4  W/GoogleApiManager: The service for sm# is not available: z#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
-       2  W/ConnectionStatusConfig: Dynamic lookup for intent failed for action: com.google.android.gms.chimera.container.moduleinstall.ModuleInst
-       2  W/GmsClient: unable to connect to service: com.google.android.gms.chimera.container.moduleinstall.ModuleInstallService.STAR
-       2  W/BasicSecureTextField: 	at q#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       2  W/BasicSecureTextField: 	at g#.d(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       2  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#d#-e#-#eca-#d#c-#bb#e#c#ea#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ec#e#-#b#-#c-#c#-b#d#b#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#b-#e#e-#a#a-aa#-#b#b#e#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ce#-#-#b-a#a-#e#baa#c, generation=#)
-       1  W/LibraryVersion: Failed to get app version for libraryName: play-services-code-scanner
-       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       1  W/BasicSecureTextField: 	at hs#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at hs#.d(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at qp#.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at px#.c(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at px#.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at y#.c(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at sp#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at qp#.f(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at px#.e(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at px#.f(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at z#.X(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at gh#.n(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at yz#.j(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at x#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at eh#.a(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at yz#.B(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at vc#.m(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
-       1  W/BasicSecureTextField: 	at qc#.V(r#-map-id-#caf#a#f#ee#a#bd#f#f#e#f#bd#de#fa#e#:#)
+       4  W/GoogleApiManager: The service for gp# is not available: g#{statusCode=SERVICE_VERSION_UPDATE_REQUIRED, resolution=null, message=
+       3  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       3  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       3  W/BasicSecureTextField: 	at pu#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at pu#.d(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at cs#.invoke(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.c(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.invoke(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at l#.c(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at es#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.e(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at vx#.f(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at m#.X(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at sh#.n(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at f#.j(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at fb#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at qh#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at f#.B(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at id#.m(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at dd#.V(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at qm#.invoke(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at fd#.c(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at l#.d(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at rr#.a(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at zc#.c(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at sr#.O#(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)
+       3  W/BasicSecureTextField: 	at sr#.d(r#-map-id-b#cd#e#cd#a#d#fb#e#b#f#cd#cc#b#c#a#c#ad#:#)

@@ -1,9 +1,9 @@
-part w34bl_26; APK: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+part w34bl_26; APK: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
 base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
-host: 4 cpu, 15982 MB RAM
+host: 4 cpu, 15983 MB RAM
 android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
-APK for this part: 1.2.54 49cb38b built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5198971 bytes
+APK for this part: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
 installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
 app locale: 
 camera permission: 
@@ -13,197 +13,208 @@ DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 2216 ms
+first-install catalogue results after 1588 ms
 THEME (in-app, API 26) → no
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
 ## B0-light. Every wave 34 animation of the release build (guest), 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0
 ## B-season-light. Home after a cold start on: 111810002026.00:autumn (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:36 EET
-TZ: Fri 2026-12-18 22:37:00 EET; persist.sys.timezone Europe/Sofia
-device date now: Wed Nov 18 10:00:02 EET 2026
-REC an-season-autumn-light (dev): FRAMES: 80 recorded frames (0.00–19.86 s) → 401 frames at 20 fps
-MOTION season-autumn-light: motion +1.60 … +7.15 s after the tap (5.55 s, 19 changed frames of 401; largest change 95.7 % of the screen); picks [('25', '+2.95s'), ('mid', '+4.35s'), ('75', '+5.75s'), ('end', '+7.55s'), ('at3', '+4.60s'), ('at5', '+6.60s'), ('at7', '+8.60s'), ('at9', '+10.60s'), ('at11', '+12.60s')]; sheet 53 frames
-SCENE season-autumn-light: SCENEAT header +4.30 s, scene +6.10 s, delay 1.80 s (expected ≥ 0.9 s); final scene ink 7.2 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:22 EET
+TZ: Sat 2026-12-19 00:22:07 EET; persist.sys.timezone Europe/Sofia
+device date now: Wed Nov 18 10:00:02 EET 2026 (set as UTC 111808002026.00 for 111810002026.00 Europe/Sofia)
+REC an-season-autumn-light (dev): FRAMES: 191 recorded frames (0.00–20.00 s) → 402 frames at 20 fps
+MOTION season-autumn-light: motion +1.80 … +5.05 s after the tap (3.25 s, 30 changed frames of 402; largest change 82.5 % of the screen); picks [('25', '+2.60s'), ('mid', '+3.40s'), ('75', '+4.20s'), ('end', '+5.45s'), ('at3', '+4.80s'), ('at5', '+6.80s'), ('at7', '+8.80s'), ('at9', '+10.80s'), ('at11', '+12.80s')]; sheet 51 frames
+SCENE season-autumn-light: SCENEAT header +3.05 s, scene +4.10 s, delay 1.05 s (expected ≥ 0.9 s); final scene ink 7.3 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION season-autumn-light-scene: motion +4.10 … +5.30 s after the tap (1.20 s, 30 changed frames of 402; largest change 82.5 % of the screen); in the box 834 132 952 253: changes +2.00 … +5.30 s (14 changed frames, 3.30 s); 2 box segment(s), the picks follow the last: +4.10 … +5.30 s; picks [('25', '+4.40s'), ('mid', '+4.70s'), ('75', '+5.00s'), ('end', '+5.70s'), ('at0.3', '+4.40s'), ('at0.6', '+4.70s'), ('at1.0', '+5.10s')]; sheet 0 frames
 SCENE season-autumn-light colours: final frame, scene box: yellow 0.0 %, red 0.4 %, green 0.0 %
 DATE season-autumn-light (2026-11-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
 timezone → Etc/UTC: prop Etc/UTC; device Wed 2026-11-18 08:00 UTC
-device date now: Fri Dec 18 20:37:56 UTC 2026
+device date now: Fri Dec 18 22:22:55 UTC 2026
 B-season-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-season-light. Home after a cold start on: 121810002026.00:winter (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:38 EET
-TZ: Fri 2026-12-18 22:38:27 EET; persist.sys.timezone Europe/Sofia
-device date now: Fri Dec 18 10:00:02 EET 2026
-REC an-season-winter-light (dev): FRAMES: 86 recorded frames (0.00–19.93 s) → 404 frames at 20 fps
-MOTION season-winter-light: motion +1.85 … +9.65 s after the tap (7.80 s, 30 changed frames of 404; largest change 62.5 % of the screen); picks [('25', '+3.80s'), ('mid', '+5.75s'), ('75', '+7.70s'), ('end', '+10.05s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 53 frames
-SCENE season-winter-light: SCENEAT header +4.05 s, scene +4.25 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 12.3 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:23 EET
+TZ: Sat 2026-12-19 00:23:19 EET; persist.sys.timezone Europe/Sofia
+device date now: Fri Dec 18 10:00:02 EET 2026 (set as UTC 121808002026.00 for 121810002026.00 Europe/Sofia)
+REC an-season-winter-light (dev): FRAMES: 189 recorded frames (0.00–19.96 s) → 402 frames at 20 fps
+MOTION season-winter-light: motion +1.75 … +5.30 s after the tap (3.55 s, 26 changed frames of 402; largest change 60.1 % of the screen); picks [('25', '+2.60s'), ('mid', '+3.50s'), ('75', '+4.40s'), ('end', '+5.70s'), ('at3', '+4.75s'), ('at5', '+6.75s'), ('at7', '+8.75s'), ('at9', '+10.75s'), ('at11', '+12.75s')]; sheet 55 frames
+SCENE season-winter-light: SCENEAT header +3.15 s, scene +3.40 s, delay 0.25 s (expected ≥ 0.9 s); final scene ink 12.0 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION season-winter-light-scene: motion +14.45 … +19.35 s after the tap (4.90 s, 26 changed frames of 402; largest change 60.1 % of the screen); in the box 834 132 952 253: changes +1.95 … +19.35 s (39 changed frames, 17.40 s); 3 box segment(s), the picks follow the last: +14.45 … +19.35 s; picks [('25', '+15.65s'), ('mid', '+16.90s'), ('75', '+18.10s'), ('end', '+19.75s'), ('at0.3', '+14.75s'), ('at0.6', '+15.05s'), ('at1.0', '+15.45s')]; sheet 0 frames
 SCENE season-winter-light colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
-DATE season-winter-light (2026-12-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк 
+DATE season-winter-light (2026-12-18 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. мчк Бонифаций. Св. Бонифаций, еп. Фе
 timezone → Etc/UTC: prop Etc/UTC; device Fri 2026-12-18 08:00 UTC
-device date now: Fri Dec 18 20:39:19 UTC 2026
+device date now: Fri Dec 18 22:24:07 UTC 2026
 B-season-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-season-light. Home after a cold start on: 041510002027.00:spring (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:39 EET
-TZ: Fri 2026-12-18 22:39:49 EET; persist.sys.timezone Europe/Sofia
-device date now: Fri Dec 18 22:39:52 EET 2026
-REC an-season-spring-light (dev): FRAMES: 95 recorded frames (0.00–19.81 s) → 400 frames at 20 fps
-MOTION season-spring-light: motion +2.50 … +10.45 s after the tap (7.95 s, 36 changed frames of 400; largest change 97.1 % of the screen); picks [('25', '+4.45s'), ('mid', '+6.45s'), ('75', '+8.45s'), ('end', '+10.85s'), ('at3', '+5.50s'), ('at5', '+7.50s'), ('at7', '+9.50s'), ('at9', '+11.50s'), ('at11', '+13.50s')]; sheet 50 frames
-SCENE season-spring-light: SCENEAT header +3.90 s, scene +4.10 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 12.5 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
-SCENE season-spring-light colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
-DATE season-spring-light (2026-12-18 22:40 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк
-timezone → Etc/UTC: prop Etc/UTC; device Fri 2026-12-18 20:40 UTC
-device date now: Fri Dec 18 20:40:41 UTC 2026
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:24 EET
+TZ: Sat 2026-12-19 00:24:31 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Apr 15 10:00:02 EEST 2027 (set as UTC 041507002027.00 for 041510002027.00 Europe/Sofia)
+REC an-season-spring-light (dev): FRAMES: 66 recorded frames (0.00–17.18 s) → 345 frames at 20 fps
+MOTION season-spring-light: motion +1.85 … +4.55 s after the tap (2.70 s, 21 changed frames of 345; largest change 77.7 % of the screen); picks [('25', '+2.50s'), ('mid', '+3.20s'), ('75', '+3.85s'), ('end', '+4.95s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 48 frames
+SCENE season-spring-light: SCENEAT header +3.10 s, scene +3.90 s, delay 0.80 s (expected ≥ 0.9 s); final scene ink 10.3 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION season-spring-light-scene: motion +3.90 … +4.85 s after the tap (0.95 s, 21 changed frames of 345; largest change 77.7 % of the screen); in the box 834 132 952 253: changes +2.00 … +4.85 s (11 changed frames, 2.85 s); 2 box segment(s), the picks follow the last: +3.90 … +4.85 s; picks [('25', '+4.10s'), ('mid', '+4.35s'), ('75', '+4.60s'), ('end', '+5.25s'), ('at0.3', '+4.20s'), ('at0.6', '+4.50s'), ('at1.0', '+4.90s')]; sheet 0 frames
+SCENE season-spring-light colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 7.4 %
+DATE season-spring-light (2027-04-15 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2027-04-15 07:00 UTC
+device date now: Fri Dec 18 22:25:17 UTC 2026
 B-season-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-season-light. Home after a cold start on: 070810002027.00:summer (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:41 EET
-TZ: Fri 2026-12-18 22:41:12 EET; persist.sys.timezone Europe/Sofia
-device date now: Fri Dec 18 22:41:14 EET 2026
-REC an-season-summer-light (dev): FRAMES: 95 recorded frames (0.00–20.01 s) → 404 frames at 20 fps
-MOTION season-summer-light: motion +1.75 … +9.55 s after the tap (7.80 s, 35 changed frames of 404; largest change 83.1 % of the screen); picks [('25', '+3.70s'), ('mid', '+5.65s'), ('75', '+7.60s'), ('end', '+9.95s'), ('at3', '+4.75s'), ('at5', '+6.75s'), ('at7', '+8.75s'), ('at9', '+10.75s'), ('at11', '+12.75s')]; sheet 53 frames
-SCENE season-summer-light: SCENEAT header +4.05 s, scene +4.25 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 12.5 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
-SCENE season-summer-light colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
-DATE season-summer-light (2026-12-18 22:41 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="18 декември 2026 г. · Св. Модест, патр. Йерусалимски. Св. мчк
-timezone → Etc/UTC: prop Etc/UTC; device Fri 2026-12-18 20:42 UTC
-device date now: Fri Dec 18 20:42:04 UTC 2026
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:25 EET
+TZ: Sat 2026-12-19 00:25:41 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Jul  8 10:00:02 EEST 2027 (set as UTC 070807002027.00 for 070810002027.00 Europe/Sofia)
+REC an-season-summer-light (dev): FRAMES: 68 recorded frames (0.00–17.29 s) → 348 frames at 20 fps
+MOTION season-summer-light: motion +1.75 … +4.30 s after the tap (2.55 s, 20 changed frames of 348; largest change 77.2 % of the screen); picks [('25', '+2.35s'), ('mid', '+3.00s'), ('75', '+3.65s'), ('end', '+4.70s'), ('at3', '+4.75s'), ('at5', '+6.75s'), ('at7', '+8.75s'), ('at9', '+10.75s'), ('at11', '+12.75s')]; sheet 47 frames
+SCENE season-summer-light: SCENEAT header +3.00 s, scene +3.95 s, delay 0.95 s (expected ≥ 0.9 s); final scene ink 12.9 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION season-summer-light-scene: motion +3.95 … +4.95 s after the tap (1.00 s, 20 changed frames of 348; largest change 77.2 % of the screen); in the box 834 132 952 253: changes +1.95 … +4.95 s (12 changed frames, 3.00 s); 2 box segment(s), the picks follow the last: +3.95 … +4.95 s; picks [('25', '+4.20s'), ('mid', '+4.45s'), ('75', '+4.70s'), ('end', '+5.35s'), ('at0.3', '+4.25s'), ('at0.6', '+4.55s'), ('at1.0', '+4.95s')]; sheet 0 frames
+SCENE season-summer-light colours: final frame, scene box: yellow 3.7 %, red 0.0 %, green 4.4 %
+DATE season-summer-light (2027-07-08 10:00 EEST): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Няма интернет връзка. Показваме последно наличните данни." 
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2027-07-08 07:00 UTC
+device date now: Fri Dec 18 22:26:27 UTC 2026
 B-season-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-holiday-light. Home after a cold start on: 030310002027.00:tricolor 030110002027.00:martenitsa 050610002027.00:gergyovden 062410002027.00:enyovden 110110002026.00:enlighteners 120610002026.00:nikulden (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:42 EET
-TZ: Fri 2026-12-18 22:42:34 EET; persist.sys.timezone Europe/Sofia
-device date now: Wed Mar  3 10:00:02 EET 2027
-REC an-holiday-tricolor-light (dev): FRAMES: 39 recorded frames (0.00–19.29 s) → 387 frames at 20 fps
-MOTION holiday-tricolor-light: motion +2.35 … +2.50 s after the tap (0.15 s, 2 changed frames of 387; largest change 97.3 % of the screen); picks [('25', '+2.35s'), ('mid', '+2.40s'), ('75', '+2.45s'), ('end', '+2.90s'), ('at3', '+5.35s'), ('at5', '+7.35s'), ('at7', '+9.35s'), ('at9', '+11.35s'), ('at11', '+13.35s')]; sheet 49 frames
-SCENE holiday-tricolor-light: SCENEAT header +4.10 s, scene +4.35 s, delay 0.25 s (expected ≥ 0.9 s); final scene ink 23.8 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:26 EET
+TZ: Sat 2026-12-19 00:26:51 EET; persist.sys.timezone Europe/Sofia
+device date now: Wed Mar  3 10:00:02 EET 2027 (set as UTC 030308002027.00 for 030310002027.00 Europe/Sofia)
+REC an-holiday-tricolor-light (dev): FRAMES: 58 recorded frames (0.00–17.32 s) → 348 frames at 20 fps
+MOTION holiday-tricolor-light: motion +1.70 … +4.15 s after the tap (2.45 s, 19 changed frames of 348; largest change 70.5 % of the screen); picks [('25', '+2.30s'), ('mid', '+2.90s'), ('75', '+3.50s'), ('end', '+4.55s'), ('at3', '+4.70s'), ('at5', '+6.70s'), ('at7', '+8.70s'), ('at9', '+10.70s'), ('at11', '+12.70s')]; sheet 47 frames
+SCENE holiday-tricolor-light: SCENEAT header +2.95 s, scene +3.00 s, delay 0.05 s (expected ≥ 0.9 s); final scene ink 23.7 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-tricolor-light-scene: motion +2.00 … +4.15 s after the tap (2.15 s, 19 changed frames of 348; largest change 70.5 % of the screen); in the box 834 132 952 253: changes +2.00 … +4.15 s (12 changed frames, 2.15 s); 1 box segment(s), the picks follow the last: +2.00 … +4.15 s; picks [('25', '+2.50s'), ('mid', '+3.05s'), ('75', '+3.60s'), ('end', '+4.55s'), ('at0.3', '+2.30s'), ('at0.6', '+2.60s'), ('at1.0', '+3.00s')]; sheet 0 frames
 SCENE holiday-tricolor-light colours: final frame, scene box: yellow 0.0 %, red 8.6 %, green 9.4 %
 DATE holiday-tricolor-light (2027-03-03 10:00 EET): greeting []; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="3 март – Ден на Освобождението" text="Национален празник на България. Честит празник!" text="Към книгите" content-desc="Изпрати честитка" content-desc="Скрий поздрава" 
-device date now: Mon Mar  1 10:00:02 EET 2027
-REC an-holiday-martenitsa-light (dev): FRAMES: 45 recorded frames (0.00–19.31 s) → 388 frames at 20 fps
-MOTION holiday-martenitsa-light: motion +1.85 … +6.15 s after the tap (4.30 s, 18 changed frames of 388; largest change 91.7 % of the screen); picks [('25', '+2.90s'), ('mid', '+4.00s'), ('75', '+5.05s'), ('end', '+6.55s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 51 frames
-SCENE holiday-martenitsa-light: SCENEAT header +4.20 s, scene +4.45 s, delay 0.25 s (expected ≥ 0.9 s); final scene ink 13.3 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+device date now: Mon Mar  1 10:00:02 EET 2027 (set as UTC 030108002027.00 for 030110002027.00 Europe/Sofia)
+REC an-holiday-martenitsa-light (dev): FRAMES: 56 recorded frames (0.00–17.13 s) → 345 frames at 20 fps
+MOTION holiday-martenitsa-light: motion +1.85 … +3.95 s after the tap (2.10 s, 18 changed frames of 345; largest change 70.7 % of the screen); picks [('25', '+2.35s'), ('mid', '+2.90s'), ('75', '+3.40s'), ('end', '+4.35s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 48 frames
+SCENE holiday-martenitsa-light: SCENEAT header +2.90 s, scene +3.05 s, delay 0.15 s (expected ≥ 0.9 s); final scene ink 13.4 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-martenitsa-light-scene: motion +1.95 … +3.90 s after the tap (1.95 s, 18 changed frames of 345; largest change 70.7 % of the screen); in the box 834 132 952 253: changes +1.95 … +3.90 s (11 changed frames, 1.95 s); 1 box segment(s), the picks follow the last: +1.95 … +3.90 s; picks [('25', '+2.40s'), ('mid', '+2.90s'), ('75', '+3.40s'), ('end', '+4.30s'), ('at0.3', '+2.25s'), ('at0.6', '+2.55s'), ('at1.0', '+2.95s')]; sheet 0 frames
 SCENE holiday-martenitsa-light colours: final frame, scene box: yellow 0.0 %, red 4.5 %, green 0.0 %
 DATE holiday-martenitsa-light (2027-03-01 10:00 EET): greeting [text="Честита Баба Марта!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Баба Марта!" text="Първа пролет! Закичи се с мартеница за здраве и късмет." text="Имен ден: Евдокия, Марта и Мартин" content-desc="Изпрати честитка" content-desc="Скрий поз
-device date now: Mon Mar  1 10:00:48 EET 2027
-REC an-holiday-gergyovden-light (dev): FRAMES: 45 recorded frames (0.00–19.01 s) → 382 frames at 20 fps
-MOTION holiday-gergyovden-light: motion +1.90 … +5.50 s after the tap (3.60 s, 14 changed frames of 382; largest change 91.6 % of the screen); picks [('25', '+2.80s'), ('mid', '+3.70s'), ('75', '+4.60s'), ('end', '+5.90s'), ('at3', '+4.90s'), ('at5', '+6.90s'), ('at7', '+8.90s'), ('at9', '+10.90s'), ('at11', '+12.90s')]; sheet 50 frames
-SCENE holiday-gergyovden-light: SCENEAT header +3.95 s, scene +4.15 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 13.4 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
-SCENE holiday-gergyovden-light colours: final frame, scene box: yellow 0.0 %, red 4.5 %, green 0.0 %
-DATE holiday-gergyovden-light (2027-03-01 10:01 EET): greeting [text="Честита Баба Марта!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Баба Марта!" text="Първа пролет! Закичи се с мартеница за здраве и късмет." text="Имен ден: Евдокия, Марта и Мартин" content-desc="Изпрати честитка" content-desc="Скрий поз
-device date now: Mon Mar  1 10:01:34 EET 2027
-REC an-holiday-enyovden-light (dev): FRAMES: 42 recorded frames (0.00–18.94 s) → 381 frames at 20 fps
-MOTION holiday-enyovden-light: motion +1.95 … +5.40 s after the tap (3.45 s, 12 changed frames of 381; largest change 94.4 % of the screen); picks [('25', '+2.80s'), ('mid', '+3.65s'), ('75', '+4.50s'), ('end', '+5.80s'), ('at3', '+4.95s'), ('at5', '+6.95s'), ('at7', '+8.95s'), ('at9', '+10.95s'), ('at11', '+12.95s')]; sheet 52 frames
-SCENE holiday-enyovden-light: SCENEAT header +3.85 s, scene +4.15 s, delay 0.30 s (expected ≥ 0.9 s); final scene ink 13.4 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
-SCENE holiday-enyovden-light colours: final frame, scene box: yellow 0.0 %, red 4.5 %, green 0.0 %
-DATE holiday-enyovden-light (2027-03-01 10:02 EET): greeting [text="Честита Баба Марта!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честита Баба Марта!" text="Първа пролет! Закичи се с мартеница за здраве и късмет." text="Имен ден: Евдокия, Марта и Мартин" content-desc="Изпрати честитка" content-desc="Скрий поз
-device date now: Sun Nov  1 10:00:02 EET 2026
-REC an-holiday-enlighteners-light (dev): FRAMES: 94 recorded frames (0.00–19.97 s) → 406 frames at 20 fps
-MOTION holiday-enlighteners-light: motion +1.80 … +5.60 s after the tap (3.80 s, 13 changed frames of 406; largest change 91.1 % of the screen); picks [('25', '+2.75s'), ('mid', '+3.70s'), ('75', '+4.65s'), ('end', '+6.00s'), ('at3', '+4.80s'), ('at5', '+6.80s'), ('at7', '+8.80s'), ('at9', '+10.80s'), ('at11', '+12.80s')]; sheet 51 frames
-SCENE holiday-enlighteners-light: SCENEAT header +4.05 s, scene +4.25 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 11.2 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+device date now: Thu May  6 10:00:02 EEST 2027 (set as UTC 050607002027.00 for 050610002027.00 Europe/Sofia)
+REC an-holiday-gergyovden-light (dev): FRAMES: 189 recorded frames (0.00–19.88 s) → 398 frames at 20 fps
+MOTION holiday-gergyovden-light: motion +1.85 … +4.05 s after the tap (2.20 s, 19 changed frames of 398; largest change 62.9 % of the screen); picks [('25', '+2.40s'), ('mid', '+2.95s'), ('75', '+3.50s'), ('end', '+4.45s'), ('at3', '+4.85s'), ('at5', '+6.85s'), ('at7', '+8.85s'), ('at9', '+10.85s'), ('at11', '+12.85s')]; sheet 53 frames
+SCENE holiday-gergyovden-light: SCENEAT header +3.15 s, scene +3.30 s, delay 0.15 s (expected ≥ 0.9 s); final scene ink 13.5 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-gergyovden-light-scene: motion +2.00 … +4.30 s after the tap (2.30 s, 19 changed frames of 398; largest change 62.9 % of the screen); in the box 834 132 952 253: changes +2.00 … +4.30 s (12 changed frames, 2.30 s); 1 box segment(s), the picks follow the last: +2.00 … +4.30 s; picks [('25', '+2.55s'), ('mid', '+3.15s'), ('75', '+3.70s'), ('end', '+4.70s'), ('at0.3', '+2.30s'), ('at0.6', '+2.60s'), ('at1.0', '+3.00s')]; sheet 0 frames
+SCENE holiday-gergyovden-light colours: final frame, scene box: yellow 0.0 %, red 0.1 %, green 6.1 %
+DATE holiday-gergyovden-light (2027-05-06 10:00 EEST): greeting [text="Честит Гергьовден!" text="Ден на храбростта и празник на Българската армия." ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Гергьовден!" text="Ден на храбростта и празник на Българската армия." text="Имен ден: Георги, Гергана, Галя, Ганка, Гинка и Генчо" text="Всички имена (18)" content-desc="Изп
+device date now: Thu Jun 24 10:00:02 EEST 2027 (set as UTC 062407002027.00 for 062410002027.00 Europe/Sofia)
+REC an-holiday-enyovden-light (dev): FRAMES: 185 recorded frames (0.00–19.88 s) → 400 frames at 20 fps
+MOTION holiday-enyovden-light: motion +1.95 … +4.00 s after the tap (2.05 s, 17 changed frames of 400; largest change 83.1 % of the screen); picks [('25', '+2.45s'), ('mid', '+2.95s'), ('75', '+3.45s'), ('end', '+4.40s'), ('at3', '+4.95s'), ('at5', '+6.95s'), ('at7', '+8.95s'), ('at9', '+10.95s'), ('at11', '+12.95s')]; sheet 53 frames
+SCENE holiday-enyovden-light: SCENEAT header +3.15 s, scene +3.25 s, delay 0.10 s (expected ≥ 0.9 s); final scene ink 15.3 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-enyovden-light-scene: motion +2.05 … +4.00 s after the tap (1.95 s, 17 changed frames of 400; largest change 83.1 % of the screen); in the box 834 132 952 253: changes +2.05 … +17.10 s (9 changed frames, 15.05 s); 2 box segment(s), the picks follow the last: +2.05 … +4.00 s; picks [('25', '+2.50s'), ('mid', '+3.00s'), ('75', '+3.50s'), ('end', '+4.40s'), ('at0.3', '+2.35s'), ('at0.6', '+2.65s'), ('at1.0', '+3.05s')]; sheet 0 frames
+SCENE holiday-enyovden-light colours: final frame, scene box: yellow 0.0 %, red 0.8 %, green 7.4 %
+DATE holiday-enyovden-light (2027-06-24 10:00 EEST): greeting [text="Честит Еньовден!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Еньовден!" text="Днес билките са най-лековити, а утринната роса носи здраве." text="Имен ден: Еньо, Енчо, Яна, Янко, Деян и Деница" text="Всички имена (32)" content-desc="Из
+device date now: Sun Nov  1 10:00:02 EET 2026 (set as UTC 110108002026.00 for 110110002026.00 Europe/Sofia)
+REC an-holiday-enlighteners-light (dev): FRAMES: 189 recorded frames (0.00–19.88 s) → 400 frames at 20 fps
+MOTION holiday-enlighteners-light: motion +1.80 … +3.95 s after the tap (2.15 s, 19 changed frames of 400; largest change 74.3 % of the screen); picks [('25', '+2.30s'), ('mid', '+2.85s'), ('75', '+3.40s'), ('end', '+4.35s'), ('at3', '+4.80s'), ('at5', '+6.80s'), ('at7', '+8.80s'), ('at9', '+10.80s'), ('at11', '+12.80s')]; sheet 50 frames
+SCENE holiday-enlighteners-light: SCENEAT header +2.85 s, scene +3.05 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 11.2 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-enlighteners-light-scene: motion +2.00 … +4.25 s after the tap (2.25 s, 19 changed frames of 400; largest change 74.3 % of the screen); in the box 834 132 952 253: changes +2.00 … +4.25 s (12 changed frames, 2.25 s); 1 box segment(s), the picks follow the last: +2.00 … +4.25 s; picks [('25', '+2.55s'), ('mid', '+3.10s'), ('75', '+3.65s'), ('end', '+4.65s'), ('at0.3', '+2.30s'), ('at0.6', '+2.60s'), ('at1.0', '+3.00s')]; sheet 0 frames
 SCENE holiday-enlighteners-light colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
 DATE holiday-enlighteners-light (2026-11-01 10:00 EET): greeting [text="Ден на народните будители" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Ден на народните будители" text="Почит към будителите — и към всички, които и днес пазят читалището живо. Честит празник!" text="Имен ден: Аргир" content-desc="Изпрати честитка" co
-device date now: Sun Dec  6 10:00:02 EET 2026
-REC an-holiday-nikulden-light (dev): FRAMES: 41 recorded frames (0.00–19.16 s) → 387 frames at 20 fps
-MOTION holiday-nikulden-light: motion +1.75 … +5.70 s after the tap (3.95 s, 13 changed frames of 387; largest change 52.7 % of the screen); picks [('25', '+2.70s'), ('mid', '+3.70s'), ('75', '+4.70s'), ('end', '+6.10s'), ('at3', '+4.75s'), ('at5', '+6.75s'), ('at7', '+8.75s'), ('at9', '+10.75s'), ('at11', '+12.75s')]; sheet 51 frames
-SCENE holiday-nikulden-light: SCENEAT header +4.05 s, scene +4.40 s, delay 0.35 s (expected ≥ 0.9 s); final scene ink 18.5 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+device date now: Sun Dec  6 10:00:02 EET 2026 (set as UTC 120608002026.00 for 120610002026.00 Europe/Sofia)
+REC an-holiday-nikulden-light (dev): FRAMES: 58 recorded frames (0.00–17.16 s) → 344 frames at 20 fps
+MOTION holiday-nikulden-light: motion +1.75 … +4.25 s after the tap (2.50 s, 18 changed frames of 344; largest change 86.3 % of the screen); picks [('25', '+2.35s'), ('mid', '+3.00s'), ('75', '+3.60s'), ('end', '+4.65s'), ('at3', '+4.75s'), ('at5', '+6.75s'), ('at7', '+8.75s'), ('at9', '+10.75s'), ('at11', '+12.75s')]; sheet 47 frames
+SCENE holiday-nikulden-light: SCENEAT header +3.10 s, scene +3.15 s, delay 0.05 s (expected ≥ 0.9 s); final scene ink 18.5 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION holiday-nikulden-light-scene: motion +2.00 … +3.60 s after the tap (1.60 s, 18 changed frames of 344; largest change 86.3 % of the screen); in the box 834 132 952 253: changes +2.00 … +3.60 s (7 changed frames, 1.60 s); 1 box segment(s), the picks follow the last: +2.00 … +3.60 s; picks [('25', '+2.40s'), ('mid', '+2.80s'), ('75', '+3.20s'), ('end', '+4.00s'), ('at0.3', '+2.30s'), ('at0.6', '+2.60s'), ('at1.0', '+3.00s')]; sheet 0 frames
 SCENE holiday-nikulden-light colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
 DATE holiday-nikulden-light (2026-12-06 10:00 EET): greeting [text="Честит Никулден!" text="Ден на рибарите и моряците." ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит Никулден!" text="Ден на рибарите и моряците." text="Имен ден: Никола, Николай, Николина, Нина и Никол" text="Всички имена (12)" content-desc="Изпрати честитка" 
 timezone → Etc/UTC: prop Etc/UTC; device Sun 2026-12-06 08:00 UTC
-device date now: Fri Dec 18 20:47:16 UTC 2026
+device date now: Fri Dec 18 22:31:05 UTC 2026
 B-holiday-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-birthday-light. Home after a cold start on: 121710002026.00:birthday (device date moved, Europe/Sofia)
-timezone → Europe/Sofia: prop Europe/Sofia; device Fri 2026-12-18 22:47 EET
-TZ: Fri 2026-12-18 22:47:46 EET; persist.sys.timezone Europe/Sofia
-device date now: Thu Dec 17 10:00:02 EET 2026
-REC an-birthday-birthday-light (dev): FRAMES: 92 recorded frames (0.00–20.05 s) → 405 frames at 20 fps
-MOTION birthday-birthday-light: motion +2.00 … +9.90 s after the tap (7.90 s, 33 changed frames of 405; largest change 62.3 % of the screen); picks [('25', '+3.95s'), ('mid', '+5.95s'), ('75', '+7.90s'), ('end', '+10.30s'), ('at3', '+5.00s'), ('at5', '+7.00s'), ('at7', '+9.00s'), ('at9', '+11.00s'), ('at11', '+13.00s')]; sheet 51 frames
-SCENE birthday-birthday-light: SCENEAT header +4.00 s, scene +4.20 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 16.5 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 00:31 EET
+TZ: Sat 2026-12-19 00:31:29 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Dec 17 10:00:02 EET 2026 (set as UTC 121708002026.00 for 121710002026.00 Europe/Sofia)
+REC an-birthday-birthday-light (dev): FRAMES: 187 recorded frames (0.00–20.00 s) → 402 frames at 20 fps
+MOTION birthday-birthday-light: motion +1.75 … +5.45 s after the tap (3.70 s, 32 changed frames of 402; largest change 77.4 % of the screen); picks [('25', '+2.65s'), ('mid', '+3.60s'), ('75', '+4.50s'), ('end', '+5.85s'), ('at3', '+4.75s'), ('at5', '+6.75s'), ('at7', '+8.75s'), ('at9', '+10.75s'), ('at11', '+12.75s')]; sheet 52 frames
+SCENE birthday-birthday-light: SCENEAT header +2.90 s, scene +3.10 s, delay 0.20 s (expected ≥ 0.9 s); final scene ink 16.2 % [messages icon 965 130 1028 193, scene box 834 132 952 253]
+MOTION birthday-birthday-light-scene: motion +13.45 … +19.15 s after the tap (5.70 s, 32 changed frames of 402; largest change 77.4 % of the screen); in the box 834 132 952 253: changes +1.95 … +19.15 s (39 changed frames, 17.20 s); 2 box segment(s), the picks follow the last: +13.45 … +19.15 s; picks [('25', '+14.85s'), ('mid', '+16.30s'), ('75', '+17.70s'), ('end', '+19.55s'), ('at0.3', '+13.75s'), ('at0.6', '+14.05s'), ('at1.0', '+14.45s')]; sheet 0 frames
 SCENE birthday-birthday-light colours: final frame, scene box: yellow 0.0 %, red 0.0 %, green 0.0 %
 DATE birthday-birthday-light (2026-12-17 10:00 EET): greeting [text="Честит рожден ден, читалище!" ]; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Честит рожден ден, читалище!" text="Днес читалището в Яворец навършва 104 години — от 17 декември 1922 г. Благодарим ти, че си част от него!" text="Имен ден: Даниел, Даниела, Данаи
 BIRTHDAY light: title SHOWN; years [навършва 104 години] (expected 104 in 2026)
 BIRTHDAY light: „На този ден“ hidden (expected)
 timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-12-17 08:00 UTC
-device date now: Fri Dec 18 20:48:45 UTC 2026
+device date now: Fri Dec 18 22:32:23 UTC 2026
 B-birthday-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-worm-light. The bookworm by „За теб“ on Home (the swipe that brings it into view recorded)
-WORM-light: „За теб“ after 5 swipes; HDR 'За теб': text 1845..1915 (h 70 px), next node top 1957 (gap 42 px)
-REC an-worm-home-light (dev): FRAMES: 19 recorded frames (0.00–5.34 s) → 108 frames at 20 fps
-MOTION worm-home-light: motion +1.45 … +4.05 s after the tap (2.60 s, 12 changed frames of 108; largest change 64.7 % of the screen); picks [('25', '+2.10s'), ('mid', '+2.75s'), ('75', '+3.40s'), ('end', '+4.45s'), ('at0.8', '+2.25s'), ('at1.2', '+2.65s'), ('at1.8', '+3.25s'), ('at2.5', '+3.95s')]; sheet 23 frames
-WORM-light after: HDR 'За теб': text 1617..1687 (h 70 px), next node top 1729 (gap 42 px)
+WORM-light: „За теб“ after 4 swipes; HDR 'За теб': text 1961..2031 (h 70 px), next node top 2064 (gap 33 px)
+REC an-worm-home-light (dev): FRAMES: 28 recorded frames (0.00–4.14 s) → 84 frames at 20 fps
+MOTION worm-home-light: motion +1.35 … +3.60 s after the tap (2.25 s, 20 changed frames of 84; largest change 45.9 % of the screen); picks [('25', '+1.90s'), ('mid', '+2.45s'), ('75', '+3.00s'), ('end', '+3.85s'), ('at0.8', '+2.15s'), ('at1.2', '+2.55s'), ('at1.8', '+3.15s'), ('at2.5', '+3.85s')]; sheet 23 frames
+WORM-light after: HDR 'За теб': text 1996..2064 (h 68 px), next node top 2064 (gap 0 px)
 ## B-surprise-light. „Изненадай ме“ in the catalogue: the bookworm by „Предложение“
-REC an-worm-surprise-light (dev): FRAMES: 29 recorded frames (0.00–7.62 s) → 154 frames at 20 fps
-MOTION worm-surprise-light: motion +1.65 … +7.25 s after the tap (5.60 s, 18 changed frames of 154; largest change 85.3 % of the screen); picks [('25', '+3.05s'), ('mid', '+4.45s'), ('75', '+5.85s'), ('end', '+7.35s'), ('at2', '+3.65s'), ('at3', '+4.65s'), ('at4', '+5.65s')]; sheet 28 frames
+REC an-worm-surprise-light (dev): FRAMES: 44 recorded frames (0.00–6.31 s) → 127 frames at 20 fps
+MOTION worm-surprise-light: motion +1.75 … +5.75 s after the tap (4.00 s, 25 changed frames of 127; largest change 86.6 % of the screen); picks [('25', '+2.75s'), ('mid', '+3.75s'), ('75', '+4.75s'), ('end', '+6.00s'), ('at2', '+3.75s'), ('at3', '+4.75s'), ('at4', '+5.75s')]; sheet 25 frames
 SURPRISE-light: text="Още една" text="Към книгата" 
 ## B-quiz-light. „Познай Яворец“: kaval on a right answer, jug on a wrong one, the wreath on the result (gold only at 5 of 5)
-REC an-quiz-q1-light (dev): FRAMES: 13 recorded frames (0.00–4.48 s) → 116 frames at 20 fps
-MOTION quiz-q1-light: motion +1.40 … +2.60 s after the tap (1.20 s, 9 changed frames of 116; largest change 12.9 % of the screen); picks [('25', '+1.70s'), ('mid', '+2.00s'), ('75', '+2.30s'), ('end', '+3.00s'), ('at0.5', '+1.90s'), ('at1.0', '+2.40s')]; sheet 25 frames
-QUIZ-light q1: RIGHT (recording quiz-q1-light: kaval expected)
-REC an-quiz-q2-light (dev): FRAMES: 15 recorded frames (0.00–4.14 s) → 85 frames at 20 fps
-MOTION quiz-q2-light: motion +1.40 … +3.65 s after the tap (2.25 s, 9 changed frames of 85; largest change 19.9 % of the screen); picks [('25', '+1.95s'), ('mid', '+2.50s'), ('75', '+3.05s'), ('end', '+3.90s'), ('at0.5', '+1.90s'), ('at1.0', '+2.40s')]; sheet 20 frames
+REC an-quiz-q1-light (dev): FRAMES: 19 recorded frames (0.00–2.92 s) → 59 frames at 20 fps
+MOTION quiz-q1-light: motion +1.30 … +2.25 s after the tap (0.95 s, 11 changed frames of 59; largest change 19.7 % of the screen); picks [('25', '+1.50s'), ('mid', '+1.75s'), ('75', '+2.00s'), ('end', '+2.60s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 17 frames
+QUIZ-light q1: WRONG (recording quiz-q1-light: jug expected)
+REC an-quiz-q2-light (dev): FRAMES: 24 recorded frames (0.00–5.74 s) → 116 frames at 20 fps
+MOTION quiz-q2-light: motion +1.30 … +2.20 s after the tap (0.90 s, 11 changed frames of 116; largest change 18.4 % of the screen); picks [('25', '+1.50s'), ('mid', '+1.75s'), ('75', '+1.95s'), ('end', '+2.60s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 22 frames
 QUIZ-light q2: WRONG (recording quiz-q2-light: jug expected)
-REC an-quiz-q3-light (dev): FRAMES: 12 recorded frames (0.00–3.13 s) → 64 frames at 20 fps
-MOTION quiz-q3-light: motion +1.35 … +2.60 s after the tap (1.25 s, 8 changed frames of 64; largest change 18.3 % of the screen); picks [('25', '+1.65s'), ('mid', '+1.95s'), ('75', '+2.25s'), ('end', '+2.85s'), ('at0.5', '+1.85s'), ('at1.0', '+2.35s')]; sheet 17 frames
+REC an-quiz-q3-light (dev): FRAMES: 19 recorded frames (0.00–2.90 s) → 60 frames at 20 fps
+MOTION quiz-q3-light: motion +1.30 … +2.30 s after the tap (1.00 s, 12 changed frames of 60; largest change 20.5 % of the screen); picks [('25', '+1.55s'), ('mid', '+1.80s'), ('75', '+2.05s'), ('end', '+2.65s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 17 frames
 QUIZ-light q3: WRONG (recording quiz-q3-light: jug expected)
-REC an-quiz-q4-light (dev): FRAMES: 12 recorded frames (0.00–3.13 s) → 66 frames at 20 fps
-MOTION quiz-q4-light: motion +1.40 … +2.60 s after the tap (1.20 s, 8 changed frames of 66; largest change 20.9 % of the screen); picks [('25', '+1.70s'), ('mid', '+2.00s'), ('75', '+2.30s'), ('end', '+2.95s'), ('at0.5', '+1.90s'), ('at1.0', '+2.40s')]; sheet 20 frames
+REC an-quiz-q4-light (dev): FRAMES: 18 recorded frames (0.00–2.86 s) → 58 frames at 20 fps
+MOTION quiz-q4-light: motion +1.30 … +2.20 s after the tap (0.90 s, 10 changed frames of 58; largest change 21.0 % of the screen); picks [('25', '+1.50s'), ('mid', '+1.75s'), ('75', '+1.95s'), ('end', '+2.55s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 16 frames
 QUIZ-light q4: WRONG (recording quiz-q4-light: jug expected)
-REC an-quiz-q5-light (dev): FRAMES: 12 recorded frames (0.00–3.10 s) → 64 frames at 20 fps
-MOTION quiz-q5-light: motion +1.35 … +2.45 s after the tap (1.10 s, 7 changed frames of 64; largest change 21.1 % of the screen); picks [('25', '+1.60s'), ('mid', '+1.90s'), ('75', '+2.15s'), ('end', '+2.85s'), ('at0.5', '+1.85s'), ('at1.0', '+2.35s')]; sheet 22 frames
+REC an-quiz-q5-light (dev): FRAMES: 18 recorded frames (0.00–2.84 s) → 58 frames at 20 fps
+MOTION quiz-q5-light: motion +1.30 … +2.20 s after the tap (0.90 s, 11 changed frames of 58; largest change 18.4 % of the screen); picks [('25', '+1.50s'), ('mid', '+1.75s'), ('75', '+1.95s'), ('end', '+2.55s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 16 frames
 QUIZ-light q5: WRONG (recording quiz-q5-light: jug expected)
-REC an-quiz-result-partial-light (dev): FRAMES: 10 recorded frames (0.00–2.86 s) → 59 frames at 20 fps
-MOTION quiz-result-partial-light: motion +1.70 … +2.45 s after the tap (0.75 s, 4 changed frames of 59; largest change 31.0 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.05s'), ('75', '+2.25s'), ('end', '+2.60s'), ('at0.8', '+2.50s'), ('at1.5', '+2.60s')]; sheet 15 frames
-QUIZ-light result (pass 1): text="Утре ще е по-добре — Яворец има още какво да разкаже." text="1/5" text="1 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" 
-QUIZ-light answers learned: Град на демони|Дружество „Воля“|Джулия Стаг|1922|1900|
-REC an-quiz-right-light (dev): FRAMES: 14 recorded frames (0.00–5.11 s) → 139 frames at 20 fps
-MOTION quiz-right-light: motion +1.40 … +2.75 s after the tap (1.35 s, 9 changed frames of 139; largest change 12.9 % of the screen); picks [('25', '+1.70s'), ('mid', '+2.05s'), ('75', '+2.40s'), ('end', '+3.15s'), ('at0.5', '+1.90s'), ('at1.0', '+2.40s')]; sheet 25 frames
+REC an-quiz-result-partial-light (dev): FRAMES: 14 recorded frames (0.00–6.45 s) → 130 frames at 20 fps
+MOTION quiz-result-partial-light: motion +1.40 … +1.70 s after the tap (0.30 s, 3 changed frames of 130; largest change 29.1 % of the screen); picks [('25', '+1.45s'), ('mid', '+1.55s'), ('75', '+1.60s'), ('end', '+2.10s'), ('at0.8', '+2.20s'), ('at1.5', '+2.90s')]; sheet 26 frames
+QUIZ-light result (pass 1): text="Утре ще е по-добре — Яворец има още какво да разкаже." text="0/5" text="0 верни от 5" text="Избродирай отговорите" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори" 
+QUIZ-light answers learned: Първа копка|Пролетта на варварите|Организирано читалищно дело|Театрален кръжец и зараждане на идеята|Нора Робъртс|
+REC an-quiz-right-light (dev): FRAMES: 19 recorded frames (0.00–2.96 s) → 61 frames at 20 fps
+MOTION quiz-right-light: motion +1.30 … +2.20 s after the tap (0.90 s, 10 changed frames of 61; largest change 14.0 % of the screen); picks [('25', '+1.50s'), ('mid', '+1.75s'), ('75', '+1.95s'), ('end', '+2.60s'), ('at0.5', '+1.80s'), ('at1.0', '+2.30s')]; sheet 17 frames
 QUIZ-light pass 2 q1: RIGHT
 QUIZ-light pass 2 q2: RIGHT
 QUIZ-light pass 2 q3: RIGHT
 QUIZ-light pass 2 q4: RIGHT
 QUIZ-light pass 2 q5: RIGHT
-REC an-quiz-result-full-light (dev): FRAMES: 16 recorded frames (0.00–3.70 s) → 76 frames at 20 fps
-MOTION quiz-result-full-light: motion +1.45 … +3.10 s after the tap (1.65 s, 10 changed frames of 76; largest change 25.3 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.25s'), ('75', '+2.65s'), ('end', '+3.45s'), ('at0.8', '+2.25s'), ('at1.5', '+2.95s'), ('at2.5', '+3.45s')]; sheet 21 frames
+REC an-quiz-result-full-light (dev): FRAMES: 22 recorded frames (0.00–3.19 s) → 65 frames at 20 fps
+MOTION quiz-result-full-light: motion +1.40 … +2.75 s after the tap (1.35 s, 13 changed frames of 65; largest change 23.5 % of the screen); picks [('25', '+1.70s'), ('mid', '+2.05s'), ('75', '+2.40s'), ('end', '+2.90s'), ('at0.8', '+2.20s'), ('at1.5', '+2.90s'), ('at2.5', '+2.90s')]; sheet 17 frames
 QUIZ-light result (pass 2): text="Отлично! Познаваш Яворец!" text="5/5" text="5 верни от 5" text="Шевицата е цяла!" text="Серия: 1 ден подред" text="Нови въпроси — утре." text="Сподели резултата" text="Затвори"  (expected 5 от 5 — the gold wreath)
 QUIZ-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-np-light. „Старият вестник“: the printing press while an article downloads (first open; then a second article with the app's connections held for 5 s); a cached article opens at once
-REC an-np-press-light (dev): FRAMES: 10 recorded frames (0.00–3.25 s) → 69 frames at 20 fps
-MOTION np-press-light: motion +1.85 … +2.75 s after the tap (0.90 s, 5 changed frames of 69; largest change 73.7 % of the screen); picks [('25', '+2.05s'), ('mid', '+2.30s'), ('75', '+2.50s'), ('end', '+3.10s'), ('at0.5', '+2.35s'), ('at1.0', '+2.85s'), ('at1.5', '+3.10s')]; sheet 20 frames
+REC an-np-press-light (dev): FRAMES: 14 recorded frames (0.00–5.50 s) → 111 frames at 20 fps
+MOTION np-press-light: motion +1.70 … +2.20 s after the tap (0.50 s, 5 changed frames of 111; largest change 71.1 % of the screen); picks [('25', '+1.80s'), ('mid', '+1.95s'), ('75', '+2.05s'), ('end', '+2.60s'), ('at0.5', '+2.20s'), ('at1.0', '+2.70s'), ('at1.5', '+3.20s')]; sheet 28 frames
 NP-light first open: Страница 1 от 1; content-desc="Баба Дамяна разказва. Страница 1 от 1. Щипни или докосни двукратно, за да увеличиш." content-desc="Назад" text="Баба Дамяна разказва" content-desc="Отвори във външно приложение" content-
-NP-light CACHED article reopened: page label after [ 1911 1932 1991 ] ms (dump polling, ~0.3–1 s per dump)
-REC an-np-cached-light (dev): FRAMES: 10 recorded frames (0.00–3.25 s) → 67 frames at 20 fps
-MOTION np-cached-light: motion +2.05 … +2.85 s after the tap (0.80 s, 3 changed frames of 67; largest change 77.8 % of the screen); picks [('25', '+2.25s'), ('mid', '+2.45s'), ('75', '+2.65s'), ('end', '+3.00s')]; sheet 18 frames
+NP-light CACHED article reopened: page label after [ 1529 1616 1627 ] ms (dump polling, ~0.3–1 s per dump)
+REC an-np-cached-light (dev): FRAMES: 9 recorded frames (0.00–2.36 s) → 48 frames at 20 fps
+MOTION np-cached-light: motion +1.70 … +2.00 s after the tap (0.30 s, 4 changed frames of 48; largest change 52.2 % of the screen); picks [('25', '+1.75s'), ('mid', '+1.85s'), ('75', '+1.90s'), ('end', '+2.05s')]; sheet 14 frames
 NET the app's connections DROPPED (uid 10077): 1 rule(s)
 NET the app's connections allowed again: 0 rule(s) left
-REC an-np-press-slow-light (dev): FRAMES: 55 recorded frames (0.00–9.21 s) → 186 frames at 20 fps
-MOTION np-press-slow-light: motion +1.95 … +8.85 s after the tap (6.90 s, 49 changed frames of 186; largest change 57.9 % of the screen); picks [('25', '+3.65s'), ('mid', '+5.40s'), ('75', '+7.10s'), ('end', '+8.95s'), ('at1', '+2.95s'), ('at2', '+3.95s'), ('at3', '+4.95s'), ('at5', '+6.95s'), ('at6', '+7.95s')]; sheet 31 frames
+REC an-np-press-slow-light (dev): FRAMES: 97 recorded frames (0.00–8.72 s) → 175 frames at 20 fps
+MOTION np-press-slow-light: motion +1.65 … +8.35 s after the tap (6.70 s, 64 changed frames of 175; largest change 70.2 % of the screen); picks [('25', '+3.30s'), ('mid', '+5.00s'), ('75', '+6.65s'), ('end', '+8.40s'), ('at0.5', '+2.15s'), ('at1', '+2.65s'), ('at2', '+3.65s'), ('at3', '+4.65s')]; sheet 30 frames
 NP-light second article (connections held 5 s): Страница 1 от 2; content-desc="Баба Дамяна разказва (продължение). Страница 1 от 2. Щипни или докосни двукратно, за да увеличиш." content-desc="Предишна страница" text="Страница 1 от 2" content-desc="Следваща страница
 NET the app's connections allowed again: 0 rule(s) left
 NP-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-tl-light. „Лента на времето“: the quill writes the year in each medallion as it scrolls into view (and the jank of the scroll)
-REC an-tl-light (dev): FRAMES: 71 recorded frames (0.00–11.97 s) → 242 frames at 20 fps
-MOTION tl-light: motion +1.40 … +8.85 s after the tap (7.45 s, 43 changed frames of 242; largest change 25.0 % of the screen); picks [('25', '+3.25s'), ('mid', '+5.10s'), ('75', '+6.95s'), ('end', '+9.25s'), ('at0.9', '+2.30s'), ('at1.3', '+2.70s'), ('at2.2', '+3.60s')]; sheet 37 frames
-TIMELINE-light jank (4 recorded swipes): frames 78, janky 77 (98.72%), p50 250ms, p90 300ms, p95 300ms, p99 300ms, slow UI thread 50
+REC an-tl-light (dev): FRAMES: 125 recorded frames (0.00–11.38 s) → 229 frames at 20 fps
+MOTION tl-light: motion +1.35 … +9.35 s after the tap (8.00 s, 71 changed frames of 229; largest change 25.1 % of the screen); picks [('25', '+3.35s'), ('mid', '+5.35s'), ('75', '+7.35s'), ('end', '+9.75s'), ('at0.9', '+2.25s'), ('at1.3', '+2.65s'), ('at2.2', '+3.55s')]; sheet 35 frames
+TIMELINE-light jank (4 recorded swipes): frames 124, janky 121 (97.58%), p50 150ms, p90 150ms, p95 150ms, p99 150ms, slow UI thread 67
 ## B-join-light. „Стани член“: handshake → shevitsa heart when the form is complete, BEFORE sending (airplane mode on; „Изпрати заявлението“ never tapped)
 offline: airplane=0
 IME now: org.pc.helper/.Ime
 IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
 JOIN-light before: consent [checkable=true checked=false bounds=[42,1261][1038,1525]]; ready line absent
-REC an-join-heart-light (dev): FRAMES: 30 recorded frames (0.00–8.58 s) → 182 frames at 20 fps
-MOTION join-heart-light: motion +1.35 … +3.60 s after the tap (2.25 s, 14 changed frames of 182; largest change 14.9 % of the screen); picks [('25', '+1.90s'), ('mid', '+2.45s'), ('75', '+3.00s'), ('end', '+4.00s'), ('at0.6', '+1.95s'), ('at1.2', '+2.55s'), ('at2', '+3.35s')]; sheet 33 frames
+REC an-join-heart-light (dev): FRAMES: 44 recorded frames (0.00–8.75 s) → 185 frames at 20 fps
+MOTION join-heart-light: motion +1.35 … +3.10 s after the tap (1.75 s, 21 changed frames of 185; largest change 14.5 % of the screen); picks [('25', '+1.75s'), ('mid', '+2.20s'), ('75', '+2.65s'), ('end', '+3.50s'), ('at0.6', '+1.95s'), ('at1.2', '+2.55s'), ('at2', '+3.35s')]; sheet 32 frames
 JOIN-light after the consent tap: consent [checkable=true checked=true bounds=[42,1261][1038,1525]]; ready line „Всичко е попълнено…“ SHOWN; sent no; airplane 0
 JOIN-light consent unticked again: [checkable=true checked=false bounds=[42,1261][1038,1525]]; ready line hidden
 JOIN-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-emb-light. „Извези шевица“: the needle ties a knot badge after a successful „Запази шевицата“
 EMB-light: save @ 778 1958, the canvas on the screen [42 252 1038 1248]
-REC an-emb-knot-light (dev): FRAMES: 23 recorded frames (0.00–6.61 s) → 136 frames at 20 fps
-MOTION emb-knot-light: motion +1.90 … +3.75 s after the tap (1.85 s, 11 changed frames of 136; largest change 6.2 % of the screen); in the box 42 252 1038 1248: changes +2.20 … +5.85 s (9 changed frames, 3.65 s); picks [('25', '+2.35s'), ('mid', '+2.80s'), ('75', '+3.25s'), ('end', '+4.15s'), ('at0.4', '+2.30s'), ('at0.8', '+2.70s'), ('at1.2', '+3.10s'), ('at1.6', '+3.50s')]; sheet 24 frames
+REC an-emb-knot-light (dev): FRAMES: 32 recorded frames (0.00–6.00 s) → 121 frames at 20 fps
+MOTION emb-knot-light: motion +4.60 … +4.70 s after the tap (0.10 s, 20 changed frames of 121; largest change 8.1 % of the screen); in the box 42 252 1038 1248: changes +1.65 … +4.70 s (15 changed frames, 3.05 s); 2 box segment(s), the picks follow the last: +4.60 … +4.70 s; picks [('25', '+4.60s'), ('mid', '+4.65s'), ('75', '+4.65s'), ('end', '+5.10s'), ('at0.4', '+5.00s'), ('at0.8', '+5.40s'), ('at1.2', '+5.70s'), ('at1.6', '+5.70s')]; sheet 22 frames
 EMB-light after save: snackbar []; content-desc="Платно за шевица, 15 на 15 клетки, 7 бода. Рисува се с пръст; за екранен четец има режим с курсор." text="Цвят на конеца" content-desc="Бордо" con
 EMB-light: FATAL(any process)=0 of the app=0 ANR=0
 ## B-onb-light. Onboarding on a fresh install (pm clear): door (page 1), book off the shelf (page 2), horo (page 3)
-REC an-onb-door-light (dev): FRAMES: 29 recorded frames (0.00–6.88 s) → 139 frames at 20 fps
-MOTION onb-door-light: motion +2.05 … +6.50 s after the tap (4.45 s, 14 changed frames of 139; largest change 99.4 % of the screen); picks [('25', '+3.15s'), ('mid', '+4.25s'), ('75', '+5.35s'), ('end', '+6.60s'), ('at1', '+3.05s'), ('at2', '+4.05s'), ('at3', '+5.05s'), ('at4', '+6.05s')]; sheet 26 frames
+REC an-onb-door-light (dev): FRAMES: 37 recorded frames (0.00–4.79 s) → 97 frames at 20 fps
+MOTION onb-door-light: motion +1.95 … +4.00 s after the tap (2.05 s, 19 changed frames of 97; largest change 99.3 % of the screen); in the box 162 192 918 1152: changes +1.95 … +4.00 s (11 changed frames, 2.05 s); 1 box segment(s), the picks follow the last: +1.95 … +4.00 s; picks [('25', '+2.45s'), ('mid', '+2.95s'), ('75', '+3.45s'), ('end', '+4.40s'), ('at0.5', '+2.45s'), ('at1', '+2.95s'), ('at2', '+3.95s')]; sheet 23 frames
 ONB-light page 1: text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — винаги актуално от сайта chyavorec.org." text="Новини и събития" text="Концерти, празници и срещи — с напомняне и добавяне в
-REC an-onb-book-light (dev): FRAMES: 13 recorded frames (0.00–3.91 s) → 80 frames at 20 fps
-MOTION onb-book-light: motion +1.65 … +3.00 s after the tap (1.35 s, 8 changed frames of 80; largest change 16.1 % of the screen); picks [('25', '+1.95s'), ('mid', '+2.30s'), ('75', '+2.65s'), ('end', '+3.40s'), ('at0.6', '+2.25s'), ('at1.2', '+2.85s'), ('at2', '+3.65s')]; sheet 18 frames
+REC an-onb-book-light (dev): FRAMES: 20 recorded frames (0.00–3.40 s) → 70 frames at 20 fps
+MOTION onb-book-light: motion +1.45 … +2.60 s after the tap (1.15 s, 13 changed frames of 70; largest change 15.7 % of the screen); in the box 162 192 918 1152: changes +1.45 … +2.60 s (13 changed frames, 1.15 s); 1 box segment(s), the picks follow the last: +1.45 … +2.60 s; picks [('25', '+1.70s'), ('mid', '+2.00s'), ('75', '+2.30s'), ('end', '+3.00s'), ('at0.6', '+2.05s'), ('at1.2', '+2.65s'), ('at2', '+3.15s')]; sheet 23 frames
 ONB-light page 2: text="Пропусни" text="Удобно за теб" text="Размерът на текста и известията — можеш да ги смениш и по-късно от „Настройки“." text="Размер на текста" text="Малък" text="Стандартен" 
-REC an-onb-horo-light (dev): FRAMES: 12 recorded frames (0.00–4.33 s) → 88 frames at 20 fps
-MOTION onb-horo-light: motion +2.20 … +4.05 s after the tap (1.85 s, 9 changed frames of 88; largest change 35.5 % of the screen); picks [('25', '+2.65s'), ('mid', '+3.10s'), ('75', '+3.55s'), ('end', '+4.05s'), ('at0.6', '+2.80s'), ('at1.2', '+3.40s'), ('at2', '+4.05s')]; sheet 17 frames
+REC an-onb-horo-light (dev): FRAMES: 21 recorded frames (0.00–3.82 s) → 77 frames at 20 fps
+MOTION onb-horo-light: motion +1.60 … +3.45 s after the tap (1.85 s, 16 changed frames of 77; largest change 28.1 % of the screen); in the box 162 192 918 1152: changes +1.60 … +3.45 s (16 changed frames, 1.85 s); 1 box segment(s), the picks follow the last: +1.60 … +3.45 s; picks [('25', '+2.05s'), ('mid', '+2.50s'), ('75', '+2.95s'), ('end', '+3.50s'), ('at0.6', '+2.20s'), ('at1.2', '+2.80s'), ('at2', '+3.50s')]; sheet 17 frames
 ONB-light page 3: text="Пропусни" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти в телефона. Наклони го — фолиото блести." text="Вход и читателска карта" text="Влез с д
 ONB-light: FATAL(any process)=0 of the app=0 ANR=0
 THEME (in-app, API 26) → no
@@ -220,27 +231,34 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 contact sheets: 32 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: няма | Студен старт · 2 | Първи кадър: медиана 1266 мс, последен 1361 мс | Пълно показване: медиана 1576 мс, последно 1982 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: няма" text="Студен старт · 2" text="Първи кадър: медиана 1266 мс, последен 1361 мс" text="Пълно показване: медиана 1576 мс, последно 1982 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['5257', '6655', '7009', '7338', '7565', '7870', '8099', '8395', '8599', '8889', '9129', '9362', '9595', '9823', '10045', '10332', '10603', '10832', '11188', '12106', '12936', '16095', '16977']): 114 in 9 groups
-      30  E/eglCodecCommon: glUtilsParamSize: unknow param #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: няма | Студен старт · 2 | Първи кадър: медиана 765 мс, последен 897 мс | Пълно показване: медиана 930 мс, последно 1226 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: няма" text="Студен старт · 2" text="Първи кадър: медиана 765 мс, последен 897 мс" text="Пълно показване: медиана 930 мс, последно 1226 мс" text="Няма записани грешки." content-desc="Назад" te
+APP W/E lines (pids ['5260', '6379', '6753', '7219', '7437', '7847', '8081', '8382', '8599', '8888', '9105', '9367', '9622', '10005', '10389', '10771', '11060', '11298', '11748', '12138', '12630', '13489', '16824', '17723']): 123 in 16 groups
+      31  E/eglCodecCommon: glUtilsParamSize: unknow param #
       26  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
       26  E/ResourceType: Style contains key with bad entry: #
       26  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#f-#a#-#d#-b#e#-a#cbb#c#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#f#b#-#b-#-#c#-b#d#c#d#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#da#a-#aef-#cc#-a#d#-d#c#d#, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=db#a#efd-ac#-#cd#-b#d#-#da#c#ab#a, generation=#)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ac#c-bb#d-#-#a-#ae#f#dbae, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#aa#dd#-c#c#-#e#-b#-#c#b#d, generation=#)
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bc#-cc#f-#e#-#-#db#a#f#d#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#afcb#-c#-#f#-bf#-#cb#e#b#c#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#c#c#bb-#d#-#b#-aa#-b#f#c#ca#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=fa#ea#c-#-#a#-#f#-b#a#f#f#a, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#be#-#de-#cbe-bac#-#e#f#bf#c, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ac#a#a-dee#-#-#-#e#fd#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#ab#-#ea#-#-ade#-c#fca#e#e#a#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cbf#d#-#f#-#aff-a#-#e#e#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#dca#-a#-#-#-c#fb#ac#ab#a, generation=#)
+       1  W/zygote64: Long wait of #.#ms for Thread[#,tid=#,Native,Thread*=#,peer=#,"Jit thread pool worker thread #"] suspension!
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ab#d#-#c#e-#-a#-#fd#b, generation=#)
 contact sheets: 33 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5257', '6655', '7009', '7338', '7565', '7870', '8099', '8395', '8599', '8889', '9129', '9362', '9595', '9823', '10045', '10332', '10603', '10832', '11188', '12106', '12936', '16095', '16977']
+app pids seen: ['5260', '6379', '6753', '7219', '7437', '7847', '8081', '8382', '8599', '8888', '9105', '9367', '9622', '10005', '10389', '10771', '11060', '11298', '11748', '12138', '12630', '13489', '16824', '17723']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 54
-   skipped-frames events=54 max=66 total=2173
+== Skipped: 16
+   skipped-frames events=16 max=38 total=528
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)

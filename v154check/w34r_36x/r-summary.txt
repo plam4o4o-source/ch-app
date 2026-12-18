@@ -1,60 +1,63 @@
+LOGIN ns-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
+STREAK-light no-streak reader: streak line none (expected); reading card ?
 LOGIN r-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
-MOTION nameday-light: motion -0.10 … +2.35 s after the tap (2.45 s, 7 changed frames of 182; largest change 21.0 % of the screen); picks [('25', '+0.50s'), ('mid', '+1.10s'), ('75', '+1.70s'), ('end', '+2.75s'), ('at0.8', '+0.70s'), ('at1.4', '+1.30s'), ('at2.0', '+1.90s')]; sheet 31 frames
+OWNER phone-light/60-member-tile (screencap)
+OWNER phone-light/61-member-signin (screencap)
+MOTION nameday-light: motion +0.05 … +5.60 s after the tap (5.55 s, 13 changed frames of 180; largest change 55.6 % of the screen); picks [('25', '+1.40s'), ('mid', '+2.80s'), ('75', '+4.20s'), ('end', '+6.00s'), ('at0.8', '+0.85s'), ('at1.4', '+1.45s'), ('at2.0', '+2.05s')]; sheet 30 frames
 OWNER phone-light/50-nameday-geranium.jpg ← nameday-light-at1.4
 NAMEDAY-light 4.01: greeting [text="Честит имен ден, Тихомир!"] (expected „Честит имен ден, Тихомир!“); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="Честит имен ден, Тихомир!" text="Читалището ти пожелава зд
-NAMEDAY-light posy box [58 788 258 986]
-MOTION nameday-again-light: motion +1.65 … +3.10 s after the tap (1.45 s, 4 changed frames of 139; largest change 0.5 % of the screen); in the box 58 788 258 986: NO change; picks [('25', '+2.00s'), ('mid', '+2.35s'), ('75', '+2.70s'), ('end', '+3.50s')]; sheet 25 frames
-MOTION nameday-restart-light: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 148; largest change 0.0 % of the screen); in the box 58 788 258 986: changes +4.30 … +5.80 s (2 changed frames, 1.50 s); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s')]; sheet 23 frames
+NAMEDAY-light posy box [58 723 258 921]
+MOTION nameday-again-light: motion +5.90 … +5.90 s after the tap (0.00 s, 7 changed frames of 138; largest change 52.3 % of the screen); in the box 58 723 258 921: changes +5.90 … +5.90 s (1 changed frames, 0.00 s); 1 box segment(s), the picks follow the last: +5.90 … +5.90 s; picks [('25', '+5.90s'), ('mid', '+5.90s'), ('75', '+5.90s'), ('end', '+6.30s')]; sheet 22 frames
+MOTION nameday-restart-light: motion +4.80 … +4.80 s after the tap (0.00 s, 10 changed frames of 149; largest change 59.5 % of the screen); in the box 58 723 258 921: changes +3.15 … +4.80 s (2 changed frames, 1.65 s); 2 box segment(s), the picks follow the last: +4.80 … +4.80 s; picks [('25', '+4.80s'), ('mid', '+4.80s'), ('75', '+4.80s'), ('end', '+5.20s')]; sheet 22 frames
 NAMEDAY-light celebrations store: nameday:2027-01-04 
 NAMEDAY-light 5.01: greeting none (expected)
 NAMEDAY-light today (18.12.2026): greeting none (expected)
 NAMEDAY-light: FATAL(any process)=0 of the app=0 ANR=0
 STREAK-light: [text="6 седмици поред"] after 5 swipes
-MOTION kandilo-light: motion +1.15 … +2.50 s after the tap (1.35 s, 5 changed frames of 166; largest change 11.9 % of the screen); picks [('25', '+1.45s'), ('mid', '+1.80s'), ('75', '+2.15s'), ('end', '+2.90s'), ('at0.8', '+1.95s'), ('at1.4', '+2.55s'), ('at2.0', '+3.15s'), ('at2.8', '+3.95s')]; sheet 27 frames
+MOTION kandilo-light: motion +1.45 … +2.55 s after the tap (1.10 s, 5 changed frames of 162; largest change 13.6 % of the screen); picks [('25', '+1.70s'), ('mid', '+2.00s'), ('75', '+2.25s'), ('end', '+2.95s'), ('at0.8', '+2.25s'), ('at1.4', '+2.85s'), ('at2.0', '+3.45s'), ('at2.8', '+4.25s')]; sheet 32 frames
 OWNER phone-light/51-streak-kandilo.jpg ← kandilo-light-at2.0
-STREAK-light with no book returned in the last 21 days: streak line SHOWN (unexpected): text="6 седмици поред"; reading card ?
 STREAK-light: FATAL(any process)=0 of the app=0 ANR=0
-TREE-light: the tree slide after 4 taps: tree; []
-MOTION tree-light: motion +0.25 … +8.20 s after the tap (7.95 s, 14 changed frames of 182; largest change 26.7 % of the screen); picks [('25', '+2.20s'), ('mid', '+4.20s'), ('75', '+6.20s'), ('end', '+8.60s'), ('at0.8', '+1.05s'), ('at1.5', '+1.75s'), ('at2.5', '+2.75s'), ('at3.5', '+3.75s')]; sheet 31 frames
+TREE-light: the tree slide after 4 taps: tree; [content-desc="Читателското ти дръвче през 2026 г.: 30 листа — по едно за всяка прочетена книга.]
+MOTION tree-light: motion -0.10 … +0.55 s after the tap (0.65 s, 3 changed frames of 180; largest change 1.4 % of the screen); picks [('25', '+0.05s'), ('mid', '+0.20s'), ('75', '+0.35s'), ('end', '+0.95s'), ('at0.8', '+0.70s'), ('at1.5', '+1.40s'), ('at2.5', '+2.40s'), ('at3.5', '+3.40s')]; sheet 27 frames
 OWNER phone-light/52-reading-tree.jpg ← tree-light-at3.5
 TREE-light after: on the screen no; 
 HOLD: book https://chyavorec.org/elektronen-katalog?inv=399560 has „Заяви книгата“
-MOTION hold-light: motion +2.25 … +4.40 s after the tap (2.15 s, 7 changed frames of 188; largest change 18.5 % of the screen); picks [('25', '+2.75s'), ('mid', '+3.30s'), ('75', '+3.85s'), ('end', '+4.80s'), ('at0.4', '+2.65s'), ('at0.8', '+3.05s'), ('at1.2', '+3.45s'), ('at1.8', '+4.05s')]; sheet 32 frames
+MOTION hold-light: motion +2.20 … +7.25 s after the tap (5.05 s, 12 changed frames of 187; largest change 18.4 % of the screen); picks [('25', '+3.45s'), ('mid', '+4.70s'), ('75', '+5.95s'), ('end', '+7.65s'), ('at0.4', '+2.60s'), ('at0.8', '+3.00s'), ('at1.2', '+3.40s'), ('at1.8', '+4.00s')]; sheet 31 frames
 OWNER phone-light/53-hold-ribbon.jpg ← hold-light-at0.8
 HOLD-light: snackbar []; „Заявена“ SHOWN; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
-MOTION hold-again-light: motion +1.65 … +1.65 s after the tap (0.00 s, 1 changed frames of 167; largest change 0.1 % of the screen); picks [('25', '+1.65s'), ('mid', '+1.65s'), ('75', '+1.65s'), ('end', '+2.05s')]; sheet 24 frames
+MOTION hold-again-light: motion +1.55 … +4.65 s after the tap (3.10 s, 7 changed frames of 166; largest change 25.6 % of the screen); picks [('25', '+2.30s'), ('mid', '+3.10s'), ('75', '+3.85s'), ('end', '+5.05s')]; sheet 29 frames
 HOLD-light reopened after 35 s: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
 HOLD-light: FATAL(any process)=0 of the app=0 ANR=0
-MOTION renew-light: motion +1.65 … +5.20 s after the tap (3.55 s, 7 changed frames of 188; largest change 23.4 % of the screen); picks [('25', '+2.50s'), ('mid', '+3.40s'), ('75', '+4.30s'), ('end', '+5.60s'), ('at0.4', '+2.05s'), ('at0.8', '+2.45s'), ('at1.2', '+2.85s'), ('at1.8', '+3.45s')]; sheet 33 frames
-OWNER phone-light/54-renew-clock.jpg ← renew-light-at0.8
-RENEW-light: snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 08.11.2026" tex
+MOTION renew-light: motion +1.55 … +7.25 s after the tap (5.70 s, 10 changed frames of 208; largest change 16.6 % of the screen); picks [('25', '+2.95s'), ('mid', '+4.40s'), ('75', '+5.80s'), ('end', '+7.65s'), ('at0.4', '+1.95s'), ('at0.8', '+2.35s'), ('at1.2', '+2.75s'), ('at1.8', '+3.35s')]; sheet 34 frames
+OWNER phone-light/54-renew-clock.jpg ← renew-light-at1.2
+RENEW-light: snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 09.11.2026" tex
 RENEW-light: FATAL(any process)=0 of the app=0 ANR=0
-HWORM-light: „Подобни книги“ after 16 swipes; HDR 'Подобни книги': text 1885..1955 (h 70 px), next node top 1997 (gap 42 px)
-MOTION worm-history-light: motion +0.00 … +0.10 s after the tap (0.10 s, 2 changed frames of 166; largest change 17.6 % of the screen); picks [('25', '+0.00s'), ('mid', '+0.05s'), ('75', '+0.05s'), ('end', '+0.50s'), ('at0.8', '+0.80s'), ('at1.2', '+1.20s'), ('at1.8', '+1.80s'), ('at2.5', '+2.50s')]; sheet 26 frames
+HWORM-light: „Подобни книги“ after 15 swipes; HDR 'Подобни книги': text 1833..1903 (h 70 px), next node top 1945 (gap 42 px)
+MOTION worm-history-light: motion +0.20 … +2.30 s after the tap (2.10 s, 5 changed frames of 166; largest change 18.7 % of the screen); picks [('25', '+0.70s'), ('mid', '+1.25s'), ('75', '+1.75s'), ('end', '+2.70s'), ('at0.8', '+1.00s'), ('at1.2', '+1.40s'), ('at1.8', '+2.00s'), ('at2.5', '+2.70s')]; sheet 28 frames
 LOGIN r-dark: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
-MOTION nameday-dark: motion +0.20 … +2.30 s after the tap (2.10 s, 6 changed frames of 177; largest change 18.8 % of the screen); picks [('25', '+0.70s'), ('mid', '+1.25s'), ('75', '+1.75s'), ('end', '+2.70s'), ('at0.8', '+1.00s'), ('at1.4', '+1.60s'), ('at2.0', '+2.20s')]; sheet 29 frames
+MOTION nameday-dark: motion +1.70 … +6.40 s after the tap (4.70 s, 9 changed frames of 188; largest change 43.3 % of the screen); picks [('25', '+2.85s'), ('mid', '+4.05s'), ('75', '+5.20s'), ('end', '+6.80s'), ('at0.8', '+2.50s'), ('at1.4', '+3.10s'), ('at2.0', '+3.70s')]; sheet 30 frames
 NAMEDAY-dark 4.01: greeting [text="Честит имен ден, Тихомир!"] (expected „Честит имен ден, Тихомир!“); text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="Честит имен ден, Тихомир!" text="Читалището ти пожелава зд
-NAMEDAY-dark posy box [58 788 258 986]
-MOTION nameday-again-dark: motion +0.00 … +1.40 s after the tap (1.40 s, 7 changed frames of 144; largest change 13.5 % of the screen); in the box 58 788 258 986: changes +0.00 … +6.70 s (3 changed frames, 6.70 s); picks [('25', '+0.35s'), ('mid', '+0.70s'), ('75', '+1.05s'), ('end', '+1.80s')]; sheet 26 frames
-MOTION nameday-restart-dark: motion +1.81 … +5.21 s after the tap (3.40 s, 7 changed frames of 148; largest change 45.6 % of the screen); in the box 58 788 258 986: changes +4.16 … +5.21 s (2 changed frames, 1.05 s); picks [('25', '+2.66s'), ('mid', '+3.51s'), ('75', '+4.36s'), ('end', '+5.61s')]; sheet 25 frames
+NAMEDAY-dark posy box [58 723 258 921]
+MOTION nameday-again-dark: motion +4.30 … +5.00 s after the tap (0.70 s, 7 changed frames of 140; largest change 38.5 % of the screen); in the box 58 723 258 921: changes +4.30 … +5.00 s (2 changed frames, 0.70 s); 1 box segment(s), the picks follow the last: +4.30 … +5.00 s; picks [('25', '+4.45s'), ('mid', '+4.65s'), ('75', '+4.80s'), ('end', '+5.40s')]; sheet 22 frames
+MOTION nameday-restart-dark: motion +5.00 … +5.75 s after the tap (0.75 s, 11 changed frames of 140; largest change 46.5 % of the screen); in the box 58 723 258 921: changes +5.00 … +5.75 s (2 changed frames, 0.75 s); 1 box segment(s), the picks follow the last: +5.00 … +5.75 s; picks [('25', '+5.15s'), ('mid', '+5.35s'), ('75', '+5.55s'), ('end', '+6.15s')]; sheet 24 frames
 NAMEDAY-dark celebrations store: nameday:2027-01-04 
 NAMEDAY-dark 5.01: greeting none (expected)
 NAMEDAY-dark today (18.12.2026): greeting none (expected)
 NAMEDAY-dark: FATAL(any process)=0 of the app=0 ANR=0
-STREAK-dark: [text="6 седмици поред"] after 4 swipes
-MOTION kandilo-dark: motion +1.65 … +2.90 s after the tap (1.25 s, 5 changed frames of 159; largest change 18.6 % of the screen); picks [('25', '+1.95s'), ('mid', '+2.25s'), ('75', '+2.55s'), ('end', '+3.30s'), ('at0.8', '+2.45s'), ('at1.4', '+3.05s'), ('at2.0', '+3.65s'), ('at2.8', '+4.45s')]; sheet 26 frames
+STREAK-dark: [text="6 седмици поред"] after 5 swipes
+MOTION kandilo-dark: motion +1.60 … +2.75 s after the tap (1.15 s, 5 changed frames of 165; largest change 22.3 % of the screen); picks [('25', '+1.85s'), ('mid', '+2.15s'), ('75', '+2.45s'), ('end', '+3.15s'), ('at0.8', '+2.40s'), ('at1.4', '+3.00s'), ('at2.0', '+3.60s'), ('at2.8', '+4.40s')]; sheet 30 frames
 STREAK-dark: FATAL(any process)=0 of the app=0 ANR=0
-TREE-dark: the tree slide after 4 taps: tree; []
-MOTION tree-dark: motion +3.30 … +7.30 s after the tap (4.00 s, 9 changed frames of 170; largest change 27.0 % of the screen); picks [('25', '+4.30s'), ('mid', '+5.30s'), ('75', '+6.30s'), ('end', '+7.70s'), ('at0.8', '+4.10s'), ('at1.5', '+4.80s'), ('at2.5', '+5.80s'), ('at3.5', '+6.80s')]; sheet 28 frames
+TREE-dark: the tree slide after 5 taps: tree; [content-desc="Читателското ти дръвче през 2026 г.: 30 листа — по едно за всяка прочетена книга.]
+MOTION tree-dark: motion +0.10 … +0.45 s after the tap (0.35 s, 2 changed frames of 190; largest change 0.1 % of the screen); picks [('25', '+0.15s'), ('mid', '+0.25s'), ('75', '+0.35s'), ('end', '+0.85s'), ('at0.8', '+0.90s'), ('at1.5', '+1.60s'), ('at2.5', '+2.60s'), ('at3.5', '+3.60s')]; sheet 32 frames
 TREE-dark after: on the screen no; 
 HOLD: book https://chyavorec.org/elektronen-katalog?inv=399560 has „Заяви книгата“
-MOTION hold-dark: motion +1.55 … +4.05 s after the tap (2.50 s, 8 changed frames of 187; largest change 18.9 % of the screen); picks [('25', '+2.15s'), ('mid', '+2.80s'), ('75', '+3.40s'), ('end', '+4.45s'), ('at0.4', '+1.95s'), ('at0.8', '+2.35s'), ('at1.2', '+2.75s'), ('at1.8', '+3.35s')]; sheet 25 frames
+MOTION hold-dark: motion +2.10 … +7.15 s after the tap (5.05 s, 10 changed frames of 188; largest change 18.7 % of the screen); picks [('25', '+3.35s'), ('mid', '+4.60s'), ('75', '+5.85s'), ('end', '+7.55s'), ('at0.4', '+2.50s'), ('at0.8', '+2.90s'), ('at1.2', '+3.30s'), ('at1.8', '+3.90s')]; sheet 31 frames
 HOLD-dark: snackbar []; „Заявена“ SHOWN; text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
-MOTION hold-again-dark: motion +1.66 … +4.16 s after the tap (2.50 s, 6 changed frames of 167; largest change 25.9 % of the screen); picks [('25', '+2.26s'), ('mid', '+2.91s'), ('75', '+3.51s'), ('end', '+4.56s')]; sheet 29 frames
+MOTION hold-again-dark: motion +1.60 … +3.50 s after the tap (1.90 s, 6 changed frames of 167; largest change 22.0 % of the screen); picks [('25', '+2.05s'), ('mid', '+2.55s'), ('75', '+3.00s'), ('end', '+3.90s')]; sheet 26 frames
 HOLD-dark reopened after 35 s: text="12 -те вятъра" text="Гарфилд, Джудит и др." text="Налична" text="Наличност към 14.12.2026" text="Отдел: за възрастни" text="Затворено · отваря в понеделник в 08:00" text="Година" text="Сигнатура
 HOLD-dark: FATAL(any process)=0 of the app=0 ANR=0
-MOTION renew-dark: motion +0.45 … +0.50 s after the tap (0.05 s, 2 changed frames of 187; largest change 0.0 % of the screen); picks [('25', '+0.45s'), ('mid', '+0.45s'), ('75', '+0.45s'), ('end', '+0.90s'), ('at0.4', '+0.85s'), ('at0.8', '+1.25s'), ('at1.2', '+1.65s'), ('at1.8', '+2.25s')]; sheet 27 frames
-RENEW-dark: snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 08.11.2026" tex
+MOTION renew-dark: motion +1.65 … +8.00 s after the tap (6.35 s, 10 changed frames of 208; largest change 17.1 % of the screen); picks [('25', '+3.20s'), ('mid', '+4.80s'), ('75', '+6.40s'), ('end', '+8.40s'), ('at0.4', '+2.05s'), ('at0.8', '+2.45s'), ('at1.2', '+2.85s'), ('at1.8', '+3.45s')]; sheet 33 frames
+RENEW-dark: snackbar []; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 09.11.2026" tex
 RENEW-dark: FATAL(any process)=0 of the app=0 ANR=0
-HWORM-dark: „Подобни книги“ after 15 swipes; HDR 'Подобни книги': text 1554..1624 (h 70 px), next node top 1666 (gap 42 px)
-MOTION worm-history-dark: motion +0.05 … +2.90 s after the tap (2.85 s, 8 changed frames of 165; largest change 30.9 % of the screen); picks [('25', '+0.75s'), ('mid', '+1.45s'), ('75', '+2.15s'), ('end', '+3.30s'), ('at0.8', '+0.85s'), ('at1.2', '+1.25s'), ('at1.8', '+1.85s'), ('at2.5', '+2.55s')]; sheet 24 frames
+HWORM-dark: „Подобни книги“ after 16 swipes; HDR 'Подобни книги': text 1921..1991 (h 70 px), next node top 2033 (gap 42 px)
+MOTION worm-history-dark: motion +1.60 … +4.70 s after the tap (3.10 s, 7 changed frames of 160; largest change 17.8 % of the screen); picks [('25', '+2.35s'), ('mid', '+3.15s'), ('75', '+3.90s'), ('end', '+5.10s'), ('at0.8', '+2.40s'), ('at1.2', '+2.80s'), ('at1.8', '+3.40s'), ('at2.5', '+4.10s')]; sheet 26 frames
