@@ -88,6 +88,9 @@ import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
@@ -113,6 +116,11 @@ class DonateFormState {
     var preparing by mutableIntStateOf(0)
     /** Колко не се прочетоха (не са снимки, изтекло право, твърде големи). */
     var failed by mutableIntStateOf(0)
+    /**
+     * Писмото е подадено на приложението за имейл (дали е изпратено, приложението не знае) —
+     * пликът се запечатва и отлита. Нова или махната снимка го нулира (писмото вече е друго).
+     */
+    var handedOff by mutableStateOf(false)
 
     /** Колко още може да се добавят. */
     val room: Int get() = (DONATE_MAX_PHOTOS - photos.size - preparing).coerceAtLeast(0)
@@ -136,6 +144,7 @@ class DonateViewModel(private val app: Context, val to: String) : ViewModel() {
         val chosen = uris.distinct().take(state.room)
         if (chosen.isEmpty()) return
         state.failed = 0
+        state.handedOff = false
         state.preparing += chosen.size
         viewModelScope.launch {
             for (uri in chosen) {
@@ -148,6 +157,7 @@ class DonateViewModel(private val app: Context, val to: String) : ViewModel() {
 
     fun remove(photo: DonatePhoto) {
         state.photos.remove(photo)
+        state.handedOff = false
         viewModelScope.launch(Dispatchers.IO) { photo.file.delete() }
     }
 }
@@ -181,6 +191,7 @@ private fun send(context: Context, to: String, state: DonateFormState) {
     val intent = DonationMail.sendIntent(context, to, state.form(), uris) ?: return
     try {
         context.startActivity(DonationMail.chooser(context, intent))
+        state.handedOff = true
     } catch (_: ActivityNotFoundException) {
         Toast.makeText(context, R.string.error_no_app, Toast.LENGTH_SHORT).show()
     }
@@ -213,9 +224,12 @@ fun DonateMemoryContent(
             Modifier.padding(padding).consumeWindowInsets(padding).imePadding().fillMaxSize()
                 .verticalScroll(rememberScrollState()).widthIn(max = 720.dp),
         ) {
-            // Кратък топъл увод с плочката на читалището (осморъка) — единственият народен акцент.
+            // Кратък топъл увод: стара снимка се проявява в тавата (Lottie, веднъж; декоративна). Докато
+            // анимацията се чете или ако не се прочете — плочката на читалището (осморъка).
             Row(Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                FolkIconPlate(FolkIcons.Profile, FolkMotif.ROSETTE, Modifier.clearAndSetSemantics { }, size = 52.dp)
+                AppLottie(LottieSpec.PHOTO_DEVELOP, Modifier.size(80.dp, 60.dp), fallback = {
+                    FolkIconPlate(FolkIcons.Profile, FolkMotif.ROSETTE, Modifier.clearAndSetSemantics { }, size = 52.dp)
+                })
                 Spacer(Modifier.width(14.dp))
                 Text(stringResource(R.string.donate_intro), style = MaterialTheme.typography.bodyLarge)
             }
@@ -243,17 +257,53 @@ fun DonateMemoryContent(
                 Spacer(Modifier.width(10.dp))
                 Text(stringResource(R.string.action_send))
             }
-            // Защо бутонът е неактивен — или какво ще стане при натискане.
+            // Писмото е в приложението за имейл: пликът се запечатва и отлита, с благодарност.
+            if (state.handedOff) HandedOff()
+            // Защо бутонът е неактивен — или какво ще стане при натискане (след подаденото писмо
+            // това вече казва пликът).
             val note = when {
                 state.photos.isEmpty() && state.preparing == 0 -> stringResource(R.string.donate_need_photos)
                 !state.consent -> stringResource(R.string.donate_need_consent)
+                state.handedOff -> null
                 else -> stringResource(R.string.donate_send_note)
             }
-            Text(
-                note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = ScreenGutter + 4.dp, vertical = 10.dp).semantics { liveRegion = LiveRegionMode.Polite },
-            )
+            if (note != null) {
+                Text(
+                    note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = ScreenGutter + 4.dp, vertical = 10.dp).semantics { liveRegion = LiveRegionMode.Polite },
+                )
+            } else {
+                Spacer(Modifier.height(16.dp))
+            }
             PageEndMark()
+        }
+    }
+}
+
+/**
+ * След „Изпрати“: пликът се запечатва с восъчна розетка и отлита (Lottie, веднъж; декоративна),
+ * а под него — че писмото чака в приложението за имейл. Приложението само нищо не изпраща.
+ */
+@Composable
+private fun HandedOff() {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        AppLottie(LottieSpec.ENVELOPE_SEAL, Modifier.size(144.dp, 108.dp))
+        Spacer(Modifier.height(6.dp))
+        val title = stringResource(R.string.donate_handed_title)
+        val text = stringResource(R.string.donate_handed_text)
+        Column(
+            Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                title, style = MaterialTheme.typography.titleMedium, color = LocalExtendedColors.current.ok, textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() },
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(text, style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center)
         }
     }
 }

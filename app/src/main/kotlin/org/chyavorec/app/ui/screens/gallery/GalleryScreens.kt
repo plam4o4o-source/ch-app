@@ -106,7 +106,9 @@ import org.chyavorec.app.ui.components.SiteImage
 import org.chyavorec.app.ui.components.adaptiveCellWidth
 import org.chyavorec.app.ui.components.windowWidth
 import org.chyavorec.app.ui.components.ScreenState
-import org.chyavorec.app.ui.components.SkeletonCards
+import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.shimmer
 import org.chyavorec.app.ui.components.StateContent
 import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.navigation.Routes
@@ -150,7 +152,7 @@ fun GalleryScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {
             StateContent(
                 state = state.map { it.withoutMissing(missing) }.untilReady(ready), onRetry = { vm.refresh() }, isEmpty = { it.isEmpty() },
-                skeleton = { SkeletonCards() },
+                skeleton = { GallerySkeleton() },
                 empty = { EmptyView(stringResource(R.string.gallery_empty), icon = Icons.Outlined.PhotoLibrary) },
                 errorSubject = stringResource(R.string.subject_gallery),
             ) { albums ->
@@ -180,6 +182,28 @@ fun GalleryScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                         }
                     }
                 }
+            }
+        }
+    }
+}
+
+/**
+ * Докато галерията (или албумът) се зарежда: стара снимка се проявява в тавата (Lottie, веднъж;
+ * декоративна) над бледите плочки. Само заместител — показва се, докато данните ги няма, и не
+ * задържа нищо: щом албумите дойдат, мрежата ги сменя веднага.
+ */
+@Composable
+internal fun GallerySkeleton(modifier: Modifier = Modifier, stillProgress: Float? = null) {
+    val desc = stringResource(R.string.loading)
+    Column(
+        modifier.fillMaxWidth().padding(16.dp).semantics { contentDescription = desc },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        AppLottie(LottieSpec.PHOTO_DEVELOP, Modifier.padding(vertical = 8.dp).size(192.dp, 144.dp), stillProgress = stillProgress)
+        repeat(2) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                repeat(2) { Box(Modifier.weight(1f).aspectRatio(1f).clip(MaterialTheme.shapes.medium).shimmer()) }
             }
         }
     }
@@ -238,7 +262,7 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
             // Липсващите на сайта снимки (404/410) отпадат от мрежата; индексът в прегледа е в същия списък.
             state = state.map { albums -> albums.withoutMissing(missing).firstOrNull { it.name == name }?.photos.orEmpty() }.untilReady(ready),
             onRetry = { vm.refresh() }, isEmpty = { it.isEmpty() },
-            skeleton = { SkeletonCards() }, empty = { EmptyView(stringResource(R.string.gallery_empty), icon = Icons.Outlined.PhotoLibrary) },
+            skeleton = { GallerySkeleton() }, empty = { EmptyView(stringResource(R.string.gallery_empty), icon = Icons.Outlined.PhotoLibrary) },
             modifier = Modifier.padding(padding),
         ) { photos ->
             val cell = adaptiveCellWidth(windowWidth() - 8.dp, minSize = 110.dp)

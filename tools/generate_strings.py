@@ -1748,6 +1748,13 @@ _W32_HOME = {
 "home_gallery_all": ("Всички снимки", "All photos"),
 }
 S.update(_W32_HOME)
+# Вълна 33 „actions“: „Дари спомен“ след „Изпрати“ — пликът се запечатва и отлита, а писмото
+# чака в приложението за имейл (приложението само нищо не изпраща).
+_W33_ACTIONS = {
+"donate_handed_title": ("Писмото е готово", "Your letter is ready"),
+"donate_handed_text": ("Довърши го в приложението си за имейл — щом го изпратиш, снимките тръгват към читалището. Благодарим ти, че пазиш спомените на Яворец!", "Finish it in your email app — once you send it, the photos are on their way to the community centre. Thank you for keeping the memories of Yavorets!"),
+}
+S.update(_W33_ACTIONS)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

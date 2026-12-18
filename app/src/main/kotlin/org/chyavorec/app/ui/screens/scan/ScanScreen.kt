@@ -89,6 +89,8 @@ import org.chyavorec.app.ui.components.CopyStatus
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.components.ScanFrameAnimation
+import org.chyavorec.app.ui.components.ScanFrameState
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequest
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
@@ -148,6 +150,7 @@ fun ScanScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 ScanIntro(
                     unavailable = scanner == ScannerState.UNAVAILABLE,
                     opening = scanner == ScannerState.OPEN,
+                    found = result is ScanResult.Hit,
                     catalogStatus = catalogStatus,
                     waiting = waiting,
                     onScan = { vm.scan(activity) },
@@ -209,9 +212,10 @@ fun ScanScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
  * достъпен), „Въведи номера на ръка“ и състоянието на каталога.
  */
 @Composable
-private fun ScanIntro(
+internal fun ScanIntro(
     unavailable: Boolean,
     opening: Boolean,
+    found: Boolean,
     catalogStatus: ScanCatalogStatus,
     waiting: ScanTarget?,
     onScan: () -> Unit,
@@ -222,7 +226,10 @@ private fun ScanIntro(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(horizontal = 32.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(56.dp))
+        // Рамката с баркода: лъч, докато скенерът се отваря; „щраква“ и светва, щом книгата е намерена.
+        ScanFrameAnimation(scanFrameState(unavailable, found, opening), Modifier.size(96.dp, 72.dp), fallback = {
+            Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(56.dp))
+        })
         Spacer(Modifier.height(16.dp))
         Text(
             stringResource(if (unavailable) R.string.scan_unavailable_title else R.string.scan_intro_title),
@@ -248,6 +255,14 @@ private fun ScanIntro(
         Spacer(Modifier.height(16.dp))
         CatalogStatusNote(catalogStatus, waiting, onRetry = onRetryCatalog)
     }
+}
+
+/** Рамката над текста: спокойна без скенер, „щраква“ при намерена книга, лъч докато скенерът се отваря. */
+internal fun scanFrameState(unavailable: Boolean, found: Boolean, opening: Boolean): ScanFrameState = when {
+    unavailable -> ScanFrameState.OFF
+    found -> ScanFrameState.SUCCESS
+    opening -> ScanFrameState.WAITING
+    else -> ScanFrameState.IDLE
 }
 
 /**
@@ -369,7 +384,7 @@ private fun BoxScope.ManualEntryPanel(backProgress: Float, note: String?, onSubm
 }
 
 @Composable
-private fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Unit) {
+internal fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Unit) {
     val b = hit.book
     val availableCopies = hit.copies.count { it.available }
     // Този екземпляр не е на рафта, а други са — както на страницата на книгата.
@@ -404,7 +419,12 @@ private fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Uni
             }
         }
         Spacer(Modifier.height(8.dp))
-        Text(codeLabel(hit.target), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        // Разчетеният код — с малката рамка, която „щраква“ в цвета на успеха.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            ScanFrameAnimation(ScanFrameState.SUCCESS, Modifier.size(32.dp, 24.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(codeLabel(hit.target), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             OutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_close)) }
