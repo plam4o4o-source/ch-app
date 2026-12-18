@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.53
+
+### bg
+- Когато дръпнеш екрана надолу за опресняване, шевица се бродира бод по бод; каталогът и новините се зареждат с прелистваща се книга.
+- Заетите книги: пясъчен часовник, когато срокът наближава, печат „Върната“ с капки мастило, а при първия вход читателската карта „се издава“.
+- Конфети от ромбчета за 10-ата прочетена книга, за първата книга в „Искам да прочета“ и в края на „Моята година“.
+- На празниците до поздрава има мартеница, сурвачка, червено яйце, буквички за 24 май и коледна звезда; в Настройки лампа светва при тъмната тема.
+- Нови герои: совата библиотекар, яворовото листо, гайдата и тъпанът до хорото; плик, който отлита, книга, която застава на рафта, лъч в скенера и стара снимка, която се проявява.
+
+### en
+- Pull down to refresh and a shevitsa stitches itself row by row; the catalogue and news load with a book leafing through its pages.
+- Loans: an hourglass when the due date nears, a “Returned” stamp with drops of ink, and your library card is “issued” on your first sign-in.
+- Rhomb confetti for your 10th book read, your first “Want to read” book and the end of “My year”.
+- On holidays a martenitsa, survachka, red egg, letters for 24 May and a Christmas star sit by the greeting; in Settings a lamp lights up with the dark theme.
+- New characters: the owl librarian, the maple leaf, the bagpipe and drum beside the horo; an envelope that flies off, a book that lands on the shelf, a beam in the scanner and an old photo that develops.
+
 ## 1.2.51
 
 ### bg
