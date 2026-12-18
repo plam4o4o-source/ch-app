@@ -240,8 +240,9 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
             // Заявката (удължава се при следващото обновяване) е по-дълъг текст — показва се по-дълго.
-            // С избродираната отметка (Lottie, веднъж) пред текста.
-            snackbar.showAnimated(msg, LottieSpec.SUCCESS_CHECK, duration = if (r.value.renewPending) SnackbarDuration.Long else SnackbarDuration.Short)
+            // Пред текста (Lottie, веднъж): удължен срок — стрелките се връщат назад и листът на календара
+            // се обръща към новата дата; само заявка (датата още е старата) — избродираната отметка.
+            snackbar.showAnimated(msg, renewSnackbarAnimation(r.value.renewPending), duration = if (r.value.renewPending) SnackbarDuration.Long else SnackbarDuration.Short)
         }
     }
 
@@ -308,6 +309,9 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
         )
     }
 }
+
+/** Анимацията в снекбара след успешно удължаване: часовникът и календарът — само ако срокът вече е нов. */
+internal fun renewSnackbarAnimation(pending: Boolean): LottieSpec = if (pending) LottieSpec.SUCCESS_CHECK else LottieSpec.RENEW_CLOCK
 
 /**
  * Една заета книга: корицата, заглавието и колко остава (с думи и с голямо число вдясно), под

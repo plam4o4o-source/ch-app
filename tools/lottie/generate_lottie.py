@@ -1874,6 +1874,151 @@ def needle_knot():
     return c
 
 
+# ---- Вълна 34 „books“: червейчето книгояд, заявената книга, удълженият срок ----
+
+def bookworm():
+    """Червейчето книгояд — второто талисманче на библиотеката до совата: с кръгли очилца
+    и рогца-ромбчета се показва от дупка в корицата на легнала книга (гръбчето — с шевица),
+    оглежда се наляво и надясно, примигва, прибира се наполовина и пак наднича. Предният ръб на
+    дупката и гръбчето са над него — така „влиза“ в книгата без маски. 1,5 s."""
+    c = Comp("bookworm", 80, 72, 90)
+    cut = 44
+    # Книгата легнала, гръбчето към нас: корицата отгоре (с дупката), гръбчето отпред.
+    top = path([(16, 40), (64, 40), (71, 48), (9, 48), (16, 40)], closed=True)
+    c.layer("paper", [group("cover", [top, fill("paper")])])
+    c.layer("accent", [group("cover", [top, fill("accent", 24), stroke("accent", 2.2)])])
+    c.layer("ink", [group("hole", [ellipse(40, cut, 19, 5), fill("ink")])])
+    # Червейчето: излиза (разтяга се от дупката), оглежда се, прибира се наполовина и пак наднича.
+    rig = c.rig(Comp.ks(p=anim((0, [40, cut, 0], "out"), (16, [40, cut - 2, 0], "soft"), (22, [40, cut, 0], "soft"), (62, [40, cut, 0], "in"),
+                               (71, [40, cut + 9, 0], "out"), (82, [40, cut + 4, 0], "soft"), (90, [40, cut + 5, 0])),
+                        a=(40, cut),
+                        s=anim((0, [60, 0, 100], "out"), (14, [100, 106, 100], "soft"), (22, [100, 100, 100])),
+                        rot=anim((20, 0, "soft"), (28, -9, "soft"), (38, -9, "soft"), (48, 8, "soft"), (56, 8, "soft"), (64, 0))))
+    c.layer("accent", [group("body", [rect(40, 41, 13, 26, 6.5), fill("accent", 40), stroke("accent", 2.2)])], parent=rig)
+    c.layer("paper", [group("head", [ellipse(40, 22, 21), fill("paper")])], parent=rig)
+    rings = [path([(34.5, 35.5), (37, 37.3, 43, 37.3, 45.5, 35.5)]), path([(34, 41.5), (37, 43.3, 43, 43.3, 46, 41.5)])]
+    c.layer("accent", [group("head", [ellipse(40, 22, 21), stroke("accent", 2.2)]),
+                       group("rings", rings + [stroke("accent", 1.4)]),
+                       group("feelers", [path([(36.5, 13), (33, 7.5)]), path([(43.5, 13), (47, 7.5)]), stroke("accent", 1.6)])], parent=rig)
+    look = anim((20, [0, 0], "soft"), (28, [-1.2, 0], "soft"), (38, [-1.2, 0], "soft"), (48, [1.2, 0], "soft"), (56, [1.2, 0], "soft"),
+                (64, [0, 0]))
+    blink = anim((0, [100, 100]), (40, [100, 100], "in"), (43, [100, 10], "out"), (47, [100, 100]),
+                 (74, [100, 100], "in"), (77, [100, 10], "out"), (81, [100, 100]))
+    # Двете очи са на един ред — мигат заедно (една група, котвата на реда им).
+    eyes = [group("blink", [rhomb(35.5, 21.5, 2.2, 1.7), rhomb(44.5, 21.5, 2.2, 1.7), fill("ink")], tr(p=(40, 21.5), a=(40, 21.5), s=blink))]
+    c.layer("ink", [group("glasses", [ellipse(35.5, 21.5, 8.4), ellipse(44.5, 21.5, 8.4), path([(39.7, 21.5), (40.3, 21.5)]),
+                                      stroke("ink", 1.3)]),
+                    group("eyes", eyes, tr(p=look)),
+                    group("smile", [path([(37.5, 27.5), (39, 29.3, 41, 29.3, 42.5, 27.5)]), stroke("ink", 1.3)]),
+                    group("tips", [rhomb(32.6, 6.6, 2.3, 1.8), rhomb(47.4, 6.6, 2.3, 1.8), fill("ink")]),
+                    group("stitch", cross(40, 39.5, 1.7) + [stroke("ink", 1.2)])], parent=rig)
+    # Предната половина на корицата и на дупката — пред червейчето.
+    lip = path([(12.5, cut), (67.5, cut), (71, 48), (9, 48), (12.5, cut)], closed=True)
+    c.layer("paper", [group("lip", [lip, fill("paper")])])
+    c.layer("accent", [group("lip", [lip, fill("accent", 24)]),
+                       group("edge", [path([(12.5, cut), (9, 48), (71, 48), (67.5, cut)]), stroke("accent", 2.2)])])
+    # Гръбчето отпред (позлатени ленти, ромбче и кръстати бодове) и предният ръб на дупката.
+    front = path([(30.5, cut), (30.5, cut + 1.6, 34.8, cut + 2.5, 40, cut + 2.5), (45.2, cut + 2.5, 49.5, cut + 1.6, 49.5, cut), (30.5, cut)],
+                 closed=True)
+    spine = rect(40, 57.5, 64, 19, 2.5)
+    c.layer("paper", [group("spine", [spine, fill("paper")])])
+    c.layer("accent", [group("spine", [rect(40, 57.5, 64, 19, 2.5), fill("accent", 42), stroke("accent", 2.2)]),
+                       group("bands", [path([(13, 52.5), (67, 52.5)]), path([(13, 62.5), (67, 62.5)]), stroke("accent", 1.6)])])
+    c.layer("ink", [group("hole", [front, fill("ink")]), group("rhomb", [rhomb(40, 57.5, 3.4, 2.8), fill("ink")]),
+                    group("x", cross(28, 57.5, 2) + cross(52, 57.5, 2) + [stroke("ink", 1.4)])])
+    return c
+
+
+def hold_placed():
+    """Заявена книга: лентичка-разделител пада по корицата (краят ѝ — с лястовича опашка под
+    книгата), книгата леко приклякка, а горе лентичката се завързва на панделка; светват ромбче
+    и два бода. На мястото на отметката при успешна заявка. 1,2 s."""
+    c = Comp("hold_placed", 96, 96, 72)
+    rig = c.rig(Comp.ks(p=(48, 86), a=(48, 86),
+                        s=anim((0, [100, 100, 100]), (18, [100, 100, 100], "out"), (21, [104, 95, 100], "soft"), (27, [100, 100, 100]))))
+    cover = rect(48, 57, 46, 56, 3)
+    c.layer("paper", [group("cover", [cover, fill("paper")])], parent=rig)
+    c.layer("accent", [group("cover", [rect(48, 57, 46, 56, 3), fill("accent", 14), stroke("accent", 3.2)]),
+                       group("spine", [path([(31, 30), (31, 84)]), stroke("accent", 2)]),
+                       group("band", [path([(34, 76), (68, 76)]), stroke("accent", 1.8, 80)]),
+                       group("motif", [rhomb(39.5, 56, 4.4, 3.4), rhomb(58.5, 56, 4.4, 3.4), fill("accent")])], parent=rig)
+    # Лентата пада отгоре по средата на корицата.
+    strip = path([(44.6, 27), (51.4, 27), (51.4, 93), (48, 89.5), (44.6, 93), (44.6, 27)], closed=True)
+    drop = tr(p=anim((2, [0, -74], "in"), (17, [0, 0], "out"), (21, [0, 2.5], "soft"), (26, [0, 0])),
+              o=anim((2, 0, "lin"), (6, 100)))
+    knot = (48, 28)
+    loop_l = tr(p=knot, a=knot, s=anim((24, [0, 0], "out"), (34, [112, 112], "soft"), (40, [100, 100])),
+                rot=anim((24, 40, "out"), (36, -6, "soft"), (46, 4, "soft"), (54, 0)))
+    loop_r = tr(p=knot, a=knot, s=anim((27, [0, 0], "out"), (37, [112, 112], "soft"), (43, [100, 100])),
+                rot=anim((27, -40, "out"), (39, 6, "soft"), (49, -4, "soft"), (57, 0)))
+    tails = [group("tl", [path([(48, 29), (44, 36, 40, 40, 36.5, 45)]), trim(anim((30, 0, "out"), (42, 100))), stroke("ink", 3.6)]),
+             group("tr", [path([(48, 29), (52, 36, 56, 40, 59.5, 45)]), trim(anim((32, 0, "out"), (44, 100))), stroke("ink", 3.6)])]
+    c.layer("ink", [group("strip", [strip, fill("ink")], drop)] + tails + [
+        group("left", [path([(48, 28), (40, 16, 28, 15, 29, 24), (30, 31, 41, 31, 48, 28)], closed=True), stroke("ink", 3.4)], loop_l),
+        group("right", [path([(48, 28), (56, 16, 68, 15, 67, 24), (66, 31, 55, 31, 48, 28)], closed=True), stroke("ink", 3.4)], loop_r),
+        group("knot", [rect(48, 28, 8, 8, 2.5), fill("ink")], pop(26, knot, dur=10, peak=125))], parent=rig)
+    c.layer("accent", [group("spark", [rhomb(78, 18, 5.5, 4.2), fill("accent")], pop(44, (78, 18), dur=12, peak=135)),
+                       group("x1", cross(17, 22, 2.8) + [stroke("accent", 2.2)], pop(48, (17, 22), dur=10, peak=130)),
+                       group("x2", cross(82, 36, 2.6) + [stroke("accent", 2.2)], pop(51, (82, 36), dur=10, peak=130))])
+    return c
+
+
+def renew_clock():
+    """Удължен срок: стрелките на часовника се завъртат назад (два оборота, около тях — дъга
+    със стрелка), после листът на календара се обръща нагоре и под него денят е отбелязан по-късно
+    (ромбче в рамка от бод). За снекбара на удължаването. 1,3 s."""
+    c = Comp("renew_clock", 112, 88, 78)
+    cx, cy, rad = 34, 48, 24
+    # Дъгата „назад“ (обратно на часовника), над часовника.
+    arc = []
+    for k in range(9):
+        a = math.radians(-50 - 17 * k)  # от 1 часа към 10 часа (обратно на часовниковата стрелка)
+        arc.append((cx + 31 * math.cos(a), cy + 31 * math.sin(a)))
+    c.layer("accent", [group("arc", [path(arc), trim(anim((4, 0, "out"), (30, 100))), stroke("accent", 3.4, 85)]),
+                       group("head", [path([(arc[-1][0] + 1.5, arc[-1][1] - 6.5), arc[-1], (arc[-1][0] + 6.8, arc[-1][1] + 2)]),
+                                      stroke("accent", 3.4, 85)], pop(28, arc[-1], dur=8, peak=125))])
+    c.layer("paper", [group("face", [ellipse(cx, cy, rad * 2), fill("paper")])])
+    ticks = [rhomb(cx + 18 * math.cos(math.radians(a)), cy + 18 * math.sin(math.radians(a)), 3, 2.4) for a in (-90, 0, 90, 180)]
+    c.layer("accent", [group("face", [ellipse(cx, cy, rad * 2), fill("accent", 14), stroke("accent", 4)]),
+                       group("ticks", ticks + [fill("accent")])])
+    c.layer("ink", [group("minute", [path([(cx, cy), (cx, cy - 16)]), stroke("ink", 3.6)],
+                          tr(p=(cx, cy), a=(cx, cy), rot=anim((4, 0, "std"), (40, -720)))),
+                    group("hour", [path([(cx, cy), (cx, cy - 10)]), stroke("ink", 4.4)],
+                          tr(p=(cx, cy), a=(cx, cy), rot=anim((4, 120, "std"), (40, 60)))),
+                    group("pin", [ellipse(cx, cy, 6), fill("ink")])])
+    # Календарът: подложката с новия ден…
+    x0, x1, y0, y1 = 70, 106, 28, 80
+    mx, cw = (x0 + x1) / 2, x1 - x0
+    sheet_h = y1 - (y0 + 9)
+
+    def grid():
+        return [rect(x0 + 8 + 10 * (i % 3), y0 + 18 + 11 * (i // 3), 5, 5, 1.2) for i in range(9)]
+    c.layer("paper", [group("pad", [rect(mx, (y0 + y1) / 2, cw, y1 - y0, 3), fill("paper")])])
+    # Новият срок — същият ден от седмицата, две седмици по-късно (досегашният е горе в средата).
+    c.layer("muted", [group("grid", [g for i, g in enumerate(grid()) if i != 7] + [fill("muted", 70)])])
+    new_day = (x0 + 18, y0 + 40)
+    c.layer("accent", [group("pad", [rect(mx, (y0 + y1) / 2, cw, y1 - y0, 3), stroke("accent", 3.4)]),
+                       group("day", [rhomb(new_day[0], new_day[1], 5, 4), fill("accent")], pop(52, new_day, dur=12, peak=140)),
+                       group("ring", [rhomb(new_day[0], new_day[1], 9, 7), stroke("accent", 2.4)], pop(56, new_day, dur=12, peak=125))])
+    # …и листът с досегашния срок: обръща се нагоре около халките и изчезва.
+    flip = c.rig(Comp.ks(p=(mx, y0 + 9), a=(mx, y0 + 9),
+                         s=anim((0, [100, 100, 100]), (34, [100, 100, 100], "in"), (46, [100, 0, 100], "out"), (54, [100, -40, 100]))))
+
+    def gone():
+        """Прозрачността не се наследява от родителя — всеки слой на листа избледнява сам."""
+        return Comp.ks(o=anim((46, 100, "lin"), (52, 0)))
+    leaf = rect(mx, y0 + 9 + sheet_h / 2, cw - 2, sheet_h, 2)
+    c.layer("paper", [group("leaf", [leaf, fill("paper")])], gone(), parent=flip)
+    c.layer("muted", [group("grid", [g for i, g in enumerate(grid()) if i != 1] + [fill("muted", 70)])], gone(), parent=flip)
+    c.layer("accent", [group("leaf", [rect(mx, y0 + 9 + sheet_h / 2, cw - 2, sheet_h, 2), fill("accent", 10), stroke("accent", 2.8)])],
+            gone(), parent=flip)
+    c.layer("ink", [group("old", cross(x0 + 18, y0 + 18, 3.4) + [stroke("ink", 2.8)])], gone(), parent=flip)
+    # Горната лента с халките — над всичко.
+    c.layer("ink", [group("band", [rect(mx, y0 + 4.5, cw, 9, 2), fill("ink")])])
+    c.layer("accent", [group("rings", [rect(x0 + 9, y0, 3.6, 9, 1.8), rect(x1 - 9, y0, 3.6, 9, 1.8), fill("accent")])])
+    return c
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -1916,6 +2061,9 @@ ANIMATIONS = [
     ("onboarding", horo_ring),
     ("membership", handshake_heart),
     ("embroidery", needle_knot),
+    ("books", bookworm),
+    ("books", hold_placed),
+    ("loans", renew_clock),
 ]
 
 

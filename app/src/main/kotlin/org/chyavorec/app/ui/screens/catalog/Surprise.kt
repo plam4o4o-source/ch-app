@@ -24,6 +24,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -83,7 +84,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.BookCover
+import org.chyavorec.app.ui.components.BookwormMascot
 import org.chyavorec.app.ui.components.HideAppChrome
+import org.chyavorec.app.ui.components.LottieColors
+import org.chyavorec.app.ui.components.riseAbove
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Brand
@@ -125,6 +129,10 @@ private const val SHUFFLE_STEP_MS = AppMotion.QuickMs + AppMotion.StaggerMs
 
 /** Запазеното място на резултата под тестето (един ред заглавие, автор, бутони). */
 private val DetailsMinHeight = 200.dp
+
+/** Червейчето до „Предложение“ (рисунката е 80 : 72). */
+private val SurpriseWormWidth = 44.dp
+private val SurpriseWormHeight = 40.dp
 
 /** Едно карта: отместване (dp), завъртане и прозрачност. */
 private class CardAnim(alpha: Float) {
@@ -398,10 +406,17 @@ private fun SurpriseDetails(book: CatalogBook, onOpen: () -> Unit, onAgain: () -
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Column(Modifier.clearAndSetSemantics { }, horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                stringResource(R.string.surprise_label), color = Brand.Gold,
-                style = MaterialTheme.typography.labelLarge, letterSpacing = 1.5.sp,
-            )
+            Box {
+                Text(
+                    stringResource(R.string.surprise_label), color = Brand.Gold,
+                    style = MaterialTheme.typography.labelLarge, letterSpacing = 1.5.sp,
+                )
+                // Червейчето книгояд наднича вляво от „Предложение“ — над реда, без да мести текста.
+                BookwormMascot(
+                    Modifier.align(Alignment.BottomStart).offset(x = -(SurpriseWormWidth + 6.dp)).riseAbove().size(SurpriseWormWidth, SurpriseWormHeight),
+                    colors = LottieColors(accent = Brand.Gold, ink = Brand.Cream, paper = Brand.Ink, muted = Brand.Cream.copy(alpha = 0.7f)),
+                )
+            }
             Spacer(Modifier.height(6.dp))
             Text(
                 book.title, color = Brand.Cream, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,

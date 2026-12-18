@@ -168,6 +168,8 @@ object EnglishLabels {
         "препоръчани" to "recommended",
         "препоръчваме" to "we recommend",
         "препоръки" to "recommendations",
+        "книга на седмицата" to "book of the week",
+        "книгата на седмицата" to "book of the week",
         "любими" to "favourites",
         "бестселъри" to "bestsellers",
         "класика" to "classics",
