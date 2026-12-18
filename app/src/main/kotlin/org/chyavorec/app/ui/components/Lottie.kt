@@ -170,6 +170,21 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** … и угасва (светла тема). */
     READING_LAMP_OFF(R.raw.lottie_settings_reading_lamp_off),
+
+    /** Въведението, „Добре дошли“: вратата на читалището се отваря и отвътре блика светлина. */
+    ONBOARDING_DOOR(R.raw.lottie_onboarding_door_open),
+
+    /** Въведението, „Удобно за теб“: книга излита от рафта и се разтваря. */
+    ONBOARDING_BOOK(R.raw.lottie_onboarding_book_flight),
+
+    /** Въведението, „Вход и читателска карта“: хорото пристъпва в кръг. */
+    ONBOARDING_HORO(R.raw.lottie_onboarding_horo_ring),
+
+    /** „Стани член“: ръкостискане, което става сърце от кръстати бодове (попълнено заявление и изпратено). */
+    JOIN_HEART(R.raw.lottie_membership_handshake_heart),
+
+    /** Шевицата е довършена (запазена): иглата с червен конец прави последния бод и връзва възел. */
+    EMBROIDERY_KNOT(R.raw.lottie_embroidery_needle_knot),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */

@@ -47,7 +47,23 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -88,6 +104,7 @@ import org.chyavorec.app.ui.components.appFilterChipColors
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Intents
@@ -294,6 +311,8 @@ private fun JoinForm(state: JoinFormState, onSend: () -> Unit, onOpenPrivacy: ()
         )
     }
 
+    ReadyHeart(state)
+
     Button(
         onClick = onSend, enabled = enabled,
         modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 8.dp).heightIn(min = 52.dp),
@@ -315,6 +334,36 @@ private fun JoinForm(state: JoinFormState, onSend: () -> Unit, onOpenPrivacy: ()
         stringResource(R.string.join_send_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(horizontal = ScreenGutter + 4.dp, vertical = 12.dp),
     )
+}
+
+/**
+ * Попълнено и вярно (още преди „Изпрати“ — изпраща само бутонът): над бутона се появява
+ * ръкостискане, което става сърце от кръстати бодове, и „остава само да натиснеш „Изпрати“.
+ * Изиграва се веднъж за екрана; ако формата пак стане непълна и после пълна — сърцето е в покой.
+ * TalkBack казва текста (учтиво); анимацията е декоративна.
+ */
+@Composable
+private fun ReadyHeart(state: JoinFormState) {
+    val ready by remember(state) { derivedStateOf { state.status !is JoinStatus.Sent && MembershipRules.errors(state.application()).isEmpty() } }
+    var played by rememberSaveable { mutableStateOf(false) }
+    val reduced = rememberReducedMotion()
+    AnimatedVisibility(
+        visible = ready && !state.sending,
+        enter = if (reduced) EnterTransition.None else fadeIn() + expandVertically(),
+        exit = if (reduced) ExitTransition.None else fadeOut() + shrinkVertically(),
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            AppLottie(LottieSpec.JOIN_HEART, Modifier.size(72.dp), play = if (played) null else Unit, onComplete = { played = true })
+            Spacer(Modifier.width(12.dp))
+            Text(
+                stringResource(R.string.join_ready), style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        }
+    }
 }
 
 /** Какво стана при последния опит — с действие (опит отново / друг път). Казва се от TalkBack. */
@@ -433,8 +482,10 @@ private fun Consent(state: JoinFormState, requester: FocusRequester, enabled: Bo
 
 /**
  * Изпратено: заявлението влиза в плик, който се запечатва с восъчна розетка и отлита (Lottie,
- * веднъж), благодарност, вноската и „Готово“. Докато анимацията се чете или ако не се прочете —
- * шевичният медальон на членството.
+ * веднъж), а на мястото му ръкостискането става сърце от шевица — „добре дошъл/дошла“ в
+ * читалището; после благодарност, вноската и „Готово“. Пликът казва „изпратено“, сърцето —
+ * „вече си от нас“. При намалено движение — направо сърцето в покой. Докато пликът се чете или
+ * ако не се прочете — шевичният медальон на членството.
  */
 @Composable
 private fun SentView(sent: JoinStatus.Sent, onOpenContacts: () -> Unit, onDone: () -> Unit) {
@@ -444,7 +495,17 @@ private fun SentView(sent: JoinStatus.Sent, onOpenContacts: () -> Unit, onDone: 
         Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        AppLottie(LottieSpec.ENVELOPE_SEAL, Modifier.size(160.dp, 120.dp), fallback = { EmbroideredMedallion(FolkIcons.Membership, size = 96.dp) })
+        var sealed by remember { mutableStateOf(false) }
+        val reduced = rememberReducedMotion()
+        Crossfade(sealed, Modifier.size(160.dp, 120.dp), animationSpec = if (reduced) snap() else tween(), label = "sent") { heart ->
+            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                if (heart) AppLottie(LottieSpec.JOIN_HEART, Modifier.size(112.dp))
+                else AppLottie(
+                    LottieSpec.ENVELOPE_SEAL, Modifier.fillMaxSize(), onComplete = { sealed = true },
+                    fallback = { EmbroideredMedallion(FolkIcons.Membership, size = 96.dp) },
+                )
+            }
+        }
         Spacer(Modifier.height(12.dp))
         Text(
             stringResource(R.string.join_sent_title), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center,

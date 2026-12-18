@@ -1777,6 +1777,12 @@ _W33_CELEBRATE_P = {
 }
 S.update(_W33_CELEBRATE)
 P.update(_W33_CELEBRATE_P)
+# Вълна 34 „welcome“: „Стани член“ — попълненото и вярно заявление (ръкостискането става сърце
+# от шевица над бутона); изпраща само бутонът.
+_W34_WELCOME = {
+"join_ready": ("Всичко е попълнено — остава само да натиснеш „Изпрати заявлението“.", "Everything is filled in — all that’s left is to press “Send the application”."),
+}
+S.update(_W34_WELCOME)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
