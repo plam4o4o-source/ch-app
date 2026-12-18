@@ -14,7 +14,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.LimitFontScale
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.StitchSpec
 import org.chyavorec.app.ui.components.dueColor
 import org.chyavorec.app.ui.theme.Cormorant
@@ -73,7 +75,9 @@ import org.chyavorec.app.notifications.LoanReminderWorker
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.rememberLibraryHours
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material.icons.outlined.EventBusy
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
@@ -266,6 +270,16 @@ fun LoanDueCard(
                 is LoanSummary.Overdue -> if (summary.count == 1) -summary.daysOverdue else null
                 is LoanSummary.NoDueDate -> null
             }
+            // Пясъчният часовник: срокът наближава (≤ 3 дни) или е изтекъл (и при няколко просрочени).
+            val glass = if (!roomy) null else when (summary) {
+                is LoanSummary.NextDue -> hourglassFor(summary.daysLeft)
+                is LoanSummary.Overdue -> LottieSpec.HOURGLASS_OVERDUE
+                is LoanSummary.NoDueDate -> null
+            }
+            if (glass != null) {
+                Spacer(Modifier.width(8.dp))
+                DueHourglass(glass)
+            }
             if (days != null) {
                 Spacer(Modifier.width(8.dp))
                 DueDaysNumeral(days, if (summary is LoanSummary.NextDue) dueNumeralColor(summary.status) else accent)
@@ -302,6 +316,39 @@ internal fun DueDaysNumeral(daysLeft: Long, color: Color, modifier: Modifier = M
         }
     }
 }
+
+/** От колко дни до срока нататък пясъкът в часовника тече ([DueHourglass]). */
+internal const val HOURGLASS_DAYS = 3L
+
+/**
+ * Кой пясъчен часовник е до голямото число: просрочена — обръщащият се; до [HOURGLASS_DAYS] дни
+ * (и в деня на срока) — с течащия пясък; иначе — никакъв.
+ */
+internal fun hourglassFor(daysLeft: Long?): LottieSpec? = when {
+    daysLeft == null -> null
+    daysLeft < 0 -> LottieSpec.HOURGLASS_OVERDUE
+    daysLeft <= HOURGLASS_DAYS -> LottieSpec.HOURGLASS_RUNNING
+    else -> null
+}
+
+/**
+ * Пясъчният часовник до голямото число на срока: [spec] от [hourglassFor] (`null` — нищо). Изиграва
+ * се веднъж при появата и застава в спокоен кадър; при намалено движение — само той. Декоративен —
+ * чипът с думи до него казва същото.
+ */
+@Composable
+internal fun DueHourglass(spec: LottieSpec?, modifier: Modifier = Modifier) {
+    if (spec == null) return
+    Box(modifier.size(HourglassWidth, HourglassHeight), contentAlignment = Alignment.Center) {
+        // Обръщащият се е на квадратно платно (да не се реже по диагонала) — излиза извън мястото си, без да го мени.
+        val overdue = spec == LottieSpec.HOURGLASS_OVERDUE
+        AppLottie(spec, Modifier.requiredSize(if (overdue) HourglassFlipSize else HourglassWidth, if (overdue) HourglassFlipSize else HourglassHeight), play = spec)
+    }
+}
+
+internal val HourglassWidth = 24.dp
+internal val HourglassHeight = 32.dp
+private val HourglassFlipSize = 36.dp
 
 private val DueNumeralStyle = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = 40.sp, lineHeight = 40.sp)
 private val DueNumeralTodayStyle = DueNumeralStyle.copy(fontSize = 28.sp, lineHeight = 32.sp)

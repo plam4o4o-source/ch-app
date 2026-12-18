@@ -857,6 +857,163 @@ def photo_develop():
     return c
 
 
+# ---- Вълна 33 „loans“: печатът „Върната“, пясъчният часовник на срока, издаването на картата ----
+
+def return_stamp():
+    """Печатът „Върната“: в мига на удара (падането и смачкването са в ReturnSeal) пръстенът
+    леко „избива“, вълничка мастило се разлива навън, вътрешният тичащ бод попива, а по ъглите
+    пръскат капки мастило — няколко остават. Кадърът в покой е печатът: двата пръстена и капките.
+    Цялото е в една роля (accent) — приложението го рисува в цвета на печата. 0,9 s."""
+    c = Comp("return_stamp", 100, 100, 54)
+    cx = cy = 50
+    # Вълничката от удара — разширява се и изчезва (в покоя я няма).
+    c.layer("accent", [group("ripple", [ellipse(cx, cy, 97), stroke("accent", 1.6)],
+                             tr(p=(cx, cy), a=(cx, cy), s=anim((0, [100, 100], "out"), (20, [122, 122])),
+                                o=anim((0, 55, "lin"), (20, 0))))])
+    # Вътрешният пръстен — тичащ бод (3/3, 1,2 dp, както StitchSpec.Running): мастилото попива.
+    c.layer("accent", [group("inner", [ellipse(cx, cy, 84), stroke("accent", 1.2, anim((0, 35, "out"), (24, 85)), dash=(3, 3))])])
+    # Външният пръстен — „избива“ при удара и се връща.
+    c.layer("accent", [group("ring", [ellipse(cx, cy, 97.4), stroke("accent", 2.6)],
+                             tr(p=(cx, cy), a=(cx, cy), s=anim((0, [100, 100], "out"), (4, [104, 104]), (16, [100, 100]))))])
+    # Капките: тръгват от ръба на пръстена и спират по ъглите (в квадрата на печата).
+    drops = [(-40, 57, 5.2, 4.6), (-53, 60, 2.6, 2.6), (34, 58, 2.4, 2.4), (136, 56, 4.4, 3.8),
+             (148, 61, 2.2, 2.2), (222, 59, 3.4, 3.0), (-28, 53, 7, 2.2), (214, 54, 6.5, 2.0)]
+    items = []
+    for i, (deg, rad, w, h) in enumerate(drops):
+        a = math.radians(deg)
+        x0, y0 = cx + 49 * math.cos(a), cy + 49 * math.sin(a)
+        x1, y1 = cx + rad * math.cos(a), cy + rad * math.sin(a)
+        t0 = 1 + (i % 4)
+        items.append(group("d%d" % i, [ellipse(0, 0, w, h), fill("accent")],
+                           tr(p=anim((t0, [x0, y0], "out"), (t0 + 12, [x1, y1])), rot=deg,
+                              s=anim((t0, [0, 0], "out"), (t0 + 7, [125, 125]), (t0 + 14, [100, 100])),
+                              o=anim((t0, 0, "lin"), (t0 + 2, 100)))))
+    c.layer("accent", items)
+    return c
+
+
+def _hourglass_body(c, parent=None):
+    """Рамката и стъклото на пясъчния часовник (60 × 80): дъските с ромбче и колоните — конецът
+    (ink), стъклото — бледо (muted) върху хартията."""
+    glass = path([(16, 12), (16, 26, 28, 32, 28, 40), (28, 48, 16, 54, 16, 68), (44, 68),
+                  (44, 54, 32, 48, 32, 40), (32, 32, 44, 26, 44, 12), (16, 12)], closed=True)
+    c.layer("paper", [group("glass", [glass, fill("paper", 70)])], parent=parent)
+    c.layer("muted", [group("glass", [glass, stroke("muted", 2)])], parent=parent)
+    c.layer("ink", [group("posts", [path([(10, 10), (10, 70)]), path([(50, 10), (50, 70)]), stroke("ink", 3)]),
+                    group("bars", [rect(30, 8, 50, 7, 2.5), rect(30, 72, 50, 7, 2.5), fill("ink")])], parent=parent)
+    c.layer("accent", [group("marks", [rhomb(30, 8, 2.4, 3.6), rhomb(30, 72, 2.4, 3.6), fill("accent")])], parent=parent)
+
+
+def _sand_stream(t_on, t_off, end_y=66, flow=1):
+    """Тънката струйка пясък от шийката надолу: тичащ пунктир, който „тече“ (отместването)."""
+    s = {"ty": "st", "c": static(rgba("accent")), "o": anim((t_on, 0, "lin"), (t_on + 3, 100), (t_off - 4, 100, "lin"), (t_off, 0)),
+         "w": static(1.6), "lc": 2, "lj": 2,
+         "d": [{"n": "d", "nm": "dash", "v": static(2.5)}, {"n": "g", "nm": "gap", "v": static(2.5)},
+               {"n": "o", "nm": "offset", "v": anim((t_on, 0, "lin"), (t_off, -40 * flow))}]}
+    return group("stream", [path([(30, 41), (30, end_y)]), s])
+
+
+def hourglass_running():
+    """Срокът наближава (≤ 3 дни): пясъкът в горната половина се смалява към шийката, тънка
+    струйка тече и купчинката долу расте. Спира с малко пясък горе. 1,2 s."""
+    c = Comp("hourglass_running", 60, 80, 72)
+    _hourglass_body(c)
+    top = path([(19, 24), (41, 24), (31, 39), (29, 39), (19, 24)], closed=True)
+    pile = path([(17, 67), (43, 67), (38, 62, 34, 55, 30, 55), (26, 55, 22, 62, 17, 67)], closed=True)
+    c.layer("accent", [
+        group("top", [top, fill("accent")], tr(p=(30, 39), a=(30, 39), s=anim((4, [100, 100], "soft"), (66, [42, 42])))),
+        group("pile", [pile, fill("accent")], tr(p=(30, 67), a=(30, 67), s=anim((4, [62, 30], "soft"), (66, [100, 100])))),
+        _sand_stream(4, 66),
+    ])
+    return c
+
+
+def hourglass_overdue():
+    """Срокът изтече: часовникът (пясъкът долу) се обръща, полюшва се и леко трепва — пясъкът
+    отново е горе, а струйката тръгва. Спира изправен, без струйка. 1,4 s."""
+    # Квадратно платно (90 × 90, часовникът 60 × 80 в средата): обърнат по диагонала, не се реже.
+    c = Comp("hourglass_overdue", 90, 90, 84)
+    rot = anim((6, 0, "std"), (30, 192, "std"), (38, 176), (44, 184), (50, 177), (56, 182), (62, 179), (68, 180))
+    rig = c.rig(Comp.ks(p=(45, 45), a=(30, 40), rot=rot))
+    _hourglass_body(c, parent=rig)
+    # До обръщането — пясъкът долу; после (в координатите на часовника — долу, т.е. горе на екрана) — горе.
+    full = path([(17, 67), (43, 67), (40, 54), (20, 54), (17, 67)], closed=True)
+    top = path([(19, 56), (41, 56), (31, 41), (29, 41), (19, 56)], closed=True)
+    c.layer("accent", [
+        group("before", [full, fill("accent", anim((0, 100, "lin"), (28, 100, "lin"), (30, 0)))]),
+        group("after", [top, fill("accent", anim((0, 0, "lin"), (28, 0, "lin"), (30, 100)))],
+              tr(p=(30, 41), a=(30, 41), s=anim((50, [100, 100], "soft"), (80, [90, 90])))),
+        # Струйката — в координатите на часовника нагоре от шийката (на екрана — надолу).
+        group("stream", [path([(30, 39), (30, 14)]), {
+            "ty": "st", "c": static(rgba("accent")), "o": anim((48, 0, "lin"), (52, 100), (74, 100, "lin"), (80, 0)),
+            "w": static(1.6), "lc": 2, "lj": 2,
+            "d": [{"n": "d", "nm": "dash", "v": static(2.5)}, {"n": "g", "nm": "gap", "v": static(2.5)},
+                  {"n": "o", "nm": "offset", "v": anim((48, 0, "lin"), (80, -20))}]}]),
+    ], parent=rig)
+    return c
+
+
+def card_issue():
+    """Читателската карта се „издава“: от чекмеджето на каталога (рамката с медна табелка и
+    дръжката) излиза картата, чекмеджето слиза, картата застава в цял ръст и логото на
+    читалището се отпечатва горе вляво (вълничка мастило и ромбчета). 254 × 160 — пропорциите
+    на истинската карта. 1,5 s."""
+    c = Comp("card_issue", 254, 160, 90)
+    card_rig = c.rig(Comp.ks(p=anim((0, [127, 150, 0], "std"), (34, [127, 70, 0], "std"), (54, [127, 80, 0])), a=(127, 80),
+                             s=anim((0, [62, 62, 100], "lin"), (30, [62, 62, 100], "std"), (54, [100, 100, 100]))))
+    body = rect(127, 80, 254, 160, 17)
+    c.layer("ink", [group("card", [body, fill("ink")])], parent=card_rig)
+    c.layer("accent", [
+        group("edge", [rect(127, 80, 246, 152, 14), stroke("accent", 1.2, 55)]),
+        group("shevitsa", [rhomb(200 + 13 * i, 26, 3.4, 3.4) for i in range(3)] + [fill("accent", 55)]),
+        # Редът над името на читалището и номерът на читателя — изписват се заедно.
+        group("lines", [path([(60, 28), (128, 28)]), path([(20, 112), (104, 112)]), trim(anim((54, 0, "out"), (74, 100))),
+                        stroke("accent", 2.6, 85)]),
+        group("org", [path([(60, 42), (162, 42)]), trim(anim((56, 0, "out"), (72, 100))), stroke("accent", 4.5)]),
+    ], parent=card_rig)
+    # Баркодът — два пунктира с височината на чертите (тънки и дебели), без отделен път за всяка черта.
+    bars = path([(26, 138), (228, 138)])
+    c.layer("paper", [
+        group("name", [path([(20, 96), (142, 96)]), trim(anim((58, 0, "out"), (74, 100))), stroke("paper", 6)]),
+        group("strip", [rect(127, 138, 222, 28, 5), fill("paper")]),
+    ], parent=card_rig)
+    thin, thick = stroke("ink", 18, dash=(1.4, 4.2)), stroke("ink", 18, dash=(3, 13.8))
+    thin["lc"] = thick["lc"] = 1  # прав край: всяка черта е тясна ивица, не кръгче
+    c.layer("ink", [group("thin", [bars, thin]), group("thick", [bars, thick])], parent=card_rig)
+    # Чекмеджето — над картата (тя излиза от него), после слиза и изчезва.
+    drawer_rig = c.rig(Comp.ks(p=anim((32, [0, 0, 0], "in"), (52, [0, 76, 0]))))
+    drawer = lambda: Comp.ks(o=anim((36, 100, "lin"), (50, 0)))
+    front = rect(127, 128, 214, 64, 7)
+    c.layer("paper", [group("front", [front, fill("paper")])], drawer(), parent=drawer_rig)
+    c.layer("accent", [
+        group("frame", [front, stroke("accent", 3)]),
+        group("holder", [rect(127, 120, 64, 20, 3), stroke("accent", 2.4)]),
+        group("pull", [path([(112, 140), (112, 146, 142, 146, 142, 140)]), stroke("accent", 3.2)]),
+        group("corners", [rhomb(44, 128, 5, 4), rhomb(210, 128, 5, 4), fill("accent")]),
+    ], drawer(), parent=drawer_rig)
+    # Логото — отпечатва се горе вляво (където е емблемата на истинската карта).
+    ex, ey = 30, 30
+    c.layer("accent", [group("splash", [ellipse(ex, ey, 30), stroke("accent", 2)],
+                             tr(p=(ex, ey), a=(ex, ey), s=anim((66, [100, 100], "out"), (82, [175, 175])),
+                                o=anim((65, 0, "lin"), (66, 70, "lin"), (82, 0))))])
+    # Печатът с логото пада от високо, „удря“ (смачква се) и застава.
+    # Прозрачността на rig не се наследява — затова е на всеки слой на печата.
+    shown = lambda: Comp.ks(o=anim((57, 0, "lin"), (62, 100)))
+    stamp = c.rig(Comp.ks(p=(ex, ey), a=(ex, ey), rot=anim((58, -18, "std"), (66, 0)),
+                          s=anim((58, [190, 190, 100], "in"), (66, [92, 92, 100], "out"), (72, [104, 104, 100]), (78, [100, 100, 100]))))
+    c.layer("paper", [group("disc", [ellipse(ex, ey, 30), fill("paper")])], shown(), parent=stamp)
+    c.layer("accent", [group("ring", [ellipse(ex, ey, 30), stroke("accent", 2.2), ellipse(ex, ey, 22), stroke("accent", 1, 70)]),
+                       group("core", [rhomb(ex, ey, 2.4, 2.4), fill("accent")])], shown(), parent=stamp)
+    petals = [rhomb(ex, ey - 5.8, 4.4, 2.8), rhomb(ex, ey + 5.8, 4.4, 2.8), rhomb(ex - 5.8, ey, 2.8, 4.4), rhomb(ex + 5.8, ey, 2.8, 4.4)]
+    c.layer("ink", [group("rosette", petals + [fill("ink")])], shown(), parent=stamp)
+    # Ромбчетата от удара — разлитат се и угасват.
+    sparks = [rhomb(ex + 20 * math.cos(math.radians(d)), ey + 20 * math.sin(math.radians(d)), 3, 2.2) for d in (-60, 20, 100, 200)]
+    c.layer("ink", [group("sparks", sparks + [fill("ink")],
+                          tr(p=(ex, ey), a=(ex, ey), s=anim((66, [70, 70], "out"), (82, [130, 130])),
+                             o=anim((66, 0, "lin"), (69, 100), (76, 100, "lin"), (86, 0))))])
+    return c
+
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -875,6 +1032,10 @@ ANIMATIONS = [
     ("scan", barcode_success),
     ("feedback", envelope_seal),
     ("gallery", photo_develop),
+    ("loans", return_stamp),
+    ("loans", hourglass_running),
+    ("loans", hourglass_overdue),
+    ("loans", card_issue),
 ]
 
 

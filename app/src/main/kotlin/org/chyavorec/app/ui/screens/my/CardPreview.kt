@@ -15,7 +15,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -27,6 +31,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -36,7 +41,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.GoldSheen
+import org.chyavorec.app.ui.components.LottieColors
+import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.LocalAgslEnabled
 import org.chyavorec.app.ui.components.ShaderPool
 import org.chyavorec.app.ui.components.rememberReducedMotion
@@ -73,6 +81,22 @@ internal object CardIssue {
 
     /** Плътността на отблясъка върху картата (по-слаб от златото по буквите на заглавие). */
     const val SWEEP_ALPHA = 0.5f
+
+    /**
+     * Първият вход: най-много толкова чака входът анимацията „картата се издава“ (CARD_ISSUE, 1,5 s),
+     * ако не дойде краят ѝ (напр. картата не се вижда достатъчно, за да тръгне).
+     */
+    const val INTRO_TIMEOUT_MS = 2_600L
+
+    /** Анимацията се разтапя в истинската карта. */
+    const val INTRO_FADE_MS = AppMotion.MediumMs
+
+    /**
+     * Цветовете на анимацията — тези на самата карта, която е еднаква във всички палитри (тъмното
+     * бордо (средата на градиента на CardFrame) и златото): така краят ѝ се разтапя в истинската карта без смяна на цвета.
+     * Чекмеджето — пергамент със златна рамка (чете се и на светъл, и на тъмен фон).
+     */
+    val colors = LottieColors(accent = Brand.Gold, ink = lerp(Brand.Ink, Brand.Burgundy, 0.5f), paper = Brand.Parchment, muted = Brand.Muted)
 }
 
 /**
@@ -88,7 +112,9 @@ internal object CardIssue {
  * [sharedKey] — картата прелита между „Моето“ и входа, а след входа — в плочката „Читателска
  * карта“ ([LIBRARY_CARD_KEY]; на Android 8 и при намалено движение преходите са без нея).
  * [issued] — входът е успешен: картата се повдига леко и по нея минава веднъж отблясък; входът
- * чака отблясъка ([CardIssue.SHOW_MS]), преди да отведе към „Моето“.
+ * чака отблясъка ([CardIssue.SHOW_MS]), преди да отведе към „Моето“. [intro] — първият вход на
+ * телефона: преди това картата „се издава“ (Lottie CARD_ISSUE — излиза от чекмеджето на каталога и
+ * логото се отпечатва), а [onIntroDone] казва, че е свършила.
  */
 @Composable
 internal fun SampleCardPreview(
@@ -100,18 +126,42 @@ internal fun SampleCardPreview(
     maxWidth: Dp = 300.dp,
     hint: String = stringResource(R.string.guest_card_hint),
     onDark: Boolean = false,
+    intro: Boolean = false,
+    onIntroDone: () -> Unit = {},
 ) {
     val description = stringResource(R.string.onb_sample_card_cd)
+    val issuedLabel = stringResource(R.string.card_issue_cd)
     val data = sampleCardData()
     val motion = rememberSampleCardMotion(live = live, paused = tiltPaused)
+    // „Картата се издава“: докато върви [intro], истинската карта е скрита (мястото ѝ и прелитането
+    // остават), после анимацията се разтапя в нея.
+    val cardAlpha = remember { Animatable(1f) }
+    var introSeen by remember { mutableStateOf(false) }
+    LaunchedEffect(intro) {
+        if (intro) {
+            introSeen = true
+            cardAlpha.snapTo(0f)
+        } else if (cardAlpha.value < 1f) {
+            cardAlpha.animateTo(1f, tween(CardIssue.INTRO_FADE_MS))
+        }
+    }
+    val fading by remember { derivedStateOf { cardAlpha.value < 1f } }
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Box(
             Modifier.widthIn(max = maxWidth).fillMaxWidth()
                 .then(if (sharedKey != null) Modifier.sharedBoundsKey(sharedKey) else Modifier)
                 .issueMotion(issued)
-                .clearAndSetSemantics { contentDescription = description },
+                .clearAndSetSemantics { contentDescription = if (intro) issuedLabel else description },
         ) {
-            LibraryCard(data, Modifier.fillMaxWidth(), motion = motion)
+            LibraryCard(data, Modifier.fillMaxWidth().graphicsLayer { alpha = if (intro) 0f else cardAlpha.value }, motion = motion)
+            if (intro || (introSeen && fading)) {
+                AppLottie(
+                    LottieSpec.CARD_ISSUE,
+                    Modifier.matchParentSize().graphicsLayer { alpha = if (intro) 1f else 1f - cardAlpha.value },
+                    colors = CardIssue.colors,
+                    onComplete = onIntroDone,
+                )
+            }
         }
         Spacer(Modifier.height(10.dp))
         Text(

@@ -80,6 +80,14 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AnimatedCounter
+import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.LottieColors
+import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.loadSync
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.graphics.Color
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.GuardedShader
@@ -351,7 +359,7 @@ internal fun ReturnStampCard(
 }
 
 /**
- * Кръглият печат. Пада от x1,8 до x1 с лек наклон (−16° → −8°), след удара се „смачква“ за миг;
+ * Кръглият печат. Пръстените и капките мастило са Lottie анимацията RETURN_STAMP. Пада от x1,8 до x1 с лек наклон (−16° → −8°), след удара се „смачква“ за миг;
  * мастилото се разлива с шум (AGSL, Android 13+, [InkShader]) или — на 8–12 и при счупен шейдър —
  * с проста прозрачност. Цветът е като на истински печат: бордо върху светло, светло злато върху тъмно.
  */
@@ -390,18 +398,20 @@ internal fun ReturnSeal(anim: StampAnim, modifier: Modifier = Modifier) {
                 if (p < 1f && shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.update(size.width, size.height, p)) {
                     drawRect(shader.brush, blendMode = BlendMode.DstIn)
                 }
-            }
-            .drawWithCache {
-                val ring = Stroke(2.6.dp.toPx())
-                val thin = StitchSpec.Running.stroke(1.dp.toPx())
-                val r = size.minDimension / 2f
-                onDrawBehind {
-                    drawCircle(ink, radius = r - ring.width / 2f, style = ring)
-                    drawCircle(ink.copy(alpha = 0.85f), radius = r - 8.dp.toPx(), style = thin)
-                }
             },
         contentAlignment = Alignment.Center,
     ) {
+        // Пръстените и капките мастило — Lottie (RETURN_STAMP): до удара стои първият кадър, при
+        // удара (press = 1) се изиграва веднъж и застава в отпечатания печат. Нов удар (следващата
+        // книга) — нов ключ. Намалено движение — направо отпечатаният кадър. Цветът — този на печата.
+        val hit by remember(anim) { derivedStateOf { anim.press.value >= 1f } }
+        val strike = remember(hit) { Any() }
+        val sealColors = remember(ink) { LottieColors(accent = ink, ink = ink, paper = ink, muted = ink) }
+        AppLottie(
+            LottieSpec.RETURN_STAMP, Modifier.matchParentSize(), play = strike, colors = sealColors,
+            stillProgress = if (hit) null else 0f,
+            fallback = { SealRings(ink, Modifier.matchParentSize()) },
+        )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(stringResource(R.string.stamp_seal_top), style = top, textAlign = TextAlign.Center, maxLines = 1)
             Spacer(
@@ -423,6 +433,22 @@ internal fun ReturnSeal(anim: StampAnim, modifier: Modifier = Modifier) {
             Text(stringResource(R.string.stamp_seal_bottom), style = bottom, textAlign = TextAlign.Center, maxLines = 1)
         }
     }
+}
+
+/** Пръстените на печата без Lottie (докато композицията се чете или ако не се прочете). */
+@Composable
+private fun SealRings(ink: Color, modifier: Modifier = Modifier) {
+    Spacer(
+        modifier.drawWithCache {
+            val ring = Stroke(2.6.dp.toPx())
+            val thin = StitchSpec.Running.stroke(1.dp.toPx())
+            val r = size.minDimension / 2f
+            onDrawBehind {
+                drawCircle(ink, radius = r - ring.width / 2f, style = ring)
+                drawCircle(ink.copy(alpha = 0.85f), radius = r - 8.dp.toPx(), style = thin)
+            }
+        },
+    )
 }
 
 /**
@@ -488,5 +514,10 @@ internal fun PrepareStampInk() {
     val agsl = LocalAgslEnabled.current
     LaunchedEffect(agsl) {
         if (agsl && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) ShaderPool.prepare(ShaderPool.INK)
+    }
+    // …и пръстените на печата (Lottie) — в кеша преди удара, не в мига му.
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) { runCatching { LottieSpec.RETURN_STAMP.loadSync(context) } }
     }
 }

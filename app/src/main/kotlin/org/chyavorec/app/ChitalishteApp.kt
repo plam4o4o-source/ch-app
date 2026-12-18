@@ -20,6 +20,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import org.chyavorec.data.repository.AuthState
 import kotlinx.coroutines.withContext
 import okio.Path.Companion.toOkioPath
 import org.chyavorec.app.di.AppContainer
@@ -115,7 +116,14 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         // Картинките за споделяне (и личните слайдове от „Моята читателска година“) — по-старите от час.
         appScope.launch(Dispatchers.IO) { runCatching { ShareFiles.prune(this@ChitalishteApp) }.logFailure("startup.share") }
         // Само тук нечетимата сесия се брои към изхода — фоновите събуждания не броят.
-        appScope.launch { runCatching { container.authRepository.restore(countLaunch = true) }.logFailure("startup.restore") }
+        appScope.launch {
+            runCatching { container.authRepository.restore(countLaunch = true) }.logFailure("startup.restore")
+            // Влязъл (или влизал) читател от по-стара версия — без „картата се издава“ при следващ вход.
+            runCatching {
+                val state = container.authRepository.state.value
+                container.settings.markCardIssueSeenIfReturning(state is AuthState.SignedIn || state == AuthState.Unavailable)
+            }.logFailure("startup.card-issue")
+        }
         // „Кажи ми, когато е на рафта“ — при всеки нов каталог, приет на преден план (фоновият — PeriodicSyncWorker).
         appScope.launch { org.chyavorec.app.notifications.WantToReadAlerts.watch(this@ChitalishteApp, container) }
         // Звънчетата и преките пътища към събития от по-стара версия — към стабилните ключове (веднъж).

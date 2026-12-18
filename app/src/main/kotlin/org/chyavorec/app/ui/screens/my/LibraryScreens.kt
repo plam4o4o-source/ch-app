@@ -375,6 +375,11 @@ internal fun LoanCard(
                     if (shownStatus != null && shownDays != null) DuePill(shownStatus, shownDays, Modifier.padding(top = 4.dp))
                 }
                 if (shownStatus != null && shownDays != null) {
+                    // Срокът наближава (≤ 3 дни) или е изтекъл — пясъчният часовник до числото.
+                    hourglassFor(shownDays)?.let { glass ->
+                        Spacer(Modifier.width(8.dp))
+                        DueHourglass(glass, Modifier.padding(top = 4.dp))
+                    }
                     Spacer(Modifier.width(8.dp))
                     DueDaysNumeral(shownDays, dueNumeralColor(shownStatus))
                 }

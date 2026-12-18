@@ -1755,6 +1755,12 @@ _W33_ACTIONS = {
 "donate_handed_text": ("Довърши го в приложението си за имейл — щом го изпратиш, снимките тръгват към читалището. Благодарим ти, че пазиш спомените на Яворец!", "Finish it in your email app — once you send it, the photos are on their way to the community centre. Thank you for keeping the memories of Yavorets!"),
 }
 S.update(_W33_ACTIONS)
+# Вълна 33 „loans“: първият вход — читателската карта „се издава“ (излиза от чекмеджето на каталога
+# и логото се отпечатва); името на анимацията за екранния четец.
+_W33_LOANS = {
+"card_issue_cd": ("Читателската ти карта е издадена", "Your library card has been issued"),
+}
+S.update(_W33_LOANS)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
