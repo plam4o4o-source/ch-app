@@ -558,6 +558,8 @@
     <string name="legal_site_version">Виж и: %1$s</string>
     <string name="library_fallback_hours">Понеделник – петък: 08:00 – 12:00\nСъбота и неделя: почивни дни</string>
     <string name="loading">Зареждане…</string>
+    <string name="loading_pages_catalog">Прелистваме каталога…</string>
+    <string name="loading_pages_news">Прелистваме новините…</string>
     <string name="loan_borrowed">Взета на %1$s</string>
     <string name="loan_cannot_renew">Не може да се удължи онлайн — попитай в библиотеката</string>
     <string name="loan_due">Връщане: %1$s</string>

@@ -1748,6 +1748,12 @@ _W32_HOME = {
 "home_gallery_all": ("Всички снимки", "All photos"),
 }
 S.update(_W32_HOME)
+# Вълна 33 „refresh“: надписът под прелистващата се книга при първото зареждане на каталога и новините.
+_W33_REFRESH = {
+"loading_pages_catalog": ("Прелистваме каталога…", "Leafing through the catalogue…"),
+"loading_pages_news": ("Прелистваме новините…", "Leafing through the news…"),
+}
+S.update(_W33_REFRESH)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

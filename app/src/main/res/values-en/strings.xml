@@ -558,6 +558,8 @@
     <string name="legal_site_version">See also: %1$s</string>
     <string name="library_fallback_hours">Monday – Friday: 08:00 – 12:00\nSaturday and Sunday: closed</string>
     <string name="loading">Loading…</string>
+    <string name="loading_pages_catalog">Leafing through the catalogue…</string>
+    <string name="loading_pages_news">Leafing through the news…</string>
     <string name="loan_borrowed">Borrowed on %1$s</string>
     <string name="loan_cannot_renew">Can’t be renewed online — please ask at the library</string>
     <string name="loan_due">Due: %1$s</string>
