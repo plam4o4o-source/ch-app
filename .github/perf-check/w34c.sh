@@ -25,7 +25,7 @@
 # Nothing is sent to the library or the chitalishte: holds and renewals only in the devDebug builds, whose reader
 # services are the local demo (and only when the demo reader is signed in); the join form is filled with the device
 # in airplane mode and „Изпрати заявлението“ is never tapped.
-W34C_PARTS=" w34f_26 w34f_36x w34t_36x w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26 w34r_36x w34rn_36x w34rm_36x w34r_26 w34c_36x w34u_36x w34d_26 w34d_36x "
+W34C_PARTS=" w34x_36x w34f_26 w34f_36x w34t_36x w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26 w34r_36x w34rn_36x w34rm_36x w34r_26 w34c_36x w34u_36x w34d_26 w34d_36x "
 W20_PARTS="$W20_PARTS $W34C_PARTS"
 W34=$H_/w34c.py
 RNAME='Тихомир Демо Читател'
@@ -106,7 +106,57 @@ count_swipes() {
 swipes_n() { local i; for i in $(seq 1 $1); do a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 500; sleep 1; done; }
 SWIPE25="a input swipe \$((W/2)) \$((H*70/100)) \$((W/2)) \$((H*45/100)) 500"
 
+# ---------------------------------------------------------------- the membership card (stage 1, added to 1.2.54 in dd9c0a61)
+MEMBER_TRIED=0
+an_member() {  # $1 — config, $2 — yes: the ONE sign-in attempt of the part (dummy 1 / 000000; the bridge answers 503)
+  local C=$1 p1 p2 b
+  sec "M-$C. „Моето“ › „Читалището“ › „Членска карта“: the tile and the member sign-in screen$([ "${2:-no}" = yes ] && echo '; ONE sign-in attempt with the dummy number 1 / PIN 000000 (expected: „още не е включена“ — the bridge answers 503)')"
+  mark mem-$C
+  ready >/dev/null; tab my >/dev/null; sleep 2.5; top_of
+  bring_up '=Членска карта|=Membership card' 10 || { log "MEMBER-$C: no „Членска карта“ tile: $(texts 20 | cut -c1-300)"; return 1; }
+  log "MEMBER-$C tile: section „Читалището“ $(has 'text="(Читалището|The centre|Chitalishte)"' && echo shown || echo '?'); description [$(grep -oE 'text="(Вход с членски номер и ПИН|QR код и членски внос)[^"]*"' $OUT/ui.xml | head -1)]"
+  [ -n "$OWN_DIR" ] && { shot owner/$OWN_DIR/60-member-tile >/dev/null; log "OWNER $OWN_DIR/60-member-tile (screencap)"; }
+  rchk member-tile-$C
+  bring_up '=Членска карта|=Membership card' 4 || return 1
+  a input tap $P_FOUND; sleep 3.5; dump
+  log "MEMBER-$C sign-in screen: heading $(has 'Електронна членска карта' && echo SHOWN || echo ABSENT); fields $(xy --all class EditText | wc -l); $(texts 10 | cut -c1-300)"
+  shot anim/member-signin-$C >/dev/null
+  [ -n "$OWN_DIR" ] && { shot owner/$OWN_DIR/61-member-signin >/dev/null; log "OWNER $OWN_DIR/61-member-signin (screencap)"; }
+  rchk member-signin-$C
+  if [ "${2:-no}" = yes ] && [ "$MEMBER_TRIED" = 0 ]; then
+    MEMBER_TRIED=1
+    dump; p1=$(xy --all class EditText | sed -n 1p); p2=$(xy --all class EditText | sed -n 2p)
+    if [ -n "$p1" ] && [ -n "$p2" ]; then
+      a input tap $p1; sleep 1; a input text 1; sleep 1
+      a input tap $p2; sleep 1; a input text 000000; sleep 1; hide_ime; sleep 1
+      dump; b=$(xy text '=Вход|=Sign in' --last)
+      log "MEMBER-$C: the single attempt (number 1, PIN 000000) → „Вход“ @ ${b:-NOT FOUND}"
+      if [ -n "$b" ]; then
+        a input tap $b; sleep 8; dump
+        log "MEMBER-$C after the attempt: „…още не е включена…“ $(has 'още не е включена|not switched on|not available yet' && echo 'SHOWN (expected: bridge 503)' || echo ABSENT); „Грешен членски номер или ПИН“ $(has 'Грешен членски номер' && echo SHOWN || echo no); locked $(has 'Твърде много опити' && echo SHOWN || echo no); $(texts 12 | cut -c1-300)"
+        shot anim/member-attempt-$C >/dev/null
+      fi
+    else log "MEMBER-$C: the two fields not found — no attempt"; fi
+  fi
+  back 2; leave
+  log "MEMBER-$C: $(since_fatal mem-$C)"
+}
+
 # ---------------------------------------------------------------- B: dates (season scene, holidays, birthday)
+set_date34() {  # $1 — MMDDhhmmYYYY.ss in Europe/Sofia: set in UTC (run 1: on API 26 `date` with a local summer-time
+  # date — April…October — was refused and the device kept today's date)
+  local u
+  u=$(python3 -c "
+import sys, datetime
+from zoneinfo import ZoneInfo
+v = sys.argv[1]
+d = datetime.datetime(int(v[8:12]), int(v[0:2]), int(v[2:4]), int(v[4:6]), int(v[6:8]), int(v[13:15]), tzinfo=ZoneInfo('Europe/Sofia'))
+print(d.astimezone(datetime.timezone.utc).strftime('%m%d%H%M%Y.%S'))" "$1" 2>/dev/null)
+  [ -n "$u" ] || { set_date $1; return; }
+  a settings put global auto_time 0; a settings put global auto_time_zone 0
+  a date -u $u >/dev/null 2>&1; a am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; sleep 2
+  log "device date now: $(a date | tr -d '\r') (set as UTC $u for $1 Europe/Sofia)"
+}
 an_dates() {  # $1 — config, $2 — RM, $3 — kind (season | holiday | birthday), then MMDDhhmmYYYY.ss:label …
   local C=$1 RM=${2:-} K=$3 d L mb ml mt mr mbb sb n
   shift 3
@@ -116,7 +166,7 @@ an_dates() {  # $1 — config, $2 — RM, $3 — kind (season | holiday | birthd
   for d in "$@"; do
     t_ok "dates $d" || break
     L=${d#*:}
-    set_date ${d%%:*}; w29_sysdlg
+    set_date34 ${d%%:*}; w29_sysdlg
     a am force-stop $PKG; sleep 1
     n=$K-$L-$C
     W33_PICKS="3 5 7 9 11" OWN_PICK=${OWN_PICK_DATES:-at9} AN34_KEEP=1 an34 $n 20 "launch >/dev/null" "$RM" $(case $K in season) echo "0${SEASON_NO:-1}-season-$L";; holiday) echo "1-holiday-$L";; *) echo 2-birthday;; esac)
@@ -175,7 +225,7 @@ EOF
 }
 an_onturn() {  # 17 March (the other „На този ден“ day): it must still be there (control for the birthday hiding)
   local C=$1
-  w29_tz; set_date 031710002027.00; w29_sysdlg; ft_app_restart; sleep 3; tab home >/dev/null; sleep 2; top_of
+  w29_tz; set_date34 031710002027.00; w29_sysdlg; ft_app_restart; sleep 3; tab home >/dev/null; sleep 2; top_of
   local i; for i in 1 2 3; do dump; has 'На този ден|On this day' && break; a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 500; sleep 1.2; done
   log "ONTHISDAY 17.03.2027 ($C): „На този ден“ $(has 'На този ден|On this day' && echo 'SHOWN (expected)' || echo ABSENT)"
   ft_date_restore; ft_app_restart
@@ -454,6 +504,7 @@ part_w34f() {
   w30_cfg fn; DENS=$(dens)
   sec "N0. The wave 34 screens on a phone ($CAND, $(cfg_desc)); each screen turned to landscape and back"
   ROTCHK=1; OWN_DIR=""
+  t_ok member && an_member crawl $([ "$SDK" -ge 34 ] && echo yes || echo no)
   b34_set crawl ""
   t_ok dates && an_dates crawl "" season 041510002027.00:spring 070810002027.00:summer
   t_ok dates && an_dates crawl "" holiday 050610002027.00:gergyovden 110110002026.00:enlighteners
@@ -482,6 +533,7 @@ part_w34t() {
   a wm size 1600x2560; a wm density 320; sleep 4; rot 1; ft_app_restart; w30_cfg tablet-land
   DENS=$(dens); log "TABLET: $(cfg_desc)"
   ROTCHK=1; OWN_DIR=""
+  t_ok member && an_member tablet no
   b34_set tablet ""
   t_ok dates && an_dates tablet "" season 070810002027.00:summer
   t_ok dates && an_dates tablet "" birthday $BIRTHDAY34
@@ -498,7 +550,7 @@ an_nameday() {  # $1 — config, $2 — RM
   local C=$1 RM=${2:-} tb wb box l t r b l2 t2 r2 b2
   sec "R-nameday-$C. The device date → 4.01.2027 (Тихомир): „Моето“ — the geranium posy and „Честит имен ден, Тихомир!“ once; again (static); the next day — none"
   mark nd-$C
-  w29_tz; set_date $NAMEDAY_DATE; w29_sysdlg
+  w29_tz; set_date34 $NAMEDAY_DATE; w29_sysdlg
   ft_app_restart; tab home >/dev/null; sleep 3
   W33_PICKS="0.8 1.4 2.0" OWN_PICK=at1.4 an34 nameday-$C 9 "a input tap \$(python3 \$H_/find.py \$OUT/ui.xml --tab '=My library|=Моето' '=More|=Още')" "$RM" 50-nameday-geranium
   dump; shot anim/nameday-$C-screen >/dev/null
@@ -514,7 +566,7 @@ an_nameday() {  # $1 — config, $2 — RM
   an34 nameday-restart-$C 7 "a input tap \$(python3 \$H_/find.py \$OUT/ui.xml --tab '=My library|=Моето' '=More|=Още')" "$RM" "" "$box"
   log "NAMEDAY-$C celebrations store: $(a "run-as $PKG sh -c 'cat files/datastore/*.preferences_pb' 2>/dev/null || cat /data/data/$PKG/files/datastore/*.preferences_pb" 2>/dev/null | tr -c '[:print:]' ' ' | grep -oE 'nameday:[0-9-]+' | sort -u | tr '\n' ' ')"
   rchk nameday-$C
-  set_date $NAMEDAY_NEXT; w29_sysdlg; ft_app_restart; tab my >/dev/null; sleep 3; dump
+  set_date34 $NAMEDAY_NEXT; w29_sysdlg; ft_app_restart; tab my >/dev/null; sleep 3; dump
   log "NAMEDAY-$C 5.01: greeting $(has "$RX_NAMEDAY" && echo 'SHOWN (unexpected)' || echo 'none (expected)')"
   ft_date_restore; ft_app_restart; tab my >/dev/null; sleep 3; dump
   log "NAMEDAY-$C today ($(a "date '+%d.%m.%Y'" | tr -d '\r')): greeting $(has "$RX_NAMEDAY" && echo 'SHOWN (unexpected)' || echo 'none (expected)')"
@@ -533,38 +585,36 @@ an_streak() {  # $1 — config, $2 — RM
     W33_PICKS="0.8 1.4 2.0 2.8" OWN_PICK=at2.0 an34 kandilo-$C 8 "$SWIPE25" "$RM" 51-streak-kandilo
     rchk streak-$C
   fi
-  if [ $C = light ] || [ $C = rot ] || [ $C = reduced ]; then
-    dflag on demo-nostreak
-    ft_app_restart; tab my >/dev/null; sleep 3
-    a input swipe $((W/2)) $((H*30/100)) $((W/2)) $((H*72/100)) 1500; sleep 5; top_of
-    count_swipes "$L_STREAK" 10
-    dump; log "STREAK-$C with no book returned in the last 21 days: streak line $([ $SW_N = 255 ] && echo 'none (expected)' || echo "SHOWN (unexpected): $(grep -oE "text=\"[0-9]+ ($RX_STREAK)\"" $OUT/ui.xml | head -1)"); reading card $(has 'Моето четене|My reading' && echo present || echo '?')"
-    shot anim/nostreak-$C >/dev/null
-    dflag off demo-nostreak; ft_app_restart
-  fi
   log "STREAK-$C: $(since_fatal st-$C)"
 }
-an_tree() {  # $1 — config, $2 — RM: the year story to the tree slide; back one; the forward tap recorded
-  local C=$1 RM=${2:-} k st=""
+year_open() {  # the year story opened from „Моето“ → 0
+  local k
+  ready >/dev/null; tab my >/dev/null; sleep 2; top_of
+  year_card_find || return 1
+  tap text "$L_YEAR" >/dev/null
+  for k in $(seq 1 20); do sleep 1; dump && has 'Затвори|Слайд' && return 0; done
+  return 1
+}
+year_close() { local i; for i in 1 2 3; do dump; has 'Слайд [0-9]+ от|Затвори' || return 0; back 2; done; }
+an_tree() {  # $1 — config, $2 — RM: the taps to the tree slide counted; the story opened again and the last tap recorded
+  local C=$1 RM=${2:-} k n=0 st=""
   sec "R-tree-$C. „Моята читателска година“: the reading tree slide (one leaf per book)"
   mark tree-$C
-  ready >/dev/null; tab my >/dev/null; sleep 2; top_of
-  year_card_find || { log "TREE-$C: no year card"; return 1; }
-  tap text "$L_YEAR" >/dev/null
-  for k in $(seq 1 20); do sleep 1; dump && has 'Затвори|Слайд' && break; done
-  for k in $(seq 1 14); do
+  year_open || { log "TREE-$C: no year story"; return 1; }
+  for k in $(seq 0 14); do
     dump
-    [ "$(python3 $W34 onscreen $OUT/ui.xml $W $H 'Читателското ти дръвче' | cut -d' ' -f1)" = yes ] && { st=tree; break; }
+    [ "$(python3 $W34 onscreen $OUT/ui.xml $W $H 'Читателското ти дръвче' | cut -d' ' -f1)" = yes ] && { st=tree; n=$k; break; }
     a input tap $((W*88/100)) $((H/2)); sleep 1.5
   done
-  log "TREE-$C: the tree slide after $k taps: ${st:-NOT FOUND}; [$(grep -oE 'text="[0-9]+ листа?"' $OUT/ui.xml | head -1)]"
-  if [ "$st" = tree ]; then
-    a input tap $((W*10/100)) $((H/2)); sleep 1.5
+  log "TREE-$C: the tree slide after $n taps: ${st:-NOT FOUND}; [$(grep -oE '(text|content-desc)="[^"]*[0-9]+ листа?[^"]{0,40}' $OUT/ui.xml | head -1)]"
+  year_close
+  if [ "$st" = tree ] && [ $n -gt 0 ] && year_open; then
+    for k in $(seq 1 $((n - 1))); do a input tap $((W*88/100)) $((H/2)); sleep 1.5; done
     W33_PICKS="0.8 1.5 2.5 3.5" OWN_PICK=at3.5 an34 tree-$C 9 "a input tap $((W*88/100)) $((H/2))" "$RM" 52-reading-tree
-    dump; log "TREE-$C after: on the screen $(python3 $W34 onscreen $OUT/ui.xml $W $H 'Читателското ти дръвче'); $(grep -oE 'text="[0-9]+ листа?"' $OUT/ui.xml | head -1)"
+    dump; log "TREE-$C after: on the screen $(python3 $W34 onscreen $OUT/ui.xml $W $H 'Читателското ти дръвче'); $(grep -oE '(text|content-desc)="[^"]*[0-9]+ листа?[^"]{0,40}' $OUT/ui.xml | head -1)"
     rchk tree-$C
+    year_close
   fi
-  back 2; sleep 1; dump; has 'Затвори' && back 2
   leave
 }
 hold_book() {  # → a book page with „Заяви книгата“ open (P_FOUND), or 1
@@ -652,8 +702,19 @@ part_w34r() {
   case $C in light) OWN_ONLY="$OWN_LIGHT";; night) OWN_ONLY="$OWN_NIGHT";; esac
   [ $C = rot ] && ROTCHK=1
   w34_cfg $([ $C = rot ] && echo light || echo $C)
+  if [ $C != night ] && t_ok nostreak; then
+    sec "R-nostreak-$C. A reader with no book returned in the last 21 days (flag before the first sign-in): no streak line, no flame"
+    dflag on demo-nostreak
+    w33_signin ns-$C no
+    ready >/dev/null; tab my >/dev/null; sleep 3; top_of
+    count_swipes "$L_STREAK" 10
+    dump; log "STREAK-$C no-streak reader: streak line $([ $SW_N = 255 ] && echo 'none (expected)' || echo "SHOWN (unexpected): $(grep -oE "text=\"[0-9]+ ($RX_STREAK)\"" $OUT/ui.xml | head -1)"); reading card $(has 'Моето четене|My reading' && echo present || echo '?')"
+    shot anim/nostreak-$C >/dev/null
+    w33_fresh; w34_cfg $([ $C = rot ] && echo light || echo $C)
+  fi
   sec "R0-$C. The demo reader's wave 34 animations ($CAND, $(cfg_desc))"
   w33_signin r-$C no || { log "R0-$C: sign-in FAILED"; }
+  [ $C = light ] || [ $C = rot ] && t_ok member && an_member $C no
   r34_set $C "$RM"
   ROTCHK=0
   if [ -n "$C2" ] && t_ok "$C2"; then
@@ -873,10 +934,32 @@ part_w34d() {
   w30_end
 }
 
+# ---------------------------------------------------------------- control: a cold start after a date jump, 1.2.53 against 1.2.54
+part_w34x() {
+  local L apk ref
+  helper_install
+  a am force-stop $PKG
+  anims 1; mark w30c
+  w30_cfg x; DENS=$(dens)
+  for L in base new; do
+    case $L in base) apk=app-base.apk; ref=apk-base-ref.txt;; *) apk=app.apk; ref=apk-ref.txt;; esac
+    sec "X-$L. $(cut -c1-60 $ref): a cold start recorded after the device date is moved (run 1: on 1.2.54 a frame of Начало, then the splash again, then Начало — is it the same on 1.2.53?)"
+    inst $apk x-$L $ref || continue
+    CAND=$(cut -d' ' -f1 $ref)
+    launch >/dev/null; sleep 8; dismiss; ready >/dev/null; dims
+    tab catalog >/dev/null; waitfor "$RX_RESULTS" 120 >/dev/null; tab home >/dev/null; sleep 3
+    an_dates $L "" season 121810002026.00:winter 070810002027.00:summer
+    W33_PICKS="3 5 7 9" an34 nodate-$L 16 "a am force-stop $PKG; sleep 1; launch >/dev/null" ""
+  done
+  grep -E '^MOTION |^SCENE |^DATE ' $SUM | cut -c1-400 > $OUT/x-summary.txt
+  w30_end
+}
+
 part_w34c_all() {
   case "$W34C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
   case $PART in
+    w34x*) part_w34x;;
     w34f*) part_w34f;;
     w34t*) part_w34t;;
     w34b*) part_w34b;;

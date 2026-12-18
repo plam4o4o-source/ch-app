@@ -1,5 +1,6 @@
-TEMPORARY check on debug/w30-check of the 1.2.54 candidate 49cb38b1 (wave34/integ) against release 1.2.53 (main
-0fe631d4). Built as prodRelease (minified) x86_64 with a throwaway key, package org.chyavorec.app, versionCode 2001400
+TEMPORARY check on debug/w30-check of the 1.2.54 candidate (wave34/integ) against release 1.2.53 (main 0fe631d4). Run 1
+(50380980440) tested 49cb38b1; run 2 tests dd9c0a61 (the same plus the membership card, stage 1) for A, C, D, the reader
+parts, w34bl_26 and the control w34x_36x — the guest B parts on API 36 are from run 1 (no animation changed since). Built as prodRelease (minified) x86_64 with a throwaway key, package org.chyavorec.app, versionCode 2001400
 (1.2.53: 2001300, the same key). Reader parts: devDebug (org.chyavorec.app.dev) with `w34-devstamp.py` — test only, the
 reader services are the local demo: the demo reader is renamed „Тихомир Демо Читател“ (the stock „Демо Читател“ has no
 name day; Тихомир — 4 January), no FLAG_SECURE (the emulator recorder blacks out secure windows); devstamp also confirms
@@ -42,4 +43,9 @@ curated set): `shots/owner/phone-light/` (w34bl_36x, w34r_36x), `shots/owner/pho
 - D `w34u_36x` — 1.2.53 (release) with bells, „Искам да прочета“ and Шевица, `adb install -r` of 1.2.54, the first
   launch recorded, data after it. `w34d_26` / `w34d_36x` — devDebug 1.2.53 with the demo reader signed in → 1.2.54:
   „Моето“ on the real date (no name day greeting expected), the data, then the name day on 4.01.2027 (once).
+- M (run 2) — „Моето“ › „Читалището“ › „Членска карта“: the tile and the member sign-in screen in every crawl (with
+  rotation) and the owner shots (`60-member-tile`, `61-member-signin`, devstamp build — the release build's screens are
+  FLAG_SECURE); ONE sign-in attempt in the whole run, in `w34f_36x`, with the dummy number 1 / PIN 000000 (the bridge on
+  chyavorec.org answers 503 → „Електронната членска карта още не е включена“ expected).
+- X `w34x_36x` (run 2) — control: a cold start after the device date is moved, 1.2.53 against 1.2.54, recorded.
 - E — `size/apk-delta.txt` (publish step): the two release builds by group; without lib/x86_64 = the shipped ABIs.

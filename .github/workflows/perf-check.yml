@@ -1,5 +1,6 @@
 name: Emulator check of the 1.2.54 candidate (temporary)
-# TEMPORARY (branch debug/w30-check): emulator check of the 1.2.54 release candidate 49cb38b1 (wave34/integ) against
+# TEMPORARY (branch debug/w30-check): emulator check of the 1.2.54 release candidate dd9c0a61 (wave34/integ; run 1:
+# 49cb38b1, before the membership card was added) against
 # release 1.2.53 (main 0fe631d4). No app code is changed (the dev builds carry a test-only patch of the demo data).
 # (Earlier runs of this branch: 1.2.49 / 1.2.50 → emulator-results/v149-150check, the 1.2.50 final → v150final,
 # 1.2.51 → v151check, 1.2.53 → v153check.)
@@ -25,7 +26,7 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 49cb38b1c8332bed09471fdb23bcdc0f949246f9
+  NEW_REF: dd9c0a61b5287c546c4fae731c50e6f7d4d03e5c
   BASE_REF: 0fe631d4a313a13a38ac0779530cb0625ca40272
   VN_NEW: "1.2.54"
   VC_NEW: "2001400"

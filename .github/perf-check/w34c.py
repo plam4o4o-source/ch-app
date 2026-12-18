@@ -99,7 +99,9 @@ def cmd_motion(tmp, tap_s, pick, prefix, sheetdir, mode=''):
         else:
             boxinfo = f"; in the box {os.environ['W34_BOX']}: NO change"
     t0 = w33c._at(times, tap - 0.1)
-    moving = [i for i in range(t0 + 1, len(g)) if ch[i] > 6]
+    # run 2: a few pixels (a ripple, the status bar clock) right after the tap started the motion and the
+    # software-rendered emulator answered only 1–3 s later — the motion starts with ≥ 60 changed px now
+    moving = [i for i in range(t0 + 1, len(g)) if ch[i] > 60]
     step2 = max(1, int(round(0.5 / max(1e-3, (times[-1] - times[0]) / max(1, len(times) - 1)))))
     if not moving:
         print(f"{tag}: NO CHANGE after the tap (max {max(ch[t0 + 1:] or [0])} px){boxinfo}")
@@ -107,7 +109,7 @@ def cmd_motion(tmp, tap_s, pick, prefix, sheetdir, mode=''):
         keep = sorted(set(range(0, len(fs), step2)) | {len(fs) - 1})
         _sheet([os.path.join(tmp, fs[i]) for i in keep], [f'{times[i] - tap:+.2f}s' for i in keep], os.path.join(sheetdir, f'{prefix}.jpg'))
         return
-    gap = float(os.environ.get('W33_GAP', '1.2'))
+    gap = float(os.environ.get('W33_GAP', '2.0'))
     seg = [moving[0]]
     for i in moving[1:]:
         if times[i] - times[seg[-1]] <= gap and times[i] - times[seg[0]] <= 8.0:
