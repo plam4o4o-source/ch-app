@@ -45,7 +45,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -67,7 +66,6 @@ import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.LottieSpec
-import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.ErrorView
@@ -91,7 +89,6 @@ import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Intents
 import org.chyavorec.domain.model.SiteDocument
-import kotlinx.coroutines.delay
 import kotlin.math.min
 
 /** Колко време свален файл остава в кеша — „Старият вестник“ се чете офлайн и след месеци. */
@@ -221,12 +218,6 @@ fun NewspaperReaderScreen(url: String, title: String, subtitle: String, onBack: 
     val share = rememberShareImageState()
     val screenReader = rememberIsTouchExplorationEnabled()
     val lowRam = remember { context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true }
-    // Пресата отпечатва листа веднъж при отваряне — и когато статията е в кеша (иначе не би се видяла).
-    // С TalkBack и при намалено движение — направо статията.
-    val reduced = rememberReducedMotion()
-    var pressed by rememberSaveable { mutableStateOf(false) }
-    val intro = !pressed && !reduced && !screenReader
-    if (intro) LaunchedEffect(Unit) { delay(PRESS_INTRO_MAX_MS); pressed = true }
 
     val openExternal: () -> Unit = {
         val f = vm.file
@@ -248,13 +239,12 @@ fun NewspaperReaderScreen(url: String, title: String, subtitle: String, onBack: 
     ) { padding ->
         ShareImageHost(share)
         Box(Modifier.padding(padding).fillMaxSize()) {
-            val s = state
-            // Едно и също място за листа при сваляне и при отпечатването след него — пресата не започва отначало.
-            val sheet = s is ReaderState.Loading || (s is ReaderState.Ready && intro)
-            when {
-                sheet -> LoadingSheet(if (s is ReaderState.Loading) s.progress else 1f, onPressed = { pressed = true })
-                s is ReaderState.Failed -> ProblemSheet(s.reason, onRetry = vm::retry, onOpenExternal = { openLink(url) })
-                s is ReaderState.Ready -> {
+            // Пресата е само докато статията наистина се сваля: готова (и от кеша) — показва се веднага,
+            // без да чака анимацията (ако свърши по средата ѝ — направо статията).
+            when (val s = state) {
+                is ReaderState.Loading -> LoadingSheet(s.progress)
+                is ReaderState.Failed -> ProblemSheet(s.reason, onRetry = vm::retry, onOpenExternal = { openLink(url) })
+                is ReaderState.Ready -> {
                     val count = s.pageCount
                     val safeIndex = index.coerceIn(0, count - 1)
                     BoxWithConstraints(Modifier.fillMaxSize()) {
@@ -287,21 +277,19 @@ fun NewspaperReaderScreen(url: String, title: String, subtitle: String, onBack: 
     }
 }
 
-/** Най-много толкова чака отпечатването на вече готова статия (пресата трае 1,1 s; ако файлът ѝ се бави — не повече). */
-internal const val PRESS_INTRO_MAX_MS = 1600L
-
 /**
  * Листът, докато статията се сваля: печатната преса притиска листа и той се изплъзва
  * ([LottieSpec.NEWSPAPER_PRESS] — веднъж, после остава отпечатаният лист; украса — надписът под нея
- * казва какво става). [onPressed] — когато пресата свърши. [stillProgress] — точно този кадър (снимките).
+ * казва какво става). Изчезва, щом статията е готова — дори по средата на анимацията. [stillProgress] —
+ * точно този кадър (снимките).
  */
 @Composable
-internal fun LoadingSheet(progress: Float?, onPressed: () -> Unit = {}, stillProgress: Float? = null) {
+internal fun LoadingSheet(progress: Float?, stillProgress: Float? = null) {
     val dark = LocalExtendedColors.current.isDark
     Box(Modifier.fillMaxSize().background(if (dark) PaperColors.DeskDark else PaperColors.Desk), contentAlignment = Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.padding(32.dp)) {
             AppLottie(
-                LottieSpec.NEWSPAPER_PRESS, Modifier.size(PressWidth, PressWidth * 3 / 4), onComplete = onPressed, stillProgress = stillProgress,
+                LottieSpec.NEWSPAPER_PRESS, Modifier.size(PressWidth, PressWidth * 3 / 4), stillProgress = stillProgress,
                 fallback = { StitchInOrnament(StitchCharts.rosette(6), Modifier.size(72.dp)) },
             )
             Spacer(Modifier.size(16.dp))
