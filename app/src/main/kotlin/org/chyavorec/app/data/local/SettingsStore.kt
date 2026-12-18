@@ -158,6 +158,7 @@ class SettingsStore(private val context: Context) {
         val digestShown = stringPreferencesKey("digest_shown")
         val tomorrowReminder = booleanPreferencesKey("tomorrow_reminder")
         val tomorrowReminded = stringSetPreferencesKey("tomorrow_reminded")
+        val cardIssueShown = booleanPreferencesKey("card_issue_shown")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -429,6 +430,34 @@ class SettingsStore(private val context: Context) {
     suspend fun keptDiaryOwner(): String? = context.dataStore.data.first()[Keys.keptDiaryOwner]
     suspend fun setKeptDiaryOwner(owner: String?) = context.dataStore.edit {
         if (owner == null) it.remove(Keys.keptDiaryOwner) else it[Keys.keptDiaryOwner] = owner
+    }
+
+    /**
+     * „Картата се издава“ (анимацията при първия вход с читателски номер): `true` само при първото
+     * извикване на телефона — то записва ключа, всяко следващо (и след изход) връща `false`.
+     */
+    suspend fun claimCardIssue(): Boolean {
+        var first = false
+        context.dataStore.edit {
+            first = it[Keys.cardIssueShown] == null
+            it[Keys.cardIssueShown] = true
+        }
+        return first
+    }
+
+    /** Тестовете: като на нов телефон — анимацията още не е показвана. */
+    internal suspend fun forgetCardIssue() { context.dataStore.edit { it.remove(Keys.cardIssueShown) } }
+
+    /**
+     * Надграждане от версия без анимацията: читателят вече е влизал ([signedIn] — сесия сега, или
+     * следа от по-ранен вход: запазен вход в мениджъра на пароли, оставен дневник) — анимацията
+     * не му се показва и при следващ вход. Без следа — нищо (първият вход тепърва предстои).
+     */
+    suspend fun markCardIssueSeenIfReturning(signedIn: Boolean) {
+        context.dataStore.edit {
+            if (it[Keys.cardIssueShown] != null) return@edit
+            if (signedIn || it[Keys.passwordManagerUsed] == true || it[Keys.keptDiaryOwner] != null) it[Keys.cardIssueShown] = true
+        }
     }
 
     /** Еднократно: старите отговори на моста са изтрити от HTTP кеша (преди него нямаше `no-store`). */

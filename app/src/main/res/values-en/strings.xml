@@ -114,6 +114,7 @@
     <string name="card_barcode_desc">Barcode for card %1$s</string>
     <string name="card_flip">Flip the card</string>
     <string name="card_flip_hint">Tap the card to see the number in large print</string>
+    <string name="card_issue_cd">Your library card has been issued</string>
     <string name="card_library_line">LIBRARY CARD</string>
     <string name="card_login_instead">Sign in as a reader</string>
     <string name="card_name_label">Name (optional)</string>

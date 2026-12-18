@@ -114,6 +114,7 @@
     <string name="card_barcode_desc">Баркод на карта %1$s</string>
     <string name="card_flip">Обърни картата</string>
     <string name="card_flip_hint">Докосни картата, за да видиш номера едро</string>
+    <string name="card_issue_cd">Читателската ти карта е издадена</string>
     <string name="card_library_line">ЧИТАТЕЛСКА КАРТА</string>
     <string name="card_login_instead">Вход с читателски данни</string>
     <string name="card_name_label">Име (по желание)</string>

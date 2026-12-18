@@ -12,7 +12,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -117,6 +119,11 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
     val touchExploration = rememberIsTouchExplorationEnabled()
     val keyboard = LocalSoftwareKeyboardController.current
     val scroll = rememberScrollState()
+    // Първият вход на телефона: картата първо „се издава“ (чекмеджето, печатът с логото) — веднъж
+    // завинаги (SettingsStore.claimCardIssue). Без анимации и с TalkBack — не (входът е веднага).
+    var introFinished by remember { mutableStateOf(false) }
+    val intro = ui.success && ui.firstIssue && !introFinished && CardIssue.navigationDelayMs(reduced, touchExploration) > 0
+    val introEnded = remember { CompletableDeferred<Unit>() }
     LaunchedEffect(ui.success) {
         if (ui.success) {
             haptic.performHapticFeedback(HapticFeedbackType.Confirm)
@@ -128,6 +135,10 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
                     // Картата трябва да се вижда: клавиатурата се скрива, а формата се връща най-горе.
                     keyboard?.hide()
                     launch { scroll.animateScrollTo(0, AppMotion.defaultSpatial()) }
+                    if (ui.firstIssue) {
+                        withTimeoutOrNull(CardIssue.INTRO_TIMEOUT_MS) { introEnded.await() }
+                        introFinished = true
+                    }
                     delay(wait)
                 }
             }
@@ -161,7 +172,10 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
             DemoBanner(vm.isDemo)
             // Картата, която читателят ще има в телефона — както на „Моето“ (прелита оттам).
             // Докато се пише (клавиатурата е отворена) — наклонът застива: без сензор над формата.
-            SampleCardPreview(Modifier.padding(top = 4.dp, bottom = 6.dp), issued = ui.success, tiltPaused = WindowInsets.isImeVisible)
+            SampleCardPreview(
+                Modifier.padding(top = 4.dp, bottom = 6.dp), issued = ui.success && !intro, tiltPaused = WindowInsets.isImeVisible,
+                intro = intro, onIntroDone = { introEnded.complete(Unit) },
+            )
             Text(stringResource(R.string.login_heading), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
             val status = capsStatus
             val c = (status as? CapabilitiesStatus.Known)?.caps

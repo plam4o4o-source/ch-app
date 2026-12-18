@@ -99,6 +99,18 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** Фолклорните състави: фигури от шевица на хоро и ноти. */
     FOLK_MUSIC(R.raw.lottie_ensembles_folk_music),
+
+    /** Печатът „Върната“: ударът, вълничката и капките мастило (в цвета на печата — ReturnSeal). */
+    RETURN_STAMP(R.raw.lottie_loans_return_stamp),
+
+    /** Срокът наближава (≤ 3 дни): пясъкът в часовника тече (DueHourglass). */
+    HOURGLASS_RUNNING(R.raw.lottie_loans_hourglass_running),
+
+    /** Срокът изтече: пясъчният часовник се обръща и трепва (DueHourglass). */
+    HOURGLASS_OVERDUE(R.raw.lottie_loans_hourglass_overdue),
+
+    /** Първият вход: картата излиза от чекмеджето на каталога и логото се отпечатва (SampleCardPreview). */
+    CARD_ISSUE(R.raw.lottie_loans_card_issue),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */

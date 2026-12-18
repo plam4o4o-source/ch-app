@@ -120,6 +120,8 @@ class AccountViewModel(private val c: AppContainer) : ViewModel() {
     fun logout(keepDiary: Boolean = false) = viewModelScope.launch {
         c.signOut(keepDiary)
         c.settings.clearPersonal()
+        // Изход — значи е имало вход: „картата се издава“ няма да се покаже при следващия.
+        runCatching { c.settings.markCardIssueSeenIfReturning(signedIn = true) }
         _loadError.value = null
     }
 
@@ -162,6 +164,8 @@ data class LoginUi(
     val lockedUntilMillis: Long = 0,
     /** Колко опита остават до блокиране — след всеки неуспешен (без неуспешни — `null`, без предупреждение). */
     val attemptsLeft: Int? = null,
+    /** Първият успешен вход на телефона — картата „се издава“ (CARD_ISSUE), веднъж завинаги. */
+    val firstIssue: Boolean = false,
 )
 
 class LoginViewModel(private val c: AppContainer) : ViewModel() {
@@ -326,7 +330,8 @@ class LoginViewModel(private val c: AppContainer) : ViewModel() {
             when (val r = c.authRepository.login(cardNumber, pwd, s.remember)) {
                 is Outcome.Success -> {
                     saveOffer = offer
-                    _ui.update { it.copy(submitting = false, success = true, attemptsLeft = null) }
+                    val first = runCatching { c.settings.claimCardIssue() }.getOrDefault(false)
+                    _ui.update { it.copy(submitting = false, success = true, attemptsLeft = null, firstIssue = first) }
                 }
                 is Outcome.Failure -> _ui.update {
                     // Запазеният ПИН не е минал (напр. сменен): новият, въведен на ръка, може да го замени.
