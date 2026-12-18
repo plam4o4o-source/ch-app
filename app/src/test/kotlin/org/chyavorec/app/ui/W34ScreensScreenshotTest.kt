@@ -139,7 +139,7 @@ class W34ScreensScreenshotTest {
         }
     }
 
-    /** Венецът за 0…5 верни от 5 — кадърът, на който спира (листата растат, при 4 и 5 — златото). */
+    /** Венецът за 0…5 верни от 5 — кадърът, на който спира (листата растат, при 5 от 5 — златото). */
     @Config(qualifiers = "bg-w760dp-h560dp-xhdpi")
     @Test fun wreathByScore() {
         compose.setContent {
