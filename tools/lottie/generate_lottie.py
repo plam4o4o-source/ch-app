@@ -542,19 +542,22 @@ def page_flip():
     c.layer("paper", [group("left", [page_shape(True), fill("paper")]), group("right", [page_shape(), fill("paper")])], parent=rig)
     c.layer("accent", [group("left", [page_shape(True), stroke("accent", 3.5)]), group("right", [page_shape(), stroke("accent", 3.5)])],
             parent=rig)
-    c.layer("muted", [group("text", lines(True) + lines() + [stroke("muted", 2.6, 80)])], parent=rig)
 
     # Прелистваните страници: обръщат се около гръбчето (мащаб по x от 100 до −100), леко
-    # повдигнати в средата. Хартията, контурът и редовете — в слоевете на ролите си, закачени за
+    # повдигнати в средата. Хартията, позлатата и контурът — в слоевете на ролите си, закачени за
     # един невидим слой с движението; по-късната страница е над по-ранната.
     for i in range(3):
         t0 = 12 + 15 * i
         turn = c.rig(Comp.ks(p=(sp, 50), a=(sp, 50),
-                             s=anim((t0, [100, 100, 100], "in"), (t0 + 10, [0, 106, 100], "out"), (t0 + 20, [-100, 100, 100]))))
+                             s=anim((t0, [100, 100, 100], "in"), (t0 + 7, [55, 108, 100], "lin"), (t0 + 13, [-55, 108, 100], "out"),
+                                    (t0 + 20, [-100, 100, 100]))))
         c.layers[-1]["parent"] = rig
         c.layer("paper", [group("p%d" % i, [page_shape(), fill("paper")])], parent=turn)
+        # Докато се обръща, страницата е леко позлатена — иначе на светло не се различава от другите.
+        c.layer("accent", [group("p%d" % i, [page_shape(), fill("accent", anim((t0, 0, "out"), (t0 + 10, 26), (t0 + 20, 0)))])], parent=turn)
         c.layer("accent", [group("p%d" % i, [page_shape(), stroke("accent", 3.5)])], parent=turn)
-        c.layer("muted", [group("p%d" % i, lines() + [stroke("muted", 2.6, 80)])], parent=turn)
+    # Редовете — над страниците: при обръщането „текстът“ остава на мястото си.
+    c.layer("muted", [group("text", lines(True) + lines() + [stroke("muted", 2.6, 80)])], parent=rig)
     c.layer("ink", [group("stitch", [rhomb(sp, 16, 5.5, 4.5), fill("ink")], pop(64, (sp, 16), dur=12))], parent=rig)
     c.layer("accent", [group("spine", [path([(sp, 30), (sp, 78)]), stroke("accent", 2.5, 70)])], parent=rig)
     return c

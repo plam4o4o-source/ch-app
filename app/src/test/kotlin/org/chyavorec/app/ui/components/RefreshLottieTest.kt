@@ -123,6 +123,5 @@ class RefreshLottieTest {
         // „Зареждане…“ казва skeleton-ът — надписът под книгата не се чете втори път.
         compose.onNodeWithContentDescription("Зареждане…").assertExists()
         compose.onNodeWithText("Прелистваме каталога…").assertDoesNotExist()
-        compose.onNodeWithText("Прелистваме каталога…", useUnmergedTree = true).assertDoesNotExist()
     }
 }

@@ -38,6 +38,7 @@ import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlin.math.roundToInt
@@ -148,9 +149,17 @@ fun StitchRefreshIndicator(
         outlasted = true
     }
     // Осморъката: след изиграните пъти, ако файлът не се прочете, и при опресняване, започнало
-    // преди анимацията да е прочетена. (При първото дърпане тя идва след кадър-два — дотогава
-    // бродираното е едва няколко бода, затова не се показва осморъка, която веднага да изчезне.)
-    val rosette = outlasted || result?.isFailure == true || (composition == null && isRefreshing)
+    // преди анимацията да е прочетена, ако четенето се бави. (Обикновено тя идва след кадър-два —
+    // не се показва осморъка, която веднага да изчезне.)
+    var slow by remember { mutableStateOf(false) }
+    LaunchedEffect(isRefreshing, composition != null) {
+        slow = false
+        if (isRefreshing && composition == null) {
+            delay(REFRESH_LOAD_WAIT_MS)
+            slow = true
+        }
+    }
+    val rosette = outlasted || result?.isFailure == true || (composition == null && isRefreshing && slow)
 
     val run: State<Float>? = if (isRefreshing && !reduced && rosette) {
         rememberInfiniteTransition(label = "thread-run").animateFloat(
@@ -227,6 +236,9 @@ internal val RefreshRowWidth = 36.dp
  * 45 от 90): до тук стига дърпането, нататък е конецът при опресняване.
  */
 internal const val REFRESH_STITCHED = 0.5f
+
+/** Колко чака опресняването прочитането на редицата, преди да покаже осморъката. */
+private const val REFRESH_LOAD_WAIT_MS = 250L
 
 /** Цялата анимация на редицата (бродирането + едно минаване на конеца), ms. */
 internal const val REFRESH_ROW_MS = 1500
