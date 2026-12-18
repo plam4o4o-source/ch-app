@@ -48,6 +48,7 @@ import com.airbnb.lottie.LottieComposition
 import com.airbnb.lottie.LottieCompositionFactory
 import com.airbnb.lottie.LottieProperty
 import com.airbnb.lottie.compose.LottieAnimation
+import com.airbnb.lottie.compose.LottieClipSpec
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.LottieDynamicProperties
 import com.airbnb.lottie.compose.LottieDynamicProperty
@@ -170,6 +171,15 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** … и угасва (светла тема). */
     READING_LAMP_OFF(R.raw.lottie_settings_reading_lamp_off),
+
+    /** Именният ден на читателя в „Моето“: китка здравец, вързана с панделка (NameDayGreeting). */
+    NAME_DAY_GERANIUM(R.raw.lottie_reader_name_day_geranium),
+
+    /** Серията на четене: пламъкът на кандилото расте на степени — маркерите flame_1 … flame_4 (ReadingFlame). */
+    READING_KANDILO(R.raw.lottie_reader_reading_kandilo),
+
+    /** „Моята година“: дръвчето — по листо за книга; маркерите leaf_first / leaf_last (ReadingTree). */
+    READING_TREE(R.raw.lottie_reader_reading_tree),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */
@@ -312,6 +322,8 @@ private const val FALLBACK_DELAY_MS = 250L
  *   досегашната икона/илюстрация).
  * - Декоративна по подразбиране (без семантика); с [contentDescription] — изображение с име.
  * - [stillProgress] — точно този кадър без изиграване (снимките в тестовете).
+ * - [endProgress] — изиграва се само до този кадър и спира в него (и при намалено движение е той):
+ *   една рисунка за няколко степени (напр. пламъкът на кандилото). `null` — до края.
  *
  * Дай ѝ размер в [modifier] — рисува се вписана в него.
  */
@@ -327,9 +339,10 @@ fun AppLottie(
     onComplete: (() -> Unit)? = null,
     stillProgress: Float? = null,
     fallback: @Composable () -> Unit = {},
+    endProgress: Float? = null,
 ) = LottieView(
-    spec.res, spec.cacheKey, spec.restProgress, modifier, play, paused, iterations, colors, contentDescription, onComplete,
-    stillProgress, fallback,
+    spec.res, spec.cacheKey, endProgress?.coerceIn(0f, 1f) ?: spec.restProgress, modifier, play, paused, iterations, colors,
+    contentDescription, onComplete, stillProgress, fallback,
 )
 
 /** [AppLottie] за произволен raw ресурс — само за тестовете (напр. непрочитаем файл → [fallback]). */
@@ -375,13 +388,15 @@ internal fun LottieView(
     val canPlay = still == null && !done && composition != null && !paused && visible && lifecycle.isAtLeast(Lifecycle.State.STARTED)
     LaunchedEffect(composition, play, canPlay) {
         if (!canPlay || composition == null) return@LaunchedEffect
-        val resume = started.key == play && animatable.progress < 1f
+        val resume = started.key == play && animatable.progress < restProgress
         started.key = play
         begun = true
         animatable.animate(
             composition,
             iteration = if (resume) animatable.iteration else 1,
             iterations = iterations.coerceIn(1, MAX_ITERATIONS),
+            // Кадърът в покой преди края (една от степените) — изиграва се само дотам.
+            clipSpec = if (restProgress < 1f) LottieClipSpec.Progress(0f, restProgress) else null,
             initialProgress = if (resume) animatable.progress else 0f,
         )
         done = true

@@ -1419,6 +1419,169 @@ def reading_lamp_off():
     return _reading_lamp("reading_lamp_off", False)
 
 
+# ---- Вълна 34 „reader“: именният ден на читателя, серията на четене, читателското дръвче ----
+
+def _grow(t0, pivot, dur=12, peak=118):
+    """Като pop(), но само с мащаба (от 0 и без това не се вижда) — по-малък файл."""
+    return tr(p=pivot, a=pivot, s=anim((t0, [0, 0], "out"), (t0 + dur * 0.6, [peak, peak]), (t0 + dur, [100, 100])))
+
+
+def name_day_geranium():
+    """Именният ден на читателя („Моето“): китка здравец — три стръка израстват, кръглите листа
+    се разтварят, цветовете (червени, с бяло сърце) изскачат един след друг, а накрая лентата се
+    завързва на панделка и краищата ѝ се развиват надолу. 1,4 s."""
+    c = Comp("name_day_geranium", 96, 96, 84)
+    c.layer("accent", [group("halo", [ellipse(48, 50, 84, 78), fill("accent", 12)],
+                             tr(p=(48, 50), a=(48, 50), s=anim((46, [70, 70], "out"), (70, [100, 100])),
+                                o=anim((46, 0, "lin"), (58, 100))))])
+    stems = [path([(45, 90), (47, 74, 37, 52, 32, 38)]), path([(48, 91), (48, 70, 48, 50, 48, 28)]),
+             path([(51, 90), (49, 74, 59, 52, 64, 38)])]
+    c.layer("accent", [group("stems", stems + [trim(anim((0, 0, "out"), (20, 100))), stroke("accent", 2.4)])])
+    # Листата на здравеца — кръгли, с три жилки от дръжката; разтварят се от стръка.
+    leaves = []
+    for i, (x, y, rot) in enumerate([(37, 63, -30), (59, 63, 30), (41, 52, -20), (56, 51, 24)]):
+        veins = [path([(0, 6), (0, -5)]), path([(0, 4), (-5, -2)]), path([(0, 4), (5, -2)])]
+        t0 = 10 + 3 * i
+        leaves.append(group("l%d" % i, [ellipse(0, 0, 15, 13)] + veins + [fill("accent", 30), stroke("accent", 1.5)],
+                            tr(p=(x, y), a=(0, 6), rot=rot, s=anim((t0, [0, 0], "out"), (t0 + 8, [112, 112]), (t0 + 12, [100, 100])))))
+    c.layer("accent", leaves)
+    # Цветовете: чадърче от пет венчелистчета около бяло сърце.
+    blooms, hearts = [], []
+    for i, (x, y) in enumerate([(32, 36), (48, 27), (64, 36)]):
+        t0 = 22 + 5 * i
+        petals = [ellipse(x + 5.2 * math.cos(math.radians(a)), y + 5.2 * math.sin(math.radians(a)), 7) for a in range(-90, 270, 72)]
+        blooms.append(group("b%d" % i, petals + [fill("red")], _grow(t0, (x, y), dur=14, peak=122)))
+        hearts.append(group("h%d" % i, [ellipse(x, y, 4.2), fill("white")], _grow(t0 + 4, (x, y), dur=10)))
+    c.layer("red", blooms)
+    c.layer("white", hearts)
+    # Лентата: краищата се развиват надолу от възела.
+    tails = [path([(48, 72), (45, 80, 40, 86, 37, 93)]), path([(48, 72), (51, 80, 56, 86, 59, 93)])]
+    c.layer("ink", [group("tails", tails + [trim(anim((46, 0, "out"), (66, 100))), stroke("ink", 3)])])
+    bow = [path([(48, 72), (42, 63, 33, 64, 35, 71), (37, 77, 44, 75, 48, 72)], closed=True),
+           path([(48, 72), (54, 63, 63, 64, 61, 71), (59, 77, 52, 75, 48, 72)], closed=True)]
+    c.layer("ink", [group("bow", bow + [fill("ink")],
+                          tr(p=(48, 72), a=(48, 72), s=anim((40, [0, 30], "out"), (50, [116, 104]), (56, [100, 100])),
+                             rot=anim((40, -10, "soft"), (50, 4, "soft"), (58, 0))))])
+    c.layer("accent", [group("knot", [rhomb(48, 72, 3.8, 3.2), fill("accent")], _grow(48, (48, 72), dur=10, peak=135)),
+                       group("ends", [rhomb(37, 93, 2.4, 2), rhomb(59, 93, 2.4, 2), fill("accent")], _grow(64, (48, 93), dur=10))])
+    return c
+
+
+# Кадрите, в които пламъкът на кандилото е достигнал степен 1–4 (ReadingStreak.stage) — маркерите
+# „flame_1“ … „flame_4“; приложението спира там (KANDILO_STAGE_FRAMES в ReadingFlame.kt).
+KANDILO_STAGE_FRAMES = [26, 46, 66, 88]
+
+
+def reading_kandilo():
+    """Серията на четене: кандило на три верижки — фитилът пламва, а пламъкът расте на степени
+    (една седмица, 2–3, 4–7, от 8 нагоре; маркерите flame_1 … flame_4) и трепва при всяка; на
+    последната над него светват три искри. Чашата е с шевица от ромбчета. 1,5 s."""
+    c = Comp("reading_kandilo", 96, 96, 90)
+    for i, f in enumerate(KANDILO_STAGE_FRAMES):
+        c.marker("flame_%d" % (i + 1), f)
+    f1, f2, f3, f4 = KANDILO_STAGE_FRAMES
+    sizes = [52, 72, 92, 112]
+    c.layer("muted", [group("hook", [ellipse(48, 5, 6), stroke("muted", 1.6)]),
+                      group("chains", [path([(48, 8), (33, 46)]), path([(48, 8), (63, 46)]), stroke("muted", 1.6, dash=(2.6, 2.4))])])
+    # Сиянието и пламъкът са закачени за фитила: растат с него и трепват заедно.
+    scale = anim((0, [0, 0], "out"), (8, [42, 54]), (14, [36, 40], "soft"), (20, [56, 60], "soft"), (f1, [sizes[0]] * 2),
+                 (f1 + 4, [sizes[0]] * 2, "out"), (f2 - 8, [sizes[1] + 4, sizes[1] + 12], "soft"), (f2, [sizes[1]] * 2),
+                 (f2 + 4, [sizes[1]] * 2, "out"), (f3 - 8, [sizes[2] + 4, sizes[2] + 12], "soft"), (f3, [sizes[2]] * 2),
+                 (f3 + 4, [sizes[2]] * 2, "out"), (f4 - 10, [sizes[3] + 4, sizes[3] + 14], "soft"), (f4, [sizes[3]] * 2))
+    flicker = anim((0, 0, "soft"), (10, -6, "soft"), (18, 5, "soft"), (f1, 0, "soft"), (f2 - 6, -5, "soft"), (f2, 0, "soft"),
+                   (f3 - 6, 5, "soft"), (f3, 0, "soft"), (f4 - 8, -5, "soft"), (f4, 0))
+    wick = c.rig(Comp.ks(p=(48, 45), a=(0, 0), s=scale, rot=flicker))
+    c.layer("accent", [group("glow", [ellipse(0, -11, 34, 38), fill("accent", 16)])], parent=wick)
+    outer = path([(0, 0), (-8, 0, -9, -11, 0, -24), (9, -11, 8, 0, 0, 0)], closed=True)
+    inner = path([(0, -1), (-4, -1, -4.5, -6, 0, -12), (4.5, -6, 4, -1, 0, -1)], closed=True)
+    c.layer("accent", [group("flame", [outer, fill("accent")])], parent=wick)
+    c.layer("red", [group("core", [inner, fill("red", 85)])], parent=wick)
+    # Чашата: стъкло (бледо злато), ръбът и шевицата от ромбчета; отдолу — дръжката с ромбче.
+    bowl = path([(32, 46), (32, 62, 40, 72, 48, 72), (56, 72, 64, 62, 64, 46), (32, 46)], closed=True)
+    c.layer("accent", [group("bowl", [bowl, fill("accent", 18)]),
+                       group("rim", [bowl, path([(48, 72), (48, 80)]), stroke("accent", 2.4)]),
+                       group("drop", [rhomb(48, 85, 5, 3.6), fill("accent")])])
+    c.layer("ink", [group("band", [rhomb(x, 57, 3.4, 2.8) for x in (40, 48, 56)] + [fill("ink")])])
+    # Искрите над пламъка — само на последната степен (8 и повече седмици).
+    sparks = [group("s%d" % i, [rhomb(x, y, 2.6, 2), fill("accent")], _grow(f4 - 8 + 2 * i, (x, y), dur=8, peak=140))
+              for i, (x, y) in enumerate([(39, 14), (48, 9), (57, 14)])]
+    c.layer("accent", sparks)
+    return c
+
+
+TREE_LEAVES = 24
+
+
+def _lin(*keys):
+    """Линейни ключови кадри (кадър, стойност) — без кривите на смекчаване (по-малък файл)."""
+    return {"a": 1, "k": [{"t": t, "s": r(v) if isinstance(v, (list, tuple)) else [r(v)]} for t, v in keys]}
+
+
+def reading_tree():
+    """„Моята година“: читателското дръвче — от земята израства фиданка на явор и с всяка
+    прочетена книга ѝ пониква ново листо (злато и червено, като есенен явор); клоните излизат
+    преди листата си. Листата поникват през равни кадри: маркерът leaf_first е кадърът, в който
+    първото е цяло, leaf_last — последното (24-ото); приложението спира на листото за броя книги
+    (24 и повече — цялото дърво). 1,5 s."""
+    c = Comp("reading_tree", 120, 120, 90)
+    root, top = (60, 110), (60, 28)
+    branches = [((60, 90), (42, 80)), ((60, 84), (79, 74)), ((60, 74), (37, 62)), ((60, 68), (83, 56)),
+                ((60, 56), (41, 44)), ((60, 50), (78, 38))]
+
+    def heading(dx, dy):
+        return math.degrees(math.atan2(dx, -dy))
+
+    # Листата по реда, в който поникват: двете на фиданката, по три на всеки клон, четири на върха.
+    leaves = [((60, 97), -50, None), ((60, 95), 50, None)]
+    for b, ((bx, by), (tx, ty)) in enumerate(branches):
+        h = heading(tx - bx, ty - by)
+        side = 1 if tx > bx else -1
+        for t, turn in ((0.5, -40 * side), (0.8, 40 * side), (1.0, 0)):
+            leaves.append(((round(bx + (tx - bx) * t), round(by + (ty - by) * t)), h + turn, b))
+    leaves += [((60, 29), 0, None), ((60, 34), -55, None), ((60, 34), 55, None), ((60, 42), 100, None)]
+    assert len(leaves) == TREE_LEAVES
+    first, step, grow = 12, 3, 7
+    appear = [first + step * k for k in range(TREE_LEAVES)]
+    c.marker("leaf_first", appear[0] + grow)
+    c.marker("leaf_last", appear[-1] + grow)
+
+    c.layer("muted", [group("ground", [path([(24, 110), (40, 104, 80, 104, 96, 110), (24, 110)], closed=True), fill("muted", 30)])])
+    # Тичащ бод по земята.
+    c.layer("accent", [group("stitches", [path([(34, 110), (86, 110)]), stroke("accent", 2.4, 80, dash=(4, 4))])])
+    # Стъблото расте нагоре точно колкото да стигне следващия клон, преди той да излезе.
+    length = root[1] - top[1]
+    keys = [(0, 0), (first - 2, (root[1] - 97 + 3) / length * 100)]
+    starts = []
+    for b, ((bx, by), _) in enumerate(branches):
+        start = min(appear[k] for k, leaf in enumerate(leaves) if leaf[2] == b) - 5
+        starts.append(start)
+        keys.append((start, min(100, (root[1] - by + 3) / length * 100)))
+    keys.append((appear[-4] - 2, 100))
+    c.layer("muted", [group("trunk", [path([root, (59, 86, 61, 58, top[0], top[1])]), trim(_lin(*keys)), stroke("muted", 4.2)])])
+    # Клоните — един път след друг (подрязване „поред“, m = 2): всеки излиза за 6 кадъра.
+    lengths = [math.hypot(tx - bx, ty - by) for (bx, by), (tx, ty) in branches]
+    total = sum(lengths)
+    keys, done = [(0, 0)], 0.0
+    for s0, ln in zip(starts, lengths):
+        keys.append((s0, done / total * 100))
+        done += ln
+        keys.append((s0 + 6, done / total * 100))
+    twig_trim = {"ty": "tm", "s": static(0), "e": _lin(*keys), "o": static(0), "m": 2}
+    c.layer("muted", [group("twigs", [path([base, tip]) for base, tip in branches] + [twig_trim, stroke("muted", 2.6)])])
+    # Листото: три дяла като на явора, с дръжката в началото на координатите (расте от клона).
+    # Без имена и без криви на смекчаване (линейно за 7 кадъра) — 24 листа в малък файл.
+    shape = path([(0, 0), (-6, -5), (-3, -6), (0, -13), (3, -6), (6, -5), (0, 0)], closed=True)
+    by_role = {"accent": [], "red": []}
+    for k, ((x, y), rot, _) in enumerate(leaves):
+        role = "red" if k % 3 == 1 else "accent"
+        t0 = appear[k]
+        t = {"ty": "tr", "p": static([x, y]), "r": static(round(rot)),
+             "s": {"a": 1, "k": [{"t": t0, "s": [0, 0]}, {"t": t0 + grow, "s": [100, 100]}]}}
+        by_role[role].append({"ty": "gr", "it": [shape, t], "np": 1})
+    c.layer("red", [group("leaves", by_role["red"] + [fill("red")])])
+    c.layer("accent", [group("leaves", by_role["accent"] + [fill("accent")])])
+    return c
+
 ANIMATIONS = [
     ("feedback", success_check),
     ("notify", notification_bell),
@@ -1451,6 +1614,9 @@ ANIMATIONS = [
     ("holiday", christmas_star),
     ("settings", reading_lamp_on),
     ("settings", reading_lamp_off),
+    ("reader", name_day_geranium),
+    ("reader", reading_kandilo),
+    ("reader", reading_tree),
 ]
 
 

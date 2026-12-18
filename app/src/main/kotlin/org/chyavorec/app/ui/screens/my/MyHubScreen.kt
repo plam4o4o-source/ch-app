@@ -132,6 +132,8 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                         }
                     }
                 }
+                // Именният ден на читателя: китка здравец и поздрав (само ако името е сред днешните).
+                ReaderNameDayCard(p?.fullName, rememberToday(), Modifier.padding(bottom = 8.dp))
             } else {
                 GuestCard(
                     capsStatus, hasCard = selfCard != null,

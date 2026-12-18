@@ -207,6 +207,11 @@ fun ReadingStatsCard(stats: ReadingStats.Summary, onOpenHistory: () -> Unit, mod
                     SectionRing(sections, stats.total, progress = { progress.value })
                 }
                 Spacer(Modifier.height(16.dp))
+                // Серията на четене: кандилото — само при жива серия (иначе нищо).
+                if (stats.weekStreak > 0) {
+                    ReadingFlame(stats.weekStreak)
+                    Spacer(Modifier.height(12.dp))
+                }
                 StatTiles(stats)
                 Spacer(Modifier.height(10.dp))
                 Text(
