@@ -136,8 +136,9 @@ internal fun ReadingFlame(weeks: Int, modifier: Modifier = Modifier, stillProgre
     val stage = ReadingStreak.stage(weeks)
     if (stage == 0) return
     Row(modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
-        AppLottie(LottieSpec.READING_KANDILO, Modifier.size(56.dp), endProgress = kandiloProgress(stage), stillProgress = stillProgress)
-        Spacer(Modifier.width(8.dp))
+        // Платното на кандилото е 64 × 96 (тясно — само кандилото на верижките).
+        AppLottie(LottieSpec.READING_KANDILO, Modifier.size(width = 44.dp, height = 66.dp), endProgress = kandiloProgress(stage), stillProgress = stillProgress)
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 pluralStringResource(R.plurals.reading_week_streak, weeks, weeks),

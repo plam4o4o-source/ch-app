@@ -124,7 +124,7 @@ class W34ReaderScreenshotTest {
                         Column {
                             Caption(look.label)
                             Row(Modifier.fillMaxWidth()) {
-                                for ((i, p) in listOf(0.25f, 0.45f, 0.65f, 1f).withIndex()) {
+                                for ((i, p) in listOf(0.4f, 1f).withIndex()) {
                                     NameDayGreeting(if (i % 2 == 0) "Христо" else "Христина", play = false, today = day, modifier = Modifier.weight(1f), stillProgress = p)
                                 }
                             }

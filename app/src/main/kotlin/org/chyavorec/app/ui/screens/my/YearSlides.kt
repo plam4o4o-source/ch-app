@@ -6,7 +6,6 @@ import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -662,7 +661,8 @@ private fun TreeSlide(s: ReadingYear.Summary, appear: () -> Float) {
     }
     if (landscape) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            tree(Modifier.weight(1f).heightIn(max = 240.dp).aspectRatio(1f))
+            // Ниският екран: дръвчето в квадрат, който се побира в наличната височина.
+            Box(Modifier.weight(1f), contentAlignment = Alignment.Center) { tree(Modifier.size(200.dp)) }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 SlideLabel(stringResource(R.string.year_tree_label), appear)
                 texts()

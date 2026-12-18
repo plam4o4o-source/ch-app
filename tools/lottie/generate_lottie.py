@@ -1473,38 +1473,41 @@ KANDILO_STAGE_FRAMES = [26, 46, 66, 88]
 
 
 def reading_kandilo():
-    """Серията на четене: кандило на три верижки — фитилът пламва, а пламъкът расте на степени
-    (една седмица, 2–3, 4–7, от 8 нагоре; маркерите flame_1 … flame_4) и трепва при всяка; на
-    последната над него светват три искри. Чашата е с шевица от ромбчета. 1,5 s."""
-    c = Comp("reading_kandilo", 96, 96, 90)
+    """Серията на четене: кандило на верижки — фитилът пламва, а пламъкът (червен, с топло бяло
+    сърце) расте на степени (една седмица, 2–3, 4–7, от 8 нагоре; маркерите flame_1 … flame_4) и
+    трепва при всяка; на последната около него светват искри. Чашата е с шевица от ромбчета.
+    Платното е тясно (64 × 96) — кандилото го запълва и се подрежда до текста. 1,5 s."""
+    c = Comp("reading_kandilo", 64, 96, 90)
     for i, f in enumerate(KANDILO_STAGE_FRAMES):
         c.marker("flame_%d" % (i + 1), f)
     f1, f2, f3, f4 = KANDILO_STAGE_FRAMES
-    sizes = [52, 72, 92, 112]
-    c.layer("muted", [group("hook", [ellipse(48, 5, 6), stroke("muted", 1.6)]),
-                      group("chains", [path([(48, 8), (33, 46)]), path([(48, 8), (63, 46)]), stroke("muted", 1.6, dash=(2.6, 2.4))])])
+    cx = 32
+    sizes = [60, 80, 100, 120]
+    c.layer("muted", [group("hook", [ellipse(cx, 5, 6), stroke("muted", 1.6)]),
+                      group("chains", [path([(cx, 8), (cx - 15, 46)]), path([(cx, 8), (cx + 15, 46)]),
+                                       stroke("muted", 1.6, dash=(2.6, 2.4))])])
     # Сиянието и пламъкът са закачени за фитила: растат с него и трепват заедно.
-    scale = anim((0, [0, 0], "out"), (8, [42, 54]), (14, [36, 40], "soft"), (20, [56, 60], "soft"), (f1, [sizes[0]] * 2),
+    scale = anim((0, [0, 0], "out"), (8, [42, 54]), (14, [36, 40], "soft"), (20, [62, 66], "soft"), (f1, [sizes[0]] * 2),
                  (f1 + 4, [sizes[0]] * 2, "out"), (f2 - 8, [sizes[1] + 4, sizes[1] + 12], "soft"), (f2, [sizes[1]] * 2),
                  (f2 + 4, [sizes[1]] * 2, "out"), (f3 - 8, [sizes[2] + 4, sizes[2] + 12], "soft"), (f3, [sizes[2]] * 2),
                  (f3 + 4, [sizes[2]] * 2, "out"), (f4 - 10, [sizes[3] + 4, sizes[3] + 14], "soft"), (f4, [sizes[3]] * 2))
     flicker = anim((0, 0, "soft"), (10, -6, "soft"), (18, 5, "soft"), (f1, 0, "soft"), (f2 - 6, -5, "soft"), (f2, 0, "soft"),
                    (f3 - 6, 5, "soft"), (f3, 0, "soft"), (f4 - 8, -5, "soft"), (f4, 0))
-    wick = c.rig(Comp.ks(p=(48, 45), a=(0, 0), s=scale, rot=flicker))
-    c.layer("accent", [group("glow", [ellipse(0, -11, 34, 38), fill("accent", 16)])], parent=wick)
+    wick = c.rig(Comp.ks(p=(cx, 45), a=(0, 0), s=scale, rot=flicker))
+    c.layer("accent", [group("glow", [ellipse(0, -11, 34, 38), fill("accent", 18)])], parent=wick)
     outer = path([(0, 0), (-8, 0, -9, -11, 0, -24), (9, -11, 8, 0, 0, 0)], closed=True)
     inner = path([(0, -1), (-4, -1, -4.5, -6, 0, -12), (4.5, -6, 4, -1, 0, -1)], closed=True)
-    c.layer("accent", [group("flame", [outer, fill("accent")])], parent=wick)
-    c.layer("red", [group("core", [inner, fill("red", 85)])], parent=wick)
+    c.layer("red", [group("flame", [outer, fill("red")])], parent=wick)
+    c.layer("white", [group("core", [inner, fill("white", 90)])], parent=wick)
     # Чашата: стъкло (бледо злато), ръбът и шевицата от ромбчета; отдолу — дръжката с ромбче.
-    bowl = path([(32, 46), (32, 62, 40, 72, 48, 72), (56, 72, 64, 62, 64, 46), (32, 46)], closed=True)
+    bowl = path([(cx - 16, 46), (cx - 16, 62, cx - 8, 72, cx, 72), (cx + 8, 72, cx + 16, 62, cx + 16, 46), (cx - 16, 46)], closed=True)
     c.layer("accent", [group("bowl", [bowl, fill("accent", 18)]),
-                       group("rim", [bowl, path([(48, 72), (48, 80)]), stroke("accent", 2.4)]),
-                       group("drop", [rhomb(48, 85, 5, 3.6), fill("accent")])])
-    c.layer("ink", [group("band", [rhomb(x, 57, 3.4, 2.8) for x in (40, 48, 56)] + [fill("ink")])])
-    # Искрите над пламъка — само на последната степен (8 и повече седмици).
+                       group("rim", [bowl, path([(cx, 72), (cx, 80)]), stroke("accent", 2.4)]),
+                       group("drop", [rhomb(cx, 85, 5, 3.6), fill("accent")])])
+    c.layer("ink", [group("band", [rhomb(x, 57, 3.4, 2.8) for x in (cx - 8, cx, cx + 8)] + [fill("ink")])])
+    # Искрите около пламъка — само на последната степен (8 и повече седмици).
     sparks = [group("s%d" % i, [rhomb(x, y, 2.6, 2), fill("accent")], _grow(f4 - 8 + 2 * i, (x, y), dur=8, peak=140))
-              for i, (x, y) in enumerate([(37, 23), (48, 11), (59, 23)])]
+              for i, (x, y) in enumerate([(cx - 14, 26), (cx + 14, 26), (cx - 9, 13), (cx + 9, 13)])]
     c.layer("accent", sparks)
     return c
 
