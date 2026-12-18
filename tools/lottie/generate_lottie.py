@@ -1519,32 +1519,32 @@ def renew_clock():
     for k in range(9):
         a = math.radians(-50 - 17 * k)  # от 1 часа към 10 часа (обратно на часовниковата стрелка)
         arc.append((cx + 31 * math.cos(a), cy + 31 * math.sin(a)))
-    c.layer("accent", [group("arc", [path(arc), trim(anim((4, 0, "out"), (30, 100))), stroke("accent", 2.6, 85)]),
+    c.layer("accent", [group("arc", [path(arc), trim(anim((4, 0, "out"), (30, 100))), stroke("accent", 3.4, 85)]),
                        group("head", [path([(arc[-1][0] + 1.5, arc[-1][1] - 6.5), arc[-1], (arc[-1][0] + 6.8, arc[-1][1] + 2)]),
-                                      stroke("accent", 2.6, 85)], pop(28, arc[-1], dur=8, peak=125))])
+                                      stroke("accent", 3.4, 85)], pop(28, arc[-1], dur=8, peak=125))])
     c.layer("paper", [group("face", [ellipse(cx, cy, rad * 2), fill("paper")])])
-    ticks = [rhomb(cx + 18 * math.cos(math.radians(a)), cy + 18 * math.sin(math.radians(a)), 2.6, 2) for a in (-90, 0, 90, 180)]
-    c.layer("accent", [group("face", [ellipse(cx, cy, rad * 2), fill("accent", 14), stroke("accent", 3)]),
+    ticks = [rhomb(cx + 18 * math.cos(math.radians(a)), cy + 18 * math.sin(math.radians(a)), 3, 2.4) for a in (-90, 0, 90, 180)]
+    c.layer("accent", [group("face", [ellipse(cx, cy, rad * 2), fill("accent", 14), stroke("accent", 4)]),
                        group("ticks", ticks + [fill("accent")])])
-    c.layer("ink", [group("minute", [path([(cx, cy), (cx, cy - 16)]), stroke("ink", 2.6)],
+    c.layer("ink", [group("minute", [path([(cx, cy), (cx, cy - 16)]), stroke("ink", 3.6)],
                           tr(p=(cx, cy), a=(cx, cy), rot=anim((4, 0, "std"), (40, -720)))),
-                    group("hour", [path([(cx, cy), (cx, cy - 10)]), stroke("ink", 3.4)],
+                    group("hour", [path([(cx, cy), (cx, cy - 10)]), stroke("ink", 4.4)],
                           tr(p=(cx, cy), a=(cx, cy), rot=anim((4, 120, "std"), (40, 60)))),
-                    group("pin", [ellipse(cx, cy, 5), fill("ink")])])
+                    group("pin", [ellipse(cx, cy, 6), fill("ink")])])
     # Календарът: подложката с новия ден…
     x0, x1, y0, y1 = 70, 106, 28, 80
     mx, cw = (x0 + x1) / 2, x1 - x0
     sheet_h = y1 - (y0 + 9)
 
     def grid():
-        return [rect(x0 + 8 + 10 * (i % 3), y0 + 18 + 11 * (i // 3), 4, 4, 1) for i in range(9)]
+        return [rect(x0 + 8 + 10 * (i % 3), y0 + 18 + 11 * (i // 3), 5, 5, 1.2) for i in range(9)]
     c.layer("paper", [group("pad", [rect(mx, (y0 + y1) / 2, cw, y1 - y0, 3), fill("paper")])])
     # Новият срок — същият ден от седмицата, две седмици по-късно (досегашният е горе в средата).
     c.layer("muted", [group("grid", [g for i, g in enumerate(grid()) if i != 7] + [fill("muted", 70)])])
     new_day = (x0 + 18, y0 + 40)
-    c.layer("accent", [group("pad", [rect(mx, (y0 + y1) / 2, cw, y1 - y0, 3), stroke("accent", 2.6)]),
-                       group("day", [rhomb(new_day[0], new_day[1], 4.2, 3.4), fill("accent")], pop(52, new_day, dur=12, peak=140)),
-                       group("ring", [rhomb(new_day[0], new_day[1], 8, 7), stroke("accent", 1.8)], pop(56, new_day, dur=12, peak=125))])
+    c.layer("accent", [group("pad", [rect(mx, (y0 + y1) / 2, cw, y1 - y0, 3), stroke("accent", 3.4)]),
+                       group("day", [rhomb(new_day[0], new_day[1], 5, 4), fill("accent")], pop(52, new_day, dur=12, peak=140)),
+                       group("ring", [rhomb(new_day[0], new_day[1], 9, 7), stroke("accent", 2.4)], pop(56, new_day, dur=12, peak=125))])
     # …и листът с досегашния срок: обръща се нагоре около халките и изчезва.
     flip = c.rig(Comp.ks(p=(mx, y0 + 9), a=(mx, y0 + 9),
                          s=anim((0, [100, 100, 100]), (34, [100, 100, 100], "in"), (46, [100, 0, 100], "out"), (54, [100, -40, 100]))))
@@ -1555,9 +1555,9 @@ def renew_clock():
     leaf = rect(mx, y0 + 9 + sheet_h / 2, cw - 2, sheet_h, 2)
     c.layer("paper", [group("leaf", [leaf, fill("paper")])], gone(), parent=flip)
     c.layer("muted", [group("grid", [g for i, g in enumerate(grid()) if i != 1] + [fill("muted", 70)])], gone(), parent=flip)
-    c.layer("accent", [group("leaf", [rect(mx, y0 + 9 + sheet_h / 2, cw - 2, sheet_h, 2), fill("accent", 10), stroke("accent", 2)])],
+    c.layer("accent", [group("leaf", [rect(mx, y0 + 9 + sheet_h / 2, cw - 2, sheet_h, 2), fill("accent", 10), stroke("accent", 2.8)])],
             gone(), parent=flip)
-    c.layer("ink", [group("old", cross(x0 + 18, y0 + 18, 3) + [stroke("ink", 2)])], gone(), parent=flip)
+    c.layer("ink", [group("old", cross(x0 + 18, y0 + 18, 3.4) + [stroke("ink", 2.8)])], gone(), parent=flip)
     # Горната лента с халките — над всичко.
     c.layer("ink", [group("band", [rect(mx, y0 + 4.5, cw, 9, 2), fill("ink")])])
     c.layer("accent", [group("rings", [rect(x0 + 9, y0, 3.6, 9, 1.8), rect(x1 - 9, y0, 3.6, 9, 1.8), fill("accent")])])

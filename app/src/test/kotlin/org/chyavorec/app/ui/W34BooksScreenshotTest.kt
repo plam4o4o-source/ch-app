@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -140,7 +141,8 @@ class W34BooksScreenshotTest {
             key(l) {
                 CompositionLocalProvider(LocalReducedMotion provides false) {
                     ChitalishteTheme(mode = l.mode, style = ThemeStyle(l.palette)) {
-                        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content() }
+                        // Surface — с цвета на текста на темата (заглавките без свой цвят, напр. в „Нощ“).
+                        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { Box { content() } }
                     }
                 }
             }
