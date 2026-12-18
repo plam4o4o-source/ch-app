@@ -154,7 +154,7 @@ enum class LottieSpec(@param:RawRes val res: Int) {
     /** 1 януари до поздрава на „Начало“: сурвачка. */
     HOLIDAY_SURVACHKA(R.raw.lottie_holiday_survachka),
 
-    /** 1 март: мартеница. */
+    /** 1 март: мартеница — Пижо и Пенда се спускат от конеца, завъртат се и се полюшват. */
     HOLIDAY_MARTENITSA(R.raw.lottie_holiday_martenitsa),
 
     /** Великден: червено яйце с шевица. */
@@ -210,6 +210,36 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** Удължен срок: стрелките на часовника се връщат назад, листът на календара се обръща (снекбарът). */
     RENEW_CLOCK(R.raw.lottie_loans_renew_clock),
+
+    /** Сезонната сцена в заглавката на „Начало“ (SeasonScene.kt): есен — яворови листа падат от клонката. */
+    SEASON_AUTUMN(R.raw.lottie_season_autumn),
+
+    /** … зима — снежинка от шевицата и малки снежинки над пряспа. */
+    SEASON_WINTER(R.raw.lottie_season_winter),
+
+    /** … пролет — кокичета израстват и се разтварят. */
+    SEASON_SPRING(R.raw.lottie_season_spring),
+
+    /** … лято — слънчогледи обръщат главите си към слънцето. */
+    SEASON_SUMMER(R.raw.lottie_season_summer),
+
+    /** 3 март: трикольорът се развява ([LottieRoles.FLAG] — цветовете на знамето). */
+    HOLIDAY_TRICOLOR(R.raw.lottie_holiday_tricolor),
+
+    /** 6 май, Гергьовден: зелен венец и люлка в него. */
+    HOLIDAY_GERGYOVDEN(R.raw.lottie_holiday_gergyovden),
+
+    /** 24 юни, Еньовден: китка билки, вързана с червен конец. */
+    HOLIDAY_ENYOVDEN(R.raw.lottie_holiday_enyovden),
+
+    /** 6 декември, Никулден: рибка изскача от водата. */
+    HOLIDAY_NIKULDEN(R.raw.lottie_holiday_nikulden),
+
+    /** 1 ноември, будителите: свещ се запалва, перо пише. */
+    HOLIDAY_ENLIGHTENERS(R.raw.lottie_holiday_enlighteners),
+
+    /** Рожденият ден на читалището (17 декември): перо изписва „1922“, свещта се запалва (в поздрава). */
+    CHITALISHTE_BIRTHDAY(R.raw.lottie_holiday_chitalishte_birthday),
     ;
 
     /** Ключът в кеша на Lottie — една и съща разчетена композиция за всички екрани. */
@@ -233,7 +263,17 @@ object LottieRoles {
     /** Празничните: червеното и бялото на мартеницата и яйцето (и в конфетито) — не са в палитрата. */
     const val RED = "red"
     const val WHITE = "white"
-    val FESTIVE = listOf(RED, WHITE)
+
+    /** Зеленото на знамето (3 март) — и стъблата и листата в сезонните сцени. Не е в палитрата. */
+    const val GREEN = "green"
+
+    /** Слънчогледът (лятната сцена): жълтите листенца и слънцето, кафявата среда — не са в палитрата. */
+    const val YELLOW = "yellow"
+    const val BROWN = "brown"
+
+    /** Трите цвята на знамето — истинските, независими от палитрата. */
+    val FLAG = listOf(WHITE, GREEN, RED)
+    val FESTIVE = listOf(RED, WHITE, GREEN, YELLOW, BROWN)
 }
 
 /**
@@ -249,6 +289,11 @@ data class LottieColors(
     /** Празничните [LottieRoles.FESTIVE]: червеното и бялото (в тъмна тема — по-меки, [festive]). */
     val red: Color = FestiveRed,
     val white: Color = Color.White,
+    /** Зеленото на знамето и на стъблата ([LottieRoles.GREEN]). */
+    val green: Color = FlagGreen,
+    /** Жълтото и кафявото на слънчогледа ([LottieRoles.YELLOW], [LottieRoles.BROWN]). */
+    val yellow: Color = SunflowerYellow,
+    val brown: Color = SunflowerBrown,
 ) {
     fun of(role: String): Color = when (role) {
         LottieRoles.ACCENT -> accent
@@ -256,12 +301,19 @@ data class LottieColors(
         LottieRoles.PAPER -> paper
         LottieRoles.RED -> red
         LottieRoles.WHITE -> white
+        LottieRoles.GREEN -> green
+        LottieRoles.YELLOW -> yellow
+        LottieRoles.BROWN -> brown
         else -> muted
     }
 
     /** Същите цветове с червеното и бялото за светла или тъмна повърхност. */
-    fun festive(dark: Boolean): LottieColors =
-        copy(red = if (dark) FestiveRedDark else FestiveRed, white = if (dark) FestiveWhiteDark else Color.White)
+    fun festive(dark: Boolean): LottieColors = copy(
+        red = if (dark) FestiveRedDark else FestiveRed, white = if (dark) FestiveWhiteDark else Color.White,
+        green = if (dark) FlagGreenDark else FlagGreen,
+        yellow = if (dark) SunflowerYellowDark else SunflowerYellow,
+        brown = if (dark) SunflowerBrownDark else SunflowerBrown,
+    )
 
     companion object {
         /** Цветовете на текущата палитра и тема (светла, тъмна, OLED, висок контраст, „Нощ“ …). */
@@ -297,6 +349,16 @@ private val FestiveRedDark = Color(0xFFE35D55)
 
 /** Бялото върху тъмно — леко топло (чисто бяло блести в „Нощ“ и OLED). */
 private val FestiveWhiteDark = Color(0xFFEFE8DC)
+
+/** Зеленото на знамето (и на стъблата): истинското върху светло, по-светло и меко върху тъмно. */
+private val FlagGreen = Color(0xFF00966E)
+private val FlagGreenDark = Color(0xFF3FAE8A)
+
+/** Слънчогледът: наситено жълто и кафяво върху светло; върху тъмно — по-меко жълто и по-светло кафяво. */
+private val SunflowerYellow = Color(0xFFE8A300)
+private val SunflowerYellowDark = Color(0xFFE0B54A)
+private val SunflowerBrown = Color(0xFF6B4226)
+private val SunflowerBrownDark = Color(0xFF8A5A3A)
 
 /**
  * Конецът на бодовете: от основния и вторичния цвят на палитрата — този, който е по-различен от

@@ -54,6 +54,11 @@ import org.chyavorec.app.ui.components.rememberToday
 import kotlinx.coroutines.flow.map
 import org.chyavorec.domain.occasion.FestiveDay
 import org.chyavorec.domain.occasion.FestiveDays
+import org.chyavorec.domain.occasion.ChitalishteBirthday
+import org.chyavorec.domain.occasion.SeasonScenes
+import org.chyavorec.domain.occasion.YearSeason
+import org.chyavorec.app.ui.components.SeasonScene
+import org.chyavorec.app.ui.components.rememberSeasonalEnabled
 import org.chyavorec.domain.occasion.OccasionEffect
 import org.chyavorec.domain.occasion.OccasionOrnament
 import org.chyavorec.app.ui.components.WheatEdge
@@ -276,6 +281,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
     val today = rememberToday()
     LaunchedEffect(today) { vm.onDay(today) }
     val decor = rememberDayDecor(state.occasions, today)
+    val seasonalEnabled = rememberSeasonalEnabled()
     // При показан поздрав празникът за деня е ред в него, а не отделен ред под търсенето.
     val greetingShown = isGreetingShown(decor, dismissedGreeting, today)
     val loanSummary = rememberLoanSummary()
@@ -341,6 +347,8 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                         // Украсите изключени — няма и празнична анимация (тогава и орнаментът е NONE).
                         festive = if (decor.ornament != OccasionOrnament.NONE) FestiveDays.of(today) else null,
                         today = today,
+                        // Обикновен ден: сезонната сцена; празник с орнамент или тих ден — нищо (виж SeasonScenes).
+                        season = SeasonScenes.headerScene(today, decor, seasonalEnabled),
                     )
                 }
                 // „Добър ден, Мария“ — тих ред под заглавката (в празник — само личният, с име).
@@ -361,8 +369,10 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                     HolidayGreeting(decor, navigate, Modifier.animateItem(), dismissed = dismissedGreeting, today = today)
                 }
             }
-            // „На този ден“ — само на 17.12. и 17.03. (иначе нищо не се чете и не се рисува).
-            if (OnThisDay.mayHaveEntry(today)) item("on-this-day") { OnThisDayCard(today, navigate, Modifier.animateItem()) }
+            // „На този ден“ — само на 17.12. и 17.03. (иначе нищо не се чете и не се рисува). На 17.12. —
+            // рожденият ден на читалището: поздравът вече разказва основаването, вехата не се повтаря под него.
+            val birthdayShown = greetingShown && decor.greeting?.id == ChitalishteBirthday.ID
+            if (OnThisDay.mayHaveEntry(today) && !birthdayShown) item("on-this-day") { OnThisDayCard(today, navigate, Modifier.animateItem()) }
             item("search") {
                 // Полето се разгръща в цялото търсене (със скенера в него) — виж HomeSearchBar.
                 HomeSearchBar(navigate, openExternal, openLink, Modifier.padding(horizontal = ScreenGutter, vertical = 6.dp))
@@ -539,6 +549,7 @@ private fun HomeHeader(
     titleModifier: Modifier = Modifier,
     festive: FestiveDay? = null,
     today: LocalDate? = null,
+    season: YearSeason? = null,
 ) {
     val center = LocalAppContainer.current.messages
     // Самото опресняване на съобщенията е веднъж на процес (MessagesOnLaunch в корена), не тук:
@@ -574,9 +585,11 @@ private fun HomeHeader(
             )
             Text(stringResource(R.string.org_place), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
-        // В самия празник (1.01, 1.03, Великден, 24.05, 25.12) — малката анимация вместо неподвижния орнамент.
+        // В самия празник (1.01, 1.03, 3.03, Великден, 6.05, 24.05, 24.06, 1.11, 6.12, 25.12) — малката анимация
+        // вместо неподвижния орнамент; в обикновен ден — сезонната сцена (кокичета, слънчогледи, листа, снежинки).
         if (festive != null && today != null && !quiet) FestiveOrnament(festive, today, ornament, Modifier.padding(end = 6.dp))
         else if (ornament != OccasionOrnament.NONE) HolidayOrnament(ornament, Modifier.padding(end = 6.dp), quiet = quiet)
+        else if (season != null && today != null) SeasonScene(season, today, Modifier.padding(end = 6.dp))
         // Съобщенията от читалището — същата икона (високоговорител) като в „Още › Съобщения“;
         // звънчето в приложението е само за настройките на известията.
         IconButton(onClick = onMessages, modifier = Modifier.size(48.dp)) {

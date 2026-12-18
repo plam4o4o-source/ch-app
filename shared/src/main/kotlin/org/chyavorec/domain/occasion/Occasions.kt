@@ -99,6 +99,8 @@ data class Occasion(
     val link: OccasionLink? = null,
     val custom: CustomGreeting? = null,
     val nameDay: NameDay? = null,
+    /** Кръгли и некръгли годишнини (рожденият ден на читалището) — колко години. */
+    val years: Int? = null,
 )
 
 /**

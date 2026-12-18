@@ -117,6 +117,12 @@ class W33CelebrateScreenshotTest {
         FestiveDay.EASTER_EGG to LocalDate.of(2027, 5, 2),
         FestiveDay.LETTERS to LocalDate.of(2027, 5, 24),
         FestiveDay.CHRISTMAS_STAR to LocalDate.of(2026, 12, 25),
+        // Вълна 34: още празници (снимките им са и в W34SeasonsScreenshotTest).
+        FestiveDay.LIBERATION to LocalDate.of(2027, 3, 3),
+        FestiveDay.GERGYOVDEN to LocalDate.of(2027, 5, 6),
+        FestiveDay.ENYOVDEN to LocalDate.of(2027, 6, 24),
+        FestiveDay.ENLIGHTENERS to LocalDate.of(2026, 11, 1),
+        FestiveDay.NIKULDEN to LocalDate.of(2026, 12, 6),
     )
 
     @Test fun festiveDayIsOnlyTheDayItselfAndHasItsOwnAnimation() {

@@ -56,6 +56,7 @@ import org.chyavorec.app.ui.share.rememberShareImageState
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.ShevitsaCalendar
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.domain.occasion.ChitalishteBirthday
 import org.chyavorec.domain.occasion.DayDecor
 import org.chyavorec.domain.occasion.GreetingCards
 import org.chyavorec.domain.occasion.HolidayCalendar
@@ -95,13 +96,19 @@ private fun greetingTexts(o: Occasion): Pair<String, String>? {
         return day.feast(english = !Formatters.isBulgarian(context)) to
             stringResource(R.string.nameday_card_line, nameDayNames(context, day, everyone = true))
     }
+    if (o.id == ChitalishteBirthday.ID) {
+        // Рожденият ден на читалището: „Честит рожден ден, читалище!“ и колко години навършва.
+        val years = o.years ?: return null
+        return stringResource(R.string.occ_chitalishte_birthday_title) to stringResource(R.string.occ_chitalishte_birthday_text, years)
+    }
     val (title, text) = greetingRes(o.id) ?: return null
     return stringResource(title) to stringResource(text)
 }
 
 /** Има ли поводът текст за поздрав (готов, от сайта или — при чист имен ден — от имената). */
 private fun hasGreetingText(o: Occasion): Boolean =
-    o.custom != null || greetingRes(o.id) != null || (o.id == HolidayCalendar.NAMEDAY_ID && o.nameDay != null)
+    o.custom != null || greetingRes(o.id) != null || (o.id == HolidayCalendar.NAMEDAY_ID && o.nameDay != null) ||
+        (o.id == ChitalishteBirthday.ID && o.years != null)
 
 /**
  * Заглавието на най-важния празник или повод на [date] (за листа на събитие) или `null`, ако
@@ -239,6 +246,8 @@ fun HolidayGreeting(
             accent = !decor.quiet,
             color = if (decor.quiet) MaterialTheme.colorScheme.surfaceContainer else MaterialTheme.colorScheme.surfaceContainerLow,
         ) {
+            // Рожденият ден на читалището: над текста перо изписва „1922“ и свещта се запалва.
+            if (occasion.id == ChitalishteBirthday.ID) ChitalishteBirthdayBanner(today, Modifier.padding(top = 10.dp))
             Row(
                 Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,

@@ -36,6 +36,7 @@ import org.chyavorec.app.ui.components.HolidayOrnament
 import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.domain.occasion.ChitalishteBirthday
 import org.chyavorec.domain.occasion.GreetingCards
 import org.chyavorec.domain.occasion.HolidayCalendar
 import org.chyavorec.domain.occasion.NameDay
@@ -84,6 +85,7 @@ internal object GreetingTexts {
         "dimitrovden" -> R.string.greeting_title_dimitrovden to R.string.greeting_wish_dimitrovden
         "nikulden" -> R.string.greeting_title_nikulden to R.string.greeting_wish_nikulden
         "ignazhden" -> R.string.greeting_title_ignazhden to R.string.greeting_wish_ignazhden
+        ChitalishteBirthday.ID -> R.string.greeting_title_chitalishte_birthday to R.string.greeting_wish_chitalishte_birthday
         else -> null
     }
 

@@ -15,6 +15,11 @@ fun festiveSpec(day: FestiveDay): LottieSpec = when (day) {
     FestiveDay.EASTER_EGG -> LottieSpec.HOLIDAY_EASTER_EGG
     FestiveDay.LETTERS -> LottieSpec.HOLIDAY_LETTERS
     FestiveDay.CHRISTMAS_STAR -> LottieSpec.HOLIDAY_CHRISTMAS_STAR
+    FestiveDay.LIBERATION -> LottieSpec.HOLIDAY_TRICOLOR
+    FestiveDay.GERGYOVDEN -> LottieSpec.HOLIDAY_GERGYOVDEN
+    FestiveDay.ENYOVDEN -> LottieSpec.HOLIDAY_ENYOVDEN
+    FestiveDay.ENLIGHTENERS -> LottieSpec.HOLIDAY_ENLIGHTENERS
+    FestiveDay.NIKULDEN -> LottieSpec.HOLIDAY_NIKULDEN
 }
 
 /** Празникът вече е изигран в този процес — при връщане към „Начало“ стои спокоен (не се повтаря). */

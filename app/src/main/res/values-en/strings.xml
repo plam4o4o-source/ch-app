@@ -373,6 +373,7 @@
     <string name="greeting_title_book_day">Happy World Book Day!</string>
     <string name="greeting_title_children_book">Children’s Book Day</string>
     <string name="greeting_title_children_day">Happy Children’s Day!</string>
+    <string name="greeting_title_chitalishte_birthday">Happy birthday, community centre!</string>
     <string name="greeting_title_christmas">Merry Christmas!</string>
     <string name="greeting_title_christmas_eve">Happy Christmas Eve!</string>
     <string name="greeting_title_dimitrovden">Happy St Demetrius’ Day!</string>
@@ -406,6 +407,7 @@
     <string name="greeting_wish_book_day">May there always be a good book beside you. Happy reading!</string>
     <string name="greeting_wish_children_book">May every child find a book to love. Happy reading!</string>
     <string name="greeting_wish_children_day">Smiles, games, stories and lots of love for all children!</string>
+    <string name="greeting_wish_chitalishte_birthday">Since 17 December 1922 — the community centre of Yavorets. Here’s to many more years of books, songs and people!</string>
     <string name="greeting_wish_christmas">Merry Christmas! Peace, health and joy to you and your loved ones.</string>
     <string name="greeting_wish_christmas_eve">May the table be rich and the home warm and full of love.</string>
     <string name="greeting_wish_dimitrovden">Health and abundance! May autumn be generous and winter mild and peaceful.</string>
@@ -774,6 +776,8 @@
     <string name="occ_children_book_title">International Children’s Book Day</string>
     <string name="occ_children_day_text">Smiles, games and books for all children!</string>
     <string name="occ_children_day_title">Happy Children’s Day!</string>
+    <string name="occ_chitalishte_birthday_text">Today our community centre turns %1$d — it was founded on 17 December 1922. Thank you for being part of it!</string>
+    <string name="occ_chitalishte_birthday_title">Happy birthday, community centre!</string>
     <string name="occ_christmas_eve_text">May your table be rich and your home warm. Happy holidays!</string>
     <string name="occ_christmas_eve_title">Christmas Eve</string>
     <string name="occ_christmas_text">Merry Christmas to everyone from the community centre!</string>
