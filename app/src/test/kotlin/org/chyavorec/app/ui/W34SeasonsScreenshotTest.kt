@@ -154,8 +154,8 @@ class W34SeasonsScreenshotTest {
 
     /** Ден от всеки сезон, в който заглавката е без празничен орнамент. */
     private val seasonDays = mapOf(
-        YearSeason.SPRING to LocalDate.of(2027, 4, 14),
-        YearSeason.SUMMER to LocalDate.of(2027, 7, 8),
+        YearSeason.SPRING to LocalDate.of(2026, 4, 30),
+        YearSeason.SUMMER to LocalDate.of(2026, 8, 3),
         YearSeason.AUTUMN to LocalDate.of(2026, 10, 12),
         YearSeason.WINTER to LocalDate.of(2026, 12, 18),
     )
