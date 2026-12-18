@@ -54,6 +54,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppTopBar
 import org.chyavorec.app.ui.components.DemoBanner
@@ -168,6 +169,23 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                 add(TileItem(FolkIcons.Notifications, stringResource(R.string.my_notifications), stringResource(R.string.my_notifications_desc)) { navigate(Routes.NOTIFICATIONS) })
             }
             TileGrid(tiles, motif = FolkMotif.RHOMBUS)
+            Spacer(Modifier.height(8.dp))
+
+            // Членската карта на ЧИТАЛИЩЕТО — отделно от библиотеката (свой вход: членски номер и ПИН).
+            SectionLabel(stringResource(R.string.my_section_centre), Modifier.padding(start = ScreenGutter, top = 8.dp, bottom = 12.dp))
+            val members = LocalAppContainer.current.memberCardRepository
+            val member by members.session.collectAsStateWithLifecycle()
+            LaunchedEffect(members) { members.ensureLoaded() }
+            TileGrid(
+                listOf(
+                    TileItem(FolkIcons.Chitalishte, stringResource(R.string.member_card_title),
+                        stringResource(if (member != null) R.string.member_tile_desc_in else R.string.member_tile_desc_out)) {
+                        navigate(Routes.MEMBER_CARD)
+                    },
+                ),
+                motif = FolkMotif.RHOMBUS,
+                firstIndex = tiles.size,
+            )
             Spacer(Modifier.height(8.dp))
 
             // „Моето четене“ — само за влязъл читател с история (иначе нищо, без празно място).

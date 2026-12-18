@@ -36,9 +36,10 @@ class HttpBody(
 
 /**
  * Отговор на POST ([HttpFetcher.postJson]): кодът и тялото като текст — и при 4xx/5xx, защото
- * там е обяснението на сървъра (напр. `{"error": …, "field": …}`).
+ * там е обяснението на сървъра (напр. `{"error": …, "field": …}`). [retryAfter] — заглавката
+ * `Retry-After` (при 429 — след колко секунди да се опита пак).
  */
-class HttpReply(val code: Int, val body: String) {
+class HttpReply(val code: Int, val body: String, val retryAfter: String? = null) {
     val isSuccessful: Boolean get() = code in 200..299
 }
 
@@ -87,7 +88,7 @@ class HttpFetcher(
                 call.await().use { response ->
                     // Само началото на тялото — без да се чете неочаквано голям отговор докрай.
                     val text = runCatching { response.peekBody(MAX_REPLY_BYTES).string() }.getOrDefault("")
-                    Outcome.Success(HttpReply(response.code, text))
+                    Outcome.Success(HttpReply(response.code, text, response.header("Retry-After")))
                 }
             }
         } catch (e: IOException) {

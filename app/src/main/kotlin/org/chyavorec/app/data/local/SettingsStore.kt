@@ -76,6 +76,8 @@ data class AppSettings(
     val digestSections: Set<String> = emptySet(),
     /** „Утре: …“ — напомняне ден преди събитие на читалището с начален час; по подразбиране изключено. */
     val tomorrowReminder: Boolean = false,
+    /** Напомняне за членския внос на читалището през декември (само за член с вход). */
+    val notifyMemberDues: Boolean = true,
 )
 
 /** Размер на шрифта в режим за четене (S/M/L/XL → мащаб на шрифта). */
@@ -159,6 +161,9 @@ class SettingsStore(private val context: Context) {
         val tomorrowReminder = booleanPreferencesKey("tomorrow_reminder")
         val tomorrowReminded = stringSetPreferencesKey("tomorrow_reminded")
         val cardIssueShown = booleanPreferencesKey("card_issue_shown")
+        val notifyMemberDues = booleanPreferencesKey("notify_member_dues")
+        /** „година:брой“ — колко напомняния за членския внос са показани за годината (без лични данни). */
+        val memberDuesReminded = stringPreferencesKey("member_dues_reminded")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -187,6 +192,7 @@ class SettingsStore(private val context: Context) {
             weeklyDigest = p[Keys.weeklyDigest] ?: false,
             digestSections = p[Keys.digestSections].orEmpty(),
             tomorrowReminder = p[Keys.tomorrowReminder] ?: false,
+            notifyMemberDues = p[Keys.notifyMemberDues] ?: true,
         )
     }
 
@@ -200,6 +206,16 @@ class SettingsStore(private val context: Context) {
     suspend fun setNotifyEvents(on: Boolean) = context.dataStore.edit { it[Keys.notifyEvents] = on }
     suspend fun setNotifyLoans(on: Boolean) = context.dataStore.edit { it[Keys.notifyLoans] = on }
     suspend fun setNotifyLibrary(on: Boolean) = context.dataStore.edit { it[Keys.notifyLibrary] = on }
+    suspend fun setNotifyMemberDues(on: Boolean) = context.dataStore.edit { it[Keys.notifyMemberDues] = on }
+
+    /** Колко напомняния за членския внос са показани за [year] (за друга година — 0). */
+    suspend fun memberDuesReminded(year: Int): Int {
+        val raw = context.dataStore.data.first()[Keys.memberDuesReminded] ?: return 0
+        val (y, n) = raw.split(':').let { it.getOrNull(0)?.toIntOrNull() to it.getOrNull(1)?.toIntOrNull() }
+        return if (y == year) (n ?: 0).coerceAtLeast(0) else 0
+    }
+
+    suspend fun setMemberDuesReminded(year: Int, count: Int) = context.dataStore.edit { it[Keys.memberDuesReminded] = "$year:$count" }
     suspend fun setLastNewsId(id: String) = context.dataStore.edit { it[Keys.lastNewsId] = id }
 
     /** Видените новини (най-новите първи, [org.chyavorec.domain.model.NewArticles]); `null` — още няма такъв списък. */

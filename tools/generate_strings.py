@@ -1809,6 +1809,67 @@ _W34_READER_P = {
 }
 S.update(_W34_READER)
 P.update(_W34_READER_P)
+# Електронна членска карта (етап 1): членството в ЧИТАЛИЩЕТО — отделно от читателската карта на
+# библиотеката. Вход с членски номер и 6-цифрен ПИН, картата с QR код, членският внос (срок 31.12)
+# и напомнянето през декември.
+_MEMBER_CARD = {
+"my_section_centre": ("Читалището", "Community centre"),
+"member_card_title": ("Членска карта", "Membership card"),
+"member_tile_desc_in": ("QR код и членски внос", "QR code and membership dues"),
+"member_tile_desc_out": ("Вход с членски номер и ПИН", "Use your member number and PIN"),
+"member_login_heading": ("Електронна членска карта", "Electronic membership card"),
+"member_login_intro": ("За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището.", "For members of the community centre. The number and PIN are different from those of your library card — you get them at the community centre."),
+"member_login_number": ("Членски номер", "Member number"),
+"member_login_pin": ("ПИН (6 цифри)", "PIN (6 digits)"),
+"member_login_pin_format": ("ПИН-ът е от 6 цифри.", "The PIN has 6 digits."),
+"member_login_wrong": ("Грешен членски номер или ПИН.", "Wrong member number or PIN."),
+"member_login_locked": ("Твърде много опити с този номер. Опитай отново след %1$s.", "Too many attempts with this number. Try again in %1$s."),
+"member_login_privacy": ("ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и без интернет.", "Your PIN isn’t stored on the phone. The card and dues are kept encrypted so you can see them offline."),
+"member_error_unavailable": ("Електронната членска карта още не е включена. Опитай отново по-късно.", "The electronic membership card isn’t switched on yet. Please try again later."),
+"member_session_ended": ("Входът в членската карта е прекратен. Влез отново с номера и ПИН-а си.", "Your membership card sign-in has ended. Sign in again with your number and PIN."),
+"member_number": ("Членски № %1$s", "Member no. %1$s"),
+"member_since": ("член от %1$s", "member since %1$s"),
+"member_status_active": ("Активно членство", "Active membership"),
+"member_status_inactive": ("Неактивно членство", "Inactive membership"),
+"member_dues_paid_for": ("Вносът за %1$d е платен", "Dues for %1$d paid"),
+"member_dues_unpaid_for": ("Вносът за %1$d не е платен", "Dues for %1$d not paid"),
+"member_qr_cd": ("QR код на членската карта № %1$s. Покажи го в читалището.", "QR code of membership card no. %1$s. Show it at the community centre."),
+"member_qr_refresh_note": ("Кодът се подновява сам на няколко минути.", "The code renews itself every few minutes."),
+"member_qr_offline": ("QR кодът се показва само с интернет — той е валиден няколко минути.", "The QR code is shown only when you’re online — it’s valid for a few minutes."),
+"member_qr_fullscreen": ("Покажи на цял екран", "Show full screen"),
+"member_offline_note": ("Няма връзка — показваме последните запазени данни.", "You’re offline — showing the last saved data."),
+"member_logout": ("Изход от членската карта", "Sign out of the membership card"),
+"member_logout_title": ("Изход от членската карта?", "Sign out of the membership card?"),
+"member_logout_text": ("Картата и вносът ще бъдат премахнати от телефона. Читателската карта остава.", "The card and dues will be removed from this phone. Your library card stays."),
+"member_dues_title": ("Членски внос", "Membership dues"),
+"member_dues_open": ("Отвори членския внос", "Open membership dues"),
+"member_dues_year_title": ("Членски внос за %1$d", "Membership dues for %1$d"),
+"member_dues_status_paid": ("Платен", "Paid"),
+"member_dues_status_unpaid": ("Неплатен", "Not paid"),
+"member_dues_status_overdue": ("Просрочен", "Overdue"),
+"member_dues_amount": ("Сума", "Amount"),
+"member_dues_deadline_label": ("Срок", "Deadline"),
+"member_dues_deadline": ("Срок: %1$s", "Deadline: %1$s"),
+"member_dues_overdue_years": ("Неплатени минали години: %1$s", "Unpaid past years: %1$s"),
+"member_dues_how": ("Как да платя", "How to pay"),
+"member_dues_how_intro": ("По банков път с данните по-долу или на място в читалището.", "By bank transfer with the details below, or in person at the community centre."),
+"member_dues_iban": ("IBAN", "IBAN"),
+"member_dues_holder": ("Получател", "Recipient"),
+"member_dues_bank": ("Банка", "Bank"),
+"member_dues_reason": ("Основание за плащане", "Payment reference"),
+"member_dues_no_payment": ("Банковите данни още не са въведени — плати на място в читалището.", "The bank details aren’t available yet — please pay in person at the community centre."),
+"member_dues_history": ("По години", "By year"),
+"member_dues_paid_on": ("платен на %1$s", "paid on %1$s"),
+"member_copy": ("Копирай: %1$s", "Copy: %1$s"),
+"channel_member_dues": ("Членски внос", "Membership dues"),
+"channel_member_dues_desc": ("Напомняне през декември, ако членският внос за годината още не е платен", "A reminder in December if this year’s membership dues aren’t paid yet"),
+"notifications_member_dues_desc": ("През декември, ако вносът за годината не е платен — само при вход в „Членска карта“", "In December, if this year’s dues aren’t paid — only when you’re signed in to “Membership card”"),
+"notif_member_dues_title": ("Членски внос за %1$d", "Membership dues for %1$d"),
+"notif_member_dues_text": ("Срокът е 31 декември. Докосни, за да видиш как да платиш.", "The deadline is 31 December. Tap to see how to pay."),
+"notif_member_dues_text_last": ("Остават няколко дни до 31 декември. Докосни, за да видиш как да платиш.", "Only a few days left until 31 December. Tap to see how to pay."),
+"notif_public_member": ("Напомняне от читалището", "A reminder from the community centre"),
+}
+S.update(_MEMBER_CARD)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
