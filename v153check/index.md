@@ -1,5 +1,81 @@
 # Check of the 1.2.53 candidate 531f9d4a (wave33/integ) against 1.2.52 (main 7b8eaa66)
 
+## Results (pass / fail, with the evidence)
+
+Runs (debug/w30-check): 50270433492 (run 1, all 18 parts — A crawl, C cold start, D release upgrade are from it),
+50278785716 (run 2: B animation parts, reader parts w33r*/w33s_36x, devDebug upgrade w33d*), 50286384527 (run 3:
+w33o_36x — owner set, holidays on API 36, „Дари спомен“). Each folder holds the last run of that part. Recordings:
+`frames/an-*` (whole recording, ~4 frames/s), `sheets/an-*`, full-size picks in `shots/owner/anim/`.
+
+| part | result | evidence |
+|---|---|---|
+| A crash crawl (API 26, 36, tablet) | PASS — 0 app FATAL, 0 app ANR in all 19 parts | `w33f_26`, `w33f_36x` (49–52 crawl targets, 20 rotations of the new screens, scanner opened/closed 3×, pull-to-refresh on 9 screens), `w33t_36x` (1600x2560 landscape + rotation + portrait); only ANRs: com.google.android.gms.persistent (w33r_36x, w33u_36x) |
+| B animations play | PASS for 13 of 15; 2 not reachable on the emulator (scanner beam, join envelope) | see the table below |
+| B reduced motion | PASS — static final frames, no confetti, no card issue | `w33bm_36x`, `w33bm_26`, `w33rm_36x`, `w33s_36x/frames/an-stamp-reduced` |
+| C cold start | PASS — no regression; Lottie not loaded on the startup path | `w33c_36x/cs-summary.txt` |
+| D upgrade 1.2.52 → 1.2.53 | PASS (one note) | `w33u_26`, `w33u_36x`, `w33d_26`, `w33d_36x` |
+| E APK size | +54 707 B (+53.4 KiB, +1.08 %) | `size/apk-delta.txt` |
+| F owner screenshots | 20 phone-light + 6 Нощ | `w33o_36x/shots/owner/curated-phone-light/`, `curated-night/` |
+
+### B — each animation (API 36 light unless noted; dark `w33bd_36x`, Нощ `w33bn_36x`, API 26 `w33bl_26`)
+1. Pull-to-refresh shevitsa row — PASS: Home, Каталог, Новини, Събития, Галерия, За читалището, Контакти, Документи,
+   Съобщения, „Моите книги“ (`frames/an-refresh-*`). Note: on Home the disk sits over the header title while it refreshes.
+2. Page-flip book + „Прелистваме каталога…/новините…“ — PASS (first loads with the app's connections dropped): `w33bl_36x/frames/an-book-*`.
+3. „Върната“ stamp — PASS on the devstamp test build (demo reader returns „Под игото“, pull to refresh): seal, ink drops,
+   book slides into „Прочетени книги“ (`w33s_36x/frames/an-stamp-light|dark`); reduced: the printed seal at once.
+4. Hourglass — PASS: Home due card (overdue +3) and „Моите книги“ beside „+3“ and „2 дни“, none beside „7“ (`w33r_36x/frames/an-loans-light`, `an-due-home-light`).
+5. Card issued — PASS: drawer → card → logo on the first sign-in (`w33r_36x/frames/an-login-first-light`, also after
+   a cleared app in dark); NOT on sign-in again after sign-out (`an-login-again-*`), not after the upgrade with a signed-in
+   reader (`card_issue_shown` = 1 on the first 1.2.53 launch; `w33d_36x/frames/an-login-after-upgrade`), not under reduced motion.
+6. Confetti — PASS: first want-to-read book (+ „Първата ти книга…“ snackbar), History 25 books („Прочете 25 книги — браво!“),
+   last slide of „Моята година“; once only (opened again: none); Back tapped during the confetti went through (book page and
+   History closed: `TOUCH-THROUGH` lines); none under reduced motion.
+7. Holidays — PASS: 25.12 star, 1.01 survachka, 1.03 martenitsa, 2.05.2027 Easter egg, 24.05 letters next to the greeting
+   (`w33o_36x/frames/an-festive-*`, API 26 `w33bl_26/frames/an-festive-christmas-light`, Нощ dark `an-festive-*-nightdark`).
+8. Reading lamp — PASS: lights up on Тъмна, goes out on Светла (`frames/an-lamp-*`).
+9. Maple leaf — PASS: falls onto the Home hero skeleton on a first load (`w33bl_36x/frames/an-leaf-home-light` ~+9 s) and on /selo-yavorec.
+10. Bagpipe + drum beside the horo — PASS (`frames/an-ensemble-*`).
+11. Owl — PASS: „Няма съобщения от читалището“ (guest) and „Нямаш заети книги“ (devstamp, no loans), reader messages empty.
+12. Book onto the shelf in the snackbar — PASS („Добавена в „Искам да прочета““).
+13. Scanner — success frame PASS (hit sheet with the small frame for manual 399560, rotation OK); the beam NOT REACHABLE:
+    the emulator has no Google code scanner module, so the screen is in the „Скенерът не е достъпен“ (OFF) state.
+14. Envelope — „Дари спомен“ PASS (`w33o_36x/frames/an-envelope-donate-light`); the join form's envelope not reached (no application is ever sent).
+15. Developing photo — PASS: gallery skeleton and „Дари спомен“ intro.
+
+### C — cold start (API 36, TotalTime of `am start -W`, ms, 20 starts per build and mode, 8 alternating rounds)
+| | 1.2.52 median | 1.2.53 median |
+|---|---|---|
+| as installed | 3905 | 3880 |
+| after speed-profile | 3800 | 3784 |
+Heap dump 8 s after a cold start to Начало: 2 com.airbnb.lottie classes loaded in both builds, no
+LottieCompositionFactory / parser (no composition read); 107 once Settings shows the lamp (control).
+
+### D — upgrade
+Release (w33u_26/36x): bells Игнажден + Силивистри SET, want list (2 books) and palette Шевица kept; the first launch
+shows no confetti; a third want book → plain „Добавена…“ snackbar. devDebug with the demo reader signed in (w33d_26/36x):
+still signed in, `card_issue_shown` set on the first launch, bell / want list / Шевица kept, no card on sign-in again.
+Note: the first opening of „Прочетени книги“ after the update shows the milestone confetti „Прочете 25 книги — браво!“
+for a reader who already had 30 books (retroactive, once) — `w33d_36x/frames/an-dev-upgrade-history`.
+
+### E — size
+x86_64-added release builds, same key: 5 083 182 → 5 137 889 B (+54 707 B; dex +23 263, res +25 644, arsc +3 412).
+CI of 531f9d4a (arm prodRelease): 5 130 673 B vs released 1.2.52 5 075 906 B = +53.5 KB.
+
+### Found
+- „Дари спомен“ shows the flying envelope and „Писмото е готово — довърши го в приложението си за имейл“ even when the system
+  chooser had no app („No apps can perform this action.“): `handedOff` is set as soon as the chooser starts
+  (`DonateMemoryScreen.kt` send()) — `w33o_36x/frames/an-envelope-donate-light` (+6.1 s chooser, +11.7 s envelope).
+- Upgrade: retroactive milestone confetti in History for existing readers (above) — decide if intended.
+- With the network unreachable / after a date jump, the splash stayed 7–9 s before Начало on API 36 (`w33bl_36x/frames/an-leaf-home-light`,
+  `w33o_36x/frames/an-festive-*`) — not compared with 1.2.52; probably the existing splash wait.
+- Harness notes: the emulator recorder draws FLAG_SECURE windows black, so the reader parts use devDebug builds without
+  FLAG_SECURE (`w33-devstamp.py --nosecure`); the stamp/empty-loans states need the devstamp test patch (the release code skips
+  return stamps for demo data). No hold, renewal, join application or e-mail was sent.
+
+
+---
+
+
 TEMPORARY check on debug/w30-check of the 1.2.53 candidate 531f9d4a (wave33/integ) against release 1.2.52 (main
 7b8eaa66). Built as prodRelease (minified) x86_64 with a throwaway key, package org.chyavorec.app, versionCode 2001300
 (1.2.52: 2001200, the same key); devDebug of 531f9d4a and of 7b8eaa66 for the demo reader (DEMO-0001); devstamp =
