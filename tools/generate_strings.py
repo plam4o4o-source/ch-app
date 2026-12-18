@@ -1784,7 +1784,7 @@ _MEMBER_CARD = {
 "my_section_centre": ("Читалището", "Community centre"),
 "member_card_title": ("Членска карта", "Membership card"),
 "member_tile_desc_in": ("QR код и членски внос", "QR code and membership dues"),
-"member_tile_desc_out": ("Вход с членски номер и ПИН", "Sign in with your member number and PIN"),
+"member_tile_desc_out": ("Вход с членски номер и ПИН", "Use your member number and PIN"),
 "member_login_heading": ("Електронна членска карта", "Electronic membership card"),
 "member_login_intro": ("За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището.", "For members of the community centre. The number and PIN are different from those of your library card — you get them at the community centre."),
 "member_login_number": ("Членски номер", "Member number"),

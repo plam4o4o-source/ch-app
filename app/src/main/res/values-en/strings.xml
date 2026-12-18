@@ -648,7 +648,7 @@
     <string name="member_status_active">Active membership</string>
     <string name="member_status_inactive">Inactive membership</string>
     <string name="member_tile_desc_in">QR code and membership dues</string>
-    <string name="member_tile_desc_out">Sign in with your member number and PIN</string>
+    <string name="member_tile_desc_out">Use your member number and PIN</string>
     <string name="membership_active">Active</string>
     <string name="membership_expired">Expired</string>
     <string name="membership_number">Member number</string>
