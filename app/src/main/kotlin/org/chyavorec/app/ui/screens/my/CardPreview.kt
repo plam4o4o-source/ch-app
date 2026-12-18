@@ -42,6 +42,7 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.GoldSheen
+import org.chyavorec.app.ui.components.LottieColors
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.LocalAgslEnabled
 import org.chyavorec.app.ui.components.ShaderPool
@@ -88,6 +89,13 @@ internal object CardIssue {
 
     /** Анимацията се разтапя в истинската карта. */
     const val INTRO_FADE_MS = AppMotion.MediumMs
+
+    /**
+     * Цветовете на анимацията — тези на самата карта, която е еднаква във всички палитри (тъмното
+     * бордо и златото на CardFrame): така краят ѝ се разтапя в истинската карта без смяна на цвета.
+     * Чекмеджето — пергамент със златна рамка (чете се и на светъл, и на тъмен фон).
+     */
+    val colors = LottieColors(accent = Brand.Gold, ink = Color(0xFF3A1A18), paper = Brand.Parchment, muted = Brand.Muted)
 }
 
 /**
@@ -149,6 +157,7 @@ internal fun SampleCardPreview(
                 AppLottie(
                     LottieSpec.CARD_ISSUE,
                     Modifier.matchParentSize().graphicsLayer { alpha = if (intro) 1f else 1f - cardAlpha.value },
+                    colors = CardIssue.colors,
                     onComplete = onIntroDone,
                 )
             }

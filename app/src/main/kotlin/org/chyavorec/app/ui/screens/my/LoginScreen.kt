@@ -121,7 +121,7 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
     val scroll = rememberScrollState()
     // Първият вход на телефона: картата първо „се издава“ (чекмеджето, печатът с логото) — веднъж
     // завинаги (SettingsStore.claimCardIssue). Без анимации и с TalkBack — не (входът е веднага).
-    var introFinished by remember { mutableStateOf(false) }
+    var introFinished by rememberSaveable { mutableStateOf(false) }
     val intro = ui.success && ui.firstIssue && !introFinished && CardIssue.navigationDelayMs(reduced, touchExploration) > 0
     val introEnded = remember { CompletableDeferred<Unit>() }
     LaunchedEffect(ui.success) {

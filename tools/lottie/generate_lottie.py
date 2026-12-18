@@ -564,8 +564,9 @@ def card_issue():
         group("name", [path([(20, 96), (142, 96)]), trim(anim((58, 0, "out"), (74, 100))), stroke("paper", 6)]),
         group("strip", [rect(127, 138, 222, 28, 5), fill("paper")]),
     ], parent=card_rig)
-    c.layer("ink", [group("thin", [bars, stroke("ink", 18, dash=(1.4, 4.2))]),
-                    group("thick", [bars, stroke("ink", 18, dash=(3, 13.8))])], parent=card_rig)
+    thin, thick = stroke("ink", 18, dash=(1.4, 4.2)), stroke("ink", 18, dash=(3, 13.8))
+    thin["lc"] = thick["lc"] = 1  # прав край: всяка черта е тясна ивица, не кръгче
+    c.layer("ink", [group("thin", [bars, thin]), group("thick", [bars, thick])], parent=card_rig)
     # Чекмеджето — над картата (тя излиза от него), после слиза и изчезва.
     drawer_rig = c.rig(Comp.ks(p=anim((32, [0, 0, 0], "in"), (52, [0, 76, 0]))))
     drawer = lambda: Comp.ks(o=anim((36, 100, "lin"), (50, 0)))
