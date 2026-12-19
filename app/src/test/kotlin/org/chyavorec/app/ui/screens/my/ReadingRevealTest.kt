@@ -164,7 +164,8 @@ class ReadingRevealTest {
         assertTrue(ReadingRevealSession.bars.played && ReadingRevealSession.numbers.played)
 
         compose.mainClock.advanceTimeBy(5_000)
-        assertTrue(same(capture("static"), capture("animated")), "крайният кадър = неподвижният изглед")
+        assertTrue(ReadingRevealSession.ring.played, "поясът по раздели също се е появил")
+        assertTrue(same(capture("static"), capture("animated")), "крайният кадър = неподвижният изглед: ${describeDiff(capture("static"), capture("animated"))}")
 
         // Излиза и се връща (напр. превъртане/връщане в „Моето“) — веднага крайното.
         shown = false
@@ -202,6 +203,16 @@ class ReadingRevealTest {
     )
 
     private fun capture(tag: String): Bitmap = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
+
+    /** За съобщението при разлика: колко пиксела и в кой правоъгълник (в px). */
+    private fun describeDiff(a: Bitmap, b: Bitmap): String {
+        if (a.width != b.width || a.height != b.height) return "размер ${a.width}×${a.height} ≠ ${b.width}×${b.height}"
+        var n = 0; var x0 = Int.MAX_VALUE; var y0 = Int.MAX_VALUE; var x1 = -1; var y1 = -1
+        for (y in 0 until a.height) for (x in 0 until a.width) if (a.getPixel(x, y) != b.getPixel(x, y)) {
+            n++; x0 = minOf(x0, x); y0 = minOf(y0, y); x1 = maxOf(x1, x); y1 = maxOf(y1, y)
+        }
+        return "$n px различни в ($x0,$y0)–($x1,$y1) от ${a.width}×${a.height}"
+    }
 
     /** Еднакви ли са двете картинки (до шума от изглаждането). */
     private fun same(a: Bitmap, b: Bitmap): Boolean {
