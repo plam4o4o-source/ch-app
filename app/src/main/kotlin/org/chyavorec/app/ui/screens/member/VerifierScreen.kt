@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
-import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
@@ -87,6 +86,7 @@ import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.components.waitText
 import org.chyavorec.app.ui.screens.scan.ScannerState
 import org.chyavorec.app.ui.theme.Cormorant
+import org.chyavorec.app.ui.theme.StatusColors
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.core.AppError
 import org.chyavorec.data.members.CardCheck
@@ -372,6 +372,6 @@ private fun ResultFact(icon: ImageVector, text: String) {
     }
 }
 
-/** Наситени зелено и червено — с бял текст над 6:1 във всяка тема (и на слънце). */
-private val VALID_GREEN = Color(0xFF1B5E20)
-private val INVALID_RED = Color(0xFFB71C1C)
+/** Наситените „светли“ цветове на състоянията — с бял текст над 6:1 във всяка тема (и на слънце). */
+private val VALID_GREEN = StatusColors.OkLight
+private val INVALID_RED = StatusColors.BadLight
