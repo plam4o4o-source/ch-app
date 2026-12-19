@@ -1880,6 +1880,7 @@ _MY35_SHELF = {
 "my_shelf_open_loans": ("Отвори „Моите книги“", "Open “My books”"),
 "my_year_ago_title": ("Преди година четеше…", "A year ago you were reading…"),
 "my_year_ago_borrowed": ("Взе я на %1$s", "You borrowed it on %1$s"),
+"my_year_ago_open_history": ("Отвори „Прочетени книги“", "Open “Books read”"),
 }
 _MY35_SHELF_P = {
 "my_year_ago_more": (("и още %1$d книга около тази дата", "и още %1$d книги около тази дата"), ("and %1$d more book around that date", "and %1$d more books around that date")),

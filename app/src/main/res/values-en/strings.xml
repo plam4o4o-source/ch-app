@@ -711,6 +711,7 @@
     <string name="my_shelf_title">Reading now</string>
     <string name="my_want_desc">Books you’d like to borrow</string>
     <string name="my_year_ago_borrowed">You borrowed it on %1$s</string>
+    <string name="my_year_ago_open_history">Open “Books read”</string>
     <string name="my_year_ago_title">A year ago you were reading…</string>
     <string name="na_account_deletion">Data deletion requests are made at the library or by email.</string>
     <string name="na_history">The library hasn’t switched on reading history yet.</string>

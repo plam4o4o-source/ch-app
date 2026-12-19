@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,7 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,6 +39,7 @@ import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.rememberToday
+import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
@@ -73,22 +75,34 @@ class CachedHistoryViewModel(private val c: AppContainer) : ViewModel() {
 /**
  * „Преди година четеше…“: книгата от историята, взета около днешната дата преди година
  * (± [OneYearAgo.WINDOW_DAYS] дни). Без вход, без история или без книга в този прозорец — нищо
- * (и без празно място). Корицата е само генерирана ([PersonalCovers]).
+ * (и без празно място). Докосване → книгата (ако я има в каталога), иначе „Прочетени книги“.
+ * Корицата е само генерирана ([PersonalCovers]).
  */
 @Composable
-fun OneYearAgoCard(modifier: Modifier = Modifier) {
+fun OneYearAgoCard(navigate: (String) -> Unit, modifier: Modifier = Modifier) {
     val vm = appViewModel(key = "cached-history") { CachedHistoryViewModel(it) }
     val history by vm.history.collectAsStateWithLifecycle()
     val today = rememberToday()
     val pick = remember(history, today) { OneYearAgo.pick(history, today) } ?: return
     val inv = pick.item.inv
     val catalog = rememberCatalogBooks(remember(inv) { setOfNotNull(inv) })
-    PersonalCovers { OneYearAgoContent(pick, inv?.let { catalog[it] }, modifier) }
+    val book = inv?.let { catalog[it] }
+    PersonalCovers {
+        OneYearAgoContent(
+            pick, book,
+            onClick = { navigate(if (inv != null && book != null) Routes.book(inv, personal = true) else Routes.HISTORY) },
+            modifier = modifier,
+        )
+    }
 }
 
-/** Картичката без данни от приложението — за [OneYearAgoCard] и снимките. [book] — каталожният запис, ако е намерен. */
+/**
+ * Картичката без данни от приложението — за [OneYearAgoCard] и снимките. [book] — каталожният
+ * запис, ако е намерен: тогава докосването отваря книгата, иначе „Прочетени книги“ ([onClick]
+ * решава къде; етикетът за екранния четец казва същото).
+ */
 @Composable
-internal fun OneYearAgoContent(pick: OneYearAgo.Pick, book: CatalogBook?, modifier: Modifier = Modifier) {
+internal fun OneYearAgoContent(pick: OneYearAgo.Pick, book: CatalogBook?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val item = pick.item
     val context = LocalContext.current
     val cover = book ?: remember(item.loanId, item.title, item.author) {
@@ -101,7 +115,13 @@ internal fun OneYearAgoContent(pick: OneYearAgo.Pick, book: CatalogBook?, modifi
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).darkTopHighlight(shape),
     ) {
         Row(
-            Modifier.padding(14.dp).semantics(mergeDescendants = true) {},
+            Modifier
+                .clickable(
+                    onClickLabel = stringResource(if (book != null) R.string.loan_open_book else R.string.my_year_ago_open_history),
+                    role = Role.Button,
+                    onClick = onClick,
+                )
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             BookCover(cover, width = 52.dp, showStatusDot = false, decorative = true)

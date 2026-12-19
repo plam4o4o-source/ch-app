@@ -13,6 +13,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
@@ -177,11 +180,34 @@ class W35ShelfScreenshotTest {
         assertEquals(1, all)
     }
 
+    /** Картичката е един бутон; етикетът казва къде води: книгата в каталога или „Прочетени книги“. */
+    @Test fun yearAgoTapOpensBookOrHistory() {
+        var taps = 0
+        val inCatalog = org.chyavorec.domain.model.CatalogBook(inv = 101, author = "Астрид Линдгрен", title = "Пипи Дългото чорапче")
+        compose.setContent {
+            ChitalishteTheme(mode = ThemeMode.LIGHT) {
+                Column {
+                    OneYearAgoContent(yearAgo, inCatalog, onClick = { taps++ })
+                    OneYearAgoContent(yearAgoAlone, null, onClick = { taps += 10 })
+                }
+            }
+        }
+        val book = compose.onAllNodes(hasText("Пипи Дългото чорапче") and hasClickAction()).fetchSemanticsNodes()
+        assertEquals(1, book.size)
+        assertEquals("Отвори книгата в каталога", book.single().config[SemanticsActions.OnClick].label)
+        assertEquals(Role.Button, book.single().config[SemanticsProperties.Role])
+        val history = compose.onAllNodes(hasText("Приказки", substring = true) and hasClickAction()).fetchSemanticsNodes().single()
+        assertEquals("Отвори „Прочетени книги“", history.config[SemanticsActions.OnClick].label)
+        compose.onAllNodes(hasText("Пипи Дългото чорапче") and hasClickAction()).onFirst().performClick()
+        compose.onAllNodes(hasText("Приказки", substring = true) and hasClickAction()).onFirst().performClick()
+        assertEquals(11, taps)
+    }
+
     @Test fun oneYearAgo() {
         showLooks {
             Column {
-                OneYearAgoContent(yearAgo, null, Modifier.padding(vertical = 4.dp))
-                OneYearAgoContent(yearAgoAlone, null, Modifier.padding(vertical = 4.dp))
+                OneYearAgoContent(yearAgo, null, onClick = {}, modifier = Modifier.padding(vertical = 4.dp))
+                OneYearAgoContent(yearAgoAlone, null, onClick = {}, modifier = Modifier.padding(vertical = 4.dp))
             }
         }
         assertEquals(3, compose.onAllNodes(hasText("и още 2 книги около тази дата")).fetchSemanticsNodes().size)
@@ -193,7 +219,7 @@ class W35ShelfScreenshotTest {
         showLooks {
             Column {
                 NowReadingShelfContent(shelf(many.take(3)), emptyMap(), onOpen = {}, onAll = {})
-                OneYearAgoContent(yearAgo, null, Modifier.padding(top = 8.dp))
+                OneYearAgoContent(yearAgo, null, onClick = {}, modifier = Modifier.padding(top = 8.dp))
             }
         }
         shot("w35-shelf-together")

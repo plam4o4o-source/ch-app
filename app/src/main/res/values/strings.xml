@@ -711,6 +711,7 @@
     <string name="my_shelf_title">Сега чета</string>
     <string name="my_want_desc">Книги, които искаш да вземеш</string>
     <string name="my_year_ago_borrowed">Взе я на %1$s</string>
+    <string name="my_year_ago_open_history">Отвори „Прочетени книги“</string>
     <string name="my_year_ago_title">Преди година четеше…</string>
     <string name="na_account_deletion">Искане за изтриване на данни се подава в библиотеката или по имейл.</string>
     <string name="na_history">Историята на четенето още не е включена от библиотеката.</string>
