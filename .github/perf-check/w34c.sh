@@ -25,7 +25,7 @@
 # Nothing is sent to the library or the chitalishte: holds and renewals only in the devDebug builds, whose reader
 # services are the local demo (and only when the demo reader is signed in); the join form is filled with the device
 # in airplane mode and „Изпрати заявлението“ is never tapped.
-W34C_PARTS=" w34x_36x w34f_26 w34f_36x w34t_36x w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26 w34r_36x w34rn_36x w34rm_36x w34r_26 w34c_36x w34u_36x w34d_26 w34d_36x "
+W34C_PARTS=" w34o_36x w34x_36x w34f_26 w34f_36x w34t_36x w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26 w34r_36x w34rn_36x w34rm_36x w34r_26 w34c_36x w34u_36x w34d_26 w34d_36x "
 W20_PARTS="$W20_PARTS $W34C_PARTS"
 W34=$H_/w34c.py
 RNAME='Тихомир Демо Читател'
@@ -968,11 +968,80 @@ part_w34x() {
   w30_end
 }
 
+# ---------------------------------------------------------------- run 3: owner candidates by burst screenshots
+# Run 2's automatic picks missed five owner shots (the summer scene, the onboarding door, the bookworm, the name-day posy,
+# the tree): here full-size screencaps are taken back to back right after the action (no uiautomator dump in between —
+# it waits for the animations to end), and the owner set is chosen from them by hand afterwards.
+burst() {  # $1 — name, $2 — count: screencaps back to back → shots/owner/cand/$1/NN.png
+  local i d=$OUT/shots/owner/cand/$1
+  mkdir -p $d
+  for i in $(seq -w 1 $2); do timeout 10 adb exec-out screencap -p > $d/$i.png 2>/dev/null; done
+  find $d -size -2k -delete 2>/dev/null
+  log "BURST $1: $(ls $d | wc -l) screenshots"
+}
+part_w34o() {
+  local k n i
+  helper_install
+  a am force-stop $PKG
+  anims 1; mark w30c; ime_init
+  warmup
+  w34_cfg light
+  sec "O1. The summer scene (8.07.2027): a cold start, screenshots back to back from the first frame"
+  w29_tz; set_date34 070810002027.00; w29_sysdlg
+  a am force-stop $PKG; sleep 1
+  launch >/dev/null; burst 04-season-summer 28
+  ft_date_restore; ft_app_restart
+  sec "O2. The onboarding door: pm clear, a cold start, screenshots back to back"
+  a am force-stop $PKG; a pm clear $PKG >/dev/null 2>&1
+  a cmd locale set-app-locales $PKG --locales bg-BG >/dev/null 2>&1; a pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+  launch >/dev/null; burst 30-onboarding-door 30
+  dump; log "O2 page: $(texts 6 | cut -c1-200)"
+  tap text '=Пропусни|=Skip' >/dev/null; sleep 4; dismiss; ready >/dev/null
+  w34_cfg light
+  sec "O3. The bookworm by „За теб“ (a new process, k−1 swipes, then the last swipe and screenshots)"
+  ready >/dev/null; sleep 2; top_of
+  count_swipes "$L_FORYOU" 16; k=$SW_N
+  log "O3: „За теб“ after $k swipes"
+  if [ $k != 255 ]; then
+    a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 8; dismiss
+    [ $k -gt 0 ] && swipes_n $((k - 1))
+    a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 500; burst 47-bookworm-home 18
+    dump; log "O3 after: $(python3 $W34 below $OUT/ui.xml 'За теб'); $(texts 6 | cut -c1-160)"
+  fi
+  [ -f app-devstamp.apk ] || { w30_end; return; }
+  sec "O4. The reader (devstamp): the name-day posy on 4.01.2027 and the tree slide"
+  REC_HOW=emu
+  use_pkg $DEVSTAMP_PKG
+  timeout 180 adb install -r app-devstamp.apk 2>&1 | tail -1
+  a cmd locale set-app-locales $PKG --locales bg-BG; a pm grant $PKG android.permission.POST_NOTIFICATIONS
+  ft_app_restart; warmup; w34_cfg light
+  w33_signin o no
+  w29_tz; set_date34 $NAMEDAY_DATE; w29_sysdlg
+  ft_app_restart; sleep 2; dump
+  a input tap $(python3 $H_/find.py $OUT/ui.xml --tab '=My library|=Моето' '=More|=Още'); burst 50-nameday-geranium 24
+  dump; log "O4 Моето: $(grep -oE "text=\"$RX_NAMEDAY[^\"]*\"" $OUT/ui.xml | head -1)"
+  ft_date_restore; ft_app_restart
+  if year_open; then
+    for n in $(seq 0 14); do
+      dump
+      [ "$(python3 $W34 onscreen $OUT/ui.xml $W $H 'Читателското ти дръвче' | cut -d' ' -f1)" = yes ] && break
+      rm -rf $OUT/shots/owner/cand/52-reading-tree
+      a input tap $((W*88/100)) $((H/2)); burst 52-reading-tree 12
+    done
+    log "O4 tree: after $n taps $(python3 $W34 onscreen $OUT/ui.xml $W $H 'Читателското ти дръвче') (the last burst kept)"
+    year_close
+  fi
+  leave
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  w30_end
+}
+
 part_w34c_all() {
   case "$W34C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
   case $PART in
     w34x*) part_w34x;;
+    w34o*) part_w34o;;
     w34f*) part_w34f;;
     w34t*) part_w34t;;
     w34b*) part_w34b;;
