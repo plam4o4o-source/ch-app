@@ -1884,7 +1884,7 @@ _MY35_GOALS = {
 "goal_last_one": ("Остава само една книга!", "Just one book to go!"),
 "goal_reached_title": ("Целта е постигната!", "Goal reached!"),
 "goal_reached_text": ("Браво! Всяка следваща книга е подарък за теб.", "Well done! Every book from here on is a bonus."),
-"goal_upcoming_text": ("Започва на 1 януари — тук ще виждаш напредъка си.", "It starts on 1 January — you’ll see your progress here."),
+"goal_upcoming_text": ("Започва на 1 януари — напредъкът ще е тук.", "It starts on 1 January — your progress will show here."),
 "goal_sheet_question": ("Колко книги искаш да прочетеш през %1$d?", "How many books would you like to read in %1$d?"),
 "goal_preset_6": ("по една на два месеца", "one every two months"),
 "goal_preset_12": ("по една на месец", "one a month"),

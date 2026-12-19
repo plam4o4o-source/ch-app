@@ -125,13 +125,13 @@ private fun BadgeItem(badge: ReaderBadges.Badge, onClick: () -> Unit, modifier: 
             fontWeight = if (badge.earned) FontWeight.SemiBold else FontWeight.Normal,
             color = if (badge.earned) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            maxLines = 2,
+            maxLines = 3,
             overflow = TextOverflow.Ellipsis,
         )
         if (!badge.earned) {
             Text(
                 badgeHint(badge),
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
                 maxLines = 3,
@@ -263,7 +263,8 @@ internal fun BadgeMedallion(kind: Kind, earned: Boolean, size: Dp, modifier: Mod
     val gold = LocalExtendedColors.current.gold
     val burgundy = stitchBurgundy()
     val field = if (earned) scheme.primaryContainer else scheme.surfaceContainerHighest
-    val muted = scheme.outlineVariant
+    // Неспечелената — сив конец на половин сила: личи си, но не спори със спечелените.
+    val muted = scheme.onSurfaceVariant.copy(alpha = 0.4f)
     val motif = BadgeMotifs.getValue(kind)
     Canvas(modifier.size(size).clearAndSetSemantics { }) {
         if (earned) drawMedallion(field, gold, burgundy) else drawMedallion(field, muted, muted)

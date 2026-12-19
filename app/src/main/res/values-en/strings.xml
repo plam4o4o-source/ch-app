@@ -397,7 +397,7 @@
     <string name="goal_set_action">Set a goal</string>
     <string name="goal_sheet_question">How many books would you like to read in %1$d?</string>
     <string name="goal_title">Goal for %1$d</string>
-    <string name="goal_upcoming_text">It starts on 1 January — you’ll see your progress here.</string>
+    <string name="goal_upcoming_text">It starts on 1 January — your progress will show here.</string>
     <string name="greeting_card_label">Greeting</string>
     <string name="greeting_composer_text">The card is made on your phone and leaves it only when you share it.</string>
     <string name="greeting_composer_title">A greeting from Yavorets</string>

@@ -397,7 +397,7 @@
     <string name="goal_set_action">Постави цел</string>
     <string name="goal_sheet_question">Колко книги искаш да прочетеш през %1$d?</string>
     <string name="goal_title">Цел за %1$d</string>
-    <string name="goal_upcoming_text">Започва на 1 януари — тук ще виждаш напредъка си.</string>
+    <string name="goal_upcoming_text">Започва на 1 януари — напредъкът ще е тук.</string>
     <string name="greeting_card_label">Честитка</string>
     <string name="greeting_composer_text">Картичката се създава на телефона и излиза от него само когато я споделиш.</string>
     <string name="greeting_composer_title">Честитка от Яворец</string>

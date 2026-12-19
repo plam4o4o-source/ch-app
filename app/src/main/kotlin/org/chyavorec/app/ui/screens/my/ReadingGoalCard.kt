@@ -187,7 +187,8 @@ private fun GoalUpcoming(goal: Int) {
 @Composable
 private fun GoalProgress(view: ReadingGoal.View, today: LocalDate, stillProgress: Float?) {
     val goal = view.goal ?: return
-    val description = stringResource(R.string.goal_progress_cd, view.year, view.done, goal)
+    val progress = stringResource(R.string.goal_progress_cd, view.year, view.done, goal)
+    val description = if (view.reached) stringResource(R.string.goal_reached_title) + " " + progress else progress
     Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.clearAndSetSemantics { contentDescription = description }) {
         Text(
             if (view.reached) stringResource(R.string.goal_reached_title) else stringResource(R.string.goal_progress, view.done, goal),
@@ -256,7 +257,8 @@ private fun GoalStitches(view: ReadingGoal.View, modifier: Modifier, stillProgre
             progressBarRangeInfo = ProgressBarRangeInfo(view.done.toFloat().coerceAtMost((view.goal ?: 1).toFloat()), 0f..(view.goal ?: 1).toFloat())
         },
     ) {
-        val cell = minOf(size.width / cells, size.height)
+        // Между бодовете остава въздух и при 24 бода на тесен екран.
+        val cell = minOf(size.width / cells * 0.78f, size.height)
         val gap = (size.width - cell * cells) / cells
         val inset = cell * CrossStitchSpec.INSET
         val top = (size.height - cell) / 2f
