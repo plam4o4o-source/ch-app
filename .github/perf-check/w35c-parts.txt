@@ -1,0 +1,6 @@
+# Parts of the 1.2.55 check (w35c.sh); one emulator job each
+# A: w35f_26 w35f_36x w35t_36x · B + F: w35rl_36x w35rd_36x w35rn_36x w35rm_36x w35r_26 · C: w35c_36x · D: w35u_36x w35d_26 w35d_36x
+# run 1: all 12
+w35f_26 w35f_36x w35t_36x
+w35rl_36x w35rd_36x w35rn_36x w35rm_36x w35r_26
+w35c_36x w35u_36x w35d_26 w35d_36x
