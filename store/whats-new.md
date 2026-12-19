@@ -13,6 +13,18 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.56
+
+### bg
+- Членската карта на читалището вече има QR код — покажи го на служителя и той проверява картата за секунди.
+- Офлайн пропуск: картата се показва и без интернет, докато пропускът важи.
+- За служителите на читалището: „Проверка на членска карта“ в „Моето › Членство“ — вход с код от администратора, проверка и без връзка.
+
+### en
+- The centre’s membership card now has a QR code — show it to the staff and they check your card in seconds.
+- Offline pass: the card is shown even without internet while the pass is valid.
+- For the centre’s staff: “Membership card check” in “My library › Membership” — sign in with a code from the administrator, checks work offline too.
+
 ## 1.2.55
 
 ### bg

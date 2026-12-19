@@ -1323,7 +1323,7 @@ S = {
 }
 S.update(_W27_POLISH)
 
-PRIVACY_BG = """Последна актуализация: 13 декември 2026 г.
+PRIVACY_BG = """Последна актуализация: 19 декември 2026 г.
 
 # Кой обработва данните
 
@@ -1371,6 +1371,10 @@ PRIVACY_BG = """Последна актуализация: 13 декември 2
 
 „Стани член“: попълненото заявление (имена, населено място и адрес, телефон, по желание имейл, вид членство, име на родител или организация, интереси и бележка) се изпраща по HTTPS до сайта на читалището (chyavorec.org), който го препраща като писмо само до имейла на читалището чрез пощенската услуга Resend; имейлът ти, ако си го написал, е само адрес за отговор. Нито приложението, нито сайтът записват заявлението; докато не е изпратено, черновата е само в паметта на приложението (не се пише на диска) и изчезва при затварянето му. Данните се ползват от читалището само за членството.
 
+Членска карта на читалището (отделно от читателската карта на библиотеката): при вход членският номер и ПИН-ът се изпращат по шифрована връзка (HTTPS) до сървъра на читалището на chyavorec.org, който ги сверява с регистъра на членовете. ПИН-ът не се пази никъде — на телефона остават само ключовете за достъп, шифровани с ключ от Android Keystore, във файл, който не се архивира. Картата (име, членски №, вид и статус на членството, платен ли е членският внос) и офлайн пропускът се пазят шифровани на телефона, за да се показват и без връзка; изходът ги изтрива. QR кодът на картата е шифрован и подписан от сървъра и важи кратко (живият код — 5 минути, офлайн пропускът — ограничено време); в него са името, членският №, видът на членството и дали вносът е платен.
+
+Проверка на членска карта (само за служители на читалището): служителят влиза с код, издаден от администратора на читалището; ключовете за проверка се пазят шифровани на телефона му. Сканираният код се проверява от сървъра на читалището по актуалния регистър, а без връзка — на самия телефон с ключовете. Служителят вижда името, членския №, статуса и вноса на члена; сканираните кодове и резултатите не се записват на телефона, в дневника или в статистика. Сканира скенерът на Google Play услугите (както при баркодовете).
+
 Честитки, шевици и преки пътища: личният ред на честитката не се пази; шевиците, които извезваш, се пазят само на телефона (до 8 и една чернова) и излизат от него само като картинка, ако ги споделиш; прекият път на началния екран е на телефона и носи заглавие на книга или събитие само ако сам го добавиш.
 
 Абонамент за календара: ако добавиш календара на читалището (https://chyavorec.org/events.ics) в приложение за календар, то или неговата услуга (напр. Google Календар) тегли файла от сайта по свой график — като обикновена заявка, без лични данни; приложението на читалището не участва в това.
@@ -1391,7 +1395,7 @@ PRIVACY_BG = """Последна актуализация: 13 декември 2
 
 При промяна на тази политика новата версия се публикува в приложението и в сайта на читалището."""
 
-PRIVACY_EN = """Last updated: 13 December 2026
+PRIVACY_EN = """Last updated: 19 December 2026
 
 # Who processes the data
 
@@ -1438,6 +1442,10 @@ Share images: images (of an event, a book, a news story or from “My reading ye
 “Donate a memory”: the photos and text you choose leave the phone only in an e-mail sent by your own e-mail app to the community centre — the app itself uploads nothing.
 
 “Become a member”: the application you fill in (names, town or village and address, phone, optionally e-mail, type of membership, parent’s or organisation’s name, interests and note) is sent over HTTPS to the centre’s website (chyavorec.org), which forwards it as a letter only to the centre’s e-mail address through the Resend mail service; your e-mail, if you gave one, is only the reply-to address. Neither the app nor the website stores the application; until it is sent, the draft is kept only in the app’s memory (never written to storage) and is gone when the app is closed. The centre uses the data only for the membership.
+
+Centre membership card (separate from the library reader card): when you sign in, your member number and PIN are sent over an encrypted connection (HTTPS) to the centre’s server on chyavorec.org, which checks them against the register of members. The PIN is not stored anywhere — the phone keeps only the access keys, encrypted with a key from the Android Keystore, in a file that is not backed up. The card (name, member number, type and status of membership, whether the membership fee is paid) and the offline pass are kept encrypted on the phone so they can be shown without a connection; signing out deletes them. The card’s QR code is encrypted and signed by the server and is valid for a short time (the live code for 5 minutes, the offline pass for a limited time); it contains the name, member number, membership type and whether the fee is paid.
+
+Membership card check (for the centre’s staff only): staff sign in with a code issued by the centre’s administrator; the keys for checking are kept encrypted on their phone. A scanned code is checked by the centre’s server against the current register, and without a connection on the phone itself with the keys. Staff see the member’s name, member number, status and fee; scanned codes and results are not saved on the phone, in the log or in statistics. Scanning is done by the Google Play services scanner (as with barcodes).
 
 Greeting cards, embroidery and shortcuts: the personal line of a greeting card is not stored; the patterns you embroider are kept only on the phone (up to 8 and one draft) and leave it only as an image if you share them; a home-screen shortcut lives on the phone and carries a book or event title only if you add it yourself.
 
