@@ -1,0 +1,81 @@
+part w34p_36x; APK: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
+base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
+host: 4 cpu, 15700 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
+installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 5160 ms
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+LOGIN p: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
+## P1. „Моята читателска година“ opened and left to run: screenshots back to back for the whole story
+BURST 52-reading-tree: 150 screenshots
+P1 end: content-desc=" content-desc=" 
+## P2. A renewal (devDebug demo only, confirmed at once by the test patch): screenshots back to back after the tap
+BURST 54-renew-clock: 16 screenshots
+P2: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: преди 2 минути" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 09.11.20
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w34p_36x (API 36, 1.2.54): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w34p_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 17 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1786 мс, последен 1786 мс | Пълно показване: медиана 1786 мс, последно 1786 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1786 мс, последен 1786 мс" text="Пълно показване: медиана 1786 мс, последно 1786 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4405', '5869', '7750']): 451 in 119 groups
+      68  W/Codec2Client: query -- param skipped: index = #.
+      47  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      24  W/HWUI: Image decoding logging dropped!
+      17  E/MediaCodec: Media Quality Service not found.
+      17  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      12  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Unknown dataspace #
+contact sheets: 18 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['7750']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=39 total=39
+== Davey: 6
+   davey events=6 max=1160ms median=874ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

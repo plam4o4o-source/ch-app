@@ -1,0 +1,24 @@
+app pids seen: ['7750']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=39 total=39
+   12-19 07:06:19.661  7750  7750 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+== Davey: 6
+   davey events=6 max=1160ms median=874ms
+   12-19 07:06:17.559  7750  7760 I HWUI    : Davey! duration=1160ms; Flags=0, FrameTimelineVsyncId=31353, IntendedVsync=496963816327, Vsync=497447149641, InputEventId=0, HandleInputStart=497451652485, AnimationStart=497451652911, PerformTrave
+   12-19 07:06:17.995  7750  7789 I HWUI    : Davey! duration=963ms; Flags=0, FrameTimelineVsyncId=31394, IntendedVsync=497463816307, Vsync=497847149625, InputEventId=0, HandleInputStart=497854690134, AnimationStart=497854691041, PerformTraver
+   12-19 07:06:18.350  7750  7760 I HWUI    : Davey! duration=795ms; Flags=0, FrameTimelineVsyncId=31432, IntendedVsync=497863816291, Vsync=498230482943, InputEventId=0, HandleInputStart=498239486745, AnimationStart=498239487668, PerformTraver
+   12-19 07:06:19.641  7750  7759 I HWUI    : Davey! duration=749ms; Flags=0, FrameTimelineVsyncId=31573, IntendedVsync=499147149573, Vsync=499180482905, InputEventId=0, HandleInputStart=499191950781, AnimationStart=499191951158, PerformTraver
+   12-19 07:06:19.678  7750  7759 I HWUI    : Davey! duration=788ms; Flags=0, FrameTimelineVsyncId=31583, IntendedVsync=499197149571, Vsync=499330482899, InputEventId=0, HandleInputStart=499344165034, AnimationStart=499344165637, PerformTraver
+   12-19 07:06:19.980  7750  7759 I HWUI    : Davey! duration=954ms; Flags=0, FrameTimelineVsyncId=31630, IntendedVsync=499747149549, Vsync=500397149523, InputEventId=0, HandleInputStart=500399440629, AnimationStart=500399440999, PerformTraver
+== NativeLink: 1
+   12-19 07:06:25.451  7750  7853 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 06:59:35.666  4228  4228 I PERFCHECK: w30c
+   12-19 07:00:19.648  4976  4976 I PERFCHECK: section: W. First launch and warm-up
+   12-19 07:03:03.380  6529  6529 I PERFCHECK: section: P1. „Моята читателска година“ opened and left to run: screenshots back to back for the whole story
+   12-19 07:05:27.604  7425  7425 I PERFCHECK: section: P2. A renewal devDebug demo only, confirmed at once by the test patch: screenshots back to back after the tap
+   12-19 07:06:03.536  7714  7714 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 07:06:14.405  7741  7741 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
