@@ -39,6 +39,7 @@ import org.chyavorec.app.data.local.DataStoreThrottleStore
 import org.chyavorec.app.data.local.FilePayloadCache
 import org.chyavorec.app.data.local.FileUnreadableSessionCounter
 import org.chyavorec.app.data.local.KeptDiary
+import org.chyavorec.app.data.local.ReadingGoalStore
 import org.chyavorec.app.data.local.RoomCatalogIndexStore
 import org.chyavorec.app.data.local.SecureMemberSessionStore
 import org.chyavorec.app.data.local.SecureSelfCardStore
@@ -294,6 +295,8 @@ class AppContainer(
     val quizStore by lazy { QuizStore(context) }
     /** Отпразнуваните постижения (конфети веднъж) — виж [org.chyavorec.domain.model.Celebrations]. */
     val celebrations by lazy { CelebrationStore(context) }
+    /** Целта за годината в „Моето“ — само на телефона, лична като читателския дневник. */
+    val readingGoals by lazy { ReadingGoalStore(context) }
 
     val authRepository by lazy {
         AuthRepository(
@@ -529,6 +532,8 @@ class AppContainer(
                             settings.setKeptDiaryOwner(null)
                         }
                     }.logFailure("signin.kept-diary")
+                    // Целта за годината, оставена с дневника от друг читател, също не е за този.
+                    runCatching { readingGoals.signIn(s.readerId) }.logFailure("signin.reading-goal")
                     // Unavailable може и да не е видяно (StateFlow пропуска междинни стойности).
                     val replaced = before !is AuthState.SignedIn && auth.loginReplacedUnreadable
                     if ((before is AuthState.SignedIn && before.readerId != s.readerId) || replaced) clearReaderTraces()
@@ -573,6 +578,8 @@ class AppContainer(
             runCatching { database.readingDiary().clear() }.logFailure("signout.diary")
             runCatching { settings.setKeptDiaryOwner(null) }.logFailure("signout.diary")
         }
+        // Целта за годината — като дневника: остава само с него (за същия читател).
+        runCatching { readingGoals.signOut(keptFor = keepDiaryFor.takeIf { kept }) }.logFailure("signout.reading-goal")
         // Напомнянията за срок на предишния читател — отменени, списъкът му — забравен.
         storedLoans.value = null
         runCatching { loanReminders.cancelAll() }.logFailure("signout.reminders")
