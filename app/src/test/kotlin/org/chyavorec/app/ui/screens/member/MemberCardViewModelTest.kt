@@ -86,7 +86,8 @@ class MemberCardViewModelTest {
         val vm = signedInVm()
         val ui = vm.ui.value
         assertEquals("Мария Петрова Иванова", ui.card?.fullName)
-        assertEquals("CHM1:eyJuIjoiNyIsImUiOjE3OTcwNzU1MDB9.c2lnbmF0dXJl", ui.qr?.payload)
+        assertEquals(FakeMemberBridge.LIVE_QR, ui.qr?.payload)
+        assertEquals(FakeMemberBridge.PASS_QR, ui.pass?.payload, "офлайн пропускът идва с картата и се пази")
         assertEquals(300_000, ui.qrLifetimeMillis)
         assertEquals(clock.now().toEpochMilli() + 300_000, ui.qrValidUntilMillis)
         assertEquals(clock.now().toEpochMilli() + 255_000, ui.qrRenewAtMillis)
@@ -146,6 +147,34 @@ class MemberCardViewModelTest {
         assertEquals(AppError.Server(503), vm.ui.value.loginError)
     }
 
+    /** Без връзка: живият код го няма, но запазеният (шифрован) офлайн пропуск — да, докато важи. */
+    @Test fun offlineShowsThePass() {
+        signedInVm()
+        backend.shutdown()
+        val vm = MemberCardViewModel(c)
+        until { vm.ui.value.phase == MemberPhase.SIGNED_IN && !vm.ui.value.refreshing && vm.ui.value.error != null }
+        val ui = vm.ui.value
+        assertNull(ui.qr)
+        val pass = assertNotNull(ui.pass)
+        assertEquals(FakeMemberBridge.PASS_QR, pass.payload)
+        assertTrue(pass.validAt(clock.now().toEpochMilli()))
+        assertEquals(FakeMemberBridge.PASS_QR, shownQrPayload(ui, qrShown = false, passShown = true))
+        assertNull(shownQrPayload(ui, qrShown = false, passShown = false), "изтекъл пропуск — без код")
+        // Пропускът е шифрован на диска: суровият текст не се вижда.
+        val root = app.noBackupFilesDir
+        val raw = FakeMemberBridge.PASS_QR.toByteArray()
+        assertTrue(root.walkTopDown().filter { it.isFile }.none { f -> f.readBytes().containsSlice(raw) })
+    }
+
+    @Test fun expiredPassIsNotOffered() {
+        bridge.passExpiresAt = "2026-12-18T09:00:00Z"
+        signedInVm()
+        backend.shutdown()
+        val vm = MemberCardViewModel(c)
+        until { vm.ui.value.phase == MemberPhase.SIGNED_IN && !vm.ui.value.refreshing && vm.ui.value.error != null }
+        assertFalse(assertNotNull(vm.ui.value.pass).validAt(clock.now().toEpochMilli()))
+    }
+
     @Test fun offlineShowsTheSavedCardWithoutQr() {
         signedInVm()
         backend.shutdown()
@@ -191,6 +220,7 @@ class MemberCardViewModelTest {
         until { backend.count("$members/v1/auth/logout") == 1 }
         assertNull(c.memberCardRepository.session.value)
         assertNull(runBlocking { c.memberCardRepository.cached() })
+        assertNull(runBlocking { c.memberCardRepository.offlinePass() })
         assertFalse(File(app.noBackupFilesDir, "secure/member-session.bin").exists())
     }
 

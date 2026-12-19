@@ -123,7 +123,8 @@ internal fun memberCardViewModel(key: String = "member-card", withCard: Boolean 
 /**
  * „Членска карта“ — електронната членска карта на читалището (отделна от читателската карта):
  * без вход — формата (членски номер + ПИН), с вход — картата, QR кодът (подновява се сам преди да
- * изтече) и членският внос. Без връзка — запазената карта, но без QR код (той важи минути).
+ * изтече) и членският внос. Без връзка или с изтекъл жив код — запазеният офлайн пропуск (14 дни);
+ * изтекъл ли е и той — без QR код, с молба за връзка.
  * Целият екран е защитен (FLAG_SECURE): ПИН-ът и кодът не попадат в снимки и в „Скорошни“.
  */
 @Composable
@@ -136,10 +137,11 @@ fun MemberCardScreen(onBack: () -> Unit, onOpenDues: () -> Unit) {
     var confirmLogout by rememberSaveable { mutableStateOf(false) }
     QrRenewal(ui, vm::refresh)
     val qrShown = rememberQrShown(ui)
+    val passShown = !qrShown && rememberPassShown(ui)
 
     if (fullscreen && ui.phase == MemberPhase.SIGNED_IN && ui.card != null) {
         BackHandler { fullscreen = false }
-        MemberQrFullscreen(ui.card!!, ui, qrShown, onClose = { fullscreen = false })
+        MemberQrFullscreen(ui.card!!, ui, qrShown, passShown, onClose = { fullscreen = false })
     } else {
         Scaffold(topBar = { BackTopBar(stringResource(R.string.member_card_title), onBack) }) { padding ->
             val inner = Modifier.padding(padding).consumeWindowInsets(padding)
@@ -147,7 +149,7 @@ fun MemberCardScreen(onBack: () -> Unit, onOpenDues: () -> Unit) {
                 MemberPhase.LOADING -> Box(inner.fillMaxSize(), contentAlignment = Alignment.Center) { ChLoadingIndicator() }
                 MemberPhase.SIGNED_OUT -> MemberLoginForm(ui, vm.number, vm.pin, vm.numberInput, vm.pinInput, onSubmit = vm::submit, onLockEnded = vm::lockEnded, modifier = inner)
                 MemberPhase.SIGNED_IN -> MemberCardBody(
-                    ui, qrShown, onRetry = vm::refresh, onFullscreen = { fullscreen = true }, onOpenDues = onOpenDues,
+                    ui, qrShown, passShown, onRetry = vm::refresh, onFullscreen = { fullscreen = true }, onOpenDues = onOpenDues,
                     onLogout = { confirmLogout = true }, modifier = inner,
                 )
             }
@@ -205,6 +207,26 @@ private fun rememberQrShown(ui: MemberUi): Boolean {
         }
     }
     return valid && ui.qr != null
+}
+
+/** Дали да се покаже офлайн пропускът: запазен и още валиден (проверка и при изтичането му, и при връщане). */
+@Composable
+private fun rememberPassShown(ui: MemberUi): Boolean {
+    val clock = LocalAppContainer.current.clock
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val until = ui.pass?.expiresAtMillis ?: 0L
+    var valid by remember(until) { mutableStateOf(until > clock.now().toEpochMilli()) }
+    LaunchedEffect(until, lifecycle) {
+        if (until == 0L) return@LaunchedEffect
+        lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            valid = until > clock.now().toEpochMilli()
+            if (valid) {
+                delay(until - clock.now().toEpochMilli())
+                valid = until > clock.now().toEpochMilli()
+            }
+        }
+    }
+    return valid && ui.pass != null
 }
 
 /** Формата за вход: членски номер и 6-цифрен ПИН (скрит, с „око“). */
@@ -316,6 +338,7 @@ internal fun memberErrorText(error: AppError): String = when (error) {
 internal fun MemberCardBody(
     ui: MemberUi,
     qrShown: Boolean,
+    passShown: Boolean,
     onRetry: () -> Unit,
     onFullscreen: () -> Unit,
     onOpenDues: () -> Unit,
@@ -334,7 +357,7 @@ internal fun MemberCardBody(
             }
         } else {
             MemberCardFace(card)
-            MemberQrPanel(card, ui, qrShown, onFullscreen)
+            MemberQrPanel(card, ui, qrShown, passShown, onFullscreen)
             DuesSummaryCard(card, ui.dues, onOpenDues)
         }
         OutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
@@ -421,13 +444,31 @@ private fun CardFact(icon: androidx.compose.ui.graphics.vector.ImageVector, text
     }
 }
 
+/**
+ * Кой код е на екрана: живият (докато е валиден), иначе офлайн пропускът (докато е валиден), иначе
+ * никакъв — изтеклият не се показва (би бил отказан при проверка).
+ */
+internal fun shownQrPayload(ui: MemberUi, qrShown: Boolean, passShown: Boolean): String? = when {
+    qrShown -> ui.qr?.payload
+    passShown -> ui.pass?.payload
+    else -> null
+}
+
+/** Надписът под офлайн пропуска: „Офлайн пропуск, данни към …“. */
+@Composable
+private fun passLabel(ui: MemberUi): String? {
+    val pass = ui.pass ?: return null
+    val context = LocalContext.current
+    return stringResource(R.string.member_pass_label, Formatters.dateTime(context, java.time.Instant.ofEpochMilli(pass.savedAtMillis)))
+}
+
 /** QR кодът на бял фон (четецът го хваща във всяка тема); без валиден код — защо го няма. */
 @Composable
-internal fun MemberQrPanel(card: MemberCard, ui: MemberUi, qrShown: Boolean, onFullscreen: () -> Unit) {
-    val qr = ui.qr
+internal fun MemberQrPanel(card: MemberCard, ui: MemberUi, qrShown: Boolean, passShown: Boolean, onFullscreen: () -> Unit) {
+    val payload = shownQrPayload(ui, qrShown, passShown)
     AppCard(Modifier.fillMaxWidth()) {
         Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (qrShown && qr != null) {
+            if (payload != null) {
                 val openLabel = stringResource(R.string.member_qr_fullscreen)
                 Box(
                     Modifier
@@ -436,12 +477,26 @@ internal fun MemberQrPanel(card: MemberCard, ui: MemberUi, qrShown: Boolean, onF
                         .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onFullscreen)
                         .padding(16.dp),
                 ) {
-                    QrCodeView(qr.payload, stringResource(R.string.member_qr_cd, card.memberNumber), Modifier.fillMaxSize())
+                    QrCodeView(payload, stringResource(R.string.member_qr_cd, card.memberNumber), Modifier.fillMaxSize())
                 }
-                Text(
-                    stringResource(R.string.member_qr_refresh_note), style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp),
-                )
+                if (qrShown) {
+                    Text(
+                        stringResource(R.string.member_qr_refresh_note), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp),
+                    )
+                } else {
+                    // Офлайн пропускът: ясно, че данните в него са към момента на получаването му.
+                    passLabel(ui)?.let {
+                        Text(it, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp))
+                    }
+                    ui.pass?.let { p ->
+                        Text(
+                            stringResource(R.string.member_pass_note, Formatters.dateTime(LocalContext.current, java.time.Instant.ofEpochMilli(p.expiresAtMillis))),
+                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp),
+                        )
+                    }
+                }
                 TextButton(onClick = onFullscreen, modifier = Modifier.heightIn(min = 48.dp)) {
                     Icon(Icons.Outlined.Fullscreen, null)
                     Spacer(Modifier.width(8.dp))
@@ -500,10 +555,10 @@ internal fun DuesStatusPill(status: String, modifier: Modifier = Modifier) {
 
 /**
  * QR кодът на цял екран: бял фон, максимална яркост, екранът не заспива; името и номерът под него.
- * Без валиден код — обяснението, а не стар код.
+ * Офлайн пропускът — с надписа „данни към …“. Без валиден код — обяснението, а не стар код.
  */
 @Composable
-internal fun MemberQrFullscreen(card: MemberCard, ui: MemberUi, qrShown: Boolean, onClose: () -> Unit) {
+internal fun MemberQrFullscreen(card: MemberCard, ui: MemberUi, qrShown: Boolean, passShown: Boolean, onClose: () -> Unit) {
     FullBrightness()
     // Белият фон (за четеца) — тъмни икони в лентите и при тъмна тема.
     SystemBarIcons(darkStatusBackground = false, darkNavigationBackground = false)
@@ -514,9 +569,10 @@ internal fun MemberQrFullscreen(card: MemberCard, ui: MemberUi, qrShown: Boolean
         BoxWithConstraints(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             val side = minOf(maxWidth, maxHeight * 0.62f, 420.dp)
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                val qr = ui.qr
-                if (qrShown && qr != null) {
-                    QrCodeView(qr.payload, stringResource(R.string.member_qr_cd, card.memberNumber), Modifier.size(side).aspectRatio(1f))
+                val payload = shownQrPayload(ui, qrShown, passShown)
+                if (payload != null) {
+                    QrCodeView(payload, stringResource(R.string.member_qr_cd, card.memberNumber), Modifier.size(side).aspectRatio(1f))
+                    if (!qrShown) passLabel(ui)?.let { Text(it, color = Color.Black, textAlign = TextAlign.Center, style = MaterialTheme.typography.titleSmall) }
                 } else {
                     Text(
                         stringResource(R.string.member_qr_offline), color = Color.Black, textAlign = TextAlign.Center,

@@ -171,16 +171,26 @@ fun MyHubScreen(navigate: (String) -> Unit) {
             TileGrid(tiles, motif = FolkMotif.RHOMBUS)
             Spacer(Modifier.height(8.dp))
 
-            // Членската карта на ЧИТАЛИЩЕТО — отделно от библиотеката (свой вход: членски номер и ПИН).
+            // Членската карта на ЧИТАЛИЩЕТО — отделно от библиотеката (свой вход: членски номер и ПИН),
+            // и проверката ѝ от служителите (свой вход: код от администратора).
             SectionLabel(stringResource(R.string.my_section_centre), Modifier.padding(start = ScreenGutter, top = 8.dp, bottom = 12.dp))
             val members = LocalAppContainer.current.memberCardRepository
             val member by members.session.collectAsStateWithLifecycle()
-            LaunchedEffect(members) { members.ensureLoaded() }
+            val verifiers = LocalAppContainer.current.memberVerifierRepository
+            val verifier by verifiers.session.collectAsStateWithLifecycle()
+            LaunchedEffect(members, verifiers) {
+                members.ensureLoaded()
+                verifiers.ensureLoaded()
+            }
             TileGrid(
                 listOf(
                     TileItem(FolkIcons.Chitalishte, stringResource(R.string.member_card_title),
                         stringResource(if (member != null) R.string.member_tile_desc_in else R.string.member_tile_desc_out)) {
                         navigate(Routes.MEMBER_CARD)
+                    },
+                    TileItem(FolkIcons.Scan, stringResource(R.string.verify_title),
+                        stringResource(if (verifier != null) R.string.verify_tile_desc_in else R.string.verify_tile_desc_out)) {
+                        navigate(Routes.MEMBER_VERIFY)
                     },
                 ),
                 motif = FolkMotif.RHOMBUS,

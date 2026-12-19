@@ -26,6 +26,7 @@ import org.chyavorec.data.members.MemberCardRepository
 import org.chyavorec.data.members.MemberDues
 import org.chyavorec.data.members.MemberQr
 import org.chyavorec.data.members.MemberQrTiming
+import org.chyavorec.data.members.OfflinePass
 
 enum class MemberPhase { LOADING, SIGNED_OUT, SIGNED_IN }
 
@@ -35,6 +36,7 @@ enum class MemberInputError { PIN_FORMAT }
 /**
  * Състоянието на електронната членска карта. [qr] е валиден до [qrValidUntilMillis] (по часовника на
  * телефона от получаването, виж [MemberQrTiming]) — след това не се показва (без стар код на екрана).
+ * Без жив код (няма връзка или е изтекъл) се показва офлайн пропускът [pass], докато е валиден.
  */
 data class MemberUi(
     val phase: MemberPhase = MemberPhase.LOADING,
@@ -48,6 +50,8 @@ data class MemberUi(
     val qr: MemberQr? = null,
     val qrReceivedAtMillis: Long = 0,
     val qrLifetimeMillis: Long = 0,
+    /** Запазеният (шифрован) офлайн пропуск — 14 дни. */
+    val pass: OfflinePass? = null,
     /** Мостът е отказал подновяването (отписан член, оттеглено съгласие, нов ПИН) — входът наново. */
     val sessionEnded: Boolean = false,
     val submitting: Boolean = false,
@@ -89,7 +93,8 @@ class MemberCardViewModel(
             }
             // Първо запазеното (веднага и без връзка), после свежото от моста.
             val cached = repo.cached()
-            _ui.update { it.copy(phase = MemberPhase.SIGNED_IN, card = cached?.card, dues = cached?.dues, fromCache = cached != null) }
+            val pass = cached?.pass ?: repo.offlinePass()
+            _ui.update { it.copy(phase = MemberPhase.SIGNED_IN, card = cached?.card, dues = cached?.dues, fromCache = cached != null, pass = pass) }
             refresh()
         }
         // Изход от друг екран (или от фоновата задача при отказана сесия) — и тук.
@@ -167,6 +172,8 @@ class MemberCardViewModel(
                 return@launch
             }
             val now = c.clock.now().toEpochMilli()
+            // Свежата карта носи и нов пропуск (вече е запазен шифрован).
+            val pass = if (cardR is Outcome.Success) repo.offlinePass() else null
             _ui.update { u ->
                 val card = (cardR as? Outcome.Success)?.value
                 val dues = (duesR as? Outcome.Success)?.value
@@ -180,6 +187,7 @@ class MemberCardViewModel(
                     qr = card?.qr ?: u.qr,
                     qrReceivedAtMillis = if (card?.qr != null) now else u.qrReceivedAtMillis,
                     qrLifetimeMillis = card?.qr?.let { MemberQrTiming.lifetimeMillis(it.expiresAt, now) } ?: u.qrLifetimeMillis,
+                    pass = pass ?: u.pass,
                 )
             }
         }

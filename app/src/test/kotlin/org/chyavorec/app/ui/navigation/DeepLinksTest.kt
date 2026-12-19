@@ -66,6 +66,7 @@ class DeepLinksTest {
         // Членската карта на читалището и вносът (от напомнянето) — над картата, където е входът.
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD)), target(DeepLinks.MEMBER_CARD))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD, Routes.MEMBER_DUES)), target(DeepLinks.MEMBER_DUES))
+        assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_VERIFY)), target(DeepLinks.MEMBER_VERIFY))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.HISTORY)), target("my/history"))
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.LOGIN)), target("login"))
         assertEquals(LinkTarget.Screen(Routes.CATALOG), target("catalog"))
