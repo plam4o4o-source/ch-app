@@ -53,7 +53,8 @@ class MemberCardTest {
 
     private val card = """{"organization":"НЧ Яворец","memberNumber":"7","fullName":"Мария Петрова","kind":"regular",
         "kindText":"Действителен член","since":"2019-02-01","status":"active","statusText":"Активно членство",
-        "duesYear":2026,"duesStatus":"unpaid","qr":{"payload":"CHM1:abc.def","expiresAt":"2026-12-18T10:05:00Z"},
+        "duesYear":2026,"duesStatus":"unpaid","qr":{"payload":"CHM2:live","expiresAt":"2026-12-18T10:05:00Z"},
+        "pass":{"payload":"CHM2:pass","expiresAt":"2027-01-01T10:00:00Z"},
         "generated":"2026-12-18T09:00:00Z","extra":"непознато поле"}"""
     private val dues = """{"year":2026,"amount":10,"currency":"EUR","deadline":"2026-12-31","status":"overdue","overdueYears":[2024],
         "years":[{"year":2026,"status":"unpaid","amount":null,"paidOn":null},{"year":2025,"status":"paid","amount":10,"paidOn":"2025-03-01"},
@@ -111,7 +112,8 @@ class MemberCardTest {
         assertEquals("Мария Петрова", c.fullName)
         assertTrue(c.isActive)
         assertFalse(c.duesPaid)
-        assertEquals("CHM1:abc.def", c.qr?.payload)
+        assertEquals("CHM2:live", c.qr?.payload)
+        assertEquals("CHM2:pass", c.pass?.payload)
 
         val d = (r.dues() as Outcome.Success).value
         assertEquals("overdue", d.status)
@@ -120,9 +122,16 @@ class MemberCardTest {
         assertEquals(null, d.years.first().amount)
         assertEquals("BG80BNBG96611020345678", d.payment.iban)
 
-        // Кешът пази картата без QR (той важи 5 минути).
+        // Кешът пази картата без живия QR (той важи 5 минути), а офлайн пропуска — отделно.
         val cached = assertNotNull(r.cached())
         assertNull(cached.card?.qr)
+        assertNull(cached.card?.pass)
+        val pass = assertNotNull(cached.pass)
+        assertEquals("CHM2:pass", pass.payload)
+        assertEquals(Instant.parse("2027-01-01T10:00:00Z").toEpochMilli(), pass.expiresAtMillis)
+        assertEquals(clock.now().toEpochMilli(), pass.savedAtMillis)
+        assertTrue(pass.validAt(clock.now().toEpochMilli()))
+        assertFalse(pass.validAt(Instant.parse("2027-01-01T10:00:00Z").toEpochMilli()))
         assertEquals("Мария Петрова", cached.card?.fullName)
         assertTrue(cached.fromCache)
     }
@@ -149,6 +158,7 @@ class MemberCardTest {
         assertNull(r.session.value)
         assertNull(store.load())
         assertNull(r.cached())
+        assertNull(r.offlinePass())
     }
 
     @Test fun logout_clearsEverything_andTellsBridge() = runTest {
@@ -159,6 +169,7 @@ class MemberCardTest {
         assertNull(r.session.value)
         assertNull(store.load())
         assertNull(r.cached())
+        assertNull(r.offlinePass(), "пропускът не остава след изхода")
         val out = requests.last()
         assertEquals("/m/v1/auth/logout", out.path)
         assertTrue(out.getHeader("Authorization").orEmpty().startsWith("Bearer a"))
@@ -222,6 +233,7 @@ class MemberCardTest {
         assertNotNull(r.cached())
         r.login("8", "482915")
         assertNull(r.cached(), "картата на предишния член не остава")
+        assertNull(r.offlinePass(), "нито пропускът му")
     }
 
     @Test fun reminderSteps() {

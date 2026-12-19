@@ -44,8 +44,19 @@ class InMemoryMemberSessionStore : MemberSessionStore {
     override suspend fun clear() { value = null }
 }
 
+/** QR код на картата: `CHM2:…` (виж [Chm2]) и до кога важи (ISO). */
 @Serializable
-data class MemberQr(val payload: String, val expiresAt: String)
+data class MemberQr(val payload: String, val expiresAt: String) {
+    val expiresAtMillis: Long? get() = runCatching { java.time.Instant.parse(expiresAt).toEpochMilli() }.getOrNull()
+}
+
+/**
+ * Офлайн пропускът (`pass` от моста, 14 дни): пази се шифрован и се показва, когато няма връзка или
+ * живият код е изтекъл. [savedAtMillis] — кога е получен (данните в него са към този момент).
+ */
+data class OfflinePass(val payload: String, val expiresAtMillis: Long, val savedAtMillis: Long) {
+    fun validAt(nowMillis: Long): Boolean = expiresAtMillis > nowMillis
+}
 
 /** Картата, както я връща мостът (`GET v1/me/card`). */
 @Serializable
@@ -62,7 +73,10 @@ data class MemberCard(
     val duesYear: Int,
     /** `paid` | `unpaid` за [duesYear] */
     val duesStatus: String,
+    /** Живият код (5 минути) — показва се, докато има връзка, и се подновява преди да изтече. */
     val qr: MemberQr? = null,
+    /** Офлайн пропускът (14 дни) — виж [OfflinePass]. */
+    val pass: MemberQr? = null,
     /** Кога CHITALIUM е изпратил данните (ISO). */
     val generated: String? = null,
 ) {
@@ -146,13 +160,14 @@ class MemberCardClient(private val http: HttpFetcher, baseUrl: String) {
 }
 
 /** Състояние на членския вход за UI. */
-data class MemberCardData(val card: MemberCard?, val dues: MemberDues?, val fromCache: Boolean)
+data class MemberCardData(val card: MemberCard?, val dues: MemberDues?, val fromCache: Boolean, val pass: OfflinePass? = null)
 
 /**
  * Членският вход и данните на картата. Сесията е отделна от читателската ([MemberSessionStore]).
  * Изтекъл токен се подновява веднъж; ако и подновяването е отказано (отписан член, оттеглено
  * съгласие, нов ПИН) — сесията се изтрива и UI показва входа.
- * [cache] (шифрован) пази последната карта и вноса за показване без връзка — без QR кода, който важи 5 минути.
+ * [cache] (шифрован) пази последната карта и вноса за показване без връзка — без живия QR код (важи 5 минути),
+ * но с офлайн пропуска ([OfflinePass], 14 дни) — него членът показва, когато няма връзка.
  */
 class MemberCardRepository(
     private val client: MemberCardClient,
@@ -185,8 +200,7 @@ class MemberCardRepository(
             is Outcome.Failure -> r
             is Outcome.Success -> {
                 // Нов вход (може и друг член на същия телефон) — без запазената карта на предишния.
-                cache?.remove(CARD_KEY)
-                cache?.remove(DUES_KEY)
+                forgetCached()
                 save(r.value)
                 Outcome.Success(Unit)
             }
@@ -199,25 +213,42 @@ class MemberCardRepository(
             store.clear()
             _session.value = null
         }
-        cache?.remove(CARD_KEY)
-        cache?.remove(DUES_KEY)
+        forgetCached()
         if (s != null) runCatching { client.logout(s) }
     }
 
     suspend fun card(): Outcome<MemberCard> = authorized { client.card(it) }.also { r ->
-        if (r is Outcome.Success) cache?.write(CARD_KEY, json.encodeToString(MemberCard.serializer(), r.value.copy(qr = null)))
+        if (r is Outcome.Success) {
+            cache?.write(CARD_KEY, json.encodeToString(MemberCard.serializer(), r.value.copy(qr = null, pass = null)))
+            // Новият пропуск замества стария; без пропуск в отговора старият остава до изтичането си.
+            r.value.pass?.let { cache?.write(PASS_KEY, json.encodeToString(MemberQr.serializer(), it)) }
+        }
     }
 
     suspend fun dues(): Outcome<MemberDues> = authorized { client.dues(it) }.also { r ->
         if (r is Outcome.Success) cache?.write(DUES_KEY, json.encodeToString(MemberDues.serializer(), r.value))
     }
 
-    /** Последните запазени данни (без QR) — за показване без връзка. */
+    /** Последните запазени данни (без живия QR, с офлайн пропуска) — за показване без връзка. */
     suspend fun cached(): MemberCardData? {
         val c = cache ?: return null
         val card = c.read(CARD_KEY)?.let { p -> runCatching { json.decodeFromString(MemberCard.serializer(), p.text) }.getOrNull() }
         val dues = c.read(DUES_KEY)?.let { p -> runCatching { json.decodeFromString(MemberDues.serializer(), p.text) }.getOrNull() }
-        return if (card == null && dues == null) null else MemberCardData(card, dues, fromCache = true)
+        return if (card == null && dues == null) null else MemberCardData(card, dues, fromCache = true, pass = offlinePass())
+    }
+
+    /** Запазеният офлайн пропуск (и изтекъл — дали да се покаже, решава часовникът на екрана). */
+    suspend fun offlinePass(): OfflinePass? {
+        val p = cache?.read(PASS_KEY) ?: return null
+        val qr = runCatching { json.decodeFromString(MemberQr.serializer(), p.text) }.getOrNull() ?: return null
+        val until = qr.expiresAtMillis ?: return null
+        return OfflinePass(qr.payload, until, p.savedAtMillis)
+    }
+
+    private suspend fun forgetCached() {
+        cache?.remove(CARD_KEY)
+        cache?.remove(DUES_KEY)
+        cache?.remove(PASS_KEY)
     }
 
     private suspend fun <T> authorized(call: suspend (String) -> Outcome<T>): Outcome<T> {
@@ -249,8 +280,7 @@ class MemberCardRepository(
                 if (r.error == AppError.Unauthorized) {
                     store.clear()
                     _session.value = null
-                    cache?.remove(CARD_KEY)
-                    cache?.remove(DUES_KEY)
+                    forgetCached()
                 }
                 r
             }
@@ -272,6 +302,7 @@ class MemberCardRepository(
         private const val EXPIRY_MARGIN_MS = 60_000L
         internal const val CARD_KEY = "members:card"
         internal const val DUES_KEY = "members:dues"
+        internal const val PASS_KEY = "members:pass"
     }
 }
 
