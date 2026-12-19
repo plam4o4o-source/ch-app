@@ -25,7 +25,7 @@
 # Nothing is sent to the library or the chitalishte: holds and renewals only in the devDebug builds, whose reader
 # services are the local demo (and only when the demo reader is signed in); the join form is filled with the device
 # in airplane mode and „Изпрати заявлението“ is never tapped.
-W34C_PARTS=" w34o_36x w34x_36x w34f_26 w34f_36x w34t_36x w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26 w34r_36x w34rn_36x w34rm_36x w34r_26 w34c_36x w34u_36x w34d_26 w34d_36x "
+W34C_PARTS=" w34p_36x w34o_36x w34x_36x w34f_26 w34f_36x w34t_36x w34bl_36x w34bd_36x w34bn_36x w34bm_36x w34bl_26 w34r_36x w34rn_36x w34rm_36x w34r_26 w34c_36x w34u_36x w34d_26 w34d_36x "
 W20_PARTS="$W20_PARTS $W34C_PARTS"
 W34=$H_/w34c.py
 RNAME='Тихомир Демо Читател'
@@ -1036,12 +1036,28 @@ part_w34o() {
   w30_end
 }
 
+part_w34p() {  # run 4: the year story runs by itself — one long burst from its opening (the tree slide grows on its own)
+  helper_install
+  anims 1; mark w30c; ime_init
+  [ -f app-devstamp.apk ] || { w30_end; return; }
+  use_pkg $DEVSTAMP_PKG
+  timeout 180 adb install -r app-devstamp.apk 2>&1 | tail -1
+  a cmd locale set-app-locales $PKG --locales bg-BG; a pm grant $PKG android.permission.POST_NOTIFICATIONS
+  ft_app_restart; warmup; w34_cfg light
+  w33_signin p no
+  sec "P1. „Моята читателска година“ opened and left to run: screenshots back to back for the whole story"
+  if year_open; then burst 52-reading-tree 150; dump; log "P1 end: $(grep -oE 'content-desc="[^"]{0,90}' $OUT/ui.xml | head -2 | tr '\n' ' ')"; year_close; fi
+  leave; a am force-stop $PKG; use_pkg org.chyavorec.app
+  w30_end
+}
+
 part_w34c_all() {
   case "$W34C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
   case $PART in
     w34x*) part_w34x;;
     w34o*) part_w34o;;
+    w34p*) part_w34p;;
     w34f*) part_w34f;;
     w34t*) part_w34t;;
     w34b*) part_w34b;;
