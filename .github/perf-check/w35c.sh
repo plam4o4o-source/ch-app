@@ -90,8 +90,8 @@ elements() {  # $1 — label: the hub scrolled from top to bottom; which new ele
   log "ELEMENTS $1 donut „По раздели“: $(grep -qE 'По раздели' $OUT/hub-$1.txt && echo shown || echo hidden)"
   hub_top
 }
-gbtn() {  # tap the first node matching $1 (find.py syntax), scrolled into view → 0
-  bring_up "$1" 8 || { log "TAP '$1': not found"; return 1; }
+gbtn() {  # tap the first node matching $1 (find.py syntax; a text or a content-desc), scrolled into view → 0
+  bring_up2 "$1" 8 || { log "TAP '$1': not found"; return 1; }
   a input tap $P_FOUND; sleep 2
 }
 
@@ -429,7 +429,7 @@ part_w35g() {  # w35gl — light: „Днес“ due today / all good, the card 
     # „Удължи“ (demo only — the guard checks the demo build and the demo reader)
     hub_flags demo-soon; hub_refresh
     if w34_guard_demo; then
-      hub_open; dump; p=$(xy text '=Удължи|=Renew' --maxy $((H*85/100)))
+      loans_closed; dump; p=$(xy text '=Удължи|=Renew' --maxy $((H*85/100)))
       if [ -n "$p" ]; then a input tap $p; burst 06-today-renew 8; sleep 2; dump; log "RENEW-TODAY $C: $(texts 10 | cut -c1-260)"
       else log "RENEW-TODAY $C: no „Удължи“ on the card: $(texts 10 | cut -c1-200)"; fi
     fi

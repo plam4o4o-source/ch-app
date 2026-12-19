@@ -7,4 +7,7 @@
 # run 2 (50531352151): w35t_36x w35rl_36x w35rd_36x w35rn_36x w35rm_36x w35r_26 w35u_36x w35d_36x
 # run 3: the owner shots run 2 missed — „Днес“ due today / all good / „Удължи“ (demo), the goal set → edit → reached → removed
 # (run 2: the save tap swiped inside the goal sheet and closed it), the card fly with animations ×5; light + Нощ
-w35gl_36x w35gn_36x
+# run 3 (50538097799): w35gl_36x w35gn_36x
+# run 4: light only — the goal edit is an icon (content-desc „Промени целта“), so edit → reached → removed did not run;
+# „Удължи“ without the fast flings that opened „Моите книги“
+w35gl_36x
