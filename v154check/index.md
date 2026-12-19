@@ -1,5 +1,82 @@
 # Check of the 1.2.54 candidate dd9c0a61 (wave34/integ) against 1.2.53 (main 0fe631d4)
 
+## Results (pass / fail, with the evidence)
+
+Runs (debug/w30-check): **50380980440** (run 1, candidate 49cb38b1, all 16 parts; `w34bd_36x` and `w34bm_36x` are
+from it), **50398684632** (run 2, candidate **dd9c0a61** with the membership card: A, C, D, the reader parts,
+`w34bl_26`, `w34bl_36x`, `w34bn_36x`, control `w34x_36x`), **50453177534** (run 3, `w34o_36x`: owner candidates by
+burst screenshots), **50456324585** (run 4, `w34p_36x`: the year story and a renewal by burst screenshots).
+50398117375 and 50456235211 were cancelled before the emulators (harness changes), so they hold no parts. Each folder
+holds the last run of that part. Per recording: `sheets/<name>.jpg` (contact sheet, ~2 frames/s + the frames of the
+motion) and picks in `shots/anim/` (1/3 size); the burst candidates of runs 3–4 were deleted after the owner set was
+chosen (they are in the history of this branch).
+
+| part | result | evidence |
+|---|---|---|
+| A crash crawl (API 26, 36, tablet) | **PASS** — 0 app FATAL, 0 app ANR in all 19 parts (both candidates) | `w34f_26`, `w34f_36x` (16 new screens each turned to landscape and back, then the older crawl), `w34t_36x` (1600x2560 landscape, 10 screens turned, every main screen rotated), `w34r_26` (8 reader screens turned); the only ANRs: com.google.android.gms.persistent (`w34c_36x`, `w34f_36x` run 1) |
+| B animations play | **PASS — all 15** (light, dark, Нощ, Нощ dark, API 26, tablet) | list below |
+| B reduced motion | **PASS** — static final frames (the Lottie view appears in its rest frame, no motion) | `w34bm_36x`, `w34rm_36x` sheets |
+| C cold start | **PASS** — no regression on dd9c0a61 | `w34c_36x/cs-summary.txt` |
+| D upgrade 1.2.53 → 1.2.54 | **PASS** — no unexpected celebration, state kept | `w34u_36x`, `w34d_26`, `w34d_36x` |
+| E APK size | +106 186 B (+103.7 KiB, +2.06 %) on dd9c0a61 (49cb38b1: +55 778 B, +1.08 %) | `size/apk-delta.txt` |
+| F owner screenshots | 26 phone-light + 10 Нощ | list below |
+| M membership card (dd9c0a61) | **PASS** for the tile and the sign-in screen; **NOTE**: the one sign-in attempt showed the generic error, not „…още не е включена“ | `w34f_36x/summary.txt` (`MEMBER-crawl`), owner 60 / 61 |
+| X control (date jump) | **PASS** — the frame of Начало during the splash after a date jump is the same on 1.2.53 | `w34x_36x/sheets/season-*-base|new.jpg` |
+
+### B — each animation (API 36 light unless noted)
+1. **Season scene** — PASS: autumn 18.11.2026, winter 18.12.2026, spring 15.04.2027, summer 8.07.2027 (ordinary days without a name day), each in light / dark / Нощ / Нощ dark (winter, summer) / reduced / API 26 / tablet. Sunflowers **yellow in every palette** (scene box of the final frame: yellow 3.7 % light, 3.3 % dark, 3.4 % Нощ, 2.8 % Нощ dark, 3.6 % reduced, tablet screenshot `w34t_36x/shots/anim/season-summer-tablet-screen.jpg`). Never with an ornament: on the holidays the holiday art takes the place. 1.2.53 shows no scene (`w34x_36x`). ≥ 900 ms: the scene was never drawn before Начало itself; the measured gap from „header icon final“ to the scene (0.05–3.4 s, `SCENE … SCENEAT`) is not a reliable first-frame measure on this emulator (the app's first frame is under the splash exit) — **not contradicted, not measurable exactly**.
+2. **Holidays** — PASS: 3.03 tricolor (red + green), 1.03 Пижо и Пенда, 6.05 Гергьовден („Честит Гергьовден!“, green), 24.06 Еньовден, 1.11 Будители, 6.12 Никулден; 6.05.2040 (Easter on Гергьовден) → „Христос воскресе!“ and the red egg — Easter wins. API 26 run 2 (dates set in UTC): all six holiday greetings shown.
+3. **Chitalishte birthday** 17.12.2026 — PASS: „Честит рожден ден, читалище!“, „навършва 104 години“, quill writes „1922“ + candle (owner `2-birthday`); „На този ден“ hidden that day, shown on 17.03.2027 (`ONTHISDAY`).
+4. **Name day** — PASS (devstamp; the demo reader is renamed „Тихомир Демо Читател“ in the test build — „Демо“ has no name day): on 4.01.2027 the geranium posy opens with „Честит имен ден, Тихомир!“, again / after a restart it stands still (CelebrationStore `nameday:2027-01-04`), none on 5.01 and on the real date (`w34r_36x/sheets/nameday-*`, `NAMEDAY-*`).
+5. **Streak кандило** — PASS: „6 седмици поред“ with the flame; a reader with no book returned in the last 21 days: no line (`STREAK-* no-streak reader`).
+6. **Reading tree** — PASS: slide „Читателското ти дръвче … 30 листа“, the sapling grows (`w34p_36x`, owner `52b` / `52`); reduced: the grown tree at once.
+7. **Bookworm** — PASS: Home „За теб“, History „Подобни книги“, „Изненадай ме“ („Предложение“); header height unchanged: „За теб“ text 70 px, next node 42 px below on both 1.2.53 and 1.2.54 (`CX … HOME „За теб“`, run 1).
+8. **Hold ribbon** — PASS (devDebug demo only, never a real hold): snackbar „Заявката е изпратена…“ with the ribbon and the „Заявена“ notice; reopened after 35 s — the tied bow, no replay.
+9. **Renewal clock** — PASS (devDebug demo only; the test patch confirms the demo renewal at once — the stock demo answers „pending“, which shows the check mark): „Удължено до 04.01.2027“ with the clock / calendar.
+10. **Quiz** — PASS: kaval on „Вярно!“, jug on „Не точно“, wreath for 1/5 without gold, gold wreath at 5/5.
+11. **Newspaper press** — PASS: the press only while the article downloads (~0.5 s on CI; ~5 s with the app's connections held); a cached article opens with no added delay: page label after 2.66–2.83 s on 1.2.54 vs 2.73–2.89 s on 1.2.53 (dump polling floor, `CX`).
+12. **Timeline quill** — PASS: years written as the medallions scroll in; scrolling not worse than 1.2.53 (gfxinfo p50 150 ms on both — software GPU, `CX … TIMELINE`).
+13. **Onboarding** — PASS: door / book / horo on pages 1–3 after `pm clear` (all configs, API 26).
+14. **Join heart** — PASS: handshake → shevitsa heart and „Всичко е попълнено — остава само да натиснеш „Изпрати заявлението““ when the consent is ticked last; gone when unticked. Airplane mode on, „Изпрати“ never tapped.
+15. **Embroidery knot** — PASS: needle ties the knot badge after „Шевицата е запазена“.
+
+### C — cold start (API 36, TotalTime of `am start -W`, ms, 20 per build and mode, 8 alternating rounds)
+| run | 1.2.53 installed | 1.2.54 installed | 1.2.53 speed-profile | 1.2.54 speed-profile |
+|---|---|---|---|---|
+| run 2 (dd9c0a61) | 2287 | 2099 | 2018 | 1972 |
+| run 1 (49cb38b1) | 2930 | 2922 | 2579 | 2780 |
+Onboarding first page on a fresh install (`pm clear`, 10 per build): TotalTime 2090 → 2252 ms (run 1: 3222 → 2826 — no
+consistent difference), page 1 in a dump 7.36 → 6.85 s (run 1: 12.3 → 9.8 s).
+
+### D — upgrade (dd9c0a61)
+Release with guest data: bells Игнажден + Силивистри SET, want list and Шевица kept, no intro, no celebration.
+devDebug with the demo reader signed in (API 26, 36): still signed in, no name-day greeting on the real date (18.12),
+streak kept, bell / want list / Шевица kept; on 4.01.2027 the posy once, static after a restart; sign out / in OK.
+
+### M — membership card (dd9c0a61)
+„Моето“ › „Читалището“ › „Членска карта“ (guest: „Вход с членски номер и ПИН“) → „Електронна членска карта“ with the
+two fields; turned to landscape and back on API 26 and 36, 0 crashes. Tablet: the tile was not reached by the script
+(not tested there). The single sign-in attempt of the whole check (`w34f_36x`, number 1, PIN 000000) answered
+**„Временно не можем да заредим данните. Опитай отново след малко“** — not „Електронната членска карта още не е
+включена“ (shown only for HTTP 503). At the time of writing GET `/api/members/yavorec/v1/me/card` without a token
+answers 401 JSON, so the bridge's login probably answered something other than 503 (5xx / timeout); worth checking
+which. The release screens are FLAG_SECURE (the attempt screenshot is black); owner 60 / 61 are from the devstamp build.
+
+### F — owner screenshots
+`w34bl_36x/shots/owner/phone-light/`: 01–04 seasons, 1-holiday-tricolor, 1-holiday-martenitsa, 2-birthday,
+30–32 onboarding, 40-quiz-kaval, 41-quiz-jug, 42-quiz-wreath-gold, 43-newspaper-press, 44-timeline-quill,
+45-join-heart, 46-embroidery-knot, 47-bookworm-home. `w34r_36x/shots/owner/phone-light/`: 50-nameday-geranium,
+51-streak-kandilo, 52-reading-tree, 52b-reading-tree-growing, 53-hold-ribbon, 54-renew-clock, 60-member-tile,
+61-member-signin. Нощ: `w34bn_36x/shots/owner/phone-night/` 02-season-winter, 04-season-summer, 1-holiday-tricolor,
+2-birthday, 40-quiz-kaval, 41-quiz-jug, 44-timeline-quill, 45-join-heart; `w34rn_36x/shots/owner/phone-night/`
+51-streak-kandilo; Нощ dark `w34bn_36x/shots/owner/phone-night-dark/45-join-heart`. Chosen by hand: 04, 30, 47, 50,
+52, 54 from the burst screenshots of runs 3–4.
+
+### Harness notes
+Run 1's motion analysis started at a ripple right after the tap (most `MOTION` lines of run 1 say ~0.05 s) — the
+contact sheets are the evidence there. On API 26 a summer-time date was refused by `date` (run 1 `w34bl_26`: April–
+October dates stayed on 18.12); run 2 sets the dates in UTC.
+
 TEMPORARY check on debug/w30-check of the 1.2.54 candidate (wave34/integ) against release 1.2.53 (main 0fe631d4). Run 1
 (50380980440) tested 49cb38b1; run 2 tests dd9c0a61 (the same plus the membership card, stage 1) for A, C, D, the reader
 parts, w34bl_26 and the control w34x_36x — the guest B parts on API 36 are from run 1 (no animation changed since). Built as prodRelease (minified) x86_64 with a throwaway key, package org.chyavorec.app, versionCode 2001400
