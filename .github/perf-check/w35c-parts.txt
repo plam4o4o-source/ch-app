@@ -4,4 +4,7 @@
 # run 2: the reader parts and the tablet again (run 1: a fling that started on the header card opened the card screen,
 # four flings did not reach the top, the share icon has only a content-desc), D with the bell on Силивистри (Игнажден
 # is tomorrow — no reminder offered)
-w35t_36x w35rl_36x w35rd_36x w35rn_36x w35rm_36x w35r_26 w35u_36x w35d_36x
+# run 2 (50531352151): w35t_36x w35rl_36x w35rd_36x w35rn_36x w35rm_36x w35r_26 w35u_36x w35d_36x
+# run 3: the owner shots run 2 missed — „Днес“ due today / all good / „Удължи“ (demo), the goal set → edit → reached → removed
+# (run 2: the save tap swiped inside the goal sheet and closed it), the card fly with animations ×5; light + Нощ
+w35gl_36x w35gn_36x

@@ -19,7 +19,7 @@
 #   w35u_36x           — D: release upgrade with guest data; w35d_26 / w35d_36x — devDebug upgrade with the reader
 # Nothing reaches the library: „Удължи“ only in the devstamp demo build with the demo reader signed in; no e-mail, no
 # join, no member-card sign-in.
-W35C_PARTS=" w35f_26 w35f_36x w35rl_36x w35rd_36x w35rn_36x w35rm_36x w35r_26 w35t_36x w35c_36x w35u_36x w35d_26 w35d_36x "
+W35C_PARTS=" w35gl_36x w35gn_36x w35f_26 w35f_36x w35rl_36x w35rd_36x w35rn_36x w35rm_36x w35r_26 w35t_36x w35c_36x w35u_36x w35d_26 w35d_36x "
 W20_PARTS="$W20_PARTS $W35C_PARTS"
 W35=$H_/w35c.py
 OCT_DATE=101510002026.00          # 15.10.2026 — the year band slim, the goal for 2026 in progress
@@ -41,8 +41,16 @@ card_closed() {  # run 1: a fling that started on the header card opened the car
 hub_top() {  # flings down from the lower half (never on the header card) → the top of the hub
   local i; for i in 1 2 3 4 5 6 7 8; do a input swipe $((W/2)) $((H*55/100)) $((W/2)) $((H*95/100)) 150; sleep 0.3; done; sleep 1; card_closed
 }
+loans_closed() {  # run 2: the light tour ended up on „Моите книги“ (pushed from the hub) — back to the hub
+  dump; if has 'text="Взета на' && ! has 'text="(ДНЕС|Днес)"'; then log "(the loans screen was open — back)"; back 1.5; dump; fi
+}
 hub_open() {  # „Моето“ from the top (run 1: four flings did not reach the top of the long hub)
-  ready >/dev/null; tab my >/dev/null; sleep 3; card_closed; hub_top
+  ready >/dev/null; tab my >/dev/null; sleep 3; card_closed; loans_closed; hub_top
+}
+sbtn() {  # a button of the goal sheet → P_FOUND (run 2: bring_up swiped inside the sheet and closed it) — no swipe down
+  P_FOUND=""; dump; P_FOUND=$(xy text "$1")
+  if [ -z "$P_FOUND" ]; then a input swipe $((W/2)) $((H*80/100)) $((W/2)) $((H*55/100)) 600; sleep 1.2; dump; P_FOUND=$(xy text "$1"); fi
+  [ -n "$P_FOUND" ] || { log "SHEET '$1': not found: $(texts 14 | cut -c1-300)"; return 1; }
 }
 bring_up2() {  # bring_up for a text OR a content-desc (the share icon of the year band has only a content-desc)
   local i y
@@ -57,7 +65,7 @@ bring_up2() {  # bring_up for a text OR a content-desc (the share icon of the ye
   return 1
 }
 hub_refresh() {  # pull to refresh on „Моето“ (refreshes the profile and the loans), then wait
-  hub_top; a input swipe $((W/2)) $((H*45/100)) $((W/2)) $((H*88/100)) 1200; sleep 6; card_closed
+  loans_closed; hub_top; a input swipe $((W/2)) $((H*45/100)) $((W/2)) $((H*88/100)) 1200; sleep 6; card_closed
 }
 hub_flags() {  # the loan-state flags: $@ — the flags to switch on (all others off)
   local f
@@ -147,6 +155,7 @@ hub_october() {  # $1 — config: 15.10.2026 — the slim year band, „Спод
   mark h2-$C
   w29_tz; set_date34 $OCT_DATE; w29_sysdlg
   a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 7; dismiss; ready >/dev/null; sleep 1; dump
+  if [ -z "${OCT_GOAL_ONLY:-}" ]; then
   # the staggered entrance (the first opening of „Моето“ that day)
   a input tap $(python3 $H_/find.py $OUT/ui.xml --tab '=My library|=Моето' '=More|=Още'); burst 14-entrance-mid 8
   [ -n "$OWN_DIR" ] || mv $OUT/shots/owner/cand/14-entrance-mid $OUT/shots/burst-14-entrance-mid-$C 2>/dev/null
@@ -158,21 +167,22 @@ hub_october() {  # $1 — config: 15.10.2026 — the slim year band, „Спод
   hub_open; elements oct-$C
   hub_open; bring_up2 'Сподели годината' 14 && { hshot 11-year-band; a input tap $P_FOUND; sleep 5; hshot 12-year-share; log "SHARE $C: front $(fg)"; back 2; dump; has "package=\"$PKG\"" || back 2; }
   hub_open; bring_up 'Моето четене' 16 && hshot 13b-reading-stats-oct
+  fi
   # the goal: unset → the sheet → 52 (progress) → edit → 6 (reached) → remove
   hub_open
   if bring_up 'Постави цел' 20; then
     hshot 15-goal-unset
     a input tap $P_FOUND; sleep 2.5; hshot 16-goal-sheet
     tap text 'по една на седмица' >/dev/null; sleep 1
-    gbtn '=Запази целта' && { sleep 2; bring_up 'Цел за' 4; hshot 17-goal-progress; }
+    sbtn '=Запази целта' && { a input tap $P_FOUND; sleep 2.5; bring_up 'Цел за' 4; hshot 17-goal-progress; log "GOAL $C set: $(grep -oE 'text="(Цел за [0-9]+|[0-9]+ от [0-9]+[^"]*|Промени целта)"' $OUT/ui.xml | tr '\n' ' ')"; }
     if gbtn '=Промени целта'; then
       sleep 1.5; tap text 'по една на два месеца' >/dev/null; sleep 1; dump
-      bring_up '=Запази целта' 4 && { a input tap $P_FOUND; burst 18-goal-reached 10; [ -n "$OWN_DIR" ] || mv $OUT/shots/owner/cand/18-goal-reached $OUT/shots/burst-18-goal-reached-$C 2>/dev/null; }
+      sbtn '=Запази целта' && { a input tap $P_FOUND; burst 18-goal-reached 10; [ -n "$OWN_DIR" ] || mv $OUT/shots/owner/cand/18-goal-reached $OUT/shots/burst-18-goal-reached-$C 2>/dev/null; }
       sleep 2; bring_up 'Целта е постигната|Цел за' 4; hshot 18b-goal-reached-after
       rchk goal-$C
       a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 7; dismiss; hub_open; bring_up 'Целта е постигната|Цел за' 20
       log "GOAL $C after a restart: $(grep -oE 'text="(Целта е постигната!|Цел за [0-9]+|[0-9]+ от [0-9]+|Браво[^"]*)"' $OUT/ui.xml | tr '\n' ' ')"
-      if gbtn '=Промени целта'; then gbtn '=Премахни целта'; sleep 2; bring_up 'Постави цел|Цел за' 6; log "GOAL $C removed: $(grep -oE 'text="(Постави цел|Цел за [0-9]+)"' $OUT/ui.xml | tr '\n' ' ')"; hshot 15c-goal-removed; fi
+      if gbtn '=Промени целта' && sbtn '=Премахни целта'; then a input tap $P_FOUND; sleep 2; bring_up 'Постави цел|Цел за' 6; log "GOAL $C removed: $(grep -oE 'text="(Постави цел|Цел за [0-9]+)"' $OUT/ui.xml | tr '\n' ' ')"; hshot 15c-goal-removed; fi
     fi
   else log "GOAL $C: no „Постави цел“ on 15.10"; fi
   ft_date_restore; ft_app_restart
@@ -395,6 +405,47 @@ part_w35d() {
   w30_end
 }
 
+# ---------------------------------------------------------------- run 3: the owner shots run 2 missed
+part_w35g() {  # w35gl — light: „Днес“ due today / all good, the card fly (animations ×5), the goal; w35gn — Нощ: the goal
+  local C p
+  helper_install
+  anims 1; mark w30c; ime_init
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  REC_HOW=emu
+  r35_install
+  case $PART in
+    w35gn*) C=night; OWN_DIR=phone-night; OWN_ONLY="17-goal-progress 18b-goal-reached-after";;
+    *) C=light; OWN_DIR=phone-light; OWN_ONLY="04-today-due-today 05-today-all-good 17-goal-progress 18b-goal-reached-after";;
+  esac
+  RM=""; CFG35=$C
+  w34_cfg $C
+  w33_signin g-$C no || log "G-$C: sign-in FAILED"
+  sec "G-$C. The owner shots run 2 missed: the „Днес“ states, the card fly, the goal (unset → 52 → 6 = reached → removed)"
+  mark g-$C
+  if [ $C = light ]; then
+    hub_open
+    hub_flags demo-soon demo-today; hub_refresh; hshot 04-today-due-today
+    hub_flags demo-calm; hub_refresh; hshot 05-today-all-good
+    # „Удължи“ (demo only — the guard checks the demo build and the demo reader)
+    hub_flags demo-soon; hub_refresh
+    if w34_guard_demo; then
+      hub_open; dump; p=$(xy text '=Удължи|=Renew' --maxy $((H*85/100)))
+      if [ -n "$p" ]; then a input tap $p; burst 06-today-renew 8; sleep 2; dump; log "RENEW-TODAY $C: $(texts 10 | cut -c1-260)"
+      else log "RENEW-TODAY $C: no „Удължи“ on the card: $(texts 10 | cut -c1-200)"; fi
+    fi
+    hub_flags; hub_refresh
+    hub_open; dump; p=$(xy text 'Тихомир Демо Читател' --maxy $((H*40/100)))
+    if [ -n "$p" ]; then anims 5; a input tap $p; burst 24-card-fly 10; sleep 4; anims 1; dump; log "CARD $C (animations ×5): $(texts 6 | cut -c1-160)"; back 2.5
+    else log "CARD $C: the name on the header card not found"; fi
+  fi
+  t_ok oct && OCT_GOAL_ONLY=1 hub_october $C
+  anims 1
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  grep -E '^GOAL|^CARD|^SHEET|^SHOT owner|^TAP|^RENEW-TODAY' $SUM | cut -c1-420 > $OUT/h-summary.txt
+  log "G-$C: $(since_fatal g-$C)"
+  w30_end
+}
+
 part_w35c_all() {
   case "$W35C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -402,6 +453,7 @@ part_w35c_all() {
     w35f*) part_w35f;;
     w35t*) part_w35t;;
     w35r*) part_w35r;;
+    w35g*) part_w35g;;
     w35c*) part_w35c;;
     w35u*) part_w35u;;
     w35d*) part_w35d;;
