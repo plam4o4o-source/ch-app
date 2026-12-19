@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.TaskAlt
@@ -228,11 +229,19 @@ internal fun TodayCard(
                 ) {
                     when {
                         renewTarget != null -> RenewNow(renewTarget, renewing, onRenew, Modifier.align(Alignment.CenterVertically))
-                        today.urgent?.renewPending == true -> Text(
-                            stringResource(R.string.loan_renew_pending),
-                            style = MaterialTheme.typography.labelMedium, color = cs.primary,
-                            modifier = Modifier.align(Alignment.CenterVertically).padding(vertical = 12.dp),
-                        )
+                        // Заявено удължаване — същата рамчица като в „Моите книги“, вместо бутона.
+                        today.urgent?.renewPending == true -> Surface(
+                            shape = RoundedCornerShape(percent = 50),
+                            color = Color.Transparent,
+                            border = BorderStroke(FolkTokens.BorderWidth, cs.primary),
+                            modifier = Modifier.align(Alignment.CenterVertically).padding(vertical = 8.dp),
+                        ) {
+                            Text(
+                                stringResource(R.string.loan_renew_pending),
+                                style = MaterialTheme.typography.labelMedium, color = cs.primary,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
+                            )
+                        }
                     }
                     TextButton(onClick = onOpenLoans, modifier = Modifier.heightIn(min = 48.dp).align(Alignment.CenterVertically)) {
                         Text(stringResource(R.string.my_books))
@@ -277,7 +286,10 @@ private fun todayLine(today: ReaderToday): String? {
         is ReaderToday.Calm -> today.next?.let { stringResource(R.string.my35_today_next_due, Formatters.dayMonth(context, it.dueOn), it.loan.title) }
             ?: pluralStringResource(R.plurals.home_loans_total, today.total, today.total)
         is ReaderToday.DueSoon -> stringResource(R.string.home_loans_return_by, Formatters.dayMonth(context, today.next.dueOn), today.next.loan.title)
-        is ReaderToday.Overdue -> today.summary.first.title
+        // При една — коя е; при няколко — най-отдавна просрочената (останалите са в „Моите книги“).
+        is ReaderToday.Overdue ->
+            if (today.summary.count == 1) today.summary.first.title
+            else stringResource(R.string.my35_today_overdue_oldest, today.summary.first.title)
     }
 }
 

@@ -14,6 +14,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
@@ -24,6 +26,8 @@ import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -231,6 +235,20 @@ class W35HubScreenshotTest {
         waitFor("Заявено удължаване")
         assertEquals(0, compose.onAllNodes(hasText("Удължи") and hasClickAction()).fetchSemanticsNodes().size)
         shot("w35-hub-06-renew-requested")
+    }
+
+    /** Дърпането надолу (шевицата вместо кръга) опреснява заетите книги и профила — наново от сървъра. */
+    @Test fun pullToRefreshReloads() {
+        signIn()
+        launch()
+        waitFor("Срокът наближава")
+        compose.waitForIdle()
+        val loans = "${TestBackend.API}/v1/me/loans"
+        val profile = "${TestBackend.API}/v1/me"
+        val before = backend.count(loans) to backend.count(profile)
+        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst()
+            .performTouchInput { swipeDown(startY = top + 10f, endY = bottom, durationMillis = 600) }
+        compose.waitUntil(15_000) { backend.count(loans) > before.first && backend.count(profile) > before.second }
     }
 
     // ── Гост ──────────────────────────────────────────────────────────────

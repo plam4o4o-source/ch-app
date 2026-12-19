@@ -702,6 +702,7 @@
     <string name="my35_today_due_soon">Срокът наближава</string>
     <string name="my35_today_label">Днес</string>
     <string name="my35_today_next_due">Следващият срок е %1$s — „%2$s“</string>
+    <string name="my35_today_overdue_oldest">Най-отдавна: „%1$s“</string>
     <string name="my35_year_share">Сподели годината</string>
     <string name="my_books">Моите книги</string>
     <string name="my_books_desc">Заети книги и срокове за връщане</string>

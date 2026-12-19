@@ -702,6 +702,7 @@
     <string name="my35_today_due_soon">Due soon</string>
     <string name="my35_today_label">Today</string>
     <string name="my35_today_next_due">Next due on %1$s — “%2$s”</string>
+    <string name="my35_today_overdue_oldest">Longest overdue: “%1$s”</string>
     <string name="my35_year_share">Share the year</string>
     <string name="my_books">My books</string>
     <string name="my_books_desc">Borrowed books and due dates</string>

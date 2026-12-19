@@ -197,7 +197,7 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                     val members = LocalAppContainer.current.memberCardRepository
                     val member by members.session.collectAsStateWithLifecycle()
                     LaunchedEffect(members) { members.ensureLoaded() }
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Column(Modifier.hubEntrance(entrance, MAX_STAGGERED), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         SectionLabel(stringResource(R.string.my35_section_membership), Modifier.padding(start = ScreenGutter, top = 4.dp))
                         HubRowGroup(
                             listOf(
@@ -216,7 +216,7 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                     if (signedIn) {
                         OutlinedButton(
                             onClick = { confirmLogout = true },
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).heightIn(min = 48.dp),
+                            modifier = Modifier.hubEntrance(entrance, MAX_STAGGERED).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).heightIn(min = 48.dp),
                         ) {
                             Icon(Icons.AutoMirrored.Outlined.Logout, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_logout))
                         }

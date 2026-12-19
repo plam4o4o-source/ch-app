@@ -1878,6 +1878,7 @@ _MY35_HUB = {
 "my35_today_all_good": ("Всичко е наред", "All good"),
 "my35_today_next_due": ("Следващият срок е %1$s — „%2$s“", "Next due on %1$s — “%2$s”"),
 "my35_today_due_soon": ("Срокът наближава", "Due soon"),
+"my35_today_overdue_oldest": ("Най-отдавна: „%1$s“", "Longest overdue: “%1$s”"),
 "my35_renew_short": ("Удължи", "Renew"),
 "my35_renew_cd": ("Удължи срока на „%1$s“", "Renew “%1$s”"),
 "my35_action_card": ("Карта", "Card"),
