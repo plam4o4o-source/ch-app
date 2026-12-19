@@ -336,7 +336,7 @@ class MainFlowsUiTest {
         launch(useMock = false)
         // Гостът без карта няма читателските бързи действия на „Начало“ — картата е в „Моето“.
         clickTab("Моето")
-        clickText("Читателска карта")
+        clickText("Карта")
         waitForText("Дигитална карта")
         settle()
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("r-0042")
@@ -357,14 +357,14 @@ class MainFlowsUiTest {
         assumeTrue("демо данните съществуват само в dev flavor", BuildConfig.FLAVOR == "dev")
         launch(useMock = true)
         clickTab("Моето")
-        clickText("Читателска карта")
+        clickText("Карта")
         clickText("Вход с читателски данни")
         waitForText("Читателски номер")
         compose.onAllNodes(hasSetTextAction())[0].performTextInput("DEMO-0001")
         compose.onAllNodes(hasSetTextAction())[1].performTextInput("demo")
         clickText("Вход")
         waitForText("Демо Читател")
-        // Картата е отворена от „Моето“: след входа е пак тя — „Назад“ към плочките („Моите книги“).
+        // Картата е отворена от „Моето“: след входа е пак тя — „Назад“ към „Моето“ („Моите книги“ на „Днес“).
         settle()
         if (compose.onAllNodes(hasText("Моите книги") and hasClickAction()).fetchSemanticsNodes().isEmpty()) {
             compose.onAllNodes(hasContentDescription("Назад") and hasClickAction()).onFirst().performClick()

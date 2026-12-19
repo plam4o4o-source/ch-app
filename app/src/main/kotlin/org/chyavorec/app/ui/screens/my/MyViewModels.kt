@@ -366,7 +366,12 @@ class LoginViewModel(private val c: AppContainer) : ViewModel() {
     }
 }
 
-class LoansViewModel(private val c: AppContainer) : ViewModel() {
+/**
+ * Заетите книги и удължаването. [celebrateStamps] — печатът „Върната“ ([celebrateReturns]) се решава само
+ * в „Моите книги“, където се и показва; картата „Днес“ в „Моето“ ползва същия модел без него, за да
+ * не „изяде“ празника, без да го покаже.
+ */
+class LoansViewModel(private val c: AppContainer, private val celebrateStamps: Boolean = true) : ViewModel() {
     private val _state = MutableStateFlow(ScreenState<List<Loan>>())
     val state: StateFlow<ScreenState<List<Loan>>> = _state.asStateFlow()
     val renewResult = MutableStateFlow<Outcome<Loan>?>(null)
@@ -445,7 +450,7 @@ class LoansViewModel(private val c: AppContainer) : ViewModel() {
         _state.update { it.with(r) }
         _state.value.data?.let { resolveCatalog(it) }
         // Пресен успешен списък → кои книги са върнати от последното отваряне (печатът „Върната“).
-        if (r is Outcome.Success && !r.value.fromCache && r.value.refreshError == null) {
+        if (celebrateStamps && r is Outcome.Success && !r.value.fromCache && r.value.refreshError == null) {
             try {
                 celebrateReturns(r.value.data)
             } catch (e: kotlinx.coroutines.CancellationException) {

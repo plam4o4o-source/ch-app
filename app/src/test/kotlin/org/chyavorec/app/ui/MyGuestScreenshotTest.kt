@@ -134,13 +134,16 @@ class MyGuestScreenshotTest {
 
     // ── Гост ──────────────────────────────────────────────────────────────
 
-    @Test fun guestHubTilesSayTheyNeedSignIn() {
+    /** Вълна 35: вместо плочки „… · след вход“ — примерната карта, трите ползи и един „Вход“. */
+    @Test fun guestHubInvitesToSignIn() {
         launch()
         clickTab("Моето")
         waitFor("Така ще изглежда картата ти")
-        compose.onAllNodes(hasText("Статус и валидност · след вход")).onFirst().performScrollTo()
-        shown("Срокове и удължаване · след вход")
-        shown("Статус и валидност · след вход")
+        waitFor("Твоята читателска карта — в телефона")
+        shown("Напомняне, преди да изтече срокът")
+        assertEquals(0, count("след вход"))
+        compose.onAllNodes(hasText("Моето членство")).onFirst().performScrollTo()
+        shown("Библиотеката · статус и валидност")
         shot("w26-my-01-guest-hub")
     }
 

@@ -252,14 +252,14 @@ class MemberCardScreenshotTest {
         shot("member-dues-paid-night-light")
     }
 
-    /** „Моето“: плочката „Членска карта“ в раздела „Читалището“ — отделно от библиотеката. */
+    /** „Моето“: редът „Членска карта“ в „Членство“ — до членството в библиотеката, с отделен вход. */
     @Test fun hubTile() {
         launch(deepLink = null)
         val my = hasText("Моето") and isSelectable()
         compose.waitUntil(10_000) { compose.onAllNodes(my).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(my).onFirst().performClick()
         waitFor("QR код и членски внос")
-        compose.onAllNodes(hasText("QR код и членски внос")).onFirst().performScrollTo().assertIsDisplayed()
+        compose.onAllNodes(hasText("Читалището · QR код и членски внос")).onFirst().performScrollTo().assertIsDisplayed()
         shot("member-hub-tile")
     }
 }

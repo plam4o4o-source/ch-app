@@ -1870,6 +1870,29 @@ _MEMBER_CARD = {
 "notif_public_member": ("Напомняне от читалището", "A reminder from the community centre"),
 }
 S.update(_MEMBER_CARD)
+# Вълна 35 „hub“: новото „Моето“ — картата „Днес“ (срокове и „Удължи“), читателската карта в
+# заглавката, трите бързи действия, членството на едно място, гостът (примерна карта и ползите)
+# и „Сподели годината“.
+_MY35_HUB = {
+"my35_today_label": ("Днес", "Today"),
+"my35_today_all_good": ("Всичко е наред", "All good"),
+"my35_today_next_due": ("Следващият срок е %1$s — „%2$s“", "Next due on %1$s — “%2$s”"),
+"my35_today_due_soon": ("Срокът наближава", "Due soon"),
+"my35_renew_short": ("Удължи", "Renew"),
+"my35_renew_cd": ("Удължи срока на „%1$s“", "Renew “%1$s”"),
+"my35_action_card": ("Карта", "Card"),
+"my35_action_books": ("Книги", "Books"),
+"my35_section_membership": ("Членство", "Membership"),
+"my35_membership_library": ("Библиотеката · статус и валидност", "Library · status and validity"),
+"my35_membership_centre_in": ("Читалището · QR код и членски внос", "Community centre · QR code and membership dues"),
+"my35_membership_centre_out": ("Читалището · вход с членски номер и ПИН", "Community centre · sign in with your member number and PIN"),
+"my35_guest_title": ("Твоята читателска карта — в телефона", "Your library card — on your phone"),
+"my35_guest_benefit_due": ("Сроковете на книгите ти и удължаване с едно докосване", "Your due dates, and renewal with one tap"),
+"my35_guest_benefit_remind": ("Напомняне, преди да изтече срокът", "A reminder before a book is due"),
+"my35_guest_benefit_year": ("Прочетените книги и твоята читателска година", "The books you’ve read and your reading year"),
+"my35_year_share": ("Сподели годината", "Share the year"),
+}
+S.update(_MY35_HUB)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

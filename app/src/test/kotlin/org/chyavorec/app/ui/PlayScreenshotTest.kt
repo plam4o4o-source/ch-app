@@ -14,6 +14,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
@@ -316,8 +317,10 @@ class PlayScreenshotTest {
             ),
         )
         tab("Моето")
-        waitFor("5 книги в списъка")
-        // Плочката може да е под примерната карта (360×640) — първо се превърта до нея.
+        // Броят е числото върху бързото действие „Искам да прочета“ (за TalkBack — с думи).
+        val badge = androidx.compose.ui.test.SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "5 книги в списъка")
+        compose.waitUntil(15_000) { compose.onAllNodes(badge).fetchSemanticsNodes().isNotEmpty() }
+        // Бързото действие може да е под примерната карта (360×640) — първо се превърта до него.
         compose.onAllNodes(hasText("Искам да прочета") and hasClickAction()).onFirst().performScrollTo().performClick()
         waitFor("Анатомът")
         shown("Искам да прочета")

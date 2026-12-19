@@ -133,8 +133,9 @@ class WantToReadScreenshotTest {
         val tab = hasText("Моето") and isSelectable()
         compose.waitUntil(10_000) { compose.onAllNodes(tab).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(tab).onFirst().performClick()
-        waitFor("3 книги в списъка")
-        shown("3 книги в списъка")
+        // Броят е числото върху бързото действие „Искам да прочета“ (за TalkBack — с думи).
+        val badge = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "3 книги в списъка")
+        compose.waitUntil(10_000) { compose.onAllNodes(badge).fetchSemanticsNodes().isNotEmpty() }
         click("Искам да прочета")
         waitFor("Няма я в каталога")
         shown("Белият дома")
