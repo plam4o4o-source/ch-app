@@ -51,12 +51,12 @@ def cmd_still(*dirs):
     print(f"{tag}: {len(fs)} shots, changed vs the last: {' '.join(f'{v:.1f}%' for v in ch)}")
 
 
-def cmd_apkdelta(new, base):
+def cmd_apkdelta(new, base, lb='1.2.54', ln='1.2.55'):
     import w33c
     import zipfile
     a, b = w33c._groups(new), w33c._groups(base)
     sn, sb = os.path.getsize(new), os.path.getsize(base)
-    print("group | 1.2.54 (bytes, compressed) | 1.2.55 | delta")
+    print(f"group | {lb} (bytes, compressed) | {ln} | delta")
     print("---|---|---|---")
     for k in sorted(set(a) | set(b), key=lambda k: -(a.get(k, 0))):
         print(f"{k} | {b.get(k, 0)} | {a.get(k, 0)} | {a.get(k, 0) - b.get(k, 0):+d}")

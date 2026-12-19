@@ -1,0 +1,3 @@
+# Parts of the 1.2.56 check (w36c.sh); one emulator job each
+# A + E: w36a_26 w36a_36x · B: w36u_36x · C: w36c_36x · D (APK size): the publish step
+w36a_26 w36a_36x w36u_36x w36c_36x
