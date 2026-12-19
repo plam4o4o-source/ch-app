@@ -35,11 +35,29 @@ hshot() {  # $1 — name: a full screenshot → shots/owner/$OWN_DIR/$1 (when in
   shot $d/$1 >/dev/null
   dump; log "SHOT $d/$1: $(texts 12 | cut -c1-330)"
 }
-hub_open() {  # „Моето“ from the top
-  ready >/dev/null; tab my >/dev/null; sleep 3; top_of; sleep 1
+card_closed() {  # run 1: a fling that started on the header card opened the card screen — closed here
+  dump; if has 'content-desc="(Затвори|Close)"' && has 'Покажи картата|Show card'; then log "(the card screen was open — closed)"; back 1.5; dump; fi
+}
+hub_top() {  # flings down from the lower half (never on the header card) → the top of the hub
+  local i; for i in 1 2 3 4 5 6 7 8; do a input swipe $((W/2)) $((H*55/100)) $((W/2)) $((H*95/100)) 150; sleep 0.3; done; sleep 1; card_closed
+}
+hub_open() {  # „Моето“ from the top (run 1: four flings did not reach the top of the long hub)
+  ready >/dev/null; tab my >/dev/null; sleep 3; card_closed; hub_top
+}
+bring_up2() {  # bring_up for a text OR a content-desc (the share icon of the year band has only a content-desc)
+  local i y
+  P_FOUND=""
+  for i in $(seq 1 ${2:-14}); do
+    dump; P_FOUND=$(xy text "$1" --maxy $((H*88/100))); [ -n "$P_FOUND" ] || P_FOUND=$(xy content-desc "$1" --maxy $((H*88/100)))
+    if [ -n "$P_FOUND" ]; then
+      y=${P_FOUND#* }; [ $y -ge $((H*12/100)) ] && return 0
+    fi
+    a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 500; sleep 1
+  done
+  return 1
 }
 hub_refresh() {  # pull to refresh on „Моето“ (refreshes the profile and the loans), then wait
-  top_of; a input swipe $((W/2)) $((H*28/100)) $((W/2)) $((H*72/100)) 1200; sleep 6
+  hub_top; a input swipe $((W/2)) $((H*45/100)) $((W/2)) $((H*88/100)) 1200; sleep 6; card_closed
 }
 hub_flags() {  # the loan-state flags: $@ — the flags to switch on (all others off)
   local f
@@ -51,18 +69,18 @@ elements() {  # $1 — label: the hub scrolled from top to bottom; which new ele
   local i seen="" e all=""
   hub_open
   : > $OUT/hub-$1.txt; rm -f $OUT/ui-prev.xml
-  for i in $(seq 0 14); do
+  # run 1: the dump of the hub holds every node (a scrolling Column), so equal dumps did not mean the end — 10 swipes
+  for i in $(seq 0 10); do
     dump; grep -oE '(text|content-desc)="[^"]+"' $OUT/ui.xml >> $OUT/hub-$1.txt
     shot hub/$CFG35/scroll-$1-$(printf %02d $i) >/dev/null
-    a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*30/100)) 600; sleep 1.5
-    dump; cmp -s $OUT/ui.xml $OUT/ui-prev.xml && break; cp $OUT/ui.xml $OUT/ui-prev.xml
+    a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*35/100)) 600; sleep 1.5
   done
   for e in 'Днес' 'Всичко е наред|Срокът наближава|Просроч|просроч' 'Сега чета' '"Карта"' '"Книги"' 'Искам да прочета' 'Членство' 'Библиотеката · статус' 'Читалището · ' 'Моята читателска година|Сподели годината' 'Моето четене' 'книги тази година|книга тази година' 'Цел за|Постави цел' 'Значки' 'Преди година четеше' 'Следваща книга за теб' 'Известия' 'Прочетени книги' 'Моят профил'; do
-    grep -qE "$e" $OUT/hub-$1.txt && all="$all ✓$e" || all="$all ✗$e"
+    grep -qiE "$e" $OUT/hub-$1.txt && all="$all ✓$e" || all="$all ✗$e"
   done
   log "ELEMENTS $1 ($CFG35, after $i swipes):$all"
   log "ELEMENTS $1 donut „По раздели“: $(grep -qE 'По раздели' $OUT/hub-$1.txt && echo shown || echo hidden)"
-  top_of
+  hub_top
 }
 gbtn() {  # tap the first node matching $1 (find.py syntax), scrolled into view → 0
   bring_up "$1" 8 || { log "TAP '$1': not found"; return 1; }
@@ -113,7 +131,7 @@ hub_tour() {  # $1 — config label (light, dark, night, nightdark, reduced, rot
   hub_open; bring_up 'Цел за|Постави цел' 20 && hshot 15b-goal-december
   # pull-to-refresh mid-frame and the header card → the card (shared element)
   if [ $M = full ] || [ $C = night ]; then
-    hub_open; ( a input swipe $((W/2)) $((H*25/100)) $((W/2)) $((H*70/100)) 2500 & ); burst 23-refresh-mid 6; sleep 4
+    hub_open; ( a input swipe $((W/2)) $((H*45/100)) $((W/2)) $((H*90/100)) 2500 & ); burst 23-refresh-mid 6; sleep 4
     [ -n "$OWN_DIR" ] || mv $OUT/shots/owner/cand/23-refresh-mid $OUT/shots/burst-23-refresh-mid-$C 2>/dev/null
     hub_open; dump; p=$(xy text 'Тихомир Демо Читател' --maxy $((H*40/100)))
     [ -n "$p" ] && { a input tap $p; burst 24-card-fly 8; sleep 2; dump; log "CARD $C: $(texts 6 | cut -c1-160)"; rchk card-$C; back 2; }
@@ -138,7 +156,7 @@ hub_october() {  # $1 — config: 15.10.2026 — the slim year band, „Спод
   log "ENTRANCE $C (second opening the same day — expected without the entrance): $(python3 $W35 still $OUT/shots/owner/cand/14b-entrance-again 2>&1 | tail -1)"
   mv $OUT/shots/owner/cand/14b-entrance-again $OUT/shots/burst-14b-entrance-again-$C 2>/dev/null
   hub_open; elements oct-$C
-  hub_open; bring_up 'Сподели годината' 14 && { hshot 11-year-band; a input tap $P_FOUND; sleep 5; hshot 12-year-share; log "SHARE $C: front $(fg)"; back 2; dump; has "package=\"$PKG\"" || back 2; }
+  hub_open; bring_up2 'Сподели годината' 14 && { hshot 11-year-band; a input tap $P_FOUND; sleep 5; hshot 12-year-share; log "SHARE $C: front $(fg)"; back 2; dump; has "package=\"$PKG\"" || back 2; }
   hub_open; bring_up 'Моето четене' 16 && hshot 13b-reading-stats-oct
   # the goal: unset → the sheet → 52 (progress) → edit → 6 (reached) → remove
   hub_open
@@ -322,7 +340,7 @@ part_w35u() {
   inst app-base.apk base apk-base-ref.txt || { w30_end; return; }
   CAND=1.2.54; w30_cfg base; DENS=$(dens)
   launch >/dev/null; sleep 8; dismiss; ready; dims; warmup
-  bell_set "$T_IGN" b-bell-ignazhden; leave
+  bell_set "$T_SIL" b-bell-ignazhden; leave
   want_add "$BOOK_URL" && log "WANT: 399560 added"; want_add "$BOOK_GRP" && log "WANT: $INV_GRP added"
   if pal_picker; then pal_set shevitsa; log "PALETTE on 1.2.54: $(pal_info)"; leave; fi
   a am force-stop $PKG; sleep 2
@@ -333,7 +351,7 @@ part_w35u() {
   launch >/dev/null; sleep 10; wn36 01-whats-new && { tap text '=Добре|=OK|=Разбрах|=Got it|=Затвори|=Close' >/dev/null || back 2; }
   dismiss; ready >/dev/null
   hub_open; hshot upgraded-guest-hub; elements upgraded
-  ev_open "$T_IGN" && { s=$(bell_state); log "UPGRADE bell Игнажден: $s (expected SET)"; }; leave
+  ev_open "$T_SIL" && { s=$(bell_state); log "UPGRADE bell Силивистри: $s (expected SET)"; }; leave
   if open_want_list; then log "WANT list on 1.2.55: $(texts 14 | cut -c1-300)"; fi; leave
   if pal_picker; then log "UPGRADE palette: $(pal_info) (expected Шевица)"; leave; fi
   log "UPGRADE: $(since_fatal upd-first)"
@@ -354,7 +372,7 @@ part_w35d() {
   w30_cfg dev-base; DENS=$(dens)
   sec "D1. On 1.2.54 devDebug: the demo reader signed in, a bell, want list ×2, palette Шевица"
   w33_signin base no || log "D1: sign-in FAILED"
-  bell_set "$T_IGN" d-bell-ignazhden; leave
+  bell_set "$T_SIL" d-bell-ignazhden; leave
   want_add "$BOOK_URL" && log "WANT: 399560 added"; want_add "$BOOK_GRP" && log "WANT: $INV_GRP added"
   if pal_picker; then pal_set shevitsa; log "PALETTE on 1.2.54: $(pal_info)"; leave; fi
   hub_open; shot hub/dev-base/hub-1.2.54 >/dev/null
@@ -369,7 +387,7 @@ part_w35d() {
   log "D2 Моето: $(has 'Тихомир Демо Читател' && echo 'still SIGNED IN' || echo 'NOT signed in')"
   elements upgraded
   hub_open; bring_up 'Цел за|Постави цел' 20 && { hshot upgraded-goal; log "D2 goal: $(grep -oE 'text="(Постави цел|Цел за [0-9]+|Започва на 1 януари[^"]*)"' $OUT/ui.xml | tr '\n' ' ')"; }
-  ev_open "$T_IGN" && { s=$(bell_state); log "D3 bell Игнажден: $s (expected SET)"; }; leave
+  ev_open "$T_SIL" && { s=$(bell_state); log "D3 bell Силивистри: $s (expected SET)"; }; leave
   if open_want_list; then log "D3 want list: $(texts 14 | cut -c1-300)"; fi; leave
   if pal_picker; then log "D3 palette: $(pal_info) (expected Шевица)"; leave; fi
   log "DEV UPGRADE: $(since_fatal dupd)"
