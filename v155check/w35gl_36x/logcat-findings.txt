@@ -1,41 +1,30 @@
-app pids seen: ['9571']
+app pids seen: ['10101']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 10
-   skipped-frames events=10 max=59 total=405
-   12-19 21:13:17.224  9571  9571 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:17.817  9571  9571 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:18.490  9571  9571 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:19.488  9571  9571 I Choreographer: Skipped 59 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:21.032  9571  9571 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:21.656  9571  9571 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:24.376  9571  9571 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:24.905  9571  9571 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:25.862  9571  9571 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
-   12-19 21:13:58.384  9571  9571 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
-== Davey: 17
-   davey events=17 max=2079ms median=990ms
-   12-19 21:13:17.524  9571  9610 I HWUI    : Davey! duration=1497ms; Flags=0, FrameTimelineVsyncId=52852, IntendedVsync=836118065930, Vsync=836251399258, InputEventId=0, HandleInputStart=836266879871, AnimationStart=836266880382, PerformTrave
-   12-19 21:13:18.003  9571  9580 I HWUI    : Davey! duration=1230ms; Flags=0, FrameTimelineVsyncId=52867, IntendedVsync=836268065924, Vsync=836651399242, InputEventId=0, HandleInputStart=836667273550, AnimationStart=836667274251, PerformTrave
-   12-19 21:13:19.102  9571  9580 I HWUI    : Davey! duration=2079ms; Flags=0, FrameTimelineVsyncId=52907, IntendedVsync=836668065908, Vsync=837318065882, InputEventId=0, HandleInputStart=837331687554, AnimationStart=837331688345, PerformTrave
-   12-19 21:13:19.503  9571  9581 I HWUI    : Davey! duration=1612ms; Flags=0, FrameTimelineVsyncId=52956, IntendedVsync=837334732548, Vsync=837918065858, InputEventId=0, HandleInputStart=837920875234, AnimationStart=837920876205, PerformTrave
-   12-19 21:13:19.697  9571  9610 I HWUI    : Davey! duration=906ms; Flags=0, FrameTimelineVsyncId=52973, IntendedVsync=837934732524, Vsync=838584732498, InputEventId=0, HandleInputStart=838594423422, AnimationStart=838594423924, PerformTraver
-   12-19 21:13:19.796  9571  9610 I HWUI    : Davey! duration=1279ms; Flags=0, FrameTimelineVsyncId=53017, IntendedVsync=838601399164, Vsync=839584732458, InputEventId=0, HandleInputStart=839592635660, AnimationStart=839592636311, PerformTrave
-   12-19 21:13:20.574  9571  9581 I HWUI    : Davey! duration=735ms; Flags=0, FrameTimelineVsyncId=53064, IntendedVsync=839601399124, Vsync=839601399124, InputEventId=0, HandleInputStart=839613152351, AnimationStart=839613152661, PerformTraver
-   12-19 21:13:21.641  9571  9581 I HWUI    : Davey! duration=1387ms; Flags=0, FrameTimelineVsyncId=53086, IntendedVsync=839618065790, Vsync=839884732446, InputEventId=0, HandleInputStart=839897537901, AnimationStart=839897538361, PerformTrave
-   12-19 21:13:21.722  9571  9581 I HWUI    : Davey! duration=879ms; Flags=0, FrameTimelineVsyncId=53146, IntendedVsync=839901399112, Vsync=840151399102, InputEventId=0, HandleInputStart=840167656221, AnimationStart=840167656682, PerformTraver
-   12-19 21:13:22.127  9571  9581 I HWUI    : Davey! duration=1385ms; Flags=0, FrameTimelineVsyncId=53170, IntendedVsync=840168065768, Vsync=841134732396, InputEventId=0, HandleInputStart=841140072187, AnimationStart=841140072668, PerformTrave
-   12-19 21:13:25.054  9571  9623 I HWUI    : Davey! duration=934ms; Flags=0, FrameTimelineVsyncId=53409, IntendedVsync=843901398952, Vsync=844468065596, InputEventId=0, HandleInputStart=844480126863, AnimationStart=844480127725, PerformTraver
-   12-19 21:13:25.507  9571  9623 I HWUI    : Davey! duration=947ms; Flags=0, FrameTimelineVsyncId=53432, IntendedVsync=844484732262, Vsync=845001398908, InputEventId=0, HandleInputStart=845008993043, AnimationStart=845008993664, PerformTraver
+== Skipped: 2
+   skipped-frames events=2 max=44 total=75
+   12-19 21:43:46.679 10101 10101 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-19 21:43:51.876 10101 10101 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 9
+   davey events=9 max=1401ms median=805ms
+   12-19 21:43:44.997 10101 10110 I HWUI    : Davey! duration=806ms; Flags=0, FrameTimelineVsyncId=52402, IntendedVsync=821159358138, Vsync=821342691464, InputEventId=0, HandleInputStart=821343008843, AnimationStart=821343009464, PerformTraver
+   12-19 21:43:45.723 10101 10151 I HWUI    : Davey! duration=805ms; Flags=0, FrameTimelineVsyncId=52497, IntendedVsync=821842691444, Vsync=822159358098, InputEventId=0, HandleInputStart=822163315804, AnimationStart=822163316305, PerformTraver
+   12-19 21:43:46.677 10101 10156 I HWUI    : Davey! duration=930ms; Flags=0, FrameTimelineVsyncId=52559, IntendedVsync=822276024760, Vsync=822692691410, InputEventId=0, HandleInputStart=822705266014, AnimationStart=822705266395, PerformTraver
+   12-19 21:43:46.725 10101 10151 I HWUI    : Davey! duration=915ms; Flags=0, FrameTimelineVsyncId=52635, IntendedVsync=822709358076, Vsync=822826024738, InputEventId=0, HandleInputStart=822842585354, AnimationStart=822842585714, PerformTraver
+   12-19 21:43:47.480 10101 10151 I HWUI    : Davey! duration=1401ms; Flags=0, FrameTimelineVsyncId=52682, IntendedVsync=822992691398, Vsync=823726024702, InputEventId=0, HandleInputStart=823745601407, AnimationStart=823745601988, PerformTrave
+   12-19 21:43:47.910 10101 10109 I HWUI    : Davey! duration=712ms; Flags=0, FrameTimelineVsyncId=52742, IntendedVsync=823909358028, Vsync=824359358010, InputEventId=0, HandleInputStart=824366343374, AnimationStart=824366343685, PerformTraver
+   12-19 21:43:51.521 10101 10111 I HWUI    : Davey! duration=704ms; Flags=0, FrameTimelineVsyncId=52966, IntendedVsync=827676024544, Vsync=828159357858, InputEventId=0, HandleInputStart=828175719206, AnimationStart=828175719887, PerformTraver
+   12-19 21:43:51.957 10101 10111 I HWUI    : Davey! duration=736ms; Flags=0, FrameTimelineVsyncId=53011, IntendedVsync=828176024524, Vsync=828342691184, InputEventId=0, HandleInputStart=828352573280, AnimationStart=828352573571, PerformTraver
+   12-19 21:43:52.295 10101 10111 I HWUI    : Davey! duration=770ms; Flags=0, FrameTimelineVsyncId=53107, IntendedVsync=828409357848, Vsync=828926024494, InputEventId=0, HandleInputStart=828937933134, AnimationStart=828937933845, PerformTraver
 == NativeLink: 1
-   12-19 21:13:28.760  9571  9688 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 21:43:54.178 10101 10215 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-19 21:01:12.889  3892  3892 I PERFCHECK: w30c
-   12-19 21:02:26.193  4960  4960 I PERFCHECK: section: W. First launch and warm-up
-   12-19 21:05:42.666  6801  6801 I PERFCHECK: section: G-light. The owner shots run 2 missed: the „Днес“ states, the card fly, the goal unset → 52 → 6 = reached → removed
-   12-19 21:05:42.685  6804  6804 I PERFCHECK: g-light
-   12-19 21:09:29.970  8148  8148 I PERFCHECK: section: H2-light. 15.10.2026: the slim year band + „Сподели годината“, the goal unset → set 52 → edit to 6 = reached → remove, the entrance of a new day
-   12-19 21:09:30.027  8151  8151 I PERFCHECK: h2-light
-   12-19 21:13:07.802  9548  9548 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-19 21:13:13.378  9562  9562 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-19 21:31:46.766  4365  4365 I PERFCHECK: w30c
+   12-19 21:32:39.034  5166  5166 I PERFCHECK: section: W. First launch and warm-up
+   12-19 21:35:26.550  6793  6793 I PERFCHECK: section: G-light. The owner shots run 2 missed: the „Днес“ states, the card fly, the goal unset → 52 → 6 = reached → removed
+   12-19 21:35:26.565  6796  6796 I PERFCHECK: g-light
+   12-19 21:38:50.243  8132  8132 I PERFCHECK: section: H2-light. 15.10.2026: the slim year band + „Сподели годината“, the goal unset → set 52 → edit to 6 = reached → remove, the entrance of a new day
+   12-19 21:38:50.275  8135  8135 I PERFCHECK: h2-light
+   12-19 21:43:35.076 10078 10078 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 21:43:41.682 10092 10092 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

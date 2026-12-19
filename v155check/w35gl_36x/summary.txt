@@ -13,7 +13,7 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed devstamp: devDebug 1.2.55 22b505e (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001500, w35-devstamp.py applied (demo reader Тихомир, renewal confirmed at once, flags, loan states, no FLAG_SECURE));  versionCode=2001500 minSdk=26 targetSdk=37  versionName=1.2.55-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 10283 ms
+first-install catalogue results after 4865 ms
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 LOGIN g-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
 ## G-light. The owner shots run 2 missed: the „Днес“ states, the card fly, the goal (unset → 52 → 6 = reached → removed)
@@ -38,86 +38,90 @@ FLAG demo-today off: files/ datastore profileInstalled
 FLAG demo-noloans off: files/ datastore profileInstalled 
 FLAG demo-soon on: files/ datastore demo-soon profileInstalled 
 FLAGS loans: [demo-soon]
-RENEW-TODAY light: no „Удължи“ on the card: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (наближава срок)" text="Демо автор" text="остават 2 дни" text="Взета на 21.11.2026" text
+BURST 06-today-renew: 8 screenshots
+RENEW-TODAY light: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="Всичко е наред" text="Следващият срок е 26.12 — „Под игото“"
 FLAG demo-calm off: files/ datastore demo-soon profileInstalled 
 FLAG demo-soon off: files/ datastore profileInstalled 
 FLAG demo-today off: files/ datastore profileInstalled 
 FLAG demo-noloans off: files/ datastore profileInstalled 
 FLAGS loans: []
-(the loans screen was open — back)
 BURST 24-card-fly: 10 screenshots
 CARD light (animations ×5): text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO
 ## H2-light. 15.10.2026: the slim year band + „Сподели годината“, the goal (unset → set 52 → edit to 6 = reached → remove), the entrance of a new day
-timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 23:09 EET
-TZ: Sat 2026-12-19 23:09:34 EET; persist.sys.timezone Europe/Sofia
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 23:38 EET
+TZ: Sat 2026-12-19 23:38:55 EET; persist.sys.timezone Europe/Sofia
 device date now: Thu Oct 15 10:00:02 EEST 2026 (set as UTC 101507002026.00 for 101510002026.00 Europe/Sofia)
 SHOT hub/light/15-goal-unset: content-desc="30 книги за последните 12 месеца, най-много през август" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2026" text="Колко книги искаш да прочетеш през 2026? Целта се пази само на телефона ти." text="Постави цел" t
 SHOT hub/light/16-goal-sheet: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Цел за 2026" text="Колко книги искаш да прочетеш през 2026?" text="6 книги" text="по една на два месеца" text="12 книги" text="по една на месец" text="24 книги" text="по две на месец" text="52 книги" text="по една на седмица" 
 SHOT owner/phone-light/17-goal-progress: content-desc="30 книги за последните 12 месеца, най-много през август" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2026" content-desc="Промени целта" content-desc="Цел за 2026: 29 от 52 книги" text="Остават 23 книги — по око
 GOAL light set: text="Цел за 2026" text="1 от 5 раздела" 
-TAP '=Промени целта': not found
-timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-10-15 07:02 UTC
-device date now: Sat Dec 19 21:12:25 UTC 2026
+BURST 18-goal-reached: 10 screenshots
+SHOT owner/phone-light/18b-goal-reached-after: content-desc="30 книги за последните 12 месеца, най-много през август" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2026" content-desc="Промени целта" content-desc="Целта е постигната! Цел за 2026: 29 от 6 книги" text="Браво!
+GOAL light after a restart: text="Цел за 2026" text="Браво! Всяка следваща книга е подарък за теб." 
+GOAL light removed: text="Цел за 2026" text="Постави цел" 
+SHOT hub/light/15c-goal-removed: text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през август" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2026" text="Колко книги искаш да прочетеш през 2026? Целта се па
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-10-15 07:03 UTC
+device date now: Sat Dec 19 21:42:56 UTC 2026
 H2-light: FATAL(any process)=0 of the app=0 ANR=0
 G-light: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w35gl_36x (API 36, 1.2.55-devstamp): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
 W30C w35gl_36x app FATAL blocks: 0; ANR of the app: 0
-12-19 21:00:43.884   633  2676 E ActivityManager: ANR in com.google.android.gms.persistent
-12-19 21:00:43.884   633  2676 E ActivityManager: PID: 1336
-12-19 21:00:43.884   633  2676 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+12-19 21:31:13.730   620  2762 E ActivityManager: ANR in com.google.android.gms.persistent
+12-19 21:31:13.730   620  2762 E ActivityManager: PID: 1311
+12-19 21:31:13.730   620  2762 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has
 A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
 == MISSING: 0 distinct
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 3 in sheets/
+contact sheets: 5 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.55 (2001500) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2400 мс, последен 2400 мс | Пълно показване: медиана 2400 мс, последно 2400 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.55 (2001500)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2400 мс, последен 2400 мс" text="Пълно показване: медиана 2400 мс, последно 2400 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4236', '6079', '8304', '9384', '9571']): 673 in 134 groups
-     131  W/Codec2Client: query -- param skipped: index = #.
-      98  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      40  W/HWUI: Image decoding logging dropped!
-      33  E/MediaCodec: Media Quality Service not found.
-      33  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      28  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      10  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-       6  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       6  W/HWUI: Unknown dataspace #
-       6  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       6  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.55 (2001500) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2086 мс, последен 2086 мс | Пълно показване: медиана 2086 мс, последно 2086 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.55 (2001500)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2086 мс, последен 2086 мс" text="Пълно показване: медиана 2086 мс, последно 2086 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4529', '6038', '8303', '9215', '9909', '10101']): 768 in 126 groups
+     168  W/Codec2Client: query -- param skipped: index = #.
+     118  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      52  W/HWUI: Image decoding logging dropped!
+      42  E/MediaCodec: Media Quality Service not found.
+      42  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      37  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      14  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      12  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Unknown dataspace #
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       7  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       7  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
        6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-       5  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
-       5  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
        5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
        4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-contact sheets: 4 in sheets/
+       4  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+contact sheets: 6 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['9571']
+app pids seen: ['10101']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 10
-   skipped-frames events=10 max=59 total=405
-== Davey: 17
-   davey events=17 max=2079ms median=990ms
+== Skipped: 2
+   skipped-frames events=2 max=44 total=75
+== Davey: 9
+   davey events=9 max=1401ms median=805ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
