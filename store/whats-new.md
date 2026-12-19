@@ -13,6 +13,24 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.55
+
+### bg
+- „Моето“ е изцяло обновено: читателската ти карта най-горе, а под нея „Днес“ — кога връщаш книгите и „Удължи“ с едно докосване.
+- „Сега чета“: заетите книги като корици с пръстен, който показва колко дни остават.
+- Нова цел за годината — избираш колко книги искаш да прочетеш и следиш напредъка; и значки с народни мотиви за първата книга, 10 книги, 4 седмици поред и пет раздела.
+- „Преди година четеше…“, „Следваща книга за теб“ и бутон „Сподели годината“.
+- По-ясно „Моето четене“: числата се броят нагоре, а графиката се „шие“ кръстче по кръстче.
+- Членството на библиотеката и на читалището — на едно място; дърпане надолу опреснява всичко.
+
+### en
+- “My library” is completely redesigned: your library card at the top, and below it “Today” — when your books are due and “Renew” with one tap.
+- “Reading now”: your borrowed books as covers with a ring showing how many days are left.
+- A new yearly goal — choose how many books you want to read and follow your progress; plus folk-motif badges for your first book, 10 books, 4 weeks in a row and five sections.
+- “A year ago you were reading…”, “Your next book” and a “Share the year” button.
+- A clearer “My reading”: the numbers count up and the chart is stitched cross by cross.
+- Library and chitalishte membership in one place; pull down to refresh everything.
+
 ## 1.2.54
 
 ### bg
