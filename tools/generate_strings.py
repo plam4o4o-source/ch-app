@@ -1357,7 +1357,7 @@ PRIVACY_BG = """Последна актуализация: 13 декември 2
 
 Отключване на личните екрани (по избор, „Настройки › Поверителност“): картата, заеманията, историята и личните съобщения се отварят след отключване със заключването на телефона (пръстов отпечатък, лице или ПИН) — проверката прави системата на телефона, а приложението никога не получава биометрични данни.
 
-Уиджет на началния екран: ако го добавиш, той показва само броя книги за връщане и сроковете им — без заглавия и без име.\n\nСкенер на баркодове: сканира скенерът на Google Play услугите — той включва камерата само докато е отворен и разчита кода на телефона; приложението няма достъп до камерата и получава само разчетения номер, а кадрите не се записват и не се изпращат от приложението. Когато сканираш, компонентът на Google за скенера може да изпраща до Google диагностични данни за работата си (с номер на инсталацията, който не служи да те разпознае — без име и без това, което сканираш), по условията на Google; приложението не ги получава.\n\nИстория на четенето: за читатели, дали съгласие в библиотеката, списъкът с върнати книги идва от сървъра на читалището и се пази шифрован на телефона. „Подобни книги“ се подбират само на телефона. „Читателски дневник“: оценките и бележките ти за прочетени книги остават само на телефона, не се изпращат никъде и се изтриват при изход — освен ако в потвърждението на изхода махнеш отметката „Изтрий и бележките от читателския дневник“: тогава остават на телефона и се показват пак при следващия ти вход (вход на друг читател ги изтрива); в споделената картинка „Препоръчай“ влиза само оценката, а бележката — само ако я включиш.\n\nУдължаване на срока: заявката се изпраща до сървъра на читалището и се изпълнява от библиотечната програма при следващото ѝ обновяване.
+Уиджет на началния екран: ако го добавиш, той показва само броя книги за връщане и сроковете им — без заглавия и без име.\n\nСкенер на баркодове: сканира скенерът на Google Play услугите — той включва камерата само докато е отворен и разчита кода на телефона; приложението няма достъп до камерата и получава само разчетения номер, а кадрите не се записват и не се изпращат от приложението. Когато сканираш, компонентът на Google за скенера може да изпраща до Google диагностични данни за работата си (с номер на инсталацията, който не служи да те разпознае — без име и без това, което сканираш), по условията на Google; приложението не ги получава.\n\nИстория на четенето: за читатели, дали съгласие в библиотеката, списъкът с върнати книги идва от сървъра на читалището и се пази шифрован на телефона. „Подобни книги“ се подбират само на телефона. „Читателски дневник“: оценките и бележките ти за прочетени книги остават само на телефона, не се изпращат никъде и се изтриват при изход — освен ако в потвърждението на изхода махнеш отметката „Изтрий и бележките от читателския дневник“: тогава остават на телефона и се показват пак при следващия ти вход (вход на друг читател ги изтрива); в споделената картинка „Препоръчай“ влиза само оценката, а бележката — само ако я включиш. Целта за годината в „Моето“ (колко книги искаш да прочетеш) също е само на телефона и се изтрива при изход заедно с дневника (остава само ако остане и той).\n\nУдължаване на срока: заявката се изпраща до сървъра на читалището и се изпълнява от библиотечната програма при следващото ѝ обновяване.
 
 Заявка за книга: ако заявиш книга от каталога, заявката (коя книга) се изпраща до сървъра на читалището, за да може библиотеката да я отдели за теб. Телефонът помни седмица, че си я заявил (шифровано, изтрива се при изход).
 
@@ -1425,7 +1425,7 @@ Sign-in protection: after several failed sign-in attempts, sign-in is temporaril
 
 Unlock for personal screens (optional, “Settings › Privacy”): the card, loans, history and personal messages open only after unlocking with the phone’s screen lock (fingerprint, face or PIN) — the phone’s system does the check, and the app never receives any biometric data.
 
-Home-screen widget: if you add it, it shows only the number of books due and their due dates — no titles and no name.\n\nBarcode scanner: scanning is done by the Google Play services code scanner — it turns the camera on only while it is open and reads the code on the phone; the app has no camera access and receives only the decoded number, and frames are never stored or sent by the app. When you scan, Google’s scanner component may send diagnostic data about how it works to Google (with an installation identifier that is not meant to identify you — no name and nothing you scan), under Google’s terms; the app does not receive this data.\n\nReading history: for readers who consented at the library, the list of returned books comes from the centre’s server and is kept encrypted on the phone. “Similar books” are picked on the phone only. Reading diary: your ratings and notes on books you have read stay on the phone only, are never sent anywhere and are deleted when you sign out — unless, when confirming sign-out, you untick “Also delete the notes in the reading diary”: then they stay on the phone and come back at your next sign-in (a different reader signing in deletes them); the shared “Recommend” image carries only the rating, and the note only if you include it.\n\nRenewals: a renewal request goes to the centre’s server and is carried out by the library program at its next update.
+Home-screen widget: if you add it, it shows only the number of books due and their due dates — no titles and no name.\n\nBarcode scanner: scanning is done by the Google Play services code scanner — it turns the camera on only while it is open and reads the code on the phone; the app has no camera access and receives only the decoded number, and frames are never stored or sent by the app. When you scan, Google’s scanner component may send diagnostic data about how it works to Google (with an installation identifier that is not meant to identify you — no name and nothing you scan), under Google’s terms; the app does not receive this data.\n\nReading history: for readers who consented at the library, the list of returned books comes from the centre’s server and is kept encrypted on the phone. “Similar books” are picked on the phone only. Reading diary: your ratings and notes on books you have read stay on the phone only, are never sent anywhere and are deleted when you sign out — unless, when confirming sign-out, you untick “Also delete the notes in the reading diary”: then they stay on the phone and come back at your next sign-in (a different reader signing in deletes them); the shared “Recommend” image carries only the rating, and the note only if you include it. Your yearly goal in “My library” (how many books you want to read) is also kept on the phone only and is deleted at sign-out together with the diary (it stays only if the diary stays).\n\nRenewals: a renewal request goes to the centre’s server and is carried out by the library program at its next update.
 
 Holds: if you place a hold on a book in the catalogue, the request (which book) goes to the centre’s server so that the library can set the book aside for you. The phone remembers for a week that you placed it (encrypted, deleted when you sign out).
 
@@ -1911,6 +1911,59 @@ _MY35_SHELF_P = {
 }
 S.update(_MY35_SHELF)
 P.update(_MY35_SHELF_P)
+
+# Вълна 35 „goals“ („Моето“): целта за годината (само на телефона), значките с шевици и
+# „Следваща книга за теб“ (личните препоръки на „За теб“).
+_MY35_GOALS = {
+"goal_title": ("Цел за %1$d", "Goal for %1$d"),
+"goal_invite_text": ("Колко книги искаш да прочетеш през %1$d? Целта се пази само на телефона ти.", "How many books would you like to read in %1$d? Your goal is kept only on your phone."),
+"goal_set_action": ("Постави цел", "Set a goal"),
+"goal_edit": ("Промени целта", "Change the goal"),
+"goal_progress": ("%1$d от %2$d", "%1$d of %2$d"),
+"goal_on_track": ("Вървиш по план — остават %1$d книги.", "You’re on track — %1$d books to go."),
+"goal_per_month": ("Остават %1$d книги — по около %2$d на месец.", "%1$d books to go — about %2$d a month."),
+"goal_last_one": ("Остава само една книга!", "Just one book to go!"),
+"goal_reached_title": ("Целта е постигната!", "Goal reached!"),
+"goal_reached_text": ("Браво! Всяка следваща книга е подарък за теб.", "Well done! Every book from here on is a bonus."),
+"goal_upcoming_text": ("Започва на 1 януари — напредъкът ще е тук.", "It starts on 1 January — your progress will show here."),
+"goal_sheet_question": ("Колко книги искаш да прочетеш през %1$d?", "How many books would you like to read in %1$d?"),
+"goal_preset_6": ("по една на два месеца", "one every two months"),
+"goal_preset_12": ("по една на месец", "one a month"),
+"goal_preset_24": ("по две на месец", "two a month"),
+"goal_preset_52": ("по една на седмица", "one a week"),
+"goal_less": ("По-малко", "Fewer"),
+"goal_more": ("Повече", "More"),
+"goal_save": ("Запази целта", "Save the goal"),
+"goal_remove": ("Премахни целта", "Remove the goal"),
+"goal_private_note": ("Целта се пази само на този телефон и се брои от взетите през годината книги.", "Your goal is kept only on this phone and counts the books you borrow during the year."),
+"goal_progress_cd": ("Цел за %1$d: %2$d от %3$d книги", "Goal for %1$d: %2$d of %3$d books"),
+"badges_title": ("Значки", "Badges"),
+"badge_first_book": ("Първа книга", "First book"),
+"badge_ten_books": ("10 книги", "10 books"),
+"badge_four_weeks": ("4 седмици подред", "4 weeks in a row"),
+"badge_five_sections": ("5 раздела", "5 sections"),
+"badge_first_book_text": ("За първата прочетена и върната книга — началото на всяко четене.", "For your first book read and returned — where all reading begins."),
+"badge_ten_books_text": ("За десет различни прочетени книги.", "For ten different books read."),
+"badge_four_weeks_text": ("За поне една върната книга всяка седмица, четири седмици подред.", "For returning at least one book every week, four weeks in a row."),
+"badge_five_sections_text": ("За книги от пет различни раздела на библиотеката — от поезия до история.", "For books from five different sections of the library — from poetry to history."),
+"badge_first_book_motif": ("Шевицата „семе“ — малък ромб, от който всичко започва.", "The “seed” motif — a small rhombus where everything begins."),
+"badge_ten_books_motif": ("Осмолъчната звезда — знак за светлина и път.", "The eight-pointed star — a sign of light and of the way."),
+"badge_four_weeks_motif": ("Четири ромба — по един за всяка седмица.", "Four rhombuses — one for each week."),
+"badge_five_sections_motif": ("Цвете с пет листа — по едно за всеки раздел.", "A flower with five petals — one for each section."),
+"badge_first_book_hint": ("Върни първата си книга", "Return your first book"),
+"badge_four_weeks_hint": ("Връщай по книга всяка седмица", "Return a book every week"),
+"badge_sections_progress": ("%1$d от 5 раздела", "%1$d of 5 sections"),
+"badge_earned": ("Спечелена", "Earned"),
+"badge_not_yet": ("Още не", "Not yet"),
+"next_book_title": ("Следваща книга за теб", "Your next book"),
+}
+_MY35_GOALS_P = {
+"badge_books_left": (("Още %1$d книга", "Още %1$d книги"), ("%1$d more book", "%1$d more books")),
+"badge_weeks_best": (("Най-много: %1$d седмица подред", "Най-много: %1$d седмици подред"), ("Best: %1$d week in a row", "Best: %1$d weeks in a row")),
+"goal_books": (("%1$d книга", "%1$d книги"), ("%1$d book", "%1$d books")),
+}
+S.update(_MY35_GOALS)
+P.update(_MY35_GOALS_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
