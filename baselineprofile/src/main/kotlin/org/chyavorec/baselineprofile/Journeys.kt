@@ -71,6 +71,8 @@ private val CATALOG_RESULTS = Pattern.compile("^[1-9][0-9]*\\s+(резултат
 private val EDIT_TEXT: BySelector = By.clazz("android.widget.EditText")
 /** Бързото действие „Читателска карта“ на „Начало“ и бутоните на екрана на картата. */
 private val CARD = exactly("Читателска карта", "Library card")
+/** Бързото действие „Карта“ в „Моето“ (до 1.2.54 там беше плочката „Читателска карта“). */
+private val MY_CARD = exactly("Карта", "Card", "Читателска карта", "Library card")
 private val CARD_SHOW = exactly("Покажи картата", "Show card")
 private val SAVE = exactly("Запази", "Save")
 private val CLOSE = exactly("Затвори", "Close")
@@ -771,7 +773,7 @@ fun MacrobenchmarkScope.embroideryJourney() {
 
 /**
  * Читателската карта без вход: „Начало“ → „Читателска карта“ (гостът без карта няма това бързо
- * действие — тогава плочката в „Моето“) → (първия път — ръчно въведена карта, както би я добавил
+ * действие — тогава бързото действие „Карта“ в „Моето“) → (първия път — ръчно въведена карта, както би я добавил
  * читател без профил; остава и за следващите повторения) → „Покажи картата“ → цял екран →
  * обръщане и обратно → затваряне → към „Начало“.
  */
@@ -779,7 +781,7 @@ fun MacrobenchmarkScope.cardJourney() {
     if (!openTab(TAB_HOME)) return
     val label = findScrolling(By.text(CARD).pkg(packageName), swipes = 2)
         ?: run { repeat(2) { swipeDown() }; device.findObject(By.text(CARD).pkg(packageName)) }
-        ?: run { if (openTab(TAB_MY)) findScrolling(By.text(CARD).pkg(packageName), swipes = 2) else null }
+        ?: run { if (openTab(TAB_MY)) findScrolling(By.text(MY_CARD).pkg(packageName), swipes = 2) else null }
         ?: return note("card quick action not found")
     label.clickableAncestor().click()
     // Картата вече е добавена („Покажи картата“) или формата за нея (полето за номера).
