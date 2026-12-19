@@ -1,0 +1,117 @@
+part w34o_36x; APK: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
+base APK: 1.2.53 0fe631d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001300; update manifest: the real one (releases/latest) size 5143193 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.54 dd9c0a6 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5249379 bytes
+installed:  versionCode=2001400 minSdk=26 targetSdk=37  versionName=1.2.54 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 4092 ms
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+## O1. The summer scene (8.07.2027): a cold start, screenshots back to back from the first frame
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 08:26 EET
+TZ: Sat 2026-12-19 08:26:23 EET; persist.sys.timezone Europe/Sofia
+device date now: Thu Jul  8 10:00:03 EEST 2027 (set as UTC 070807002027.00 for 070810002027.00 Europe/Sofia)
+BURST 04-season-summer: 28 screenshots
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2027-07-08 07:00 UTC
+device date now: Sat Dec 19 06:27:08 UTC 2026
+## O2. The onboarding door: pm clear, a cold start, screenshots back to back
+BURST 30-onboarding-door: 30 screenshots
+O2 page: text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" text="Официалното приложение на читалището — винаги актуално от сайта chyavorec.org." text="Новини и събития" text="Концерти, пра
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+## O3. The bookworm by „За теб“ (a new process, k−1 swipes, then the last swipe and screenshots)
+O3: „За теб“ after 5 swipes
+BURST 47-bookworm-home: 18 screenshots
+O3 after: HDR 'За теб': text 1511..1581 (h 70 px), next node top 1623 (gap 42 px); content-desc="Снимка 1" text="Фотодокументална изложба" text="30 снимки" content-desc="Сградата на читалището в Яворец" content-desc="Фолклорен състав при читал
+## O4. The reader (devstamp): the name-day posy on 4.01.2027 and the tree slide
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2939 ms
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+LOGIN o: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ТД" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" text="2026" text="Моята читателска година" text="Книгите ти, люб
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 08:33 EET
+TZ: Sat 2026-12-19 08:33:35 EET; persist.sys.timezone Europe/Sofia
+device date now: Mon Jan  4 10:00:02 EET 2027 (set as UTC 010408002027.00 for 010410002027.00 Europe/Sofia)
+BURST 50-nameday-geranium: 24 screenshots
+O4 Моето: text="Честит имен ден, Тихомир!"
+timezone → Etc/UTC: prop Etc/UTC; device Mon 2027-01-04 08:00 UTC
+device date now: Sat Dec 19 06:34:31 UTC 2026
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+BURST 52-reading-tree: 12 screenshots
+O4 tree: after 14 taps no (the last burst kept)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w34o_36x (API 36, 1.2.54): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w34o_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 13 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.54 (2001400) | Профил: чака | Студен старт · 3 | Първи кадър: медиана 2050 мс, последен 2050 мс | Пълно показване: медиана 2063 мс, последно 2363 мс | Топъл старт · 4 | Първи кадър: медиана 427 мс, последен 556 мс | Насечени кадри по екрани | home: 0,
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.54 (2001400)" text="Профил: чака" text="Студен старт · 3" text="Първи кадър: медиана 2050 мс, последен 2050 мс" text="Пълно показване: медиана 2063 мс, последно 2363 мс" text="Топъл старт · 4" text="Първи кадър: медиана
+APP W/E lines (pids ['4246', '5653', '6100', '6520', '6725', '7405', '7899', '8219', '8823', '9605', '10105']): 1190 in 131 groups
+     300  W/Codec2Client: query -- param skipped: index = #.
+     211  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      98  W/HWUI: Image decoding logging dropped!
+      75  E/MediaCodec: Media Quality Service not found.
+      75  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      48  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      30  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      17  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      17  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      13  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      13  W/HWUI: Unknown dataspace #
+       8  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       8  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       8  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/AMessage: failed to deliver message as target handler # is gone.
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       5  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       5  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       3  W/g.chyavorec.app: Missing inline cache for java.lang.Object n#.t(java.lang.Object)
+       3  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       3  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+contact sheets: 14 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4246', '5653', '6100', '6520', '6725', '7405', '7899']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 8
+   skipped-frames events=8 max=82 total=354
+== Davey: 24
+   davey events=24 max=1021ms median=789ms
+== NativeLink: 8
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

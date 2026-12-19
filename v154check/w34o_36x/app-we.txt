@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4246', '5653', '6100', '6520', '6725', '7405', '7899', '8219', '8823', '9605', '10105']): 1190 in 131 groups
+     300  W/Codec2Client: query -- param skipped: index = #.
+     211  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      98  W/HWUI: Image decoding logging dropped!
+      75  E/MediaCodec: Media Quality Service not found.
+      75  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      48  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      30  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      17  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      17  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      13  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      13  W/HWUI: Unknown dataspace #
+       8  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       8  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       8  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/AMessage: failed to deliver message as target handler # is gone.
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       5  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       5  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       3  W/g.chyavorec.app: Missing inline cache for java.lang.Object n#.t(java.lang.Object)
+       3  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       3  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=xg#@#ab#fe
+       2  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#bbe#-dab#-#b#-b#ae-#db#, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=xg#@#c#fb#
+       2  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void il#.n()(r#-map-id-b#cd#e#cd#a#
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)

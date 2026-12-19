@@ -1,0 +1,47 @@
+app pids seen: ['4246', '5653', '6100', '6520', '6725', '7405', '7899']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 8
+   skipped-frames events=8 max=82 total=354
+   12-19 06:26:00.127  5653  5653 I Choreographer: Skipped 71 frames!  The application may be doing too much work on its main thread.
+   12-19 06:26:01.643  5653  5653 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   07-08 10:00:11.056  6100  6100 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-19 06:27:18.296  6520  6520 I Choreographer: Skipped 82 frames!  The application may be doing too much work on its main thread.
+   12-19 06:27:41.882  6725  6725 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-19 06:27:43.031  6725  6725 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-19 06:29:52.409  7899  7899 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   07-08 07:00:11.056  6100  6100 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+== Davey: 24
+   davey events=24 max=1021ms median=789ms
+   12-19 06:24:30.450  4246  4254 I HWUI    : Davey! duration=732ms; Flags=1, FrameTimelineVsyncId=8397, IntendedVsync=89292839702, Vsync=89292839702, InputEventId=0, HandleInputStart=89304069750, AnimationStart=89304069970, PerformTraversalsS
+   12-19 06:24:31.138  4246  4254 I HWUI    : Davey! duration=780ms; Flags=0, FrameTimelineVsyncId=8432, IntendedVsync=89976173008, Vsync=90026173006, InputEventId=0, HandleInputStart=90028923869, AnimationStart=90028924820, PerformTraversalsS
+   12-19 06:24:32.295  4246  4254 I HWUI    : Davey! duration=780ms; Flags=0, FrameTimelineVsyncId=8597, IntendedVsync=91026172966, Vsync=91142839628, InputEventId=0, HandleInputStart=91155615209, AnimationStart=91155615549, PerformTraversalsS
+   12-19 06:24:32.988  4246  4255 I HWUI    : Davey! duration=987ms; Flags=0, FrameTimelineVsyncId=8657, IntendedVsync=91209506292, Vsync=91542839612, InputEventId=0, HandleInputStart=91556656724, AnimationStart=91556656975, PerformTraversalsS
+   12-19 06:24:33.277  4246  4351 I HWUI    : Davey! duration=950ms; Flags=0, FrameTimelineVsyncId=8687, IntendedVsync=91559506278, Vsync=91909506264, InputEventId=0, HandleInputStart=91924079778, AnimationStart=91924080079, PerformTraversalsS
+   12-19 06:24:33.427  4246  4255 I HWUI    : Davey! duration=826ms; Flags=0, FrameTimelineVsyncId=8711, IntendedVsync=91926172930, Vsync=92309506248, InputEventId=0, HandleInputStart=92312704153, AnimationStart=92312704633, PerformTraversalsS
+   12-19 06:26:01.642  5653  5662 I HWUI    : Davey! duration=923ms; Flags=0, FrameTimelineVsyncId=16254, IntendedVsync=180242836064, Vsync=180509502720, InputEventId=0, HandleInputStart=180525931067, AnimationStart=180525931808, PerformTraver
+   12-19 06:26:02.012  5653  5661 I HWUI    : Davey! duration=788ms; Flags=0, FrameTimelineVsyncId=16434, IntendedVsync=180692836046, Vsync=181259502690, InputEventId=0, HandleInputStart=181269578270, AnimationStart=181269579231, PerformTraver
+   07-08 10:00:11.066  6100  6110 I HWUI    : Davey! duration=1021ms; Flags=0, FrameTimelineVsyncId=24392, IntendedVsync=213759501390, Vsync=213892834718, InputEventId=0, HandleInputStart=213903218533, AnimationStart=213903218723, PerformTrave
+   07-08 10:00:11.996  6100  6109 I HWUI    : Davey! duration=712ms; Flags=0, FrameTimelineVsyncId=24940, IntendedVsync=215109501336, Vsync=215492834654, InputEventId=0, HandleInputStart=215498325233, AnimationStart=215498325844, PerformTraver
+   12-19 06:27:19.466  6520  6578 I HWUI    : Davey! duration=757ms; Flags=0, FrameTimelineVsyncId=32737, IntendedVsync=257709499632, Vsync=257892832958, InputEventId=0, HandleInputStart=257894444453, AnimationStart=257894444663, PerformTraver
+   12-19 06:27:41.551  6725  6823 I HWUI    : Davey! duration=813ms; Flags=0, FrameTimelineVsyncId=40107, IntendedVsync=279742832084, Vsync=280026165406, InputEventId=0, HandleInputStart=280028999402, AnimationStart=280028999683, PerformTraver
+== NativeLink: 8
+   12-19 06:24:42.627  4246  4547 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 06:26:00.973  5653  5692 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   07-08 10:00:10.703  6100  6156 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 06:27:19.064  6520  6568 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 06:27:56.724  6725  7035 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 06:28:57.141  7405  7460 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 06:29:52.774  7899  7940 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   07-08 07:00:10.703  6100  6156 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 06:24:26.845  4182  4182 I PERFCHECK: w30c
+   12-19 06:24:27.630  4240  4240 I PERFCHECK: section: W. First launch and warm-up
+   12-19 06:26:18.229  5856  5856 I PERFCHECK: section: O1. The summer scene 8.07.2027: a cold start, screenshots back to back from the first frame
+   12-19 06:27:36.843  6654  6654 I PERFCHECK: section: O2. The onboarding door: pm clear, a cold start, screenshots back to back
+   12-19 06:29:16.566  7653  7653 I PERFCHECK: section: O3. The bookworm by „За теб“ a new process, k−1 swipes, then the last swipe and screenshots
+   12-19 06:30:25.570  8119  8119 I PERFCHECK: section: O4. The reader devstamp: the name-day posy on 4.01.2027 and the tree slide
+   12-19 06:30:59.057  8390  8390 I PERFCHECK: section: W. First launch and warm-up
+   12-19 06:40:07.109 11511 11511 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 06:40:15.739 11542 11542 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
