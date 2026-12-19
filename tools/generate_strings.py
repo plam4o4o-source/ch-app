@@ -1964,6 +1964,13 @@ _MY35_GOALS_P = {
 }
 S.update(_MY35_GOALS)
 P.update(_MY35_GOALS_P)
+# Вълна 35 „stats“: „Моето четене“ — трите числа в един ред (книги тази година, любим автор,
+# най-дълга поредица от месеци); числата са големи, а думите под тях са според броя.
+_MY35_STATS_P = {
+"reading_stat_books": (("книга тази година", "книги тази година"), ("book this year", "books this year")),
+"reading_stat_months": (("месец поред — рекорд", "месеца поред — рекорд"), ("month in a row — your best", "months in a row — your best")),
+}
+P.update(_MY35_STATS_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

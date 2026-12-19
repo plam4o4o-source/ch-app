@@ -217,7 +217,7 @@ class YearShevitsaScreenshotTest {
 
     @Test fun chartsLargeFont() = charts(ThemeMode.LIGHT, "w21ys-32-charts-large-font", readingStats(usual, usualSections), fontScale = large)
 
-    /** Месец над 8 книги: клетката се смалява; един раздел: поясът е едноцветен. */
+    /** Месец над 8 книги: клетката се смалява; един раздел — без пръстена (бедни данни). */
     @Test fun chartsHuge() = charts(
         ThemeMode.LIGHT, "w21ys-33-charts-huge",
         readingStats(listOf(3, 12, 0, 2, 16, 2, 1, 0, 2, 3, 5, 24), listOf(8 to 60)),

@@ -1575,6 +1575,14 @@
         <item quantity="one">%1$d book in the last 12 months, most in %2$s</item>
         <item quantity="other">%1$d books in the last 12 months, most in %2$s</item>
     </plurals>
+    <plurals name="reading_stat_books">
+        <item quantity="one">book this year</item>
+        <item quantity="other">books this year</item>
+    </plurals>
+    <plurals name="reading_stat_months">
+        <item quantity="one">month in a row — your best</item>
+        <item quantity="other">months in a row — your best</item>
+    </plurals>
     <plurals name="reading_streak_months">
         <item quantity="one">%1$d month</item>
         <item quantity="other">%1$d months</item>

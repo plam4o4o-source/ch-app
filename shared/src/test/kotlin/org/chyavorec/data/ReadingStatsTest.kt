@@ -11,6 +11,7 @@ import java.time.LocalDate
 import java.time.YearMonth
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -128,5 +129,27 @@ class ReadingStatsTest {
         val searcher = EngineCatalogSearcher(CatalogSearchEngine(CatalogSnapshot("Б", "Яворец", "2026-09-19", catalog, emptyList())))
         val history = (1..5).map { h("$it", "2026-01-01", "Заглавие $it", "Автор") }
         assertEquals(2, ReadingStats.resolveBooks(searcher, history, maxTitleLookups = 2).size)
+    }
+
+    private fun sections(vararg p: Pair<Int?, Int>) = p.map { (s, n) -> ReadingStats.SectionCount(s, n) }
+
+    /** Пръстенът по раздели — само при поне два познати раздела и под 70 % „Без раздел“. */
+    @Test fun sectionsInformativeOnlyWithRealSections() {
+        // Като на снимката от 1.2.54: 2 книги литература и 29 без раздел — нищо не казва.
+        assertFalse(ReadingStats.sectionsInformative(sections(8 to 2, null to 29)))
+        // Един познат раздел — пак не (пръстенът е едноцветен).
+        assertFalse(ReadingStats.sectionsInformative(sections(8 to 20)))
+        assertFalse(ReadingStats.sectionsInformative(sections(8 to 20, null to 1)))
+        // Два раздела, но без раздел са 70 % — на прага вече не.
+        assertFalse(ReadingStats.sectionsInformative(sections(8 to 2, 9 to 1, null to 7)))
+        // Малко под прага — да.
+        assertTrue(ReadingStats.sectionsInformative(sections(8 to 2, 9 to 2, null to 9)))
+        // Богати данни — да; без книги без раздел — да.
+        assertTrue(ReadingStats.sectionsInformative(sections(8 to 14, 9 to 5, 3 to 3, null to 2)))
+        assertTrue(ReadingStats.sectionsInformative(sections(8 to 1, 9 to 1)))
+        // Празно, само без раздел, нулеви броеве — не.
+        assertFalse(ReadingStats.sectionsInformative(emptyList()))
+        assertFalse(ReadingStats.sectionsInformative(sections(null to 5)))
+        assertFalse(ReadingStats.sectionsInformative(sections(8 to 3, 9 to 0, null to 1)))
     }
 }

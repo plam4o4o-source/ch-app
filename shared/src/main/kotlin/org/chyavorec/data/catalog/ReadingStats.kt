@@ -93,6 +93,26 @@ object ReadingStats {
         )
     }
 
+    /** Най-малко познати раздели, за да има смисъл пръстенът „По раздели“. */
+    const val MIN_KNOWN_SECTIONS = 2
+
+    /** От толкова дял книги без раздел нагоре пръстенът „По раздели“ не казва нищо. */
+    const val MAX_UNKNOWN_SHARE = 0.7
+
+    /**
+     * Има ли смисъл графиката по раздели: поне [MIN_KNOWN_SECTIONS] познати раздела и книгите
+     * без раздел (не са в каталога или са без УДК) под [MAX_UNKNOWN_SHARE] от всички. Иначе
+     * пръстенът е почти изцяло сив „Без раздел“ — по-добре без него.
+     */
+    fun sectionsInformative(sections: List<SectionCount>): Boolean {
+        val all = sections.sumOf { it.count.coerceAtLeast(0) }
+        if (all <= 0) return false
+        val known = sections.count { it.section != null && it.count > 0 }
+        if (known < MIN_KNOWN_SECTIONS) return false
+        val unknown = sections.filter { it.section == null }.sumOf { it.count.coerceAtLeast(0) }
+        return unknown.toDouble() / all < MAX_UNKNOWN_SHARE
+    }
+
     /**
      * Месецът на ISO дата или момент: „2026-03-31“ е март; „2026-03-31T22:30:00Z“ е вече
      * април в София. Неразчетена дата — `null`.

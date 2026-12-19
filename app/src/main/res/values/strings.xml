@@ -1575,6 +1575,14 @@
         <item quantity="one">%1$d книга за последните 12 месеца, най-много през %2$s</item>
         <item quantity="other">%1$d книги за последните 12 месеца, най-много през %2$s</item>
     </plurals>
+    <plurals name="reading_stat_books">
+        <item quantity="one">книга тази година</item>
+        <item quantity="other">книги тази година</item>
+    </plurals>
+    <plurals name="reading_stat_months">
+        <item quantity="one">месец поред — рекорд</item>
+        <item quantity="other">месеца поред — рекорд</item>
+    </plurals>
     <plurals name="reading_streak_months">
         <item quantity="one">%1$d месец</item>
         <item quantity="other">%1$d месеца</item>
