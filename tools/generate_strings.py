@@ -1894,6 +1894,23 @@ _MY35_HUB = {
 "my35_year_share": ("Сподели годината", "Share the year"),
 }
 S.update(_MY35_HUB)
+# Вълна 35 „shelf“: „Сега чета“ в „Моето“ — заетите книги като корици с лентичка за срока и
+# пръстен на срока; „Една година назад“ — книгата, взета около същата дата преди година.
+_MY35_SHELF = {
+"my_shelf_title": ("Сега чета", "Reading now"),
+"my_shelf_all_cd": ("Всички заети книги", "All borrowed books"),
+"my_shelf_due_today": ("срокът е днес", "due today"),
+"my_shelf_overdue": ("просрочена", "overdue"),
+"my_shelf_open_loans": ("Отвори „Моите книги“", "Open “My books”"),
+"my_year_ago_title": ("Преди година четеше…", "A year ago you were reading…"),
+"my_year_ago_borrowed": ("Взе я на %1$s", "You borrowed it on %1$s"),
+"my_year_ago_open_history": ("Отвори „Прочетени книги“", "Open “Books read”"),
+}
+_MY35_SHELF_P = {
+"my_year_ago_more": (("и още %1$d книга около тази дата", "и още %1$d книги около тази дата"), ("and %1$d more book around that date", "and %1$d more books around that date")),
+}
+S.update(_MY35_SHELF)
+P.update(_MY35_SHELF_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
