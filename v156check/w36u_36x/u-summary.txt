@@ -1,0 +1,19 @@
+WANT: 399560 added
+WANT: 312 added
+PALETTE on 1.2.55: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+UPGRADE group: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+UPGRADE bell Силивистри: SET (expected SET)
+UPGRADE want list: text="Напомняне, преди да изтече срокът" text="Прочетените книги и твоята читателска година" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Карта" text="Искам да прочета" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="
+UPGRADE palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+UPGRADE (release): FATAL(any process)=0 of the app=0 ANR=0
+LOGIN base: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
+WANT: 399560 added
+WANT: 312 added
+PALETTE on 1.2.55: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+D1 goal: text="Цел за 2027" text="52 книги" text="Започва на 1 януари — напредъкът ще е тук." text="1 от 5 раздела" 
+D2 Моето: still SIGNED IN
+D2 goal: text="Цел за 2027" text="52 книги" text="Започва на 1 януари — напредъкът ще е тук." text="1 от 5 раздела" 
+D2 group: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+D3 bell Силивистри: SET (expected SET)
+D3 palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+DEV UPGRADE: FATAL(any process)=0 of the app=0 ANR=0

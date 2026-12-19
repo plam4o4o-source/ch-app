@@ -1,0 +1,176 @@
+part w36a_26; APK: 1.2.56 04919c9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001600; update manifest: the real one (releases/latest) size 5350519 bytes
+base APK: 1.2.55 22b505e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001500; update manifest: the real one (releases/latest) size 5312375 bytes
+host: 4 cpu, 15982 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.56 04919c9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001600; update manifest: the real one (releases/latest) size 5350519 bytes
+installed:  versionCode=2001600 minSdk=26 targetSdk=37  versionName=1.2.56 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## W. First launch and warm-up
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+first-install catalogue results after 1885 ms
+## A0. Release build (1.2.56), guest: the „Членство“ rows with rotation; font 2.0; the deep link
+## M-rel-guest. „Моето“ › „Членство“: the three rows; the verify screen signed out + two wrong codes (local check); the member card sign-in screen; the library membership (1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0)
+GROUP rel-guest: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+SHOT m36/rel-guest/01-membership-group: text="Напомняне, преди да изтече срокът" text="Прочетените книги и твоята читателска година" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Карта" text="Искам да прочета" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="ЧЛЕНСТВО" text="Моето членство
+ROT group-rel-guest: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT group-rel-guest: back (0): front app; text="Сроковете на книгите ти и удължаване с едно докосване" text="Напомняне, преди да изтече срокът" text="Прочетените ; FATAL(any process)=0 of the app=0 ANR=0
+ROW library rel-guest → text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text=
+SHOT m36/rel-guest/05-library-membership: text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Още не си член?" text="Подай заявление от телефона — членският внос е 2,00 € на година." text="Стани член" content-desc="Назад" t
+ROT lib-rel-guest: turned (0 → 1): front app; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Чита
+ROT lib-rel-guest: back (0): front app; text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за г; FATAL(any process)=0 of the app=0 ANR=0
+ROW member card rel-guest → heading SHOWN; fields 2; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" tex
+SHOT m36/rel-guest/04-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и б
+ROT msign-rel-guest: turned (0 → 1): front app; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалище
+ROT msign-rel-guest: back (0): front app; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската к; FATAL(any process)=0 of the app=0 ANR=0
+VERIFY rel-guest signed out: title SHOWN; code fields 1; intro SHOWN; scan button absent; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят 
+SHOT m36/rel-guest/02-verify-signed-out: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят шифровани само на това устройс
+ROT verify-rel-guest: turned (0 → 1): front app; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text
+ROT verify-rel-guest: back (0): front app; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте пол; FATAL(any process)=0 of the app=0 ANR=0
+VERIFY rel-guest wrong code #1 ('AB12', 4 of 16): the local format message SHOWN (expected — nothing sent); „Грешен код“ no; offline/unavailable no; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри 
+SHOT m36/rel-guest/03-verify-wrong-code: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри (тиретата не са задължителни)." text="Вход" text="Кодът не се пази на 
+VERIFY rel-guest wrong code #2 ('abc-123', 6 of 16): the local format message SHOWN (expected — nothing sent); „Грешен код“ no; offline/unavailable no; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="ABC-123" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и циф
+M-rel-guest: FATAL(any process)=0 of the app=0 ANR=0
+## M-rel-font2. „Моето“ › „Членство“: the three rows; the verify screen signed out; the member card sign-in screen; the library membership (1080x2400 px, density 420, font_scale 2.0, night no, app locale , rotation 0)
+GROUP rel-font2: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+SHOT m36/rel-font2/01-membership-group: text="Искам да прочета" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="ЧЛЕНСТВО" text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" text="Моето" content-desc="
+ROW library rel-font2 → text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text=
+SHOT m36/rel-font2/05-library-membership: text="Влез, за да видиш членството си" text="След вход тук е членството ти в читалището — номер, валидност и QR код за гишето." text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Още не си член?" text="Подай заявление от телефона — членският внос е 2,00 € на година." content-desc="Назад" text="Моето членств
+ROW member card rel-font2 → heading SHOWN; fields 2; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" tex
+SHOT m36/rel-font2/04-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и б
+VERIFY rel-font2 signed out: title SHOWN; code fields 1; intro SHOWN; scan button absent; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят 
+SHOT m36/rel-font2/02-verify-signed-out: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят шифровани само на това устройс
+M-rel-font2: FATAL(any process)=0 of the app=0 ANR=0
+## L-rel. The deep link chyavorec://app/my/member-verify (cold, then warm)
+DEEPLINK rel cold → front app; verify screen ABSENT; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Игнажден" text="Започват коледните празници. Нека първият гост донесе късмет!" text="Имен ден: Игнат, Огнян, Огняна, Пла
+SHOT m36/link-rel/verify-deeplink-cold: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Игнажден" text="Започват коледните празници. Нека първият гост донесе късмет!" text="Имен ден: Игнат, Огнян, Огняна, Пламен, Пламена и Искра" text="Всички имена (9)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за
+DEEPLINK rel warm → verify screen ABSENT; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Игнажден" text="Започват коледните празници. Нека първият гост донесе късмет!" text="Имен ден: Игнат, Огнян, Огняна, Пла
+DEEPLINK rel: FATAL(any process)=0 of the app=0 ANR=0
+## A1. devDebug 1.2.56 with the demo reader signed in: light (owner set on API 36), rotation, Нощ (owner set on API 36), font 2.0
+installed app-dev-ns.apk:  versionCode=2001600 minSdk=26 targetSdk=37  versionName=1.2.56-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1912 ms
+THEME (in-app, API 26) → no
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
+LOGIN a: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
+## M-light. „Моето“ › „Членство“: the three rows; the verify screen signed out + two wrong codes (local check); the member card sign-in screen; the library membership (1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0)
+GROUP light: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+SHOT m36/light/01-membership-group: text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 20 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" content-desc="Изгубеният дома" text="ЧЛЕНСТВО" text="Моето членство" text="Библиотеката
+ROW library light → text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" 
+SHOT m36/light/05-library-membership: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="20 декември 2024 г." text="Валидно до" text="31 декември 2026 г." content-desc="QR код на картата" text="Последна синхронизация: току-що" content-desc="Назад" 
+ROW member card light → heading SHOWN; fields 2; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" tex
+SHOT m36/light/04-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и б
+VERIFY light signed out: title SHOWN; code fields 1; intro SHOWN; scan button absent; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят 
+SHOT m36/light/02-verify-signed-out: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят шифровани само на това устройс
+VERIFY light wrong code #1 ('AB12', 4 of 16): the local format message SHOWN (expected — nothing sent); „Грешен код“ no; offline/unavailable no; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри 
+SHOT m36/light/03-verify-wrong-code: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри (тиретата не са задължителни)." text="Вход" text="Кодът не се пази на 
+VERIFY light wrong code #2 ('abc-123', 6 of 16): the local format message SHOWN (expected — nothing sent); „Грешен код“ no; offline/unavailable no; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="ABC-123" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и циф
+M-light: FATAL(any process)=0 of the app=0 ANR=0
+## M-rot. „Моето“ › „Членство“: the three rows; the verify screen signed out; the member card sign-in screen; the library membership (1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0)
+GROUP rot: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+SHOT m36/rot/01-membership-group: text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 20 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" content-desc="Изгубеният дома" text="ЧЛЕНСТВО" text="Моето членство" text="Библиотеката
+ROT group-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT group-rot: back (0): front app; text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" ; FATAL(any process)=0 of the app=0 ANR=0
+ROW library rot → text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" 
+SHOT m36/rot/05-library-membership: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="20 декември 2024 г." text="Валидно до" text="31 декември 2026 г." content-desc="QR код на картата" text="Последна синхронизация: току-що" content-desc="Назад" 
+ROT lib-rot: turned (0 → 1): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" 
+ROT lib-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" ; FATAL(any process)=0 of the app=0 ANR=0
+ROW member card rot → heading SHOWN; fields 2; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" tex
+SHOT m36/rot/04-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и б
+ROT msign-rot: turned (0 → 1): front app; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалище
+ROT msign-rot: back (0): front app; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската к; FATAL(any process)=0 of the app=0 ANR=0
+VERIFY rot signed out: title SHOWN; code fields 1; intro SHOWN; scan button absent; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят 
+SHOT m36/rot/02-verify-signed-out: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят шифровани само на това устройс
+ROT verify-rot: turned (0 → 1): front app; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text
+ROT verify-rot: back (0): front app; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте пол; FATAL(any process)=0 of the app=0 ANR=0
+M-rot: FATAL(any process)=0 of the app=0 ANR=0
+THEME (in-app, API 26) → no
+PALETTE: current (under „Палитра“) [Нощ]; selected option ['Нощ']
+CONFIG night: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
+## M-night. „Моето“ › „Членство“: the three rows; the verify screen signed out + two wrong codes (local check); the member card sign-in screen; the library membership (1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0)
+GROUP night: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+SHOT m36/night/01-membership-group: text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 20 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" content-desc="Изгубеният дома" text="ЧЛЕНСТВО" text="Моето членство" text="Библиотеката
+ROW library night → text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" 
+SHOT m36/night/05-library-membership: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="20 декември 2024 г." text="Валидно до" text="31 декември 2026 г." content-desc="QR код на картата" text="Последна синхронизация: току-що" content-desc="Назад" 
+ROW member card night → heading SHOWN; fields 2; text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" tex
+SHOT m36/night/04-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и б
+VERIFY night signed out: title SHOWN; code fields 1; intro SHOWN; scan button absent; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят 
+SHOT m36/night/02-verify-signed-out: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="Код за проверка" content-desc="Покажи ПИН-а" text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят шифровани само на това устройс
+VERIFY night wrong code #1 ('AB12', 4 of 16): the local format message SHOWN (expected — nothing sent); „Грешен код“ no; offline/unavailable no; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри 
+SHOT m36/night/03-verify-wrong-code: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри (тиретата не са задължителни)." text="Вход" text="Кодът не се пази на 
+VERIFY night wrong code #2 ('abc-123', 6 of 16): the local format message SHOWN (expected — nothing sent); „Грешен код“ no; offline/unavailable no; text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="ABC-123" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и циф
+M-night: FATAL(any process)=0 of the app=0 ANR=0
+THEME (in-app, API 26) → no
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
+## M-dev-font2. „Моето“ › „Членство“: the three rows; the verify screen signed out; the member card sign-in screen; the library membership (1080x2400 px, density 420, font_scale 2.0, night no, app locale , rotation 0)
+GROUP dev-font2: no „Проверка на членска карта“ row: text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 20 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" content-desc="Изгубеният дома" text
+ROW library dev-font2 → text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" 
+SHOT m36/dev-font2/05-library-membership: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="20 декември 2024 г." text="Валидно до" text="31 декември 2026 г." content-desc="QR код на картата" text="Последна синхронизация: преди 1 минута" content-desc="Назад" 
+M-dev-font2: FATAL(any process)=0 of the app=0 ANR=0
+## L-dev. The deep link chyavorec://app/my/member-verify (cold, then warm)
+DEEPLINK dev cold → front app; verify screen ABSENT; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" text="Игнажден" 
+SHOT m36/link-dev/verify-deeplink-cold: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" text="Игнажден" text="Започват коледните празници. Нека първият гост донесе късмет!" text="Имен ден: Игнат, Огнян, Огняна, Пламен, Пламена и Искра" text="Всички имена (9)" content-desc="Изпрати честитка"
+DEEPLINK dev warm → verify screen ABSENT; text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" text="Игнажден" 
+DEEPLINK dev: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w36a_26 (API 26, 1.2.56-dev): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w36a_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 9 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.56 (2001600) | Профил: няма | Студен старт · 4 | Първи кадър: медиана 1245 мс, последен 1249 мс | Пълно показване: медиана 1737 мс, последно 1762 мс | Топъл старт · 8 | Първи кадър: медиана 482 мс, последен 1120 мс | Пълно показване: медиана 915 мс, п
+DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.56 (2001600)" text="Профил: няма" text="Студен старт · 4" text="Първи кадър: медиана 1245 мс, последен 1249 мс" text="Пълно показване: медиана 1737 мс, последно 1762 мс" text="Топъл старт · 8" text="Първи кадър: медиана 482 мс, последен 1120 мс" text="Пълно показване: медиана 915 мс, последно 871 мс" text="Насечени кадри по екрани" text="membership: 95,2 % от 62 кадъра · най-бавен 359 мс" text="CPU време на кадъра (без видеокартата): средно 246 мс, най-бавен 550 мс" text="my: 54,9 % от 1003 кадъра · най-бавен 328 мс" text="CPU време на кадъра (без ви
+APP W/E lines (pids ['5271', '8237', '10015', '10129', '10721', '11574', '18044', '21399', '21636', '24351', '24466']): 1994 in 163 groups
+      48  E/ResourceType: Style contains key with bad entry: #
+      46  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      42  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      42  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      37  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      29  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+      28  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+      28  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      24  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+      23  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      21  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+      21  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+      21  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+      21  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+      21  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+      21  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+      21  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+      21  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+      21  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      21  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+      21  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+contact sheets: 10 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5271', '8237', '10015', '10129']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 7
+   skipped-frames events=7 max=51 total=269
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

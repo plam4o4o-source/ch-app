@@ -1,0 +1,9 @@
+1.2.55 22b505e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001500; update manifest: the real one (releases/latest)
+devDebug 1.2.55 22b505e (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001500, w35-devstamp.py --nosecure (no FLAG_SECURE, demo reader Тихомир))
+devDebug 1.2.56 04919c9 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001600, w35-devstamp.py --nosecure (no FLAG_SECURE, demo reader Тихомир))
+1.2.56 04919c9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001600; update manifest: the real one (releases/latest)
+app-base.apk 5312375 bytes
+app-dev-base.apk 31958854 bytes
+app-dev-ns.apk 32069954 bytes
+app.apk 5350519 bytes
+helper.apk 25115 bytes

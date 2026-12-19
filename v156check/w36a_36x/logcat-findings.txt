@@ -1,0 +1,69 @@
+app pids seen: ['3830', '7988', '9766', '9923']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 44
+   skipped-frames events=44 max=230 total=2579
+   12-19 22:47:11.438  3830  3830 I Choreographer: Skipped 98 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:12.859  3830  3830 I Choreographer: Skipped 70 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:14.107  3830  3830 I Choreographer: Skipped 73 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:14.652  3830  3830 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:16.112  3830  3830 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:17.174  3830  3830 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:22.922  3830  3830 I Choreographer: Skipped 93 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:23.945  3830  3830 I Choreographer: Skipped 61 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:25.073  3830  3830 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:26.018  3830  3830 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:58.030  3830  3830 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+   12-19 22:48:05.827  3830  3830 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+== Davey: 130
+   davey events=130 max=4089ms median=862ms
+   12-19 22:47:10.715  3830  3847 I HWUI    : Davey! duration=1397ms; Flags=1, FrameTimelineVsyncId=7079, IntendedVsync=131592808683, Vsync=131976142001, InputEventId=0, HandleInputStart=131990265218, AnimationStart=131990265842, PerformTraver
+   12-19 22:47:12.948  3830  3848 I HWUI    : Davey! duration=3047ms; Flags=0, FrameTimelineVsyncId=7131, IntendedVsync=132176141993, Vsync=133809475261, InputEventId=0, HandleInputStart=133825683772, AnimationStart=133825684506, PerformTraver
+   12-19 22:47:14.201  3830  3847 I HWUI    : Davey! duration=1892ms; Flags=0, FrameTimelineVsyncId=7216, IntendedVsync=133842808593, Vsync=134026141919, InputEventId=0, HandleInputStart=134043998791, AnimationStart=134043999575, PerformTraver
+   12-19 22:47:14.547  3830  3848 I HWUI    : Davey! duration=1603ms; Flags=0, FrameTimelineVsyncId=7238, IntendedVsync=134059475251, Vsync=135226141871, InputEventId=0, HandleInputStart=135241977267, AnimationStart=135241978035, PerformTraver
+   12-19 22:47:14.760  3830  3848 I HWUI    : Davey! duration=1810ms; Flags=0, FrameTimelineVsyncId=7302, IntendedVsync=135259475203, Vsync=136476141821, InputEventId=0, HandleInputStart=136490140853, AnimationStart=136490141893, PerformTraver
+   12-19 22:47:14.885  3830  3848 I HWUI    : Davey! duration=765ms; Flags=0, FrameTimelineVsyncId=7361, IntendedVsync=136492808487, Vsync=137026141799, InputEventId=0, HandleInputStart=137034951415, AnimationStart=137034952133, PerformTravers
+   12-19 22:47:15.979  3830  3848 I HWUI    : Davey! duration=1083ms; Flags=0, FrameTimelineVsyncId=7421, IntendedVsync=137109475129, Vsync=137142808461, InputEventId=0, HandleInputStart=137145353371, AnimationStart=137145353761, PerformTraver
+   12-19 22:47:16.572  3830  3847 I HWUI    : Davey! duration=1309ms; Flags=0, FrameTimelineVsyncId=7429, IntendedVsync=137159475127, Vsync=137209475125, InputEventId=0, HandleInputStart=137213759352, AnimationStart=137213759771, PerformTraver
+   12-19 22:47:17.166  3830  3847 I HWUI    : Davey! duration=1242ms; Flags=0, FrameTimelineVsyncId=7437, IntendedVsync=137226141791, Vsync=137592808443, InputEventId=0, HandleInputStart=137595800807, AnimationStart=137595801342, PerformTraver
+   12-19 22:47:17.276  3830  3847 I HWUI    : Davey! duration=1453ms; Flags=0, FrameTimelineVsyncId=7461, IntendedVsync=137609475109, Vsync=138492808407, InputEventId=0, HandleInputStart=138497352945, AnimationStart=138497353530, PerformTraver
+   12-19 22:47:17.640  3830  3847 I HWUI    : Davey! duration=952ms; Flags=0, FrameTimelineVsyncId=7490, IntendedVsync=138509475073, Vsync=138992808387, InputEventId=0, HandleInputStart=138994794381, AnimationStart=138994794933, PerformTravers
+   12-19 22:47:23.721  3830  4052 I HWUI    : Davey! duration=1934ms; Flags=0, FrameTimelineVsyncId=7798, IntendedVsync=143726141531, Vsync=143726141531, InputEventId=0, HandleInputStart=143726576798, AnimationStart=143726577157, PerformTraver
+== NativeLink: 4
+   12-19 22:47:30.014  3830  4143 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 22:53:48.677  7988  8036 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 22:58:30.619  9766  9821 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 22:59:03.033  9923  9971 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 22:47:01.889  3765  3765 I PERFCHECK: w30c
+   12-19 22:47:02.916  3809  3809 I PERFCHECK: section: W. First launch and warm-up
+   12-19 22:48:18.652  5035  5035 I PERFCHECK: section: A0. Release build 1.2.56, guest: the „Членство“ rows with rotation; font 2.0; the deep link
+   12-19 22:48:19.190  5083  5083 I PERFCHECK: section: M-rel-guest. „Моето“ › „Членство“: the three rows; the verify screen signed out + two wrong codes local check; the member card sign-in screen; the library membership 1
+   12-19 22:48:19.227  5086  5086 I PERFCHECK: m-rel-guest
+   12-19 22:49:17.639  5756  5756 I PERFCHECK: rot-group-rel-guest
+   12-19 22:50:22.252  6571  6571 I PERFCHECK: rot-lib-rel-guest
+   12-19 22:51:27.569  7003  7003 I PERFCHECK: rot-msign-rel-guest
+   12-19 22:52:33.575  7452  7452 I PERFCHECK: rot-verify-rel-guest
+   12-19 22:54:09.680  8164  8164 I PERFCHECK: section: M-rel-font2. „Моето“ › „Членство“: the three rows; the verify screen signed out; the member card sign-in screen; the library membership 1080x2400 px, density 420, font
+   12-19 22:54:09.759  8167  8167 I PERFCHECK: m-rel-font2
+   12-19 22:58:52.888  9906  9906 I PERFCHECK: section: L-rel. The deep link chyavorec://app/my/member-verify cold, then warm
+   12-19 22:58:53.003  9909  9909 I PERFCHECK: dl-rel
+   12-19 23:00:54.466 10510 10510 I PERFCHECK: section: A1. devDebug 1.2.56 with the demo reader signed in: light owner set on API 36, rotation, Нощ owner set on API 36, font 2.0
+   12-19 23:01:41.655 10804 10804 I PERFCHECK: section: W. First launch and warm-up
+   12-19 23:04:47.674 11873 11873 I PERFCHECK: section: M-light. „Моето“ › „Членство“: the three rows; the verify screen signed out + two wrong codes local check; the member card sign-in screen; the library membership 1080x
+   12-19 23:04:47.693 11876 11876 I PERFCHECK: m-light
+   12-19 23:11:36.857 14398 14398 I PERFCHECK: section: M-rot. „Моето“ › „Членство“: the three rows; the verify screen signed out; the member card sign-in screen; the library membership 1080x2400 px, density 420, font_scale
+   12-19 23:11:36.877 14401 14401 I PERFCHECK: m-rot
+   12-19 23:13:06.353 14919 14919 I PERFCHECK: rot-group-rot
+   12-19 23:14:52.572 15537 15537 I PERFCHECK: rot-lib-rot
+   12-19 23:16:49.041 16200 16200 I PERFCHECK: rot-msign-rot
+   12-19 23:18:42.241 16845 16845 I PERFCHECK: rot-verify-rot
+   12-19 23:20:21.147 17484 17484 I PERFCHECK: section: M-night. „Моето“ › „Членство“: the three rows; the verify screen signed out + two wrong codes local check; the member card sign-in screen; the library membership 1080x
+   12-19 23:20:21.167 17487 17487 I PERFCHECK: m-night
+   12-19 23:29:21.846 20677 20677 I PERFCHECK: section: M-dev-font2. „Моето“ › „Членство“: the three rows; the verify screen signed out; the member card sign-in screen; the library membership 1080x2400 px, density 420, font
+   12-19 23:29:21.865 20680 20680 I PERFCHECK: m-dev-font2
+   12-19 23:36:44.383 23140 23140 I PERFCHECK: section: L-dev. The deep link chyavorec://app/my/member-verify cold, then warm
+   12-19 23:36:44.632 23143 23143 I PERFCHECK: dl-dev
+   12-19 23:37:41.030 23417 23417 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 23:37:47.270 23431 23431 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

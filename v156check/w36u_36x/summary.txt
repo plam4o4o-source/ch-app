@@ -1,0 +1,114 @@
+part w36u_36x; APK: 1.2.56 04919c9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001600; update manifest: the real one (releases/latest) size 5350519 bytes
+base APK: 1.2.55 22b505e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001500; update manifest: the real one (releases/latest) size 5312375 bytes
+host: 4 cpu, 15700 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.56 04919c9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001600; update manifest: the real one (releases/latest) size 5350519 bytes
+installed:  versionCode=2001600 minSdk=26 targetSdk=37  versionName=1.2.56 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## U0. Release 1.2.55 (1.2.55 22b505e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app), guest: a bell, want list ×2, palette Шевица
+installed base: 1.2.55 22b505e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001500; update manifest: the real one (releases/latest) size 5312375;  versionCode=2001500 minSdk=26 targetSdk=37  versionName=1.2.55 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3418 ms
+CAP base/u-bell: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 15 януари 2027 г., Св · Силивистри · НЧ „Васил Левски – 1922“, пл · Св. Силвестър по стар стил ( · Добави в календара · Премахни напомнянето
+BELL 'Силивистри': now SET; snackbar []; leaf: content-desc="Петък, 15 януари 2027 г., Св. Гавриил Лесновски, след 26 дни" text="Силивистри" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Св. Силвестър по стар стил (по
+WANT: 399560 added
+WANT: 312 added
+PALETTE on 1.2.55: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+## U1. adb install -r of the 1.2.56 release, the first launch, „Моето“ › „Членство“
+adb install -r: Success; now:  versionCode=2001600 minSdk=26 targetSdk=37  versionName=1.2.56 
+WHATS-NEW u-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Игнажден" text="Започват коледните празници. Нека първият гост донесе късмет!" text="Имен ден: Игнат, Огнян, Огняна, Пла
+UPGRADE group: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+SHOT m36/upgraded/upgraded-group: text="Напомняне, преди да изтече срокът" text="Прочетените книги и твоята читателска година" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Карта" text="Искам да прочета" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="ЧЛЕНСТВО" text="Моето членство
+UPGRADE bell Силивистри: SET (expected SET)
+UPGRADE want list: text="Напомняне, преди да изтече срокът" text="Прочетените книги и твоята читателска година" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Карта" text="Искам да прочета" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="
+UPGRADE palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+UPGRADE (release): FATAL(any process)=0 of the app=0 ANR=0
+## D1. devDebug 1.2.55: the demo reader signed in (remember me), a bell, want list ×2, palette Шевица, a reading goal (52)
+installed app-dev-base.apk:  versionCode=2001500 minSdk=26 targetSdk=37  versionName=1.2.55-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3261 ms
+LOGIN base: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
+CAP dev-base/d-bell: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 15 януари 2027 г., Св · Силивистри · НЧ „Васил Левски – 1922“, пл · Св. Силвестър по стар стил ( · Добави в календара · Премахни напомнянето
+BELL 'Силивистри': now SET; snackbar []; leaf: content-desc="Петък, 15 януари 2027 г., Св. Гавриил Лесновски, след 26 дни" text="Силивистри" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Св. Силвестър по стар стил (по
+WANT: 399560 added
+WANT: 312 added
+PALETTE on 1.2.55: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+D1 goal: text="Цел за 2027" text="52 книги" text="Започва на 1 януари — напредъкът ще е тук." text="1 от 5 раздела" 
+SHOT m36/dev-base/hub-1.2.55: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите книги" text="СЕГА ЧЕТА" 
+## D2. adb install -r of the 1.2.56 devDebug: the first launch, „Моето“ (still signed in? the goal, the bell, the want list, the palette kept?)
+adb install -r: Success; now:  versionCode=2001600 minSdk=26 targetSdk=37  versionName=1.2.56-dev 
+WHATS-NEW d-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" text="Игнажден" text="Започват коледните празници. Нека първият гост доне
+SHOT m36/dev-upgraded/upgraded-hub-top: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите книги" text="СЕГА ЧЕТА" 
+D2 Моето: still SIGNED IN
+SHOT m36/dev-upgraded/upgraded-goal: text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2027" content-desc="Промени целта" text="52 книги" text="Започ
+D2 goal: text="Цел за 2027" text="52 книги" text="Започва на 1 януари — напредъкът ще е тук." text="1 от 5 раздела" 
+D2 group: text="Моето членство" text="Библиотеката · статус и валидност" text="Членска карта" text="Читалището · вход с членски номер и ПИН" text="Проверка на членска карта" text="За служители — вход с код" 
+SHOT m36/dev-upgraded/upgraded-group: text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 20 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" content-desc="Изгубеният дома" text="ЧЛЕНСТВО" text="Моето членство" text="Библиотеката
+D3 bell Силивистри: SET (expected SET)
+WARN: 'Want to read' tile not found in My
+D3 palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+DEV UPGRADE: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w36u_36x (API 36, 1.2.56-dev): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w36u_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 2 screens analysed, 0 dumps failed; totals MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 7 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.56 (2001600) | Профил: чака | Първи старт след обновяването | Първи кадър 2578 мс, пълно показване 3104 мс | Топъл старт · 2 | Първи кадър: медиана 379 мс, последен 448 мс | Насечени кадри по екрани | home: 0,0 % от 207 кадъра · най-бавен 1114 мс | CP
+DIAG SCREEN (scrolled): text="Профил: чака" text="Първи старт след обновяването" text="Първи кадър 2578 мс, пълно показване 3104 мс" text="Топъл старт · 2" text="Първи кадър: медиана 379 мс, последен 448 мс" text="Насечени кадри по екрани" text="home: 0,0 % от 207 кадъра · най-бавен 1114 мс" text="CPU време на кадъра (без видеокартата): средно 311 мс, най-бавен 1512 мс" text="my: 0,0 % от 176 кадъра · най-бавен 270 мс" text="CPU време на кадъра (без видеокартата): средно 262 мс, най-бавен 550 мс" text="news: 0,0 % от 97 кадъра · най-бавен 226 мс" text="CPU време на кадъра (без видеокартата): средно 260 мс, най-бавен 528 мс" text="more: 0,0 % от 30 кадъра · най-бавен 201 мс" text="CPU време на кадъра (без видеокарта
+APP W/E lines (pids ['4348', '6515', '7925', '10225']): 543 in 119 groups
+      96  W/Codec2Client: query -- param skipped: index = #.
+      68  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      30  W/HWUI: Image decoding logging dropped!
+      24  E/MediaCodec: Media Quality Service not found.
+      24  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      12  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      12  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       4  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       4  W/HWUI: Unknown dataspace #
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+contact sheets: 8 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4348', '6515']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=45 total=189
+== Davey: 14
+   davey events=14 max=1566ms median=838ms
+== NativeLink: 2
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

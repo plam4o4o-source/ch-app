@@ -1,0 +1,40 @@
+app pids seen: ['4348', '6515']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=45 total=189
+   12-19 22:47:15.747  4348  4348 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-19 22:47:17.413  4348  4348 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-19 22:50:31.847  6515  6515 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-19 22:50:32.809  6515  6515 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-19 23:04:56.830  6515  6515 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 14
+   davey events=14 max=1566ms median=838ms
+   12-19 22:47:15.757  4348  4356 I HWUI    : Davey! duration=724ms; Flags=0, FrameTimelineVsyncId=6017, IntendedVsync=103514028941, Vsync=103564028939, InputEventId=0, HandleInputStart=103578836540, AnimationStart=103578837161, PerformTravers
+   12-19 22:47:16.198  4348  4358 I HWUI    : Davey! duration=991ms; Flags=0, FrameTimelineVsyncId=6064, IntendedVsync=103897362259, Vsync=104480695569, InputEventId=0, HandleInputStart=104500184287, AnimationStart=104500185355, PerformTravers
+   12-19 22:47:17.030  4348  4432 I HWUI    : Davey! duration=912ms; Flags=0, FrameTimelineVsyncId=6178, IntendedVsync=104780695557, Vsync=104997362215, InputEventId=0, HandleInputStart=105021997995, AnimationStart=105021999203, PerformTravers
+   12-19 22:47:17.513  4348  4358 I HWUI    : Davey! duration=979ms; Flags=0, FrameTimelineVsyncId=6209, IntendedVsync=105030695547, Vsync=105080695545, InputEventId=0, HandleInputStart=105097034295, AnimationStart=105097034727, PerformTravers
+   12-19 22:47:17.892  4348  4358 I HWUI    : Davey! duration=1055ms; Flags=0, FrameTimelineVsyncId=6249, IntendedVsync=105397362199, Vsync=106147362169, InputEventId=0, HandleInputStart=106170111843, AnimationStart=106170112586, PerformTraver
+   12-19 22:47:27.409  4348  4556 I HWUI    : Davey! duration=763ms; Flags=0, FrameTimelineVsyncId=6640, IntendedVsync=115180695141, Vsync=115547361793, InputEventId=0, HandleInputStart=115554945048, AnimationStart=115554945637, PerformTravers
+   12-19 22:48:07.963  4348  5164 I HWUI    : Davey! duration=752ms; Flags=0, FrameTimelineVsyncId=9809, IntendedVsync=155947360177, Vsync=156297360163, InputEventId=0, HandleInputStart=156316088271, AnimationStart=156316088617, PerformTravers
+   12-19 22:49:38.176  4348  4358 I HWUI    : Davey! duration=700ms; Flags=0, FrameTimelineVsyncId=14404, IntendedVsync=246097356571, Vsync=246380689893, InputEventId=0, HandleInputStart=246390519582, AnimationStart=246390520491, PerformTraver
+   12-19 22:50:31.947  6515  6555 I HWUI    : Davey! duration=981ms; Flags=1, FrameTimelineVsyncId=17329, IntendedVsync=299564021099, Vsync=299697354427, InputEventId=0, HandleInputStart=299707474246, AnimationStart=299707474892, PerformTraver
+   12-19 22:50:32.674  6515  6528 I HWUI    : Davey! duration=1566ms; Flags=0, FrameTimelineVsyncId=17406, IntendedVsync=299847354421, Vsync=300580687725, InputEventId=0, HandleInputStart=300593752256, AnimationStart=300593752975, PerformTrave
+   12-19 22:50:33.029  6515  6555 I HWUI    : Davey! duration=1172ms; Flags=0, FrameTimelineVsyncId=17517, IntendedVsync=300597354391, Vsync=300980687709, InputEventId=0, HandleInputStart=300983895742, AnimationStart=300983896468, PerformTrave
+   12-19 22:50:33.201  6515  6528 I HWUI    : Davey! duration=724ms; Flags=0, FrameTimelineVsyncId=17550, IntendedVsync=300997354375, Vsync=301547354353, InputEventId=0, HandleInputStart=301555936516, AnimationStart=301555937088, PerformTraver
+== NativeLink: 2
+   12-19 22:47:30.256  4348  4752 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-19 22:50:33.142  6515  6573 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 22:47:06.736  4126  4126 I PERFCHECK: w30c
+   12-19 22:47:07.492  4173  4173 I PERFCHECK: section: U0. Release 1.2.55 1.2.55 22b505e built prodRelease minified, x86_64 added, applicationId org.chyavorec.app, guest: a bell, want list ×2, palette Шевица
+   12-19 22:47:53.813  5051  5051 I PERFCHECK: section: W. First launch and warm-up
+   12-19 22:50:27.009  6429  6429 I PERFCHECK: section: U1. adb install -r of the 1.2.56 release, the first launch, „Моето“ › „Членство“
+   12-19 22:50:27.246  6433  6433 I PERFCHECK: upd-first
+   12-19 22:53:46.040  7804  7804 I PERFCHECK: section: D1. devDebug 1.2.55: the demo reader signed in remember me, a bell, want list ×2, palette Шевица, a reading goal 52
+   12-19 22:54:26.061  8112  8112 I PERFCHECK: section: W. First launch and warm-up
+   12-19 22:59:37.726 10172 10172 I PERFCHECK: section: D2. adb install -r of the 1.2.56 devDebug: the first launch, „Моето“ still signed in? the goal, the bell, the want list, the palette kept?
+   12-19 22:59:37.741 10175 10175 I PERFCHECK: dupd
+   12-19 23:04:56.232 12297 12297 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 23:05:00.657 12341 12341 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

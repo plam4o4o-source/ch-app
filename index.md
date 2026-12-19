@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.56 candidate (04919c9b) against 1.2.55 (22b505eb): member card stage 2 in the hub — the „Членство“ rows, „Проверка на членска карта“ signed out + wrong codes (local check), member sign-in screen, deep link; crash crawl, upgrade, cold start, APK size, owner screenshots; API 26/36: [v156check/index.md](v156check/index.md)
+
 1.2.55 candidate (22b505eb) against 1.2.54: the „Моето“ redesign (header card, Днес, Сега чета, quick actions, Членство, year band, stats, goal, badges, year ago, next book, guest hero; light / dark / Нощ / reduced motion), crash crawl, cold start + opening Моето, upgrade, APK size, owner screenshots; API 26/36, tablet: [v155check/index.md](v155check/index.md)
 
 1.2.54 candidate (49cb38b1) against 1.2.53: the 15 wave 34 Lottie animations (seasons, holidays, birthday, name day, streak, tree, bookworm, hold, renewal, quiz, press, quill, onboarding, join heart, knot; light / dark / Нощ / reduced motion), crash crawl, cold start, upgrade, APK size, owner screenshots; API 26/36: [v154check/index.md](v154check/index.md)
