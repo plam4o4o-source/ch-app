@@ -132,8 +132,9 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                             loans, snackbar, onOpenLoans = { navigate(Routes.LOANS) },
                             modifier = Modifier.hubEntrance(entrance, 2), onRenewed = { cachedLoans.reload() },
                         )
-                        // ── МЯСТО: „Сега чета“ — NowReadingShelf (поток „shelf“, предложения 3 и 11). Заменя плочката
-                        //    „Моите книги“; списъкът остава в бързото действие „Книги“ (Routes.LOANS). Индекс за появяването: 3.
+                        // „Сега чета“ — заетите книги като корици с пръстен на срока (заменя плочката „Моите книги“;
+                        // списъкът остава в бързото действие „Книги“). Без заети книги — нищо.
+                        NowReadingShelf(navigate, Modifier.hubEntrance(entrance, 3))
                     } else {
                         // Въведена карта (без вход) — тя е заглавката; иначе — примерната карта в поканата.
                         selfCard?.let { card ->
@@ -187,11 +188,14 @@ fun MyHubScreen(navigate: (String) -> Unit) {
 
                     // „Моето четене“ — само за влязъл читател с история (иначе нищо, без празно място).
                     if (signedIn) ReadingSection(onOpenHistory = { navigate(Routes.HISTORY) }, navigate = navigate)
-                    // ── МЯСТО: „Моето четене“, в този ред (всяко — само за влязъл читател):
-                    //    ReadingGoalCard   — целта за годината (поток „goals“, предложение 14)
-                    //    ReaderBadgesRow   — значките с народни мотиви (поток „goals“, предложение 15)
-                    //    OneYearAgoCard    — „Преди година четеше…“ (поток „shelf“, предложение 16)
-                    //    NextBookForYouRow — „Следваща книга за теб“ (поток „goals“, предложение 18)
+                    // Целта за годината, значките, „Преди година четеше…“ и „Следваща книга за теб“ —
+                    // всяко само за влязъл читател и само когато има какво да покаже.
+                    if (signedIn) {
+                        ReadingGoalCard(Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                        ReaderBadgesRow(Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                        OneYearAgoCard(navigate, Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                        NextBookForYouRow(navigate, Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                    }
 
                     // Членството — на едно място: на библиотеката и на читалището (свой вход: членски номер и ПИН).
                     val members = LocalAppContainer.current.memberCardRepository
