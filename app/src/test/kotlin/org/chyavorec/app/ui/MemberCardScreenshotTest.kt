@@ -187,12 +187,31 @@ class MemberCardScreenshotTest {
         shot("member-qr-fullscreen")
     }
 
-    @Test fun offlineKeepsTheCardWithoutQr() {
+    /** Без връзка — запазеният офлайн пропуск (14 дни) с „данни към …“. */
+    @Test fun offlineShowsThePass() {
         launch(offline = true)
         waitForDescription("Мария Петрова Иванова")
         waitFor("последните запазени данни")
-        waitFor("QR кодът се показва само с интернет")
-        shot("member-card-offline")
+        waitFor("Офлайн пропуск, данни към")
+        waitForDescription("QR код на членската карта № 7")
+        shot("member-card-offline-pass")
+    }
+
+    /** Без връзка и с изтекъл пропуск — без QR код, с молба за връзка. */
+    @Test fun offlineWithExpiredPassHasNoQr() {
+        bridge.passExpiresAt = "2026-12-18T09:00:00Z"
+        launch(offline = true, dark = true)
+        waitForDescription("Мария Петрова Иванова")
+        waitFor("Свържете се с интернет за нов код")
+        shot("member-card-offline-dark")
+    }
+
+    @Test fun passFullscreen() {
+        launch(offline = true)
+        waitFor("Офлайн пропуск, данни към")
+        compose.onAllNodes(hasText("Покажи на цял екран") and hasClickAction()).onFirst().performScrollTo().performClick()
+        waitFor("Членски № 7")
+        shot("member-pass-fullscreen")
     }
 
     private fun login(dark: Boolean = false, palette: ThemePalette? = null) {

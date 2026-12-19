@@ -200,7 +200,13 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                     // Членството — на едно място: на библиотеката и на читалището (свой вход: членски номер и ПИН).
                     val members = LocalAppContainer.current.memberCardRepository
                     val member by members.session.collectAsStateWithLifecycle()
-                    LaunchedEffect(members) { members.ensureLoaded() }
+                    // Проверката на членски карти от служителите — свой вход (код от администратора).
+                    val verifiers = LocalAppContainer.current.memberVerifierRepository
+                    val verifier by verifiers.session.collectAsStateWithLifecycle()
+                    LaunchedEffect(members, verifiers) {
+                        members.ensureLoaded()
+                        verifiers.ensureLoaded()
+                    }
                     Column(Modifier.hubEntrance(entrance, MAX_STAGGERED), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                         SectionLabel(stringResource(R.string.my35_section_membership), Modifier.padding(start = ScreenGutter, top = 4.dp))
                         HubRowGroup(
@@ -213,6 +219,10 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                                     stringResource(if (member != null) R.string.my35_membership_centre_in else R.string.my35_membership_centre_out),
                                     motif = FolkMotif.ROSETTE,
                                 ) { navigate(Routes.MEMBER_CARD) },
+                                HubRow(
+                                    FolkIcons.Scan, stringResource(R.string.verify_title),
+                                    stringResource(if (verifier != null) R.string.verify_tile_desc_in else R.string.verify_tile_desc_out),
+                                ) { navigate(Routes.MEMBER_VERIFY) },
                             ),
                         )
                     }

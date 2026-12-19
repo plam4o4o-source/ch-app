@@ -42,6 +42,8 @@ object Routes {
     /** Електронната членска карта на читалището (отделна от читателската) и членският внос. */
     const val MEMBER_CARD = "my/member"
     const val MEMBER_DUES = "my/member/dues"
+    /** „Проверка на членска карта“ — за служителите (вход с код, сканиране на QR кода на член). */
+    const val MEMBER_VERIFY = "my/member/verify"
     /** „Стани член“ — заявлението за членство (както chyavorec.org/chlenstvo). */
     const val JOIN = "join"
     const val NOTIFICATIONS = "notifications"

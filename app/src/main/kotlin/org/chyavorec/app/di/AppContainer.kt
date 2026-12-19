@@ -42,6 +42,7 @@ import org.chyavorec.app.data.local.KeptDiary
 import org.chyavorec.app.data.local.ReadingGoalStore
 import org.chyavorec.app.data.local.RoomCatalogIndexStore
 import org.chyavorec.app.data.local.SecureMemberSessionStore
+import org.chyavorec.app.data.local.SecureVerifierSessionStore
 import org.chyavorec.app.data.local.SecureSelfCardStore
 import org.chyavorec.app.data.local.SecureSessionStore
 import org.chyavorec.app.data.local.SettingsStore
@@ -80,6 +81,8 @@ import org.chyavorec.data.http.FileDownloader
 import org.chyavorec.data.http.HttpFetcher
 import org.chyavorec.data.members.MemberCardClient
 import org.chyavorec.data.members.MemberCardRepository
+import org.chyavorec.data.members.MemberVerifierClient
+import org.chyavorec.data.members.MemberVerifierRepository
 import org.chyavorec.data.invlib.RemoteInvLibClient
 import org.chyavorec.data.invlib.UnavailableInvLibServices
 import org.chyavorec.app.ui.screens.quiz.QuizStore
@@ -344,10 +347,26 @@ class AppContainer(
     val memberCache: PayloadCache by lazy { FilePayloadCache(File(context.noBackupFilesDir, "cache/member"), cipher) }
     val memberCardRepository by lazy {
         MemberCardRepository(
-            MemberCardClient(membersHttp, "${config.siteBaseUrl.trimEnd('/')}/api/members/yavorec"),
+            MemberCardClient(membersHttp, membersBaseUrl),
             SecureMemberSessionStore(File(context.noBackupFilesDir, "secure/member-session.bin"), cipher),
             clock,
             memberCache,
+        )
+    }
+    private val membersBaseUrl get() = "${config.siteBaseUrl.trimEnd('/')}/api/members/$MEMBERS_ORG"
+
+    /**
+     * „Проверка на членска карта“ (служители): вход с код от CHITALIUM, ключовете за проверка без
+     * интернет — в свой шифрован файл (отделно от членската сесия). Проверката онлайн чака кратко:
+     * без отговор до [VERIFIER_TIMEOUT_S] секунди кодът се проверява с ключовете на телефона.
+     */
+    val memberVerifierRepository by lazy {
+        val http = HttpFetcher(okHttp.newBuilder().cache(null).callTimeout(VERIFIER_TIMEOUT_S, java.util.concurrent.TimeUnit.SECONDS).build(), userAgent)
+        MemberVerifierRepository(
+            MemberVerifierClient(http, membersBaseUrl),
+            SecureVerifierSessionStore(File(context.noBackupFilesDir, "secure/verifier-session.bin"), cipher),
+            clock,
+            MEMBERS_ORG,
         )
     }
 
@@ -750,3 +769,9 @@ class AppContainer(
 
     @Volatile private var clearing: Deferred<Unit>? = null
 }
+
+/** Кодът на читалището в моста за членската карта (`/api/members/{код}/…`; и в AAD на CHM2 кодовете). */
+private const val MEMBERS_ORG = "yavorec"
+
+/** Колко чака проверката онлайн, преди кодът да се провери без интернет (с ключовете на телефона). */
+private const val VERIFIER_TIMEOUT_S = 8L

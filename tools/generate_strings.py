@@ -1835,7 +1835,7 @@ _MEMBER_CARD = {
 "member_dues_unpaid_for": ("Вносът за %1$d не е платен", "Dues for %1$d not paid"),
 "member_qr_cd": ("QR код на членската карта № %1$s. Покажи го в читалището.", "QR code of membership card no. %1$s. Show it at the community centre."),
 "member_qr_refresh_note": ("Кодът се подновява сам на няколко минути.", "The code renews itself every few minutes."),
-"member_qr_offline": ("QR кодът се показва само с интернет — той е валиден няколко минути.", "The QR code is shown only when you’re online — it’s valid for a few minutes."),
+"member_qr_offline": ("Свържете се с интернет за нов код.", "Connect to the internet for a new code."),
 "member_qr_fullscreen": ("Покажи на цял екран", "Show full screen"),
 "member_offline_note": ("Няма връзка — показваме последните запазени данни.", "You’re offline — showing the last saved data."),
 "member_logout": ("Изход от членската карта", "Sign out of the membership card"),
@@ -1971,6 +1971,54 @@ _MY35_STATS_P = {
 "reading_stat_months": (("месец поред — рекорд", "месеца поред — рекорд"), ("month in a row — your best", "months in a row — your best")),
 }
 P.update(_MY35_STATS_P)
+# Електронна членска карта (етап 2): QR „CHM2“ — живият код и офлайн пропускът на члена, и режимът
+# „Проверка на членска карта“ за служителите (вход с код от CHITALIUM, проверка и без интернет).
+_MEMBER_CARD_2 = {
+"member_pass_label": ("Офлайн пропуск, данни към %1$s", "Offline pass, data as of %1$s"),
+"member_pass_note": ("Пропускът важи до %1$s. С интернет тук се показва жив код.", "The pass is valid until %1$s. When you’re online, a live code is shown here."),
+"member_kind_regular": ("Действителен член", "Full member"),
+"member_kind_supporting": ("Спомагателен член", "Supporting member"),
+"member_kind_collective": ("Колективен член", "Collective member"),
+"verify_title": ("Проверка на членска карта", "Membership card check"),
+"verify_tile_desc_out": ("За служители — вход с код", "For staff — sign in with a code"),
+"verify_tile_desc_in": ("Сканиране на QR кода на член", "Scan a member’s QR code"),
+"verify_login_intro": ("За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора.", "For community centre staff. Enter the 16-character check code you received from the administrator."),
+"verify_login_code": ("Код за проверка", "Check code"),
+"verify_login_code_format": ("Кодът е от 16 знака — латински букви и цифри (тиретата не са задължителни).", "The code has 16 characters — Latin letters and digits (dashes are optional)."),
+"verify_login_wrong": ("Грешен код за проверка.", "Wrong check code."),
+"verify_login_locked": ("Твърде много грешни кодове. Опитайте отново след %1$s.", "Too many wrong codes. Try again in %1$s."),
+"verify_login_offline": ("Няма интернет връзка — за вход е нужен интернет.", "No internet connection — signing in needs the internet."),
+"verify_error_unavailable": ("Проверката още не е включена — данните на членовете не са качени. Опитайте по-късно.", "Checking isn’t switched on yet — member data hasn’t been uploaded. Please try again later."),
+"verify_login_privacy": ("Кодът не се пази на телефона. Достъпът и ключовете за проверка без интернет се пазят шифровани само на това устройство.", "The code isn’t stored on the phone. The access and the keys for offline checking are kept encrypted on this device only."),
+"verify_session_ended": ("Достъпът за проверка е спрян. Поискайте нов код от администратора.", "Checking access has been stopped. Ask the administrator for a new code."),
+"verify_signed_in_as": ("Проверяващ: %1$s", "Checking as %1$s"),
+"verify_keys_until": ("Проверка и без интернет — до %1$s", "Offline checking until %1$s"),
+"verify_keys_expired": ("Проверката без интернет е спряна. Свържете се с интернет, за да опресните ключовете.", "Offline checking is paused. Connect to the internet to refresh the keys."),
+"verify_hint": ("Помолете члена да отвори „Членска карта“ в приложението и сканирайте QR кода. Сравнете името с човека.", "Ask the member to open “Membership card” in the app and scan the QR code. Compare the name with the person."),
+"verify_scan": ("Сканиране на QR код", "Scan QR code"),
+"verify_scan_next": ("Сканиране на следващ код", "Scan the next code"),
+"verify_scanner_unavailable": ("Скенерът идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Опитайте отново след малко.", "The scanner comes with Google Play services — they’re missing here, or the scanner is still downloading. Try again in a moment."),
+"verify_checking": ("Проверка…", "Checking…"),
+"verify_valid": ("Валидна карта", "Valid card"),
+"verify_invalid": ("Невалидна", "Invalid"),
+"verify_reason_not_card": ("Това не е членска карта на читалището или кодът е подправен.", "This isn’t a membership card of the community centre, or the code has been tampered with."),
+"verify_reason_expired": ("Кодът е изтекъл — членът да отвори картата отново.", "The code has expired — the member should open the card again."),
+"verify_reason_not_member": ("Членът вече не ползва електронната карта (оттеглено съгласие или отписан).", "The member no longer uses the electronic card (consent withdrawn or membership ended)."),
+"verify_reason_unknown_key": ("Непознат ключ — свържете се с интернет, за да опресните ключовете.", "Unknown key — connect to the internet to refresh the keys."),
+"verify_keys_expired_title": ("Не може да се провери без интернет", "Can’t check offline"),
+"verify_live_code": ("Жив код", "Live code"),
+"verify_offline_pass": ("Офлайн пропуск, издаден %1$s", "Offline pass issued %1$s"),
+"verify_checked_online": ("Проверено онлайн · регистър към %1$s", "Checked online · register as of %1$s"),
+"verify_checked_online_plain": ("Проверено онлайн — текущото състояние", "Checked online — current status"),
+"verify_checked_offline": ("Проверено без интернет · данни към %1$s", "Checked offline · data as of %1$s"),
+"verify_pass_caution": ("Пропускът може да е снимка на екрана — сравнете името с човека, при съмнение поискайте документ.", "A pass can be a screenshot — compare the name with the person and ask for an ID if in doubt."),
+"verify_dues_paid": ("Внос: платен за %1$d", "Dues: paid for %1$d"),
+"verify_dues_unpaid": ("Внос: неплатен за %1$d", "Dues: not paid for %1$d"),
+"verify_logout": ("Изход от проверката", "Sign out of checking"),
+"verify_logout_title": ("Изход от проверката?", "Sign out of checking?"),
+"verify_logout_text": ("Достъпът и ключовете ще бъдат изтрити от телефона. За нов вход е нужен кодът за проверка.", "The access and keys will be removed from this phone. You’ll need the check code to sign in again."),
+}
+S.update(_MEMBER_CARD_2)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
