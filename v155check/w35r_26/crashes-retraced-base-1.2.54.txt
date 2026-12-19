@@ -1,2 +1,0 @@
-12-19 18:35:49.465  4897  4909 F libc    : Fatal signal 11 (SIGSEGV), code 1, fault addr 0xe0 in tid 4909 (Binder:4897_3)
-

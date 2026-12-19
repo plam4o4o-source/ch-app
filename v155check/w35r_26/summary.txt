@@ -14,7 +14,7 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed devstamp: devDebug 1.2.55 22b505e (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001500, w35-devstamp.py applied (demo reader Тихомир, renewal confirmed at once, flags, loan states, no FLAG_SECURE));  versionCode=2001500 minSdk=26 targetSdk=37  versionName=1.2.55-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 1758 ms
+first-install catalogue results after 1775 ms
 THEME (in-app, API 26) → no
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
 LOGIN r-rot: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
@@ -24,12 +24,12 @@ FLAG demo-soon off: files/ datastore
 FLAG demo-today off: files/ datastore 
 FLAG demo-noloans off: files/ datastore 
 FLAGS loans: []
-SHOT hub/rot/01-hub-top: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Баркод на карта DEMO-0001" text="Покажи картата" text="Последна синхронизация: току-що" text="Покажи картата на библиотекаря; баркодът
-ROT hub-top-rot: turned (0 → 1): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" content-desc="Назад" text="Читателска кар
-ROT hub-top-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихом; FATAL(any process)=0 of the app=0 ANR=0
-ELEMENTS top-rot (rot, after 6 swipes): ✗Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✗Членство ✓Библиотеката · статус ✓Читалището ·  ✓Моята читателска година|Сподели годината ✗Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
+SHOT hub/rot/01-hub-top: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите книги" text="СЕГА ЧЕТА" 
+ROT hub-top-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT hub-top-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Актив; FATAL(any process)=0 of the app=0 ANR=0
+ELEMENTS top-rot (rot, after 10 swipes): ✓Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✓Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✓Членство ✓Библиотеката · статус ✓Читалището ·  ✓Моята читателска година|Сподели годината ✓Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
 ELEMENTS top-rot donut „По раздели“: hidden
-SHOT hub/rot/02-today-overdue: text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" content-desc="Сподели годината" text="МОЕТО ЧЕТЕНЕ" text="30" text="книги тази година" text="Иван Вазо
+SHOT hub/rot/02-today-overdue: text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" text="Читателски данни" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като и
 FLAG demo-calm off: files/ datastore 
 FLAG demo-soon off: files/ datastore 
 FLAG demo-today off: files/ datastore 
@@ -53,14 +53,14 @@ FLAG demo-today off: files/ datastore
 FLAG demo-noloans off: files/ datastore 
 FLAG demo-calm on: files/ datastore demo-calm 
 FLAGS loans: [demo-calm]
-SHOT hub/rot/05-today-all-good: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Баркод на карта DEMO-0001" text="Покажи картата" text="Последна синхронизация: току-що" text="Покажи картата на библиотекаря; баркодът
+SHOT hub/rot/05-today-all-good: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="Всичко е наред" text="Следващият срок е 26.12 — „Под игото“" text="Моите книги" text="СЕГА ЧЕТА" content-desc="Всички заети книги"
 FLAG demo-calm off: files/ datastore 
 FLAG demo-soon off: files/ datastore 
 FLAG demo-today off: files/ datastore 
 FLAG demo-noloans off: files/ datastore 
 FLAG demo-noloans on: files/ datastore demo-noloans 
 FLAGS loans: [demo-noloans]
-SHOT hub/rot/05b-today-no-loans: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Баркод на карта DEMO-0001" text="Покажи картата" text="Последна синхронизация: току-що" text="Покажи картата на библиотекаря; баркодът
+SHOT hub/rot/05b-today-no-loans: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Нямаш заети книги" text="Разгледай каталога — може би нещо ще те заинтригува." content-desc="Назад" text="Моите книги" 
 FLAG demo-calm off: files/ datastore demo-noloans 
 FLAG demo-soon off: files/ datastore demo-noloans 
 FLAG demo-today off: files/ datastore demo-noloans 
@@ -70,36 +70,44 @@ SHOT hub/rot/07-now-reading: text="ДЕМО ДАННИ — само за раз�
 ROT shelf-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT shelf-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Актив; FATAL(any process)=0 of the app=0 ANR=0
 SHOT hub/rot/08-quick-actions: text="СЕГА ЧЕТА" content-desc="Всички заети книги" text="просрочена" text="Демо заглавие (просрочено)" text="остават 2 дни" text="Демо заглавие (наближава срок)" text="остават 7 дни" text="Под игото" text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" 
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
+SHOT hub/rot/09-membership: text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 19 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" 
+ROT membership-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT membership-rot: back (0): front app; text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" ; FATAL(any process)=0 of the app=0 ANR=0
+SHOT hub/rot/10-year-big: text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" text="Читателски данни" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж ис
+SHOT hub/rot/13-reading-stats: text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" content-desc="Сподели годината" text="МОЕТО ЧЕТЕНЕ" text="30" text="книги тази година" text="Иван Вазо
+ROT stats-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT stats-rot: back (0): front app; text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" ; FATAL(any process)=0 of the app=0 ANR=0
+SHOT hub/rot/19-badges: text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2027" text="Колко книги искаш да прочетеш през 2027? Целта се пази само на телефона ти." text="Постави цел" text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред"
+SHOT hub/rot/20-badge-sheet: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Първа книга" text="Спечелена" text="За първата прочетена и върната книга — началото на всяко четене." text="Шевицата „семе“ — малък ромб, от който всичко започва." text="Затвори" 
+SHOT hub/rot/21-year-ago: text="Цел за 2027" text="Колко книги искаш да прочетеш през 2027? Целта се пази само на телефона ти." text="Постави цел" text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" 
+SHOT hub/rot/22-next-book: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 19 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" 
+SHOT hub/rot/15b-goal-december: text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2027" text="Колко книги искаш да прочетеш през 2027? Целта се 
 BURST 23-refresh-mid: 6 screenshots
-WARN: tab bar not reached
 BURST 24-card-fly: 8 screenshots
-CARD rot: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922
-ROT card-rot: turned (0 → 1): front app; content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" 
-ROT card-rot: back (0): front app; content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" ; FATAL(any process)=0 of the app=0 ANR=0
+CARD rot: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO
+ROT card-rot: turned (0 → 1): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" content-desc="Назад" text="Читателска кар
+ROT card-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихом; FATAL(any process)=0 of the app=0 ANR=0
 H-rot: FATAL(any process)=0 of the app=0 ANR=0
 ## H2-rot. 15.10.2026: the slim year band + „Сподели годината“, the goal (unset → set 52 → edit to 6 = reached → remove), the entrance of a new day
-timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 20:55 EET
-TZ: Sat 2026-12-19 20:55:50 EET; persist.sys.timezone Europe/Sofia
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 22:09 EET
+TZ: Sat 2026-12-19 22:09:32 EET; persist.sys.timezone Europe/Sofia
 device date now: Thu Oct 15 10:00:02 EEST 2026 (set as UTC 101507002026.00 for 101510002026.00 Europe/Sofia)
 BURST 14-entrance-mid: 8 screenshots
-ENTRANCE rot (first opening on 15.10): MOVES: 8 shots, changed vs the last: 58.1% 15.1% 0.1% 0.0% 0.0% 0.0% 0.0% 0.0%
+ENTRANCE rot (first opening on 15.10): MOVES: 8 shots, changed vs the last: 58.1% 14.4% 0.3% 0.0% 0.0% 0.0% 0.0% 0.0%
 BURST 14b-entrance-again: 5 screenshots
-ENTRANCE rot (second opening the same day — expected without the entrance): MOVES: 5 shots, changed vs the last: 59.6% 0.6% 0.0% 0.0% 0.0%
-ELEMENTS oct-rot (rot, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ENTRANCE rot (second opening the same day — expected without the entrance): MOVES: 5 shots, changed vs the last: 59.6% 0.8% 0.0% 0.0% 0.0%
+ELEMENTS oct-rot (rot, after 10 swipes): ✓Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✓Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✓Членство ✓Библиотеката · статус ✓Читалището ·  ✓Моята читателска година|Сподели годината ✓Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
 ELEMENTS oct-rot donut „По раздели“: hidden
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-GOAL rot: no „Постави цел“ on 15.10
-timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-10-15 07:05 UTC
-device date now: Sat Dec 19 19:01:53 UTC 2026
+SHOT hub/rot/11-year-band: text="СЕГА ЧЕТА" content-desc="Всички заети книги" text="просрочена" text="Демо заглавие (просрочено)" text="остават 2 дни" text="Демо заглавие (наближава срок)" text="остават 7 дни" text="Под игото" text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" 
+SHOT hub/rot/12-year-share: text="Сподели" text="Запазване в Диск" text="Качване във Фото" text="НЧ Яворец" text="Add to Maps" text="Gmail" text="Messages" text="PC share" 
+SHARE rot: front android/com.android.internal.app.ChooserActivity
+SHOT hub/rot/13b-reading-stats-oct: text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" text="Читателски данни" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="МОЕТО ЧЕТЕНЕ" text="2026" text="Моята читателска година 2026" 
+SHOT hub/rot/15-goal-unset: content-desc="30 книги за последните 12 месеца, най-много през август" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2026" text="Колко книги искаш да прочетеш през 2026? Целта се пази само на телефона ти." text="Постави цел" t
+SHOT hub/rot/16-goal-sheet: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Цел за 2026" text="Колко книги искаш да прочетеш през 2026?" text="6 книги" text="по една на два месеца" text="12 книги" text="по една на месец" text="24 книги" text="по две на месец" text="52 книги" text="по една на седмица" 
+TAP '=Запази целта': not found
+TAP '=Промени целта': not found
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-10-15 07:04 UTC
+device date now: Sat Dec 19 20:14:24 UTC 2026
 H2-rot: FATAL(any process)=0 of the app=0 ANR=0
 ## G-rot. The guest hub (signed out): sample card, three benefits, one „Вход“
 SIGNOUT g-rot dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
@@ -108,12 +116,12 @@ SIGNOUT g-rot confirmed: guest (Вход on the screen); text="Сроковет�
 SHOT hub/rot/25-guest-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Твоята читателска карта — в телефона" text="Сроковете на книгите ти и удължаване с едно докосване" text="Напомняне, преди да изтече срокът" text="Прочетените книги и твоята 
 ROT guest-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT guest-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text; FATAL(any process)=0 of the app=0 ANR=0
-ELEMENTS guest-rot (rot, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✓"Карта" ✗"Книги" ✓Искам да прочета ✗Членство ✓Библиотеката · статус ✓Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✓Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS guest-rot (rot, after 10 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✓"Карта" ✗"Книги" ✓Искам да прочета ✓Членство ✓Библиотеката · статус ✓Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✓Известия ✗Прочетени книги ✗Моят профил
 ELEMENTS guest-rot donut „По раздели“: hidden
-GUEST rot: benefits 6, title shown, „Вход“ 2
+GUEST rot: benefits 33, title shown, „Вход“ 11
 LOGIN back-rot: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
 ## FONT-2.0. „Моето“ with font_scale 2.0
-ELEMENTS font2.0 (font-2.0, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS font2.0 (font-2.0, after 10 swipes): ✓Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✓Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✓Моята читателска година|Сподели годината ✓Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
 ELEMENTS font2.0 donut „По раздели“: hidden
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w35r_26 (API 26, 1.2.55-devstamp): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
@@ -123,18 +131,18 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 13 in sheets/
+contact sheets: 15 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.55 (2001500) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 500 мс, последен 500 мс | Пълно показване: медиана 500 мс, последно 500 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.55 (2001500)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 500 мс, последен 500 мс" text="Пълно показване: медиана 500 мс, последно 500 мс" text="Няма записани грешки." content-desc="Назад" tex
-APP W/E lines (pids ['5750', '6636', '15396', '18126', '19605', '20552', '20699']): 480 in 106 groups
-      21  E/ResourceType: Style contains key with bad entry: #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.55 (2001500) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 858 мс, последен 858 мс | Пълно показване: медиана 858 мс, последно 858 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.55 (2001500)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 858 мс, последен 858 мс" text="Пълно показване: медиана 858 мс, последно 858 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5576', '6448', '13821', '16483', '18414', '19747', '19897']): 474 in 107 groups
+      29  E/ResourceType: Style contains key with bad entry: #
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      11  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        8  E/eglCodecCommon: glUtilsParamSize: unknow param #
        8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
        8  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
@@ -148,9 +156,8 @@ APP W/E lines (pids ['5750', '6636', '15396', '18126', '19605', '20552', '20699'
        8  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
        7  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
        7  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       6  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-       4  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       7  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
        4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
@@ -159,10 +166,11 @@ APP W/E lines (pids ['5750', '6636', '15396', '18126', '19605', '20552', '20699'
        4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
        4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
        4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
-contact sheets: 14 in sheets/
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+contact sheets: 16 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['20699']
+app pids seen: ['19897']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
@@ -170,4 +178,4 @@ app pids seen: ['20699']
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 1 block(s) {'SIGNAL': 1} → crashes.txt
+CRASHES: 0 block(s)  → crashes.txt

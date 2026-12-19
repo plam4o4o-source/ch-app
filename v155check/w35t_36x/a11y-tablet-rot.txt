@@ -1,21 +1,34 @@
-A11Y tablet-rot/r-home-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-home-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-home-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-catalog-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-catalog-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-catalog-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-catalog-book-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-catalog-book-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-catalog-book-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-rot/r-home-land: targets=17 MISSING=4 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[1738,1478][1935,1600]; View@[1935,1478][2132,1600]; View@[2132,1478][2330,1600]; View@[2330,1478][2528,1600]
+A11Y tablet-rot/r-home-port: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-rot/r-home-land2: targets=17 MISSING=4 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[1738,1478][1935,1600]; View@[1935,1478][2132,1600]; View@[2132,1478][2330,1600]; View@[2330,1478][2528,1600]
+A11Y tablet-rot/r-catalog-land: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-rot/r-catalog-port: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-rot/r-catalog-land2: targets=17 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-rot/r-shelf-land: targets=47 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=17
+   SMALL: '12 -те вятъра, Гарфилд, Джудит' 34x125dp; 'Аз обичам Ню Йорк, Келк, Линдз' 34x125dp; 'Ако върнеш времето назад, Потъ' 34x145dp; 'Алтъна, Никова, Ивелина' 32x120dp; 'Анатомът, Андахази, Федерико' 38x135dp; 'Безсрамна добродетел, Робъртс,' 34x130dp; 'Белият звездите, Диана Христов' 35x120dp; 'Белият здрача, Мартин Тонев' 33x130dp; 'Белият изгрева, Георги Тодоров' 33x125dp; 'Белият морето, Радост Георгиев' 33x135dp (+7)
+A11Y tablet-rot/r-shelf-port: targets=51 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=20
+   SMALL: '12 -те вятъра, Гарфилд, Джудит' 34x125dp; 'Аз обичам Ню Йорк, Келк, Линдз' 34x125dp; 'Ако върнеш времето назад, Потъ' 34x145dp; 'Алтъна, Никова, Ивелина' 32x120dp; 'Анатомът, Андахази, Федерико' 38x135dp; 'Бевълстоук : Кн. 1 - 2, Куин, ' 35x125dp; 'Безсрамна добродетел, Робъртс,' 34x130dp; 'Белият звездите, Диана Христов' 35x120dp; 'Белият здрача, Мартин Тонев' 33x130dp; 'Белият изгрева, Георги Тодоров' 33x125dp (+10)
+A11Y tablet-rot/r-shelf-land2: targets=47 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=17
+   SMALL: '12 -те вятъра, Гарфилд, Джудит' 34x125dp; 'Аз обичам Ню Йорк, Келк, Линдз' 34x125dp; 'Ако върнеш времето назад, Потъ' 34x145dp; 'Алтъна, Никова, Ивелина' 32x120dp; 'Анатомът, Андахази, Федерико' 38x135dp; 'Безсрамна добродетел, Робъртс,' 34x130dp; 'Белият звездите, Диана Христов' 35x120dp; 'Белият здрача, Мартин Тонев' 33x130dp; 'Белият изгрева, Георги Тодоров' 33x125dp; 'Белият морето, Радост Георгиев' 33x135dp (+7)
+A11Y tablet-rot/r-catalog-book-land: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Инвентарен номер 399666' 620x40dp
+A11Y tablet-rot/r-catalog-book-port: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Инвентарен номер 399666' 760x40dp
+A11Y tablet-rot/r-catalog-book-land2: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Инвентарен номер 399666' 620x40dp
 A11Y tablet-rot/r-book-land: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Инвентарен номер 399560' 620x40dp
 A11Y tablet-rot/r-book-port: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Инвентарен номер 399560' 760x40dp
 A11Y tablet-rot/r-book-land2: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
    SMALL: 'Инвентарен номер 399560' 620x40dp
-A11Y tablet-rot/r-my-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-my-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-my-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-rot/r-my-land: targets=14 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[329,1478][605,1574]; View@[629,1478][906,1574]; View@[930,1478][1207,1574]
+A11Y tablet-rot/r-my-port: targets=19 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+A11Y tablet-rot/r-my-land2: targets=14 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+   MISSING: View@[329,1478][605,1574]; View@[629,1478][906,1574]; View@[930,1478][1207,1574]
 A11Y tablet-rot/r-news-land: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
    MISSING: View@[329,1274][1041,1536]; View@[1073,1274][1785,1536]; View@[1817,1274][2528,1536]
 A11Y tablet-rot/r-news-port: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
@@ -45,8 +58,9 @@ A11Y tablet-rot/r-album-land2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(
 A11Y tablet-rot/r-photo-land: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y tablet-rot/r-photo-port: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y tablet-rot/r-photo-land2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
-A11Y tablet-rot/r-settings-land: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
-   SMALL: 'Заявление · 2,00 € на година' 439x22dp
+A11Y tablet-rot/r-settings-land: targets=27 MISSING=2 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   MISSING: View@[329,176][1207,185]; View@[329,1529][1207,1600]
+   SMALL: '' 439x4dp
 A11Y tablet-rot/r-settings-port: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y tablet-rot/r-settings-land2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
 A11Y tablet-rot/r-contacts-land: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0

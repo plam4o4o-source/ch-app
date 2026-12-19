@@ -13,7 +13,7 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed devstamp: devDebug 1.2.55 22b505e (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001500, w35-devstamp.py applied (demo reader Тихомир, renewal confirmed at once, flags, loan states, no FLAG_SECURE));  versionCode=2001500 minSdk=26 targetSdk=37  versionName=1.2.55-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 5843 ms
+first-install catalogue results after 4975 ms
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 LOGIN r-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
 ## H-light. „Моето“ signed in (1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0): every element, the „Днес“ states, the goal, the badges, the year band
@@ -22,21 +22,18 @@ FLAG demo-soon off: files/ datastore profileInstalled
 FLAG demo-today off: files/ datastore profileInstalled 
 FLAG demo-noloans off: files/ datastore profileInstalled 
 FLAGS loans: []
-SHOT owner/phone-light/01-hub-top: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
-WARN: tab bar not reached
-ELEMENTS top-light (light, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+SHOT owner/phone-light/01-hub-top: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите книги" text="СЕГА ЧЕТА" 
+ELEMENTS top-light (light, after 10 swipes): ✓Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✓Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✓Членство ✓Библиотеката · статус ✓Читалището ·  ✓Моята читателска година|Сподели годината ✓Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
 ELEMENTS top-light donut „По раздели“: hidden
-SHOT owner/phone-light/02-today-overdue: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
+SHOT owner/phone-light/02-today-overdue: text="Моят профил" text="Читателски данни" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" content-desc="Сподели годината" text="МОЕТО ЧЕТЕНЕ" text="3
 FLAG demo-calm off: files/ datastore profileInstalled 
 FLAG demo-soon off: files/ datastore profileInstalled 
 FLAG demo-today off: files/ datastore profileInstalled 
 FLAG demo-noloans off: files/ datastore profileInstalled 
 FLAG demo-soon on: files/ datastore demo-soon profileInstalled 
 FLAGS loans: [demo-soon]
-SHOT owner/phone-light/03-today-due-soon: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
-WARN: tab bar not reached
-WARN: tab bar not reached
-RENEW-TODAY light: no „Удължи“ on the card: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Докосни картата, за 
+SHOT owner/phone-light/03-today-due-soon: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="Срокът наближава" text="Върни до 21.12: Демо заглавие (наближава срок)" text="остават 2 дни" content-desc="Удължи срока на „Демо з
+RENEW-TODAY light: no „Удължи“ on the card: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (наближава срок)" text="Демо автор" text="остават 2 дни" text="Взета на 21.11.2026" text
 FLAG demo-calm off: files/ datastore demo-soon profileInstalled 
 FLAG demo-soon off: files/ datastore profileInstalled 
 FLAG demo-today off: files/ datastore profileInstalled 
@@ -44,98 +41,104 @@ FLAG demo-noloans off: files/ datastore profileInstalled
 FLAG demo-soon on: files/ datastore demo-soon profileInstalled 
 FLAG demo-today on: files/ datastore demo-soon demo-today profileInstalled 
 FLAGS loans: [demo-soon demo-today]
-SHOT owner/phone-light/04-today-due-today: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
+SHOT owner/phone-light/04-today-due-today: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (наближава срок)" text="Демо автор" text="Срокът е днес" text="Взета на 21.11.2026" text="Връщане: 19.12.2026" text="В събота библиотеката не работи" text="Удължи срока" text="Удължавана 1 път" text="Под игото" text="И
 FLAG demo-calm off: files/ datastore demo-soon demo-today profileInstalled 
 FLAG demo-soon off: files/ datastore demo-today profileInstalled 
 FLAG demo-today off: files/ datastore profileInstalled 
 FLAG demo-noloans off: files/ datastore profileInstalled 
 FLAG demo-calm on: files/ datastore demo-calm profileInstalled 
 FLAGS loans: [demo-calm]
-SHOT owner/phone-light/05-today-all-good: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
+SHOT owner/phone-light/05-today-all-good: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Под игото" text="Иван Вазов" text="остават 7 дни" text="Взета на 05.12.2026" text="Връщане: 26.12.2026" text="В събота библиотеката не работи — върни книгата до сряда 12:00" text="Удължи срока" content-desc="Назад" text="Моите книги
 FLAG demo-calm off: files/ datastore profileInstalled 
 FLAG demo-soon off: files/ datastore profileInstalled 
 FLAG demo-today off: files/ datastore profileInstalled 
 FLAG demo-noloans off: files/ datastore profileInstalled 
 FLAG demo-noloans on: files/ datastore demo-noloans profileInstalled 
 FLAGS loans: [demo-noloans]
-SHOT hub/light/05b-today-no-loans: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="Читателски номер" text="DEMO-0001" text="Тихомир Демо Читател" text="Библиотека при НЧ „Васил Левски – 1922“, с. Яворец" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
+SHOT hub/light/05b-today-no-loans: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Нямаш заети книги" text="Разгледай каталога — може би нещо ще те заинтригува." content-desc="Назад" text="Моите книги" 
 FLAG demo-calm off: files/ datastore demo-noloans profileInstalled 
 FLAG demo-soon off: files/ datastore demo-noloans profileInstalled 
 FLAG demo-today off: files/ datastore demo-noloans profileInstalled 
 FLAG demo-noloans off: files/ datastore profileInstalled 
 FLAGS loans: []
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
+SHOT owner/phone-light/07-now-reading: text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите книги" text="СЕГА ЧЕТА" content-desc="Всички заети книги" text="просрочена" text="Демо заглавие (просрочено)" text="остават 2 дни" 
+SHOT owner/phone-light/08-quick-actions: text="СЕГА ЧЕТА" content-desc="Всички заети книги" text="просрочена" text="Демо заглавие (просрочено)" text="остават 2 дни" text="Демо заглавие (наближава срок)" text="остават 7 дни" text="Под игото" text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" 
+SHOT owner/phone-light/09-membership: text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 19 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" 
+SHOT owner/phone-light/10-year-big: text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" text="Читателски данни" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като и
+SHOT owner/phone-light/13-reading-stats: text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="Виж историята" content-desc="Сподели годината" text="МОЕТО ЧЕТЕНЕ" text="30" text="книги тази година" text="Иван Вазов" text="любим а
+SHOT owner/phone-light/19-badges: text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2027" text="Колко книги искаш да прочетеш през 2027? Целта се пази само на телефона ти." text="Постави цел" text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред"
+SHOT owner/phone-light/20-badge-sheet: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Първа книга" text="Спечелена" text="За първата прочетена и върната книга — началото на всяко четене." text="Шевицата „семе“ — малък ромб, от който всичко започва." text="Затвори" 
+SHOT owner/phone-light/21-year-ago: text="Колко книги искаш да прочетеш през 2027? Целта се пази само на телефона ти." text="Постави цел" text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 19 декември 2025
+SHOT owner/phone-light/22-next-book: text="Постави цел" text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 19 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" 
+SHOT hub/light/15b-goal-december: text="Книги по месеци" text="Цялата история" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2027" text="Колко книги искаш да прочетеш през 2027? Целта се 
 BURST 23-refresh-mid: 6 screenshots
-WARN: tab bar not reached
 BURST 24-card-fly: 8 screenshots
-CARD light: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" 
+CARD light: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO
 H-light: FATAL(any process)=0 of the app=0 ANR=0
 ## H2-light. 15.10.2026: the slim year band + „Сподели годината“, the goal (unset → set 52 → edit to 6 = reached → remove), the entrance of a new day
-timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 21:03 EET
-TZ: Sat 2026-12-19 21:03:14 EET; persist.sys.timezone Europe/Sofia
+timezone → Europe/Sofia: prop Europe/Sofia; device Sat 2026-12-19 22:11 EET
+TZ: Sat 2026-12-19 22:11:42 EET; persist.sys.timezone Europe/Sofia
 device date now: Thu Oct 15 10:00:02 EEST 2026 (set as UTC 101507002026.00 for 101510002026.00 Europe/Sofia)
 BURST 14-entrance-mid: 8 screenshots
-ENTRANCE light (first opening on 15.10): MOVES: 8 shots, changed vs the last: 57.6% 57.6% 27.6% 0.0% 0.0% 0.0% 0.0% 0.0%
+ENTRANCE light (first opening on 15.10): MOVES: 8 shots, changed vs the last: 56.1% 56.1% 32.4% 6.6% 0.0% 0.0% 0.0% 0.0%
 BURST 14b-entrance-again: 5 screenshots
-ENTRANCE light (second opening the same day — expected without the entrance): MOVES: 5 shots, changed vs the last: 59.3% 59.3% 0.1% 0.0% 0.0%
-ELEMENTS oct-light (light, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ENTRANCE light (second opening the same day — expected without the entrance): MOVES: 5 shots, changed vs the last: 57.7% 0.4% 0.0% 0.0% 0.0%
+ELEMENTS oct-light (light, after 10 swipes): ✓Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✓Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✓Членство ✓Библиотеката · статус ✓Читалището ·  ✓Моята читателска година|Сподели годината ✓Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
 ELEMENTS oct-light donut „По раздели“: hidden
-WARN: tab bar not reached
-WARN: tab bar not reached
-WARN: tab bar not reached
-GOAL light: no „Постави цел“ on 15.10
-timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-10-15 07:07 UTC
-device date now: Sat Dec 19 19:10:54 UTC 2026
+SHOT owner/phone-light/11-year-band: text="просрочена" text="Демо заглавие (просрочено)" text="остават 2 дни" text="Демо заглавие (наближава срок)" text="остават 7 дни" text="Под игото" text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" 
+SHOT owner/phone-light/12-year-share: text="Sharing image" text="Моята читателска година 2026 в библиотеката на НЧ „Васил Левски – 1922“ — https://chyavorec.org" text="No recommended people to share with" text="Quick Share" text="Messages" text="Gmail" text="Chat" text="Photos" text="Upload to Photos" text="Drive" 
+SHARE light: front com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher
+SHOT hub/light/13b-reading-stats-oct: text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" text="Читателски данни" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="МОЕТО ЧЕТЕНЕ" text="2026" text="Моята читателска година 2026" 
+SHOT owner/phone-light/15-goal-unset: content-desc="30 книги за последните 12 месеца, най-много през август" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2026" text="Колко книги искаш да прочетеш през 2026? Целта се пази само на телефона ти." text="Постави цел" t
+SHOT owner/phone-light/16-goal-sheet: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Цел за 2026" text="Колко книги искаш да прочетеш през 2026?" text="6 книги" text="по една на два месеца" text="12 книги" text="по една на месец" text="24 книги" text="по две на месец" text="52 книги" text="по една на седмица" 
+TAP '=Запази целта': not found
+TAP '=Промени целта': not found
+timezone → Etc/UTC: prop Etc/UTC; device Thu 2026-10-15 07:06 UTC
+device date now: Sat Dec 19 20:18:12 UTC 2026
 H2-light: FATAL(any process)=0 of the app=0 ANR=0
 ## G-light. The guest hub (signed out): sample card, three benefits, one „Вход“
 SIGNOUT g-light dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
 SIGNOUT g-light after a tap on the checkbox: [label not found]; the note „остават само на този телефон“ absent
 SIGNOUT g-light confirmed: guest (Вход on the screen); text="Сроковете на книгите ти и удължаване с едно докосване" text="Напомняне, преди да изтече срокът" text="Прочетените книги и твоята читателска година" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читате
 SHOT owner/phone-light/25-guest-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Твоята читателска карта — в телефона" text="Сроковете на книгите ти и удължаване с едно докосване" text="Напомняне, преди да изтече срокът" text="Прочетените книги и твоята 
-ELEMENTS guest-light (light, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✓"Карта" ✗"Книги" ✓Искам да прочета ✗Членство ✓Библиотеката · статус ✓Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✓Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS guest-light (light, after 10 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✓"Карта" ✗"Книги" ✓Искам да прочета ✓Членство ✓Библиотеката · статус ✓Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✓Известия ✗Прочетени книги ✗Моят профил
 ELEMENTS guest-light donut „По раздели“: hidden
-GUEST light: benefits 6, title shown, „Вход“ 2
-LOGIN back-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
+GUEST light: benefits 33, title shown, „Вход“ 11
+WARN: tab bar not reached
+LOGIN back-light: NOT signed in: 
 ## FONT-1.3. „Моето“ with font_scale 1.3
-ELEMENTS font1.3 (font-1.3, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS font1.3 (font-1.3, after 10 swipes): ✓Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✓Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✓Членство ✓Библиотеката · статус ✓Читалището ·  ✓Моята читателска година|Сподели годината ✓Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
 ELEMENTS font1.3 donut „По раздели“: hidden
-WARN: tab bar not reached
 ## FONT-2.0. „Моето“ with font_scale 2.0
-ELEMENTS font2.0 (font-2.0, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS font2.0 (font-2.0, after 10 swipes): ✓Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✓Сега чета ✓"Карта" ✓"Книги" ✓Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✓Моята читателска година|Сподели годината ✓Моето четене ✓книги тази година|книга тази година ✓Цел за|Постави цел ✓Значки ✓Преди година четеше ✓Следваща книга за теб ✓Известия ✓Прочетени книги ✓Моят профил
 ELEMENTS font2.0 donut „По раздели“: hidden
-WARN: tab bar not reached
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
-W30C w35rl_36x (API 36, 1.2.55-devstamp): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w35rl_36x (API 36, 1.2.55-devstamp): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
 W30C w35rl_36x app FATAL blocks: 0; ANR of the app: 0
+12-19 19:53:28.871   622  2632 E ActivityManager: ANR in com.google.android.gms.persistent
+12-19 19:53:28.871   622  2632 E ActivityManager: PID: 1321
+12-19 19:53:28.871   622  2632 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has
 A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
 == MISSING: 0 distinct
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 12 in sheets/
+contact sheets: 15 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.55 (2001500) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1764 мс, последен 1764 мс | Пълно показване: медиана 1764 мс, последно 1764 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.55 (2001500)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1764 мс, последен 1764 мс" text="Пълно показване: медиана 1764 мс, последно 1764 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4361', '5955', '14512', '17083', '18422', '19375', '19573', '20524', '20714']): 1150 in 145 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.55 (2001500) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2058 мс, последен 2058 мс | Пълно показване: медиана 2058 мс, последно 2058 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.55 (2001500)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2058 мс, последен 2058 мс" text="Пълно показване: медиана 2058 мс, последно 2058 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4452', '6034', '12519', '15094', '16958', '18182', '18399', '19612', '19806']): 1139 in 141 groups
      208  W/Codec2Client: query -- param skipped: index = #.
-     149  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      64  W/HWUI: Image decoding logging dropped!
+     144  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      66  W/HWUI: Image decoding logging dropped!
       52  E/MediaCodec: Media Quality Service not found.
       52  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       47  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      17  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
       16  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
@@ -143,7 +146,6 @@ APP W/E lines (pids ['4361', '5955', '14512', '17083', '18422', '19375', '19573'
       10  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
       10  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
       10  W/HWUI: Unknown dataspace #
-      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        9  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        9  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        9  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
@@ -157,17 +159,17 @@ APP W/E lines (pids ['4361', '5955', '14512', '17083', '18422', '19375', '19573'
        8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
        8  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
        8  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
-contact sheets: 13 in sheets/
+contact sheets: 16 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['20714']
+app pids seen: ['19806']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 5
-   skipped-frames events=5 max=64 total=227
-== Davey: 11
-   davey events=11 max=1804ms median=976ms
+== Skipped: 3
+   skipped-frames events=3 max=35 total=103
+== Davey: 9
+   davey events=9 max=1543ms median=878ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 0 block(s)  → crashes.txt
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt

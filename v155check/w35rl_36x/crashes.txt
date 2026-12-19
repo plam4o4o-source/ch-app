@@ -1,0 +1,34 @@
+12-19 19:53:28.871   622  2632 E ActivityManager: ANR in com.google.android.gms.persistent
+12-19 19:53:28.871   622  2632 E ActivityManager: PID: 1321
+12-19 19:53:28.871   622  2632 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+12-19 19:53:28.871   622  2632 E ActivityManager: ErrorId: 07d05b30-f6ab-4357-9d7e-4f789874e5bb
+12-19 19:53:28.871   622  2632 E ActivityManager: Frozen: false
+12-19 19:53:28.871   622  2632 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+12-19 19:53:28.871   622  2632 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-19 19:53:28.871   622  2632 E ActivityManager: some avg10=7.20 avg60=3.10 avg300=0.80 total=2738163
+12-19 19:53:28.871   622  2632 E ActivityManager: full avg10=0.07 avg60=0.06 avg300=0.01 total=258284
+12-19 19:53:28.871   622  2632 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-19 19:53:28.871   622  2632 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-19 19:53:28.871   622  2632 E ActivityManager: some avg10=90.70 avg60=45.91 avg300=12.39 total=40620239
+12-19 19:53:28.871   622  2632 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-19 19:53:28.871   622  2632 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+12-19 19:53:28.871   622  2632 E ActivityManager: ----- Output from /proc/pressure/io -----
+12-19 19:53:28.871   622  2632 E ActivityManager: some avg10=30.71 avg60=18.01 avg300=5.07 total=16684697
+12-19 19:53:28.871   622  2632 E ActivityManager: full avg10=0.25 avg60=1.83 avg300=0.73 total=2680295
+12-19 19:53:28.871   622  2632 E ActivityManager: ----- End output from /proc/pressure/io -----
+12-19 19:53:28.871   622  2632 E ActivityManager: 
+12-19 19:53:28.871   622  2632 E ActivityManager: CPU usage from 35851ms to -9ms ago (2026-12-19 19:52:49.895 to 2026-12-19 19:53:25.755):
+12-19 19:53:28.871   622  2632 E ActivityManager:   47% 519/surfaceflinger: 0.7% user + 46% kernel / faults: 2576 minor
+12-19 19:53:28.871   622  2632 E ActivityManager:   21% 622/system_server: 16% user + 5.1% kernel / faults: 80079 minor 540 major
+12-19 19:53:28.871   622  2632 E ActivityManager:   7.3% 483/android.hardware.graphics.composer3-service.ranchu: 0% user + 7.3% kernel / faults: 26 minor
+12-19 19:53:28.871   622  2632 E ActivityManager:   3.3% 461/android.hardware.graphics.allocator-service.ranchu: 0% user + 3.3% kernel
+12-19 19:53:28.871   622  2632 E ActivityManager:   3.4% 585/logcat: 0.1% user + 3.2% kernel / faults: 6 minor
+12-19 19:53:28.871   622  2632 E ActivityManager:   1.5% 76/kworker/1:3H-kverityd: 0% user + 1.5% kernel
+12-19 19:53:28.871   622  2632 E ActivityManager:   0.9% 210/servicemanager: 0.1% user + 0.8% kernel / faults: 14 minor
+12-19 19:53:28.871   622  2632 E ActivityManager:   0.8% 43/kswapd0: 0% user + 0.8% kernel
+12-19 19:53:28.871   622  2632 E ActivityManager:   0.8% 207/logd: 0.3% user + 0.5% kernel / faults: 1374 minor 1 major
+12-19 19:53:28.871   622  2632 E ActivityManager:   0.7% 1/init: 0% user + 0.6% kernel / faults: 940 minor
+12-19 19:53:28.871   622  2632 E ActivityManager: 99% TOTAL: 29% user + 68% kernel + 0.7% iowait + 1.4% softirq
+12-19 19:53:28.871   622  2632 E ActivityManager: CPU usage from 65297ms to 65297ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+12-19 19:53:28.871   622  2632 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+
