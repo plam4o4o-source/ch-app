@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,6 +37,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -520,7 +522,7 @@ private fun StatRow(stats: ReadingStats.Summary) {
     val reveal = rememberReveal(ReadingRevealSession.numbers, ReadingReveal.numbersMs(count))
     val stagger = ReadingReveal.NUMBER_STAGGER_MS.toFloat() / ReadingReveal.numbersMs(count)
     val numberStyle = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold)
-    // Еднаква височина на колоните (по най-високата) — чертите са от горе до долу.
+    // Еднаква височина на колоните (по най-високата) — чертите между тях са от горе до долу.
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).revealWhenVisible(reveal)) {
         // Първата колона — подравнена с текста под нея (без отстъп отляво).
         StatColumn(pluralStringResource(R.plurals.reading_stat_books, stats.thisYear), Modifier.weight(1f), first = true) {
@@ -528,13 +530,17 @@ private fun StatRow(stats: ReadingStats.Summary) {
         }
         if (author != null) {
             StatDivider()
-            StatColumn(stringResource(R.string.reading_favourite_author), Modifier.weight(1.4f)) {
-                // Името — също в Cormorant, по-дребно; до два реда.
-                Text(
-                    author,
-                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 23.sp),
-                    maxLines = 2, overflow = TextOverflow.Ellipsis,
-                )
+            StatColumn(stringResource(R.string.reading_favourite_author), Modifier.weight(1.2f)) {
+                // Името — също в Cormorant, по-дребно; до два реда. На един ред — колкото реда
+                // на числата, та думите под трите стойности да са на една линия.
+                val numberLine = with(LocalDensity.current) { numberStyle.lineHeight.toDp() }
+                Box(Modifier.heightIn(min = numberLine), contentAlignment = Alignment.CenterStart) {
+                    Text(
+                        author,
+                        style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 23.sp),
+                        maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    )
+                }
             }
         }
         StatDivider()
@@ -544,12 +550,11 @@ private fun StatRow(stats: ReadingStats.Summary) {
     }
 }
 
-/** Колона от реда с числата: стойността отгоре, думите отдолу; за четеца — заедно. */
+/** Колона от реда с числата: стойността отгоре, думите под нея; за четеца — заедно. */
 @Composable
 private fun StatColumn(label: String, modifier: Modifier = Modifier, first: Boolean = false, value: @Composable () -> Unit) {
     Column(
-        modifier.fillMaxHeight().padding(start = if (first) 0.dp else 12.dp, end = 10.dp).semantics(mergeDescendants = true) {},
-        verticalArrangement = Arrangement.SpaceBetween,
+        modifier.fillMaxHeight().padding(start = if (first) 0.dp else 10.dp, end = 8.dp).semantics(mergeDescendants = true) {},
     ) {
         value()
         Text(

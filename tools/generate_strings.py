@@ -1874,7 +1874,7 @@ S.update(_MEMBER_CARD)
 # най-дълга поредица от месеци); числата са големи, а думите под тях са според броя.
 _MY35_STATS_P = {
 "reading_stat_books": (("книга тази година", "книги тази година"), ("book this year", "books this year")),
-"reading_stat_months": (("месец поред — рекордът ти", "месеца поред — рекордът ти"), ("month in a row — your best", "months in a row — your best")),
+"reading_stat_months": (("месец поред — рекорд", "месеца поред — рекорд"), ("month in a row — your best", "months in a row — your best")),
 }
 P.update(_MY35_STATS_P)
 

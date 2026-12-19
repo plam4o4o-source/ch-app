@@ -1497,8 +1497,8 @@
         <item quantity="other">книги тази година</item>
     </plurals>
     <plurals name="reading_stat_months">
-        <item quantity="one">месец поред — рекордът ти</item>
-        <item quantity="other">месеца поред — рекордът ти</item>
+        <item quantity="one">месец поред — рекорд</item>
+        <item quantity="other">месеца поред — рекорд</item>
     </plurals>
     <plurals name="reading_streak_months">
         <item quantity="one">%1$d месец</item>
