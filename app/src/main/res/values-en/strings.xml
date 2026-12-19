@@ -704,7 +704,14 @@
     <string name="my_profile_desc">Reader details</string>
     <string name="my_section_centre">Community centre</string>
     <string name="my_section_library">Library</string>
+    <string name="my_shelf_all_cd">All borrowed books</string>
+    <string name="my_shelf_due_today">due today</string>
+    <string name="my_shelf_open_loans">Open “My books”</string>
+    <string name="my_shelf_overdue">overdue</string>
+    <string name="my_shelf_title">Reading now</string>
     <string name="my_want_desc">Books you’d like to borrow</string>
+    <string name="my_year_ago_borrowed">You borrowed it on %1$s</string>
+    <string name="my_year_ago_title">A year ago you were reading…</string>
     <string name="na_account_deletion">Data deletion requests are made at the library or by email.</string>
     <string name="na_history">The library hasn’t switched on reading history yet.</string>
     <string name="na_holds">Online holds aren’t supported yet. Please ask at the library.</string>
@@ -1479,6 +1486,10 @@
     <plurals name="my_want_count">
         <item quantity="one">%1$d book on your list</item>
         <item quantity="other">%1$d books on your list</item>
+    </plurals>
+    <plurals name="my_year_ago_more">
+        <item quantity="one">and %1$d more book around that date</item>
+        <item quantity="other">and %1$d more books around that date</item>
     </plurals>
     <plurals name="photos_count">
         <item quantity="one">%1$d photo</item>
