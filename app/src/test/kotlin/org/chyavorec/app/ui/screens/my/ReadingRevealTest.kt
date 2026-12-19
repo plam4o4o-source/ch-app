@@ -33,6 +33,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.YearMonth
+import kotlin.math.abs
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -43,7 +44,7 @@ import kotlin.test.assertTrue
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(application = Application::class, qualifiers = "bg-w840dp-h1100dp-xhdpi")
+@Config(application = Application::class, qualifiers = "bg-w1260dp-h1100dp-xhdpi")
 class ReadingRevealTest {
     @get:Rule val compose = createComposeRule()
 
@@ -156,6 +157,10 @@ class ReadingRevealTest {
                             if (shown) ReadingStatsCard(stats(rich = true), onOpenHistory = {})
                         }
                     }
+                    // Контрола: същият неподвижен изглед на друго място — колко е шумът от изглаждането.
+                    CompositionLocalProvider(LocalReducedMotion provides true) {
+                        Box(Modifier.width(411.dp).testTag("control")) { ReadingStatsCard(stats(rich = true), onOpenHistory = {}) }
+                    }
                 }
             }
         }
@@ -165,7 +170,7 @@ class ReadingRevealTest {
 
         compose.mainClock.advanceTimeBy(5_000)
         assertTrue(ReadingRevealSession.ring.played, "поясът по раздели също се е появил")
-        assertTrue(same(capture("static"), capture("animated")), "крайният кадър = неподвижният изглед: ${describeDiff(capture("static"), capture("animated"))}")
+        assertTrue(same(capture("static"), capture("animated")), "крайният кадър = неподвижният изглед: ${describeDiff(capture("static"), capture("animated"))}; контрола: ${describeDiff(capture("static"), capture("control"))}")
 
         // Излиза и се връща (напр. превъртане/връщане в „Моето“) — веднага крайното.
         shown = false
@@ -204,21 +209,39 @@ class ReadingRevealTest {
 
     private fun capture(tag: String): Bitmap = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
 
-    /** За съобщението при разлика: колко пиксела и в кой правоъгълник (в px). */
+    /** Най-голямата разлика по канал между два пиксела. */
+    private fun delta(p: Int, q: Int): Int = maxOf(
+        abs((p shr 16 and 0xFF) - (q shr 16 and 0xFF)),
+        abs((p shr 8 and 0xFF) - (q shr 8 and 0xFF)),
+        abs((p and 0xFF) - (q and 0xFF)),
+    )
+
+    /** За съобщението при разлика: колко пиксела (и над прага), в кой правоъгълник, най-голямата разлика. */
     private fun describeDiff(a: Bitmap, b: Bitmap): String {
         if (a.width != b.width || a.height != b.height) return "размер ${a.width}×${a.height} ≠ ${b.width}×${b.height}"
-        var n = 0; var x0 = Int.MAX_VALUE; var y0 = Int.MAX_VALUE; var x1 = -1; var y1 = -1
-        for (y in 0 until a.height) for (x in 0 until a.width) if (a.getPixel(x, y) != b.getPixel(x, y)) {
-            n++; x0 = minOf(x0, x); y0 = minOf(y0, y); x1 = maxOf(x1, x); y1 = maxOf(y1, y)
+        var n = 0; var over = 0; var max = 0; var x0 = Int.MAX_VALUE; var y0 = Int.MAX_VALUE; var x1 = -1; var y1 = -1
+        for (y in 0 until a.height) for (x in 0 until a.width) {
+            val d = delta(a.getPixel(x, y), b.getPixel(x, y))
+            if (d == 0) continue
+            n++; max = maxOf(max, d)
+            if (d > NOISE) { over++; x0 = minOf(x0, x); y0 = minOf(y0, y); x1 = maxOf(x1, x); y1 = maxOf(y1, y) }
         }
-        return "$n px различни в ($x0,$y0)–($x1,$y1) от ${a.width}×${a.height}"
+        return "$n px различни, $over над $NOISE в ($x0,$y0)–($x1,$y1), най-много $max, от ${a.width}×${a.height}"
     }
 
-    /** Еднакви ли са двете картинки (до шума от изглаждането). */
+    /**
+     * Еднакви ли са двете картинки — до шума от изглаждането (Robolectric рисува ръбовете на
+     * бодовете и дъгите на различно място в прозореца с разлики от няколко стойности на канал).
+     */
     private fun same(a: Bitmap, b: Bitmap): Boolean {
         if (a.width != b.width || a.height != b.height) return false
         var diff = 0
-        for (y in 0 until a.height) for (x in 0 until a.width) if (a.getPixel(x, y) != b.getPixel(x, y)) diff++
+        for (y in 0 until a.height) for (x in 0 until a.width) if (delta(a.getPixel(x, y), b.getPixel(x, y)) > NOISE) diff++
         return diff <= a.width * a.height / 2000
+    }
+
+    private companion object {
+        /** Разлика по канал, под която пикселите са „еднакви“ (изглаждане). */
+        const val NOISE = 24
     }
 }
