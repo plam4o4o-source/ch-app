@@ -1,0 +1,204 @@
+part w35t_36x; APK: 1.2.55 22b505e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001500; update manifest: the real one (releases/latest) size 5312375 bytes
+base APK: 1.2.54 4f3b0eb built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001400; update manifest: the real one (releases/latest) size 5253695 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.55 22b505e built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001500; update manifest: the real one (releases/latest) size 5312375 bytes
+installed:  versionCode=2001500 minSdk=26 targetSdk=37  versionName=1.2.55 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## T0. Tablet 1600x2560 px at density 320, the signed-in hub (devstamp) in landscape and portrait, rotation
+installed devstamp: devDebug 1.2.55 22b505e (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001500, w35-devstamp.py applied (demo reader Тихомир, renewal confirmed at once, flags, loan states, no FLAG_SECURE));  versionCode=2001500 minSdk=26 targetSdk=37  versionName=1.2.55-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 9733 ms
+CONFIG light: 1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+LOGIN t: SIGNED IN: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" 
+TABLET landscape: 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1
+## H-tablet-land. „Моето“ signed in (2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1): every element, the „Днес“ states, the goal, the badges, the year band
+FLAG demo-calm off: files/ datastore profileInstalled 
+FLAG demo-soon off: files/ datastore profileInstalled 
+FLAG demo-today off: files/ datastore profileInstalled 
+FLAG demo-noloans off: files/ datastore profileInstalled 
+FLAGS loans: []
+SHOT owner/tablet/01-hub-top: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" 
+ROT hub-top-tablet-land: turned (1 → 0): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT hub-top-tablet-land: back (1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" ; FATAL(any process)=0 of the app=0 ANR=0
+ELEMENTS top-tablet-land (tablet-land, after 1 swipes): ✗Днес ✓Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS top-tablet-land donut „По раздели“: hidden
+SHOT hub/tablet-land/02-today-overdue: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" 
+SHOT owner/tablet/07-now-reading: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" 
+ROT shelf-tablet-land: turned (1 → 0): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT shelf-tablet-land: back (1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" ; FATAL(any process)=0 of the app=0 ANR=0
+H-tablet-land: FATAL(any process)=0 of the app=0 ANR=0
+## H-tablet-port. „Моето“ signed in (1600x2560 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 0): every element, the „Днес“ states, the goal, the badges, the year band
+FLAG demo-calm off: files/ datastore profileInstalled 
+FLAG demo-soon off: files/ datastore profileInstalled 
+FLAG demo-today off: files/ datastore profileInstalled 
+FLAG demo-noloans off: files/ datastore profileInstalled 
+FLAGS loans: []
+SHOT owner/tablet-port/01-hub-top: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Твоята шевица за 2026" content-desc="Баркод на карта DEMO-0001" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
+WARN: tab bar not reached
+ELEMENTS top-tablet-port (tablet-port, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS top-tablet-port donut „По раздели“: hidden
+SHOT hub/tablet-port/02-today-overdue: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Твоята шевица за 2026" content-desc="Баркод на карта DEMO-0001" text="Докосни картата, за да видиш номера едро" content-desc="QR код на картата" text="DEMO-0001" 
+WARN: tab bar not reached
+WARN: tab bar not reached
+WARN: tab bar not reached
+WARN: tab bar not reached
+WARN: tab bar not reached
+WARN: tab bar not reached
+WARN: tab bar not reached
+WARN: tab bar not reached
+WARN: tab bar not reached
+H-tablet-port: FATAL(any process)=0 of the app=0 ANR=0
+## G-tablet-port. The guest hub (signed out): sample card, three benefits, one „Вход“
+SIGNOUT g-tablet-port: no „Изход“ in Моето: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="30 книги за последните 12 месеца, най-много през октомври" text="6 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2027" text="Колко книги искаш да прочетеш през 2027? Целта се пази само на телефона ти." text="Постави цел" text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5
+SHOT owner/tablet-port/25-guest-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Баркод на карта DEMO-0001" text="Покажи картата" text="Последна синхронизация: току-що" text="Покажи картата на библиотекаря; баркодът
+ELEMENTS guest-tablet-port (tablet-port, after 1 swipes): ✗Днес ✗Всичко е наред|Срокът наближава|Просроч|просроч ✗Сега чета ✗"Карта" ✗"Книги" ✗Искам да прочета ✗Членство ✗Библиотеката · статус ✗Читалището ·  ✗Моята читателска година|Сподели годината ✗Моето четене ✗книги тази година|книга тази година ✗Цел за|Постави цел ✗Значки ✗Преди година четеше ✗Следваща книга за теб ✗Известия ✗Прочетени книги ✗Моят профил
+ELEMENTS guest-tablet-port donut „По раздели“: hidden
+GUEST tablet-port: benefits 0, title ABSENT, „Вход“ 0
+WARN: tab bar not reached
+LOGIN back-tablet-port: no 'Вход' on Моето: content-desc="Затвори" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" content-desc="Твоята шевица за 2026" content-desc="Баркод на карта DEMO-0001" text="Доко
+## TR-tablet-rot. Rotation on every main screen (1.2.55-devstamp)
+WARN: tab bar not reached
+CAP tablet-rot/r-home-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+CAP tablet-rot/r-home-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+CAP tablet-rot/r-home-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+ROTATE home: front app; FATAL(any process)=0 of the app=0 ANR=0
+WARN: tab bar not reached
+CAP tablet-rot/r-catalog-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+CAP tablet-rot/r-catalog-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+CAP tablet-rot/r-catalog-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+ROTATE catalog: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-catalog-book-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · Читателски номер · DEMO-0001 · Тихомир Демо Читател · Библиотека при НЧ „Васил Лев
+CAP tablet-rot/r-catalog-book-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · Читателски номер · DEMO-0001 · Тихомир Демо Читател · Библиотека при НЧ „Васил Лев
+CAP tablet-rot/r-catalog-book-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=7 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · Читателски номер · DEMO-0001 · Тихомир Демо Читател · Библиотека при НЧ „Васил Лев
+ROTATE catalog-book: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-book-land: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=59 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+CAP tablet-rot/r-book-port: targets=9 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=23 ellipsized=0 | 12 -те вятъра · Гарфилд, Джудит и др. · Налична · Наличност към 14.12.2026 · Отдел: за възрастни · Затворено · отваря в понедел
+CAP tablet-rot/r-book-land2: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=59 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Търси навсякъде
+ROTATE book: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-my-land: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+CAP tablet-rot/r-my-port: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+CAP tablet-rot/r-my-land2: targets=2 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=0 | Затвори · ЧИТАТЕЛСКА КАРТА · НЧ „Васил Левски – 1922“ · Тихомир Демо Читател · Читателски № DEMO-0001 · Активно
+ROTATE my: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-news-land: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-news-port: targets=23 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=35 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-news-land2: targets=18 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=19 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+ROTATE news: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-article-land: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-article-port: targets=6 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Групата за народни танци при · СЪБИТИЕ  ·  25 юли 2026 г. · Групата за народни танци при · Групата за народни танци при · С много настроение, талант и · Нашите танцьори представиха 
+CAP tablet-rot/r-article-land2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=31 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+ROTATE article: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-events-land: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=47 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-events-port: targets=24 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=73 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+CAP tablet-rot/r-events-land2: targets=21 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=47 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Новини
+ROTATE events: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-event-leaf-land: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Добави в календара · Маршрут · Виж публикацията · Коледа — Дядо Коледа пристиг · 18–23 декември 2026
+CAP tablet-rot/r-event-leaf-port: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Добави в календара · Маршрут · Виж публикацията · Коледа — Дядо Коледа пристиг · 18–23 декември 2026
+CAP tablet-rot/r-event-leaf-land2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=11 ellipsized=0 | Петък, 18 декември 2026 г.,  · Добави в календара · Маршрут · Виж публикацията · Коледа — Дядо Коледа пристиг · 18–23 декември 2026
+ROTATE event-leaf: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-more-land: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=32 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-rot/r-more-port: targets=22 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=36 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-rot/r-more-land2: targets=18 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=32 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+ROTATE more: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-gallery-land: targets=28 MISSING=3 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=45 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Съобщения
+CAP tablet-rot/r-gallery-port: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+CAP tablet-rot/r-gallery-land2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=22 ellipsized=0 | 9 снимки · Фотодокументална изложба · 4 снимки · Фолклорна група „Явор“ · 4 снимки · Клуб за народни танци
+ROTATE gallery: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-album-land: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP tablet-rot/r-album-port: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+CAP tablet-rot/r-album-land2: targets=11 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=12 ellipsized=0 | Имаш стари снимки? Дари спом · Снимка 1 · Сградата на читалището в Яво · Фолклорен състав при читалищ · Хорът на сцена · 70-те години
+ROTATE album: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-photo-land: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP tablet-rot/r-photo-port: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+CAP tablet-rot/r-photo-land2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=5 ellipsized=0 | Снимка 1 от 9 · Затвори · 1 / 9 · Сподели · Отвори в сайта
+ROTATE photo: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-settings-land: targets=26 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=50 ellipsized=0 | Начало · Каталог · Моето · Новини · Още · Заявление · 2,00 € на година
+CAP tablet-rot/r-settings-port: targets=15 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=34 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+CAP tablet-rot/r-settings-land2: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=23 ellipsized=0 | ИЗГЛЕД · Тема · Както системата · Размер на текста · Стандартен · Палитра
+ROTATE settings: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-contacts-land: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+CAP tablet-rot/r-contacts-port: targets=10 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=37 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+CAP tablet-rot/r-contacts-land2: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=25 ellipsized=0 | НЧ „Васил Левски – 1922“ · Обади се на читалището · Обади се · Изпрати имейл на читалището · Имейл · Покажи читалището на картата
+ROTATE contacts: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-search-land: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=1 [Книги, автори, новини, събития] | Всички · Книги · Новини · Събития · Страници · Какво търсиш?
+CAP tablet-rot/r-search-port: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=1 [Книги, автори, новини, събития] | Всички · Книги · Новини · Събития · Страници · Какво търсиш?
+CAP tablet-rot/r-search-land2: targets=7 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=9 ellipsized=1 [Книги, автори, новини, събития] | Всички · Книги · Новини · Събития · Страници · Какво търсиш?
+ROTATE search: front app; FATAL(any process)=0 of the app=0 ANR=0
+CAP tablet-rot/r-scanner-land: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+CAP tablet-rot/r-scanner-port: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+CAP tablet-rot/r-scanner-land2: targets=3 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=8 ellipsized=0 | Въведи номера на ръка · Скенерът на баркодове идва с · ISBN-ът (10 или 13 цифри под · ISBN или инвентарен номер · Отказ · Търси
+ROTATE scanner: front app; FATAL(any process)=0 of the app=0 ANR=0
+ROTATIONS tablet-rot: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w35t_36x (API 36, 1.2.55-devstamp): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w35t_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 51 screens analysed, 0 dumps failed; totals MISSING=9 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=6
+== MISSING: 6 distinct
+   View@[329,1274][1041,1536]  [2 screens: r-news-land, r-news-land2]
+   View@[1073,1274][1785,1536]  [2 screens: r-news-land, r-news-land2]
+   View@[1817,1274][2528,1536]  [2 screens: r-news-land, r-news-land2]
+   View@[1273,1460][1676,1556]  [1 screens: r-gallery-land]
+   View@[1700,1460][2102,1556]  [1 screens: r-gallery-land]
+   View@[2126,1460][2528,1556]  [1 screens: r-gallery-land]
+== SMALL: 3 distinct
+   'Инвентарен номер 399560'  [3 screens: r-book-land, r-book-land2, r-book-port]
+   'Запази: Ден на четенето 2026 –'  [2 screens: r-article-land, r-article-land2]
+   'Заявление · 2,00 € на година'  [1 screens: r-settings-land]
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 14 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.55 (2001500) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2296 мс, последен 2296 мс | Пълно показване: медиана 2296 мс, последно 2296 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.55 (2001500)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2296 мс, последен 2296 мс" text="Пълно показване: медиана 2296 мс, последно 2296 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4382', '6185', '7010', '11767', '24325']): 1614 in 148 groups
+     464  W/Codec2Client: query -- param skipped: index = #.
+     352  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     121  E/MediaCodec: Media Quality Service not found.
+     121  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     116  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+     108  W/HWUI: Image decoding logging dropped!
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Unknown dataspace #
+       5  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       4  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+contact sheets: 15 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['24325']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=55 total=225
+== Davey: 13
+   davey events=13 max=2273ms median=877ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

@@ -1,0 +1,19 @@
+app pids seen: ['9299']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=44 total=44
+   12-19 18:42:52.380  9299  9299 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 18:35:40.743  4954  4954 I PERFCHECK: w30c
+   12-19 18:36:15.497  5699  5699 I PERFCHECK: section: W. First launch and warm-up
+   12-19 18:36:42.754  5886  5886 I PERFCHECK: section: D1. On 1.2.54 devDebug: the demo reader signed in, a bell, want list ×2, palette Шевица
+   12-19 18:39:08.448  1593  1842 I ActivityManager: Killing 5515:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-19 18:39:10.515  7327  7327 I PERFCHECK: section: D2. adb install -r of the 1.2.55 devDebug: the first launch, „Моето“ no goal yet — the goal store is new
+   12-19 18:39:10.525  7330  7330 I PERFCHECK: dupd
+   12-19 18:42:47.135  1593  2044 I ActivityManager: Killing 7426:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-19 18:42:47.236  9270  9270 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 18:42:51.351  9291  9291 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

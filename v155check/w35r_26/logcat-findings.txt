@@ -1,0 +1,29 @@
+app pids seen: ['20699']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 18:35:50.094  4994  4994 I PERFCHECK: w30c
+   12-19 18:36:29.573  5935  5935 I PERFCHECK: section: W. First launch and warm-up
+   12-19 18:37:55.566  1646  4311 I ActivityManager: Killing 5750:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-19 18:38:58.941  7324  7324 I PERFCHECK: section: H-rot. „Моето“ signed in 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0: every element, the „Днес“ states, the goal, the badges, the year
+   12-19 18:38:58.953  7327  7327 I PERFCHECK: h-rot
+   12-19 18:39:27.235  7560  7560 I PERFCHECK: rot-hub-top-rot
+   12-19 18:42:34.047  9306  9306 I PERFCHECK: rot-shelf-rot
+   12-19 18:55:24.905 15075 15075 I PERFCHECK: rot-card-rot
+   12-19 18:55:45.961 15229 15229 I PERFCHECK: section: H2-rot. 15.10.2026: the slim year band + „Сподели годината“, the goal unset → set 52 → edit to 6 = reached → remove, the entrance of a new day
+   12-19 18:55:45.973 15232 15232 I PERFCHECK: h2-rot
+   12-19 19:01:58.012  1646  2448 I ActivityManager: Killing 15396:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-19 19:02:13.548 18228 18228 I PERFCHECK: section: G-rot. The guest hub signed out: sample card, three benefits, one „Вход“
+   12-19 19:02:13.577 18231 18231 I PERFCHECK: g-rot
+   12-19 19:03:11.844 18677 18677 I PERFCHECK: rot-guest-rot
+   12-19 19:04:36.049 19504 19504 I PERFCHECK: section: FONT-2.0. „Моето“ with font_scale 2.0
+   12-19 19:04:39.676  1646  4312 I ActivityManager: Killing 18126:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-19 19:06:26.232  1646  2451 I ActivityManager: Killing 19605:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-19 19:06:41.745  1646  3826 I ActivityManager: Killing 20552:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-19 19:06:41.969 20671 20671 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 19:06:50.481 20691 20691 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   10-15 07:00:03.538  1646  4125 I ActivityManager: Killing 6636:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev

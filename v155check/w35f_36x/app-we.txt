@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4221', '7964', '8638', '8814', '9516']): 1395 in 177 groups
+     260  W/Codec2Client: query -- param skipped: index = #.
+     183  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      81  W/HWUI: Image decoding logging dropped!
+      65  E/MediaCodec: Media Quality Service not found.
+      65  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      65  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      33  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app>
+      21  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=gi#@#b#
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app>
+      11  W/BasicSecureTextField: 	at ye#.d(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+      10  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      10  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       8  W/BasicSecureTextField: 	at ta#.a(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       6  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       6  W/BasicSecureTextField: 	at wv#.a(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at gv#.invoke(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at zx#.c(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at zx#.invoke(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at s#.g(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at iv#.a(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at zx#.e(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at zx#.f(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at hy#.w(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at qh#.n(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at k#.j(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at ve#.a(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at oh#.a(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at k#.B(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at md#.m(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at hd#.V(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)
+       6  W/BasicSecureTextField: 	at wp#.invoke(r#-map-id-d#f#dd#b#ff#f#dc#cc#e#cb#c#cd#e#ebcbd#:#)

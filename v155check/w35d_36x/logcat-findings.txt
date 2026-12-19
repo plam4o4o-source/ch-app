@@ -1,0 +1,21 @@
+app pids seen: ['8893']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=38 total=38
+   12-19 18:45:42.340  8893  8893 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+== Davey: 2
+   davey events=2 max=1269ms median=1032ms
+   12-19 18:45:41.383  8893  8933 I HWUI    : Davey! duration=796ms; Flags=0, FrameTimelineVsyncId=56204, IntendedVsync=708882242390, Vsync=709198909044, InputEventId=0, HandleInputStart=709211897796, AnimationStart=709211899328, PerformTraver
+   12-19 18:45:42.969  8893  8902 I HWUI    : Davey! duration=1269ms; Flags=0, FrameTimelineVsyncId=56402, IntendedVsync=710198909004, Vsync=710832242312, InputEventId=0, HandleInputStart=710849329808, AnimationStart=710849330469, PerformTrave
+== NativeLink: 1
+   12-19 18:45:48.323  8893  8996 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 18:35:26.186  4094  4094 I PERFCHECK: w30c
+   12-19 18:36:14.128  4826  4826 I PERFCHECK: section: W. First launch and warm-up
+   12-19 18:36:46.545  5149  5149 I PERFCHECK: section: D1. On 1.2.54 devDebug: the demo reader signed in, a bell, want list ×2, palette Шевица
+   12-19 18:39:51.311  6588  6588 I PERFCHECK: section: D2. adb install -r of the 1.2.55 devDebug: the first launch, „Моето“ no goal yet — the goal store is new
+   12-19 18:39:51.399  6592  6592 I PERFCHECK: dupd
+   12-19 18:45:33.487  8854  8854 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 18:45:38.120  8884  8884 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

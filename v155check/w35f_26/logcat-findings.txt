@@ -1,0 +1,93 @@
+app pids seen: ['5038', '8497', '9205', '9366', '10139']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=35 total=69
+   12-19 18:42:41.892  9366  9366 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-19 18:44:00.240 10139 10139 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 18:35:21.874  4898  4898 I PERFCHECK: w30c
+   12-19 18:35:23.462  5029  5029 I PERFCHECK: section: W. First launch and warm-up
+   12-19 18:35:56.567  5772  5772 I PERFCHECK: section: N0. „Моето“ as a guest on the release build 1.2.55: every element, rotation, font 1.3 / 2.0, pull to refresh, the links
+   12-19 18:36:11.885  5917  5917 I PERFCHECK: rot-guest-hub
+   12-19 18:37:25.492  6628  6628 I PERFCHECK: rot-link-x
+   12-19 18:38:03.761  6930  6930 I PERFCHECK: rot-link-x
+   12-19 18:38:45.422  7267  7267 I PERFCHECK: rot-link-x
+   12-19 18:39:29.066  7615  7615 I PERFCHECK: rot-link-x
+   12-19 18:40:12.740  7970  7970 I PERFCHECK: rot-link-x
+   12-19 18:40:50.480  8268  8268 I PERFCHECK: rot-link-x
+   12-19 18:41:07.488  8386  8386 I PERFCHECK: section: FONT-1.3. „Моето“ with font_scale 1.3
+   12-19 18:41:10.735  1606  3371 I ActivityManager: Killing 5038:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-19 18:42:22.164  1606  4340 I ActivityManager: Killing 8497:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-19 18:42:36.138  9297  9297 I PERFCHECK: section: FONT-2.0. „Моето“ with font_scale 2.0
+   12-19 18:42:39.683  1606  3124 I ActivityManager: Killing 9205:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-19 18:43:58.136  1606  2407 I ActivityManager: Killing 9366:org.chyavorec.app/u0a77 (adj 0): stop org.chyavorec.app
+   12-19 18:44:11.832 10229 10229 I PERFCHECK: section: F0. Tabs: Начало, Каталог, Моето, Новини, Още 1.2.55
+   12-19 18:45:39.796 11108 11108 I PERFCHECK: section: F1. Crawl: every tappable target on Начало, Моето guest, Новини and Още — where it leads, then back 1.2.55
+   12-19 18:45:52.581 11235 11235 I PERFCHECK: cr
+   12-19 18:46:14.954 11487 11487 I PERFCHECK: cr
+   12-19 18:46:39.734 11735 11735 I PERFCHECK: cr
+   12-19 18:46:59.276 11920 11920 I PERFCHECK: cr
+   12-19 18:47:16.586 12078 12078 I PERFCHECK: cr
+   12-19 18:47:36.493 12268 12268 I PERFCHECK: cr
+   12-19 18:47:56.491 12453 12453 I PERFCHECK: cr
+   12-19 18:48:15.762 12638 12638 I PERFCHECK: cr
+   12-19 18:48:36.275 12822 12822 I PERFCHECK: cr
+   12-19 18:48:58.320 13018 13018 I PERFCHECK: cr
+   12-19 18:49:19.833 13220 13220 I PERFCHECK: cr
+   12-19 18:49:41.279 13414 13414 I PERFCHECK: cr
+   12-19 18:50:00.693 13589 13589 I PERFCHECK: cr
+   12-19 18:50:22.807 13783 13783 I PERFCHECK: cr
+   12-19 18:50:48.110 14007 14007 I PERFCHECK: cr
+   12-19 18:51:12.526 14214 14214 I PERFCHECK: cr
+   12-19 18:51:33.696 14394 14394 I PERFCHECK: cr
+   12-19 18:51:58.188 14602 14602 I PERFCHECK: cr
+   12-19 18:52:22.654 14809 14809 I PERFCHECK: cr
+   12-19 18:52:50.701 15039 15039 I PERFCHECK: cr
+   12-19 18:53:17.428 15250 15250 I PERFCHECK: cr
+   12-19 18:53:44.378 15465 15465 I PERFCHECK: cr
+   12-19 18:54:14.844 15704 15704 I PERFCHECK: cr
+   12-19 18:54:44.127 15930 15930 I PERFCHECK: cr
+   12-19 18:55:13.507 16155 16155 I PERFCHECK: cr
+   12-19 18:55:42.696 16381 16381 I PERFCHECK: cr
+   12-19 18:56:01.168 16555 16555 I PERFCHECK: cr
+   12-19 18:56:20.110 16734 16734 I PERFCHECK: cr
+   12-19 18:56:39.304 16915 16915 I PERFCHECK: cr
+   12-19 18:56:58.286 17092 17092 I PERFCHECK: cr
+   12-19 18:57:22.072 17303 17303 I PERFCHECK: cr
+   12-19 18:57:43.252 17517 17517 I PERFCHECK: cr
+   12-19 18:58:04.201 17707 17707 I PERFCHECK: cr
+   12-19 18:58:24.844 17899 17899 I PERFCHECK: cr
+   12-19 18:58:44.352 18094 18094 I PERFCHECK: cr
+   12-19 18:59:01.658 18254 18254 I PERFCHECK: cr
+   12-19 18:59:21.207 18441 18441 I PERFCHECK: cr
+   12-19 18:59:40.805 18629 18629 I PERFCHECK: cr
+   12-19 19:00:00.644 18818 18818 I PERFCHECK: cr
+   12-19 19:00:20.291 19003 19003 I PERFCHECK: cr
+   12-19 19:00:40.139 19190 19190 I PERFCHECK: cr
+   12-19 19:00:59.963 19377 19377 I PERFCHECK: cr
+   12-19 19:01:19.300 19567 19567 I PERFCHECK: cr
+   12-19 19:01:42.191 19779 19779 I PERFCHECK: cr
+   12-19 19:02:03.873 19977 19977 I PERFCHECK: cr
+   12-19 19:02:25.235 20176 20176 I PERFCHECK: cr
+   12-19 19:02:46.785 20374 20374 I PERFCHECK: cr
+   12-19 19:03:08.173 20573 20573 I PERFCHECK: cr
+   12-19 19:03:29.858 20775 20775 I PERFCHECK: cr
+   12-19 19:04:23.305 21278 21278 I PERFCHECK: cr
+   12-19 19:04:39.644 21445 21445 I PERFCHECK: cr
+   12-19 19:04:56.951 21606 21606 I PERFCHECK: cr
+   12-19 19:05:14.343 21768 21768 I PERFCHECK: cr
+   12-19 19:05:31.708 21930 21930 I PERFCHECK: cr
+   12-19 19:05:38.499 21983 21983 I PERFCHECK: section: B. Book page actions the hold is never tapped: details, „Искам да прочета“ on/off, share, more actions; a book off the shelf „Попитай“, „Кажи ми“; a grouped book 1.2.5
+   12-19 19:05:38.507 21986 21986 I PERFCHECK: book
+   12-19 19:07:22.784 22892 22892 I PERFCHECK: section: M. Contacts, documents, settings rows, theme / language dialogs, notifications, messages 1.2.55
+   12-19 19:07:22.793 22895 22895 I PERFCHECK: misc
+   12-19 19:09:45.273 24207 24207 I PERFCHECK: section: 3e. „Стани член“ run 2, NO send tap: fields typed, kind adult → minor parent field → org org field → minor; light and dark
+   12-19 19:09:45.282 24210 24210 I PERFCHECK: join2
+   12-19 19:12:34.234 25781 25781 I PERFCHECK: section: 4. Global search on Home: the pill collapsed / expanded, quick answers „кога работи библиотеката“ and „кой е председателят“ with the source
+   12-19 19:12:34.243 25784 25784 I PERFCHECK: gs
+   12-19 19:15:01.197 26943 26943 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 19:15:10.033 26957 26957 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

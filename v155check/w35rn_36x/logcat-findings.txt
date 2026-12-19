@@ -1,0 +1,29 @@
+app pids seen: ['23501']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=36 total=36
+   12-19 19:28:45.995 23501 23501 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+== Davey: 5
+   davey events=5 max=1040ms median=845ms
+   12-19 19:28:43.932 23501 23511 I HWUI    : Davey! duration=717ms; Flags=1, FrameTimelineVsyncId=254628, IntendedVsync=3282599205132, Vsync=3282665871796, InputEventId=0, HandleInputStart=3282665966888, AnimationStart=3282665967299, PerformT
+   12-19 19:28:45.085 23501 23510 I HWUI    : Davey! duration=845ms; Flags=0, FrameTimelineVsyncId=254799, IntendedVsync=3283749205086, Vsync=3284215871734, InputEventId=0, HandleInputStart=3284220385806, AnimationStart=3284220386650, PerformT
+   12-19 19:28:46.014 23501 23510 I HWUI    : Davey! duration=887ms; Flags=0, FrameTimelineVsyncId=254876, IntendedVsync=3284265871732, Vsync=3284582538386, InputEventId=0, HandleInputStart=3284595470076, AnimationStart=3284595470947, PerformT
+   12-19 19:28:46.035 23501 23510 I HWUI    : Davey! duration=703ms; Flags=0, FrameTimelineVsyncId=254936, IntendedVsync=3284599205052, Vsync=3284682538382, InputEventId=0, HandleInputStart=3284695687610, AnimationStart=3284695688136, PerformT
+   12-19 19:28:46.612 23501 23510 I HWUI    : Davey! duration=1040ms; Flags=0, FrameTimelineVsyncId=254978, IntendedVsync=3284915871706, Vsync=3285515871682, InputEventId=0, HandleInputStart=3285528728406, AnimationStart=3285528729229, Perform
+== NativeLink: 1
+   12-19 19:28:51.978 23501 23598 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-19 18:35:36.184  4132  4132 I PERFCHECK: w30c
+   12-19 18:36:26.252  4891  4891 I PERFCHECK: section: W. First launch and warm-up
+   12-19 18:39:14.092  6563  6563 I PERFCHECK: section: H-night. „Моето“ signed in 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0: every element, the „Днес“ states, the goal, the badges,
+   12-19 18:39:14.108  6566  6566 I PERFCHECK: h-night
+   12-19 18:57:56.874 13082 13082 I PERFCHECK: section: H2-night. 15.10.2026: the slim year band + „Сподели годината“, the goal unset → set 52 → edit to 6 = reached → remove, the entrance of a new day
+   12-19 18:57:56.889 13085 13085 I PERFCHECK: h2-night
+   12-19 19:06:46.917 16124 16124 I PERFCHECK: section: G-night. The guest hub signed out: sample card, three benefits, one „Вход“
+   12-19 19:06:47.092 16127 16127 I PERFCHECK: g-night
+   12-19 19:10:46.122 17715 17715 I PERFCHECK: section: H-nightdark. „Моето“ signed in 1080x2400 px, density 420, font_scale 1.0, night yes, app locale [bg-BG], rotation 0: every element, the „Днес“ states, the goal, the ba
+   12-19 19:10:46.138 17718 17718 I PERFCHECK: h-nightdark
+   12-19 19:28:33.303 23473 23473 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-19 19:28:41.679 23492 23492 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
