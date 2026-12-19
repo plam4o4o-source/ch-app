@@ -11,5 +11,6 @@
 # w34r_36x w34r_26 w34rm_36x w34rn_36x w34bl_26 w34bl_36x w34bn_36x
 # w34u_36x w34d_26 w34d_36x w34x_36x
 # run 3 (50453177534): owner candidates (burst screenshots) for the five owner shots run 2 missed — w34o_36x
-# run 4: the year story left to run by itself, one long burst (the tree slide auto-advances within a few seconds)
+# run 4: the year story left to run by itself, one long burst (the tree slide auto-advances within a few seconds), and a
+# renewal with a burst after the tap (run 4a 50456235211 cancelled before the emulator, to add it)
 w34p_36x

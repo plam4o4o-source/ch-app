@@ -1047,7 +1047,14 @@ part_w34p() {  # run 4: the year story runs by itself — one long burst from it
   w33_signin p no
   sec "P1. „Моята читателска година“ opened and left to run: screenshots back to back for the whole story"
   if year_open; then burst 52-reading-tree 150; dump; log "P1 end: $(grep -oE 'content-desc="[^"]{0,90}' $OUT/ui.xml | head -2 | tr '\n' ' ')"; year_close; fi
-  leave; a am force-stop $PKG; use_pkg org.chyavorec.app
+  leave
+  sec "P2. A renewal (devDebug demo only, confirmed at once by the test patch): screenshots back to back after the tap"
+  if w34_guard_demo; then
+    open_link_dev my/loans 5
+    if bring_up "$L_RENEW" 6; then a input tap $P_FOUND; burst 54-renew-clock 16; dump; log "P2: $(texts 8 | cut -c1-200)"; fi
+    back 2; leave
+  fi
+  a am force-stop $PKG; use_pkg org.chyavorec.app
   w30_end
 }
 
