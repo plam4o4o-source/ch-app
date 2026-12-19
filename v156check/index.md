@@ -18,6 +18,18 @@ request. No holds, renewals, e-mail or join.
 - C `w36c_36x` — cold start TotalTime, 1.2.55 and 1.2.56 alternately in 4 rounds (10 + 10 per build and mode).
 - D — `size/apk-delta.txt`.
 
+## Results (run 50548713007; candidate 04919c9b — wave36/integ later moved to 3f2408c7, a baseline-profile journey change only)
+
+| part | result |
+|---|---|
+| A crash crawl | **PASS** — 0 app FATAL / 0 app ANR in all 4 parts. On API 26 + 36 the three „Членство“ rows open (Моето членство, Членска карта, Проверка на членска карта): release as a guest (with rotation, font 2.0) and devDebug with the demo reader (light, rotation, Нощ). The verify screen signed out shows the title, the intro, one code field and „Вход“ (disabled while empty), and no scan button. Two wrong codes (AB12, abc-123: 4 and 6 of 16 characters) got the app's own message „Кодът е от 16 знака …“ and no „Грешен код“ / offline / unavailable message, so no request was sent. The member card row opens the member sign-in screen (2 fields), which was not submitted. On release the verify and member screens capture black: FLAG_SECURE (personal route), as intended. The deep link: an outside VIEW intent `chyavorec://app/my/member-verify` (cold and warm) lands on Начало. That is by design — `LaunchIntents.linkOf` takes chyavorec:// links only from the app's own shortcuts/notifications — and there were no crashes. Not covered: font 2.0 with the demo reader signed in — the harness did not scroll far enough down the long hub to the group (guest font 2.0 covered). |
+| B upgrade 1.2.55 → 1.2.56 | **PASS** — devDebug with the demo reader: still signed in; the goal set on 1.2.55 (52 for 2027) is kept; bell Силивистри SET; palette Шевица kept; the „Членство“ group has the 3 rows. Release with guest data: bell SET, Шевица kept, the 3 rows. 0 crashes. The want list was not checked: the harness's „add to want list“ did not work on the 1.2.55 hub (harness, not app). |
+| C cold start | **PASS** — median of 10: installed 1.2.55 2486 → 1.2.56 2198 ms, speed-profile 2102 → 2210 ms; both within the noise. |
+| D APK size | 5,312,375 → 5,350,519 B: **+38,144 B (+37.2 KiB, +0.72 %)** — dex +25.6 KB, resources.arsc +12.8 KB. |
+| E owner screenshots | `w36a_36x/shots/owner/phone-light/` and `phone-night/` — each: 01-membership-group, 02-verify-signed-out, 03-verify-wrong-code, 04-member-signin, 05-library-membership (demo reader, full size). |
+
+Not reachable without a real sign-in, so not checked: the stage-2 member card (CHM2 QR, offline pass) and the verifier's scan / result screens.
+
 ## Runs and parts
 
 debug/w30-check (runs in runs.txt, latest 50548713007 @ 23a558b). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
