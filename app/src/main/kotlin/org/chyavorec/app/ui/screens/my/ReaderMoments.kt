@@ -130,9 +130,10 @@ internal fun kandiloProgress(stage: Int): Float =
  * Серията на четене в „Моето четене“: кандилото, чийто пламък е толкова голям, колкото е
  * серията (1, 2–3, 4–7, от 8 седмици), и „3 седмици поред“. Пламва при появата и после стои;
  * при намалено движение — направо пламъкът на степента. Без серия ([weeks] ≤ 0) — нищо.
+ * [shownWeeks] — ходът (0–1) на броенето на седмиците ([CountingText]); 1 — направо броят.
  */
 @Composable
-internal fun ReadingFlame(weeks: Int, modifier: Modifier = Modifier, stillProgress: Float? = null) {
+internal fun ReadingFlame(weeks: Int, modifier: Modifier = Modifier, stillProgress: Float? = null, shownWeeks: () -> Float = { 1f }) {
     val stage = ReadingStreak.stage(weeks)
     if (stage == 0) return
     Row(modifier.fillMaxWidth().semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically) {
@@ -140,11 +141,9 @@ internal fun ReadingFlame(weeks: Int, modifier: Modifier = Modifier, stillProgre
         AppLottie(LottieSpec.READING_KANDILO, Modifier.size(width = 44.dp, height = 66.dp), endProgress = kandiloProgress(stage), stillProgress = stillProgress)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                pluralStringResource(R.plurals.reading_week_streak, weeks, weeks),
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.SemiBold,
-            )
+            CountingText(weeks, shownWeeks, MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.SemiBold)) { n ->
+                pluralStringResource(R.plurals.reading_week_streak, n, n)
+            }
             Text(
                 stringResource(R.string.reading_week_streak_note),
                 style = MaterialTheme.typography.bodySmall,

@@ -1870,6 +1870,13 @@ _MEMBER_CARD = {
 "notif_public_member": ("Напомняне от читалището", "A reminder from the community centre"),
 }
 S.update(_MEMBER_CARD)
+# Вълна 35 „stats“: „Моето четене“ — трите числа в един ред (книги тази година, любим автор,
+# най-дълга поредица от месеци); числата са големи, а думите под тях са според броя.
+_MY35_STATS_P = {
+"reading_stat_books": (("книга тази година", "книги тази година"), ("book this year", "books this year")),
+"reading_stat_months": (("месец поред — рекордът ти", "месеца поред — рекордът ти"), ("month in a row — your best", "months in a row — your best")),
+}
+P.update(_MY35_STATS_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

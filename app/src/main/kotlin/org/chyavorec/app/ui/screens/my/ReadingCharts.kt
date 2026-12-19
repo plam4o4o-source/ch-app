@@ -1,8 +1,6 @@
 package org.chyavorec.app.ui.screens.my
 
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -15,23 +13,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -75,7 +69,6 @@ import org.chyavorec.app.ui.components.StitchCharts
 import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.drawStitches
 import org.chyavorec.app.ui.components.stitchBurgundy
-import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.UdcCoverColors
@@ -83,6 +76,7 @@ import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.UdcLabels
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.catalog.ReadingStats
+import org.chyavorec.data.catalog.ReadingStreak
 import org.chyavorec.data.catalog.ReadingYear
 import org.chyavorec.data.repository.AuthState
 import org.chyavorec.domain.model.CatalogBook
@@ -169,27 +163,30 @@ private val NoSectionColor = Color(0xFF8C8273)
 private const val LEGEND_MAX = 5
 
 /**
- * Картата „Моето четене“: книги по месеци (стълбчета), раздели по УДК (пръстен с легенда)
- * и три малки числа. Стълбчетата и пръстенът „израстват“ при първото показване (без
- * анимация при намалено движение). Всяка графика има описание за четеца на екрана.
+ * Картата „Моето четене“: най-отгоре трите числа (книги тази година, любим автор, най-дълга
+ * поредица от месеци), под тях книгите по месеци (колони от кръстат бод), разделите по УДК
+ * (пръстен с легенда — само при достатъчно познати раздели, [ReadingStats.sectionsInformative])
+ * и серията на четене (кандилото). При първата поява за сесията числата се броят нагоре, а
+ * колоните се бродират бод по бод ([ReadingRevealSession]); при намалено движение — направо
+ * крайното. Всяка графика има описание за четеца на екрана.
  */
 @Composable
 fun ReadingStatsCard(stats: ReadingStats.Summary, onOpenHistory: () -> Unit, modifier: Modifier = Modifier) {
-    val reduced = rememberReducedMotion()
-    // Анимацията — само веднъж за екрана (не при всяко връщане/превъртане).
-    var played by rememberSaveable { mutableStateOf(false) }
-    val progress = remember { Animatable(if (reduced || played) 1f else 0f) }
-    LaunchedEffect(Unit) {
-        if (progress.value < 1f) progress.animateTo(1f, tween(durationMillis = AppMotion.StitchMs + AppMotion.ShortMs, easing = FastOutSlowInEasing))
-        played = true
-    }
+    val stitches = remember(stats.months) { stats.months.sumOf { it.count.coerceAtLeast(0) } }
+    val bars = rememberReveal(ReadingRevealSession.bars, ReadingReveal.stitchMs(stitches))
+    val ring = rememberReveal(ReadingRevealSession.ring, AppMotion.StitchMs + AppMotion.ShortMs, FastOutSlowInEasing)
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.large,
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).darkTopHighlight(MaterialTheme.shapes.large),
     ) {
-        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 14.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 14.dp)) {
+            Column(Modifier.padding(end = 8.dp)) {
+                StatRow(stats)
+                Spacer(Modifier.height(14.dp))
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
                 Text(
                     stringResource(R.string.reading_months_label),
                     style = MaterialTheme.typography.titleSmall,
@@ -198,22 +195,20 @@ fun ReadingStatsCard(stats: ReadingStats.Summary, onOpenHistory: () -> Unit, mod
                 TextButton(onClick = onOpenHistory) { Text(stringResource(R.string.reading_open_history)) }
             }
             Column(Modifier.padding(end = 8.dp)) {
-                MonthBars(stats, progress = { progress.value })
+                MonthBars(stats, progress = bars.progress, modifier = Modifier.revealWhenVisible(bars))
                 val sections = rememberSlices(stats)
                 if (sections != null) {
                     Spacer(Modifier.height(18.dp))
                     Text(stringResource(R.string.reading_sections_label), style = MaterialTheme.typography.titleSmall)
                     Spacer(Modifier.height(10.dp))
-                    SectionRing(sections, stats.total, progress = { progress.value })
+                    SectionRing(sections, stats.total, progress = ring.progress, modifier = Modifier.revealWhenVisible(ring))
                 }
                 Spacer(Modifier.height(16.dp))
                 // Серията на четене: кандилото — само при жива серия (иначе нищо).
                 if (stats.weekStreak > 0) {
-                    ReadingFlame(stats.weekStreak)
+                    StreakLine(stats.weekStreak)
                     Spacer(Modifier.height(12.dp))
                 }
-                StatTiles(stats)
-                Spacer(Modifier.height(10.dp))
                 Text(
                     stringResource(R.string.reading_note),
                     style = MaterialTheme.typography.bodySmall,
@@ -225,11 +220,26 @@ fun ReadingStatsCard(stats: ReadingStats.Summary, onOpenHistory: () -> Unit, mod
 }
 
 /**
+ * Кандилото със серията: броят седмици се брои нагоре при първата поява за сесията; после (и при
+ * намалено движение) кандилото е направо с пламъка на степента, без да пламва наново.
+ */
+@Composable
+private fun StreakLine(weeks: Int) {
+    val reveal = rememberReveal(ReadingRevealSession.streak, ReadingReveal.COUNT_MS)
+    ReadingFlame(
+        weeks,
+        Modifier.revealWhenVisible(reveal),
+        stillProgress = if (reveal.startedDone) kandiloProgress(ReadingStreak.stage(weeks)) else null,
+        shownWeeks = reveal.progress,
+    )
+}
+
+/**
  * Месеците за последните 12 месеца като колони от кръстат бод — по един бод за книга; рекордният
  * месец е в златен конец, текущият — с удебелена буква; броят — над колоната.
  */
 @Composable
-private fun MonthBars(stats: ReadingStats.Summary, progress: () -> Float) {
+private fun MonthBars(stats: ReadingStats.Summary, progress: () -> Float, modifier: Modifier = Modifier) {
     val locale = Formatters.uiLocale(LocalContext.current)
     val months = stats.months
     val peak = stats.peakMonth
@@ -247,7 +257,7 @@ private fun MonthBars(stats: ReadingStats.Summary, progress: () -> Float) {
     val labelStyle = MaterialTheme.typography.labelSmall.copy(color = labelColor)
     val currentLabelStyle = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurface, fontWeight = FontWeight.Bold)
     val counts = remember(months) { months.map { it.count } }
-    Box(Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description }) {
+    Box(modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description }) {
         EmbroideredMonths(
             counts = counts,
             labels = initials,
@@ -412,14 +422,18 @@ internal fun EmbroideredMonths(
     }
 }
 
-/** Разделите за пръстена (най-много [LEGEND_MAX] реда); `null` — няма нито един познат раздел. */
+/**
+ * Разделите за пръстена (най-много [LEGEND_MAX] реда); `null` — данните са бедни
+ * ([ReadingStats.sectionsInformative]: под два познати раздела или ≥ 70 % „Без раздел“).
+ */
 @Composable
 private fun rememberSlices(stats: ReadingStats.Summary): List<Slice>? {
     val dark = LocalExtendedColors.current.isDark
     val other = stringResource(R.string.reading_sections_other)
     val res = LocalResources.current
     return remember(stats.sections, dark, other, res) {
-        if (stats.sections.none { it.section != null }) return@remember null
+        // Бедни данни (почти всичко „Без раздел“ или един раздел) — без пръстена.
+        if (!ReadingStats.sectionsInformative(stats.sections)) return@remember null
         // В тъмна тема цветовете на кориците са малко изсветлени, за да се четат върху тъмния фон.
         fun tone(c: Color) = if (dark) lerp(c, Color.White, 0.22f) else c
         val all = stats.sections.map { s ->
@@ -432,13 +446,13 @@ private fun rememberSlices(stats: ReadingStats.Summary): List<Slice>? {
 
 /** Пръстен по раздели (с броя в средата) и легенда до него. */
 @Composable
-private fun SectionRing(slices: List<Slice>, total: Int, progress: () -> Float) {
+private fun SectionRing(slices: List<Slice>, total: Int, progress: () -> Float, modifier: Modifier = Modifier) {
     val summary = slices.joinToString(", ") { "${it.label} – ${it.count}" }
     val description = stringResource(R.string.reading_sections_cd, summary)
     val track = MaterialTheme.colorScheme.surfaceContainerHighest
     val segments = remember(slices) { ChartStitches.beltSegments(slices.map { it.count }) }
     Row(
-        Modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
+        modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(108.dp), contentAlignment = Alignment.Center) {
@@ -494,46 +508,63 @@ private fun SectionRing(slices: List<Slice>, total: Int, progress: () -> Float) 
     }
 }
 
-/** Три малки числа: тази година, любим автор, най-дълга поредица от месеци. */
+/**
+ * Трите числа в един ред (вместо три плочки): книги тази година, любим автор, най-дълга поредица
+ * от месеци — голямата стойност отгоре, думите под нея; тънки черти помежду. Без любим автор —
+ * две колони. Числата се броят нагоре при първата поява за сесията, едно след друго.
+ */
 @Composable
-private fun StatTiles(stats: ReadingStats.Summary) {
-    // Еднаква височина на трите плочки (по най-високата).
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        StatTile(stats.thisYear.toString(), stringResource(R.string.reading_this_year), Modifier.weight(1f))
-        StatTile(
-            stats.favouriteAuthor?.let(::shortAuthor) ?: "—",
-            stringResource(R.string.reading_favourite_author),
-            Modifier.weight(1.3f),
-            small = true,
-        )
-        StatTile(
-            pluralStringResource(R.plurals.reading_streak_months, stats.longestStreak, stats.longestStreak),
-            stringResource(R.string.reading_streak),
-            Modifier.weight(1f),
+private fun StatRow(stats: ReadingStats.Summary) {
+    val author = stats.favouriteAuthor?.let(::shortAuthor)?.takeIf { it.isNotBlank() }
+    val count = 2
+    val reveal = rememberReveal(ReadingRevealSession.numbers, ReadingReveal.numbersMs(count))
+    val stagger = ReadingReveal.NUMBER_STAGGER_MS.toFloat() / ReadingReveal.numbersMs(count)
+    val numberStyle = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold)
+    // Еднаква височина на колоните (по най-високата) — чертите са от горе до долу.
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).revealWhenVisible(reveal)) {
+        // Първата колона — подравнена с текста под нея (без отстъп отляво).
+        StatColumn(pluralStringResource(R.plurals.reading_stat_books, stats.thisYear), Modifier.weight(1f), first = true) {
+            CountingText(stats.thisYear, { ReadingReveal.staggered(reveal.progress(), 0, count, stagger) }, numberStyle) { it.toString() }
+        }
+        if (author != null) {
+            StatDivider()
+            StatColumn(stringResource(R.string.reading_favourite_author), Modifier.weight(1.4f)) {
+                // Името — също в Cormorant, по-дребно; до два реда.
+                Text(
+                    author,
+                    style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 23.sp),
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        StatDivider()
+        StatColumn(pluralStringResource(R.plurals.reading_stat_months, stats.longestStreak), Modifier.weight(1f)) {
+            CountingText(stats.longestStreak, { ReadingReveal.staggered(reveal.progress(), 1, count, stagger) }, numberStyle) { it.toString() }
+        }
+    }
+}
+
+/** Колона от реда с числата: стойността отгоре, думите отдолу; за четеца — заедно. */
+@Composable
+private fun StatColumn(label: String, modifier: Modifier = Modifier, first: Boolean = false, value: @Composable () -> Unit) {
+    Column(
+        modifier.fillMaxHeight().padding(start = if (first) 0.dp else 12.dp, end = 10.dp).semantics(mergeDescendants = true) {},
+        verticalArrangement = Arrangement.SpaceBetween,
+    ) {
+        value()
+        Text(
+            label,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 2, overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(top = 2.dp),
         )
     }
 }
 
 @Composable
-private fun StatTile(value: String, label: String, modifier: Modifier = Modifier, small: Boolean = false) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shape = MaterialTheme.shapes.medium,
-        modifier = modifier.fillMaxHeight().semantics(mergeDescendants = true) {},
-    ) {
-        Column(Modifier.heightIn(min = 68.dp).padding(horizontal = 10.dp, vertical = 10.dp), verticalArrangement = Arrangement.Center) {
-            // Стойностите — все в Cormorant (числата и името на автора); името е по-дребно.
-            val valueStyle = MaterialTheme.typography.titleLarge
-            Text(
-                value,
-                style = if (small) valueStyle.copy(fontSize = 18.sp, lineHeight = 21.sp) else valueStyle,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2, overflow = TextOverflow.Ellipsis,
-            )
-            Spacer(Modifier.height(2.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
-        }
-    }
+private fun StatDivider() {
+    VerticalDivider(Modifier.padding(vertical = 4.dp), color = MaterialTheme.colorScheme.outlineVariant)
 }
 
 /** „Вазов, Иван“ → „Иван Вазов“ (както се казва на глас); друго — както е. */
