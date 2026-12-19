@@ -8,8 +8,7 @@ at once, and flag files that shape the demo loans for the „Днес“ states 
 default = one book overdue). pixel_6 1080x2400 at 420 dpi, Bulgarian. Nothing reaches the library: „Удължи“ only in
 the devstamp demo build with the demo reader signed in; no e-mail, no join, no member-card sign-in.
 
-Screenshots: `shots/owner/phone-light/` (w35rl_36x), `shots/owner/phone-night/`, `phone-night-dark/` (w35rn_36x),
-`shots/owner/tablet*/` (w35t_36x) — full size; the other configs in `shots/hub/<config>/` (scaled). Animations are
+Screenshots: the curated owner set is in `owner/` (moved there from the parts) — full size; the other configs in `shots/hub/<config>/` (scaled). Animations are
 captured as screenshots back to back (`shots/owner/cand/<name>/` or `shots/burst-<name>-<config>/`); `ENTRANCE … STILL /
 MOVES` = the share of the screen that differs from the last shot. `ELEMENTS` lines: which elements were seen while the
 hub was scrolled from top to bottom (texts), ✓ / ✗.
@@ -29,6 +28,30 @@ hub was scrolled from top to bottom (texts), ✓ / ✗.
 - D `w35u_36x` — release 1.2.54 with guest data (bell, want list, Шевица) → 1.2.55; `w35d_26` / `w35d_36x` — devDebug
   1.2.54 with the demo reader signed in → 1.2.55: still signed in, data kept, the goal store new (no goal).
 - E — `size/apk-delta.txt`.
+
+## Results (runs 50523438071, 50531352151, 50538097799, 50541305538)
+
+| part | result |
+|---|---|
+| A crash / ANR crawl | **PASS** — 0 app FATAL / 0 app ANR in all 14 parts (phone API 26 + 36, tablet land / port, rotation, font 1.3 / 2.0, guest + signed-in demo). The only ANRs in logcat are `com.google.android.gms.persistent` (w35gn_36x), not the app. Font 2.0: the quick actions become list rows, nothing clipped. |
+| B rendering (light / dark / Нощ / Нощ dark / reduced motion / API 26) | **PASS** — ELEMENTS all ✓ for the signed-in hub in every config (run 2). „Днес“ overdue / due soon / due today / all good; „Удължи“ (demo) → „Удължено до 04.01.2027“ + confetti → all good. Slim year band on 15.10 + „Сподели годината“ → chooser; big year card in December. Goal on device: unset → 52 („29 от 52 книги“) → edit (pencil) → 6 → „Целта е постигната!“ + confetti; the restart keeps it („Браво! …“); removed → „Постави цел“. The staggered entrance runs on the first opening of the day only; reduced motion settles at once. The donut „По раздели“ is hidden in every config, as designed for the thin demo data, so the donut itself is not seen. |
+| C cold start / opening „Моето“ | **PASS** — cold start median of 20: 1.2.54 2453 → 1.2.55 2382 ms (installed), 2260 → 2238 ms (speed-profile). Opening „Моето“ (devDebug, tap → the reader's name in a dump; this method has about 1 s of noise): 1.2.54 median ≈5.3 s (4.2–6.1), 1.2.55 median ≈5.9 s (4.9–6.2). That may be about +0.5 s, so it is worth a look on a real phone. gfxinfo is about the same (software GPU: every frame janky in both builds). Openings with a cache older than 3 min look like fresh ones. |
+| D upgrade 1.2.54 → 1.2.55 | **PASS** — devDebug with the demo reader signed in (d26, d36): still signed in, Шевица kept, want list kept, bell kept (Силивистри SET, d36), the goal store is new (no goal; „Цел за 2027 / Постави цел“ in December). Release with guest data (u36): OK. The all-✗ ELEMENTS line in w35d_26 is a run-1 harness artefact: a fling opened the card screen, and the walk stopped after 1 swipe. The part's own upgraded-hub-top shows the signed-in hub. |
+| E APK size | 5,253,695 → 5,312,375 B: **+58,680 B (+57.3 KiB, +1.12 %)** — dex +48.6 KB, resources.arsc +10.2 KB. |
+| F owner screenshots | **DONE** — `owner/` below. |
+
+Possible problem (not confirmed): at the top of the hub, the harness's fast flicks (adb swipe of 40 % of the screen in 150 ms) that started on a clickable element acted as a tap. In run 1 they opened the card screen from the header card. In runs 2 and 3 they opened „Моите книги“ from the „Днес“ card in its due-soon state. Slow pull-to-refresh drags (1200 ms) never opened anything. This may only be the emulator's input timing. A quick downward flick on the header card / „Днес“ card on a real phone would settle it.
+
+### Owner set (`owner/`, full size 1080x2400 JPEG; the tablet 1600x2560)
+
+- `owner/phone-light/` (25): 01-hub-top (also the overdue „Днес“), 03-today-due-soon, 04-today-due-today, 05-today-all-good,
+  06-today-renew (snackbar + confetti), 07-now-reading, 08-quick-actions, 09-membership, 10-year-big (December),
+  11-year-band (15.10), 12-year-share, 13-reading-stats, 14-entrance-mid, 15-goal-unset, 16-goal-sheet,
+  17-goal-progress, 18-goal-reached (confetti), 18b-goal-reached-after, 19-badges, 20-badge-sheet, 21-year-ago,
+  22-next-book, 23-refresh-mid, 24-card-fly (mid-flight, animations ×5), 25-guest-hub
+- `owner/phone-night/` (6): 01-hub-top, 07-now-reading, 13-reading-stats, 17-goal-progress, 19-badges, 25-guest-hub
+- `owner/phone-night-dark/` (4): 01-hub-top, 07-now-reading, 13-reading-stats, 19-badges
+- `owner/tablet/` (landscape, 2): 01-hub-top, 07-now-reading; `owner/tablet-port/` (5): 01, 07, 13, 19, 25
 
 ## Runs and parts
 
