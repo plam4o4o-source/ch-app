@@ -99,7 +99,11 @@ class JoinEntryScreenshotTest {
         launch()
         clickTab("Моето")
         waitFor("Моето членство")
-        compose.onAllNodes(hasText("Моето членство")).onFirst().performScrollTo().performClick()
+        // Редът в „Моето“ влиза с анимация: докосване по координати по време на нея понякога не
+        // стига до реда — затова действието на самия ред, след като екранът се успокои.
+        compose.waitForIdle()
+        compose.onAllNodes(hasText("Моето членство", substring = true) and hasClickAction()).onFirst()
+            .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         waitFor("Още не си член?")
         compose.onAllNodes(hasText("Още не си член?")).onFirst().performScrollTo()
         shot("w27-join-11-guest-membership-invite")
