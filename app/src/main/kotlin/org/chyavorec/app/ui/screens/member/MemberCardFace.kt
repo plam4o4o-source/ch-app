@@ -80,30 +80,16 @@ import org.chyavorec.app.ui.components.ShevitsaStrip
 import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
-import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import org.chyavorec.app.ui.theme.MemberCardColors
 import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.data.members.MemberCard
 import java.time.LocalDate
 import java.time.Period
 import kotlin.math.roundToInt
-
-/**
- * Цветовете на членската карта на читалището: горско зелено и злато — нарочно различни от
- * мастилено-бордовата читателска карта на библиотеката. Картата е „предмет“ (като истинска) и
- * не следва палитрата; в тъмна тема фонът е малко по-тъмен, а златната рамка — по-ярка, за да се
- * отделя от тъмния екран.
- */
-internal object MemberCardColors {
-    val Forest = listOf(Color(0xFF0C2619), Color(0xFF17432D), Color(0xFF2A6146))
-    val ForestDark = listOf(Color(0xFF081C12), Color(0xFF123623), Color(0xFF214F38))
-    val Gold = Brand.Gold
-    val GoldLight = Brand.GoldLight
-    val Parchment = Brand.Parchment
-}
 
 /** Кога е станал член и колко пълни години е оттогава (по часовника на приложението). */
 internal data class MemberSince(val year: Int, val years: Int)
@@ -397,7 +383,7 @@ private fun Modifier.smoothHeight(): Modifier {
 @Composable
 private fun MemberCardFrame(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
     val dark = LocalExtendedColors.current.isDark
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(FolkTokens.RadiusCard)
     val colors = if (dark) MemberCardColors.ForestDark else MemberCardColors.Forest
     Box(
         modifier
@@ -410,8 +396,8 @@ private fun MemberCardFrame(modifier: Modifier, content: @Composable ColumnScope
     ) {
         RosetteWatermark(Modifier.matchParentSize())
         Box(
-            Modifier.matchParentSize().padding(3.dp)
-                .border(1.dp, MemberCardColors.Gold.copy(alpha = if (dark) 0.75f else 0.5f), RoundedCornerShape(17.dp)),
+            Modifier.matchParentSize().padding(FRAME_INSET)
+                .border(1.dp, MemberCardColors.Gold.copy(alpha = if (dark) 0.75f else 0.5f), RoundedCornerShape(FolkTokens.RadiusCard - FRAME_INSET)),
         )
         val density = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = density.fontScale.coerceAtMost(MAX_CARD_FONT_SCALE))) {
@@ -452,5 +438,7 @@ private fun Modifier.memberCardProportions() = layout { measurable, constraints 
 }
 
 private const val CARD_RATIO = 1.586f
+/** Златната рамка — толкова навътре от ръба на картата. */
+private val FRAME_INSET = 3.dp
 private const val MAX_CARD_FONT_SCALE = 1.3f
 private const val MIN_SINCE_YEAR = 1900

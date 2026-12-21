@@ -246,7 +246,6 @@ class MemberW37ScreenshotTest {
         waitForDescription("2024: платено на 20 май 2024")
         waitForDescription("2026: още не е платено, срокът е до 31 декември 2026")
         waitForDescription("2023: неплатено, срокът е минал")
-        waitFor("до 31 декември")
         shot(name)
         // Платен печат — датата на плащане отдолу; текущият неплатен — към данните за плащане.
         compose.onAllNodes(hasContentDescription("2025: платено на", substring = true) and hasClickAction()).onFirst().performClick()

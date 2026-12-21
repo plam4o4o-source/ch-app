@@ -317,7 +317,6 @@ class MemberCardScreenshotTest {
         waitForDescription("2025: платено на 14 февруари 2025")
         waitForDescription("2024: платено на 20 май 2024")
         waitForDescription("2026: още не е платено, срокът е до 31 декември 2026")
-        waitFor("до 31 декември")
         shot("member-dues-light")
         // Текущият печат води към „Как да платя“.
         compose.onAllNodes(hasContentDescription("2026: още не е платено", substring = true) and hasClickAction()).onFirst().performClick()

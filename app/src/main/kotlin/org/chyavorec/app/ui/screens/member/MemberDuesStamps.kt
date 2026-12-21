@@ -28,7 +28,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -48,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.StitchSpec
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Cormorant
@@ -249,10 +249,11 @@ internal fun DuesStampCircle(stamp: DuesStamp, size: Dp, modifier: Modifier = Mo
                         drawCircle(ink, r)
                         drawCircle(text.copy(alpha = 0.7f), r - 4.dp.toPx(), style = Stroke(1.dp.toPx()))
                     }
-                    StampKind.DUE -> drawCircle(
-                        ink, r - ring / 2f,
-                        style = Stroke(ring, pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))),
-                    )
+                    // Текущата година — „тропосана“ (пунктирът на бода), още не е ударена.
+                    StampKind.DUE -> {
+                        val bod = StitchSpec.Basting.stroke(this.density, DUE_STITCH_SCALE)
+                        drawCircle(ink, r - bod.width / 2f, style = bod)
+                    }
                     StampKind.OVERDUE -> {
                         drawCircle(ink.copy(alpha = 0.08f), r)
                         drawCircle(ink, r - ring / 2f, style = Stroke(ring))
@@ -284,3 +285,5 @@ internal fun DuesStampCircle(stamp: DuesStamp, size: Dp, modifier: Modifier = Mo
 private val STAMP_SIZE = 80.dp
 private val STAMP_SIZE_SMALL = 48.dp
 private const val MAX_STAMP_FONT_SCALE = 1.3f
+/** Тропосаният кръг на текущата година — малко по-едър бод от обичайния. */
+private const val DUE_STITCH_SCALE = 1.25f
