@@ -34,7 +34,8 @@ interface MessageInbox {
 
 /**
  * Съобщенията от читалището в приложението: кой е „член“ (влязъл в профила
- * си или въвел читателска карта), кои съобщения са прочетени, брой непрочетени.
+ * си, въвел читателска карта или влязъл с членската карта на читалището), кои съобщения
+ * са прочетени, брой непрочетени.
  *
  * Освен общите съобщения от сайта, при влязъл читател и сървър с възможност
  * `messages` тук идват и личните съобщения от библиотеката (id с префикс „p:“).
@@ -48,6 +49,11 @@ class MessageCenter(
     private val settings: SettingsStore,
     private val personalRepository: ReaderMessagesRepository,
     private val clock: AppClock,
+    /**
+     * Влязъл ли е член с членската карта на читалището (сесията е на телефона) — и той вижда
+     * съобщенията „само за членове“. Проверката е само на устройството, нищо не се праща.
+     */
+    private val memberSignedIn: suspend () -> Boolean = { false },
 ) : MessageInbox {
     private val _site = MutableStateFlow<List<AppMessage>>(emptyList())
     private val _personal = MutableStateFlow<List<ReaderMessage>>(emptyList())
@@ -69,7 +75,8 @@ class MessageCenter(
         if (auth.state.value is AuthState.Unknown) auth.restore()
         if (auth.state.value is AuthState.SignedIn) return true
         if (selfCard.card.value == null) selfCard.load()
-        return selfCard.card.value != null
+        if (selfCard.card.value != null) return true
+        return memberSignedIn()
     }
 
     /**
