@@ -89,6 +89,11 @@ enum class ReaderFontSize(val scale: Float) { S(0.9f), M(1f), L(1.15f), XL(1.3f)
  */
 enum class TextScale(val factor: Float) { SMALL(0.9f), STANDARD(1f), LARGE(1.15f), XLARGE(1.3f) }
 
+/** Поканата към читателя: „Член си и на читалището?“ ([SettingsStore.otherCardHintsDismissed]). */
+const val OTHER_CARD_HINT_MEMBER = "member"
+/** Поканата към члена: „Четеш и в библиотеката?“. */
+const val OTHER_CARD_HINT_READER = "reader"
+
 private const val MAX_MESSAGE_IDS = 300
 private const val MAX_PENDING_READS = 100
 private const val MAX_TOMORROW_KEYS = 60
@@ -132,6 +137,7 @@ class SettingsStore(private val context: Context) {
         val dismissedOccasion = stringPreferencesKey("dismissed_occasion")
         val notificationPermissionAsked = booleanPreferencesKey("notification_permission_asked")
         val cardTilePromptDone = booleanPreferencesKey("card_tile_prompt_done")
+        val otherCardHintDismissed = stringSetPreferencesKey("other_card_hint_dismissed")
         val catalogShelf = booleanPreferencesKey("catalog_shelf")
         val shakeSurprise = booleanPreferencesKey("shake_surprise")
         val readerFontSize = stringPreferencesKey("reader_font_size")
@@ -261,6 +267,14 @@ class SettingsStore(private val context: Context) {
     /** „Добави в бързите настройки“ под картата — отговорено в системния диалог или скрито с „×“; не се предлага отново. */
     val cardTilePromptDone: Flow<Boolean> = context.dataStore.data.map { it[Keys.cardTilePromptDone] ?: false }
     suspend fun setCardTilePromptDone(done: Boolean = true) = context.dataStore.edit { it[Keys.cardTilePromptDone] = done }
+    /**
+     * „Имаш и другата карта?“ в „Моето“ — поканите, скрити с „×“ ([OTHER_CARD_HINT_MEMBER],
+     * [OTHER_CARD_HINT_READER]). Само на телефона; не се предлагат отново.
+     */
+    val otherCardHintsDismissed: Flow<Set<String>> = context.dataStore.data.map { it[Keys.otherCardHintDismissed] ?: emptySet() }
+    suspend fun dismissOtherCardHint(kind: String) = context.dataStore.edit {
+        it[Keys.otherCardHintDismissed] = (it[Keys.otherCardHintDismissed] ?: emptySet()) + kind
+    }
     suspend fun setCatalogShelf(on: Boolean) = context.dataStore.edit { it[Keys.catalogShelf] = on }
     suspend fun setShakeSurprise(on: Boolean) = context.dataStore.edit { it[Keys.shakeSurprise] = on }
     /** Подразбиращата се стойност — само ако още не е избрана (първото ползване). */

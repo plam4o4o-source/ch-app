@@ -128,6 +128,13 @@ class MainFlowsUiTest {
         compose.onAllNodes(matcher).onFirst().performClick()
     }
 
+    /** Като [clickText], но първо превърта до бутона (бързите действия на „Моето“ са под трите врати). */
+    private fun clickScrolled(label: String) {
+        val matcher = hasText(label) and hasClickAction()
+        compose.waitUntil(10_000) { compose.onAllNodes(matcher).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(matcher).onFirst().performScrollTo().performClick()
+    }
+
     private fun waitForText(text: String, substring: Boolean = false) =
         compose.waitUntil(10_000) { compose.onAllNodes(hasText(text, substring = substring)).fetchSemanticsNodes().isNotEmpty() }
 
@@ -336,7 +343,7 @@ class MainFlowsUiTest {
         launch(useMock = false)
         // Гостът без карта няма читателските бързи действия на „Начало“ — картата е в „Моето“.
         clickTab("Моето")
-        clickText("Карта")
+        clickScrolled("Карта")
         waitForText("Дигитална карта")
         settle()
         compose.onAllNodes(hasSetTextAction()).onFirst().performTextInput("r-0042")
@@ -357,7 +364,7 @@ class MainFlowsUiTest {
         assumeTrue("демо данните съществуват само в dev flavor", BuildConfig.FLAVOR == "dev")
         launch(useMock = true)
         clickTab("Моето")
-        clickText("Карта")
+        clickScrolled("Карта")
         clickText("Вход с читателски данни")
         waitForText("Читателски номер")
         compose.onAllNodes(hasSetTextAction())[0].performTextInput("DEMO-0001")

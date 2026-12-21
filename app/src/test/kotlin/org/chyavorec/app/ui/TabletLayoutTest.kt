@@ -257,6 +257,8 @@ class TabletLayoutTest {
         launch(wantToRead = true)
         tab("Моето").performClick()
         waitFor("Известия")
+        // Гостът вижда отгоре трите врати — редовете и бързите действия са под тях.
+        compose.onAllNodes(hasText("Известия", substring = true)).onFirst().performScrollTo()
         click("Искам да прочета")
         waitFor("Под игото")
         onTab("Моето")
@@ -345,6 +347,8 @@ class TabletLayoutTest {
         launch(wantToRead = true, mode = ThemeMode.DARK)
         tab("Моето").performClick()
         waitFor("Известия")
+        // Гостът вижда отгоре трите врати — редовете и бързите действия са под тях.
+        compose.onAllNodes(hasText("Известия", substring = true)).onFirst().performScrollTo()
         click("Искам да прочета")
         waitFor("Под игото")
         shot("w27-tablet-portrait-want-to-read-dark")
