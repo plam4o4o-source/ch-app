@@ -1,4 +1,8 @@
 # Parts of the 1.2.57 check (w37c.sh); one emulator job each
 # A + E: w37l_36x (release guest + flow, light owner) w37n_36x (Нощ owner, font 2.0) w37a_26 (API 26, rotation, font 2.0)
 # w37t_36x (tablet) · B: w37u_36x · C: w37c_36x · D (APK size): the publish step
-w37l_36x w37n_36x w37a_26 w37t_36x w37u_36x w37c_36x
+# run 1 (50862017525): w37l_36x w37n_36x w37a_26 w37t_36x w37u_36x w37c_36x
+# run 2: the phone and tablet flows again — the hint for the other card is at the END of the hub (run 1 looked for
+# „Добави карта“ near the top, so no member sign-in), Home scrolled to the quick actions, the staff row found again
+# after the rotation check
+w37l_36x w37n_36x w37a_26 w37t_36x

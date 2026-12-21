@@ -21,7 +21,7 @@ W37C_PARTS=" w37l_36x w37n_36x w37a_26 w37t_36x w37u_36x w37c_36x "
 W20_PARTS="$W20_PARTS $W37C_PARTS"
 W37=$H_/w37c.py
 TILE37=org.chyavorec.app.tile.MemberCardTileService
-OWN37="01-guest-doors 02-reader-hub 03-wallet-library-front 04-wallet-centre-front 05-member-only-hub 06-member-card-face 07-member-card-qr 08-member-card-stamps 09-members-corner 10-tile-prompt 11-settings-staff 12-member-signin 13-join-form 14-home-reader 15-home-member"
+OWN37="01-guest-doors 02-reader-hub 02b-reader-hint 03-wallet-library-front 04-wallet-centre-front 05-member-only-hub 05b-member-only-hint 06-member-card-face 07-member-card-qr 08-member-card-stamps 09-members-corner 10-tile-prompt 11-settings-staff 12-member-signin 13-join-form 14-home-reader 15-home-member"
 
 oshot37() {  # $1 — name: owner (OWN_DIR set and the name in OWN37) or shots/m37/$CFG37/$1
   local d
@@ -30,13 +30,29 @@ oshot37() {  # $1 — name: owner (OWN_DIR set and the name in OWN37) or shots/m
   dump; log "SHOT $d/$1: $(texts 14 | cut -c1-360)"
 }
 seg37() { dump; python3 $W37 seg $OUT/ui.xml 2>/dev/null; }
+home_qa37() {  # $1 — label, $2 — owner shot name: Home scrolled to the quick actions → logged (+ shot)
+  leave; tab home >/dev/null; sleep 3
+  bring_up '=Читателска карта|=Членска карта|=Контакти|=За читалището' 8 >/dev/null
+  dump; log "HOME QA $CFG37 ($1): [$(grep -oE 'text="(Читателска карта|Членска карта|Контакти|За читалището|Сканирай|Искам да прочета)"' $OUT/ui.xml | tr '\n' ' ')]"
+  [ -n "${2:-}" ] && oshot37 $2
+}
+open_mcard37() {  # Home quick action „Членска карта“ → the member card screen → 0
+  leave; tab home >/dev/null; sleep 3
+  bring_up '=Членска карта' 8 || { log "HOME QA $CFG37: no „Членска карта“ quick action"; return 1; }
+  a input tap $P_FOUND; sleep 4; dump
+}
+hint37() {  # the hint for the other card at the end of the hub → logged (+ shot)
+  hub37
+  if bring_up 'Член си и на читалището|Четеш и в библиотеката' 28; then log "HINT $CFG37: [$(grep -oE 'text="(Член си и на читалището\?[^"]*|Четеш и в библиотеката\?[^"]*|Добави карта)"' $OUT/ui.xml | tr '\n' ' ')]"; [ -n "${1:-}" ] && oshot37 $1; return 0
+  else log "HINT $CFG37: no hint for the other card at the end of the hub"; return 1; fi
+}
 hub37() {  # „Моето“ from the top; whatever the flicks of hub_top opened is closed (v155: a fast flick acted as a tap)
   hub_open; dump
   if ! has 'text="(Начало|Home)"'; then log "(hub37: not on the tab root after the flicks — back: $(texts 4 | cut -c1-120))"; back 1.5; leave; tab my >/dev/null; sleep 2; dump; fi
 }
 state37() {  # one line: which state „Моето“ shows
   dump
-  echo "doors $(grep -cE 'text="(Чета в библиотеката|Член съм на читалището|Искам да стана член)"' $OUT/ui.xml); library line [$(grep -oE 'text="Читател на библиотеката · [^"]*"' $OUT/ui.xml | head -1)]; hint [$(grep -oE 'text="(Член си и на читалището\?[^"]*|Четеш и в библиотеката\?[^"]*)"' $OUT/ui.xml | head -1)]; wallet switch $(python3 $W37 seg $OUT/ui.xml 2>/dev/null); reader name $(has 'Тихомир Демо Читател' && echo yes || echo no); member name $(has 'Тихомир Демо Член' && echo yes || echo no); dues [$(grep -oE 'text="(Вносът за [0-9]+[^"]*|Платен[^"]*|Членски внос[^"]*)"' $OUT/ui.xml | head -1)]; scan $(has 'text="Сканирай карта"' && echo SHOWN || echo absent); old „Членство“ group $(has 'text="(ЧЛЕНСТВО|Членство)"' && echo PRESENT || echo gone)"
+  echo "doors $(grep -oE 'text="(Чета в библиотеката|Член съм на читалището|Искам да стана член)"' $OUT/ui.xml | wc -l); library line [$(grep -oE 'text="Читател на библиотеката · [^"]*"' $OUT/ui.xml | head -1)]; hint [$(grep -oE 'text="(Член си и на читалището\?[^"]*|Четеш и в библиотеката\?[^"]*)"' $OUT/ui.xml | head -1)]; wallet switch $(python3 $W37 seg $OUT/ui.xml 2>/dev/null); reader name $(has 'Тихомир Демо Читател' && echo yes || echo no); member name $(has 'Тихомир Демо Член' && echo yes || echo no); dues [$(grep -oE 'text="(Вносът за [0-9]+[^"]*|Платен[^"]*|Членски внос[^"]*)"' $OUT/ui.xml | head -1)]; scan $(has 'text="Сканирай карта"' && echo SHOWN || echo absent); old „Членство“ group $(has 'text="(ЧЛЕНСТВО|Членство)"' && echo PRESENT || echo gone)"
 }
 dev37() {  # $1 — apk, $2 — fresh | keep (adb install -r over the installed dev build keeps its data)
   use_pkg $DEVSTAMP_PKG
@@ -69,6 +85,8 @@ staff37() {  # Settings › „За служителите на читалище
   if [ -z "$p" ]; then log "STAFF $CFG37: the staff row NOT found at the end of Settings: $(texts 12 | cut -c1-260)"; leave; return 1; fi
   log "STAFF $CFG37: group $(has 'text="За служителите на читалището"' && echo SHOWN || echo ABSENT); row [$(grep -oE 'text="(Вход с код от администратора|Влязъл служител[^"]*)"' $OUT/ui.xml | head -1)]"
   oshot37 11-settings-staff; rchk staff-$CFG37
+  dump; p=$(xy text '=Проверка на членска карта' --maxy $((H*90/100)))
+  [ -n "$p" ] || { log "STAFF $CFG37: the row not found after the rotation check"; leave; return 1; }
   a input tap $p; sleep 3.5; verify37; hide_ime; leave
   log "S-$CFG37: $(since_fatal s-$CFG37)"
 }
@@ -100,9 +118,8 @@ member_in37() {  # the demo member sign-in (devstamp only, marker checked) → 0
   sec "M-$CFG37. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)"
   [ "$PKG" = "$DEVSTAMP_PKG" ] || { log "SAFETY: $PKG is not the dev package — no member sign-in"; return 1; }
   grep -q 'member demo' apk-devstamp-ref.txt 2>/dev/null || { log "SAFETY: apk-devstamp-ref.txt does not say „member demo“ — no member sign-in"; return 1; }
-  hub37
-  if bring_up '=Добави карта' 10; then a input tap $P_FOUND; sleep 3.5
-  elif bring_up '=Член съм на читалището' 8; then a input tap $P_FOUND; sleep 3.5
+  if hint37; then a input tap $P_FOUND; sleep 3.5
+  elif hub37; bring_up '=Член съм на читалището' 8; then a input tap $P_FOUND; sleep 3.5
   else log "MEMBER-IN $CFG37: no way to the member sign-in found: $(texts 12 | cut -c1-200)"; return 1; fi
   dump
   has 'ТЕСТОВО ДЕМО' || { log "SAFETY: no „ТЕСТОВО ДЕМО“ on the sign-in screen — nothing typed: $(texts 6 | cut -c1-200)"; back 2; return 1; }
@@ -141,11 +158,8 @@ card37() {  # Home quick action „Членска карта“ → the member c
   local p
   sec "C-$CFG37. Home quick actions; the member card screen"
   mark c-$CFG37
-  leave; tab home >/dev/null; sleep 3; dump
-  log "HOME QA $CFG37 (member): [$(grep -oE 'text="(Читателска карта|Членска карта|Контакти|За читалището|Сканирай|Искам да прочета|Каталог|Събития)"' $OUT/ui.xml | tr '\n' ' ')]"
-  oshot37 15-home-member
-  tap text '=Членска карта' >/dev/null || { log "HOME QA $CFG37: no „Членска карта“"; return 1; }
-  sleep 4; dump
+  home_qa37 member 15-home-member
+  open_mcard37 || return 1
   log "CARD $CFG37: $(texts 14 | cut -c1-330)"
   oshot37 06-member-card-face; rchk mcard-$CFG37
   if tap text '=Покажи QR кода' >/dev/null; then sleep 2.5; dump; log "CARD $CFG37 QR side: $(has 'QR код за проверка' && echo SHOWN || echo '?'); $(texts 8 | cut -c1-200)"; oshot37 07-member-card-qr; rchk mqr-$CFG37
@@ -167,11 +181,11 @@ card37() {  # Home quick action „Членска карта“ → the member c
 unpaid37() {  # the demo dues unpaid this year: the stamps and the dot in the wallet
   sec "U-$CFG37. The demo dues unpaid for this year (flag w37-unpaid)"
   dflag on w37-unpaid
-  leave; tab home >/dev/null; sleep 2; tap text '=Членска карта' >/dev/null; sleep 4
+  open_mcard37
   bring_up 'Платено|Неплатено' 10 && { log "STAMPS unpaid $CFG37: $(grep -oE 'text="(Платено|Неплатено|до [0-9.]+[^"]*)"' $OUT/ui.xml | tr '\n' ' ')"; oshot37 08b-stamps-unpaid; }
   leave; hub37; log "STATE both, unpaid $CFG37: $(state37)"; oshot37 04b-wallet-unpaid
   dflag off w37-unpaid
-  leave; tab home >/dev/null; sleep 2; tap text '=Членска карта' >/dev/null; sleep 4; leave
+  open_mcard37; leave
 }
 qs37() {  # the Quick Settings tile and the dynamic shortcut „Членска карта“
   local r
@@ -182,7 +196,7 @@ qs37() {  # the Quick Settings tile and the dynamic shortcut „Членска �
   [ "$SDK" -ge 33 ] || return 0
   a cmd statusbar add-tile $PKG/$TILE37 >/dev/null 2>&1; sleep 2
   a cmd statusbar expand-settings >/dev/null 2>&1; sleep 3; dump
-  log "QS $CFG37: tile label $(grep -c 'Членска карта' $OUT/ui.xml) node(s); [$(grep -oE '(text|content-desc)="[^"]*Членска карта[^"]*"' $OUT/ui.xml | head -2 | tr '\n' ' ')]"
+  log "QS $CFG37: tile label $(grep -oE 'Членска карта' $OUT/ui.xml | wc -l) node(s); [$(grep -oE '(text|content-desc)="[^"]*Членска карта[^"]*"' $OUT/ui.xml | head -2 | tr '\n' ' ')]"
   shot m37/$CFG37/qs-panel >/dev/null
   a cmd statusbar click-tile $PKG/$TILE37 >/dev/null 2>&1; sleep 4; dump
   log "QS $CFG37 click → front $(infront); $(texts 6 | cut -c1-200)"
@@ -193,7 +207,7 @@ font37() {  # $1 — scale: the wallet and the card screen
   sec "F-$CFG37. font_scale $1: the wallet and the member card"
   a settings put system font_scale $1; sleep 2; ft_app_restart
   hub37; log "STATE font $1: $(state37)"; shot m37/$CFG37/font$1-hub >/dev/null
-  tab home >/dev/null; sleep 2; tap text '=Членска карта' >/dev/null; sleep 4; shot m37/$CFG37/font$1-card >/dev/null; dump; log "CARD font $1: $(texts 8 | cut -c1-200)"; leave
+  open_mcard37; shot m37/$CFG37/font$1-card >/dev/null; dump; log "CARD font $1: $(texts 8 | cut -c1-200)"; leave
   a settings put system font_scale 1.0; sleep 2; ft_app_restart
 }
 flow37() {  # $1 — config (light | night | rot | tablet), [$2 — font scale to check]: guest → reader → both → member only → guest
@@ -207,9 +221,8 @@ flow37() {  # $1 — config (light | night | rot | tablet), [$2 — font scale t
   t_ok doors && doors37
   w33_signin r-$C no || log "FLOW-$C: reader sign-in FAILED"
   hub37; log "STATE reader $C: $(state37)"; oshot37 02-reader-hub; rchk reader-$C
-  leave; tab home >/dev/null; sleep 3; dump
-  log "HOME QA $C (reader): [$(grep -oE 'text="(Читателска карта|Членска карта|Контакти|За читалището|Сканирай|Искам да прочета)"' $OUT/ui.xml | tr '\n' ' ')]"
-  oshot37 14-home-reader
+  hint37 02b-reader-hint
+  home_qa37 reader 14-home-reader
   t_ok staff && staff37
   sec "FLOW-$C. adb install -r of the devstamp build (the member demo) over it — the reader stays"
   dev37 app-devstamp.apk keep
@@ -221,11 +234,10 @@ flow37() {  # $1 — config (light | night | rot | tablet), [$2 — font scale t
     [ -n "${2:-}" ] && t_ok font && font37 $2
     sec "MO-$C. Reader signed out (diary kept) → member only"
     if dv_signout keep mo-$C >/dev/null; then hub37; log "STATE member only $C: $(state37)"; oshot37 05-member-only-hub; rchk monly-$C
-      leave; tab home >/dev/null; sleep 3; dump; log "HOME QA $C (member only): [$(grep -oE 'text="(Читателска карта|Членска карта|Контакти|За читалището|Сканирай|Искам да прочета)"' $OUT/ui.xml | tr '\n' ' ')]"
+      hint37 05b-member-only-hint; home_qa37 member-only
     else log "MO-$C: the reader sign-out failed"; fi
     sec "MX-$C. Member sign-out (the card screen › „Изход от членската карта“) → guest"
-    leave; tab home >/dev/null; sleep 2
-    if tap text '=Членска карта' >/dev/null; then sleep 4
+    if open_mcard37; then
       if bring_up '=Изход от членската карта' 16; then a input tap $P_FOUND; sleep 2; dump; tap text '=Изход' >/dev/null; sleep 4
         hub37; log "STATE after the member sign-out $C: $(state37)"; oshot37 guest-again
       else log "MX-$C: no „Изход от членската карта“"; fi
@@ -266,7 +278,7 @@ part_w37t() {
   REC_HOW=emu
   sec "T0. Tablet 1600x2560 px at density 320, landscape: the flow"
   a wm size 1600x2560; a wm density 320; sleep 4; rot 1; sleep 3; dims
-  OWN_DIR=tablet; OWN37="01-guest-doors 02-reader-hub 03-wallet-library-front 04-wallet-centre-front 05-member-only-hub 06-member-card-face 11-settings-staff"
+  OWN_DIR=tablet; OWN37="01-guest-doors 02-reader-hub 02b-reader-hint 03-wallet-library-front 04-wallet-centre-front 05-member-only-hub 06-member-card-face 11-settings-staff"
   flow37 tablet
   OWN_DIR=""; rot 0; a wm size reset; a wm density reset; sleep 3; dims
   use_pkg org.chyavorec.app
