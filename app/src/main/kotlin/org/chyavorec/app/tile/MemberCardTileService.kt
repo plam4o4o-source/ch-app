@@ -2,12 +2,16 @@ package org.chyavorec.app.tile
 
 import android.annotation.SuppressLint
 import android.app.PendingIntent
+import android.app.StatusBarManager
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.navigation.LaunchIntents
@@ -77,4 +81,28 @@ object MemberCardTile {
     fun pendingIntent(context: Context): PendingIntent = PendingIntent.getActivity(
         context, REQUEST_CODE, openIntent(context), PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
+
+    /**
+     * Системният диалог „Добави плочка“ (Android 13+), като [CardTile.requestAdd]. [onAnswer] се вика
+     * при какъвто и да е отговор — предложението не се показва отново.
+     */
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    fun requestAdd(context: Context, onAnswer: () -> Unit) {
+        val bar = context.getSystemService(StatusBarManager::class.java) ?: return
+        runCatching {
+            bar.requestAddTileService(
+                ComponentName(context, MemberCardTileService::class.java),
+                context.getString(R.string.tile_member_card_label),
+                Icon.createWithResource(context, R.drawable.ic_tile_member_card),
+                ContextCompat.getMainExecutor(context),
+            ) { result ->
+                when (result) {
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED,
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED,
+                    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED,
+                    -> onAnswer()
+                }
+            }
+        }
+    }
 }

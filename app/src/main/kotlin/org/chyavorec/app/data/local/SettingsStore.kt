@@ -132,6 +132,7 @@ class SettingsStore(private val context: Context) {
         val dismissedOccasion = stringPreferencesKey("dismissed_occasion")
         val notificationPermissionAsked = booleanPreferencesKey("notification_permission_asked")
         val cardTilePromptDone = booleanPreferencesKey("card_tile_prompt_done")
+        val memberTilePromptDone = booleanPreferencesKey("member_tile_prompt_done")
         val catalogShelf = booleanPreferencesKey("catalog_shelf")
         val shakeSurprise = booleanPreferencesKey("shake_surprise")
         val readerFontSize = stringPreferencesKey("reader_font_size")
@@ -261,6 +262,9 @@ class SettingsStore(private val context: Context) {
     /** „Добави в бързите настройки“ под картата — отговорено в системния диалог или скрито с „×“; не се предлага отново. */
     val cardTilePromptDone: Flow<Boolean> = context.dataStore.data.map { it[Keys.cardTilePromptDone] ?: false }
     suspend fun setCardTilePromptDone(done: Boolean = true) = context.dataStore.edit { it[Keys.cardTilePromptDone] = done }
+    /** Предложението „Добави в бързите настройки“ за плочката на членската карта — вече отговорено. */
+    val memberTilePromptDone: Flow<Boolean> = context.dataStore.data.map { it[Keys.memberTilePromptDone] ?: false }
+    suspend fun setMemberTilePromptDone(done: Boolean = true) = context.dataStore.edit { it[Keys.memberTilePromptDone] = done }
     suspend fun setCatalogShelf(on: Boolean) = context.dataStore.edit { it[Keys.catalogShelf] = on }
     suspend fun setShakeSurprise(on: Boolean) = context.dataStore.edit { it[Keys.shakeSurprise] = on }
     /** Подразбиращата се стойност — само ако още не е избрана (първото ползване). */

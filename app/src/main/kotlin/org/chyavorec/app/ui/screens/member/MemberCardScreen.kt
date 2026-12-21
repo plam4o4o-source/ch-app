@@ -388,6 +388,7 @@ internal fun MemberCardBody(
                         color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
                     )
                 }
+                MemberTilePrompt()
                 DuesSummaryCard(card, ui.dues, onOpenDues)
                 MembersCorner(corner, onNavigate)
                 InviteFriendCard(onInvite = onInvite, onFillHere = { onNavigate(Routes.JOIN) }, modifier = Modifier.padding(top = 8.dp))
