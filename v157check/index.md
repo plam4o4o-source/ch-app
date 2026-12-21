@@ -20,6 +20,30 @@ The verify screen gets only „AB12“ (the app's own 16-character check stops i
 - C `w37c_36x` — cold start (4 rounds, 10 + 10 per build and mode); opening „Моето“ with the demo reader (6 per build).
 - D — `size/apk-delta.txt`.
 
+## Results (runs 50862017525, 50869009018, 50878311497 — re-runs only for harness fixes)
+
+How the member states were reached: the devstamp build answers every request of the member-card client inside the app
+(test-only `TestMemberDemo`, demo member „Тихомир Демо Член“, № 1). Nothing reached the real member bridge, reader bridge
+or verifier. The dummy 1 / 000000 was typed only on the sign-in screen marked „ТЕСТОВО ДЕМО“, and the verify screen got
+only „AB12“.
+
+| part | result |
+|---|---|
+| A crash crawl (API 26 + 36, light, Нощ, font 2.0, rotation, tablet) | **PASS** — 0 app FATAL / 0 app ANR in every part. All four states of „Моето“ were reached and are right: guest — 3 doors; reader only — the reader hub, „Читател на библиотеката · валидна до 31 декември 2026 г.“, the hint „Член си и на читалището? …“ at the end; both — the wallet (the „Библиотека / Читалище“ switch swaps the cards; a swipe swapped them in Нощ, API 26 and tablet, but not in light); member only — the member card on top, „Вносът за 2026 е платен“, the hint „Четеш и в библиотеката? …“ + „Добави карта“. The bottom „Членство“ group is gone everywhere; „Сканирай карта“ is absent (no verifier). The doors: member → member sign-in (2 fields), join → the form (not submitted), library → „Вход“ / „Добави читателска карта“. Settings › „ЗА СЛУЖИТЕЛИТЕ НА ЧИТАЛИЩЕТО“ › „Проверка на членска карта“ opens the verify screen; „AB12“ gets the local 16-character message (release and dev). Member card screen: face, flip to the QR („QR КОД ЗА ПРОВЕРКА“), dues stamps 2024–2026, „Добави в бързите настройки“, „За членове“ (events), „Покани приятел“ (chooser opened, nothing sent), sign-out → back to the doors. Home quick actions: reader — Читателска карта / Искам да прочета / Контакти; both — Читателска карта / Членска карта / Искам да прочета; member only — Членска карта / Контакти. Dynamic shortcut „member-card“ published; its intent opens the card. The QS tile „Членска карта · Покажи QR кода“ was added and clicked → the card. Rotation of every screen on API 26 and tablet: app kept, no crash. |
+| B upgrade 1.2.56 → 1.2.57 | **PASS** — devDebug with the demo reader: still signed in; the hub shows the reader state (library line, no doors, no „Членство“ group); the goal card „Цел за 2027“ kept; bell Силивистри SET; Шевица kept. Release guest: the 3 doors, bell SET, Шевица kept. 0 crashes. |
+| C cold start / opening Моето | **PASS** — median of 10: installed 2364 → 2354 ms, speed-profile 2478 → 2242 ms. Opening „Моето“ (devDebug, reader; median of 6): 5990 → 5764 ms. |
+| D APK size | 5,346,815 → 5,396,935 B: **+50,120 B (+48.9 KiB, +0.94 %)** — dex +39.4 KB, resources.arsc +9.3 KB. |
+| E owner screenshots | `w37l_36x/shots/owner/phone-light/` (15), `w37n_36x/shots/owner/phone-night/` (15), `w37t_36x/shots/owner/tablet/` (7, portrait). |
+
+Problems:
+- **Tablet (1600x2560 portrait, wallet with the library card in front):** the reader card in front is a short, wide strip. Almost the whole member card behind it shows above it (`tablet/03-wallet-library-front.jpg`). On the phone only a thin strip peeks. Looks like a layout issue: the front card does not take the back card's size on wide screens.
+- Possible, as in v155: a fast downward flick at the top of „Моето“ that starts on a clickable element acted as a tap. It opened „Членство в библиотеката“ from the library line 10 times and the guest sample card 4 times. This may only be emulator input timing; worth one try on a real phone.
+- The harness could not locate the peeking card behind the front one: it has no node in the accessibility tree (by design: `clearAndSetSemantics`, with the swap as a custom action). So tapping the peeking card was not tested.
+
+Not reached / not checked: „Сканирай карта“ and the verifier's signed-in screens (need a real verifier code); the
+member states against the real bridge (only the in-app demo member); member only on the tablet (the harness did not find
+the reader „Изход“ there); the tile prompt's system dialog was opened but not answered.
+
 ## Runs and parts
 
 debug/w30-check (runs in runs.txt, latest 50878311497 @ bcebaa1). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
