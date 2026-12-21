@@ -1,0 +1,4 @@
+# Parts of the 1.2.57 check (w37c.sh); one emulator job each
+# A + E: w37l_36x (release guest + flow, light owner) w37n_36x (Нощ owner, font 2.0) w37a_26 (API 26, rotation, font 2.0)
+# w37t_36x (tablet) · B: w37u_36x · C: w37c_36x · D (APK size): the publish step
+w37l_36x w37n_36x w37a_26 w37t_36x w37u_36x w37c_36x
