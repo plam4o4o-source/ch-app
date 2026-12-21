@@ -263,6 +263,8 @@ class W35HubScreenshotTest {
         waitFor("Чета в библиотеката")
         shown("Член съм на читалището")
         shown("Искам да стана член")
+        // Входът е включен (capabilities идват след миг) — бутонът „Вход“ във вратата на библиотеката.
+        compose.waitUntil(15_000) { compose.onAllNodes(hasText("Вход") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
         shown("Вход")
         shown("Искам да прочета")
         // Плочки „… · след вход“ и ред за проверката на карти вече няма.
