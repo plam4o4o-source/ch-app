@@ -865,7 +865,7 @@ private fun AppNavHost(
             }
         }
         screen(Routes.MEMBER_CARD) {
-            UnlockGate(leavePersonal) { MemberCardScreen(back, onOpenDues = { navigate(Routes.MEMBER_DUES) }) }
+            UnlockGate(leavePersonal) { MemberCardScreen(back, onOpenDues = { navigate(Routes.MEMBER_DUES) }, navigate = navigate) }
         }
         screen(Routes.MEMBER_DUES) {
             // Без вход (сесията е приключила) — назад към картата, където е входът.

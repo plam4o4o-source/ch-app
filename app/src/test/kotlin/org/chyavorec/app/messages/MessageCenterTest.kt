@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
+import org.chyavorec.app.FakeMemberBridge
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.core.FixedClock
@@ -25,8 +26,8 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * Съобщенията в приложението ([MessageCenter]): кой вижда „само за членове“ (карта или
- * вход), броят непрочетени и „прочетено“, личните съобщения само при вход — и
+ * Съобщенията в приложението ([MessageCenter]): кой вижда „само за членове“ (карта, вход или
+ * членската карта на читалището), броят непрочетени и „прочетено“, личните съобщения само при вход — и
  * „прочетено“ за тях до сървъра, с повторен опит при неуспех.
  */
 @RunWith(AndroidJUnit4::class)
@@ -77,6 +78,20 @@ class MessageCenterTest {
         // Вход — също член.
         signIn()
         assertTrue(c.messages.isMember())
+    }
+
+    /** Вход с членската карта на читалището — също член (проверка на телефона, без нищо към сайта). */
+    @Test fun memberCardSignInCountsAsMember() = runBlocking<Unit> {
+        FakeMemberBridge().install(backend)
+        assertFalse(c.messages.isMember())
+        assertTrue(c.memberCardRepository.login("7", FakeMemberBridge.PIN) is Outcome.Success)
+        assertTrue(c.messages.isMember())
+        assertEquals(listOf(forMembers, forAll), ids(c.messages.refresh(force = true)))
+        // Заявката към сайта е само за публичния файл — без данни за члена.
+        assertTrue(backend.requests.filter { it.path.orEmpty().startsWith("/data/app-messages.json") }.all { it.getHeader("Authorization") == null })
+        c.memberCardRepository.logout()
+        assertFalse(c.messages.isMember())
+        assertEquals(listOf(forAll), ids(c.messages.refresh(force = false)))
     }
 
     @Test fun unreadCountFollowsReadState() = runBlocking<Unit> {

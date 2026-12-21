@@ -1103,7 +1103,7 @@ S = {
 "channel_messages_important_desc": ("Съобщения, отбелязани от читалището като важни", "Messages the community centre marks as important"),
 "messages_title": ("Съобщения", "Messages"),
 "messages_empty": ("Няма съобщения от читалището", "No messages from the community centre"),
-"messages_members_hint": ("Някои съобщения са само за членове. Въведи читателската си карта (или влез) в „Моето“, за да ги виждаш.", "Some messages are for members only. Enter your library card (or sign in) under “My library” to see them."),
+"messages_members_hint": ("Някои съобщения са само за членове. За да ги виждаш, въведи читателската си карта или влез в „Моето“ — с профила си или с членската карта.", "Some messages are for members only. To see them, enter your library card or sign in under “My library” — with your profile or your membership card."),
 "messages_members_only": ("Само за членове", "Members only"),
 "messages_new": ("Ново", "New"),
 "messages_valid_until": ("Валидно до %1$s", "Valid until %1$s"),
@@ -1337,7 +1337,7 @@ PRIVACY_BG = """Последна актуализация: 19 декември 2
 
 Публично съдържание: новините, събитията, снимките и страниците се зареждат от сайта chyavorec.org, а библиотечният каталог — от публичния файл katalog.json на системата InvLib, хостван в GitHub (raw.githubusercontent.com и cdn.jsdelivr.net). При всяка такава заявка съответният сървър вижда IP адреса на устройството, както при посещение на обикновен уебсайт. Каталогът не съдържа лични данни на читатели. Кориците на книгите в публичния каталог се зареждат по ISBN от covers.openlibrary.org (Internet Archive) — този сървър вижда IP адреса и ISBN-а, нищо друго; ако в каталога е посочена сканирана корица, тя се зарежда от адреса, записан в каталога, и съответният сървър вижда IP адреса. И двете се изключват от „Настройки › Данни › Корици от интернет“. В личните екрани (история на четенето, заети книги, „Искам да прочета“, „За теб“, картата, както и страницата на книга, отворена от тях) корици от интернет не се зареждат никога — там кориците се рисуват на телефона.
 
-Съобщения от читалището: приложението проверява публичния файл със съобщения на chyavorec.org най-често веднъж на час (по-рядко — до веднъж на 6 часа, докато няма нови съобщения) и спира проверките, ако не е отваряно 14 дни. Съобщенията „само за членове“ се показват, ако на устройството е въведена читателска карта или след вход — тази проверка е на устройството и нищо не се изпраща към сайта. Прочетените съобщения се помнят само на устройството.
+Съобщения от читалището: приложението проверява публичния файл със съобщения на chyavorec.org най-често веднъж на час (по-рядко — до веднъж на 6 часа, докато няма нови съобщения) и спира проверките, ако не е отваряно 14 дни. Съобщенията „само за членове“ се показват, ако на устройството е въведена читателска карта, след вход или при вход с членската карта на читалището — тази проверка е на устройството и нищо не се изпраща към сайта. Прочетените съобщения се помнят само на устройството.
 
 Лични съобщения от библиотеката: след вход, ако сървърът на читалището го поддържа, библиотеката може да ти изпрати лично съобщение (напр. за запазена книга). То идва по HTTPS от сървъра на читалището, пази се шифровано на телефона и се изтрива при изход; отбелязването „прочетено“ се изпраща към същия сървър. Известието за ново лично съобщение се подготвя на телефона; когато заключеният екран е настроен да скрива чувствително съдържание, там то показва само „Имаш лично съобщение от библиотеката“, без съдържанието.
 
@@ -1411,7 +1411,7 @@ The app collects as little data as possible. It has no ads, no behavioural analy
 
 Public content: news, events, photos and pages are loaded from chyavorec.org, and the library catalogue from the public katalog.json file of the InvLib system hosted on GitHub (raw.githubusercontent.com and cdn.jsdelivr.net). Each such server sees the device’s IP address, as with any website visit. The catalogue contains no reader data. Book covers in the public catalogue are fetched by ISBN from covers.openlibrary.org (Internet Archive) — that server sees the IP address and the ISBN, nothing else; if the catalogue lists a scanned cover, it is loaded from the address given in the catalogue, and that server sees the IP address. Both are turned off in “Settings › Data › Covers from the internet”. Personal screens (reading history, borrowed books, “Want to read”, “For you”, the card, and a book’s page opened from them) never load covers from the internet — there covers are drawn on the phone.
 
-Messages from the centre: the app checks the public messages file on chyavorec.org at most once an hour (less often — down to once every 6 hours — while there are no new messages) and stops checking if it has not been opened for 14 days. Members-only messages are shown if a library card has been entered on the device or after signing in — this check happens on the device and nothing is sent to the website. Read messages are remembered only on the device.
+Messages from the centre: the app checks the public messages file on chyavorec.org at most once an hour (less often — down to once every 6 hours — while there are no new messages) and stops checking if it has not been opened for 14 days. Members-only messages are shown if a library card has been entered on the device, after signing in, or when signed in to the community centre’s membership card — this check happens on the device and nothing is sent to the website. Read messages are remembered only on the device.
 
 Personal messages from the library: after signing in, if the centre’s server supports it, the library can send you a personal message (e.g. about a reserved book). It comes over HTTPS from the centre’s server, is kept encrypted on the phone and is deleted when you sign out; marking it as read is sent to the same server. The notification for a new personal message is prepared on the phone; when the lock screen is set to hide sensitive content, it shows only “You have a personal message from the library” there, without the content.
 
@@ -2031,6 +2031,41 @@ _MEMBER_CARD_2 = {
 "verify_logout_text": ("Достъпът и ключовете ще бъдат изтрити от телефона. За нов вход е нужен кодът за проверка.", "The access and keys will be removed from this phone. You’ll need the check code to sign in again."),
 }
 S.update(_MEMBER_CARD_2)
+# Вълна 37 „member“: членската карта със свой вид (зелено и злато, розетка), обръщане към QR кода,
+# членският внос като печати по години, „За членове“ под картата и „Покани приятел“.
+_W37_MEMBER = {
+"member_card_number": ("Член № %1$s", "Member no. %1$s"),
+"member_since_year": ("Член от %1$d г.", "Member since %1$d"),
+"member_since_first_year": ("първа година", "first year"),
+"member_card_show_qr": ("Покажи QR кода", "Show QR code"),
+"member_card_show_front": ("Покажи лицето на картата", "Show the front of the card"),
+"member_card_flip_hint": ("Докосни картата, за да я обърнеш", "Tap the card to turn it over"),
+"member_card_back_title": ("QR код за проверка", "QR code for checking"),
+"member_stamp_paid": ("Платено", "Paid"),
+"member_stamp_unpaid": ("Неплатено", "Not paid"),
+"member_stamp_due": ("до %1$s", "by %1$s"),
+"member_stamp_cd_paid": ("%1$d: платено", "%1$d: paid"),
+"member_stamp_cd_paid_on": ("%1$d: платено на %2$s", "%1$d: paid on %2$s"),
+"member_stamp_cd_due": ("%1$d: още не е платено, срокът е до %2$s", "%1$d: not paid yet, the deadline is %2$s"),
+"member_stamp_cd_overdue": ("%1$d: неплатено, срокът е минал", "%1$d: not paid, the deadline has passed"),
+"member_stamp_details": ("Покажи подробности", "Show details"),
+"member_stamp_how_to_pay": ("Покажи как да платя", "Show how to pay"),
+"members_corner_title": ("За членове", "For members"),
+"members_corner_messages": ("Съобщения за членове", "Messages for members"),
+"members_corner_events": ("Предстоящи събития", "Upcoming events"),
+"members_corner_all_messages": ("Всички съобщения", "All messages"),
+"member_invite_title": ("Покани приятел да стане член", "Invite a friend to become a member"),
+"member_invite_text": ("Читалището живее с членовете си. Сподели връзката към заявлението — в съобщението няма нищо лично.", "The community centre lives through its members. Share the link to the application — there’s nothing personal in the message."),
+"member_invite_share": ("Покани приятел", "Invite a friend"),
+"member_invite_fill_here": ("Попълни заявление тук", "Fill in the application here"),
+"member_invite_share_title": ("Стани член на читалището", "Become a member of the community centre"),
+"member_invite_share_text": ("Ела в читалище „Васил Левски – 1922“ в Яворец! Заявлението за членство е тук: %1$s", "Join the community centre “Vasil Levski – 1922” in Yavorets! The membership application is here: %1$s"),
+}
+_W37_MEMBER_P = {
+"member_years": (("%1$d година", "%1$d години"), ("%1$d year", "%1$d years")),
+}
+S.update(_W37_MEMBER)
+P.update(_W37_MEMBER_P)
 
 # Вълна 37 (входове): членската карта на един допир извън „Моето“ — бързо действие на „Начало“,
 # пряк път на иконата и плочка в бързите настройки (само надписът, без име и номер); и редът за

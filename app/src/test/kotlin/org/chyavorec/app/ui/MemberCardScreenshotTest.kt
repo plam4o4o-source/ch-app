@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui
 
 import android.app.Application
+import android.content.Intent
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
@@ -47,7 +48,10 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
 import java.time.Instant
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 /**
  * Електронната членска карта на читалището: входът (и 429 с изчакването), картата с QR кода,
@@ -73,7 +77,8 @@ class MemberCardScreenshotTest {
                 "$members/v1/auth/logout" -> MockResponse().setResponseCode(204)
                 "$members/v1/me/card" -> bridge.authorized(request) { bridge.card() }
                 "$members/v1/me/dues" -> bridge.authorized(request) { bridge.dues() }
-                "/data/app-messages.json" -> MockResponse().setBody("[]")
+                // Едно съобщение „само за членове“: влезлият член го вижда в „За членове“.
+                "/data/app-messages.json" -> MockResponse().setBody(MEMBERS_MESSAGES)
                 else -> MockResponse().setResponseCode(404)
             }
         }
@@ -152,12 +157,61 @@ class MemberCardScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Обръща картата към QR кода (бутонът под нея — същото като докосване на картата). */
+    private fun flip() {
+        compose.onAllNodes(hasText("Покажи QR кода") and hasClickAction()).onFirst().performScrollTo().performClick()
+        compose.waitForIdle()
+    }
+
     private fun card(dark: Boolean = false, palette: ThemePalette? = null) {
         launch(dark = dark, palette = palette)
-        // Лицето на картата е едно описание за TalkBack; QR кодът — свое.
+        // Лицето на картата е едно описание за TalkBack; QR кодът — свое (на гърба).
         waitForDescription("Мария Петрова Иванова")
+        flip()
         waitForDescription("QR код на членската карта № 7")
         waitFor("Покажи на цял екран")
+    }
+
+    /** Лицето: зелено със злато, „Член от 2019 г. · 7 години“; под него — печатите, „За членове“ и поканата. */
+    private fun front(dark: Boolean = false, palette: ThemePalette? = null) {
+        launch(dark = dark, palette = palette)
+        waitForDescription("Член от 2019 г. · 7 години")
+        waitForDescription("2026: още не е платено")
+        waitFor("Покажи QR кода")
+    }
+
+    @Test fun frontLight() {
+        front()
+        shot("member-card-front-light")
+    }
+
+    @Test fun frontNightDark() {
+        front(dark = true, palette = ThemePalette.NIGHT)
+        shot("member-card-front-night-dark")
+    }
+
+    /** Членът (без читателски вход и карта) вижда съобщенията „само за членове“ — под картата. */
+    @Test fun membersCornerShowsMembersMessages() {
+        launch()
+        waitForDescription("Мария Петрова Иванова")
+        waitFor("Общо събрание на членовете")
+        compose.onAllNodes(hasText("ЗА ЧЛЕНОВЕ")).onFirst().performScrollTo().assertIsDisplayed()
+        compose.onAllNodes(hasText("Общо събрание на членовете")).onFirst().performScrollTo()
+        shot("member-card-corner")
+    }
+
+    /** „Покани приятел“: системното „Сподели“ с връзката към заявлението и нищо лично. */
+    @Test fun inviteSharesOnlyTheJoinLink() {
+        launch()
+        waitForDescription("Мария Петрова Иванова")
+        compose.onAllNodes(hasText("Покани приятел") and hasClickAction()).onFirst().performScrollTo().performClick()
+        val chooser = shadowOf(ApplicationProvider.getApplicationContext<Application>()).nextStartedActivity
+        assertEquals(Intent.ACTION_CHOOSER, chooser?.action)
+        @Suppress("DEPRECATION")
+        val send = chooser.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
+        val text = send?.getStringExtra(Intent.EXTRA_TEXT).orEmpty()
+        assertTrue("https://chyavorec.org/chlenstvo" in text, text)
+        assertFalse("Мария" in text || "Иванова" in text || "№ 7" in text, text)
     }
 
     @Test fun cardLight() {
@@ -192,6 +246,7 @@ class MemberCardScreenshotTest {
         launch(offline = true)
         waitForDescription("Мария Петрова Иванова")
         waitFor("последните запазени данни")
+        flip()
         waitFor("Офлайн пропуск, данни към")
         waitForDescription("QR код на членската карта № 7")
         shot("member-card-offline-pass")
@@ -202,12 +257,15 @@ class MemberCardScreenshotTest {
         bridge.passExpiresAt = "2026-12-18T09:00:00Z"
         launch(offline = true, dark = true)
         waitForDescription("Мария Петрова Иванова")
+        flip()
         waitFor("Свържете се с интернет за нов код")
         shot("member-card-offline-dark")
     }
 
     @Test fun passFullscreen() {
         launch(offline = true)
+        waitForDescription("Мария Петрова Иванова")
+        flip()
         waitFor("Офлайн пропуск, данни към")
         compose.onAllNodes(hasText("Покажи на цял екран") and hasClickAction()).onFirst().performScrollTo().performClick()
         waitFor("Членски № 7")
@@ -255,13 +313,22 @@ class MemberCardScreenshotTest {
 
     @Test fun duesLight() {
         dues()
+        // Печатите: платените години и текущата (празна, „до 31 декември“).
+        waitForDescription("2025: платено на 14 февруари 2025")
+        waitForDescription("2024: платено на 20 май 2024")
+        waitForDescription("2026: още не е платено, срокът е до 31 декември 2026")
         shot("member-dues-light")
+        // Текущият печат води към „Как да платя“.
+        compose.onAllNodes(hasContentDescription("2026: още не е платено", substring = true) and hasClickAction()).onFirst().performClick()
+        compose.waitForIdle()
+        compose.onAllNodes(hasText("BG80 BNBG", substring = true)).onFirst().assertIsDisplayed()
     }
 
     @Test fun duesDark() {
         bridge.duesStatus = "overdue"
         dues(dark = true)
         waitFor("Неплатени минали години: 2024")
+        waitForDescription("2024: неплатено, срокът е минал")
         shot("member-dues-overdue-dark")
     }
 
@@ -280,5 +347,12 @@ class MemberCardScreenshotTest {
         waitFor("QR код и членски внос")
         compose.onAllNodes(hasText("Читалището · QR код и членски внос")).onFirst().performScrollTo().assertIsDisplayed()
         shot("member-hub-tile")
+    }
+
+    private companion object {
+        const val MEMBERS_MESSAGES = """[
+          {"id":"w37-all","title":"Ново работно време","body":"От понеделник","audience":"all","createdAt":"2026-12-10T08:00:00Z"},
+          {"id":"w37-members","title":"Общо събрание на членовете","body":"В събота от 11 ч.","audience":"members","createdAt":"2026-12-12T08:00:00Z"}
+        ]"""
     }
 }

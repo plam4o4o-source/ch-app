@@ -3,21 +3,16 @@ package org.chyavorec.app.ui.screens.member
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -26,7 +21,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.InputTransformation
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -37,17 +31,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Badge
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.Fullscreen
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -55,7 +47,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -73,8 +64,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.error
@@ -103,15 +92,17 @@ import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.QrCodeView
+import org.chyavorec.app.ui.components.ReadingMaxWidth
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.StatusPill
 import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.components.waitText
+import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.Cormorant
-import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.theme.SystemBarIcons
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.app.util.Intents
 import org.chyavorec.core.AppError
 import org.chyavorec.data.members.MemberCard
 import org.chyavorec.data.members.MemberDues
@@ -122,19 +113,22 @@ internal fun memberCardViewModel(key: String = "member-card", withCard: Boolean 
 
 /**
  * „Членска карта“ — електронната членска карта на читалището (отделна от читателската карта):
- * без вход — формата (членски номер + ПИН), с вход — картата, QR кодът (подновява се сам преди да
- * изтече) и членският внос. Без връзка или с изтекъл жив код — запазеният офлайн пропуск (14 дни);
- * изтекъл ли е и той — без QR код, с молба за връзка.
+ * без вход — формата (членски номер + ПИН), с вход — картата (докосване я обръща към QR кода, който
+ * се подновява сам преди да изтече), членският внос като печати, „За членове“ и „Покани приятел“.
+ * Без връзка или с изтекъл жив код — запазеният офлайн пропуск (14 дни); изтекъл ли е и той — без
+ * QR код, с молба за връзка. [navigate] — към съобщение, събитие и заявлението за членство.
  * Целият екран е защитен (FLAG_SECURE): ПИН-ът и кодът не попадат в снимки и в „Скорошни“.
  */
 @Composable
-fun MemberCardScreen(onBack: () -> Unit, onOpenDues: () -> Unit) {
+fun MemberCardScreen(onBack: () -> Unit, onOpenDues: () -> Unit, navigate: (String) -> Unit = {}) {
     SecureScreen()
     val vm = memberCardViewModel()
     val ui by vm.ui.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var fullscreen by rememberSaveable { mutableStateOf(false) }
     var confirmLogout by rememberSaveable { mutableStateOf(false) }
+    // Страната на картата — тук, а не в тялото: оцелява и след QR кода на цял екран.
+    var showBack by rememberSaveable { mutableStateOf(false) }
     QrRenewal(ui, vm::refresh)
     val qrShown = rememberQrShown(ui)
     val passShown = !qrShown && rememberPassShown(ui)
@@ -148,10 +142,21 @@ fun MemberCardScreen(onBack: () -> Unit, onOpenDues: () -> Unit) {
             when (ui.phase) {
                 MemberPhase.LOADING -> Box(inner.fillMaxSize(), contentAlignment = Alignment.Center) { ChLoadingIndicator() }
                 MemberPhase.SIGNED_OUT -> MemberLoginForm(ui, vm.number, vm.pin, vm.numberInput, vm.pinInput, onSubmit = vm::submit, onLockEnded = vm::lockEnded, modifier = inner)
-                MemberPhase.SIGNED_IN -> MemberCardBody(
-                    ui, qrShown, passShown, onRetry = vm::refresh, onFullscreen = { fullscreen = true }, onOpenDues = onOpenDues,
-                    onLogout = { confirmLogout = true }, modifier = inner,
-                )
+                MemberPhase.SIGNED_IN -> {
+                    // „За членове“ — само при вход (съобщенията за членове са за влезлия член).
+                    val corner by membersCornerViewModel().ui.collectAsStateWithLifecycle()
+                    val inviteTitle = stringResource(R.string.member_invite_share_title)
+                    val inviteText = stringResource(R.string.member_invite_share_text, MEMBERSHIP_JOIN_URL)
+                    MemberCardBody(
+                        ui, qrShown, passShown, onRetry = vm::refresh, onFullscreen = { fullscreen = true }, onOpenDues = onOpenDues,
+                        onLogout = { confirmLogout = true }, modifier = inner,
+                        corner = corner,
+                        showBack = showBack,
+                        onToggleSide = { showBack = !showBack },
+                        onNavigate = navigate,
+                        onInvite = { Intents.share(context, inviteTitle, inviteText) },
+                    )
+                }
             }
         }
     }
@@ -161,7 +166,7 @@ fun MemberCardScreen(onBack: () -> Unit, onOpenDues: () -> Unit) {
             title = { Text(stringResource(R.string.member_logout_title)) },
             text = { Text(stringResource(R.string.member_logout_text)) },
             confirmButton = {
-                TextButton(onClick = { confirmLogout = false; fullscreen = false; vm.logout(context.applicationContext) }) {
+                TextButton(onClick = { confirmLogout = false; fullscreen = false; showBack = false; vm.logout(context.applicationContext) }) {
                     Text(stringResource(R.string.action_logout))
                 }
             },
@@ -333,7 +338,10 @@ internal fun memberErrorText(error: AppError): String = when (error) {
     else -> errorMessage(error)
 }
 
-/** Картата с вход: известие (без връзка / грешка), лицето на картата, QR кодът, вносът и изходът. */
+/**
+ * Картата с вход: известие (без връзка / грешка), картата (лице ↔ QR код), вносът като печати,
+ * „За членове“, „Покани приятел“ и изходът. На таблет — в колона с ограничена ширина.
+ */
 @Composable
 internal fun MemberCardBody(
     ui: MemberUi,
@@ -344,28 +352,53 @@ internal fun MemberCardBody(
     onOpenDues: () -> Unit,
     onLogout: () -> Unit,
     modifier: Modifier = Modifier,
+    corner: MembersCornerUi = MembersCornerUi(),
+    onNavigate: (String) -> Unit = {},
+    onInvite: () -> Unit = {},
+    showBack: Boolean = false,
+    onToggleSide: () -> Unit = {},
 ) {
     Column(
-        modifier.verticalScroll(rememberScrollState()).padding(horizontal = ScreenGutter, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp),
+        modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        MemberNotice(ui, onRetry)
-        val card = ui.card
-        if (card == null) {
-            Box(Modifier.fillMaxWidth().padding(vertical = 32.dp), contentAlignment = Alignment.Center) {
-                if (ui.refreshing) ChLoadingIndicator()
+        Column(
+            Modifier.widthIn(max = ReadingMaxWidth).fillMaxWidth().padding(horizontal = ScreenGutter, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            MemberNotice(ui, onRetry)
+            val card = ui.card
+            if (card == null) {
+                Box(Modifier.fillMaxWidth().padding(vertical = 32.dp), contentAlignment = Alignment.Center) {
+                    if (ui.refreshing) ChLoadingIndicator()
+                }
+            } else {
+                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    MemberCardFlip(
+                        card, ui, qrShown, passShown, showBack = showBack, onToggle = onToggleSide, onFullscreen = onFullscreen,
+                        modifier = Modifier.widthIn(max = MEMBER_CARD_MAX_WIDTH).fillMaxWidth(),
+                    )
+                    FilledTonalButton(onClick = onToggleSide, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(if (showBack) Icons.Outlined.Badge else Icons.Outlined.QrCode2, null)
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(if (showBack) R.string.member_card_show_front else R.string.member_card_show_qr), textAlign = TextAlign.Center)
+                    }
+                    Text(
+                        stringResource(R.string.member_card_flip_hint), style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
+                    )
+                }
+                DuesSummaryCard(card, ui.dues, onOpenDues)
+                MembersCorner(corner, onNavigate)
+                InviteFriendCard(onInvite = onInvite, onFillHere = { onNavigate(Routes.JOIN) }, modifier = Modifier.padding(top = 8.dp))
             }
-        } else {
-            MemberCardFace(card)
-            MemberQrPanel(card, ui, qrShown, passShown, onFullscreen)
-            DuesSummaryCard(card, ui.dues, onOpenDues)
+            OutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                Icon(Icons.AutoMirrored.Outlined.Logout, null)
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(R.string.member_logout))
+            }
+            PageEndMark()
         }
-        OutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.Logout, null)
-            Spacer(Modifier.width(8.dp))
-            Text(stringResource(R.string.member_logout))
-        }
-        PageEndMark()
     }
 }
 
@@ -385,66 +418,6 @@ internal fun MemberNotice(ui: MemberUi, onRetry: () -> Unit) {
 }
 
 /**
- * Лицето на членската карта — в основния цвят на палитрата (различна от мастилено-бордовата
- * читателска), със златна рамка и печата на читалището. За TalkBack — едно описание.
- */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-internal fun MemberCardFace(card: MemberCard, modifier: Modifier = Modifier) {
-    val cs = MaterialTheme.colorScheme
-    val context = LocalContext.current
-    val status = stringResource(if (card.isActive) R.string.member_status_active else R.string.member_status_inactive)
-    val duesLine = stringResource(if (card.duesPaid) R.string.member_dues_paid_for else R.string.member_dues_unpaid_for, card.duesYear)
-    val since = Formatters.date(context, card.since)?.let { stringResource(R.string.member_since, it) }
-    val organization = card.organization.ifBlank { stringResource(R.string.org_short) }
-    val description = listOfNotNull(
-        stringResource(R.string.member_card_title), organization, card.fullName,
-        stringResource(R.string.member_number, card.memberNumber), card.kindText.takeIf { it.isNotBlank() }, since, status, duesLine,
-    ).joinToString(". ")
-    Surface(
-        color = cs.primary, contentColor = cs.onPrimary, shape = MaterialTheme.shapes.large, border = FolkTokens.goldBorder(),
-        modifier = modifier.fillMaxWidth().clearAndSetSemantics { contentDescription = description },
-    ) {
-        Column(Modifier.padding(20.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Emblem(40.dp)
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.member_card_title).uppercase(), style = MaterialTheme.typography.labelSmall, color = cs.onPrimary.copy(alpha = 0.8f))
-                    Text(organization, fontFamily = Cormorant, fontSize = 18.sp, maxLines = 2)
-                }
-            }
-            Spacer(Modifier.height(20.dp))
-            Text(card.fullName, fontFamily = Cormorant, fontSize = 26.sp, lineHeight = 30.sp)
-            Text(stringResource(R.string.member_number, card.memberNumber), style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 2.dp))
-            val details = listOfNotNull(card.kindText.takeIf { it.isNotBlank() }, since).joinToString(" · ")
-            if (details.isNotEmpty()) {
-                Text(details, style = MaterialTheme.typography.bodyMedium, color = cs.onPrimary.copy(alpha = 0.85f), modifier = Modifier.padding(top = 2.dp))
-            }
-            Spacer(Modifier.height(14.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                CardFact(if (card.isActive) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, status)
-                CardFact(if (card.duesPaid) Icons.Outlined.CheckCircle else Icons.Outlined.ErrorOutline, duesLine)
-            }
-        }
-    }
-}
-
-/** Факт върху картата: икона + текст (цветът не носи смисъла сам), в цвета на картата. */
-@Composable
-private fun CardFact(icon: androidx.compose.ui.graphics.vector.ImageVector, text: String) {
-    val on = MaterialTheme.colorScheme.onPrimary
-    Row(
-        Modifier.background(on.copy(alpha = 0.14f), CircleShape).padding(horizontal = 10.dp, vertical = 5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, null, Modifier.size(16.dp), tint = on)
-        Spacer(Modifier.width(6.dp))
-        Text(text, style = MaterialTheme.typography.labelMedium, color = on)
-    }
-}
-
-/**
  * Кой код е на екрана: живият (докато е валиден), иначе офлайн пропускът (докато е валиден), иначе
  * никакъв — изтеклият не се показва (би бил отказан при проверка).
  */
@@ -456,76 +429,20 @@ internal fun shownQrPayload(ui: MemberUi, qrShown: Boolean, passShown: Boolean):
 
 /** Надписът под офлайн пропуска: „Офлайн пропуск, данни към …“. */
 @Composable
-private fun passLabel(ui: MemberUi): String? {
+internal fun passLabel(ui: MemberUi): String? {
     val pass = ui.pass ?: return null
     val context = LocalContext.current
     return stringResource(R.string.member_pass_label, Formatters.dateTime(context, java.time.Instant.ofEpochMilli(pass.savedAtMillis)))
 }
 
-/** QR кодът на бял фон (четецът го хваща във всяка тема); без валиден код — защо го няма. */
-@Composable
-internal fun MemberQrPanel(card: MemberCard, ui: MemberUi, qrShown: Boolean, passShown: Boolean, onFullscreen: () -> Unit) {
-    val payload = shownQrPayload(ui, qrShown, passShown)
-    AppCard(Modifier.fillMaxWidth()) {
-        Column(Modifier.fillMaxWidth().padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            if (payload != null) {
-                val openLabel = stringResource(R.string.member_qr_fullscreen)
-                Box(
-                    Modifier
-                        .size(232.dp)
-                        .background(Color.White, FolkTokens.SmallShape)
-                        .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onFullscreen)
-                        .padding(16.dp),
-                ) {
-                    QrCodeView(payload, stringResource(R.string.member_qr_cd, card.memberNumber), Modifier.fillMaxSize())
-                }
-                if (qrShown) {
-                    Text(
-                        stringResource(R.string.member_qr_refresh_note), style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp),
-                    )
-                } else {
-                    // Офлайн пропускът: ясно, че данните в него са към момента на получаването му.
-                    passLabel(ui)?.let {
-                        Text(it, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center, modifier = Modifier.padding(top = 10.dp))
-                    }
-                    ui.pass?.let { p ->
-                        Text(
-                            stringResource(R.string.member_pass_note, Formatters.dateTime(LocalContext.current, java.time.Instant.ofEpochMilli(p.expiresAtMillis))),
-                            style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            textAlign = TextAlign.Center, modifier = Modifier.padding(top = 4.dp),
-                        )
-                    }
-                }
-                TextButton(onClick = onFullscreen, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Icon(Icons.Outlined.Fullscreen, null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(openLabel)
-                }
-            } else if (ui.refreshing) {
-                Box(Modifier.size(232.dp), contentAlignment = Alignment.Center) { ChLoadingIndicator() }
-            } else {
-                // Без стар код: изтеклият не се показва (би бил отказан на гишето).
-                Box(
-                    Modifier.size(168.dp).border(FolkTokens.BorderWidth, MaterialTheme.colorScheme.outlineVariant, FolkTokens.SmallShape),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Outlined.QrCode2, null, Modifier.size(72.dp), tint = MaterialTheme.colorScheme.outline)
-                }
-                Text(
-                    stringResource(R.string.member_qr_offline), style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp),
-                )
-            }
-        }
-    }
-}
-
-/** Вносът накратко (от данните за вноса, иначе от картата) — води към „Членски внос“. */
+/**
+ * Вносът накратко (от данните за вноса, иначе от картата) и последните години като малки печати —
+ * води към „Членски внос“.
+ */
 @Composable
 internal fun DuesSummaryCard(card: MemberCard, dues: MemberDues?, onOpen: () -> Unit) {
     AppCard(Modifier.fillMaxWidth(), onClick = onOpen, onClickLabel = stringResource(R.string.member_dues_open)) {
-        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = if (dues == null) 16.dp else 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(stringResource(R.string.member_dues_year_title, dues?.year ?: card.duesYear), style = MaterialTheme.typography.titleMedium)
                 DuesStatusPill(if (dues?.currentYearPaid == true) "paid" else dues?.status ?: card.duesStatus)
@@ -538,6 +455,7 @@ internal fun DuesSummaryCard(card: MemberCard, dues: MemberDues?, onOpen: () -> 
             }
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null)
         }
+        if (dues != null) DuesStampsStrip(dues, Modifier.padding(start = 16.dp, end = 16.dp, bottom = 16.dp))
     }
 }
 
@@ -585,6 +503,9 @@ internal fun MemberQrFullscreen(card: MemberCard, ui: MemberUi, qrShown: Boolean
         }
     }
 }
+
+/** Най-широката членска карта (таблет, хоризонтално) — да остане с размерите на карта. */
+private val MEMBER_CARD_MAX_WIDTH = 480.dp
 
 /** Докато е в композицията: максимална яркост и без заспиване на екрана; после — както е било. */
 @Composable

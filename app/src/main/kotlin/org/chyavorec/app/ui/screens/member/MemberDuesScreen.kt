@@ -9,12 +9,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -23,9 +23,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInParent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -33,6 +39,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.BackTopBar
@@ -40,20 +47,22 @@ import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.InfoRow
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.PageEndMark
+import org.chyavorec.app.ui.components.ReadingMaxWidth
 import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.SectionLabel
+import org.chyavorec.app.ui.components.SecureScreen
+import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.Intents
 import org.chyavorec.data.members.DuesPayment
-import org.chyavorec.data.members.DuesYear
 import org.chyavorec.data.members.MemberDues
 import java.util.Locale
+import kotlin.math.roundToInt
 
 /**
  * „Членски внос“: за текущата година (сума, срок 31.12, статус), неплатените минали години,
- * „Как да платя“ (IBAN, получател, банка и основание — с копиране) и вносът по години.
+ * вносът по години като печати и „Как да платя“ (IBAN, получател, банка и основание — с копиране).
  * Без връзка — запазеното. Без вход — обратно към картата (там е входът).
  */
 @Composable
@@ -79,48 +88,59 @@ fun MemberDuesScreen(onBack: () -> Unit, onSignIn: () -> Unit) {
     }
 }
 
+/**
+ * Вносът: текущата година, печатите по години (платени, текущата и неплатените минали) и „Как да
+ * платя“. Докосване на неплатен печат превърта до данните за плащане.
+ */
 @Composable
 internal fun MemberDuesBody(ui: MemberUi, dues: MemberDues, onRetry: () -> Unit, modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    Column(
-        modifier.verticalScroll(rememberScrollState()).padding(horizontal = ScreenGutter, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        MemberNotice(ui, onRetry)
-        AppCard(Modifier.fillMaxWidth(), accent = !dues.currentYearPaid) {
-            Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    stringResource(R.string.member_dues_year_title, dues.year), style = MaterialTheme.typography.titleLarge,
-                    modifier = Modifier.semantics { heading() },
-                )
-                DuesStatusPill(if (dues.currentYearPaid) "paid" else dues.status, Modifier.padding(vertical = 4.dp))
-                InfoRow(stringResource(R.string.member_dues_amount), formatAmount(dues.amount, dues.currency, Formatters.isBulgarian(context)))
-                InfoRow(stringResource(R.string.member_dues_deadline_label), Formatters.date(context, dues.deadline) ?: dues.deadline)
-                if (dues.overdueYears.isNotEmpty()) {
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    val reduced = rememberReducedMotion()
+    // Къде започва „Как да платя“ в превъртаното съдържание (за печата на неплатена година).
+    var payTop by remember { mutableIntStateOf(0) }
+    val showPayment: () -> Unit = {
+        scope.launch { if (reduced) scroll.scrollTo(payTop) else scroll.animateScrollTo(payTop) }
+    }
+    Column(modifier.fillMaxSize().verticalScroll(scroll), horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            Modifier.widthIn(max = ReadingMaxWidth).fillMaxWidth().padding(horizontal = ScreenGutter, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            MemberNotice(ui, onRetry)
+            AppCard(Modifier.fillMaxWidth(), accent = !dues.currentYearPaid) {
+                Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        stringResource(R.string.member_dues_overdue_years, dues.overdueYears.sorted().joinToString(", ")),
-                        style = MaterialTheme.typography.bodyMedium, color = LocalExtendedColors.current.bad,
-                        modifier = Modifier.padding(top = 4.dp),
+                        stringResource(R.string.member_dues_year_title, dues.year), style = MaterialTheme.typography.titleLarge,
+                        modifier = Modifier.semantics { heading() },
                     )
-                }
-            }
-        }
-
-        SectionLabel(stringResource(R.string.member_dues_how), Modifier.padding(top = 8.dp))
-        PaymentCard(dues.payment)
-
-        if (dues.years.isNotEmpty()) {
-            SectionLabel(stringResource(R.string.member_dues_history), Modifier.padding(top = 8.dp))
-            AppCard(Modifier.fillMaxWidth()) {
-                Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                    dues.years.sortedByDescending { it.year }.forEachIndexed { i, y ->
-                        if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                        DuesYearRow(y, dues.currency)
+                    DuesStatusPill(if (dues.currentYearPaid) "paid" else dues.status, Modifier.padding(vertical = 4.dp))
+                    InfoRow(stringResource(R.string.member_dues_amount), formatAmount(dues.amount, dues.currency, Formatters.isBulgarian(context)))
+                    InfoRow(stringResource(R.string.member_dues_deadline_label), Formatters.date(context, dues.deadline) ?: dues.deadline)
+                    if (dues.overdueYears.isNotEmpty()) {
+                        Text(
+                            stringResource(R.string.member_dues_overdue_years, dues.overdueYears.sorted().joinToString(", ")),
+                            style = MaterialTheme.typography.bodyMedium, color = LocalExtendedColors.current.bad,
+                            modifier = Modifier.padding(top = 4.dp),
+                        )
                     }
                 }
             }
+
+            // Печатите по години — платените „ударени“, текущата чака, неплатените минали в червено.
+            SectionLabel(stringResource(R.string.member_dues_history), Modifier.padding(top = 8.dp))
+            AppCard(Modifier.fillMaxWidth()) {
+                DuesStampsGrid(dues, onPay = showPayment, modifier = Modifier.fillMaxWidth().padding(12.dp))
+            }
+
+            SectionLabel(
+                stringResource(R.string.member_dues_how),
+                Modifier.padding(top = 8.dp).onGloballyPositioned { payTop = it.positionInParent().y.roundToInt() },
+            )
+            PaymentCard(dues.payment)
+            PageEndMark()
         }
-        PageEndMark()
     }
 }
 
@@ -162,23 +182,6 @@ private fun CopyRow(label: String, value: String, copyValue: String = value) {
         }) {
             Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.member_copy, label))
         }
-    }
-}
-
-@Composable
-private fun DuesYearRow(y: DuesYear, currency: String) {
-    val context = LocalContext.current
-    val bg = Formatters.isBulgarian(context)
-    Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(y.year.toString(), style = MaterialTheme.typography.titleMedium)
-            val detail = listOfNotNull(
-                y.amount?.let { formatAmount(it, currency, bg) },
-                y.paidOn?.let { Formatters.shortDate(context, it) }?.let { stringResource(R.string.member_dues_paid_on, it) },
-            ).joinToString(" · ")
-            if (detail.isNotEmpty()) Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        }
-        DuesStatusPill(y.status)
     }
 }
 

@@ -376,7 +376,11 @@ class AppContainer(
         ReaderMessagesRepository(readerServices.reader, authRepository, readerCache, clock, readerDataRepository)
     }
     val messages by lazy {
-        MessageCenter(messagesRepository, authRepository, selfCardRepository, settings, readerMessagesRepository, clock)
+        MessageCenter(
+            messagesRepository, authRepository, selfCardRepository, settings, readerMessagesRepository, clock,
+            // Влязъл член на читалището (членската карта) — също „член“ за съобщенията.
+            memberSignedIn = { memberCardRepository.ensureLoaded() != null },
+        )
     }
 
     /** Самообновяване от GitHub Releases; в Google Play build-а — празно (виж [SelfUpdate]). */
