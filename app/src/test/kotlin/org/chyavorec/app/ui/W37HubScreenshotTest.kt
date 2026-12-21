@@ -159,7 +159,8 @@ class W37HubScreenshotTest {
         shown("Така ще изглежда картата ти")
         shown("Член съм на читалището")
         shown("Искам да стана член")
-        shown("Вход")
+        // Входът е включен (capabilities) — бутонът „Вход“ във вратата на библиотеката.
+        compose.waitUntil(15_000) { compose.onAllNodes(hasText("Вход") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
         // Без вход никъде — нито картите, нито превключвателят, нито поканата за другата карта.
         assertEquals(0, count("Покажи QR кода"))
         assertEquals(0, count("Член си и на читалището?"))
