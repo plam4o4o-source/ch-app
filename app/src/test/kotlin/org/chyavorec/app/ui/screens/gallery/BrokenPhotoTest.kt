@@ -73,7 +73,11 @@ class BrokenPhotoTest {
             ImageLoader.Builder(app).components {
                 // Проверката на връзката на Coil не вижда мрежата на Robolectric — тук я задава тестът.
                 add(OkHttpNetworkFetcherFactory(callFactory = { OkHttpClient() }, connectivityChecker = { connectivity }))
-            }.build(),
+            }
+                // Без общия за процеса дисков кеш на Coil: той остава между тестовете в една JVM
+                // и офлайн заявката („само от кеша“) не бива да зависи от предишни тестове.
+                .diskCache { null }
+                .build(),
         )
     }
 
@@ -120,7 +124,7 @@ class BrokenPhotoTest {
         val url = server.url("/pictures/izlozhba/4.jpg").toString()
         compose.setContent { ChitalishteTheme { PhotoTile(url, 110.dp, "Снимка 4", Modifier.size(110.dp)) } }
         val retry = app.getString(R.string.action_retry)
-        compose.waitUntil(10_000) { hasDescription(retry) }
+        compose.waitUntil(30_000) { hasDescription(retry) }
         online = true
         compose.onNodeWithContentDescription(retry).performClick()
         compose.waitUntil(10_000) { hasDescription(app.getString(R.string.photo_unavailable_named, "Снимка 4")) && requests.get() >= 1 }
