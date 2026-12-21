@@ -1,0 +1,28 @@
+STATE guest rel: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+DOOR member rel → heading [text="Електронна членска карта"]; fields 2
+DOOR join rel → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
+DOOR library rel: button [text="Вход" text="Добави читателска карта" ]
+G-rel: FATAL(any process)=0 of the app=0 ANR=0
+STAFF rel: group ABSENT; row [text="Вход с код от администратора"]
+VERIFY rel: title ABSENT; code field 0; scan button absent
+S-rel: FATAL(any process)=0 of the app=0 ANR=0
+STATE guest light: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+SHOT owner/phone-light/01-guest-doors: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text
+DOOR member light → heading [text="Електронна членска карта"]; fields 2
+SHOT owner/phone-light/12-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и без интернет." content-desc="На
+DOOR join light → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
+SHOT owner/phone-light/13-join-form: text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ ЧЛЕН" text="Безплатен достъп до библиотеката и читалнята" text="Участие в самодейните групи, клубовете и курсовете" tex
+DOOR library light: button [text="Вход" text="Добави читателска карта" ]
+G-light: FATAL(any process)=0 of the app=0 ANR=0
+LOGIN r-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
+STATE reader light: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+SHOT owner/phone-light/02-reader-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на библиотеката · валидна до 31 декември 2026 г." text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите кн
+HOME QA light (reader): []
+SHOT owner/phone-light/14-home-reader: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Тихомир" text="Ден на св. Юлиания" text="Честит имен ден на Юлиана, Юлияна, Юлиян и Юлиан!" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просроч
+STAFF light: group ABSENT; row [text="Вход с код от администратора"]
+SHOT owner/phone-light/11-settings-staff: text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола в настройките на телефона." text="ЗА СЛУЖИТЕЛИТЕ НА ЧИТАЛИЩЕТО" text="Проверка на членска карта" text="Вход с код от администратора" text="ИНФОРМАЦИЯ" text="Политика за поверителност" text="Изтриване на профила и данните" te
+VERIFY light: title SHOWN; code field 1; scan button absent
+VERIFY light wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
+S-light: FATAL(any process)=0 of the app=0 ANR=0
+MEMBER-IN light: no way to the member sign-in found: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" tex
+FLOW-light: FATAL(any process)=0 of the app=0 ANR=0

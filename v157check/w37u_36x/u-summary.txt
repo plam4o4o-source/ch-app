@@ -1,0 +1,14 @@
+PALETTE on 1.2.56: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+UPGRADE release state: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+UPGRADE bell Силивистри: SET (expected SET)
+UPGRADE palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+UPGRADE (release): FATAL(any process)=0 of the app=0 ANR=0
+LOGIN base: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="ДНЕС" text="
+PALETTE on 1.2.56: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+D1 goal: text="Цел за 2027" text="Започва на 1 януари — напредъкът ще е тук." 
+D2 state: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+D2 Моето: still SIGNED IN
+D2 goal: text="Цел за 2027" text="Започва на 1 януари — напредъкът ще е тук." 
+D3 bell Силивистри: SET (expected SET)
+D3 palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+DEV UPGRADE: FATAL(any process)=0 of the app=0 ANR=0

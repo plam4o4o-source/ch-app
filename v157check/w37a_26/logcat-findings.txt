@@ -1,0 +1,38 @@
+app pids seen: ['5218']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-21 17:58:17.464  5005  5005 I PERFCHECK: w30c
+   12-21 17:58:19.298  5187  5187 I PERFCHECK: section: W. First launch and warm-up
+   12-21 17:58:52.305  6003  6003 I PERFCHECK: section: R0. Release 1.2.57 1.2.57, guest: the doors member sign-in screen, join form, the staff row → verify
+   12-21 17:58:53.004  6041  6041 I PERFCHECK: section: G-rel. Guest „Моето“: the three doors and where they lead
+   12-21 17:58:53.026  6044  6044 I PERFCHECK: g-rel
+   12-21 17:59:17.470  6283  6283 I PERFCHECK: rot-doors-rel
+   12-21 18:00:00.388  6705  6705 I PERFCHECK: rot-msign-rel
+   12-21 18:00:45.572  7098  7098 I PERFCHECK: rot-join-rel
+   12-21 18:01:23.533  7466  7466 I PERFCHECK: section: S-rel. Settings › „За служителите на читалището“ → the verify screen one wrong code, local check
+   12-21 18:01:23.542  7469  7469 I PERFCHECK: s-rel
+   12-21 18:02:24.039  8044  8044 I PERFCHECK: rot-staff-rel
+   12-21 18:02:49.224  8254  8254 I PERFCHECK: section: FLOW-rot. devDebug 1.2.57: guest doors → the demo reader → + the demo member wallet → member only → guest
+   12-21 18:02:49.232  8257  8257 I PERFCHECK: flow-rot
+   12-21 18:03:20.076  8496  8496 I PERFCHECK: section: W. First launch and warm-up
+   12-21 18:04:44.474  1617  2590 I ActivityManager: Killing 8340:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-21 18:05:00.629  9357  9357 I PERFCHECK: section: G-rot. Guest „Моето“: the three doors and where they lead
+   12-21 18:05:00.644  9360  9360 I PERFCHECK: g-rot
+   12-21 18:05:23.944  9605  9605 I PERFCHECK: rot-doors-rot
+   12-21 18:06:07.025 10004 10004 I PERFCHECK: rot-msign-rot
+   12-21 18:06:52.382 10409 10409 I PERFCHECK: rot-join-rot
+   12-21 18:08:34.846 11482 11482 I PERFCHECK: rot-reader-rot
+   12-21 18:08:59.668 11663 11663 I PERFCHECK: section: S-rot. Settings › „За служителите на читалището“ → the verify screen one wrong code, local check
+   12-21 18:08:59.689 11666 11666 I PERFCHECK: s-rot
+   12-21 18:10:03.411 12233 12233 I PERFCHECK: rot-staff-rot
+   12-21 18:10:26.113 12406 12406 I PERFCHECK: section: FLOW-rot. adb install -r of the devstamp build the member demo over it — the reader stays
+   12-21 18:10:26.126  1617  1992 I ActivityManager: Killing 9178:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-21 18:10:53.828 12642 12642 I PERFCHECK: section: M-rot. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-21 18:12:08.245  1617  2590 I ActivityManager: Killing 12539:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-21 18:12:08.410 13298 13298 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-21 18:12:12.639 13310 13310 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.57 candidate (8a0faf28) against 1.2.56 (6fd3414f): the „Моето“ membership redesign — guest doors, reader hub, two-card wallet (demo member), member card screen, staff row in Settings, Home quick action, shortcut, QS tile; crash crawl, upgrade, cold start + opening Моето, APK size, owner screenshots; API 26/36, tablet: [v157check/index.md](v157check/index.md)
+
 1.2.56 candidate (04919c9b) against 1.2.55 (22b505eb): member card stage 2 in the hub — the „Членство“ rows, „Проверка на членска карта“ signed out + wrong codes (local check), member sign-in screen, deep link; crash crawl, upgrade, cold start, APK size, owner screenshots; API 26/36: [v156check/index.md](v156check/index.md)
 
 1.2.55 candidate (22b505eb) against 1.2.54: the „Моето“ redesign (header card, Днес, Сега чета, quick actions, Членство, year band, stats, goal, badges, year ago, next book, guest hero; light / dark / Нощ / reduced motion), crash crawl, cold start + opening Моето, upgrade, APK size, owner screenshots; API 26/36, tablet: [v155check/index.md](v155check/index.md)

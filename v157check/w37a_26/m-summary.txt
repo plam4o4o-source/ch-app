@@ -1,0 +1,21 @@
+STATE guest rel: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+DOOR member rel → heading [text="Електронна членска карта"]; fields 2
+DOOR join rel → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
+DOOR library rel: button [text="Вход" text="Добави читателска карта" ]
+G-rel: FATAL(any process)=0 of the app=0 ANR=0
+STAFF rel: group ABSENT; row [text="Вход с код от администратора"]
+VERIFY rel: title ABSENT; code field 0; scan button absent
+S-rel: FATAL(any process)=0 of the app=0 ANR=0
+STATE guest rot: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+DOOR member rot → heading [text="Електронна членска карта"]; fields 2
+DOOR join rot → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
+DOOR library rot: button [text="Вход" text="Добави читателска карта" ]
+G-rot: FATAL(any process)=0 of the app=0 ANR=0
+LOGIN r-rot: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
+STATE reader rot: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+HOME QA rot (reader): []
+STAFF rot: group ABSENT; row [text="Вход с код от администратора"]
+VERIFY rot: title SHOWN; code field 0; scan button absent
+S-rot: FATAL(any process)=0 of the app=0 ANR=0
+MEMBER-IN rot: no way to the member sign-in found: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" tex
+FLOW-rot: FATAL(any process)=0 of the app=0 ANR=0

@@ -1,0 +1,49 @@
+app pids seen: ['12781']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 6
+   skipped-frames events=6 max=68 total=291
+   12-21 18:17:31.846 12781 12781 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-21 18:17:35.406 12781 12781 I Choreographer: Skipped 68 frames!  The application may be doing too much work on its main thread.
+   12-21 18:17:36.873 12781 12781 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+   12-21 18:17:37.535 12781 12781 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-21 18:17:41.634 12781 12781 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-21 18:18:15.527 12781 12781 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+== Davey: 16
+   davey events=16 max=1444ms median=940ms
+   12-21 18:17:34.779 12781 12818 I HWUI    : Davey! duration=1144ms; Flags=0, FrameTimelineVsyncId=96195, IntendedVsync=1262052768715, Vsync=1262386102035, InputEventId=0, HandleInputStart=1262395310060, AnimationStart=1262395311001, PerformT
+   12-21 18:17:35.428 12781 12818 I HWUI    : Davey! duration=1090ms; Flags=0, FrameTimelineVsyncId=96289, IntendedVsync=1262402768701, Vsync=1262469435365, InputEventId=0, HandleInputStart=1262469721930, AnimationStart=1262469722722, PerformT
+   12-21 18:17:35.690 12781 12818 I HWUI    : Davey! duration=1231ms; Flags=0, FrameTimelineVsyncId=96460, IntendedVsync=1262936102013, Vsync=1264069435301, InputEventId=0, HandleInputStart=1264082116492, AnimationStart=1264082117113, PerformT
+   12-21 18:17:37.556 12781 12818 I HWUI    : Davey! duration=1213ms; Flags=0, FrameTimelineVsyncId=96520, IntendedVsync=1264119435299, Vsync=1264169435297, InputEventId=0, HandleInputStart=1264175991260, AnimationStart=1264175991560, PerformT
+   12-21 18:17:37.590 12781 12818 I HWUI    : Davey! duration=965ms; Flags=0, FrameTimelineVsyncId=96572, IntendedVsync=1264186101963, Vsync=1264469435285, InputEventId=0, HandleInputStart=1264484495905, AnimationStart=1264484496496, PerformTr
+   12-21 18:17:38.085 12781 12818 I HWUI    : Davey! duration=1444ms; Flags=0, FrameTimelineVsyncId=96624, IntendedVsync=1264486101951, Vsync=1265536101909, InputEventId=0, HandleInputStart=1265552137802, AnimationStart=1265552138573, PerformT
+   12-21 18:17:38.222 12781 12818 I HWUI    : Davey! duration=1043ms; Flags=0, FrameTimelineVsyncId=96687, IntendedVsync=1265552768575, Vsync=1266202768549, InputEventId=0, HandleInputStart=1266213571713, AnimationStart=1266213572454, PerformT
+   12-21 18:17:41.745 12781 12818 I HWUI    : Davey! duration=779ms; Flags=0, FrameTimelineVsyncId=96903, IntendedVsync=1269519435083, Vsync=1269519435083, InputEventId=-492130057, HandleInputStart=1269520623687, AnimationStart=1269520624258, 
+   12-21 18:17:42.027 12781 12818 I HWUI    : Davey! duration=911ms; Flags=0, FrameTimelineVsyncId=96925, IntendedVsync=1269652768411, Vsync=1270302768385, InputEventId=0, HandleInputStart=1270309280416, AnimationStart=1270309281127, PerformTr
+   12-21 18:17:43.183 12781 12818 I HWUI    : Davey! duration=916ms; Flags=0, FrameTimelineVsyncId=97036, IntendedVsync=1270552768375, Vsync=1270986101691, InputEventId=0, HandleInputStart=1270999525767, AnimationStart=1270999526529, PerformTr
+   12-21 18:17:43.900 12781 12889 I HWUI    : Davey! duration=777ms; Flags=0, FrameTimelineVsyncId=97145, IntendedVsync=1271569435001, Vsync=1271902768321, InputEventId=0, HandleInputStart=1271908391728, AnimationStart=1271908392499, PerformTr
+   12-21 18:17:45.765 12781 12821 I HWUI    : Davey! duration=810ms; Flags=0, FrameTimelineVsyncId=97311, IntendedVsync=1273502768257, Vsync=1273919434907, InputEventId=0, HandleInputStart=1273929131503, AnimationStart=1273929132054, PerformTr
+== NativeLink: 1
+   12-21 18:17:45.514 12781 12894 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-21 17:58:25.211  3844  3844 I PERFCHECK: w30c
+   12-21 17:58:26.032  3878  3878 I PERFCHECK: section: T0. Tablet 1600x2560 px at density 320, landscape: the flow
+   12-21 17:58:38.682  4067  4067 I PERFCHECK: section: FLOW-tablet. devDebug 1.2.57: guest doors → the demo reader → + the demo member wallet → member only → guest
+   12-21 17:58:38.761  4070  4070 I PERFCHECK: flow-tablet
+   12-21 17:59:54.681  5126  5126 I PERFCHECK: section: W. First launch and warm-up
+   12-21 18:02:04.875  6534  6534 I PERFCHECK: section: G-tablet. Guest „Моето“: the three doors and where they lead
+   12-21 18:02:04.892  6537  6537 I PERFCHECK: g-tablet
+   12-21 18:06:36.778  8506  8506 I PERFCHECK: section: S-tablet. Settings › „За служителите на читалището“ → the verify screen one wrong code, local check
+   12-21 18:06:36.802  8509  8509 I PERFCHECK: s-tablet
+   12-21 18:08:34.464  9312  9312 I PERFCHECK: section: FLOW-tablet. adb install -r of the devstamp build the member demo over it — the reader stays
+   12-21 18:09:17.786  9611  9611 I PERFCHECK: section: M-tablet. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-21 18:11:04.880 10241 10241 I PERFCHECK: section: W-tablet. The wallet reader + member: „Библиотека / Читалище“, swipe, the peeking card
+   12-21 18:11:04.901 10244 10244 I PERFCHECK: w-tablet
+   12-21 18:12:03.335 10652 10652 I PERFCHECK: section: C-tablet. Home quick actions; the member card screen
+   12-21 18:12:03.356 10655 10655 I PERFCHECK: c-tablet
+   12-21 18:14:46.000 11706 11706 I PERFCHECK: section: Q-tablet. Dynamic shortcut and Quick Settings tile „Членска карта“
+   12-21 18:15:17.185 11897 11897 I PERFCHECK: section: MO-tablet. Reader signed out diary kept → member only
+   12-21 18:15:55.438 12174 12174 I PERFCHECK: section: MX-tablet. Member sign-out the card screen › „Изход от членската карта“ → guest
+   12-21 18:17:21.456 12737 12737 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-21 18:17:29.865 12772 12772 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
