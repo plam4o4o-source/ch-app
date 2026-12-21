@@ -46,11 +46,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -81,7 +88,7 @@ import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
 import kotlin.math.abs
-import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /*
@@ -93,6 +100,9 @@ import kotlin.math.roundToInt
 
 /** Колко се подава задната карта над предната. */
 private val WalletPeek = 22.dp
+
+/** За тестовете: самият портфейл (двете карти). */
+internal const val WALLET_TAG = "my-wallet"
 
 /** Задната карта е малко по-малка (мащабът спрямо горния ѝ ръб). */
 private const val BACK_SCALE = 0.94f
@@ -112,8 +122,9 @@ private const val DRAG_TILT = 5f
  * задната не е достъпна за TalkBack — превключването е в [WalletSwitch] и в действието „Покажи
  * другата карта“ на предната). [onSwap] разменя картите (изборът се пази в „Моето“).
  *
- * Височината следва предната карта; задната е подравнена отгоре и се подава поне с [WalletPeek]
- * (по-висока задна карта се подава повече, но никога не стърчи под предната).
+ * Височината следва предната карта; задната е подравнена отгоре и се подава точно с [WalletPeek].
+ * По-висока задна карта (членската на широк екран — тя пази пропорциите на карта, а читателската
+ * е ниска и широка) се отрязва отдолу там, където я покрива предната, за да не надвисва над нея.
  */
 @Composable
 internal fun CardWallet(
@@ -164,6 +175,7 @@ internal fun CardWallet(
         contents = listOf(librarySlot, memberSlot),
         modifier = modifier
             .fillMaxWidth()
+            .testTag(WALLET_TAG)
             .draggable(
                 rememberDraggableState { delta -> dragX += delta },
                 Orientation.Horizontal,
@@ -187,8 +199,11 @@ internal fun CardWallet(
         val mem = memM.first().measure(fixed)
         val p = progress
         // Височината с библиотеката отпред (0) и с читалището отпред (1).
-        val h0 = max(lib.height + peek, (mem.height * BACK_SCALE).roundToInt())
-        val h1 = max(mem.height + peek, (lib.height * BACK_SCALE).roundToInt())
+        val h0 = lib.height + peek
+        val h1 = mem.height + peek
+        // Докъде се вижда всяка карта (в нейните координати): задната — до дъното на предната.
+        val libLimit = lerpInt(lib.height, min(lib.height, (h1 / BACK_SCALE).roundToInt()), p)
+        val memLimit = lerpInt(min(mem.height, (h0 / BACK_SCALE).roundToInt()), mem.height, p)
         layout(w, lerpInt(h0, h1, p)) {
             // Картата, която отива назад, излиза встрани в средата на пътя си.
             val away = 4f * p * (1f - p) * direction * bump
@@ -197,6 +212,10 @@ internal fun CardWallet(
                 scaleX = s
                 scaleY = s
                 transformOrigin = TransformOrigin(0.5f, 0f)
+                if (libLimit < lib.height) {
+                    clip = true
+                    shape = CutBelow(libLimit.toFloat())
+                }
                 val dragged = if (!draggedMember) dragX else 0f
                 translationX = dragged + if (memberFront) away else 0f
                 rotationZ = if (w > 0) dragged / w * DRAG_TILT else 0f
@@ -206,12 +225,22 @@ internal fun CardWallet(
                 scaleX = s
                 scaleY = s
                 transformOrigin = TransformOrigin(0.5f, 0f)
+                if (memLimit < mem.height) {
+                    clip = true
+                    shape = CutBelow(memLimit.toFloat())
+                }
                 val dragged = if (draggedMember) dragX else 0f
                 translationX = dragged + if (!memberFront) away else 0f
                 rotationZ = if (w > 0) dragged / w * DRAG_TILT else 0f
             }
         }
     }
+}
+
+/** Отрязва слоя под [bottom] (сянката встрани и отгоре остава). */
+private class CutBelow(private val bottom: Float) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
+        Outline.Rectangle(Rect(-size.width, -size.height, size.width * 2f, bottom))
 }
 
 private fun lerpInt(a: Int, b: Int, t: Float): Int = (a + (b - a) * t).roundToInt()

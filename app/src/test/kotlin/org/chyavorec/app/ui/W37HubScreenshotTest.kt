@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -28,6 +29,7 @@ import org.chyavorec.app.FakeMemberBridge
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.data.local.AppSettings
+import org.chyavorec.app.ui.screens.my.WALLET_TAG
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
@@ -259,6 +261,18 @@ class W37HubScreenshotTest {
         waitFor("Срокът наближава")
         shown("Библиотека")
         shown("Читалище")
+        // На широк екран членската карта (с пропорциите на карта) е по-висока от ниската и широка
+        // читателска — отзад тя се подава само с тясна ивица, не надвисва над предната.
+        val front = SemanticsMatcher("има „Покажи другата карта“") { node ->
+            node.config.getOrNull(SemanticsActions.CustomActions).orEmpty().any { it.label == "Покажи другата карта" }
+        }
+        compose.waitForIdle()
+        val wallet = compose.onAllNodes(hasTestTag(WALLET_TAG)).fetchSemanticsNodes().single().boundsInRoot
+        val card = compose.onAllNodes(front).fetchSemanticsNodes().single().boundsInRoot
+        val density = compose.onRoot().fetchSemanticsNode().layoutInfo.density.density
+        val peekDp = (card.top - wallet.top) / density
+        assertTrue(peekDp in 10f..30f, "задната карта се подава с $peekDp dp")
+        assertTrue(kotlin.math.abs(wallet.bottom - card.bottom) / density < 2f, "портфейлът свършва с предната карта")
         shot("w37-hub-07-wallet-tablet")
     }
 
