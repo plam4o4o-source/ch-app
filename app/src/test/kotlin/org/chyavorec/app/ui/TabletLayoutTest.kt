@@ -257,6 +257,8 @@ class TabletLayoutTest {
         launch(wantToRead = true)
         tab("Моето").performClick()
         waitFor("Известия")
+        // Гостът вижда отгоре трите врати — редовете и бързите действия са под тях.
+        compose.onAllNodes(hasText("Известия", substring = true)).onFirst().performScrollTo()
         click("Искам да прочета")
         waitFor("Под игото")
         onTab("Моето")
@@ -287,6 +289,7 @@ class TabletLayoutTest {
         launch(deepLink = DeepLinks.WANT_TO_READ, wantToRead = true)
         waitFor("Под игото")
         onTab("Моето")
+        compose.onAllNodes(hasText("Известия", substring = true)).onFirst().performScrollTo()
         shown("Известия")
         shown("Под игото")
     }
@@ -345,6 +348,8 @@ class TabletLayoutTest {
         launch(wantToRead = true, mode = ThemeMode.DARK)
         tab("Моето").performClick()
         waitFor("Известия")
+        // Гостът вижда отгоре трите врати — редовете и бързите действия са под тях.
+        compose.onAllNodes(hasText("Известия", substring = true)).onFirst().performScrollTo()
         click("Искам да прочета")
         waitFor("Под игото")
         shot("w27-tablet-portrait-want-to-read-dark")
@@ -530,6 +535,8 @@ class TabletLayoutTest {
         waitFor("Известия")
         shown("Избери раздел вляво")
         shot("w23-tablet-my-placeholder")
+        // Редът е под трите врати на госта — първо се превърта до него.
+        compose.onAllNodes(hasText("Известия", substring = true)).onFirst().performScrollTo()
         click("Известия")
         waitFor("Съобщения, изпратени от читалището")
         onTab("Моето")

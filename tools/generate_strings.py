@@ -671,7 +671,7 @@ S = {
 "notif_want_available": ("„%1$s“ вече е на рафта", "“%1$s” is now on the shelf"),
 "notif_want_available_text": ("От списъка ти „Искам да прочета“ · по последния каталог на библиотеката", "From your “Want to read” list · according to the library’s latest catalogue"),
 "notif_public_want": ("Книга от списъка ти е на рафта", "A book from your list is on the shelf"),
-"my_membership": ("Моето членство", "My membership"),
+"my_membership": ("Членство в библиотеката", "Library membership"),
 "my_membership_desc": ("Статус и валидност", "Status and validity"),
 "my_profile": ("Моят профил", "My profile"),
 "my_profile_desc": ("Читателски данни", "Reader details"),
@@ -2083,6 +2083,35 @@ _W37_ENTRY = {
 "settings_staff_verify_in": ("Влязъл служител · Сканирай карта", "Staff signed in · Scan a card"),
 }
 S.update(_W37_ENTRY)
+# Вълна 37 „hub“: „Моето“ според това кой е човекът — читател на библиотеката, член на читалището,
+# и двете (картите като в портфейл) или никое (трите врати); редът за вноса, „Сканирай карта“ за
+# служителите и поканата за другата карта.
+_W37_HUB = {
+"hub37_library": ("Библиотека", "Library"),
+"hub37_centre": ("Читалище", "Community centre"),
+"hub37_wallet_switch": ("Покажи другата карта", "Show the other card"),
+"hub37_wallet_front": ("Отпред: %1$s", "In front: %1$s"),
+"hub37_library_valid_until": ("Читател на библиотеката · валидна до %1$s", "Library reader · valid until %1$s"),
+"hub37_library_status": ("Читател на библиотеката · статус и валидност", "Library reader · status and validity"),
+"hub37_dues_until": ("Вносът за %1$d — до %2$s", "Dues for %1$d — by %2$s"),
+"hub37_show_qr": ("Покажи QR кода", "Show the QR code"),
+"hub37_member_card_desc": ("Данните на картата и изход", "Card details and sign-out"),
+"hub37_dues_desc": ("Сума, срок и как да платиш", "Amount, deadline and how to pay"),
+"hub37_member_loading": ("Зареждаме членската карта…", "Loading your membership card…"),
+"hub37_scan_title": ("Сканирай карта", "Scan a card"),
+"hub37_scan_desc": ("Проверка на членска карта на читалището", "Check a community centre membership card"),
+"hub37_door_library_title": ("Чета в библиотеката", "I read at the library"),
+"hub37_door_library_desc": ("Читателската карта, сроковете и удължаване", "Your library card, due dates and renewals"),
+"hub37_door_member_title": ("Член съм на читалището", "I’m a member of the community centre"),
+"hub37_door_member_desc": ("Членската карта с QR код и членският внос", "Your membership card with QR code, and dues"),
+"hub37_door_join_title": ("Искам да стана член", "I want to become a member"),
+"hub37_door_join_desc": ("Танци, песни, клубове — заявление за членство", "Dance, song, clubs — apply for membership"),
+"hub37_hint_member": ("Член си и на читалището? Добави членската си карта", "Also a member of the community centre? Add your membership card"),
+"hub37_hint_reader": ("Четеш и в библиотеката? Влез с читателската си карта", "Do you also read at the library? Sign in with your library card"),
+"hub37_hint_add_card": ("Добави карта", "Add card"),
+"hub37_hint_dismiss": ("Скрий поканата", "Hide this suggestion"),
+}
+S.update(_W37_HUB)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

@@ -134,16 +134,18 @@ class MyGuestScreenshotTest {
 
     // ── Гост ──────────────────────────────────────────────────────────────
 
-    /** Вълна 35: вместо плочки „… · след вход“ — примерната карта, трите ползи и един „Вход“. */
+    /** Вълна 37: гостът вижда трите врати — библиотеката (примерната карта и „Вход“), члена на читалището и заявлението. */
     @Test fun guestHubInvitesToSignIn() {
         launch()
         clickTab("Моето")
         waitFor("Така ще изглежда картата ти")
-        waitFor("Твоята читателска карта — в телефона")
-        shown("Напомняне, преди да изтече срокът")
+        waitFor("Чета в библиотеката")
+        shown("Член съм на читалището")
         assertEquals(0, count("след вход"))
-        compose.onAllNodes(hasText("Моето членство")).onFirst().performScrollTo()
-        shown("Библиотеката · статус и валидност")
+        // Отделният ред „Моето членство“ и групата „Членство“ ги няма вече.
+        assertEquals(0, count("Моето членство"))
+        compose.onAllNodes(hasText("Искам да стана член")).onFirst().performScrollTo()
+        shown("Искам да стана член")
         shot("w26-my-01-guest-hub")
     }
 
@@ -157,12 +159,15 @@ class MyGuestScreenshotTest {
         shot("w26-my-02-guest-loans")
     }
 
+    /** Членството в библиотеката е при читателската карта (въведена без вход): редът под нея води към поканата. */
     @Test fun guestMembershipIsAnInvitation() {
+        runBlocking { assertTrue(container.selfCardRepository.save("R-0042", "")) }
         launch()
         clickTab("Моето")
-        waitFor("Моето членство")
-        compose.onAllNodes(hasText("Моето членство")).onFirst().performScrollTo().performClick()
+        waitFor("Читател на библиотеката")
+        compose.onAllNodes(hasText("Читател на библиотеката", substring = true)).onFirst().performScrollTo().performClick()
         waitFor("Влез, за да видиш членството си")
+        shown("Членство в библиотеката")
         shown("QR код")
         assertEquals(0, count("Сесията е изтекла"))
         shot("w26-my-03-guest-membership")

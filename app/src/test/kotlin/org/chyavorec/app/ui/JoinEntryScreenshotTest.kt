@@ -36,8 +36,8 @@ import java.io.File
 import java.time.Instant
 
 /**
- * Откъде се стига до „Стани член“: поканата в „Моето членство“ за гост и плочката в „Още“, и
- * адресът chyavorec.org/chlenstvo. Цялото приложение с моста на [TestBackend] (без вход).
+ * Откъде се стига до „Стани член“: вратата „Искам да стана член“ в „Моето“ за гост, плочката в
+ * „Още“ и адресът chyavorec.org/chlenstvo. Цялото приложение с моста на [TestBackend] (без вход).
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -95,20 +95,17 @@ class JoinEntryScreenshotTest {
         compose.onAllNodes(m).onFirst().performClick()
     }
 
+    /** Вълна 37: гостът в „Моето“ — третата врата „Искам да стана член“ отваря заявлението. */
     @Test fun guestMembershipInvitesToJoin() {
         launch()
         clickTab("Моето")
-        waitFor("Моето членство")
-        // Редът в „Моето“ влиза с анимация: докосване по координати по време на нея понякога не
-        // стига до реда — затова действието на самия ред, след като екранът се успокои.
+        waitFor("Искам да стана член")
+        // Вратите влизат с анимация: докосване по координати по време на нея понякога не стига до
+        // картата — затова действието на самата врата, след като екранът се успокои.
         compose.waitForIdle()
-        compose.onAllNodes(hasText("Моето членство", substring = true) and hasClickAction()).onFirst()
-            .performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
-        waitFor("Още не си член?")
-        compose.onAllNodes(hasText("Още не си член?")).onFirst().performScrollTo()
-        shot("w27-join-11-guest-membership-invite")
-        // Действието на бутона (не докосване по координати — под него може да е лента на системата).
-        compose.onAllNodes(hasText("Стани член") and hasClickAction()).onFirst().performScrollTo()
+        compose.onAllNodes(hasText("Искам да стана член", substring = true) and hasClickAction()).onFirst().performScrollTo()
+        shot("w37-join-11-guest-join-door")
+        compose.onAllNodes(hasText("Искам да стана член", substring = true) and hasClickAction()).onFirst()
             .performSemanticsAction(SemanticsActions.OnClick)
         waitFor("Изпрати заявлението")
         waitFor("Име, презиме и фамилия")

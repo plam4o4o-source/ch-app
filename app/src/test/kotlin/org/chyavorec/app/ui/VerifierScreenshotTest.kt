@@ -52,7 +52,7 @@ import kotlin.test.assertIs
 
 /**
  * „Проверка на членска карта“ (служители): входът с кода (и 429), „Валидна карта“ онлайн и без
- * интернет (с ключовете на телефона), „Невалидна“, изтеклите ключове и плочката в „Моето“ — в светла
+ * интернет (с ключовете на телефона), „Невалидна“, изтеклите ключове и „Сканирай карта“ в „Моето“ — в светла
  * и тъмна тема и в палитрата „Нощ“. Мостът и скенерът са фалшиви. Снимки member-verify-*.png.
  */
 @RunWith(AndroidJUnit4::class)
@@ -201,14 +201,29 @@ class VerifierScreenshotTest {
         shot("member-verify-keys-expired")
     }
 
-    /** „Моето“ › „Читалището“: плочката „Проверка на членска карта“ до „Членска карта“. */
+    /** „Моето“ (вълна 37): за проверяващия — „Сканирай карта“ най-горе; води към проверката. */
     @Test fun hubTile() {
+        launch(deepLink = null)
+        val my = hasText("Моето") and isSelectable()
+        compose.waitUntil(10_000) { compose.onAllNodes(my).fetchSemanticsNodes().isNotEmpty() }
+        compose.onAllNodes(my).onFirst().performClick()
+        waitFor("Сканирай карта")
+        compose.onAllNodes(hasText("Сканирай карта")).onFirst().assertIsDisplayed()
+        // Редът „Проверка на членска карта“ в „Моето“ го няма вече (за никого).
+        kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Проверка на членска карта")).fetchSemanticsNodes().size)
+        shot("member-verify-hub-tile")
+        compose.onAllNodes(hasText("Сканирай карта", substring = true) and hasClickAction()).onFirst().performClick()
+        waitFor("Проверяващ: Секретар")
+    }
+
+    /** Без вход за проверка в „Моето“ няма нищо за нея. */
+    @Test fun hubWithoutVerifierHasNoScanButton() {
         launch(deepLink = null, signedIn = false)
         val my = hasText("Моето") and isSelectable()
         compose.waitUntil(10_000) { compose.onAllNodes(my).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(my).onFirst().performClick()
-        waitFor("За служители — вход с код")
-        compose.onAllNodes(hasText("За служители — вход с код")).onFirst().performScrollTo().assertIsDisplayed()
-        shot("member-verify-hub-tile")
+        waitFor("Член съм на читалището")
+        kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Сканирай карта")).fetchSemanticsNodes().size)
+        kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Проверка на членска карта")).fetchSemanticsNodes().size)
     }
 }

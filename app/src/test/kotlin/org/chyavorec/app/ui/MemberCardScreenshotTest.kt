@@ -56,7 +56,7 @@ import kotlin.test.assertTrue
 /**
  * Електронната членска карта на читалището: входът (и 429 с изчакването), картата с QR кода,
  * QR кодът на цял екран, без връзка (запазената карта без код), „Членски внос“ с „Как да платя“
- * и плочката в „Моето“ — в светла и тъмна тема и в палитрата „Нощ“. Мостът е фалшив
+ * и членската част на „Моето“ — в светла и тъмна тема и в палитрата „Нощ“. Мостът е фалшив
  * ([FakeMemberBridge]). Снимки member-*.png.
  */
 @RunWith(AndroidJUnit4::class)
@@ -338,14 +338,20 @@ class MemberCardScreenshotTest {
         shot("member-dues-paid-night-light")
     }
 
-    /** „Моето“: редът „Членска карта“ в „Членство“ — до членството в библиотеката, с отделен вход. */
+    /**
+     * „Моето“ само за член на читалището (вълна 37): членската карта отгоре, вносът, „Покажи QR кода“ и
+     * „Членски внос“ — без книгите на библиотеката и без отделната група „Членство“.
+     */
     @Test fun hubTile() {
         launch(deepLink = null)
         val my = hasText("Моето") and isSelectable()
         compose.waitUntil(10_000) { compose.onAllNodes(my).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(my).onFirst().performClick()
-        waitFor("QR код и членски внос")
-        compose.onAllNodes(hasText("Читалището · QR код и членски внос")).onFirst().performScrollTo().assertIsDisplayed()
+        waitFor("Покажи QR кода")
+        waitForDescription("Мария Петрова Иванова")
+        waitFor("Вносът за 2026 — до 31 декември 2026 г.")
+        compose.onAllNodes(hasText("Членски внос")).onFirst().performScrollTo().assertIsDisplayed()
+        kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Сега чета")).fetchSemanticsNodes().size)
         shot("member-hub-tile")
     }
 

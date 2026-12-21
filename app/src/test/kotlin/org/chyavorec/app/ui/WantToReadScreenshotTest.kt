@@ -12,6 +12,7 @@ import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.captureToImage
@@ -136,7 +137,9 @@ class WantToReadScreenshotTest {
         // Броят е числото върху бързото действие „Искам да прочета“ (за TalkBack — с думи).
         val badge = SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "3 книги в списъка")
         compose.waitUntil(10_000) { compose.onAllNodes(badge).fetchSemanticsNodes().isNotEmpty() }
-        click("Искам да прочета")
+        // Бързото действие е под трите врати на госта — първо се превърта до него.
+        waitFor("Искам да прочета")
+        compose.onAllNodes(hasText("Искам да прочета") and hasClickAction()).onFirst().performScrollTo().performClick()
         waitFor("Няма я в каталога")
         shown("Белият дома")
         shown("Не е на рафта")
