@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.57
+
+### bg
+- „Моето“ се нарежда според теб: читател на библиотеката, член на читалището или и двете — двете карти стоят като в портфейл, плъзгаш и избираш.
+- Членската карта има свой вид и се обръща към QR кода; вносът се вижда като печати по години, а в „Днес“ — дали е платен.
+- Под членската карта: „За членове“ — съобщения и предстоящи събития — и „Покани приятел“.
+- Членската карта се отваря и от „Начало“, от иконата на приложението и от плочка в бързите настройки.
+- Нов в „Моето“? Три ясни врати: „Чета в библиотеката“, „Член съм на читалището“ и „Искам да стана член“.
+
+### en
+- “My library” now fits who you are: a library reader, a member of the community centre, or both — the two cards sit in a wallet; swipe to switch.
+- The membership card has its own look and flips to its QR code; dues show as stamps by year, and “Today” tells you whether they are paid.
+- Below the membership card: “For members” — messages and upcoming events — and “Invite a friend”.
+- Open the membership card from Home, from the app icon or from a Quick Settings tile.
+- New to “My library”? Three clear doors: “I read at the library”, “I’m a member of the community centre” and “I want to become a member”.
+
 ## 1.2.56
 
 ### bg

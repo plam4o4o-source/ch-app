@@ -1,6 +1,6 @@
 # Политика за поверителност — приложение „Читалище Яворец“
 
-Последна актуализация: 19 декември 2026 г.
+Последна актуализация: 21 декември 2026 г.
 
 ## Кой обработва данните
 
@@ -84,7 +84,7 @@
 
 # Privacy policy — “Chitalishte Yavorets” app
 
-Last updated: 19 December 2026
+Last updated: 21 December 2026
 
 ## Who processes the data
 
