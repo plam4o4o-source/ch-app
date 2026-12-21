@@ -22,7 +22,7 @@ The verify screen gets only „AB12“ (the app's own 16-character check stops i
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 50862017525 @ 3fa2f16). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 50869009018 @ 84be56f). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
@@ -81,7 +81,7 @@ without lib/x86_64 (the shipped ABIs) | | | +50120 (+48.9 KiB)
 ```
 part w37a_26; APK: 1.2.57 8a0faf2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001700; update manifest: the real one (releases/latest) size 5396935 bytes
 base APK: 1.2.56 6fd3414 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001600; update manifest: the real one (releases/latest) size 5346815 bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15700 MB RAM
 android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.57 8a0faf2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001700; update manifest: the real one (releases/latest) size 5396935 bytes
@@ -94,10 +94,10 @@ DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc26
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 1670 ms
+first-install catalogue results after 1578 ms
 ## R0. Release 1.2.57 (1.2.57), guest: the doors (member sign-in screen, join form), the staff row → verify
 ## G-rel. Guest „Моето“: the three doors and where they lead
-STATE guest rel: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest rel: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT m37/rel/01-guest-doors: text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text="Членската карта с QR код и членският внос" text="Ис
 ROT doors-rel: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT doors-rel: back (0): front app; text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с и; FATAL(any process)=0 of the app=0 ANR=0
@@ -116,17 +116,19 @@ STAFF rel: group ABSENT; row [text="Вход с код от администра
 SHOT m37/rel/11-settings-staff: text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола в настройките на телефона." text="ЗА СЛУЖИТЕЛИТЕ НА ЧИТАЛИЩЕТО" text="Проверка на членска карта" text="Вход с код от администратора" text="ИНФОРМАЦИЯ" text="Политика за поверителност" text="Изтриване на профила и данните" te
 ROT staff-rel: turned (0 → 1): front app; text="Изтриване на профила и данните" text="Искане за изтриване на читателския профил и свързаните с него данни (chyavorec.org)" text="Условия за изпо
 ROT staff-rel: back (0): front app; text="Изчисти временните данни" text="Новините, събитията, каталогът, кориците и снимките, запазени за четене без интерн; FATAL(any process)=0 of the app=0 ANR=0
-VERIFY rel: title ABSENT; code field 0; scan button absent
+VERIFY rel: title SHOWN; code field 1; scan button absent
+VERIFY rel wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
+SHOT m37/rel/verify-wrong-code: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри (тиретата не са задължителни)." text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете
 S-rel: FATAL(any process)=0 of the app=0 ANR=0
 ## FLOW-rot. devDebug 1.2.57: guest doors → the demo reader → + the demo member (wallet) → member only → guest
 installed app-dev-ns.apk (fresh):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 1763 ms
+first-install catalogue results after 1570 ms
 THEME (in-app, API 26) → no
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
 ## G-rot. Guest „Моето“: the three doors and where they lead
-STATE guest rot: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest rot: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT m37/rot/01-guest-doors: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text
 ROT doors-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT doors-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и уд; FATAL(any process)=0 of the app=0 ANR=0
@@ -145,19 +147,74 @@ STATE reader rot: doors 0; library line [text="Читател на библио�
 SHOT m37/rot/02-reader-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на библиотеката · валидна до 31 декември 2026 г." text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите кн
 ROT reader-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT reader-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Актив; FATAL(any process)=0 of the app=0 ANR=0
-HOME QA rot (reader): []
-SHOT m37/rot/14-home-reader: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Тихомир" text="Ден на св. Юлиания" text="Честит имен ден на Юлиана, Юлияна, Юлиян и Юлиан!" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просроч
+HINT rot: [text="Член си и на читалището? Добави членската си карта" ]
+SHOT m37/rot/02b-reader-hint: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 21 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" 
+HOME QA rot (reader): [text="Читателска карта" text="Искам да прочета" text="Контакти" ]
+SHOT m37/rot/14-home-reader: content-desc="Последни новини" text="БИБЛИОТЕКА" text=" · 11 ноември 2026 г." text="Четем заедно – мъдростта на поколенията" text="Моите книги" text="Читателска карта" text="Искам да прочета" text="Контакти" text="КАЛЕНДАР" text="Предстоящи събития" text="Всички" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" 
 ## S-rot. Settings › „За служителите на читалището“ → the verify screen (one wrong code, local check)
 STAFF rot: group ABSENT; row [text="Вход с код от администратора"]
 SHOT m37/rot/11-settings-staff: text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола в настройките на телефона." text="ЗА СЛУЖИТЕЛИТЕ НА ЧИТАЛИЩЕТО" text="Проверка на членска карта" text="Вход с код от администратора" text="ИНФОРМАЦИЯ" text="Политика за поверителност" text="Изтриване на профила и данните" te
 ROT staff-rot: turned (0 → 1): front app; text="Изтриване на профила и данните" text="Искане за изтриване на читателския профил и свързаните с него данни (chyavorec.org)" text="Условия за изпо
 ROT staff-rot: back (0): front app; text="Новините, събитията, каталогът, кориците и снимките, запазени за четене без интернет, и изтеглените документи. Изт; FATAL(any process)=0 of the app=0 ANR=0
-VERIFY rot: title SHOWN; code field 0; scan button absent
+VERIFY rot: title SHOWN; code field 1; scan button absent
+VERIFY rot wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
+SHOT m37/rot/verify-wrong-code: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри (тиретата не са задължителни)." text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете
 S-rot: FATAL(any process)=0 of the app=0 ANR=0
 ## FLOW-rot. adb install -r of the devstamp build (the member demo) over it — the reader stays
 installed app-devstamp.apk (keep):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 ## M-rot. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
-MEMBER-IN rot: no way to the member sign-in found: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" tex
+HINT rot: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN rot: DEMO MEMBER SHOWN: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: плат
+SHOT m37/rot/member-after-signin: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март
+## W-rot. The wallet (reader + member): „Библиотека / Читалище“, swipe, the peeking card
+STATE both rot: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+WALLET rot front: library
+SHOT m37/rot/03-wallet-library-front: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Библиотека" text="Читалище" text="Читател на библиотеката · валидна до 31 декември 2026 г." text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="
+ROT wallet-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT wallet-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Актив; FATAL(any process)=0 of the app=0 ANR=0
+WALLET rot after „Читалище“: centre
+SHOT m37/rot/04-wallet-centre-front: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Библиотека" text="Читалище" content-desc="Отпред: Читалище" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" te
+WALLET rot after „Библиотека“: library
+WALLET rot after a swipe (y 768): centre; front app
+WALLET rot: the peeking card not located in the dump
+W-rot: FATAL(any process)=0 of the app=0 ANR=0
+## C-rot. Home quick actions; the member card screen
+HOME QA rot (member): [text="Читателска карта" text="Членска карта" text="Искам да прочета" ]
+SHOT m37/rot/15-home-member: content-desc="Последни новини" text="СЪСТАВИ" text=" · 14 ноември 2026 г." text="20 години - Празник на райската ябълка в с. Хрищени" text="Моите книги" text="Читателска карта" text="Членска карта" text="Искам да прочета" text="КАЛЕНДАР" text="Предстоящи събития" text="Всички" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" 
+CARD rot: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. ·
+SHOT m37/rot/06-member-card-face: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март
+ROT mcard-rot: turned (0 → 1): front app; content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" content-desc="Наза
+ROT mcard-rot: back (0): front app; content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активн; FATAL(any process)=0 of the app=0 ANR=0
+CARD rot QR side: ?; text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи
+SHOT m37/rot/07-member-card-qr: text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи лицето на картата" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €. 20
+ROT mqr-rot: turned (0 → 1): front app; text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." content-desc="Назад" text="Членска кар
+ROT mqr-rot: back (0): front app; text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Ко; FATAL(any process)=0 of the app=0 ANR=0
+CORNER rot: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил 
+SHOT m37/rot/09-members-corner: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Нова година" text="21–23 декември 2026 ·
+SHOT m37/rot/09b-invite: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Нова година" text="21–23 декември 2026 ·
+INVITE rot → front app (the chooser; nothing sent)
+TILE PROMPT rot: not shown on the card screen
+C-rot: FATAL(any process)=0 of the app=0 ANR=0
+## Q-rot. Dynamic shortcut and Quick Settings tile „Членска карта“
+SHORTCUT rot: dynamic member-card 1 line(s)
+SHORTCUT rot intent (as the launcher would): Status: ok  → content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="
+## F-rot. font_scale 2.0: the wallet and the member card
+STATE font 2.0: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+CARD font 2.0: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="
+## MO-rot. Reader signed out (diary kept) → member only
+SIGNOUT mo-rot dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
+SIGNOUT mo-rot after a tap on the checkbox: [label not found]; the note „остават само на този телефон“ absent
+SIGNOUT mo-rot confirmed: NOT a guest screen; content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" t
+STATE member only rot: doors 0; library line []; hint []; wallet switch none (no switch); reader name no; member name yes; dues [text="Вносът за 2026 е платен"]; scan absent; old „Членство“ group gone
+SHOT m37/rot/05-member-only-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" text="Членска карта" text="Данните на картата и изход" text="Искам д
+ROT monly-rot: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
+ROT monly-rot: back (0): front app; text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. ; FATAL(any process)=0 of the app=0 ANR=0
+HINT rot: [text="Четеш и в библиотеката? Влез с читателската си карта" text="Добави карта" ]
+SHOT m37/rot/05b-member-only-hint: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" text="Членска карта" text="Данните на картата и изход" text="Искам да прочета" text="Известия" text="Кои да получаваш: ср
+HOME QA rot (member-only): [text="Членска карта" text="Контакти" ]
+## MX-rot. Member sign-out (the card screen › „Изход от членската карта“) → guest
+STATE after the member sign-out rot: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+SHOT m37/rot/guest-again: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text
 FLOW-rot: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w37a_26 (API 26, 1.2.57): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
@@ -167,45 +224,45 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 3 in sheets/
+contact sheets: 7 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 525 мс, последен 525 мс | Пълно показване: медиана 525 мс, последно 525 мс | Топъл старт · 3 | Първи кадър: медиана 58 мс, последен 96 мс | Насечени кадри по екрани | more: 64,2 % о
-DIAG SCREEN (scrolled): text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.57 (2001700)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 525 мс, последен 525 мс" text="Пълно показване: медиана 525 мс, последно 525 мс" text="Топъл старт · 3" text="Първи кадър: медиана 58 мс, последен 96 мс" text="Насечени кадри по екрани" text="more: 64,2 % от 53 кадъра · най-бавен 185 мс" text="CPU време на кадъра (без видеокартата): средно 158 мс, най-бавен 308 мс" text="settings: 46,4 % от 373 кадъра · най-бавен 169 мс" text="CPU време на кадъра (без видеокартата): средно 110 мс, най-бавен 379 м
-APP W/E lines (pids ['5218', '8340', '9178', '12539']): 499 in 138 groups
-      22  E/ResourceType: Style contains key with bad entry: #
-      13  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-      12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
-      12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-       8  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-       8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       8  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
-       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
-       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       6  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
-       6  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
-       6  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
-       6  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
-       6  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
-       6  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
-       6  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
-       6  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
-       6  W/BasicSecureTextField: 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:#)
-       6  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
-       5  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-contact sheets: 4 in sheets/
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 398 мс, последен 398 мс | Пълно показване: медиана 398 мс, последно 398 мс | Топъл старт · 3 | Първи кадър: медиана 93 мс, последен 141 мс | Насечени кадри по екрани | more: 70,1 % 
+DIAG SCREEN (scrolled): text="Версия 1.2.57 (2001700)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 398 мс, последен 398 мс" text="Пълно показване: медиана 398 мс, последно 398 мс" text="Топъл старт · 3" text="Първи кадър: медиана 93 мс, последен 141 мс" text="Насечени кадри по екрани" text="more: 70,1 % от 67 кадъра · най-бавен 175 мс" text="CPU време на кадъра (без видеокартата): средно 173 мс, най-бавен 314 мс" text="settings: 59,1 % от 323 кадъра · най-бавен 250 мс" text="CPU време на кадъра (без видеокартата): средно 128 мс, най-бавен 370 мс" text="my: 46,0 % от 354 кадъра · най-бавен 241 мс" text="CPU време на кадъра (без видеокартата): средно 168 мс, най-бавен 410 мс" text="home: 28
+APP W/E lines (pids ['5253', '8536', '9375', '13499', '16456', '17086']): 1146 in 176 groups
+      41  E/ResourceType: Style contains key with bad entry: #
+      30  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      24  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      22  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      19  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      16  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      14  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+      14  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+      13  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+      13  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+      13  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+      13  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+      13  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      13  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+      13  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+      13  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+      13  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+      13  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+      13  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
+      13  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+      13  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+      13  W/BasicSecureTextField: 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:#)
+      13  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+      11  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+      11  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+      11  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+      11  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+      11  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+      11  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+contact sheets: 8 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5218']
+app pids seen: ['5253']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
@@ -359,10 +416,10 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 3943 ms
+first-install catalogue results after 6497 ms
 ## R0. Release 1.2.57 (1.2.57), guest: the doors (member sign-in screen, join form), the staff row → verify
 ## G-rel. Guest „Моето“: the three doors and where they lead
-STATE guest rel: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest rel: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT m37/rel/01-guest-doors: text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text="Членската карта с QR код и членският внос" text="Ис
 ROT doors-rel: turned (0 → 1): front app; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" 
 ROT doors-rel: back (0): front app; text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с и; FATAL(any process)=0 of the app=0 ANR=0
@@ -381,19 +438,22 @@ STAFF rel: group ABSENT; row [text="Вход с код от администра
 SHOT m37/rel/11-settings-staff: text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола в настройките на телефона." text="ЗА СЛУЖИТЕЛИТЕ НА ЧИТАЛИЩЕТО" text="Проверка на членска карта" text="Вход с код от администратора" text="ИНФОРМАЦИЯ" text="Политика за поверителност" text="Изтриване на профила и данните" te
 ROT staff-rel: turned (0 → 1): front app; text="Искане за изтриване на читателския профил и свързаните с него данни (chyavorec.org)" text="Условия за използване" text="За приложението" text="В
 ROT staff-rel: back (0): front app; text="Изчисти временните данни" text="Новините, събитията, каталогът, кориците и снимките, запазени за четене без интерн; FATAL(any process)=0 of the app=0 ANR=0
-VERIFY rel: title ABSENT; code field 0; scan button absent
+VERIFY rel: title SHOWN; code field 1; scan button absent
+VERIFY rel wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
+SHOT m37/rel/verify-wrong-code: text="Проверка на членска карта" text="За служителите на читалището. Въведете кода за проверка (16 знака), който сте получили от администратора." text="AB12" text="Код за проверка" content-desc="Покажи ПИН-а" text="Кодът е от 16 знака — латински букви и цифри (тиретата не са задължителни)." text="Вход" text="Кодът не се пази на телефона. Достъпът и ключовете
 S-rel: FATAL(any process)=0 of the app=0 ANR=0
 ## FLOW-light. devDebug 1.2.57: guest doors → the demo reader → + the demo member (wallet) → member only → guest
 installed app-dev-ns.apk (fresh):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 4815 ms
+first-install catalogue results after 5518 ms
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 ## G-light. Guest „Моето“: the three doors and where they lead
-STATE guest light: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest light: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT owner/phone-light/01-guest-doors: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text
 DOOR member light → heading [text="Електронна членска карта"]; fields 2
 SHOT owner/phone-light/12-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и без интернет." content-desc="На
+(hub37: not on the tab root after the flicks — back: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Примерна читателска карта с име, номер и баркод" text)
 DOOR join light → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
 SHOT owner/phone-light/13-join-form: text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ ЧЛЕН" text="Безплатен достъп до библиотеката и читалнята" text="Участие в самодейните групи, клубовете и курсовете" tex
 DOOR library light: button [text="Вход" text="Добави читателска карта" ]
@@ -401,8 +461,10 @@ G-light: FATAL(any process)=0 of the app=0 ANR=0
 LOGIN r-light: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
 STATE reader light: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT owner/phone-light/02-reader-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на библиотеката · валидна до 31 декември 2026 г." text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите кн
-HOME QA light (reader): []
-SHOT owner/phone-light/14-home-reader: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Тихомир" text="Ден на св. Юлиания" text="Честит имен ден на Юлиана, Юлияна, Юлиян и Юлиан!" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просроч
+HINT light: [text="Член си и на читалището? Добави членската си карта" ]
+SHOT owner/phone-light/02b-reader-hint: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 21 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" 
+HOME QA light (reader): [text="Читателска карта" text="Искам да прочета" text="Контакти" ]
+SHOT owner/phone-light/14-home-reader: content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Моите книги" text="Читателска карта" text="Искам да прочета" text="Контакти" text="КАЛЕНДАР" text="Предстоящи събития" text="Всички" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" 
 ## S-light. Settings › „За служителите на читалището“ → the verify screen (one wrong code, local check)
 STAFF light: group ABSENT; row [text="Вход с код от администратора"]
 SHOT owner/phone-light/11-settings-staff: text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола в настройките на телефона." text="ЗА СЛУЖИТЕЛИТЕ НА ЧИТАЛИЩЕТО" text="Проверка на членска карта" text="Вход с код от администратора" text="ИНФОРМАЦИЯ" text="Политика за поверителност" text="Изтриване на профила и данните" te
@@ -413,7 +475,50 @@ S-light: FATAL(any process)=0 of the app=0 ANR=0
 ## FLOW-light. adb install -r of the devstamp build (the member demo) over it — the reader stays
 installed app-devstamp.apk (keep):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 ## M-light. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
-MEMBER-IN light: no way to the member sign-in found: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" tex
+HINT light: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN light: DEMO MEMBER SHOWN: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отнов
+SHOT m37/light/member-after-signin: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €.
+## W-light. The wallet (reader + member): „Библиотека / Читалище“, swipe, the peeking card
+(hub37: not on the tab root after the flicks — back: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" )
+STATE both light: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+WALLET light front: library
+SHOT owner/phone-light/03-wallet-library-front: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Библиотека" text="Читалище" text="Читател на библиотеката · валидна до 31 декември 2026 г." text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="
+WALLET light after „Читалище“: centre
+SHOT owner/phone-light/04-wallet-centre-front: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Библиотека" text="Читалище" content-desc="Отпред: Читалище" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" te
+WALLET light after „Библиотека“: library
+WALLET light after a swipe (y 833): library; front app
+WALLET light: the peeking card not located in the dump
+W-light: FATAL(any process)=0 of the app=0 ANR=0
+## C-light. Home quick actions; the member card screen
+HOME QA light (member): [text="Читателска карта" text="Членска карта" text="Искам да прочета" ]
+SHOT owner/phone-light/15-home-member: text="Демо заглавие (просрочено)" text="просрочена с 3 дни" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Моите книги" text="Читателска карта" text="Членска карта" text="Искам да прочета" text="КАЛЕНДАР" text="Предстоящи събития" text="Всичк
+CARD light: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: плате
+SHOT owner/phone-light/06-member-card-face: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €.
+CARD light QR side: ?; text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи
+SHOT owner/phone-light/07-member-card-qr: text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи лицето на картата" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" tex
+CORNER light: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил 
+SHOT owner/phone-light/09-members-corner: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Нова година" text="21–23 декември 2026 ·
+SHOT m37/light/09b-invite: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Нова година" text="21–23 декември 2026 ·
+INVITE light → front app (the chooser; nothing sent)
+TILE PROMPT light: not shown on the card screen
+C-light: FATAL(any process)=0 of the app=0 ANR=0
+## U-light. The demo dues unpaid for this year (flag w37-unpaid)
+FLAG w37-unpaid on: files/ datastore profileInstalled w37-unpaid 
+(hub37: not on the tab root after the flicks — back: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" )
+STATE both, unpaid light: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+SHOT m37/light/04b-wallet-unpaid: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Библиотека" text="Читалище" content-desc="Вносът за 2026 — до 31 декември 2026 г." content-desc="Отпред: Библиотека" text="Читател на библиотеката · валидна до 31 декември 
+FLAG w37-unpaid off: files/ datastore profileInstalled 
+## Q-light. Dynamic shortcut and Quick Settings tile „Членска карта“
+SHORTCUT light: dynamic member-card 1 line(s)
+SHORTCUT light intent (as the launcher would): Status: ok  → content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="
+QS light: tile label 3 node(s); [text="Членска карта, Покажи QR кода" content-desc="Членска карта" ]
+QS light click → front app; content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="
+## MO-light. Reader signed out (diary kept) → member only
+SIGNOUT mo-light: no „Изход“ in Моето: text="2 седмици поред" text="Всяка седмица — поне една върната книга" text="Изчислено на телефона от историята ти — нищо не се изпраща." text="Цел за 2027" text="Колко книги искаш да прочетеш през 2027? Целта се пази само на телефона ти." text="Постави цел" text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 21 декември 2025 г." text="ПО 
+MO-light: the reader sign-out failed
+## MX-light. Member sign-out (the card screen › „Изход от членската карта“) → guest
+STATE after the member sign-out light: doors 0; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+SHOT m37/light/guest-again: text="просрочена" text="Демо заглавие (просрочено)" text="остават 2 дни" text="Демо заглавие (наближава срок)" text="остават 7 дни" text="Под игото" text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" text="Читателски данни" text="Известия" 
 FLOW-light: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w37l_36x (API 36, 1.2.57): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
@@ -423,52 +528,52 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 4 in sheets/
+contact sheets: 6 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 3277 мс, последен 3277 мс | Пълно показване: медиана 3277 мс, последно 3277 мс | Топъл старт · 3 | Първи кадър: медиана 440 мс, последен 440 мс | Насечени кадри по екрани | settings
-DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.57 (2001700)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 3277 мс, последен 3277 мс" text="Пълно показване: медиана 3277 мс, последно 3277 мс" text="Топъл старт · 3" text="Първи кадър: медиана 440 мс, последен 440 мс" text="Насечени кадри по екрани" text="settings: 2,2 % от 178 кадъра · най-бавен 1065 мс" text="CPU време на кадъра (без видеокартата): средно 319 мс, най-бавен 1830 мс" text="my: 2,0 % от 303 кадъра · най-бавен 289 мс" text="CPU време на кадъра (без видеокартата): средно 311 мс, най-бавен 692 мс" text="home: 0
-APP W/E lines (pids ['4259', '7622', '8245', '11155']): 1070 in 184 groups
-     102  W/Codec2Client: query -- param skipped: index = #.
-      76  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      30  W/HWUI: Image decoding logging dropped!
-      26  E/MediaCodec: Media Quality Service not found.
-      26  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      17  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      16  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-      16  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-      15  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      13  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-      11  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      10  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-       9  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       8  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
-       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
-       8  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
-       8  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
-       8  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
-       8  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
-contact sheets: 5 in sheets/
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 3873 мс, последен 3873 мс | Пълно показване: медиана 3873 мс, последно 3873 мс | Топъл старт · 3 | Първи кадър: медиана 651 мс, последен 518 мс | Насечени кадри по екрани | my: 3,5 
+DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.57 (2001700)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 3873 мс, последен 3873 мс" text="Пълно показване: медиана 3873 мс, последно 3873 мс" text="Топъл старт · 3" text="Първи кадър: медиана 651 мс, последен 518 мс" text="Насечени кадри по екрани" text="my: 3,5 % от 259 кадъра · най-бавен 696 мс" text="CPU време на кадъра (без видеокартата): средно 398 мс, най-бавен 1026 мс" text="my/member/verify: 2,7 % от 75 кадъра · най-бавен 269 мс" text="CPU време на кадъра (без видеокартата): средно 168 мс, най-бавен 695 мс" text="h
+APP W/E lines (pids ['3956', '8284', '8918', '12464']): 1852 in 212 groups
+     129  W/Codec2Client: query -- param skipped: index = #.
+      96  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      36  W/HWUI: Image decoding logging dropped!
+      36  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      33  E/MediaCodec: Media Quality Service not found.
+      33  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      30  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      28  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      28  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      26  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      23  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      20  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      16  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+      16  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+      16  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+      16  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+      16  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+      16  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+      16  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      15  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+contact sheets: 7 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4259']
+app pids seen: ['3956']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 15
-   skipped-frames events=15 max=61 total=627
-== Davey: 30
-   davey events=30 max=1592ms median=970ms
+== Skipped: 19
+   skipped-frames events=19 max=102 total=923
+== Davey: 42
+   davey events=42 max=2714ms median=995ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
@@ -479,7 +584,7 @@ CRASHES: 0 block(s)  → crashes.txt
 ```
 part w37n_36x; APK: 1.2.57 8a0faf2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001700; update manifest: the real one (releases/latest) size 5396935 bytes
 base APK: 1.2.56 6fd3414 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001600; update manifest: the real one (releases/latest) size 5346815 bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15700 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: 1.2.57 8a0faf2 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001700; update manifest: the real one (releases/latest) size 5396935 bytes
@@ -491,16 +596,16 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 ## W. First launch and warm-up
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-first-install catalogue results after 4772 ms
+first-install catalogue results after 3514 ms
 ## FLOW-night. devDebug 1.2.57: guest doors → the demo reader → + the demo member (wallet) → member only → guest
 installed app-dev-ns.apk (fresh):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 5103 ms
+first-install catalogue results after 4897 ms
 PALETTE: current (under „Палитра“) [Нощ]; selected option ['Нощ']
 CONFIG night: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 ## G-night. Guest „Моето“: the three doors and where they lead
-STATE guest night: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest night: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT owner/phone-night/01-guest-doors: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text
 DOOR member night → heading [text="Електронна членска карта"]; fields 2
 SHOT owner/phone-night/12-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и без интернет." content-desc="На
@@ -511,8 +616,10 @@ G-night: FATAL(any process)=0 of the app=0 ANR=0
 LOGIN r-night: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
 STATE reader night: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT owner/phone-night/02-reader-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на библиотеката · валидна до 31 декември 2026 г." text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите кн
-HOME QA night (reader): []
-SHOT owner/phone-night/14-home-reader: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добър вечер, Тихомир" text="Ден на св. Юлиания" text="Честит имен ден на Юлиана, Юлияна, Юлиян и Юлиан!" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" content-desc="Сканирай баркод" text="Просроч
+HINT night: [text="Член си и на читалището? Добави членската си карта" ]
+SHOT owner/phone-night/02b-reader-hint: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" text="Взе я на 21 декември 2025 г." text="ПО ТВОЕТО ЧЕТЕНЕ" text="Следваща книга за теб" content-desc="Последният звездите" content-desc="Изгубеният изгрева" 
+HOME QA night (reader): [text="Читателска карта" text="Искам да прочета" text="Контакти" ]
+SHOT owner/phone-night/14-home-reader: content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Моите книги" text="Читателска карта" text="Искам да прочета" text="Контакти" text="КАЛЕНДАР" text="Предстоящи събития" text="Всички" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" 
 ## S-night. Settings › „За служителите на читалището“ → the verify screen (one wrong code, local check)
 STAFF night: group ABSENT; row [text="Вход с код от администратора"]
 SHOT owner/phone-night/11-settings-staff: text="Искай отключване за личните екрани" text="Не може да се включи: телефонът няма заключване на екрана. Задай ПИН, фигура или парола в настройките на телефона." text="ЗА СЛУЖИТЕЛИТЕ НА ЧИТАЛИЩЕТО" text="Проверка на членска карта" text="Вход с код от администратора" text="ИНФОРМАЦИЯ" text="Политика за поверителност" text="Изтриване на профила и данните" te
@@ -523,7 +630,53 @@ S-night: FATAL(any process)=0 of the app=0 ANR=0
 ## FLOW-night. adb install -r of the devstamp build (the member demo) over it — the reader stays
 installed app-devstamp.apk (keep):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 ## M-night. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
-MEMBER-IN night: no way to the member sign-in found: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" tex
+HINT night: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN night: DEMO MEMBER SHOWN: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отнов
+SHOT m37/night/member-after-signin: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €.
+## W-night. The wallet (reader + member): „Библиотека / Читалище“, swipe, the peeking card
+(hub37: not on the tab root after the flicks — back: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" )
+STATE both night: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+WALLET night front: library
+SHOT owner/phone-night/03-wallet-library-front: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Библиотека" text="Читалище" text="Читател на библиотеката · валидна до 31 декември 2026 г." text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="
+WALLET night after „Читалище“: centre
+SHOT owner/phone-night/04-wallet-centre-front: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Библиотека" text="Читалище" content-desc="Отпред: Читалище" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" te
+WALLET night after „Библиотека“: library
+WALLET night after a swipe (y 833): centre; front app
+WALLET night: the peeking card not located in the dump
+W-night: FATAL(any process)=0 of the app=0 ANR=0
+## C-night. Home quick actions; the member card screen
+HOME QA night (member): [text="Читателска карта" text="Членска карта" text="Искам да прочета" ]
+SHOT owner/phone-night/15-home-member: content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="Моите книги" text="Читателска карта" text="Членска карта" text="Искам да прочета" text="КАЛЕНДАР" text="Предстоящи събития" text="Всички" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа присти
+CARD night: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: плате
+SHOT owner/phone-night/06-member-card-face: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €.
+CARD night QR side: ?; text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи
+SHOT owner/phone-night/07-member-card-qr: text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи лицето на картата" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" tex
+CORNER night: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил 
+SHOT owner/phone-night/09-members-corner: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Нова година" text="21–23 декември 2026 ·
+SHOT m37/night/09b-invite: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Нова година" text="21–23 декември 2026 ·
+INVITE night → front app (the chooser; nothing sent)
+TILE PROMPT night: not shown on the card screen
+C-night: FATAL(any process)=0 of the app=0 ANR=0
+## Q-night. Dynamic shortcut and Quick Settings tile „Членска карта“
+SHORTCUT night: dynamic member-card 1 line(s)
+SHORTCUT night intent (as the launcher would): Status: ok  → content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="
+QS night: tile label 3 node(s); [text="Членска карта, Покажи QR кода" content-desc="Членска карта" ]
+QS night click → front app; content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="
+## F-night. font_scale 2.0: the wallet and the member card
+STATE font 2.0: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+CARD font 2.0: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="
+## MO-night. Reader signed out (diary kept) → member only
+SIGNOUT mo-night dialog: checkbox [label not found]; text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
+SIGNOUT mo-night after a tap on the checkbox: [label not found]; the note „остават само на този телефон“ absent
+SIGNOUT mo-night confirmed: NOT a guest screen; content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" t
+STATE member only night: doors 0; library line []; hint []; wallet switch none (no switch); reader name no; member name yes; dues [text="Вносът за 2026 е платен"]; scan absent; old „Членство“ group gone
+SHOT owner/phone-night/05-member-only-hub: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" text="Членска карта" text="Данните на картата и изход" text="Искам д
+HINT night: [text="Четеш и в библиотеката? Влез с читателската си карта" text="Добави карта" ]
+SHOT owner/phone-night/05b-member-only-hint: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" text="Членска карта" text="Данните на картата и изход" text="Искам да прочета" text="Известия" text="Кои да получаваш: ср
+HOME QA night (member-only): [text="Членска карта" text="Контакти" ]
+## MX-night. Member sign-out (the card screen › „Изход от членската карта“) → guest
+STATE after the member sign-out night: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+SHOT m37/night/guest-again: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text
 FLOW-night: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w37n_36x (API 36, 1.2.57): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
@@ -533,52 +686,52 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 2 in sheets/
+contact sheets: 4 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 3857 мс, последен 3857 мс | Пълно показване: медиана 3857 мс, последно 3857 мс | Топъл старт · 3 | Първи кадър: медиана 535 мс, последен 535 мс | Насечени кадри по екрани | home: 1,
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.57 (2001700)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 3857 мс, последен 3857 мс" text="Пълно показване: медиана 3857 мс, последно 3857 мс" text="Топъл старт · 3" text="Първи кадър: медиана
-APP W/E lines (pids ['4283', '5329', '6358', '9342']): 947 in 128 groups
-     100  W/Codec2Client: query -- param skipped: index = #.
-      74  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      31  W/HWUI: Image decoding logging dropped!
-      25  E/MediaCodec: Media Quality Service not found.
-      25  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      18  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
-      18  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      17  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      15  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      12  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      12  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-      12  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
-       9  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
-       8  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       6  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-contact sheets: 3 in sheets/
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2187 мс, последен 2187 мс | Пълно показване: медиана 2187 мс, последно 2187 мс | Топъл старт · 3 | Първи кадър: медиана 444 мс, последен 384 мс | Насечени кадри по екрани | home: 1,
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.57 (2001700)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2187 мс, последен 2187 мс" text="Пълно показване: медиана 2187 мс, последно 2187 мс" text="Топъл старт · 3" text="Първи кадър: медиана
+APP W/E lines (pids ['4211', '5133', '6195', '9775', '12599', '13310']): 1555 in 157 groups
+     232  W/Codec2Client: query -- param skipped: index = #.
+     160  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      66  W/HWUI: Image decoding logging dropped!
+      58  E/MediaCodec: Media Quality Service not found.
+      58  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      40  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      27  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      24  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      18  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      17  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      17  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      17  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      16  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      16  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      14  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      14  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      12  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      12  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      10  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+      10  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       9  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+contact sheets: 5 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4283']
+app pids seen: ['4211']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 7
-   skipped-frames events=7 max=74 total=346
-== Davey: 20
-   davey events=20 max=1761ms median=883ms
+== Skipped: 9
+   skipped-frames events=9 max=75 total=398
+== Davey: 22
+   davey events=22 max=1391ms median=908ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
@@ -604,10 +757,10 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed app-dev-ns.apk (fresh):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 7315 ms
+first-install catalogue results after 5486 ms
 CONFIG light: 2560x1600 px, density 320, font_scale 1.0, night no, app locale [bg-BG], rotation 1; animator 1
 ## G-tablet. Guest „Моето“: the three doors and where they lead
-STATE guest tablet: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest tablet: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT owner/tablet/01-guest-doors: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката.
 DOOR member tablet → heading [text="Електронна членска карта"]; fields 2
 SHOT m37/tablet/12-member-signin: text="Електронна членска карта" text="За членовете на читалището. Номерът и ПИН-ът са различни от тези на читателската карта — получаваш ги в читалището." text="Членски номер" text="ПИН (6 цифри)" content-desc="Покажи ПИН-а" text="Вход" text="ПИН-ът не се пази на телефона. Картата и вносът се пазят шифровани, за да ги виждаш и без интернет." content-desc="На
@@ -616,10 +769,11 @@ DOOR library tablet: button [text="Вход" text="Добави читателс
 G-tablet: FATAL(any process)=0 of the app=0 ANR=0
 LOGIN r-tablet: the sign-in button NOT found
 FLOW-tablet: reader sign-in FAILED
-STATE reader tablet: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE reader tablet: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT owner/tablet/02-reader-hub: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката.
+HINT tablet: no hint for the other card at the end of the hub
 HOME QA tablet (reader): [text="За читалището" text="Контакти" ]
-SHOT m37/tablet/14-home-reader: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Ден на св. Юлиания" text="Честит имен ден на Юлиана, Юлияна, Юлиян и Юлиан!" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" 
+SHOT m37/tablet/14-home-reader: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" 
 ## S-tablet. Settings › „За служителите на читалището“ → the verify screen (one wrong code, local check)
 STAFF tablet: group ABSENT; row [text="Вход с код от администратора"]
 SHOT owner/tablet/11-settings-staff: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Дари спомен" text="Стари снимки за фотоархива" text="Документи и архив" text="Устав, отчети, юбилейният вестник" text="ЗАНИМАНИЯ" text="Извези шевица" text="Бод по бод, като на кърпа" text="Старият вестник" text="Статии от юбилейния вестник" 
@@ -630,6 +784,7 @@ S-tablet: FATAL(any process)=0 of the app=0 ANR=0
 ## FLOW-tablet. adb install -r of the devstamp build (the member demo) over it — the reader stays
 installed app-devstamp.apk (keep):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 ## M-tablet. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT tablet: no hint for the other card at the end of the hub
 MEMBER-IN tablet: DEMO MEMBER SHOWN: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отнов
 SHOT m37/tablet/member-after-signin: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €.
 ## W-tablet. The wallet (reader + member): „Библиотека / Читалище“, swipe, the peeking card
@@ -643,8 +798,8 @@ WALLET tablet after a swipe (y 400): none (no switch); front app
 WALLET tablet: the peeking card not located in the dump
 W-tablet: FATAL(any process)=0 of the app=0 ANR=0
 ## C-tablet. Home quick actions; the member card screen
-HOME QA tablet (member): [text="Каталог" text="Събития" text="Членска карта" text="Контакти" ]
-SHOT m37/tablet/15-home-member: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Ден на св. Юлиания" text="Честит имен ден на Юлиана, Юлияна, Юлиян и Юлиан!" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" text="Търси книга, новина, събитие…" 
+HOME QA tablet (member): [text="Членска карта" text="Контакти" ]
+SHOT m37/tablet/15-home-member: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" content-desc="Лента за търсене" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 15 декември 2026 г." text="Коледна магия в Яворец – театър, усмивки и незабравима среща с Дядо Коледа!" text="КАЛЕНДАР" text="Предстоящи събития" text="Всички" text="18–23" 
 CARD tablet: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: плате
 SHOT owner/tablet/06-member-card-face: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отново" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €.
 CARD tablet QR side: ?; text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи
@@ -658,13 +813,13 @@ C-tablet: FATAL(any process)=0 of the app=0 ANR=0
 ## Q-tablet. Dynamic shortcut and Quick Settings tile „Членска карта“
 SHORTCUT tablet: dynamic member-card 1 line(s)
 SHORTCUT tablet intent (as the launcher would): Status: ok  → content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="
-QS tablet: tile label 1 node(s); [text="Членска карта, Покажи QR кода" content-desc="Членска карта" ]
+QS tablet: tile label 3 node(s); [text="Членска карта, Покажи QR кода" content-desc="Членска карта" ]
 QS tablet click → front app; content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="
 ## MO-tablet. Reader signed out (diary kept) → member only
 SIGNOUT mo-tablet: no „Изход“ in Моето: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Вносът за 2026 е платен" text="Покажи QR кода" text="Членски внос" text="Сума, срок и как да платиш" text="Членска карта" text="Данните на картата и изход" text="Искам да прочета" text="Моето" content-desc="Търсене" text="Избери раздел вляво 
 MO-tablet: the reader sign-out failed
 ## MX-tablet. Member sign-out (the card screen › „Изход от членската карта“) → guest
-STATE after the member sign-out tablet: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE after the member sign-out tablet: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 SHOT m37/tablet/guest-again: text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката.
 FLOW-tablet: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
@@ -679,49 +834,49 @@ contact sheets: 4 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2684 мс, последен 2684 мс | Пълно показване: медиана 2684 мс, последно 2684 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.57 (2001700)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2684 мс, последен 2684 мс" text="Пълно показване: медиана 2684 мс, последно 2684 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4502', '6277', '9427', '12781']): 1597 in 150 groups
-     228  W/Codec2Client: query -- param skipped: index = #.
-     177  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      61  E/MediaCodec: Media Quality Service not found.
-      61  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      56  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      51  W/HWUI: Image decoding logging dropped!
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.57 (2001700) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2531 мс, последен 2531 мс | Пълно показване: медиана 2531 мс, последно 2531 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.57 (2001700)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2531 мс, последен 2531 мс" text="Пълно показване: медиана 2531 мс, последно 2531 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4389', '5980', '10062', '14270']): 1649 in 154 groups
+     254  W/Codec2Client: query -- param skipped: index = #.
+     194  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      67  E/MediaCodec: Media Quality Service not found.
+      67  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      62  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      59  W/HWUI: Image decoding logging dropped!
       27  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       24  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      23  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      21  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
       18  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
       16  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
       16  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
-      15  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+      13  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
       13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
       11  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
       10  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
        9  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        9  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        9  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
        9  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-       9  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
 contact sheets: 5 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['12781']
+app pids seen: ['14270']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
 == Skipped: 6
-   skipped-frames events=6 max=68 total=291
-== Davey: 16
-   davey events=16 max=1444ms median=940ms
+   skipped-frames events=6 max=60 total=252
+== Davey: 15
+   davey events=15 max=1691ms median=867ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

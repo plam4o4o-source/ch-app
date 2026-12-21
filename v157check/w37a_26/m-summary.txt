@@ -1,21 +1,44 @@
-STATE guest rel: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest rel: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 DOOR member rel → heading [text="Електронна членска карта"]; fields 2
 DOOR join rel → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
 DOOR library rel: button [text="Вход" text="Добави читателска карта" ]
 G-rel: FATAL(any process)=0 of the app=0 ANR=0
 STAFF rel: group ABSENT; row [text="Вход с код от администратора"]
-VERIFY rel: title ABSENT; code field 0; scan button absent
+VERIFY rel: title SHOWN; code field 1; scan button absent
+VERIFY rel wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
 S-rel: FATAL(any process)=0 of the app=0 ANR=0
-STATE guest rot: doors 1; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+STATE guest rot: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 DOOR member rot → heading [text="Електронна членска карта"]; fields 2
 DOOR join rot → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
 DOOR library rot: button [text="Вход" text="Добави читателска карта" ]
 G-rot: FATAL(any process)=0 of the app=0 ANR=0
 LOGIN r-rot: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
 STATE reader rot: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
-HOME QA rot (reader): []
+HOME QA rot (reader): [text="Читателска карта" text="Искам да прочета" text="Контакти" ]
 STAFF rot: group ABSENT; row [text="Вход с код от администратора"]
-VERIFY rot: title SHOWN; code field 0; scan button absent
+VERIFY rot: title SHOWN; code field 1; scan button absent
+VERIFY rot wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
 S-rot: FATAL(any process)=0 of the app=0 ANR=0
-MEMBER-IN rot: no way to the member sign-in found: text="Значки" text="Първа книга" text="10 книги" text="4 седмици подред" text="5 раздела" text="1 от 5 раздела" text="Преди година четеше…" text="Демо заглавие (миналата година)" text="Друг автор" tex
+MEMBER-IN rot: DEMO MEMBER SHOWN: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: плат
+STATE both rot: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+WALLET rot front: library
+WALLET rot after „Читалище“: centre
+WALLET rot after „Библиотека“: library
+WALLET rot after a swipe (y 768): centre; front app
+WALLET rot: the peeking card not located in the dump
+W-rot: FATAL(any process)=0 of the app=0 ANR=0
+HOME QA rot (member): [text="Читателска карта" text="Членска карта" text="Искам да прочета" ]
+CARD rot: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. ·
+CARD rot QR side: ?; text="QR КОД ЗА ПРОВЕРКА" text="Член № 1" content-desc="QR код на членската карта № 1. Покажи го в читалището." text="Кодът се подновява сам на няколко минути." text="Покажи на цял екран" text="Покажи
+CORNER rot: content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 февруари 2025 г. · 10 €. 2026: платено на 2 март 2026 г. · 10 €" text="ЗА ЧЛЕНОВЕ" text="Предстоящи събития" text="Коледа — Дядо Коледа пристига" text="18–23 декември 2026 · НЧ „Васил 
+INVITE rot → front app (the chooser; nothing sent)
+TILE PROMPT rot: not shown on the card screen
+C-rot: FATAL(any process)=0 of the app=0 ANR=0
+SHORTCUT rot: dynamic member-card 1 line(s)
+SHORTCUT rot intent (as the launcher would): Status: ok  → content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="
+STATE font 2.0: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+CARD font 2.0: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="
+STATE member only rot: doors 0; library line []; hint []; wallet switch none (no switch); reader name no; member name yes; dues [text="Вносът за 2026 е платен"]; scan absent; old „Членство“ group gone
+HOME QA rot (member-only): [text="Членска карта" text="Контакти" ]
+STATE after the member sign-out rot: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
 FLOW-rot: FATAL(any process)=0 of the app=0 ANR=0
