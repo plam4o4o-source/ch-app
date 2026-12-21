@@ -5,4 +5,7 @@
 # run 2: the phone and tablet flows again — the hint for the other card is at the END of the hub (run 1 looked for
 # „Добави карта“ near the top, so no member sign-in), Home scrolled to the quick actions, the staff row found again
 # after the rotation check
-w37l_36x w37n_36x w37a_26 w37t_36x
+# run 2 (50869009018): w37l_36x w37n_36x w37a_26 w37t_36x
+# run 3: light again (the reader sign-out from the end of the hub → member only) and the tablet in portrait with every
+# screen turned (run 2: in landscape the harness did not find the reader sign-in button)
+w37l_36x w37t_36x

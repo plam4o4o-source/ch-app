@@ -210,6 +210,16 @@ font37() {  # $1 — scale: the wallet and the card screen
   open_mcard37; shot m37/$CFG37/font$1-card >/dev/null; dump; log "CARD font $1: $(texts 8 | cut -c1-200)"; leave
   a settings put system font_scale 1.0; sleep 2; ft_app_restart
 }
+signout37() {  # $1 — label: the reader signs out from the END of the hub (diary kept) → 0 (run 2: dv_signout's 8 swipes fell short)
+  hub37
+  bring_up '=Изход|=Sign out' 30 || { log "SIGNOUT $1: no „Изход“ at the end of the hub: $(texts 10 | cut -c1-200)"; return 1; }
+  a input tap $P_FOUND; sleep 2; dump
+  log "SIGNOUT $1 dialog: $(texts 8 | cut -c1-300)"
+  tap text 'бележките от читателския дневник|notes in the reading diary' >/dev/null; sleep 1.2
+  dump; tap text '=Изход|=Sign out' --last >/dev/null; sleep 4.5; dump
+  log "SIGNOUT $1 confirmed: reader name $(has 'Тихомир Демо Читател' && echo 'STILL there' || echo gone)"
+  ! has 'Тихомир Демо Читател'
+}
 flow37() {  # $1 — config (light | night | rot | tablet), [$2 — font scale to check]: guest → reader → both → member only → guest
   local C=$1
   CFG37=$C
@@ -233,7 +243,7 @@ flow37() {  # $1 — config (light | night | rot | tablet), [$2 — font scale t
     t_ok qs && qs37
     [ -n "${2:-}" ] && t_ok font && font37 $2
     sec "MO-$C. Reader signed out (diary kept) → member only"
-    if dv_signout keep mo-$C >/dev/null; then hub37; log "STATE member only $C: $(state37)"; oshot37 05-member-only-hub; rchk monly-$C
+    if signout37 mo-$C; then hub37; log "STATE member only $C: $(state37)"; oshot37 05-member-only-hub; rchk monly-$C
       hint37 05b-member-only-hint; home_qa37 member-only
     else log "MO-$C: the reader sign-out failed"; fi
     sec "MX-$C. Member sign-out (the card screen › „Изход от членската карта“) → guest"
@@ -276,11 +286,11 @@ part_w37t() {
   helper_install
   anims 1; mark w30c; ime_init
   REC_HOW=emu
-  sec "T0. Tablet 1600x2560 px at density 320, landscape: the flow"
-  a wm size 1600x2560; a wm density 320; sleep 4; rot 1; sleep 3; dims
+  sec "T0. Tablet 1600x2560 px at density 320, portrait, every screen also turned to landscape and back (run 2: in landscape the reader sign-in button was not found by the harness)"
+  a wm size 1600x2560; a wm density 320; sleep 4; rot 0; sleep 3; dims; ROTCHK=1
   OWN_DIR=tablet; OWN37="01-guest-doors 02-reader-hub 02b-reader-hint 03-wallet-library-front 04-wallet-centre-front 05-member-only-hub 06-member-card-face 11-settings-staff"
   flow37 tablet
-  OWN_DIR=""; rot 0; a wm size reset; a wm density reset; sleep 3; dims
+  ROTCHK=0; OWN_DIR=""; rot 0; a wm size reset; a wm density reset; sleep 3; dims
   use_pkg org.chyavorec.app
   grep -E '^STATE|^DOOR|^WALLET|^CARD|^SAFETY|^MEMBER-IN|^SHOT owner' $SUM | cut -c1-420 > $OUT/m-summary.txt
   w30_end
