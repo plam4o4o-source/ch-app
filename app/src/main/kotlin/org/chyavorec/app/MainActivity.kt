@@ -26,6 +26,7 @@ import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.ui.ChitalishteRoot
 import org.chyavorec.app.ui.navigation.AppShortcuts
+import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.screens.donate.DonateIntake
 import org.chyavorec.app.ui.navigation.KeyCommand
 import org.chyavorec.app.ui.navigation.KeyboardShortcuts
@@ -177,7 +178,8 @@ class MainActivity : ComponentActivity() {
         val link = DonateIntake.receive(this, intent) ?: LaunchIntents.linkOf(intent, siteBaseUrl)
         deepLink.value = link
         // Отворено от пряк път — ползването му се отчита (извън главната нишка — IPC към системата).
-        if (link != null && intent.action == LaunchIntents.ACTION_SHORTCUT) {
+        // Членската карта идва през собствения вход (пряк път, плочка, известие) — отчита се и тя.
+        if (link != null && (intent.action == LaunchIntents.ACTION_SHORTCUT || link == DeepLinks.MEMBER_CARD)) {
             lifecycleScope.launch(Dispatchers.IO) { AppShortcuts.launched(applicationContext, link) }
         }
         intent.removeExtra(Notifier.EXTRA_DEEP_LINK)

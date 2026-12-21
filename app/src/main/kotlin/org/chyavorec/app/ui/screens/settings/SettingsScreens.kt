@@ -45,6 +45,7 @@ import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.PrivacyTip
+import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material3.HorizontalDivider
@@ -84,7 +85,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.data.local.TextScale
 import org.chyavorec.app.messages.MessagePollWorker
@@ -324,6 +327,9 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 RequireUnlockItem(s.requireUnlock)
             }
 
+            // Служителите на читалището — проверката на членски карти (свой вход с код), тихо накрая.
+            StaffGroup(navigate)
+
             SettingsGroup(stringResource(R.string.settings_legal)) {
                 NavItem(Icons.Outlined.PrivacyTip, stringResource(R.string.privacy_title)) { navigate(Routes.PRIVACY) }
                 NavItem(Icons.Outlined.PersonRemove, stringResource(R.string.account_delete_web), stringResource(R.string.account_delete_web_desc)) {
@@ -390,6 +396,28 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
             },
             dismissButton = { TextButton(onClick = { clearDialog = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
+    }
+}
+
+/**
+ * „За служителите на читалището“: „Проверка на членска карта“ (вход с код от администратора;
+ * след вход — сканирането). Хранилището се създава извън главната нишка; до отговора — „вход“.
+ */
+@Composable
+private fun StaffGroup(navigate: (String) -> Unit) {
+    val c = LocalAppContainer.current
+    val signedIn by produceState(false, c) {
+        val verifiers = withContext(Dispatchers.IO) {
+            runCatching { c.memberVerifierRepository.also { it.ensureLoaded() } }.logFailure("settings.verifier").getOrNull()
+        } ?: return@produceState
+        verifiers.session.collect { value = it != null }
+    }
+    SettingsGroup(stringResource(R.string.settings_staff)) {
+        NavItem(
+            Icons.Outlined.QrCodeScanner,
+            stringResource(R.string.settings_staff_verify),
+            stringResource(if (signedIn) R.string.settings_staff_verify_in else R.string.settings_staff_verify_out),
+        ) { navigate(Routes.MEMBER_VERIFY) }
     }
 }
 

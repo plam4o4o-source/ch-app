@@ -241,6 +241,19 @@
             </intent-filter>
         </service>
 
+        <!-- Плочка „Членска карта“ (членството в читалището) — същото като горната: свързва я само
+             системата, отваря „Моето › Членска карта“ (или входа като член) през .OpenLink. -->
+        <service
+            android:name=".tile.MemberCardTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_tile_member_card"
+            android:label="@string/tile_member_card_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
         <!-- Бутонът „Удължи“ в известията за срок (само от собствения PendingIntent). -->
         <receiver
             android:name=".notifications.RenewActionReceiver"

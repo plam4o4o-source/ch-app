@@ -19,6 +19,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.chyavorec.data.repository.AuthState
 import kotlinx.coroutines.withContext
@@ -32,6 +33,7 @@ import org.chyavorec.app.notifications.LegacyWork
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.notifications.PeriodicSyncWorker
+import org.chyavorec.app.tile.MemberCardTile
 import org.chyavorec.app.ui.navigation.AppShortcuts
 import org.chyavorec.app.ui.share.ShareFiles
 import org.chyavorec.app.ui.theme.Cormorant
@@ -128,8 +130,22 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         appScope.launch { org.chyavorec.app.notifications.WantToReadAlerts.watch(this@ChitalishteApp, container) }
         // Звънчетата и преките пътища към събития от по-стара версия — към стабилните ключове (веднъж).
         appScope.launch { org.chyavorec.app.notifications.EventKeyMigration.runOnce(this@ChitalishteApp, container) }
+        // „Членска карта“ при задържане на иконата — докато има вход като член (изходът я маха).
+        appScope.launch(Dispatchers.IO) { watchMemberShortcut() }
         // Уиджетът: генерираният преглед в избора (Android 15+) и опресняване на копията — във фон.
         WidgetUpdater.onUiStart(this)
+    }
+
+    /**
+     * Прекият път „Членска карта“ следва входа като член. Временно нечетима сесия (Keystore) не е
+     * изход: докато файлът ѝ е на диска ([MemberCardTile.active]), прекият път остава.
+     */
+    private suspend fun watchMemberShortcut() {
+        runCatching {
+            val members = container.memberCardRepository
+            members.ensureLoaded()
+            AppShortcuts.watchMember(this, members.session.map { it != null || MemberCardTile.active(this) })
+        }.logFailure("startup.member-shortcut")
     }
 
     /**

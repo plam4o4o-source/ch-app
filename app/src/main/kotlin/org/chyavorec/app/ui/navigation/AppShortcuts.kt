@@ -12,16 +12,24 @@ import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withContext
 import org.chyavorec.app.MainActivity
 import org.chyavorec.app.R
 import org.chyavorec.domain.model.CatalogBook
 
 /**
- * Динамичният пряк път (задържане на иконата) — последната книга от публичния каталог. Води
- * през същия вход като статичните ([LaunchIntents.ACTION_SHORTCUT] с `chyavorec://app/<връзка>`),
- * а връзката му е в списъка [LaunchIntents.isShortcutLink]. Статичните са три (res/xml/shortcuts.xml)
- * — общо 4, колкото показват launcher-ите.
+ * Динамичните преки пътища (задържане на иконата):
+ * - последната книга от публичния каталог — през същия вход като статичните
+ *   ([LaunchIntents.ACTION_SHORTCUT] с `chyavorec://app/<връзка>`), а връзката му е в списъка
+ *   [LaunchIntents.isShortcutLink];
+ * - „Членска карта“ — само докато има вход като член ([memberSignedIn]); води през неекспортирания
+ *   вход ([LaunchIntents.openLink]), не през [LaunchIntents.ACTION_SHORTCUT]: launcher-ът пуска прекия
+ *   път от името на приложението, а чуждо приложение не може да отвори картата с такава връзка.
+ * Статичните са три (res/xml/shortcuts.xml) — с последната книга общо 4, колкото показват
+ * launcher-ите. При член членската карта е преди книгата ([MEMBER_RANK] < [LAST_BOOK_RANK]):
+ * launcher, който показва само 4, скрива книгата, не картата.
  *
  * Книга от личен списък (заемания, история, „За теб“, „Искам да прочета“) НЕ става пряк път:
  * заглавието би издало избора на читателя. И публичната е следа от разглеждането (като историята
@@ -35,6 +43,11 @@ object AppShortcuts {
     /** Динамичният „Искам да прочета“ до 1.2.28 — вече не се публикува ([removeLegacy]). */
     const val ID_WANT_TO_READ = "want-to-read"
     const val ID_LAST_BOOK = "last-book"
+    const val ID_MEMBER_CARD = "member-card"
+
+    /** Редът на динамичните — по-малкото е по-напред (по-близо до иконата). */
+    internal const val MEMBER_RANK = 0
+    internal const val LAST_BOOK_RANK = 1
 
     private const val SHORT_LABEL_MAX = 20
     private const val LONG_LABEL_MAX = 40
@@ -42,6 +55,8 @@ object AppShortcuts {
     /** Коя книга е публикувана последно — повторно отваряне на същата не вика системата отново. */
     private const val PREFS = "app_shortcuts"
     private const val KEY_LAST_BOOK = "last_book"
+    /** Надписът на публикувания „Членска карта“ (смяна на езика го публикува наново); няма — не е публикуван. */
+    private const val KEY_MEMBER_CARD = "member_card"
 
     /** Intent-ът на пряк път към [link] — изрично към MainActivity, както в shortcuts.xml. */
     fun intent(context: Context, link: String): Intent =
@@ -65,6 +80,7 @@ object AppShortcuts {
             .setLongLabel(longLabel)
             .setIcon(IconCompat.createWithResource(context, R.drawable.ic_shortcut_book))
             .setIntent(intent(context, DeepLinks.catalogBook(book.inv)))
+            .setRank(LAST_BOOK_RANK)
             .build()
         // Launcher-ът може да откаже (лимит, работен профил) — прекият път не е задължителен.
         // pushDynamicShortcut сам отчита ползването.
@@ -79,6 +95,45 @@ object AppShortcuts {
         runCatching { ShortcutManagerCompat.removeDynamicShortcuts(context, listOf(ID_LAST_BOOK)) }
     }
 
+    /** Прекият път „Членска карта“ — само надписът (без име и членски №), към неекспортирания вход. */
+    internal fun memberCard(context: Context): ShortcutInfoCompat =
+        ShortcutInfoCompat.Builder(context, ID_MEMBER_CARD)
+            .setShortLabel(context.getString(R.string.shortcut_member_card))
+            .setLongLabel(context.getString(R.string.shortcut_member_card_long))
+            .setIcon(IconCompat.createWithResource(context, R.drawable.ic_shortcut_member_card))
+            .setIntent(LaunchIntents.openLink(context, DeepLinks.MEMBER_CARD))
+            .setRank(MEMBER_RANK)
+            .build()
+
+    /**
+     * Има ли вход като член: да — „Членска карта“ се публикува (веднъж за език), не — маха се (изход,
+     * отказ на сървъра при подновяване). Закачен на началния екран остава (избор на потребителя) и без
+     * вход отваря входа на същия екран.
+     * @return true, ако е поискана промяна от системата.
+     */
+    fun memberSignedIn(context: Context, signedIn: Boolean): Boolean {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        val published = prefs.getString(KEY_MEMBER_CARD, null)
+        if (!signedIn) {
+            if (published == null) return false
+            prefs.edit { remove(KEY_MEMBER_CARD) }
+            runCatching { ShortcutManagerCompat.removeDynamicShortcuts(context, listOf(ID_MEMBER_CARD)) }
+            return true
+        }
+        val info = memberCard(context)
+        val signature = info.shortLabel.toString()
+        if (published == signature) return false
+        // Launcher-ът може да откаже (лимит, работен профил) — прекият път не е задължителен.
+        val pushed = runCatching { ShortcutManagerCompat.pushDynamicShortcut(context, info) }.getOrDefault(false)
+        if (pushed) prefs.edit { putString(KEY_MEMBER_CARD, signature) }
+        return pushed
+    }
+
+    /** Следи входа като член ([signedIn] — сегашното състояние и всяка промяна) и публикува или маха „Членска карта“. */
+    suspend fun watchMember(context: Context, signedIn: Flow<Boolean>) {
+        signedIn.distinctUntilChanged().collect { memberSignedIn(context, it) }
+    }
+
     /** Еднократно след обновяване: динамичният „Искам да прочета“ от по-старите версии. */
     fun removeLegacy(context: Context) {
         runCatching { ShortcutManagerCompat.removeDynamicShortcuts(context, listOf(ID_WANT_TO_READ)) }
@@ -90,6 +145,7 @@ object AppShortcuts {
         "my/card" -> ID_CARD
         "catalog" -> ID_CATALOG
         DeepLinks.WANT_TO_READ -> ID_WANT_TO_READ
+        DeepLinks.MEMBER_CARD -> ID_MEMBER_CARD
         else -> ID_LAST_BOOK.takeIf { link.startsWith("catalog/book/") && LaunchIntents.isShortcutLink(link) }
     }
 

@@ -1373,6 +1373,8 @@ PRIVACY_BG = """Последна актуализация: 19 декември 2
 
 Членска карта на читалището (отделно от читателската карта на библиотеката): при вход членският номер и ПИН-ът се изпращат по шифрована връзка (HTTPS) до сървъра на читалището на chyavorec.org, който ги сверява с регистъра на членовете. ПИН-ът не се пази никъде — на телефона остават само ключовете за достъп, шифровани с ключ от Android Keystore, във файл, който не се архивира. Картата (име, членски №, вид и статус на членството, платен ли е членският внос) и офлайн пропускът се пазят шифровани на телефона, за да се показват и без връзка; изходът ги изтрива. QR кодът на картата е шифрован и подписан от сървъра и важи кратко (живият код — 5 минути, офлайн пропускът — до 14 дни); в него са името, членският №, видът на членството и дали вносът е платен.
 
+Членската карта извън приложението: докато си влязъл като член, при задържане на иконата на приложението има пряк път „Членска карта“, а в бързите настройки можеш да добавиш плочка със същото име. Те показват само този надпис — без име и членски № — и отварят картата в приложението; прекият път се маха при изход.
+
 Проверка на членска карта (само за служители на читалището): служителят влиза с код, издаден от администратора на читалището; ключовете за проверка се пазят шифровани на телефона му. Сканираният код се проверява от сървъра на читалището по актуалния регистър, а без връзка — на самия телефон с ключовете. Служителят вижда името, членския №, статуса и вноса на члена; нито сървърът, нито приложението записват кои кодове са сканирани и какъв е резултатът. Сканира скенерът на Google Play услугите (както при баркодовете).
 
 Честитки, шевици и преки пътища: личният ред на честитката не се пази; шевиците, които извезваш, се пазят само на телефона (до 8 и една чернова) и излизат от него само като картинка, ако ги споделиш; прекият път на началния екран е на телефона и носи заглавие на книга или събитие само ако сам го добавиш.
@@ -1444,6 +1446,8 @@ Share images: images (of an event, a book, a news story or from “My reading ye
 “Become a member”: the application you fill in (names, town or village and address, phone, optionally e-mail, type of membership, parent’s or organisation’s name, interests and note) is sent over HTTPS to the centre’s website (chyavorec.org), which forwards it as a letter only to the centre’s e-mail address through the Resend mail service; your e-mail, if you gave one, is only the reply-to address. Neither the app nor the website stores the application; until it is sent, the draft is kept only in the app’s memory (never written to storage) and is gone when the app is closed. The centre uses the data only for the membership.
 
 Centre membership card (separate from the library reader card): when you sign in, your member number and PIN are sent over an encrypted connection (HTTPS) to the centre’s server on chyavorec.org, which checks them against the register of members. The PIN is not stored anywhere — the phone keeps only the access keys, encrypted with a key from the Android Keystore, in a file that is not backed up. The card (name, member number, type and status of membership, whether the membership fee is paid) and the offline pass are kept encrypted on the phone so they can be shown without a connection; signing out deletes them. The card’s QR code is encrypted and signed by the server and is valid for a short time (the live code for 5 minutes, the offline pass for up to 14 days); it contains the name, member number, membership type and whether the fee is paid.
+
+The membership card outside the app: while you are signed in as a member, long-pressing the app icon offers a “Membership card” shortcut, and you can add a tile with the same name to Quick Settings. They show only that label — no name or member number — and open the card in the app; the shortcut is removed when you sign out.
 
 Membership card check (for the centre’s staff only): staff sign in with a code issued by the centre’s administrator; the keys for checking are kept encrypted on their phone. A scanned code is checked by the centre’s server against the current register, and without a connection on the phone itself with the keys. Staff see the member’s name, member number, status and fee; neither the server nor the app records which codes were scanned or the result. Scanning is done by the Google Play services scanner (as with barcodes).
 
@@ -2027,6 +2031,23 @@ _MEMBER_CARD_2 = {
 "verify_logout_text": ("Достъпът и ключовете ще бъдат изтрити от телефона. За нов вход е нужен кодът за проверка.", "The access and keys will be removed from this phone. You’ll need the check code to sign in again."),
 }
 S.update(_MEMBER_CARD_2)
+
+# Вълна 37 (входове): членската карта на един допир извън „Моето“ — бързо действие на „Начало“,
+# пряк път на иконата и плочка в бързите настройки (само надписът, без име и номер); и редът за
+# служителите в „Настройки“ към „Проверка на членска карта“.
+_W37_ENTRY = {
+"qa_member_card": ("Членска карта", "Membership card"),
+"shortcut_member_card": ("Членска карта", "Membership card"),
+"shortcut_member_card_long": ("Моята членска карта", "My membership card"),
+"tile_member_card_label": ("Членска карта", "Membership card"),
+"tile_member_card_subtitle": ("Покажи QR кода", "Show the QR code"),
+"tile_member_card_subtitle_add": ("Влез като член", "Member sign-in"),
+"settings_staff": ("За служителите на читалището", "For community centre staff"),
+"settings_staff_verify": ("Проверка на членска карта", "Membership card check"),
+"settings_staff_verify_out": ("Вход с код от администратора", "Sign in with a code from the administrator"),
+"settings_staff_verify_in": ("Влязъл служител · Сканирай карта", "Staff signed in · Scan a card"),
+}
+S.update(_W37_ENTRY)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

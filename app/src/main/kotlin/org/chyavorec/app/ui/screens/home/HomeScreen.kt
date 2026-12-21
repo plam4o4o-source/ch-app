@@ -123,6 +123,10 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.chyavorec.core.logFailure
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -211,20 +215,28 @@ internal enum class QuickActionsFor { READER, GUEST }
  * (целият календар — на „Начало“ са само следващите), галерията, „За читалището“ и контактите
  * (работно време, адрес, телефон — най-честият въпрос на посетител). Без „Каталог“ и „Сканирай“:
  * каталогът е в долната лента, а скенерът — в полето за търсене точно над действията.
+ *
+ * Член на читалището (вход с членски №, [member]) — и „Членска карта“, пак в четири: при читателя
+ * до читателската карта (контактите отпадат — членът ги знае), при госта на мястото на „За
+ * читалището“. Без вход като член — нищо ново (не трупа плочки на останалите).
  */
-internal fun quickActions(target: QuickActionsFor): List<QuickAction> = when (target) {
-    QuickActionsFor.READER -> listOf(
-        QuickAction(R.string.my_books, FolkIcons.Books, Routes.LOANS),
-        QuickAction(R.string.qa_card, FolkIcons.Card, Routes.CARD),
-        QuickAction(R.string.want_title, FolkIcons.Bookmark, Routes.WANT_TO_READ),
-        QuickAction(R.string.qa_contacts, FolkIcons.Pin, Routes.CONTACTS, FolkMotif.ROSETTE),
-    )
-    QuickActionsFor.GUEST -> listOf(
-        QuickAction(R.string.events_title, FolkIcons.Events, Routes.EVENTS, FolkMotif.ROSETTE),
-        QuickAction(R.string.gallery_title, FolkIcons.Gallery, Routes.GALLERY, FolkMotif.ROSETTE),
-        QuickAction(R.string.qa_about, FolkIcons.Chitalishte, Routes.ABOUT_CHITALISHTE, FolkMotif.ROSETTE),
-        QuickAction(R.string.qa_contacts, FolkIcons.Pin, Routes.CONTACTS, FolkMotif.ROSETTE),
-    )
+internal fun quickActions(target: QuickActionsFor, member: Boolean = false): List<QuickAction> {
+    val memberCard = QuickAction(R.string.qa_member_card, FolkIcons.Chitalishte, Routes.MEMBER_CARD, FolkMotif.ROSETTE)
+    return when (target) {
+        QuickActionsFor.READER -> listOfNotNull(
+            QuickAction(R.string.my_books, FolkIcons.Books, Routes.LOANS),
+            QuickAction(R.string.qa_card, FolkIcons.Card, Routes.CARD),
+            memberCard.takeIf { member },
+            QuickAction(R.string.want_title, FolkIcons.Bookmark, Routes.WANT_TO_READ),
+            QuickAction(R.string.qa_contacts, FolkIcons.Pin, Routes.CONTACTS, FolkMotif.ROSETTE).takeIf { !member },
+        )
+        QuickActionsFor.GUEST -> listOf(
+            QuickAction(R.string.events_title, FolkIcons.Events, Routes.EVENTS, FolkMotif.ROSETTE),
+            QuickAction(R.string.gallery_title, FolkIcons.Gallery, Routes.GALLERY, FolkMotif.ROSETTE),
+            if (member) memberCard else QuickAction(R.string.qa_about, FolkIcons.Chitalishte, Routes.ABOUT_CHITALISHTE, FolkMotif.ROSETTE),
+            QuickAction(R.string.qa_contacts, FolkIcons.Pin, Routes.CONTACTS, FolkMotif.ROSETTE),
+        )
+    }
 }
 
 /**
@@ -239,8 +251,10 @@ internal fun quickActionsFor(auth: AuthState, cardLoaded: Boolean, hasCard: Bool
 }
 
 /** Последната известна група в процеса — при връщане към „Начало“ редът е готов още в първия кадър. */
-private object QuickActionsMemo {
+internal object QuickActionsMemo {
     @Volatile var last: QuickActionsFor? = null
+    /** Последното известно „има вход като член“ — при връщане „Членска карта“ е там от първия кадър. */
+    @Volatile var member: Boolean = false
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1129,8 +1143,27 @@ private fun rememberQuickActions(): QuickActionsFor? {
     return known ?: QuickActionsMemo.last
 }
 
+/**
+ * Има ли вход като член на читалището (за „Членска карта“ в бързите действия). Хранилището (и
+ * мрежовият му клиент) се създава извън главната нишка; без файл на сесията — без Keystore. До
+ * отговора — последното известно в процеса (първия път: не).
+ */
+@Composable
+private fun rememberMemberSignedIn(): Boolean {
+    val c = LocalAppContainer.current
+    val member by produceState(QuickActionsMemo.member, c) {
+        val members = withContext(Dispatchers.IO) {
+            runCatching { c.memberCardRepository.also { it.ensureLoaded() } }.logFailure("home.member").getOrNull()
+        } ?: return@produceState
+        members.session.collect { value = it != null }
+    }
+    QuickActionsMemo.member = member
+    return member
+}
+
 @Composable
 private fun QuickActionsGrid(target: QuickActionsFor?, navigate: (String) -> Unit) {
+    val member = rememberMemberSignedIn()
     // При едър шрифт четирите в ред не се събират („Читателс/ка“ — пренасяне по букви) — 2 × 2.
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter, vertical = 8.dp)) {
         val perRow = quickActionsPerRow(maxWidth, LocalDensity.current.fontScale)
@@ -1139,7 +1172,7 @@ private fun QuickActionsGrid(target: QuickActionsFor?, navigate: (String) -> Uni
         key(target) {
             val hidden = target == null
             Column(if (hidden) Modifier.graphicsLayer { alpha = 0f }.clearAndSetSemantics { } else Modifier) {
-                quickActions(target ?: QuickActionsFor.GUEST).chunked(perRow).forEachIndexed { r, row ->
+                quickActions(target ?: QuickActionsFor.GUEST, member = member && target != null).chunked(perRow).forEachIndexed { r, row ->
                     Row(Modifier.fillMaxWidth()) {
                         row.forEachIndexed { c, action -> QuickActionCell(action, r * perRow + c, navigate, enabled = !hidden) }
                     }
