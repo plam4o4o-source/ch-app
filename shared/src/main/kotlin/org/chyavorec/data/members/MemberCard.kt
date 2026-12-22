@@ -58,6 +58,15 @@ data class OfflinePass(val payload: String, val expiresAtMillis: Long, val saved
     fun validAt(nowMillis: Long): Boolean = expiresAtMillis > nowMillis
 }
 
+/**
+ * Името на читалището от моста — `null`, ако липсва или е само вътрешният му код (напр. „yavorec“):
+ * тогава екранът показва собственото си име на читалището.
+ */
+fun organizationNameOrNull(raw: String?): String? =
+    raw?.trim()?.takeUnless { it.isEmpty() || ORGANIZATION_CODE.matches(it) }
+
+private val ORGANIZATION_CODE = Regex("[a-z0-9_-]+")
+
 /** Картата, както я връща мостът (`GET v1/me/card`). */
 @Serializable
 data class MemberCard(

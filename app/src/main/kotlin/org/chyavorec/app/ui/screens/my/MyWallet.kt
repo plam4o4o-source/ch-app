@@ -115,6 +115,9 @@ import kotlin.math.roundToInt
 /** Колко се подава задната карта над предната. */
 private val WalletPeek = 22.dp
 
+/** Над долния ръб на предната карта, където заоблените ѝ ъгли вече покриват задната. */
+private val WalletCorner = 32.dp
+
 /** За тестовете: самият портфейл (двете карти). */
 internal const val WALLET_TAG = "my-wallet"
 
@@ -182,6 +185,7 @@ internal fun CardWallet(
     val fling = with(density) { SwipeVelocity.toPx() }
     val bump = with(density) { SwapBump.toPx() }
     val peek = with(density) { WalletPeek.roundToPx() }
+    val corner = with(density) { WalletCorner.roundToPx() }
 
     val librarySlot: @Composable () -> Unit = { Box { library(!memberFront) } }
     val memberSlot: @Composable () -> Unit = { Box { member(memberFront) } }
@@ -215,9 +219,10 @@ internal fun CardWallet(
         // Височината с библиотеката отпред (0) и с читалището отпред (1).
         val h0 = lib.height + peek
         val h1 = mem.height + peek
-        // Докъде се вижда всяка карта (в нейните координати): задната — до дъното на предната.
-        val libLimit = lerpInt(lib.height, min(lib.height, (h1 / BACK_SCALE).roundToInt()), p)
-        val memLimit = lerpInt(min(mem.height, (h0 / BACK_SCALE).roundToInt()), mem.height, p)
+        // Докъде се вижда всяка карта (в нейните координати): задната свършва над долните заоблени
+        // ъгли на предната — иначе правият ѝ ръб се подава в тях.
+        val libLimit = lerpInt(lib.height, min(lib.height, ((h1 - corner) / BACK_SCALE).roundToInt()), p)
+        val memLimit = lerpInt(min(mem.height, ((h0 - corner) / BACK_SCALE).roundToInt()), mem.height, p)
         layout(w, lerpInt(h0, h1, p)) {
             // Картата, която отива назад, излиза встрани в средата на пътя си.
             val away = 4f * p * (1f - p) * direction * bump

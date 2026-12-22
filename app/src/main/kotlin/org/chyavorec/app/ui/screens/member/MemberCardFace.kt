@@ -90,6 +90,7 @@ import org.chyavorec.app.ui.theme.MemberCardColors
 import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.data.members.MemberCard
+import org.chyavorec.data.members.organizationNameOrNull
 import java.time.LocalDate
 import java.time.Period
 import kotlin.math.roundToInt
@@ -156,7 +157,7 @@ internal fun MemberCardFace(
     stitching: RosetteStitching? = null,
 ) {
     val title = stringResource(R.string.member_card_title)
-    val organization = card.organization.ifBlank { stringResource(R.string.org_short) }
+    val organization = organizationNameOrNull(card.organization) ?: stringResource(R.string.org_short)
     val number = stringResource(R.string.member_card_number, card.memberNumber)
     val kind = card.kindText.takeIf { it.isNotBlank() }
     val since = memberSinceLine(card.since)

@@ -17,6 +17,7 @@ import org.chyavorec.data.members.MemberCardClient
 import org.chyavorec.data.members.MemberCardRepository
 import org.chyavorec.data.members.MemberDues
 import org.chyavorec.data.members.MemberQrTiming
+import org.chyavorec.data.members.organizationNameOrNull
 import org.chyavorec.domain.repository.InMemoryPayloadCache
 import java.time.Instant
 import java.time.LocalDate
@@ -275,5 +276,13 @@ class MemberCardTest {
         assertEquals(255_000, MemberQrTiming.renewAfterMillis(300_000))
         assertEquals(15_000, MemberQrTiming.renewAfterMillis(40_000))
         assertEquals(5_000, MemberQrTiming.renewAfterMillis(10_000))
+    }
+
+    /** Вътрешният код на читалището не се показва като име. */
+    @Test fun organizationCodeIsNotAName() {
+        assertEquals("НЧ Яворец", organizationNameOrNull(" НЧ Яворец "))
+        assertEquals(null, organizationNameOrNull("yavorec"))
+        assertEquals(null, organizationNameOrNull("  "))
+        assertEquals(null, organizationNameOrNull(null))
     }
 }

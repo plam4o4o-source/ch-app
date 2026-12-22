@@ -93,6 +93,7 @@ import org.chyavorec.data.members.CardCheck
 import org.chyavorec.data.members.CheckSource
 import org.chyavorec.data.members.InvalidReason
 import org.chyavorec.data.members.VerifiedMember
+import org.chyavorec.data.members.organizationNameOrNull
 import java.time.Instant
 
 /**
@@ -229,8 +230,8 @@ internal fun VerifierBody(ui: VerifierUi, onScan: () -> Unit, onLogout: () -> Un
             AppCard(Modifier.fillMaxWidth()) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(stringResource(R.string.verify_signed_in_as, s.verifier.name), style = MaterialTheme.typography.titleMedium)
-                    if (s.organization.isNotBlank()) {
-                        Text(s.organization, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    organizationNameOrNull(s.organization)?.let { name ->
+                        Text(name, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (s.keysUsable(clock.now().toEpochMilli())) {
                         Text(

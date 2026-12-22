@@ -150,6 +150,18 @@ class W37HubScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Под заоблените долни ъгли на предната (бордо) карта не се подава задната (зелена). */
+    private fun assertNoBackCardInTheCorners() {
+        val wallet = compose.onAllNodes(hasTestTag(WALLET_TAG)).fetchSemanticsNodes().single().boundsInRoot
+        val bmp = compose.onRoot().captureToImage().asAndroidBitmap()
+        for (y in wallet.bottom.toInt() - 12 until wallet.bottom.toInt()) for (x in 0 until bmp.width) {
+            val c = bmp.getPixel(x, y)
+            val r = (c shr 16) and 0xFF
+            val g = (c shr 8) and 0xFF
+            assertTrue(g <= r + 12, "зелено от задната карта при ($x, $y)")
+        }
+    }
+
     /** Сегментът [label] на превключвателя под портфейла. */
     private fun segment(label: String) = compose.onAllNodes(hasText(label) and isSelectable()).onFirst()
 
@@ -213,6 +225,7 @@ class W37HubScreenshotTest {
         segment("Библиотека").assertIsSelected()
         assertEquals(0, count("Докосни за QR кода"))
         shot("w37-hub-04-wallet-library-front")
+        assertNoBackCardInTheCorners()
         segment("Читалище").performClick()
         waitFor("Докосни за QR кода")
         segment("Читалище").assertIsSelected()
