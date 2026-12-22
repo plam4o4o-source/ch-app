@@ -334,7 +334,7 @@ private fun StrikingStamp(
         contentAlignment = Alignment.Center,
     ) {
         DuesStampCircle(DuesStamp(stamp.year, StampKind.DUE), size, Modifier.graphicsLayer { alpha = 1f - anim.press.value }, small)
-        DuesStampCircle(stamp, size, Modifier.inkPress(anim, restRotation = 0f), small)
+        DuesStampCircle(stamp, size, Modifier.inkPress(anim, restRotation = 0f, inked = FALLING_INK), small)
     }
 }
 
@@ -411,5 +411,7 @@ private val STAMP_SIZE_SMALL = 48.dp
 private const val MAX_STAMP_FONT_SCALE = 1.3f
 /** Толкова от мястото на печата трябва да се вижда, за да се удари. */
 private const val VISIBLE_SHARE = 0.6f
+/** Мастилото по печата, докато пада: вижда се как идва, а останалото попива след удара. */
+private const val FALLING_INK = 0.5f
 /** Тропосаният кръг на текущата година — малко по-едър бод от обичайния. */
 private const val DUE_STITCH_SCALE = 1.25f

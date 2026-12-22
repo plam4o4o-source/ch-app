@@ -161,9 +161,9 @@ internal fun rememberRosetteStitching(years: Int?): RosetteStitching? {
 /** Рисунката на розетка със страна [size]: основният конец, жилката и как се рисуват. */
 private class RosetteArt(val main: Path, val vein: Path?, val style: DrawStyle)
 
-/** Едра розетка — кръстат бод по схемата на осморъката; дребна — самият мотив (бодовете биха били шум). */
-private fun rosetteArt(size: Float, decade: Boolean, stitchedFrom: Float): RosetteArt {
-    if (size < stitchedFrom) return RosetteArt(motifPath(size), null, Fill)
+/** Едра розетка ([stitched]) — кръстат бод по схемата на осморъката; дребна — самият мотив (бодовете биха били шум). */
+private fun rosetteArt(size: Float, decade: Boolean, stitched: Boolean): RosetteArt {
+    if (!stitched) return RosetteArt(motifPath(size), null, Fill)
     val chart = StitchCharts.rosette(if (decade) 5 else 4)
     val cell = size / chart.columns
     val inset = cell * CrossStitchSpec.INSET
@@ -181,7 +181,7 @@ private fun rosetteArt(size: Float, decade: Boolean, stitchedFrom: Float): Roset
             lineTo(right, bottom)
         }
     }
-    return RosetteArt(main, vein, Stroke(cell * CrossStitchSpec.STROKE, cap = StrokeCap.Round))
+    return RosetteArt(main, vein, Stroke(cell * STITCH_WIDTH, cap = StrokeCap.Round))
 }
 
 private fun motifPath(size: Float) = Path().apply {
@@ -206,11 +206,14 @@ internal fun MemberYearsEmbroidery(years: Int?, modifier: Modifier = Modifier, s
             val lead = LEAD.toPx()
             val height = size.height + lead + TAIL.toPx()
             val cell = (height * CELL_SHARE).coerceIn(CELL_MIN_MAX.toPx(), CELL_MAX.toPx())
-            val rosettes = YearRosettes.place(max(years, 1), size.width, height, cell, CELL_LEGIBLE.toPx())
+            // На широка карта мястото е повече — и въздухът около многото розетки.
+            val air = ((height - AIR_FROM.toPx()) * AIR_SHARE).coerceAtLeast(0f)
+            val rosettes = YearRosettes.place(max(years, 1), size.width, height - 2 * air, cell, CELL_LEGIBLE.toPx())
             val first = years == 0
-            val stitchedFrom = STITCHED_FROM.toPx()
-            val art = rosettes.firstOrNull { !it.decade }?.let { rosetteArt(it.size, decade = false, stitchedFrom) }
-            val decadeArt = rosettes.firstOrNull { it.decade }?.let { rosetteArt(it.size, decade = true, stitchedFrom) }
+            // Всички са в един вид — бродирани или мотиви.
+            val stitched = (rosettes.minOfOrNull { it.size } ?: 0f) >= STITCHED_FROM.toPx()
+            val art = rosettes.firstOrNull { !it.decade }?.let { rosetteArt(it.size, decade = false, stitched) }
+            val decadeArt = rosettes.firstOrNull { it.decade }?.let { rosetteArt(it.size, decade = true, stitched) }
             val outline = if (first) rosettes.firstOrNull()?.let { motifPath(it.size) } else null
             val outlineStroke = Stroke(1.dp.toPx())
             val last = rosettes.lastOrNull()
@@ -218,7 +221,7 @@ internal fun MemberYearsEmbroidery(years: Int?, modifier: Modifier = Modifier, s
             val thread = StitchSpec.Running.stroke(density)
             val from = stitching?.let { YearRosettes.firstNew(it.sewnYears, years, rosettes.size) } ?: rosettes.size
             onDrawBehind {
-                translate(top = -lead) {
+                translate(top = air - lead) {
                     if (last != null && threadFrom < size.width) {
                         drawLine(
                             MemberCardColors.Gold, Offset(threadFrom, last.cy), Offset(size.width, last.cy), alpha = THREAD_ALPHA,
@@ -252,8 +255,12 @@ internal fun MemberYearsEmbroidery(years: Int?, modifier: Modifier = Modifier, s
 }
 
 /** Въздухът над полето (под лентата с шевица) и под него (над буквите на името), в който се рисува. */
-private val LEAD = 9.dp
-private val TAIL = 3.dp
+private val LEAD = 8.dp
+private val TAIL = 1.dp
+
+/** Над тази височина на полето част от него остава празна отгоре и отдолу. */
+private val AIR_FROM = 44.dp
+private const val AIR_SHARE = 0.14f
 
 /** Клетката на розетка: дял от височината, но между тези две граници. */
 private const val CELL_SHARE = 0.62f
@@ -261,10 +268,13 @@ private val CELL_MIN_MAX = 27.dp
 private val CELL_MAX = 40.dp
 
 /** Под тази клетка отделните години не се различават — десетилетията се събират в по една розетка. */
-private val CELL_LEGIBLE = 9.dp
+private val CELL_LEGIBLE = 8.dp
 
 /** От този размер розетката е с кръстат бод. */
 private val STITCHED_FROM = 15.dp
+
+/** Конецът спрямо клетката — по-плътен от обичайния ([CrossStitchSpec.STROKE]): розетките са дребни. */
+private const val STITCH_WIDTH = 0.4f
 private val THREAD_GAP = 8.dp
 private const val THREAD_ALPHA = 0.4f
 private const val UNSEWN_ALPHA = 0.2f

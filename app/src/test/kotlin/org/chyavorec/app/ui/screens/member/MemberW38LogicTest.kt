@@ -20,7 +20,7 @@ import kotlin.test.assertTrue
  * полето и без застъпване), бродирането им, кои печати се удрят и отблясъкът (униформи и контраст).
  */
 class MemberW38LogicTest {
-    // Полето на телефон 411 dp (xhdpi): 343 × 35 dp; и без свободно място (360 dp, шрифт 2.0): 292 × 12 dp.
+    // Поле като на телефон 411 dp (xhdpi): 343 × 35 dp; и почти без място (360 dp, шрифт 2.0): 292 × 12 dp.
     private val phone = Field(686f, 70f, 54f)
     private val tight = Field(584f, 24f, 54f)
     private val tablet = Field(888f, 190f, 80f)

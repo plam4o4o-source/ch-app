@@ -409,10 +409,11 @@ internal fun ReturnSeal(anim: StampAnim, modifier: Modifier = Modifier) {
 /**
  * Самият удар, общ за печата „Върната“ и печатите на членския внос: пада от ×1,8 до ×1 с наклон,
  * който се оправя до [restRotation], „смачква“ се за миг и мастилото попива ([InkShader], а на
- * 8–12 и при счупен шейдър — проста прозрачност). Чете [anim] само при рисуване.
+ * 8–12 и при счупен шейдър — проста прозрачност). [inked] — колко мастило личи още докато печатът
+ * пада (0 — само при удара). Чете [anim] само при рисуване.
  */
 @Composable
-internal fun Modifier.inkPress(anim: StampAnim, restRotation: Float): Modifier {
+internal fun Modifier.inkPress(anim: StampAnim, restRotation: Float, inked: Float = 0f): Modifier {
     val agsl = LocalAgslEnabled.current && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     // От [ShaderPool] (преведен във фона при отварянето на „Моите книги“ — [PrepareStampInk]); връща се там.
     val shader = remember(agsl) { if (agsl && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) InkShader.createOrNull() else null }
@@ -435,7 +436,7 @@ internal fun Modifier.inkPress(anim: StampAnim, restRotation: Float): Modifier {
         }
         .drawWithContent {
             drawContent()
-            val p = anim.ink.value
+            val p = inked + (1f - inked) * anim.ink.value
             if (p < 1f && shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.update(size.width, size.height, p)) {
                 drawRect(shader.brush, blendMode = BlendMode.DstIn)
             }
