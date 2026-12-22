@@ -10,6 +10,7 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -22,6 +23,9 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -51,6 +55,7 @@ import java.io.File
 import java.time.Instant
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertNotEquals
 import kotlin.test.assertTrue
 
 /**
@@ -98,10 +103,11 @@ class W38HubScreenshotTest {
     @After fun tearDown() = backend.shutdown()
 
     /** Читателската карта от сървъра: валидна до [validUntil], със [status]. */
-    private fun libraryCard(validUntil: String, status: String = "active") = backend.json(
-        "${TestBackend.API}/v1/me",
-        """{"readerId":"R1","cardNumber":"1024-5678","fullName":"Мария Петрова","membership":{"memberNumber":"1024-5678","holderName":"Мария Петрова","validUntil":"$validUntil","status":"$status","barcode":"10245678"}}""",
-    )
+    private fun libraryCard(validUntil: String, status: String = "active") {
+        val membership = """{"memberNumber":"1024-5678","holderName":"Мария Петрова","validUntil":"$validUntil","status":"$status","barcode":"10245678"}"""
+        backend.json("${TestBackend.API}/v1/me", """{"readerId":"R1","cardNumber":"1024-5678","fullName":"Мария Петрова","membership":$membership}""")
+        backend.json("${TestBackend.API}/v1/me/membership", membership)
+    }
 
     private fun signInReader() = runBlocking<Unit> {
         assertIs<Outcome.Success<Unit>>(container.authRepository.login("0042", "1234".toCharArray(), remember = false))
@@ -149,14 +155,20 @@ class W38HubScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
+    /** Превъртаната колона на „Моето“ (на таблет и страничната лента се превърта). */
+    private fun content() = compose.onAllNodes(
+        SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasAnyDescendant(hasText("Известия", substring = true)),
+    ).onFirst()
+
     /** Превърта съдържанието на „Моето“ с [dp] (отрицателно — нагоре). */
     private fun scrollBy(dp: Float) {
         compose.waitForIdle()
         val density = compose.onRoot().fetchSemanticsNode().layoutInfo.density.density
-        compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)).onFirst()
-            .performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, dp * density) }
+        content().performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, dp * density) }
         compose.waitForIdle()
     }
+
+    private fun scrolled() = content().fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].let { "${it.value()} от ${it.maxValue()}" }
 
     private fun miniCount() = compose.onAllNodes(hasTestTag(MINI_CARD_TAG)).fetchSemanticsNodes().size
 
@@ -203,7 +215,8 @@ class W38HubScreenshotTest {
         waitFor("Неплатени минали години: 2024")
         shot("w38-hub-02-member-overdue-night-dark")
         click("Неплатени минали години: 2024")
-        waitFor("Как да платя")
+        // Заглавията на разделите са с главни букви.
+        waitFor("КАК ДА ПЛАТЯ")
     }
 
     /** Мостът не е отговорил — за вноса още не се знае нищо, но екранът му пак се отваря оттук. */
@@ -292,7 +305,8 @@ class W38HubScreenshotTest {
     // ── Малката карта под лентата ─────────────────────────────────────────
 
     private fun miniOnScreen(texts: List<String>) {
-        compose.waitUntil(5_000) { miniCount() == 1 }
+        compose.waitForIdle()
+        assertEquals(1, miniCount(), "малката карта; превъртяно ${scrolled()}")
         val mini = compose.onNodeWithTag(MINI_CARD_TAG)
         mini.assertIsDisplayed()
         val shown = mini.fetchSemanticsNode().config[SemanticsProperties.Text].map { it.text }
@@ -308,21 +322,29 @@ class W38HubScreenshotTest {
         scrollBy(420f)
         miniOnScreen(listOf("ЧИТАТЕЛСКА КАРТА", "Мария Петрова"))
         shot("w38-hub-10-mini-library")
-        // Обратно нагоре — изчезва.
-        scrollBy(-1000f)
-        compose.waitUntil(5_000) { miniCount() == 0 }
-        scrollBy(420f)
-        compose.waitUntil(5_000) { miniCount() == 1 }
+        // Обратно нагоре — изчезва; с пръст надолу — пак я има.
+        scrollBy(-420f)
+        assertEquals(0, miniCount(), "превъртяно ${scrolled()}")
+        content().performTouchInput { swipeUp(durationMillis = 400) }
+        miniOnScreen(listOf("ЧИТАТЕЛСКА КАРТА", "Мария Петрова"))
+        // Плъзгане по самата малка карта превърта съдържанието, без да отваря нищо.
+        val before = scrolled()
+        compose.onNodeWithTag(MINI_CARD_TAG).performTouchInput { swipeDown(startY = centerY, endY = centerY + 300f, durationMillis = 300) }
+        compose.waitForIdle()
+        assertNotEquals(before, scrolled())
+        assertEquals(0, count("Покажи картата"))
+        content().performTouchInput { swipeUp(durationMillis = 400) }
+        miniOnScreen(listOf("ЧИТАТЕЛСКА КАРТА", "Мария Петрова"))
         compose.onNodeWithTag(MINI_CARD_TAG).performClick()
         waitFor("Покажи картата")
     }
 
     /** По-нисък екран — съдържанието на члена е кратко, а картата трябва да може да излезе от екрана. */
-    @Config(qualifiers = "bg-w411dp-h540dp-xhdpi")
+    @Config(qualifiers = "bg-w411dp-h500dp-xhdpi")
     @Test fun miniMemberCardOpensTheQrCode() {
         bridge.duesStatus = "overdue"
         signInMember()
-        launch(ThemeMode.DARK, ThemePalette.NIGHT)
+        launch(ThemeMode.DARK, ThemePalette.NIGHT, fontScale = 1.3f)
         waitFor("Неплатени минали години: 2024")
         waitFor("Четеш и в библиотеката?")
         waitForDescription("Мария Петрова Иванова")
