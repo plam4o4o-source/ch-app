@@ -23,6 +23,30 @@ dummy 1 / 000000 only there. The verify screen gets only „AB12“. No holds, r
 - `w38u_36x` — upgrades 1.2.57 → 1.2.58 (release guest; devDebug with the demo reader + demo member and a goal).
 - `w38c_36x` — cold start (4 rounds), opening Моето (6 per build), scrolling Моето past the cards (frames).
 
+## Results (runs 51027647191, 51033680701, 51039297159, 51041210841, 51053715046, 51057829151, 51062291142)
+
+Candidate ac060b9a builds (release + all dev builds). The re-runs were harness fixes only. Member states come from the
+demo member answered inside the dev build (TestMemberDemo); nothing reached a bridge; the verify screen got only „AB12“.
+
+| part | result |
+|---|---|
+| A crash crawl (API 26 + 36, light, Нощ, font 2.0, rotation, tablet) | **PASS** — 0 app FATAL / 0 app ANR in every part. All four states of „Моето“; tablet now signs in, finds the reader „Изход“ and reaches member only. |
+| 1 Моето as a member | **PASS** — no big QR button, no „Членски внос“ / „Членска карта“ rows; one dues line: „Вносът за 2026 е платен“ / „Вносът за 2026 — до 31.12.2026“ (unpaid); „Докосни за QR кода“ under the card / the switch opens the card. With dues 404 the line stays „платен“ (from the card — by design). |
+| 2 library validity | **PASS** — „Изтича след 9 дни · Валидна до 31.12.2026 · Как се подновява“; the row opens the library membership screen with the renew note (nothing sent). |
+| 3 member card | **PASS** — 7 years („Член от 2019 г. · 7 години“); the sheen changes with the emulator tilt (mean diff 10.3 between two tilts); first sign-in: history stamps still; flight Моето ↔ card recorded (≈1.8 s of motion); back from the QR side returns to Моето, the card reopens on its face; Home / shortcut / tile open the card. |
+| 4 paid stamp | **PASS** — the card first shows the cached „Неплатен“, then 2026 is stamped once when the paid dues arrive (recording `sheets/an-stamp-paid-*`); the next visit: no stamp motion. |
+| 5 press plates / pill | **PASS** — the plate morphs during a long press, the pill slides; with animator scale 0 both settle at once, switch / card / QR work. |
+| 6 mini card | **PASS** — library front: appears after the cards scroll away, gone at the top, a tap opens the barcode, 0 of 5 fast flicks on it opened anything (phone, Нощ, API 26, tablet). Member front: the hub fits the screen → no mini card (intended). Flick-as-tap at the top: **unconfirmed, same rate in 1.2.57** (4/18 vs 4/18 in one run, 0/18 vs 0/18 in another; every hit was an empty UI dump, no card screen seen). |
+| 7 widget „Моята карта“ | **PASS** (run 51062291142, reader sign-in asserted) — guest invitation → Моето; library only: „Читателска карта · Срокът изтече на 19 декември · преди 3 дни“ → barcode; both: „Баркод · Просрочено · 3 дни“ + „QR код · Членска карта“, each opens its card; 2×1 and 4×2, light and dark; „Искай отключване“ on → „Сроковете са скрити“; reader „Изход“ → the member card alone. The Settings pin placed it on home page 1. API 26: added, guest and member states and sizes seen (the reader login of that run failed — harness). |
+| 8 centre name | **PASS** — the card shows „НЧ „Васил Левски – 1922““ (1.2.57: „yavorec“). |
+| 9 wallet corners | **PASS** — just outside the rounded bottom corners of the front card only the page colour (phone light / Нощ / API 26 / tablet, both fronts, member only). |
+| B upgrade 1.2.57 → 1.2.58 | **PASS** — devDebug with the demo reader + demo member: both still signed in, wallet, card opens, goal „Цел за 2027 · 52 книги“, bell SET, Шевица kept; release guest: doors, bell, Шевица. |
+| C start / Моето | cold start median of 10 (this runner was slower than for v157): installed 4659 → 3746 ms (1.2.57 had warm-up outliers), speed-profile 3735 → 3748 ms; opening Моето median of 6: 9343 → 8720 ms; scrolling past the cards (3 runs, software GPU, every frame janky in both): p50 550 / 600 / 600 → 850 / 550 / 850 ms. |
+| D APK size | 5,399,827 → 5,457,076 B: **+57,249 B (+55.9 KiB, +1.06 %)**. |
+
+Problem (minor, visual): the widget at 4×2 breaks the date inside the number: „Срокът изтече на 1 / 9 декември“
+(`w38v_36x/shots/owner/widget-verified/v4-both-4x2*.jpg`).
+
 ## Runs and parts
 
 debug/w30-check (runs in runs.txt, latest 51062291142 @ 4446a4c). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
