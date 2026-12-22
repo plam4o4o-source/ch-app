@@ -1357,7 +1357,7 @@ PRIVACY_BG = """Последна актуализация: 21 декември 2
 
 Отключване на личните екрани (по избор, „Настройки › Поверителност“): картата, заеманията, историята и личните съобщения се отварят след отключване със заключването на телефона (пръстов отпечатък, лице или ПИН) — проверката прави системата на телефона, а приложението никога не получава биометрични данни.
 
-Уиджет на началния екран: ако го добавиш, той показва само броя книги за връщане и сроковете им — без заглавия и без име.\n\nСкенер на баркодове: сканира скенерът на Google Play услугите — той включва камерата само докато е отворен и разчита кода на телефона; приложението няма достъп до камерата и получава само разчетения номер, а кадрите не се записват и не се изпращат от приложението. Когато сканираш, компонентът на Google за скенера може да изпраща до Google диагностични данни за работата си (с номер на инсталацията, който не служи да те разпознае — без име и без това, което сканираш), по условията на Google; приложението не ги получава.\n\nИстория на четенето: за читатели, дали съгласие в библиотеката, списъкът с върнати книги идва от сървъра на читалището и се пази шифрован на телефона. „Подобни книги“ се подбират само на телефона. „Читателски дневник“: оценките и бележките ти за прочетени книги остават само на телефона, не се изпращат никъде и се изтриват при изход — освен ако в потвърждението на изхода махнеш отметката „Изтрий и бележките от читателския дневник“: тогава остават на телефона и се показват пак при следващия ти вход (вход на друг читател ги изтрива); в споделената картинка „Препоръчай“ влиза само оценката, а бележката — само ако я включиш. Целта за годината в „Моето“ (колко книги искаш да прочетеш) също е само на телефона и се изтрива при изход заедно с дневника (остава само ако остане и той).\n\nУдължаване на срока: заявката се изпраща до сървъра на читалището и се изпълнява от библиотечната програма при следващото ѝ обновяване.
+Уиджети на началния екран (ако ги добавиш): „Читалище Яворец“ показва само броя книги за връщане и сроковете им, а „Моята карта“ — само най-близкия срок и коя карта имаш (читателска, членска); баркодът и QR кодът се отварят в приложението. Без заглавия, без име и без номер на картата.\n\nСкенер на баркодове: сканира скенерът на Google Play услугите — той включва камерата само докато е отворен и разчита кода на телефона; приложението няма достъп до камерата и получава само разчетения номер, а кадрите не се записват и не се изпращат от приложението. Когато сканираш, компонентът на Google за скенера може да изпраща до Google диагностични данни за работата си (с номер на инсталацията, който не служи да те разпознае — без име и без това, което сканираш), по условията на Google; приложението не ги получава.\n\nИстория на четенето: за читатели, дали съгласие в библиотеката, списъкът с върнати книги идва от сървъра на читалището и се пази шифрован на телефона. „Подобни книги“ се подбират само на телефона. „Читателски дневник“: оценките и бележките ти за прочетени книги остават само на телефона, не се изпращат никъде и се изтриват при изход — освен ако в потвърждението на изхода махнеш отметката „Изтрий и бележките от читателския дневник“: тогава остават на телефона и се показват пак при следващия ти вход (вход на друг читател ги изтрива); в споделената картинка „Препоръчай“ влиза само оценката, а бележката — само ако я включиш. Целта за годината в „Моето“ (колко книги искаш да прочетеш) също е само на телефона и се изтрива при изход заедно с дневника (остава само ако остане и той).\n\nУдължаване на срока: заявката се изпраща до сървъра на читалището и се изпълнява от библиотечната програма при следващото ѝ обновяване.
 
 Заявка за книга: ако заявиш книга от каталога, заявката (коя книга) се изпраща до сървъра на читалището, за да може библиотеката да я отдели за теб. Телефонът помни седмица, че си я заявил (шифровано, изтрива се при изход).
 
@@ -1431,7 +1431,7 @@ Sign-in protection: after several failed sign-in attempts, sign-in is temporaril
 
 Unlock for personal screens (optional, “Settings › Privacy”): the card, loans, history and personal messages open only after unlocking with the phone’s screen lock (fingerprint, face or PIN) — the phone’s system does the check, and the app never receives any biometric data.
 
-Home-screen widget: if you add it, it shows only the number of books due and their due dates — no titles and no name.\n\nBarcode scanner: scanning is done by the Google Play services code scanner — it turns the camera on only while it is open and reads the code on the phone; the app has no camera access and receives only the decoded number, and frames are never stored or sent by the app. When you scan, Google’s scanner component may send diagnostic data about how it works to Google (with an installation identifier that is not meant to identify you — no name and nothing you scan), under Google’s terms; the app does not receive this data.\n\nReading history: for readers who consented at the library, the list of returned books comes from the centre’s server and is kept encrypted on the phone. “Similar books” are picked on the phone only. Reading diary: your ratings and notes on books you have read stay on the phone only, are never sent anywhere and are deleted when you sign out — unless, when confirming sign-out, you untick “Also delete the notes in the reading diary”: then they stay on the phone and come back at your next sign-in (a different reader signing in deletes them); the shared “Recommend” image carries only the rating, and the note only if you include it. Your yearly goal in “My library” (how many books you want to read) is also kept on the phone only and is deleted at sign-out together with the diary (it stays only if the diary stays).\n\nRenewals: a renewal request goes to the centre’s server and is carried out by the library program at its next update.
+Home-screen widgets (if you add them): “Chitalishte Yavorets” shows only the number of books due and their due dates, and “My card” shows only the nearest due date and which card you have (library, membership); the barcode and the QR code open in the app. No titles, no name and no card number.\n\nBarcode scanner: scanning is done by the Google Play services code scanner — it turns the camera on only while it is open and reads the code on the phone; the app has no camera access and receives only the decoded number, and frames are never stored or sent by the app. When you scan, Google’s scanner component may send diagnostic data about how it works to Google (with an installation identifier that is not meant to identify you — no name and nothing you scan), under Google’s terms; the app does not receive this data.\n\nReading history: for readers who consented at the library, the list of returned books comes from the centre’s server and is kept encrypted on the phone. “Similar books” are picked on the phone only. Reading diary: your ratings and notes on books you have read stay on the phone only, are never sent anywhere and are deleted when you sign out — unless, when confirming sign-out, you untick “Also delete the notes in the reading diary”: then they stay on the phone and come back at your next sign-in (a different reader signing in deletes them); the shared “Recommend” image carries only the rating, and the note only if you include it. Your yearly goal in “My library” (how many books you want to read) is also kept on the phone only and is deleted at sign-out together with the diary (it stays only if the diary stays).\n\nRenewals: a renewal request goes to the centre’s server and is carried out by the library program at its next update.
 
 Holds: if you place a hold on a book in the catalogue, the request (which book) goes to the centre’s server so that the library can set the book aside for you. The phone remembers for a week that you placed it (encrypted, deleted when you sign out).
 
@@ -2112,6 +2112,41 @@ _W37_HUB = {
 "hub37_hint_dismiss": ("Скрий поканата", "Hide this suggestion"),
 }
 S.update(_W37_HUB)
+# Вълна 38 „widget“: уиджетът „Моята карта“ — най-близкият срок и баркодът / QR кодът с едно докосване.
+# Само състояние и дата (началният екран се вижда от всеки): без номер, име, заглавие и брой книги.
+_W38_WIDGET = {
+"mycard_widget_label": ("Моята карта", "My card"),
+"mycard_widget_description": ("Най-близкият срок и баркодът или QR кодът ти — с едно докосване", "Your nearest due date and your barcode or QR code — one tap away"),
+"mycard_widget_barcode": ("Баркод", "Barcode"),
+"mycard_widget_qr": ("QR код", "QR code"),
+"mycard_widget_due": ("Връщане до %1$s", "Return by %1$s"),
+"mycard_widget_due_compact": ("До %1$s · %2$s", "By %1$s · %2$s"),
+"mycard_widget_due_short": ("до %1$s · %2$s", "by %1$s · %2$s"),
+"mycard_widget_due_tiny": ("до %1$s", "by %1$s"),
+"mycard_widget_today": ("Срокът за връщане е днес", "Due back today"),
+"mycard_widget_overdue": ("Срокът беше %1$s", "Was due %1$s"),
+"mycard_widget_overdue_compact": ("Просрочено · %1$s", "Overdue · %1$s"),
+"mycard_widget_overdue_tiny": ("просрочено", "overdue"),
+"mycard_widget_none": ("Няма заети книги", "No books on loan"),
+"mycard_widget_undated": ("Заетите книги са без срок", "No due date on your books"),
+"mycard_widget_unknown": ("Сроковете още не са заредени", "Due dates not loaded yet"),
+"mycard_widget_locked": ("Сроковете се виждат след отключване", "Unlock to see your due dates"),
+"mycard_widget_saved": ("Запазена на телефона", "Saved on this phone"),
+"mycard_widget_guest": ("Влез или запази картата си в „Моето“ — после баркодът и сроковете са на едно докосване оттук.", "Sign in or save your card in “My library” — then your barcode and due dates are one tap away."),
+"mycard_widget_guest_short": ("Добави картата си в „Моето“", "Add your card in “My library”"),
+"mycard_widget_guest_button": ("Отвори „Моето“", "Open “My library”"),
+"mycard_widget_cd_library": ("Читателска карта. %1$s. Отваря баркода.", "Library card. %1$s. Opens the barcode."),
+"mycard_widget_cd_member": ("Членска карта на читалището. Отваря QR кода.", "Community centre membership card. Opens the QR code."),
+"mycard_widget_preview_due": ("До 15 октомври · остават 3 дни", "By 15 October · 3 days left"),
+"settings_widget_card_add": ("Добави „Моята карта“", "Add “My card”"),
+"settings_widget_card_add_desc": ("Най-близкият срок и картата с едно докосване — без име и номер на началния екран", "Your nearest due date and your card one tap away — no name or number on the home screen"),
+}
+_W38_WIDGET_P = {
+"mycard_widget_days": (("%1$d ден", "%1$d дни"), ("%1$d day", "%1$d days")),
+"mycard_widget_days_overdue": (("%1$d ден просрочие", "%1$d дни просрочие"), ("%1$d day overdue", "%1$d days overdue")),
+}
+S.update(_W38_WIDGET)
+P.update(_W38_WIDGET_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

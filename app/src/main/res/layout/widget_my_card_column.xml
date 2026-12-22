@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Уиджетът „Моята карта“: една карта или двете една под друга (MyCardWidgetViews добавя лицата им —
+  widget_my_card_face, _strip или _tile — с addView). Фонът е на самите карти; тук е прозрачно.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:divider="@drawable/widget_card_gap"
+    android:orientation="vertical"
+    android:showDividers="middle" />

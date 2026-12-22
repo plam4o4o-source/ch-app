@@ -132,6 +132,8 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         appScope.launch { org.chyavorec.app.notifications.EventKeyMigration.runOnce(this@ChitalishteApp, container) }
         // „Членска карта“ при задържане на иконата — докато има вход като член (изходът я маха).
         appScope.launch(Dispatchers.IO) { watchMemberShortcut() }
+        // Уиджетът „Моята карта“: входът с членската карта, въведената карта и заключването на личните екрани.
+        appScope.launch(Dispatchers.IO) { runCatching { WidgetUpdater.watchCards(this@ChitalishteApp, container) }.logFailure("startup.card-widget") }
         // Уиджетът: генерираният преглед в избора (Android 15+) и опресняване на копията — във фон.
         WidgetUpdater.onUiStart(this)
     }

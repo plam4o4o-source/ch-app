@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Златното хапче „Баркод“ / „QR код“ в уиджета „Моята карта“ (докосва се цялата карта). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_card_gold" />
+    <corners android:radius="14dp" />
+</shape>

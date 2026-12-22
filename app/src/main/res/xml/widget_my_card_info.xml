@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Уиджет „Моята карта“ (MyCardWidgetReceiver): най-близкият срок и баркодът на читателската карта
+  или QR кодът на членската — с едно докосване (отварят се в приложението; в уиджета няма код,
+  номер, име или заглавие на книга). updatePeriodMillis = 0: опреснява се при промяна на заеманията,
+  вход/изход, от общата фонова задача и в полунощ („остават N дни“) — виж WidgetUpdater.updateCards.
+
+  Размери: от 2×1 до 4×2 и нагоре; по подразбиране — ред 4×1. Само началния екран (home_screen):
+  сроковете са лични. previewLayout — Android 12–14; от Android 15 — генериран преглед.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/mycard_widget_description"
+    android:initialLayout="@layout/widget_my_card_guest"
+    android:previewLayout="@layout/widget_my_card_preview"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:resizeMode="horizontal|vertical"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen" />

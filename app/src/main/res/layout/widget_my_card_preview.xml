@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Преглед на „Моята карта“ в избора на уиджети (android:previewLayout, Android 12–14): двете карти
+  една до друга с примерен срок. От Android 15 прегледът се генерира (WidgetUpdater.publishPreview).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:baselineAligned="false"
+    android:divider="@drawable/widget_card_gap"
+    android:orientation="horizontal"
+    android:showDividers="middle">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/widget_card_library_face_bg"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_widget_barcode" />
+
+            <TextView
+                style="@style/Widget.Chitalishte.Text.Title"
+                android:includeFontPadding="false"
+                android:text="@string/mycard_widget_barcode"
+                android:textColor="@color/widget_card_gold" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.Chitalishte.Text"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical|start"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:text="@string/mycard_widget_preview_due"
+            android:textColor="@color/widget_card_text"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/widget_card_member_face_bg"
+        android:orientation="vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="12dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:layout_marginEnd="6dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_widget_qr" />
+
+            <TextView
+                style="@style/Widget.Chitalishte.Text.Title"
+                android:includeFontPadding="false"
+                android:text="@string/mycard_widget_qr"
+                android:textColor="@color/widget_card_gold" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Widget.Chitalishte.Text"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical|start"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:text="@string/tile_member_card_label"
+            android:textColor="@color/widget_card_text"
+            android:textSize="13sp" />
+    </LinearLayout>
+</LinearLayout>

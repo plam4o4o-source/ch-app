@@ -311,16 +311,16 @@ internal object WidgetViews {
     }
 
     /** Отваря приложението на дадена връзка — през собствения (неекспортиран) вход, като известията. */
-    internal fun link(context: Context, link: String): PendingIntent =
-        activity(context, LaunchIntents.openLink(context, link))
+    internal fun link(context: Context, link: String, requestCode: Int = REQUEST_CODE): PendingIntent =
+        activity(context, LaunchIntents.openLink(context, link), requestCode)
 
     internal fun openApp(context: Context): PendingIntent =
         activity(context, Intent(context, MainActivity::class.java).setAction(Intent.ACTION_MAIN))
 
     /** Изричен intent, неизменим PendingIntent. */
-    private fun activity(context: Context, intent: Intent): PendingIntent = PendingIntent.getActivity(
+    private fun activity(context: Context, intent: Intent, requestCode: Int = REQUEST_CODE): PendingIntent = PendingIntent.getActivity(
         context,
-        REQUEST_CODE,
+        requestCode,
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )

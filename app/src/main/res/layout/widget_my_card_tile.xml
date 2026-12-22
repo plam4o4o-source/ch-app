@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Най-тесният вариант на картата в уиджета „Моята карта“ (две карти в 2×1, или едър шрифт): знакът,
+  „Баркод“ / „QR код“ и кратко срокът („до 28.12“). Височините са в sp — растат с шрифта; кое се
+  събира, решава MyCardWidgetViews. Текстът се смалява, докато се събере по ширина (autoSize).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layout_weight="1"
+    android:background="@drawable/widget_card_library_bg"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/widget_card_icon"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ic_widget_barcode" />
+
+    <TextView
+        android:id="@+id/widget_card_title"
+        style="@style/Widget.Chitalishte.Text"
+        android:layout_width="match_parent"
+        android:layout_height="22sp"
+        android:autoSizeMaxTextSize="15sp"
+        android:autoSizeMinTextSize="8dp"
+        android:autoSizeStepGranularity="0.5dp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="@color/widget_card_gold"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_card_line"
+        style="@style/Widget.Chitalishte.Text"
+        android:layout_width="match_parent"
+        android:layout_height="18sp"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeMinTextSize="8dp"
+        android:autoSizeStepGranularity="0.5dp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:textColor="@color/widget_card_text" />
+</LinearLayout>

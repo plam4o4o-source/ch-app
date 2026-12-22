@@ -34,7 +34,7 @@
 
 Отключване на личните екрани (по избор, „Настройки › Поверителност“): картата, заеманията, историята и личните съобщения се отварят след отключване със заключването на телефона (пръстов отпечатък, лице или ПИН) — проверката прави системата на телефона, а приложението никога не получава биометрични данни.
 
-Уиджет на началния екран: ако го добавиш, той показва само броя книги за връщане и сроковете им — без заглавия и без име.
+Уиджети на началния екран (ако ги добавиш): „Читалище Яворец“ показва само броя книги за връщане и сроковете им, а „Моята карта“ — само най-близкия срок и коя карта имаш (читателска, членска); баркодът и QR кодът се отварят в приложението. Без заглавия, без име и без номер на картата.
 
 Скенер на баркодове: сканира скенерът на Google Play услугите — той включва камерата само докато е отворен и разчита кода на телефона; приложението няма достъп до камерата и получава само разчетения номер, а кадрите не се записват и не се изпращат от приложението. Когато сканираш, компонентът на Google за скенера може да изпраща до Google диагностични данни за работата си (с номер на инсталацията, който не служи да те разпознае — без име и без това, което сканираш), по условията на Google; приложението не ги получава.
 
@@ -118,7 +118,7 @@ Sign-in protection: after several failed sign-in attempts, sign-in is temporaril
 
 Unlock for personal screens (optional, “Settings › Privacy”): the card, loans, history and personal messages open only after unlocking with the phone’s screen lock (fingerprint, face or PIN) — the phone’s system does the check, and the app never receives any biometric data.
 
-Home-screen widget: if you add it, it shows only the number of books due and their due dates — no titles and no name.
+Home-screen widgets (if you add them): “Chitalishte Yavorets” shows only the number of books due and their due dates, and “My card” shows only the nearest due date and which card you have (library, membership); the barcode and the QR code open in the app. No titles, no name and no card number.
 
 Barcode scanner: scanning is done by the Google Play services code scanner — it turns the camera on only while it is open and reads the code on the phone; the app has no camera access and receives only the decoded number, and frames are never stored or sent by the app. When you scan, Google’s scanner component may send diagnostic data about how it works to Google (with an installation identifier that is not meant to identify you — no name and nothing you scan), under Google’s terms; the app does not receive this data.
 

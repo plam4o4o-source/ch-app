@@ -133,15 +133,18 @@ internal object WidgetStatusAlarm {
     }
 
     /** [now] — сегашният момент по часовника на приложението (в работа — системният). */
-    fun schedule(context: Context, at: Instant?, now: Instant = Instant.now()) {
+    fun schedule(context: Context, at: Instant?, now: Instant = Instant.now()) = set(context, intent(context), at, now)
+
+    /** Алармата [target] за момента [at] ([plan]); `null` — отменя се. Ползва я и [CardDateAlarm]. */
+    internal fun set(context: Context, target: PendingIntent, at: Instant?, now: Instant = Instant.now()) {
         val alarms = context.getSystemService(AlarmManager::class.java) ?: return
         runCatching {
             if (at == null) {
-                alarms.cancel(intent(context))
+                alarms.cancel(target)
             } else {
                 val p = plan(at.toEpochMilli(), now.toEpochMilli(), Build.VERSION.SDK_INT)
-                if (p.window == null) alarms.set(AlarmManager.RTC, p.start, intent(context))
-                else alarms.setWindow(AlarmManager.RTC, p.start, p.window, intent(context))
+                if (p.window == null) alarms.set(AlarmManager.RTC, p.start, target)
+                else alarms.setWindow(AlarmManager.RTC, p.start, p.window, target)
             }
         }.logFailure("widget.open-alarm")
     }

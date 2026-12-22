@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Бледата осморъка върху членската карта в уиджета (като розетката на картата в „Моето“). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="76dp"
+    android:height="76dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="@color/widget_card_mark"
+        android:fillType="evenOdd"
+        android:pathData="M24,1L29,19L47,24L29,29L24,47L19,29L1,24L19,19ZM24,20L28,24L24,28L20,24ZM9,5.8L12.2,9L9,12.2L5.8,9ZM9,35.8L12.2,39L9,42.2L5.8,39ZM39,5.8L42.2,9L39,12.2L35.8,9ZM39,35.8L42.2,39L39,42.2L35.8,39Z" />
+</vector>

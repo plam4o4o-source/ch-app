@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Фонът на членската карта в уиджета „Моята карта“: преливането и златният кант, блед мотив вдясно
+  („воден знак“, като на картата в „Моето“) и долу — верижката от ромбове (widget_ribbon) в злато.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="@color/widget_card_member_center"
+                android:endColor="@color/widget_card_member_end"
+                android:startColor="@color/widget_card_member_start" />
+            <stroke android:width="1dp" android:color="@color/widget_card_stroke" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item
+        android:width="76dp"
+        android:height="76dp"
+        android:drawable="@drawable/widget_card_member_mark"
+        android:end="10dp"
+        android:gravity="end|center_vertical" />
+    <item
+        android:bottom="4dp"
+        android:end="20dp"
+        android:gravity="bottom|fill_horizontal"
+        android:height="5dp"
+        android:start="20dp">
+        <bitmap
+            android:src="@drawable/widget_ribbon"
+            android:tileMode="repeat"
+            android:tint="@color/widget_card_ribbon" />
+    </item>
+</layer-list>

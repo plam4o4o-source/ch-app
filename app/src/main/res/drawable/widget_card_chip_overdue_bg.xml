@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Етикетът за просрочие върху картата в уиджета „Моята карта“ (виж widget_card_chip_bg). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_card_overdue_bg" />
+    <corners android:radius="10dp" />
+</shape>
