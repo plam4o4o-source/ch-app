@@ -25,7 +25,7 @@ dummy 1 / 000000 only there. The verify screen gets only „AB12“. No holds, r
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 51057829151 @ 7f0be14). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 51062291142 @ 4446a4c). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
@@ -37,6 +37,7 @@ debug/w30-check (runs in runs.txt, latest 51057829151 @ 7f0be14). google_apis x8
 | w38p_36x | COMPLETE; part=w38p_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w38t_36x | COMPLETE; part=w38t_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w38u_36x | COMPLETE; part=w38u_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w38v_36x | COMPLETE; part=w38v_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w38w_26 | COMPLETE; part=w38w_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w38w_36x | COMPLETE; part=w38w_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 
@@ -1347,6 +1348,132 @@ app pids seen: ['3982', '6465']
 == Davey: 42
    davey events=42 max=2712ms median=865ms
 == NativeLink: 2
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w38v_36x
+
+```
+part w38v_36x; APK: 1.2.58 ac060b9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5457076 bytes
+base APK: 1.2.57 e83829d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001700; update manifest: the real one (releases/latest) size 5399827 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.58 ac060b9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5457076 bytes
+installed:  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed app-devstamp.apk (fresh):  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 8899 ms
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
+## V1. Pin „Моята карта“ (Settings), find its page; then the demo reader — sign-in ASSERTED in the hub
+WIDGET Settings row: [text="Добави „Моята карта“" ]
+PIN mycard dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets (dev)" text="Touch &amp; hold the widget to move it around the home screen" content-desc="My card widget, 4 wide by 1 high Your nearest due date and your barcode or QR code — one tap away" content-desc="My card" text="Barcode" text="By 15 October · 3 days left" text="QR co
+WIDGET bound: 1 (ids id=2 ); options 
+WIDGET found on home page 1 (resource namespace org.chyavorec.app.dev)
+WIDGET v0-guest: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [67 223 1013 496]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## V2. Library only: the library card with the due line; a tap → the barcode
+WIDGET v1-library: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Читателска карта|Баркод|Срокът изтече на 19 декември · преди 3 дни|; error text: 
+WIDGET v1-library dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Читателска карта|Баркод|Срокът изтече на 19 декември · преди 3 дни|; error text: 
+WIDGET tap library (card 1 @ 540 359) → fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity;  READER CARD ; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO
+## V3. + the demo member: both cards; a tap on each; 2×1 and 4×2, light and dark
+## M-widgetv. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT widgetv: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN widgetv: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
+BOTH asserted: reader yes; switch library
+WIDGET v2-both: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|Просрочено · 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET v2-both dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|Просрочено · 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET tap both-first (card 1 @ 298 359) → fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity;  READER CARD ; text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO
+WIDGET tap both-second (card 2 @ 782 359) → fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity; MEMBER CARD  ; content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покаж
+RESIZE small (2x1): bounds [67 223 519 496] options 
+WIDGET v3-both-2x1: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 519 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|изтекъл|Членска карта на читалището. Отваря QR кода.|QR код|; error text: 
+WIDGET v3-both-2x1 dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 519 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|изтекъл|Членска карта на читалището. Отваря QR кода.|QR код|; error text: 
+RESIZE large (4x2): bounds [67 223 1013 811] options 
+WIDGET v4-both-4x2: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_chip widget_card_headline widget_card_icon widget_card_title ]; bounds [67 223 1013 811]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|Срокът изтече на 19 декември|преди 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET v4-both-4x2 dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_chip widget_card_headline widget_card_icon widget_card_title ]; bounds [67 223 1013 811]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|Срокът изтече на 19 декември|преди 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+RESIZE back (4x1): bounds [67 223 1013 496] options 
+WIDGET v5-both-4x1: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|Просрочено · 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+## V4. „Искай отключване за личните екрани“ on: no due date on the widget; then off
+set-pin: Pin set to '1234'
+UNLOCK switch before (on): SWITCH class=android.view.View checkable=true checked=false enabled=true clickable=true bounds=[42,2235][1038,2361] texts=['Искай отключване за личните екрани']
+PIN screen: PROMPT packages=['com.android.systemui'] password-fields=1 texts=['Tap to cancel authentication', 'Отключи личните екрани', 'Искай отключване за личните екрани', 'PIN area']
+UNLOCK switch after (on): SWITCH class=android.view.View checkable=true checked=true enabled=true clickable=true bounds=[42,2235][1038,2361] texts=['Искай отключване за личните екрани']; fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity
+WIDGET v6-locked: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Сроковете се виждат след отключване. Отваря баркода.|Баркод|Сроковете са скрити|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+UNLOCK switch before (off): SWITCH class=android.view.View checkable=true checked=true enabled=true clickable=true bounds=[42,1364][1038,1839] texts=['Искай отключване за личните екрани', 'Картата, заеманията, историята и личните съобщения се отварят след пръстов отпечатък, лице или ПИН-а на телефона.']
+PIN screen: PROMPT packages=['com.android.systemui'] password-fields=1 texts=['Tap to cancel authentication', 'Отключи личните екрани', 'Искай отключване за личните екрани', 'PIN area']
+UNLOCK switch after (off): SWITCH class=android.view.View checkable=true checked=false enabled=true clickable=true bounds=[42,1364][1038,1839] texts=['Искай отключване за личните екрани', 'Картата, заеманията, историята и личните съобщения се отварят след пръстов отпечатък, лице или ПИН-а на телефона.']; fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity
+clear pin: Lock credential cleared
+WIDGET v7-unlocked: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 19 декември · преди 3 дни. Отваря баркода.|Баркод|Просрочено · 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+## V5. Reader „Изход“: the due date goes, the member card stays
+SIGNOUT v5 dialog: 
+SIGNOUT v5 confirmed: reader name gone
+WIDGET v8-member-only: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w38v_36x (API 36, 1.2.58): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w38v_36x app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 4 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.58 (2001800) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2250 мс, последен 2250 мс | Пълно показване: медиана 2250 мс, последно 2250 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.58 (2001800)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2250 мс, последен 2250 мс" text="Пълно показване: медиана 2250 мс, последно 2250 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4385', '5967', '7297', '7859', '8606', '11296', '11910']): 959 in 154 groups
+     148  W/Codec2Client: query -- param skipped: index = #.
+     109  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      46  W/HWUI: Image decoding logging dropped!
+      37  E/MediaCodec: Media Quality Service not found.
+      37  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      32  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      18  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      11  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       7  W/HWUI: Unknown dataspace #
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+       7  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
+       6  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+contact sheets: 5 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['11910']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 8
+   skipped-frames events=8 max=52 total=331
+== Davey: 18
+   davey events=18 max=1926ms median=1024ms
+== NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
 ```
