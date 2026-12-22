@@ -21,11 +21,11 @@ OWN38="01-guest-doors 02-reader-hub 02b-reader-validity 03-library-membership 04
 RX_DUES38='text="(Вносът за [0-9]+[^"]*|Членски внос[^"]*|Сума, срок[^"]*|[0-9]+[,.][0-9]+ €[^"]*|Неплатен[^"]*)"'
 
 # ---------------------------------------------------------------- helpers
-bring_any() {  # $1 — text (find.py syntax), $2 — max swipes: scroll until it is anywhere on the screen (up to 92 %) → P_FOUND
+bring_any() {  # $1 — text (find.py syntax), $2 — max swipes: scroll until it is anywhere on the screen (up to 97 % — run 3: the tablet's „Изход“ sat at 93 %) → P_FOUND
   local i
   P_FOUND=""
   for i in $(seq 0 ${2:-20}); do
-    dump; P_FOUND=$(xy text "$1" --maxy $((H*92/100))); [ -n "$P_FOUND" ] || P_FOUND=$(xy content-desc "$1" --maxy $((H*92/100)))
+    dump; P_FOUND=$(xy text "$1" --maxy $((H*97/100))); [ -n "$P_FOUND" ] || P_FOUND=$(xy content-desc "$1" --maxy $((H*97/100)))
     [ -n "$P_FOUND" ] && return 0
     a input swipe $((W/2)) $((H*72/100)) $((W/2)) $((H*40/100)) 450; sleep 1
   done

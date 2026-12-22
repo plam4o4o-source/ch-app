@@ -15,4 +15,6 @@
 # run 4 (51041210841): w38w_36x w38w_26
 # run 5: the widget parts with a fallback — the launcher's widget picker, the „My card“ preview dragged to page 0 (run 4:
 # the pinned copy was bound but on no home page 0–3); the member card with recordings of the paid-stamp visits
-w38w_36x w38w_26 w38m_36x
+# run 5 (51053715046): w38w_36x w38w_26 w38m_36x
+# run 6: the tablet again — „Изход“ at the very end of its hub (93 % of the height) is found now → member only
+w38t_36x
