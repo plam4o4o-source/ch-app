@@ -79,6 +79,9 @@ import org.chyavorec.app.ui.components.QrCodeView
 import org.chyavorec.app.ui.components.ShevitsaStrip
 import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.screens.my.Tilt
+import org.chyavorec.app.ui.screens.my.rememberTilt
+import org.chyavorec.app.ui.screens.my.wakesTilt
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.FolkTokens
@@ -90,6 +93,9 @@ import org.chyavorec.data.members.MemberCard
 import java.time.LocalDate
 import java.time.Period
 import kotlin.math.roundToInt
+
+/** Ключ на shared element прехода: предната членска карта в „Моето“ → картата на екрана ѝ. */
+internal const val MEMBER_CARD_KEY = "member-card"
 
 /** Кога е станал член и колко пълни години е оттогава (по часовника на приложението). */
 internal data class MemberSince(val year: Int, val years: Int)
@@ -111,11 +117,17 @@ internal fun memberSince(since: String?, today: LocalDate): MemberSince? {
     return MemberSince(year, today.year - year)
 }
 
+/** Датата на членство на картата спрямо днес (по часовника на приложението). */
+@Composable
+private fun rememberMemberSince(since: String?): MemberSince? {
+    val today = LocalAppContainer.current.clock.today()
+    return remember(since, today) { memberSince(since, today) }
+}
+
 /** „Член от 2019 г. · 7 години“ (първата година — „първа година“); без дата — `null`. */
 @Composable
 internal fun memberSinceLine(since: String?): String? {
-    val today = LocalAppContainer.current.clock.today()
-    val s = remember(since, today) { memberSince(since, today) } ?: return null
+    val s = rememberMemberSince(since) ?: return null
     val years = if (s.years <= 0) {
         stringResource(R.string.member_since_first_year)
     } else {
@@ -130,10 +142,19 @@ internal fun memberSinceLine(since: String?): String? {
  * „Член № …“, видът и статусът на членството. Работи при всяка ширина (и в „портфейла“ на
  * „Моето“): пропорциите на карта са минимална височина — при едър шрифт картата расте, не реже.
  * За TalkBack — едно описание.
+ *
+ * В средата — по една розетка за всяка година членство ([MemberYearsEmbroidery]; [stitching] —
+ * избродирва новите). [tilt] — наклонът на телефона за златния отблясък ([MemberSheenLayer]); без него
+ * картата е без отблясък (задната в портфейла, намалено движение).
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun MemberCardFace(card: MemberCard, modifier: Modifier = Modifier) {
+internal fun MemberCardFace(
+    card: MemberCard,
+    modifier: Modifier = Modifier,
+    tilt: Tilt? = null,
+    stitching: RosetteStitching? = null,
+) {
     val title = stringResource(R.string.member_card_title)
     val organization = card.organization.ifBlank { stringResource(R.string.org_short) }
     val number = stringResource(R.string.member_card_number, card.memberNumber)
@@ -141,7 +162,7 @@ internal fun MemberCardFace(card: MemberCard, modifier: Modifier = Modifier) {
     val since = memberSinceLine(card.since)
     val status = stringResource(if (card.isActive) R.string.member_status_active else R.string.member_status_inactive)
     val description = listOfNotNull(title, organization, card.fullName, number, kind, since, status).joinToString(". ")
-    MemberCardFrame(modifier.clearAndSetSemantics { contentDescription = description }) {
+    MemberCardFrame(modifier.clearAndSetSemantics { contentDescription = description }, tilt) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Emblem(36.dp)
             Spacer(Modifier.width(10.dp))
@@ -160,7 +181,8 @@ internal fun MemberCardFace(card: MemberCard, modifier: Modifier = Modifier) {
         // Розетките (а не ромбовете на читателската карта) — знакът на членската.
         ShevitsaStrip(ShevitsaMotif.ROSETTE, MemberCardColors.Gold.copy(alpha = 0.85f), Modifier.fillMaxWidth().height(12.dp))
         Spacer(Modifier.height(12.dp))
-        Spacer(Modifier.weight(1f))
+        // Розетките са в свободното място до пропорциите на картата — не я правят по-висока.
+        MemberYearsEmbroidery(rememberMemberSince(card.since)?.years, Modifier.weight(1f).fillMaxWidth(), stitching)
         Text(card.fullName.ifBlank { "—" }, color = MemberCardColors.Parchment, fontFamily = Cormorant, fontSize = 26.sp, lineHeight = 30.sp)
         since?.let {
             Text(it, color = MemberCardColors.GoldLight, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 2.dp))
@@ -208,7 +230,7 @@ internal fun MemberCardBack(
     val payload = shownQrPayload(ui, qrShown, passShown)
     val context = LocalContext.current
     val openLabel = stringResource(R.string.member_qr_fullscreen)
-    MemberCardFrame(modifier) {
+    MemberCardFrame(modifier, tilt = null) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(R.string.member_card_back_title).uppercase(), color = MemberCardColors.GoldLight,
@@ -291,7 +313,8 @@ internal fun MemberCardBack(
  * Картата, която се обръща: лицето ([MemberCardFace]) ↔ гърбът с QR кода ([MemberCardBack]).
  * Докосване (или бутонът под нея) я обръща с 3D завъртане около вертикалата, както читателската
  * карта на цял екран; при намалено движение — само преливане. Височината на двете страни се
- * различава — промяната е плавна ([smoothHeight]).
+ * различава — промяната е плавна ([smoothHeight]). Златният отблясък е само на лицето: докато се вижда
+ * QR кодът, сензорът на наклона е спрян и върху кода няма нищо.
  */
 @Composable
 internal fun MemberCardFlip(
@@ -308,6 +331,8 @@ internal fun MemberCardFlip(
     val haptic = LocalHapticFeedback.current
     val label = stringResource(if (showBack) R.string.member_card_show_front else R.string.member_card_show_qr)
     val interaction = remember { MutableInteractionSource() }
+    val tilt = if (reduced) null else rememberTilt(paused = showBack)
+    val stitching = rememberRosetteStitching(rememberMemberSince(card.since)?.years)
     val flip = Modifier.clickable(interactionSource = interaction, indication = null, onClickLabel = label, role = Role.Button) {
         haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
         onToggle()
@@ -333,7 +358,7 @@ internal fun MemberCardFlip(
                 // Гърбът е завъртян още 180°, за да не се чете огледално.
                 MemberCardBack(card, ui, qrShown, passShown, onFullscreen, Modifier.graphicsLayer { rotationY = 180f })
             } else {
-                MemberCardFace(card)
+                MemberCardFace(card, tilt = tilt, stitching = stitching)
             }
         }
     }
@@ -381,12 +406,13 @@ private fun Modifier.smoothHeight(): Modifier {
  * пак не се събира, картата расте надолу.
  */
 @Composable
-private fun MemberCardFrame(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+private fun MemberCardFrame(modifier: Modifier, tilt: Tilt?, content: @Composable ColumnScope.() -> Unit) {
     val dark = LocalExtendedColors.current.isDark
     val shape = RoundedCornerShape(FolkTokens.RadiusCard)
     val colors = if (dark) MemberCardColors.ForestDark else MemberCardColors.Forest
     Box(
         modifier
+            .then(if (tilt != null) Modifier.wakesTilt(tilt) else Modifier)
             .fillMaxWidth()
             .memberCardProportions()
             .shadow(10.dp, shape)
@@ -399,6 +425,8 @@ private fun MemberCardFrame(modifier: Modifier, content: @Composable ColumnScope
             Modifier.matchParentSize().padding(FRAME_INSET)
                 .border(1.dp, MemberCardColors.Gold.copy(alpha = if (dark) 0.75f else 0.5f), RoundedCornerShape(FolkTokens.RadiusCard - FRAME_INSET)),
         )
+        // Отблясъкът е над плата и рамката, но под текста.
+        if (tilt != null) MemberSheenLayer(tilt, FRAME_INSET, FolkTokens.RadiusCard - FRAME_INSET, Modifier.matchParentSize())
         val density = LocalDensity.current
         CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = density.fontScale.coerceAtMost(MAX_CARD_FONT_SCALE))) {
             Column(Modifier.fillMaxWidth().padding(18.dp), content = content)

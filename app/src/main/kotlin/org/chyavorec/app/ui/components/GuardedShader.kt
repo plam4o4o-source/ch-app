@@ -71,6 +71,7 @@ internal object ShaderPool {
     const val FOIL = ShaderTags.FOIL
     const val SHEEN = ShaderTags.SHEEN
     const val INK = ShaderTags.INK
+    const val MEMBER = ShaderTags.MEMBER
 
     // Нормален приоритет: главната нишка може да чака този превод (фонов приоритет го бави много).
     private val executor = Executors.newSingleThreadExecutor { r ->
@@ -126,9 +127,10 @@ internal object ShaderTags {
     const val FOIL = "foil-shader"
     const val SHEEN = "sheen-shader"
     const val INK = "ink-shader"
+    const val MEMBER = "member-sheen-shader"
 
     /** Всички видове в [ShaderPool]. */
-    val ALL = listOf(WEAVE, FOIL, SHEEN, INK)
+    val ALL = listOf(WEAVE, FOIL, SHEEN, INK, MEMBER)
 
     /** AGSL кодът на вида (null — непознат). */
     fun source(tag: String): String? = when (tag) {
@@ -136,6 +138,7 @@ internal object ShaderTags {
         FOIL -> org.chyavorec.app.ui.theme.ShevitsaShaders.FOIL
         SHEEN -> GoldSheen.SOURCE
         INK -> org.chyavorec.app.ui.screens.my.InkShaders.BLEED
+        MEMBER -> org.chyavorec.app.ui.screens.member.MemberSheen.SOURCE
         else -> null
     }
 }

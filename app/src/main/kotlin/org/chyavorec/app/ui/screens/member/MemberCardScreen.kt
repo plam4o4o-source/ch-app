@@ -97,6 +97,7 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.StatusPill
 import org.chyavorec.app.ui.components.errorMessage
+import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.components.waitText
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.Cormorant
@@ -376,7 +377,9 @@ internal fun MemberCardBody(
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MemberCardFlip(
                         card, ui, qrShown, passShown, showBack = showBack, onToggle = onToggleSide, onFullscreen = onFullscreen,
-                        modifier = Modifier.widthIn(max = MEMBER_CARD_MAX_WIDTH).fillMaxWidth(),
+                        // Картата „прелита“ от „Моето“ и обратно — само с лицето си (QR кодът не пътува).
+                        modifier = Modifier.widthIn(max = MEMBER_CARD_MAX_WIDTH).fillMaxWidth()
+                            .then(if (showBack) Modifier else Modifier.sharedBoundsKey(MEMBER_CARD_KEY)),
                     )
                     FilledTonalButton(onClick = onToggleSide, modifier = Modifier.heightIn(min = 48.dp)) {
                         Icon(if (showBack) Icons.Outlined.Badge else Icons.Outlined.QrCode2, null)

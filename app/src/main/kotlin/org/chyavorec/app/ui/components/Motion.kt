@@ -242,7 +242,7 @@ fun sharedTransitionsActive(): Boolean {
 /**
  * Свързва елемент с общ [key] между два екрана (напр. корицата на книга в
  * списъка и в детайлите), така че да „прелети“ при навигация. Ключовете са
- * стабилни идентификатори: `book-<инв. №>`, `news-<id>`, `news-title-<id>`, `library-card`.
+ * стабилни идентификатори: `book-<инв. №>`, `news-<id>`, `news-title-<id>`, `library-card`, `member-card`.
  * Извън навигация (preview, тестове) и при намалено движение е no-op.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)

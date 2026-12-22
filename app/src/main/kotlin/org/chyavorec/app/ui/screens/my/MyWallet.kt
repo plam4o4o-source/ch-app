@@ -82,7 +82,9 @@ import org.chyavorec.app.ui.components.cardBorder
 import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.nightCloth
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.navigation.Routes
+import org.chyavorec.app.ui.screens.member.MEMBER_CARD_KEY
 import org.chyavorec.app.ui.screens.member.MemberCardFace
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -344,7 +346,13 @@ internal fun MemberWalletCard(
     }
     Box(modifier.fillMaxWidth().padding(horizontal = ScreenGutter).then(touch)) {
         val card = ui.card
-        if (card != null) MemberCardFace(card) else MemberCardSkeleton()
+        if (card != null) {
+            // Само предната карта е „жива“ (отблясък по наклона) и „прелита“ в екрана си; задната — без сензор и шейдър.
+            val tilt = if (front && !rememberReducedMotion()) rememberTilt() else null
+            MemberCardFace(card, if (front) Modifier.sharedBoundsKey(MEMBER_CARD_KEY) else Modifier, tilt = tilt)
+        } else {
+            MemberCardSkeleton()
+        }
         if (dot) {
             Box(
                 Modifier.align(Alignment.TopEnd).padding(top = 7.dp, end = 18.dp).size(10.dp)

@@ -176,6 +176,25 @@ class MemberCardTest {
         assertEquals(Outcome.Failure(AppError.Unauthorized), r.card())
     }
 
+    /** Последно показаната карта е в паметта (за първия кадър на екрана ѝ) — само за влезлия член. */
+    @Test fun recentFollowsTheCacheAndIsForgottenOnLogoutAndNewLogin() = runTest {
+        val r = repo()
+        assertNull(r.recent())
+        r.login("7", "482915")
+        r.card()
+        assertNull(r.recent(), "още не е четено")
+        val cached = assertNotNull(r.cached())
+        assertEquals(cached, r.recent())
+        assertNull(r.recent()?.card?.qr, "без живия код")
+        r.login("8", "482915")
+        assertNull(r.recent(), "картата на предишния член не остава")
+        r.card()
+        r.cached()
+        assertNotNull(r.recent())
+        r.logout()
+        assertNull(r.recent())
+    }
+
     @Test fun sessionIsRestoredFromStore() = runTest {
         repo().login("7", "482915")
         val again = repo()

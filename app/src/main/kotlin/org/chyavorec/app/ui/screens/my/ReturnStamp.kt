@@ -366,41 +366,12 @@ internal fun ReturnStampCard(
 @Composable
 internal fun ReturnSeal(anim: StampAnim, modifier: Modifier = Modifier) {
     val ink = if (LocalExtendedColors.current.isDark) Brand.GoldLight else Brand.Burgundy
-    val agsl = LocalAgslEnabled.current && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-    // От [ShaderPool] (преведен във фона при отварянето на „Моите книги“ — [PrepareStampInk]); връща се там.
-    val shader = remember(agsl) { if (agsl && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) InkShader.createOrNull() else null }
-    DisposableEffect(shader) {
-        onDispose { if (shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) shader.release() }
-    }
     val density = LocalDensity.current
     // Текстът на печата е част от рисунката — не расте с големия шрифт (иначе излиза от кръга).
     fun fixed(size: Float) = with(density) { size.dp.toSp() }
     val top = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = fixed(14f), letterSpacing = fixed(0.9f), color = ink)
     val bottom = TextStyle(fontFamily = Cormorant, fontStyle = FontStyle.Italic, fontSize = fixed(13f), color = ink)
-    Box(
-        modifier
-            .graphicsLayer {
-                val p = anim.press.value
-                val s = (1.8f - 0.8f * p) * anim.squash.value
-                scaleX = s
-                scaleY = s
-                rotationZ = -16f + 8f * p
-                // Без шейдър мастилото е само прозрачност (по-светло, докато се „попива“).
-                // Със шейдър печатът се рисува и преди удара (маската при 0 е изцяло прозрачна) — видеокартата
-                // превежда програмата още в началото на появата на картата, не в мига на удара.
-                alpha = if (shader == null) (p * 4f).coerceAtMost(1f) * (0.45f + 0.55f * anim.ink.value)
-                else (p * 4f).coerceIn(if (anim.ink.value < 1f) 0.01f else 0f, 1f)
-                compositingStrategy = if (anim.ink.value < 1f && shader != null) CompositingStrategy.Offscreen else CompositingStrategy.Auto
-            }
-            .drawWithContent {
-                drawContent()
-                val p = anim.ink.value
-                if (p < 1f && shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.update(size.width, size.height, p)) {
-                    drawRect(shader.brush, blendMode = BlendMode.DstIn)
-                }
-            },
-        contentAlignment = Alignment.Center,
-    ) {
+    Box(modifier.inkPress(anim, restRotation = -8f), contentAlignment = Alignment.Center) {
         // Пръстените и капките мастило — Lottie (RETURN_STAMP): до удара стои първият кадър, при
         // удара (press = 1) се изиграва веднъж и застава в отпечатания печат. Нов удар (следващата
         // книга) — нов ключ. Намалено движение — направо отпечатаният кадър. Цветът — този на печата.
@@ -433,6 +404,42 @@ internal fun ReturnSeal(anim: StampAnim, modifier: Modifier = Modifier) {
             Text(stringResource(R.string.stamp_seal_bottom), style = bottom, textAlign = TextAlign.Center, maxLines = 1)
         }
     }
+}
+
+/**
+ * Самият удар, общ за печата „Върната“ и печатите на членския внос: пада от ×1,8 до ×1 с наклон,
+ * който се оправя до [restRotation], „смачква“ се за миг и мастилото попива ([InkShader], а на
+ * 8–12 и при счупен шейдър — проста прозрачност). Чете [anim] само при рисуване.
+ */
+@Composable
+internal fun Modifier.inkPress(anim: StampAnim, restRotation: Float): Modifier {
+    val agsl = LocalAgslEnabled.current && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+    // От [ShaderPool] (преведен във фона при отварянето на „Моите книги“ — [PrepareStampInk]); връща се там.
+    val shader = remember(agsl) { if (agsl && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) InkShader.createOrNull() else null }
+    DisposableEffect(shader) {
+        onDispose { if (shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) shader.release() }
+    }
+    return this
+        .graphicsLayer {
+            val p = anim.press.value
+            val s = (1.8f - 0.8f * p) * anim.squash.value
+            scaleX = s
+            scaleY = s
+            rotationZ = restRotation - 8f * (1f - p)
+            // Без шейдър мастилото е само прозрачност (по-светло, докато се „попива“).
+            // Със шейдър печатът се рисува и преди удара (маската при 0 е изцяло прозрачна) — видеокартата
+            // превежда програмата още в началото на появата на картата, не в мига на удара.
+            alpha = if (shader == null) (p * 4f).coerceAtMost(1f) * (0.45f + 0.55f * anim.ink.value)
+            else (p * 4f).coerceIn(if (anim.ink.value < 1f) 0.01f else 0f, 1f)
+            compositingStrategy = if (anim.ink.value < 1f && shader != null) CompositingStrategy.Offscreen else CompositingStrategy.Auto
+        }
+        .drawWithContent {
+            drawContent()
+            val p = anim.ink.value
+            if (p < 1f && shader != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && shader.update(size.width, size.height, p)) {
+                drawRect(shader.brush, blendMode = BlendMode.DstIn)
+            }
+        }
 }
 
 /** Пръстените на печата без Lottie (докато композицията се чете или ако не се прочете). */

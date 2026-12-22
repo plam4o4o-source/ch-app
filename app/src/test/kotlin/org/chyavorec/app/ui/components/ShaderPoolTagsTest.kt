@@ -13,7 +13,7 @@ import kotlin.test.assertSame
 /** Отблясъкът и мастилото на печата минават през [ShaderPool] като шевицата и фолиото. */
 class ShaderPoolTagsTest {
     @Test fun sheenAndInkArePooledWithTheirOwnSources() {
-        assertEquals(listOf(ShaderTags.WEAVE, ShaderTags.FOIL, ShaderTags.SHEEN, ShaderTags.INK), ShaderTags.ALL)
+        assertEquals(listOf(ShaderTags.WEAVE, ShaderTags.FOIL, ShaderTags.SHEEN, ShaderTags.INK, ShaderTags.MEMBER), ShaderTags.ALL)
         assertEquals(ShaderTags.ALL.size, ShaderTags.ALL.toSet().size, "видовете са различни")
         assertEquals(GoldSheen.TAG, ShaderPool.SHEEN)
         assertEquals(InkShader.TAG, ShaderPool.INK)

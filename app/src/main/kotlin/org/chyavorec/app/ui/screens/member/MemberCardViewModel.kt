@@ -75,7 +75,7 @@ class MemberCardViewModel(
     private val withCard: Boolean = true,
 ) : ViewModel(), RefreshOnReconnect {
     private val repo: MemberCardRepository = c.memberCardRepository
-    private val _ui = MutableStateFlow(MemberUi())
+    private val _ui = MutableStateFlow(initialUi())
     val ui: StateFlow<MemberUi> = _ui.asStateFlow()
 
     val number = TextFieldState()
@@ -103,6 +103,16 @@ class MemberCardViewModel(
                 if (s == null && _ui.value.phase == MemberPhase.SIGNED_IN && !_ui.value.refreshing) signedOut(ended = false)
             }
         }
+    }
+
+    /**
+     * Влезлият член, чиято карта вече е била на екрана (напр. в „Моето“): тя е тук още в първия кадър
+     * — има в какво да „прелети“ предната карта. Иначе — зареждане; [init] чете запазеното наново.
+     */
+    private fun initialUi(): MemberUi {
+        val recent = repo.recent() ?: return MemberUi()
+        val card = recent.card ?: return MemberUi()
+        return MemberUi(phase = MemberPhase.SIGNED_IN, card = card, dues = recent.dues, fromCache = true, pass = recent.pass)
     }
 
     override val reconnectState: ScreenState<*>

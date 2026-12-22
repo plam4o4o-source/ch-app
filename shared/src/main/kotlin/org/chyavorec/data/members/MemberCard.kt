@@ -180,6 +180,12 @@ class MemberCardRepository(
     private val _session = MutableStateFlow<MemberSession?>(null)
     @Volatile private var loaded = false
 
+    /** Последното прочетено с [cached] — само в паметта, за първия кадър на екрана на картата. */
+    @Volatile private var memory: MemberCardData? = null
+
+    /** Последно показаните данни на влезлия член без четене от диска; `null` — няма (или е излязъл). */
+    fun recent(): MemberCardData? = memory.takeIf { _session.value != null }
+
     /** Влезлият член (или `null`). Първо [ensureLoaded]. */
     val session: StateFlow<MemberSession?> = _session.asStateFlow()
 
@@ -234,7 +240,9 @@ class MemberCardRepository(
         val c = cache ?: return null
         val card = c.read(CARD_KEY)?.let { p -> runCatching { json.decodeFromString(MemberCard.serializer(), p.text) }.getOrNull() }
         val dues = c.read(DUES_KEY)?.let { p -> runCatching { json.decodeFromString(MemberDues.serializer(), p.text) }.getOrNull() }
-        return if (card == null && dues == null) null else MemberCardData(card, dues, fromCache = true, pass = offlinePass())
+        val data = if (card == null && dues == null) null else MemberCardData(card, dues, fromCache = true, pass = offlinePass())
+        if (_session.value != null) memory = data
+        return data
     }
 
     /** Запазеният офлайн пропуск (и изтекъл — дали да се покаже, решава часовникът на екрана). */
@@ -246,6 +254,7 @@ class MemberCardRepository(
     }
 
     private suspend fun forgetCached() {
+        memory = null
         cache?.remove(CARD_KEY)
         cache?.remove(DUES_KEY)
         cache?.remove(PASS_KEY)

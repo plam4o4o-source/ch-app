@@ -81,7 +81,7 @@ class MemberW37LogicTest {
         assertEquals(listOf(2024, 2025, 2026), stamps.map { it.year })
         assertEquals(listOf(StampKind.OVERDUE, StampKind.PAID, StampKind.DUE), stamps.map { it.kind })
         assertEquals("2025-02-14", stamps[1].paidOn)
-        assertEquals(2025, newestPaidYear(stamps))
+        assertEquals(listOf(2025), paidYears(stamps))
     }
 
     @Test fun currentYearIsAlwaysStamped() {
@@ -93,8 +93,8 @@ class MemberW37LogicTest {
         // Платена текуща година.
         val paid = duesStamps(dues("paid", listOf(DuesYear(2026, "paid", 10.0, "2026-03-02"))))
         assertEquals(listOf(StampKind.PAID), paid.map { it.kind })
-        assertEquals(2026, newestPaidYear(paid))
-        assertNull(newestPaidYear(duesStamps(dues("unpaid", emptyList()))))
+        assertEquals(listOf(2026), paidYears(paid))
+        assertEquals(emptyList(), paidYears(duesStamps(dues("unpaid", emptyList()))))
     }
 
     @Test fun deadlineWithoutYear() {

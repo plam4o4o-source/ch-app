@@ -206,10 +206,10 @@ private class TiltSensors(
  *
  * [preview] — примерната карта: сензорът тръгва чак при докосване, заспива след
  * [TiltLogic.PREVIEW_REST_AFTER_MS] и в покой не остава нищо включено. [paused] — наклонът
- * застива както е (напр. докато се пише във формата за вход).
+ * застива както е (напр. докато се пише във формата за вход или е обърната членската карта).
  */
 @Composable
-private fun rememberTilt(preview: Boolean = false, paused: Boolean = false): Tilt {
+internal fun rememberTilt(preview: Boolean = false, paused: Boolean = false): Tilt {
     val context = LocalContext.current
     val reduced = rememberReducedMotion()
     val fixed = LocalFixedCardTilt.current

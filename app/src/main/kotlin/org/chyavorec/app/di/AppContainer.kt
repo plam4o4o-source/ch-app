@@ -39,6 +39,7 @@ import org.chyavorec.app.data.local.DataStoreThrottleStore
 import org.chyavorec.app.data.local.FilePayloadCache
 import org.chyavorec.app.data.local.FileUnreadableSessionCounter
 import org.chyavorec.app.data.local.KeptDiary
+import org.chyavorec.app.data.local.MemberMomentsStore
 import org.chyavorec.app.data.local.ReadingGoalStore
 import org.chyavorec.app.data.local.RoomCatalogIndexStore
 import org.chyavorec.app.data.local.SecureMemberSessionStore
@@ -298,6 +299,8 @@ class AppContainer(
     val quizStore by lazy { QuizStore(context) }
     /** Отпразнуваните постижения (конфети веднъж) — виж [org.chyavorec.domain.model.Celebrations]. */
     val celebrations by lazy { CelebrationStore(context) }
+    /** Кое от членската карта вече е показано с движение (печати, розетки) — само години, до изхода на члена. */
+    val memberMoments by lazy { MemberMomentsStore(context) }
     /** Целта за годината в „Моето“ — само на телефона, лична като читателския дневник. */
     val readingGoals by lazy { ReadingGoalStore(context) }
 
@@ -351,7 +354,7 @@ class AppContainer(
             SecureMemberSessionStore(File(context.noBackupFilesDir, "secure/member-session.bin"), cipher),
             clock,
             memberCache,
-        )
+        ).also(::onMembersCreated)
     }
     private val membersBaseUrl get() = "${config.siteBaseUrl.trimEnd('/')}/api/members/$MEMBERS_ORG"
 
@@ -438,6 +441,23 @@ class AppContainer(
     private fun onAuthCreated(auth: AuthRepository) = synchronized(readerWatchLock) {
         createdAuth = auth
         if (readerWatchArmed) startReaderWatchers(auth)
+    }
+
+    /**
+     * Изход на члена (и отказано подновяване) или вход на друг: „вече показаното“ за картата
+     * ([memberMoments]) се забравя — следващият вижда своите печати и розетки.
+     */
+    private fun onMembersCreated(members: MemberCardRepository) {
+        appScope.launch {
+            var known = members.ensureLoaded()?.memberNumber
+            members.session.collect { s ->
+                val number = s?.memberNumber
+                if (number != known) {
+                    known = number
+                    memberMoments.clear()
+                }
+            }
+        }
     }
 
     /**

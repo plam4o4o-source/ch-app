@@ -258,7 +258,7 @@ class MemberW37ScreenshotTest {
 
     @Test fun stampsNightDark() = stamps(ThemeMode.DARK, ThemePalette.NIGHT, "w37-member-07-stamps-night-dark")
 
-    @Test fun stampsAllPaidPressTheNewest() {
+    @Test fun stampsAllPaid() {
         val paid = dues.copy(status = "paid", overdueYears = emptyList(), years = listOf(DuesYear(2026, "paid", 10.0, "2026-03-02"), DuesYear(2025, "paid", 10.0, "2025-02-14")))
         show { DuesStampsGrid(paid, onPay = {}) }
         waitForDescription("2026: платено на 2 март 2026")
