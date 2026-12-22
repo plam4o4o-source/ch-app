@@ -106,6 +106,25 @@
         android:textColor="@color/widget_card_text"
         android:visibility="gone" />
 
+    <!-- Тесната карта (две в ред): началният екран рисува със системния шрифт, по-широк от нашия —
+         по-дребен надпис, за да не се разделя „19 декември“ по средата на числото. -->
+    <TextView
+        android:id="@+id/widget_card_headline_narrow"
+        style="@style/Widget.Chitalishte.Text"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="17sp"
+        android:autoSizeMinTextSize="12dp"
+        android:autoSizeStepGranularity="0.5dp"
+        android:autoSizeTextType="uniform"
+        android:breakStrategy="balanced"
+        android:gravity="center_vertical|start"
+        android:includeFontPadding="false"
+        android:maxLines="3"
+        android:textColor="@color/widget_card_text"
+        android:visibility="gone" />
+
     <TextView
         android:id="@+id/widget_card_chip"
         style="@style/Widget.Chitalishte.Text.Chip"

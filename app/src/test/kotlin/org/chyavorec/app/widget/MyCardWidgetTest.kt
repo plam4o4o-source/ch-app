@@ -12,6 +12,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Typeface
 import android.os.Bundle
 import android.util.SizeF
 import android.view.View
@@ -159,10 +160,12 @@ class MyCardWidgetTest {
             "никой" to CardWidgetState(),
         )
 
-    private fun layOut(views: RemoteViews, wDp: Float, hDp: Float): View {
+    private fun layOut(views: RemoteViews, wDp: Float, hDp: Float): View = layOut(views.apply(app, FrameLayout(app)), wDp, hDp)
+
+    private fun layOut(v: View, wDp: Float, hDp: Float, each: (TextView) -> Unit = {}): View {
         val w = (wDp * density).roundToInt()
         val h = (hDp * density).roundToInt()
-        val v = views.apply(app, FrameLayout(app))
+        v.all().filterIsInstance<TextView>().forEach(each)
         // Два пъти, както при истинския домакин: autoSize избира размера при първото подреждане.
         repeat(2) {
             v.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
@@ -298,6 +301,24 @@ class MyCardWidgetTest {
         RuntimeEnvironment.setFontScale(2f)
         assertEquals(emptyList(), problems())
     }
+
+    /** Началният екран не зарежда шрифта на приложението, а рисува със системния (по-широк) — и с него нито една дума или дата не се разделя. */
+    private fun splitWords(): List<String> = rooms.flatMap { (w, h) ->
+        allStates.flatMap { (name, state) ->
+            val views = build(state, w, h).apply(app, FrameLayout(app))
+            val root = layOut(views, w, h) { it.typeface = Typeface.DEFAULT }
+            root.all().filterIsInstance<TextView>().filter { it.text.isNotEmpty() }.mapNotNull { t ->
+                val layout = t.layout ?: return@mapNotNull null
+                val split = (0 until layout.lineCount - 1).any { !t.text[layout.getLineEnd(it) - 1].isWhitespace() }
+                if (split) "$name $w×$h: „${t.text}“ (${t.textSize / density} dp, ${t.width / density} dp)" else null
+            }
+        }
+    }
+
+    @Test fun noWordIsSplitWithTheSystemFont() = assertEquals(emptyList(), splitWords())
+
+    @Config(qualifiers = "en-xhdpi")
+    @Test fun noWordIsSplitWithTheSystemFontInEnglish() = assertEquals(emptyList(), splitWords())
 
     @Test fun keyguardShowsNoDates() {
         val options = Bundle().apply { putInt(AppWidgetManager.OPTION_APPWIDGET_HOST_CATEGORY, AppWidgetProviderInfo.WIDGET_CATEGORY_KEYGUARD) }

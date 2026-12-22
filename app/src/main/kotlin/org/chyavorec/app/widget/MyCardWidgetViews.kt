@@ -231,10 +231,14 @@ internal object MyCardWidgetViews {
         val line = card.line
         val detail = line.detail
         v.setViewVisibility(R.id.widget_card_line, if (large) View.GONE else View.VISIBLE)
-        v.setViewVisibility(R.id.widget_card_headline, if (large) View.VISIBLE else View.GONE)
+        // Едрият надпис иска ширина за „30 септември“ със системния шрифт на началния екран; иначе — по-дребният.
+        val roomy = width >= FULL_LINE_WIDTH
+        val headline = if (roomy) R.id.widget_card_headline else R.id.widget_card_headline_narrow
+        v.setViewVisibility(R.id.widget_card_headline, if (large && roomy) View.VISIBLE else View.GONE)
+        v.setViewVisibility(R.id.widget_card_headline_narrow, if (large && !roomy) View.VISIBLE else View.GONE)
         v.setViewVisibility(R.id.widget_card_chip, if (large && detail != null) View.VISIBLE else View.GONE)
         if (large) {
-            v.setTextViewText(R.id.widget_card_headline, glued(if (pill || detail != null) line.headline else line.compact))
+            v.setTextViewText(headline, glued(if (pill || detail != null) line.headline else line.compact))
             if (detail == null) return v
             val overdue = line.status == DueStatus.OVERDUE
             v.setTextViewText(R.id.widget_card_chip, detail)
