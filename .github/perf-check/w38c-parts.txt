@@ -10,4 +10,6 @@
 # run 3: light, tablet and the p part again — „Моето“ is reached by a fresh start (slow drags at the top opened a card
 # now and then), the member mini card after scrolling until the card is gone, „Докосни за QR кода“ with the member
 # card in front, drags that start on the front card (open?) and a swipe below the cards (scroll?)
-w38l_36x w38t_36x w38p_36x
+# run 3 (pushed): w38l_36x w38t_36x w38p_36x
+# run 4: the widget parts — the pinned widget is looked for on home pages 0–3 (run 2: it was bound but not on page 0)
+w38w_36x w38w_26

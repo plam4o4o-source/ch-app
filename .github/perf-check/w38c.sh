@@ -379,14 +379,26 @@ wadd38() {  # Settings › „Добави „Моята карта““ → th
   log "WIDGET bound: $n (ids $(wids)); options $(wopts add)"
   [ "$n" -ge 1 ]
 }
+WPAGE=0
+whome38() {  # the home screen page that holds the widget (run 2: the pin put it on another page) — $1 ignored
+  local i; go_home 2; go_home 1.5
+  for i in $(seq 1 $WPAGE); do a input swipe $((W*85/100)) $((H/2)) $((W*15/100)) $((H/2)) 300; sleep 1.5; done
+}
+wfind38() {  # which home page shows the widget → WPAGE
+  local n
+  for n in 0 1 2 3; do WPAGE=$n; whome38; dump
+    if grep -q "resource-id=\"$WNS:id/" $OUT/ui.xml; then log "WIDGET found on home page $n"; return 0; fi
+  done
+  WPAGE=0; log "WIDGET not found on home pages 0–3"; shot m38/widget/not-found >/dev/null; return 1
+}
 wshot38() {  # $1 — name, [$2 — dark]: the home screen with the widget, light (+ dark)
   local d=m38/widget; [ -n "$OWN_DIR" ] && d=owner/$OWN_DIR
-  go_home 3; go_home 2; log "WIDGET $1 light: $(wstate)"; shot $d/$1 >/dev/null
-  if [ "${2:-}" = dark ]; then a cmd uimode night yes; sleep 5; go_home 4; go_home 3; log "WIDGET $1 dark: $(wstate)"; shot $d/$1-dark >/dev/null; a cmd uimode night no; sleep 4; go_home 3; fi
+  whome38; sleep 1; log "WIDGET $1 light: $(wstate)"; shot $d/$1 >/dev/null
+  if [ "${2:-}" = dark ]; then a cmd uimode night yes; sleep 5; whome38; sleep 2; log "WIDGET $1 dark: $(wstate)"; shot $d/$1-dark >/dev/null; a cmd uimode night no; sleep 4; whome38; fi
 }
 wtap38() {  # $1 — which card (1 | 2 | guest), $2 — label: tap → which screen
   local p=""
-  go_home 3; dump
+  whome38; sleep 1; dump
   case $1 in
     guest) p=$(xy text 'Към „Моето“|Добави картата'); [ -n "$p" ] || p=$(python3 $H_/find.py $OUT/ui.xml --widget-bounds $WNS | awk '{print int(($1+$3)/2), int(($2+$4)/2)}');;
     *) p=$(xy --all resource-id "=$WNS:id/widget_card" | sed -n ${1}p);;
@@ -407,7 +419,7 @@ part_w38w() {
   dev37 app-devstamp.apk fresh; w34_cfg light
   sec "WG1. Add „Моята карта“ from Settings"
   wadd38 || { log "WIDGET: not added — the widget checks are skipped"; w30_end; return; }
-  go_home 3; dump; wb=$(xy --widget-bounds $WNS); log "WIDGET default bounds [$wb]"
+  wfind38; dump; wb=$(xy --widget-bounds $WNS); log "WIDGET default bounds [$wb]"
   CW=""; if [ -n "$wb" ]; then read WL WT WR WB <<< "$wb"; CW=$(( (WR - WL) / 4 )); CH=$(( WB - WT )); K=w38; fi
   sec "WG2. Guest"; wshot38 w1-guest dark; wtap38 guest guest
   sec "WG3. Library only (the demo reader)"; w33_signin wg no; go_home 3; sleep 3; wshot38 w2-library dark; wtap38 1 library
@@ -418,7 +430,7 @@ part_w38w() {
     sec "WG6. Member only (the reader signed out)"; signout37 wg && { go_home 3; sleep 3; wshot38 w7-member dark; wtap38 1 member; }
     sec "WG7. Signed out everywhere → the widget clears"; member_out38; go_home 3; sleep 3; wshot38 w8-guest-again
   fi
-  a am force-stop $PKG; sleep 2; go_home 3; log "WIDGET after force-stop: $(wstate)"
+  a am force-stop $PKG; sleep 2; whome38; log "WIDGET after force-stop: $(wstate)"
   use_pkg org.chyavorec.app
   grep -E '^WIDGET|^PIN|^MEMBER-IN|^SAFETY|^LOGIN|^SIGNOUT|^RESIZE' $SUM | cut -c1-420 > $OUT/w-summary.txt
   w30_end
@@ -433,18 +445,18 @@ wstate() {  # уиджетът на началния екран (след dump)
 }
 wresize() {  # $1 — колони, $2 — редове, $3 — етикет
   local cols=$1 rows=$2 wb l t r b cx cy tx ty
-  go_home 3; dump; wb=$(xy --widget-bounds ${WNS:-$PKG})
+  whome38 3; dump; wb=$(xy --widget-bounds ${WNS:-$PKG})
   [ -n "$wb" ] || { log "RESIZE $3: widget not on screen"; return 1; }
   read l t r b <<< "$wb"; cx=$(( (l + r) / 2 )); cy=$(( (t + b) / 2 ))
   tx=$(( WL + CW * cols - CW / 5 )); ty=$(( WT + CH * rows - CH / 5 ))
   if [ $(( r - tx )) -gt 20 ] || [ $(( tx - r )) -gt $(( CW / 2 )) ]; then
     lpress $cx $cy 1200; sleep 2; dump; shot widget/$K-resize-$3-frame
-    a input draganddrop $((r - 6)) $cy $tx $cy 1500 2>&1 | head -2; sleep 2; go_home 3; go_home 2
+    a input draganddrop $((r - 6)) $cy $tx $cy 1500 2>&1 | head -2; sleep 2; whome38 3; whome38 2
     dump; wb=$(xy --widget-bounds ${WNS:-$PKG}); read l t r b <<< "$wb"; cx=$(( (l + r) / 2 ))
   fi
   if [ $(( b - ty )) -gt 20 ] || [ $(( ty - b )) -gt $(( CH / 2 )) ]; then
     lpress $cx $(( (t + b) / 2 )) 1200; sleep 2
-    a input draganddrop $cx $((b - 6)) $cx $ty 1500 2>&1 | head -2; sleep 2; go_home 3; go_home 2
+    a input draganddrop $cx $((b - 6)) $cx $ty 1500 2>&1 | head -2; sleep 2; whome38 3; whome38 2
   fi
   wcount $K-$3 >/dev/null
   dump; log "RESIZE $3 (${cols}x${rows}): bounds [$(xy --widget-bounds ${WNS:-$PKG})] options $(wopts $K-$3)"
