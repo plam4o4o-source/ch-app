@@ -1,22 +1,44 @@
-app pids seen: ['14950']
+app pids seen: ['26094']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 0
-== Davey: 2
-   davey events=2 max=800ms median=778ms
-   12-22 10:32:19.780 14950 14961 I HWUI    : Davey! duration=756ms; Flags=0, FrameTimelineVsyncId=128976, IntendedVsync=1669366534930, Vsync=1669633201586, InputEventId=0, HandleInputStart=1669643906793, AnimationStart=1669643907775, PerformT
-   12-22 10:32:21.619 14950 15011 I HWUI    : Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=129213, IntendedVsync=1670999868198, Vsync=1671083201528, InputEventId=0, HandleInputStart=1671086996360, AnimationStart=1671086996681, PerformT
+== Skipped: 10
+   skipped-frames events=10 max=54 total=370
+   12-22 12:19:31.940 26094 26094 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:32.718 26094 26094 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:33.473 26094 26094 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:35.457 26094 26094 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:36.205 26094 26094 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:39.773 26094 26094 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:40.338 26094 26094 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:40.921 26094 26094 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:41.901 26094 26094 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-22 12:19:46.530 26094 26094 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Davey: 19
+   davey events=19 max=1663ms median=953ms
+   12-22 12:19:32.198 26094 26103 I HWUI    : Davey! duration=1042ms; Flags=1, FrameTimelineVsyncId=337149, IntendedVsync=4665563087925, Vsync=4665946421243, InputEventId=0, HandleInputStart=4665960524517, AnimationStart=4665960525229, Perform
+   12-22 12:19:32.981 26094 26152 I HWUI    : Davey! duration=1543ms; Flags=0, FrameTimelineVsyncId=337183, IntendedVsync=4666129754569, Vsync=4666629754549, InputEventId=0, HandleInputStart=4666639423847, AnimationStart=4666639424599, Perform
+   12-22 12:19:33.745 26094 26102 I HWUI    : Davey! duration=919ms; Flags=0, FrameTimelineVsyncId=337236, IntendedVsync=4666646421215, Vsync=4666813087875, InputEventId=0, HandleInputStart=4666823746869, AnimationStart=4666823748112, PerformT
+   12-22 12:19:33.923 26094 26152 I HWUI    : Davey! duration=1059ms; Flags=0, FrameTimelineVsyncId=337265, IntendedVsync=4666829754541, Vsync=4667413087851, InputEventId=0, HandleInputStart=4667419801550, AnimationStart=4667419802231, Perform
+   12-22 12:19:34.170 26094 26103 I HWUI    : Davey! duration=1078ms; Flags=0, FrameTimelineVsyncId=337298, IntendedVsync=4667429754517, Vsync=4668163087821, InputEventId=0, HandleInputStart=4668178978528, AnimationStart=4668178979199, Perform
+   12-22 12:19:35.240 26094 26102 I HWUI    : Davey! duration=1215ms; Flags=0, FrameTimelineVsyncId=337396, IntendedVsync=4668496421141, Vsync=4668763087797, InputEventId=0, HandleInputStart=4668764428404, AnimationStart=4668764428915, Perform
+   12-22 12:19:36.066 26094 26102 I HWUI    : Davey! duration=1663ms; Flags=0, FrameTimelineVsyncId=337462, IntendedVsync=4668779754463, Vsync=4668879754459, InputEventId=0, HandleInputStart=4668893821196, AnimationStart=4668893821948, Perform
+   12-22 12:19:36.339 26094 26152 I HWUI    : Davey! duration=1194ms; Flags=0, FrameTimelineVsyncId=337485, IntendedVsync=4668896421125, Vsync=4669229754445, InputEventId=0, HandleInputStart=4669232652404, AnimationStart=4669232652715, Perform
+   12-22 12:19:36.602 26094 26149 I HWUI    : Davey! duration=1449ms; Flags=0, FrameTimelineVsyncId=337501, IntendedVsync=4669246421111, Vsync=4670146421075, InputEventId=0, HandleInputStart=4670156519199, AnimationStart=4670156519720, Perform
+   12-22 12:19:40.760 26094 26149 I HWUI    : Davey! duration=818ms; Flags=0, FrameTimelineVsyncId=337754, IntendedVsync=4673946420923, Vsync=4674463087569, InputEventId=0, HandleInputStart=4674472649231, AnimationStart=4674472649933, PerformT
+   12-22 12:19:41.562 26094 26102 I HWUI    : Davey! duration=987ms; Flags=0, FrameTimelineVsyncId=337913, IntendedVsync=4675079754211, Vsync=4675613087523, InputEventId=0, HandleInputStart=4675620393239, AnimationStart=4675620394251, PerformT
+   12-22 12:19:42.055 26094 26102 I HWUI    : Davey! duration=871ms; Flags=0, FrameTimelineVsyncId=337961, IntendedVsync=4675629754189, Vsync=4675763087517, InputEventId=0, HandleInputStart=4675766585392, AnimationStart=4675766585964, PerformT
 == NativeLink: 1
-   12-22 10:32:27.427 14950 15058 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-22 12:19:44.772 26094 26216 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-22 10:05:57.906  4384  4384 I PERFCHECK: w30c
-   12-22 10:05:58.648  4429  4429 I PERFCHECK: section: P1. Flick-as-tap at the top of „Моето“ reader signed in: 1.2.57 dev base against 1.2.58
-   12-22 10:06:42.014  5079  5079 I PERFCHECK: section: W. First launch and warm-up
-   12-22 10:16:27.905  9333  9333 I PERFCHECK: section: W. First launch and warm-up
-   12-22 10:25:32.322 12528 12528 I PERFCHECK: section: P2. The press plates morph on press; the sliding pill of the switch animations on
-   12-22 10:25:32.346 12533 12533 I PERFCHECK: section: M-press. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
-   12-22 10:28:03.074 13415 13415 I PERFCHECK: section: P3. Animations off animator scale 0: the pill, the plate, the card
-   12-22 10:29:42.536 14083 14083 I PERFCHECK: section: P4. The mini card both cards: library front and member front
-   12-22 10:32:11.491 14909 14909 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-22 10:32:17.026 14940 14940 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-22 11:03:39.786  3825  3825 I PERFCHECK: w30c
+   12-22 11:03:40.576  3860  3860 I PERFCHECK: section: P1. Flick-as-tap at the top of „Моето“ reader signed in: 1.2.57 dev base against 1.2.58
+   12-22 11:04:58.111  5082  5082 I PERFCHECK: section: W. First launch and warm-up
+   12-22 11:26:03.499 11520 11520 I PERFCHECK: section: W. First launch and warm-up
+   12-22 11:45:26.649 16616 16616 I PERFCHECK: section: P2. The press plates morph on press; the sliding pill of the switch animations on
+   12-22 11:45:26.685 16621 16621 I PERFCHECK: section: M-press. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 11:49:56.762 17853 17853 I PERFCHECK: section: P3. Animations off animator scale 0: the pill, the plate, the card
+   12-22 11:52:00.417 18692 18692 I PERFCHECK: section: P4. The mini card both cards: library front and member front
+   12-22 11:56:15.294 19965 19965 I PERFCHECK: section: P5. Drags that start on the front card at the top library front, member front — do they open it; does the page scroll
+   12-22 12:19:19.411 26070 26070 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 12:19:27.441 26084 26084 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

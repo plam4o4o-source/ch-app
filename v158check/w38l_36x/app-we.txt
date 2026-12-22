@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4234', '7755', '8379', '11563']): 1592 in 200 groups
-     120  W/Codec2Client: query -- param skipped: index = #.
-      89  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      36  W/HWUI: Image decoding logging dropped!
-      30  E/MediaCodec: Media Quality Service not found.
-      30  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+APP W/E lines (pids ['4246', '5118', '5803', '6294', '6758', '8041', '8649', '8892', '9157', '9447', '9753', '10372', '10606', '10965', '12499', '12646', '13198', '13612', '13934', '14639', '15590', '16092', '16335', '16627', '17392']): 2877 in 204 groups
+     552  W/Codec2Client: query -- param skipped: index = #.
+     370  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     165  W/HWUI: Image decoding logging dropped!
+     138  E/MediaCodec: Media Quality Service not found.
+     138  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     111  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      33  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      33  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
       30  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
-      28  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-      24  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      28  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      27  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      25  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      25  W/HWUI: Unknown dataspace #
+      24  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
       24  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      23  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      19  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      19  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-      16  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+      21  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ao#@d#da
+      20  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      20  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      20  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      20  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      20  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
       16  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      14  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
-      14  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
-      14  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
-      14  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
-      14  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
-      14  W/BasicSecureTextField: 	at android.os.Looper.loopOnce(Looper.java:#)
-      14  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
-      14  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
-      14  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
-      14  W/BasicSecureTextField: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
-      14  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
-      14  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-      13  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-      13  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-      13  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-      13  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-      13  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-      13  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
-      12  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      13  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+      12  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+      12  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+      12  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+      12  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+      12  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+      12  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+      12  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+      12  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+      12  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+      12  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)

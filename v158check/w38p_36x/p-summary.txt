@@ -1,12 +1,12 @@
 LOGIN p57: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
-FLICK-AS-TAP 1.2.57: 0 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:0 28%:0 36%:0 44%:0 52%:0 60%:0]
+FLICK-AS-TAP 1.2.57: 4 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:2 28%:0 36%:1 44%:0 52%:1 60%:0]
 LOGIN p58: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
-FLICK-AS-TAP 1.2.58: 0 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:0 28%:0 36%:0 44%:0 52%:0 60%:0]
+FLICK-AS-TAP 1.2.58: 4 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:2 28%:0 36%:0 44%:1 52%:1 60%:0]
 MEMBER-IN press: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
-PRESS p2-press (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 1.7% 0.0% 10.6% 0.0% 0.0%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
-PILL to „Читалище“ (animations on): MOVES: 6 shots, box changed between neighbours: 33.2% 0.0% 0.0% 0.0% 0.0%; now centre
-PILL to „Библиотека“ (animations off): MOVES: 5 shots, box changed between neighbours: 40.1% 0.2% 0.1% 0.0%; now library
-PRESS p3-press-off (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 0.0% 0.0% 0.0% 0.0% 54.9%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
+PRESS p2-press (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 54.9% 53.8% 9.6% 0.0% 0.0%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
+PILL to „Читалище“ (animations on): MOVES: 6 shots, box changed between neighbours: 28.3% 33.4% 0.0% 0.0% 0.0%; now centre
+PILL to „Библиотека“ (animations off): MOVES: 5 shots, box changed between neighbours: 1.6% 0.0% 0.0% 0.0%; now library
+PRESS p3-press-off (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 0.0% 0.0% 60.6% 0.0% 0.0%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
 CARD with animations off: shown
 QR with animations off: shown
 MINI library mini after scrolling down: label [179 334 518 368]; numbers on screen no

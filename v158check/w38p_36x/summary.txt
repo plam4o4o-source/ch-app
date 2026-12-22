@@ -14,36 +14,73 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed app-dev-base.apk (fresh):  versionCode=2001700 minSdk=26 targetSdk=37  versionName=1.2.57-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 5270 ms
+first-install catalogue results after 10621 ms
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 LOGIN p57: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
-FLICK-AS-TAP 1.2.57: 0 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:0 28%:0 36%:0 44%:0 52%:0 60%:0]
+(FLICK 1.2.57 from 20% #1 opened: )
+(FLICK 1.2.57 from 20% #2 opened: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+(FLICK 1.2.57 from 36% #2 opened: )
+(hub38: not on the tab root — back: )
+(FLICK 1.2.57 from 52% #1 opened: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+FLICK-AS-TAP 1.2.57: 4 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:2 28%:0 36%:1 44%:0 52%:1 60%:0]
 installed app-devstamp.apk (fresh):  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 3192 ms
+first-install catalogue results after 5327 ms
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 LOGIN p58: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
-FLICK-AS-TAP 1.2.58: 0 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:0 28%:0 36%:0 44%:0 52%:0 60%:0]
+(FLICK 1.2.58 from 20% #1 opened: )
+(FLICK 1.2.58 from 20% #2 opened: )
+(hub38: not on the tab root — back: )
+(FLICK 1.2.58 from 44% #3 opened: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+(FLICK 1.2.58 from 52% #2 opened: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+FLICK-AS-TAP 1.2.58: 4 of 18 fast flicks at the top of „Моето“ opened a screen [per start height: 20%:2 28%:0 36%:0 44%:1 52%:1 60%:0]
 ## P2. The press plates morph on press; the sliding pill of the switch (animations on)
 ## M-press. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
 HINT press: [text="Член си и на читалището? Добави членската си карта" ]
 MEMBER-IN press: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
-PRESS p2-press (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 1.7% 0.0% 10.6% 0.0% 0.0%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
-PILL to „Читалище“ (animations on): MOVES: 6 shots, box changed between neighbours: 33.2% 0.0% 0.0% 0.0% 0.0%; now centre
+PRESS p2-press (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 54.9% 53.8% 9.6% 0.0% 0.0%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
+PILL to „Читалище“ (animations on): MOVES: 6 shots, box changed between neighbours: 28.3% 33.4% 0.0% 0.0% 0.0%; now centre
 ## P3. Animations off (animator scale 0): the pill, the plate, the card
-PILL to „Библиотека“ (animations off): MOVES: 5 shots, box changed between neighbours: 40.1% 0.2% 0.1% 0.0%; now library
-PRESS p3-press-off (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 0.0% 0.0% 0.0% 0.0% 54.9%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
+PILL to „Библиотека“ (animations off): MOVES: 5 shots, box changed between neighbours: 1.6% 0.0% 0.0% 0.0%; now library
+PRESS p3-press-off (plate „Искам да прочета“): MOVES: 6 shots, box changed between neighbours: 0.0% 0.0% 60.6% 0.0% 0.0%; then opened: text="Списъкът е празен" text="Отбележи книга с „Искам да прочета“ на страницата
 CARD with animations off: shown
 QR with animations off: shown
 ## P4. The mini card (both cards): library front and member front
 MINI library mini after scrolling down: label [179 334 518 368]; numbers on screen no
-SHOT m37/mini/07-mini-card-library: text="Карта" text="Книги" text="Искам да прочета" text="Прочетени книги" text="Историята на четенето и подобни книги" text="Моят профил" text="Читателски данни" text="Известия" text="Кои да получаваш: срокове, събития, новини" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30
+SHOT m37/mini/07-mini-card-library: content-desc="Читателска карта. Изтича след 9 дни. Валидна до 31 декември 2026 г.. Как се подновява" text="Изтича след 9 дни" text="Валидна до 31.12.2026" text="Как се подновява" text="ДНЕС" text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" text="Моите книги" text="СЕГА ЧЕТА" content-desc="Всички заети книги" text="проср
 MINI library mini tap → opened: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO
 MINI library mini: fast flicks starting on the mini card that opened a screen: 0 of 5 (expected 0 — they must scroll)
 MINI library mini back at the top: label [227 528 566 562]; numbers yes (the big cards are back → the mini card is gone)
+(hub38: not on the tab root — back: )
 MINI member mini after scrolling down: label []; numbers on screen yes
 MINI member mini back at the top: label []; numbers yes (the big cards are back → the mini card is gone)
+## P5. Drags that start on the front card at the top (library front, member front) — do they open it; does the page scroll
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+(DRAG both-library 500ms #1 from the card @ y 699 opened: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+DRAG both-library: drags starting on the front card that opened it [ 500ms:1/3 150ms:0/3 ]; a swipe 80→40 % below the cards moved the page: marker y 1006 → gone
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+(hub38: not on the tab root — back: )
+DRAG both-centre: drags starting on the front card that opened it [ 500ms:0/3 150ms:0/3 ]; a swipe 80→40 % below the cards moved the page: marker y 1186 → 1186
+(hub38: not on the tab root — back: )
+SIGNOUT p5 dialog: 
+SIGNOUT p5 confirmed: reader name gone
+DRAG member-only: drags starting on the front card that opened it [ 500ms:0/3 150ms:0/3 ]; a swipe 80→40 % below the cards moved the page: marker y 1097 → 1097
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w38p_36x (API 36, 1.2.58): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w38p_36x app FATAL blocks: 0; ANR of the app: 0
@@ -52,52 +89,53 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 6 in sheets/
+contact sheets: 7 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.58 (2001800) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1756 мс, последен 1756 мс | Пълно показване: медиана 1756 мс, последно 1756 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.58 (2001800)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1756 мс, последен 1756 мс" text="Пълно показване: медиана 1756 мс, последно 1756 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4552', '5864', '9140', '9758', '14950']): 981 in 130 groups
-     128  W/Codec2Client: query -- param skipped: index = #.
-      87  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      40  W/HWUI: Image decoding logging dropped!
-      32  E/MediaCodec: Media Quality Service not found.
-      32  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      24  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-      19  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.58 (2001800) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 3463 мс, последен 3463 мс | Пълно показване: медиана 3463 мс, последно 3463 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.58 (2001800)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 3463 мс, последен 3463 мс" text="Пълно показване: медиана 3463 мс, последно 3463 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4096', '6269', '6992', '7254', '7486', '7743', '8042', '8281', '8487', '8697', '8918', '9128', '9333', '9604', '9806', '10018', '10245', '10504', '10709', '10929', '11347', '11986', '12583', '12811', '13017', '13231', '13437', '13688', '13900', '14102', '14315', '14541', '14762', '14968', '15179', '15490', '15700', '15959', '16167', '16414', '16633', '17234', '17558', '17885', '18126', '18705', '19423', '19979', '20333', '20622', '20879', '21201', '21459', '21751', '22007', '22263', '22521', '22822', '23167', '23422', '23760', '24044', '24623', '24829', '25029', '25229', '25444', '25648', '25861', '26094']): 5361 in 273 groups
+    1426  W/Codec2Client: query -- param skipped: index = #.
+    1017  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     428  W/HWUI: Image decoding logging dropped!
+     357  E/MediaCodec: Media Quality Service not found.
+     357  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     352  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+     102  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      70  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      70  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      70  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      70  W/HWUI: Unknown dataspace #
+      69  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      69  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      21  W/yavorec.app.dev: Suspending all threads took: #.#ms
+      20  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
       18  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       18  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      18  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      15  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void coil#.disk.DiskLruCache.initialize()
+      14  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
       12  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-      11  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-      10  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-       6  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       6  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-       6  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.PlatformPasswordVisibilitySettingImpl.getSystemShowPasswordSetting(BasicS
-       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
-       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
-       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
-       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField-XvU#IwQ(SecureTextField.kt:#)
-contact sheets: 7 in sheets/
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.InnerNodeCoordinator$LookaheadDelegateImpl.measure-BRTryo#(InnerNodeCoordinator.k
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasureBlock$lambda$#(LookaheadPassDelegate.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.performMeasure-BRTryo#$androidx_compose_ui_ui(LookaheadPass
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutNodeLayoutDelegate.performLookaheadMeasure-BRTryo#$androidx_compose_ui_ui(L
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.remeasure-BRTryo#(LookaheadPassDelegate.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
+contact sheets: 8 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['14950']
+app pids seen: ['26094']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 0
-== Davey: 2
-   davey events=2 max=800ms median=778ms
+== Skipped: 10
+   skipped-frames events=10 max=54 total=370
+== Davey: 19
+   davey events=19 max=1663ms median=953ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
