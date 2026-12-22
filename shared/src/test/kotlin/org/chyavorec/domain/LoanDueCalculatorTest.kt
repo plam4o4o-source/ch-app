@@ -52,5 +52,7 @@ class LoanDueCalculatorTest {
         assertEquals(MembershipStatus.EXPIRED, MembershipEvaluator.effectiveStatus(m, today))
         assertEquals(MembershipStatus.ACTIVE, MembershipEvaluator.effectiveStatus(m.copy(validUntil = "2027-01-01"), today))
         assertEquals(MembershipStatus.SUSPENDED, MembershipEvaluator.effectiveStatus(m.copy(status = MembershipStatus.SUSPENDED), today))
+        // „Изтекло“ от библиотеката не става „активно“ заради бъдеща дата.
+        assertEquals(MembershipStatus.EXPIRED, MembershipEvaluator.effectiveStatus(m.copy(status = MembershipStatus.EXPIRED, validUntil = "2027-01-01"), today))
     }
 }

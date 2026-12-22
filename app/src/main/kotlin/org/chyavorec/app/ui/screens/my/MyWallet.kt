@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
@@ -20,20 +21,23 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.CheckCircle
+import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.EventAvailable
 import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,11 +52,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -66,6 +72,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -74,9 +81,11 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
+import org.chyavorec.app.ui.components.STATUS_PILL_ALPHA
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.cardBorder
 import org.chyavorec.app.ui.components.darkTopHighlight
@@ -86,9 +95,12 @@ import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.member.MEMBER_CARD_KEY
 import org.chyavorec.app.ui.screens.member.MemberCardFace
+import org.chyavorec.app.ui.screens.member.formatAmount
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.domain.model.LoanDueCalculator
+import java.time.LocalDate
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -259,8 +271,10 @@ internal fun Modifier.walletSwapAction(onSwap: () -> Unit): Modifier {
 internal fun Modifier.walletBackCard(onSwap: () -> Unit): Modifier = clearAndSetSemantics { }.clickable(onClick = onSwap)
 
 /**
- * Превключвателят под портфейла: „Библиотека“ и „Читалище“ (кое е отпред — избрано). [duesUnpaid] —
- * малка точка до „Читалище“ (вносът за годината не е платен). Смяната се обявява от TalkBack.
+ * Превключвателят под портфейла: „Библиотека“ и „Читалище“ (кое е отпред — избрано). Под избраното
+ * има „хапче“, което се плъзга между двете с пружина (и мени ширината си по надписа), а отметката
+ * преминава с него; при намалено движение — веднага. [duesUnpaid] — малка точка до „Читалище“
+ * (вносът за годината не е платен). Смяната се обявява от TalkBack.
  */
 @Composable
 internal fun WalletSwitch(
@@ -272,15 +286,45 @@ internal fun WalletSwitch(
     modifier: Modifier = Modifier,
 ) {
     val cs = MaterialTheme.colorScheme
+    val reduced = rememberReducedMotion()
     val library = stringResource(R.string.hub37_library)
     val centre = stringResource(R.string.hub37_centre)
+    // 0 — „хапчето“ е под „Библиотека“, 1 — под „Читалище“ (пружината минава малко отвъд). Чете се
+    // само при подреждане и рисуване.
+    val position = remember { Animatable(if (memberFront) 1f else 0f) }
+    LaunchedEffect(memberFront, reduced) {
+        val target = if (memberFront) 1f else 0f
+        if (reduced) position.snapTo(target) else position.animateTo(target, AppMotion.defaultSpatial())
+    }
+    val pill: @Composable () -> Unit = { Box(Modifier.background(cs.secondaryContainer, CircleShape)) }
+    val librarySegment: @Composable () -> Unit = {
+        WalletSegment(library, selected = !memberFront, share = { 1f - position.value }, onClick = { onSelect(false) })
+    }
+    val memberSegment: @Composable () -> Unit = {
+        WalletSegment(
+            centre, selected = memberFront, share = { position.value }, onClick = { onSelect(true) },
+            dot = duesUnpaid && !memberFront, dotNote = duesNote,
+        )
+    }
     Box(modifier.fillMaxWidth().padding(horizontal = ScreenGutter), contentAlignment = Alignment.Center) {
-        Row(
-            Modifier.clip(CircleShape).background(cs.surfaceContainerHigh).padding(4.dp).selectableGroup(),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            WalletSegment(library, selected = !memberFront, onClick = { onSelect(false) })
-            WalletSegment(centre, selected = memberFront, onClick = { onSelect(true) }, dot = duesUnpaid && !memberFront, dotNote = duesNote)
+        Layout(
+            contents = listOf(pill, librarySegment, memberSegment),
+            modifier = Modifier.clip(CircleShape).background(cs.surfaceContainerHigh).padding(horizontal = PillInset).selectableGroup(),
+        ) { (pillM, libraryM, memberM), constraints ->
+            val loose = Constraints(maxWidth = constraints.maxWidth)
+            val first = libraryM.first().measure(loose)
+            val second = memberM.first().measure(Constraints(maxWidth = (constraints.maxWidth - first.width).coerceAtLeast(0)))
+            val height = maxOf(first.height, second.height)
+            val inset = PillInset.roundToPx()
+            val p = position.value
+            val selection = pillM.first().measure(
+                Constraints.fixed(lerpInt(first.width, second.width, p).coerceAtLeast(0), (height - 2 * inset).coerceAtLeast(0)),
+            )
+            layout(first.width + second.width, height) {
+                selection.placeRelative(lerpInt(0, first.width, p), inset)
+                first.placeRelative(0, (height - first.height) / 2)
+                second.placeRelative(first.width, (height - second.height) / 2)
+            }
         }
         // Кое е отпред — казва се само след смяна (не при отваряне на „Моето“).
         val front = stringResource(R.string.hub37_wallet_front, if (memberFront) centre else library)
@@ -293,30 +337,66 @@ internal fun WalletSwitch(
     }
 }
 
+/** Отстъпът на „хапчето“ от ръба на превключвателя (докосването е по цялата височина, 48 dp). */
+private val PillInset = 4.dp
+
+/** Разстоянието между отметката и надписа. */
+private val CheckGap = 6.dp
+
+/** Един от двата сегмента; [share] (0..1) — колко от „хапчето“ е под него сега. */
 @Composable
-private fun WalletSegment(label: String, selected: Boolean, onClick: () -> Unit, dot: Boolean = false, dotNote: String? = null) {
+private fun WalletSegment(
+    label: String,
+    selected: Boolean,
+    share: () -> Float,
+    onClick: () -> Unit,
+    dot: Boolean = false,
+    dotNote: String? = null,
+) {
     val cs = MaterialTheme.colorScheme
-    val color = if (selected) cs.onSecondaryContainer else cs.onSurfaceVariant
+    val style = MaterialTheme.typography.labelLarge
+    val rest = cs.onSurfaceVariant
+    val chosen = cs.onSecondaryContainer
+    val large = LocalDensity.current.fontScale > LARGE_SWITCH_FONT
     Row(
         Modifier
             .clip(CircleShape)
-            .background(if (selected) cs.secondaryContainer else Color.Transparent)
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
-            .heightIn(min = 40.dp)
-            .padding(horizontal = 16.dp, vertical = 6.dp),
+            .heightIn(min = 48.dp)
+            .padding(horizontal = if (large) 10.dp else 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (selected) {
-            Icon(Icons.Outlined.Check, null, tint = color, modifier = Modifier.size(18.dp))
-            Spacer(Modifier.width(6.dp))
-        }
-        Text(label, style = MaterialTheme.typography.labelLarge, color = color, textAlign = TextAlign.Center)
+        Icon(Icons.Outlined.Check, null, tint = chosen, modifier = Modifier.checkSlot(share).size(18.dp))
+        // При едър шрифт надписът се смалява, вместо да се пренася по букви.
+        BasicText(
+            // С тежест — точката до надписа се измерва преди него и при едър шрифт остава видима.
+            label, Modifier.weight(1f, fill = false), style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+            color = { lerp(rest, chosen, share().coerceIn(0f, 1f)) },
+            autoSize = if (large) TextAutoSize.StepBased(minFontSize = style.fontSize * 0.6f, maxFontSize = style.fontSize) else null,
+        )
         if (dot) {
             Spacer(Modifier.width(6.dp))
             Box(
                 Modifier.size(8.dp).background(cs.error, CircleShape)
                     .semantics { dotNote?.let { contentDescription = it } },
             )
+        }
+    }
+}
+
+/** От този мащаб на шрифта надписите на превключвателя могат да се смалят. */
+private const val LARGE_SWITCH_FONT = 1.3f
+
+/** Мястото на отметката: расте и се свива с [share], а самата тя изплува от надписа. */
+private fun Modifier.checkSlot(share: () -> Float): Modifier = layout { measurable, constraints ->
+    val icon = measurable.measure(constraints.copy(minWidth = 0, minHeight = 0))
+    val s = share().coerceIn(0f, 1f)
+    layout(((icon.width + CheckGap.roundToPx()) * s).roundToInt(), icon.height) {
+        icon.placeWithLayer(0, 0) {
+            alpha = s
+            scaleX = s
+            scaleY = s
+            transformOrigin = TransformOrigin(0f, 0.5f)
         }
     }
 }
@@ -382,32 +462,31 @@ private fun MemberCardSkeleton() {
 private val MemberSkeletonHeight = 196.dp
 
 /**
- * Съдържанието под членската карта (когато е отпред или сама): редът за вноса, голямото „Покажи QR
- * кода“ и редовете „Членски внос“ и „Членска карта“.
+ * Съдържанието под членската карта (когато е отпред или сама) — без повторения: един ред за вноса, а
+ * към QR кода води самата карта. [qrHint] — подсказката „Докосни за QR кода“ (в портфейла; сама
+ * картата носи своята веднага под себе си).
  */
 @Composable
-internal fun MemberSection(ui: MemberHubUi, navigate: (String) -> Unit, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+internal fun MemberSection(ui: MemberHubUi, navigate: (String) -> Unit, modifier: Modifier = Modifier, qrHint: Boolean = true) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (qrHint) MemberQrHint(onOpen = { navigate(Routes.MEMBER_CARD) })
         MemberDuesLine(ui, onOpen = { navigate(Routes.MEMBER_DUES) })
-        Button(
-            onClick = { navigate(Routes.MEMBER_CARD) },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).heightIn(min = 56.dp),
-        ) {
-            Icon(Icons.Outlined.QrCode2, null)
+    }
+}
+
+/**
+ * „Докосни за QR кода“ — под членската карта: казва, че картата се докосва, и сама води на същото
+ * място (поне 48 dp), за да се намира лесно.
+ */
+@Composable
+internal fun MemberQrHint(onOpen: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.hub38_tap_for_qr)
+    Box(modifier.fillMaxWidth().padding(horizontal = ScreenGutter), contentAlignment = Alignment.Center) {
+        TextButton(onClick = onOpen, modifier = Modifier.heightIn(min = 48.dp)) {
+            Icon(Icons.Outlined.QrCode2, null, modifier = Modifier.size(22.dp))
             Spacer(Modifier.width(10.dp))
-            Text(stringResource(R.string.hub37_show_qr), style = MaterialTheme.typography.titleMedium)
+            Text(label, style = MaterialTheme.typography.titleSmall, textAlign = TextAlign.Center)
         }
-        HubRowGroup(
-            listOf(
-                HubRow(FolkIcons.Membership, stringResource(R.string.member_dues_title), stringResource(R.string.hub37_dues_desc)) {
-                    navigate(Routes.MEMBER_DUES)
-                },
-                HubRow(
-                    FolkIcons.Chitalishte, stringResource(R.string.member_card_title), stringResource(R.string.hub37_member_card_desc),
-                    motif = FolkMotif.ROSETTE,
-                ) { navigate(Routes.MEMBER_CARD) },
-            ),
-        )
     }
 }
 
@@ -419,72 +498,62 @@ internal fun memberDuesText(ui: MemberHubUi): String? {
     val year = dues?.year ?: card?.duesYear ?: return null
     val paid = dues?.currentYearPaid ?: card?.duesPaid ?: return null
     if (paid) return stringResource(R.string.member_dues_paid_for, year)
-    val deadline = dues?.let { Formatters.date(LocalContext.current, it.deadline) }
+    // Срокът — само докато не е минал („до 31 декември“ през януари обърква); кратката дата не се пренася.
+    val ahead = dues?.deadline?.takeIf { !deadlinePassed(it, LocalAppContainer.current.clock.today()) }
+    val deadline = Formatters.shortDate(LocalContext.current, ahead)
     return if (deadline != null) stringResource(R.string.hub37_dues_until, year, deadline)
     else stringResource(R.string.member_dues_unpaid_for, year)
 }
 
+/** Минал ли е срокът [deadline] (нечетима дата — не). */
+private fun deadlinePassed(deadline: String?, today: LocalDate): Boolean = LoanDueCalculator.parse(deadline)?.isBefore(today) == true
+
 /**
- * „Днес“ за члена — един ред: „Вносът за 2027 е платен“ (с отметка) или „Вносът за 2027 — до 31
- * декември 2027 г.“; неплатени минали години — отдолу. Докосване → „Членски внос“. Данните са
- * запазените (без отделна заявка).
+ * Единственият ред за вноса: „Вносът за 2026 е платен“ (с отметка) или „Вносът за 2026 — до
+ * 31.12.2026“ (кехлибарено) със сумата и „виж как да платиш“; неплатени минали години — отдолу (и
+ * тогава редът е червеникав, дори текущата да е платена). Цветът винаги е с икона и текст. Докосване → „Членски внос“; докато данните не са
+ * известни — „Членски внос“ с обяснение, за да се стига до екрана винаги. Данните са запазените
+ * (без отделна заявка).
  */
 @Composable
 private fun MemberDuesLine(ui: MemberHubUi, onOpen: () -> Unit) {
-    val text = memberDuesText(ui) ?: return
-    val paid = !ui.duesUnpaid
-    val overdue = ui.dues?.overdueYears?.takeIf { it.isNotEmpty() }?.joinToString(", ")
+    val text = memberDuesText(ui)
+    val overdue = ui.dues?.overdueYears?.takeIf { it.isNotEmpty() }?.sorted()?.joinToString(", ")
+    val attention = text != null && (ui.duesUnpaid || overdue != null)
+    val bulgarian = Formatters.isBulgarian(LocalContext.current)
+    val notes = buildList {
+        if (text == null) add(stringResource(R.string.hub37_dues_desc))
+        ui.dues?.takeIf { ui.duesUnpaid }?.let { add(stringResource(R.string.hub38_dues_amount, formatAmount(it.amount, it.currency, bulgarian))) }
+        overdue?.let { add(stringResource(R.string.member_dues_overdue_years, it)) }
+    }
     val cs = MaterialTheme.colorScheme
     val shape = MaterialTheme.shapes.medium
+    val ext = LocalExtendedColors.current
+    val late = overdue != null || (ui.duesUnpaid && deadlinePassed(ui.dues?.deadline, LocalAppContainer.current.clock.today()))
+    val tone = if (late) ext.bad else ext.warn
     Surface(
         onClick = onOpen,
         shape = shape,
-        color = if (paid) cs.surfaceContainerLow else cs.tertiaryContainer,
+        color = if (attention) tone.copy(alpha = STATUS_PILL_ALPHA).compositeOver(cs.surfaceContainerLow) else cs.surfaceContainerLow,
         border = cardBorder(),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).darkTopHighlight(shape).nightCloth(shape),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).darkTopHighlight(shape).nightCloth(shape)
+            .semantics { role = Role.Button },
     ) {
         Row(Modifier.heightIn(min = 56.dp).padding(start = 16.dp, end = 8.dp, top = 10.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                if (paid) Icons.Outlined.CheckCircle else Icons.Outlined.EventAvailable, null,
-                tint = if (paid) LocalExtendedColors.current.gold else cs.onTertiaryContainer, modifier = Modifier.size(24.dp),
+                when {
+                    text == null -> FolkIcons.Membership
+                    late -> Icons.Outlined.ErrorOutline
+                    attention -> Icons.Outlined.EventAvailable
+                    else -> Icons.Outlined.CheckCircle
+                },
+                null, tint = if (attention) tone else ext.gold, modifier = Modifier.size(24.dp),
             )
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(text, style = MaterialTheme.typography.titleSmall, color = if (paid) cs.onSurface else cs.onTertiaryContainer)
-                overdue?.let {
-                    Text(
-                        stringResource(R.string.member_dues_overdue_years, it), style = MaterialTheme.typography.bodySmall,
-                        color = if (paid) cs.onSurfaceVariant else cs.onTertiaryContainer, modifier = Modifier.padding(top = 2.dp),
-                    )
-                }
+                Text(text ?: stringResource(R.string.member_dues_title), style = MaterialTheme.typography.titleSmall)
+                notes.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp)) }
             }
-            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = if (paid) cs.onSurfaceVariant else cs.onTertiaryContainer)
-        }
-    }
-}
-
-/**
- * Членството в библиотеката — с читателската карта (вместо отделния ред „Моето членство“):
- * „Читател на библиотеката · валидна до …“; докосване → „Членство в библиотеката“.
- */
-@Composable
-internal fun LibraryMembershipLine(validUntil: String?, onOpen: () -> Unit, modifier: Modifier = Modifier) {
-    val cs = MaterialTheme.colorScheme
-    val date = validUntil?.let { Formatters.date(LocalContext.current, it) }
-    val text = if (date != null) stringResource(R.string.hub37_library_valid_until, date) else stringResource(R.string.hub37_library_status)
-    Surface(
-        onClick = onOpen,
-        shape = MaterialTheme.shapes.medium,
-        color = Color.Transparent,
-        modifier = modifier.fillMaxWidth().padding(horizontal = ScreenGutter),
-    ) {
-        Row(Modifier.heightIn(min = 48.dp).padding(start = 8.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(FolkIcons.Membership, null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(10.dp))
-            Text(
-                text, style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
-                maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f),
-            )
             Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = cs.onSurfaceVariant)
         }
     }

@@ -570,6 +570,8 @@ fun MembershipScreen(onBack: () -> Unit, onLogin: () -> Unit, onJoin: (() -> Uni
                         }
                         if (state.fromCache) Text(stringResource(R.string.loan_stale_note), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.error)
                         else SyncStamp(state.syncedAt)
+                        // „Как се подновява“ от „Моето“ води тук — отговорът и връзката с библиотеката.
+                        LibraryRenewNote(Modifier.padding(top = 12.dp))
                     }
                 }
             }
@@ -587,6 +589,7 @@ fun ProfileScreen(onBack: () -> Unit) {
     val deletion by vm.deletion.collectAsStateWithLifecycle()
     val context = androidx.compose.ui.platform.LocalContext.current
     var confirmDelete by remember { mutableStateOf(false) }
+    val today = LocalAppContainer.current.clock.today()
 
     Scaffold(topBar = { BackTopBar(stringResource(R.string.my_profile), onBack) }) { padding ->
         StateContent(
@@ -606,7 +609,7 @@ fun ProfileScreen(onBack: () -> Unit) {
                 InfoRow(stringResource(R.string.profile_category), p.category)
                 InfoRow(stringResource(R.string.profile_email), p.email)
                 InfoRow(stringResource(R.string.profile_registered), Formatters.date(context, p.registeredOn))
-                p.membership?.let { MembershipPill(it.status, Modifier.padding(vertical = 8.dp)) }
+                p.membership?.let { MembershipPill(MembershipEvaluator.effectiveStatus(it, today), Modifier.padding(vertical = 8.dp)) }
                 SyncStamp(profile.syncedAt)
                 Spacer(Modifier.height(12.dp))
                 Text(stringResource(R.string.profile_edit_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

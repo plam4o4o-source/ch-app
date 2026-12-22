@@ -3,6 +3,7 @@ package org.chyavorec.app.ui.screens.my
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -64,14 +65,12 @@ import androidx.compose.ui.unit.sp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.Barcodes
 import org.chyavorec.app.ui.components.Emblem
-import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.components.FolkMotif
+import org.chyavorec.app.ui.components.FolkPressPlate
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.LimitFontScale
 import org.chyavorec.app.ui.components.LinearBarcode
-import org.chyavorec.app.ui.components.MembershipPill
-import org.chyavorec.app.ui.components.OnDarkSurfaceStatuses
 import org.chyavorec.app.ui.components.OrnamentFrame
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.cardBorder
@@ -85,7 +84,6 @@ import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.data.catalog.ReadingYear
 import org.chyavorec.data.repository.CapabilitiesStatus
-import org.chyavorec.domain.model.MembershipStatus
 
 /*
  * Частите на новото „Моето“: читателската карта в заглавката, трите бързи действия, групите
@@ -95,7 +93,8 @@ import org.chyavorec.domain.model.MembershipStatus
 
 /**
  * Заглавката на влезлия читател — като истинска читателска карта: мастило към бордо, златен кант
- * и шевица по ъглите ([OrnamentFrame]), емблемата, името, номерът, статусът и малък баркод. Цялата
+ * и шевица по ъглите ([OrnamentFrame]), емблемата, името, номерът и малък баркод (валидността е в
+ * етикета под картата — [LibraryValidityLabel], с едно изречение вместо отделно „Активно“). Цялата
  * е бутон към картата с баркода (Routes.CARD) и „прелита“ в нея ([sharedKey] = [LIBRARY_CARD_KEY]).
  * [name] — `null`, докато профилът се зарежда ([loading]) или ако не се е заредил ([onRetry]).
  * Мащабът на шрифта вътре е до 1.3× (като на картата) — по-нататък текстът се пренася.
@@ -105,7 +104,6 @@ internal fun ReaderHeaderCard(
     name: String?,
     number: String?,
     barcode: String?,
-    status: MembershipStatus?,
     loading: Boolean,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
@@ -121,7 +119,7 @@ internal fun ReaderHeaderCard(
             .then(if (sharedKey != null) Modifier.sharedBoundsKey(sharedKey) else Modifier)
             .shadow(HeaderElevation, shape)
             .clip(shape)
-            .background(HeaderBrush)
+            .background(LibraryCardBrush)
             .border(FolkTokens.BorderWidth, Brand.Gold.copy(alpha = FolkTokens.GOLD_BORDER_ALPHA), shape)
             .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen)
             .semantics(mergeDescendants = true) {},
@@ -142,7 +140,6 @@ internal fun ReaderHeaderCard(
                             fontFamily = Cormorant, fontSize = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                     }
-                    status?.let { OnDarkSurfaceStatuses { MembershipPill(it, Modifier.padding(start = 8.dp)) } }
                 }
                 Spacer(Modifier.height(16.dp))
                 Row(verticalAlignment = Alignment.Bottom) {
@@ -181,8 +178,8 @@ internal fun ReaderHeaderCard(
 private val HeaderElevation = 6.dp
 private val MiniBarcodeWidth = 92.dp
 
-/** Мастило → бордо (както картата, но без пластмасовия среден тон — той е само на истинската). */
-private val HeaderBrush = Brush.linearGradient(listOf(Brand.Ink, lerp(Brand.Ink, Brand.Burgundy, 0.55f), Brand.Burgundy))
+/** Мастило → бордо (както картата, но без пластмасовия среден тон — той е само на истинската); и на малката карта. */
+internal val LibraryCardBrush = Brush.linearGradient(listOf(Brand.Ink, lerp(Brand.Ink, Brand.Burgundy, 0.55f), Brand.Burgundy))
 
 /** Бързо действие: голяма плочка с иконата в ромб и надпис; [badge] — малко число върху иконата. */
 @Immutable
@@ -222,6 +219,8 @@ private val QuickCellMinWidth = 100.dp
 private fun QuickActionCell(action: QuickAction, wide: Boolean, modifier: Modifier) {
     val shape = MaterialTheme.shapes.medium
     val cs = MaterialTheme.colorScheme
+    // Натиснатото действие „разцъфва“: ромбът на плочката става розетка и се връща с пружина.
+    val interactions = remember { MutableInteractionSource() }
     val plate: @Composable () -> Unit = {
         BadgedBox(
             badge = {
@@ -232,13 +231,14 @@ private fun QuickActionCell(action: QuickAction, wide: Boolean, modifier: Modifi
                     }
                 }
             },
-        ) { FolkIconPlate(action.icon, FolkMotif.RHOMBUS, size = if (wide) 44.dp else 52.dp) }
+        ) { FolkPressPlate(action.icon, interactions, size = if (wide) 44.dp else 52.dp) }
     }
     Surface(
         onClick = action.onClick,
         shape = shape,
         color = cs.surfaceContainerLow,
         border = cardBorder(),
+        interactionSource = interactions,
         modifier = modifier.darkTopHighlight(shape).nightCloth(shape).semantics {
             role = Role.Button
             action.badgeDescription?.let { stateDescription = it }

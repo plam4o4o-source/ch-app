@@ -81,7 +81,7 @@ class FolkIconsScreenshotTest {
         Entry("Новини", FolkIcons.News, R), Entry("Новини ●", FolkIcons.NewsSelected, R),
         Entry("Още", FolkIcons.More, R), Entry("Още ●", FolkIcons.MoreSelected, R),
         Entry("Моите книги", FolkIcons.Books, H), Entry("Сканирай", FolkIcons.Scan, H),
-        Entry("Карта", FolkIcons.Card, H), Entry("Искам да прочета", FolkIcons.Bookmark, H),
+        Entry("Карта", FolkIcons.Card, H), Entry("Баркод", FolkIcons.Barcode, H), Entry("Искам да прочета", FolkIcons.Bookmark, H),
         Entry("Контакти", FolkIcons.Pin, R), Entry("Съобщения", FolkIcons.Messages, R),
         Entry("Събития", FolkIcons.Events, R), Entry("Дейности", FolkIcons.Activities, R),
         Entry("За читалището", FolkIcons.Chitalishte, R), Entry("Галерия", FolkIcons.Gallery, R),

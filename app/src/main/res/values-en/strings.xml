@@ -539,14 +539,24 @@
     <string name="hub37_hint_reader">Do you also read at the library? Sign in with your library card</string>
     <string name="hub37_library">Library</string>
     <string name="hub37_library_status">Library reader · status and validity</string>
-    <string name="hub37_library_valid_until">Library reader · valid until %1$s</string>
-    <string name="hub37_member_card_desc">Card details and sign-out</string>
     <string name="hub37_member_loading">Loading your membership card…</string>
     <string name="hub37_scan_desc">Check a community centre membership card</string>
     <string name="hub37_scan_title">Scan a card</string>
     <string name="hub37_show_qr">Show the QR code</string>
     <string name="hub37_wallet_front">In front: %1$s</string>
     <string name="hub37_wallet_switch">Show the other card</string>
+    <string name="hub38_dues_amount">%1$s · see how to pay</string>
+    <string name="hub38_expired">Expired</string>
+    <string name="hub38_expired_on">Expired on %1$s</string>
+    <string name="hub38_expires_today">Expires today</string>
+    <string name="hub38_expires_tomorrow">Expires tomorrow</string>
+    <string name="hub38_how_to_renew">How to renew</string>
+    <string name="hub38_renew_note">Your library card is renewed at the library. Ask what you need before you come.</string>
+    <string name="hub38_renew_subject">Renewing a library card</string>
+    <string name="hub38_suspended">Suspended by the library</string>
+    <string name="hub38_tap_for_qr">Tap for the QR code</string>
+    <string name="hub38_valid">Valid</string>
+    <string name="hub38_valid_until">Valid until %1$s</string>
     <string name="hub_pane_hint">Pick a section on the left — it opens here.</string>
     <string name="hub_pane_hint_my">Pick a section on the left — your card and books open here.</string>
     <string name="ics_copy_link">Copy link</string>
@@ -1640,6 +1650,10 @@
     <plurals name="home_loans_total">
         <item quantity="one">%1$d book borrowed</item>
         <item quantity="other">%1$d books borrowed</item>
+    </plurals>
+    <plurals name="hub38_expires_in">
+        <item quantity="one">Expires in %1$d day</item>
+        <item quantity="other">Expires in %1$d days</item>
     </plurals>
     <plurals name="loan_renewed_times">
         <item quantity="one">Renewed %1$d time</item>

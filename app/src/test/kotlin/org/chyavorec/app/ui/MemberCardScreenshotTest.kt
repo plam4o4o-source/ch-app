@@ -339,18 +339,19 @@ class MemberCardScreenshotTest {
     }
 
     /**
-     * „Моето“ само за член на читалището (вълна 37): членската карта отгоре, вносът, „Покажи QR кода“ и
-     * „Членски внос“ — без книгите на библиотеката и без отделната група „Членство“.
+     * „Моето“ само за член на читалището: членската карта с „Докосни за QR кода“ и един ред за вноса
+     * (вълна 38 — без повторенията „Членски внос“ и „Членска карта“), без книгите на библиотеката.
      */
     @Test fun hubTile() {
         launch(deepLink = null)
         val my = hasText("Моето") and isSelectable()
         compose.waitUntil(10_000) { compose.onAllNodes(my).fetchSemanticsNodes().isNotEmpty() }
         compose.onAllNodes(my).onFirst().performClick()
-        waitFor("Покажи QR кода")
+        waitFor("Докосни за QR кода")
         waitForDescription("Мария Петрова Иванова")
-        waitFor("Вносът за 2026 — до 31 декември 2026 г.")
-        compose.onAllNodes(hasText("Членски внос")).onFirst().performScrollTo().assertIsDisplayed()
+        waitFor("Вносът за 2026 — до 31.12.2026")
+        compose.onAllNodes(hasText("виж как да платиш", substring = true)).onFirst().performScrollTo().assertIsDisplayed()
+        kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Членски внос")).fetchSemanticsNodes().size)
         kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Сега чета")).fetchSemanticsNodes().size)
         shot("member-hub-tile")
     }
