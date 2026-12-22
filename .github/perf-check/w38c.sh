@@ -86,6 +86,11 @@ member_in37() {  # the demo member sign-in (marker checked; MEMBER_REF says „m
   leave
   return 0
 }
+open_mcard_b38() {  # $1 — burst name, $2 — count: Home quick action „Членска карта“ → shots from the tap on → 0
+  leave; tab home >/dev/null; sleep 3
+  bring_up '=Членска карта' 8 || { log "HOME QA $CFG37: no „Членска карта“ quick action"; return 1; }
+  a input tap $P_FOUND; burst38 $1 $2; sleep 2; dump
+}
 burst38() {  # $1 — name, $2 — count: screencaps back to back → $OUT/shots/b38/$1/NN.png
   local i d=$OUT/shots/b38/$1
   mkdir -p $d
@@ -236,7 +241,7 @@ part_w38m() {
     sbox=$(python3 $W38 bounds $OUT/ui.xml content-desc '[0-9]{4}: ' 2>/dev/null)
     log "M1 years [$(grep -oE '(text|content-desc)="[^"]*(годин|розет)[^"]*"' $OUT/ui.xml | head -2 | cut -c1-200 | tr '\n' ' ')]; org [$(grep -oE '(text|content-desc)="[^"]*(yavorec|Васил Левски)[^"]*"' $OUT/ui.xml | head -2 | cut -c1-160 | tr '\n' ' ')]"
     oshot37 m02-years
-    leave; open_mcard37 >/dev/null; burst38 m1-second-open 8
+    leave; open_mcard_b38 m1-second-open 10
     log "M1 second opening (nothing should stitch or strike again): $(motion38 m1-second-open); stamps $( [ -n "$sbox" ] && motion38 m1-second-open "$sbox")"
     leave
   fi
@@ -274,10 +279,10 @@ part_w38m() {
   if open_mcard37; then sleep 3; dump; log "M5 unpaid: stamps [$(grep -oE 'content-desc="[^"]*[0-9]{4}: [^"]*"' $OUT/ui.xml | head -1 | cut -c1-200)]"; oshot37 m05-stamp-unpaid; leave; fi
   hub38; log "M5 hub, dues unpaid: $(state38)"; oshot37 m08-hub-unpaid
   dflag off w37-unpaid
-  if open_mcard37; then burst38 m5-paid-first 10; sleep 2; dump; sbox=$(python3 $W38 bounds $OUT/ui.xml content-desc '[0-9]{4}: ' 2>/dev/null)
+  if open_mcard_b38 m5-paid-first 12; then sbox=$(python3 $W38 bounds $OUT/ui.xml content-desc '[0-9]{4}: ' 2>/dev/null)
     log "M5 now paid: stamps [$(grep -oE 'content-desc="[^"]*[0-9]{4}: [^"]*"' $OUT/ui.xml | head -1 | cut -c1-200)]; stamps region on this visit (the strike expected): $( [ -n "$sbox" ] && motion38 m5-paid-first "$sbox")"
     oshot37 m06-stamp-struck; leave; fi
-  if open_mcard37; then burst38 m5-paid-again 8; log "M5 the next visit (no strike expected): $( [ -n "$sbox" ] && motion38 m5-paid-again "$sbox")"; leave; fi
+  if open_mcard_b38 m5-paid-again 10; then log "M5 the next visit (no strike expected): $( [ -n "$sbox" ] && motion38 m5-paid-again "$sbox")"; leave; fi
   hub38; log "M5 hub, dues paid: $(state38)"
   sec "M6. The dues unknown (the dues request answers 404): the member signs out and in again"
   member_out38; dflag on w38-nodues
@@ -358,8 +363,8 @@ wtap38() {  # $1 — which card (1 | 2 | guest), $2 — label: tap → which scr
   local p=""
   go_home 3; dump
   case $1 in
-    guest) p=$(xy text 'Към „Моето“|Добави картата'); [ -n "$p" ] || p=$(python3 $H_/find.py $OUT/ui.xml --widget-bounds $PKG | awk '{print int(($1+$3)/2), int(($2+$4)/2)}');;
-    *) p=$(xy --all resource-id "=$PKG:id/widget_card" | sed -n ${1}p);;
+    guest) p=$(xy text 'Към „Моето“|Добави картата'); [ -n "$p" ] || p=$(python3 $H_/find.py $OUT/ui.xml --widget-bounds $WNS | awk '{print int(($1+$3)/2), int(($2+$4)/2)}');;
+    *) p=$(xy --all resource-id "=$WNS:id/widget_card" | sed -n ${1}p);;
   esac
   [ -n "$p" ] || { log "WIDGET tap $2: nothing to tap (card $1)"; return 1; }
   a input tap $p; sleep 4; dump
@@ -372,12 +377,12 @@ part_w38w() {
   helper_install
   [ "$SDK" -lt 33 ] && { dev_locale bg-BG || true; }
   anims 1; mark w30c; ime_init
-  CFG37=widget; OWN37=""; OWN_DIR=$([ "$SDK" -ge 34 ] && echo widget-36 || echo widget-26)
+  CFG37=widget; OWN37=""; OWN_DIR=$([ "$SDK" -ge 34 ] && echo widget-36 || echo widget-26); WNS=org.chyavorec.app
   [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
   dev37 app-devstamp.apk fresh; w34_cfg light
   sec "WG1. Add „Моята карта“ from Settings"
   wadd38 || { log "WIDGET: not added — the widget checks are skipped"; w30_end; return; }
-  go_home 3; dump; wb=$(xy --widget-bounds $PKG); log "WIDGET default bounds [$wb]"
+  go_home 3; dump; wb=$(xy --widget-bounds $WNS); log "WIDGET default bounds [$wb]"
   CW=""; if [ -n "$wb" ]; then read WL WT WR WB <<< "$wb"; CW=$(( (WR - WL) / 4 )); CH=$(( WB - WT )); K=w38; fi
   sec "WG2. Guest"; wshot38 w1-guest dark; wtap38 guest guest
   sec "WG3. Library only (the demo reader)"; w33_signin wg no; go_home 3; sleep 3; wshot38 w2-library dark; wtap38 1 library
@@ -392,6 +397,32 @@ part_w38w() {
   use_pkg org.chyavorec.app
   grep -E '^WIDGET|^PIN|^MEMBER-IN|^SAFETY|^LOGIN|^SIGNOUT|^RESIZE' $SUM | cut -c1-420 > $OUT/w-summary.txt
   w30_end
+}
+
+
+# ---------------------------------------------------------------- widget helpers of run.sh with the resource namespace
+# (run 1: the dev build's RemoteViews carry the namespace org.chyavorec.app, not the applicationId …app.dev)
+wstate() {  # уиджетът на началния екран (след dump)
+  dump || { echo "(ui dump failed)"; return; }
+  echo "views from ${WNS:-$PKG}: $(grep -c "resource-id=\"${WNS:-$PKG}:id/" $OUT/ui.xml) [ids: $(grep -oE "resource-id=\"${WNS:-$PKG}:id/[a-zA-Z0-9_]+\"" $OUT/ui.xml | sed -E 's/.*:id\///; s/"//' | sort -u | tr '\n' ' ' | cut -c1-200)]; bounds [$(xy --widget-bounds ${WNS:-$PKG})]; texts: $(python3 $H_/find.py $OUT/ui.xml --widget-texts ${WNS:-$PKG} | tr '\n' '|' | cut -c1-300); error text: $(grep -oE 'text="[^"]*(load widget|loading widget|add widget|Unable to load|не може да се зареди)[^"]*"' $OUT/ui.xml | head -1)"
+}
+wresize() {  # $1 — колони, $2 — редове, $3 — етикет
+  local cols=$1 rows=$2 wb l t r b cx cy tx ty
+  go_home 3; dump; wb=$(xy --widget-bounds ${WNS:-$PKG})
+  [ -n "$wb" ] || { log "RESIZE $3: widget not on screen"; return 1; }
+  read l t r b <<< "$wb"; cx=$(( (l + r) / 2 )); cy=$(( (t + b) / 2 ))
+  tx=$(( WL + CW * cols - CW / 5 )); ty=$(( WT + CH * rows - CH / 5 ))
+  if [ $(( r - tx )) -gt 20 ] || [ $(( tx - r )) -gt $(( CW / 2 )) ]; then
+    lpress $cx $cy 1200; sleep 2; dump; shot widget/$K-resize-$3-frame
+    a input draganddrop $((r - 6)) $cy $tx $cy 1500 2>&1 | head -2; sleep 2; go_home 3; go_home 2
+    dump; wb=$(xy --widget-bounds ${WNS:-$PKG}); read l t r b <<< "$wb"; cx=$(( (l + r) / 2 ))
+  fi
+  if [ $(( b - ty )) -gt 20 ] || [ $(( ty - b )) -gt $(( CH / 2 )) ]; then
+    lpress $cx $(( (t + b) / 2 )) 1200; sleep 2
+    a input draganddrop $cx $((b - 6)) $cx $ty 1500 2>&1 | head -2; sleep 2; go_home 3; go_home 2
+  fi
+  wcount $K-$3 >/dev/null
+  dump; log "RESIZE $3 (${cols}x${rows}): bounds [$(xy --widget-bounds ${WNS:-$PKG})] options $(wopts $K-$3)"
 }
 
 # ---------------------------------------------------------------- phones, tablet, upgrade, cold start

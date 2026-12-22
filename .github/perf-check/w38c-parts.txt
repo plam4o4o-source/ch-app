@@ -3,4 +3,7 @@
 #   w38a_26 (API 26, rotation, font 2.0) w38t_36x (tablet portrait + rotation)
 # member card (3 4): w38m_36x · press plates / pill / animations off / mini card / flick-as-tap 1.2.57 vs 1.2.58 (5 6): w38p_36x
 # widget „Моята карта“ (7): w38w_36x w38w_26 · upgrade: w38u_36x · cold start, opening Моето, scroll: w38c_36x
-w38l_36x w38n_36x w38a_26 w38t_36x w38m_36x w38p_36x w38w_36x w38w_26 w38u_36x w38c_36x
+# run 1 (51027647191): w38l_36x w38n_36x w38a_26 w38t_36x w38m_36x w38p_36x w38w_36x w38w_26 w38u_36x w38c_36x
+# run 2: the widget parts (the RemoteViews ids carry the namespace org.chyavorec.app, not …app.dev — run 1 saw no views)
+# and the member card (the shots start right at the tap — run 1 waited 4 s, after the paid stamp had struck)
+w38w_36x w38w_26 w38m_36x
