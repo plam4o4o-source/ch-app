@@ -252,7 +252,7 @@ internal object MyCardWidgetViews {
         val v = RemoteViews(context.packageName, R.layout.widget_my_card_guest)
         val width = size.width / scale
         val height = size.height / scale
-        val low = height < 60f
+        val low = height < FACE_HEIGHT
         v.setInt(android.R.id.background, "setBackgroundResource", if (dynamic) R.drawable.widget_dyn_background else R.drawable.widget_background)
         v.padding(context, android.R.id.background, start = 14, top = if (low) 4 else 10, end = 14, bottom = if (low) 8 else 10)
         val title = context.getString(R.string.mycard_widget_label)
