@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.58 candidate (ac060b9a) against 1.2.57 (e83829d4): member hub, library validity, member card (years, sheen, flight, paid stamp), press plates, pill, mini card, flick-as-tap, widget „Моята карта“, wallet corners; crash crawl, upgrade, cold start + opening Моето + scroll, APK size, owner screenshots; API 26/36, tablet: [v158check/index.md](v158check/index.md)
+
 1.2.57 candidate (8a0faf28) against 1.2.56 (6fd3414f): the „Моето“ membership redesign — guest doors, reader hub, two-card wallet (demo member), member card screen, staff row in Settings, Home quick action, shortcut, QS tile; crash crawl, upgrade, cold start + opening Моето, APK size, owner screenshots; API 26/36, tablet: [v157check/index.md](v157check/index.md)
 
 1.2.56 candidate (04919c9b) against 1.2.55 (22b505eb): member card stage 2 in the hub — the „Членство“ rows, „Проверка на членска карта“ signed out + wrong codes (local check), member sign-in screen, deep link; crash crawl, upgrade, cold start, APK size, owner screenshots; API 26/36: [v156check/index.md](v156check/index.md)

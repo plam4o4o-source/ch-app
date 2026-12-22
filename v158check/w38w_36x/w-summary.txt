@@ -1,0 +1,23 @@
+WIDGET Settings row: [text="Добави „Моята карта“" ]
+PIN mycard dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets (dev)" text="Touch &amp; hold the widget to move it around the home screen" content-desc="My card widget, 4 wide by 1 high Your nearest due date and your barcode or QR code — one tap away" content-desc="My card" text="Barcode" text="By 15 October · 3 days left" text="QR co
+WIDGET bound: 1 (ids id=2 ); options 
+WIDGET default bounds []
+WIDGET w1-guest light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w1-guest dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap guest: nothing to tap (card guest)
+LOGIN wg: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+WIDGET w2-library light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w2-library dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap library: nothing to tap (card 1)
+MEMBER-IN widget: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
+WIDGET w3-both light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w3-both dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap both-first: nothing to tap (card 1)
+WIDGET tap both-second: nothing to tap (card 2)
+SIGNOUT wg dialog: text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
+SIGNOUT wg confirmed: reader name gone
+WIDGET w7-member light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w7-member dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap member: nothing to tap (card 1)
+WIDGET w8-guest-again light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET after force-stop: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 

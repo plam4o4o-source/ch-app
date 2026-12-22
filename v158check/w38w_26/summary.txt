@@ -1,0 +1,107 @@
+part w38w_26; APK: 1.2.58 ac060b9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5457076 bytes
+base APK: 1.2.57 e83829d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001700; update manifest: the real one (releases/latest) size 5399827 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.58 ac060b9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5457076 bytes
+installed:  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed app-devstamp.apk (fresh):  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1631 ms
+THEME (in-app, API 26) → no
+CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale , rotation 0; animator 1
+## WG1. Add „Моята карта“ from Settings
+WIDGET Settings row: [text="Добави „Моята карта“" ]
+PIN mycard dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Добавяне към началния екран" text="Докоснете и задръжте, за да поставите ръчно" text="Моята карта" text="4 × 1" content-desc="Ширина 4 и височина 1" text="ОТКАЗ" text="АВТОМАТИЧНО ДОБАВЯНЕ" 
+WIDGET bound: 1 (ids id=3 ); options 
+WIDGET default bounds []
+## WG2. Guest
+WIDGET w1-guest light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w1-guest dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap guest: nothing to tap (card guest)
+## WG3. Library only (the demo reader)
+LOGIN wg: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+WIDGET w2-library light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w2-library dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap library: nothing to tap (card 1)
+## WG4. Both (+ the demo member)
+## M-widget. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT widget: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN widget: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content
+WIDGET w3-both light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w3-both dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap both-first: nothing to tap (card 1)
+WIDGET tap both-second: nothing to tap (card 2)
+## WG5. Sizes: small 2×1, large 4×2
+## WG6. Member only (the reader signed out)
+SIGNOUT wg dialog: text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
+SIGNOUT wg confirmed: reader name gone
+WIDGET w7-member light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w7-member dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET tap member: nothing to tap (card 1)
+## WG7. Signed out everywhere → the widget clears
+WIDGET w8-guest-again light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET after force-stop: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w38w_26 (API 26, 1.2.58): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w38w_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.58 (2001800) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 511 мс, последен 511 мс | Пълно показване: медиана 511 мс, последно 511 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.58 (2001800)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 511 мс, последен 511 мс" text="Пълно показване: медиана 511 мс, последно 511 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5647', '6684', '10443']): 471 in 106 groups
+      18  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       9  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.PlatformPasswordVisibilitySettingImpl.getSystemShowPasswordSetting(BasicS
+       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
+       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField-XvU#IwQ(SecureTextField.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.GapComposer.doCompose-aFTiNEg(GapComposer.kt:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
+       6  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       6  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+       6  W/BasicSecureTextField: 	at com.android.internal.os.Zygote$MethodAndArgsCaller.run(Zygote.java:#)
+       6  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['10443']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

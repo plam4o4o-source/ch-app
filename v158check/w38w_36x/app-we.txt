@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4423', '5995', '9615']): 810 in 155 groups
+     100  W/Codec2Client: query -- param skipped: index = #.
+      70  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      30  W/HWUI: Image decoding logging dropped!
+      25  E/MediaCodec: Media Quality Service not found.
+      25  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      20  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      15  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      12  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      11  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       9  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       8  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Looper.loopOnce(Looper.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
+       6  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       6  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+       6  W/BasicSecureTextField: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
+       6  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+       5  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       5  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       5  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       5  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.foundation.text.PlatformPasswordVisibilitySettingImpl.getSystemShowPasswordSetting(BasicS
+       5  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
+       5  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
+       5  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       5  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:#)

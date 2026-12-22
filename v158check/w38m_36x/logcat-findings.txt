@@ -1,0 +1,31 @@
+app pids seen: ['10526']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=41 total=143
+   12-22 10:51:24.175 10526 10526 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-22 10:51:25.834 10526 10526 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-22 10:51:26.626 10526 10526 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-22 10:51:27.278 10526 10526 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 4
+   davey events=4 max=1367ms median=998ms
+   12-22 10:51:24.178 10526 10537 I HWUI    : Davey! duration=765ms; Flags=0, FrameTimelineVsyncId=64898, IntendedVsync=995102746319, Vsync=995369412975, InputEventId=0, HandleInputStart=995381887414, AnimationStart=995381887816, PerformTraver
+   12-22 10:51:25.915 10526 10536 I HWUI    : Davey! duration=740ms; Flags=0, FrameTimelineVsyncId=65514, IntendedVsync=996686079589, Vsync=996736079587, InputEventId=0, HandleInputStart=996752676375, AnimationStart=996752676772, PerformTraver
+   12-22 10:51:26.667 10526 10536 I HWUI    : Davey! duration=1367ms; Flags=0, FrameTimelineVsyncId=65646, IntendedVsync=996919412913, Vsync=997569412887, InputEventId=0, HandleInputStart=997584136923, AnimationStart=997584137337, PerformTrave
+   12-22 10:51:27.362 10526 10589 I HWUI    : Davey! duration=1230ms; Flags=0, FrameTimelineVsyncId=66011, IntendedVsync=997686079549, Vsync=998369412855, InputEventId=0, HandleInputStart=998380248767, AnimationStart=998380249334, PerformTrave
+== NativeLink: 1
+   12-22 10:51:32.380 10526 10638 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-22 10:36:26.215  4180  4180 I PERFCHECK: w30c
+   12-22 10:37:22.353  5009  5009 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:40:12.363  6590  6590 I PERFCHECK: section: M1. The first member sign-in: the card screen right after it the history stamps must NOT strike; the years stitch once
+   12-22 10:40:12.393  6595  6595 I PERFCHECK: section: M-card. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 10:42:55.016  7625  7625 I PERFCHECK: section: M2. The sheen with the tilt emulator sensors over the console, two shots
+   12-22 10:43:40.534  7872  7872 I PERFCHECK: section: M3. The flight Моето ↔ card recording, leaving while the QR side shows, reopening
+   12-22 10:45:37.125  8400  8400 I PERFCHECK: section: M4. Opening from Home, the shortcut, the tile no source for the flight
+   12-22 10:46:30.455  8739  8739 I PERFCHECK: section: M5. The paid stamp: the dues unpaid → paid between two visits; it strikes once
+   12-22 10:48:46.226  9594  9594 I PERFCHECK: section: M6. The dues unknown the dues request answers 404: the member signs out and in again
+   12-22 10:49:27.628  9866  9866 I PERFCHECK: section: M-card. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 10:51:13.821 10502 10502 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 10:51:21.049 10517 10517 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
