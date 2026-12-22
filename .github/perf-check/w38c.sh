@@ -34,9 +34,9 @@ bring_any() {  # $1 — text (find.py syntax), $2 — max swipes: scroll until i
 top38() {  # the page scrolled to the top with SLOW drags only (no flick that could act as a tap)
   local i; for i in 1 2 3 4 5 6; do a input swipe $((W/2)) $((H*35/100)) $((W/2)) $((H*85/100)) 500; sleep 0.4; done; sleep 1
 }
-hub38() {  # „Моето“ at the top without flicks; whatever is pushed is closed
+hub38() {  # „Моето“ at the top: a fresh start of the app (run 1: even slow drags from 35 % opened a card now and then)
   local i
-  leave; tab my >/dev/null; sleep 2.5; top38; dump
+  a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 5; dismiss; ready >/dev/null; tab my >/dev/null; sleep 3; dump
   for i in 1 2; do has 'text="(Начало|Home)"' && break; log "(hub38: not on the tab root — back: $(texts 4 | cut -c1-120))"; back 1.5; tab my >/dev/null; sleep 2; dump; done
 }
 hub37() { hub38; }
@@ -47,7 +47,7 @@ hint37() {  # the hint for the other card at the end of the hub (any height) →
 }
 signout37() {  # $1 — label: the reader signs out from the end of the hub (diary kept) → 0
   hub38
-  bring_any '=Изход|=Sign out' 30 || { log "SIGNOUT $1: no „Изход“ in the hub: $(texts 10 | cut -c1-200)"; return 1; }
+  bring_any '=Изход|=Sign out' 30 || { log "SIGNOUT $1: no „Изход“ in the hub after 30 swipes: $(texts 10 | cut -c1-200)"; shot m38/$CFG37/signout-not-found >/dev/null; return 1; }
   a input tap $P_FOUND; sleep 2; dump
   log "SIGNOUT $1 dialog: $(texts 8 | cut -c1-300)"
   tap text 'бележките от читателския дневник|notes in the reading diary' >/dev/null; sleep 1.2
@@ -124,7 +124,7 @@ validity38() {  # the library validity label and „Как се подновяв
   else log "RENEW $CFG37: no validity row"; fi
 }
 tapqr38() {  # „Докосни за QR кода“ under the member card / the switch → the card screen
-  hub38
+  hub38; [ "$(seg37)" = library ] && { tap text '=Читалище' >/dev/null; sleep 2; dump; }
   if bring_any 'Докосни за QR кода' 6; then a input tap $P_FOUND; sleep 3.5; dump
     log "TAP-FOR-QR $CFG37 → $(has 'Тихомир Демо Член' && echo 'member card screen' || echo OTHER); org [$(grep -oE '(text|content-desc)="[^"]*(yavorec|Васил Левски)[^"]*"' $OUT/ui.xml | head -2 | cut -c1-160 | tr '\n' ' ')]; the code „yavorec“ shown $(grep -q 'yavorec' $OUT/ui.xml && echo 'YES (should be the centre name)' || echo no)"
     leave
@@ -136,8 +136,9 @@ mini38() {  # $1 — library | member: the mini card on scroll (appears / disapp
   hub38
   [ $1 = member ] && { tap text '=Читалище' >/dev/null; sleep 2; }
   [ $1 = library ] && { tap text '=Библиотека' >/dev/null; sleep 2; }
-  for i in 1 2 3; do a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*35/100)) 500; sleep 0.8; done; sleep 1; dump
+  for i in 1 2 3 4 5 6 7 8; do a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*35/100)) 500; sleep 0.8; dump; has 'Читателски № DEMO|Член № 1' || break; done; sleep 1; dump
   m=$(mini_box38)
+  [ -n "$m" ] || shot m38/$CFG37/mini-$1-not-found >/dev/null
   log "MINI $1 $CFG37 after scrolling down: label [$m]; numbers on screen $(has 'Читателски № DEMO|Член № 1' && echo yes || echo no)"
   [ -n "$m" ] && oshot37 $([ $1 = member ] && echo 08-mini-card-member || echo 07-mini-card-library)
   if [ -n "$m" ]; then
@@ -315,6 +316,27 @@ press38() {  # $1 — label: a long press on the quick action „Искам да
     leave
   else log "PRESS $1: no „Искам да прочета“ plate"; fi
 }
+drag38() {  # $1 — label: at the top, drags that START ON THE FRONT CARD (slow 500 ms, fast 150 ms) — do they open the
+  # card? — and one swipe below the cards — does the page scroll?
+  local box y d i n k per="" b0 b1
+  for d in 500 150; do
+    k=0
+    for i in 1 2 3; do
+      hub38; [ -n "${2:-}" ] && { tap text "=$2" >/dev/null; sleep 2; dump; }
+      box=$(python3 $W38 cardbox $OUT/ui.xml $H 2>/dev/null); [ -n "$box" ] || { log "DRAG $1: no front card"; break; }
+      y=$(( ($(echo $box | cut -d' ' -f2) + $(echo $box | cut -d' ' -f4)) / 2 ))
+      a input swipe $((W/2)) $y $((W/2)) $((y + H*35/100)) $d; sleep 2; dump
+      has 'text="(Начало|Home)"' || { k=$((k + 1)); log "(DRAG $1 ${d}ms #$i from the card @ y $y opened: $(texts 4 | cut -c1-120))"; back 1.5; }
+    done
+    per="$per ${d}ms:$k/3"
+  done
+  hub38; [ -n "${2:-}" ] && { tap text "=$2" >/dev/null; sleep 2; dump; }
+  b0=$(python3 $W38 bounds $OUT/ui.xml text '^(Библиотека|Читалище|Докосни за QR кода|Изтича.*|Валидна.*)$' 2>/dev/null | cut -d' ' -f2)
+  a input swipe $((W/2)) $((H*80/100)) $((W/2)) $((H*40/100)) 450; sleep 1.5; dump
+  b1=$(python3 $W38 bounds $OUT/ui.xml text '^(Библиотека|Читалище|Докосни за QR кода|Изтича.*|Валидна.*)$' 2>/dev/null | cut -d' ' -f2)
+  shot m38/$CFG37/drag-$1-after-scroll >/dev/null
+  log "DRAG $1: drags starting on the front card that opened it [$per ]; a swipe 80→40 % below the cards moved the page: marker y ${b0:-?} → ${b1:-gone}"
+}
 part_w38p() {
   local p
   helper_install
@@ -337,6 +359,9 @@ part_w38p() {
   anims 1
   sec "P4. The mini card (both cards): library front and member front"
   CFG37=mini; t_ok mini && { mini38 library; mini38 member; }
+  sec "P5. Drags that start on the front card at the top (library front, member front) — do they open it; does the page scroll"
+  CFG37=drag; t_ok drag && { drag38 both-library Библиотека; drag38 both-centre Читалище; }
+  t_ok drag && signout37 p5 && drag38 member-only
   a am force-stop $PKG; use_pkg org.chyavorec.app
   grep -E '^FLICK|^PRESS|^PILL|^CARD|^QR|^MINI|^MEMBER-IN|^SAFETY|^LOGIN' $SUM | cut -c1-420 > $OUT/p-summary.txt
   w30_end
