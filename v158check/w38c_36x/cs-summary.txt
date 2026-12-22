@@ -1,0 +1,30 @@
+START cold base-1 installed n=5 min=4927ms median=7579ms max=8064ms  all=[6009, 8001, 8064, 7579, 4927]  states=['COLD']
+START cold base-1 speed-prof n=5 min=2999ms median=3983ms max=4578ms  all=[4578, 4123, 2999, 3514, 3983]  states=['COLD']
+START cold new-1 installed n=5 min=3046ms median=3668ms max=4473ms  all=[4473, 3668, 3167, 3046, 4125]  states=['COLD']
+START cold new-1 speed-prof n=5 min=3505ms median=3842ms max=3982ms  all=[3654, 3505, 3982, 3842, 3896]  states=['COLD']
+START cold new-2 installed n=5 min=3323ms median=3823ms max=4332ms  all=[4250, 3323, 3823, 4332, 3468]  states=['COLD']
+START cold new-2 speed-prof n=5 min=3365ms median=3604ms max=4172ms  all=[4172, 3604, 3365, 3871, 3481]  states=['COLD']
+START cold base-2 installed n=5 min=3376ms median=3736ms max=4391ms  all=[3376, 3736, 3849, 4391, 3390]  states=['COLD']
+START cold base-2 speed-prof n=5 min=3243ms median=3722ms max=3829ms  all=[3829, 3425, 3748, 3722, 3243]  states=['COLD']
+START base-installed-all n=10 min=3376ms median=4659ms max=8064ms  all=[6009, 8001, 8064, 7579, 4927, 3376, 3736, 3849, 4391, 3390]  states=['COLD']
+START new-installed-all  n=10 min=3046ms median=3746ms max=4473ms  all=[4473, 3668, 3167, 3046, 4125, 4250, 3323, 3823, 4332, 3468]  states=['COLD']
+START base-sp-all        n=10 min=2999ms median=3735ms max=4578ms  all=[4578, 4123, 2999, 3514, 3983, 3829, 3425, 3748, 3722, 3243]  states=['COLD']
+START new-sp-all         n=10 min=3365ms median=3748ms max=4172ms  all=[3654, 3505, 3982, 3842, 3896, 4172, 3604, 3365, 3871, 3481]  states=['COLD']
+MYOPEN base #1: name in a dump after 12054 ms; frames 27, janky 27 (100.00%), p50 500ms, p90 1550ms, p95 2500ms, p99 4950ms, slow UI thread 21
+MYOPEN base #2: name in a dump after 9561 ms; frames 23, janky 23 (100.00%), p50 500ms, p90 1800ms, p95 2950ms, p99 4100ms, slow UI thread 14
+MYOPEN base #3: name in a dump after 7507 ms; frames 21, janky 21 (100.00%), p50 800ms, p90 1500ms, p95 1800ms, p99 2950ms, slow UI thread 17
+MYOPEN base #4 (cache > 3 min): name in a dump after 8074 ms; frames 26, janky 26 (100.00%), p50 400ms, p90 1850ms, p95 2350ms, p99 2800ms, slow UI thread 18
+MYOPEN base #5 (cache > 3 min): name in a dump after 9126 ms; frames 21, janky 21 (100.00%), p50 400ms, p90 1550ms, p95 1900ms, p99 2850ms, slow UI thread 14
+MYOPEN base #6 (cache > 3 min): name in a dump after 10053 ms; frames 25, janky 25 (100.00%), p50 550ms, p90 1900ms, p95 3300ms, p99 4550ms, slow UI thread 16
+MYOPEN new #1: name in a dump after 10012 ms; frames 20, janky 20 (100.00%), p50 1100ms, p90 2350ms, p95 2600ms, p99 2600ms, slow UI thread 14
+MYOPEN new #2: name in a dump after 7778 ms; frames 24, janky 24 (100.00%), p50 400ms, p90 2350ms, p95 2400ms, p99 4150ms, slow UI thread 18
+MYOPEN new #3: name in a dump after 8938 ms; frames 21, janky 21 (100.00%), p50 450ms, p90 1700ms, p95 1750ms, p99 3100ms, slow UI thread 15
+MYOPEN new #4 (cache > 3 min): name in a dump after 7499 ms; frames 21, janky 21 (100.00%), p50 500ms, p90 1050ms, p95 1200ms, p99 2550ms, slow UI thread 14
+MYOPEN new #5 (cache > 3 min): name in a dump after 8501 ms; frames 25, janky 25 (100.00%), p50 450ms, p90 1250ms, p95 2450ms, p99 2600ms, slow UI thread 16
+MYOPEN new #6 (cache > 3 min): name in a dump after 9449 ms; frames 27, janky 27 (100.00%), p50 400ms, p90 1400ms, p95 1850ms, p99 2000ms, slow UI thread 19
+SCROLL base #1: frames 18, janky 18 (100.00%), p50 550ms, p90 950ms, p95 1300ms, p99 1300ms, slow UI thread 11
+SCROLL base #2: frames 21, janky 21 (100.00%), p50 600ms, p90 1050ms, p95 1100ms, p99 1150ms, slow UI thread 12
+SCROLL base #3: frames 22, janky 22 (100.00%), p50 600ms, p90 950ms, p95 1050ms, p99 1050ms, slow UI thread 13
+SCROLL new #1: frames 21, janky 21 (100.00%), p50 850ms, p90 1550ms, p95 1700ms, p99 2650ms, slow UI thread 15
+SCROLL new #2: frames 19, janky 19 (100.00%), p50 550ms, p90 950ms, p95 1050ms, p99 1050ms, slow UI thread 12
+SCROLL new #3: frames 23, janky 23 (100.00%), p50 850ms, p90 1100ms, p95 1150ms, p99 1150ms, slow UI thread 14

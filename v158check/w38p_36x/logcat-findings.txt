@@ -1,0 +1,22 @@
+app pids seen: ['14950']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 2
+   davey events=2 max=800ms median=778ms
+   12-22 10:32:19.780 14950 14961 I HWUI    : Davey! duration=756ms; Flags=0, FrameTimelineVsyncId=128976, IntendedVsync=1669366534930, Vsync=1669633201586, InputEventId=0, HandleInputStart=1669643906793, AnimationStart=1669643907775, PerformT
+   12-22 10:32:21.619 14950 15011 I HWUI    : Davey! duration=800ms; Flags=0, FrameTimelineVsyncId=129213, IntendedVsync=1670999868198, Vsync=1671083201528, InputEventId=0, HandleInputStart=1671086996360, AnimationStart=1671086996681, PerformT
+== NativeLink: 1
+   12-22 10:32:27.427 14950 15058 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-22 10:05:57.906  4384  4384 I PERFCHECK: w30c
+   12-22 10:05:58.648  4429  4429 I PERFCHECK: section: P1. Flick-as-tap at the top of „Моето“ reader signed in: 1.2.57 dev base against 1.2.58
+   12-22 10:06:42.014  5079  5079 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:16:27.905  9333  9333 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:25:32.322 12528 12528 I PERFCHECK: section: P2. The press plates morph on press; the sliding pill of the switch animations on
+   12-22 10:25:32.346 12533 12533 I PERFCHECK: section: M-press. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 10:28:03.074 13415 13415 I PERFCHECK: section: P3. Animations off animator scale 0: the pill, the plate, the card
+   12-22 10:29:42.536 14083 14083 I PERFCHECK: section: P4. The mini card both cards: library front and member front
+   12-22 10:32:11.491 14909 14909 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 10:32:17.026 14940 14940 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

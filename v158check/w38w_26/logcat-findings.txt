@@ -1,22 +1,24 @@
-app pids seen: ['10443']
+app pids seen: ['10436']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 0
+== Skipped: 1
+   skipped-frames events=1 max=31 total=31
+   12-22 10:17:42.854 10436 10436 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-22 10:36:52.020  4927  4927 I PERFCHECK: w30c
-   12-22 10:37:28.136  5941  5941 I PERFCHECK: section: W. First launch and warm-up
-   12-22 10:38:52.322  1634  1958 I ActivityManager: Killing 5647:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
-   12-22 10:39:08.837  6863  6863 I PERFCHECK: section: WG1. Add „Моята карта“ from Settings
-   12-22 10:40:04.768  7329  7329 I PERFCHECK: section: WG2. Guest
-   12-22 10:40:36.969  7485  7485 I PERFCHECK: section: WG3. Library only the demo reader
-   12-22 10:42:10.489  8252  8252 I PERFCHECK: section: WG4. Both + the demo member
-   12-22 10:42:10.508  8257  8257 I PERFCHECK: section: M-widget. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
-   12-22 10:44:17.434  9125  9125 I PERFCHECK: section: WG5. Sizes: small 2×1, large 4×2
-   12-22 10:44:17.456  9130  9130 I PERFCHECK: section: WG6. Member only the reader signed out
-   12-22 10:46:08.190  9896  9896 I PERFCHECK: section: WG7. Signed out everywhere → the widget clears
-   12-22 10:47:16.086  1634  2599 I ActivityManager: Killing 6684:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
-   12-22 10:47:22.489 10419 10419 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-22 10:47:26.386 10435 10435 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-22 10:06:27.692  5206  5206 I PERFCHECK: w30c
+   12-22 10:07:11.093  5876  5876 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:08:39.405  1636  2382 I ActivityManager: Killing 5699:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 10:08:59.984  6798  6798 I PERFCHECK: section: WG1. Add „Моята карта“ from Settings
+   12-22 10:09:58.046  7291  7291 I PERFCHECK: section: WG2. Guest
+   12-22 10:10:31.308  7453  7453 I PERFCHECK: section: WG3. Library only the demo reader
+   12-22 10:12:11.126  8240  8240 I PERFCHECK: section: WG4. Both + the demo member
+   12-22 10:12:11.151  8245  8245 I PERFCHECK: section: M-widget. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 10:14:23.601  9119  9119 I PERFCHECK: section: WG5. Sizes: small 2×1, large 4×2
+   12-22 10:14:23.628  9124  9124 I PERFCHECK: section: WG6. Member only the reader signed out
+   12-22 10:16:20.567  9890  9890 I PERFCHECK: section: WG7. Signed out everywhere → the widget clears
+   12-22 10:17:30.817  1636  4441 I ActivityManager: Killing 6615:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
+   12-22 10:17:37.361 10413 10413 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 10:17:41.697 10428 10428 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

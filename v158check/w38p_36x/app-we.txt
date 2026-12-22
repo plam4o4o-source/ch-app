@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4552', '5864', '9140', '9758', '14950']): 981 in 130 groups
+     128  W/Codec2Client: query -- param skipped: index = #.
+      87  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      40  W/HWUI: Image decoding logging dropped!
+      32  E/MediaCodec: Media Quality Service not found.
+      32  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      24  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      19  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      18  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+      18  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+      12  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+      11  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+      10  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      10  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       6  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       6  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.PlatformPasswordVisibilitySettingImpl.getSystemShowPasswordSetting(BasicS
+       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
+       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField-XvU#IwQ(SecureTextField.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt.ScaffoldLayout_FMILGgc$lambda$#$#$#(Scaffold.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt.$r#$lambda$W#WuQGinItyPJBLx#IDCRjLF_tI(Unknown Source:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.Expect_jvmKt.invokeComposable(Expect.jvmAndAndroid.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.GapComposer.doCompose-aFTiNEg(GapComposer.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.GapComposer.composeContent--ZbOJvo$androidx_compose_runtime_runtime(GapComposer.k
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionImpl.composeContent(Composition.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.Recomposer.composeInitial$androidx_compose_runtime_runtime(Recomposer.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.GapComposer$CompositionContextImpl.composeInitial$androidx_compose_runtime_runtim
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionImpl.composeInitial(Composition.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionImpl.setContent(Composition.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState$Scope.subcompose(SubcomposeLayout.kt:#)

@@ -1,0 +1,55 @@
+app pids seen: ['5072']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=35 total=68
+   12-22 10:06:49.395  5072  5072 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-22 10:06:58.360  5072  5072 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-22 10:06:46.239  4881  4881 I PERFCHECK: w30c
+   12-22 10:06:48.393  5066  5066 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:07:23.538  5826  5826 I PERFCHECK: section: R0. Release 1.2.57 1.2.58, guest: the doors member sign-in screen, join form, the staff row → verify
+   12-22 10:07:24.377  5866  5866 I PERFCHECK: section: G-rel. Guest „Моето“: the three doors and where they lead
+   12-22 10:07:24.403  5869  5869 I PERFCHECK: g-rel
+   12-22 10:07:44.367  6031  6031 I PERFCHECK: rot-doors-rel
+   12-22 10:08:23.980  6379  6379 I PERFCHECK: rot-msign-rel
+   12-22 10:09:06.288  6693  6693 I PERFCHECK: rot-join-rel
+   12-22 10:09:40.833  6976  6976 I PERFCHECK: section: S-rel. Settings › „За служителите на читалището“ → the verify screen one wrong code, local check
+   12-22 10:09:40.842  6979  6979 I PERFCHECK: s-rel
+   12-22 10:10:43.273  7557  7557 I PERFCHECK: rot-staff-rel
+   12-22 10:11:22.955  7979  7979 I PERFCHECK: section: FLOW-rot. devDebug 1.2.58: guest doors → the demo reader → + the demo member wallet → member only → guest
+   12-22 10:11:22.966  7982  7982 I PERFCHECK: flow-rot
+   12-22 10:11:56.652  8231  8231 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:13:24.245  1612  4395 I ActivityManager: Killing 8066:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 10:13:42.607  9088  9088 I PERFCHECK: section: G-rot. Guest „Моето“: the three doors and where they lead
+   12-22 10:13:42.639  9091  9091 I PERFCHECK: g-rot
+   12-22 10:14:02.293  9262  9262 I PERFCHECK: rot-doors-rot
+   12-22 10:14:42.233  9585  9585 I PERFCHECK: rot-msign-rot
+   12-22 10:15:24.799  9912  9912 I PERFCHECK: rot-join-rot
+   12-22 10:17:01.914 10822 10822 I PERFCHECK: rot-reader-rot
+   12-22 10:17:41.199 11135 11135 I PERFCHECK: rot-libm-rot
+   12-22 10:18:59.248 11779 11779 I PERFCHECK: section: S-rot. Settings › „За служителите на читалището“ → the verify screen one wrong code, local check
+   12-22 10:18:59.258 11782 11782 I PERFCHECK: s-rot
+   12-22 10:20:02.602 12337 12337 I PERFCHECK: rot-staff-rot
+   12-22 10:20:42.417 12727 12727 I PERFCHECK: section: FLOW-rot. adb install -r of the devstamp build the member demo over it — the reader stays
+   12-22 10:20:42.432  1612  2503 I ActivityManager: Killing 8912:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 10:21:12.130 12944 12944 I PERFCHECK: section: M-rot. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 10:22:19.810 13445 13445 I PERFCHECK: section: W-rot. The wallet: switch, „Докосни за QR кода“, the corners of the front card
+   12-22 10:22:19.820 13448 13448 I PERFCHECK: w-rot
+   12-22 10:22:41.160 13640 13640 I PERFCHECK: rot-wallet-rot
+   12-22 10:25:54.556 15142 15142 I PERFCHECK: section: C-rot. Home quick actions; the member card screen
+   12-22 10:25:54.565 15145 15145 I PERFCHECK: c-rot
+   12-22 10:26:33.143 15453 15453 I PERFCHECK: rot-mcard-rot
+   12-22 10:26:54.482 15625 15625 I PERFCHECK: rot-mqr-rot
+   12-22 10:27:12.616 15763 15763 I PERFCHECK: section: F-rot. font_scale 2.0: the wallet and the member card
+   12-22 10:27:15.971  1612  2426 I ActivityManager: Killing 12836:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 10:28:26.674  1612  1981 I ActivityManager: Killing 15839:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 10:28:43.039 16467 16467 I PERFCHECK: section: MO-rot. Reader signed out diary kept → member only
+   12-22 10:30:01.713 17073 17073 I PERFCHECK: rot-monly-rot
+   12-22 10:31:18.563 17660 17660 I PERFCHECK: section: MX-rot. Member sign-out → guest
+   12-22 10:32:11.826  1612  5640 I ActivityManager: Killing 16372:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 10:32:12.081 18064 18064 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 10:32:17.955 18076 18076 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

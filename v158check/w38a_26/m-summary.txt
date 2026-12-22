@@ -1,0 +1,56 @@
+STATE guest rel: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+DOOR member rel → heading [text="Електронна членска карта"]; fields 2
+DOOR join rel → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
+DOOR library rel: button [text="Вход" text="Добави читателска карта" ]
+G-rel: FATAL(any process)=0 of the app=0 ANR=0
+STAFF rel: group ABSENT; row [text="Вход с код от администратора"]
+VERIFY rel: title SHOWN; code field 1; scan button absent
+VERIFY rel wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
+S-rel: FATAL(any process)=0 of the app=0 ANR=0
+STATE guest rot: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone
+DOOR member rot → heading [text="Електронна членска карта"]; fields 2
+DOOR join rot → text="Стани член на читалището" text="Попълни заявлението — то отива направо в читалището, без имейл. Членският внос се плаща на място." text="2,00 €" text="годишен членски внос" text="от 1922" text="в служба на Яворец" text="ЗАЩО ДА СТАНЕШ (the form is NOT submitted)
+DOOR library rot: button [text="Вход" text="Добави читателска карта" ]
+G-rot: FATAL(any process)=0 of the app=0 ANR=0
+LOGIN r-rot: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+STATE reader rot: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone; validity [text="Изтича след 9 дни"]; renew link SHOWN; tap-for-QR absent; big QR button gone; rows „Членски внос“/„Членска карта“ gone; dues line []
+VALIDITY rot: [text="Изтича след 9 дни" text="Валидна до 31.12.2026" text="Как се подновява" ]; content-desc [content-desc="Читателска карта. Изтича след 9 дни. Валидна до 31 декември 2026 г.. Как се подновява"]
+RENEW rot → text="ДЕМО ДАННИ — само за разработка, не са реални" text="Демо Читател" text="Активно" text="Членски номер" text="DEMO-0001" text="Член от" text="22 декември 2024 г." text="Валидно до" text="31 декември 2026 г." content-desc="QR код на картата" ; renew note SHOWN (the „ask the library“ e-mail is NOT sent)
+HINT rot: [text="Член си и на читалището? Добави членската си карта" ]
+HOME QA rot (reader): [text="Читателска карта" text="Искам да прочета" text="Контакти" ]
+STAFF rot: group ABSENT; row [text="Вход с код от администратора"]
+VERIFY rot: title SHOWN; code field 1; scan button absent
+VERIFY rot wrong code 'AB12' (4 of 16): local message SHOWN (nothing sent); „Грешен код“ no
+S-rot: FATAL(any process)=0 of the app=0 ANR=0
+HINT rot: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN rot: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content
+STATE both rot: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone; validity [text="Изтича след 9 дни"]; renew link SHOWN; tap-for-QR absent; big QR button gone; rows „Членски внос“/„Членска карта“ gone; dues line []
+WALLET rot front: library
+CORNERS rot-library-front (front card 42 410 1038 858): left: corner (243, 240, 235) page (250, 247, 242) face (42, 21, 15) → page (clean); right: corner (243, 240, 235) page (250, 247, 242) face (104, 31, 41) → page (clean)
+WALLET rot after „Читалище“: centre
+CORNERS rot-centre-front (front card 42 410 1038 1038): left: corner (250, 247, 242) page (250, 247, 242) face (18, 55, 37) → page (clean); right: corner (250, 247, 242) page (250, 247, 242) face (42, 96, 68) → page (clean)
+WALLET rot after „Библиотека“: library
+TAP-FOR-QR rot: „Докосни за QR кода“ not found
+W-rot: FATAL(any process)=0 of the app=0 ANR=0
+MINI library rot after scrolling down: label [179 269 522 303]; numbers on screen no
+MINI library rot tap → opened: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO
+MINI library rot: fast flicks starting on the mini card that opened a screen: 0 of 5 (expected 0 — they must scroll)
+MINI library rot back at the top: label [227 463 570 497]; numbers yes (the big cards are back → the mini card is gone)
+MINI member rot after scrolling down: label []; numbers on screen yes
+MINI member rot back at the top: label []; numbers yes (the big cards are back → the mini card is gone)
+HOME QA rot (member): [text="Читателска карта" text="Членска карта" text="Искам да прочета" ]
+CARD rot: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content-desc="2024: платено на 11 април 2024 г. · 10 €. 2025: платено на 20 ф
+CARD rot org: [content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="21–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" ]; the code „yavorec“ shown YES (should be the centre name); years [cont
+CARD rot QR side: SHOWN
+C-rot: FATAL(any process)=0 of the app=0 ANR=0
+STATE font 2.0: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+CARD font 2.0: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да 
+SIGNOUT mo-rot dialog: text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
+SIGNOUT mo-rot confirmed: reader name gone
+STATE member only rot: doors 0; library line []; hint [text="Четеш и в библиотеката? Влез с читателската си карта"]; wallet switch none (no switch); reader name no; member name yes; dues [text="Вносът за 2026 е платен"]; scan absent; old „Членство“ group gone; validity []; renew link absent; tap-for-QR SHOWN; big QR button gone; rows „Членски внос“/„Членска карта“ gone; dues line [text="Вносът за 2026 е платен" ]
+CORNERS rot-member-only (front card 42 352 1038 980): left: corner (250, 247, 242) page (250, 247, 242) face (19, 55, 37) → page (clean); right: corner (250, 247, 242) page (250, 247, 242) face (42, 96, 69) → page (clean)
+TAP-FOR-QR rot → member card screen; org [content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="18–23 декември 2026 · НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" ]; the code „yavorec“ shown YES (should be the centre name)
+MINI member rot after scrolling down: label []; numbers on screen yes
+MINI member rot back at the top: label []; numbers yes (the big cards are back → the mini card is gone)
+STATE after the member sign-out rot: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone; validity []; renew link absent; tap-for-QR absent; big QR button gone; rows „Членски внос“/„Членска карта“ gone; dues line []
+FLOW-rot: FATAL(any process)=0 of the app=0 ANR=0

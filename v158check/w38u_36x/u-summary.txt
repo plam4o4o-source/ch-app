@@ -1,0 +1,16 @@
+PALETTE on 1.2.57: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+UPGRADE release state: doors 3; library line []; hint []; wallet switch none (no switch); reader name no; member name no; dues []; scan absent; old „Членство“ group gone; validity []; renew link absent; tap-for-QR absent; big QR button gone; rows „Членски внос“/„Членска карта“ gone; dues line []
+UPGRADE bell Силивистри: SET (expected SET)
+UPGRADE palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+UPGRADE (release): FATAL(any process)=0 of the app=0 ANR=0
+LOGIN base: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Активно" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Читател на б
+MEMBER-IN dev-base: DEMO MEMBER SHOWN: content-desc="Членска карта. yavorec. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Не предлагай отнов
+PALETTE on 1.2.57: current (under „Палитра“) [Шевица]; selected option ['Шевица']
+D1 state: doors 0; library line [text="Читател на библиотеката · валидна до 31 декември 2026 г."]; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone; validity []; renew link absent; tap-for-QR absent; big QR button gone; rows „Членски внос“/„Членска карта“ gone; dues line []
+D2 state: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone; validity [text="Изтича след 9 дни"]; renew link SHOWN; tap-for-QR absent; big QR button gone; rows „Членски внос“/„Членска карта“ gone; dues line []
+D2 Моето: reader still SIGNED IN; wallet switch library
+D2 member card: shown
+D2 goal: text="Цел за 2027" text="52 книги" 
+D3 bell Силивистри: SET (expected SET)
+D3 palette: current (under „Палитра“) [Шевица]; selected option ['Шевица'] (expected Шевица)
+DEV UPGRADE: FATAL(any process)=0 of the app=0 ANR=0

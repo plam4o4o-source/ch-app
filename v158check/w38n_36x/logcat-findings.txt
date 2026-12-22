@@ -1,0 +1,55 @@
+app pids seen: ['3995']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 17
+   skipped-frames events=17 max=180 total=1034
+   12-22 10:22:05.527  3995  3995 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:09.587  3995  3995 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:13.128  3995  3995 I Choreographer: Skipped 180 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:14.273  3995  3995 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:21.142  3995  3995 I Choreographer: Skipped 58 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:23.491  3995  3995 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:30.509  3995  3995 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:37.491  3995  3995 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:50.872  3995  3995 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:52.087  3995  3995 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-22 10:22:52.949  3995  3995 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-22 10:23:00.299  3995  3995 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 46
+   davey events=46 max=4146ms median=924ms
+   12-22 10:22:08.131  3995  4009 I HWUI    : Davey! duration=1133ms; Flags=1, FrameTimelineVsyncId=9899, IntendedVsync=114537730757, Vsync=114604397421, InputEventId=0, HandleInputStart=114610745975, AnimationStart=114610746245, PerformTraver
+   12-22 10:22:08.899  3995  4009 I HWUI    : Davey! duration=995ms; Flags=0, FrameTimelineVsyncId=9942, IntendedVsync=115454397387, Vsync=115771064041, InputEventId=0, HandleInputStart=115777915135, AnimationStart=115777915647, PerformTravers
+   12-22 10:22:09.775  3995  4009 I HWUI    : Davey! duration=1327ms; Flags=0, FrameTimelineVsyncId=9959, IntendedVsync=115787730707, Vsync=115854397371, InputEventId=0, HandleInputStart=115854591983, AnimationStart=115854592324, PerformTraver
+   12-22 10:22:10.529  3995  4009 I HWUI    : Davey! duration=1451ms; Flags=0, FrameTimelineVsyncId=9966, IntendedVsync=115871064037, Vsync=116221064023, InputEventId=0, HandleInputStart=116257242159, AnimationStart=116257242720, PerformTraver
+   12-22 10:22:13.219  3995  4005 I HWUI    : Davey! duration=4146ms; Flags=0, FrameTimelineVsyncId=10005, IntendedVsync=116271064021, Vsync=117221063983, InputEventId=0, HandleInputStart=117262195982, AnimationStart=117262196673, PerformTrave
+   12-22 10:22:13.504  3995  4005 I HWUI    : Davey! duration=781ms; Flags=0, FrameTimelineVsyncId=10046, IntendedVsync=117271063981, Vsync=117754397295, InputEventId=0, HandleInputStart=117756100584, AnimationStart=117756101185, PerformTraver
+   12-22 10:22:13.590  3995  4005 I HWUI    : Davey! duration=3343ms; Flags=0, FrameTimelineVsyncId=10078, IntendedVsync=117771063961, Vsync=120771063841, InputEventId=0, HandleInputStart=120778861575, AnimationStart=120778862176, PerformTrave
+   12-22 10:22:14.252  3995  4005 I HWUI    : Davey! duration=714ms; Flags=0, FrameTimelineVsyncId=10234, IntendedVsync=121104397161, Vsync=121154397159, InputEventId=0, HandleInputStart=121167187061, AnimationStart=121167187381, PerformTraver
+   12-22 10:22:14.849  3995  4009 I HWUI    : Davey! duration=818ms; Flags=0, FrameTimelineVsyncId=10242, IntendedVsync=121171063825, Vsync=121287730487, InputEventId=0, HandleInputStart=121302213250, AnimationStart=121302214032, PerformTraver
+   12-22 10:22:14.978  3995  4009 I HWUI    : Davey! duration=1255ms; Flags=0, FrameTimelineVsyncId=10293, IntendedVsync=121304397153, Vsync=121904397129, InputEventId=0, HandleInputStart=121921328900, AnimationStart=121921329701, PerformTrave
+   12-22 10:22:20.639  3995  4155 I HWUI    : Davey! duration=746ms; Flags=0, FrameTimelineVsyncId=10603, IntendedVsync=127271063581, Vsync=127571063569, InputEventId=0, HandleInputStart=127574541062, AnimationStart=127574541493, PerformTraver
+   12-22 10:22:21.703  3995  4155 I HWUI    : Davey! duration=1418ms; Flags=0, FrameTimelineVsyncId=10639, IntendedVsync=127587730235, Vsync=127804396893, InputEventId=0, HandleInputStart=127813431428, AnimationStart=127813431718, PerformTrave
+== NativeLink: 1
+   12-22 10:22:31.479  3995  4345 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-22 10:22:01.575  3899  3899 I PERFCHECK: w30c
+   12-22 10:22:02.524  3983  3983 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:23:12.888  5065  5065 I PERFCHECK: section: FLOW-night. devDebug 1.2.58: guest doors → the demo reader → + the demo member wallet → member only → guest
+   12-22 10:23:12.951  5068  5068 I PERFCHECK: flow-night
+   12-22 10:24:11.486  5846  5846 I PERFCHECK: section: W. First launch and warm-up
+   12-22 10:26:03.035  6625  6625 I PERFCHECK: section: G-night. Guest „Моето“: the three doors and where they lead
+   12-22 10:26:03.055  6628  6628 I PERFCHECK: g-night
+   12-22 10:31:53.432  8892  8892 I PERFCHECK: section: S-night. Settings › „За служителите на читалището“ → the verify screen one wrong code, local check
+   12-22 10:31:53.453  8895  8895 I PERFCHECK: s-night
+   12-22 10:33:50.554  9682  9682 I PERFCHECK: section: FLOW-night. adb install -r of the devstamp build the member demo over it — the reader stays
+   12-22 10:34:29.173  9944  9944 I PERFCHECK: section: M-night. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 10:36:05.978 10433 10433 I PERFCHECK: section: W-night. The wallet: switch, „Докосни за QR кода“, the corners of the front card
+   12-22 10:36:05.998 10436 10436 I PERFCHECK: w-night
+   12-22 10:41:07.292 12003 12003 I PERFCHECK: section: C-night. Home quick actions; the member card screen
+   12-22 10:41:07.312 12006 12006 I PERFCHECK: c-night
+   12-22 10:42:12.587 12453 12453 I PERFCHECK: section: F-night. font_scale 2.0: the wallet and the member card
+   12-22 10:44:37.751 13316 13316 I PERFCHECK: section: MO-night. Reader signed out diary kept → member only
+   12-22 10:47:51.434 14373 14373 I PERFCHECK: section: MX-night. Member sign-out → guest
+   12-22 10:49:03.484 14820 14820 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 10:49:10.233 14834 14834 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
