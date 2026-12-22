@@ -1,24 +1,28 @@
 WIDGET Settings row: [text="Добави „Моята карта“" ]
 PIN mycard dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Добавяне към началния екран" text="Докоснете и задръжте, за да поставите ръчно" text="Моята карта" text="4 × 1" content-desc="Ширина 4 и височина 1" text="ОТКАЗ" text="АВТОМАТИЧНО ДОБАВЯНЕ" 
 WIDGET bound: 1 (ids id=3 ); options 
-WIDGET not found on home pages 0–3
-WIDGET default bounds []
-WIDGET w1-guest light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w1-guest dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET tap guest: nothing to tap (card guest)
-LOGIN wg: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
-WIDGET w2-library light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w2-library dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET found on home page 1 (resource namespace org.chyavorec.app.dev)
+WIDGET default bounds [44 116 830 448]
+WIDGET w1-guest light: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [44 116 830 448]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET w1-guest dark: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [44 116 830 448]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET tap guest (card guest @ 437 282) → fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity;   МОЕТО (doors); text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читател
+LOGIN wg: no 'Вход' on Моето: content-desc="Моята карта" content-desc="Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване." text="Моята карта" text="Влез или запази картата си в „Моето“ и баркодът е на едно докосване." content-desc="Списък 
+WIDGET w2-library light: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [44 116 830 448]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET w2-library dark: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [44 116 830 448]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
 WIDGET tap library: nothing to tap (card 1)
 MEMBER-IN widget: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content
-WIDGET w3-both light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w3-both dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET tap both-first: nothing to tap (card 1)
+WIDGET w3-both light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [44 116 830 448]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET w3-both dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [44 116 830 448]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET tap both-first (card 1 @ 437 282) → fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity; MEMBER CARD  ; content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покаж
 WIDGET tap both-second: nothing to tap (card 2)
-SIGNOUT wg dialog: text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
-SIGNOUT wg confirmed: reader name gone
-WIDGET w7-member light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w7-member dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET tap member: nothing to tap (card 1)
-WIDGET w8-guest-again light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET after force-stop: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+RESIZE small (2x1): bounds [44 116 416 448] options 
+WIDGET w4-both-small light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [44 116 416 448]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET w4-both-small dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [44 116 416 448]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+RESIZE large (4x2): bounds [44 116 830 822] options 
+WIDGET w5-both-large light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_headline widget_card_icon widget_card_title ]; bounds [44 116 830 822]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET w5-both-large dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_headline widget_card_icon widget_card_title ]; bounds [44 116 830 822]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+RESIZE back (4x1): bounds [44 116 830 448] options 
+WIDGET w6-both-back light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [44 116 830 448]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+SIGNOUT wg: no „Изход“ in the hub after 30 swipes: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство
+WIDGET w8-guest-again light: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [44 116 830 448]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET after force-stop: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [44 116 830 448]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 

@@ -13,41 +13,46 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed app-devstamp.apk (fresh):  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 3141 ms
+first-install catalogue results after 9516 ms
 CONFIG light: 1080x2400 px, density 420, font_scale 1.0, night no, app locale [bg-BG], rotation 0; animator 1
 ## WG1. Add „Моята карта“ from Settings
 WIDGET Settings row: [text="Добави „Моята карта“" ]
 PIN mycard dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets (dev)" text="Touch &amp; hold the widget to move it around the home screen" content-desc="My card widget, 4 wide by 1 high Your nearest due date and your barcode or QR code — one tap away" content-desc="My card" text="Barcode" text="By 15 October · 3 days left" text="QR co
 WIDGET bound: 1 (ids id=2 ); options 
-WIDGET not found on home pages 0–3
-WIDGET default bounds []
+WIDGET found on home page 1 (resource namespace org.chyavorec.app.dev)
+WIDGET default bounds [67 223 1013 496]
 ## WG2. Guest
-WIDGET w1-guest light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w1-guest dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET tap guest: nothing to tap (card guest)
+WIDGET w1-guest light: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [67 223 1013 496]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET w1-guest dark: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [67 223 1013 496]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET tap guest (card guest @ 540 359) → fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity;   МОЕТО (doors); text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читател
 ## WG3. Library only (the demo reader)
-LOGIN wg: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
-WIDGET w2-library light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w2-library dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WARN: tab bar not reached
+LOGIN wg: no 'Вход' on Моето: content-desc="My card" content-desc="Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване." text="Моята карта" text="Влез или запази картата си в „Моето“ и баркодът е на едно докосване." content-desc="Home" text=
+WIDGET w2-library light: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [67 223 1013 496]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET w2-library dark: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [67 223 1013 496]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
 WIDGET tap library: nothing to tap (card 1)
 ## WG4. Both (+ the demo member)
 ## M-widget. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
-HINT widget: [text="Член си и на читалището? Добави членската си карта" ]
+HINT widget: no hint for the other card at the end of the hub
 MEMBER-IN widget: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
-WIDGET w3-both light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w3-both dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET tap both-first: nothing to tap (card 1)
+WIDGET w3-both light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+WIDGET w3-both dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+WIDGET tap both-first (card 1 @ 540 359) → fg org.chyavorec.app.dev/org.chyavorec.app.MainActivity; MEMBER CARD  ; content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покаж
 WIDGET tap both-second: nothing to tap (card 2)
 ## WG5. Sizes: small 2×1, large 4×2
+RESIZE small (2x1): bounds [67 223 519 496] options 
+WIDGET w4-both-small light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 519 496]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+WIDGET w4-both-small dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 519 496]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+RESIZE large (4x2): bounds [67 223 1013 811] options 
+WIDGET w5-both-large light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_headline widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 811]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+WIDGET w5-both-large dark: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_headline widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 811]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+RESIZE back (4x1): bounds [67 223 1013 496] options 
+WIDGET w6-both-back light: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
 ## WG6. Member only (the reader signed out)
-SIGNOUT wg dialog: text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" 
-SIGNOUT wg confirmed: reader name gone
-WIDGET w7-member light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET w7-member dark: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET tap member: nothing to tap (card 1)
+SIGNOUT wg: no „Изход“ in the hub after 30 swipes: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство
 ## WG7. Signed out everywhere → the widget clears
-WIDGET w8-guest-again light: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
-WIDGET after force-stop: views from org.chyavorec.app: 0 [ids: ]; bounds []; texts: |; error text: 
+WIDGET w8-guest-again light: views from org.chyavorec.app.dev: 1 [ids: widget_card_guest widget_title ]; bounds [67 223 1013 496]; texts: Моята карта. Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|Моята карта|Влез или запази картата си в „Моето“ и баркодът е на едно докосване.|; error text: 
+WIDGET after force-stop: views from org.chyavorec.app.dev: 0 [ids: ]; bounds []; texts: |; error text: 
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w38w_36x (API 36, 1.2.58): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w38w_36x app FATAL blocks: 0; ANR of the app: 0
@@ -56,52 +61,53 @@ A11Y AGG: 0 screens analysed, 0 dumps failed; totals
 == SMALL: 0 distinct
 == SAME-LABEL: 0 distinct
 == DOUBLE: 0 distinct
-contact sheets: 3 in sheets/
+contact sheets: 5 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.58 (2001800) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1157 мс, последен 1157 мс | Пълно показване: медиана 1157 мс, последно 1157 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.58 (2001800)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1157 мс, последен 1157 мс" text="Пълно показване: медиана 1157 мс, последно 1157 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4480', '5884', '7628', '8430', '9640']): 918 in 152 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.58 (2001800) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2751 мс, последен 2751 мс | Пълно показване: медиана 2751 мс, последно 2751 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.58 (2001800)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2751 мс, последен 2751 мс" text="Пълно показване: медиана 2751 мс, последно 2751 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4416', '5703', '7563', '8494', '10059', '11446']): 796 in 154 groups
      140  W/Codec2Client: query -- param skipped: index = #.
-      93  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      42  W/HWUI: Image decoding logging dropped!
+      99  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      43  W/HWUI: Image decoding logging dropped!
       35  E/MediaCodec: Media Quality Service not found.
       35  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       30  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      15  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-      12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
-      10  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       8  W/BasicSecureTextField: 	at androidx.compose.material#.ScaffoldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       8  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       6  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
-       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       5  W/HWUI: Unknown dataspace #
-       5  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       5  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       5  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-       5  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       5  W/BasicSecureTextField: 	at androidx.compose.foundation.text.PlatformPasswordVisibilitySettingImpl.getSystemShowPasswordSetting(BasicS
-       5  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
-       5  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
-contact sheets: 4 in sheets/
+      12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       7  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       6  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       6  W/HWUI: Unknown dataspace #
+       6  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       6  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
+       6  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
+       5  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       5  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       4  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.PlatformPasswordVisibilitySettingImpl.getSystemShowPasswordSetting(BasicS
+       4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextField_androidKt.rememberPlatformPasswordVisibilitySettings
+contact sheets: 6 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['9640']
+app pids seen: ['11446']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 0
-== Davey: 3
-   davey events=3 max=1116ms median=862ms
+== Skipped: 5
+   skipped-frames events=5 max=51 total=209
+== Davey: 16
+   davey events=16 max=1740ms median=852ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

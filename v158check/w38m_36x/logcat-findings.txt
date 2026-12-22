@@ -1,35 +1,27 @@
-app pids seen: ['10769']
+app pids seen: ['11866']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 3
-   skipped-frames events=3 max=57 total=132
-   12-22 10:21:58.146 10769 10769 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
-   12-22 10:21:58.719 10769 10769 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
-   12-22 10:22:00.458 10769 10769 I Choreographer: Skipped 57 frames!  The application may be doing too much work on its main thread.
-== Davey: 9
-   davey events=9 max=1318ms median=976ms
-   12-22 10:21:57.592 10769 10826 I HWUI    : Davey! duration=1077ms; Flags=0, FrameTimelineVsyncId=61766, IntendedVsync=1011097748891, Vsync=1011281082217, InputEventId=0, HandleInputStart=1011297666323, AnimationStart=1011297666764, PerformT
-   12-22 10:21:58.542 10769 10829 I HWUI    : Davey! duration=1318ms; Flags=0, FrameTimelineVsyncId=61785, IntendedVsync=1011431082211, Vsync=1011631082203, InputEventId=0, HandleInputStart=1011633837232, AnimationStart=1011633837553, PerformT
-   12-22 10:21:58.894 10769 10829 I HWUI    : Davey! duration=970ms; Flags=0, FrameTimelineVsyncId=61836, IntendedVsync=1011647748869, Vsync=1011997748855, InputEventId=0, HandleInputStart=1012013775828, AnimationStart=1012013776399, PerformTr
-   12-22 10:21:58.915 10769 10829 I HWUI    : Davey! duration=976ms; Flags=0, FrameTimelineVsyncId=61877, IntendedVsync=1012031082187, Vsync=1012731082159, InputEventId=0, HandleInputStart=1012737877640, AnimationStart=1012737878651, PerformTr
-   12-22 10:21:59.121 10769 10829 I HWUI    : Davey! duration=948ms; Flags=0, FrameTimelineVsyncId=61916, IntendedVsync=1012747748825, Vsync=1013297748803, InputEventId=0, HandleInputStart=1013306011859, AnimationStart=1013306012671, PerformTr
-   12-22 10:22:00.456 10769 10829 I HWUI    : Davey! duration=899ms; Flags=0, FrameTimelineVsyncId=62007, IntendedVsync=1013531082127, Vsync=1013664415455, InputEventId=0, HandleInputStart=1013675706315, AnimationStart=1013675706776, PerformTr
-   12-22 10:22:00.463 10769 10778 I HWUI    : Davey! duration=1072ms; Flags=0, FrameTimelineVsyncId=62046, IntendedVsync=1013681082121, Vsync=1013764415451, InputEventId=0, HandleInputStart=1013777101990, AnimationStart=1013777102430, PerformT
-   12-22 10:22:00.978 10769 10829 I HWUI    : Davey! duration=1298ms; Flags=0, FrameTimelineVsyncId=62088, IntendedVsync=1014081082105, Vsync=1015031082067, InputEventId=0, HandleInputStart=1015047686713, AnimationStart=1015047687273, PerformT
-   12-22 10:22:04.442 10769 10781 I HWUI    : Davey! duration=715ms; Flags=0, FrameTimelineVsyncId=62338, IntendedVsync=1018197748607, Vsync=1018381081933, InputEventId=0, HandleInputStart=1018395515319, AnimationStart=1018395515980, PerformTr
+== Skipped: 1
+   skipped-frames events=1 max=45 total=45
+   12-22 12:40:17.592 11866 11866 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+== Davey: 3
+   davey events=3 max=969ms median=947ms
+   12-22 12:40:17.046 11866 11927 I HWUI    : Davey! duration=947ms; Flags=0, FrameTimelineVsyncId=85674, IntendedVsync=1309690473342, Vsync=1310007139996, InputEventId=0, HandleInputStart=1310007627331, AnimationStart=1310007628131, PerformTr
+   12-22 12:40:17.511 11866 11913 I HWUI    : Davey! duration=714ms; Flags=0, FrameTimelineVsyncId=85713, IntendedVsync=1310023806662, Vsync=1310040473328, InputEventId=0, HandleInputStart=1310042833241, AnimationStart=1310042833896, PerformTr
+   12-22 12:40:17.867 11866 11913 I HWUI    : Davey! duration=969ms; Flags=0, FrameTimelineVsyncId=85728, IntendedVsync=1310057139994, Vsync=1310473806644, InputEventId=0, HandleInputStart=1310482952886, AnimationStart=1310482953690, PerformTr
 == NativeLink: 1
-   12-22 10:22:06.369 10769 10893 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-22 12:40:26.588 11866 11990 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-22 10:06:46.277  4239  4239 I PERFCHECK: w30c
-   12-22 10:07:39.307  5106  5106 I PERFCHECK: section: W. First launch and warm-up
-   12-22 10:10:34.626  6828  6828 I PERFCHECK: section: M1. The first member sign-in: the card screen right after it the history stamps must NOT strike; the years stitch once
-   12-22 10:10:34.654  6833  6833 I PERFCHECK: section: M-card. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
-   12-22 10:13:21.714  7835  7835 I PERFCHECK: section: M2. The sheen with the tilt emulator sensors over the console, two shots
-   12-22 10:14:07.265  8104  8104 I PERFCHECK: section: M3. The flight Моето ↔ card recording, leaving while the QR side shows, reopening
-   12-22 10:16:03.577  8645  8645 I PERFCHECK: section: M4. Opening from Home, the shortcut, the tile no source for the flight
-   12-22 10:16:56.968  8962  8962 I PERFCHECK: section: M5. The paid stamp: the dues unpaid → paid between two visits; it strikes once
-   12-22 10:19:13.967  9826  9826 I PERFCHECK: section: M6. The dues unknown the dues request answers 404: the member signs out and in again
-   12-22 10:19:54.946 10083 10083 I PERFCHECK: section: M-card. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
-   12-22 10:21:47.309 10743 10743 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-22 10:21:54.256 10760 10760 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-22 12:20:16.326  4129  4129 I PERFCHECK: w30c
+   12-22 12:21:12.038  4915  4915 I PERFCHECK: section: W. First launch and warm-up
+   12-22 12:24:13.456  6660  6660 I PERFCHECK: section: M1. The first member sign-in: the card screen right after it the history stamps must NOT strike; the years stitch once
+   12-22 12:24:13.492  6665  6665 I PERFCHECK: section: M-card. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 12:27:28.190  7823  7823 I PERFCHECK: section: M2. The sheen with the tilt emulator sensors over the console, two shots
+   12-22 12:28:15.577  8069  8069 I PERFCHECK: section: M3. The flight Моето ↔ card recording, leaving while the QR side shows, reopening
+   12-22 12:30:45.786  8788  8788 I PERFCHECK: section: M4. Opening from Home, the shortcut, the tile no source for the flight
+   12-22 12:31:41.549  9089  9089 I PERFCHECK: section: M5. The paid stamp: the dues unpaid → paid between two visits; it strikes once
+   12-22 12:36:41.982 10726 10726 I PERFCHECK: section: M6. The dues unknown the dues request answers 404: the member signs out and in again
+   12-22 12:37:33.224 11023 11023 I PERFCHECK: section: M-card. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 12:40:06.959 11843 11843 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 12:40:13.566 11857 11857 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

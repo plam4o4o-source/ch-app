@@ -1,27 +1,27 @@
-app pids seen: ['10772']
+app pids seen: ['12403']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 2
-   skipped-frames events=2 max=43 total=77
-   12-22 11:25:43.457 10772 10772 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
-   12-22 11:25:50.093 10772 10772 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Skipped: 1
+   skipped-frames events=1 max=31 total=31
+   12-22 12:37:06.543 12403 12403 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-22 11:14:12.305  5267  5267 I PERFCHECK: w30c
-   12-22 11:14:58.991  6203  6203 I PERFCHECK: section: W. First launch and warm-up
-   12-22 11:16:27.857  1635  1802 I ActivityManager: Killing 6026:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
-   12-22 11:16:47.239  7082  7082 I PERFCHECK: section: WG1. Add „Моята карта“ from Settings
-   12-22 11:18:16.197  7761  7761 I PERFCHECK: section: WG2. Guest
-   12-22 11:18:49.894  7956  7956 I PERFCHECK: section: WG3. Library only the demo reader
-   12-22 11:20:30.619  8746  8746 I PERFCHECK: section: WG4. Both + the demo member
-   12-22 11:20:30.646  8751  8751 I PERFCHECK: section: M-widget. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
-   12-22 11:20:30.666  1635  4322 I ActivityManager: Killing 6905:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
-   12-22 11:22:34.789  9542  9542 I PERFCHECK: section: WG5. Sizes: small 2×1, large 4×2
-   12-22 11:22:34.815  9547  9547 I PERFCHECK: section: WG6. Member only the reader signed out
-   12-22 11:22:34.832  1635  4322 I ActivityManager: Killing 8762:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
-   12-22 11:24:20.040 10207 10207 I PERFCHECK: section: WG7. Signed out everywhere → the widget clears
-   12-22 11:25:30.751  1635  3023 I ActivityManager: Killing 9556:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
-   12-22 11:25:37.969 10750 10750 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-22 11:25:42.371 10764 10764 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-22 12:20:07.723  5019  5019 I PERFCHECK: w30c
+   12-22 12:20:58.125  5915  5915 I PERFCHECK: section: W. First launch and warm-up
+   12-22 12:22:26.421  1650  4304 I ActivityManager: Killing 5752:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 12:22:45.722  6788  6788 I PERFCHECK: section: WG1. Add „Моята карта“ from Settings
+   12-22 12:23:54.767  7359  7359 I PERFCHECK: section: WG2. Guest
+   12-22 12:24:44.762  7660  7660 I PERFCHECK: section: WG3. Library only the demo reader
+   12-22 12:26:16.351  8186  8186 I PERFCHECK: section: WG4. Both + the demo member
+   12-22 12:26:16.380  8191  8191 I PERFCHECK: section: M-widget. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-22 12:26:16.398  1650  1958 I ActivityManager: Killing 6607:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
+   12-22 12:28:15.855  1650  2575 I ActivityManager: Killing 8200:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-22 12:30:12.529  9820  9820 I PERFCHECK: section: WG5. Sizes: small 2×1, large 4×2
+   12-22 12:34:02.592 11045 11045 I PERFCHECK: section: WG6. Member only the reader signed out
+   12-22 12:34:02.609  1650  4276 I ActivityManager: Killing 9135:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
+   12-22 12:35:57.606 11981 11981 I PERFCHECK: section: WG7. Signed out everywhere → the widget clears
+   12-22 12:36:50.468  1650  2450 I ActivityManager: Killing 11056:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
+   12-22 12:36:59.769 12382 12382 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-22 12:37:05.260 12395 12395 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
