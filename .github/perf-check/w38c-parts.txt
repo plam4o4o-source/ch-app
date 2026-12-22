@@ -20,4 +20,6 @@
 # run 6 (51057829151): w38t_36x
 # run 7: the widget with an ASSERTED reader sign-in (runs 2–5: the login gave up while the launcher was in front, so
 # no reader was signed in) — library only, both, sizes, light/dark, the unlock switch, the reader sign-out; API 36
+# run 7 (51062291142): w38v_36x
+# run 8: candidate 04c0c4d5 (the 4×2 date fix) — only the widget part; builds new + devstamp only
 w38v_36x

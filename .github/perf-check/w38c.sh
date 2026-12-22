@@ -655,6 +655,7 @@ part_w38v() {
   if ! reader_in38; then log "HARNESS FAILURE: the demo reader could not be signed in — the widget states are NOT reported"; w30_end; return; fi
   sec "V2. Library only: the library card with the due line; a tap → the barcode"
   wsee38 v1-library dark; wtap38 1 library
+  [ -n "$CW" ] && { wresize 4 2 lib-large && wsee38 v1b-library-4x2 dark; wresize 4 1 lib-back; }
   sec "V3. + the demo member: both cards; a tap on each; 2×1 and 4×2, light and dark"
   if member_in38; then
     appfront38 >/dev/null; hub38; log "BOTH asserted: reader $(has 'Тихомир Демо Читател' && echo yes || echo NO); switch $(seg37)"

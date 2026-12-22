@@ -20,7 +20,7 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: ac060b9a8b088d1609eab2cddb666cc2dbeeb29e
+  NEW_REF: 04c0c4d543f5ab67d52c61eec5dd1cb4557f6ea7
   BASE_REF: e83829d4f1c489931bf975c4f12c39a56914cb2c
   VN_NEW: "1.2.58"
   VC_NEW: "2001800"
@@ -92,9 +92,6 @@ jobs:
       matrix:
         include:
           - { app: new, vname: "1.2.58", vc: "2001800", suffix: "" }
-          - { app: base, vname: "1.2.57", vc: "2001700", suffix: "" }
-          - { app: devbase, vname: "1.2.57", vc: "2001700", suffix: "" }
-          - { app: devns, vname: "1.2.58", vc: "2001800", suffix: "" }
           - { app: devstamp, vname: "1.2.58", vc: "2001800", suffix: "" }
     steps:
       - uses: actions/checkout@v7
