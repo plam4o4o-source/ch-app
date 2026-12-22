@@ -14,7 +14,7 @@
 # HARD RULES: the dummy 1 / 000000 only on a screen with „ТЕСТОВО ДЕМО“ in a build whose ref says „member demo“; the
 # verify screen gets only „AB12“; no holds, renewals, e-mail (the renew note's „ask the library“ is not sent), the join
 # form only opened; nothing reaches the reader bridge but the local demo.
-W38C_PARTS=" w38l_36x w38n_36x w38a_26 w38t_36x w38m_36x w38p_36x w38w_36x w38w_26 w38u_36x w38c_36x "
+W38C_PARTS=" w38v_36x w38l_36x w38n_36x w38a_26 w38t_36x w38m_36x w38p_36x w38w_36x w38w_26 w38u_36x w38c_36x "
 W20_PARTS="$W20_PARTS $W38C_PARTS"
 W38=$H_/w38c.py
 OWN38="01-guest-doors 02-reader-hub 02b-reader-validity 03-library-membership 04-wallet-library-front 05-wallet-centre-front 06-member-only-hub 07-mini-card-library 08-mini-card-member 09-member-card-face 10-member-card-qr 11-settings-staff 12-member-signin 13-join-form 15-home-reader 16-home-member 17-reader-hint"
@@ -602,6 +602,75 @@ part_w38c() {
   grep -h '^START \|^MYOPEN \|^SCROLL ' $SUM | cut -c1-240 > $OUT/cs-summary.txt
   w30_end
 }
+
+# ---------------------------------------------------------------- run 7: the widget with an ASSERTED reader sign-in
+appfront38() {  # the app in the foreground with „Моето“ in the dump (up to 60 s) → 0
+  local i
+  for i in 1 2 3 4 5 6; do
+    launch >/dev/null; sleep 6; dismiss; ready >/dev/null; tab my >/dev/null; sleep 3; dump
+    fg | grep -q "$PKG/" && has 'text="Моето"' && return 0
+    log "(appfront38: not yet — fg $(fg))"
+  done
+  return 1
+}
+reader_in38() {  # the demo reader signs in, asserted in the hub (one retry) → 0
+  local k
+  for k in 1 2; do
+    appfront38 || { log "READER-IN $k: the app did not come to the foreground with „Моето“"; continue; }
+    w33_signin v$k no >/dev/null
+    hub38; if has 'Тихомир Демо Читател'; then log "READER-IN asserted (attempt $k): the hub shows „Тихомир Демо Читател“"; return 0; fi
+    log "READER-IN attempt $k: the hub does NOT show the demo reader: $(texts 8 | cut -c1-200)"
+  done
+  return 1
+}
+wsee38() {  # $1 — state name: the widget page, its texts, one shot (+ dark when $2 = dark)
+  local d=owner/widget-verified
+  whome38; sleep 2; log "WIDGET $1: $(wstate)"; shot $d/$1 >/dev/null
+  if [ "${2:-}" = dark ]; then a cmd uimode night yes; sleep 5; whome38; sleep 2; log "WIDGET $1 dark: $(wstate)"; shot $d/$1-dark >/dev/null; a cmd uimode night no; sleep 4; whome38; fi
+}
+unlock_switch38() {  # $1 — on | off: Settings › „Искай отключване за личните екрани“ (device PIN 1234 while on)
+  [ $1 = on ] && log "set-pin: $(a locksettings set-pin 1234 2>&1 | tr -d '\r' | head -1)"
+  appfront38 >/dev/null
+  if open_privacy; then
+    log "UNLOCK switch before ($1): $(python3 $W16 switch $OUT/ui.xml "$L_REQ")"
+    tap text "$L_REQ" >/dev/null; sleep 3; dump
+    has "$RX_PROMPT" && enter_pin; sleep 2; dump
+    log "UNLOCK switch after ($1): $(python3 $W16 switch $OUT/ui.xml "$L_REQ"); fg $(fg)"
+  fi
+  leave
+  [ $1 = off ] && log "clear pin: $(a locksettings clear --old 1234 2>&1 | tr -d '\r' | head -1)"
+}
+part_w38v() {
+  local wb
+  helper_install
+  anims 1; mark w30c; ime_init
+  CFG37=widgetv; OWN37=""; OWN_DIR=""; WNS=org.chyavorec.app.dev
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  dev37 app-devstamp.apk fresh; w34_cfg light
+  sec "V1. Pin „Моята карта“ (Settings), find its page; then the demo reader — sign-in ASSERTED in the hub"
+  wadd38 || { log "WIDGET: not added"; w30_end; return; }
+  wfind38 || { log "WIDGET: not on a home page — stop"; w30_end; return; }
+  wb=$(xy --widget-bounds $WNS); CW=""; if [ -n "$wb" ]; then read WL WT WR WB <<< "$wb"; CW=$(( (WR - WL) / 4 )); CH=$(( WB - WT )); K=w38v; fi
+  wsee38 v0-guest
+  if ! reader_in38; then log "HARNESS FAILURE: the demo reader could not be signed in — the widget states are NOT reported"; w30_end; return; fi
+  sec "V2. Library only: the library card with the due line; a tap → the barcode"
+  wsee38 v1-library dark; wtap38 1 library
+  sec "V3. + the demo member: both cards; a tap on each; 2×1 and 4×2, light and dark"
+  if member_in38; then
+    appfront38 >/dev/null; hub38; log "BOTH asserted: reader $(has 'Тихомир Демо Читател' && echo yes || echo NO); switch $(seg37)"
+    wsee38 v2-both dark; wtap38 1 both-first; wtap38 2 both-second
+    [ -n "$CW" ] && { wresize 2 1 small && wsee38 v3-both-2x1 dark; wresize 4 2 large && wsee38 v4-both-4x2 dark; wresize 4 1 back && wsee38 v5-both-4x1; }
+  else log "V3: the member sign-in failed"; fi
+  sec "V4. „Искай отключване за личните екрани“ on: no due date on the widget; then off"
+  unlock_switch38 on; wsee38 v6-locked; unlock_switch38 off; wsee38 v7-unlocked
+  sec "V5. Reader „Изход“: the due date goes, the member card stays"
+  appfront38 >/dev/null
+  if signout37 v5; then wsee38 v8-member-only; else log "V5: the reader sign-out failed"; fi
+  use_pkg org.chyavorec.app
+  grep -E '^WIDGET|^READER-IN|^BOTH|^UNLOCK|^MEMBER-IN|^SAFETY|^LOGIN|^SIGNOUT|^RESIZE|^HARNESS|^V[0-9]' $SUM | cut -c1-420 > $OUT/v-summary.txt
+  w30_end
+}
+
 part_w38c_all() {
   case "$W38C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -611,6 +680,7 @@ part_w38c_all() {
     w38m*) part_w38m;;
     w38p*) part_w38p;;
     w38w*) part_w38w;;
+    w38v*) part_w38v;;
     w38u*) part_w38u;;
     w38c*) part_w38c;;
   esac

@@ -17,4 +17,7 @@
 # the pinned copy was bound but on no home page 0–3); the member card with recordings of the paid-stamp visits
 # run 5 (51053715046): w38w_36x w38w_26 w38m_36x
 # run 6: the tablet again — „Изход“ at the very end of its hub (93 % of the height) is found now → member only
-w38t_36x
+# run 6 (51057829151): w38t_36x
+# run 7: the widget with an ASSERTED reader sign-in (runs 2–5: the login gave up while the launcher was in front, so
+# no reader was signed in) — library only, both, sizes, light/dark, the unlock switch, the reader sign-out; API 36
+w38v_36x
