@@ -834,14 +834,15 @@
     <string name="mycard_widget_due_short">до %1$s · %2$s</string>
     <string name="mycard_widget_due_tiny">до %1$s</string>
     <string name="mycard_widget_guest">Влез или запази картата си в „Моето“ — после баркодът и сроковете са на едно докосване оттук.</string>
-    <string name="mycard_widget_guest_button">Отвори „Моето“</string>
+    <string name="mycard_widget_guest_button">Към „Моето“</string>
     <string name="mycard_widget_guest_short">Добави картата си в „Моето“</string>
     <string name="mycard_widget_label">Моята карта</string>
     <string name="mycard_widget_locked">Сроковете се виждат след отключване</string>
+    <string name="mycard_widget_locked_short">Сроковете са скрити</string>
     <string name="mycard_widget_none">Няма заети книги</string>
-    <string name="mycard_widget_overdue">Срокът беше %1$s</string>
+    <string name="mycard_widget_overdue">Срокът изтече на %1$s</string>
     <string name="mycard_widget_overdue_compact">Просрочено · %1$s</string>
-    <string name="mycard_widget_overdue_tiny">просрочено</string>
+    <string name="mycard_widget_overdue_tiny">изтекъл</string>
     <string name="mycard_widget_preview_due">До 15 октомври · остават 3 дни</string>
     <string name="mycard_widget_qr">QR код</string>
     <string name="mycard_widget_saved">Запазена на телефона</string>
@@ -1698,9 +1699,9 @@
         <item quantity="one">%1$d ден</item>
         <item quantity="other">%1$d дни</item>
     </plurals>
-    <plurals name="mycard_widget_days_overdue">
-        <item quantity="one">%1$d ден просрочие</item>
-        <item quantity="other">%1$d дни просрочие</item>
+    <plurals name="mycard_widget_days_ago">
+        <item quantity="one">преди %1$d ден</item>
+        <item quantity="other">преди %1$d дни</item>
     </plurals>
     <plurals name="photos_count">
         <item quantity="one">%1$d снимка</item>

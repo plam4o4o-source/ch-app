@@ -102,9 +102,13 @@ internal fun libraryLine(context: Context, card: LibraryCard, today: LocalDate):
     LibraryCard.None -> null
     LibraryCard.Saved -> CardLine(context.getString(R.string.mycard_widget_saved), compact = context.getString(R.string.tile_card_label))
     LibraryCard.Unknown -> CardLine(context.getString(R.string.mycard_widget_unknown))
-    LibraryCard.Locked -> CardLine(context.getString(R.string.mycard_widget_locked))
+    LibraryCard.Locked -> lockedLine(context)
     is LibraryCard.Loans -> loansLine(context, card.loans, today)
 }
+
+/** Сроковете не се показват извън приложението („Искай отключване…“, заключен екран). */
+internal fun lockedLine(context: Context) =
+    CardLine(context.getString(R.string.mycard_widget_locked), compact = context.getString(R.string.mycard_widget_locked_short))
 
 /** Най-близкият срок (най-отдавна просроченият е пръв), „Няма заети книги“ или заети без срок. */
 private fun loansLine(context: Context, loans: List<Loan>, today: LocalDate): CardLine {
@@ -119,7 +123,7 @@ private fun loansLine(context: Context, loans: List<Loan>, today: LocalDate): Ca
     return when {
         left < 0 -> CardLine(
             headline = context.getString(R.string.mycard_widget_overdue, day),
-            detail = res.getQuantityString(R.plurals.mycard_widget_days_overdue, -left, -left),
+            detail = res.getQuantityString(R.plurals.mycard_widget_days_ago, -left, -left),
             compact = context.getString(R.string.mycard_widget_overdue_compact, res.getQuantityString(R.plurals.mycard_widget_days, -left, -left)),
             tiny = context.getString(R.string.mycard_widget_overdue_tiny),
             status = status,

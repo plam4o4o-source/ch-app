@@ -13,7 +13,6 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.os.Bundle
-import android.os.Process
 import android.util.SizeF
 import android.view.View
 import android.view.ViewGroup
@@ -114,12 +113,12 @@ class MyCardWidgetTest {
         val now = line("2026-12-22")
         assertEquals("Срокът за връщане е днес · 22 декември", now.full)
         assertEquals("днес", now.tiny)
-        assertEquals("Срокът беше 21 декември · 1 ден просрочие", line("2026-12-21").full)
+        assertEquals("Срокът изтече на 21 декември · преди 1 ден", line("2026-12-21").full)
         // Най-отдавна просрочената е най-близкият срок.
         val week = line("2026-12-28", "2026-12-15", "2026-12-20")
-        assertEquals("Срокът беше 15 декември · 7 дни просрочие", week.full)
+        assertEquals("Срокът изтече на 15 декември · преди 7 дни", week.full)
         assertEquals("Просрочено · 7 дни", week.compact)
-        assertEquals("просрочено", week.tiny)
+        assertEquals("изтекъл", week.tiny)
         assertEquals(DueStatus.OVERDUE, week.status)
     }
 
@@ -138,7 +137,7 @@ class MyCardWidgetTest {
         assertEquals("Return by 28 December · 6 days left", line("2026-12-28", context = en).full)
         assertEquals("Return by 23 December · 1 day left", line("2026-12-23", context = en).full)
         assertEquals("by 28 Dec · 6 days", line("2026-12-28", context = en).short)
-        assertEquals("Was due 21 December · 1 day overdue", line("2026-12-21", context = en).full)
+        assertEquals("Was due 21 December · 1 day ago", line("2026-12-21", context = en).full)
         assertEquals("Due back today · 22 December", line("2026-12-22", context = en).full)
     }
 
@@ -283,6 +282,9 @@ class MyCardWidgetTest {
     }
 
     @Test fun everythingFitsInEverySize() = assertEquals(emptyList(), problems())
+
+    @Config(qualifiers = "en-xhdpi")
+    @Test fun everythingFitsInEnglish() = assertEquals(emptyList(), problems())
 
     @Test fun everythingFitsWithLargeFont() {
         RuntimeEnvironment.setFontScale(1.3f)
@@ -497,10 +499,8 @@ class MyCardWidgetTest {
     @Config(sdk = [35])
     @Test fun generatedPreviewShowsBothCards() {
         assertTrue(WidgetUpdater.publishPreview(app))
-        val preview = manager.getWidgetPreview(
-            ComponentName(app, MyCardWidgetReceiver::class.java), Process.myUserHandle(), AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN,
-        )
-        val texts = assertNotNull(preview).apply(app, FrameLayout(app)).texts()
+        // Подмененият AppWidgetManager помни само последния преглед (главния уиджет) — тук се проверява самият изглед.
+        val texts = build(previewCardState(app), 300f, 80f).apply(app, FrameLayout(app)).texts()
         for (t in listOf("Баркод", "QR код", app.getString(R.string.mycard_widget_preview_due))) assertTrue(t in texts, texts.toString())
         // Статичният преглед (Android 12–14) е със същите надписи.
         val layout = View.inflate(app, R.layout.widget_my_card_preview, null).texts()

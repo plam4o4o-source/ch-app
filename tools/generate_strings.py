@@ -2124,17 +2124,18 @@ _W38_WIDGET = {
 "mycard_widget_due_short": ("до %1$s · %2$s", "by %1$s · %2$s"),
 "mycard_widget_due_tiny": ("до %1$s", "by %1$s"),
 "mycard_widget_today": ("Срокът за връщане е днес", "Due back today"),
-"mycard_widget_overdue": ("Срокът беше %1$s", "Was due %1$s"),
+"mycard_widget_overdue": ("Срокът изтече на %1$s", "Was due %1$s"),
 "mycard_widget_overdue_compact": ("Просрочено · %1$s", "Overdue · %1$s"),
-"mycard_widget_overdue_tiny": ("просрочено", "overdue"),
+"mycard_widget_overdue_tiny": ("изтекъл", "overdue"),
 "mycard_widget_none": ("Няма заети книги", "No books on loan"),
 "mycard_widget_undated": ("Заетите книги са без срок", "No due date on your books"),
 "mycard_widget_unknown": ("Сроковете още не са заредени", "Due dates not loaded yet"),
 "mycard_widget_locked": ("Сроковете се виждат след отключване", "Unlock to see your due dates"),
+"mycard_widget_locked_short": ("Сроковете са скрити", "Due dates are hidden"),
 "mycard_widget_saved": ("Запазена на телефона", "Saved on this phone"),
 "mycard_widget_guest": ("Влез или запази картата си в „Моето“ — после баркодът и сроковете са на едно докосване оттук.", "Sign in or save your card in “My library” — then your barcode and due dates are one tap away."),
 "mycard_widget_guest_short": ("Добави картата си в „Моето“", "Add your card in “My library”"),
-"mycard_widget_guest_button": ("Отвори „Моето“", "Open “My library”"),
+"mycard_widget_guest_button": ("Към „Моето“", "Add a card"),
 "mycard_widget_cd_library": ("Читателска карта. %1$s. Отваря баркода.", "Library card. %1$s. Opens the barcode."),
 "mycard_widget_cd_member": ("Членска карта на читалището. Отваря QR кода.", "Community centre membership card. Opens the QR code."),
 "mycard_widget_preview_due": ("До 15 октомври · остават 3 дни", "By 15 October · 3 days left"),
@@ -2143,7 +2144,7 @@ _W38_WIDGET = {
 }
 _W38_WIDGET_P = {
 "mycard_widget_days": (("%1$d ден", "%1$d дни"), ("%1$d day", "%1$d days")),
-"mycard_widget_days_overdue": (("%1$d ден просрочие", "%1$d дни просрочие"), ("%1$d day overdue", "%1$d days overdue")),
+"mycard_widget_days_ago": (("преди %1$d ден", "преди %1$d дни"), ("%1$d day ago", "%1$d days ago")),
 }
 S.update(_W38_WIDGET)
 P.update(_W38_WIDGET_P)

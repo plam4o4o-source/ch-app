@@ -88,7 +88,7 @@ internal object MyCardWidgetViews {
     fun forWidget(context: Context, shown: CardWidgetState, options: Bundle?): RemoteViews {
         // Предпазно, както при главния уиджет: на заключен екран — без срокове.
         val state = if (WidgetViews.isKeyguard(options) && shown.library?.status != null) {
-            shown.copy(library = CardLine(context.getString(R.string.mycard_widget_locked)))
+            shown.copy(library = lockedLine(context))
         } else shown
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) return RemoteViews(Sizes.associateWith { build(context, state, it) })
         val minW = options?.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH) ?: 0

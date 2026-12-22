@@ -834,10 +834,11 @@
     <string name="mycard_widget_due_short">by %1$s · %2$s</string>
     <string name="mycard_widget_due_tiny">by %1$s</string>
     <string name="mycard_widget_guest">Sign in or save your card in “My library” — then your barcode and due dates are one tap away.</string>
-    <string name="mycard_widget_guest_button">Open “My library”</string>
+    <string name="mycard_widget_guest_button">Add a card</string>
     <string name="mycard_widget_guest_short">Add your card in “My library”</string>
     <string name="mycard_widget_label">My card</string>
     <string name="mycard_widget_locked">Unlock to see your due dates</string>
+    <string name="mycard_widget_locked_short">Due dates are hidden</string>
     <string name="mycard_widget_none">No books on loan</string>
     <string name="mycard_widget_overdue">Was due %1$s</string>
     <string name="mycard_widget_overdue_compact">Overdue · %1$s</string>
@@ -1698,9 +1699,9 @@
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
-    <plurals name="mycard_widget_days_overdue">
-        <item quantity="one">%1$d day overdue</item>
-        <item quantity="other">%1$d days overdue</item>
+    <plurals name="mycard_widget_days_ago">
+        <item quantity="one">%1$d day ago</item>
+        <item quantity="other">%1$d days ago</item>
     </plurals>
     <plurals name="photos_count">
         <item quantity="one">%1$d photo</item>
