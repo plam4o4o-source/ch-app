@@ -55,6 +55,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
@@ -84,6 +85,7 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
+import org.chyavorec.app.ui.components.STATUS_PILL_ALPHA
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.cardBorder
 import org.chyavorec.app.ui.components.darkTopHighlight
@@ -96,6 +98,7 @@ import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.domain.model.LoanDueCalculator
+import java.time.LocalDate
 import kotlin.math.abs
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -364,7 +367,8 @@ private fun WalletSegment(
         Icon(Icons.Outlined.Check, null, tint = chosen, modifier = Modifier.checkSlot(share).size(18.dp))
         // При едър шрифт надписът се смалява, вместо да се пренася по букви.
         BasicText(
-            label, style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
+            // С тежест — точката до надписа се измерва преди него и при едър шрифт остава видима.
+            label, Modifier.weight(1f, fill = false), style = style, maxLines = 1, softWrap = false, overflow = TextOverflow.Ellipsis,
             color = { lerp(rest, chosen, share().coerceIn(0f, 1f)) },
             autoSize = if (large) TextAutoSize.StepBased(minFontSize = style.fontSize * 0.6f, maxFontSize = style.fontSize) else null,
         )
@@ -486,18 +490,20 @@ internal fun memberDuesText(ui: MemberHubUi): String? {
     val year = dues?.year ?: card?.duesYear ?: return null
     val paid = dues?.currentYearPaid ?: card?.duesPaid ?: return null
     if (paid) return stringResource(R.string.member_dues_paid_for, year)
-    // Срокът — само докато не е минал („до 31 декември“ през януари обърква).
-    val today = LocalAppContainer.current.clock.today()
-    val ahead = dues?.deadline?.takeIf { LoanDueCalculator.parse(it)?.isBefore(today) != true }
-    val deadline = Formatters.date(LocalContext.current, ahead)
+    // Срокът — само докато не е минал („до 31 декември“ през януари обърква); кратката дата не се пренася.
+    val ahead = dues?.deadline?.takeIf { !deadlinePassed(it, LocalAppContainer.current.clock.today()) }
+    val deadline = Formatters.shortDate(LocalContext.current, ahead)
     return if (deadline != null) stringResource(R.string.hub37_dues_until, year, deadline)
     else stringResource(R.string.member_dues_unpaid_for, year)
 }
 
+/** Минал ли е срокът [deadline] (нечетима дата — не). */
+private fun deadlinePassed(deadline: String?, today: LocalDate): Boolean = LoanDueCalculator.parse(deadline)?.isBefore(today) == true
+
 /**
- * Единственият ред за вноса: „Вносът за 2026 е платен“ (с отметка) или „Вносът за 2026 — до 31
- * декември 2026 г.“ със сумата и „виж как да платиш“; неплатени минали години — отдолу (и тогава
- * редът е за внимание, дори текущата да е платена). Докосване → „Членски внос“; докато данните не са
+ * Единственият ред за вноса: „Вносът за 2026 е платен“ (с отметка) или „Вносът за 2026 — до
+ * 31.12.2026“ (кехлибарено) със сумата и „виж как да платиш“; неплатени минали години — отдолу (и
+ * тогава редът е червеникав, дори текущата да е платена). Цветът винаги е с икона и текст. Докосване → „Членски внос“; докато данните не са
  * известни — „Членски внос“ с обяснение, за да се стига до екрана винаги. Данните са запазените
  * (без отделна заявка).
  */
@@ -514,12 +520,13 @@ private fun MemberDuesLine(ui: MemberHubUi, onOpen: () -> Unit) {
     }
     val cs = MaterialTheme.colorScheme
     val shape = MaterialTheme.shapes.medium
-    val content = if (attention) cs.onTertiaryContainer else cs.onSurface
-    val quiet = if (attention) cs.onTertiaryContainer else cs.onSurfaceVariant
+    val ext = LocalExtendedColors.current
+    val late = overdue != null || (ui.duesUnpaid && deadlinePassed(ui.dues?.deadline, LocalAppContainer.current.clock.today()))
+    val tone = if (late) ext.bad else ext.warn
     Surface(
         onClick = onOpen,
         shape = shape,
-        color = if (attention) cs.tertiaryContainer else cs.surfaceContainerLow,
+        color = if (attention) tone.copy(alpha = STATUS_PILL_ALPHA).compositeOver(cs.surfaceContainerLow) else cs.surfaceContainerLow,
         border = cardBorder(),
         modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).darkTopHighlight(shape).nightCloth(shape)
             .semantics { role = Role.Button },
@@ -528,18 +535,18 @@ private fun MemberDuesLine(ui: MemberHubUi, onOpen: () -> Unit) {
             Icon(
                 when {
                     text == null -> FolkIcons.Membership
-                    overdue != null -> Icons.Outlined.ErrorOutline
+                    late -> Icons.Outlined.ErrorOutline
                     attention -> Icons.Outlined.EventAvailable
                     else -> Icons.Outlined.CheckCircle
                 },
-                null, tint = if (attention) cs.onTertiaryContainer else LocalExtendedColors.current.gold, modifier = Modifier.size(24.dp),
+                null, tint = if (attention) tone else ext.gold, modifier = Modifier.size(24.dp),
             )
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
-                Text(text ?: stringResource(R.string.member_dues_title), style = MaterialTheme.typography.titleSmall, color = content)
-                notes.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = quiet, modifier = Modifier.padding(top = 2.dp)) }
+                Text(text ?: stringResource(R.string.member_dues_title), style = MaterialTheme.typography.titleSmall)
+                notes.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, modifier = Modifier.padding(top = 2.dp)) }
             }
-            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = quiet)
+            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = cs.onSurfaceVariant)
         }
     }
 }

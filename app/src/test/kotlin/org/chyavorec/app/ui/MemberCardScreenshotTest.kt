@@ -349,7 +349,7 @@ class MemberCardScreenshotTest {
         compose.onAllNodes(my).onFirst().performClick()
         waitFor("Докосни за QR кода")
         waitForDescription("Мария Петрова Иванова")
-        waitFor("Вносът за 2026 — до 31 декември 2026 г.")
+        waitFor("Вносът за 2026 — до 31.12.2026")
         compose.onAllNodes(hasText("виж как да платиш", substring = true)).onFirst().performScrollTo().assertIsDisplayed()
         kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Членски внос")).fetchSemanticsNodes().size)
         kotlin.test.assertEquals(0, compose.onAllNodes(hasText("Сега чета")).fetchSemanticsNodes().size)

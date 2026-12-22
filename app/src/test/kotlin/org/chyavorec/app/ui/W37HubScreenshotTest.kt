@@ -192,7 +192,7 @@ class W37HubScreenshotTest {
         launch()
         waitFor("Докосни за QR кода")
         waitForDescription("Мария Петрова Иванова")
-        shown("Вносът за 2026 — до 31 декември 2026 г.")
+        shown("Вносът за 2026 — до 31.12.2026")
         segment("Читалище").assertIsSelected()
         assertEquals(0, count("Валидна до"))
         assertEquals(0, count("Моето членство"))
@@ -284,7 +284,7 @@ class W37HubScreenshotTest {
         launch()
         waitFor("Докосни за QR кода")
         waitForDescription("Мария Петрова Иванова")
-        waitFor("Вносът за 2026 — до 31 декември 2026 г.")
+        waitFor("Вносът за 2026 — до 31.12.2026")
         // Без книгите на библиотеката и без превключвател; „Искам да прочета“ е ред по-долу.
         assertEquals(0, count("Сега чета"))
         assertEquals(0, count("Срокът"))
