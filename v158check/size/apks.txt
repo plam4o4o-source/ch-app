@@ -1,11 +1,5 @@
-1.2.57 e83829d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001700; update manifest: the real one (releases/latest)
-devDebug 1.2.57 e83829d (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001700, w38-devstamp.py --member (no FLAG_SECURE, demo reader Тихомир, member demo answered inside the app, sign-in marker ТЕСТОВО ДЕМО))
-devDebug 1.2.58 ac060b9 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001800, w38-devstamp.py (no FLAG_SECURE, demo reader Тихомир))
-devDebug 1.2.58 ac060b9 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001800, w38-devstamp.py --member (no FLAG_SECURE, demo reader Тихомир, member demo answered inside the app, sign-in marker ТЕСТОВО ДЕМО))
-1.2.58 ac060b9 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest)
-app-base.apk 5399827 bytes
-app-dev-base.apk 32245794 bytes
-app-dev-ns.apk 32385883 bytes
-app-devstamp.apk 32385907 bytes
-app.apk 5457076 bytes
+devDebug 1.2.58 04c0c4d (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001800, w38-devstamp.py --member (no FLAG_SECURE, demo reader Тихомир, member demo answered inside the app, sign-in marker ТЕСТОВО ДЕМО))
+1.2.58 04c0c4d built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest)
+app-devstamp.apk 32386003 bytes
+app.apk 5457312 bytes
 helper.apk 25115 bytes
