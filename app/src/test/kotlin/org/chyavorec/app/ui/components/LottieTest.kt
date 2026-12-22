@@ -148,6 +148,20 @@ class LottieTest {
 
     private fun capture(tag: String): Bitmap = compose.onNodeWithTag(tag).captureToImage().asAndroidBitmap()
 
+    /** Чака (истинско време) рисунката в [tag] да се появи върху белия фон. */
+    private fun awaitDrawn(tag: String) {
+        repeat(250) {
+            val bmp = capture(tag)
+            for (x in 0 until bmp.width) for (y in 0 until bmp.height) {
+                if (bmp.getPixel(x, y) != android.graphics.Color.WHITE) return
+            }
+            Thread.sleep(20)
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
+        throw AssertionError("рисунката „$tag“ не се появи")
+    }
+
     /**
      * Дали двете снимки са един и същ кадър: под 1 % от пикселите се различават видимо (> 48 в
      * някой канал — ръбовете може да се изгладят малко различно). Описанието на разликата е в лога.
@@ -213,6 +227,13 @@ class LottieTest {
                     }
                 }
             }
+        }
+        // Рисунката се чете извън часовника на теста — преди да е готова, двете места са празни и еднакви.
+        awaitDrawn("rest")
+        repeat(10) {
+            Thread.sleep(20)
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
         }
         compose.mainClock.advanceTimeBy(2_000)
         assertEquals(0, completed, "на пауза не върви")

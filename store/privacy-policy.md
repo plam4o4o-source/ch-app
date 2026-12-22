@@ -1,6 +1,6 @@
 # Политика за поверителност — приложение „Читалище Яворец“
 
-Последна актуализация: 21 декември 2026 г.
+Последна актуализация: 22 декември 2026 г.
 
 ## Кой обработва данните
 
@@ -54,7 +54,7 @@
 
 „Стани член“: попълненото заявление (имена, населено място и адрес, телефон, по желание имейл, вид членство, име на родител или организация, интереси и бележка) се изпраща по HTTPS до сайта на читалището (chyavorec.org), който го препраща като писмо само до имейла на читалището чрез пощенската услуга Resend; имейлът ти, ако си го написал, е само адрес за отговор. Нито приложението, нито сайтът записват заявлението; докато не е изпратено, черновата е само в паметта на приложението (не се пише на диска) и изчезва при затварянето му. Данните се ползват от читалището само за членството.
 
-Членска карта на читалището (отделно от читателската карта на библиотеката): при вход членският номер и ПИН-ът се изпращат по шифрована връзка (HTTPS) до сървъра на читалището на chyavorec.org, който ги сверява с регистъра на членовете. ПИН-ът не се пази никъде — на телефона остават само ключовете за достъп, шифровани с ключ от Android Keystore, във файл, който не се архивира. Картата (име, членски №, вид и статус на членството, платен ли е членският внос) и офлайн пропускът се пазят шифровани на телефона, за да се показват и без връзка; изходът ги изтрива. QR кодът на картата е шифрован и подписан от сървъра и важи кратко (живият код — 5 минути, офлайн пропускът — до 14 дни); в него са името, членският №, видът на членството и дали вносът е платен.
+Членска карта на читалището (отделно от читателската карта на библиотеката): при вход членският номер и ПИН-ът се изпращат по шифрована връзка (HTTPS) до сървъра на читалището на chyavorec.org, който ги сверява с регистъра на членовете. ПИН-ът не се пази никъде — на телефона остават само ключовете за достъп, шифровани с ключ от Android Keystore, във файл, който не се архивира. Картата (име, членски №, вид и статус на членството, платен ли е членският внос) и офлайн пропускът се пазят шифровани на телефона, за да се показват и без връзка; изходът ги изтрива. Само на телефона се помни и за кои години печатът „Платено“ вече е показан, за да не се повтаря — изтрива се при изход. QR кодът на картата е шифрован и подписан от сървъра и важи кратко (живият код — 5 минути, офлайн пропускът — до 14 дни); в него са името, членският №, видът на членството и дали вносът е платен.
 
 Членската карта извън приложението: докато си влязъл като член, при задържане на иконата на приложението има пряк път „Членска карта“, а в бързите настройки можеш да добавиш плочка със същото име. Те показват само този надпис — без име и членски № — и отварят картата в приложението; прекият път се маха при изход.
 
@@ -84,7 +84,7 @@
 
 # Privacy policy — “Chitalishte Yavorets” app
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026
 
 ## Who processes the data
 
@@ -138,7 +138,7 @@ Share images: images (of an event, a book, a news story or from “My reading ye
 
 “Become a member”: the application you fill in (names, town or village and address, phone, optionally e-mail, type of membership, parent’s or organisation’s name, interests and note) is sent over HTTPS to the centre’s website (chyavorec.org), which forwards it as a letter only to the centre’s e-mail address through the Resend mail service; your e-mail, if you gave one, is only the reply-to address. Neither the app nor the website stores the application; until it is sent, the draft is kept only in the app’s memory (never written to storage) and is gone when the app is closed. The centre uses the data only for the membership.
 
-Centre membership card (separate from the library reader card): when you sign in, your member number and PIN are sent over an encrypted connection (HTTPS) to the centre’s server on chyavorec.org, which checks them against the register of members. The PIN is not stored anywhere — the phone keeps only the access keys, encrypted with a key from the Android Keystore, in a file that is not backed up. The card (name, member number, type and status of membership, whether the membership fee is paid) and the offline pass are kept encrypted on the phone so they can be shown without a connection; signing out deletes them. The card’s QR code is encrypted and signed by the server and is valid for a short time (the live code for 5 minutes, the offline pass for up to 14 days); it contains the name, member number, membership type and whether the fee is paid.
+Centre membership card (separate from the library reader card): when you sign in, your member number and PIN are sent over an encrypted connection (HTTPS) to the centre’s server on chyavorec.org, which checks them against the register of members. The PIN is not stored anywhere — the phone keeps only the access keys, encrypted with a key from the Android Keystore, in a file that is not backed up. The card (name, member number, type and status of membership, whether the membership fee is paid) and the offline pass are kept encrypted on the phone so they can be shown without a connection; signing out deletes them. The phone also remembers, on this device only, the years for which the “Paid” stamp has already been shown, so it is not repeated — signing out deletes this too. The card’s QR code is encrypted and signed by the server and is valid for a short time (the live code for 5 minutes, the offline pass for up to 14 days); it contains the name, member number, membership type and whether the fee is paid.
 
 The membership card outside the app: while you are signed in as a member, long-pressing the app icon offers a “Membership card” shortcut, and you can add a tile with the same name to Quick Settings. They show only that label — no name or member number — and open the card in the app; the shortcut is removed when you sign out.
 

@@ -481,10 +481,11 @@ class MyCardWidgetTest {
         assertTrue("Return by 28 December" in shown(), shown())
     }
 
-    /** Само „Моята карта“ на началния екран не е повод за заявки във фон. */
-    @Test fun cardWidgetAloneDoesNotCountForBackgroundDownloads() {
+    /** Само „Моята карта“ на началния екран: във фон се обновява срокът, но не и събитията. */
+    @Test fun cardWidgetAloneCountsOnlyForTheDueDate() {
         start()
         assertFalse(WidgetUpdater.hasInstances(app))
+        assertTrue(WidgetUpdater.hasCardInstances(app))
     }
 
     @Test fun everyWidgetKindIsDeclaredAndCanBeAdded() {

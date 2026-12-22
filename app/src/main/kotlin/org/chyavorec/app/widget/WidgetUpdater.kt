@@ -84,10 +84,12 @@ object WidgetUpdater {
 
     /**
      * Има ли поне едно копие на „Читалище Яворец“ или „Книга на деня“ на началния екран (иначе фоновата
-     * задача не тегли данни за тях). „Моята карта“ не се брои: тя показва само вече запазеното на
-     * телефона и не е повод за заявки.
+     * задача не тегли данни за тях). „Моята карта“ се брои отделно ([hasCardInstances]) — трябва ѝ само срокът.
      */
     fun hasInstances(context: Context): Boolean = ids(context).isNotEmpty() || bookIds(context).isNotEmpty()
+
+    /** Има ли „Моята карта“ на началния екран — тогава срокът се обновява и във фона (на 12 часа). */
+    fun hasCardInstances(context: Context): Boolean = ids(context, cardProvider(context)).isNotEmpty()
 
     /** Опреснява всички копия на уиджетите; ако данните не се прочетат, остава показаното досега. */
     suspend fun refresh(context: Context) {

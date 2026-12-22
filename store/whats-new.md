@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.58
+
+### bg
+- Членската карта оживява: златен отблясък при накланяне и по една бродирана розетка за всяка година членство.
+- „Моето“ е по-подредено: един ред за вноса, а QR кодът се отваря с докосване на картата. Новата година вече идва с печат „Платено“.
+- Под читателската карта се вижда докога е валидна — и предупреждение, когато срокът наближи, с „Как се подновява“.
+- Превърташ надолу, а картата остава горе като малка лента — баркодът или QR кодът са на едно докосване.
+- Нов уиджет „Моята карта“ за началния екран: най-близкият срок и картата ти, без лични данни. Добавя се от „Настройки“.
+
+### en
+- The membership card comes alive: a golden sheen as you tilt the phone and one embroidered rosette for every year of membership.
+- “My library” is tidier: one line for your dues, and a tap on the card opens the QR code. A newly paid year now gets a “Paid” stamp.
+- Below the library card you see how long it is valid — with a heads-up when it is about to expire and how to renew it.
+- Scroll down and the card stays at the top as a slim strip — the barcode or QR code is one tap away.
+- New “My card” home-screen widget: the nearest due date and your card, with no personal details. Add it from Settings.
+
 ## 1.2.57
 
 ### bg

@@ -40,7 +40,7 @@ import java.util.concurrent.TimeUnit
  *   отваряно през последните 14 дни ([MessagePollPolicy.isDormant]);
  * - нова новина → известие — на 12 часа, ако е включено и известията са разрешени;
  * - заемания → известие за просрочие и за отговора на заявка за удължаване — на 12 часа, ако е включено и разрешено,
- *   или ако има уиджет (той показва броя книги за връщане); напомнянията за
+ *   или ако има уиджет (той показва броя книги за връщане, а „Моята карта“ — най-близкия срок); напомнянията за
  *   наближаващ срок са локални ([LoanReminderScheduler]) и не зависят от мрежата;
  * - „Искам да прочета“ с „Кажи ми, когато е на рафта“ → известие — при всяко пускане, само ако има
  *   такава книга и известията „Отново на рафта“ са включени; каталогът се пита условно (ETag, 304 без тяло)
@@ -62,6 +62,8 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         val now = c.clock.now().toEpochMilli()
         val canNotify = Notifier.canNotify(applicationContext)
         val widget = WidgetUpdater.hasInstances(applicationContext)
+        // „Моята карта“ показва само срока — тя е повод за заемането, но не и за събитията.
+        val cardWidget = WidgetUpdater.hasCardInstances(applicationContext)
 
         // Съобщения — всеки път (общите от сайта — и в MessagePollWorker, адаптивно 1–6 ч.; личните само
         // при влязъл читател). Без force: току-що свалените (до 10 мин.) съобщения от сайта не се теглят отново.
@@ -77,7 +79,7 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         }
 
         val notifyLoans = settings.notifyLoans && canNotify
-        if ((notifyLoans || widget) && due(c, STEP_LOANS, now, SYNC_INTERVAL_MS)) {
+        if ((notifyLoans || widget || cardWidget) && due(c, STEP_LOANS, now, SYNC_INTERVAL_MS)) {
             step("sync.loans") { if (syncLoans(c, notifyLoans)) c.settings.setLastSyncStep(STEP_LOANS, now) }
         }
 
@@ -113,7 +115,6 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         }
 
         // Опресняване и при смяна на деня (следващото събитие), но само ако има уиджет.
-        // „Моята карта“ — само от запазеното на телефона: тя сама не е повод за заявки (затова не е в [widget]).
         if (widget) WidgetUpdater.refresh(applicationContext) else WidgetUpdater.refreshCards(applicationContext)
         c.settings.setLastBackgroundSync(now)
         return Result.success()
