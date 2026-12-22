@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Баркод — знакът на читателската карта в уиджета „Моята карта“ (не е истинският код). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_card_gold"
+        android:fillType="nonZero"
+        android:pathData="M2,5h2v14h-2ZM5,5h1v14h-1ZM7,5h3v14h-3ZM11,5h1v14h-1ZM13,5h2v14h-2ZM16,5h1v14h-1ZM18,5h1.5v14h-1.5ZM20.5,5h1.5v14h-1.5Z" />
+</vector>

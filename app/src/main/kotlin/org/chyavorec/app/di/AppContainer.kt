@@ -480,6 +480,7 @@ class AppContainer(
         watchSignOut(auth)
         watchLoanReminders(auth)
         watchRenewOutcomes(auth)
+        watchLoansForCardWidget()
         watchUnavailableSession(auth)
     }
 
@@ -519,6 +520,16 @@ class AppContainer(
                     Diagnostics.record("loans.renew-outcomes", e)
                 }
             }
+        }
+    }
+
+    /**
+     * Най-близкият срок в уиджета „Моята карта“ следва всеки запис на заеманията в кеша — и от
+     * `/v1/me/all`, и след удължаване (без копие на началния екран не прави нищо).
+     */
+    private fun watchLoansForCardWidget() {
+        appScope.launch {
+            storedLoans.filterNotNull().collect { runCatching { WidgetUpdater.refreshCards(context) }.logFailure("widget.card") }
         }
     }
 
@@ -608,6 +619,8 @@ class AppContainer(
      * тогава дневникът остава (за следващия му вход); `null` — трие се (всички други пътища).
      */
     private suspend fun clearReaderTraces(keepDiaryFor: String? = null) {
+        // Първо началният екран: „Моята карта“ веднага спира да показва срока на излезлия читател.
+        runCatching { WidgetUpdater.refreshCards(context) }.logFailure("signout.widget")
         // Личните съобщения изчезват веднага и от паметта (кешът им е в readerCache).
         runCatching { messages.clearPersonal() }.logFailure("signout.messages")
         runCatching { settings.clearPersonal() }.logFailure("signout.settings")

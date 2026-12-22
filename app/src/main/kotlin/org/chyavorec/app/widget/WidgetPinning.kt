@@ -12,6 +12,9 @@ enum class WidgetKind(internal val receiver: Class<*>) {
 
     /** „Книга на деня“. */
     BOOK(BookOfTheDayWidgetReceiver::class.java),
+
+    /** „Моята карта“ — най-близкият срок и баркодът / QR кодът с едно докосване. */
+    CARD(MyCardWidgetReceiver::class.java),
 }
 
 /**

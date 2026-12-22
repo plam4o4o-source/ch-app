@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- QR код — знакът на членската карта в уиджета „Моята карта“ (не е истинският код). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_card_gold"
+        android:fillType="evenOdd"
+        android:pathData="M3,3h8v8h-8ZM5,5v4h4v-4ZM13,3h8v8h-8ZM15,5v4h4v-4ZM3,13h8v8h-8ZM5,15v4h4v-4ZM13,13h2v2h-2ZM17,13h2v2h-2ZM15,15h2v2h-2ZM19,15h2v2h-2ZM13,17h2v2h-2ZM17,17h2v2h-2ZM15,19h2v2h-2ZM19,19h2v2h-2Z" />
+</vector>

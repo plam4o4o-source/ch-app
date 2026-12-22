@@ -264,6 +264,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 SettingsGroup(stringResource(R.string.settings_widgets)) {
                     listOf(
                         Triple(WidgetKind.MAIN, R.string.settings_widget_add, R.string.settings_widget_add_desc),
+                        Triple(WidgetKind.CARD, R.string.settings_widget_card_add, R.string.settings_widget_card_add_desc),
                         Triple(WidgetKind.BOOK, R.string.settings_widget_book_add, R.string.settings_widget_book_add_desc),
                     ).forEach { (kind, title, desc) ->
                         AppListItem(

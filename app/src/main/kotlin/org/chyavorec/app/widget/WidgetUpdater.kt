@@ -5,7 +5,9 @@ import android.appwidget.AppWidgetProviderInfo
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
+import android.util.SizeF
 import androidx.annotation.RequiresApi
 import androidx.annotation.VisibleForTesting
 import androidx.core.content.edit
@@ -14,7 +16,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.job
 import kotlinx.coroutines.joinAll
 import kotlinx.coroutines.launch
@@ -26,6 +32,8 @@ import org.chyavorec.app.BuildConfig
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
+import org.chyavorec.app.tile.CardTile
+import org.chyavorec.app.tile.MemberCardTile
 import org.chyavorec.app.ui.theme.ThemePalette
 import org.chyavorec.app.util.AppLanguage
 import org.chyavorec.core.Outcome
@@ -35,7 +43,7 @@ import java.io.File
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Опресняването на уиджетите „Читалище Яворец“ и „Книга на деня“ (AppWidgetManager.updateAppWidget): след синхронизация
+ * Опресняването на уиджетите „Читалище Яворец“, „Книга на деня“ и „Моята карта“ (AppWidgetManager.updateAppWidget): след синхронизация
  * (PeriodicSyncWorker), след зареждане на заеманията, при вход/изход, при старт на
  * приложението и при смяна на езика (и от системните настройки, при затворено приложение). Грешките се пренебрегват — уиджетът е допълнение.
  */
@@ -45,6 +53,9 @@ object WidgetUpdater {
 
     /** Едно опресняване наведнъж — последното прочетено състояние е последното показано. */
     private val mutex = Mutex()
+
+    /** Отделно за „Моята карта“: след изход тя се чисти веднага, без да чака бавно опресняване на другите. */
+    private val cardMutex = Mutex()
 
     /**
      * Събитията (кеш) и заеманията се четат успоредно, всяко със свой срок — под ~10-те
@@ -62,6 +73,8 @@ object WidgetUpdater {
 
     private fun bookProvider(context: Context) = ComponentName(context, BookOfTheDayWidgetReceiver::class.java)
 
+    private fun cardProvider(context: Context) = ComponentName(context, MyCardWidgetReceiver::class.java)
+
     private fun manager(context: Context): AppWidgetManager? = runCatching { AppWidgetManager.getInstance(context) }.getOrNull()
 
     private fun ids(context: Context, provider: ComponentName = provider(context)): IntArray =
@@ -69,11 +82,16 @@ object WidgetUpdater {
 
     private fun bookIds(context: Context): IntArray = ids(context, bookProvider(context))
 
-    /** Има ли поне едно копие на някой от уиджетите на началния екран (иначе фоновата задача не тегли данни за тях). */
+    /**
+     * Има ли поне едно копие на „Читалище Яворец“ или „Книга на деня“ на началния екран (иначе фоновата
+     * задача не тегли данни за тях). „Моята карта“ не се брои: тя показва само вече запазеното на
+     * телефона и не е повод за заявки.
+     */
     fun hasInstances(context: Context): Boolean = ids(context).isNotEmpty() || bookIds(context).isNotEmpty()
 
-    /** Опреснява всички копия на двата уиджета; ако данните не се прочетат, остава показаното досега. */
+    /** Опреснява всички копия на уиджетите; ако данните не се прочетат, остава показаното досега. */
     suspend fun refresh(context: Context) {
+        refreshCards(context)
         val ids = ids(context)
         if (ids.isNotEmpty()) update(context, ids, fallback = false)
         val books = bookIds(context)
@@ -176,6 +194,78 @@ object WidgetUpdater {
         }
     }
 
+    /**
+     * Само „Моята карта“ — от запазеното на телефона, без мрежа. [fallback] — виж [updateCards].
+     */
+    suspend fun refreshCards(context: Context, fallback: Boolean = false) {
+        val ids = ids(context, cardProvider(context))
+        if (ids.isNotEmpty()) updateCards(context, ids, fallback)
+    }
+
+    /**
+     * Опреснява копията [ids] на „Моята карта“: читателската карта с най-близкия срок и членската.
+     * Ако читателската сесия временно не се чете или срокът изтече, остава показаното досега — освен при
+     * [fallback] (ново копие; сменен е входът с членската карта или заключването на личните екрани):
+     * тогава картата е без срок. Изходът се вижда веднага — без вход сроковете изобщо не се четат.
+     */
+    internal suspend fun updateCards(context: Context, ids: IntArray, fallback: Boolean) = withContext(Dispatchers.IO) {
+        cardMutex.withLock {
+            val manager = manager(context) ?: return@withLock
+            val app = context.applicationContext ?: context
+            val c = (app as? AppContainerOwner)?.appContainer
+            val text = AppLanguage.localized(app)
+            val state = if (c == null) {
+                if (fallback) CardWidgetState() else return@withLock
+            } else {
+                val library = load(LOANS_TIMEOUT_MS, "widget.card") { loadLibraryCard(app, c) }
+                    ?: when {
+                        fallback -> if (CardTile.active(app)) LibraryCard.Unknown else LibraryCard.None
+                        else -> {
+                            CardDateAlarm.schedule(app, c.clock)
+                            return@withLock
+                        }
+                    }
+                val member = load(SETTINGS_TIMEOUT_MS, "widget.member") { loadMemberCard(app, c) } ?: MemberCardTile.active(app)
+                if (library == LibraryCard.None) CardDateAlarm.cancel(app) else CardDateAlarm.schedule(app, c.clock)
+                CardWidgetState(libraryLine(text, library, c.clock.today()), member, dynamicColors(c))
+            }
+            runCatching { prefs(app).edit { putString(KEY_CARD_LOOK, cardLook(text)) } }
+            ids.forEach { id ->
+                runCatching { manager.updateAppWidget(id, MyCardWidgetViews.forWidget(text, state, manager.getAppWidgetOptions(id))) }.logFailure("widget.card")
+            }
+        }
+    }
+
+    /**
+     * „Моята карта“ следва и това, за което няма друг повод за опресняване: вход и изход с членската
+     * карта, запазване или премахване на въведената карта и „Искай отключване за личните екрани“.
+     * Първото състояние се пропуска — при старта уиджетите и без това се опресняват ([onUiStart]).
+     */
+    suspend fun watchCards(context: Context, c: AppContainer) {
+        c.memberCardRepository.ensureLoaded()
+        combine(
+            c.memberCardRepository.session.map { it != null },
+            c.selfCardRepository.card.map { it != null },
+            c.settings.settings.map { it.requireUnlock },
+        ) { member, saved, locked -> Triple(member, saved, locked) }
+            .distinctUntilChanged()
+            .drop(1)
+            .collect { runCatching { refreshCards(context, fallback = true) }.logFailure("widget.card") }
+    }
+
+    /** Последното копие на „Моята карта“ е махнато — без аларма и без помнен облик. */
+    internal fun cardsRemoved(context: Context) {
+        CardDateAlarm.cancel(context)
+        runCatching { prefs(context).edit { remove(KEY_CARD_LOOK) } }
+    }
+
+    /** Езикът, мащабът на шрифта и ден/нощ, с които е направен изгледът — при смяна се прави наново. */
+    private fun cardLook(text: Context): String {
+        val config = text.resources.configuration
+        val night = (config.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+        return "${text.getString(R.string.ui_language)}|${config.fontScale}|$night"
+    }
+
     /** Прочетена стойност, която може да е `null` („няма“) — различава се от неуспешното четене. */
     private class Known<T>(val value: T?)
 
@@ -221,14 +311,22 @@ object WidgetUpdater {
      */
     internal suspend fun refreshForLanguage(context: Context) {
         val app = context.applicationContext ?: context
-        val shown = runCatching { prefs(app).getString(KEY_LANGUAGE, null) }.getOrNull() ?: return
-        if (shown == AppLanguage.localized(app).getString(R.string.ui_language)) return
+        val text = AppLanguage.localized(app)
+        val language = text.getString(R.string.ui_language)
+        val shown = runCatching { prefs(app).getString(KEY_LANGUAGE, null) }.getOrNull()
+        val cards = runCatching { prefs(app).getString(KEY_CARD_LOOK, null) }.getOrNull()
+        if ((shown == null || shown == language) && (cards == null || cards.substringBefore('|') == language)) {
+            // Същият език, но друг размер на шрифта или ден/нощ — „Моята карта“ избира лицето си по тях.
+            if (cards != null && cards != cardLook(text)) refreshCards(app)
+            return
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) publishPreview(app)
         refresh(app)
     }
 
     private const val PREFS = "widget"
     private const val KEY_LANGUAGE = "language"
+    private const val KEY_CARD_LOOK = "card_look"
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -260,6 +358,9 @@ object WidgetUpdater {
         File(context.filesDir, "datastore").listFiles { f -> f.name.startsWith("appWidget") }?.forEach { it.delete() }
     }
 
+    /** Размерът на прегледа на „Моята карта“ — ред от 4 клетки, двете карти една до друга. */
+    private val CardPreviewSize = SizeF(300f, 80f)
+
     private const val PREVIEW_PREFS = "widget_preview"
     private const val KEY_STAMP = "stamp"
     private const val KEY_ATTEMPT = "attempt"
@@ -276,7 +377,7 @@ object WidgetUpdater {
 
     /**
      * Android 15+: генериран преглед в избора на уиджети — широкият изглед с примерните данни
-     * ([previewWidgetState]) и „Книга на деня“ с примерна корица; винаги във фирмените цветове.
+     * ([previewWidgetState]), „Книга на деня“ с примерна корица и „Моята карта“ с двете карти; винаги във фирмените цветове.
      * setWidgetPreview може да върне false (ограничение на честотата) или да хвърли — тогава
      * остава previewLayout от widget_info.xml и се опитва пак по-късно.
      */
@@ -292,10 +393,12 @@ object WidgetUpdater {
             val views = WidgetViews.build(context, previewWidgetState(context), WidgetViews.FullWideSize)
             val book = BookWidgetViews.build(context, previewBookState(context))
             val category = AppWidgetProviderInfo.WIDGET_CATEGORY_HOME_SCREEN
-            // И двата опита се правят; успехът е само ако са успели и двата (иначе — нов опит утре).
+            val cards = MyCardWidgetViews.build(context, previewCardState(context), CardPreviewSize)
+            // И трите опита се правят; успехът е само ако са успели и трите (иначе — нов опит утре).
+            val third = manager.setWidgetPreview(cardProvider(context), category, cards)
             val second = manager.setWidgetPreview(bookProvider(context), category, book)
             val main = manager.setWidgetPreview(provider(context), category, views)
-            main && second
+            main && second && third
         }.logFailure("widget.preview").getOrDefault(false)
         if (ok) prefs.edit { putString(KEY_STAMP, stamp) }
         return ok

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Картите в уиджета „Моята карта“ (MyCardWidgetViews) — като в „Моето“: читателската е бордо със
+  злато, членската — горско зелено със злато (ui/theme/MemberCardColors). И двете са тъмни и в
+  светла тема, затова текстът им е един; нощем (values-night) само преливането е по-тъмно.
+-->
+<resources>
+    <color name="widget_card_text">#FFF5F0E8</color>
+    <color name="widget_card_gold">#FFE8D5A3</color>
+    <color name="widget_card_ink">#FF1A1208</color>
+    <color name="widget_card_stroke">#FFC9A84C</color>
+    <color name="widget_card_mark">#14E8D5A3</color>
+    <color name="widget_card_ribbon">#8CC9A84C</color>
+    <color name="widget_card_chip_bg">#29E8D5A3</color>
+    <color name="widget_card_ok_text">#FFBFE8CC</color>
+    <color name="widget_card_soon_text">#FFF6D59A</color>
+    <color name="widget_card_overdue_line">#FFFFD0CC</color>
+    <color name="widget_card_overdue_bg">#FFF9DEDC</color>
+    <color name="widget_card_overdue_text">#FF8C1D28</color>
+    <color name="widget_card_library_start">#FF1A1208</color>
+    <color name="widget_card_library_center">#FF3A1A18</color>
+    <color name="widget_card_library_end">#FF6B1F2A</color>
+    <color name="widget_card_member_start">#FF0C2619</color>
+    <color name="widget_card_member_center">#FF17432D</color>
+    <color name="widget_card_member_end">#FF2A6146</color>
+</resources>

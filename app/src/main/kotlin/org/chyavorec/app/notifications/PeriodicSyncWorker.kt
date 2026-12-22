@@ -113,7 +113,8 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         }
 
         // Опресняване и при смяна на деня (следващото събитие), но само ако има уиджет.
-        if (widget) WidgetUpdater.refresh(applicationContext)
+        // „Моята карта“ — само от запазеното на телефона: тя сама не е повод за заявки (затова не е в [widget]).
+        if (widget) WidgetUpdater.refresh(applicationContext) else WidgetUpdater.refreshCards(applicationContext)
         c.settings.setLastBackgroundSync(now)
         return Result.success()
     }

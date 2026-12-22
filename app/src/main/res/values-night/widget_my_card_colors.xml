@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Нощното преливане на картите в уиджета „Моята карта“ (виж values/widget_my_card_colors.xml). -->
+<resources>
+    <color name="widget_card_library_start">#FF120C05</color>
+    <color name="widget_card_library_center">#FF2C1412</color>
+    <color name="widget_card_library_end">#FF541822</color>
+    <color name="widget_card_member_start">#FF081C12</color>
+    <color name="widget_card_member_center">#FF123623</color>
+    <color name="widget_card_member_end">#FF214F38</color>
+</resources>

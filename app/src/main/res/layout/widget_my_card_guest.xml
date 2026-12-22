@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  „Моята карта“ без вход и без запазена карта: покана към „Моето“ върху пергамента на останалите
+  уиджети (докосва се целият). Същото е и началното оформление, докато се заредят данните.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    style="@style/Widget.Chitalishte.Root">
+
+    <TextView
+        android:id="@+id/widget_title"
+        style="@style/Widget.Chitalishte.Text.Title"
+        android:layout_width="match_parent"
+        android:layout_height="24sp"
+        android:autoSizeMaxTextSize="17sp"
+        android:autoSizeMinTextSize="9dp"
+        android:autoSizeStepGranularity="0.5dp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center_vertical|start"
+        android:includeFontPadding="false"
+        android:text="@string/mycard_widget_label" />
+
+    <TextView
+        android:id="@+id/widget_card_guest"
+        style="@style/Widget.Chitalishte.Text"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:autoSizeMaxTextSize="14sp"
+        android:autoSizeMinTextSize="9dp"
+        android:autoSizeStepGranularity="0.5dp"
+        android:autoSizeTextType="uniform"
+        android:gravity="center_vertical|start"
+        android:includeFontPadding="false"
+        android:maxLines="4" />
+
+    <TextView
+        android:id="@+id/widget_card_guest_button"
+        style="@style/Widget.Chitalishte.Text.Chip"
+        android:layout_marginBottom="6dp"
+        android:background="@drawable/widget_card_guest_button_bg"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="5dp"
+        android:textColor="@color/widget_button_text"
+        android:visibility="gone" />
+</LinearLayout>
