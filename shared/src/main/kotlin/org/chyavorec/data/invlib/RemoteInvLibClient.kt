@@ -291,7 +291,7 @@ class RemoteInvLibClient(
         status = when (status.lowercase()) {
             "active" -> MembershipStatus.ACTIVE
             "expired" -> MembershipStatus.EXPIRED
-            "suspended" -> MembershipStatus.SUSPENDED
+            "suspended", "blocked" -> MembershipStatus.SUSPENDED
             else -> MembershipStatus.UNKNOWN
         },
         barcodePayload = barcode,

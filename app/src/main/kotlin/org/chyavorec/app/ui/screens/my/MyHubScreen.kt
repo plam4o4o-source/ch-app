@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -38,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -55,6 +55,7 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.TabReselectEffect
+import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.app.ui.navigation.Routes
@@ -65,6 +66,7 @@ import org.chyavorec.app.ui.share.rememberShareImageState
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.data.catalog.ReadingYear
 import org.chyavorec.data.repository.AuthState
+import org.chyavorec.domain.model.LibraryValidity
 
 @Composable
 fun accountViewModel(): AccountViewModel = appViewModel(key = "account") { AccountViewModel(it) }
@@ -74,8 +76,9 @@ fun accountViewModel(): AccountViewModel = appViewModel(key = "account") { Accou
  * членската карта на читалището са два отделни входа; с двете — портфейл ([CardWallet]: предната
  * цяла, задната се подава отгоре, плъзгане или превключвателят „Библиотека“ / „Читалище“ ги
  * разменя), а под него — съдържанието на предната: за библиотеката „Днес“ (срокове, „Удължи“),
- * „Сега чета“, бързите действия, „Моето четене“; за читалището — вноса, „Покажи QR кода“ и
- * „Членски внос“. Само с едната карта — тя и нейното съдържание (и покана за другата); без нито
+ * „Сега чета“, бързите действия, „Моето четене“; за читалището — „Докосни за QR кода“ и един ред за
+ * вноса. Когато картите се превъртят извън екрана, под лентата застава малка карта на предната
+ * ([HubMiniCard]). Само с едната карта — тя и нейното съдържание (и покана за другата); без нито
  * една — трите врати ([GuestDoors]). Служителят с проверка вижда най-горе „Сканирай карта“.
  * Картите се появяват една след друга само при първото отваряне за деня ([hubEntrance]), а
  * дърпането надолу опреснява профила и заетите книги ([MyHubRefreshBox]).
@@ -101,6 +104,9 @@ fun MyHubScreen(navigate: (String) -> Unit) {
     LaunchedEffect(Unit) { vm.refreshCapabilities() }
     val scrollState = rememberScrollState()
     TabReselectEffect(Routes.MY) { scrollState.animateScrollTo(0) }
+    // Малката карта под лентата — когато картите отгоре са превъртени извън екрана.
+    val talkBack = rememberIsTouchExplorationEnabled()
+    val mini = rememberHubMiniCard(scrollState, talkBack)
     val snackbar = remember { SnackbarHostState() }
     // Заетите книги на „Днес“ (без вход моделът не тегли нищо) и кешираните — за „Сега чета“ и др.
     val loans = hubLoansViewModel()
@@ -135,171 +141,192 @@ fun MyHubScreen(navigate: (String) -> Unit) {
         topBar = { AppTopBar(stringResource(R.string.tab_my), onSearch = { navigate(Routes.SEARCH) }) },
         snackbarHost = { AppSnackbarHost(snackbar) },
     ) { padding ->
-        MyHubRefreshBox(refresh, Modifier.padding(padding).fillMaxSize()) {
-            Column(Modifier.fillMaxSize().verticalScroll(scrollState)) {
-                DemoBanner(vm.isDemo)
-                // На таблет (на цял екран) — колона с удобна за четене ширина в средата.
-                Column(
-                    Modifier.widthIn(max = HubMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally).padding(top = 12.dp, bottom = 24.dp),
-                    verticalArrangement = Arrangement.spacedBy(BlockGap),
-                ) {
-                    // Служител с достъп до проверката — „Сканирай карта“ над всичко.
-                    if (member.verifier) StaffScanCard(onOpen = { navigate(Routes.MEMBER_VERIFY) }, modifier = Modifier.hubEntrance(entrance, 0))
+        Box(Modifier.padding(padding).fillMaxSize()) {
+            // С екранен четец малката карта не покрива съдържанието — то ѝ прави място.
+            val miniSpace = if (talkBack && mini.shown) with(LocalDensity.current) { mini.height.toDp() } else 0.dp
+            MyHubRefreshBox(refresh, Modifier.fillMaxSize().padding(top = miniSpace)) {
+                HubScrollColumn(mini) {
+                    DemoBanner(vm.isDemo)
+                    // На таблет (на цял екран) — колона с удобна за четене ширина в средата.
+                    Column(
+                        Modifier.widthIn(max = HubMaxWidth).fillMaxWidth().align(Alignment.CenterHorizontally).padding(top = 12.dp, bottom = 24.dp)
+                            .then(mini.content),
+                        verticalArrangement = Arrangement.spacedBy(BlockGap),
+                    ) {
+                        // Служител с достъп до проверката — „Сканирай карта“ над всичко.
+                        if (member.verifier) StaffScanCard(onOpen = { navigate(Routes.MEMBER_VERIFY) }, modifier = Modifier.hubEntrance(entrance, 0))
 
-                    // Читателската карта — докосване → картата с баркода (и „прелита“ в нея); в портфейла
-                    // задната само се разменя с предната (и не е отделна за TalkBack).
-                    val libraryCard: @Composable (Boolean, Modifier) -> Unit = { front, mod ->
-                        val cardModifier = when {
-                            !wallet -> mod
-                            front -> mod.walletSwapAction(swap)
-                            else -> mod.clearAndSetSemantics { }
-                        }
-                        val onOpen = if (!wallet || front) ({ navigate(Routes.CARD) }) else swap
-                        val sharedKey = if (!wallet || front) LIBRARY_CARD_KEY else null
-                        if (signedIn) {
-                            val p = profile.data
-                            ReaderHeaderCard(
-                                name = p?.fullName,
-                                number = p?.cardNumber,
-                                barcode = p?.let { it.membership?.barcodePayload ?: it.cardNumber },
-                                status = p?.membership?.status,
-                                loading = p == null && profile.error == null,
-                                onRetry = if (p == null && profile.error != null) ({ vm.loadProfile() }) else null,
-                                onOpen = onOpen,
-                                modifier = cardModifier,
-                                sharedKey = sharedKey,
-                            )
-                        } else {
-                            selfCard?.let { card ->
+                        // Читателската карта — докосване → картата с баркода (и „прелита“ в нея); в портфейла
+                        // задната само се разменя с предната (и не е отделна за TalkBack).
+                        val libraryCard: @Composable (Boolean, Modifier) -> Unit = { front, mod ->
+                            val cardModifier = when {
+                                !wallet -> mod
+                                front -> mod.walletSwapAction(swap)
+                                else -> mod.clearAndSetSemantics { }
+                            }
+                            val onOpen = if (!wallet || front) ({ navigate(Routes.CARD) }) else swap
+                            val sharedKey = if (!wallet || front) LIBRARY_CARD_KEY else null
+                            if (signedIn) {
+                                val p = profile.data
                                 ReaderHeaderCard(
-                                    name = card.holderName, number = card.cardNumber, barcode = card.cardNumber, status = null,
-                                    loading = false, onOpen = onOpen, modifier = cardModifier, sharedKey = sharedKey,
+                                    name = p?.fullName,
+                                    number = p?.cardNumber,
+                                    barcode = p?.let { it.membership?.barcodePayload ?: it.cardNumber },
+                                    loading = p == null && profile.error == null,
+                                    onRetry = if (p == null && profile.error != null) ({ vm.loadProfile() }) else null,
+                                    onOpen = onOpen,
+                                    modifier = cardModifier,
+                                    sharedKey = sharedKey,
                                 )
+                            } else {
+                                selfCard?.let { card ->
+                                    ReaderHeaderCard(
+                                        name = card.holderName, number = card.cardNumber, barcode = card.cardNumber,
+                                        loading = false, onOpen = onOpen, modifier = cardModifier, sharedKey = sharedKey,
+                                    )
+                                }
                             }
                         }
-                    }
-                    val openMemberCard = { navigate(Routes.MEMBER_CARD) }
-                    when {
-                        wallet -> {
-                            CardWallet(
-                                memberFront = memberFront,
-                                onSwap = swap,
-                                library = { front -> libraryCard(front, Modifier) },
-                                member = { front ->
-                                    MemberWalletCard(member, front, onOpen = openMemberCard, onSwap = swap, dot = !front && member.duesUnpaid)
-                                },
+                        val openMemberCard = { navigate(Routes.MEMBER_CARD) }
+                        when {
+                            wallet -> {
+                                CardWallet(
+                                    memberFront = memberFront,
+                                    onSwap = swap,
+                                    library = { front -> libraryCard(front, Modifier) },
+                                    member = { front ->
+                                        MemberWalletCard(member, front, onOpen = openMemberCard, onSwap = swap, dot = !front && member.duesUnpaid)
+                                    },
+                                    modifier = mini.cards.hubEntrance(entrance, 0),
+                                )
+                                WalletSwitch(
+                                    memberFront = memberFront, duesUnpaid = member.duesUnpaid, duesNote = memberDuesText(member),
+                                    swapped = swapped, onSelect = showFront, modifier = Modifier.hubEntrance(entrance, 1),
+                                )
+                            }
+                            hasLibrary -> libraryCard(true, mini.cards.hubEntrance(entrance, 0))
+                            hasMember -> Column(mini.cards.hubEntrance(entrance, 0), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                MemberWalletCard(member, front = true, onOpen = openMemberCard)
+                                MemberQrHint(onOpen = openMemberCard)
+                            }
+                            // Без вход никъде: трите врати (след като е ясно, че няма и членски вход — без мигване).
+                            member.ready -> GuestDoors(
+                                capsStatus,
+                                onLogin = { navigate(Routes.LOGIN) }, onAddCard = { navigate(Routes.CARD) }, onRetry = vm::refreshCapabilities,
+                                onMember = openMemberCard, onJoin = { navigate(Routes.JOIN) },
                                 modifier = Modifier.hubEntrance(entrance, 0),
                             )
-                            WalletSwitch(
-                                memberFront = memberFront, duesUnpaid = member.duesUnpaid, duesNote = memberDuesText(member),
-                                swapped = swapped, onSelect = showFront, modifier = Modifier.hubEntrance(entrance, 1),
-                            )
                         }
-                        hasLibrary -> libraryCard(true, Modifier.hubEntrance(entrance, 0))
-                        hasMember -> MemberWalletCard(member, front = true, onOpen = openMemberCard, modifier = Modifier.hubEntrance(entrance, 0))
-                        // Без вход никъде: трите врати (след като е ясно, че няма и членски вход — без мигване).
-                        member.ready -> GuestDoors(
-                            capsStatus,
-                            onLogin = { navigate(Routes.LOGIN) }, onAddCard = { navigate(Routes.CARD) }, onRetry = vm::refreshCapabilities,
-                            onMember = openMemberCard, onJoin = { navigate(Routes.JOIN) },
-                            modifier = Modifier.hubEntrance(entrance, 0),
-                        )
-                    }
 
-                    if (showLibrary) {
-                        // Членството в библиотеката — с картата ѝ (статус и валидност → „Членство в библиотеката“).
-                        LibraryMembershipLine(
-                            validUntil = if (signedIn) profile.data?.membership?.validUntil else null,
-                            onOpen = { navigate(Routes.MEMBERSHIP) },
-                            modifier = Modifier.hubEntrance(entrance, 1),
-                        )
-                        if (signedIn) {
-                            // Именният ден на читателя: китка здравец и поздрав (само ако името е сред днешните).
-                            ReaderNameDayCard(profile.data?.fullName, rememberToday(), Modifier.hubEntrance(entrance, 1))
-                            // „Днес“: просрочено / наближава (с „Удължи“) / „Всичко е наред“.
-                            MyTodaySection(
-                                loans, snackbar, onOpenLoans = { navigate(Routes.LOANS) },
-                                modifier = Modifier.hubEntrance(entrance, 2), onRenewed = { cachedLoans.reload() },
-                            )
-                            // „Сега чета“ — заетите книги като корици с пръстен на срока (списъкът е в „Книги“).
-                            NowReadingShelf(navigate, Modifier.hubEntrance(entrance, 3))
-                        } else {
-                            // Въведена карта без вход — поканата за вход (картата вече е горе).
-                            GuestHero(
-                                capsStatus, hasCard = true,
-                                onLogin = { navigate(Routes.LOGIN) }, onAddCard = { navigate(Routes.CARD) }, onRetry = vm::refreshCapabilities,
+                        if (showLibrary) {
+                            // Валидността на читателската карта — едно изречение („Валидна до …“, „Изтича след 9 дни“,
+                            // „Изтекла на …“) и „Как се подновява“ → „Членство в библиотеката“.
+                            val membership = profile.data?.membership.takeIf { signedIn }
+                            LibraryValidityLabel(
+                                LibraryValidity.of(membership?.status, membership?.validUntil, rememberToday()),
+                                onOpen = { navigate(Routes.MEMBERSHIP) },
                                 modifier = Modifier.hubEntrance(entrance, 1),
                             )
-                        }
-                    }
-                    // Читалището: вносът, „Покажи QR кода“, „Членски внос“ и „Членска карта“.
-                    if (showMember) MemberSection(member, navigate, Modifier.hubEntrance(entrance, 2))
-
-                    // Трите бързи действия на библиотеката (за гост — „Карта“ и „Искам да прочета“: книгите искат вход).
-                    val wanted = rememberWantToReadCount().takeIf { it > 0 }
-                    val wantedDescription = wanted?.let { pluralStringResource(R.plurals.my_want_count, it, it) }
-                    if (showLibrary || guest) {
-                        val borrowed = loansState.data?.size?.takeIf { signedIn && it > 0 }
-                        val quick = buildList {
-                            add(QuickAction(FolkIcons.Card, stringResource(R.string.my35_action_card)) { navigate(Routes.CARD) })
                             if (signedIn) {
-                                add(
-                                    QuickAction(
-                                        FolkIcons.Books, stringResource(R.string.my35_action_books), badge = borrowed,
-                                        badgeDescription = borrowed?.let { pluralStringResource(R.plurals.home_loans_total, it, it) },
-                                    ) { navigate(Routes.LOANS) },
+                                // Именният ден на читателя: китка здравец и поздрав (само ако името е сред днешните).
+                                ReaderNameDayCard(profile.data?.fullName, rememberToday(), Modifier.hubEntrance(entrance, 1))
+                                // „Днес“: просрочено / наближава (с „Удължи“) / „Всичко е наред“.
+                                MyTodaySection(
+                                    loans, snackbar, onOpenLoans = { navigate(Routes.LOANS) },
+                                    modifier = Modifier.hubEntrance(entrance, 2), onRenewed = { cachedLoans.reload() },
+                                )
+                                // „Сега чета“ — заетите книги като корици с пръстен на срока (списъкът е в „Книги“).
+                                NowReadingShelf(navigate, Modifier.hubEntrance(entrance, 3))
+                            } else {
+                                // Въведена карта без вход — поканата за вход (картата вече е горе).
+                                GuestHero(
+                                    capsStatus, hasCard = true,
+                                    onLogin = { navigate(Routes.LOGIN) }, onAddCard = { navigate(Routes.CARD) }, onRetry = vm::refreshCapabilities,
+                                    modifier = Modifier.hubEntrance(entrance, 1),
                                 )
                             }
-                            add(
-                                QuickAction(
-                                    FolkIcons.Bookmark, stringResource(R.string.want_title), badge = wanted, badgeDescription = wantedDescription,
-                                ) { navigate(Routes.WANT_TO_READ) },
-                            )
                         }
-                        QuickActions(quick, Modifier.hubEntrance(entrance, 4))
-                    }
+                        // Читалището: един ред за вноса (в портфейла — и „Докосни за QR кода“; сама картата го има под себе си).
+                        if (showMember) MemberSection(member, navigate, Modifier.hubEntrance(entrance, 2), qrHint = wallet)
 
-                    // Останалото — кратък списък (известията — за всички).
-                    val more = buildList {
-                        if (showLibrary && signedIn) {
-                            add(HubRow(FolkIcons.History, stringResource(R.string.history_title), stringResource(R.string.my_history_desc)) { navigate(Routes.HISTORY) })
-                            add(HubRow(FolkIcons.Profile, stringResource(R.string.my_profile), stringResource(R.string.my_profile_desc)) { navigate(Routes.PROFILE) })
+                        // Трите бързи действия на библиотеката (за гост — „Карта“ и „Искам да прочета“: книгите искат вход).
+                        val wanted = rememberWantToReadCount().takeIf { it > 0 }
+                        val wantedDescription = wanted?.let { pluralStringResource(R.plurals.my_want_count, it, it) }
+                        if (showLibrary || guest) {
+                            val borrowed = loansState.data?.size?.takeIf { signedIn && it > 0 }
+                            val quick = buildList {
+                                add(QuickAction(FolkIcons.Card, stringResource(R.string.my35_action_card)) { navigate(Routes.CARD) })
+                                if (signedIn) {
+                                    add(
+                                        QuickAction(
+                                            FolkIcons.Books, stringResource(R.string.my35_action_books), badge = borrowed,
+                                            badgeDescription = borrowed?.let { pluralStringResource(R.plurals.home_loans_total, it, it) },
+                                        ) { navigate(Routes.LOANS) },
+                                    )
+                                }
+                                add(
+                                    QuickAction(
+                                        FolkIcons.Bookmark, stringResource(R.string.want_title), badge = wanted, badgeDescription = wantedDescription,
+                                    ) { navigate(Routes.WANT_TO_READ) },
+                                )
+                            }
+                            QuickActions(quick, Modifier.hubEntrance(entrance, 4))
                         }
-                        // Без бързите действия „Искам да прочета“ е ред (списъкът е на телефона, без вход).
-                        if (hasMember && !showLibrary) {
-                            add(HubRow(FolkIcons.Bookmark, stringResource(R.string.want_title), wantedDescription) { navigate(Routes.WANT_TO_READ) })
+
+                        // Останалото — кратък списък (известията — за всички).
+                        val more = buildList {
+                            if (showLibrary && signedIn) {
+                                add(HubRow(FolkIcons.History, stringResource(R.string.history_title), stringResource(R.string.my_history_desc)) { navigate(Routes.HISTORY) })
+                                add(HubRow(FolkIcons.Profile, stringResource(R.string.my_profile), stringResource(R.string.my_profile_desc)) { navigate(Routes.PROFILE) })
+                            }
+                            // Без бързите действия „Искам да прочета“ е ред (списъкът е на телефона, без вход).
+                            if (hasMember && !showLibrary) {
+                                add(HubRow(FolkIcons.Bookmark, stringResource(R.string.want_title), wantedDescription) { navigate(Routes.WANT_TO_READ) })
+                            }
+                            add(HubRow(FolkIcons.Notifications, stringResource(R.string.my_notifications), stringResource(R.string.my_notifications_desc)) { navigate(Routes.NOTIFICATIONS) })
                         }
-                        add(HubRow(FolkIcons.Notifications, stringResource(R.string.my_notifications), stringResource(R.string.my_notifications_desc)) { navigate(Routes.NOTIFICATIONS) })
-                    }
-                    HubRowGroup(more, Modifier.hubEntrance(entrance, 5))
+                        HubRowGroup(more, Modifier.hubEntrance(entrance, 5))
 
-                    if (signedIn && showLibrary) {
-                        // „Моята читателска година“ — през декември и януари голяма; иначе — тясна лента в „Моето четене“.
-                        YearCards(prominent = true, navigate = navigate)
-                        // „Моето четене“ — само за влязъл читател с история (иначе нищо, без празно място).
-                        ReadingSection(onOpenHistory = { navigate(Routes.HISTORY) }, navigate = navigate)
-                        // Целта за годината, значките, „Преди година четеше…“ и „Следваща книга за теб“ —
-                        // всяко само когато има какво да покаже.
-                        ReadingGoalCard(Modifier.hubEntrance(entrance, MAX_STAGGERED))
-                        ReaderBadgesRow(Modifier.hubEntrance(entrance, MAX_STAGGERED))
-                        OneYearAgoCard(navigate, Modifier.hubEntrance(entrance, MAX_STAGGERED))
-                        NextBookForYouRow(navigate, Modifier.hubEntrance(entrance, MAX_STAGGERED))
-                    }
+                        if (signedIn && showLibrary) {
+                            // „Моята читателска година“ — през декември и януари голяма; иначе — тясна лента в „Моето четене“.
+                            YearCards(prominent = true, navigate = navigate)
+                            // „Моето четене“ — само за влязъл читател с история (иначе нищо, без празно място).
+                            ReadingSection(onOpenHistory = { navigate(Routes.HISTORY) }, navigate = navigate)
+                            // Целта за годината, значките, „Преди година четеше…“ и „Следваща книга за теб“ —
+                            // всяко само когато има какво да покаже.
+                            ReadingGoalCard(Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                            ReaderBadgesRow(Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                            OneYearAgoCard(navigate, Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                            NextBookForYouRow(navigate, Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                        }
 
-                    // Свързана е само едната карта — покана за другата (скрива се с „×“).
-                    if (member.ready && hasLibrary != hasMember) {
-                        OtherCardHint(member = hasMember, navigate = navigate, modifier = Modifier.hubEntrance(entrance, MAX_STAGGERED))
-                    }
+                        // Свързана е само едната карта — покана за другата (скрива се с „×“).
+                        if (member.ready && hasLibrary != hasMember) {
+                            OtherCardHint(member = hasMember, navigate = navigate, modifier = Modifier.hubEntrance(entrance, MAX_STAGGERED))
+                        }
 
-                    if (signedIn && showLibrary) {
-                        OutlinedButton(
-                            onClick = { confirmLogout = true },
-                            modifier = Modifier.hubEntrance(entrance, MAX_STAGGERED).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).heightIn(min = 48.dp),
-                        ) {
-                            Icon(Icons.AutoMirrored.Outlined.Logout, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_logout))
+                        if (signedIn && showLibrary) {
+                            OutlinedButton(
+                                onClick = { confirmLogout = true },
+                                modifier = Modifier.hubEntrance(entrance, MAX_STAGGERED).fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).heightIn(min = 48.dp),
+                            ) {
+                                Icon(Icons.AutoMirrored.Outlined.Logout, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_logout))
+                            }
                         }
                     }
                 }
+            }
+            if (hasLibrary || hasMember) {
+                // Само икона, без номер и без самия код — [HubMiniCard].
+                HubMiniCard(
+                    mini, member = showMember,
+                    name = when {
+                        showMember -> member.card?.fullName
+                        signedIn -> profile.data?.fullName
+                        else -> selfCard?.holderName
+                    },
+                    onOpen = { navigate(if (showMember) Routes.MEMBER_CARD else Routes.CARD) },
+                )
             }
         }
     }
@@ -317,7 +344,7 @@ fun MyHubScreen(navigate: (String) -> Unit) {
 }
 
 /** Най-голямата ширина на колоната на „Моето“ (таблет на цял екран). */
-private val HubMaxWidth = 720.dp
+internal val HubMaxWidth = 720.dp
 
 /** Разстоянието между картите. */
 private val BlockGap = 16.dp

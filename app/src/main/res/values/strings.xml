@@ -539,14 +539,24 @@
     <string name="hub37_hint_reader">Четеш и в библиотеката? Влез с читателската си карта</string>
     <string name="hub37_library">Библиотека</string>
     <string name="hub37_library_status">Читател на библиотеката · статус и валидност</string>
-    <string name="hub37_library_valid_until">Читател на библиотеката · валидна до %1$s</string>
-    <string name="hub37_member_card_desc">Данните на картата и изход</string>
     <string name="hub37_member_loading">Зареждаме членската карта…</string>
     <string name="hub37_scan_desc">Проверка на членска карта на читалището</string>
     <string name="hub37_scan_title">Сканирай карта</string>
     <string name="hub37_show_qr">Покажи QR кода</string>
     <string name="hub37_wallet_front">Отпред: %1$s</string>
     <string name="hub37_wallet_switch">Покажи другата карта</string>
+    <string name="hub38_dues_amount">%1$s · виж как да платиш</string>
+    <string name="hub38_expired">Изтекла</string>
+    <string name="hub38_expired_on">Изтекла на %1$s</string>
+    <string name="hub38_expires_today">Изтича днес</string>
+    <string name="hub38_expires_tomorrow">Изтича утре</string>
+    <string name="hub38_how_to_renew">Как се подновява</string>
+    <string name="hub38_renew_note">Читателската карта се подновява в библиотеката. Попитай какво е нужно, преди да дойдеш.</string>
+    <string name="hub38_renew_subject">Подновяване на читателска карта</string>
+    <string name="hub38_suspended">Спряна от библиотеката</string>
+    <string name="hub38_tap_for_qr">Докосни за QR кода</string>
+    <string name="hub38_valid">Валидна</string>
+    <string name="hub38_valid_until">Валидна до %1$s</string>
     <string name="hub_pane_hint">Избери раздел вляво — той ще се отвори тук.</string>
     <string name="hub_pane_hint_my">Избери раздел вляво — картата и книгите ти ще се отворят тук.</string>
     <string name="ics_copy_link">Копирай връзката</string>
@@ -1640,6 +1650,10 @@
     <plurals name="home_loans_total">
         <item quantity="one">%1$d заета книга</item>
         <item quantity="other">%1$d заети книги</item>
+    </plurals>
+    <plurals name="hub38_expires_in">
+        <item quantity="one">Изтича след %1$d ден</item>
+        <item quantity="other">Изтича след %1$d дни</item>
     </plurals>
     <plurals name="loan_renewed_times">
         <item quantity="one">Удължавана %1$d път</item>

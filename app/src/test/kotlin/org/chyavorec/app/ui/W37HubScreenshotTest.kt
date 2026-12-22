@@ -54,7 +54,7 @@ import kotlin.test.assertTrue
  * Вълна 37 „hub“: „Моето“ според това кой е човекът — снимки `w37-hub-*.png` (клонът „screenshots“):
  * гостът (трите врати), читател и член (портфейлът с двете карти — отпред библиотеката или
  * читалището, смяната с превключвателя и с действието за TalkBack), само член (картата, вносът,
- * „Покажи QR кода“ и поканата към читателската карта, скрита с „×“) и „Сканирай карта“ за
+ * „Докосни за QR кода“ и поканата към читателската карта, скрита с „×“) и „Сканирай карта“ за
  * проверяващия. Мостовете са фалшиви ([TestBackend], [FakeMemberBridge]) — без истински вход.
  */
 @RunWith(AndroidJUnit4::class)
@@ -164,7 +164,7 @@ class W37HubScreenshotTest {
         // Входът е включен (capabilities) — бутонът „Вход“ във вратата на библиотеката.
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("Вход") and hasClickAction()).fetchSemanticsNodes().isNotEmpty() }
         // Без вход никъде — нито картите, нито превключвателят, нито поканата за другата карта.
-        assertEquals(0, count("Покажи QR кода"))
+        assertEquals(0, count("Докосни за QR кода"))
         assertEquals(0, count("Член си и на читалището?"))
         shot(name)
     }
@@ -185,16 +185,16 @@ class W37HubScreenshotTest {
 
     // ── Читател и член: портфейлът ────────────────────────────────────────
 
-    /** Без заети книги отпред е читалището: вносът, „Покажи QR кода“; книгите — не. */
+    /** Без заети книги отпред е читалището: вносът, „Докосни за QR кода“; книгите — не. */
     @Test fun walletMemberFront() {
         signInReader()
         signInMember()
         launch()
-        waitFor("Покажи QR кода")
+        waitFor("Докосни за QR кода")
         waitForDescription("Мария Петрова Иванова")
         shown("Вносът за 2026 — до 31 декември 2026 г.")
         segment("Читалище").assertIsSelected()
-        assertEquals(0, count("Читател на библиотеката"))
+        assertEquals(0, count("Валидна до"))
         assertEquals(0, count("Моето членство"))
         // И двете карти са свързани — без покана за другата.
         assertEquals(0, count("Член си и на читалището?"))
@@ -209,12 +209,12 @@ class W37HubScreenshotTest {
         signInMember()
         launch()
         waitFor("Срокът наближава")
-        waitFor("Читател на библиотеката · валидна до 30 юни 2027 г.")
+        waitFor("Валидна до 30.06.2027")
         segment("Библиотека").assertIsSelected()
-        assertEquals(0, count("Покажи QR кода"))
+        assertEquals(0, count("Докосни за QR кода"))
         shot("w37-hub-04-wallet-library-front")
         segment("Читалище").performClick()
-        waitFor("Покажи QR кода")
+        waitFor("Докосни за QR кода")
         segment("Читалище").assertIsSelected()
         compose.waitUntil(5_000) { count("Срокът наближава") == 0 }
         shot("w37-hub-05-wallet-switched-to-member")
@@ -225,7 +225,7 @@ class W37HubScreenshotTest {
         signInReader()
         signInMember()
         launch()
-        waitFor("Покажи QR кода")
+        waitFor("Докосни за QR кода")
         val withSwap = SemanticsMatcher("има „Покажи другата карта“") { node ->
             node.config.getOrNull(SemanticsActions.CustomActions).orEmpty().any { it.label == "Покажи другата карта" }
         }
@@ -234,7 +234,7 @@ class W37HubScreenshotTest {
         assertEquals(1, nodes.size, "действието е само на предната карта")
         val action = nodes.single().config[SemanticsActions.CustomActions].first { it.label == "Покажи другата карта" }
         compose.runOnIdle { assertTrue(action.action()) }
-        waitFor("Читател на библиотеката")
+        waitFor("Валидна до 30.06.2027")
         segment("Библиотека").assertIsSelected()
         // Смяната се обявява („Отпред: Библиотека“).
         compose.waitUntil(5_000) {
@@ -247,7 +247,7 @@ class W37HubScreenshotTest {
         signInReader()
         signInMember()
         launch(ThemeMode.DARK, ThemePalette.NIGHT)
-        waitFor("Покажи QR кода")
+        waitFor("Докосни за QR кода")
         waitForDescription("Мария Петрова Иванова")
         shot("w37-hub-06-wallet-night-dark")
     }
@@ -282,7 +282,7 @@ class W37HubScreenshotTest {
     @Test fun memberOnly() {
         signInMember(cached = false)
         launch()
-        waitFor("Покажи QR кода")
+        waitFor("Докосни за QR кода")
         waitForDescription("Мария Петрова Иванова")
         waitFor("Вносът за 2026 — до 31 декември 2026 г.")
         // Без книгите на библиотеката и без превключвател; „Искам да прочета“ е ред по-долу.
@@ -313,7 +313,7 @@ class W37HubScreenshotTest {
     @Test fun readerOnlyHintOpensMemberSignIn() {
         signInReader()
         launch()
-        waitFor("Читател на библиотеката")
+        waitFor("Валидна до 30.06.2027")
         waitFor("Член си и на читалището?")
         compose.onAllNodes(hasText("Член си и на читалището?", substring = true) and hasClickAction()).onFirst()
             .performScrollTo().performClick()
@@ -328,7 +328,7 @@ class W37HubScreenshotTest {
         runBlocking { assertIs<Outcome.Success<Unit>>(container.memberVerifierRepository.login(FakeMemberBridge.VERIFIER_CODE)) }
         launch()
         waitFor("Сканирай карта")
-        waitFor("Покажи QR кода")
+        waitFor("Докосни за QR кода")
         // Бутонът е над картите.
         val scan = compose.onAllNodes(hasText("Сканирай карта", substring = true) and hasClickAction()).onFirst().fetchSemanticsNode().boundsInRoot
         val switch = segment("Читалище").fetchSemanticsNode().boundsInRoot

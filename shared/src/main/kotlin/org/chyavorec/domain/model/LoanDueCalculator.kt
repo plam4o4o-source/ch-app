@@ -44,10 +44,13 @@ class LoanDueCalculator(private val dueSoonDays: Int = 3) {
     }
 }
 
-/** Статус на членството по реалната дата на валидност. */
+/**
+ * Статус на членството по реалната дата на валидност. „Спряно“ и „изтекло“ от библиотеката остават —
+ * датата само може да покаже, че „активно“ от стари данни вече е изтекло.
+ */
 object MembershipEvaluator {
     fun effectiveStatus(membership: Membership, today: LocalDate): MembershipStatus {
-        if (membership.status == MembershipStatus.SUSPENDED) return MembershipStatus.SUSPENDED
+        if (membership.status == MembershipStatus.SUSPENDED || membership.status == MembershipStatus.EXPIRED) return membership.status
         val until = LoanDueCalculator.parse(membership.validUntil) ?: return membership.status
         return if (until.isBefore(today)) MembershipStatus.EXPIRED else MembershipStatus.ACTIVE
     }

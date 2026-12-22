@@ -2091,11 +2091,9 @@ _W37_HUB = {
 "hub37_centre": ("Читалище", "Community centre"),
 "hub37_wallet_switch": ("Покажи другата карта", "Show the other card"),
 "hub37_wallet_front": ("Отпред: %1$s", "In front: %1$s"),
-"hub37_library_valid_until": ("Читател на библиотеката · валидна до %1$s", "Library reader · valid until %1$s"),
 "hub37_library_status": ("Читател на библиотеката · статус и валидност", "Library reader · status and validity"),
 "hub37_dues_until": ("Вносът за %1$d — до %2$s", "Dues for %1$d — by %2$s"),
 "hub37_show_qr": ("Покажи QR кода", "Show the QR code"),
-"hub37_member_card_desc": ("Данните на картата и изход", "Card details and sign-out"),
 "hub37_dues_desc": ("Сума, срок и как да платиш", "Amount, deadline and how to pay"),
 "hub37_member_loading": ("Зареждаме членската карта…", "Loading your membership card…"),
 "hub37_scan_title": ("Сканирай карта", "Scan a card"),
@@ -2112,6 +2110,28 @@ _W37_HUB = {
 "hub37_hint_dismiss": ("Скрий поканата", "Hide this suggestion"),
 }
 S.update(_W37_HUB)
+
+# Вълна 38 „hub“: едно изречение за валидността на читателската карта, „Докосни за QR кода“ под
+# членската, вносът със сумата и малката карта под лентата при превъртане.
+_W38_HUB = {
+"hub38_tap_for_qr": ("Докосни за QR кода", "Tap for the QR code"),
+"hub38_valid": ("Валидна", "Valid"),
+"hub38_valid_until": ("Валидна до %1$s", "Valid until %1$s"),
+"hub38_expires_today": ("Изтича днес", "Expires today"),
+"hub38_expires_tomorrow": ("Изтича утре", "Expires tomorrow"),
+"hub38_expired": ("Изтекла", "Expired"),
+"hub38_expired_on": ("Изтекла на %1$s", "Expired on %1$s"),
+"hub38_suspended": ("Спряна от библиотеката", "Suspended by the library"),
+"hub38_how_to_renew": ("Как се подновява", "How to renew"),
+"hub38_renew_note": ("Читателската карта се подновява в библиотеката. Попитай какво е нужно, преди да дойдеш.", "Your library card is renewed at the library. Ask what you need before you come."),
+"hub38_renew_subject": ("Подновяване на читателска карта", "Renewing a library card"),
+"hub38_dues_amount": ("%1$s · виж как да платиш", "%1$s · see how to pay"),
+}
+_W38_HUB_P = {
+"hub38_expires_in": (("Изтича след %1$d ден", "Изтича след %1$d дни"), ("Expires in %1$d day", "Expires in %1$d days")),
+}
+S.update(_W38_HUB)
+P.update(_W38_HUB_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

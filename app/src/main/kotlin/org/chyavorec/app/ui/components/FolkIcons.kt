@@ -121,6 +121,14 @@ object FolkIcons {
         }
     }
 
+    /** Баркодът на читателската карта (малката карта в „Моето“) — плътни черти с различна дебелина. */
+    val Barcode: ImageVector by lazy {
+        bod("Barcode") {
+            f(2.5f, 5f, 5f, 5f, 5f, 19f, 2.5f, 19f); f(6.5f, 5f, 7.7f, 5f, 7.7f, 19f, 6.5f, 19f); f(9.5f, 5f, 12.5f, 5f, 12.5f, 19f, 9.5f, 19f)
+            f(14f, 5f, 15.2f, 5f, 15.2f, 19f, 14f, 19f); f(16.7f, 5f, 17.9f, 5f, 17.9f, 19f, 16.7f, 19f); f(19.5f, 5f, 21.5f, 5f, 21.5f, 19f, 19.5f, 19f)
+        }
+    }
+
     /** Искам да прочета. */
     val Bookmark: ImageVector by lazy {
         bod("Bookmark") {

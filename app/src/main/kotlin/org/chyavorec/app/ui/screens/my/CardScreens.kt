@@ -122,6 +122,7 @@ import org.chyavorec.data.repository.AuthState
 import org.chyavorec.data.catalog.PersonalShevitsa
 import org.chyavorec.data.catalog.ReadingYear
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -137,6 +138,7 @@ import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.Month
 import org.chyavorec.data.repository.SelfCardRepository
+import org.chyavorec.domain.model.MembershipEvaluator
 import org.chyavorec.domain.model.MembershipStatus
 
 /** Данните, показвани върху картата. [verified] = идват от библиотечната система. */
@@ -153,12 +155,14 @@ private fun rememberCardData(vm: AccountViewModel): CardData? {
     val auth by vm.authState.collectAsStateWithLifecycle()
     val profile by vm.profile.collectAsStateWithLifecycle()
     val self by vm.selfCard.collectAsStateWithLifecycle()
+    val today = LocalAppContainer.current.clock.today()
     val p = profile.data
     return when {
         auth is AuthState.SignedIn && p != null -> CardData(
             holder = p.fullName, number = p.cardNumber,
             barcode = p.membership?.barcodePayload ?: p.cardNumber,
-            status = p.membership?.status, verified = true,
+            // Изтеклата по дата карта не е „Активно“ (и когато данните са запазени отпреди).
+            status = p.membership?.let { MembershipEvaluator.effectiveStatus(it, today) }, verified = true,
         )
         self != null -> CardData(self!!.holderName, self!!.cardNumber, self!!.cardNumber, null, verified = false)
         else -> null
