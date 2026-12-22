@@ -12,4 +12,7 @@
 # card in front, drags that start on the front card (open?) and a swipe below the cards (scroll?)
 # run 3 (pushed): w38l_36x w38t_36x w38p_36x
 # run 4: the widget parts — the pinned widget is looked for on home pages 0–3 (run 2: it was bound but not on page 0)
-w38w_36x w38w_26
+# run 4 (51041210841): w38w_36x w38w_26
+# run 5: the widget parts with a fallback — the launcher's widget picker, the „My card“ preview dragged to page 0 (run 4:
+# the pinned copy was bound but on no home page 0–3); the member card with recordings of the paid-stamp visits
+w38w_36x w38w_26 w38m_36x

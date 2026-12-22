@@ -280,6 +280,11 @@ part_w38m() {
   if open_mcard37; then sleep 3; dump; log "M5 unpaid: stamps [$(grep -oE 'content-desc="[^"]*[0-9]{4}: [^"]*"' $OUT/ui.xml | head -1 | cut -c1-200)]"; oshot37 m05-stamp-unpaid; leave; fi
   hub38; log "M5 hub, dues unpaid: $(state38)"; oshot37 m08-hub-unpaid
   dflag off w37-unpaid
+  leave; tab home >/dev/null; sleep 3
+  bring_up '=Членска карта' 8 && { an_rec stamp-paid-first 5 "a input tap $P_FOUND" ""; leave; }
+  leave; tab home >/dev/null; sleep 3
+  bring_up '=Членска карта' 8 && { an_rec stamp-paid-again 5 "a input tap $P_FOUND" ""; leave; }
+  dflag on w37-unpaid; open_mcard37 >/dev/null; sleep 2; leave; dflag off w37-unpaid
   if open_mcard_b38 m5-paid-first 12; then sbox=$(python3 $W38 bounds $OUT/ui.xml content-desc '[0-9]{4}: ' 2>/dev/null)
     log "M5 now paid: stamps [$(grep -oE 'content-desc="[^"]*[0-9]{4}: [^"]*"' $OUT/ui.xml | head -1 | cut -c1-200)]; stamps region on this visit (the strike expected): $( [ -n "$sbox" ] && motion38 m5-paid-first "$sbox")"
     oshot37 m06-stamp-struck; leave; fi
@@ -387,9 +392,29 @@ whome38() {  # the home screen page that holds the widget (run 2: the pin put it
 wfind38() {  # which home page shows the widget → WPAGE
   local n
   for n in 0 1 2 3; do WPAGE=$n; whome38; dump
-    if grep -q "resource-id=\"$WNS:id/" $OUT/ui.xml; then log "WIDGET found on home page $n"; return 0; fi
+    if grep -qE 'resource-id="org\.chyavorec\.app(\.dev)?:id/widget' $OUT/ui.xml; then
+      WNS=$(grep -oE 'resource-id="org\.chyavorec\.app(\.dev)?:id/widget' $OUT/ui.xml | head -1 | sed -E 's/resource-id="//; s/:id\/widget//')
+      log "WIDGET found on home page $n (resource namespace $WNS)"; return 0; fi
   done
   WPAGE=0; log "WIDGET not found on home pages 0–3"; shot m38/widget/not-found >/dev/null; return 1
+}
+wpicker38() {  # the launcher's widget picker: our app's row → the preview labelled „My card / Моята карта“ → dragged to page 0
+  local i hp hy p
+  go_home 2; go_home 2; dims
+  lpress $((W/2)) $((H*45/100)) 1500; sleep 2; dump
+  tap text '=Widgets|=Приспособления|=Уиджети|=Миниприложения' >/dev/null || { log "WIDGET picker: no „Widgets“ in the menu: $(texts 6 | cut -c1-160)"; go_home; return 1; }
+  sleep 3
+  for i in $(seq 1 14); do dump; hp=$(xy text 'Chitalishte Yavorets \(dev\)|Читалище Яворец \(dev\)'); [ -n "$hp" ] && break; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*40/100)) 500; sleep 1.2; done
+  [ -n "$hp" ] || { log "WIDGET picker: our app not in the list"; shot m38/widget/picker-list >/dev/null; go_home; return 1; }
+  a input tap $hp; sleep 2.5
+  for i in 1 2 3 4 5 6; do dump; p=$(xy text '=My card|=Моята карта'); [ -n "$p" ] && break; a input swipe $((W/2)) $((H*70/100)) $((W/2)) $((H*45/100)) 500; sleep 1.2; done
+  shot m38/widget/picker-app >/dev/null
+  [ -n "$p" ] || { log "WIDGET picker: no „My card“ preview: $(texts 12 | cut -c1-200)"; go_home; return 1; }
+  hy=${p#* }
+  log "WIDGET picker: „My card“ label @ $p — dragging the preview above it"
+  mdrag ${p% *} $((hy - 140)) $((W/2)) $((H*30/100))
+  sleep 3; dump; log "WIDGET after the drag: fg $(fg); $(texts 6 | cut -c1-160)"
+  go_home 2
 }
 wshot38() {  # $1 — name, [$2 — dark]: the home screen with the widget, light (+ dark)
   local d=m38/widget; [ -n "$OWN_DIR" ] && d=owner/$OWN_DIR
@@ -419,7 +444,8 @@ part_w38w() {
   dev37 app-devstamp.apk fresh; w34_cfg light
   sec "WG1. Add „Моята карта“ from Settings"
   wadd38 || { log "WIDGET: not added — the widget checks are skipped"; w30_end; return; }
-  wfind38; dump; wb=$(xy --widget-bounds $WNS); log "WIDGET default bounds [$wb]"
+  wfind38 || { log "WIDGET: the pinned copy is not on a home page — adding one from the launcher's picker"; wpicker38; wcount picker >/dev/null; log "WIDGET bound now: $(wids)"; wfind38; }
+  dump; wb=$(xy --widget-bounds $WNS); log "WIDGET default bounds [$wb]"
   CW=""; if [ -n "$wb" ]; then read WL WT WR WB <<< "$wb"; CW=$(( (WR - WL) / 4 )); CH=$(( WB - WT )); K=w38; fi
   sec "WG2. Guest"; wshot38 w1-guest dark; wtap38 guest guest
   sec "WG3. Library only (the demo reader)"; w33_signin wg no; go_home 3; sleep 3; wshot38 w2-library dark; wtap38 1 library
