@@ -833,7 +833,7 @@
     <string name="mycard_widget_due_compact">До %1$s · %2$s</string>
     <string name="mycard_widget_due_short">до %1$s · %2$s</string>
     <string name="mycard_widget_due_tiny">до %1$s</string>
-    <string name="mycard_widget_guest">Влез или запази картата си в „Моето“ — после баркодът и сроковете са на едно докосване оттук.</string>
+    <string name="mycard_widget_guest">Влез или запази картата си в „Моето“ и баркодът е на едно докосване.</string>
     <string name="mycard_widget_guest_button">Към „Моето“</string>
     <string name="mycard_widget_guest_short">Добави картата си в „Моето“</string>
     <string name="mycard_widget_label">Моята карта</string>

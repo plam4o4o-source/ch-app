@@ -833,7 +833,7 @@
     <string name="mycard_widget_due_compact">By %1$s · %2$s</string>
     <string name="mycard_widget_due_short">by %1$s · %2$s</string>
     <string name="mycard_widget_due_tiny">by %1$s</string>
-    <string name="mycard_widget_guest">Sign in or save your card in “My library” — then your barcode and due dates are one tap away.</string>
+    <string name="mycard_widget_guest">Sign in or save your card in “My library” to open your barcode in one tap.</string>
     <string name="mycard_widget_guest_button">Add a card</string>
     <string name="mycard_widget_guest_short">Add your card in “My library”</string>
     <string name="mycard_widget_label">My card</string>

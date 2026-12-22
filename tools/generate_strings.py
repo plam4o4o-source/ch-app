@@ -2133,7 +2133,7 @@ _W38_WIDGET = {
 "mycard_widget_locked": ("Сроковете се виждат след отключване", "Unlock to see your due dates"),
 "mycard_widget_locked_short": ("Сроковете са скрити", "Due dates are hidden"),
 "mycard_widget_saved": ("Запазена на телефона", "Saved on this phone"),
-"mycard_widget_guest": ("Влез или запази картата си в „Моето“ — после баркодът и сроковете са на едно докосване оттук.", "Sign in or save your card in “My library” — then your barcode and due dates are one tap away."),
+"mycard_widget_guest": ("Влез или запази картата си в „Моето“ и баркодът е на едно докосване.", "Sign in or save your card in “My library” to open your barcode in one tap."),
 "mycard_widget_guest_short": ("Добави картата си в „Моето“", "Add your card in “My library”"),
 "mycard_widget_guest_button": ("Към „Моето“", "Add a card"),
 "mycard_widget_cd_library": ("Читателска карта. %1$s. Отваря баркода.", "Library card. %1$s. Opens the barcode."),

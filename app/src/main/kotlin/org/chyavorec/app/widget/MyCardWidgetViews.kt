@@ -48,8 +48,16 @@ internal object MyCardWidgetViews {
     /** Докато размерът не е съобщен (под Android 12). */
     private val UnknownSize = SizeF(220f, 80f)
 
-    /** До 16 размера приема RemoteViews (Android 12+). */
-    val Sizes: List<SizeF> = listOf(110f, 140f, 220f, 300f).flatMap { w -> listOf(40f, 80f, 130f, 190f).map { h -> SizeF(w, h) } }
+    /**
+     * До 16 размера приема RemoteViews (Android 12+) — само тези, в които изгледът е различен: 190 dp
+     * сменя нещо само при две карти една под друга, а ред от 40 dp е еднакъв от 220 dp нагоре.
+     */
+    val Sizes: List<SizeF> = listOf(
+        110f to listOf(40f, 60f, 80f, 130f),
+        140f to listOf(40f, 60f, 80f, 130f, 190f),
+        220f to listOf(40f, 60f, 80f, 130f),
+        300f to listOf(60f, 80f, 130f),
+    ).flatMap { (w, heights) -> heights.map { SizeF(w, it) } }
 
     /** Лицето на картата според мястото ѝ. */
     enum class Look {
@@ -203,7 +211,7 @@ internal object MyCardWidgetViews {
         v.background(context, card.background, start = 10, top = 4, end = 10, bottom = 4)
         v.setTextViewText(R.id.widget_card_title, card.action)
         v.setViewVisibility(R.id.widget_card_title, if (height >= 56f) View.VISIBLE else View.GONE)
-        v.setTextViewText(R.id.widget_card_line, if (width < 160f) card.line.short else card.line.compact)
+        v.setTextViewText(R.id.widget_card_line, glued(if (width < 160f) card.line.short else card.line.compact))
         v.textColor(context, R.id.widget_card_line, lineColor(card.line.status))
         return v
     }
@@ -226,14 +234,14 @@ internal object MyCardWidgetViews {
         v.setViewVisibility(R.id.widget_card_headline, if (large) View.VISIBLE else View.GONE)
         v.setViewVisibility(R.id.widget_card_chip, if (large && detail != null) View.VISIBLE else View.GONE)
         if (large) {
-            v.setTextViewText(R.id.widget_card_headline, if (pill || detail != null) line.headline else line.compact)
+            v.setTextViewText(R.id.widget_card_headline, glued(if (pill || detail != null) line.headline else line.compact))
             if (detail == null) return v
             val overdue = line.status == DueStatus.OVERDUE
             v.setTextViewText(R.id.widget_card_chip, detail)
             v.setInt(R.id.widget_card_chip, "setBackgroundResource", if (overdue) R.drawable.widget_card_chip_overdue_bg else R.drawable.widget_card_chip_bg)
             v.textColor(context, R.id.widget_card_chip, chipColor(line.status))
         } else {
-            v.setTextViewText(R.id.widget_card_line, if (pill || (width >= FULL_LINE_WIDTH && detail != null)) line.full else line.compact)
+            v.setTextViewText(R.id.widget_card_line, glued(if (pill || (width >= FULL_LINE_WIDTH && detail != null)) line.full else line.compact))
             v.textColor(context, R.id.widget_card_line, lineColor(line.status))
         }
         return v
@@ -267,6 +275,11 @@ internal object MyCardWidgetViews {
         v.setOnClickPendingIntent(android.R.id.background, WidgetViews.link(context, DeepLinks.MY, CODE_GUEST))
         return v
     }
+
+    /** „15 декември“ и „6 дни“ не се разделят на два реда (неразделим интервал след число). */
+    private fun glued(text: String): String = text.replace(AFTER_NUMBER, "$1\u00A0")
+
+    private val AFTER_NUMBER = Regex("(\\d) (?=\\p{L})")
 
     @ColorRes
     private fun lineColor(status: DueStatus?): Int = when (status) {

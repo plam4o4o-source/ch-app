@@ -177,7 +177,7 @@ class MyCardWidgetTest {
         else -> listOf(this)
     }
 
-    private fun View.texts() = all().filterIsInstance<TextView>().map { it.text.toString() }.filter { it.isNotEmpty() }
+    private fun View.texts() = all().filterIsInstance<TextView>().map { it.text.toString().replace('\u00A0', ' ') }.filter { it.isNotEmpty() }
     private fun View.targets() = all().filter { it.isClickable }
     private fun View.descriptions() = targets().map { it.contentDescription.toString() }
 
@@ -234,6 +234,9 @@ class MyCardWidgetTest {
         assertEquals(listOf("Баркод", "До 28 декември · остават 6 дни", "QR код", "Членска карта"), row.texts())
         // Две в 2×1: само имената и краткият срок.
         assertEquals(listOf("Баркод", "до 28.12", "QR код"), layOut(build(both(), 160f, 90f), 160f, 90f).texts())
+        // И в по-нисък ред (60–78 dp на повечето телефони) срокът остава.
+        assertEquals(listOf("Баркод", "до 28.12", "QR код"), layOut(build(both(), 160f, 70f), 160f, 70f).texts())
+        assertEquals(listOf("Баркод", "до 28.12 · 6 дни"), layOut(build(reader(), 160f, 70f), 160f, 70f).texts())
         // Една в 4×1: името, хапчето и целият надпис; в 4×2 остатъкът е в етикет.
         assertEquals(listOf("Читателска карта", "Баркод", "Връщане до 28 декември · остават 6 дни"), layOut(build(reader(), 340f, 90f), 340f, 90f).texts())
         assertEquals(listOf("Читателска карта", "Баркод", "Връщане до 28 декември", "остават 6 дни"), layOut(build(reader(), 340f, 180f), 340f, 180f).texts())
