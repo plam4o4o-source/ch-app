@@ -1,15 +1,15 @@
-REC an-ai-steps (emu): FRAMES: 115 recorded frames (0.00–7.25 s) → 219 frames at 30 fps
-MOTION ai-steps: motion +0.07 … +6.83 s after the tap (6.77 s, 29 changed frames of 219; largest change 18.9 % of the screen; CONFETTI-LIKE (5 frames with ≥ 12 scattered cells, max 116)); picks [('25', '+1.73s'), ('mid', '+3.43s'), ('75', '+5.13s'), ('end', '+6.97s')]
+REC an-ai-steps (emu): FRAMES: 113 recorded frames (0.00–7.27 s) → 219 frames at 30 fps
+MOTION ai-steps: motion +0.00 … +6.80 s after the tap (6.80 s, 27 changed frames of 219; largest change 21.0 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 110)); picks [('25', '+1.70s'), ('mid', '+3.40s'), ('75', '+5.10s'), ('end', '+6.97s')]
 MOTION on: Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
-REC an-ai-steps-anim0 (emu): FRAMES: 144 recorded frames (0.00–7.26 s) → 219 frames at 30 fps
-MOTION ai-steps-anim0: motion +0.07 … +6.67 s after the tap (6.60 s, 19 changed frames of 219; largest change 18.9 % of the screen; no scattered motion (3 frames with ≥ 12 cells, max 116)); picks [('25', '+1.70s'), ('mid', '+3.37s'), ('75', '+5.00s'), ('end', '+6.97s')]
+REC an-ai-steps-anim0 (emu): FRAMES: 146 recorded frames (0.00–7.21 s) → 217 frames at 30 fps
+MOTION ai-steps-anim0: motion +0.37 … +6.80 s after the tap (6.43 s, 17 changed frames of 217; largest change 21.0 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 113)); picks [('25', '+1.97s'), ('mid', '+3.57s'), ('75', '+5.17s'), ('end', '+6.90s')]
 MOTION off (animator 0): Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
 ROT during: step []
 ROT after: POSTs 3 → 4 (expected +1); answer Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
 LEAVE+RETURN: POSTs 4 → 5; answer Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
 DRAFT after rotation: text="Недовършен въпрос за"
 DRAFT after leaving and coming back: text="Недовършен въпрос за"
-NEW CONVERSATION during a request: question bubble 0; late answer SHOWN (should not); greeting no; POSTs 5 → 6
+NEW CONVERSATION during a request: question bubble 0; late answer no; greeting shown; POSTs 5 → 6
 HOME+RETURN: on ЯВОРА yes; answer Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може; POSTs 6 → 7
 KEYBOARD: shown mInputShown=true; field [42 1346 1038 1496]; IME window [frame=[0,128][1080,2400] ]; last answer on screen yes
 YAVORA SAFETY motion: requests answered inside the app: 10 (POST ask 7, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0

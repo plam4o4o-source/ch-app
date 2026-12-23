@@ -1,28 +1,29 @@
-app pids seen: ['13428']
+app pids seen: ['13145']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
 == Skipped: 1
-   skipped-frames events=1 max=71 total=71
-   12-23 14:45:17.735 13428 13428 I Choreographer: Skipped 71 frames!  The application may be doing too much work on its main thread.
-== Davey: 4
-   davey events=4 max=1076ms median=778ms
-   12-23 14:45:18.700 13428 13437 I HWUI    : Davey! duration=750ms; Flags=1, FrameTimelineVsyncId=88172, IntendedVsync=1266272788894, Vsync=1266606122214, InputEventId=0, HandleInputStart=1266620282171, AnimationStart=1266620283012, PerformTr
-   12-23 14:45:19.091 13428 13478 I HWUI    : Davey! duration=797ms; Flags=0, FrameTimelineVsyncId=88295, IntendedVsync=1266689455544, Vsync=1266989455532, InputEventId=0, HandleInputStart=1266990653627, AnimationStart=1266990654077, PerformTr
-   12-23 14:45:19.915 13428 13478 I HWUI    : Davey! duration=1076ms; Flags=0, FrameTimelineVsyncId=88479, IntendedVsync=1267089455528, Vsync=1267522788844, InputEventId=0, HandleInputStart=1267536633616, AnimationStart=1267536634107, PerformT
-   12-23 14:45:20.119 13428 13478 I HWUI    : Davey! duration=760ms; Flags=0, FrameTimelineVsyncId=88609, IntendedVsync=1267539455510, Vsync=1267956122160, InputEventId=0, HandleInputStart=1267969091129, AnimationStart=1267969091870, PerformTr
+   skipped-frames events=1 max=42 total=42
+   12-23 15:27:44.407 13145 13145 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+== Davey: 5
+   davey events=5 max=949ms median=898ms
+   12-23 15:27:41.942 13145 13188 I HWUI    : Davey! duration=713ms; Flags=0, FrameTimelineVsyncId=80346, IntendedVsync=1219705629176, Vsync=1219955629166, InputEventId=0, HandleInputStart=1219962473929, AnimationStart=1219962474640, PerformTr
+   12-23 15:27:42.722 13145 13188 I HWUI    : Davey! duration=842ms; Flags=0, FrameTimelineVsyncId=80388, IntendedVsync=1219988962498, Vsync=1220322295818, InputEventId=0, HandleInputStart=1220330504929, AnimationStart=1220330505109, PerformTr
+   12-23 15:27:44.193 13145 13154 I HWUI    : Davey! duration=898ms; Flags=0, FrameTimelineVsyncId=80602, IntendedVsync=1221572295768, Vsync=1221688962430, InputEventId=0, HandleInputStart=1221702242979, AnimationStart=1221702243540, PerformTr
+   12-23 15:27:44.562 13145 13154 I HWUI    : Davey! duration=949ms; Flags=0, FrameTimelineVsyncId=80619, IntendedVsync=1221705629096, Vsync=1221838962424, InputEventId=0, HandleInputStart=1221842547362, AnimationStart=1221842547662, PerformTr
+   12-23 15:27:44.864 13145 13154 I HWUI    : Davey! duration=944ms; Flags=0, FrameTimelineVsyncId=80688, IntendedVsync=1222188962410, Vsync=1222888962382, InputEventId=0, HandleInputStart=1222906852633, AnimationStart=1222906853173, PerformTr
 == NativeLink: 1
-   12-23 14:45:27.234 13428 13537 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-23 15:27:50.196 13145 13252 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-23 14:25:45.512  4270  4270 I PERFCHECK: w30c
-   12-23 14:26:36.376  5157  5157 I PERFCHECK: section: W. First launch and warm-up
-   12-23 14:27:10.703  5726  5726 I PERFCHECK: section: A1. Consent: the box empty → the error; decline; accept
-   12-23 14:28:50.737  6609  6609 I PERFCHECK: section: A2. Auto-ask afterwards; the switch „BgGPT се включва сам“
-   12-23 14:30:22.509  7275  7275 I PERFCHECK: section: A2b. Withdrawal in Settings consent valid now → the next BgGPT question asks for consent again
-   12-23 14:32:30.374  8175  8175 I PERFCHECK: section: A3. A phone number in the question — nothing may be sent
-   12-23 14:33:01.003  8372  8372 I PERFCHECK: section: A4. The reply kinds flag files: wiki, not found, not found + article, 429, cut stream, ready=false
-   12-23 14:37:37.142 10351 10351 I PERFCHECK: section: A5. The report: sent; 404 → the e-mail offer; offline
-   12-23 14:40:41.533 11646 11646 I PERFCHECK: section: A6. terms:true → consent again → no loop
-   12-23 14:42:02.067 12106 12106 I PERFCHECK: section: A8. Dark: the AI shots
-   12-23 14:45:09.969 13400 13400 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-23 14:45:15.624 13419 13419 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-23 15:08:52.627  4244  4244 I PERFCHECK: w30c
+   12-23 15:09:42.371  5031  5031 I PERFCHECK: section: W. First launch and warm-up
+   12-23 15:10:14.347  5522  5522 I PERFCHECK: section: A1. Consent: the box empty → the error; decline; accept
+   12-23 15:12:04.997  6516  6516 I PERFCHECK: section: A2. Auto-ask afterwards; the switch „BgGPT се включва сам“
+   12-23 15:12:54.527  6892  6892 I PERFCHECK: section: A2b. Withdrawal in Settings consent valid now → the next BgGPT question asks for consent again
+   12-23 15:14:52.641  7774  7774 I PERFCHECK: section: A3. A phone number in the question — nothing may be sent
+   12-23 15:15:23.062  7995  7995 I PERFCHECK: section: A4. The reply kinds flag files: wiki, not found, not found + article, 429, cut stream, ready=false
+   12-23 15:20:02.223 10018 10018 I PERFCHECK: section: A5. The report: sent; 404 → the e-mail offer; offline
+   12-23 15:23:07.597 11348 11348 I PERFCHECK: section: A6. terms:true → consent again → no loop
+   12-23 15:24:28.073 11811 11811 I PERFCHECK: section: A8. Dark: the AI shots
+   12-23 15:27:34.127 13098 13098 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 15:27:39.208 13135 13135 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
