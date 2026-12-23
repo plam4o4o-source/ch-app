@@ -3,4 +3,7 @@
 # w39a_36x consent / auto / switch / withdrawal / terms / phone number / reply kinds / report (+ owner AI shots light, dark)
 # w39m_36x motion, rotation, leaving, „Нов разговор“, Home, keyboard · w39o_36x / w39o_26 offline, font 2.0, short pass
 # w39t_36x tablet both orientations · w39c_36x cold start against 1.2.58
-w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x
+# run 1 (51344813341): w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x
+# run 2: „Попитай BgGPT“ is found anywhere on the page (run 1: below the fold — the consent / motion / short-pass AI
+# steps did not happen), the Settings withdrawal while the consent is valid, the personal notice via the offer
+w39a_36x w39m_36x w39o_26
