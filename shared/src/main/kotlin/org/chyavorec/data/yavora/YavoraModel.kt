@@ -70,7 +70,10 @@ sealed interface YavoraLocalAnswer {
     /** Готов отговор от сайта, дословно и с източник. */
     data class Quick(val answer: QuickAnswer, override val offer: YavoraAiOffer) : YavoraLocalAnswer
 
-    /** Проявите за период; [events] е празен — няма обявени, а [upcoming] са най-близките предстоящи. */
+    /**
+     * Проявите за период: [events] са първите няколко от общо [total]; празен — няма обявени, а [upcoming] са
+     * най-близките предстоящи. Период отпреди днес — календарът за следващата година още не е публикуван.
+     */
     data class Events(
         val period: YavoraPeriod,
         val events: List<Event>,
@@ -82,7 +85,7 @@ sealed interface YavoraLocalAnswer {
     /** „Кога е Никулден?“ — една проява от календара. */
     data class When(val event: Event, override val offer: YavoraAiOffer) : YavoraLocalAnswer
 
-    /** Книги от каталога по вид („детски книги“, „налични от Вазов“). */
+    /** Книги от каталога по вид („детски книги“, „налични от Вазов“): [books] са първите от [titles] заглавия с [copies] екземпляра. */
     data class Books(
         val filter: YavoraBookFilter,
         val books: List<CatalogBook>,
@@ -115,7 +118,13 @@ data class YavoraPeriod(val label: String, val from: java.time.LocalDate, val to
 
 enum class YavoraBookKind { ALL, CHILDREN, LOCAL_HISTORY, REFERENCE, NEWEST }
 
-data class YavoraBookFilter(val kind: YavoraBookKind, val onlyAvailable: Boolean = false, val author: String? = null)
+/** [newest] — подредени от най-новите („нови детски книги“); при [YavoraBookKind.NEWEST] е винаги `true`. */
+data class YavoraBookFilter(
+    val kind: YavoraBookKind,
+    val onlyAvailable: Boolean = false,
+    val author: String? = null,
+    val newest: Boolean = kind == YavoraBookKind.NEWEST,
+)
 
 /**
  * BgGPT през сървъра на читалището. Приложението не знае никакъв ключ и не говори направо с модела.
@@ -170,9 +179,14 @@ object YavoraRules {
     private val EMAIL = Regex("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")
     private val TEN_DIGITS = Regex("(^|\\D)\\d{10}(?!\\d)")
     private val PHONE = Regex("(\\+|00)\\s?359[\\s\\d/().-]{7,}|(^|\\D)0\\d([\\s/().-]?\\d){7,8}(?!\\d)")
-    private val IBAN = Regex("\\bBG\\d{2}\\s?[A-Z]{4}", RegexOption.IGNORE_CASE)
+    private val IBAN = Regex("(^|[^A-Za-z0-9_])BG\\d{2}\\s?[A-Z]{4}", RegexOption.IGNORE_CASE)
 
-    /** Имейл, ЕГН (10 цифри), телефон или IBAN — същите правила като `personal()` в `api/javora.js`. */
-    fun isPersonal(text: String): Boolean =
-        EMAIL.containsMatchIn(text) || TEN_DIGITS.containsMatchIn(text) || PHONE.containsMatchIn(text) || IBAN.containsMatchIn(text)
+    /**
+     * Имейл, ЕГН (10 цифри), телефон или IBAN — същите правила като `personal()` в `api/javora.js`.
+     * Интервалите първо стават обикновени („0888\u00A0123 456“ също е телефон — и на JVM, и на Android).
+     */
+    fun isPersonal(text: String): Boolean {
+        val s = YavoraText.question(text)
+        return EMAIL.containsMatchIn(s) || TEN_DIGITS.containsMatchIn(s) || PHONE.containsMatchIn(s) || IBAN.containsMatchIn(s)
+    }
 }
