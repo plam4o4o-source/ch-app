@@ -191,6 +191,7 @@ internal fun YavoraContent(
             val list = rememberLazyListState()
             val rows = remember(ui) { rowsOf(ui) }
             KeepLastInView(ui, rows, list)
+            KeepEndWhenShorter(list)
             LazyColumn(
                 Modifier.weight(1f).fillMaxWidth().testTag(YAVORA_LIST_TAG), state = list,
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
@@ -248,6 +249,24 @@ private fun KeepLastInView(ui: YavoraUi, rows: List<YavoraRow>, list: LazyListSt
         val end = ui.step != null || last is YavoraMessage.Ai || (ui.panel != null && ui.panel !is YavoraPanel.Offer)
         val target = if (end) rows.lastIndex else rows.indexOfLast { (it as? YavoraRow.Message)?.message is YavoraMessage.Question }.coerceAtLeast(0)
         if (first || reduced) list.scrollToItem(target) else list.animateScrollToItem(target)
+    }
+}
+
+/**
+ * Клавиатурата скъсява списъка отдолу: ако краят на разговора се е виждал, остава видим над полето.
+ * Прочетеното по-нагоре не се мести.
+ */
+@Composable
+internal fun KeepEndWhenShorter(list: LazyListState) {
+    LaunchedEffect(list) {
+        var height = 0
+        var atEnd = false
+        snapshotFlow { list.layoutInfo.viewportSize.height to list.canScrollForward }.collect { (now, forward) ->
+            val shorter = height - now
+            // Без прекъсваема анимация: докосване по това време не спира следенето.
+            if (shorter > 0 && atEnd) list.dispatchRawDelta(shorter.toFloat()) else atEnd = !forward
+            height = now
+        }
     }
 }
 

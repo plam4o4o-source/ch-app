@@ -2226,6 +2226,7 @@ _W39_YAVORA = {
 "yavora_books_author": ("от „%1$s“", "by “%1$s”"),
 "yavora_books_none": ("%1$s — в каталога не открих такива.", "%1$s — I found none in the catalogue."),
 "yavora_books_found": ("%1$s в каталога: %2$s, %3$s, от тях %4$s.", "%1$s in the catalogue: %2$s, %3$s, of which %4$s."),
+"yavora_books_found_only": ("%1$s в каталога: %2$s, %3$s.", "%1$s in the catalogue: %2$s, %3$s."),
 "yavora_books_catalog": ("Електронен каталог", "Library catalogue"),
 "yavora_near": ("Най-близкото до въпроса, което намерих на сайта:", "The closest to your question that I found on the website:"),
 "yavora_results": ("Намерих %1$s за „%2$s“. Най-близко до въпроса:", "I found %1$s for “%2$s”. The closest matches:"),

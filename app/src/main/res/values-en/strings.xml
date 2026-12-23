@@ -1576,6 +1576,7 @@
     <string name="yavora_books_catalog">Library catalogue</string>
     <string name="yavora_books_children">Children’s books</string>
     <string name="yavora_books_found">%1$s in the catalogue: %2$s, %3$s, of which %4$s.</string>
+    <string name="yavora_books_found_only">%1$s in the catalogue: %2$s, %3$s.</string>
     <string name="yavora_books_local">Local history books</string>
     <string name="yavora_books_newest">Latest arrivals</string>
     <string name="yavora_books_none">%1$s — I found none in the catalogue.</string>

@@ -208,13 +208,12 @@ private fun BooksAnswer(a: YavoraLocalAnswer.Books, links: YavoraLinks, fresh: B
     if (a.books.isEmpty()) {
         Said(stringResource(R.string.yavora_books_none, kind), fresh)
     } else {
+        val titles = pluralStringResource(R.plurals.yavora_titles, a.titles, a.titles)
+        val copies = pluralStringResource(R.plurals.book_copies, a.copies, a.copies)
         Said(
-            stringResource(
-                R.string.yavora_books_found, kind,
-                pluralStringResource(R.plurals.yavora_titles, a.titles, a.titles),
-                pluralStringResource(R.plurals.book_copies, a.copies, a.copies),
-                pluralStringResource(R.plurals.yavora_available, a.available, a.available),
-            ),
+            // „Само наличните“ — „400 екземпляра, от тях 400 налични“ не казва нищо повече.
+            if (a.filter.onlyAvailable && a.available == a.copies) stringResource(R.string.yavora_books_found_only, kind, titles, copies)
+            else stringResource(R.string.yavora_books_found, kind, titles, copies, pluralStringResource(R.plurals.yavora_available, a.available, a.available)),
             fresh,
         )
         BookRows(a.books, links)

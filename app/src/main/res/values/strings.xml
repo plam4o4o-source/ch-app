@@ -1576,6 +1576,7 @@
     <string name="yavora_books_catalog">Електронен каталог</string>
     <string name="yavora_books_children">Детски книги</string>
     <string name="yavora_books_found">%1$s в каталога: %2$s, %3$s, от тях %4$s.</string>
+    <string name="yavora_books_found_only">%1$s в каталога: %2$s, %3$s.</string>
     <string name="yavora_books_local">Краеведски книги</string>
     <string name="yavora_books_newest">Най-новите постъпления</string>
     <string name="yavora_books_none">%1$s — в каталога не открих такива.</string>

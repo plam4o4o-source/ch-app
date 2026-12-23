@@ -144,6 +144,8 @@ class W39YavoraScreenshotTest {
                 YavoraPeriod("през февруари", LocalDate.of(2027, 2, 1), LocalDate.of(2027, 2, 28)), emptyList(), 0, listOf(christmas), YavoraAiOffer.SMALL,
             ),
             "детски книги" to YavoraLocalAnswer.Books(YavoraBookFilter(YavoraBookKind.CHILDREN), books, 214, 260, 231, YavoraAiOffer.NONE),
+            "само наличните детски книги" to
+                YavoraLocalAnswer.Books(YavoraBookFilter(YavoraBookKind.CHILDREN, onlyAvailable = true), books.take(2), 95, 400, 400, YavoraAiOffer.NONE),
             "Кой ръководи клуба за народни танци?" to YavoraLocalAnswer.Near(
                 listOf(
                     YavoraNear(
@@ -666,6 +668,11 @@ class W39YavoraScreenshotTest {
         local("детски книги", "Детски книги в каталога: 214 заглавия, 260 екземпляра, от тях 231 налични.", "w39-yavora-30-books")
         tap("Ян Бибиян")
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(YAVORA_LIST_TAG)).fetchSemanticsNodes().isEmpty() }
+    }
+
+    @Test fun onlyAvailableBooksDoNotRepeatTheCount() {
+        local("само наличните детски книги", "Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра.", "w39-yavora-30b-books-available")
+        assertFalse(shown("от тях"))
     }
 
     /** „Покажи всички“ при книги по вид — каталогът със същия отдел. */
