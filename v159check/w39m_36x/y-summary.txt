@@ -1,10 +1,10 @@
-REC an-ai-steps (emu): FRAMES: 113 recorded frames (0.00–7.27 s) → 219 frames at 30 fps
-MOTION ai-steps: motion +0.00 … +6.80 s after the tap (6.80 s, 27 changed frames of 219; largest change 21.0 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 110)); picks [('25', '+1.70s'), ('mid', '+3.40s'), ('75', '+5.10s'), ('end', '+6.97s')]
+REC an-ai-steps (emu): FRAMES: 96 recorded frames (0.00–7.36 s) → 222 frames at 30 fps
+MOTION ai-steps: motion +0.20 … +6.83 s after the tap (6.63 s, 25 changed frames of 222; largest change 21.0 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 114)); picks [('25', '+1.83s'), ('mid', '+3.50s'), ('75', '+5.17s'), ('end', '+7.07s')]
 MOTION on: Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
-REC an-ai-steps-anim0 (emu): FRAMES: 146 recorded frames (0.00–7.21 s) → 217 frames at 30 fps
-MOTION ai-steps-anim0: motion +0.37 … +6.80 s after the tap (6.43 s, 17 changed frames of 217; largest change 21.0 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 113)); picks [('25', '+1.97s'), ('mid', '+3.57s'), ('75', '+5.17s'), ('end', '+6.90s')]
+REC an-ai-steps-anim0 (emu): FRAMES: 119 recorded frames (0.00–7.29 s) → 220 frames at 30 fps
+MOTION ai-steps-anim0: motion +0.03 … +6.57 s after the tap (6.53 s, 16 changed frames of 220; largest change 21.0 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 114)); picks [('25', '+1.63s'), ('mid', '+3.30s'), ('75', '+4.93s'), ('end', '+6.97s')]
 MOTION off (animator 0): Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
-ROT during: step []
+ROT during: step [] (1 BgGPT answer cards on the screen)
 ROT after: POSTs 3 → 4 (expected +1); answer Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
 LEAVE+RETURN: POSTs 4 → 5; answer Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
 DRAFT after rotation: text="Недовършен въпрос за"

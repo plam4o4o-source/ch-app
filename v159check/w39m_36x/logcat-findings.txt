@@ -1,34 +1,40 @@
-app pids seen: ['7663']
+app pids seen: ['7869']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 3
-   skipped-frames events=3 max=39 total=107
-   12-23 15:24:27.753  7663  7663 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
-   12-23 15:24:30.111  7663  7663 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-   12-23 15:24:31.677  7663  7663 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
-== Davey: 9
-   davey events=9 max=1138ms median=859ms
-   12-23 15:24:29.711  7663  7703 I HWUI    : Davey! duration=859ms; Flags=0, FrameTimelineVsyncId=38448, IntendedVsync=511381413464, Vsync=511564746790, InputEventId=0, HandleInputStart=511580677823, AnimationStart=511580678054, PerformTraver
-   12-23 15:24:30.136  7663  7672 I HWUI    : Davey! duration=822ms; Flags=0, FrameTimelineVsyncId=38499, IntendedVsync=511581413456, Vsync=511798080114, InputEventId=0, HandleInputStart=511823445213, AnimationStart=511823446064, PerformTraver
-   12-23 15:24:30.557  7663  7703 I HWUI    : Davey! duration=812ms; Flags=0, FrameTimelineVsyncId=38666, IntendedVsync=512098080102, Vsync=512631413414, InputEventId=0, HandleInputStart=512645540606, AnimationStart=512645541167, PerformTraver
-   12-23 15:24:31.671  7663  7672 I HWUI    : Davey! duration=951ms; Flags=0, FrameTimelineVsyncId=38969, IntendedVsync=512714746744, Vsync=512914746736, InputEventId=0, HandleInputStart=512930283470, AnimationStart=512930283741, PerformTraver
-   12-23 15:24:31.742  7663  7703 I HWUI    : Davey! duration=859ms; Flags=0, FrameTimelineVsyncId=39050, IntendedVsync=512931413402, Vsync=513148080060, InputEventId=0, HandleInputStart=513156678010, AnimationStart=513156678241, PerformTraver
-   12-23 15:24:32.231  7663  7672 I HWUI    : Davey! duration=942ms; Flags=0, FrameTimelineVsyncId=39186, IntendedVsync=513164746726, Vsync=513581413376, InputEventId=0, HandleInputStart=513592072999, AnimationStart=513592073480, PerformTraver
-   12-23 15:24:32.388  7663  7672 I HWUI    : Davey! duration=1138ms; Flags=0, FrameTimelineVsyncId=39372, IntendedVsync=513598080042, Vsync=514198080018, InputEventId=0, HandleInputStart=514228551716, AnimationStart=514228552818, PerformTrave
-   12-23 15:24:36.410  7663  7720 I HWUI    : Davey! duration=759ms; Flags=0, FrameTimelineVsyncId=41316, IntendedVsync=518164746526, Vsync=518598079842, InputEventId=0, HandleInputStart=518598840412, AnimationStart=518598841804, PerformTraver
-   12-23 15:25:04.868  7663  7716 I HWUI    : Davey! duration=713ms; Flags=0, FrameTimelineVsyncId=44121, IntendedVsync=546614745388, Vsync=546981412040, InputEventId=0, HandleInputStart=546988732593, AnimationStart=546988733284, PerformTraver
+== Skipped: 6
+   skipped-frames events=6 max=70 total=268
+   12-23 16:03:45.365  7869  7869 I Choreographer: Skipped 70 frames!  The application may be doing too much work on its main thread.
+   12-23 16:03:47.875  7869  7869 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-23 16:03:48.634  7869  7869 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-23 16:03:52.382  7869  7869 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-23 16:03:54.565  7869  7869 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-23 16:03:57.580  7869  7869 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 23
+   davey events=23 max=1676ms median=846ms
+   12-23 16:03:44.608  7869  7880 I HWUI    : Davey! duration=712ms; Flags=1, FrameTimelineVsyncId=46878, IntendedVsync=584386675889, Vsync=584386675889, InputEventId=0, HandleInputStart=584397036608, AnimationStart=584397036858, PerformTraver
+   12-23 16:03:45.344  7869  7880 I HWUI    : Davey! duration=1196ms; Flags=0, FrameTimelineVsyncId=46887, IntendedVsync=584820009205, Vsync=584820009205, InputEventId=0, HandleInputStart=584826145685, AnimationStart=584826146056, PerformTrave
+   12-23 16:03:46.095  7869  7935 I HWUI    : Davey! duration=1101ms; Flags=0, FrameTimelineVsyncId=46902, IntendedVsync=584836675871, Vsync=584886675869, InputEventId=0, HandleInputStart=584887352199, AnimationStart=584887352529, PerformTrave
+   12-23 16:03:46.428  7869  7935 I HWUI    : Davey! duration=1676ms; Flags=0, FrameTimelineVsyncId=46917, IntendedVsync=584903342535, Vsync=586070009155, InputEventId=0, HandleInputStart=586085188162, AnimationStart=586085188843, PerformTrave
+   12-23 16:03:46.577  7869  7935 I HWUI    : Davey! duration=918ms; Flags=0, FrameTimelineVsyncId=46959, IntendedVsync=586086675821, Vsync=586570009135, InputEventId=0, HandleInputStart=586586509783, AnimationStart=586586510525, PerformTraver
+   12-23 16:03:47.787  7869  7879 I HWUI    : Davey! duration=1160ms; Flags=0, FrameTimelineVsyncId=47091, IntendedVsync=587136675779, Vsync=587303342439, InputEventId=0, HandleInputStart=587306747188, AnimationStart=587306747669, PerformTrave
+   12-23 16:03:48.488  7869  7879 I HWUI    : Davey! duration=1539ms; Flags=0, FrameTimelineVsyncId=47107, IntendedVsync=587320009105, Vsync=587420009101, InputEventId=0, HandleInputStart=587434532607, AnimationStart=587434533159, PerformTrave
+   12-23 16:03:48.837  7869  7935 I HWUI    : Davey! duration=1234ms; Flags=0, FrameTimelineVsyncId=47123, IntendedVsync=587436675767, Vsync=587753342421, InputEventId=0, HandleInputStart=587765878386, AnimationStart=587765878856, PerformTrave
+   12-23 16:03:49.066  7869  7879 I HWUI    : Davey! duration=1277ms; Flags=0, FrameTimelineVsyncId=47154, IntendedVsync=587770009087, Vsync=588586675721, InputEventId=0, HandleInputStart=588599215021, AnimationStart=588599215553, PerformTrave
+   12-23 16:03:52.951  7869  7879 I HWUI    : Davey! duration=1180ms; Flags=0, FrameTimelineVsyncId=47411, IntendedVsync=592403342235, Vsync=593086675541, InputEventId=0, HandleInputStart=593105400443, AnimationStart=593105401575, PerformTrave
+   12-23 16:03:53.230  7869  7935 I HWUI    : Davey! duration=807ms; Flags=0, FrameTimelineVsyncId=47463, IntendedVsync=593120008873, Vsync=593370008863, InputEventId=0, HandleInputStart=593404308578, AnimationStart=593404309289, PerformTraver
+   12-23 16:03:53.680  7869  7879 I HWUI    : Davey! duration=729ms; Flags=0, FrameTimelineVsyncId=47552, IntendedVsync=593420008861, Vsync=593470008859, InputEventId=0, HandleInputStart=593471453180, AnimationStart=593471453812, PerformTraver
 == NativeLink: 1
-   12-23 15:24:39.113  7663  7792 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-23 16:03:56.255  7869  7995 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-23 15:17:39.618  4258  4258 I PERFCHECK: w30c
-   12-23 15:18:33.088  5038  5038 I PERFCHECK: section: W. First launch and warm-up
-   12-23 15:20:04.058  6053  6053 I PERFCHECK: section: M1. Steps, diamonds, words: a recording animations on and the same with animator scale 0
-   12-23 15:21:10.014  6349  6349 I PERFCHECK: section: M2. Rotation during a request asked once?
-   12-23 15:21:45.610  6641  6641 I PERFCHECK: section: M3. Leaving ЯВОРА and coming back during a request
-   12-23 15:22:28.363  6916  6916 I PERFCHECK: section: M4. An unfinished question: rotation, leaving and coming back
-   12-23 15:23:07.933  7153  7153 I PERFCHECK: section: M5. „Нов разговор“ during a request: no late answer
-   12-23 15:23:37.549  7298  7298 I PERFCHECK: section: M6. Home during a request, then back
-   12-23 15:24:06.999  7453  7453 I PERFCHECK: section: M7. The keyboard open: the field and the last answer visible
-   12-23 15:24:22.361  7640  7640 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-23 15:24:26.372  7654  7654 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-23 15:55:54.589  3839  3839 I PERFCHECK: w30c
+   12-23 15:57:07.826  4949  4949 I PERFCHECK: section: W. First launch and warm-up
+   12-23 15:58:53.764  6249  6249 I PERFCHECK: section: M1. Steps, diamonds, words: a recording animations on and the same with animator scale 0
+   12-23 16:00:14.556  6606  6606 I PERFCHECK: section: M2. Rotation during a request asked once?
+   12-23 16:00:55.226  6878  6878 I PERFCHECK: section: M3. Leaving ЯВОРА and coming back during a request
+   12-23 16:01:38.620  7150  7150 I PERFCHECK: section: M4. An unfinished question: rotation, leaving and coming back
+   12-23 16:02:19.041  7379  7379 I PERFCHECK: section: M5. „Нов разговор“ during a request: no late answer
+   12-23 16:02:48.151  7527  7527 I PERFCHECK: section: M6. Home during a request, then back
+   12-23 16:03:18.721  7672  7672 I PERFCHECK: section: M7. The keyboard open: the field and the last answer visible
+   12-23 16:03:36.127  7846  7846 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 16:03:40.512  7860  7860 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

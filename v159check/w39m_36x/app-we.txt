@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4445', '7663']): 190 in 41 groups
-      48  W/Codec2Client: query -- param skipped: index = #.
-      36  W/ColorUtils: expected specified color aspects (#:#:#:#)
+APP W/E lines (pids ['4058', '7869']): 228 in 47 groups
+      60  W/Codec2Client: query -- param skipped: index = #.
+      46  W/ColorUtils: expected specified color aspects (#:#:#:#)
       16  W/HWUI: Image decoding logging dropped!
-      12  E/MediaCodec: Media Quality Service not found.
-      12  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-       7  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
-       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      16  E/MediaCodec: Media Quality Service not found.
+      16  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      11  E/yavorec.app.dev: Failed to query component interface for required system resources: #
        5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
        4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        2  W/HWUI: Unknown dataspace #
-       2  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
        1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       1  W/yavorec.app.dev: Verification of void androidx.compose.material#.Typography.<init>(androidx.compose.ui.text.TextStyle, androidx
-       1  W/yavorec.app.dev: Verification of void androidx.sqlite.db.SupportSQLiteOpenHelper$Callback.onCorruption(androidx.sqlite.db.Suppo
-       1  W/yavorec.app.dev: Verification of boolean androidx.datastore.preferences.protobuf.FieldType.isPacked() took #.#ms (#.# bytecodes
-       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Http#Writer.goAway(int, okhttp#.internal.http#.ErrorCode, byte[]) 
-       1  W/yavorec.app.dev: Verification of void androidx.datastore.preferences.protobuf.ExtensionRegistryLite.add(androidx.datastore.pref
+       1  W/yavorec.app.dev: Verification of okhttp#.internal.connection.RealConnection okhttp#.internal.connection.RealConnectionPool.call
+       1  W/yavorec.app.dev: Verification of void androidx.core.graphics.TypefaceCompat.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena a
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.data.local.SettingsStore$special$$inlined$map$#$#.emit(java
+       1  W/yavorec.app.dev: Verification of short kotlin.ULong.mod-xj#QHRw(long, short) took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.data.local.RoomCatalogIndexStore.byAuthor(java.lang.String,
+       1  W/yavorec.app.dev: Verification of java.lang.CharSequence org.chyavorec.data.site.HtmlContentExtractor.$r#$lambda$qSzcF#RNd#uvbr#
+       1  W/yavorec.app.dev: Verification of org.chyavorec.domain.model.Event org.chyavorec.domain.model.Event$$serializer.deserialize(kotl
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.compose.material#.ripple.RippleNode$onAttach$#$#.emit(androidx.compo
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Http#Reader.<init>(okio.BufferedSource, boolean) took #.#ms (#.# b
+       1  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.room.TriggerBasedInvalidationTracker$notifyInvalidation$#$invalidate
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=db#a#ea#-#e-#e#-#b#-#b#cdbae#, generation=#)
        1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#af#-ae#-#f#-b#e-#d#, generation=#)
-       1  W/yavorec.app.dev: Verification of void org.jsoup.internal.StringUtil.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
-       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at void okhttp#.internal.http#.Http#Writer.flush()(Ht
-       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okhttp#.internal.cache.DiskLruCache$Editor okhttp#
-       1  W/yavorec.app.dev: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.XmlTreeBuilder.initialiseParse(java.io.Reader, java.lang.String, org.jso
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.jsoup.nodes.Attributes.userData(java.lang.String) took #.#ms (#.# bytecod
        1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#fe#c#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#f
+       1  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
        1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
        1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
        1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#e#-bcb#-#c#-a#c#-#e#c#a#cfbe, generation=#)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#a#fd#a
-       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)

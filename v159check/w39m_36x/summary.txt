@@ -13,7 +13,7 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 5467 ms
+first-install catalogue results after 8710 ms
 YFLAGS []: 
 OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
 IME now: org.pc.helper/.Ime
@@ -21,15 +21,15 @@ ANSWER m-offer [Кога е роден Васил Левски?]: Най-бли�
 M0 consent accepted: POSTs 1
 ## M1. Steps, diamonds, words: a recording (animations on) and the same with animator scale 0
 IME now: org.pc.helper/.Ime
-REC an-ai-steps (emu): FRAMES: 113 recorded frames (0.00–7.27 s) → 219 frames at 30 fps
-MOTION ai-steps: motion +0.00 … +6.80 s after the tap (6.80 s, 27 changed frames of 219; largest change 21.0 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 110)); picks [('25', '+1.70s'), ('mid', '+3.40s'), ('75', '+5.10s'), ('end', '+6.97s')]
+REC an-ai-steps (emu): FRAMES: 96 recorded frames (0.00–7.36 s) → 222 frames at 30 fps
+MOTION ai-steps: motion +0.20 … +6.83 s after the tap (6.63 s, 25 changed frames of 222; largest change 21.0 % of the screen; CONFETTI-LIKE (6 frames with ≥ 12 scattered cells, max 114)); picks [('25', '+1.83s'), ('mid', '+3.50s'), ('75', '+5.17s'), ('end', '+7.07s')]
 MOTION on: Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
-REC an-ai-steps-anim0 (emu): FRAMES: 146 recorded frames (0.00–7.21 s) → 217 frames at 30 fps
-MOTION ai-steps-anim0: motion +0.37 … +6.80 s after the tap (6.43 s, 17 changed frames of 217; largest change 21.0 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 113)); picks [('25', '+1.97s'), ('mid', '+3.57s'), ('75', '+5.17s'), ('end', '+6.90s')]
+REC an-ai-steps-anim0 (emu): FRAMES: 119 recorded frames (0.00–7.29 s) → 220 frames at 30 fps
+MOTION ai-steps-anim0: motion +0.03 … +6.57 s after the tap (6.53 s, 16 changed frames of 220; largest change 21.0 % of the screen; CONFETTI-LIKE (4 frames with ≥ 12 scattered cells, max 114)); picks [('25', '+1.63s'), ('mid', '+3.30s'), ('75', '+4.93s'), ('end', '+6.97s')]
 MOTION off (animator 0): Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
 ## M2. Rotation during a request (asked once?)
 IME now: org.pc.helper/.Ime
-ROT during: step []
+ROT during: step [] (1 BgGPT answer cards on the screen)
 ROT after: POSTs 3 → 4 (expected +1); answer Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може
 ## M3. Leaving ЯВОРА and coming back during a request
 IME now: org.pc.helper/.Ime
@@ -57,49 +57,49 @@ contact sheets: 9 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1973 мс, последен 1973 мс | Пълно показване: медиана 1973 мс, последно 1973 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1973 мс, последен 1973 мс" text="Пълно показване: медиана 1973 мс, последно 1973 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4445', '7663']): 190 in 41 groups
-      48  W/Codec2Client: query -- param skipped: index = #.
-      36  W/ColorUtils: expected specified color aspects (#:#:#:#)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2994 мс, последен 2994 мс | Пълно показване: медиана 2994 мс, последно 2994 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2994 мс, последен 2994 мс" text="Пълно показване: медиана 2994 мс, последно 2994 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4058', '7869']): 228 in 47 groups
+      60  W/Codec2Client: query -- param skipped: index = #.
+      46  W/ColorUtils: expected specified color aspects (#:#:#:#)
       16  W/HWUI: Image decoding logging dropped!
-      12  E/MediaCodec: Media Quality Service not found.
-      12  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-       7  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
-       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      16  E/MediaCodec: Media Quality Service not found.
+      16  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      11  E/yavorec.app.dev: Failed to query component interface for required system resources: #
        5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
        4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        2  W/HWUI: Unknown dataspace #
-       2  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
        1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       1  W/yavorec.app.dev: Verification of void androidx.compose.material#.Typography.<init>(androidx.compose.ui.text.TextStyle, androidx
-       1  W/yavorec.app.dev: Verification of void androidx.sqlite.db.SupportSQLiteOpenHelper$Callback.onCorruption(androidx.sqlite.db.Suppo
-       1  W/yavorec.app.dev: Verification of boolean androidx.datastore.preferences.protobuf.FieldType.isPacked() took #.#ms (#.# bytecodes
-       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Http#Writer.goAway(int, okhttp#.internal.http#.ErrorCode, byte[]) 
-       1  W/yavorec.app.dev: Verification of void androidx.datastore.preferences.protobuf.ExtensionRegistryLite.add(androidx.datastore.pref
-       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#af#-ae#-#f#-b#e-#d#, generation=#)
-       1  W/yavorec.app.dev: Verification of void org.jsoup.internal.StringUtil.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
-       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at void okhttp#.internal.http#.Http#Writer.flush()(Ht
-       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okhttp#.internal.cache.DiskLruCache$Editor okhttp#
+       1  W/yavorec.app.dev: Verification of okhttp#.internal.connection.RealConnection okhttp#.internal.connection.RealConnectionPool.call
+       1  W/yavorec.app.dev: Verification of void androidx.core.graphics.TypefaceCompat.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena a
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.data.local.SettingsStore$special$$inlined$map$#$#.emit(java
+       1  W/yavorec.app.dev: Verification of short kotlin.ULong.mod-xj#QHRw(long, short) took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.data.local.RoomCatalogIndexStore.byAuthor(java.lang.String,
+       1  W/yavorec.app.dev: Verification of java.lang.CharSequence org.chyavorec.data.site.HtmlContentExtractor.$r#$lambda$qSzcF#RNd#uvbr#
+       1  W/yavorec.app.dev: Verification of org.chyavorec.domain.model.Event org.chyavorec.domain.model.Event$$serializer.deserialize(kotl
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.compose.material#.ripple.RippleNode$onAttach$#$#.emit(androidx.compo
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Http#Reader.<init>(okio.BufferedSource, boolean) took #.#ms (#.# b
+       1  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.room.TriggerBasedInvalidationTracker$notifyInvalidation$#$invalidate
 contact sheets: 10 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['7663']
+app pids seen: ['7869']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 3
-   skipped-frames events=3 max=39 total=107
-== Davey: 9
-   davey events=9 max=1138ms median=859ms
+== Skipped: 6
+   skipped-frames events=6 max=70 total=268
+== Davey: 23
+   davey events=23 max=1676ms median=846ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
