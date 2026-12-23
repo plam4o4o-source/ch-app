@@ -1,0 +1,35 @@
+app pids seen: ['9150']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=39 total=149
+   12-23 13:54:42.306  9150  9150 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-23 13:54:44.443  9150  9150 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-23 13:54:48.393  9150  9150 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-23 13:54:50.721  9150  9150 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Davey: 11
+   davey events=11 max=1272ms median=923ms
+   12-23 13:54:41.211  9150  9159 I HWUI    : Davey! duration=750ms; Flags=1, FrameTimelineVsyncId=52847, IntendedVsync=707936690455, Vsync=708153357113, InputEventId=0, HandleInputStart=708178686056, AnimationStart=708178686809, PerformTraver
+   12-23 13:54:41.890  9150  9160 I HWUI    : Davey! duration=1162ms; Flags=0, FrameTimelineVsyncId=53012, IntendedVsync=708303357107, Vsync=708470023767, InputEventId=0, HandleInputStart=708486246999, AnimationStart=708486247467, PerformTrave
+   12-23 13:54:42.434  9150  9185 I HWUI    : Davey! duration=1169ms; Flags=0, FrameTimelineVsyncId=53105, IntendedVsync=708486690433, Vsync=708820023753, InputEventId=0, HandleInputStart=708825866964, AnimationStart=708825867380, PerformTrave
+   12-23 13:54:43.049  9150  9185 I HWUI    : Davey! duration=1272ms; Flags=0, FrameTimelineVsyncId=53221, IntendedVsync=708836690419, Vsync=709286690401, InputEventId=0, HandleInputStart=709302653814, AnimationStart=709302654268, PerformTrave
+   12-23 13:54:43.472  9150  9185 I HWUI    : Davey! duration=706ms; Flags=0, FrameTimelineVsyncId=53798, IntendedVsync=710236690363, Vsync=710636690347, InputEventId=0, HandleInputStart=710650898677, AnimationStart=710650899460, PerformTraver
+   12-23 13:54:44.437  9150  9185 I HWUI    : Davey! duration=923ms; Flags=0, FrameTimelineVsyncId=54038, IntendedVsync=710653357013, Vsync=710803357007, InputEventId=0, HandleInputStart=710828082375, AnimationStart=710828082783, PerformTraver
+   12-23 13:54:44.508  9150  9185 I HWUI    : Davey! duration=967ms; Flags=0, FrameTimelineVsyncId=54117, IntendedVsync=710836690339, Vsync=711120023661, InputEventId=0, HandleInputStart=711120865553, AnimationStart=711120866094, PerformTraver
+   12-23 13:54:48.654  9150  9158 I HWUI    : Davey! duration=870ms; Flags=0, FrameTimelineVsyncId=55249, IntendedVsync=715420023489, Vsync=716036690131, InputEventId=0, HandleInputStart=716045459065, AnimationStart=716045459968, PerformTraver
+   12-23 13:54:49.641  9150  9158 I HWUI    : Davey! duration=744ms; Flags=0, FrameTimelineVsyncId=55415, IntendedVsync=716386690117, Vsync=716703356771, InputEventId=0, HandleInputStart=716704096049, AnimationStart=716704096975, PerformTraver
+   12-23 13:54:51.168  9150  9265 I HWUI    : Davey! duration=1001ms; Flags=0, FrameTimelineVsyncId=55517, IntendedVsync=717803356727, Vsync=718370023371, InputEventId=0, HandleInputStart=718378339679, AnimationStart=718378340619, PerformTrave
+   12-23 13:55:58.695  9150  9159 I HWUI    : Davey! duration=842ms; Flags=0, FrameTimelineVsyncId=60557, IntendedVsync=785270020695, Vsync=785636687347, InputEventId=0, HandleInputStart=785652842181, AnimationStart=785652842862, PerformTraver
+== NativeLink: 1
+   12-23 13:54:51.378  9150  9267 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 13:44:41.913  3621  3621 I PERFCHECK: w30c
+   12-23 13:45:54.541  4900  4900 I PERFCHECK: section: W. First launch and warm-up
+   12-23 13:46:36.602  5442  5442 I PERFCHECK: section: O1. Short pass online: entries, two questions, BgGPT once
+   12-23 13:46:36.702  5447  5447 I PERFCHECK: section: E-offline-36. Entries: Начало leaf, search empty and with a query, Още
+   12-23 13:50:45.116  7558  7558 I PERFCHECK: section: O2. Airplane mode: local answers work, BgGPT is not offered
+   12-23 13:52:41.873  8415  8415 I PERFCHECK: section: O3. Font 2.0
+   12-23 13:54:15.652  9014  9014 I PERFCHECK: rot-yavora-36
+   12-23 13:54:32.408  9125  9125 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 13:54:37.391  9141  9141 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

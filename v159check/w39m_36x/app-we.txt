@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4194', '8117']): 214 in 47 groups
+      54  W/Codec2Client: query -- param skipped: index = #.
+      41  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      16  W/HWUI: Image decoding logging dropped!
+      14  E/MediaCodec: Media Quality Service not found.
+      14  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       9  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void okhttp#.internal.http#.Http#Wr
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       3  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at okio.Sink okhttp#.internal.cache.Di
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.repository.PersonalImageTrackingCache.<clinit>() took #.#ms (#.# bytec
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.di.AppContainer$watchUnavailableSession$#.invokeSuspend(jav
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.concurrent.TaskRunner.afterRun(okhttp#.internal.concurrent.Task, long, b
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.repository.CatalogRepository.markStale(org.chyavorec.core.AppError) to
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.CachedResource$loadIfChanged$#.invokeSuspend(ja
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.datastore.core.DataStoreImpl$transformAndWrite$#.invokeSuspend(java.
+       1  W/yavorec.app.dev: Verification of double com.airbnb.lottie.parser.moshi.JsonUtf#Reader.nextDouble() took #.#ms (#.# bytecodes/s)
+       1  W/yavorec.app.dev: Verification of void kotlinx.serialization.internal.IntSerializer.serialize(kotlinx.serialization.encoding.Enc
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#eefc-efbd-#-#-e#c#d#a#, generation=#)
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of kotlin.Unit org.chyavorec.app.ui.components.ListDetailPaneKt.ListDetailPane$lambda$#$#$#(kotli
+       1  W/yavorec.app.dev: Verification of androidx.compose.foundation.lazy.LazyListMeasureResult androidx.compose.foundation.lazy.LazyLi
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.components.AppDialogsKt.AppAlertDialog(kotlin.jvm.functions.Function
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okio.Sink okhttp#.internal.cache.DiskLruCache$Edit
+       1  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       1  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@#c#
+       1  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection

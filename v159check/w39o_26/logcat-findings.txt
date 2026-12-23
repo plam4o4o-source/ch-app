@@ -1,0 +1,19 @@
+app pids seen: ['8821']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=30 total=30
+   12-23 13:50:44.209  8821  8821 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 13:44:17.582  5048  5048 I PERFCHECK: w30c
+   12-23 13:45:00.459  5917  5917 I PERFCHECK: section: W. First launch and warm-up
+   12-23 13:45:29.152  6062  6062 I PERFCHECK: section: O1. Short pass online: entries, two questions, BgGPT once
+   12-23 13:45:29.179  6067  6067 I PERFCHECK: section: E-offline-26. Entries: Начало leaf, search empty and with a query, Още
+   12-23 13:48:36.741  7688  7688 I PERFCHECK: section: O2. Airplane mode: local answers work, BgGPT is not offered
+   12-23 13:50:24.627  8675  8675 I PERFCHECK: rot-yavora-26
+   12-23 13:50:39.138  1606  3843 I ActivityManager: Killing 5735:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-23 13:50:39.221  8789  8789 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 13:50:43.283  8813  8813 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,0 +1,24 @@
+APP W/E lines (pids ['5735', '8821']): 32 in 23 groups
+       4  E/ResourceType: Style contains key with bad entry: #
+       4  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#cd#d#-d#-#b#d-a#f#-a#b#ad, generation=#)
+       1  E/StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on a
+       1  E/StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
+       1  E/StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:#)
+       1  E/StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:#)
+       1  E/StrictMode: 	at java.net.Socket.createImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.getImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:#)
+       1  E/StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:#)
+       1  E/StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Writer.close(Http#Writer.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection.close$okhttp(Http#Connection.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskQueue$execute$#.runOnce(TaskQueue.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskRunner$runnable$#.run(TaskRunner.kt:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.lang.Thread.run(Thread.java:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#-#be-#da-#e#-a#cfce#e#b, generation=#)

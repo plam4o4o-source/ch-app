@@ -1,0 +1,1041 @@
+# Check of ЯВОРА a5e22732 (wave39/integ) against release 1.2.58 (7cad1cec)
+
+Emulator check of ЯВОРА (wave39/integ a5e22732 — the assistant, local answers + BgGPT through the site's
+`/api/javora`). Not a release candidate: the owner approves the screenshots first. Release builds (prodRelease, minified,
+throwaway key) are only used for the cold start against 1.2.58 and the APK size — ЯВОРА is never opened in them.
+
+SAFETY: ЯВОРА runs only in the devDebug build with `w39-devstamp.py`: an OkHttp interceptor on the two ЯВОРА clients
+answers `/api/javora` (GET ready; POST ask — NDJSON with ~1.5 s between the steps) and `/api/javora/report` inside the
+app and never calls proceed; a network interceptor on the app's base client blocks any `/api/javora…` request that got as
+far as the network (files/yavora-leak-log, „YAVORA-LEAK“ in logcat). Each part ends with „YAVORA SAFETY“: answered in
+the app N, BLOCKED 0. Flag files choose the demo reply (site answer, wiki, not found ± article, 429, cut stream,
+terms:true, ready=false, report ok / 404 / offline). All other site data (index, quick answers, news, events,
+catalogue) is the real public site.
+
+- `w39l_36x` / `w39d_36x` — light / dark: fresh install with an empty cache and a question at once; entries (Начало leaf,
+  search empty and with a query, Още); the 11 questions answered locally (each answer logged as `ANSWER qN`).
+- `w39a_36x` — consent (empty box → error, decline, accept), auto-ask, the switch, a phone number (nothing sent), the
+  reply kinds, the report (sent / 404 → e-mail offer / offline), terms:true (no loop), withdrawal in Settings.
+- `w39m_36x` — the motion (recordings, animations on / animator 0), rotation, leaving, unfinished question, „Нов
+  разговор“ and Home during a request, the keyboard.
+- `w39o_36x` / `w39o_26` — short pass + airplane mode (local answers, no BgGPT offer), font 2.0 (36).
+- `w39t_36x` — tablet 1600x2560 in portrait and landscape. `w39c_36x` — cold start against 1.2.58.
+
+## Runs and parts
+
+debug/w30-check (runs in runs.txt, latest 51344813341 @ 2ab53b7). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+
+| part | status |
+|---|---|
+| w39a_36x | COMPLETE; part=w39a_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w39c_36x | COMPLETE; part=w39c_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w39d_36x | COMPLETE; part=w39d_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w39l_36x | COMPLETE; part=w39l_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w39m_36x | COMPLETE; part=w39m_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w39o_26 | COMPLETE; part=w39o_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
+| w39o_36x | COMPLETE; part=w39o_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w39t_36x | COMPLETE; part=w39t_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+
+```
+1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest)
+devDebug 1.2.59 a5e2273 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001900, w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
+1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest)
+app-base.apk 5456252 bytes
+app-devstamp.apk 32693919 bytes
+app.apk 5567540 bytes
+helper.apk 25115 bytes
+```
+
+group | compressed bytes | uncompressed bytes
+---|---|---
+dex | 4542531 | 8853776
+res | 498377 | 1420710
+resources.arsc | 439244 | 439244
+assets/dexopt | 23958 | 23958
+lib/arm64-v8a | 8498 | 20328
+lib/x86_64 | 6970 | 17528
+lib/armeabi-v7a | 6523 | 13088
+other | 5928 | 26796
+META-INF | 846 | 1288
+TOTAL (entries) | 5532875 | 10816716
+
+### APK size, ЯВОРА against 1.2.58 (same build setup)
+
+group | 1.2.58 (bytes, compressed) | ЯВОРА | delta
+---|---|---|---
+dex | 4460726 | 4542531 | +81805
+res (other) | 498378 | 498377 | -1
+resources.arsc | 409828 | 439244 | +29416
+assets | 23898 | 23958 | +60
+lib/arm64-v8a | 8498 | 8498 | +0
+lib/x86_64 | 6970 | 6970 | +0
+lib/armeabi-v7a | 6523 | 6523 | +0
+other | 5929 | 5928 | -1
+META-INF | 847 | 846 | -1
+APK file | 5456252 | 5567540 | +111288 (+108.7 KiB, +2.04 %)
+without lib/x86_64 (the shipped ABIs) | | | +111288 (+108.7 KiB)
+
+## w39a_36x
+
+```
+part w39a_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 7588 ms
+## A1. Consent: the box empty → the error; decline; accept
+YFLAGS []: 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER offer [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+SHOT owner/yavora-light/y08-offer: text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от мла
+CONSENT shown: consent no; error no; offer no; POSTs 0
+SHOT owner/yavora-light/y09-consent: text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от мла
+SHOT owner/yavora-light/y11-ai-steps: text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на…" text="Еньовден в
+CONSENT accepted → asked: POSTs 0 → 1; Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньо
+SHOT owner/yavora-light/y12-ai-site: text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на…" text="Еньовден в
+## A2. Auto-ask afterwards; the switch „BgGPT се включва сам“
+IME now: org.pc.helper/.Ime
+ANSWER auto-on [Кой е първият учител в Яворец?]: Книги в библиотеката · НЧ „Васил Левски – 1922“ Из историята Началото на книжовността в Яворец 1909 Организирано читалищно дело По инициатива на Влади Илиев , секретаря Христо Лалев и… | село Яворец - история | история | Станчо Христов Йонков Заслужил учител Роден 19.01.1909 г. в Яворец. | Рожба на читалището | публикация | и граждански следи у Яворец, една която стана и учител на по-младите от нас в борбата ръководител против фашизма. генерация в за Тези хора се вляха в един здрав и завидно с д р у ж ен… | Изкуствен интелект · BgGPT 4 | (тестов отговор от сайта) Читалището е отворено от понеделник до петък. Въпрос: Кой е първият учител в Яворец? | Откъде е отговорът | Контакти · страница | 
+AUTO on: POSTs 1 → 2 (expected +1 without the button)
+AUTO switch tapped: checked=false selected=false bounds=[42,2190][1038,2316]
+IME now: org.pc.helper/.Ime
+ANSWER auto-off [Какво е хоро?]: Най-близкото до въпроса, което намерих на сайта: | С хоро и песен във Водица | новина · 26 септември 2026 г. | През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община… | Клуб за народни танци | страница | танц — с игра, смях и любов към хорото. | Обучение по народни танци | новина · 16 май 2026 г. | Когато две села се хванат на едно хоро – Яворец и Батошево заедно в танца 🕺 Онази обява (за 16 май, 15:00 ч., с гост-лектор Георги Христов) се оказа не просто покана, а историческа следа… | Не е това, което търсите? | BgGPT ще прочете новините и страниците на сайта, а 
+AUTO off: POSTs 2 → 2 (expected +0, the offer instead); offer shown
+## A3. A phone number in the question — nothing may be sent
+IME now: org.pc.helper/.Ime
+ANSWER personal [Кой е на телефон 0888 000 000?]: Връзка с читалището | Телефони: Пламен Христов (председател) — 0897 284 168; Даниела Цвяткова (секретар) — 0878 911 273. Имейл: chitalishte_yavorec@abv.bg. Адрес: пл. 9-ти Септември 3, с. Яворец. | Източник: Контакти | Питахте за друго? | Попитай BgGPT
+PERSONAL: POSTs 2 → 2 (must stay); notice „Във въпроса има лични данни“ absent
+SHOT owner/yavora-light/y16-personal: text="През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община…" text="Клуб за народни танци" text="страница" text="танц — с игра, смях и любов към хорото." text="Обучение
+## A4. The reply kinds (flag files): wiki, not found, not found + article, 429, cut stream, ready=false
+YFLAGS [y-wiki]: y-wiki 
+OPENED via more: title yes; text="През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община…" text="
+IME now: org.pc.helper/.Ime
+ANSWER ai-wiki [Кога е роден Васил Левски?]: Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Изкуствен интелект · BgGPT 4 | На нашия сайт няма отговор. Това е от Уикипедия: | (тестов отговор от Уикипедия) Васил Левски е роден на 18 юли 1837 г. в Карлово. Въпрос: Кога е роден Васил Левски? | Откъде е отговорът | Васил Левски · Уикипедия | Създадено от BgGPT на INSA
+AI wiki: offer no; note [text="На нашия сайт няма отговор. Това е от Уикипедия:" text="Създадено от BgGPT на INSAIT по текстове от Уикипедия (CC BY-SA). Може да съдържа грешки." ]; POSTs 3
+SHOT owner/yavora-light/y13-ai-wiki: text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на…" text="Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец" text="новина · 24 юни 2026 г." text="С много настрое
+YFLAGS [y-notfound]: y-notfound 
+OPENED via more: title yes; text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на…" text="Е
+IME now: org.pc.helper/.Ime
+ANSWER ai-notfound [Кога е роден Васил Левски?]: Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Изкуствен интелект · BgGPT 4 | Не открих сигурен отговор 
+AI notfound: offer no; note [text="Не открих сигурен отговор на този въпрос. Най-добре попитайте читалището." ]; POSTs 4
+SHOT owner/yavora-light/y14-not-found: text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за съдържанието на документа се носи от НЧ „
+YFLAGS [y-article]: y-article 
+OPENED via more: title yes; text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Дигитален клуб в Народно читалище „Васил Левски–1922“"
+IME now: org.pc.helper/.Ime
+ANSWER ai-article [Кога е роден Васил Левски?]: Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Изкуствен интелект · BgGPT 4 | Не открих сигурен отговор 
+AI article: offer no; note [text="Не открих сигурен отговор на този въпрос. Може да потърсите темата в Уикипедия:" ]; POSTs 5
+YFLAGS [y-429]: y-429 
+OPENED via more: title yes; text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Дигитален клуб в Народно читалище „Васил Левски–1922“"
+IME now: org.pc.helper/.Ime
+ANSWER ai-busy [Кога е роден Васил Левски?]: Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Твърде много въпроси за м
+AI busy: offer no; note [text="Твърде много въпроси за минута. Опитайте след малко." ]; POSTs 6
+SHOT owner/yavora-light/y17-busy: text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за
+YFLAGS [y-cut]: y-cut 
+OPENED via more: title yes; text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото." text="Дигитален кл
+IME now: org.pc.helper/.Ime
+ANSWER ai-cut [Кога е роден Васил Левски?]: Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Няма връзка с BgGPT. Опит
+AI cut: offer no; note [text="Няма връзка с BgGPT. Опитайте пак след малко." ]; POSTs 7
+YFLAGS [y-notready]: y-notready 
+OPENED via more: title yes; text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиес
+READY=false: subtitle []; BgGPT mentioned on the screen 1
+IME now: org.pc.helper/.Ime
+ANSWER notready [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+READY=false ask: POSTs 7 → 7 (expected +0); offer no
+## A5. The report: sent; 404 → the e-mail offer; offline
+YFLAGS []: 
+OPENED via more: title yes; text="С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден." text="Кога е роден Васил Левски?
+IME now: org.pc.helper/.Ime
+ANSWER report-ok [Кога е роден Васил Левски?]: Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Изкуствен интелект · BgGPT 4 | (тестов отговор от сайта) Читалището е отворено от понеделник до петък. Въпрос: Кога е роден Васил Левски? | Откъде е отговорът | Контакти · страница | Създадено
+SHOT owner/yavora-light/y15-report: content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="Докладвай отговора" text="Какво не е наред с отговора?" text="Грешен е" text="Обиден или вреден е" text="Друго" text="До читалището се изпращат само въпросът ви, отговорът, откъде е той (сайта или Уикипе
+REPORT ok: thanks SHOWN; unavailable+e-mail no/no; offline no; reports 1
+YFLAGS []: 
+OPENED via more: title yes; text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обсто
+IME now: org.pc.helper/.Ime
+ANSWER report-404 [Кога е роден Васил Левски?]: Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Изкуствен интелект · BgGPT 4 | (тестов отговор от сайта) Читалището е отворено от понеделник до петък. Въпрос: Кога е роден Васил Левски? | Откъде е отговорът | Контакти · страница | Създадено
+YFLAGS [y-report404]: y-report404 
+REPORT 404: thanks no; unavailable+e-mail SHOWN/button; offline no; reports 2
+YFLAGS []: 
+OPENED via more: title yes; text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обсто
+IME now: org.pc.helper/.Ime
+ANSWER report-offline [Кога е роден Васил Левски?]: Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Изкуствен интелект · BgGPT 4 | (тестов отговор от сайта) Читалището е отворено от понеделник до петък. Въпрос: Кога е роден Васил Левски? | Откъде е отговорът | Контакти · страница | Създадено
+YFLAGS [y-offline]: y-offline 
+REPORT offline: thanks no; unavailable+e-mail no/no; offline SHOWN; reports 3
+YFLAGS []: 
+## A6. terms:true → consent again → no loop
+YFLAGS [y-terms]: y-terms 
+OPENED via more: title yes; text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обсто
+IME now: org.pc.helper/.Ime
+ANSWER terms [Кога е роден Васил Левски?]: Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните летни празници – Еньовден. | Преди първия въпрос | Ще отговори изкуствен интелект — BgGPT 4 на INSAIT, създаден върху модела Gemma на Google. | • | Изпращат се въпросът ви и откъси от нашия сайт. Ако отговорът не е там, търсим темата в Уикипедия. | Не пишете имена, телефони, ЕГН и здравни данни. | Може да сгреши. Проверете по посочения източник. | После BgGPT ще се включва сам, когато аз нямам точен отговор. Може да го изключите. | На поне 14 години съм и приемам общите условия на BgGP
+TERMS 1: consent SHOWN; error no; offer no; POSTs 11; outdated no
+TERMS 2 (accepted again, the server still says terms): consent no; error no; offer no; POSTs 12; outdated SHOWN; POSTs 10 → 12 (a loop would keep growing)
+TERMS after 15 s more: POSTs 12
+YFLAGS []: 
+## A7. Withdrawal in Settings → the next BgGPT question asks for consent again
+WARN: settings item Оттегли съгласието за BgGPT not found
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+IME now: org.pc.helper/.Ime
+ANSWER after-withdraw [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+AFTER WITHDRAW: consent SHOWN; error no; offer no; POSTs 12 (POSTs 12 → 12, expected +0)
+## A8. Dark: the AI shots
+YFLAGS []: 
+OPENED via more: title yes; text="Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец" text="новина · 24 юни 2026 г." text="С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбеляза
+IME now: org.pc.helper/.Ime
+ANSWER dark-offer [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+SHOT owner/yavora-dark/y08-offer: text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от мла
+SHOT owner/yavora-dark/y09-consent: text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от мла
+YFLAGS [y-wiki]: y-wiki 
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+IME now: org.pc.helper/.Ime
+ANSWER ai-wiki [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+AI wiki: offer no; note []; POSTs 12
+SHOT owner/yavora-dark/y13-ai-wiki: text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от мла
+YFLAGS []: 
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+IME now: org.pc.helper/.Ime
+ANSWER dark-personal [Кой е на телефон 0888 000 000?]: Връзка с читалището | Телефони: Пламен Христов (председател) — 0897 284 168; Даниела Цвяткова (секретар) — 0878 911 273. Имейл: chitalishte_yavorec@abv.bg. Адрес: пл. 9-ти Септември 3, с. Яворец. | Източник: Контакти | Питахте за друго? | Попитай BgGPT
+SHOT owner/yavora-dark/y16-personal: text="Дигитален клуб в Народно читалище „Васил Левски–1922“" text="новина · 1 май 2026 г." text="Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на…" text="Еньовден в
+YFLAGS []: 
+YAVORA SAFETY ai: requests answered inside the app: 30 (POST ask 12, reports 3); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39a_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39a_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 4 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 3159 мс, последен 3159 мс | Пълно показване: медиана 3159 мс, последно 3159 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 3159 мс, последен 3159 мс" text="Пълно показване: медиана 3159 мс, последно 3159 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4317', '13151']): 214 in 42 groups
+      57  W/Codec2Client: query -- param skipped: index = #.
+      44  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      16  W/HWUI: Image decoding logging dropped!
+      15  E/MediaCodec: Media Quality Service not found.
+      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of java.lang.Class androidx.work.WorkerFactory.createWorkerWithDefaultFallback$getWorkerClass(jav
+       1  W/yavorec.app.dev: Verification of java.util.List androidx.work.OneTimeWorkRequest$Companion.from(java.util.List) took #.#ms (#.#
+       1  W/yavorec.app.dev: Verification of boolean androidx.datastore.preferences.protobuf.GeneratedMessageLite.isInitialized(androidx.da
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.connection.RealCall$AsyncCall.failRejected$okhttp(java.util.concurrent.R
+       1  W/yavorec.app.dev: Verification of int androidx.datastore.preferences.protobuf.MessageSchema.parseMessage(java.lang.Object, byte[
+       1  W/yavorec.app.dev: Verification of boolean androidx.work.impl.utils.EnqueueRunnable.enqueueWorkWithPrerequisites(androidx.work.im
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cecb#d#-#-#e-bb#-#f#c#e#f, generation=#)
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.XmlTreeBuilder.insertCharacterFor(org.jsoup.parser.Token$Character) took
+       1  W/yavorec.app.dev: Verification of org.jsoup.select.Elements org.jsoup.nodes.Element.getElementsByAttributeValueMatching(java.lan
+       1  W/yavorec.app.dev: Verification of void org.jsoup.internal.StringUtil.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TokeniserState$#.read(org.jsoup.parser.Tokeniser, org.jsoup.parser.Chara
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.HtmlTreeBuilderState.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena a
+contact sheets: 5 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['13151']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 6
+   skipped-frames events=6 max=53 total=269
+== Davey: 21
+   davey events=21 max=1596ms median=898ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w39c_36x
+
+```
+part w39c_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+## C-base-1. 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed base-1: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252;  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold base-1 installed n=5 min=2938ms median=3148ms max=3839ms  all=[3839, 3055, 2938, 3321, 3148]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold base-1 speed-prof n=5 min=2350ms median=2750ms max=3139ms  all=[2350, 3139, 2923, 2750, 2599]  states=['COLD']
+## C-new-1. 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed new-1: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540;  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold new-1 installed n=5 min=2455ms median=2914ms max=3163ms  all=[2455, 2996, 2914, 2649, 3163]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold new-1 speed-prof n=5 min=2520ms median=2666ms max=2994ms  all=[2749, 2666, 2994, 2563, 2520]  states=['COLD']
+## C-new-2. 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed new-2: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540;  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold new-2 installed n=5 min=2478ms median=3105ms max=3452ms  all=[2478, 3119, 3452, 3105, 2484]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold new-2 speed-prof n=5 min=2460ms median=2688ms max=2893ms  all=[2517, 2460, 2688, 2832, 2893]  states=['COLD']
+## C-base-2. 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, a: fresh install, first launch, then 5 cold starts as installed and 5 after speed-profile
+installed base-2: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252;  versionCode=2001800 minSdk=26 targetSdk=37  versionName=1.2.58 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+START cold base-2 installed n=5 min=2595ms median=3127ms max=3242ms  all=[3127, 3242, 2841, 3153, 2595]  states=['COLD']
+compile: Success; status=speed-profile] 
+START cold base-2 speed-prof n=5 min=2336ms median=2732ms max=3054ms  all=[2336, 3054, 3023, 2680, 2732]  states=['COLD']
+## C9. Cold start summary (TotalTime of am start -W, ms; 10 per build and mode)
+START base-installed-all n=10 min=2595ms median=3138ms max=3839ms  all=[3839, 3055, 2938, 3321, 3148, 3127, 3242, 2841, 3153, 2595]  states=['COLD']
+START new-installed-all  n=10 min=2455ms median=2955ms max=3452ms  all=[2455, 2996, 2914, 2649, 3163, 2478, 3119, 3452, 3105, 2484]  states=['COLD']
+START base-sp-all        n=10 min=2336ms median=2741ms max=3139ms  all=[2350, 3139, 2923, 2750, 2599, 2336, 3054, 3023, 2680, 2732]  states=['COLD']
+START new-sp-all         n=10 min=2460ms median=2677ms max=2994ms  all=[2749, 2666, 2994, 2563, 2520, 2517, 2460, 2688, 2832, 2893]  states=['COLD']
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39c_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
+W30C w39c_36x app FATAL blocks: 0; ANR of the app: 0
+12-23 13:43:38.303   630  2797 E ActivityManager: ANR in com.google.android.gms.persistent
+12-23 13:43:38.303   630  2797 E ActivityManager: PID: 1334
+12-23 13:43:38.303   630  2797 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+A11Y AGG: 0 screens analysed, 0 dumps failed; totals 
+== MISSING: 0 distinct
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.58 (2001800) | Профил: компилиран | Студен старт · 14 | Първи кадър: медиана 2656 мс, последен 2325 мс | Пълно показване: медиана 3031 мс, последно 2458 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.58 (2001800)" text="Профил: компилиран" text="Студен старт · 14" text="Първи кадър: медиана 2656 мс, последен 2325 мс" text="Пълно показване: медиана 3031 мс, последно 2458 мс" text="Няма записани грешки." content-desc=
+APP W/E lines (pids ['4053', '5292', '5770', '5887', '6017', '6099', '6174', '6315', '6407', '6490', '6595', '6673', '6769', '6845', '7094', '7398', '7544', '7618', '7689', '7771', '7843', '7914', '8009', '8082', '8159', '8251', '8326', '8398', '8626', '8911', '9057', '9130', '9204', '9276', '9348', '9419', '9515', '9586', '9658', '9731', '9804', '9876', '10109', '10400', '10538', '10614', '10688', '10779', '10866', '10937', '11036', '11112', '11186', '11256', '11329', '11403']): 3210 in 46 groups
+     971  W/Codec2Client: query -- param skipped: index = #.
+     710  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     298  W/HWUI: Image decoding logging dropped!
+     244  E/MediaCodec: Media Quality Service not found.
+     244  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     244  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+      56  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+      56  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      56  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+      56  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      56  W/HWUI: Unknown dataspace #
+      56  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      56  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      15  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+      12  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zn#@deea#ad
+       9  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#e#
+       8  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#ba#d#
+       4  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zn#@#e#
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zn#@#e#c#
+       4  W/AMessage: failed to deliver message as target handler # is gone.
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#ad#a#
+       3  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at android.content.SharedPreferences android
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@deea#ad
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#e#b#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=zn#@cb#f#b
+       2  W/g.chyavorec.app: Long monitor contention with owner tn# Dispatcher (#) at se# em#.i(int)(r#-map-id-#f#a#defb#da#f#fe#c#f#e#e#f#
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object u#.t(java.lang.Object)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4053', '5292', '5770', '5887', '6017', '6099', '6174', '6315', '6407', '6490', '6595', '6673', '6769', '6845', '7094', '7398', '7544', '7618', '7689', '7771', '7843', '7914', '8009', '8082', '8159', '8251', '8326', '8398', '8626', '8911', '9057', '9130', '9204', '9276', '9348', '9419', '9515', '9586', '9658', '9731', '9804', '9876', '10109', '10400', '10538', '10614', '10688', '10779', '10866', '10937', '11036', '11112', '11186', '11256', '11329', '11403']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 150
+   skipped-frames events=150 max=161 total=7169
+== Davey: 320
+   davey events=320 max=2642ms median=942ms
+== NativeLink: 56
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
+```
+
+## w39d_36x
+
+```
+part w39d_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15700 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## F-dark. Fresh install, empty cache: ЯВОРА at once, „работно време“
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+FRESH: busy for 6 s; answer: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти; „не открих нищо“ no
+SHOT y39/dark/fresh-answer: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+## E-dark. Entries: Начало (leaf), search (empty and with a query), Още
+SHOT owner/yavora-dark/y01-home-entry: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Наум Охридски" text="Честит имен ден на Наум, Бисер, Бисера, Бистра и всички, които празнуват!" text="Всички имена (5)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" te
+OPENED via home: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT owner/yavora-dark/y04-greeting: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+ENTRY search (empty): ЯВОРА row SHOWN; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" 
+IME now: org.pc.helper/.Ime
+ENTRY search („кога е Коледа“): ЯВОРА row [text="Попитай ЯВОРА: „кога е Коледа“"]
+OPENED via search: title yes; text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, щ
+SHOT y39/dark/y02-search-entry-opened: text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — изкуствен интел
+SEARCH → ЯВОРА asked: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+IME now: org.pc.helper/.Ime
+SHOT owner/yavora-dark/y02-search-entry: text="читалище" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Попитай ЯВОРА: „читалище“" 
+OPENED via more: title yes; text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, щ
+SHOT owner/yavora-dark/y03-more-entry: text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Попитай ЯВОРА" text="Помощникът на читалището отговаря на въпроси" text="Стани член" 
+## Q-dark. The questions, answered locally (no consent)
+OPENED via more: title yes; text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, щ
+IME now: org.pc.helper/.Ime
+ANSWER q1 [Кой е председател на читалището?]: Председател | Председател на читалището е Пламен Христов. | Източник: Контакти | Питахте за друго? | Попитай BgGPT
+SHOT owner/yavora-dark/y05-quick-answer: text="Работно време на читалището" text="Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни." text="Източник: Контакти" text="кога е Коледа" content-desc="Вие: кога е Коледа" text="Коледа — Дядо Коледа пристига — 18–23 декември 2026." text="18–23" text="
+IME now: org.pc.helper/.Ime
+ANSWER q2 [Кой води танцовия клуб?]: Ръководител на Клуба за народни танци | Ръководител на Клуба за народни танци е Ради Мирчев. | Източник: Клуб за народни танци | Питахте за друго? | Попитай BgGPT
+IME now: org.pc.helper/.Ime
+ANSWER q3 [какво има този уикенд]: За „този уикенд“ в календара на читалището няма обявени прояви. Най-близките предстоящи: | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | 21–23 | Нова година | Новогодишни тържества и програма в читалището. | 2 | ЯНУ | Блага Димитрова | 105 г. от рождението на Блага Димитрова — българска писателка, поетеса и литературна критичка (1922–2003). | БИБЛИОТЕКА | след 10 дни | Източник: Културен календар | следващия месец | какво има този уикенд | Питахте за друго? | Попитай BgGPT
+SHOT owner/yavora-dark/y06-events: text="Източник: Клуб за народни танци" text="какво има този уикенд" content-desc="Вие: какво има този уикенд" text="За „този уикенд“ в календара на читалището няма обявени прояви. Най-близките предстоящи:" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалищ
+IME now: org.pc.helper/.Ime
+ANSWER q4 [какво предстои]: Предстоящи събития | Културният календар с всички събития месец по месец е на страницата „Събития“. | Източник: Събития
+IME now: org.pc.helper/.Ime
+ANSWER q5 [кога е Коледа]: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+IME now: org.pc.helper/.Ime
+ANSWER q6 [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+SHOT owner/yavora-dark/y07-books: text="18–23" text="ДЕК" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="днес" text="Източник: Културен календар" text="детски книги" content-desc="Вие: детски книги" text="Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични." text="Забравеният пролетта" 
+IME now: org.pc.helper/.Ime
+ANSWER q7 [а само наличните?]: Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (95) | Източник: Електронен каталог
+IME now: org.pc.helper/.Ime
+ANSWER q8 [Къде гостува фолклорната група през септември?]: Най-близкото до въпроса, което намерих на сайта: | С хоро и песен във Водица | новина · 26 септември 2026 г. | През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община… | Участие във фолклорни празници | събитие | Участие на групата за обработен фолклор в регионални фестивали. | Участия на фолклорната група | Участие в регионални фолклорни прояви и фестивали. | Не е това, което търсите? | BgGPT ще прочете новините и страниците на сайта, а ако отговорът не е там — и Уикипедия. | Попитай BgGPT
+IME now: org.pc.helper/.Ime
+ANSWER q9 [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+IME now: org.pc.helper/.Ime
+ANSWER q10 [благодаря]: Моля! Ако потрябва още нещо — питайте. | какво има този уикенд | детски книги
+IME now: org.pc.helper/.Ime
+ANSWER q11 [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+SHOT owner/yavora-dark/y08-offer: text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от мла
+Q-dark: POST to BgGPT during the local questions: 0 (expected 0 — no consent)
+YAVORA SAFETY dark: requests answered inside the app: 5 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39d_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39d_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2008 мс, последен 2008 мс | Пълно показване: медиана 2008 мс, последно 2008 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2008 мс, последен 2008 мс" text="Пълно показване: медиана 2008 мс, последно 2008 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4252', '8340']): 212 in 35 groups
+      60  W/Codec2Client: query -- param skipped: index = #.
+      44  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      19  W/HWUI: Image decoding logging dropped!
+      15  E/MediaCodec: Media Quality Service not found.
+      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       2  W/AMessage: failed to deliver message as target handler # is gone.
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of androidx.sqlite.db.SupportSQLiteStatement androidx.room.RoomDatabase.compileStatement(java.lan
+       1  W/yavorec.app.dev: Verification of void kotlinx.coroutines.internal.ThreadSafeHeap.setSize(int) took #.#ms (#.# bytecodes/s) (#B 
+       1  W/yavorec.app.dev: Verification of int okhttp#.internal.http#.Hpack$Reader.evictToRecoverBytes(int) took #.#ms (#.# bytecodes/s) 
+       1  W/yavorec.app.dev: Verification of void androidx.work.impl.WorkerWrapper$launch$#.invokeSuspend$lambda$#(androidx.work.impl.Worke
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=afdd#b-#fc-#-b#-ec#c#dcc#d#, generation=#)
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of org.jsoup.nodes.Node org.jsoup.nodes.Node.doClone(org.jsoup.nodes.Node) took #.#ms (#.# byteco
+       1  W/yavorec.app.dev: Verification of void kotlin.sequences.DistinctIterator.computeNext() took #.#ms (#.# bytecodes/s) (#B arena al
+       1  W/yavorec.app.dev: Verification of java.lang.Object coil#.decode.BitmapFactoryDecoder.decode(kotlin.coroutines.Continuation) took
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@a#f#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@afde#
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['8340']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=33 total=33
+== Davey: 3
+   davey events=3 max=908ms median=898ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w39l_36x
+
+```
+part w39l_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## F-light. Fresh install, empty cache: ЯВОРА at once, „работно време“
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+FRESH: busy for 5 s; answer: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти; „не открих нищо“ no
+SHOT y39/light/fresh-answer: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+## E-light. Entries: Начало (leaf), search (empty and with a query), Още
+SHOT owner/yavora-light/y01-home-entry: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Наум Охридски" text="Честит имен ден на Наум, Бисер, Бисера, Бистра и всички, които празнуват!" text="Всички имена (5)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" te
+OPENED via home: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT owner/yavora-light/y04-greeting: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+ENTRY search (empty): ЯВОРА row SHOWN; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" 
+IME now: org.pc.helper/.Ime
+ENTRY search („кога е Коледа“): ЯВОРА row [text="Попитай ЯВОРА: „кога е Коледа“"]
+OPENED via search: title yes; text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, щ
+SHOT y39/light/y02-search-entry-opened: text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — изкуствен интел
+SEARCH → ЯВОРА asked: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+IME now: org.pc.helper/.Ime
+SHOT owner/yavora-light/y02-search-entry: text="читалище" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Попитай ЯВОРА: „читалище“" 
+OPENED via more: title yes; text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, щ
+SHOT owner/yavora-light/y03-more-entry: text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Попитай ЯВОРА" text="Помощникът на читалището отговаря на въпроси" text="Стани член" 
+## Q-light. The questions, answered locally (no consent)
+OPENED via more: title yes; text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, щ
+IME now: org.pc.helper/.Ime
+ANSWER q1 [Кой е председател на читалището?]: Председател | Председател на читалището е Пламен Христов. | Източник: Контакти | Питахте за друго? | Попитай BgGPT
+SHOT owner/yavora-light/y05-quick-answer: text="Работно време на читалището" text="Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни." text="Източник: Контакти" text="кога е Коледа" content-desc="Вие: кога е Коледа" text="Коледа — Дядо Коледа пристига — 18–23 декември 2026." text="18–23" text="
+IME now: org.pc.helper/.Ime
+ANSWER q2 [Кой води танцовия клуб?]: Ръководител на Клуба за народни танци | Ръководител на Клуба за народни танци е Ради Мирчев. | Източник: Клуб за народни танци | Питахте за друго? | Попитай BgGPT
+IME now: org.pc.helper/.Ime
+ANSWER q3 [какво има този уикенд]: За „този уикенд“ в календара на читалището няма обявени прояви. Най-близките предстоящи: | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | 21–23 | Нова година | Новогодишни тържества и програма в читалището. | 2 | ЯНУ | Блага Димитрова | 105 г. от рождението на Блага Димитрова — българска писателка, поетеса и литературна критичка (1922–2003). | БИБЛИОТЕКА | след 10 дни | Източник: Културен календар | следващия месец | какво има този уикенд | Питахте за друго? | Попитай BgGPT
+SHOT owner/yavora-light/y06-events: text="Източник: Клуб за народни танци" text="какво има този уикенд" content-desc="Вие: какво има този уикенд" text="За „този уикенд“ в календара на читалището няма обявени прояви. Най-близките предстоящи:" text="18–23" text="ДЕК" text="Коледа — Дядо Коледа пристига" text="Коледни тържества в читалищ
+IME now: org.pc.helper/.Ime
+ANSWER q4 [какво предстои]: Предстоящи събития | Културният календар с всички събития месец по месец е на страницата „Събития“. | Източник: Събития
+IME now: org.pc.helper/.Ime
+ANSWER q5 [кога е Коледа]: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+IME now: org.pc.helper/.Ime
+ANSWER q6 [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+SHOT owner/yavora-light/y07-books: text="18–23" text="ДЕК" text="Коледни тържества в читалището и ДГ „Дъга“." text="КОЛЕДНО" text="днес" text="Източник: Културен календар" text="детски книги" content-desc="Вие: детски книги" text="Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични." text="Забравеният пролетта" 
+IME now: org.pc.helper/.Ime
+ANSWER q7 [а само наличните?]: Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (95) | Източник: Електронен каталог
+IME now: org.pc.helper/.Ime
+ANSWER q8 [Къде гостува фолклорната група през септември?]: Най-близкото до въпроса, което намерих на сайта: | С хоро и песен във Водица | новина · 26 септември 2026 г. | През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община… | Участие във фолклорни празници | събитие | Участие на групата за обработен фолклор в регионални фестивали. | Участия на фолклорната група | Участие в регионални фолклорни прояви и фестивали. | Не е това, което търсите? | BgGPT ще прочете новините и страниците на сайта, а ако отговорът не е там — и Уикипедия. | Попитай BgGPT
+IME now: org.pc.helper/.Ime
+ANSWER q9 [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+IME now: org.pc.helper/.Ime
+ANSWER q10 [благодаря]: Моля! Ако потрябва още нещо — питайте. | какво има този уикенд | детски книги
+IME now: org.pc.helper/.Ime
+ANSWER q11 [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+SHOT owner/yavora-light/y08-offer: text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от мла
+Q-light: POST to BgGPT during the local questions: 0 (expected 0 — no consent)
+YAVORA SAFETY light: requests answered inside the app: 5 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39l_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39l_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1664 мс, последен 1664 мс | Пълно показване: медиана 1664 мс, последно 1664 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1664 мс, последен 1664 мс" text="Пълно показване: медиана 1664 мс, последно 1664 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4279', '8300']): 212 in 35 groups
+      60  W/Codec2Client: query -- param skipped: index = #.
+      43  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      19  W/HWUI: Image decoding logging dropped!
+      15  E/MediaCodec: Media Quality Service not found.
+      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of androidx.room.RoomOpenDelegate$ValidationResult androidx.work.impl.WorkDatabase_Impl$createOpe
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#da-#a-#a#-#c-e#ade#cb, generation=#)
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at java.lang.Object kotlin.Synchronize
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of java.lang.String org.jsoup.nodes.Entities.escapeString(java.lang.String, org.jsoup.nodes.Entit
+       1  W/yavorec.app.dev: Verification of org.jsoup.helper.DataUtil$CharsetDoc org.jsoup.helper.DataUtil.detectCharset(org.jsoup.interna
+       1  W/yavorec.app.dev: Verification of org.jsoup.select.Evaluator org.jsoup.select.QueryParser.cssNthChild(boolean, boolean) took #.#
+       1  W/AMessage: failed to deliver message as target handler # is gone.
+       1  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#d#cc#
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at void okhttp#.internal.http#.Http#Writer.flush()(Ht
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#d
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['8300']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=45 total=76
+== Davey: 5
+   davey events=5 max=1010ms median=835ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w39m_36x
+
+```
+part w39m_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 10404 ms
+YFLAGS []: 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER m-offer [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+## M1. Steps, diamonds, words: a recording (animations on) and the same with animator scale 0
+IME now: org.pc.helper/.Ime
+REC an-ai-steps (emu): FRAMES: 95 recorded frames (0.00–7.19 s) → 217 frames at 30 fps
+MOTION ai-steps: motion +0.13 … +1.53 s after the tap (1.40 s, 5 changed frames of 217; largest change 23.7 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 108)); picks [('25', '+0.47s'), ('mid', '+0.83s'), ('75', '+1.17s'), ('end', '+1.93s')]
+MOTION on: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+REC an-ai-steps-anim0 (emu): FRAMES: 107 recorded frames (0.00–7.23 s) → 218 frames at 30 fps
+MOTION ai-steps-anim0: motion +0.13 … +6.83 s after the tap (6.70 s, 17 changed frames of 218; largest change 24.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 108)); picks [('25', '+1.80s'), ('mid', '+3.47s'), ('75', '+5.13s'), ('end', '+6.93s')]
+MOTION off (animator 0): Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+## M2. Rotation during a request (asked once?)
+IME now: org.pc.helper/.Ime
+ROT during: step []
+ROT after: POSTs 0 → 0 (expected +1); answer Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+## M3. Leaving ЯВОРА and coming back during a request
+IME now: org.pc.helper/.Ime
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+LEAVE+RETURN: POSTs 0 → 0; answer Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+## M4. An unfinished question: rotation, leaving and coming back
+DRAFT after rotation: text="Недовършен въпрос за"
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+DRAFT after leaving and coming back: text="Недовършен въпрос за"
+## M5. „Нов разговор“ during a request: no late answer
+IME now: org.pc.helper/.Ime
+NEW CONVERSATION during a request: question bubble 1; late answer no; greeting no; POSTs 0 → 0
+## M6. Home during a request, then back
+IME now: org.pc.helper/.Ime
+HOME+RETURN: on ЯВОРА yes; answer Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе; POSTs 0 → 0
+## M7. The keyboard open: the field and the last answer visible
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+KEYBOARD: shown mInputShown=true; field [42 1346 1038 1496]; IME window [frame=[0,128][1080,2400] ]; last answer on screen no
+IME now: org.pc.helper/.Ime
+YAVORA SAFETY motion: requests answered inside the app: 3 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39m_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=1; FATAL lines 0, ANR lines 1, app process deaths 0
+W30C w39m_36x app FATAL blocks: 0; ANR of the app: 0
+12-23 13:45:46.104   599  4537 E ActivityManager: ANR in com.google.android.gms.persistent
+12-23 13:45:46.104   599  4537 E ActivityManager: PID: 1302
+12-23 13:45:46.104   599  4537 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+contact sheets: 9 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+WARN: settings item =Диагностика|=Diagnostics not found
+APP W/E lines (pids ['4194', '8117']): 214 in 47 groups
+      54  W/Codec2Client: query -- param skipped: index = #.
+      41  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      16  W/HWUI: Image decoding logging dropped!
+      14  E/MediaCodec: Media Quality Service not found.
+      14  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       9  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void okhttp#.internal.http#.Http#Wr
+       4  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       3  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at okio.Sink okhttp#.internal.cache.Di
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.repository.PersonalImageTrackingCache.<clinit>() took #.#ms (#.# bytec
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.di.AppContainer$watchUnavailableSession$#.invokeSuspend(jav
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.concurrent.TaskRunner.afterRun(okhttp#.internal.concurrent.Task, long, b
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.repository.CatalogRepository.markStale(org.chyavorec.core.AppError) to
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.CachedResource$loadIfChanged$#.invokeSuspend(ja
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.datastore.core.DataStoreImpl$transformAndWrite$#.invokeSuspend(java.
+       1  W/yavorec.app.dev: Verification of double com.airbnb.lottie.parser.moshi.JsonUtf#Reader.nextDouble() took #.#ms (#.# bytecodes/s)
+       1  W/yavorec.app.dev: Verification of void kotlinx.serialization.internal.IntSerializer.serialize(kotlinx.serialization.encoding.Enc
+contact sheets: 10 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['8117']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 8
+   skipped-frames events=8 max=67 total=361
+== Davey: 22
+   davey events=22 max=2204ms median=896ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
+```
+
+## w39o_26
+
+```
+part w39o_26; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2030 ms
+## O1. Short pass online: entries, two questions, BgGPT once
+## E-offline-26. Entries: Начало (leaf), search (empty and with a query), Още
+SHOT y39/offline-26/y01-home-entry: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Наум Охридски" text="Честит имен ден на Наум, Бисер, Бисера, Бистра и всички, които празнуват!" text="Всички имена (5)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" te
+OPENED via home: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-26/y04-greeting: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+ENTRY search (empty): ЯВОРА row SHOWN; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" 
+IME now: org.pc.helper/.Ime
+ENTRY search („кога е Коледа“): ЯВОРА row [text="Попитай ЯВОРА: „кога е Коледа“"]
+OPENED via search: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-26/y02-search-entry-opened: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+SEARCH → ЯВОРА asked: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+IME now: org.pc.helper/.Ime
+SHOT y39/offline-26/y02-search-entry: text="читалище" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Попитай ЯВОРА: „читалище“" 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-26/y03-more-entry: text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Попитай ЯВОРА" text="Помощникът на читалището отговаря на въпроси" text="Стани член" 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER o1 [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+IME now: org.pc.helper/.Ime
+ANSWER o2 [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+## O2. Airplane mode: local answers work, BgGPT is not offered
+offline: airplane=0
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+OFFLINE screen: subtitle []; BgGPT mentioned 0
+IME now: org.pc.helper/.Ime
+ANSWER offline [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+OFFLINE [работно време]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [кога е Коледа]: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+OFFLINE [кога е Коледа]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+OFFLINE [детски книги]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+OFFLINE [Кога е роден Васил Левски?]: offer no
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+ROT yavora-26: turned (0 → 1): front app; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името н
+ROT yavora-26: back (0): front app; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което на; FATAL(any process)=0 of the app=0 ANR=0
+YAVORA SAFETY offline-26: requests answered inside the app: 8 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39o_26 (API 26, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39o_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 1063 мс, последен 1063 мс | Пълно показване: медиана 1063 мс, последно 1063 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 1063 мс, последен 1063 мс" text="Пълно показване: медиана 1063 мс, последно 1063 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['5735', '8821']): 32 in 23 groups
+       4  E/ResourceType: Style contains key with bad entry: #
+       4  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#cd#d#-d#-#b#d-a#f#-a#b#ad, generation=#)
+       1  E/StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on a
+       1  E/StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
+       1  E/StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:#)
+       1  E/StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:#)
+       1  E/StrictMode: 	at java.net.Socket.createImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.getImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:#)
+       1  E/StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:#)
+       1  E/StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Writer.close(Http#Writer.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection.close$okhttp(Http#Connection.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskQueue$execute$#.runOnce(TaskQueue.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskRunner$runnable$#.run(TaskRunner.kt:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.lang.Thread.run(Thread.java:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#-#be-#da-#e#-a#cfce#e#b, generation=#)
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['8821']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=30 total=30
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w39o_36x
+
+```
+part w39o_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 8167 ms
+## O1. Short pass online: entries, two questions, BgGPT once
+## E-offline-36. Entries: Начало (leaf), search (empty and with a query), Още
+SHOT y39/offline-36/y01-home-entry: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Наум Охридски" text="Честит имен ден на Наум, Бисер, Бисера, Бистра и всички, които празнуват!" text="Всички имена (5)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" te
+OPENED via home: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-36/y04-greeting: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+ENTRY search (empty): ЯВОРА row SHOWN; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" 
+IME now: org.pc.helper/.Ime
+ENTRY search („кога е Коледа“): ЯВОРА row [text="Попитай ЯВОРА: „кога е Коледа“"]
+OPENED via search: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-36/y02-search-entry-opened: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+SEARCH → ЯВОРА asked: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+IME now: org.pc.helper/.Ime
+SHOT y39/offline-36/y02-search-entry: text="читалище" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Попитай ЯВОРА: „читалище“" 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-36/y03-more-entry: text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Попитай ЯВОРА" text="Помощникът на читалището отговаря на въпроси" text="Стани член" 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER o1 [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+IME now: org.pc.helper/.Ime
+ANSWER o2 [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+## O2. Airplane mode: local answers work, BgGPT is not offered
+offline: airplane=1
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+OFFLINE screen: subtitle []; BgGPT mentioned 0
+IME now: org.pc.helper/.Ime
+ANSWER offline [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+OFFLINE [работно време]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [кога е Коледа]: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+OFFLINE [кога е Коледа]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+OFFLINE [детски книги]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+OFFLINE [Кога е роден Васил Левски?]: offer no
+## O3. Font 2.0
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER font2 [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+ROT yavora-36: turned (0 → 1): front app; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с ист
+ROT yavora-36: back (0): front app; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на чи; FATAL(any process)=0 of the app=0 ANR=0
+YAVORA SAFETY offline-36: requests answered inside the app: 10 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39o_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39o_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2771 мс, последен 2771 мс | Пълно показване: медиана 2771 мс, последно 2771 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2771 мс, последен 2771 мс" text="Пълно показване: медиана 2771 мс, последно 2771 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['3968', '8502', '9150']): 331 in 50 groups
+      94  W/Codec2Client: query -- param skipped: index = #.
+      70  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      27  W/HWUI: Image decoding logging dropped!
+      24  E/MediaCodec: Media Quality Service not found.
+      24  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      19  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/HWUI: Unknown dataspace #
+       3  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       1  W/yavorec.app.dev: Verification of void androidx.graphics.shapes.MeasuredPolygon.<init>(androidx.graphics.shapes.Measurer, java.u
+       1  W/yavorec.app.dev: Verification of okio.Buffer okio.Buffer.write(okio.ByteString) took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.CatalogRepository.loadSummaryFromDisk(kotlin.co
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.screens.home.HomeScreenKt.HeroCaption(org.chyavorec.domain.model.New
+       1  W/yavorec.app.dev: Verification of void androidx.datastore.preferences.protobuf.Protobuf.<init>() took #.#ms (#.# bytecodes/s) (#
+       1  W/yavorec.app.dev: Verification of long kotlin.time.Duration.times-UwyO#pc(long, int) took #.#ms (#.# bytecodes/s) (#B arena allo
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.screens.home.HomeScreenKt.HomeScreen(kotlin.jvm.functions.Function#,
+       1  W/yavorec.app.dev: Verification of java.util.List okhttp#.internal.connection.RouteSelector.dnsLookup(java.net.Proxy, java.lang.S
+       1  W/yavorec.app.dev: Verification of java.util.List androidx.work.impl.model.WorkSpecDao_Impl.getWorkStatusPojoFlowForTag$lambda$#(
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void androidx.work.impl.WorkManagerImpl.i
+       1  W/yavorec.app.dev: Verification of androidx.profileinstaller.DeviceProfileWriter androidx.profileinstaller.DeviceProfileWriter.ad
+       1  W/yavorec.app.dev: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['9150']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=39 total=149
+== Davey: 11
+   davey events=11 max=1272ms median=923ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w39t_36x
+
+```
+part w39t_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 9358 ms
+## T0. Tablet, rotation 0: entries, two questions, BgGPT once
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER t0-a [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+IME now: org.pc.helper/.Ime
+ANSWER t0-b [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+IME now: org.pc.helper/.Ime
+ANSWER t-ai [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+IME now: org.pc.helper/.Ime
+ANSWER t0-ai [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+## T1. Tablet, rotation 1: entries, two questions, BgGPT once
+OPENED via more: title yes; text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" text="Съобщения" 
+IME now: org.pc.helper/.Ime
+ANSWER t1-a [работно време]: Новини | Още | Стари снимки за фотоархива | Документи и архив | Устав, отчети, юбилейният вестник | ЗАНИМАНИЯ | Извези шевица | Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+IME now: org.pc.helper/.Ime
+ANSWER t1-b [детски книги]: Начало | Каталог | Моето | Новини | Още | Съобщения | Събития | Дейности | Контакти | ЧИТАЛИЩЕТО | За читалището | История и мисия | Попитай ЯВОРА | Помощникът на читалището отговаря на въпроси | Стани член | Заявление · 2,00 € на година | Галерия | Снимки от сайта | Дари спомен | Стари снимки за фотоархива | Документи и архив | Устав, отчети, юбилейният вестник | ЗАНИМАНИЯ | Извези шевица | Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Пока
+IME now: org.pc.helper/.Ime
+ANSWER t1-ai [Кога е роден Васил Левски?]: Начало | Каталог | Моето | Новини | Още | Съобщения | Събития | Дейности | Контакти | ЧИТАЛИЩЕТО | За читалището | История и мисия | Попитай ЯВОРА | Помощникът на читалището отговаря на въпроси | Стани член | Заявление · 2,00 € на година | Галерия | Снимки от сайта | Дари спомен | Стари снимки за фотоархива | Документи и архив | Устав, отчети, юбилейният вестник | ЗАНИМАНИЯ | Извези шевица | Търсене | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа
+YAVORA SAFETY tablet-1: requests answered inside the app: 6 (POST ask 3, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39t_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39t_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+WARN: settings item =Диагностика|=Diagnostics not found
+APP W/E lines (pids ['4218', '7707']): 414 in 52 groups
+     127  W/Codec2Client: query -- param skipped: index = #.
+      98  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      34  E/MediaCodec: Media Quality Service not found.
+      34  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      29  W/HWUI: Image decoding logging dropped!
+      29  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       3  W/AMessage: failed to post message as target looper for handler # is gone.
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#eca#a#-#ff#-#fda-#e#-#a#ef#a#c#d, generation=#)
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of int okio.ByteString.indexOf(byte[], int) took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of android.graphics.Typeface androidx.core.graphics.TypefaceCompatApi#Impl.createFromFontFamilyFi
+       1  W/yavorec.app.dev: Verification of kotlin.Unit org.chyavorec.app.ui.screens.home.HomeScreenKt.$r#$lambda$#IFQEU#w#Xnsri#mTOfdIoev
+       1  W/yavorec.app.dev: Verification of androidx.compose.ui.graphics.ImageBitmap androidx.compose.ui.graphics.AndroidImageBitmap_andro
+       1  W/yavorec.app.dev: Verification of void kotlinx.coroutines.flow.FlowKt__ShareKt$launchSharing$#.<init>(kotlinx.coroutines.flow.Sh
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Http#Connection$Listener.<clinit>() took #.#ms (#.# bytecodes/s) (
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.room.TriggerBasedInvalidationTracker$createFlow$#$#.emit(int[], kotl
+       1  W/yavorec.app.dev: Verification of void okhttp#.ResponseBody.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#a#b#-#c#-#-#a#-#b#e#, generation=#)
+       1  W/ConnectivityManager.CallbackHandler: callback not found for CALLBACK_AVAILABLE message
+       1  W/yavorec.app.dev: Verification of java.lang.String kotlinx.serialization.json.internal.StreamingJsonDecoder.getDiscriminator() t
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['7707']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=50 total=201
+== Davey: 12
+   davey events=12 max=1616ms median=1094ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+

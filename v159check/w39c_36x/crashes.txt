@@ -1,0 +1,34 @@
+12-23 13:43:38.303   630  2797 E ActivityManager: ANR in com.google.android.gms.persistent
+12-23 13:43:38.303   630  2797 E ActivityManager: PID: 1334
+12-23 13:43:38.303   630  2797 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has extras) }
+12-23 13:43:38.303   630  2797 E ActivityManager: ErrorId: 6800028c-09e1-4cd0-afb9-39ec2cbdf36c
+12-23 13:43:38.303   630  2797 E ActivityManager: Frozen: false
+12-23 13:43:38.303   630  2797 E ActivityManager: Load: 0.0 / 0.0 / 0.0
+12-23 13:43:38.303   630  2797 E ActivityManager: ----- Output from /proc/pressure/memory -----
+12-23 13:43:38.303   630  2797 E ActivityManager: some avg10=8.56 avg60=3.54 avg300=0.94 total=3223788
+12-23 13:43:38.303   630  2797 E ActivityManager: full avg10=0.11 avg60=0.09 avg300=0.02 total=308209
+12-23 13:43:38.303   630  2797 E ActivityManager: ----- End output from /proc/pressure/memory -----
+12-23 13:43:38.303   630  2797 E ActivityManager: ----- Output from /proc/pressure/cpu -----
+12-23 13:43:38.303   630  2797 E ActivityManager: some avg10=90.78 avg60=53.75 avg300=15.55 total=51356157
+12-23 13:43:38.303   630  2797 E ActivityManager: full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+12-23 13:43:38.303   630  2797 E ActivityManager: ----- End output from /proc/pressure/cpu -----
+12-23 13:43:38.303   630  2797 E ActivityManager: ----- Output from /proc/pressure/io -----
+12-23 13:43:38.303   630  2797 E ActivityManager: some avg10=31.56 avg60=18.90 avg300=5.77 total=19841242
+12-23 13:43:38.303   630  2797 E ActivityManager: full avg10=0.08 avg60=1.80 avg300=0.88 total=3427583
+12-23 13:43:38.303   630  2797 E ActivityManager: ----- End output from /proc/pressure/io -----
+12-23 13:43:38.303   630  2797 E ActivityManager: 
+12-23 13:43:38.303   630  2797 E ActivityManager: CPU usage from 1ms to 5962ms later (2026-12-23 13:43:32.302 to 2026-12-23 13:43:38.264):
+12-23 13:43:38.303   630  2797 E ActivityManager:   26% 519/surfaceflinger: 1.2% user + 25% kernel / faults: 4 minor
+12-23 13:43:38.303   630  2797 E ActivityManager:   22% 630/system_server: 16% user + 5.6% kernel / faults: 7738 minor 51 major
+12-23 13:43:38.303   630  2797 E ActivityManager:   16% 487/android.hardware.graphics.composer3-service.ranchu: 0.5% user + 15% kernel
+12-23 13:43:38.303   630  2797 E ActivityManager:   14% 1277/com.google.android.apps.nexuslauncher: 5.4% user + 8.5% kernel / faults: 24052 minor 27 major
+12-23 13:43:38.303   630  2797 E ActivityManager:   13% 2741/com.google.android.tts: 11% user + 2% kernel / faults: 12086 minor 143 major
+12-23 13:43:38.303   630  2797 E ActivityManager:   8.4% 1334/com.google.android.gms.persistent: 6.8% user + 1.5% kernel / faults: 8807 minor 42 major
+12-23 13:43:38.303   630  2797 E ActivityManager:   6.9% 1757/com.google.android.googlequicksearchbox:search: 5.7% user + 1.2% kernel / faults: 5040 minor 22 major
+12-23 13:43:38.303   630  2797 E ActivityManager:   5.7% 1633/com.google.android.gms: 3.8% user + 1.9% kernel / faults: 2277 minor 22 major
+12-23 13:43:38.303   630  2797 E ActivityManager:   3.9% 1007/com.android.systemui: 2.5% user + 1.3% kernel / faults: 2367 minor 7 major
+12-23 13:43:38.303   630  2797 E ActivityManager:   3.4% 1494/com.google.android.inputmethod.latin: 3.4% user + 0% kernel / faults: 599 minor
+12-23 13:43:38.303   630  2797 E ActivityManager: 100% TOTAL: 45% user + 53% kernel + 0.1% iowait + 1.3% softirq
+12-23 13:43:38.303   630  2797 E ActivityManager: CPU usage from 80929ms to 80929ms ago (1970-01-01 00:00:00.000 to 1970-01-01 00:00:00.000) with 0% awake:
+12-23 13:43:38.303   630  2797 E ActivityManager: 0% TOTAL: 0% user + 0% kernel
+

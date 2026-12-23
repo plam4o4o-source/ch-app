@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3968', '8502', '9150']): 331 in 50 groups
+      94  W/Codec2Client: query -- param skipped: index = #.
+      70  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      27  W/HWUI: Image decoding logging dropped!
+      24  E/MediaCodec: Media Quality Service not found.
+      24  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      19  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/HWUI: Unknown dataspace #
+       3  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       1  W/yavorec.app.dev: Verification of void androidx.graphics.shapes.MeasuredPolygon.<init>(androidx.graphics.shapes.Measurer, java.u
+       1  W/yavorec.app.dev: Verification of okio.Buffer okio.Buffer.write(okio.ByteString) took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.CatalogRepository.loadSummaryFromDisk(kotlin.co
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.screens.home.HomeScreenKt.HeroCaption(org.chyavorec.domain.model.New
+       1  W/yavorec.app.dev: Verification of void androidx.datastore.preferences.protobuf.Protobuf.<init>() took #.#ms (#.# bytecodes/s) (#
+       1  W/yavorec.app.dev: Verification of long kotlin.time.Duration.times-UwyO#pc(long, int) took #.#ms (#.# bytecodes/s) (#B arena allo
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.screens.home.HomeScreenKt.HomeScreen(kotlin.jvm.functions.Function#,
+       1  W/yavorec.app.dev: Verification of java.util.List okhttp#.internal.connection.RouteSelector.dnsLookup(java.net.Proxy, java.lang.S
+       1  W/yavorec.app.dev: Verification of java.util.List androidx.work.impl.model.WorkSpecDao_Impl.getWorkStatusPojoFlowForTag$lambda$#(
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void androidx.work.impl.WorkManagerImpl.i
+       1  W/yavorec.app.dev: Verification of androidx.profileinstaller.DeviceProfileWriter androidx.profileinstaller.DeviceProfileWriter.ad
+       1  W/yavorec.app.dev: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       1  W/yavorec.app.dev: Verification of boolean org.jsoup.nodes.Element.hasClass(java.lang.String) took #.#ms (#.# bytecodes/s) (#B ar
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.HtmlTreeBuilder$#.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena allo
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void coil#.disk.DiskLruCache.completeEdit
+       1  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@bc#b#e
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#e#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#fba#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@aadfe#
+       1  W/yavorec.app.dev: Verification of void okio.FileSystem.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)

@@ -1,0 +1,24 @@
+app pids seen: ['8300']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=45 total=76
+   12-23 13:51:49.086  8300  8300 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-23 13:51:53.597  8300  8300 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 5
+   davey events=5 max=1010ms median=835ms
+   12-23 13:51:47.768  8300  8309 I HWUI    : Davey! duration=878ms; Flags=0, FrameTimelineVsyncId=39734, IntendedVsync=563320121331, Vsync=563603454653, InputEventId=0, HandleInputStart=563616366881, AnimationStart=563616367792, PerformTraver
+   12-23 13:51:47.998  8300  8308 I HWUI    : Davey! duration=766ms; Flags=0, FrameTimelineVsyncId=39765, IntendedVsync=563620121319, Vsync=563986787971, InputEventId=0, HandleInputStart=563988106318, AnimationStart=563988107450, PerformTraver
+   12-23 13:51:49.044  8300  8361 I HWUI    : Davey! duration=835ms; Flags=0, FrameTimelineVsyncId=39936, IntendedVsync=564636787945, Vsync=564670121277, InputEventId=0, HandleInputStart=564682339870, AnimationStart=564682340121, PerformTraver
+   12-23 13:51:49.388  8300  8361 I HWUI    : Davey! duration=1010ms; Flags=0, FrameTimelineVsyncId=39969, IntendedVsync=564853454603, Vsync=565603454573, InputEventId=0, HandleInputStart=565618416966, AnimationStart=565618418388, PerformTrave
+   12-23 13:51:53.999  8300  8361 I HWUI    : Davey! duration=787ms; Flags=0, FrameTimelineVsyncId=40236, IntendedVsync=569586787747, Vsync=569586787747, InputEventId=0, HandleInputStart=569587059143, AnimationStart=569587060425, PerformTraver
+== NativeLink: 1
+   12-23 13:51:55.870  8300  8427 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 13:43:57.962  4208  4208 I PERFCHECK: w30c
+   12-23 13:43:58.681  4238  4238 I PERFCHECK: section: F-light. Fresh install, empty cache: ЯВОРА at once, „работно време“
+   12-23 13:45:16.326  5591  5591 I PERFCHECK: section: E-light. Entries: Начало leaf, search empty and with a query, Още
+   12-23 13:47:16.877  6502  6502 I PERFCHECK: section: Q-light. The questions, answered locally no consent
+   12-23 13:51:39.861  8276  8276 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 13:51:44.539  8291  8291 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

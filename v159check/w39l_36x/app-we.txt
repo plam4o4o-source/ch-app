@@ -1,0 +1,36 @@
+APP W/E lines (pids ['4279', '8300']): 212 in 35 groups
+      60  W/Codec2Client: query -- param skipped: index = #.
+      43  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      19  W/HWUI: Image decoding logging dropped!
+      15  E/MediaCodec: Media Quality Service not found.
+      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of androidx.room.RoomOpenDelegate$ValidationResult androidx.work.impl.WorkDatabase_Impl$createOpe
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#da-#a-#a#-#c-e#ade#cb, generation=#)
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at java.lang.Object kotlin.Synchronize
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of java.lang.String org.jsoup.nodes.Entities.escapeString(java.lang.String, org.jsoup.nodes.Entit
+       1  W/yavorec.app.dev: Verification of org.jsoup.helper.DataUtil$CharsetDoc org.jsoup.helper.DataUtil.detectCharset(org.jsoup.interna
+       1  W/yavorec.app.dev: Verification of org.jsoup.select.Evaluator org.jsoup.select.QueryParser.cssNthChild(boolean, boolean) took #.#
+       1  W/AMessage: failed to deliver message as target handler # is gone.
+       1  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#d#cc#
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at void okhttp#.internal.http#.Http#Writer.flush()(Ht
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#d
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#fdcf-a#c#-#a#-abd#-b#d#d, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#bc#
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)

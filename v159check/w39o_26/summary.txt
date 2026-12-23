@@ -1,0 +1,103 @@
+part w39o_26; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2030 ms
+## O1. Short pass online: entries, two questions, BgGPT once
+## E-offline-26. Entries: Начало (leaf), search (empty and with a query), Още
+SHOT y39/offline-26/y01-home-entry: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Св. Наум Охридски" text="Честит имен ден на Наум, Бисер, Бисера, Бистра и всички, които празнуват!" text="Всички имена (5)" content-desc="Изпрати честитка" content-desc="Скрий поздрава" content-desc="Лента за търсене" te
+OPENED via home: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-26/y04-greeting: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+ENTRY search (empty): ЯВОРА row SHOWN; content-desc="Лента за търсене" content-desc="Назад" text="Търси книга, новина…" content-desc="Сканирай баркод" text="Всички" text="Книги" text="Новини" text="Събития" 
+IME now: org.pc.helper/.Ime
+ENTRY search („кога е Коледа“): ЯВОРА row [text="Попитай ЯВОРА: „кога е Коледа“"]
+OPENED via search: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-26/y02-search-entry-opened: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — из
+SEARCH → ЯВОРА asked: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+IME now: org.pc.helper/.Ime
+SHOT y39/offline-26/y02-search-entry: text="читалище" content-desc="Лента за търсене" content-desc="Назад" content-desc="Изчисти" text="Всички" text="Книги" text="Новини" text="Събития" text="Страници" text="Попитай ЯВОРА: „читалище“" 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+SHOT y39/offline-26/y03-more-entry: text="Съобщения" text="Събития" text="Дейности" text="Контакти" text="ЧИТАЛИЩЕТО" text="За читалището" text="История и мисия" text="Попитай ЯВОРА" text="Помощникът на читалището отговаря на въпроси" text="Стани член" 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER o1 [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+IME now: org.pc.helper/.Ime
+ANSWER o2 [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+## O2. Airplane mode: local answers work, BgGPT is not offered
+offline: airplane=0
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+OFFLINE screen: subtitle []; BgGPT mentioned 0
+IME now: org.pc.helper/.Ime
+ANSWER offline [работно време]: Работно време на читалището | Понеделник – четвъртък: 08:00 – 16:30 ч., петък: 08:00 – 16:00 ч. Събота и неделя са почивни дни. | Източник: Контакти
+OFFLINE [работно време]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [кога е Коледа]: Коледа — Дядо Коледа пристига — 18–23 декември 2026. | 18–23 | ДЕК | Коледа — Дядо Коледа пристига | Коледни тържества в читалището и ДГ „Дъга“. | КОЛЕДНО | днес | Източник: Културен календар
+OFFLINE [кога е Коледа]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+OFFLINE [детски книги]: offer no
+IME now: org.pc.helper/.Ime
+ANSWER offline [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+OFFLINE [Кога е роден Васил Левски?]: offer no
+OPENED via more: title yes; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името на читалището" text="справка" text="Името „Васил Ле
+ROT yavora-26: turned (0 → 1): front app; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което намерих на сайта:" text="Името н
+ROT yavora-26: back (0): front app; text="Кога е роден Васил Левски?" content-desc="Вие: Кога е роден Васил Левски?" text="Най-близкото до въпроса, което на; FATAL(any process)=0 of the app=0 ANR=0
+YAVORA SAFETY offline-26: requests answered inside the app: 8 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39o_26 (API 26, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39o_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 1063 мс, последен 1063 мс | Пълно показване: медиана 1063 мс, последно 1063 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 1063 мс, последен 1063 мс" text="Пълно показване: медиана 1063 мс, последно 1063 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['5735', '8821']): 32 in 23 groups
+       4  E/ResourceType: Style contains key with bad entry: #
+       4  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#cd#d#-d#-#b#d-a#f#-a#b#ad, generation=#)
+       1  E/StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on a
+       1  E/StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
+       1  E/StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:#)
+       1  E/StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:#)
+       1  E/StrictMode: 	at java.net.Socket.createImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.getImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:#)
+       1  E/StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:#)
+       1  E/StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Writer.close(Http#Writer.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection.close$okhttp(Http#Connection.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskQueue$execute$#.runOnce(TaskQueue.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskRunner$runnable$#.run(TaskRunner.kt:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.lang.Thread.run(Thread.java:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#-#be-#da-#e#-a#cfce#e#b, generation=#)
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['8821']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=30 total=30
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

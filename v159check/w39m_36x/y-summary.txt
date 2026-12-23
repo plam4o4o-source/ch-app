@@ -1,0 +1,15 @@
+REC an-ai-steps (emu): FRAMES: 95 recorded frames (0.00–7.19 s) → 217 frames at 30 fps
+MOTION ai-steps: motion +0.13 … +1.53 s after the tap (1.40 s, 5 changed frames of 217; largest change 23.7 % of the screen; no scattered motion (1 frames with ≥ 12 cells, max 108)); picks [('25', '+0.47s'), ('mid', '+0.83s'), ('75', '+1.17s'), ('end', '+1.93s')]
+MOTION on: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+REC an-ai-steps-anim0 (emu): FRAMES: 107 recorded frames (0.00–7.23 s) → 218 frames at 30 fps
+MOTION ai-steps-anim0: motion +0.13 … +6.83 s after the tap (6.70 s, 17 changed frames of 218; largest change 24.0 % of the screen; no scattered motion (2 frames with ≥ 12 cells, max 108)); picks [('25', '+1.80s'), ('mid', '+3.47s'), ('75', '+5.13s'), ('end', '+6.93s')]
+MOTION off (animator 0): Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+ROT during: step []
+ROT after: POSTs 0 → 0 (expected +1); answer Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+LEAVE+RETURN: POSTs 0 → 0; answer Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе
+DRAFT after rotation: text="Недовършен въпрос за"
+DRAFT after leaving and coming back: text="Недовършен въпрос за"
+NEW CONVERSATION during a request: question bubble 1; late answer no; greeting no; POSTs 0 → 0
+HOME+RETURN: on ЯВОРА yes; answer Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младе; POSTs 0 → 0
+KEYBOARD: shown mInputShown=true; field [42 1346 1038 1496]; IME window [frame=[0,128][1080,2400] ]; last answer on screen no
+YAVORA SAFETY motion: requests answered inside the app: 3 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0

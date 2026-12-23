@@ -1,5 +1,7 @@
 # Emulator results
 
+ЯВОРА (a5e22732, wave39, not a release candidate) against 1.2.58 (7cad1cec): entries, local answers, BgGPT consent / replies / report via an in-app demo (nothing sent to /api/javora), motion, rotation, offline, API 26, tablet, cold start, APK size, owner screenshots: [v159check/index.md](v159check/index.md)
+
 1.2.58 candidate (ac060b9a) against 1.2.57 (e83829d4): member hub, library validity, member card (years, sheen, flight, paid stamp), press plates, pill, mini card, flick-as-tap, widget „Моята карта“, wallet corners; crash crawl, upgrade, cold start + opening Моето + scroll, APK size, owner screenshots; API 26/36, tablet: [v158check/index.md](v158check/index.md)
 
 1.2.57 candidate (8a0faf28) against 1.2.56 (6fd3414f): the „Моето“ membership redesign — guest doors, reader hub, two-card wallet (demo member), member card screen, staff row in Settings, Home quick action, shortcut, QS tile; crash crawl, upgrade, cold start + opening Моето, APK size, owner screenshots; API 26/36, tablet: [v157check/index.md](v157check/index.md)

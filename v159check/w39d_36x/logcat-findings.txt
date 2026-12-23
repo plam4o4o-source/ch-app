@@ -1,0 +1,21 @@
+app pids seen: ['8340']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=33 total=33
+   12-23 13:52:48.710  8340  8340 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+== Davey: 3
+   davey events=3 max=908ms median=898ms
+   12-23 13:52:48.286  8340  8349 I HWUI    : Davey! duration=908ms; Flags=0, FrameTimelineVsyncId=39656, IntendedVsync=595142919807, Vsync=595292919801, InputEventId=0, HandleInputStart=595304299584, AnimationStart=595304300214, PerformTraver
+   12-23 13:52:48.853  8340  8351 I HWUI    : Davey! duration=884ms; Flags=0, FrameTimelineVsyncId=39687, IntendedVsync=595459586461, Vsync=595909586443, InputEventId=0, HandleInputStart=595912389038, AnimationStart=595912389481, PerformTraver
+   12-23 13:52:49.175  8340  8349 I HWUI    : Davey! duration=898ms; Flags=0, FrameTimelineVsyncId=39758, IntendedVsync=595926253109, Vsync=596476253087, InputEventId=0, HandleInputStart=596483059468, AnimationStart=596483060596, PerformTraver
+== NativeLink: 1
+   12-23 13:52:56.350  8340  8456 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 13:44:27.083  4092  4092 I PERFCHECK: w30c
+   12-23 13:44:27.968  4138  4138 I PERFCHECK: section: F-dark. Fresh install, empty cache: ЯВОРА at once, „работно време“
+   12-23 13:45:59.627  5348  5348 I PERFCHECK: section: E-dark. Entries: Начало leaf, search empty and with a query, Още
+   12-23 13:48:04.158  6577  6577 I PERFCHECK: section: Q-dark. The questions, answered locally no consent
+   12-23 13:52:40.273  8289  8289 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 13:52:45.100  8330  8330 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

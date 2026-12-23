@@ -1,0 +1,12 @@
+group | compressed bytes | uncompressed bytes
+---|---|---
+dex | 4542531 | 8853776
+res | 498377 | 1420710
+resources.arsc | 439244 | 439244
+assets/dexopt | 23958 | 23958
+lib/arm64-v8a | 8498 | 20328
+lib/x86_64 | 6970 | 17528
+lib/armeabi-v7a | 6523 | 13088
+other | 5928 | 26796
+META-INF | 846 | 1288
+TOTAL (entries) | 5532875 | 10816716

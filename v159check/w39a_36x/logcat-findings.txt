@@ -1,0 +1,41 @@
+app pids seen: ['13151']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 6
+   skipped-frames events=6 max=53 total=269
+   12-23 14:05:20.714 13151 13151 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-23 14:05:21.524 13151 13151 I Choreographer: Skipped 47 frames!  The application may be doing too much work on its main thread.
+   12-23 14:05:22.994 13151 13151 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-23 14:05:23.908 13151 13151 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-23 14:05:27.957 13151 13151 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-23 14:05:28.602 13151 13151 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+== Davey: 21
+   davey events=21 max=1596ms median=898ms
+   12-23 14:05:19.985 13151 13161 I HWUI    : Davey! duration=930ms; Flags=1, FrameTimelineVsyncId=94716, IntendedVsync=1366553929006, Vsync=1366770595664, InputEventId=0, HandleInputStart=1366845464630, AnimationStart=1366845465012, PerformTr
+   12-23 14:05:20.981 13151 13211 I HWUI    : Davey! duration=1596ms; Flags=0, FrameTimelineVsyncId=94869, IntendedVsync=1367037262320, Vsync=1367253928978, InputEventId=0, HandleInputStart=1367259911491, AnimationStart=1367259911891, PerformT
+   12-23 14:05:21.480 13151 13161 I HWUI    : Davey! duration=1291ms; Flags=0, FrameTimelineVsyncId=95012, IntendedVsync=1367270595644, Vsync=1367737262292, InputEventId=0, HandleInputStart=1367740325127, AnimationStart=1367740325398, PerformT
+   12-23 14:05:21.709 13151 13159 I HWUI    : Davey! duration=1041ms; Flags=0, FrameTimelineVsyncId=95182, IntendedVsync=1367753928958, Vsync=1368437262264, InputEventId=0, HandleInputStart=1368439247525, AnimationStart=1368439247996, PerformT
+   12-23 14:05:22.054 13151 13211 I HWUI    : Davey! duration=1105ms; Flags=0, FrameTimelineVsyncId=95466, IntendedVsync=1368453928930, Vsync=1369237262232, InputEventId=0, HandleInputStart=1369248951436, AnimationStart=1369248952188, PerformT
+   12-23 14:05:23.900 13151 13161 I HWUI    : Davey! duration=1493ms; Flags=0, FrameTimelineVsyncId=95802, IntendedVsync=1369320595562, Vsync=1369503928888, InputEventId=0, HandleInputStart=1369512207964, AnimationStart=1369512208475, PerformT
+   12-23 14:05:24.001 13151 13211 I HWUI    : Davey! duration=1210ms; Flags=0, FrameTimelineVsyncId=95910, IntendedVsync=1369520595554, Vsync=1369787262210, InputEventId=0, HandleInputStart=1369802910085, AnimationStart=1369802910747, PerformT
+   12-23 14:05:24.496 13151 13211 I HWUI    : Davey! duration=1276ms; Flags=0, FrameTimelineVsyncId=95947, IntendedVsync=1369820595542, Vsync=1370703928840, InputEventId=0, HandleInputStart=1370723837098, AnimationStart=1370723837900, PerformT
+   12-23 14:05:24.577 13151 13211 I HWUI    : Davey! duration=1369ms; Flags=0, FrameTimelineVsyncId=96032, IntendedVsync=1370737262172, Vsync=1371620595470, InputEventId=0, HandleInputStart=1371633605248, AnimationStart=1371633605680, PerformT
+   12-23 14:05:28.619 13151 13211 I HWUI    : Davey! duration=904ms; Flags=0, FrameTimelineVsyncId=96252, IntendedVsync=1375037262000, Vsync=1375037262000, InputEventId=0, HandleInputStart=1375037500419, AnimationStart=1375037501190, PerformTr
+   12-23 14:05:28.893 13151 13159 I HWUI    : Davey! duration=898ms; Flags=0, FrameTimelineVsyncId=96260, IntendedVsync=1375053928666, Vsync=1375670595308, InputEventId=0, HandleInputStart=1375682317052, AnimationStart=1375682318385, PerformTr
+   12-23 14:05:29.034 13151 13159 I HWUI    : Davey! duration=862ms; Flags=0, FrameTimelineVsyncId=96297, IntendedVsync=1375687261974, Vsync=1376320595282, InputEventId=0, HandleInputStart=1376332212193, AnimationStart=1376332212854, PerformTr
+== NativeLink: 1
+   12-23 14:05:33.386 13151 13277 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 13:44:34.707  3976  3976 I PERFCHECK: w30c
+   12-23 13:45:40.827  4991  4991 I PERFCHECK: section: W. First launch and warm-up
+   12-23 13:46:22.901  5493  5493 I PERFCHECK: section: A1. Consent: the box empty → the error; decline; accept
+   12-23 13:48:35.290  6705  6705 I PERFCHECK: section: A2. Auto-ask afterwards; the switch „BgGPT се включва сам“
+   12-23 13:49:26.753  7039  7039 I PERFCHECK: section: A3. A phone number in the question — nothing may be sent
+   12-23 13:49:50.595  7215  7215 I PERFCHECK: section: A4. The reply kinds flag files: wiki, not found, not found + article, 429, cut stream, ready=false
+   12-23 13:54:41.247  9180  9180 I PERFCHECK: section: A5. The report: sent; 404 → the e-mail offer; offline
+   12-23 13:57:52.021 10407 10407 I PERFCHECK: section: A6. terms:true → consent again → no loop
+   12-23 13:59:32.713 10955 10955 I PERFCHECK: section: A7. Withdrawal in Settings → the next BgGPT question asks for consent again
+   12-23 14:01:32.665 11747 11747 I PERFCHECK: section: A8. Dark: the AI shots
+   12-23 14:05:09.097 13124 13124 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 14:05:15.731 13142 13142 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
