@@ -1,0 +1,17 @@
+name: Copy one test screenshot (temporary)
+on: { push: { branches: ['debug/w39-near'] } }
+permissions: { contents: write, actions: read }
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: emulator-results, fetch-depth: 1, filter: 'blob:none', sparse-checkout: near-shot }
+      - uses: actions/download-artifact@v4
+        with: { name: screenshots, run-id: 51375527698, github-token: '${{ github.token }}', path: '${{ runner.temp }}/s' }
+      - run: |
+          mkdir -p near-shot && find "$RUNNER_TEMP/s" -name '*18b*' -exec cp {} near-shot/ \; && ls near-shot
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git add near-shot && git commit -qm 'near-shot: one test screenshot of ЯВОРА'
+          for i in 1 2 3; do git push origin HEAD:emulator-results && exit 0; git pull --rebase -q origin emulator-results; done; exit 1
