@@ -516,7 +516,7 @@
     <string name="home_loans_return_by">Върни до %1$s: %2$s</string>
     <string name="home_new_books">Нови постъпления</string>
     <string name="home_rank_place">Място %1$d</string>
-    <string name="home_search_hint">Търси книга, новина, събитие…</string>
+    <string name="home_search_hint">Търси книга, новина…</string>
     <string name="home_upcoming">Предстоящи събития</string>
     <string name="hours_holiday_cell">празник</string>
     <string name="hours_holiday_note">Днес е официален празник — читалището и библиотеката не работят.</string>

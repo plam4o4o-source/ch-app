@@ -514,7 +514,7 @@ S = {
 "label_library": ("Библиотека", "Library"),
 "label_news": ("Новини", "News"),
 "label_shelf": ("Витрина", "Showcase"),
-"home_search_hint": ("Търси книга, новина, събитие…", "Search books, news, events…"),
+"home_search_hint": ("Търси книга, новина…", "Search books, news…"),
 "more_group_chitalishte": ("Читалището", "Community centre"),
 "more_group_app": ("Приложението", "The app"),
 "hub_pane_hint": ("Избери раздел вляво — той ще се отвори тук.", "Pick a section on the left — it opens here."),

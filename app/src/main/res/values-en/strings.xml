@@ -516,7 +516,7 @@
     <string name="home_loans_return_by">Return by %1$s: %2$s</string>
     <string name="home_new_books">New arrivals</string>
     <string name="home_rank_place">Number %1$d</string>
-    <string name="home_search_hint">Search books, news, events…</string>
+    <string name="home_search_hint">Search books, news…</string>
     <string name="home_upcoming">Upcoming events</string>
     <string name="hours_holiday_cell">holiday</string>
     <string name="hours_holiday_note">Today is a public holiday — the community centre and the library are closed.</string>

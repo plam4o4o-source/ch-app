@@ -52,6 +52,7 @@ internal object YavoraReveal {
     /** Цикълът на трите ромба и закъснението на всеки следващ. */
     const val DOTS_MS = 1_200
     private const val DOT_DELAY = 0.16f / 1.2f
+    private const val DOT_PEAK = 0.3f
 
     /** Думите в текста — от първия до последния знак на всяка (без интервалите). */
     fun words(text: String): List<IntRange> {
@@ -73,12 +74,12 @@ internal object YavoraReveal {
     /** Непрозрачността на думата [index] в момента [ms] (0..1). */
     fun alpha(index: Int, ms: Float): Float = ((ms - index * WORD_MS) / FADE_MS).coerceIn(0f, 1f)
 
-    /** Колко свети ромбът [index] (0..2) при фаза [phase] (0..1): светва и угасва, един след друг. */
+    /** Колко свети ромбът [index] (0..2) при фаза [phase] (0..1): светва и угасва, един след друг. В началото първият вече свети. */
     fun glow(index: Int, phase: Float): Float {
-        val p = (phase - index * DOT_DELAY + 1f) % 1f
+        val p = (phase + DOT_PEAK - index * DOT_DELAY + 1f) % 1f
         return when {
-            p < 0.3f -> p / 0.3f
-            p < 0.6f -> 1f - (p - 0.3f) / 0.3f
+            p < DOT_PEAK -> p / DOT_PEAK
+            p < 2 * DOT_PEAK -> 1f - (p - DOT_PEAK) / DOT_PEAK
             else -> 0f
         }
     }
