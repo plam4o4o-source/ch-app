@@ -1,5 +1,86 @@
 # Check of ЯВОРА a5e22732 (wave39/integ) against release 1.2.58 (7cad1cec)
 
+## Results (all runs, 23 Dec 2026)
+
+Runs (runs.txt; 6 = c54f6d86 keyboard re-check, 7–8 = bea13790 Claude): 1 = 51344813341, 2 = 51353304900, 3 = 51362489603, 4 = 51371470483 (all ЯВОРА a5e22732), 5 = 51379965023
+(the devstamp from 93a15e5b, only `w39n_36x`). For every part, the summary below is from that part's latest run. Earlier runs had harness faults; each was fixed and only the affected part was run again.
+
+**Safety:** every part ends with „YAVORA SAFETY … BLOCKED at the network guard: 0 … YAVORA-LEAK lines in logcat: 0“.
+All ЯВОРА requests were answered inside the app; nothing reached `/api/javora` or `/api/javora/report`. Release builds were only cold-started (ЯВОРА never opened, no consent).
+
+| # | item | result |
+|---|---|---|
+| 1 | Phone 36, light and dark: entries (Начало leaf, search empty and with a query, Още); fresh install with an empty cache, question at once | PASS. ЯВОРА waited 5–6 s for the data and then answered with the working hours; „не открих нищо“ was not shown. The search row „Попитай ЯВОРА: „кога е Коледа““ opens ЯВОРА and gets an answer. |
+| 2 | 11 real questions, local answers | All answered. Odd: q4 „какво предстои“ (only a pointer to „Събития“, no list); q7 „а само наличните?“ (wording, see below); q11 (Levski's birth: related items are only matches on the chitalishte's name) |
+| 3 | Consent, auto, switch, withdrawal, terms | PASS (run 3). Empty box → „Отбележете, че приемате условията.“, POST 0. „Не, благодаря“ closes the panel, and the offer for that question goes away. Asking again → offer → tick → accept: POST +1. Auto-ask +1. Switch off → +0 and the offer is shown. Settings shows both rows; „Оттегли…“ → snackbar „Съгласието за BgGPT е оттеглено“ and the rows are gone; the next offer opens consent again with POST +0; re-accept +1. Terms: consent shown again; after re-accept with the server still on old terms → „BgGPT вече е с нови условия…“. POSTs stay at 13 for another 15 s, so there is no loop. |
+| 4 | Question with the phone number 0888 000 000 | PASS. Local answer = the centre's contacts; POST unchanged. Via „Попитай BgGPT“: „Във въпроса има лични данни (телефон, имейл или номер). Не е изпратено нищо — напишете го без тях.“, POST unchanged. |
+| 5 | Steps, diamonds, words; animator 0 | PASS (run 4). Търся… → BgGPT чете сайта… (glowing diamonds) → Пиша отговора… → answer at ~6.8 s. With animator 0 (after the app resumed), the diamonds are still and fully lit and the text appears at once. |
+| 6 | Rotation / leave / draft / „Нов разговор“ / Home / keyboard | PASS with one minor observation. After rotation, leave+return and Home+return, the answer is there and POST went up by exactly +1. The unfinished question survives rotation and leaving. „Нов разговор“ during a request clears the conversation (greeting, no question, no late answer). Keyboard: the field stays above the keyboard. However, the conversation is not kept scrolled to the end, so only the top of the last answer card shows above the field (w39m_36x/shots/y39/motion/keyboard-open.jpg). Rotation exactly mid-stream was not caught: the first landscape dump already had the answer. |
+| 7 | Report | PASS. ok → thanks; 404 → unavailable + „Изпрати с имейл“; offline → offline notice |
+| 8 | Airplane mode; API 26, tablet, font 2.0 | PASS. Offline (36 and 26): local answers work, no BgGPT offer, banner „Няма интернет връзка“. API 26: entries, answers and BgGPT once OK. Tablet: both orientations OK. Font 2.0 OK (the icon replaces the „Нов разговор“ label). |
+| 9 | Crashes / ANR / start / size | PASS. The app had 0 FATAL and 0 ANR in all parts of all runs; the one ANR, in w39n, is com.google.android.gms.persistent. Cold start (median of 10): installed 3138 → 2955 ms, speed-profile 2741 → 2677 ms, so no slowdown. APK 5,456,252 → 5,567,540 B (+108.7 KiB, +2.04 %; dex +81.8 KB, resources.arsc +29.4 KB) |
+| 10 | 93a15e5b: found:false + near (+ article) | PASS (run 5). The card shows „Не съм сигурен в отговора. Най-вероятно той е тук:“, the link „С хоро и песен във Водица · новина, 26 септември 2026 г. →“ and „Потърсете и в Уикипедия: Водица ↗“; there is no contacts link. Tapping the page link opens the app's own news article (MainActivity, real site page). Back returns to the conversation with the card kept. Light, dark and font 2.0 all look OK. |
+
+### Re-check c54f6d86 (run 6 = 51386373670, `w39k_36x`, Gboard, light)
+
+The keyboard finding is fixed:
+1. After a BgGPT answer, opening Gboard leaves „Докладвай отговора“ visible just above the field (1215–1268 px, field top 1346).
+2. Hiding the keyboard keeps the end in view.
+3. When scrolled up to the greeting, opening the keyboard does not move the greeting (top 515 → 515).
+4. A second question sent with Gboard open appears normally with its answer. The app closes the keyboard on send, as designed.
+5. „а само наличните?“ now reads „Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра.“ without „от тях“.
+
+Safety: POST ask 1, BLOCKED 0, YAVORA-LEAK 0. The app had 0 FATAL and 0 ANR. Full-size screenshots: w39k_36x/shots/owner/kbd/k1-keyboard-end, k5-only-available.
+
+### ЯВОРА with Claude, bea13790 (run 7 = 51397445712: `w39y_36x` light, `w39z_36x` dark, `w39w_36x` font 2.0 + tablet; run 8 = 51412621054: `w39y_26`)
+
+Demo: y-claude (GET `claude:true`; POST with terms 2026-12-c → engine claude, steps site→deep→wiki→web→write, long 3-paragraph answer), y-web, y-reserve. The terms of every POST are logged by the demo.
+
+| # | check | result |
+|---|---|---|
+| 1 | offer, Claude consent (top / bottom / empty box), accept, long answer, reveal, web, reserve — light and dark | PASS. „Попитай Claude“ + „Claude ще прочете…“. The consent shows the 18+ box, „Политика за поверителност“, „Приемам и питам“, the outlined „Само BgGPT (от 14 години)“ and „Не, благодаря“. Empty box → „Отбележете, че приемате условията.“ with POST 0. Accept → POST +1 with terms 2026-12-c. Steps: Обмислям по-задълбочено… → Търся в Уикипедия… → Търся в интернет… → Пиша отговора… The long answer card starts at its top (tag at y 368, under the bar). In the recording the card appears at +3.70 s and the visible text is complete by ~+6.2 s (≈2.5 s; by the app's formula ≈3.2 s for the whole text), so under 4 s. Web: „На нашия сайт няма отговор. Това е намерено в интернет — проверете източника:“ + „Създадено от Claude на Anthropic по текстове от посочените страници“; the link opens Chrome (first-run screen), and Back returns with the answer kept. Reserve: tag „Изкуствен интелект · BgGPT 4“, note „Създадено от BgGPT на INSAIT…“. |
+| 2 | „Само BgGPT“ | PASS. It shows the BgGPT consent (14+ box, no privacy link, no „Само BgGPT“). If declined, nothing is remembered: asking again gets the Claude offer and consent. Accepted → POST terms 2026-12-a. After an app restart the auto request still uses 2026-12-a. Settings then shows „BgGPT се включва сам“ / „Оттегли съгласието за BgGPT“; withdrawal → next time the Claude offer and consent again. |
+| 3 | BgGPT consent while Claude is off, then Claude on | PASS (dark). With Claude off: offer „Попитай BgGPT“, BgGPT consent, POST terms 2026-12-a. After Claude is switched on: POST unchanged (no automatic request); „Попитай Claude“ opens the Claude consent with „Само BgGPT“. |
+| 4 | phone number | PASS. POST unchanged; notice „Във въпроса има лични данни…“ (36 light and dark, 26). |
+| 5 | font 2.0, tablet | PASS. The consent and its buttons fit at font 2.0. The long answer starts at its top (font 2.0 tag y 365; tablet portrait y 961 with the whole answer and note visible; landscape y 230). |
+| 6 | privacy link inside the consent | PASS. The in-app „Политика за поверителност“ page opens; Back returns to the same consent card with the tick state and the error kept. |
+| 7 | API 26 short pass | PASS for the offer, consent, empty-box error, accept (2026-12-c), steps, long answer from the top and the phone number. Web and reserve did not run on 26: by run 8 the live site answered „Кога е роден Васил Левски?“ itself („Васил Левски – рождена дата … 18 юли 1837 г.“), so no AI request was made. That is test data, not an app fault; both were checked on 36 light and dark. |
+| 8 | crashes / ANR | PASS. The app had 0 FATAL and 0 ANR in all four parts; the ANRs in w39z were in com.google.android.gms.persistent. |
+
+Safety: BLOCKED 0 and YAVORA-LEAK 0 in every part; all requests were answered inside the app.
+
+Harness faults: run 7 API 26 did not switch to the Bulgarian locale (Още had no „Попитай ЯВОРА“), so it was re-run as run 8. In the logs the step sampler catches only some steps; the recording shows all of them.
+
+Owner screenshots (full size): w39y_36x/shots/owner/yavora-claude-light/c01-offer … c10-settings-bggpt and w39z_36x/shots/owner/yavora-claude-dark/c01 … c09-settings. The steps and reveal recording is in w39y_36x/sheets/an-claude-long and shots/owner/anim/claude-long-*.
+
+Local answers (run 1, the same in light and dark):
+- q1 Председател: Пламен Христов (Контакти) + „Питахте за друго? Попитай BgGPT“
+- q2 Клуб за народни танци: Ради Мирчев
+- q3 „този уикенд“: „…няма обявени прояви. Най-близките предстоящи:“ Коледа 18–23 ДЕК (днес), Нова година 21–23, … This is correct for 26–27 Dec.
+- q4 „какво предстои“: only „Културният календар … е на страницата „Събития““, with no list (ODD — q3 gives a list)
+- q5 Коледа 18–23 декември 2026 (днес)
+- q6 Детски книги: 104 заглавия, 462 екземпляра, 400 налични
+- q7 само наличните: „95 заглавия, 400 екземпляра, от тях 400 налични“ (the last part is redundant when only available copies are counted)
+- q8 news „С хоро и песен във Водица“, 26.09.2026 (right; given as „Най-близкото до въпроса…“)
+- q9 Работно време (Контакти)
+- q10 „Моля! Ако потрябва още нещо — питайте.“ + chips
+- q11 „Най-близкото…“: Името на читалището + the news „Дигитален клуб…“ and „Еньовден…“. These match only on the name „Васил Левски“ — noise. The BgGPT offer follows.
+
+Harness faults (fixed, not app problems):
+- run 1: „Попитай BgGPT“ was below the fold, so the consent / motion / short-pass AI steps were skipped.
+- run 1: the Settings withdrawal was tried after terms had already withdrawn consent.
+- run 2: „Нов разговор“ was tapped by content-desc, but at normal font it is a text button. The conversation was never cleared, so run 2's ready=false, new-conversation and motion results are invalid.
+- run 2: after decline the panel is gone (by design). The harness waited for an offer that only the greeting text mentioned.
+- run 3: animator 0 was set while ЯВОРА was in front; the app reads it on resume.
+- run 3: rot() waited past the answer.
+- Throughout: the answer extractor lists texts from the top when the question bubble has scrolled off (e.g. „Дигитален клуб…“ in the logs).
+
+Owner screenshots (full size, animation at rest):
+- light: w39l_36x/shots/owner/yavora-light/y01–y08 · w39a_36x/shots/owner/yavora-light/y08–y17 (run 3) · w39n_36x/shots/owner/yavora-light/y18-near
+- dark: w39d_36x/shots/owner/yavora-dark/y01–y08 · w39a_36x/shots/owner/yavora-dark/y08, y09, y11, y12, y13, y16 · w39n_36x/shots/owner/yavora-dark/y18-near
+- motion frames: w39m_36x/shots/owner/anim/ai-steps-{25,mid,75,end} and ai-steps-anim0-* (run 4)
+
+
 Emulator check of ЯВОРА (wave39/integ a5e22732 — the assistant, local answers + BgGPT through the site's
 `/api/javora`). Not a release candidate: the owner approves the screenshots first. Release builds (prodRelease, minified,
 throwaway key) are only used for the cold start against 1.2.58 and the APK size — ЯВОРА is never opened in them.
