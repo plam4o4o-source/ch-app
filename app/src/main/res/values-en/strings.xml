@@ -1553,10 +1553,12 @@
     <string name="widget_preview_event_date">18 October, 18:00</string>
     <string name="widget_sign_in_hint">Sign in with your library card to see your due dates here.</string>
     <string name="widget_upcoming_events">Upcoming events</string>
+    <string name="yavora_ai_also_wiki">Look it up in Wikipedia too: %1$s</string>
     <string name="yavora_ai_busy">BgGPT is busy right now. Please try again in a minute.</string>
     <string name="yavora_ai_contacts">Contacts and phone numbers</string>
     <string name="yavora_ai_not_found">I didn’t find a reliable answer to this question. It’s best to ask the community centre.</string>
     <string name="yavora_ai_not_found_article">I didn’t find a reliable answer to this question. You can look the topic up in Wikipedia:</string>
+    <string name="yavora_ai_not_found_near">I’m not sure of the answer. It is most likely here:</string>
     <string name="yavora_ai_note_site">Created by INSAIT’s BgGPT from texts on the website. It may contain mistakes.</string>
     <string name="yavora_ai_note_wiki">Created by INSAIT’s BgGPT from Wikipedia texts (CC BY-SA). It may contain mistakes.</string>
     <string name="yavora_ai_offline">Can’t reach BgGPT. Please try again shortly.</string>

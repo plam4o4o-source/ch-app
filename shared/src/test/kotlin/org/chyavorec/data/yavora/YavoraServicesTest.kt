@@ -155,6 +155,23 @@ class YavoraServicesTest {
         assertEquals(YavoraAiReply.NotFound(null), ask())
     }
 
+    @Test fun notFoundWithTheNearestPage() {
+        val page = YavoraSource("С хоро и песен", server.url("/news/voditsa").toString(), "новина", "27 септември 2026 г.")
+        val near = """{"title":"С хоро и песен","url":"/news/voditsa","kind":"новина","date":"27 септември 2026 г."}"""
+        server.enqueue(stream("""{"done":true,"found":false,"near":$near}"""))
+        assertEquals(YavoraAiReply.NotFound(null, page), ask())
+        server.enqueue(stream("""{"done":true,"found":false,"article":"Водица","near":$near}"""))
+        assertEquals(YavoraAiReply.NotFound("Водица", page), ask())
+        // Само страница от сайта: чужд адрес, празно заглавие и друг вид стойност отпадат.
+        listOf(
+            """{"title":"а","url":"https://evil.example/x"}""", """{"title":"а","url":"//evil.example/x"}""", """{"title":"","url":"/x"}""",
+            """{"title":"а"}""", """[]""", """"/news/x"""", "null",
+        ).forEach { bad ->
+            server.enqueue(stream("""{"done":true,"found":false,"near":$bad}"""))
+            assertEquals(YavoraAiReply.NotFound(null), ask(), bad)
+        }
+    }
+
     @Test fun plainJsonIsAcceptedToo() {
         // Повторен въпрос идва от кеша на сървъра — без поток.
         server.enqueue(json("""{"found":true,"from":"site","answer":"Да.","sources":[{"title":"За нас","url":"/about"}]}"""))

@@ -453,6 +453,18 @@ class W39YavoraScreenshotTest {
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(YAVORA_LIST_TAG)).fetchSemanticsNodes().isEmpty() }
     }
 
+    @Test fun notFoundWithTheNearestPage() {
+        val page = YavoraSource("С хоро и песен във Водица", "https://chyavorec.org/news/s-horo-i-pesen-vav-voditsa", "новина", "26 септември 2026 г.")
+        answered(YavoraAiReply.NotFound("Водица", page), "Най-вероятно той е тук:", "w39-yavora-18b-not-found-near")
+        assertTrue(shown("С хоро и песен във Водица · новина, 26 септември 2026 г."))
+        assertFalse(shown("Контакти и телефони"))
+        tap("Потърсете и в Уикипедия: Водица")
+        assertEquals(
+            "https://bg.wikipedia.org/w/index.php?search=%D0%92%D0%BE%D0%B4%D0%B8%D1%86%D0%B0",
+            assertNotNull(shadowOf(app).nextStartedActivity).dataString,
+        )
+    }
+
     @Test fun serverErrorWithRetry() {
         answered(
             YavoraAiReply.Failed(YavoraAiReply.Reason.BUSY, "Твърде много въпроси наведнъж. Опитайте пак след минута."),

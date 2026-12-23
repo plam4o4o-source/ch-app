@@ -2261,6 +2261,8 @@ _W39_YAVORA = {
 "yavora_ai_note_site": ("Създадено от BgGPT на INSAIT по текстове от сайта. Може да съдържа грешки.", "Created by INSAIT’s BgGPT from texts on the website. It may contain mistakes."),
 "yavora_ai_note_wiki": ("Създадено от BgGPT на INSAIT по текстове от Уикипедия (CC BY-SA). Може да съдържа грешки.", "Created by INSAIT’s BgGPT from Wikipedia texts (CC BY-SA). It may contain mistakes."),
 "yavora_ai_not_found_article": ("Не открих сигурен отговор на този въпрос. Може да потърсите темата в Уикипедия:", "I didn’t find a reliable answer to this question. You can look the topic up in Wikipedia:"),
+"yavora_ai_not_found_near": ("Не съм сигурен в отговора. Най-вероятно той е тук:", "I’m not sure of the answer. It is most likely here:"),
+"yavora_ai_also_wiki": ("Потърсете и в Уикипедия: %1$s", "Look it up in Wikipedia too: %1$s"),
 "yavora_ai_not_found": ("Не открих сигурен отговор на този въпрос. Най-добре попитайте читалището.", "I didn’t find a reliable answer to this question. It’s best to ask the community centre."),
 "yavora_ai_contacts": ("Контакти и телефони", "Contacts and phone numbers"),
 "yavora_ai_offline": ("Няма връзка с BgGPT. Опитайте пак след малко.", "Can’t reach BgGPT. Please try again shortly."),

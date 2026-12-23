@@ -1553,10 +1553,12 @@
     <string name="widget_preview_event_date">18 октомври, 18:00</string>
     <string name="widget_sign_in_hint">Влез с читателската си карта — тук ще виждаш сроковете на книгите си.</string>
     <string name="widget_upcoming_events">Предстоящи събития</string>
+    <string name="yavora_ai_also_wiki">Потърсете и в Уикипедия: %1$s</string>
     <string name="yavora_ai_busy">BgGPT е зает в момента. Опитайте пак след минута.</string>
     <string name="yavora_ai_contacts">Контакти и телефони</string>
     <string name="yavora_ai_not_found">Не открих сигурен отговор на този въпрос. Най-добре попитайте читалището.</string>
     <string name="yavora_ai_not_found_article">Не открих сигурен отговор на този въпрос. Може да потърсите темата в Уикипедия:</string>
+    <string name="yavora_ai_not_found_near">Не съм сигурен в отговора. Най-вероятно той е тук:</string>
     <string name="yavora_ai_note_site">Създадено от BgGPT на INSAIT по текстове от сайта. Може да съдържа грешки.</string>
     <string name="yavora_ai_note_wiki">Създадено от BgGPT на INSAIT по текстове от Уикипедия (CC BY-SA). Може да съдържа грешки.</string>
     <string name="yavora_ai_offline">Няма връзка с BgGPT. Опитайте пак след малко.</string>

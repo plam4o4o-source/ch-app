@@ -99,7 +99,10 @@ class YavoraAiService(
             o.flag("personal") == true -> failed(YavoraAiReply.Reason.PERSONAL, error)
             o.flag("terms") == true -> failed(YavoraAiReply.Reason.TERMS, error)
             code != 200 || error != null || found == null -> failed(reasonOf(code), error)
-            !found -> YavoraAiReply.NotFound(o.text("article")?.let(YavoraText::question)?.take(MAX_ARTICLE)?.ifEmpty { null })
+            !found -> YavoraAiReply.NotFound(
+                article = o.text("article")?.let(YavoraText::question)?.take(MAX_ARTICLE)?.ifEmpty { null },
+                near = (o["near"] as? JsonObject)?.let { source(it, YavoraOrigin.SITE) },
+            )
             else -> found(o)
         }
     }

@@ -18,8 +18,8 @@ sealed interface YavoraAiReply {
     /** Проверен отговор; [answer] е обикновен текст — никога не се тълкува като HTML или Markdown. */
     data class Found(val answer: String, val origin: YavoraOrigin, val sources: List<YavoraSource>) : YavoraAiReply
 
-    /** Няма сигурен отговор; [article] — тема за търсене в Уикипедия (ако има). */
-    data class NotFound(val article: String?) : YavoraAiReply
+    /** Няма сигурен отговор; [article] — тема за търсене в Уикипедия (ако има), [near] — най-близката страница от сайта, когато изпъква. */
+    data class NotFound(val article: String?, val near: YavoraSource? = null) : YavoraAiReply
 
     /** [message] — готовият текст на сървъра (на български); null — няма връзка или прекъснат поток. */
     data class Failed(val reason: Reason, val message: String?) : YavoraAiReply

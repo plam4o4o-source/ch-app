@@ -127,15 +127,25 @@ private fun ColumnScope.FoundAnswer(reply: YavoraAiReply.Found, fresh: Boolean, 
 @Composable
 private fun ColumnScope.NotFoundAnswer(reply: YavoraAiReply.NotFound, fresh: Boolean, links: YavoraLinks) {
     val article = reply.article?.takeIf { it.isNotBlank() }
+    val near = reply.near
     Column(Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp).testTag(YAVORA_ANSWER_TAG).answerSemantics(fresh)) {
         AiTag()
         Text(
-            stringResource(if (article != null) R.string.yavora_ai_not_found_article else R.string.yavora_ai_not_found),
+            stringResource(
+                when {
+                    near != null -> R.string.yavora_ai_not_found_near
+                    article != null -> R.string.yavora_ai_not_found_article
+                    else -> R.string.yavora_ai_not_found
+                },
+            ),
             style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 8.dp),
         )
     }
-    if (article != null) LinkButton(article, external = true, bulgarian = true) { links.openExternal(wikipediaSearch(article)) }
-    else LinkButton(stringResource(R.string.yavora_ai_contacts)) { links.navigate(Routes.CONTACTS) }
+    if (near != null) SourceLink(near, external = false) { links.openLink(near.url) }
+    if (article != null) {
+        val label = if (near != null) stringResource(R.string.yavora_ai_also_wiki, article) else article
+        LinkButton(label, external = true, bulgarian = near == null) { links.openExternal(wikipediaSearch(article)) }
+    } else if (near == null) LinkButton(stringResource(R.string.yavora_ai_contacts)) { links.navigate(Routes.CONTACTS) }
 }
 
 /** Един възел за TalkBack; [fresh] — обявява се веднъж, при появата си. */
