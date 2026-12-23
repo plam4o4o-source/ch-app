@@ -5,7 +5,7 @@
 # network on any client (files/yavora-leak-log — asserted empty at the end of every part). The release build is only
 # installed and cold-started (no ЯВОРА screen, no consent). Other site data (index, quick answers, news, events,
 # catalogue) comes from the real public site as usual.
-W39C_PARTS=" w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x w39n_36x "
+W39C_PARTS=" w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x w39n_36x w39k_36x "
 W20_PARTS="$W20_PARTS $W39C_PARTS"
 W39=$H_/w39c.py
 OWNY="y01-home-entry y02-search-entry y03-more-entry y04-greeting y05-quick-answer y06-events y07-books y08-offer y09-consent y10-consent-error y11-ai-steps y12-ai-site y13-ai-wiki y14-not-found y15-report y16-personal y17-busy y18-near"
@@ -392,6 +392,53 @@ part_w39n() {  # 93a15e5: found:false with „near“ (+ article) — the card, 
   grep -E '^ANSWER|^NEAR|^YAVORA SAFETY|^SAFETY|^YFLAGS' $SUM | cut -c1-600 > $OUT/y-summary.txt
   w30_end
 }
+kvis() {  # $1 — text: "VISIBLE (top–bottom, field top F)" when the last node with it ends above the field
+  local r; r=$(python3 $W39 pos $OUT/ui.xml "$1")
+  case "$r" in absent) echo "ABSENT";; *) set -- $r; if [ "$3" -gt 0 ] && [ "$2" -le $(( $3 + 2 )) ]; then echo "VISIBLE ($1–$2, field top $3)"; else echo "HIDDEN/BELOW ($1–$2, field top $3)"; fi;; esac
+}
+ktapfield() { local f; dump; f=$(python3 $W39 field $OUT/ui.xml); [ -n "$f" ] && a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); }
+part_w39k() {  # c54f6d86: the keyboard keeps the end of the conversation (KeepEndWhenShorter); „само наличните“ wording
+  local g1 g2
+  helper_install
+  anims 1; mark w30c; ime_init
+  CFG39=kbd; OWN_DIR=""
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  yinst fresh || { w30_end; return; }; ft_app_restart; warmup
+  yflags; yopen more || { w30_end; return; }
+  sec "K0. A question, BgGPT answers to the end"
+  yask "Кога е роден Васил Левски?" k-local; yaccept; sleep 2; hide_ime; sleep 1; dump
+  log "K0 answered: POSTs $(ycount); „Докладвай отговора“ $(kvis 'Докладвай отговора'); keyboard $(ime_shown)"
+  shot y39/kbd/k0-answer >/dev/null
+  sec "K1. Gboard: tap the field — the end of the last card stays above the keyboard"
+  ime_use default; ktapfield; sleep 3; dump
+  log "K1 keyboard open: $(ime_shown); IME $(a settings get secure default_input_method | tr -d '\r'); „Докладвай отговора“ $(kvis 'Докладвай отговора'); AI tag $(kvis 'Изкуствен интелект')"
+  shot owner/kbd/k1-keyboard-end >/dev/null
+  sec "K2. Hide the keyboard — still at the end"
+  hide_ime; sleep 2; dump
+  log "K2 keyboard hidden: $(ime_shown); „Докладвай отговора“ $(kvis 'Докладвай отговора')"
+  shot y39/kbd/k2-hidden >/dev/null
+  sec "K3. Scrolled up to the greeting, open the keyboard — the list does not jump"
+  top38; dump; g1=$(python3 $W39 pos $OUT/ui.xml 'Здравейте! Аз съм ЯВОРА'); shot y39/kbd/k3-top >/dev/null
+  ktapfield; sleep 3; dump; g2=$(python3 $W39 pos $OUT/ui.xml 'Здравейте! Аз съм ЯВОРА')
+  log "K3 greeting before [$g1] after the keyboard [$g2] ($( [ "${g1%% *}" = "${g2%% *}" ] && echo 'NOT MOVED' || echo MOVED)); keyboard $(ime_shown)"
+  shot y39/kbd/k3-top-keyboard >/dev/null
+  sec "K4. A second question sent with Gboard open (typed with the test IME first: Gboard takes no Cyrillic by adb)"
+  hide_ime; sleep 1; ime_use pc; ktapfield; sleep 1; ime_del 80 5; sleep 1; ime_type "работно време" 40; sleep 3
+  ime_use default; sleep 1; dump; [ "$(ime_shown)" = "mInputShown=true" ] || { ktapfield; sleep 2.5; }
+  dump; log "K4 before sending: $(ime_shown); field [$(grep -oE 'text="работно време"' $OUT/ui.xml | head -1)]"
+  tap content-desc '=Изпрати' >/dev/null; sleep 1.5; ywait 20; sleep 1.5; dump
+  log "K4 after: keyboard $(ime_shown); question $(kvis 'Вие: работно време'); answer „Понеделник – четвъртък“ $(kvis 'Понеделник – четвъртък'); POSTs $(ycount)"
+  shot y39/kbd/k4-second-question >/dev/null
+  hide_ime; sleep 1
+  sec "K5. „детски книги“ then „а само наличните?“ — no „от тях N налични“ when all are available"
+  ynew; sleep 1; yask "детски книги" k5a; yask "а само наличните?" k5b; dump
+  log "K5 only available: [$(grep -oE 'text="Детски книги, само наличните[^"]*"' $OUT/ui.xml | head -1)]; „от тях“ in it $(grep -oE 'text="Детски книги, само наличните[^"]*"' $OUT/ui.xml | grep -q 'от тях' && echo 'YES (should not)' || echo no)"
+  bring_any 'Детски книги, само наличните' 3 >/dev/null; shot owner/kbd/k5-only-available >/dev/null
+  yend
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  grep -E '^ANSWER|^K[0-9]|^YAVORA SAFETY|^SAFETY|^IME' $SUM | cut -c1-600 > $OUT/y-summary.txt
+  w30_end
+}
 part_w39c_all() {
   case "$W39C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -400,6 +447,7 @@ part_w39c_all() {
     w39a*) part_w39a;;
     w39m*) part_w39m;;
     w39n*) part_w39n;;
+    w39k*) part_w39k;;
     w39o*) part_w39o;;
     w39t*) part_w39t;;
     w39c*) part_w39c;;

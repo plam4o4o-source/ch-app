@@ -15,4 +15,6 @@
 # the animated version twice); rotation at once during the stream (rot() waited past the answer); keyboard before/after
 # run 4 (51371470483): w39m_36x
 # run 5: the devstamp from 93a15e5b (DEV_REF) — found:false with „near“ (demo flag y-near); one short part
-w39n_36x
+# run 5 (51379965023): w39n_36x
+# run 6: the devstamp from c54f6d86 (DEV_REF) — the keyboard re-check (KeepEndWhenShorter) and the books wording
+w39k_36x

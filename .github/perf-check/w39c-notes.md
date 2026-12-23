@@ -22,4 +22,7 @@ catalogue) is the real public site.
   `found:false` + `near` (С хоро и песен във Водица) + `article` (Водица); the card light / dark (owner y18-near), the page
   link → the app's own news screen → back to the conversation, font 2.0 light. The release builds of the cold start and
   the APK size stay a5e22732.
+- `w39k_36x` (run 6, devDebug of c54f6d86): Gboard, light — after a BgGPT answer the field is tapped (the end of the last
+  card, „Докладвай отговора“, must stay above the keyboard), hidden again, scrolled to the greeting + keyboard (no jump),
+  a second question sent with the keyboard open, „детски книги“ → „а само наличните?“ (no „от тях N налични“).
 

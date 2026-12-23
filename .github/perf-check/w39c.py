@@ -3,6 +3,7 @@
   w39c.py field UI       "l t r b" of the input field („Вашият въпрос“)
   w39c.py below UI A T   "x y" of the lowest node whose text/content-desc starts with T and lies below the last node that
                          contains A (the near link of the AI card, not the same title in the local answer above it)
+  w39c.py pos UI T       "top bottom fieldtop" of the LAST node whose text/content-desc contains T ("absent" if none)
 """
 import re
 import sys
@@ -82,6 +83,18 @@ def cmd_below(ui, anchor, target):
         print((best[0] + best[2]) // 2, (best[1] + best[3]) // 2)
 
 
+def cmd_pos(ui, target):
+    ns = _nodes(ui)
+    f = _field(ns)
+    best = None
+    for n in ns:
+        v = (n.get('text') or '') + ' ' + (n.get('content-desc') or '')
+        b = _b(n)
+        if target in v and b and (best is None or b[1] >= best[1]):
+            best = b
+    print(f"{best[1]} {best[3]} {f[1] if f else -1}" if best else 'absent')
+
+
 if __name__ == '__main__':
     c, args = sys.argv[1], sys.argv[2:]
-    {'answer': cmd_answer, 'field': cmd_field, 'below': cmd_below}[c](*args)
+    {'answer': cmd_answer, 'field': cmd_field, 'below': cmd_below, 'pos': cmd_pos}[c](*args)
