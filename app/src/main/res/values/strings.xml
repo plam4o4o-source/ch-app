@@ -1586,7 +1586,7 @@
     <string name="yavora_books_none">%1$s — в каталога не открих такива.</string>
     <string name="yavora_books_only_available">само наличните</string>
     <string name="yavora_books_reference">Справочни издания</string>
-    <string name="yavora_consent_1">Изпращат се въпросът ви и откъси от нашия сайт. Ако отговорът не е там, търсим темата в Уикипедия.</string>
+    <string name="yavora_consent_1">Изпращат се въпросът ви, до два предишни въпроса и откъси от нашия сайт. Ако отговорът не е там, търсим темата в Уикипедия.</string>
     <string name="yavora_consent_1_claude">Изпращат се въпросът ви, до два предишни въпроса и откъси от нашия сайт. Ако отговорът не е там, търсим темата в Уикипедия и в интернет.</string>
     <string name="yavora_consent_2">Не пишете имена, телефони, ЕГН и здравни данни.</string>
     <string name="yavora_consent_3">Може да сгреши. Проверете по посочения източник.</string>

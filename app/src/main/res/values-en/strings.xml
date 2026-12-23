@@ -1586,7 +1586,7 @@
     <string name="yavora_books_none">%1$s — I found none in the catalogue.</string>
     <string name="yavora_books_only_available">available only</string>
     <string name="yavora_books_reference">Reference books</string>
-    <string name="yavora_consent_1">Your question and excerpts from our website are sent. If the answer isn’t there, we look the topic up in Wikipedia.</string>
+    <string name="yavora_consent_1">Your question, up to two earlier questions and excerpts from our website are sent. If the answer isn’t there, we look the topic up in Wikipedia.</string>
     <string name="yavora_consent_1_claude">Your question, up to two earlier questions and excerpts from our website are sent. If the answer isn’t there, we look the topic up in Wikipedia and on the internet.</string>
     <string name="yavora_consent_2">Don’t write names, phone numbers, personal ID numbers (EGN) or health information.</string>
     <string name="yavora_consent_3">It can make mistakes. Check against the source shown.</string>
