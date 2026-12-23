@@ -1,0 +1,6 @@
+# Parts of the ЯВОРА check (w39c.sh); one emulator job each, independent — a re-run repeats only what failed
+# w39l_36x light (fresh install, entries, the questions; owner yavora-light) · w39d_36x dark (owner yavora-dark)
+# w39a_36x consent / auto / switch / withdrawal / terms / phone number / reply kinds / report (+ owner AI shots light, dark)
+# w39m_36x motion, rotation, leaving, „Нов разговор“, Home, keyboard · w39o_36x / w39o_26 offline, font 2.0, short pass
+# w39t_36x tablet both orientations · w39c_36x cold start against 1.2.58
+w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x

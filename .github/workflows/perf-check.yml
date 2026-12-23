@@ -1,17 +1,16 @@
-name: Emulator check of the 1.2.58 candidate (temporary)
-# TEMPORARY (branch debug/w30-check): emulator check of the 1.2.58 candidate ac060b9a (wave38/integ: card + hub + widget)
-# against release 1.2.57 (main e83829d4f). No app code is changed (the dev builds carry test-only patches: the demo
-# reader's name, no FLAG_SECURE and — devstamp / devbase — a demo member answered inside the app).
-# (Earlier: 1.2.49 / 1.2.50 → emulator-results/v149-150check, v150final, v151check, v153check … v156check, v157check.)
+name: Emulator check of ЯВОРА, wave39 (temporary)
+# TEMPORARY (branch debug/w30-check): emulator check of ЯВОРА (wave39/integ a5e22732, the assistant with BgGPT) — not a
+# release candidate — against release 1.2.58 (v1.2.58 = 7cad1cecf) for start-up and size. No app code is changed: the
+# dev build carries test-only patches (no FLAG_SECURE, the demo reader's name, ЯВОРА's /api/javora answered inside the
+# app, a network guard that blocks any /api/javora… request). The release build never opens ЯВОРА.
+# (Earlier: 1.2.49 / 1.2.50 → emulator-results/v149-150check, v150final, v151check, v153check … v157check, v158check.)
 # Results go to the emulator-results branch, folder $V (a new commit on top of the tip, no force). The parts are in
-# .github/perf-check/w38c.sh (new) and use the functions of the older files loaded by run.sh (w34c.sh, w33c.sh …).
+# .github/perf-check/w39c.sh (new) and use the functions of the older files loaded by run.sh (w34c.sh, w33c.sh …).
 # Runs ONLY on a push to debug/w30-check (or by hand). The jobs never fail the run: every job is continue-on-error.
-#   app.apk          — prodRelease (minified) x86_64 of NEW_REF (1.2.58), throwaway key, versionCode 2001800
-#   app-base.apk     — prodRelease (minified) x86_64 of BASE_REF (1.2.57), the same key, versionCode 2001700
-#   app-dev-base.apk — devDebug of BASE_REF with w38-devstamp.py --member (no FLAG_SECURE, demo reader, demo member)
-#   app-dev-ns.apk   — devDebug of NEW_REF with w38-devstamp.py (no FLAG_SECURE, demo reader)
-#   app-devstamp.apk — devDebug of NEW_REF with w38-devstamp.py --member (+ the demo member, answered inside the app)
-# Which parts run: .github/perf-check/w38c-parts.txt.
+#   app.apk          — prodRelease (minified) x86_64 of NEW_REF (ЯВОРА), throwaway key, versionCode 2001900 — cold start only
+#   app-base.apk     — prodRelease (minified) x86_64 of BASE_REF (1.2.58), the same key, versionCode 2001800
+#   app-devstamp.apk — devDebug of NEW_REF with w39-devstamp.py (the ЯВОРА demo inside the app + the network guard)
+# Which parts run: .github/perf-check/w39c-parts.txt.
 on:
   push:
     branches: [debug/w30-check]
@@ -20,11 +19,11 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 04c0c4d543f5ab67d52c61eec5dd1cb4557f6ea7
-  BASE_REF: e83829d4f1c489931bf975c4f12c39a56914cb2c
-  VN_NEW: "1.2.58"
-  VC_NEW: "2001800"
-  V: v158check
+  NEW_REF: a5e22732ef961236ed67ab149879ad759eab2a2c
+  BASE_REF: 7cad1cecffdb7e41e7bfe6031b90a08f35ae4c2d
+  VN_NEW: "1.2.59"
+  VC_NEW: "2001900"
+  V: v159check
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -36,9 +35,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w38c-parts.txt)
+        name: Parts of this run (from w39c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w38c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w39c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -91,8 +90,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.58", vc: "2001800", suffix: "" }
-          - { app: devstamp, vname: "1.2.58", vc: "2001800", suffix: "" }
+          - { app: new, vname: "1.2.59", vc: "2001900", suffix: "" }
+          - { app: base, vname: "1.2.58", vc: "2001800", suffix: "" }
+          - { app: devstamp, vname: "1.2.59", vc: "2001900", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -112,10 +112,10 @@ jobs:
           sed -i 's/versionName = ".*"/versionName = "${{ matrix.vname }}"/' app/build.gradle.kts
           grep -nE '^val releaseAbis|versionName = ' app/build.gradle.kts
           git log --oneline -1
-      - name: The test patch (all dev builds — no FLAG_SECURE, the demo reader Тихомир; devstamp / devbase — + the demo member)
+      - name: The test patch (devstamp — no FLAG_SECURE, the demo reader Тихомир, ЯВОРА answered inside the app, the network guard)
         if: matrix.app == 'devstamp' || matrix.app == 'devns' || matrix.app == 'devbase'
         run: |
-          case ${{ matrix.app }} in devstamp|devbase) python3 harness/.github/perf-check/w38-devstamp.py --member;; *) python3 harness/.github/perf-check/w38-devstamp.py;; esac
+          python3 harness/.github/perf-check/w39-devstamp.py
           git diff --stat
       - uses: actions/setup-java@v6
         with:
@@ -192,7 +192,7 @@ jobs:
           case ${{ matrix.app }} in dev) O=app-dev.apk; R=apk-dev-ref.txt;; dev49) O=app-dev49.apk; R=apk-dev49-ref.txt;;
             devbase) O=app-dev-base.apk; R=apk-dev-base-ref.txt;; devstamp) O=app-devstamp.apk; R=apk-devstamp-ref.txt;; devns) O=app-dev-ns.apk; R=apk-dev-ns-ref.txt;; esac
           cp app/build/outputs/apk/dev/debug/app-dev-debug.apk dist/$O
-          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode ${{ matrix.vc }}$(case ${{ matrix.app }} in devstamp|devbase) echo ', w38-devstamp.py --member (no FLAG_SECURE, demo reader Тихомир, member demo answered inside the app, sign-in marker ТЕСТОВО ДЕМО)';; devns) echo ', w38-devstamp.py (no FLAG_SECURE, demo reader Тихомир)';; esac))" > dist/$R
+          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode ${{ matrix.vc }}$(case ${{ matrix.app }} in devstamp) echo ', w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир)';; esac))" > dist/$R
           ls -l dist
       - uses: actions/upload-artifact@v7
         with:
@@ -272,7 +272,7 @@ jobs:
           python3 .github/perf-check/a6.py crashes $O/logcat-all.txt $O/crashes.txt | tee -a $O/summary.txt || true
           RT=$(ls $ANDROID_HOME/cmdline-tools/*/bin/retrace 2>/dev/null | head -1)
           if [ -n "$RT" ] && [ -s app-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-mapping.txt $O/crashes.txt > $O/crashes-retraced.txt 2>&1 || true; fi
-          if [ -n "$RT" ] && [ -s app-base-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-base-mapping.txt $O/crashes.txt > $O/crashes-retraced-base-1.2.57.txt 2>&1 || true; fi
+          if [ -n "$RT" ] && [ -s app-base-mapping.txt ] && [ -s $O/crashes.txt ]; then "$RT" app-base-mapping.txt $O/crashes.txt > $O/crashes-retraced-base-1.2.58.txt 2>&1 || true; fi
           # ANR traces of the app (if any) for the record
           grep -E 'ANR in org\.chyavorec' -A12 $O/logcat-all.txt | head -80 > $O/anr-app.txt || true
           [ -s $O/anr-app.txt ] || rm -f $O/anr-app.txt
@@ -340,10 +340,10 @@ jobs:
             if ls "$W"/apks/apk-*ref.txt >/dev/null 2>&1; then
               { cat "$W"/apks/apk-*ref.txt; for a in "$W"/apks/*.apk; do echo "$(basename $a) $(stat -c %s "$a") bytes"; done; } > "$V/size/apks.txt" || true
               [ -s "$W/apks/apk-content.txt" ] && cp "$W/apks/apk-content.txt" "$V/size/apk-content.txt"
-              if [ -s "$W/apks/app.apk" ] && [ -s "$W/apks/app-base.apk" ]; then python3 "$W/.github/perf-check/w35c.py" apkdelta "$W/apks/app.apk" "$W/apks/app-base.apk" 1.2.57 1.2.58 > "$V/size/apk-delta.txt" 2>&1 || true; fi
+              if [ -s "$W/apks/app.apk" ] && [ -s "$W/apks/app-base.apk" ]; then python3 "$W/.github/perf-check/w35c.py" apkdelta "$W/apks/app.apk" "$W/apks/app-base.apk" 1.2.58 ЯВОРА > "$V/size/apk-delta.txt" 2>&1 || true; fi
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (1.2.58 candidate ${NEW_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (ЯВОРА ${NEW_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -353,9 +353,9 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Check of the 1.2.58 candidate ${NEW_REF:0:8} (wave38/integ) against release 1.2.57 (main ${BASE_REF:0:8})"
+              echo "# Check of ЯВОРА ${NEW_REF:0:8} (wave39/integ) against release 1.2.58 (${BASE_REF:0:8})"
               echo
-              cat "$W/.github/perf-check/w38c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w39c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
@@ -364,7 +364,7 @@ jobs:
               for p in $(ls -d */ | tr -d /); do [ -f "$p/job-status.txt" ] && echo "| $p | $(grep -c '## COMPLETE' $p/summary.txt 2>/dev/null | sed 's/^1$/COMPLETE/;s/^0$/incomplete/'); $(cat $p/job-status.txt) |"; done
               echo; echo '```'; cat size/apks.txt 2>/dev/null; echo '```'
               echo; cat size/apk-content.txt 2>/dev/null
-              echo; echo "### APK size, 1.2.58 against 1.2.57 (same build setup)"; echo; cat size/apk-delta.txt 2>/dev/null
+              echo; echo "### APK size, ЯВОРА against 1.2.58 (same build setup)"; echo; cat size/apk-delta.txt 2>/dev/null
               echo
               for p in $(ls -d */ | tr -d /); do
                 [ -f "$p/summary.txt" ] || continue
@@ -373,7 +373,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.58 candidate (${NEW_REF:0:8}) against 1.2.57 (${BASE_REF:0:8}): member hub, library validity, member card (years, sheen, flight, paid stamp), press plates, pill, mini card, flick-as-tap, widget „Моята карта“, wallet corners; crash crawl, upgrade, cold start + opening Моето + scroll, APK size, owner screenshots; API 26/36, tablet: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "ЯВОРА (${NEW_REF:0:8}, wave39, not a release candidate) against 1.2.58 (${BASE_REF:0:8}): entries, local answers, BgGPT consent / replies / report via an in-app demo (nothing sent to /api/javora), motion, rotation, offline, API 26, tablet, cold start, APK size, owner screenshots: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" "$V/size/apk-delta.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }
