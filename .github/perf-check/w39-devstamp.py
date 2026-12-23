@@ -4,7 +4,7 @@ code; applied only in the workflow's dev build.
   TestYavoraDemo  — an OkHttp interceptor on the two ЯВОРА clients (YavoraAiService, YavoraReportService): it answers
                     /api/javora (GET ready, POST ask — NDJSON with ~1.5 s between the steps) and /api/javora/report
                     INSIDE the app and never calls proceed — nothing of ЯВОРА reaches the site. Flag files in the app's
-                    files/ choose the reply: y-notready, y-wiki, y-notfound, y-article, y-near (found:false + near + article, 93a15e5), y-429, y-cut, y-terms,
+                    files/ choose the reply: y-notready, y-wiki, y-notfound, y-article, y-near (found:false + near + article, 93a15e5), y-claude (GET claude:true; a POST with terms 2026-12-c is answered by Claude: steps site→deep→wiki→web→write and a long 3-paragraph site answer; y-web — a web answer with an https source; y-reserve — engine bggpt), every POST line in the log ends with terms=…, y-429, y-cut, y-terms,
                     y-report404, y-offline (throws as without a connection), y-fast (0.3 s steps) (default: ready, an answer from the site, report ok). Every answered request adds a
                     line to files/yavora-demo-log (method, path, flags — not the question).
   TestYavoraGuard — a NETWORK interceptor on the app's base OkHttp client (all clients are made from it): a request
@@ -72,16 +72,40 @@ class TestYavoraDemo(private val files: File) : Interceptor {
         val req = chain.request()
         val path = req.url.encodedPath
         val flags = FLAGS.filter { File(files, it).exists() }
-        record(files, "yavora-demo-log", "${req.method} $path ${flags.joinToString(",")}")
+        val terms = if (req.method == "POST" && path == "/api/javora") " terms=" + terms(req) else ""
+        record(files, "yavora-demo-log", "${req.method} $path ${flags.joinToString(",")}$terms")
         if ("y-offline" in flags) throw IOException("test: no connection")
         val gap = if (File(files, "y-fast").exists()) 300L else 1500L
         return when {
             path == "/api/javora/report" ->
                 if ("y-report404" in flags) json(req, 404, "{\"error\":\"not found\"}") else json(req, 200, "{\"ok\":true}")
-            path == "/api/javora" && req.method == "GET" -> json(req, 200, if ("y-notready" in flags) "{\"ready\":false}" else "{\"ready\":true}")
+            path == "/api/javora" && req.method == "GET" -> json(req, 200, when {
+                "y-notready" in flags -> "{\"ready\":false}"
+                "y-claude" in flags -> "{\"ready\":true,\"claude\":true}"
+                else -> "{\"ready\":true}"
+            })
             path == "/api/javora" && req.method == "POST" -> {
                 val q = question(req)
+                val claude = "y-claude" in flags && terms(req) == "2026-12-c"
                 when {
+                    claude && "y-reserve" in flags -> stream(
+                        req,
+                        listOf("{\"step\":\"site\"}", "{\"step\":\"write\"}",
+                            "{\"done\":true,\"found\":true,\"from\":\"site\",\"engine\":\"bggpt\",\"answer\":\"(тестов отговор на резервата BgGPT) Читалището е отворено от понеделник до петък. Въпрос: " + esc(q) + "\",\"sources\":[{\"title\":\"Контакти\",\"url\":\"/kontakti\",\"kind\":\"страница\",\"date\":\"\"}]}"),
+                        gap,
+                    )
+                    claude && "y-web" in flags -> stream(
+                        req,
+                        listOf("{\"step\":\"site\"}", "{\"step\":\"web\"}", "{\"step\":\"write\"}",
+                            "{\"done\":true,\"found\":true,\"from\":\"web\",\"engine\":\"claude\",\"answer\":\"(тестов отговор на Claude от интернет) Това е проверка на отговор с източник извън сайта. Въпрос: " + esc(q) + "\",\"sources\":[{\"title\":\"Example Domain (тестова страница)\",\"url\":\"https://example.com/\",\"kind\":\"example.com\",\"date\":\"\"}]}"),
+                        gap,
+                    )
+                    claude && "y-429" !in flags && "y-cut" !in flags && "y-terms" !in flags && "y-near" !in flags && "y-notfound" !in flags && "y-article" !in flags -> stream(
+                        req,
+                        listOf("{\"step\":\"site\"}", "{\"step\":\"deep\"}", "{\"step\":\"wiki\"}", "{\"step\":\"web\"}", "{\"step\":\"write\"}",
+                            "{\"done\":true,\"found\":true,\"from\":\"site\",\"engine\":\"claude\",\"answer\":\"" + LONG + " Въпрос: " + esc(q) + "\",\"sources\":[{\"title\":\"Контакти\",\"url\":\"/kontakti\",\"kind\":\"страница\",\"date\":\"\"},{\"title\":\"С хоро и песен във Водица\",\"url\":\"/news/s-horo-i-pesen-vav-voditsa\",\"kind\":\"новина\",\"date\":\"26 септември 2026 г.\"}]}"),
+                        gap,
+                    )
                     "y-429" in flags -> json(req, 429, "{\"error\":\"Твърде много въпроси за минута. Опитайте след малко.\",\"status\":429}")
                     "y-cut" in flags -> stream(req, listOf("{\"step\":\"site\"}", "{\"step\":\"write\"}", "{\"done\":tr"), gap, cut = true)
                     "y-terms" in flags -> stream(req, listOf("{\"step\":\"site\"}", "{\"done\":true,\"status\":403,\"terms\":true,\"error\":\"Условията на BgGPT са променени.\"}"), gap)
@@ -120,6 +144,11 @@ class TestYavoraDemo(private val files: File) : Interceptor {
         Regex("\"q\"\\s*:\\s*\"((?:[^\"\\\\]|\\\\.)*)\"").find(b.readUtf8())?.groupValues?.get(1).orEmpty()
     }.getOrDefault("")
 
+    private fun terms(req: Request): String = runCatching {
+        val b = Buffer(); req.body?.writeTo(b)
+        Regex("\"terms\"\\s*:\\s*\"([^\"]*)\"").find(b.readUtf8())?.groupValues?.get(1).orEmpty()
+    }.getOrDefault("")
+
     private fun esc(s: String) = s.replace("\\", "\\\\").replace("\"", "\\\"").take(120)
 
     private fun json(req: Request, code: Int, body: String): Response = Response.Builder()
@@ -155,7 +184,9 @@ class TestYavoraDemo(private val files: File) : Interceptor {
     }
 
     companion object {
-        val FLAGS = listOf("y-notready", "y-wiki", "y-notfound", "y-article", "y-429", "y-cut", "y-terms", "y-report404", "y-fast", "y-offline", "y-near")
+        val FLAGS = listOf("y-notready", "y-wiki", "y-notfound", "y-article", "y-429", "y-cut", "y-terms", "y-report404", "y-fast", "y-offline", "y-near", "y-claude", "y-web", "y-reserve")
+        /** The long answer of Claude: three paragraphs (a blank line between them, as the server sends them). */
+        const val LONG = "(тестов дълъг отговор на Claude, абзац 1) Народно читалище „Васил Левски – 1922“ в село Яворец е основано от местни учители и младежи, които искали селото да има място за книги, четене и събрания. Първите години библиотеката била малка, а представленията се играели в училището. С времето читалището събрало книги, носии и снимки и станало дом на самодейците от селото.\\n\\n(абзац 2) Днес в читалището работят библиотека, фолклорна група „Явор“, клуб за народни танци и детски кръжоци. Групата участва в събори и фестивали в цялата област, а децата се учат на песни, танци и обичаи. Библиотеката дава книги за дома, помага с търсене в каталога и подготвя четения и празници за малки и големи.\\n\\n(абзац 3) Ако искате да научите повече, вижте страниците на сайта за историята, клубовете и събитията или се свържете с читалището по телефона в работно време. Този текст е само тестов отговор за проверката на приложението и не е истинска справка."
         fun record(files: File, name: String, line: String) {
             runCatching { File(files, name).appendText("${System.currentTimeMillis()} $line\n") }
             println("YAVORA-DEMO $name: $line")

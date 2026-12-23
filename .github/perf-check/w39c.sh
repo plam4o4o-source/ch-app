@@ -5,12 +5,12 @@
 # network on any client (files/yavora-leak-log — asserted empty at the end of every part). The release build is only
 # installed and cold-started (no ЯВОРА screen, no consent). Other site data (index, quick answers, news, events,
 # catalogue) comes from the real public site as usual.
-W39C_PARTS=" w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x w39n_36x w39k_36x "
+W39C_PARTS=" w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x w39n_36x w39k_36x w39y_36x w39z_36x w39w_36x w39y_26 "
 W20_PARTS="$W20_PARTS $W39C_PARTS"
 W39=$H_/w39c.py
-OWNY="y01-home-entry y02-search-entry y03-more-entry y04-greeting y05-quick-answer y06-events y07-books y08-offer y09-consent y10-consent-error y11-ai-steps y12-ai-site y13-ai-wiki y14-not-found y15-report y16-personal y17-busy y18-near"
+OWNY="y01-home-entry y02-search-entry y03-more-entry y04-greeting y05-quick-answer y06-events y07-books y08-offer y09-consent y10-consent-error y11-ai-steps y12-ai-site y13-ai-wiki y14-not-found y15-report y16-personal y17-busy y18-near c01-offer c02-consent-top c03-consent-bottom c04-consent-error c05-only-bggpt-consent c06-long-answer c07-web-answer c08-reserve c09-settings c10-settings-bggpt"
 YQS=("Кой е председател на читалището?" "Кой води танцовия клуб?" "какво има този уикенд" "какво предстои" "кога е Коледа" "детски книги" "а само наличните?" "Къде гостува фолклорната група през септември?" "работно време" "благодаря" "Кога е роден Васил Левски?")
-RX_BUSY39='text="(Търся…|BgGPT чете сайта…|Търся в Уикипедия…|Пиша отговора…)"'
+RX_BUSY39='text="(Търся…|BgGPT чете сайта…|Claude чете сайта…|Обмислям по-задълбочено…|Търся в Уикипедия…|Търся в интернет…|Пиша отговора…)"'
 
 yshot() {  # $1 — name: owner (OWN_DIR set, name in OWNY) or shots/y39/$CFG39/$1
   local d
@@ -22,7 +22,7 @@ yreports() { a "run-as $PKG cat files/yavora-demo-log" 2>/dev/null | grep -c "PO
 yleak() { a "run-as $PKG cat files/yavora-leak-log" 2>/dev/null | grep -c BLOCKED | tr -d '\r'; }
 yflags() {  # $@ — the flags to switch on (all others off)
   local f
-  for f in y-notready y-wiki y-notfound y-article y-near y-429 y-cut y-terms y-report404 y-fast y-offline; do a "run-as $PKG rm -f files/$f" 2>/dev/null; done
+  for f in y-notready y-wiki y-notfound y-article y-near y-429 y-cut y-terms y-report404 y-fast y-offline y-claude y-web y-reserve; do a "run-as $PKG rm -f files/$f" 2>/dev/null; done
   for f in "$@"; do a "run-as $PKG touch files/$f" 2>/dev/null; done
   log "YFLAGS [$*]: $(a "run-as $PKG ls files" 2>/dev/null | tr -d '\r' | grep -E '^y-' | tr '\n' ' ')"
 }
@@ -439,6 +439,159 @@ part_w39k() {  # c54f6d86: the keyboard keeps the end of the conversation (KeepE
   grep -E '^ANSWER|^K[0-9]|^YAVORA SAFETY|^SAFETY|^IME' $SUM | cut -c1-600 > $OUT/y-summary.txt
   w30_end
 }
+# ---------------------------------------------------------------- bea13790: Claude (run 7)
+QC="Кога е роден Васил Левски?"
+cterms() { a "run-as $PKG cat files/yavora-demo-log" 2>/dev/null | tr -d '\r' | grep "POST /api/javora " | tail -1 | grep -oE 'terms=[^ ]*' | cut -d= -f2; }
+ctop() { a dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -m1 -oE 'topResumedActivity=[^ ]+ [^ ]+ [^ ]+' | awk '{print $3}'; }
+cbring() { bring_any "$1" ${2:-8} && return 0; top38; bring_any "$1" ${2:-8}; }  # down, then from the top
+cup() {  # $1 — text: scroll UP in small slow steps until it is on the screen (the top of a card that ends at the bottom)
+  local i; for i in $(seq 0 ${2:-8}); do dump; [ -n "$(xy text "$1" --maxy $((H*90/100)))" ] && return 0; a input swipe $((W/2)) $((H*40/100)) $((W/2)) $((H*62/100)) 500; sleep 0.8; done; return 1
+}
+ctopcard() { cbring '=Не, благодаря' 8 >/dev/null; cup 'Преди първия въпрос' 10 >/dev/null; }  # the consent card from its title
+coffer() {  # $1 — Claude | BgGPT: the offer „Попитай $1“ → tapped
+  cbring "=Попитай $1" 8 || { log "(coffer: no „Попитай $1“; on the screen: $(grep -oE 'text="Попитай [^"]*"' $OUT/ui.xml | head -2 | tr '\n' ' '))"; return 1; }
+  a input tap $P_FOUND; sleep 2
+}
+cstate() {  # the consent card on the screen: which one, the error, POSTs
+  dump; echo "consent $(has 'Преди първия въпрос' && echo SHOWN || echo no) [$(has 'Claude на Anthropic \(САЩ\)' && echo claude)$(has 'BgGPT 4 на INSAIT, създаден върху модела Gemma на Google\.' && has 'text="На поне 14 години' && echo bggpt)]; box18 $(has 'На поне 18 години' && echo yes || echo no); box14 $(has 'text="На поне 14 години' && echo yes || echo no); „Само BgGPT“ $(has 'text="Само BgGPT \(от 14 години\)"' && echo yes || echo no); privacy link $(has 'text="Политика за поверителност"' && echo yes || echo no); error $(has 'Отбележете, че приемате условията' && echo SHOWN || echo no); POSTs $(ycount)"
+}
+caccept() {  # $1 — 18 | 14: tick the box, „Приемам и питам“, [$2 — owner shot after 2 s]
+  cbring "На поне $1 години" 6 && { a input tap $P_FOUND; sleep 1; }
+  cbring '=Приемам и питам' 6 || { log "(caccept: no „Приемам и питам“)"; return 1; }
+  a input tap $P_FOUND; sleep 2.2; [ -n "${2:-}" ] && yshot $2; ywait 40; sleep 4.5
+}
+csteps() {  # sample the step labels while BgGPT/Claude answers (the question is already sent)
+  local i l seen=""
+  for i in $(seq 1 24); do dump; l=$(grep -oE "$RX_BUSY39" $OUT/ui.xml | head -1 | sed 's/text="//; s/"$//'); [ -n "$l" ] && case "|$seen|" in *"|$l|"*) ;; *) seen="$seen|$l";; esac; has "$RX_BUSY39" || [ $i -lt 3 ] || break; sleep 0.4; done
+  echo "${seen#|}"
+}
+clong() {  # the long answer: is its start (the AI tag) on the screen, where is its last paragraph
+  dump; echo "tag Claude [$(python3 $W39 pos $OUT/ui.xml 'Изкуствен интелект · Claude')]; paragraph 1 [$(python3 $W39 pos $OUT/ui.xml 'абзац 1')]; paragraph 3 [$(python3 $W39 pos $OUT/ui.xml 'абзац 3')]; note [$(grep -oE 'text="Създадено от [^"]*"' $OUT/ui.xml | tail -1)]"
+}
+csettings() {  # $1 — shot name: Settings › Поверителност, the ЯВОРА rows
+  leave; open_settings && settings_find 'Оттегли съгласието за' && { yshot $1; log "SETTINGS $1: rows [$(grep -oE 'text="((Claude|BgGPT) се включва сам|Оттегли съгласието за[^"]*)"' $OUT/ui.xml | tr '\n' ' ')]"; return 0; }
+  log "SETTINGS $1: the ЯВОРА rows not found"; return 1
+}
+cwithdraw() {  # in Settings (csettings first): tap the withdrawal row
+  local r; r=$(grep -oE 'text="Оттегли съгласието за[^"]*"' $OUT/ui.xml | head -1 | sed 's/text="//; s/"$//')
+  [ -n "$r" ] && { tap text "=$r" >/dev/null; sleep 1.2; dump; log "WITHDRAW [$r]: snackbar $(has 'Съгласието за изкуствения интелект е оттеглено' && echo SHOWN || echo no); rows after [$(grep -oE 'text="((Claude|BgGPT) се включва сам|Оттегли съгласието за[^"]*)"' $OUT/ui.xml | tr '\n' ' ')]"; }
+}
+cfresh() {  # a fresh install with the Claude demo, ЯВОРА opened, the first question asked (local answer + offer)
+  yinst fresh || return 1; ft_app_restart; warmup
+  yflags y-claude ${CFLAGS:-}; yopen more || return 1
+  dump; log "OPENED $CFG39: subtitle [$(grep -oE 'text="отговаря от данните на сайта[^"]*"' $OUT/ui.xml | head -1)]"
+  yask "$QC" c-first
+}
+part_w39cl() {  # w39y (light, API 36 / 26) · w39z (dark + Claude switched on after a BgGPT consent): offer, consents, replies, Settings
+  local n t s
+  helper_install
+  anims 1; mark w30c; ime_init
+  case $PART in w39z*) CFG39=claude-dark; OWN_DIR=yavora-claude-dark;; w39y_26) CFG39=claude-26; OWN_DIR="";; *) CFG39=claude-light; OWN_DIR=yavora-claude-light;; esac
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  case $PART in w39z*) dark yes; sleep 3;; esac
+  sec "C1. Offer and the Claude consent (top, bottom, the box empty → error, nothing sent)"
+  cfresh || { w30_end; return; }
+  cbring '=Попитай Claude' 8 >/dev/null; yshot c01-offer
+  log "OFFER: [$(grep -oE 'text="(Попитай [^"]*|Claude ще прочете[^"]*)"' $OUT/ui.xml | tr '\n' ' ')]"
+  coffer Claude; ctopcard; log "CONSENT claude: $(cstate)"; yshot c02-consent-top
+  cbring '=Не, благодаря' 6 >/dev/null; yshot c03-consent-bottom
+  cbring '=Приемам и питам' 6 && { a input tap $P_FOUND; sleep 1.5; log "CONSENT empty box: $(cstate)"; yshot c04-consent-error; }
+  if [ $PART != w39y_26 ]; then
+    sec "C2. The privacy link inside the consent → the in-app page → Back → the consent"
+    cbring '=Политика за поверителност' 6 && { a input tap $P_FOUND; sleep 3; dump
+      log "PRIVACY: front $(ctop); ЯВОРА field $(python3 $W39 field $OUT/ui.xml | grep -q . && echo 'still there' || echo gone); [$(texts 5 | cut -c1-200)]"; shot y39/$CFG39/privacy >/dev/null
+      back 2; dump; log "PRIVACY back: $(cstate)"; shot y39/$CFG39/privacy-back >/dev/null; }
+    sec "C3. „Само BgGPT“ → the BgGPT consent; declined → not remembered (Claude offered again)"
+    cbring '=Само BgGPT (от 14 години)' 6 && { a input tap $P_FOUND; sleep 1.5; ctopcard; log "ONLY BGGPT consent: $(cstate)"; yshot c05-only-bggpt-consent; }
+    cbring '=Не, благодаря' 6 && { a input tap $P_FOUND; sleep 1.5; }
+    ynew; sleep 1; yask "$QC" c-after-decline; dump; log "AFTER „Само BgGPT“ + decline: offer [$(grep -oE 'text="Попитай [^"]*"' $OUT/ui.xml | head -1)]; POSTs $(ycount)"
+    coffer Claude >/dev/null
+  fi
+  sec "C4. Accept Claude: terms 2026-12-c, the steps, the long answer from its top, the reveal"
+  n=$(ycount); cbring '=Приемам и питам' 6 >/dev/null
+  cbring "На поне 18 години" 6 && { a input tap $P_FOUND; sleep 1; }
+  cbring '=Приемам и питам' 6 && { a input tap $P_FOUND; sleep 0.3; log "STEPS claude: [$(csteps)]"; ywait 40; sleep 4.5; }
+  log "ACCEPT claude: POSTs $n → $(ycount); terms $(cterms); $(clong)"
+  [ $PART != w39y_26 ] && { yflags y-claude y-fast; ynew; sleep 1
+    ime_use pc; ktapfield; sleep 1; ime_del 80 5; ime_type "$QC" 30; sleep 3; dump
+    p=$(xy content-desc '=Изпрати'); [ -n "$p" ] && an_rec claude-long 9 "a input tap $p" ""
+    ywait 20; sleep 1; log "LONG (recorded, 0.3 s steps): $(clong)"; }
+  yshot c06-long-answer
+  sec "C5. The web answer (opens outside the app), the reserve (BgGPT 4)"
+  yflags y-claude y-web; ynew; sleep 1; n=$(ycount); yask "$QC" c-web; dump
+  log "WEB: POSTs $n → $(ycount) terms $(cterms); note [$(grep -oE 'text="(На нашия сайт няма отговор[^"]*|Създадено от [^"]*)"' $OUT/ui.xml | tr '\n' ' ')]; link [$(grep -oE 'text="Example Domain[^"]*"' $OUT/ui.xml | head -1)]"
+  yshot c07-web-answer
+  p=$(python3 $W39 below $OUT/ui.xml 'намерено в интернет' 'Example Domain'); [ -z "$p" ] && { cbring 'Example Domain' 3 >/dev/null; p=$P_FOUND; }
+  if [ -n "$p" ]; then a input tap $p; sleep 5; log "WEB link: front $(ctop)"; shot y39/$CFG39/web-opened >/dev/null; back 2; sleep 1
+    [ "$(ctop | cut -d/ -f1)" = "$PKG" ] || { a am start -n $ACT >/dev/null 2>&1; sleep 3; }; dump; log "WEB back: front $(ctop); answer kept $(has 'от интернет' && echo yes || echo no)"
+  else log "WEB link: not found"; fi
+  yflags y-claude y-reserve; yopen more >/dev/null; ynew; sleep 1; n=$(ycount); yask "$QC" c-reserve; dump
+  log "RESERVE: POSTs $n → $(ycount) terms $(cterms); tag [$(grep -oE 'text="Изкуствен интелект · [^"]*"' $OUT/ui.xml | tail -1)]; note [$(grep -oE 'text="Създадено от [^"]*"' $OUT/ui.xml | tail -1)]"
+  yshot c08-reserve
+  sec "C6. A phone number in the question — nothing sent"
+  yflags y-claude; ynew; sleep 1; n=$(ycount); yask "Кой е на телефон 0888 000 000?" c-personal; coffer Claude >/dev/null; dump
+  log "PERSONAL: POSTs $n → $(ycount) (must stay); notice $(has 'Във въпроса има лични данни' && echo SHOWN || echo absent)"
+  shot y39/$CFG39/personal >/dev/null
+  if [ $PART = w39y_26 ]; then yend; a am force-stop $PKG; use_pkg org.chyavorec.app; w30_end; return; fi
+  sec "C7. Settings › Поверителност: the rows for Claude; withdraw"
+  csettings c09-settings && cwithdraw
+  case $PART in
+  w39y*)
+    sec "C8. „Само BgGPT“ accepted: terms 2026-12-a, kept after an app restart; withdraw → Claude offered again"
+    yopen more >/dev/null; ynew; sleep 1; yask "$QC" c-only; coffer Claude >/dev/null
+    cbring '=Само BgGPT (от 14 години)' 6 && { a input tap $P_FOUND; sleep 1.5; }
+    n=$(ycount); caccept 14; log "ONLY BGGPT accepted: POSTs $n → $(ycount); terms $(cterms); tag [$(grep -oE 'text="Изкуствен интелект · [^"]*"' $OUT/ui.xml | tail -1)]"
+    ft_app_restart; yopen more >/dev/null; n=$(ycount); yask "$QC" c-restart; dump
+    log "AFTER RESTART: POSTs $n → $(ycount) (auto, +1); terms $(cterms); offer [$(grep -oE 'text="Попитай [^"]*"' $OUT/ui.xml | head -1)]; consent $(has 'Преди първия въпрос' && echo SHOWN || echo no)"
+    csettings c10-settings-bggpt && cwithdraw
+    yopen more >/dev/null; ynew; sleep 1; n=$(ycount); yask "$QC" c-after-withdraw; dump
+    log "AFTER WITHDRAW: offer [$(grep -oE 'text="Попитай [^"]*"' $OUT/ui.xml | head -1)]; POSTs $n → $(ycount)"
+    coffer Claude && log "AFTER WITHDRAW consent: $(cstate)";;
+  w39z*)
+    sec "C9. Claude off on the server: BgGPT consent given; then Claude on → the offer, no automatic request"
+    yflags; leave; yopen more >/dev/null; ynew; sleep 1; n=$(ycount); yask "$QC" c-off; dump
+    log "CLAUDE OFF: subtitle [$(grep -oE 'text="отговаря от данните на сайта[^"]*"' $OUT/ui.xml | head -1)]; offer [$(grep -oE 'text="Попитай [^"]*"' $OUT/ui.xml | head -1)]"
+    coffer BgGPT && { log "CLAUDE OFF consent: $(cstate)"; caccept 14; log "CLAUDE OFF accepted: POSTs $n → $(ycount); terms $(cterms)"; }
+    yflags y-claude; leave; yopen more >/dev/null; ynew; sleep 1; n=$(ycount); yask "$QC" c-on; sleep 3; dump
+    log "CLAUDE ON: POSTs $n → $(ycount) (must stay: no automatic request); offer [$(grep -oE 'text="Попитай [^"]*"' $OUT/ui.xml | head -1)]; subtitle [$(grep -oE 'text="отговаря от данните на сайта[^"]*"' $OUT/ui.xml | head -1)]"
+    shot y39/$CFG39/claude-on-offer >/dev/null
+    coffer Claude && { log "CLAUDE ON consent: $(cstate)"; shot y39/$CFG39/claude-on-consent >/dev/null; }
+    dark no;;
+  esac
+  yend
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  grep -E '^ANSWER|^OFFER|^CONSENT|^PRIVACY|^ONLY|^AFTER|^STEPS|^ACCEPT|^LONG|^MOTION|^WEB|^RESERVE|^PERSONAL|^SETTINGS|^WITHDRAW|^CLAUDE|^OPENED|^YAVORA SAFETY' $SUM | cut -c1-700 > $OUT/y-summary.txt
+  w30_end
+}
+part_w39cw() {  # font 2.0 and the tablet (both orientations): the consent and the long answer
+  local o
+  helper_install
+  anims 1; mark w30c; ime_init
+  CFG39=claude-font2; OWN_DIR=""
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  sec "W1. Font 2.0: the consent (top, bottom) and the long answer"
+  a settings put system font_scale 2.0; sleep 2
+  cfresh || { a settings put system font_scale 1.0; w30_end; return; }
+  coffer Claude; ctopcard; log "FONT2 consent: $(cstate)"; shot y39/$CFG39/consent-top >/dev/null
+  cbring '=Само BgGPT (от 14 години)' 8 >/dev/null; shot y39/$CFG39/consent-buttons >/dev/null
+  cbring '=Не, благодаря' 6 >/dev/null; shot y39/$CFG39/consent-bottom >/dev/null
+  yflags y-claude y-fast; caccept 18; log "FONT2 long: POSTs $(ycount) terms $(cterms); $(clong)"; shot y39/$CFG39/long-answer >/dev/null
+  a settings put system font_scale 1.0; sleep 2
+  a wm size 1600x2560; a wm density 320; sleep 4
+  for o in 0 1; do
+    rot $o; sleep 3; dims; CFG39=claude-tablet-$o
+    sec "W2-$o. Tablet, rotation $o: the consent and the long answer"
+    CFLAGS=y-fast cfresh || continue
+    coffer Claude; ctopcard; log "TABLET $o consent: $(cstate)"; shot y39/$CFG39/consent >/dev/null
+    cbring '=Не, благодаря' 6 >/dev/null; shot y39/$CFG39/consent-bottom >/dev/null
+    caccept 18; log "TABLET $o long: POSTs $(ycount) terms $(cterms); $(clong)"; shot y39/$CFG39/long-answer >/dev/null
+  done
+  rot 0; a wm size reset; a wm density reset; sleep 3
+  yend
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  grep -E '^ANSWER|^FONT2|^TABLET|^OPENED|^YAVORA SAFETY' $SUM | cut -c1-700 > $OUT/y-summary.txt
+  w30_end
+}
 part_w39c_all() {
   case "$W39C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -448,6 +601,8 @@ part_w39c_all() {
     w39m*) part_w39m;;
     w39n*) part_w39n;;
     w39k*) part_w39k;;
+    w39y*|w39z*) part_w39cl;;
+    w39w*) part_w39cw;;
     w39o*) part_w39o;;
     w39t*) part_w39t;;
     w39c*) part_w39c;;

@@ -17,4 +17,6 @@
 # run 5: the devstamp from 93a15e5b (DEV_REF) — found:false with „near“ (demo flag y-near); one short part
 # run 5 (51379965023): w39n_36x
 # run 6: the devstamp from c54f6d86 (DEV_REF) — the keyboard re-check (KeepEndWhenShorter) and the books wording
-w39k_36x
+# run 6 (51386373670): w39k_36x
+# run 7: the devstamp from bea13790 (DEV_REF) — ЯВОРА with Claude
+w39y_36x w39z_36x w39w_36x w39y_26

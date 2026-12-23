@@ -25,4 +25,11 @@ catalogue) is the real public site.
 - `w39k_36x` (run 6, devDebug of c54f6d86): Gboard, light — after a BgGPT answer the field is tapped (the end of the last
   card, „Докладвай отговора“, must stay above the keyboard), hidden again, scrolled to the greeting + keyboard (no jump),
   a second question sent with the keyboard open, „детски книги“ → „а само наличните?“ (no „от тях N налични“).
+- run 7, devDebug of bea13790 (ЯВОРА with Claude). Demo flags: y-claude (GET `claude:true`; a POST with terms 2026-12-c
+  is answered with engine claude — steps site→deep→wiki→web→write and a long 3-paragraph site answer), y-web (a web
+  answer with an https source), y-reserve (engine bggpt); every POST line of the demo log carries `terms=`.
+  `w39y_36x` light: offer, Claude consent (top / bottom / empty box), the privacy link, „Само BgGPT“ (declined → not
+  remembered; accepted → 2026-12-a, kept after a restart), accept → 2026-12-c, steps, long answer + recording, web,
+  reserve, phone number, Settings + withdrawal. `w39z_36x` dark: the same owner shots + Claude switched on after a
+  BgGPT consent (offer, no automatic request). `w39w_36x` font 2.0 + tablet both orientations. `w39y_26` short pass.
 

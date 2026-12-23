@@ -22,7 +22,8 @@ env:
   NEW_REF: a5e22732ef961236ed67ab149879ad759eab2a2c
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
-  DEV_REF: c54f6d86ed039ab57fa70602b4e787d16685bbd6
+  # run 7 — bea13790 (ЯВОРА with Claude)
+  DEV_REF: bea13790a418ff9a211c6e9b3c2ad53233e6c832
   BASE_REF: 7cad1cecffdb7e41e7bfe6031b90a08f35ae4c2d
   VN_NEW: "1.2.59"
   VC_NEW: "2001900"
