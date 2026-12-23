@@ -377,7 +377,7 @@ private fun Results(
         if (ui.searching) {
             Box(Modifier.fillMaxSize().padding(top = 48.dp), contentAlignment = Alignment.TopCenter) { ChLoadingIndicator() }
         } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-            if (onYavora != null) YavoraSearchRow(ui.query, itemColors) { onOpen(); onYavora(ui.query) }
+            if (onYavora != null) YavoraSearchRow(ui.query, itemColors) { onYavora(ui.query) }
             // Лупа над шевицата (Lottie), веднъж — докато се пише, празното състояние не се сменя и не се повтаря.
             // Каталогът пази своите разлиствани страници (търсене в книгите).
             EmptyView(
@@ -397,7 +397,7 @@ private fun Results(
             }
         }
         if (onYavora != null && ui.scope == SearchScope.ALL) {
-            item(key = "yavora") { YavoraSearchRow(ui.query, itemColors, Modifier.animateItem()) { onOpen(); onYavora(ui.query) } }
+            item(key = "yavora") { YavoraSearchRow(ui.query, itemColors, Modifier.animateItem()) { onYavora(ui.query) } }
         }
         if (show(SearchScope.BOOKS) && r.authors.isNotEmpty()) {
             item { Header(stringResource(R.string.search_authors), more(r.authors.size, SearchScope.BOOKS)) }
@@ -489,7 +489,10 @@ internal fun QuickAnswerCard(answer: QuickAnswer, onSource: () -> Unit, modifier
     }
 }
 
-/** „Попитай ЯВОРА“ в празното търсене; с [query] — „Попитай ЯВОРА: «…»“, което направо я пита. */
+/**
+ * „Попитай ЯВОРА“ в празното търсене; с [query] — „Попитай ЯВОРА: «…»“, което направо я пита. Въпросът не
+ * влиза в последните търсения: те се пазят на диска, а разговорът с ЯВОРА — само в паметта.
+ */
 @Composable
 private fun YavoraSearchRow(query: String?, colors: ListItemColors, modifier: Modifier = Modifier, onClick: () -> Unit) = AppListItem(
     headlineContent = {

@@ -760,6 +760,7 @@ class W39YavoraScreenshotTest {
         waitForDescription("Вие: под игото")
         assertEquals(listOf("под игото"), brain.asked.toList())
         assertTrue(ai.sent.isEmpty())
+        assertFalse("под игото" in runBlocking { container.settings.recentSearches.first() }, "въпросът не се записва на диска")
     }
 
     private fun tab(label: Int) {
