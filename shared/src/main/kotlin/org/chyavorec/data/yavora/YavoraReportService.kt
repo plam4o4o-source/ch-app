@@ -10,8 +10,8 @@ import java.io.IOException
 import java.util.Locale
 
 /**
- * Доклад за лош отговор на BgGPT — [YavoraReports] описва договора. Той е ПРЕДЛОЖЕН: сайтът още няма
- * `/api/javora/report` и днес всеки доклад се връща с [YavoraReportResult.UNAVAILABLE].
+ * Доклад за лош отговор на BgGPT — [YavoraReports] описва договора (`api/javora/report.js` на сайта).
+ * Всичко освен `{"ok": true}` е [YavoraReportResult.UNAVAILABLE] — тогава се предлага писмо.
  */
 class YavoraReportService(
     client: OkHttpClient,

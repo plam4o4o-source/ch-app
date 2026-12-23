@@ -330,7 +330,7 @@ class YavoraServicesTest {
     private fun report(question: String = q, reason: YavoraReportReason = YavoraReportReason.WRONG, origin: YavoraOrigin = YavoraOrigin.WIKI) =
         runBlocking { reports.send(YavoraReport(reason, question, "На 18 юли\n1837 г.", origin)) }
 
-    @Test fun aReportFollowsTheProposedContract() {
+    @Test fun aReportFollowsTheContract() {
         server.enqueue(json("""{"ok":true}"""))
         assertEquals(YavoraReportResult.SENT, report())
         val r = server.takeRequest()

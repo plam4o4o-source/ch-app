@@ -185,13 +185,13 @@ data class YavoraReport(
     val engine: YavoraEngine = YavoraEngine.BGGPT,
 )
 
-/** Какво стана с доклада: приет, сървърът (още) не приема доклади или няма връзка. */
+/** Какво стана с доклада: приет, сървърът не приема доклади в момента или няма връзка. */
 enum class YavoraReportResult { SENT, UNAVAILABLE, OFFLINE }
 
 /**
  * Докладване на лош отговор от самото приложение (изискване на Google Play за съдържание от ИИ).
  *
- * ПРЕДЛОЖЕН договор — сървърът на сайта още го няма (днес връща 404 → [YavoraReportResult.UNAVAILABLE]):
+ * Договорът (`api/javora/report.js` на сайта; докладът стига като писмо до читалището):
  * `POST <сайта>/api/javora/report` със заглавие `X-Yavora-App: 1` и JSON тяло
  * `{"reason": "wrong|offensive|other", "q": …, "answer": …, "from": "site|wiki|web", "engine": "bggpt|claude"}` → 200 `{"ok": true}`.
  * Въпрос с лични данни ([YavoraRules.isPersonal]) не се изпраща — `q` тогава е празен.
