@@ -77,6 +77,8 @@ class FolkTokensTest {
         "onboarding/OnboardingScreen.kt" to (0 to 1),
         // Листът с резултата от сканирането (горни ъгли като на лист отдолу).
         "scan/ScanScreen.kt" to (1 to 0),
+        // Знакът на ЯВОРА: златото е същото като на сайта.
+        "yavora/YavoraIcons.kt" to (0 to 1),
     )
 
     private val dash = Regex("""dashPathEffect\(""")

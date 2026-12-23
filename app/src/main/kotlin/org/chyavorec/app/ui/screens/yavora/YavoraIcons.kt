@@ -22,13 +22,10 @@ import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.chyavorec.app.ui.theme.Brand
 
-/** Цветовете на знака „лист-балон“ — същите като на сайта, еднакви във всички теми. */
-internal object YavoraColors {
-    val Gold = Color(0xFFD4B45C)
-    val Ink = Color(0xFF1A1208)
-    val Burgundy = Color(0xFF6B1F2A)
-}
+/** Златото на знака „лист-балон“ — същото като на сайта (по-светло от [Brand.Gold]), еднакво във всички теми. */
+private val LeafGold = Color(0xFFD4B45C)
 
 /**
  * „Лист-балон“ — знакът на ЯВОРА от сайта: яворово листо като балонче за разговор, а трите ромба
@@ -45,12 +42,12 @@ internal object YavoraIcons {
     /** Цветният знак: златно листо, среден ромб — бордо. Стои върху тъмен кръг ([YavoraAvatar]). */
     val Leaf: ImageVector by lazy {
         build("YavoraLeaf") {
-            val gold = SolidColor(YavoraColors.Gold)
+            val gold = SolidColor(LeafGold)
             addPath(nodes(LEAF), fill = gold, stroke = gold, strokeLineWidth = 5f, strokeLineJoin = StrokeJoin.Round)
             addPath(nodes(STEM), stroke = gold, strokeLineWidth = 6f, strokeLineCap = StrokeCap.Round)
-            addPath(nodes(LEFT), fill = SolidColor(YavoraColors.Ink))
-            addPath(nodes(MIDDLE), fill = SolidColor(YavoraColors.Burgundy))
-            addPath(nodes(RIGHT), fill = SolidColor(YavoraColors.Ink))
+            addPath(nodes(LEFT), fill = SolidColor(Brand.Ink))
+            addPath(nodes(MIDDLE), fill = SolidColor(Brand.Burgundy))
+            addPath(nodes(RIGHT), fill = SolidColor(Brand.Ink))
         }
     }
 
@@ -75,7 +72,7 @@ internal object YavoraIcons {
 /** Знакът върху тъмния кръг — „лицето“ на ЯВОРА в разговора. Декоративен: името е в текста. */
 @Composable
 internal fun YavoraAvatar(size: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.size(size).background(YavoraColors.Ink, CircleShape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+    Box(modifier.size(size).background(Brand.Ink, CircleShape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
         Image(YavoraIcons.Leaf, contentDescription = null, modifier = Modifier.fillMaxSize().padding(size * 0.16f))
     }
 }

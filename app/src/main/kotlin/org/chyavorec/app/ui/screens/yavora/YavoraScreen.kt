@@ -90,6 +90,7 @@ import org.chyavorec.app.ui.components.centredColumn
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.Routes
+import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.data.yavora.YavoraRules
 import java.time.LocalDate
@@ -293,7 +294,7 @@ private fun QuestionBubble(text: String, modifier: Modifier) {
     Box(modifier.padding(start = 48.dp), contentAlignment = Alignment.CenterEnd) {
         Surface(
             color = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            shape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, bottomStart = 18.dp, bottomEnd = 4.dp),
+            shape = BubbleShape,
         ) {
             Text(
                 text, style = MaterialTheme.typography.bodyLarge.bulgarian(),
@@ -335,7 +336,7 @@ private fun InputBar(field: TextFieldState, busy: Boolean, onSend: () -> Unit) {
         },
         inputTransformation = remember { limitedInput(YavoraRules.MAX_QUESTION, map = { if (it == '\n') ' ' else it }) },
         lineLimits = TextFieldLineLimits.MultiLine(1, INPUT_LINES),
-        shape = RoundedCornerShape(28.dp),
+        shape = MaterialTheme.shapes.large,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
         onKeyboardAction = { onSend() },
         colors = TextFieldDefaults.colors(
@@ -377,6 +378,11 @@ private fun isImeOpen(): Boolean {
     val open by remember(ime, density) { derivedStateOf { ime.getBottom(density) > 0 } }
     return open
 }
+
+/** Балонът на въпроса: като картите, а ъгълът към човека е почти прав. */
+private val BubbleShape = RoundedCornerShape(
+    topStart = FolkTokens.RadiusCard, topEnd = FolkTokens.RadiusCard, bottomStart = FolkTokens.RadiusCard, bottomEnd = FolkTokens.PaperRadius,
+)
 
 internal const val YAVORA_LIST_TAG = "yavora-list"
 private const val NEW_LABEL_MAX_FONT_SCALE = 1.3f

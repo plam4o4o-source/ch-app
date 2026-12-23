@@ -240,7 +240,7 @@ class W39YavoraScreenshotTest {
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(YAVORA_LIST_TAG)).fetchSemanticsNodes().isNotEmpty() }
         compose.waitUntil(10_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size == 1 }
         // Проверката дали BgGPT е включен е минала (и при „не е“).
-        compose.waitUntil(5_000) { ai.checks > 0 }
+        until { ai.checks > 0 }
         compose.waitForIdle()
     }
 
@@ -251,10 +251,13 @@ class W39YavoraScreenshotTest {
     private fun ask(q: String) {
         type(q)
         compose.onNode(hasContentDescription(text(R.string.action_send)) and hasClickAction()).performClick()
-        waitForDescription(text(R.string.yavora_you, q))
-        compose.waitUntil(10_000) { !container.yavora.ui.value.searching }
+        // При едър шрифт въпросът може вече да е превъртян извън екрана — гледа се самият разговор.
+        until { container.yavora.ui.value.let { ui -> !ui.searching && ui.messages.any { it is YavoraMessage.Question && it.text == q } } }
         compose.waitForIdle()
     }
+
+    /** Чака нещо извън дървото (настройките, BgGPT): без waitForIdle главната нишка не би продължила корутините. */
+    private fun until(condition: () -> Boolean) = compose.waitUntil(10_000) { compose.waitForIdle(); condition() }
 
     private fun shown(text: String) = compose.onAllNodes(hasText(text, substring = true)).fetchSemanticsNodes().isNotEmpty()
 
@@ -409,7 +412,7 @@ class W39YavoraScreenshotTest {
         val auto = compose.onNode(isToggleable() and hasText(text(R.string.yavora_auto)))
         auto.assertIsOn()
         auto.performClick()
-        compose.waitUntil(5_000) { !consent().auto }
+        until { !consent().auto }
         auto.assertIsOff()
     }
 
@@ -525,7 +528,7 @@ class W39YavoraScreenshotTest {
         compose.onNode(hasContentDescription(text(R.string.action_back))).performClick()
         compose.waitUntil(10_000) { compose.onAllNodes(hasTestTag(YAVORA_LIST_TAG)).fetchSemanticsNodes().isEmpty() }
         ai.release()
-        compose.waitUntil(5_000) { !container.yavora.ui.value.busy }
+        until { !container.yavora.ui.value.busy }
         enter()
         waitFor("златен медал")
         assertTrue(shown("недописан въпрос"))
@@ -715,7 +718,7 @@ class W39YavoraScreenshotTest {
         shot("w39-yavora-38-consent-font2-dark")
         tap("На поне 14 години съм")
         tap(text(R.string.yavora_consent_accept))
-        compose.waitUntil(5_000) { ai.sent.size == 1 }
+        until { ai.sent.size == 1 }
     }
 
     @Config(qualifiers = "en-w411dp-h891dp-xhdpi")
@@ -756,15 +759,15 @@ class W39YavoraScreenshotTest {
         compose.waitUntil(10_000) { compose.onAllNodes(hasSetTextAction()).fetchSemanticsNodes().size >= 2 }
         waitFor("Помощникът на читалището отговаря на въпроси")
         shot("w39-yavora-43-search-entry")
-        compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("под игото")
-        waitFor("Попитай ЯВОРА: «под игото»")
-        compose.waitUntil(15_000) { compose.onAllNodes(hasText("Книги", substring = true)).fetchSemanticsNodes().size > 1 }
+        compose.onAllNodes(hasSetTextAction()).onLast().performTextInput("Белият дома")
+        waitFor("Попитай ЯВОРА: «Белият дома»")
+        waitFor("Николай Симеонов")
         shot("w39-yavora-44-search-results-entry")
-        compose.onNode(hasText("Попитай ЯВОРА: «под игото»") and hasClickAction()).performClick()
-        waitForDescription("Вие: под игото")
-        assertEquals(listOf("под игото"), brain.asked.toList())
+        compose.onNode(hasText("Попитай ЯВОРА: «Белият дома»") and hasClickAction()).performClick()
+        waitForDescription("Вие: Белият дома")
+        assertEquals(listOf("Белият дома"), brain.asked.toList())
         assertTrue(ai.sent.isEmpty())
-        assertFalse("под игото" in runBlocking { container.settings.recentSearches.first() }, "въпросът не се записва на диска")
+        assertFalse("Белият дома" in runBlocking { container.settings.recentSearches.first() }, "въпросът не се записва на диска")
     }
 
     private fun tab(label: Int) {
@@ -792,13 +795,13 @@ class W39YavoraScreenshotTest {
         waitFor(text(R.string.settings_yavora_withdraw))
         val auto = compose.onNode(hasText(text(R.string.yavora_auto)) and hasClickAction())
         auto.performScrollTo().performClick()
-        compose.waitUntil(5_000) { !consent().auto }
+        until { !consent().auto }
         val withdraw = compose.onNode(hasText(text(R.string.settings_yavora_withdraw)) and hasClickAction())
         withdraw.performScrollTo()
         shot("w39-yavora-46-settings")
         withdraw.performClick()
         waitFor(text(R.string.settings_yavora_withdrawn))
-        assertNull(consent().terms)
+        until { consent().terms == null }
         compose.waitUntil(5_000) { compose.onAllNodes(hasText(text(R.string.settings_yavora_withdraw))).fetchSemanticsNodes().isEmpty() }
     }
 }
