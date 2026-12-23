@@ -14,6 +14,7 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.chyavorec.app.ui.theme.ThemeMode
@@ -78,6 +79,8 @@ data class AppSettings(
     val tomorrowReminder: Boolean = false,
     /** Напомняне за членския внос на читалището през декември (само за член с вход). */
     val notifyMemberDues: Boolean = true,
+    /** Приетите условия за BgGPT в ЯВОРА и дали се включва сам. Разговорът никога не се записва. */
+    val yavora: YavoraConsent = YavoraConsent(),
 )
 
 /** Размер на шрифта в режим за четене (S/M/L/XL → мащаб на шрифта). */
@@ -100,7 +103,7 @@ private const val MAX_TOMORROW_KEYS = 60
 /** Същият като [org.chyavorec.domain.model.Inbox.PERSONAL_PREFIX]. */
 private const val PERSONAL_ID_PREFIX = org.chyavorec.domain.model.Inbox.PERSONAL_PREFIX
 
-class SettingsStore(private val context: Context) {
+class SettingsStore(private val context: Context) : YavoraConsentStore {
     private object Keys {
         val onboarding = booleanPreferencesKey("onboarding_done")
         val theme = stringPreferencesKey("theme_mode")
@@ -171,6 +174,8 @@ class SettingsStore(private val context: Context) {
         val notifyMemberDues = booleanPreferencesKey("notify_member_dues")
         /** „година:брой“ — колко напомняния за членския внос са показани за годината (без лични данни). */
         val memberDuesReminded = stringPreferencesKey("member_dues_reminded")
+        val yavoraTerms = stringPreferencesKey("yavora_terms")
+        val yavoraAuto = booleanPreferencesKey("yavora_auto")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -200,10 +205,16 @@ class SettingsStore(private val context: Context) {
             digestSections = p[Keys.digestSections].orEmpty(),
             tomorrowReminder = p[Keys.tomorrowReminder] ?: false,
             notifyMemberDues = p[Keys.notifyMemberDues] ?: true,
+            yavora = YavoraConsent(terms = p[Keys.yavoraTerms], auto = p[Keys.yavoraAuto] ?: true),
         )
     }
 
     suspend fun current(): AppSettings = settings.first()
+
+    override val yavoraConsent: Flow<YavoraConsent> = settings.map { it.yavora }.distinctUntilChanged()
+    override suspend fun acceptYavoraTerms(terms: String) { context.dataStore.edit { it[Keys.yavoraTerms] = terms } }
+    override suspend fun withdrawYavoraTerms() { context.dataStore.edit { it.remove(Keys.yavoraTerms) } }
+    override suspend fun setYavoraAuto(on: Boolean) { context.dataStore.edit { it[Keys.yavoraAuto] = on } }
 
     suspend fun setOnboardingDone() = context.dataStore.edit { it[Keys.onboarding] = true }
     suspend fun setTheme(mode: ThemeMode) = context.dataStore.edit { it[Keys.theme] = mode.name }

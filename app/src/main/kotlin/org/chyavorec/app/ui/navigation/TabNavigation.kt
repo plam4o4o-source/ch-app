@@ -91,7 +91,7 @@ object ListDetail {
 
     private val MoreSections = setOf(
         Routes.MESSAGES, Routes.ACTIVITIES, Routes.ABOUT_CHITALISHTE, Routes.GALLERY, Routes.DOCUMENTS, Routes.CONTACTS,
-        Routes.EMBROIDERY, Routes.NEWSPAPER, Routes.TIMELINE, Routes.QUIZ, Routes.SETTINGS, Routes.PRIVACY, Routes.ABOUT,
+        Routes.EMBROIDERY, Routes.NEWSPAPER, Routes.TIMELINE, Routes.QUIZ, Routes.SETTINGS, Routes.PRIVACY, Routes.ABOUT, Routes.YAVORA,
     )
 
     private val MySections = setOf(Routes.CARD, Routes.LOANS, Routes.WANT_TO_READ, Routes.HISTORY, Routes.MEMBERSHIP, Routes.PROFILE, Routes.NOTIFICATIONS)

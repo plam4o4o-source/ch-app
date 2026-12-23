@@ -1323,7 +1323,7 @@ S = {
 }
 S.update(_W27_POLISH)
 
-PRIVACY_BG = """Последна актуализация: 22 декември 2026 г.
+PRIVACY_BG = """Последна актуализация: 23 декември 2026 г.
 
 # Кой обработва данните
 
@@ -1377,6 +1377,12 @@ PRIVACY_BG = """Последна актуализация: 22 декември 2
 
 Проверка на членска карта (само за служители на читалището): служителят влиза с код, издаден от администратора на читалището; ключовете за проверка се пазят шифровани на телефона му. Сканираният код се проверява от сървъра на читалището по актуалния регистър, а без връзка — на самия телефон с ключовете. Служителят вижда името, членския №, статуса и вноса на члена; нито сървърът, нито приложението записват кои кодове са сканирани и какъв е резултатът. Сканира скенерът на Google Play услугите (както при баркодовете).
 
+ЯВОРА: разговорът с помощника на читалището е само в паметта на приложението — не се записва на диска, не влиза в дневника на грешките и изчезва с „Нов разговор“, при „Изход“ на читателя и при затваряне на приложението. Собствените си отговори ЯВОРА съставя на телефона от данните на сайта и публичния каталог, без да изпраща въпроса.
+
+BgGPT в ЯВОРА (по избор): ако приемеш условията на услугата (за лица на поне 14 години), ЯВОРА може да попита изкуствения интелект BgGPT 4 на INSAIT — с бутона „Попитай BgGPT“ или, докато е включено „BgGPT се включва сам“, когато няма точен отговор. По HTTPS до сървъра на читалището (chyavorec.org) се изпращат въпросът ти и до два предишни въпроса от същия разговор; както при всяка заявка, сървърът вижда и IP адреса на устройството. Сървърът сам избира откъси от публикуваното на сайта и изпраща на INSAIT въпросите и откъсите, но не и IP адреса ти. Съгласно общите условия на INSAIT (https://bggpt.ai/terms) те се обработват само за времето на заявката, в рамките на ЕС/ЕИП, и не се използват за обучение на модела. Ако на сайта няма отговор, а въпросът е общ, сървърът търси темата (например „Васил Левски“, а не самия въпрос) в българската Уикипедия; към нея не се изпращат данни за теб. Въпрос с телефон, имейл, ЕГН или банкова сметка (IBAN) се спира още на телефона и не се изпраща никъде. Моля, не пиши имена, здравни и други чувствителни данни. Сървърът не записва въпросите; готовият отговор (без въпроса) може да остане в паметта му до един час, а за защита от злоупотреба броят на въпросите по IP адрес — до едно денонощие. Приетите условия и изборът дали BgGPT се включва сам се помнят само на телефона; изключваш го под полето за писане или от „Настройки › Поверителност“, а там можеш и да оттеглиш съгласието — тогава въпросите спират да се изпращат. Отговорите на BgGPT са отбелязани с „Изкуствен интелект“ и може да съдържат грешки.
+
+Докладване на отговор: ако докладваш отговор на BgGPT („Докладвай отговора“), до сървъра на читалището се изпращат само въпросът, отговорът, откъде е той (сайта или Уикипедия) и причината, която избереш. Ако сървърът не приема доклади, приложението предлага писмо със същото съдържание до читалището — преглеждаш го и го изпращаш ти, от своето приложение за имейл.
+
 Честитки, шевици и преки пътища: личният ред на честитката не се пази; шевиците, които извезваш, се пазят само на телефона (до 8 и една чернова) и излизат от него само като картинка, ако ги споделиш; прекият път на началния екран е на телефона и носи заглавие на книга или събитие само ако сам го добавиш.
 
 Абонамент за календара: ако добавиш календара на читалището (https://chyavorec.org/events.ics) в приложение за календар, то или неговата услуга (напр. Google Календар) тегли файла от сайта по свой график — като обикновена заявка, без лични данни; приложението на читалището не участва в това.
@@ -1391,13 +1397,13 @@ PRIVACY_BG = """Последна актуализация: 22 декември 2
 
 # Деца
 
-Приложението не е насочено към деца под 13 години. То може да се използва без вход и без никакви лични данни.
+Приложението не е насочено към деца под 13 години. То може да се използва без вход и без никакви лични данни. BgGPT в ЯВОРА е за лица на поне 14 години и е изключен, докато не бъдат приети условията му.
 
 # Промени
 
 При промяна на тази политика новата версия се публикува в приложението и в сайта на читалището."""
 
-PRIVACY_EN = """Last updated: 22 December 2026
+PRIVACY_EN = """Last updated: 23 December 2026
 
 # Who processes the data
 
@@ -1451,6 +1457,12 @@ The membership card outside the app: while you are signed in as a member, long-p
 
 Membership card check (for the centre’s staff only): staff sign in with a code issued by the centre’s administrator; the keys for checking are kept encrypted on their phone. A scanned code is checked by the centre’s server against the current register, and without a connection on the phone itself with the keys. Staff see the member’s name, member number, status and fee; neither the server nor the app records which codes were scanned or the result. Scanning is done by the Google Play services scanner (as with barcodes).
 
+YAVORA: the conversation with the centre’s assistant is kept only in the app’s memory — it is never written to storage or to the error log, and is gone with “New conversation”, when the reader signs out and when the app is closed. YAVORA’s own answers are put together on the phone from the website’s data and the public catalogue, without sending your question.
+
+BgGPT in YAVORA (optional): if you accept the service’s terms (for people aged at least 14), YAVORA can ask INSAIT’s artificial intelligence BgGPT 4 — with the “Ask BgGPT” button or, while “BgGPT steps in by itself” is on, when it has no exact answer. Your question and up to two earlier questions from the same conversation are sent over HTTPS to the centre’s server (chyavorec.org); as with any request, the server also sees the device’s IP address. The server itself picks excerpts from what is published on the website and sends INSAIT the questions and the excerpts, but not your IP address. Under INSAIT’s terms (https://bggpt.ai/terms) they are processed only for the duration of the request, within the EU/EEA, and are not used to train the model. If the website has no answer and the question is a general one, the server looks up the topic (for example “Vasil Levski”, not the question itself) in the Bulgarian Wikipedia; no data about you is sent there. A question with a phone number, e-mail, personal ID number (EGN) or bank account (IBAN) is stopped on the phone and is not sent anywhere. Please don’t write names, health or other sensitive information. The server does not record questions; a finished answer (without the question) may stay in its memory for up to an hour and, to prevent abuse, the number of questions per IP address for up to a day. The accepted terms and whether BgGPT steps in by itself are remembered only on the phone; you can turn it off below the input field or in “Settings › Privacy”, where you can also withdraw your consent — your questions then stop being sent. BgGPT’s answers are marked “Artificial intelligence” and may contain mistakes.
+
+Reporting an answer: if you report a BgGPT answer (“Report this answer”), only the question, the answer, where it came from (the website or Wikipedia) and the reason you choose are sent to the centre’s server. If the server doesn’t accept reports, the app offers an e-mail with the same content to the centre — you review it and send it yourself, from your own e-mail app.
+
 Greeting cards, embroidery and shortcuts: the personal line of a greeting card is not stored; the patterns you embroider are kept only on the phone (up to 8 and one draft) and leave it only as an image if you share them; a home-screen shortcut lives on the phone and carries a book or event title only if you add it yourself.
 
 Calendar subscription: if you add the centre’s calendar (https://chyavorec.org/events.ics) to a calendar app, that app or its service (e.g. Google Calendar) fetches the file from the website on its own schedule — as a plain request, without personal data; the centre’s app is not involved.
@@ -1465,7 +1477,7 @@ You can delete the data on the device at any time: “Sign out” deletes the se
 
 # Children
 
-The app is not directed at children under 13. It can be used without signing in and without any personal data.
+The app is not directed at children under 13. It can be used without signing in and without any personal data. BgGPT in YAVORA is for people aged at least 14 and stays off until its terms are accepted.
 
 # Changes
 
@@ -2168,6 +2180,129 @@ _W38_HUB_P = {
 }
 S.update(_W38_HUB)
 P.update(_W38_HUB_P)
+
+# Вълна 39 „ui“: разговорът с ЯВОРА и BgGPT. ЯВОРА говори на „вие“, както на сайта; Настройки и входовете — на „ти“,
+# както останалото приложение. Надписите за изкуствения интелект и Уикипедия са условие на INSAIT и на лиценза.
+_W39_YAVORA = {
+"yavora_title": ("ЯВОРА", "YAVORA"),
+"yavora_new": ("Нов разговор", "New conversation"),
+"yavora_subtitle": ("отговаря от данните на сайта и каталога", "answers from the website and the catalogue"),
+"yavora_subtitle_ai": ("отговаря от данните на сайта, а при нужда — с BgGPT", "answers from the website and, when needed, with BgGPT"),
+"yavora_greeting": ("Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная.", "Hello! I am YAVORA, the community centre’s assistant. I answer only with real information from the website and the library catalogue; if I don’t know something, I will say so."),
+"yavora_greeting_try": ("Попитайте ме например:", "For example, ask me:"),
+"yavora_greeting_ai": ("Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — изкуствен интелект, който чете сайта, а при нужда и Уикипедия.", "If my answer isn’t enough, tap “Ask BgGPT” below it — an artificial intelligence that reads the website and, if needed, Wikipedia."),
+"yavora_language_note": ("ЯВОРА разбира въпроси на български и отговаря на български.", "YAVORA understands questions in Bulgarian and answers in Bulgarian."),
+"yavora_input_hint": ("Попитайте ме нещо…", "Ask me something…"),
+"yavora_input_label": ("Вашият въпрос", "Your question"),
+"yavora_searching": ("Търся…", "Searching…"),
+"yavora_you": ("Вие: %1$s", "You: %1$s"),
+# Собствените отговори
+"yavora_hello": ("Здравейте! С какво да помогна? Мога да намеря книга, проява по дата или нещо от историята на Яворец.", "Hello! How can I help? I can find a book, an event by date or something from the history of Yavorets."),
+"yavora_how_are_you": ("Добре съм, благодаря! С какво да помогна?", "I’m well, thank you! How can I help?"),
+"yavora_thanks": ("Моля! Ако потрябва още нещо — питайте.", "You’re welcome! If you need anything else, just ask."),
+"yavora_goodbye": ("Довиждане! Заповядайте и в читалището — вратите са отворени.", "Goodbye! Do visit the community centre — the doors are open."),
+"yavora_help": ("Аз съм ЯВОРА — помощникът на читалището. Не съм изкуствен интелект: отговарям само с това, което наистина е на сайта и в библиотечния каталог.", "I am YAVORA, the community centre’s assistant. I am not an artificial intelligence: I answer only with what is really on the website and in the library catalogue."),
+"yavora_help_quick": ("Бързи справки", "Quick facts"),
+"yavora_help_quick_desc": ("часове, адрес, членство, председател — с източник", "opening hours, address, membership, chairperson — with the source"),
+"yavora_help_books": ("Книги", "Books"),
+"yavora_help_books_desc": ("„детски книги“, „нови книги“, „налични от Вазов“", "“детски книги” (children’s books), “нови книги” (new books), “налични от Вазов” (available by Vazov)"),
+"yavora_help_events": ("Прояви по дата", "Events by date"),
+"yavora_help_events_desc": ("„какво има този уикенд“, „през декември“, „кога е Коледа“", "“какво има този уикенд” (this weekend), “през декември” (in December), “кога е Коледа” (when is Christmas)"),
+"yavora_help_site": ("Всичко от сайта", "Everything on the website"),
+"yavora_help_site_desc": ("история, архив, новини, документи", "history, archive, news, documents"),
+"yavora_events_none": ("За „%1$s“ в календара на читалището няма обявени прояви.", "No events are announced in the centre’s calendar for “%1$s”."),
+"yavora_events_upcoming": ("Най-близките предстоящи:", "The nearest upcoming events:"),
+"yavora_events_past": ("Календарът за следващата година още не е публикуван — ето какво имаше %1$s %2$d г.:", "Next year’s calendar hasn’t been published yet — here is what was on in %2$d (“%1$s”):"),
+"yavora_events_calendar": ("Културен календар", "Calendar of events"),
+"yavora_when_is": ("%1$s — %2$s", "%1$s — %2$s"),
+"yavora_when_was": ("%1$s беше на %2$s", "%1$s was on %2$s"),
+"yavora_when_undated": ("%1$s е в календара на читалището, но без точна дата.", "%1$s is in the centre’s calendar, but without an exact date."),
+"yavora_books_all": ("Книги", "Books"),
+"yavora_books_children": ("Детски книги", "Children’s books"),
+"yavora_books_local": ("Краеведски книги", "Local history books"),
+"yavora_books_reference": ("Справочни издания", "Reference books"),
+"yavora_books_newest": ("Най-новите постъпления", "Latest arrivals"),
+"yavora_books_only_available": ("само наличните", "available only"),
+"yavora_books_author": ("от „%1$s“", "by “%1$s”"),
+"yavora_books_none": ("%1$s — в каталога не открих такива.", "%1$s — I found none in the catalogue."),
+"yavora_books_found": ("%1$s в каталога: %2$s, %3$s, от тях %4$s.", "%1$s in the catalogue: %2$s, %3$s, of which %4$s."),
+"yavora_books_catalog": ("Електронен каталог", "Library catalogue"),
+"yavora_near": ("Най-близкото до въпроса, което намерих на сайта:", "The closest to your question that I found on the website:"),
+"yavora_results": ("Намерих %1$s за „%2$s“. Най-близко до въпроса:", "I found %1$s for “%2$s”. The closest matches:"),
+"yavora_results_both": ("%1$s и %2$s", "%1$s and %2$s"),
+"yavora_show_all": ("Покажи всички", "Show all"),
+"yavora_open_search": ("Всички резултати за „%1$s“ са в търсенето.", "All results for “%1$s” are in the search."),
+"yavora_nothing": ("Не открих нищо за „%1$s“. Опитайте с друга дума — разбирам само каквото наистина има на сайта.", "I found nothing for “%1$s”. Try another word — I only understand what is really on the website."),
+"yavora_failed": ("Нещо се обърка при търсенето. Опитайте пак или потърсете направо.", "Something went wrong while searching. Try again or use the search."),
+# Предложението и условията
+"yavora_ask_bggpt": ("Попитай BgGPT", "Ask BgGPT"),
+"yavora_offer_title": ("Не е това, което търсите?", "Not what you were looking for?"),
+"yavora_offer_text": ("BgGPT ще прочете новините и страниците на сайта, а ако отговорът не е там — и Уикипедия.", "BgGPT will read the news and pages of the website and, if the answer isn’t there, Wikipedia."),
+"yavora_offer_small": ("Питахте за друго?", "Did you mean something else?"),
+"yavora_consent_title": ("Преди първия въпрос", "Before the first question"),
+"yavora_consent_text": ("Ще отговори изкуствен интелект — BgGPT 4 на INSAIT, създаден върху модела Gemma на Google.", "An artificial intelligence will answer — BgGPT 4 by INSAIT, built on Google’s Gemma model."),
+"yavora_consent_1": ("Изпращат се въпросът ви и откъси от нашия сайт. Ако отговорът не е там, търсим темата в Уикипедия.", "Your question and excerpts from our website are sent. If the answer isn’t there, we look the topic up in Wikipedia."),
+"yavora_consent_2": ("Не пишете имена, телефони, ЕГН и здравни данни.", "Don’t write names, phone numbers, personal ID numbers (EGN) or health information."),
+"yavora_consent_3": ("Може да сгреши. Проверете по посочения източник.", "It can make mistakes. Check against the source shown."),
+"yavora_consent_4": ("После BgGPT ще се включва сам, когато аз нямам точен отговор. Може да го изключите.", "After that BgGPT will step in by itself when I don’t have an exact answer. You can turn this off."),
+"yavora_consent_check": ("На поне 14 години съм и приемам общите условия на BgGPT.", "I am at least 14 years old and I accept the BgGPT terms of use."),
+"yavora_consent_terms": ("Общи условия на BgGPT", "BgGPT terms of use"),
+"yavora_consent_accept": ("Приемам и питам", "Accept and ask"),
+"yavora_consent_decline": ("Не, благодаря", "No, thank you"),
+"yavora_consent_error": ("Отбележете, че приемате условията.", "Tick the box to accept the terms."),
+"yavora_auto": ("BgGPT се включва сам", "BgGPT steps in by itself"),
+# Отговорът на BgGPT
+"yavora_step_site": ("BgGPT чете сайта…", "BgGPT is reading the website…"),
+"yavora_step_wiki": ("Търся в Уикипедия…", "Searching Wikipedia…"),
+"yavora_step_write": ("Пиша отговора…", "Writing the answer…"),
+"yavora_ai_tag": ("Изкуствен интелект · BgGPT 4", "Artificial intelligence · BgGPT 4"),
+"yavora_ai_wiki": ("На нашия сайт няма отговор. Това е от Уикипедия:", "There is no answer on our website. This is from Wikipedia:"),
+"yavora_ai_sources": ("Откъде е отговорът", "Where the answer comes from"),
+"yavora_ai_note_site": ("Създадено от BgGPT на INSAIT по текстове от сайта. Може да съдържа грешки.", "Created by INSAIT’s BgGPT from texts on the website. It may contain mistakes."),
+"yavora_ai_note_wiki": ("Създадено от BgGPT на INSAIT по текстове от Уикипедия (CC BY-SA). Може да съдържа грешки.", "Created by INSAIT’s BgGPT from Wikipedia texts (CC BY-SA). It may contain mistakes."),
+"yavora_ai_not_found_article": ("Не открих сигурен отговор на този въпрос. Може да потърсите темата в Уикипедия:", "I didn’t find a reliable answer to this question. You can look the topic up in Wikipedia:"),
+"yavora_ai_not_found": ("Не открих сигурен отговор на този въпрос. Най-добре попитайте читалището.", "I didn’t find a reliable answer to this question. It’s best to ask the community centre."),
+"yavora_ai_contacts": ("Контакти и телефони", "Contacts and phone numbers"),
+"yavora_ai_offline": ("Няма връзка с BgGPT. Опитайте пак след малко.", "Can’t reach BgGPT. Please try again shortly."),
+"yavora_ai_retry": ("Опитай пак", "Try again"),
+"yavora_ai_personal": ("Във въпроса има лични данни (телефон, имейл или номер). Не е изпратено нищо — напишете го без тях.", "Your question contains personal data (a phone number, e-mail or ID number). Nothing was sent — please write it without them."),
+"yavora_ai_outdated": ("BgGPT вече е с нови условия. Обновете приложението, за да ги приемете.", "BgGPT now has new terms. Update the app to accept them."),
+# Докладване (изискване на Google Play — в самото приложение)
+"yavora_report": ("Докладвай отговора", "Report this answer"),
+"yavora_reported": ("Отговорът е докладван", "Answer reported"),
+"yavora_report_question": ("Какво не е наред с отговора?", "What is wrong with the answer?"),
+"yavora_report_wrong": ("Грешен е", "It is wrong"),
+"yavora_report_offensive": ("Обиден или вреден е", "It is offensive or harmful"),
+"yavora_report_other": ("Друго", "Something else"),
+"yavora_report_sent_data": ("До читалището се изпращат само въпросът ви, отговорът, откъде е той (сайта или Уикипедия) и избраната причина.", "Only your question, the answer, where it came from (the website or Wikipedia) and the reason you choose are sent to the community centre."),
+"yavora_report_sending": ("Изпращане…", "Sending…"),
+"yavora_report_thanks": ("Благодарим! Докладът е изпратен до читалището.", "Thank you! Your report has been sent to the community centre."),
+"yavora_report_offline": ("Няма връзка. Докладът не е изпратен.", "No connection. The report was not sent."),
+"yavora_report_unavailable": ("Докладът не можа да се изпрати оттук. Може да го изпратите с имейл до читалището — текстът е готов, вие го преглеждате и изпращате.", "The report couldn’t be sent from here. You can e-mail it to the community centre — the text is ready, and you review and send it yourself."),
+"yavora_report_email": ("Изпрати с имейл", "Send by e-mail"),
+"yavora_report_email_subject": ("Доклад за отговор на BgGPT в ЯВОРА", "Report about a BgGPT answer in YAVORA"),
+"yavora_report_email_body": ("Причина: %1$s\n\nВъпрос: %2$s\n\nОтговор: %3$s\n\nОтговорът е от: %4$s", "Reason: %1$s\n\nQuestion: %2$s\n\nAnswer: %3$s\n\nThe answer is from: %4$s"),
+"yavora_report_from_site": ("сайта", "the website"),
+"yavora_report_from_wiki": ("Уикипедия", "Wikipedia"),
+"yavora_report_close": ("Готово", "Done"),
+# Входовете и настройките
+"yavora_entry": ("Попитай ЯВОРА", "Ask YAVORA"),
+"yavora_entry_desc": ("Помощникът на читалището отговаря на въпроси", "The community centre’s assistant answers questions"),
+"yavora_entry_query": ("Попитай ЯВОРА: «%1$s»", "Ask YAVORA: “%1$s”"),
+"settings_yavora_auto_desc": ("Когато ЯВОРА няма точен отговор, пита BgGPT (изкуствен интелект), без да натискаш бутона.", "When YAVORA has no exact answer, it asks BgGPT (artificial intelligence) without you tapping the button."),
+"settings_yavora_withdraw": ("Оттегли съгласието за BgGPT", "Withdraw consent for BgGPT"),
+"settings_yavora_withdraw_desc": ("Въпросите ти спират да се изпращат. ЯВОРА отговаря и без него, а преди следващо питане ще поиска съгласие отново.", "Your questions stop being sent. YAVORA works without it and will ask for consent again before the next use."),
+"settings_yavora_withdrawn": ("Съгласието за BgGPT е оттеглено", "Consent for BgGPT withdrawn"),
+}
+_W39_YAVORA_P = {
+"yavora_events_found": (("%2$s има една проява:", "%2$s има %1$d прояви:"), ("“%2$s”: there is one event:", "“%2$s”: there are %1$d events:")),
+"yavora_titles": (("%1$d заглавие", "%1$d заглавия"), ("%1$d title", "%1$d titles")),
+"yavora_available": (("%1$d наличен", "%1$d налични"), ("%1$d available", "%1$d available")),
+"yavora_found_books": (("%1$d книга", "%1$d книги"), ("%1$d book", "%1$d books")),
+"yavora_found_pages": (("%1$d материал от сайта", "%1$d материала от сайта"), ("%1$d item from the website", "%1$d items from the website")),
+}
+S.update(_W39_YAVORA)
+P.update(_W39_YAVORA_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

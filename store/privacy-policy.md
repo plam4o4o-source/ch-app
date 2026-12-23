@@ -1,6 +1,6 @@
 # Политика за поверителност — приложение „Читалище Яворец“
 
-Последна актуализация: 22 декември 2026 г.
+Последна актуализация: 23 декември 2026 г.
 
 ## Кой обработва данните
 
@@ -60,6 +60,12 @@
 
 Проверка на членска карта (само за служители на читалището): служителят влиза с код, издаден от администратора на читалището; ключовете за проверка се пазят шифровани на телефона му. Сканираният код се проверява от сървъра на читалището по актуалния регистър, а без връзка — на самия телефон с ключовете. Служителят вижда името, членския №, статуса и вноса на члена; нито сървърът, нито приложението записват кои кодове са сканирани и какъв е резултатът. Сканира скенерът на Google Play услугите (както при баркодовете).
 
+ЯВОРА: разговорът с помощника на читалището е само в паметта на приложението — не се записва на диска, не влиза в дневника на грешките и изчезва с „Нов разговор“, при „Изход“ на читателя и при затваряне на приложението. Собствените си отговори ЯВОРА съставя на телефона от данните на сайта и публичния каталог, без да изпраща въпроса.
+
+BgGPT в ЯВОРА (по избор): ако приемеш условията на услугата (за лица на поне 14 години), ЯВОРА може да попита изкуствения интелект BgGPT 4 на INSAIT — с бутона „Попитай BgGPT“ или, докато е включено „BgGPT се включва сам“, когато няма точен отговор. По HTTPS до сървъра на читалището (chyavorec.org) се изпращат въпросът ти и до два предишни въпроса от същия разговор; както при всяка заявка, сървърът вижда и IP адреса на устройството. Сървърът сам избира откъси от публикуваното на сайта и изпраща на INSAIT въпросите и откъсите, но не и IP адреса ти. Съгласно общите условия на INSAIT (https://bggpt.ai/terms) те се обработват само за времето на заявката, в рамките на ЕС/ЕИП, и не се използват за обучение на модела. Ако на сайта няма отговор, а въпросът е общ, сървърът търси темата (например „Васил Левски“, а не самия въпрос) в българската Уикипедия; към нея не се изпращат данни за теб. Въпрос с телефон, имейл, ЕГН или банкова сметка (IBAN) се спира още на телефона и не се изпраща никъде. Моля, не пиши имена, здравни и други чувствителни данни. Сървърът не записва въпросите; готовият отговор (без въпроса) може да остане в паметта му до един час, а за защита от злоупотреба броят на въпросите по IP адрес — до едно денонощие. Приетите условия и изборът дали BgGPT се включва сам се помнят само на телефона; изключваш го под полето за писане или от „Настройки › Поверителност“, а там можеш и да оттеглиш съгласието — тогава въпросите спират да се изпращат. Отговорите на BgGPT са отбелязани с „Изкуствен интелект“ и може да съдържат грешки.
+
+Докладване на отговор: ако докладваш отговор на BgGPT („Докладвай отговора“), до сървъра на читалището се изпращат само въпросът, отговорът, откъде е той (сайта или Уикипедия) и причината, която избереш. Ако сървърът не приема доклади, приложението предлага писмо със същото съдържание до читалището — преглеждаш го и го изпращаш ти, от своето приложение за имейл.
+
 Честитки, шевици и преки пътища: личният ред на честитката не се пази; шевиците, които извезваш, се пазят само на телефона (до 8 и една чернова) и излизат от него само като картинка, ако ги споделиш; прекият път на началния екран е на телефона и носи заглавие на книга или събитие само ако сам го добавиш.
 
 Абонамент за календара: ако добавиш календара на читалището (https://chyavorec.org/events.ics) в приложение за календар, то или неговата услуга (напр. Google Календар) тегли файла от сайта по свой график — като обикновена заявка, без лични данни; приложението на читалището не участва в това.
@@ -74,7 +80,7 @@
 
 ## Деца
 
-Приложението не е насочено към деца под 13 години. То може да се използва без вход и без никакви лични данни.
+Приложението не е насочено към деца под 13 години. То може да се използва без вход и без никакви лични данни. BgGPT в ЯВОРА е за лица на поне 14 години и е изключен, докато не бъдат приети условията му.
 
 ## Промени
 
@@ -84,7 +90,7 @@
 
 # Privacy policy — “Chitalishte Yavorets” app
 
-Last updated: 22 December 2026
+Last updated: 23 December 2026
 
 ## Who processes the data
 
@@ -144,6 +150,12 @@ The membership card outside the app: while you are signed in as a member, long-p
 
 Membership card check (for the centre’s staff only): staff sign in with a code issued by the centre’s administrator; the keys for checking are kept encrypted on their phone. A scanned code is checked by the centre’s server against the current register, and without a connection on the phone itself with the keys. Staff see the member’s name, member number, status and fee; neither the server nor the app records which codes were scanned or the result. Scanning is done by the Google Play services scanner (as with barcodes).
 
+YAVORA: the conversation with the centre’s assistant is kept only in the app’s memory — it is never written to storage or to the error log, and is gone with “New conversation”, when the reader signs out and when the app is closed. YAVORA’s own answers are put together on the phone from the website’s data and the public catalogue, without sending your question.
+
+BgGPT in YAVORA (optional): if you accept the service’s terms (for people aged at least 14), YAVORA can ask INSAIT’s artificial intelligence BgGPT 4 — with the “Ask BgGPT” button or, while “BgGPT steps in by itself” is on, when it has no exact answer. Your question and up to two earlier questions from the same conversation are sent over HTTPS to the centre’s server (chyavorec.org); as with any request, the server also sees the device’s IP address. The server itself picks excerpts from what is published on the website and sends INSAIT the questions and the excerpts, but not your IP address. Under INSAIT’s terms (https://bggpt.ai/terms) they are processed only for the duration of the request, within the EU/EEA, and are not used to train the model. If the website has no answer and the question is a general one, the server looks up the topic (for example “Vasil Levski”, not the question itself) in the Bulgarian Wikipedia; no data about you is sent there. A question with a phone number, e-mail, personal ID number (EGN) or bank account (IBAN) is stopped on the phone and is not sent anywhere. Please don’t write names, health or other sensitive information. The server does not record questions; a finished answer (without the question) may stay in its memory for up to an hour and, to prevent abuse, the number of questions per IP address for up to a day. The accepted terms and whether BgGPT steps in by itself are remembered only on the phone; you can turn it off below the input field or in “Settings › Privacy”, where you can also withdraw your consent — your questions then stop being sent. BgGPT’s answers are marked “Artificial intelligence” and may contain mistakes.
+
+Reporting an answer: if you report a BgGPT answer (“Report this answer”), only the question, the answer, where it came from (the website or Wikipedia) and the reason you choose are sent to the centre’s server. If the server doesn’t accept reports, the app offers an e-mail with the same content to the centre — you review it and send it yourself, from your own e-mail app.
+
 Greeting cards, embroidery and shortcuts: the personal line of a greeting card is not stored; the patterns you embroider are kept only on the phone (up to 8 and one draft) and leave it only as an image if you share them; a home-screen shortcut lives on the phone and carries a book or event title only if you add it yourself.
 
 Calendar subscription: if you add the centre’s calendar (https://chyavorec.org/events.ics) to a calendar app, that app or its service (e.g. Google Calendar) fetches the file from the website on its own schedule — as a plain request, without personal data; the centre’s app is not involved.
@@ -158,7 +170,7 @@ You can delete the data on the device at any time: “Sign out” deletes the se
 
 ## Children
 
-The app is not directed at children under 13. It can be used without signing in and without any personal data.
+The app is not directed at children under 13. It can be used without signing in and without any personal data. BgGPT in YAVORA is for people aged at least 14 and stays off until its terms are accepted.
 
 ## Changes
 

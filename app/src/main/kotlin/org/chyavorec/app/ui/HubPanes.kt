@@ -48,6 +48,7 @@ import org.chyavorec.app.ui.screens.site.ActivitiesScreen
 import org.chyavorec.app.ui.screens.site.ContactsScreen
 import org.chyavorec.app.ui.screens.site.DocumentsScreen
 import org.chyavorec.app.ui.screens.site.SitePageScreen
+import org.chyavorec.app.ui.screens.yavora.YavoraScreen
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.ShevitsaMotif
 
@@ -94,6 +95,7 @@ internal fun HubPaneDetail(route: String, close: () -> Unit, actions: HubPaneAct
         Routes.NEWSPAPER -> org.chyavorec.app.ui.screens.newspaper.NewspaperScreen(close, a.navigate)
         Routes.TIMELINE -> org.chyavorec.app.ui.screens.timeline.TimelineScreen(close, a.navigate)
         Routes.QUIZ -> org.chyavorec.app.ui.screens.quiz.QuizScreen(close)
+        Routes.YAVORA -> YavoraScreen(close, a.navigate, a.openLink, a.openExternal)
         Routes.SETTINGS -> SettingsScreen(close, a.navigate)
         Routes.PRIVACY -> PrivacyScreen(close, a.navigate)
         Routes.ABOUT -> AboutAppScreen(close)

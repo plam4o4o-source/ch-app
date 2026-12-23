@@ -27,6 +27,10 @@ object Routes {
     /** `personal` — отворена от личен списък (история, заемания, „За теб“): без корици от интернет. */
     const val BOOK = "book/{inv}?personal={personal}"
     const val SEARCH = "search"
+    /** Търсенето с готова заявка („Покажи всички“ от разговора с ЯВОРА). */
+    const val SEARCH_FOR = "search/{q}"
+    /** Разговорът с ЯВОРА — помощникът на читалището. */
+    const val YAVORA = "yavora"
     const val SCAN = "scan"
     const val LOGIN = "login"
     const val PROFILE = "profile"
@@ -75,6 +79,7 @@ object Routes {
     const val DIAGNOSTICS = "diagnostics"
     const val ABOUT_CHITALISHTE = "chitalishte"
 
+    fun search(query: String) = "search/" + Uri.encode(query)
     fun article(id: String) = "article/" + Uri.encode(id)
     fun event(id: String) = "event/" + Uri.encode(id)
     fun book(inv: Long, personal: Boolean = false) = if (personal) "book/$inv?personal=true" else "book/$inv"

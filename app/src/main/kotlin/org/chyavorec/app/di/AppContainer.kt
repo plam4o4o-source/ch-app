@@ -65,6 +65,7 @@ import org.chyavorec.app.notifications.RenewActionWorker
 import org.chyavorec.app.notifications.RenewOutcomeNotifier
 import org.chyavorec.app.ui.navigation.AppShortcuts
 import org.chyavorec.app.ui.screens.my.ReadingYearMemo
+import org.chyavorec.app.ui.screens.yavora.YavoraController
 import org.chyavorec.app.ui.share.ShareFiles
 import org.chyavorec.app.update.SelfUpdate
 import org.chyavorec.app.update.SelfUpdates
@@ -105,6 +106,12 @@ import org.chyavorec.data.repository.ReaderMessagesRepository
 import org.chyavorec.data.repository.SelfCardRepository
 import org.chyavorec.data.repository.SiteRepository
 import org.chyavorec.data.site.ChyavorecSiteService
+import org.chyavorec.data.yavora.YavoraAi
+import org.chyavorec.data.yavora.YavoraAiService
+import org.chyavorec.data.yavora.YavoraBrain
+import org.chyavorec.data.yavora.YavoraLocalBrain
+import org.chyavorec.data.yavora.YavoraReportService
+import org.chyavorec.data.yavora.YavoraReports
 import org.chyavorec.domain.model.Contacts
 import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanReminderPlan
@@ -127,6 +134,9 @@ data class ReaderServices(
     val isDemo: Boolean,
 )
 
+/** От какво е сглобена ЯВОРА: BgGPT през сървъра на читалището, собствените ѝ отговори и докладите. */
+class YavoraParts(val ai: YavoraAi, val brain: YavoraBrain, val reports: YavoraReports)
+
 /**
  * Ръчно DI: един обект с всички зависимости, създаден от Application.
  * [cipherOverride] позволява тестовете да подменят Android Keystore.
@@ -144,6 +154,8 @@ class AppContainer(
     scannerOverride: BarcodeScanner? = null,
     /** Само за тестове: отключване на личните екрани без системния прозорец. */
     unlockOverride: DeviceUnlock? = null,
+    /** Само за тестове: ЯВОРА с фалшив BgGPT и готови отговори — без никаква заявка. */
+    yavoraOverride: YavoraParts? = null,
 ) {
     private val cipher: BytesCipher by lazy { cipherOverride ?: KeystoreBytesCipher() }
 
@@ -371,6 +383,32 @@ class AppContainer(
             clock,
             MEMBERS_ORG,
         )
+    }
+
+    /**
+     * ЯВОРА отговаря от вече заредените данни на сайта и каталога (кешът; без него — от мрежата, както
+     * търсенето), а BgGPT пита сървъра на сайта (`/api/javora`) — без HTTP кеш: въпросите и отговорите не
+     * се пишат на диска. Общият timeout на [okHttp] е по-къс от отговора на модела — услугата слага свой.
+     */
+    private val yavoraParts by lazy {
+        yavoraOverride ?: okHttp.newBuilder().cache(null).build().let { client ->
+            YavoraParts(
+                ai = YavoraAiService(client, userAgent, config.siteBaseUrl),
+                brain = YavoraLocalBrain(
+                    quickAnswers = { siteRepository.cachedQuickAnswers() ?: siteRepository.quickAnswers() },
+                    siteDocs = { siteRepository.cachedSearchIndex() ?: (siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty() },
+                    events = { eventsRepository.cachedRolled()?.data ?: (eventsRepository.events(false) as? Outcome.Success)?.value?.data.orEmpty() },
+                    catalog = { catalogRepository.lookupSearcher()?.data },
+                    clock = clock,
+                ),
+                reports = YavoraReportService(client, userAgent, config.siteBaseUrl),
+            )
+        }
+    }
+    /** Разговорът с ЯВОРА — в паметта на приложението: оцелява при смяна на екрана и завъртане, не се записва. */
+    val yavora: YavoraController get() = yavoraTalk.value
+    private val yavoraTalk = lazy {
+        YavoraController(yavoraParts.ai, yavoraParts.brain, yavoraParts.reports, settings, CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate))
     }
 
     val messagesRepository by lazy { MessagesRepository(siteService, publicCache, clock) }
@@ -641,6 +679,8 @@ class AppContainer(
         runCatching { loanReminders.cancelAll() }.logFailure("signout.reminders")
         // Чакащите „Удължи“ от известията — нито заявка от чуждо име, нито известие след изхода.
         runCatching { RenewActionWorker.cancelAll(context) }.logFailure("signout.renew-actions")
+        // Разговорът с ЯВОРА — въпросите му са следа, като историята на търсенето (съгласието за BgGPT остава).
+        runCatching { if (yavoraTalk.isInitialized()) withContext(Dispatchers.Main) { yavora.reset() } }.logFailure("signout.yavora")
         // „Последната книга“ на иконата — следа от разглеждането, като историята на търсенето.
         runCatching { AppShortcuts.removeLastBook(context) }.logFailure("signout.shortcut")
         // Вече показаните известия за заемания и лични съобщения.

@@ -196,6 +196,7 @@ import org.chyavorec.app.ui.screens.news.ArticleScreen
 import org.chyavorec.app.ui.screens.news.NewsListScreen
 import org.chyavorec.app.ui.screens.onboarding.OnboardingScreen
 import org.chyavorec.app.ui.screens.search.SearchScreen
+import org.chyavorec.app.ui.screens.yavora.YavoraScreen
 import org.chyavorec.app.ui.screens.scan.ScanScreen
 import org.chyavorec.app.ui.screens.settings.AboutAppScreen
 import org.chyavorec.app.ui.screens.settings.DiagnosticsScreen
@@ -840,6 +841,11 @@ private fun AppNavHost(
             BookScreen(inv, back, navigate, personal = personal)
         }
         screen(Routes.SEARCH) { SearchScreen(back, navigate, openExternal, openLink) }
+        screen(Routes.SEARCH_FOR, arguments = listOf(navArgument("q") { type = NavType.StringType })) {
+            // Аргументът вече е декодиран от навигацията (втори път „100%“ би се развалило).
+            SearchScreen(back, navigate, openExternal, openLink, initialQuery = it.arguments?.getString("q").orEmpty())
+        }
+        screen(Routes.YAVORA) { YavoraScreen(back, navigate, openLink, openExternal) }
         screen(Routes.SCAN) { ScanScreen(back, navigate) }
         screen(Routes.LOGIN) {
             LoginScreen(back, onLoggedIn = { nav.popBackStack(); nav.navigateTab(Routes.MY) }, onAddCard = { nav.popBackStack(); nav.navigate(Routes.CARD) })

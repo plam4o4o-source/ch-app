@@ -26,6 +26,8 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.BugReport
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.outlined.Wallpaper
@@ -90,6 +92,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.data.local.TextScale
+import org.chyavorec.app.data.local.YavoraConsent
 import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.notifications.Channel
 import org.chyavorec.core.logFailure
@@ -196,6 +199,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
     var textSizeDialog by remember { mutableStateOf(false) }
     var clearDialog by remember { mutableStateOf(false) }
     val clearedMsg = stringResource(R.string.settings_cache_cleared)
+    val yavoraWithdrawnMsg = stringResource(R.string.settings_yavora_withdrawn)
     val context = LocalContext.current
     // Смяната на темата и палитрата се разкрива в кръг от натиснатия контрол (ThemeReveal; без него — веднага).
     val reveal = LocalThemeReveal.current
@@ -326,6 +330,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
 
             SettingsGroup(stringResource(R.string.settings_privacy)) {
                 RequireUnlockItem(s.requireUnlock)
+                YavoraConsentItems(s.yavora) { scope.launch { snackbar.showSnackbar(yavoraWithdrawnMsg) } }
             }
 
             // Служителите на читалището — проверката на членски карти (свой вход с код), тихо накрая.
@@ -457,6 +462,26 @@ private fun RequireUnlockItem(on: Boolean) {
             c.settings.setRequireUnlock(want)
         }
     }
+}
+
+/**
+ * BgGPT в ЯВОРА: само след дадено съгласие (преди това няма нито какво да се изключва, нито какво да
+ * се обещава). Оттеглянето спира и вървящото питане; следващото минава пак през условията.
+ */
+@Composable
+private fun YavoraConsentItems(consent: YavoraConsent, onWithdrawn: () -> Unit) {
+    if (consent.terms == null) return
+    val yavora = LocalAppContainer.current.yavora
+    SwitchItem(stringResource(R.string.yavora_auto), stringResource(R.string.settings_yavora_auto_desc), consent.auto, icon = Icons.Outlined.AutoAwesome) {
+        yavora.setAuto(it)
+    }
+    AppListItem(
+        headlineContent = { Text(stringResource(R.string.settings_yavora_withdraw)) },
+        supportingContent = { Text(stringResource(R.string.settings_yavora_withdraw_desc)) },
+        leadingContent = { Icon(Icons.Outlined.Block, null) },
+        modifier = Modifier.clickable(role = Role.Button) { yavora.withdrawConsent(); onWithdrawn() },
+        colors = settingsItemColors(),
+    )
 }
 
 @Composable

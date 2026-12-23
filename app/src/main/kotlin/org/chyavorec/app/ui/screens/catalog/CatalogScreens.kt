@@ -299,7 +299,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                 }
                 // Без такъв отдел (или още без данни) — търсене по самата подсказка.
                 val text = if (r.departmentHint != null && department == null) r.departmentHint else r.text
-                vm.update { CatalogQuery(text = text, field = r.field, department = department, sort = if (r.newest) CatalogSort.NEWEST else it.sort) }
+                vm.update { CatalogQuery(text = text, field = r.field, department = department, onlyAvailable = r.onlyAvailable, sort = if (r.newest) CatalogSort.NEWEST else it.sort) }
                 listState.scrollToItem(0)
             }
         }

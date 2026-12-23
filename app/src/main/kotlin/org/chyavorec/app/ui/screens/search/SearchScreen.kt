@@ -27,7 +27,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
@@ -61,6 +63,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.intl.LocaleList
@@ -102,7 +105,10 @@ import org.chyavorec.app.ui.screens.catalog.BookListItem
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
 import org.chyavorec.app.util.Formatters
 import androidx.compose.ui.platform.LocalContext
+import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.screens.news.NewsRow
+import org.chyavorec.app.ui.screens.yavora.YavoraIcons
+import org.chyavorec.app.ui.screens.yavora.openYavora
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.SearchAggregator
 import org.chyavorec.data.SearchCorpus
@@ -216,12 +222,22 @@ class GlobalSearchViewModel(
 }
 
 @Composable
-fun SearchScreen(onBack: () -> Unit, navigate: (String) -> Unit, openExternal: (String) -> Unit, openLink: (String) -> Unit) {
-    val vm = appViewModelWithState { c, saved -> GlobalSearchViewModel(c, saved) }
+fun SearchScreen(
+    onBack: () -> Unit,
+    navigate: (String) -> Unit,
+    openExternal: (String) -> Unit,
+    openLink: (String) -> Unit,
+    /** Готова заявка („Покажи всички“ от ЯВОРА) — резултатите се виждат веднага, без клавиатура върху тях. */
+    initialQuery: String? = null,
+) {
+    val container = LocalAppContainer.current
+    val vm = appViewModelWithState { c, saved ->
+        GlobalSearchViewModel(c, saved).also { if (initialQuery != null && it.ui.value.query.isEmpty()) it.setQuery(initialQuery) }
+    }
     val ui by vm.ui.collectAsStateWithLifecycle()
     val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
-    SearchShortcutEffect(Routes.SEARCH) { runCatching { focus.requestFocus() } }
+    LaunchedEffect(Unit) { if (initialQuery == null) runCatching { focus.requestFocus() } }
+    SearchShortcutEffect(if (initialQuery == null) Routes.SEARCH else Routes.SEARCH_FOR) { runCatching { focus.requestFocus() } }
     val keyboard = LocalSoftwareKeyboardController.current
 
     Scaffold(topBar = {
@@ -242,7 +258,7 @@ fun SearchScreen(onBack: () -> Unit, navigate: (String) -> Unit, openExternal: (
         val recent by vm.recent.collectAsStateWithLifecycle()
         GlobalSearchContent(
             ui, recent, vm::setScope, onCommit = { vm.commit() }, onClearRecent = vm::clearRecent, onRestoreRecent = { vm.restoreRecent(it) },
-            navigate, openExternal, openLink, onRecent = vm::setQuery,
+            navigate, openExternal, openLink, onRecent = vm::setQuery, onYavora = { q -> openYavora(container, q, navigate) },
             // Над клавиатурата (резултатите и „Отмени“ не остават под нея), без двоен отстъп отдолу —
             // както в JoinScreen; встрани — от изрязването за камерата, като полето отгоре.
             modifier = Modifier.padding(padding).consumeWindowInsets(padding).imePadding()
@@ -271,6 +287,8 @@ internal fun GlobalSearchContent(
     openLink: (String) -> Unit,
     onRecent: (String) -> Unit,
     modifier: Modifier = Modifier,
+    /** „Попитай ЯВОРА“ — с написаното или (празно поле) само разговора; `null` — без такъв ред. */
+    onYavora: ((String?) -> Unit)? = null,
 ) {
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
@@ -307,6 +325,7 @@ internal fun GlobalSearchContent(
             AnimatedContent(ui.query.isBlank(), transitionSpec = { fadeIn() togetherWith fadeOut() }, label = "search") { blank ->
                 if (blank) {
                     LazyColumn(Modifier.fillMaxSize()) {
+                        if (onYavora != null) item(key = "yavora") { YavoraSearchRow(null, itemColors) { onYavora(null) } }
                         if (recent.isNotEmpty()) {
                             item {
                                 Row(
@@ -326,7 +345,7 @@ internal fun GlobalSearchContent(
                         }
                     }
                 } else {
-                    Results(ui, navigate, openExternal, openLink, onOpen = onCommit, onScope = onScope, itemColors = itemColors)
+                    Results(ui, navigate, openExternal, openLink, onOpen = onCommit, onScope = onScope, itemColors = itemColors, onYavora = onYavora)
                 }
             }
         }
@@ -343,6 +362,7 @@ private fun Results(
     onOpen: () -> Unit,
     onScope: (SearchScope) -> Unit,
     itemColors: ListItemColors,
+    onYavora: ((String?) -> Unit)?,
 ) {
     val r = ui.results
     val show = { s: SearchScope -> ui.scope == SearchScope.ALL || ui.scope == s }
@@ -356,7 +376,8 @@ private fun Results(
         // Още се търси (напр. първото зареждане на каталога) — индикатор, не празен екран.
         if (ui.searching) {
             Box(Modifier.fillMaxSize().padding(top = 48.dp), contentAlignment = Alignment.TopCenter) { ChLoadingIndicator() }
-        } else {
+        } else Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
+            if (onYavora != null) YavoraSearchRow(ui.query, itemColors) { onOpen(); onYavora(ui.query) }
             // Лупа над шевицата (Lottie), веднъж — докато се пише, празното състояние не се сменя и не се повтаря.
             // Каталогът пази своите разлиствани страници (търсене в книгите).
             EmptyView(
@@ -374,6 +395,9 @@ private fun Results(
             item(key = "qa-" + answer.id) {
                 QuickAnswerCard(answer, onSource = { onOpen(); openLink(answer.sourceUrl) }, Modifier.animateItem())
             }
+        }
+        if (onYavora != null && ui.scope == SearchScope.ALL) {
+            item(key = "yavora") { YavoraSearchRow(ui.query, itemColors, Modifier.animateItem()) { onOpen(); onYavora(ui.query) } }
         }
         if (show(SearchScope.BOOKS) && r.authors.isNotEmpty()) {
             item { Header(stringResource(R.string.search_authors), more(r.authors.size, SearchScope.BOOKS)) }
@@ -464,6 +488,19 @@ internal fun QuickAnswerCard(answer: QuickAnswer, onSource: () -> Unit, modifier
         }
     }
 }
+
+/** „Попитай ЯВОРА“ в празното търсене; с [query] — „Попитай ЯВОРА: «…»“, което направо я пита. */
+@Composable
+private fun YavoraSearchRow(query: String?, colors: ListItemColors, modifier: Modifier = Modifier, onClick: () -> Unit) = AppListItem(
+    headlineContent = {
+        if (query == null) Text(stringResource(R.string.yavora_entry))
+        else Text(stringResource(R.string.yavora_entry_query, query.trim()), maxLines = 2, overflow = TextOverflow.Ellipsis)
+    },
+    supportingContent = if (query == null) ({ Text(stringResource(R.string.yavora_entry_desc)) }) else null,
+    leadingContent = { FolkListPlate(YavoraIcons.Mono, FolkMotif.ROSETTE) },
+    modifier = modifier.clickable(role = Role.Button, onClick = onClick),
+    colors = colors,
+)
 
 /** Колко резултата от раздел се показват в обхвата „Всички“. */
 internal const val ALL_SCOPE_LIMIT = 5

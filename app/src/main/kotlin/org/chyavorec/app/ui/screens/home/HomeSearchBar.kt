@@ -1,7 +1,9 @@
 package org.chyavorec.app.ui.screens.home
 
 import androidx.compose.animation.core.snap
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -39,12 +41,14 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModelWithState
 import org.chyavorec.app.ui.components.KeepDensity
 import org.chyavorec.app.ui.components.LocalTabReselect
@@ -54,6 +58,8 @@ import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.search.GlobalSearchContent
 import org.chyavorec.app.ui.screens.search.GlobalSearchViewModel
 import org.chyavorec.app.ui.screens.search.SearchScope
+import org.chyavorec.app.ui.screens.yavora.YavoraIcons
+import org.chyavorec.app.ui.screens.yavora.openYavora
 
 /**
  * Полето за търсене на „Начало“ (Material 3 SearchBar): при докосване се разгръща в цялото
@@ -163,6 +169,7 @@ fun HomeSearchBar(
 
     // Разгънатото поле е отделен прозорец — с мащаба на текста от приложението (виж AppDialogs).
     val density = LocalDensity.current
+    val container = LocalAppContainer.current
     // Запълненото „хапче“ и в двете състояния (по подразбиране полето е прозрачно, а цветът е
     // на контейнера — разгърнат, той става целият екран и „хапчето“ изчезва).
     val pill = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -195,9 +202,20 @@ fun HomeSearchBar(
                     if (expanded && text.text.isNotEmpty()) {
                         IconButton(onClick = { text.clearText() }) { Icon(Icons.Outlined.Clear, stringResource(R.string.action_clear)) }
                     } else {
-                        // Скенер на баркодове: ISBN на книга или етикет с инвентарен номер.
-                        IconButton(onClick = { go(Routes.SCAN) }) {
-                            Icon(Icons.Outlined.QrCodeScanner, contentDescription = stringResource(R.string.scan_action), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Row {
+                            // Разгънато, поканата към ЯВОРА е първият ред под полето — тук само в прибраното.
+                            if (!expanded) {
+                                IconButton(onClick = { go(Routes.YAVORA) }) {
+                                    Icon(
+                                        YavoraIcons.Mono, contentDescription = stringResource(R.string.yavora_entry),
+                                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp),
+                                    )
+                                }
+                            }
+                            // Скенер на баркодове: ISBN на книга или етикет с инвентарен номер.
+                            IconButton(onClick = { go(Routes.SCAN) }) {
+                                Icon(Icons.Outlined.QrCodeScanner, contentDescription = stringResource(R.string.scan_action), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
                         }
                     }
                 },
@@ -236,7 +254,7 @@ fun HomeSearchBar(
             GlobalSearchContent(
                 ui, recent, vm::setScope, onCommit = { vm.commit() }, onClearRecent = vm::clearRecent, onRestoreRecent = { vm.restoreRecent(it) },
                 go, openExternal, goLink,
-                onRecent = { q -> text.setTextAndPlaceCursorAtEnd(q) },
+                onRecent = { q -> text.setTextAndPlaceCursorAtEnd(q) }, onYavora = { q -> openYavora(container, q, go) },
             )
         }
     }

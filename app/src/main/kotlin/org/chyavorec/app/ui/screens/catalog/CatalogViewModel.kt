@@ -94,13 +94,14 @@ data class CatalogUiState(
 /**
  * Търсене, поискано от друг екран (скенера, празничния поздрав) — каталогът го поема
  * при показване. [departmentHint] избира отдела, чието име го съдържа (напр. детския);
- * [newest] подрежда най-новите книги първи.
+ * [newest] подрежда най-новите книги първи; [onlyAvailable] — само наличните (от разговора с ЯВОРА).
  */
 data class CatalogSearchRequest(
     val text: String,
     val field: SearchField = SearchField.ALL,
     val departmentHint: String? = null,
     val newest: Boolean = false,
+    val onlyAvailable: Boolean = false,
 )
 
 object CatalogSearchRequests {

@@ -71,6 +71,7 @@ import org.chyavorec.app.ui.components.rememberTabContentReady
 import org.chyavorec.app.ui.navigation.PinnedShortcuts
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.home.quickActionsPerRow
+import org.chyavorec.app.ui.screens.yavora.YavoraIcons
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.SiteLink
@@ -135,6 +136,8 @@ fun MoreScreen(navigate: (String) -> Unit) {
             // Читалището (осморъка — общността).
             val centre = buildList {
                 add(MoreEntry(FolkIcons.Chitalishte, stringResource(R.string.qa_about), stringResource(R.string.more_about_desc), Routes.ABOUT_CHITALISHTE, onClick = go(Routes.ABOUT_CHITALISHTE)))
+                // ЯВОРА — помощникът на читалището (и за тези, които не минават през търсенето).
+                add(MoreEntry(YavoraIcons.Mono, stringResource(R.string.yavora_entry), stringResource(R.string.yavora_entry_desc), Routes.YAVORA, onClick = go(Routes.YAVORA)))
                 // „Стани член“ — до „За читалището“: заявлението за членство (на цял екран, не в панела).
                 add(MoreEntry(FolkIcons.Membership, stringResource(R.string.join_title), stringResource(R.string.more_join_desc), Routes.JOIN, onClick = go(Routes.JOIN)))
                 digitalClub?.let { l ->

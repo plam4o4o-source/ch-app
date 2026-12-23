@@ -1,0 +1,82 @@
+package org.chyavorec.app.ui.screens.yavora
+
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.update
+import org.chyavorec.app.data.local.YavoraConsent
+import org.chyavorec.app.data.local.YavoraConsentStore
+import org.chyavorec.data.yavora.YavoraAi
+import org.chyavorec.data.yavora.YavoraAiReply
+import org.chyavorec.data.yavora.YavoraBrain
+import org.chyavorec.data.yavora.YavoraLocalAnswer
+import org.chyavorec.data.yavora.YavoraReport
+import org.chyavorec.data.yavora.YavoraReportResult
+import org.chyavorec.data.yavora.YavoraReports
+import org.chyavorec.data.yavora.YavoraStep
+import java.util.concurrent.CopyOnWriteArrayList
+
+/**
+ * BgGPT без мрежа: помни какво му е изпратено. С [hold] отговорът чака [release] — за стъпките, за
+ * „Нов разговор“ и за излизане от екрана по средата.
+ */
+class FakeYavoraAi(@Volatile var on: Boolean = true, @Volatile var reply: YavoraAiReply = YavoraAiReply.NotFound(null)) : YavoraAi {
+    data class Sent(val question: String, val previous: List<String>)
+
+    val sent = CopyOnWriteArrayList<Sent>()
+    @Volatile var checks = 0
+    @Volatile var hold = false
+    @Volatile var steps: List<YavoraStep> = emptyList()
+    @Volatile var error: Exception? = null
+    @Volatile var step: ((YavoraStep) -> Unit)? = null
+        private set
+    @Volatile private var gate = CompletableDeferred<Unit>()
+
+    override suspend fun ready(): Boolean { checks++; return on }
+
+    override suspend fun ask(question: String, previous: List<String>, onStep: (YavoraStep) -> Unit): YavoraAiReply {
+        sent += Sent(question, previous)
+        step = onStep
+        steps.forEach(onStep)
+        if (hold) gate.await()
+        error?.let { throw it }
+        return reply
+    }
+
+    fun release() {
+        gate.complete(Unit)
+        gate = CompletableDeferred()
+        hold = false
+    }
+}
+
+/** ЯВОРА с готови отговори: [answers] по въпрос, иначе [fallback]. */
+class FakeYavoraBrain(
+    private val answers: Map<String, YavoraLocalAnswer> = emptyMap(),
+    private val fallback: (String) -> YavoraLocalAnswer = { YavoraLocalAnswer.Nothing(it) },
+) : YavoraBrain {
+    val asked = CopyOnWriteArrayList<String>()
+    @Volatile var forgotten = 0
+    @Volatile var error: Exception? = null
+
+    override suspend fun answer(question: String): YavoraLocalAnswer {
+        asked += question
+        error?.let { throw it }
+        return answers[question] ?: fallback(question)
+    }
+
+    override fun forget() { forgotten++ }
+}
+
+class FakeYavoraReports(@Volatile var result: YavoraReportResult = YavoraReportResult.SENT) : YavoraReports {
+    val sent = CopyOnWriteArrayList<YavoraReport>()
+
+    override suspend fun send(report: YavoraReport): YavoraReportResult { sent += report; return result }
+}
+
+class MemoryYavoraConsent(start: YavoraConsent = YavoraConsent()) : YavoraConsentStore {
+    val state = MutableStateFlow(start)
+    override val yavoraConsent get() = state
+    override suspend fun acceptYavoraTerms(terms: String) = state.update { it.copy(terms = terms) }
+    override suspend fun withdrawYavoraTerms() = state.update { it.copy(terms = null) }
+    override suspend fun setYavoraAuto(on: Boolean) = state.update { it.copy(auto = on) }
+}
