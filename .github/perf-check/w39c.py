@@ -1,6 +1,8 @@
 """TEMPORARY helpers of the ЯВОРА check (w39c.sh, debug/w30-check → emulator-results/v159check).
   w39c.py answer UI      the texts below the last question bubble („Вие: …“) and above the input field, in order
   w39c.py field UI       "l t r b" of the input field („Вашият въпрос“)
+  w39c.py below UI A T   "x y" of the lowest node whose text/content-desc starts with T and lies below the last node that
+                         contains A (the near link of the AI card, not the same title in the local answer above it)
 """
 import re
 import sys
@@ -58,6 +60,28 @@ def cmd_answer(ui):
     print(' | '.join(out) if out else '(nothing below the question)')
 
 
+def cmd_below(ui, anchor, target):
+    ns = _nodes(ui)
+    top = None
+    for n in ns:
+        v = (n.get('text') or '') + ' ' + (n.get('content-desc') or '')
+        b = _b(n)
+        if anchor in v and b and (top is None or b[1] > top):
+            top = b[1]
+    if top is None:
+        return
+    best = None
+    for n in ns:
+        b = _b(n)
+        if not b or b[1] <= top:
+            continue
+        if (n.get('text') or '').startswith(target) or (n.get('content-desc') or '').startswith(target):
+            if best is None or b[1] > best[1]:
+                best = b
+    if best:
+        print((best[0] + best[2]) // 2, (best[1] + best[3]) // 2)
+
+
 if __name__ == '__main__':
     c, args = sys.argv[1], sys.argv[2:]
-    {'answer': cmd_answer, 'field': cmd_field}[c](*args)
+    {'answer': cmd_answer, 'field': cmd_field, 'below': cmd_below}[c](*args)

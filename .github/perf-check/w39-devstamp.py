@@ -4,7 +4,7 @@ code; applied only in the workflow's dev build.
   TestYavoraDemo  — an OkHttp interceptor on the two ЯВОРА clients (YavoraAiService, YavoraReportService): it answers
                     /api/javora (GET ready, POST ask — NDJSON with ~1.5 s between the steps) and /api/javora/report
                     INSIDE the app and never calls proceed — nothing of ЯВОРА reaches the site. Flag files in the app's
-                    files/ choose the reply: y-notready, y-wiki, y-notfound, y-article, y-429, y-cut, y-terms,
+                    files/ choose the reply: y-notready, y-wiki, y-notfound, y-article, y-near (found:false + near + article, 93a15e5), y-429, y-cut, y-terms,
                     y-report404, y-offline (throws as without a connection), y-fast (0.3 s steps) (default: ready, an answer from the site, report ok). Every answered request adds a
                     line to files/yavora-demo-log (method, path, flags — not the question).
   TestYavoraGuard — a NETWORK interceptor on the app's base OkHttp client (all clients are made from it): a request
@@ -85,6 +85,12 @@ class TestYavoraDemo(private val files: File) : Interceptor {
                     "y-429" in flags -> json(req, 429, "{\"error\":\"Твърде много въпроси за минута. Опитайте след малко.\",\"status\":429}")
                     "y-cut" in flags -> stream(req, listOf("{\"step\":\"site\"}", "{\"step\":\"write\"}", "{\"done\":tr"), gap, cut = true)
                     "y-terms" in flags -> stream(req, listOf("{\"step\":\"site\"}", "{\"done\":true,\"status\":403,\"terms\":true,\"error\":\"Условията на BgGPT са променени.\"}"), gap)
+                    "y-near" in flags -> stream(
+                        req,
+                        listOf("{\"step\":\"site\"}", "{\"step\":\"wiki\"}",
+                            "{\"done\":true,\"found\":false,\"article\":\"Водица\",\"near\":{\"title\":\"С хоро и песен във Водица\",\"url\":\"/news/s-horo-i-pesen-vav-voditsa\",\"kind\":\"новина\",\"date\":\"26 септември 2026 г.\"}}"),
+                        gap,
+                    )
                     "y-notfound" in flags || "y-article" in flags -> stream(
                         req,
                         listOf("{\"step\":\"site\"}", "{\"step\":\"wiki\"}",
@@ -149,7 +155,7 @@ class TestYavoraDemo(private val files: File) : Interceptor {
     }
 
     companion object {
-        val FLAGS = listOf("y-notready", "y-wiki", "y-notfound", "y-article", "y-429", "y-cut", "y-terms", "y-report404", "y-fast", "y-offline")
+        val FLAGS = listOf("y-notready", "y-wiki", "y-notfound", "y-article", "y-429", "y-cut", "y-terms", "y-report404", "y-fast", "y-offline", "y-near")
         fun record(files: File, name: String, line: String) {
             runCatching { File(files, name).appendText("${System.currentTimeMillis()} $line\n") }
             println("YAVORA-DEMO $name: $line")

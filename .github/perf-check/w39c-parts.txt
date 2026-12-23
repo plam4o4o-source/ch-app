@@ -13,4 +13,6 @@
 # run 3 (51362489603): w39a_36x w39m_36x
 # run 4: motion only — the app reads „remove animations“ on resume, so Home → back after animator 0 (run 3 recorded
 # the animated version twice); rotation at once during the stream (rot() waited past the answer); keyboard before/after
-w39m_36x
+# run 4 (51371470483): w39m_36x
+# run 5: the devstamp from 93a15e5b (DEV_REF) — found:false with „near“ (demo flag y-near); one short part
+w39n_36x

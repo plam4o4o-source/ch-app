@@ -18,3 +18,8 @@ catalogue) is the real public site.
   разговор“ and Home during a request, the keyboard.
 - `w39o_36x` / `w39o_26` — short pass + airplane mode (local answers, no BgGPT offer), font 2.0 (36).
 - `w39t_36x` — tablet 1600x2560 in portrait and landscape. `w39c_36x` — cold start against 1.2.58.
+- `w39n_36x` (run 5, devDebug of 93a15e5b — wave39/integ with the new BgGPT reply state): demo flag y-near →
+  `found:false` + `near` (С хоро и песен във Водица) + `article` (Водица); the card light / dark (owner y18-near), the page
+  link → the app's own news screen → back to the conversation, font 2.0 light. The release builds of the cold start and
+  the APK size stay a5e22732.
+

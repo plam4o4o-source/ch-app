@@ -20,6 +20,8 @@ permissions:
   contents: read
 env:
   NEW_REF: a5e22732ef961236ed67ab149879ad759eab2a2c
+  # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 on — 93a15e5b (found:false + near); release builds stay a5e22732
+  DEV_REF: 93a15e5bfc81f57d2b960b56ffd1da1820cabe40
   BASE_REF: 7cad1cecffdb7e41e7bfe6031b90a08f35ae4c2d
   VN_NEW: "1.2.59"
   VC_NEW: "2001900"
@@ -96,7 +98,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ (matrix.app == 'base' || matrix.app == 'devbase') && env.BASE_REF || env.NEW_REF }}
+          ref: ${{ (matrix.app == 'base' || matrix.app == 'devbase') && env.BASE_REF || (matrix.app == 'devstamp' && env.DEV_REF || env.NEW_REF) }}
       - uses: actions/checkout@v7
         with:
           path: harness

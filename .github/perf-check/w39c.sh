@@ -5,10 +5,10 @@
 # network on any client (files/yavora-leak-log — asserted empty at the end of every part). The release build is only
 # installed and cold-started (no ЯВОРА screen, no consent). Other site data (index, quick answers, news, events,
 # catalogue) comes from the real public site as usual.
-W39C_PARTS=" w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x "
+W39C_PARTS=" w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x w39n_36x "
 W20_PARTS="$W20_PARTS $W39C_PARTS"
 W39=$H_/w39c.py
-OWNY="y01-home-entry y02-search-entry y03-more-entry y04-greeting y05-quick-answer y06-events y07-books y08-offer y09-consent y10-consent-error y11-ai-steps y12-ai-site y13-ai-wiki y14-not-found y15-report y16-personal y17-busy"
+OWNY="y01-home-entry y02-search-entry y03-more-entry y04-greeting y05-quick-answer y06-events y07-books y08-offer y09-consent y10-consent-error y11-ai-steps y12-ai-site y13-ai-wiki y14-not-found y15-report y16-personal y17-busy y18-near"
 YQS=("Кой е председател на читалището?" "Кой води танцовия клуб?" "какво има този уикенд" "какво предстои" "кога е Коледа" "детски книги" "а само наличните?" "Къде гостува фолклорната група през септември?" "работно време" "благодаря" "Кога е роден Васил Левски?")
 RX_BUSY39='text="(Търся…|BgGPT чете сайта…|Търся в Уикипедия…|Пиша отговора…)"'
 
@@ -22,7 +22,7 @@ yreports() { a "run-as $PKG cat files/yavora-demo-log" 2>/dev/null | grep -c "PO
 yleak() { a "run-as $PKG cat files/yavora-leak-log" 2>/dev/null | grep -c BLOCKED | tr -d '\r'; }
 yflags() {  # $@ — the flags to switch on (all others off)
   local f
-  for f in y-notready y-wiki y-notfound y-article y-429 y-cut y-terms y-report404 y-fast y-offline; do a "run-as $PKG rm -f files/$f" 2>/dev/null; done
+  for f in y-notready y-wiki y-notfound y-article y-near y-429 y-cut y-terms y-report404 y-fast y-offline; do a "run-as $PKG rm -f files/$f" 2>/dev/null; done
   for f in "$@"; do a "run-as $PKG touch files/$f" 2>/dev/null; done
   log "YFLAGS [$*]: $(a "run-as $PKG ls files" 2>/dev/null | tr -d '\r' | grep -E '^y-' | tr '\n' ' ')"
 }
@@ -352,6 +352,46 @@ part_w39c() {  # cold start, release ЯВОРА build against release 1.2.58 (no
   grep -h '^START ' $SUM | cut -c1-240 > $OUT/cs-summary.txt
   w30_end
 }
+part_w39n() {  # 93a15e5: found:false with „near“ (+ article) — the card, the page link → the app's news screen → back; light, dark, font 2.0
+  local q="Колко участници имаше на фестивала във Водица?" p
+  helper_install
+  anims 1; mark w30c; ime_init
+  CFG39=near; OWN_DIR=yavora-light
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  yinst fresh || { w30_end; return; }; ft_app_restart; warmup
+  sec "N1. Light: the local answer, consent, BgGPT answers found:false + near + article"
+  yflags y-near; yopen more || { w30_end; return; }
+  yask "$q" near-local
+  n=$(ycount); yaccept; sleep 1; dump
+  log "NEAR light: POSTs $n → $(ycount); note [$(grep -oE 'text="Не съм сигурен в отговора[^"]*"' $OUT/ui.xml | head -1)]; page link [$(grep -oE 'text="С хоро и песен във Водица ·[^"]*"' $OUT/ui.xml | tail -1)]; wiki link [$(grep -oE 'text="Потърсете и в Уикипедия[^"]*"' $OUT/ui.xml | head -1)]; contacts link $(has 'text="Контакти и телефони"' && echo 'SHOWN (should not with near)' || echo no)"
+  bring_any 'Потърсете и в Уикипедия' 3 >/dev/null; yshot y18-near
+  sec "N2. The page link → the app's own news screen → back to the conversation"
+  dump; p=$(python3 $W39 below $OUT/ui.xml 'Не съм сигурен в отговора' 'С хоро и песен във Водица')
+  if [ -n "$p" ]; then a input tap $p; sleep 4; dump
+    log "NEAR link: front $(a dumpsys activity activities 2>/dev/null | tr -d '\r' | grep -m1 -oE 'topResumedActivity=[^ ]+ [^ ]+ [^ ]+' ); ЯВОРА field $(python3 $W39 field $OUT/ui.xml | grep -q . && echo 'still on screen' || echo gone); article [$(texts 8 | cut -c1-300)]; „фестивала“ $(has 'фестивала' && echo yes || echo no)"
+    shot y39/near/article >/dev/null
+    back 2; sleep 1; dump
+    log "NEAR back: ЯВОРА $(has 'text="ЯВОРА"' && echo yes || echo no); question bubble $(grep -o 'Вие: Колко участници' $OUT/ui.xml | wc -l); near note $(has 'Не съм сигурен в отговора' && echo kept || echo GONE); POSTs $(ycount)"
+    shot y39/near/back >/dev/null
+  else log "NEAR link: not found below the note"; fi
+  sec "N3. Dark"
+  OWN_DIR=yavora-dark; dark yes; sleep 3; yopen more >/dev/null; ynew; sleep 1; n=$(ycount)
+  yask "$q" near-dark; [ "$(ycount)" = "$n" ] && { yoffer && { ywait 30; sleep 1.5; }; }
+  dump; log "NEAR dark: POSTs $n → $(ycount); note $(has 'Не съм сигурен в отговора' && echo shown || echo no)"
+  bring_any 'Потърсете и в Уикипедия' 3 >/dev/null; yshot y18-near
+  dark no; sleep 2; OWN_DIR=yavora-light
+  sec "N4. Font 2.0, light"
+  a settings put system font_scale 2.0; sleep 2; ft_app_restart; yopen more >/dev/null; n=$(ycount)
+  yask "$q" near-font2; [ "$(ycount)" = "$n" ] && { yoffer && { ywait 30; sleep 1.5; }; }
+  bring_any 'Не съм сигурен в отговора' 4 >/dev/null; shot y39/near/font2-note >/dev/null
+  bring_any 'Потърсете и в Уикипедия' 4 >/dev/null; dump; shot y39/near/font2-links >/dev/null
+  log "NEAR font2: POSTs $n → $(ycount); page link [$(grep -oE 'text="С хоро и песен във Водица ·[^"]*"' $OUT/ui.xml | tail -1)]; wiki link [$(grep -oE 'text="Потърсете и в Уикипедия[^"]*"' $OUT/ui.xml | head -1)]"
+  a settings put system font_scale 1.0; sleep 2
+  yend
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  grep -E '^ANSWER|^NEAR|^YAVORA SAFETY|^SAFETY|^YFLAGS' $SUM | cut -c1-600 > $OUT/y-summary.txt
+  w30_end
+}
 part_w39c_all() {
   case "$W39C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -359,6 +399,7 @@ part_w39c_all() {
     w39l*|w39d*) part_w39f;;
     w39a*) part_w39a;;
     w39m*) part_w39m;;
+    w39n*) part_w39n;;
     w39o*) part_w39o;;
     w39t*) part_w39t;;
     w39c*) part_w39c;;
