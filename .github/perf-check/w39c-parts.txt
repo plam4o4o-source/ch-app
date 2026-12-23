@@ -6,4 +6,8 @@
 # run 1 (51344813341): w39l_36x w39d_36x w39a_36x w39m_36x w39o_36x w39o_26 w39t_36x w39c_36x
 # run 2: „Попитай BgGPT“ is found anywhere on the page (run 1: below the fold — the consent / motion / short-pass AI
 # steps did not happen), the Settings withdrawal while the consent is valid, the personal notice via the offer
-w39a_36x w39m_36x w39o_26
+# run 2 (51353304900): w39a_36x w39m_36x w39o_26
+# run 3: „Нов разговор“ is a text button (run 2 tapped a content-desc that only the big-font icon has — the
+# conversation was never cleared); after „Не, благодаря“ the question is asked again before accepting; the offer
+# is matched as the exact button text (the greeting mentions „Попитай BgGPT“ too)
+w39a_36x w39m_36x

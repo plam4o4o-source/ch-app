@@ -83,7 +83,10 @@ yaccept() {  # the offer → the box → „Приемам и питам“ → 
   bring_any '=Приемам и питам' 6 || { log "(yaccept: no „Приемам и питам“)"; return 1; }
   a input tap $P_FOUND; sleep 2.2; [ -n "${1:-}" ] && yshot $1; ywait 30; sleep 1.5
 }
-yconsent_state() { dump; echo "consent $(has 'Преди първия въпрос' && echo SHOWN || echo no); error $(has 'Отбележете, че приемате условията' && echo SHOWN || echo no); offer $(has 'Попитай BgGPT' && echo SHOWN || echo no); POSTs $(ycount)"; }
+yconsent_state() { dump; echo "consent $(has 'Преди първия въпрос' && echo SHOWN || echo no); error $(has 'Отбележете, че приемате условията' && echo SHOWN || echo no); offer $(has 'text="Попитай BgGPT"' && echo SHOWN || echo no); POSTs $(ycount)"; }
+ynew() {  # „Нов разговор“: a TextButton with a text label at normal font (no content-desc; run 2 missed it), an icon with content-desc at a big font
+  tap text '=Нов разговор' >/dev/null 2>&1 || tap content-desc '=Нов разговор' >/dev/null 2>&1
+}
 yend() {  # the safety assertion of a part
   local l; l=$(yleak)
   log "YAVORA SAFETY $CFG39: requests answered inside the app: $(a "run-as $PKG cat files/yavora-demo-log" 2>/dev/null | grep -c . | tr -d '\r') (POST ask $(ycount), reports $(yreports)); BLOCKED at the network guard: ${l:-?} (must be 0); YAVORA-LEAK lines in logcat: $(grep -c 'YAVORA-LEAK' $OUT/logcat-live.txt 2>/dev/null)"
@@ -137,9 +140,9 @@ part_w39f() {  # w39l / w39d: light / dark — fresh install, entries, the quest
 }
 yai_round() {  # $1 — label, $2… flags: ask „Кога е роден Васил Левски?“ (auto — consent given), log the reply
   local L=$1; shift; yflags "$@"
-  yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1.5
+  yopen more >/dev/null; ynew; sleep 1.5
   YWAIT=40 yask "Кога е роден Васил Левски?" ai-$L
-  dump; log "AI $L: offer $(has 'Попитай BgGPT' && echo shown || echo no); note [$(grep -oE 'text="(Създадено от BgGPT[^"]*|На нашия сайт няма отговор[^"]*|Не открих сигурен отговор[^"]*|BgGPT е зает[^"]*|Няма връзка с BgGPT[^"]*|BgGPT не отговаря[^"]*|BgGPT вече е с нови условия[^"]*|Твърде много[^"]*)"' $OUT/ui.xml | head -2 | tr '\n' ' ')]; POSTs $(ycount)"
+  dump; log "AI $L: offer $(has 'text="Попитай BgGPT"' && echo shown || echo no); note [$(grep -oE 'text="(Създадено от BgGPT[^"]*|На нашия сайт няма отговор[^"]*|Не открих сигурен отговор[^"]*|BgGPT е зает[^"]*|Няма връзка с BgGPT[^"]*|BgGPT не отговаря[^"]*|BgGPT вече е с нови условия[^"]*|Твърде много[^"]*)"' $OUT/ui.xml | head -2 | tr '\n' ' ')]; POSTs $(ycount)"
 }
 part_w39a() {  # consent, auto, switch, withdrawal, terms, phone number, the reply kinds, the report
   local n
@@ -154,7 +157,8 @@ part_w39a() {  # consent, auto, switch, withdrawal, terms, phone number, the rep
   yask "Кога е роден Васил Левски?" offer; yshot y08-offer
   yoffer; log "CONSENT shown: $(yconsent_state)"; yshot y09-consent
   bring_any '=Приемам и питам' 6 && { a input tap $P_FOUND; sleep 1.5; log "CONSENT accept with the box empty: $(yconsent_state)"; yshot y10-consent-error; }
-  bring_any '=Не, благодаря' 6 && { a input tap $P_FOUND; sleep 1.5; log "CONSENT declined: $(yconsent_state)"; }
+  bring_any '=Не, благодаря' 6 && { a input tap $P_FOUND; sleep 1.5; log "CONSENT declined: $(yconsent_state)"; shot y39/ai/declined >/dev/null; }
+  ynew; sleep 1; yask "Кога е роден Васил Левски?" offer-again
   n=$(ycount)
   yaccept y11-ai-steps
   log "CONSENT accepted → asked: POSTs $n → $(ycount); $(python3 $W39 answer $OUT/ui.xml | cut -c1-500)"
@@ -162,7 +166,7 @@ part_w39a() {  # consent, auto, switch, withdrawal, terms, phone number, the rep
   sec "A2. Auto-ask afterwards; the switch „BgGPT се включва сам“"
   n=$(ycount); yask "Кой е първият учител в Яворец?" auto-on; log "AUTO on: POSTs $n → $(ycount) (expected +1 without the button)"
   bring_any 'BgGPT се включва сам' 6 && { a input tap $P_FOUND; sleep 1.5; dump; log "AUTO switch tapped: $(python3 $H_/find.py $OUT/ui.xml --state text 'BgGPT се включва сам')"; }
-  n=$(ycount); yask "Какво е хоро?" auto-off; log "AUTO off: POSTs $n → $(ycount) (expected +0, the offer instead); offer $(has 'Попитай BgGPT' && echo shown || echo no)"
+  n=$(ycount); yask "Какво е хоро?" auto-off; log "AUTO off: POSTs $n → $(ycount) (expected +0, the offer instead); offer $(has 'text="Попитай BgGPT"' && echo shown || echo no)"
   bring_any 'BgGPT се включва сам' 6 && { a input tap $P_FOUND; sleep 1; }
   sec "A2b. Withdrawal in Settings (consent valid now) → the next BgGPT question asks for consent again"
   leave; if open_settings && settings_find 'Оттегли съгласието за BgGPT'; then shot y39/ai/settings-yavora >/dev/null
@@ -170,7 +174,7 @@ part_w39a() {  # consent, auto, switch, withdrawal, terms, phone number, the rep
     tap text 'Оттегли съгласието за BgGPT' >/dev/null; sleep 1.2; dump; log "WITHDRAW: snackbar $(has 'Съгласието за BgGPT е оттеглено' && echo SHOWN || echo no)"; shot y39/ai/withdrawn >/dev/null
     dump; log "WITHDRAW: the rows after it [$(grep -oE 'text="(BgGPT се включва сам|Оттегли съгласието за BgGPT)"' $OUT/ui.xml | tr '\n' ' ')] (expected gone)"
   else log "WITHDRAW: the Settings row was not found"; fi
-  leave; yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1; n=$(ycount)
+  leave; yopen more >/dev/null; ynew; sleep 1; n=$(ycount)
   yask "Кога е роден Васил Левски?" after-withdraw; yoffer
   log "AFTER WITHDRAW: $(yconsent_state) (POSTs $n → $(ycount), expected +0)"
   bring_any 'На поне 14 години' 6 && { a input tap $P_FOUND; sleep 1; }; bring_any '=Приемам и питам' 6 && { a input tap $P_FOUND; ywait 30; }
@@ -186,13 +190,13 @@ part_w39a() {  # consent, auto, switch, withdrawal, terms, phone number, the rep
   yai_round article y-article; shot y39/ai/not-found-article >/dev/null
   yai_round busy y-429; yshot y17-busy
   yai_round cut y-cut; shot y39/ai/cut >/dev/null
-  yflags y-notready; leave; yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1.5; dump
+  yflags y-notready; leave; yopen more >/dev/null; ynew; sleep 1.5; dump
   log "READY=false: subtitle [$(grep -oE 'text="отговаря от данните на сайта[^"]*"' $OUT/ui.xml | head -1)]; BgGPT on the screen: [$(grep -oE '(text|content-desc)="[^"]*BgGPT[^"]*"' $OUT/ui.xml | head -3 | cut -c1-120 | tr '\n' ' ')]"
-  n=$(ycount); yask "Кога е роден Васил Левски?" notready; log "READY=false ask: POSTs $n → $(ycount) (expected +0); offer $(has 'Попитай BgGPT' && echo shown || echo no)"
+  n=$(ycount); yask "Кога е роден Васил Левски?" notready; log "READY=false ask: POSTs $n → $(ycount) (expected +0); offer $(has 'text="Попитай BgGPT"' && echo shown || echo no)"
   shot y39/ai/ready-false >/dev/null
   sec "A5. The report: sent; 404 → the e-mail offer; offline"
   for k in ok:"" 404:y-report404 offline:y-offline; do
-    yflags; yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1; YWAIT=40 yask "Кога е роден Васил Левски?" report-${k%%:*}
+    yflags; yopen more >/dev/null; ynew; sleep 1; YWAIT=40 yask "Кога е роден Васил Левски?" report-${k%%:*}
     [ -n "${k#*:}" ] && yflags ${k#*:}
     if bring_any '=Докладвай отговора' 6; then a input tap $P_FOUND; sleep 2; [ ${k%%:*} = ok ] && yshot y15-report
       tap text '=Грешен е' >/dev/null; sleep 0.8; tap text '=Изпрати' --last >/dev/null; sleep 4; dump
@@ -202,7 +206,7 @@ part_w39a() {  # consent, auto, switch, withdrawal, terms, phone number, the rep
   done
   yflags
   sec "A6. terms:true → consent again → no loop"
-  yflags y-terms; n=$(ycount); yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1
+  yflags y-terms; n=$(ycount); yopen more >/dev/null; ynew; sleep 1
   YWAIT=40 yask "Кога е роден Васил Левски?" terms; log "TERMS 1: $(yconsent_state); outdated $(has 'BgGPT вече е с нови условия' && echo SHOWN || echo no)"
   shot y39/ai/terms-1 >/dev/null
   dump; has 'Преди първия въпрос' || yoffer
@@ -213,14 +217,14 @@ part_w39a() {  # consent, auto, switch, withdrawal, terms, phone number, the rep
   yflags
   sec "A8. Dark: the AI shots"
   OWN_DIR=yavora-dark; dark yes; sleep 3
-  yflags; yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1
+  yflags; yopen more >/dev/null; ynew; sleep 1
   bring_any 'На поне 14 години' 2 >/dev/null
   yask "Кога е роден Васил Левски?" dark-offer; yshot y08-offer
   yoffer; yshot y09-consent
   bring_any 'На поне 14 години' 6 && { a input tap $P_FOUND; sleep 1; }
   bring_any '=Приемам и питам' 6 && { a input tap $P_FOUND; sleep 2.2; yshot y11-ai-steps; ywait 30; sleep 2; yshot y12-ai-site; }
   yai_round wiki y-wiki; yshot y13-ai-wiki
-  yflags; yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1; yask "Кой е на телефон 0888 000 000?" dark-personal; yoffer; yshot y16-personal
+  yflags; yopen more >/dev/null; ynew; sleep 1; yask "Кой е на телефон 0888 000 000?" dark-personal; yoffer; yshot y16-personal
   dark no; yflags
   yend
   a am force-stop $PKG; use_pkg org.chyavorec.app
@@ -239,31 +243,31 @@ part_w39m() {  # the motion; rotation / leaving / „Нов разговор“ 
   yask "Кога е роден Васил Левски?" m-offer
   yaccept; log "M0 consent accepted: POSTs $(ycount)"
   sec "M1. Steps, diamonds, words: a recording (animations on) and the same with animator scale 0"
-  tap content-desc '=Нов разговор' >/dev/null; sleep 1
+  ynew; sleep 1
   ime_use pc; dump; f=$(python3 $W39 field $OUT/ui.xml); a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); ime_type "Кога е роден Васил Левски?" 30; sleep 3; dump
   p=$(xy content-desc '=Изпрати'); [ -n "$p" ] && an_rec ai-steps 7 "a input tap $p" ""
   ywait 20; log "MOTION on: $(python3 $W39 answer $OUT/ui.xml | cut -c1-200)"
-  anims 0; sleep 1; tap content-desc '=Нов разговор' >/dev/null; sleep 1
+  anims 0; sleep 1; ynew; sleep 1
   dump; f=$(python3 $W39 field $OUT/ui.xml); a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); ime_type "Кога е роден Васил Левски?" 30; sleep 3; dump
   p=$(xy content-desc '=Изпрати'); [ -n "$p" ] && an_rec ai-steps-anim0 7 "a input tap $p" ""
   ywait 20; log "MOTION off (animator 0): $(python3 $W39 answer $OUT/ui.xml | cut -c1-200)"
   anims 1
   sec "M2. Rotation during a request (asked once?)"
-  tap content-desc '=Нов разговор' >/dev/null; sleep 1; n=$(ycount)
+  ynew; sleep 1; n=$(ycount)
   YNOWAIT=1 yask "Кога е роден Васил Левски?" rot; sleep 1; rot 1; sleep 2; dump; log "ROT during: step [$(grep -oE "$RX_BUSY39" $OUT/ui.xml | head -1)]"; shot y39/motion/rot-landscape >/dev/null
   rot 0; ywait 20; sleep 1; dump; log "ROT after: POSTs $n → $(ycount) (expected +1); answer $(python3 $W39 answer $OUT/ui.xml | cut -c1-200)"
   sec "M3. Leaving ЯВОРА and coming back during a request"
-  tap content-desc '=Нов разговор' >/dev/null; sleep 1; n=$(ycount)
+  ynew; sleep 1; n=$(ycount)
   YNOWAIT=1 yask "Кога е роден Васил Левски?" leave; sleep 0.8; back 1.5; sleep 3; yopen more >/dev/null; ywait 20; sleep 1; dump
   log "LEAVE+RETURN: POSTs $n → $(ycount); answer $(python3 $W39 answer $OUT/ui.xml | cut -c1-200)"
   sec "M4. An unfinished question: rotation, leaving and coming back"
-  tap content-desc '=Нов разговор' >/dev/null; sleep 1
+  ynew; sleep 1
   dump; f=$(python3 $W39 field $OUT/ui.xml); a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); ime_type "Недовършен въпрос за" 30; sleep 2
   rot 1; sleep 2; dump; log "DRAFT after rotation: $(grep -oE 'text="Недовършен[^"]*"' $OUT/ui.xml | head -1)"; rot 0; sleep 2
   back 1.5; sleep 2; yopen more >/dev/null; dump; log "DRAFT after leaving and coming back: $(grep -oE 'text="Недовършен[^"]*"' $OUT/ui.xml | head -1)"
   ime_del 40 5
   sec "M5. „Нов разговор“ during a request: no late answer"
-  n=$(ycount); YNOWAIT=1 yask "Кога е роден Васил Левски?" newconv; sleep 1.5; tap content-desc '=Нов разговор' >/dev/null; sleep 8; dump
+  n=$(ycount); YNOWAIT=1 yask "Кога е роден Васил Левски?" newconv; sleep 1.5; ynew; sleep 8; dump
   log "NEW CONVERSATION during a request: question bubble $(grep -c 'Вие: ' $OUT/ui.xml); late answer $(has 'тестов отговор' && echo 'SHOWN (should not)' || echo no); greeting $(has 'Здравейте! Аз съм ЯВОРА' && echo shown || echo no); POSTs $n → $(ycount)"
   shot y39/motion/new-during-request >/dev/null
   sec "M6. Home during a request, then back"
@@ -290,9 +294,9 @@ part_w39o() {  # offline (airplane): local answers, no BgGPT offer; API 26 / fon
   yentries; yopen more >/dev/null; yask "работно време" o1; yask "Кога е роден Васил Левски?" o2
   yaccept && { log "ONLINE AI: $(python3 $W39 answer $OUT/ui.xml | cut -c1-300)"; }
   sec "O2. Airplane mode: local answers work, BgGPT is not offered"
-  offline; sleep 3; yopen more >/dev/null; tap content-desc '=Нов разговор' >/dev/null; sleep 1.5; dump
+  offline; sleep 3; yopen more >/dev/null; ynew; sleep 1.5; dump
   log "OFFLINE screen: subtitle [$(grep -oE 'text="отговаря от данните на сайта[^"]*"' $OUT/ui.xml | head -1)]; BgGPT mentioned $(grep -c 'BgGPT' $OUT/ui.xml)"
-  for q in "работно време" "кога е Коледа" "детски книги" "Кога е роден Васил Левски?"; do yask "$q" offline; log "OFFLINE [$q]: offer $(has 'Попитай BgGPT' && echo 'SHOWN (should not)' || echo no)"; done
+  for q in "работно време" "кога е Коледа" "детски книги" "Кога е роден Васил Левски?"; do yask "$q" offline; log "OFFLINE [$q]: offer $(has 'text="Попитай BgGPT"' && echo 'SHOWN (should not)' || echo no)"; done
   shot y39/$CFG39/offline >/dev/null
   online; sleep 4
   if [ "$SDK" -ge 33 ]; then
