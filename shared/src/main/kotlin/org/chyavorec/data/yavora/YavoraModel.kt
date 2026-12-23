@@ -1,0 +1,156 @@
+package org.chyavorec.data.yavora
+
+import org.chyavorec.data.site.QuickAnswer
+import org.chyavorec.domain.model.CatalogBook
+import org.chyavorec.domain.model.Event
+
+/** Стъпките, които сървърът съобщава, докато BgGPT отговаря (редовете на потока). */
+enum class YavoraStep { SITE, WIKI, WRITE }
+
+/** Откъде е отговорът на BgGPT: от нашия сайт или от българската Уикипедия. */
+enum class YavoraOrigin { SITE, WIKI }
+
+/** Източник под отговор: [url] е пълен адрес (на сайта или на bg.wikipedia.org), [kind] — „новина“, „страница“…, [date] — с думи или празно. */
+data class YavoraSource(val title: String, val url: String, val kind: String = "", val date: String = "")
+
+/** Какво върна сървърът на читалището за въпрос към BgGPT (`/api/javora`). */
+sealed interface YavoraAiReply {
+    /** Проверен отговор; [answer] е обикновен текст — никога не се тълкува като HTML или Markdown. */
+    data class Found(val answer: String, val origin: YavoraOrigin, val sources: List<YavoraSource>) : YavoraAiReply
+
+    /** Няма сигурен отговор; [article] — тема за търсене в Уикипедия (ако има). */
+    data class NotFound(val article: String?) : YavoraAiReply
+
+    /** [message] — готовият текст на сървъра (на български); null — няма връзка или прекъснат поток. */
+    data class Failed(val reason: Reason, val message: String?) : YavoraAiReply
+
+    enum class Reason {
+        /** Лични данни във въпроса — не е изпратено нищо. */
+        PERSONAL,
+
+        /** Условията са с нова версия — съгласието се иска пак. */
+        TERMS,
+
+        /** Твърде много въпроси (429). */
+        BUSY,
+
+        /** Сървърът или BgGPT не отговаря (4xx/5xx, неразбираем отговор). */
+        SERVER,
+
+        /** Няма връзка, прекъснат поток или изтекло време. */
+        OFFLINE,
+    }
+}
+
+/** Въпросът в разговора: колко да се предлага BgGPT под собствения отговор на ЯВОРА. */
+enum class YavoraAiOffer {
+    /** Не се предлага (поздрав, благодарност, „какво можеш“). */
+    NONE,
+
+    /** Имаше точен отговор — само дискретно „Питахте за друго?“. */
+    SMALL,
+
+    /** Няма точен отговор — BgGPT се предлага, а след съгласие се пита сам. */
+    FULL,
+}
+
+/** Близък откъс от сайта: самото изречение, което най-добре отговаря на въпроса. */
+data class YavoraNear(val source: YavoraSource, val snippet: String)
+
+/** Собственият отговор на ЯВОРА — само от данните на сайта и каталога, без изкуствен интелект. Текстовете се сглобяват в интерфейса. */
+sealed interface YavoraLocalAnswer {
+    val offer: YavoraAiOffer
+
+    data object Greeting : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.NONE }
+    data object HowAreYou : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.NONE }
+    data object Thanks : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.NONE }
+    data object Goodbye : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.NONE }
+    data object Help : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.NONE }
+
+    /** Готов отговор от сайта, дословно и с източник. */
+    data class Quick(val answer: QuickAnswer, override val offer: YavoraAiOffer) : YavoraLocalAnswer
+
+    /** Проявите за период; [events] е празен — няма обявени, а [upcoming] са най-близките предстоящи. */
+    data class Events(
+        val period: YavoraPeriod,
+        val events: List<Event>,
+        val total: Int,
+        val upcoming: List<Event>,
+        override val offer: YavoraAiOffer,
+    ) : YavoraLocalAnswer
+
+    /** „Кога е Никулден?“ — една проява от календара. */
+    data class When(val event: Event, override val offer: YavoraAiOffer) : YavoraLocalAnswer
+
+    /** Книги от каталога по вид („детски книги“, „налични от Вазов“). */
+    data class Books(
+        val filter: YavoraBookFilter,
+        val books: List<CatalogBook>,
+        val titles: Int,
+        val copies: Int,
+        val available: Int,
+        override val offer: YavoraAiOffer,
+    ) : YavoraLocalAnswer
+
+    /** „Най-близкото до въпроса, което намерих на сайта“. */
+    data class Near(val hits: List<YavoraNear>) : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.FULL }
+
+    /** Обикновено търсене: брой и няколко най-близки; [query] — за „Покажи всички“ (отваря търсенето). */
+    data class Results(
+        val query: String,
+        val books: List<CatalogBook>,
+        val bookCount: Int,
+        val pages: List<YavoraNear>,
+        val pageCount: Int,
+    ) : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.FULL }
+
+    /** „Покажи всички“ — отваря се търсенето с предишния въпрос. */
+    data class OpenSearch(val query: String) : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.NONE }
+
+    data class Nothing(val query: String) : YavoraLocalAnswer { override val offer get() = YavoraAiOffer.FULL }
+}
+
+/** Периодът от въпроса („този уикенд“, „през декември“): [from]..[to] включително и как го е нарекъл читателят. */
+data class YavoraPeriod(val label: String, val from: java.time.LocalDate, val to: java.time.LocalDate)
+
+enum class YavoraBookKind { ALL, CHILDREN, LOCAL_HISTORY, REFERENCE, NEWEST }
+
+data class YavoraBookFilter(val kind: YavoraBookKind, val onlyAvailable: Boolean = false, val author: String? = null)
+
+/**
+ * BgGPT през сървъра на читалището. Приложението не знае никакъв ключ и не говори направо с модела.
+ * Истинската реализация е [YavoraAiService]; тестовете ползват фалшива.
+ */
+interface YavoraAi {
+    /** Включен ли е BgGPT на сървъра; без връзка — `false`. */
+    suspend fun ready(): Boolean
+
+    /** [previous] — до два предишни въпроса; личните отпадат. [onStep] — стъпките, докато отговорът се пише. */
+    suspend fun ask(question: String, previous: List<String>, onStep: (YavoraStep) -> Unit = {}): YavoraAiReply
+}
+
+/** ЯВОРА: отговаря от данните на сайта и каталога. Помни последното търсене за „а само наличните?“. */
+interface YavoraBrain {
+    suspend fun answer(question: String): YavoraLocalAnswer
+
+    /** „Нов разговор“. */
+    fun forget()
+}
+
+object YavoraRules {
+    /** Версията на условията, която приложението е показало (същата като на сървъра). */
+    const val TERMS = "2026-12-a"
+    const val TERMS_URL = "https://bggpt.ai/terms"
+    const val MIN_QUESTION = 3
+    const val MAX_QUESTION = 300
+    const val MAX_PREVIOUS = 2
+
+    private val EMAIL = Regex("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")
+    private val TEN_DIGITS = Regex("(^|\\D)\\d{10}(?!\\d)")
+    private val PHONE = Regex("(\\+|00)\\s?359[\\s\\d/().-]{7,}|(^|\\D)0\\d([\\s/().-]?\\d){7,8}(?!\\d)")
+    private val IBAN = Regex("\\bBG\\d{2}\\s?[A-Z]{4}", RegexOption.IGNORE_CASE)
+
+    /** Имейл, ЕГН (10 цифри), телефон или IBAN — същите правила като `personal()` в `api/javora.js`. */
+    fun isPersonal(text: String): Boolean =
+        EMAIL.containsMatchIn(text) || TEN_DIGITS.containsMatchIn(text) || PHONE.containsMatchIn(text) || IBAN.containsMatchIn(text)
+}
