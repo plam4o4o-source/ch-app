@@ -239,7 +239,7 @@ internal fun catalogRequest(f: YavoraBookFilter) = CatalogSearchRequest(
         YavoraBookKind.REFERENCE -> "справоч"
         YavoraBookKind.ALL, YavoraBookKind.NEWEST -> null
     },
-    newest = f.kind == YavoraBookKind.NEWEST,
+    newest = f.newest,
     onlyAvailable = f.onlyAvailable,
 )
 

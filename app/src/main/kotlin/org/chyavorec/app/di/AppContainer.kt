@@ -387,23 +387,22 @@ class AppContainer(
 
     /**
      * ЯВОРА отговаря от вече заредените данни на сайта и каталога (кешът; без него — от мрежата, както
-     * търсенето), а BgGPT пита сървъра на сайта (`/api/javora`) — без HTTP кеш: въпросите и отговорите не
-     * се пишат на диска. Общият timeout на [okHttp] е по-къс от отговора на модела — услугата слага свой.
+     * търсенето), а BgGPT пита сървъра на сайта (`/api/javora`). Услугите правят от [okHttp] свой клиент —
+     * без HTTP кеш (въпросите и отговорите не се пишат на диска) и с по-дълго чакане.
      */
     private val yavoraParts by lazy {
-        yavoraOverride ?: okHttp.newBuilder().cache(null).build().let { client ->
-            YavoraParts(
-                ai = YavoraAiService(client, userAgent, config.siteBaseUrl),
-                brain = YavoraLocalBrain(
-                    quickAnswers = { siteRepository.cachedQuickAnswers() ?: siteRepository.quickAnswers() },
-                    siteDocs = { siteRepository.cachedSearchIndex() ?: (siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty() },
-                    events = { eventsRepository.cachedRolled()?.data ?: (eventsRepository.events(false) as? Outcome.Success)?.value?.data.orEmpty() },
-                    catalog = { catalogRepository.lookupSearcher()?.data },
-                    clock = clock,
-                ),
-                reports = YavoraReportService(client, userAgent, config.siteBaseUrl),
-            )
-        }
+        yavoraOverride ?: YavoraParts(
+            ai = YavoraAiService(okHttp, userAgent, config.siteBaseUrl),
+            brain = YavoraLocalBrain(
+                quickAnswers = { siteRepository.cachedQuickAnswers() ?: siteRepository.quickAnswers() },
+                siteDocs = { siteRepository.cachedSearchIndex() ?: (siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty() },
+                // Целият календар, и с миналите прояви („кога беше Лазаровден“).
+                events = { eventsRepository.cached()?.data ?: eventsRepository.events(false).let { eventsRepository.cached()?.data.orEmpty() } },
+                catalog = { catalogRepository.lookupSearcher()?.data },
+                clock = clock,
+            ),
+            reports = YavoraReportService(okHttp, userAgent, config.siteBaseUrl),
+        )
     }
     /** Разговорът с ЯВОРА — в паметта на приложението: оцелява при смяна на екрана и завъртане, не се записва. */
     val yavora: YavoraController get() = yavoraTalk.value
