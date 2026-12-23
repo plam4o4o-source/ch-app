@@ -2290,7 +2290,7 @@ _W39_YAVORA = {
 # Входовете и настройките
 "yavora_entry": ("Попитай ЯВОРА", "Ask YAVORA"),
 "yavora_entry_desc": ("Помощникът на читалището отговаря на въпроси", "The community centre’s assistant answers questions"),
-"yavora_entry_query": ("Попитай ЯВОРА: «%1$s»", "Ask YAVORA: “%1$s”"),
+"yavora_entry_query": ("Попитай ЯВОРА: „%1$s“", "Ask YAVORA: “%1$s”"),
 "settings_yavora_auto_desc": ("Когато ЯВОРА няма точен отговор, пита BgGPT (изкуствен интелект), без да натискаш бутона.", "When YAVORA has no exact answer, it asks BgGPT (artificial intelligence) without you tapping the button."),
 "settings_yavora_withdraw": ("Оттегли съгласието за BgGPT", "Withdraw consent for BgGPT"),
 "settings_yavora_withdraw_desc": ("Въпросите ти спират да се изпращат. ЯВОРА отговаря и без него, а преди следващо питане ще поиска съгласие отново.", "Your questions stop being sent. YAVORA works without it and will ask for consent again before the next use."),

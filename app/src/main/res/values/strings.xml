@@ -1592,7 +1592,7 @@
     <string name="yavora_consent_title">Преди първия въпрос</string>
     <string name="yavora_entry">Попитай ЯВОРА</string>
     <string name="yavora_entry_desc">Помощникът на читалището отговаря на въпроси</string>
-    <string name="yavora_entry_query">Попитай ЯВОРА: «%1$s»</string>
+    <string name="yavora_entry_query">Попитай ЯВОРА: „%1$s“</string>
     <string name="yavora_events_calendar">Културен календар</string>
     <string name="yavora_events_none">За „%1$s“ в календара на читалището няма обявени прояви.</string>
     <string name="yavora_events_past">Календарът за следващата година още не е публикуван — ето какво имаше %1$s %2$d г.:</string>

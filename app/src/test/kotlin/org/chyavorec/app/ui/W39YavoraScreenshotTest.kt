@@ -125,7 +125,7 @@ class W39YavoraScreenshotTest {
         Event(id = id, title = title, date = date, description = text, sourceUrl = "https://chyavorec.org/events", category = category)
 
     private val christmas = event("koleda", "Коледа", "2026-12-25", "Коледен концерт на фолклорна група „Явор“.")
-    private val newYear = event("surva", "Сурва — сурвакари в селото", "2027-01-01", "Децата от читалището сурвакат по домовете.")
+    private val party = event("party", "Коледно тържество на децата", "2026-12-26", "Празник за децата от селото в салона на читалището.")
     private val books = listOf(
         CatalogBook(7, "Вазов, Иван", "Приказки за деца", year = "2016", docType = "книга", department = "за деца", available = true),
         CatalogBook(8, "Елин Пелин", "Ян Бибиян", year = "2009", docType = "книга", department = "за деца", available = true),
@@ -138,7 +138,7 @@ class W39YavoraScreenshotTest {
     private val brain = FakeYavoraBrain(
         mapOf(
             "какво има този уикенд" to YavoraLocalAnswer.Events(
-                YavoraPeriod("този уикенд", LocalDate.of(2026, 12, 25), LocalDate.of(2026, 12, 27)), listOf(christmas, newYear), 2, emptyList(), YavoraAiOffer.SMALL,
+                YavoraPeriod("този уикенд", LocalDate.of(2026, 12, 25), LocalDate.of(2026, 12, 27)), listOf(christmas, party), 2, emptyList(), YavoraAiOffer.SMALL,
             ),
             "какво има през февруари" to YavoraLocalAnswer.Events(
                 YavoraPeriod("през февруари", LocalDate.of(2027, 2, 1), LocalDate.of(2027, 2, 28)), emptyList(), 0, listOf(christmas), YavoraAiOffer.SMALL,
