@@ -13,6 +13,20 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.59
+
+### bg
+- Запознай се с ЯВОРА — помощникът на читалището. Попитай я за работно време, прояви, книги или историята на Яворец: от „Начало“, от търсенето или от „Още“.
+- Когато няма точен отговор, ЯВОРА може да попита изкуствен интелект: Claude (от 18 години) или BgGPT (от 14 години) — само след твоето съгласие.
+- Под всеки отговор на изкуствения интелект пише кой го е съставил и откъде е — сайта, Уикипедия или интернет. Лош отговор се докладва с едно докосване.
+- Въпрос с телефон, имейл или ЕГН не напуска телефона, а разговорът не се записва. Съгласието се оттегля от „Настройки › Поверителност“.
+
+### en
+- Meet YAVORA, the community centre’s assistant. Ask about opening hours, events, books or the history of Yavorets — from “Home”, the search or “More”. Questions are in Bulgarian.
+- When there is no exact answer, YAVORA can ask an artificial intelligence: Claude (from age 18) or BgGPT (from age 14) — only with your consent.
+- Every artificial intelligence answer says who wrote it and where it comes from — the website, Wikipedia or the internet. A bad answer can be reported with one tap.
+- A question with a phone number, e-mail or personal ID number never leaves the phone, and the conversation is not saved. Withdraw your consent in “Settings › Privacy”.
+
 ## 1.2.58
 
 ### bg
