@@ -1,0 +1,31 @@
+app pids seen: ['7266']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=67 total=195
+   12-23 16:35:26.554  7266  7266 I Choreographer: Skipped 67 frames!  The application may be doing too much work on its main thread.
+   12-23 16:35:27.935  7266  7266 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-23 16:35:28.499  7266  7266 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-23 16:35:30.529  7266  7266 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+== Davey: 8
+   davey events=8 max=1495ms median=1057ms
+   12-23 16:35:28.158  7266  7281 I HWUI    : Davey! duration=978ms; Flags=0, FrameTimelineVsyncId=36180, IntendedVsync=417707151559, Vsync=417707151559, InputEventId=0, HandleInputStart=417709759233, AnimationStart=417709759945, PerformTraver
+   12-23 16:35:29.116  7266  7331 I HWUI    : Davey! duration=1495ms; Flags=0, FrameTimelineVsyncId=36196, IntendedVsync=417740484891, Vsync=418490484861, InputEventId=0, HandleInputStart=418506335537, AnimationStart=418506336018, PerformTrave
+   12-23 16:35:29.399  7266  7331 I HWUI    : Davey! duration=1336ms; Flags=0, FrameTimelineVsyncId=36263, IntendedVsync=418507151527, Vsync=419057151505, InputEventId=0, HandleInputStart=419070832546, AnimationStart=419070833327, PerformTrave
+   12-23 16:35:29.505  7266  7331 I HWUI    : Davey! duration=701ms; Flags=0, FrameTimelineVsyncId=36280, IntendedVsync=419090484837, Vsync=419507151487, InputEventId=0, HandleInputStart=419507458009, AnimationStart=419507458389, PerformTraver
+   12-23 16:35:30.781  7266  7275 I HWUI    : Davey! duration=1136ms; Flags=0, FrameTimelineVsyncId=36367, IntendedVsync=420140484795, Vsync=420140484795, InputEventId=0, HandleInputStart=420144700648, AnimationStart=420144700808, PerformTrave
+   12-23 16:35:31.216  7266  7331 I HWUI    : Davey! duration=809ms; Flags=0, FrameTimelineVsyncId=36375, IntendedVsync=420157151461, Vsync=420240484791, InputEventId=0, HandleInputStart=420255735365, AnimationStart=420255735545, PerformTraver
+   12-23 16:35:31.290  7266  7275 I HWUI    : Davey! duration=1151ms; Flags=0, FrameTimelineVsyncId=36407, IntendedVsync=420257151457, Vsync=421090484757, InputEventId=0, HandleInputStart=421099538892, AnimationStart=421099539243, PerformTrave
+   12-23 16:36:02.194  7266  7274 I HWUI    : Davey! duration=701ms; Flags=0, FrameTimelineVsyncId=39262, IntendedVsync=452040483519, Vsync=452373816839, InputEventId=0, HandleInputStart=452390841147, AnimationStart=452390841738, PerformTraver
+== NativeLink: 1
+   12-23 16:35:36.794  7266  7391 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 16:30:06.512  3962  3962 I PERFCHECK: w30c
+   12-23 16:30:59.543  4966  4966 I PERFCHECK: section: W. First launch and warm-up
+   12-23 16:31:37.389  5398  5398 I PERFCHECK: section: N1. Light: the local answer, consent, BgGPT answers found:false + near + article
+   12-23 16:32:40.955  6142  6142 I PERFCHECK: section: N2. The page link → the apps own news screen → back to the conversation
+   12-23 16:32:54.991  6236  6236 I PERFCHECK: section: N3. Dark
+   12-23 16:33:58.487  6677  6677 I PERFCHECK: section: N4. Font 2.0, light
+   12-23 16:35:20.693  7242  7242 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 16:35:25.071  7256  7256 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

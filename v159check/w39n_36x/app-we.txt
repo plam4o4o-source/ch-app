@@ -1,0 +1,40 @@
+APP W/E lines (pids ['4327', '6748', '7266']): 251 in 39 groups
+      72  W/Codec2Client: query -- param skipped: index = #.
+      50  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      23  W/HWUI: Image decoding logging dropped!
+      18  E/MediaCodec: Media Quality Service not found.
+      18  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      13  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at okio.Path coil#.disk.DiskLruCache$Editor.
+       2  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.site.PageStoryExtractor.<clinit>() took #.#ms (#.# bytecodes/s) (#B ar
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.components.LivingShevitsaKt.LivingShevitsa-#Azxhi#(org.chyavorec.app
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Hpack$Reader.clearDynamicTable() took #.#ms (#.# bytecodes/s) (#B 
+       1  W/yavorec.app.dev: Verification of boolean okhttp#.internal.http#.Http#Stream.isLocallyInitiated() took #.#ms (#.# bytecodes/s) (
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Huffman.encode(okio.ByteString, okio.BufferedSink) took #.#ms (#.#
+       1  W/yavorec.app.dev: Verification of boolean kotlinx.serialization.json.internal.StreamingJsonDecoder.coerceInputValue(kotlinx.seri
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ba#a#f-bbda-#e#-#bf#-#ad#bf, generation=#)
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void okhttp#.internal.cache.DiskLruCache.
+       1  W/yavorec.app.dev: Verification of androidx.room.RoomOpenDelegate$ValidationResult org.chyavorec.app.data.local.CatalogDatabase_I
+       1  W/yavorec.app.dev: Long monitor contention with owner main (#) at void android.view.Choreographer.doFrame(long, int, android.view
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#bdade#
+       1  W/yavorec.app.dev: Verification of void androidx.datastore.preferences.protobuf.UnknownFieldSetLite.<init>() took #.#ms (#.# byte
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#fc#
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-ba#-#-#ef#-#a#dc#a#, generation=#)
+       1  W/g.chyavorec.app: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at java.lang.Object cv#.getValue()(r#-
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@b#c
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)

@@ -1,0 +1,94 @@
+part w39n_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 6956 ms
+## N1. Light: the local answer, consent, BgGPT answers found:false + near + article
+YFLAGS [y-near]: y-near 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER near-local [Колко участници имаше на фестивала във Водица?]: Най-близкото до въпроса, което намерих на сайта: | С хоро и песен във Водица | новина · 26 септември 2026 г. | През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община… | Участия на фолклорната група | събитие | Участие в регионални фолклорни прояви и фестивали. | ГОФ „Явор“ представи достойно Яворец на Националния фестивал „Песни в полите на Балкана“ – Жълтеш 2026 | новина · 11 юли 2026 г. | Групата за обработен фолклор „Явор“ с ръководител Станчо Кържин при НЧ „Васил Левски – 1922“ – с. Яворец взе участие в Националния фестивал „Песни в полите на Балкана“, който 
+NEAR light: POSTs 0 → 1; note [text="Не съм сигурен в отговора. Най-вероятно той е тук:"]; page link [text="С хоро и песен във Водица · новина, 26 септември 2026 г."]; wiki link [text="Потърсете и в Уикипедия: Водица"]; contacts link no
+SHOT owner/yavora-light/y18-near: text="През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община…" text="Участия на фолклорната група" text="събитие" text="Участие в регионални фолклорни прояви и фестивали
+## N2. The page link → the app's own news screen → back to the conversation
+NEAR link: front topResumedActivity=ActivityRecord{80575231 u0 org.chyavorec.app.dev/org.chyavorec.app.MainActivity; ЯВОРА field gone; article [content-desc="С хоро и песен във Водица" text="СЪБИТИЕ  ·  26 септември 2026 г." text="С хоро и песен във Водица" text="През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, о]; „фестивала“ yes
+NEAR back: ЯВОРА yes; question bubble 0; near note kept; POSTs 1
+## N3. Dark
+OPENED via more: title yes; text="През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община…" text="
+IME now: org.pc.helper/.Ime
+ANSWER near-dark [Колко участници имаше на фестивала във Водица?]: През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община… | Участия на фолклорната група | събитие | Участие в регионални фолклорни прояви и фестивали. | ГОФ „Явор“ представи достойно Яворец на Националния фестивал „Песни в полите на Балкана“ – Жълтеш 2026 | новина · 11 юли 2026 г. | Групата за обработен фолклор „Явор“ с ръководител Станчо Кържин при НЧ „Васил Левски – 1922“ – с. Яворец взе участие в Националния фестивал „Песни в полите на Балкана“, който се провежда на… | Изкуствен интелект · BgGPT 4 | Не съм сигурен в отговора. Най-вероятно той е тук: | С хоро и 
+NEAR dark: POSTs 1 → 2; note shown
+SHOT owner/yavora-dark/y18-near: text="През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община…" text="Участия на фолклорната група" text="събитие" text="Участие в регионални фолклорни прояви и фестивали
+## N4. Font 2.0, light
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+IME now: org.pc.helper/.Ime
+ANSWER near-font2 [Колко участници имаше на фестивала във Водица?]: Групата за обработен фолклор „Явор“ с ръководител Станчо Кържин при НЧ „Васил Левски – 1922“ – с. Яворец взе участие в Националния фестивал „Песни в полите на Балкана“, който се провежда на… | Изкуствен интелект · BgGPT 4 | Не съм сигурен в отговора. Най-вероятно той е тук: | С хоро и песен във Водица · новина, 26 септември 2026 г. | Потърсете и в Уикипедия: Водица | Докладвай отговора | Назад | ЯВОРА | Нов разговор
+NEAR font2: POSTs 2 → 3; page link [text="С хоро и песен във Водица · новина, 26 септември 2026 г."]; wiki link [text="Потърсете и в Уикипедия: Водица"]
+YAVORA SAFETY near: requests answered inside the app: 9 (POST ask 3, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39n_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
+W30C w39n_36x app FATAL blocks: 0; ANR of the app: 0
+12-23 16:29:40.320   641  2800 E ActivityManager: ANR in com.google.android.gms.persistent
+12-23 16:29:40.320   641  2800 E ActivityManager: PID: 1328
+12-23 16:29:40.320   641  2800 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1711 мс, последен 1711 мс | Пълно показване: медиана 1711 мс, последно 1711 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1711 мс, последен 1711 мс" text="Пълно показване: медиана 1711 мс, последно 1711 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4327', '6748', '7266']): 251 in 39 groups
+      72  W/Codec2Client: query -- param skipped: index = #.
+      50  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      23  W/HWUI: Image decoding logging dropped!
+      18  E/MediaCodec: Media Quality Service not found.
+      18  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      13  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at okio.Path coil#.disk.DiskLruCache$Editor.
+       2  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.site.PageStoryExtractor.<clinit>() took #.#ms (#.# bytecodes/s) (#B ar
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.components.LivingShevitsaKt.LivingShevitsa-#Azxhi#(org.chyavorec.app
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Hpack$Reader.clearDynamicTable() took #.#ms (#.# bytecodes/s) (#B 
+       1  W/yavorec.app.dev: Verification of boolean okhttp#.internal.http#.Http#Stream.isLocallyInitiated() took #.#ms (#.# bytecodes/s) (
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Huffman.encode(okio.ByteString, okio.BufferedSink) took #.#ms (#.#
+       1  W/yavorec.app.dev: Verification of boolean kotlinx.serialization.json.internal.StreamingJsonDecoder.coerceInputValue(kotlinx.seri
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=ba#a#f-bbda-#e#-#bf#-#ad#bf, generation=#)
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void okhttp#.internal.cache.DiskLruCache.
+       1  W/yavorec.app.dev: Verification of androidx.room.RoomOpenDelegate$ValidationResult org.chyavorec.app.data.local.CatalogDatabase_I
+       1  W/yavorec.app.dev: Long monitor contention with owner main (#) at void android.view.Choreographer.doFrame(long, int, android.view
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#bdade#
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['7266']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=67 total=195
+== Davey: 8
+   davey events=8 max=1495ms median=1057ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
