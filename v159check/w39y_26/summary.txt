@@ -1,0 +1,64 @@
+part w39y_26; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+## C1. Offer and the Claude consent (top, bottom, the box empty → error, nothing sent)
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Skip': text="Skip" text="Chitalishte Yavorets" text="Community Centre “Vasil Levski – 1922”" )
+## W. First launch and warm-up
+first-install catalogue results after 1712 ms
+YFLAGS [y-claude]: y-claude 
+ENTRY more: no „Попитай ЯВОРА“
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39y_26 (API 26, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39y_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 0 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="No errors recorded."  Performance | Start-up times and screen smoothness measured on this phone — screen names only, no personal data. | Version 1.2.59-dev (2001900) | Profile: none | Cold start · 1 | First frame: median 1324 ms, last 1324 ms | Fully drawn: median 1324 ms, last 1324 ms | No errors recorded. | Diagnostics
+DIAG SCREEN (scrolled): text="The app records technical errors here (time, place in the code and type of error) so they can be found and fixed. No personal data: numbers, PINs, names and addresses are removed. The log stays on this phone only — it leaves it only if you choose to share it." text="Share" text="Clear" text="Performance" text="Start-up times and screen smoothness measured on this phone — screen names only, no personal data." text="Version 1.2.59-dev (2001900)" text="Profile: none" text="Cold start · 1" text="First frame: median 1324 ms, last 1324 ms" text="Fully drawn: median 1324 ms, last 1324 ms" text="No errors recorded." content-desc="Back" text="Diagnostics" 
+APP W/E lines (pids ['5276']): 24 in 23 groups
+       2  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       1  E/ResourceType: Style contains key with bad entry: #
+       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#b#-#-#c#-#e-#d#a#b#d#, generation=#)
+       1  E/StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on a
+       1  E/StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
+       1  E/StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:#)
+       1  E/StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:#)
+       1  E/StrictMode: 	at java.net.Socket.createImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.getImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:#)
+       1  E/StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:#)
+       1  E/StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Writer.close(Http#Writer.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection.close$okhttp(Http#Connection.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskQueue$execute$#.runOnce(TaskQueue.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskRunner$runnable$#.run(TaskRunner.kt:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.lang.Thread.run(Thread.java:#)
+       1  W/zygote64: No such thread id for suspend: #
+contact sheets: 1 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5276']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 18
+== Skipped: 2
+   skipped-frames events=2 max=44 total=75
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

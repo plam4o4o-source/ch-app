@@ -1,0 +1,32 @@
+app pids seen: ['9449']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=36 total=66
+   12-23 18:24:16.393  9449  9449 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-23 18:24:17.746  9449  9449 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 10
+   davey events=10 max=1354ms median=877ms
+   12-23 18:24:16.548  9449  9496 I HWUI    : Davey! duration=1118ms; Flags=0, FrameTimelineVsyncId=65620, IntendedVsync=698908490321, Vsync=699225156975, InputEventId=0, HandleInputStart=699231220007, AnimationStart=699231220689, PerformTrave
+   12-23 18:24:17.088  9449  9459 I HWUI    : Davey! duration=884ms; Flags=0, FrameTimelineVsyncId=65742, IntendedVsync=699275156973, Vsync=699875156949, InputEventId=0, HandleInputStart=699925654837, AnimationStart=699925655418, PerformTraver
+   12-23 18:24:17.156  9449  9459 I HWUI    : Davey! duration=702ms; Flags=0, FrameTimelineVsyncId=66028, IntendedVsync=699941823613, Vsync=700208490269, InputEventId=0, HandleInputStart=700224670075, AnimationStart=700224670518, PerformTraver
+   12-23 18:24:17.867  9449  9496 I HWUI    : Davey! duration=900ms; Flags=0, FrameTimelineVsyncId=66202, IntendedVsync=700308490265, Vsync=700608490253, InputEventId=0, HandleInputStart=700620661300, AnimationStart=700620661759, PerformTraver
+   12-23 18:24:18.803  9449  9496 I HWUI    : Davey! duration=1354ms; Flags=0, FrameTimelineVsyncId=66362, IntendedVsync=700725156915, Vsync=701225156895, InputEventId=0, HandleInputStart=701237053356, AnimationStart=701237053848, PerformTrave
+   12-23 18:24:19.071  9449  9496 I HWUI    : Davey! duration=870ms; Flags=0, FrameTimelineVsyncId=66554, IntendedVsync=701241823561, Vsync=701425156887, InputEventId=0, HandleInputStart=701441278374, AnimationStart=701441278713, PerformTraver
+   12-23 18:24:19.396  9449  9496 I HWUI    : Davey! duration=912ms; Flags=0, FrameTimelineVsyncId=66657, IntendedVsync=701441823553, Vsync=701875156869, InputEventId=0, HandleInputStart=701882530210, AnimationStart=701882530587, PerformTraver
+   12-23 18:24:19.519  9449  9496 I HWUI    : Davey! duration=848ms; Flags=0, FrameTimelineVsyncId=66847, IntendedVsync=701891823535, Vsync=702341823517, InputEventId=0, HandleInputStart=702360148363, AnimationStart=702360148793, PerformTraver
+   12-23 18:24:23.854  9449  9496 I HWUI    : Davey! duration=708ms; Flags=0, FrameTimelineVsyncId=68211, IntendedVsync=706575156681, Vsync=706658490011, InputEventId=0, HandleInputStart=706658903498, AnimationStart=706658903841, PerformTraver
+   12-23 18:24:25.631  9449  9457 I HWUI    : Davey! duration=706ms; Flags=0, FrameTimelineVsyncId=68393, IntendedVsync=708408489941, Vsync=708741823261, InputEventId=0, HandleInputStart=708755777721, AnimationStart=708755778379, PerformTraver
+== NativeLink: 1
+   12-23 18:24:25.560  9449  9586 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 18:14:19.177  4041  4041 I PERFCHECK: w30c
+   12-23 18:14:20.067  4095  4095 I PERFCHECK: section: W1. Font 2.0: the consent top, bottom and the long answer
+   12-23 18:15:21.172  4910  4910 I PERFCHECK: section: W. First launch and warm-up
+   12-23 18:18:45.516  7203  7203 I PERFCHECK: section: W2-0. Tablet, rotation 0: the consent and the long answer
+   12-23 18:19:35.644  7600  7600 I PERFCHECK: section: W. First launch and warm-up
+   12-23 18:21:25.606  8293  8293 I PERFCHECK: section: W2-1. Tablet, rotation 1: the consent and the long answer
+   12-23 18:22:16.748  8640  8640 I PERFCHECK: section: W. First launch and warm-up
+   12-23 18:24:07.967  9398  9398 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 18:24:12.995  9440  9440 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

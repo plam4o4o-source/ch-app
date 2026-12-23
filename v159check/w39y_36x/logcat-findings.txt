@@ -1,0 +1,31 @@
+app pids seen: ['10258']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 3
+   skipped-frames events=3 max=41 total=118
+   12-23 18:14:46.046 10258 10258 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-23 18:14:47.511 10258 10258 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-23 18:14:51.876 10258 10258 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+== Davey: 5
+   davey events=5 max=968ms median=751ms
+   12-23 18:14:46.009 10258 10267 I HWUI    : Davey! duration=748ms; Flags=0, FrameTimelineVsyncId=62543, IntendedVsync=817498655969, Vsync=817548655967, InputEventId=0, HandleInputStart=817562363332, AnimationStart=817562363782, PerformTraver
+   12-23 18:14:47.121 10258 10267 I HWUI    : Davey! duration=751ms; Flags=0, FrameTimelineVsyncId=62718, IntendedVsync=818715322587, Vsync=819031989241, InputEventId=0, HandleInputStart=819049247086, AnimationStart=819049247637, PerformTraver
+   12-23 18:14:47.696 10258 10267 I HWUI    : Davey! duration=873ms; Flags=0, FrameTimelineVsyncId=62784, IntendedVsync=819065322573, Vsync=819198655901, InputEventId=0, HandleInputStart=819214571894, AnimationStart=819214572475, PerformTraver
+   12-23 18:14:48.078 10258 10266 I HWUI    : Davey! duration=968ms; Flags=0, FrameTimelineVsyncId=62816, IntendedVsync=819315322563, Vsync=819998655869, InputEventId=0, HandleInputStart=820011454875, AnimationStart=820011455707, PerformTraver
+   12-23 18:14:52.301 10258 10266 I HWUI    : Davey! duration=751ms; Flags=0, FrameTimelineVsyncId=63114, IntendedVsync=823748655719, Vsync=824365322361, InputEventId=0, HandleInputStart=824375595153, AnimationStart=824375596064, PerformTraver
+== NativeLink: 1
+   12-23 18:14:54.458 10258 10383 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 18:02:38.222  4241  4241 I PERFCHECK: w30c
+   12-23 18:02:38.935  4268  4268 I PERFCHECK: section: C1. Offer and the Claude consent top, bottom, the box empty → error, nothing sent
+   12-23 18:03:29.215  5027  5027 I PERFCHECK: section: W. First launch and warm-up
+   12-23 18:05:23.597  6291  6291 I PERFCHECK: section: C2. The privacy link inside the consent → the in-app page → Back → the consent
+   12-23 18:05:37.397  6398  6398 I PERFCHECK: section: C3. „Само BgGPT“ → the BgGPT consent; declined → not remembered Claude offered again
+   12-23 18:06:25.802  6763  6763 I PERFCHECK: section: C4. Accept Claude: terms 2026-12-c, the steps, the long answer from its top, the reveal
+   12-23 18:07:35.249  7204  7204 I PERFCHECK: section: C5. The web answer opens outside the app, the reserve BgGPT 4
+   12-23 18:09:04.428  7935  7935 I PERFCHECK: section: C6. A phone number in the question — nothing sent
+   12-23 18:09:34.551  8179  8179 I PERFCHECK: section: C7. Settings › Поверителност: the rows for Claude; withdraw
+   12-23 18:10:32.297  8595  8595 I PERFCHECK: section: C8. „Само BgGPT“ accepted: terms 2026-12-a, kept after an app restart; withdraw → Claude offered again
+   12-23 18:14:38.097 10235 10235 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 18:14:42.972 10249 10249 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

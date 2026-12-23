@@ -1,0 +1,35 @@
+APP W/E lines (pids ['4404', '9092', '10258']): 233 in 34 groups
+      68  W/Codec2Client: query -- param skipped: index = #.
+      49  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      22  W/HWUI: Image decoding logging dropped!
+      17  E/MediaCodec: Media Quality Service not found.
+      17  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      12  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/HWUI: Unknown dataspace #
+       3  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/yavorec.app.dev: Verification of java.lang.String org.chyavorec.data.site.SiteJsonParser.text(kotlinx.serialization.json.JsonEl
+       1  W/yavorec.app.dev: Verification of void kotlinx.serialization.internal.PluginGeneratedSerialDescriptor.<init>(java.lang.String, k
+       1  W/yavorec.app.dev: Verification of kotlinx.coroutines.internal.ThreadSafeHeapNode kotlinx.coroutines.internal.ThreadSafeHeap.remo
+       1  W/yavorec.app.dev: Verification of java.lang.Object kotlinx.serialization.json.internal.JsonTreeReader.readObject(kotlin.DeepRecu
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.repository.ReaderDataRepository.<init>(org.chyavorec.domain.service.Re
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TreeBuilder.trackNodePosition(org.jsoup.nodes.Node, boolean) took #.#ms 
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TokeniserState.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void okhttp#.internal.cache.DiskLru
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#f#-#c-#a-#-f#a#, generation=#)
+       1  W/JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override 
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#ac#c#
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
