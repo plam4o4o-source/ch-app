@@ -10,4 +10,7 @@
 # run 3: „Нов разговор“ is a text button (run 2 tapped a content-desc that only the big-font icon has — the
 # conversation was never cleared); after „Не, благодаря“ the question is asked again before accepting; the offer
 # is matched as the exact button text (the greeting mentions „Попитай BgGPT“ too)
-w39a_36x w39m_36x
+# run 3 (51362489603): w39a_36x w39m_36x
+# run 4: motion only — the app reads „remove animations“ on resume, so Home → back after animator 0 (run 3 recorded
+# the animated version twice); rotation at once during the stream (rot() waited past the answer); keyboard before/after
+w39m_36x

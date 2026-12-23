@@ -247,14 +247,21 @@ part_w39m() {  # the motion; rotation / leaving / „Нов разговор“ 
   ime_use pc; dump; f=$(python3 $W39 field $OUT/ui.xml); a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); ime_type "Кога е роден Васил Левски?" 30; sleep 3; dump
   p=$(xy content-desc '=Изпрати'); [ -n "$p" ] && an_rec ai-steps 7 "a input tap $p" ""
   ywait 20; log "MOTION on: $(python3 $W39 answer $OUT/ui.xml | cut -c1-200)"
-  anims 0; sleep 1; ynew; sleep 1
+  anims 0; sleep 1
+  # the app reads „remove animations“ on resume (ChitalishteRoot observeReducedMotion → ON_RESUME); run 3 changed it with
+  # ЯВОРА in front, so the app still animated: Home → back makes the app resume with the new setting
+  a input keyevent KEYCODE_HOME; sleep 2; launch >/dev/null; sleep 3; dump; has 'text="ЯВОРА"' || yopen more >/dev/null
+  ynew; sleep 1
   dump; f=$(python3 $W39 field $OUT/ui.xml); a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); ime_type "Кога е роден Васил Левски?" 30; sleep 3; dump
   p=$(xy content-desc '=Изпрати'); [ -n "$p" ] && an_rec ai-steps-anim0 7 "a input tap $p" ""
   ywait 20; log "MOTION off (animator 0): $(python3 $W39 answer $OUT/ui.xml | cut -c1-200)"
   anims 1
   sec "M2. Rotation during a request (asked once?)"
   ynew; sleep 1; n=$(ycount)
-  YNOWAIT=1 yask "Кога е роден Васил Левски?" rot; sleep 1; rot 1; sleep 2; dump; log "ROT during: step [$(grep -oE "$RX_BUSY39" $OUT/ui.xml | head -1)]"; shot y39/motion/rot-landscape >/dev/null
+  # run 3: rot() waits 3 s + more, the answer (~6 s) was already there; turn at once and look within ~1.5 s
+  YNOWAIT=1 yask "Кога е роден Васил Левски?" rot; a settings put system user_rotation 1; a wm user-rotation lock 1 >/dev/null 2>&1; sleep 1.2; dump
+  log "ROT during: step [$(grep -oE "$RX_BUSY39" $OUT/ui.xml | head -1)] ($(grep -o 'BgGPT 4' $OUT/ui.xml | wc -l) BgGPT answer cards on the screen)"; shot y39/motion/rot-during >/dev/null
+  sleep 6; dump; shot y39/motion/rot-landscape >/dev/null
   rot 0; ywait 20; sleep 1; dump; log "ROT after: POSTs $n → $(ycount) (expected +1); answer $(python3 $W39 answer $OUT/ui.xml | cut -c1-200)"
   sec "M3. Leaving ЯВОРА and coming back during a request"
   ynew; sleep 1; n=$(ycount)
@@ -274,7 +281,7 @@ part_w39m() {  # the motion; rotation / leaving / „Нов разговор“ 
   n=$(ycount); YNOWAIT=1 yask "Кога е роден Васил Левски?" home; sleep 1; a input keyevent KEYCODE_HOME; sleep 6; launch >/dev/null; sleep 3; ywait 20; dump
   log "HOME+RETURN: on ЯВОРА $(has 'text="ЯВОРА"' && echo yes || echo NO); answer $(python3 $W39 answer $OUT/ui.xml | cut -c1-200); POSTs $n → $(ycount)"
   sec "M7. The keyboard open: the field and the last answer visible"
-  ime_use default; sleep 1; dump; f=$(python3 $W39 field $OUT/ui.xml); a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); sleep 2.5; dump
+  ime_use default; sleep 1; dump; shot y39/motion/keyboard-before >/dev/null; f=$(python3 $W39 field $OUT/ui.xml); a input tap $(echo $f | awk '{print int(($1+$3)/2), int(($2+$4)/2)}'); sleep 2.5; dump
   log "KEYBOARD: shown $(ime_shown); field [$(python3 $W39 field $OUT/ui.xml)]; IME window [$(a dumpsys window InputMethod 2>/dev/null | tr -d '\r' | grep -m2 -oE '(mFrame|frame)=\[[0-9]+,[0-9]+\]\[[0-9]+,[0-9]+\]' | tr '\n' ' ')]; last answer on screen $(has 'тестов отговор' && echo yes || echo no)"
   shot y39/motion/keyboard-open >/dev/null; hide_ime; ime_use pc
   yend
