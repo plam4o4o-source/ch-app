@@ -10,54 +10,71 @@ camera permission:
 screen 1080x2400
 HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
 ## C1. Offer and the Claude consent (top, bottom, the box empty → error, nothing sent)
 installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
-(dismissed '=Skip': text="Skip" text="Chitalishte Yavorets" text="Community Centre “Vasil Levski – 1922”" )
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 1712 ms
+first-install catalogue results after 1997 ms
 YFLAGS [y-claude]: y-claude 
-ENTRY more: no „Попитай ЯВОРА“
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с Claude" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какв
+OPENED claude-26: subtitle [text="отговаря от данните на сайта, а при нужда — с Claude"]
+IME now: org.pc.helper/.Ime
+ANSWER c-first [Кога е роден Васил Левски?]: Васил Левски – рождена дата | Васил Левски е роден в Карлово. Приетата дата е 18 юли 1837 г. (6 юли по стар стил). Според по-нови проучвания е възможно годината да е 1840. | Източник: История | Питахте за друго? | Попитай Claude
+SHOT y39/claude-26/c01-offer: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с Claude" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай Claude“ — 
+OFFER: [text="Попитай Claude" ]
+CONSENT claude: consent SHOWN [claude]; box18 yes; box14 no; „Само BgGPT“ no; privacy link yes; error no; POSTs 0
+SHOT y39/claude-26/c02-consent-top: text="Васил Левски е роден в Карлово. Приетата дата е 18 юли 1837 г. (6 юли по стар стил). Според по-нови проучвания е възможно годината да е 1840." text="Източник: История" text="Преди първия въпрос" text="Ще отговори изкуствен интелект — Claude на Anthropic (САЩ). Когато той не е достъпен, отговар
+SHOT y39/claude-26/c03-consent-bottom: text="Ще отговори изкуствен интелект — Claude на Anthropic (САЩ). Когато той не е достъпен, отговаря BgGPT 4 на INSAIT, създаден върху модела Gemma на Google." text="•" text="Изпращат се въпросът ви, до два предишни въпроса и откъси от нашия сайт. Ако отговорът не е там, търсим темата в Уикипедия и 
+CONSENT empty box: consent no [claude]; box18 yes; box14 no; „Само BgGPT“ yes; privacy link yes; error SHOWN; POSTs 0
+SHOT y39/claude-26/c04-consent-error: text="Ще отговори изкуствен интелект — Claude на Anthropic (САЩ). Когато той не е достъпен, отговаря BgGPT 4 на INSAIT, създаден върху модела Gemma на Google." text="•" text="Изпращат се въпросът ви, до два предишни въпроса и откъси от нашия сайт. Ако отговорът не е там, търсим темата в Уикипедия и 
+## C4. Accept Claude: terms 2026-12-c, the steps, the long answer from its top, the reveal
+STEPS claude: [Обмислям по-задълбочено…|Търся в Уикипедия…|Пиша отговора…]
+ACCEPT claude: POSTs 0 → 1; terms 2026-12-c; tag Claude [303 340 1977]; paragraph 1 [363 1977 1977]; paragraph 3 [363 1977 1977]; note []
+SHOT y39/claude-26/c06-long-answer: text="Изкуствен интелект · Claude" text="(тестов дълъг отговор на Claude, абзац 1) Народно читалище „Васил Левски – 1922“ в село Яворец е основано от местни учители и младежи, които искали селото да има място за книги, четене и събрания. Първите години библиотеката била малка, а представленията се и
+## C5. The web answer (opens outside the app), the reserve (BgGPT 4)
+YFLAGS [y-claude y-web]: y-claude y-web 
+IME now: org.pc.helper/.Ime
+ANSWER c-web [Кога е роден Васил Левски?]: Васил Левски – рождена дата | Васил Левски е роден в Карлово. Приетата дата е 18 юли 1837 г. (6 юли по стар стил). Според по-нови проучвания е възможно годината да е 1840. | Източник: История | Питахте за друго? | Попитай Claude
+WEB: POSTs 1 → 1 terms 2026-12-c; note []; link []
+SHOT y39/claude-26/c07-web-answer: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с Claude" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай Claude“ — 
+WEB link: not found
+YFLAGS [y-claude y-reserve]: y-claude y-reserve 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с Claude" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какв
+IME now: org.pc.helper/.Ime
+ANSWER c-reserve [Кога е роден Васил Левски?]: Васил Левски – рождена дата | Васил Левски е роден в Карлово. Приетата дата е 18 юли 1837 г. (6 юли по стар стил). Според по-нови проучвания е възможно годината да е 1840. | Източник: История | Питахте за друго? | Попитай Claude
+RESERVE: POSTs 1 → 1 terms 2026-12-c; tag []; note []
+SHOT y39/claude-26/c08-reserve: text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с Claude" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай Claude“ — 
+## C6. A phone number in the question — nothing sent
+YFLAGS [y-claude]: y-claude 
+IME now: org.pc.helper/.Ime
+ANSWER c-personal [Кой е на телефон 0888 000 000?]: Връзка с читалището | Телефони: Пламен Христов (председател) — 0897 284 168; Даниела Цвяткова (секретар) — 0878 911 273. Имейл: chitalishte_yavorec@abv.bg. Адрес: пл. 9-ти Септември 3, с. Яворец. | Източник: Контакти | Питахте за друго? | Попитай Claude
+PERSONAL: POSTs 1 → 1 (must stay); notice SHOWN
+YAVORA SAFETY claude-26: requests answered inside the app: 3 (POST ask 1, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w39y_26 (API 26, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w39y_26 app FATAL blocks: 0; ANR of the app: 0
-contact sheets: 0 in sheets/
+contact sheets: 1 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="No errors recorded."  Performance | Start-up times and screen smoothness measured on this phone — screen names only, no personal data. | Version 1.2.59-dev (2001900) | Profile: none | Cold start · 1 | First frame: median 1324 ms, last 1324 ms | Fully drawn: median 1324 ms, last 1324 ms | No errors recorded. | Diagnostics
-DIAG SCREEN (scrolled): text="The app records technical errors here (time, place in the code and type of error) so they can be found and fixed. No personal data: numbers, PINs, names and addresses are removed. The log stays on this phone only — it leaves it only if you choose to share it." text="Share" text="Clear" text="Performance" text="Start-up times and screen smoothness measured on this phone — screen names only, no personal data." text="Version 1.2.59-dev (2001900)" text="Profile: none" text="Cold start · 1" text="First frame: median 1324 ms, last 1324 ms" text="Fully drawn: median 1324 ms, last 1324 ms" text="No errors recorded." content-desc="Back" text="Diagnostics" 
-APP W/E lines (pids ['5276']): 24 in 23 groups
-       2  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
-       1  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
-       1  E/ResourceType: Style contains key with bad entry: #
-       1  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       1  E/eglCodecCommon: glUtilsParamSize: unknow param #
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#b#-#-#c#-#e-#d#a#b#d#, generation=#)
-       1  E/StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on a
-       1  E/StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
-       1  E/StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:#)
-       1  E/StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:#)
-       1  E/StrictMode: 	at java.net.Socket.createImpl(Socket.java:#)
-       1  E/StrictMode: 	at java.net.Socket.getImpl(Socket.java:#)
-       1  E/StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:#)
-       1  E/StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:#)
-       1  E/StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:#)
-       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Writer.close(Http#Writer.kt:#)
-       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection.close$okhttp(Http#Connection.kt:#)
-       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskQueue$execute$#.runOnce(TaskQueue.kt:#)
-       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskRunner$runnable$#.run(TaskRunner.kt:#)
-       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
-       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
-       1  E/StrictMode: 	at java.lang.Thread.run(Thread.java:#)
-       1  W/zygote64: No such thread id for suspend: #
-contact sheets: 1 in sheets/
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 893 мс, последен 893 мс | Пълно показване: медиана 893 мс, последно 893 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 893 мс, последен 893 мс" text="Пълно показване: медиана 893 мс, последно 893 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5591', '7972']): 10 in 6 groups
+       2  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       2  E/ResourceType: Style contains key with bad entry: #
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#ee-d#b-#ee-#-#c#cfc#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#-#f#f-#b#-b#c-#d#c#f#, generation=#)
+contact sheets: 2 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['5276']
+app pids seen: ['7972']
 == FATAL: 0
 == ANR: 0
-== StrictMode: 18
-== Skipped: 2
-   skipped-frames events=2 max=44 total=75
+== StrictMode: 0
+== Skipped: 0
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)

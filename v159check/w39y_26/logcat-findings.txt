@@ -1,28 +1,17 @@
-app pids seen: ['5276']
+app pids seen: ['7972']
 == FATAL: 0
 == ANR: 0
-== StrictMode: 18
-   12-23 18:04:44.076  5276  5285 E StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
-   12-23 18:04:44.076  5276  5285 E StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:223)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:107)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at java.net.Socket.createImpl(Socket.java:484)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at java.net.Socket.getImpl(Socket.java:547)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:1595)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:96)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:312)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at okhttp3.internal.http2.Http2Writer.close(Http2Writer.kt:331)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at okhttp3.internal.http2.Http2Connection.close$okhttp(Http2Connection.kt:474)
-   12-23 18:04:44.076  5276  5285 E StrictMode: 	at okhttp3.internal.http2.Http2Connection$ReaderRunnable.invoke(Http2Connection.kt:638)
-== Skipped: 2
-   skipped-frames events=2 max=44 total=75
-   12-23 18:04:35.942  5276  5276 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
-   12-23 18:04:44.374  5276  5276 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== StrictMode: 0
+== Skipped: 0
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-23 18:04:20.549  5107  5107 I PERFCHECK: w30c
-   12-23 18:04:21.559  5153  5153 I PERFCHECK: section: C1. Offer and the Claude consent top, bottom, the box empty → error, nothing sent
-   12-23 18:04:55.004  5445  5445 I PERFCHECK: section: W. First launch and warm-up
-   12-23 18:05:51.594  5893  5893 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-23 18:05:54.699  5907  5907 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-23 19:07:48.733  4929  4929 I PERFCHECK: w30c
+   12-23 19:07:50.269  5034  5034 I PERFCHECK: section: C1. Offer and the Claude consent top, bottom, the box empty → error, nothing sent
+   12-23 19:08:31.069  5774  5774 I PERFCHECK: section: W. First launch and warm-up
+   12-23 19:09:59.572  6633  6633 I PERFCHECK: section: C4. Accept Claude: terms 2026-12-c, the steps, the long answer from its top, the reveal
+   12-23 19:10:23.654  6828  6828 I PERFCHECK: section: C5. The web answer opens outside the app, the reserve BgGPT 4
+   12-23 19:11:53.305  7683  7683 I PERFCHECK: section: C6. A phone number in the question — nothing sent
+   12-23 19:12:17.978  1650  4193 I ActivityManager: Killing 5591:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-23 19:12:18.100  7944  7944 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 19:12:22.024  7964  7964 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
