@@ -12,7 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import org.chyavorec.app.work.WorkerTestApp
+import org.chyavorec.app.WorkerTestApp
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
