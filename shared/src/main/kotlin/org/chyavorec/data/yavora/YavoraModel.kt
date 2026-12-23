@@ -137,6 +137,28 @@ interface YavoraBrain {
     fun forget()
 }
 
+/** Защо читателят докладва отговор на BgGPT. */
+enum class YavoraReportReason { WRONG, OFFENSIVE, OTHER }
+
+/** Доклад за лош отговор на изкуствения интелект — праща се само когато читателят сам го поиска. */
+data class YavoraReport(val reason: YavoraReportReason, val question: String, val answer: String, val origin: YavoraOrigin)
+
+/** Какво стана с доклада: приет, сървърът (още) не приема доклади или няма връзка. */
+enum class YavoraReportResult { SENT, UNAVAILABLE, OFFLINE }
+
+/**
+ * Докладване на лош отговор от самото приложение (изискване на Google Play за съдържание от ИИ).
+ *
+ * ПРЕДЛОЖЕН договор — сървърът на сайта още го няма (днес връща 404 → [YavoraReportResult.UNAVAILABLE]):
+ * `POST <сайта>/api/javora/report` със заглавие `X-Yavora-App: 1` и JSON тяло
+ * `{"reason": "wrong|offensive|other", "q": …, "answer": …, "from": "site|wiki"}` → 200 `{"ok": true}`.
+ * Въпрос с лични данни ([YavoraRules.isPersonal]) не се изпраща — `q` тогава е празен.
+ * Истинската реализация е [YavoraReportService]; тестовете ползват фалшива.
+ */
+interface YavoraReports {
+    suspend fun send(report: YavoraReport): YavoraReportResult
+}
+
 object YavoraRules {
     /** Версията на условията, която приложението е показало (същата като на сървъра). */
     const val TERMS = "2026-12-a"
