@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4317', '13151']): 214 in 42 groups
-      57  W/Codec2Client: query -- param skipped: index = #.
-      44  W/ColorUtils: expected specified color aspects (#:#:#:#)
+APP W/E lines (pids ['4490', '13428']): 180 in 40 groups
+      48  W/Codec2Client: query -- param skipped: index = #.
+      33  W/ColorUtils: expected specified color aspects (#:#:#:#)
       16  W/HWUI: Image decoding logging dropped!
-      15  E/MediaCodec: Media Quality Service not found.
-      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
+      12  E/MediaCodec: Media Quality Service not found.
+      12  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       7  E/yavorec.app.dev: Failed to query component interface for required system resources: #
        5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
        5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
        4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       3  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
        2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
        2  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#d#e-bce#-#a#-b#c-#a#f#ef#b#, generation=#)
+       2  W/AMessage: failed to deliver message as target handler # is gone.
        1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       1  W/yavorec.app.dev: Verification of java.lang.Class androidx.work.WorkerFactory.createWorkerWithDefaultFallback$getWorkerClass(jav
-       1  W/yavorec.app.dev: Verification of java.util.List androidx.work.OneTimeWorkRequest$Companion.from(java.util.List) took #.#ms (#.#
-       1  W/yavorec.app.dev: Verification of boolean androidx.datastore.preferences.protobuf.GeneratedMessageLite.isInitialized(androidx.da
-       1  W/yavorec.app.dev: Verification of void okhttp#.internal.connection.RealCall$AsyncCall.failRejected$okhttp(java.util.concurrent.R
-       1  W/yavorec.app.dev: Verification of int androidx.datastore.preferences.protobuf.MessageSchema.parseMessage(java.lang.Object, byte[
-       1  W/yavorec.app.dev: Verification of boolean androidx.work.impl.utils.EnqueueRunnable.enqueueWorkWithPrerequisites(androidx.work.im
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cecb#d#-#-#e-bb#-#f#c#e#f, generation=#)
-       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.XmlTreeBuilder.insertCharacterFor(org.jsoup.parser.Token$Character) took
-       1  W/yavorec.app.dev: Verification of org.jsoup.select.Elements org.jsoup.nodes.Element.getElementsByAttributeValueMatching(java.lan
-       1  W/yavorec.app.dev: Verification of void org.jsoup.internal.StringUtil.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
-       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TokeniserState$#.read(org.jsoup.parser.Tokeniser, org.jsoup.parser.Chara
-       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.HtmlTreeBuilderState.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena a
-       1  W/yavorec.app.dev: Verification of kotlin.Unit androidx.compose.material#.ChipKt.ChipContent_CmOm#E$lambda$#(float, androidx.comp
-       1  W/yavorec.app.dev: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@be#feb
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       1  W/yavorec.app.dev: Verification of androidx.core.content.pm.ShortcutInfoCompat org.chyavorec.app.ui.navigation.AppShortcuts.membe
+       1  W/yavorec.app.dev: Verification of boolean androidx.room.InvalidationTracker.addObserverOnly(androidx.room.InvalidationTracker$Ob
+       1  W/yavorec.app.dev: Verification of androidx.datastore.preferences.protobuf.Schema androidx.datastore.preferences.protobuf.Manifes
+       1  W/yavorec.app.dev: Verification of int androidx.datastore.preferences.protobuf.MessageSchema.decodeMapEntry(byte[], int, int, and
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#fed#cf-#dbe-#-#e#-ed#c#aa#, generation=#)
        1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#fdacd
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#cc#c
+       1  W/yavorec.app.dev: Verification of void androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner_androidKt.<clinit>() took #
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.XmlTreeBuilder.initialiseParse(java.io.Reader, java.lang.String, org.jso
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.catalog.CatalogSearchEngine.<init>(org.chyavorec.domain.model.CatalogS
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void okhttp#.internal.http#.Http#Wr
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okio.Sink okhttp#.internal.cache.DiskLruCache$Edit
+       1  W/yavorec.app.dev: Verification of void androidx.compose.animation.AnimatedContentDefaults.<init>() took #.#ms (#.# bytecodes/s) 
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@fd#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#e#d#e
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#c#
        1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#cba#fc#-#ec-#b#-#ca#-e#dd#d#ed#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ko#@#b#d#
        1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
