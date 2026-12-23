@@ -76,8 +76,8 @@ sealed interface YavoraPanel {
     /** Условията преди първото питане (или при нова версия). [id] — всяко показване е с празна отметка. */
     data class Consent(val question: String, val id: Long) : YavoraPanel
 
-    /** Неуспех; [message] — готовият текст на сървъра, `null` — няма връзка. */
-    data class Failed(val question: String, val message: String?) : YavoraPanel
+    /** Неуспех; [message] — готовият текст на сървъра, а без него екранът казва своя за [reason]. */
+    data class Failed(val question: String, val reason: YavoraAiReply.Reason, val message: String?) : YavoraPanel
 
     /** Лични данни във въпроса — не е изпратено нищо. */
     data object Personal : YavoraPanel
@@ -286,7 +286,7 @@ class YavoraController(
                 // Току-що приетите условия пак не стигат — новите са за по-нова версия на приложението.
                 if (justAccepted) YavoraPanel.Outdated else YavoraPanel.Consent(q, nextId())
             }
-            YavoraAiReply.Reason.BUSY, YavoraAiReply.Reason.SERVER, YavoraAiReply.Reason.OFFLINE -> YavoraPanel.Failed(q, reply.message)
+            YavoraAiReply.Reason.BUSY, YavoraAiReply.Reason.SERVER, YavoraAiReply.Reason.OFFLINE -> YavoraPanel.Failed(q, reply.reason, reply.message)
         }
         if (my == talk) _ui.update { it.copy(step = null, panel = panel) }
     }

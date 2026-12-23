@@ -455,6 +455,10 @@ class W39YavoraScreenshotTest {
             YavoraAiReply.Failed(YavoraAiReply.Reason.BUSY, "Твърде много въпроси наведнъж. Опитайте пак след минута."),
             "Твърде много въпроси наведнъж.", "w39-yavora-19-error",
         )
+        // Без текст от сървъра — собственият за причината.
+        ai.reply = YavoraAiReply.Failed(YavoraAiReply.Reason.SERVER, null)
+        tap("Опитай пак")
+        waitFor("BgGPT не отговаря в момента.")
         ai.reply = site
         tap("Опитай пак")
         waitFor("златен медал")

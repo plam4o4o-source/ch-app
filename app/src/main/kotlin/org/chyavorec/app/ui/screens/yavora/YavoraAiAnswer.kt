@@ -199,13 +199,23 @@ internal fun YavoraPanelView(panel: YavoraPanel, controller: YavoraController, l
             onTerms = { links.openExternal(YavoraRules.TERMS_URL) }, modifier,
         )
         is YavoraPanel.Failed -> InlineNotice(
-            Icons.Outlined.CloudOff, panel.message ?: stringResource(R.string.yavora_ai_offline), modifier,
+            Icons.Outlined.CloudOff, panel.message ?: failedText(panel.reason), modifier,
             actionLabel = stringResource(R.string.yavora_ai_retry), onAction = { controller.askBgGpt(panel.question) }, announce = true,
         )
         YavoraPanel.Personal -> InlineNotice(Icons.Outlined.Lock, stringResource(R.string.yavora_ai_personal), modifier, announce = true)
         YavoraPanel.Outdated -> InlineNotice(Icons.Outlined.SystemUpdate, stringResource(R.string.yavora_ai_outdated), modifier, announce = true)
     }
 }
+
+/** Собственият текст за неуспеха — когато сървърът не е пратил свой. */
+@Composable
+private fun failedText(reason: YavoraAiReply.Reason): String = stringResource(
+    when (reason) {
+        YavoraAiReply.Reason.BUSY -> R.string.yavora_ai_busy
+        YavoraAiReply.Reason.SERVER -> R.string.yavora_ai_server
+        else -> R.string.yavora_ai_offline
+    },
+)
 
 @Composable
 private fun OfferPanel(offer: YavoraPanel.Offer, onAsk: () -> Unit, modifier: Modifier) {

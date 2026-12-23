@@ -2264,6 +2264,8 @@ _W39_YAVORA = {
 "yavora_ai_not_found": ("Не открих сигурен отговор на този въпрос. Най-добре попитайте читалището.", "I didn’t find a reliable answer to this question. It’s best to ask the community centre."),
 "yavora_ai_contacts": ("Контакти и телефони", "Contacts and phone numbers"),
 "yavora_ai_offline": ("Няма връзка с BgGPT. Опитайте пак след малко.", "Can’t reach BgGPT. Please try again shortly."),
+"yavora_ai_busy": ("BgGPT е зает в момента. Опитайте пак след минута.", "BgGPT is busy right now. Please try again in a minute."),
+"yavora_ai_server": ("BgGPT не отговаря в момента. Опитайте пак след малко.", "BgGPT isn’t responding right now. Please try again shortly."),
 "yavora_ai_retry": ("Опитай пак", "Try again"),
 "yavora_ai_personal": ("Във въпроса има лични данни (телефон, имейл или номер). Не е изпратено нищо — напишете го без тях.", "Your question contains personal data (a phone number, e-mail or ID number). Nothing was sent — please write it without them."),
 "yavora_ai_outdated": ("BgGPT вече е с нови условия. Обновете приложението, за да ги приемете.", "BgGPT now has new terms. Update the app to accept them."),

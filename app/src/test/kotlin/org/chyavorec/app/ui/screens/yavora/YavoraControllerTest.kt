@@ -253,7 +253,7 @@ class YavoraControllerTest {
         ai.reply = YavoraAiReply.Failed(YavoraAiReply.Reason.BUSY, "Твърде много въпроси наведнъж. Опитайте пак след минута.")
         val c = controller(agreed = true)
         c.ask(question)
-        assertEquals(YavoraPanel.Failed(question, "Твърде много въпроси наведнъж. Опитайте пак след минута."), c.state.panel)
+        assertEquals(YavoraPanel.Failed(question, YavoraAiReply.Reason.BUSY, "Твърде много въпроси наведнъж. Опитайте пак след минута."), c.state.panel)
         assertFalse(c.state.busy)
         ai.reply = site
         c.askBgGpt(question)
@@ -265,10 +265,10 @@ class YavoraControllerTest {
         ai.reply = YavoraAiReply.Failed(YavoraAiReply.Reason.OFFLINE, null)
         val c = controller(agreed = true)
         c.ask(question)
-        assertEquals(YavoraPanel.Failed(question, null), c.state.panel)
+        assertEquals(YavoraPanel.Failed(question, YavoraAiReply.Reason.OFFLINE, null), c.state.panel)
         ai.error = IOException("прекъснат поток")
         c.askBgGpt(question)
-        assertEquals(YavoraPanel.Failed(question, null), c.state.panel)
+        assertEquals(YavoraPanel.Failed(question, YavoraAiReply.Reason.OFFLINE, null), c.state.panel)
         assertNull(c.state.step)
     }
 
@@ -277,7 +277,7 @@ class YavoraControllerTest {
         val c = controller(agreed = true)
         c.ask(question)
         testScheduler.advanceTimeBy(YavoraController.REPLY_TIMEOUT_MS + 1)
-        assertEquals(YavoraPanel.Failed(question, null), c.state.panel)
+        assertEquals(YavoraPanel.Failed(question, YavoraAiReply.Reason.OFFLINE, null), c.state.panel)
         assertFalse(c.state.busy)
     }
 

@@ -1553,6 +1553,7 @@
     <string name="widget_preview_event_date">18 October, 18:00</string>
     <string name="widget_sign_in_hint">Sign in with your library card to see your due dates here.</string>
     <string name="widget_upcoming_events">Upcoming events</string>
+    <string name="yavora_ai_busy">BgGPT is busy right now. Please try again in a minute.</string>
     <string name="yavora_ai_contacts">Contacts and phone numbers</string>
     <string name="yavora_ai_not_found">I didn’t find a reliable answer to this question. It’s best to ask the community centre.</string>
     <string name="yavora_ai_not_found_article">I didn’t find a reliable answer to this question. You can look the topic up in Wikipedia:</string>
@@ -1562,6 +1563,7 @@
     <string name="yavora_ai_outdated">BgGPT now has new terms. Update the app to accept them.</string>
     <string name="yavora_ai_personal">Your question contains personal data (a phone number, e-mail or ID number). Nothing was sent — please write it without them.</string>
     <string name="yavora_ai_retry">Try again</string>
+    <string name="yavora_ai_server">BgGPT isn’t responding right now. Please try again shortly.</string>
     <string name="yavora_ai_sources">Where the answer comes from</string>
     <string name="yavora_ai_tag">Artificial intelligence · BgGPT 4</string>
     <string name="yavora_ai_wiki">There is no answer on our website. This is from Wikipedia:</string>
