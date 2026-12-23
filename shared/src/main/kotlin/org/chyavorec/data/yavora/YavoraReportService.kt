@@ -2,14 +2,51 @@ package org.chyavorec.data.yavora
 
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.put
 import okhttp3.OkHttpClient
+import org.chyavorec.data.yavora.YavoraHttp.Companion.flag
+import java.io.IOException
+import java.util.Locale
 
-/** Доклад за лош отговор през `<сайта>/api/javora/report` (в процес на писане; дотогава — недостъпен). */
+/**
+ * Доклад за лош отговор на BgGPT — [YavoraReports] описва договора. Той е ПРЕДЛОЖЕН: сайтът още няма
+ * `/api/javora/report` и днес всеки доклад се връща с [YavoraReportResult.UNAVAILABLE].
+ */
 class YavoraReportService(
-    private val client: OkHttpClient,
-    private val userAgent: String,
-    private val baseUrl: String,
-    private val io: CoroutineDispatcher = Dispatchers.IO,
+    client: OkHttpClient,
+    userAgent: String,
+    baseUrl: String,
+    io: CoroutineDispatcher = Dispatchers.IO,
 ) : YavoraReports {
-    override suspend fun send(report: YavoraReport): YavoraReportResult = YavoraReportResult.UNAVAILABLE
+    private val http = YavoraHttp(client, userAgent, io, TIMEOUT_SECONDS)
+    private val endpoint = baseUrl.trimEnd('/') + PATH
+
+    override suspend fun send(report: YavoraReport): YavoraReportResult {
+        val question = YavoraText.question(report.question)
+        val body = buildJsonObject {
+            put("reason", report.reason.name.lowercase(Locale.ROOT))
+            // Лични данни не напускат телефона и с доклада.
+            put("q", if (YavoraRules.isPersonal(question)) "" else question.take(YavoraRules.MAX_QUESTION))
+            put("answer", YavoraText.question(report.answer).take(MAX_ANSWER))
+            put("from", report.origin.name.lowercase(Locale.ROOT))
+        }
+        return try {
+            val accepted = http.post(endpoint, body, "application/json") { r ->
+                r.code == 200 && YavoraHttp.parse(YavoraHttp.bounded(r, MAX_REPLY_BYTES).readUtf8())?.flag("ok") == true
+            }
+            if (accepted) YavoraReportResult.SENT else YavoraReportResult.UNAVAILABLE
+        } catch (_: YavoraHttp.TooLargeException) {
+            YavoraReportResult.UNAVAILABLE
+        } catch (_: IOException) {
+            YavoraReportResult.OFFLINE
+        }
+    }
+
+    companion object {
+        const val PATH = "/api/javora/report"
+        private const val TIMEOUT_SECONDS = 20L
+        private const val MAX_REPLY_BYTES = 4L * 1024
+        private const val MAX_ANSWER = 4000
+    }
 }

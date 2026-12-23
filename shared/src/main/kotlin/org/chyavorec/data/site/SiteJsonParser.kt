@@ -143,6 +143,7 @@ class SiteJsonParser(private val baseUrl: String) {
                 url = abs(d.url) ?: d.url, excerpt = d.excerpt, text = d.text,
                 date = d.date ?: d.monthNum?.let { m -> d.day?.let { "--$m-$it" } },
                 category = d.category ?: d.badge, fileUrl = abs(d.fileUrl),
+                year = d.year.text()?.toIntOrNull()?.takeIf { it in MIN_YEAR..MAX_YEAR },
             )
         }.distinctBy { it.id }
 

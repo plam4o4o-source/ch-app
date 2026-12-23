@@ -92,6 +92,8 @@ data class SiteSearchDoc(
     val date: String? = null,
     val category: String? = null,
     val fileUrl: String? = null,
+    /** Годината на календара, от който е проявата (`type = "event"`, чиято [date] е „--12-06“); `null` — няма я или е от стар кеш. */
+    val year: Int? = null,
 )
 
 /** Православният празник за деня (от /api/calendar на сайта). */
