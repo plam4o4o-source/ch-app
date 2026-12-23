@@ -487,6 +487,7 @@ part_w39cl() {  # w39y (light, API 36 / 26) · w39z (dark + Claude switched on a
   helper_install
   anims 1; mark w30c; ime_init
   case $PART in w39z*) CFG39=claude-dark; OWN_DIR=yavora-claude-dark;; w39y_26) CFG39=claude-26; OWN_DIR="";; *) CFG39=claude-light; OWN_DIR=yavora-claude-light;; esac
+  [ "$SDK" -lt 33 ] && { dev_locale bg-BG || true; }  # run 7: API 26 without it — the app in English, no „Попитай ЯВОРА“
   [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
   case $PART in w39z*) dark yes; sleep 3;; esac
   sec "C1. Offer and the Claude consent (top, bottom, the box empty → error, nothing sent)"

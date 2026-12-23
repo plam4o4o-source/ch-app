@@ -19,4 +19,6 @@
 # run 6: the devstamp from c54f6d86 (DEV_REF) — the keyboard re-check (KeepEndWhenShorter) and the books wording
 # run 6 (51386373670): w39k_36x
 # run 7: the devstamp from bea13790 (DEV_REF) — ЯВОРА with Claude
-w39y_36x w39z_36x w39w_36x w39y_26
+# run 7 (51397445712): w39y_36x w39z_36x w39w_36x w39y_26
+# run 8: API 26 with the Bulgarian locale (run 7: the app in English, no „Попитай ЯВОРА“ in Още)
+w39y_26
