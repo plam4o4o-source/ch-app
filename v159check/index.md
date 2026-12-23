@@ -1,54 +1,5 @@
 # Check of ЯВОРА a5e22732 (wave39/integ) against release 1.2.58 (7cad1cec)
 
-## Results (all runs, 23 Dec 2026)
-
-Runs (runs.txt): 1 = 51344813341, 2 = 51353304900, 3 = 51362489603, 4 = 51371470483 (all ЯВОРА a5e22732), 5 = 51379965023
-(the devstamp from 93a15e5b, only `w39n_36x`). For every part, the summary below is from that part's latest run. Earlier runs had harness faults; each was fixed and only the affected part was run again.
-
-**Safety:** every part ends with „YAVORA SAFETY … BLOCKED at the network guard: 0 … YAVORA-LEAK lines in logcat: 0“.
-All ЯВОРА requests were answered inside the app; nothing reached `/api/javora` or `/api/javora/report`. Release builds were only cold-started (ЯВОРА never opened, no consent).
-
-| # | item | result |
-|---|---|---|
-| 1 | Phone 36, light and dark: entries (Начало leaf, search empty and with a query, Още); fresh install with an empty cache, question at once | PASS. ЯВОРА waited 5–6 s for the data and then answered with the working hours; „не открих нищо“ was not shown. The search row „Попитай ЯВОРА: „кога е Коледа““ opens ЯВОРА and gets an answer. |
-| 2 | 11 real questions, local answers | All answered. Odd: q4 „какво предстои“ (only a pointer to „Събития“, no list); q7 „а само наличните?“ (wording, see below); q11 (Levski's birth: related items are only matches on the chitalishte's name) |
-| 3 | Consent, auto, switch, withdrawal, terms | PASS (run 3). Empty box → „Отбележете, че приемате условията.“, POST 0. „Не, благодаря“ closes the panel, and the offer for that question goes away. Asking again → offer → tick → accept: POST +1. Auto-ask +1. Switch off → +0 and the offer is shown. Settings shows both rows; „Оттегли…“ → snackbar „Съгласието за BgGPT е оттеглено“ and the rows are gone; the next offer opens consent again with POST +0; re-accept +1. Terms: consent shown again; after re-accept with the server still on old terms → „BgGPT вече е с нови условия…“. POSTs stay at 13 for another 15 s, so there is no loop. |
-| 4 | Question with the phone number 0888 000 000 | PASS. Local answer = the centre's contacts; POST unchanged. Via „Попитай BgGPT“: „Във въпроса има лични данни (телефон, имейл или номер). Не е изпратено нищо — напишете го без тях.“, POST unchanged. |
-| 5 | Steps, diamonds, words; animator 0 | PASS (run 4). Търся… → BgGPT чете сайта… (glowing diamonds) → Пиша отговора… → answer at ~6.8 s. With animator 0 (after the app resumed), the diamonds are still and fully lit and the text appears at once. |
-| 6 | Rotation / leave / draft / „Нов разговор“ / Home / keyboard | PASS with one minor observation. After rotation, leave+return and Home+return, the answer is there and POST went up by exactly +1. The unfinished question survives rotation and leaving. „Нов разговор“ during a request clears the conversation (greeting, no question, no late answer). Keyboard: the field stays above the keyboard. However, the conversation is not kept scrolled to the end, so only the top of the last answer card shows above the field (w39m_36x/shots/y39/motion/keyboard-open.jpg). Rotation exactly mid-stream was not caught: the first landscape dump already had the answer. |
-| 7 | Report | PASS. ok → thanks; 404 → unavailable + „Изпрати с имейл“; offline → offline notice |
-| 8 | Airplane mode; API 26, tablet, font 2.0 | PASS. Offline (36 and 26): local answers work, no BgGPT offer, banner „Няма интернет връзка“. API 26: entries, answers and BgGPT once OK. Tablet: both orientations OK. Font 2.0 OK (the icon replaces the „Нов разговор“ label). |
-| 9 | Crashes / ANR / start / size | PASS. The app had 0 FATAL and 0 ANR in all parts of all runs; the one ANR, in w39n, is com.google.android.gms.persistent. Cold start (median of 10): installed 3138 → 2955 ms, speed-profile 2741 → 2677 ms, so no slowdown. APK 5,456,252 → 5,567,540 B (+108.7 KiB, +2.04 %; dex +81.8 KB, resources.arsc +29.4 KB) |
-| 10 | 93a15e5b: found:false + near (+ article) | PASS (run 5). The card shows „Не съм сигурен в отговора. Най-вероятно той е тук:“, the link „С хоро и песен във Водица · новина, 26 септември 2026 г. →“ and „Потърсете и в Уикипедия: Водица ↗“; there is no contacts link. Tapping the page link opens the app's own news article (MainActivity, real site page). Back returns to the conversation with the card kept. Light, dark and font 2.0 all look OK. |
-
-Local answers (run 1, the same in light and dark):
-- q1 Председател: Пламен Христов (Контакти) + „Питахте за друго? Попитай BgGPT“
-- q2 Клуб за народни танци: Ради Мирчев
-- q3 „този уикенд“: „…няма обявени прояви. Най-близките предстоящи:“ Коледа 18–23 ДЕК (днес), Нова година 21–23, … This is correct for 26–27 Dec.
-- q4 „какво предстои“: only „Културният календар … е на страницата „Събития““, with no list (ODD — q3 gives a list)
-- q5 Коледа 18–23 декември 2026 (днес)
-- q6 Детски книги: 104 заглавия, 462 екземпляра, 400 налични
-- q7 само наличните: „95 заглавия, 400 екземпляра, от тях 400 налични“ (the last part is redundant when only available copies are counted)
-- q8 news „С хоро и песен във Водица“, 26.09.2026 (right; given as „Най-близкото до въпроса…“)
-- q9 Работно време (Контакти)
-- q10 „Моля! Ако потрябва още нещо — питайте.“ + chips
-- q11 „Най-близкото…“: Името на читалището + the news „Дигитален клуб…“ and „Еньовден…“. These match only on the name „Васил Левски“ — noise. The BgGPT offer follows.
-
-Harness faults (fixed, not app problems):
-- run 1: „Попитай BgGPT“ was below the fold, so the consent / motion / short-pass AI steps were skipped.
-- run 1: the Settings withdrawal was tried after terms had already withdrawn consent.
-- run 2: „Нов разговор“ was tapped by content-desc, but at normal font it is a text button. The conversation was never cleared, so run 2's ready=false, new-conversation and motion results are invalid.
-- run 2: after decline the panel is gone (by design). The harness waited for an offer that only the greeting text mentioned.
-- run 3: animator 0 was set while ЯВОРA was in front; the app reads it on resume.
-- run 3: rot() waited past the answer.
-- Throughout: the answer extractor lists texts from the top when the question bubble has scrolled off (e.g. „Дигитален клуб…“ in the logs).
-
-Owner screenshots (full size, animation at rest):
-- light: w39l_36x/shots/owner/yavora-light/y01–y08 · w39a_36x/shots/owner/yavora-light/y08–y17 (run 3) · w39n_36x/shots/owner/yavora-light/y18-near
-- dark: w39d_36x/shots/owner/yavora-dark/y01–y08 · w39a_36x/shots/owner/yavora-dark/y08, y09, y11, y12, y13, y16 · w39n_36x/shots/owner/yavora-dark/y18-near
-- motion frames: w39m_36x/shots/owner/anim/ai-steps-{25,mid,75,end} and ai-steps-anim0-* (run 4)
-
-
 Emulator check of ЯВОРА (wave39/integ a5e22732 — the assistant, local answers + BgGPT through the site's
 `/api/javora`). Not a release candidate: the owner approves the screenshots first. Release builds (prodRelease, minified,
 throwaway key) are only used for the cold start against 1.2.58 and the APK size — ЯВОРА is never opened in them.
@@ -73,17 +24,21 @@ catalogue) is the real public site.
   `found:false` + `near` (С хоро и песен във Водица) + `article` (Водица); the card light / dark (owner y18-near), the page
   link → the app's own news screen → back to the conversation, font 2.0 light. The release builds of the cold start and
   the APK size stay a5e22732.
+- `w39k_36x` (run 6, devDebug of c54f6d86): Gboard, light — after a BgGPT answer the field is tapped (the end of the last
+  card, „Докладвай отговора“, must stay above the keyboard), hidden again, scrolled to the greeting + keyboard (no jump),
+  a second question sent with the keyboard open, „детски книги“ → „а само наличните?“ (no „от тях N налични“).
 
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 51379965023 @ 3839929). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 51386373670 @ 4db7547). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
 | w39a_36x | COMPLETE; part=w39a_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w39c_36x | COMPLETE; part=w39c_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w39d_36x | COMPLETE; part=w39d_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w39k_36x | COMPLETE; part=w39k_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w39l_36x | COMPLETE; part=w39l_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w39m_36x | COMPLETE; part=w39m_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w39n_36x | COMPLETE; part=w39n_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
@@ -93,10 +48,10 @@ debug/w30-check (runs in runs.txt, latest 51379965023 @ 3839929). google_apis x8
 
 ```
 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest)
-devDebug 1.2.59 93a15e5 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001900, w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
+devDebug 1.2.59 c54f6d8 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001900, w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest)
 app-base.apk 5456252 bytes
-app-devstamp.apk 32694323 bytes
+app-devstamp.apk 32694487 bytes
 app.apk 5567540 bytes
 helper.apk 25115 bytes
 ```
@@ -550,6 +505,105 @@ app pids seen: ['8340']
    skipped-frames events=1 max=33 total=33
 == Davey: 3
    davey events=3 max=908ms median=898ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w39k_36x
+
+```
+part w39k_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 7325 ms
+YFLAGS []: 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+## K0. A question, BgGPT answers to the end
+IME now: org.pc.helper/.Ime
+ANSWER k-local [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+K0 answered: POSTs 1; „Докладвай отговора“ VISIBLE (1909–1962, field top 2040); keyboard mInputShown=false
+## K1. Gboard: tap the field — the end of the last card stays above the keyboard
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+K1 keyboard open: mInputShown=true; IME com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; „Докладвай отговора“ VISIBLE (1215–1268, field top 1346); AI tag VISIBLE (561–598, field top 1346)
+## K2. Hide the keyboard — still at the end
+K2 keyboard hidden: mInputShown=false; „Докладвай отговора“ VISIBLE (1909–1962, field top 2040)
+## K3. Scrolled up to the greeting, open the keyboard — the list does not jump
+K3 greeting before [515 762 2040] after the keyboard [515 762 1346] (NOT MOVED); keyboard mInputShown=true
+## K4. A second question sent with Gboard open (typed with the test IME first: Gboard takes no Cyrillic by adb)
+IME now: org.pc.helper/.Ime
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+K4 before sending: mInputShown=true; field [text="работно време"]
+K4 after: keyboard mInputShown=false; question VISIBLE (1485–1534, field top 2040); answer „Понеделник – четвъртък“ VISIBLE (1670–1851, field top 2040); POSTs 1
+## K5. „детски книги“ then „а само наличните?“ — no „от тях N налични“ when all are available
+IME now: org.pc.helper/.Ime
+ANSWER k5a [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+IME now: org.pc.helper/.Ime
+ANSWER k5b [а само наличните?]: Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (95) | Източник: Електронен каталог
+K5 only available: [text="Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра."]; „от тях“ in it no
+YAVORA SAFETY kbd: requests answered inside the app: 2 (POST ask 1, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39k_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39k_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2870 мс, последен 2870 мс | Пълно показване: медиана 2870 мс, последно 2870 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2870 мс, последен 2870 мс" text="Пълно показване: медиана 2870 мс, последно 2870 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4339', '7485']): 243 in 54 groups
+      57  W/Codec2Client: query -- param skipped: index = #.
+      45  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      16  W/HWUI: Image decoding logging dropped!
+      15  E/MediaCodec: Media Quality Service not found.
+      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okio.Sink okhttp#.internal.cache.DiskLruCache$Edit
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@d#c
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object cv#.getValue()(r#-map-id
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of void okhttp#.OkHttpClient.<init>(okhttp#.OkHttpClient$Builder) took #.#ms (#.# bytecodes/s) (#
+       1  W/yavorec.app.dev: Verification of void androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.<clinit>() took #.#ms (#.# bytecod
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.widget.MyCardWidgetKt.loadMemberCard(android.content.Contex
+       1  W/yavorec.app.dev: Verification of void androidx.work.impl.utils.PackageManagerHelper.setComponentEnabled(android.content.pm.Pack
+       1  W/yavorec.app.dev: Verification of void androidx.room.TriggerBasedInvalidationTracker$createFlow$#.<init>(androidx.room.TriggerBa
+       1  W/yavorec.app.dev: Verification of kotlin.coroutines.Continuation[] kotlinx.coroutines.flow.SharedFlowSlot.freeLocked(kotlinx.cor
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda#.
+       1  W/yavorec.app.dev: Verification of long com.airbnb.lottie.compose.LottieAnimatable$DefaultImpls.getLastFrameNanos(com.airbnb.lott
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['7485']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=77 total=238
+== Davey: 16
+   davey events=16 max=1918ms median=929ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

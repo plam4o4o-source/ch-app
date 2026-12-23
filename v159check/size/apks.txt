@@ -1,7 +1,7 @@
 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest)
-devDebug 1.2.59 93a15e5 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001900, w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
+devDebug 1.2.59 c54f6d8 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2001900, w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest)
 app-base.apk 5456252 bytes
-app-devstamp.apk 32694323 bytes
+app-devstamp.apk 32694487 bytes
 app.apk 5567540 bytes
 helper.apk 25115 bytes

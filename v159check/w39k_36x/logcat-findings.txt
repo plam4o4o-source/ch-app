@@ -1,0 +1,38 @@
+app pids seen: ['7485']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=77 total=238
+   12-23 17:04:27.097  7485  7485 I Choreographer: Skipped 49 frames!  The application may be doing too much work on its main thread.
+   12-23 17:04:27.709  7485  7485 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-23 17:04:29.389  7485  7485 I Choreographer: Skipped 77 frames!  The application may be doing too much work on its main thread.
+   12-23 17:04:33.832  7485  7485 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-23 17:04:34.400  7485  7485 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+== Davey: 16
+   davey events=16 max=1918ms median=929ms
+   12-23 17:04:25.943  7485  7530 I HWUI    : Davey! duration=1039ms; Flags=1, FrameTimelineVsyncId=29045, IntendedVsync=417347261141, Vsync=417413927805, InputEventId=0, HandleInputStart=417428748919, AnimationStart=417428749571, PerformTrave
+   12-23 17:04:26.544  7485  7530 I HWUI    : Davey! duration=1014ms; Flags=0, FrameTimelineVsyncId=29292, IntendedVsync=418147261109, Vsync=418163927775, InputEventId=0, HandleInputStart=418173533362, AnimationStart=418173533632, PerformTrave
+   12-23 17:04:27.096  7485  7494 I HWUI    : Davey! duration=1290ms; Flags=0, FrameTimelineVsyncId=29328, IntendedVsync=418180594441, Vsync=418630594423, InputEventId=0, HandleInputStart=418641452672, AnimationStart=418641453283, PerformTrave
+   12-23 17:04:27.748  7485  7551 I HWUI    : Davey! duration=1058ms; Flags=0, FrameTimelineVsyncId=29561, IntendedVsync=418647261089, Vsync=418930594411, InputEventId=0, HandleInputStart=418931013525, AnimationStart=418931013736, PerformTrave
+   12-23 17:04:27.906  7485  7530 I HWUI    : Davey! duration=989ms; Flags=0, FrameTimelineVsyncId=29707, IntendedVsync=418947261077, Vsync=419763927711, InputEventId=0, HandleInputStart=419775644785, AnimationStart=419775645416, PerformTraver
+   12-23 17:04:29.400  7485  7544 I HWUI    : Davey! duration=880ms; Flags=0, FrameTimelineVsyncId=30267, IntendedVsync=420397261019, Vsync=420497261015, InputEventId=0, HandleInputStart=420503878836, AnimationStart=420503879317, PerformTraver
+   12-23 17:04:29.452  7485  7551 I HWUI    : Davey! duration=1374ms; Flags=0, FrameTimelineVsyncId=30331, IntendedVsync=420513927681, Vsync=420563927679, InputEventId=0, HandleInputStart=420577323903, AnimationStart=420577324234, PerformTrave
+   12-23 17:04:30.170  7485  7551 I HWUI    : Davey! duration=1918ms; Flags=0, FrameTimelineVsyncId=30468, IntendedVsync=420763927671, Vsync=422047260953, InputEventId=0, HandleInputStart=422062738126, AnimationStart=422062738577, PerformTrave
+   12-23 17:04:34.382  7485  7530 I HWUI    : Davey! duration=901ms; Flags=0, FrameTimelineVsyncId=31552, IntendedVsync=425763927471, Vsync=425763927471, InputEventId=0, HandleInputStart=425768884264, AnimationStart=425768884825, PerformTraver
+   12-23 17:04:34.716  7485  7530 I HWUI    : Davey! duration=957ms; Flags=0, FrameTimelineVsyncId=31560, IntendedVsync=425780594137, Vsync=426497260775, InputEventId=0, HandleInputStart=426506605005, AnimationStart=426506605867, PerformTraver
+   12-23 17:04:35.342  7485  7530 I HWUI    : Davey! duration=762ms; Flags=0, FrameTimelineVsyncId=31742, IntendedVsync=427147260749, Vsync=427480594069, InputEventId=0, HandleInputStart=427492152875, AnimationStart=427492153196, PerformTraver
+   12-23 17:04:37.245  7485  7544 I HWUI    : Davey! duration=716ms; Flags=0, FrameTimelineVsyncId=31971, IntendedVsync=429097260671, Vsync=429430593991, InputEventId=0, HandleInputStart=429440776709, AnimationStart=429440777430, PerformTraver
+== NativeLink: 1
+   12-23 17:04:38.098  7485  7621 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-23 16:59:17.318  4018  4018 I PERFCHECK: w30c
+   12-23 17:00:25.929  5106  5106 I PERFCHECK: section: W. First launch and warm-up
+   12-23 17:01:26.698  5727  5727 I PERFCHECK: section: K0. A question, BgGPT answers to the end
+   12-23 17:02:18.297  6532  6532 I PERFCHECK: section: K1. Gboard: tap the field — the end of the last card stays above the keyboard
+   12-23 17:02:28.711  6643  6643 I PERFCHECK: section: K2. Hide the keyboard — still at the end
+   12-23 17:02:35.192  6694  6694 I PERFCHECK: section: K3. Scrolled up to the greeting, open the keyboard — the list does not jump
+   12-23 17:02:54.809  6823  6823 I PERFCHECK: section: K4. A second question sent with Gboard open typed with the test IME first: Gboard takes no Cyrillic by adb
+   12-23 17:03:27.960  7056  7056 I PERFCHECK: section: K5. „детски книги“ then „а само наличните?“ — no „от тях N налични“ when all are available
+   12-23 17:04:17.319  7461  7461 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-23 17:04:22.261  7476  7476 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

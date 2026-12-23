@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4339', '7485']): 243 in 54 groups
+      57  W/Codec2Client: query -- param skipped: index = #.
+      45  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      16  W/HWUI: Image decoding logging dropped!
+      15  E/MediaCodec: Media Quality Service not found.
+      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okio.Sink okhttp#.internal.cache.DiskLruCache$Edit
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@d#c
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object cv#.getValue()(r#-map-id
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of void okhttp#.OkHttpClient.<init>(okhttp#.OkHttpClient$Builder) took #.#ms (#.# bytecodes/s) (#
+       1  W/yavorec.app.dev: Verification of void androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.<clinit>() took #.#ms (#.# bytecod
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.widget.MyCardWidgetKt.loadMemberCard(android.content.Contex
+       1  W/yavorec.app.dev: Verification of void androidx.work.impl.utils.PackageManagerHelper.setComponentEnabled(android.content.pm.Pack
+       1  W/yavorec.app.dev: Verification of void androidx.room.TriggerBasedInvalidationTracker$createFlow$#.<init>(androidx.room.TriggerBa
+       1  W/yavorec.app.dev: Verification of kotlin.coroutines.Continuation[] kotlinx.coroutines.flow.SharedFlowSlot.freeLocked(kotlinx.cor
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda#.
+       1  W/yavorec.app.dev: Verification of long com.airbnb.lottie.compose.LottieAnimatable$DefaultImpls.getLastFrameNanos(com.airbnb.lott
+       1  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cc#db#-#eb-#c#-#-#c#a#, generation=#)
+       1  W/yavorec.app.dev: Verification of androidx.compose.ui.Modifier androidx.compose.ui.layout.OnPlacedModifierKt.onPlaced(androidx.c
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.XmlTreeBuilder.initialiseParse(java.io.Reader, java.lang.String, org.jso
+       1  W/yavorec.app.dev: Verification of org.jsoup.nodes.Node org.jsoup.parser.HtmlTreeBuilder.createCharacterNode(org.jsoup.parser.Tok
+       1  W/yavorec.app.dev: Verification of java.lang.String org.jsoup.parser.CharacterReader.consumeToEnd() took #.#ms (#.# bytecodes/s) 
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TokeniserState.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TokeniserState.<init>(java.lang.String, int) took #.#ms (#.# bytecodes/s
+       1  W/yavorec.app.dev: Verification of java.util.stream.Stream org.jsoup.select.EvaluatorInternals.stream(org.jsoup.select.Evaluator,
+       1  W/yavorec.app.dev: Verification of boolean org.jsoup.parser.HtmlTreeBuilderState$#.process(org.jsoup.parser.Token, org.jsoup.pars

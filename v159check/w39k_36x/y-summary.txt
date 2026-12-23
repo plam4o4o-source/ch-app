@@ -1,0 +1,18 @@
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+IME now: org.pc.helper/.Ime
+ANSWER k-local [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 20
+K0 answered: POSTs 1; „Докладвай отговора“ VISIBLE (1909–1962, field top 2040); keyboard mInputShown=false
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+K1 keyboard open: mInputShown=true; IME com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; „Докладвай отговора“ VISIBLE (1215–1268, field top 1346); AI tag VISIBLE (561–598, field top 1346)
+K2 keyboard hidden: mInputShown=false; „Докладвай отговора“ VISIBLE (1909–1962, field top 2040)
+K3 greeting before [515 762 2040] after the keyboard [515 762 1346] (NOT MOVED); keyboard mInputShown=true
+IME now: org.pc.helper/.Ime
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+K4 before sending: mInputShown=true; field [text="работно време"]
+K4 after: keyboard mInputShown=false; question VISIBLE (1485–1534, field top 2040); answer „Понеделник – четвъртък“ VISIBLE (1670–1851, field top 2040); POSTs 1
+IME now: org.pc.helper/.Ime
+ANSWER k5a [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+IME now: org.pc.helper/.Ime
+ANSWER k5b [а само наличните?]: Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (95) | Източник: Електронен каталог
+K5 only available: [text="Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра."]; „от тях“ in it no
+YAVORA SAFETY kbd: requests answered inside the app: 2 (POST ask 1, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0

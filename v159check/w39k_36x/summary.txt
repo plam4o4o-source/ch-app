@@ -1,0 +1,94 @@
+part w39k_36x; APK: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.59 a5e2273 built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001900; update manifest: the real one (releases/latest) size 5567540 bytes
+installed:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2001900 minSdk=26 targetSdk=37  versionName=1.2.59-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 7325 ms
+YFLAGS []: 
+OPENED via more: title yes; text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; какво
+## K0. A question, BgGPT answers to the end
+IME now: org.pc.helper/.Ime
+ANSWER k-local [Кога е роден Васил Левски?]: Най-близкото до въпроса, което намерих на сайта: | Името на читалището | справка | Името „Васил Левски“ е избрано от самите основатели — след успеха на едноименната театрална пиеса, поставена от младежите на селото. | Дигитален клуб в Народно читалище „Васил Левски–1922“ | новина · 1 май 2026 г. | Цялата отговорност за съдържанието на документа се носи от НЧ „Васил Левски - 1922“ и при никакви обстоятелства не може да се приема, че този документ отразява официалното становище на… | Еньовден в НЧ „Васил Левски – 1922“ – с. Яворец | новина · 24 юни 2026 г. | С много настроение, усмивки и почит към българските традиции в НЧ „Васил Левски – 1922“ – с. Яворец отбелязахме един от най-магичните лет
+K0 answered: POSTs 1; „Докладвай отговора“ VISIBLE (1909–1962, field top 2040); keyboard mInputShown=false
+## K1. Gboard: tap the field — the end of the last card stays above the keyboard
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+K1 keyboard open: mInputShown=true; IME com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; „Докладвай отговора“ VISIBLE (1215–1268, field top 1346); AI tag VISIBLE (561–598, field top 1346)
+## K2. Hide the keyboard — still at the end
+K2 keyboard hidden: mInputShown=false; „Докладвай отговора“ VISIBLE (1909–1962, field top 2040)
+## K3. Scrolled up to the greeting, open the keyboard — the list does not jump
+K3 greeting before [515 762 2040] after the keyboard [515 762 1346] (NOT MOVED); keyboard mInputShown=true
+## K4. A second question sent with Gboard open (typed with the test IME first: Gboard takes no Cyrillic by adb)
+IME now: org.pc.helper/.Ime
+IME now: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+K4 before sending: mInputShown=true; field [text="работно време"]
+K4 after: keyboard mInputShown=false; question VISIBLE (1485–1534, field top 2040); answer „Понеделник – четвъртък“ VISIBLE (1670–1851, field top 2040); POSTs 1
+## K5. „детски книги“ then „а само наличните?“ — no „от тях N налични“ when all are available
+IME now: org.pc.helper/.Ime
+ANSWER k5a [детски книги]: Детски книги в каталога: 104 заглавия, 462 екземпляра, от тях 400 налични. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (104) | Източник: Електронен каталог
+IME now: org.pc.helper/.Ime
+ANSWER k5b [а само наличните?]: Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра. | Забравеният пролетта | Даниела Пенчева | налична  ·  2024 · книга · за деца | Пътят на пътя | Георги Георгиев | Студеният мечтите | Петър Йорданов | Сянката на реката | Димитър Ангелов | налична  ·  2022 · книга · за деца | Покажи всички (95) | Източник: Електронен каталог
+K5 only available: [text="Детски книги, само наличните в каталога: 95 заглавия, 400 екземпляра."]; „от тях“ in it no
+YAVORA SAFETY kbd: requests answered inside the app: 2 (POST ask 1, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w39k_36x (API 36, 1.2.59): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w39k_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.59 (2001900) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 2870 мс, последен 2870 мс | Пълно показване: медиана 2870 мс, последно 2870 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.59 (2001900)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 2870 мс, последен 2870 мс" text="Пълно показване: медиана 2870 мс, последно 2870 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4339', '7485']): 243 in 54 groups
+      57  W/Codec2Client: query -- param skipped: index = #.
+      45  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      16  W/HWUI: Image decoding logging dropped!
+      15  E/MediaCodec: Media Quality Service not found.
+      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okio.Sink okhttp#.internal.cache.DiskLruCache$Edit
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@d#c
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  W/g.chyavorec.app: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object cv#.getValue()(r#-map-id
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of void okhttp#.OkHttpClient.<init>(okhttp#.OkHttpClient$Builder) took #.#ms (#.# bytecodes/s) (#
+       1  W/yavorec.app.dev: Verification of void androidx.sqlite.db.framework.FrameworkSQLiteOpenHelper.<clinit>() took #.#ms (#.# bytecod
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.widget.MyCardWidgetKt.loadMemberCard(android.content.Contex
+       1  W/yavorec.app.dev: Verification of void androidx.work.impl.utils.PackageManagerHelper.setComponentEnabled(android.content.pm.Pack
+       1  W/yavorec.app.dev: Verification of void androidx.room.TriggerBasedInvalidationTracker$createFlow$#.<init>(androidx.room.TriggerBa
+       1  W/yavorec.app.dev: Verification of kotlin.coroutines.Continuation[] kotlinx.coroutines.flow.SharedFlowSlot.freeLocked(kotlinx.cor
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.compose.animation.core.SuspendAnimationKt$$ExternalSyntheticLambda#.
+       1  W/yavorec.app.dev: Verification of long com.airbnb.lottie.compose.LottieAnimatable$DefaultImpls.getLastFrameNanos(com.airbnb.lott
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['7485']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=77 total=238
+== Davey: 16
+   davey events=16 max=1918ms median=929ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
