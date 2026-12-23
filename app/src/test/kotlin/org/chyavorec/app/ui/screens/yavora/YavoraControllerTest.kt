@@ -11,7 +11,9 @@ import org.chyavorec.data.site.QuickAnswer
 import org.chyavorec.data.yavora.YavoraAiOffer
 import org.chyavorec.data.yavora.YavoraAiReply
 import org.chyavorec.data.yavora.YavoraLocalAnswer
+import org.chyavorec.data.yavora.YavoraEngine
 import org.chyavorec.data.yavora.YavoraOrigin
+import org.chyavorec.data.yavora.YavoraReady
 import org.chyavorec.data.yavora.YavoraReport
 import org.chyavorec.data.yavora.YavoraReportReason
 import org.chyavorec.data.yavora.YavoraReportResult
@@ -95,7 +97,7 @@ class YavoraControllerTest {
         val c = controller()
         c.ask(question)
         assertEquals(YavoraPanel.Offer(question, small = false), c.state.panel)
-        c.askBgGpt(question)
+        c.askModel(question)
         assertEquals(question, assertIs<YavoraPanel.Consent>(c.state.panel).question)
         assertTrue(ai.sent.isEmpty())
         c.accept(question)
@@ -108,11 +110,101 @@ class YavoraControllerTest {
     @Test fun declinedConsentSendsNothing() = runTest {
         val c = controller()
         c.ask(question)
-        c.askBgGpt(question)
+        c.askModel(question)
         c.decline()
         assertNull(c.state.panel)
         assertNull(consent.state.value.terms)
         assertTrue(ai.sent.isEmpty())
+    }
+
+    // ── Claude ────────────────────────────────────────────────────────────
+
+    @Test fun claudeHasItsOwnConsent() = runTest {
+        ai.claude = true
+        ai.reply = site.copy(engine = YavoraEngine.CLAUDE)
+        val c = controller()
+        c.ask(question)
+        c.askModel(question)
+        val panel = assertIs<YavoraPanel.Consent>(c.state.panel)
+        assertEquals(listOf(YavoraEngine.CLAUDE, true, false), listOf(panel.engine, panel.canPickBgGpt, panel.picked))
+        assertTrue(ai.sent.isEmpty())
+        c.accept(question)
+        assertEquals(YavoraConsent(terms = YavoraRules.TERMS_CLAUDE), consent.state.value)
+        assertEquals(YavoraEngine.CLAUDE, ai.sent.single().engine)
+        assertEquals(YavoraEngine.CLAUDE, assertIs<YavoraMessage.Ai>(c.last).engine)
+        // И следващият въпрос отива сам при него.
+        c.ask("Кога е следващата репетиция?")
+        assertEquals(listOf(YavoraEngine.CLAUDE, YavoraEngine.CLAUDE), ai.sent.map { it.engine })
+    }
+
+    /** 14–17 години или нежелание за Claude: пита се само BgGPT, със собственото му съгласие. */
+    @Test fun onlyBgGptIsRememberedAfterItsConsent() = runTest {
+        ai.claude = true
+        ai.reply = site
+        val c = controller()
+        c.ask(question)
+        c.askModel(question)
+        c.pickBgGpt()
+        val panel = assertIs<YavoraPanel.Consent>(c.state.panel)
+        assertEquals(listOf(YavoraEngine.BGGPT, false, true), listOf(panel.engine, panel.canPickBgGpt, panel.picked))
+        assertEquals(YavoraConsent(), consent.state.value)
+        assertTrue(ai.sent.isEmpty())
+        c.accept(question)
+        assertEquals(YavoraConsent(terms = YavoraRules.TERMS, onlyBgGpt = true), consent.state.value)
+        c.ask("Кога е следващата репетиция?")
+        assertEquals(listOf(YavoraEngine.BGGPT, YavoraEngine.BGGPT), ai.sent.map { it.engine })
+        // Оттеглянето връща избора.
+        c.withdrawConsent()
+        c.askModel(question)
+        assertEquals(YavoraEngine.CLAUDE, assertIs<YavoraPanel.Consent>(c.state.panel).engine)
+    }
+
+    @Test fun consentForBgGptIsNotConsentForClaude() = runTest {
+        ai.claude = true
+        val c = controller(agreed = true)
+        c.ask(question)
+        assertIs<YavoraPanel.Offer>(c.state.panel)
+        assertTrue(ai.sent.isEmpty(), "сменен изкуствен интелект не се пита сам")
+        c.askModel(question)
+        assertEquals(YavoraEngine.CLAUDE, assertIs<YavoraPanel.Consent>(c.state.panel).engine)
+    }
+
+    @Test fun consentForClaudeCoversTheReserve() = runTest {
+        ai.reply = site
+        val c = controller()
+        consent.state.value = YavoraConsent(terms = YavoraRules.TERMS_CLAUDE)
+        c.ask(question)
+        assertEquals(YavoraEngine.BGGPT, ai.sent.single().engine)
+    }
+
+    @Test fun withoutBgGptThereIsNoOtherChoice() = runTest {
+        ai.claude = true
+        val c = controller(ready = false)
+        assertTrue(c.state.ready)
+        c.ask(question)
+        c.askModel(question)
+        assertFalse(assertIs<YavoraPanel.Consent>(c.state.panel).canPickBgGpt)
+    }
+
+    @Test fun claudeTakesLongerQuestions() = runTest {
+        ai.claude = true
+        val c = controller()
+        consent.state.value = YavoraConsent(terms = YavoraRules.TERMS_CLAUDE)
+        c.ask("а".repeat(YavoraRules.MAX_QUESTION + 1))
+        assertEquals(1, ai.sent.size)
+        c.ask("а".repeat(YavoraRules.MAX_QUESTION_CLAUDE + 1))
+        assertEquals(1, ai.sent.size)
+        assertNull(c.state.panel)
+    }
+
+    @Test fun theReportNamesWhoAnswered() = runTest {
+        ai.claude = true
+        ai.reply = site.copy(engine = YavoraEngine.CLAUDE)
+        val c = controller()
+        consent.state.value = YavoraConsent(terms = YavoraRules.TERMS_CLAUDE)
+        c.ask(question)
+        c.report(c.last.id, YavoraReportReason.WRONG)
+        assertEquals(YavoraEngine.CLAUDE, reports.sent.single().engine)
     }
 
     @Test fun oldTermsAreAskedAgain() = runTest {
@@ -120,7 +212,7 @@ class YavoraControllerTest {
         consent.state.value = YavoraConsent(terms = "2026-12-w")
         c.ask(question)
         assertIs<YavoraPanel.Offer>(c.state.panel)
-        c.askBgGpt(question)
+        c.askModel(question)
         assertIs<YavoraPanel.Consent>(c.state.panel)
         assertTrue(ai.sent.isEmpty())
     }
@@ -137,7 +229,7 @@ class YavoraControllerTest {
         assertEquals(YavoraPanel.Outdated, c.state.panel)
         assertNull(consent.state.value.terms)
         assertEquals(2, ai.sent.size)
-        c.askBgGpt(question)
+        c.askModel(question)
         assertTrue(assertIs<YavoraPanel.Consent>(c.state.panel).id != first.id, "отметката започва наново")
     }
 
@@ -175,7 +267,7 @@ class YavoraControllerTest {
         c.ask(question)
         assertEquals(YavoraPanel.Offer(question, small = false), c.state.panel)
         assertTrue(ai.sent.isEmpty())
-        c.askBgGpt(question)
+        c.askModel(question)
         assertEquals(1, ai.sent.size)
         c.setAuto(true)
         c.ask("А кога е създадена групата?")
@@ -213,7 +305,7 @@ class YavoraControllerTest {
         c.ask(personal)
         assertTrue(ai.sent.isEmpty())
         assertIs<YavoraPanel.Offer>(c.state.panel)
-        c.askBgGpt(personal)
+        c.askModel(personal)
         assertEquals(YavoraPanel.Personal, c.state.panel)
         c.accept(personal)
         assertEquals(YavoraPanel.Personal, c.state.panel)
@@ -256,7 +348,7 @@ class YavoraControllerTest {
         assertEquals(YavoraPanel.Failed(question, YavoraAiReply.Reason.BUSY, "Твърде много въпроси наведнъж. Опитайте пак след минута."), c.state.panel)
         assertFalse(c.state.busy)
         ai.reply = site
-        c.askBgGpt(question)
+        c.askModel(question)
         assertIs<YavoraMessage.Ai>(c.last)
         assertNull(c.state.panel)
     }
@@ -267,7 +359,7 @@ class YavoraControllerTest {
         c.ask(question)
         assertEquals(YavoraPanel.Failed(question, YavoraAiReply.Reason.OFFLINE, null), c.state.panel)
         ai.error = IOException("прекъснат поток")
-        c.askBgGpt(question)
+        c.askModel(question)
         assertEquals(YavoraPanel.Failed(question, YavoraAiReply.Reason.OFFLINE, null), c.state.panel)
         assertNull(c.state.step)
     }
@@ -309,12 +401,12 @@ class YavoraControllerTest {
         val lateStep = ai.step!!
         c.draft = "недописано"
         c.reset()
-        assertEquals(YavoraUi(ready = true), c.state)
+        assertEquals(YavoraUi(available = YavoraReady(bggpt = true)), c.state)
         assertEquals("", c.draft)
         assertEquals(1, brain.forgotten)
         ai.release()
         lateStep(YavoraStep.WRITE)
-        assertEquals(YavoraUi(ready = true), c.state)
+        assertEquals(YavoraUi(available = YavoraReady(bggpt = true)), c.state)
         // Новият разговор не носи нищо от стария.
         c.ask("Нов въпрос за клуба")
         assertEquals(emptyList(), ai.sent.last().previous)

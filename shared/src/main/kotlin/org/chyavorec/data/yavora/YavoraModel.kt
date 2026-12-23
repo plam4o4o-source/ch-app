@@ -4,22 +4,46 @@ import org.chyavorec.data.site.QuickAnswer
 import org.chyavorec.domain.model.CatalogBook
 import org.chyavorec.domain.model.Event
 
-/** Стъпките, които сървърът съобщава, докато BgGPT отговаря (редовете на потока). */
-enum class YavoraStep { SITE, WIKI, WRITE }
+/** Стъпките, които сървърът съобщава, докато изкуственият интелект отговаря (редовете на потока). [DEEP] и [WEB] са само при Claude. */
+enum class YavoraStep { SITE, DEEP, WIKI, WEB, WRITE }
 
-/** Откъде е отговорът на BgGPT: от нашия сайт или от българската Уикипедия. */
-enum class YavoraOrigin { SITE, WIKI }
+/** Откъде е отговорът: от нашия сайт, от българската Уикипедия или от страница в интернет (само при Claude). */
+enum class YavoraOrigin { SITE, WIKI, WEB }
 
-/** Източник под отговор: [url] е пълен адрес (на сайта или на bg.wikipedia.org), [kind] — „новина“, „страница“…, [date] — с думи или празно. */
+/** Кой изкуствен интелект отговаря. И двата са зад същия адрес на сайта; кой — решават приетите условия. */
+enum class YavoraEngine(
+    /** Версията на условията, с която се пита той — същата като в `api/javora.js`. */
+    val terms: String,
+    /** Най-дългият въпрос, който сървърът приема при тези условия. */
+    val maxQuestion: Int,
+) {
+    /** BgGPT 4 на INSAIT — за лица на поне 14 години. */
+    BGGPT(YavoraRules.TERMS, YavoraRules.MAX_QUESTION),
+
+    /** Claude на Anthropic, с BgGPT като резерва — за лица на поне 18 години. */
+    CLAUDE(YavoraRules.TERMS_CLAUDE, YavoraRules.MAX_QUESTION_CLAUDE),
+}
+
+/** Кои са включени на сървъра (`GET /api/javora`); без връзка — никой. */
+data class YavoraReady(val bggpt: Boolean = false, val claude: Boolean = false) {
+    val any: Boolean get() = bggpt || claude
+}
+
+/** Източник под отговор: [url] е пълен адрес (на сайта, на bg.wikipedia.org или на страница в интернет), [kind] — „новина“, „страница“, името на сайта…, [date] — с думи или празно. */
 data class YavoraSource(val title: String, val url: String, val kind: String = "", val date: String = "")
 
 /** Какво върна сървърът на читалището за въпрос към BgGPT (`/api/javora`). */
 sealed interface YavoraAiReply {
-    /** Проверен отговор; [answer] е обикновен текст — никога не се тълкува като HTML или Markdown. */
-    data class Found(val answer: String, val origin: YavoraOrigin, val sources: List<YavoraSource>) : YavoraAiReply
+    /** Проверен отговор; [answer] е обикновен текст (абзаците са с празен ред) — никога не се тълкува като HTML или Markdown. [engine] — кой наистина е отговорил. */
+    data class Found(
+        val answer: String,
+        val origin: YavoraOrigin,
+        val sources: List<YavoraSource>,
+        val engine: YavoraEngine = YavoraEngine.BGGPT,
+    ) : YavoraAiReply
 
     /** Няма сигурен отговор; [article] — тема за търсене в Уикипедия (ако има), [near] — най-близката страница от сайта, когато изпъква. */
-    data class NotFound(val article: String?, val near: YavoraSource? = null) : YavoraAiReply
+    data class NotFound(val article: String?, val near: YavoraSource? = null, val engine: YavoraEngine = YavoraEngine.BGGPT) : YavoraAiReply
 
     /** [message] — готовият текст на сървъра (на български); null — няма връзка или прекъснат поток. */
     data class Failed(val reason: Reason, val message: String?) : YavoraAiReply
@@ -127,15 +151,18 @@ data class YavoraBookFilter(
 )
 
 /**
- * BgGPT през сървъра на читалището. Приложението не знае никакъв ключ и не говори направо с модела.
+ * BgGPT и Claude през сървъра на читалището. Приложението не знае никакъв ключ и не говори направо с моделите.
  * Истинската реализация е [YavoraAiService]; тестовете ползват фалшива.
  */
 interface YavoraAi {
-    /** Включен ли е BgGPT на сървъра; без връзка — `false`. */
-    suspend fun ready(): Boolean
+    /** Кой е включен на сървъра; без връзка — никой. */
+    suspend fun ready(): YavoraReady
 
-    /** [previous] — до два предишни въпроса; личните отпадат. [onStep] — стъпките, докато отговорът се пише. */
-    suspend fun ask(question: String, previous: List<String>, onStep: (YavoraStep) -> Unit = {}): YavoraAiReply
+    /**
+     * [engine] — според приетите от човека условия ([YavoraEngine.terms]). [previous] — до два предишни въпроса;
+     * личните отпадат. [onStep] — стъпките, докато отговорът се пише.
+     */
+    suspend fun ask(question: String, previous: List<String>, engine: YavoraEngine, onStep: (YavoraStep) -> Unit = {}): YavoraAiReply
 }
 
 /** ЯВОРА: отговаря от данните на сайта и каталога. Помни последното търсене за „а само наличните?“. */
@@ -150,7 +177,13 @@ interface YavoraBrain {
 enum class YavoraReportReason { WRONG, OFFENSIVE, OTHER }
 
 /** Доклад за лош отговор на изкуствения интелект — праща се само когато читателят сам го поиска. */
-data class YavoraReport(val reason: YavoraReportReason, val question: String, val answer: String, val origin: YavoraOrigin)
+data class YavoraReport(
+    val reason: YavoraReportReason,
+    val question: String,
+    val answer: String,
+    val origin: YavoraOrigin,
+    val engine: YavoraEngine = YavoraEngine.BGGPT,
+)
 
 /** Какво стана с доклада: приет, сървърът (още) не приема доклади или няма връзка. */
 enum class YavoraReportResult { SENT, UNAVAILABLE, OFFLINE }
@@ -160,7 +193,7 @@ enum class YavoraReportResult { SENT, UNAVAILABLE, OFFLINE }
  *
  * ПРЕДЛОЖЕН договор — сървърът на сайта още го няма (днес връща 404 → [YavoraReportResult.UNAVAILABLE]):
  * `POST <сайта>/api/javora/report` със заглавие `X-Yavora-App: 1` и JSON тяло
- * `{"reason": "wrong|offensive|other", "q": …, "answer": …, "from": "site|wiki"}` → 200 `{"ok": true}`.
+ * `{"reason": "wrong|offensive|other", "q": …, "answer": …, "from": "site|wiki|web", "engine": "bggpt|claude"}` → 200 `{"ok": true}`.
  * Въпрос с лични данни ([YavoraRules.isPersonal]) не се изпраща — `q` тогава е празен.
  * Истинската реализация е [YavoraReportService]; тестовете ползват фалшива.
  */
@@ -169,11 +202,15 @@ interface YavoraReports {
 }
 
 object YavoraRules {
-    /** Версията на условията, която приложението е показало (същата като на сървъра). */
+    /** Версията на условията за BgGPT, която приложението е показало (същата като `TERMS` на сървъра). */
     const val TERMS = "2026-12-a"
+
+    /** Условията за Claude с BgGPT като резерва (`TERMS_CLAUDE` на сървъра); важат и само за BgGPT. */
+    const val TERMS_CLAUDE = "2026-12-c"
     const val TERMS_URL = "https://bggpt.ai/terms"
     const val MIN_QUESTION = 3
     const val MAX_QUESTION = 300
+    const val MAX_QUESTION_CLAUDE = 600
     const val MAX_PREVIOUS = 2
 
     private val EMAIL = Regex("[^\\s@]+@[^\\s@]+\\.[^\\s@]+")

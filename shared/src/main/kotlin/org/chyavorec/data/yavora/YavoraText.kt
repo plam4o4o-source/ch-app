@@ -30,6 +30,9 @@ internal object YavoraText {
     /** Въпросът, както го чисти сървърът: без управляващи знаци и излишни интервали. */
     fun question(text: String): String = collapse(text, controls = true)
 
+    /** Отговорът: всеки ред е изчистен като [question], а абзаците остават разделени с празен ред. */
+    fun paragraphs(text: String): String = text.split('\n', '\r').map(::question).filter { it.isNotEmpty() }.joinToString("\n\n")
+
     /** Броят на думите в изчистен текст (`split(/\s+/).length`). */
     fun wordCount(clean: String): Int = if (clean.isEmpty()) 0 else clean.count { it == ' ' } + 1
 }

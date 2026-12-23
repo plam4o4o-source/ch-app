@@ -176,6 +176,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         val memberDuesReminded = stringPreferencesKey("member_dues_reminded")
         val yavoraTerms = stringPreferencesKey("yavora_terms")
         val yavoraAuto = booleanPreferencesKey("yavora_auto")
+        val yavoraOnlyBgGpt = booleanPreferencesKey("yavora_only_bggpt")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -205,15 +206,17 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
             digestSections = p[Keys.digestSections].orEmpty(),
             tomorrowReminder = p[Keys.tomorrowReminder] ?: false,
             notifyMemberDues = p[Keys.notifyMemberDues] ?: true,
-            yavora = YavoraConsent(terms = p[Keys.yavoraTerms], auto = p[Keys.yavoraAuto] ?: true),
+            yavora = YavoraConsent(terms = p[Keys.yavoraTerms], auto = p[Keys.yavoraAuto] ?: true, onlyBgGpt = p[Keys.yavoraOnlyBgGpt] ?: false),
         )
     }
 
     suspend fun current(): AppSettings = settings.first()
 
     override val yavoraConsent: Flow<YavoraConsent> = settings.map { it.yavora }.distinctUntilChanged()
-    override suspend fun acceptYavoraTerms(terms: String) { context.dataStore.edit { it[Keys.yavoraTerms] = terms } }
-    override suspend fun withdrawYavoraTerms() { context.dataStore.edit { it.remove(Keys.yavoraTerms) } }
+    override suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean) {
+        context.dataStore.edit { it[Keys.yavoraTerms] = terms; it[Keys.yavoraOnlyBgGpt] = onlyBgGpt }
+    }
+    override suspend fun withdrawYavoraTerms() { context.dataStore.edit { it.remove(Keys.yavoraTerms); it.remove(Keys.yavoraOnlyBgGpt) } }
     override suspend fun setYavoraAuto(on: Boolean) { context.dataStore.edit { it[Keys.yavoraAuto] = on } }
 
     suspend fun setOnboardingDone() = context.dataStore.edit { it[Keys.onboarding] = true }

@@ -19,8 +19,8 @@ import org.chyavorec.data.yavora.YavoraHttp.Companion.text
 import java.io.IOException
 
 /**
- * BgGPT през `<сайта>/api/javora` — договорът е описан в началото на `api/javora.js` на сайта:
- * `GET` → `{ready}`; `POST {q, terms, prev, stream: true}` → редове JSON (NDJSON): `{step}` … и последен
+ * BgGPT и Claude през `<сайта>/api/javora` — договорът е описан в началото на `api/javora.js` на сайта:
+ * `GET` → `{ready, claude?}`; `POST {q, terms, prev, stream: true}` → редове JSON (NDJSON): `{step}` … и последен
  * `{done: true, …отговорът}` или `{done: true, status, error}`. Приема се и един JSON без поток.
  *
  * Ключ няма: той е само на сървъра. Заглавието `X-Yavora-App: 1` замества липсващия Origin.
@@ -36,26 +36,27 @@ class YavoraAiService(
     private val checking = YavoraHttp(client, userAgent, io, READY_TIMEOUT_SECONDS)
     private val endpoint = baseUrl.trimEnd('/') + PATH
 
-    override suspend fun ready(): Boolean = try {
+    override suspend fun ready(): YavoraReady = try {
         checking.get(endpoint) { r ->
-            r.code == 200 && YavoraHttp.parse(YavoraHttp.bounded(r, MAX_READY_BYTES).readUtf8())?.flag("ready") == true
+            val o = if (r.code == 200) YavoraHttp.parse(YavoraHttp.bounded(r, MAX_READY_BYTES).readUtf8()) else null
+            YavoraReady(bggpt = o?.flag("ready") == true, claude = o?.flag("claude") == true)
         }
     } catch (_: IOException) {
-        false
+        YavoraReady()
     }
 
     /** [onStep] се вика в нишката на мрежата, в реда на стъпките, преди да се върне отговорът. */
-    override suspend fun ask(question: String, previous: List<String>, onStep: (YavoraStep) -> Unit): YavoraAiReply {
+    override suspend fun ask(question: String, previous: List<String>, engine: YavoraEngine, onStep: (YavoraStep) -> Unit): YavoraAiReply {
         val q = YavoraText.question(question)
         if (YavoraRules.isPersonal(q)) return failed(YavoraAiReply.Reason.PERSONAL)
         // Същите проверки и текстове като на сървъра — невалидното не тръгва.
         if (q.length < YavoraRules.MIN_QUESTION) return failed(YavoraAiReply.Reason.SERVER, "Напишете въпроса си.")
-        if (q.length > YavoraRules.MAX_QUESTION) {
-            return failed(YavoraAiReply.Reason.SERVER, "Въпросът е твърде дълъг — до ${YavoraRules.MAX_QUESTION} знака.")
+        if (q.length > engine.maxQuestion) {
+            return failed(YavoraAiReply.Reason.SERVER, "Въпросът е твърде дълъг — до ${engine.maxQuestion} знака.")
         }
         val job = currentCoroutineContext().job
         return try {
-            asking.post(endpoint, body(q, previous), "application/x-ndjson, application/json") { r ->
+            asking.post(endpoint, body(q, previous, engine), "application/x-ndjson, application/json") { r ->
                 read(r) { step -> if (job.isActive) onStep(step) }
             }
         } catch (_: YavoraHttp.TooLargeException) {
@@ -65,9 +66,9 @@ class YavoraAiService(
         }
     }
 
-    private fun body(q: String, previous: List<String>): JsonObject = buildJsonObject {
+    private fun body(q: String, previous: List<String>, engine: YavoraEngine): JsonObject = buildJsonObject {
         put("q", q)
-        put("terms", YavoraRules.TERMS)
+        put("terms", engine.terms)
         putJsonArray("prev") { previousToSend(q, previous).forEach { add(JsonPrimitive(it)) } }
         put("stream", true)
     }
@@ -102,26 +103,35 @@ class YavoraAiService(
             !found -> YavoraAiReply.NotFound(
                 article = o.text("article")?.let(YavoraText::question)?.take(MAX_ARTICLE)?.ifEmpty { null },
                 near = (o["near"] as? JsonObject)?.let { source(it, YavoraOrigin.SITE) },
+                engine = engine(o),
             )
             else -> found(o)
         }
     }
 
     private fun found(o: JsonObject): YavoraAiReply {
-        val answer = YavoraText.question(o.text("answer").orEmpty()).take(MAX_ANSWER)
+        val answer = YavoraText.paragraphs(o.text("answer").orEmpty()).take(MAX_ANSWER)
         if (answer.isEmpty()) return failed(YavoraAiReply.Reason.SERVER)
-        val origin = if (o.text("from") == "wiki") YavoraOrigin.WIKI else YavoraOrigin.SITE
+        val origin = when (o.text("from")) {
+            "wiki" -> YavoraOrigin.WIKI
+            "web" -> YavoraOrigin.WEB
+            else -> YavoraOrigin.SITE
+        }
         val sources = (o["sources"] as? JsonArray).orEmpty().mapNotNull { source(it as? JsonObject ?: return@mapNotNull null, origin) }
-        return YavoraAiReply.Found(answer, origin, sources.distinctBy { it.url }.take(MAX_SOURCES))
+        return YavoraAiReply.Found(answer, origin, sources.distinctBy { it.url }.take(MAX_SOURCES), engine(o))
     }
 
-    /** Източник само от сайта (относителен път) или от статия в bg.wikipedia.org; друг адрес отпада. */
+    /** Кой е отговорил: при питане към Claude може да е и резервата. Сървър без полето е само с BgGPT. */
+    private fun engine(o: JsonObject) = if (o.text("engine") == "claude") YavoraEngine.CLAUDE else YavoraEngine.BGGPT
+
+    /** Източник от сайта (относителен път), от статия в bg.wikipedia.org или — при [YavoraOrigin.WEB] — страница с https; друг адрес отпада. */
     private fun source(o: JsonObject, origin: YavoraOrigin): YavoraSource? {
         fun field(key: String) = YavoraText.question(o.text(key).orEmpty()).take(MAX_FIELD)
         val raw = o.text("url") ?: return null
         val url = when (origin) {
             YavoraOrigin.SITE -> siteUrl(raw)
             YavoraOrigin.WIKI -> raw.takeIf(::isWikiArticle)
+            YavoraOrigin.WEB -> raw.takeIf { TrustedLinks.parse(it)?.scheme == "https" }
         } ?: return null
         val title = field("title").ifEmpty { return null }
         return YavoraSource(title, url, field("kind"), field("date"))
@@ -156,6 +166,9 @@ class YavoraAiService(
         private const val MAX_FIELD = 200
         private const val MAX_SOURCES = 5
         private const val WIKI = "https://bg.wikipedia.org/wiki/"
-        private val STEPS = mapOf("site" to YavoraStep.SITE, "wiki" to YavoraStep.WIKI, "write" to YavoraStep.WRITE)
+        private val STEPS = mapOf(
+            "site" to YavoraStep.SITE, "deep" to YavoraStep.DEEP, "wiki" to YavoraStep.WIKI,
+            "web" to YavoraStep.WEB, "write" to YavoraStep.WRITE,
+        )
     }
 }

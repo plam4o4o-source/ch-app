@@ -92,12 +92,12 @@ import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.util.Formatters
-import org.chyavorec.data.yavora.YavoraRules
+import org.chyavorec.data.yavora.YavoraEngine
 import java.time.LocalDate
 
 /**
  * Разговорът с ЯВОРА. Състоянието му е в [YavoraController] (в приложението, не тук) — затова оцелява при
- * завъртане и смяна на екрана. BgGPT се споменава само ако е включен на сървъра и има връзка.
+ * завъртане и смяна на екрана. Claude и BgGPT се споменават само ако са включени на сървъра и има връзка.
  */
 @Composable
 fun YavoraScreen(onBack: () -> Unit, navigate: (String) -> Unit, openLink: (String) -> Unit, openExternal: (String) -> Unit) {
@@ -106,7 +106,7 @@ fun YavoraScreen(onBack: () -> Unit, navigate: (String) -> Unit, openLink: (Stri
     val ui by controller.ui.collectAsStateWithLifecycle()
     val consent by c.settings.yavoraConsent.collectAsStateWithLifecycle(initialValue = YavoraConsent())
     val online by c.connectivity.online.collectAsStateWithLifecycle(initialValue = true)
-    // При отваряне и при върната връзка — включен ли е BgGPT.
+    // При отваряне и при върната връзка — кой е включен.
     LaunchedEffect(controller, online) { if (online) controller.checkReady() else controller.offline() }
     val go by rememberUpdatedState(navigate)
     LaunchedEffect(ui.openSearch) {
@@ -149,7 +149,7 @@ private fun rowsOf(ui: YavoraUi): List<YavoraRow> = buildList {
     if (ui.busy) add(YavoraRow.Thinking)
     val hints = YavoraSamples.of(ui)
     if (hints.isNotEmpty()) add(YavoraRow.Hints(hints, ui.messages.lastOrNull()?.id ?: 0L))
-    // Предложението за BgGPT се появява и по-късно — щом се разбере, че е включен.
+    // Предложението се появява и по-късно — щом се разбере, че е включен.
     ui.panel?.takeIf { ui.ready || it !is YavoraPanel.Offer }?.let { add(YavoraRow.Panel(it)) }
 }
 
@@ -169,6 +169,8 @@ internal fun YavoraContent(
     LaunchedEffect(field) { snapshotFlow { field.text.toString() }.collect { controller.draft = it } }
     DisposableEffect(field) { onDispose { controller.draft = field.text.toString() } }
     val keyboard = LocalSoftwareKeyboardController.current
+    // Кого пита този човек — според включеното на сървъра и приетото от него.
+    val engine = consent.engine(ui.available.claude)
     fun send() {
         if (controller.ask(field.text.toString())) {
             field.clearText()
@@ -200,23 +202,23 @@ internal fun YavoraContent(
                 itemsIndexed(rows, key = { _, r -> r.key }, contentType = { _, r -> r.javaClass }) { _, row ->
                     val modifier = Modifier.centredColumn(ReadingMaxWidth)
                     when (row) {
-                        YavoraRow.Greeting -> GreetingView(ui.ready, tryLabel = ui.messages.isEmpty(), modifier)
+                        YavoraRow.Greeting -> GreetingView(engine.takeIf { ui.ready }, tryLabel = ui.messages.isEmpty(), modifier)
                         is YavoraRow.Message -> when (val m = row.message) {
                             is YavoraMessage.Question -> QuestionBubble(m.text, modifier)
                             is YavoraMessage.Local -> YavoraLocalView(m, today, links, { controller.seen(m.id) }, modifier)
                             is YavoraMessage.Ai -> YavoraAiCard(m, links, { controller.seen(m.id) }, { reporting = m.id }, modifier)
                         }
                         YavoraRow.Thinking -> YavoraThinking(
-                            ui.step?.let { stepLabel(it) } ?: stringResource(R.string.yavora_searching), dots = ui.step != null, modifier,
+                            ui.step?.let { stepLabel(it, ui.asking) } ?: stringResource(R.string.yavora_searching), dots = ui.step != null, modifier,
                         )
                         is YavoraRow.Hints -> HintChips(row.hints, { controller.ask(it) }, modifier)
-                        is YavoraRow.Panel -> YavoraPanelView(row.panel, controller, links, modifier)
+                        is YavoraRow.Panel -> YavoraPanelView(row.panel, engine, controller, links, modifier)
                     }
                 }
             }
-            InputBar(field, busy = ui.busy, onSend = ::send)
+            InputBar(field, engine.maxQuestion, busy = ui.busy, onSend = ::send)
             // Превключвателят — под полето, след приети условия; над отворената клавиатура мястото е за разговора.
-            if (ui.ready && consent.agreed && !isImeOpen()) AutoSwitch(consent.auto, controller::setAuto)
+            if (ui.ready && consent.agreed(ui.available.claude) && !isImeOpen()) AutoSwitch(engine, consent.auto, controller::setAuto)
             Spacer(Modifier.height(8.dp))
         }
     }
@@ -233,7 +235,7 @@ internal fun YavoraContent(
 
 /**
  * Новото се вижда: нов въпрос отива най-горе, с отговора под него; стъпките, условията и отговорът на
- * BgGPT — цели над полето. След завъртане и връщане нищо не се мести ([rememberSaveable]).
+ * изкуствения интелект — цели над полето. След завъртане и връщане нищо не се мести ([rememberSaveable]).
  */
 @Composable
 private fun KeepLastInView(ui: YavoraUi, rows: List<YavoraRow>, list: LazyListState) {
@@ -283,7 +285,7 @@ private fun NewTalkAction(enabled: Boolean, onClick: () -> Unit) {
 
 /** Поздравът стои в началото на разговора; примерите под него — само преди първия въпрос. */
 @Composable
-private fun GreetingView(ready: Boolean, tryLabel: Boolean, modifier: Modifier) {
+private fun GreetingView(engine: YavoraEngine?, tryLabel: Boolean, modifier: Modifier) {
     Column(modifier) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             YavoraAvatar(48.dp)
@@ -291,14 +293,17 @@ private fun GreetingView(ready: Boolean, tryLabel: Boolean, modifier: Modifier) 
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.yavora_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 Text(
-                    stringResource(if (ready) R.string.yavora_subtitle_ai else R.string.yavora_subtitle),
+                    if (engine != null) stringResource(R.string.yavora_subtitle_ai, engineName(engine)) else stringResource(R.string.yavora_subtitle),
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
         Text(stringResource(R.string.yavora_greeting), style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(top = 12.dp))
         val muted = MaterialTheme.colorScheme.onSurfaceVariant
-        if (ready) Text(stringResource(R.string.yavora_greeting_ai), style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.padding(top = 8.dp))
+        if (engine != null) {
+            val text = if (engine == YavoraEngine.CLAUDE) R.string.yavora_greeting_ai_claude else R.string.yavora_greeting_ai
+            Text(stringResource(text, engineName(engine)), style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.padding(top = 8.dp))
+        }
         if (!Formatters.isBulgarian(LocalContext.current)) {
             Text(stringResource(R.string.yavora_language_note), style = MaterialTheme.typography.bodyMedium, color = muted, modifier = Modifier.padding(top = 8.dp))
         }
@@ -341,7 +346,7 @@ private fun HintChips(hints: List<String>, onAsk: (String) -> Unit, modifier: Mo
  * Докато се отговаря, може да се пише следващият въпрос, но не и да се изпрати.
  */
 @Composable
-private fun InputBar(field: TextFieldState, busy: Boolean, onSend: () -> Unit) {
+private fun InputBar(field: TextFieldState, maxLength: Int, busy: Boolean, onSend: () -> Unit) {
     val cs = MaterialTheme.colorScheme
     val label = stringResource(R.string.yavora_input_label)
     val canSend = !busy && field.text.isNotBlank()
@@ -353,7 +358,7 @@ private fun InputBar(field: TextFieldState, busy: Boolean, onSend: () -> Unit) {
                 Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = stringResource(R.string.action_send))
             }
         },
-        inputTransformation = remember { limitedInput(YavoraRules.MAX_QUESTION, map = { if (it == '\n') ' ' else it }) },
+        inputTransformation = remember(maxLength) { limitedInput(maxLength, map = { if (it == '\n') ' ' else it }) },
         lineLimits = TextFieldLineLimits.MultiLine(1, INPUT_LINES),
         shape = MaterialTheme.shapes.large,
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = ImeAction.Send),
@@ -374,16 +379,16 @@ private fun InputBar(field: TextFieldState, busy: Boolean, onSend: () -> Unit) {
     )
 }
 
-/** „BgGPT се включва сам“ — изключен, BgGPT отговаря само с бутона. */
+/** „… се включва сам“ — изключен, отговаря само с бутона. */
 @Composable
-private fun AutoSwitch(on: Boolean, onChange: (Boolean) -> Unit) {
+private fun AutoSwitch(engine: YavoraEngine, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
         Modifier.padding(horizontal = 16.dp).centredColumn(ReadingMaxWidth)
             .toggleable(value = on, role = Role.Switch, onValueChange = onChange)
             .heightIn(min = 48.dp).padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(stringResource(R.string.yavora_auto), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        Text(stringResource(R.string.yavora_auto, engineName(engine)), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(12.dp))
         Switch(checked = on, onCheckedChange = null)
     }

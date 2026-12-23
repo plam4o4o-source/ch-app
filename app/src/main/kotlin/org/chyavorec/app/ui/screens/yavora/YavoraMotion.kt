@@ -46,6 +46,8 @@ internal object YavoraReveal {
     const val WORD_MS = 34
     /** Толкова трае появата на една дума. */
     const val FADE_MS = 300
+    /** Най-много толкова групи: дългият отговор на Claude се появява по няколко думи наведнъж, за да не се чака. */
+    const val MAX_PIECES = 80
     /** Източниците и бележката идват след последната дума. */
     const val LATE_WORDS = 4
 
@@ -66,6 +68,13 @@ internal object YavoraReveal {
         }
         if (start >= 0) out += start..text.lastIndex
         return out
+    }
+
+    /** Това, което се появява наведнъж: дума, а в дълъг отговор — няколко поредни. */
+    fun pieces(text: String): List<IntRange> {
+        val words = words(text)
+        val size = (words.size + MAX_PIECES - 1) / MAX_PIECES
+        return if (size <= 1) words else words.chunked(size) { it.first().first..it.last().last }
     }
 
     /** Колко трае всичко за [words] думи (мс). */
@@ -97,7 +106,7 @@ internal class YavoraRevealState(private val clock: Animatable<Float, *>?, priva
 @Composable
 internal fun rememberYavoraReveal(text: String, play: Boolean): YavoraRevealState {
     val reduced = rememberReducedMotion()
-    val words = remember(text) { YavoraReveal.words(text).size }
+    val words = remember(text) { YavoraReveal.pieces(text).size }
     val end = YavoraReveal.durationMs(words).toFloat()
     val clock = remember(text) { if (play && !reduced) Animatable(0f) else null }
     LaunchedEffect(clock) { clock?.animateTo(end, tween(end.toInt(), easing = LinearEasing)) }
@@ -109,7 +118,7 @@ internal fun rememberYavoraReveal(text: String, play: Boolean): YavoraRevealStat
  * TalkBack и търсещите в екрана не знаят за появата, а редовете не „скачат“.
  */
 internal fun Modifier.revealWords(text: String, state: YavoraRevealState, layout: () -> TextLayoutResult?): Modifier {
-    val words = YavoraReveal.words(text)
+    val words = YavoraReveal.pieces(text)
     return drawWithContent {
         val ms = state.ms
         val result = layout()

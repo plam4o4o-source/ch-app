@@ -108,7 +108,9 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.navigation.Routes
+import org.chyavorec.app.ui.screens.yavora.engineName
 import org.chyavorec.app.ui.theme.ThemeMode
+import org.chyavorec.data.yavora.YavoraEngine
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -472,11 +474,14 @@ private fun RequireUnlockItem(on: Boolean) {
 private fun YavoraConsentItems(consent: YavoraConsent, onWithdrawn: () -> Unit) {
     if (consent.terms == null) return
     val yavora = LocalAppContainer.current.yavora
-    SwitchItem(stringResource(R.string.yavora_auto), stringResource(R.string.settings_yavora_auto_desc), consent.auto, icon = Icons.Outlined.AutoAwesome) {
+    // Приетото за Claude важи и за резервата BgGPT — и се оттегля за двата.
+    val claude = consent.terms == YavoraEngine.CLAUDE.terms
+    val name = engineName(if (claude) YavoraEngine.CLAUDE else YavoraEngine.BGGPT)
+    SwitchItem(stringResource(R.string.yavora_auto, name), stringResource(R.string.settings_yavora_auto_desc, name), consent.auto, icon = Icons.Outlined.AutoAwesome) {
         yavora.setAuto(it)
     }
     AppListItem(
-        headlineContent = { Text(stringResource(R.string.settings_yavora_withdraw)) },
+        headlineContent = { Text(stringResource(if (claude) R.string.settings_yavora_withdraw_both else R.string.settings_yavora_withdraw)) },
         supportingContent = { Text(stringResource(R.string.settings_yavora_withdraw_desc)) },
         leadingContent = { Icon(Icons.Outlined.Block, null) },
         modifier = Modifier.clickable(role = Role.Button) { yavora.withdrawConsent(); onWithdrawn() },

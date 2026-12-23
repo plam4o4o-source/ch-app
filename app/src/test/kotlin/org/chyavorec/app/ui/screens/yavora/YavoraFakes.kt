@@ -8,7 +8,9 @@ import org.chyavorec.app.data.local.YavoraConsentStore
 import org.chyavorec.data.yavora.YavoraAi
 import org.chyavorec.data.yavora.YavoraAiReply
 import org.chyavorec.data.yavora.YavoraBrain
+import org.chyavorec.data.yavora.YavoraEngine
 import org.chyavorec.data.yavora.YavoraLocalAnswer
+import org.chyavorec.data.yavora.YavoraReady
 import org.chyavorec.data.yavora.YavoraReport
 import org.chyavorec.data.yavora.YavoraReportResult
 import org.chyavorec.data.yavora.YavoraReports
@@ -16,14 +18,16 @@ import org.chyavorec.data.yavora.YavoraStep
 import java.util.concurrent.CopyOnWriteArrayList
 
 /**
- * BgGPT без мрежа: помни какво му е изпратено. С [hold] отговорът чака [release] — за стъпките, за
+ * BgGPT и Claude без мрежа: помни какво му е изпратено. С [hold] отговорът чака [release] — за стъпките, за
  * „Нов разговор“ и за излизане от екрана по средата.
  */
 class FakeYavoraAi(@Volatile var on: Boolean = true, @Volatile var reply: YavoraAiReply = YavoraAiReply.NotFound(null)) : YavoraAi {
-    data class Sent(val question: String, val previous: List<String>)
+    data class Sent(val question: String, val previous: List<String>, val engine: YavoraEngine = YavoraEngine.BGGPT)
 
     val sent = CopyOnWriteArrayList<Sent>()
     @Volatile var checks = 0
+    /** Включен ли е и Claude ([on] е за BgGPT). */
+    @Volatile var claude = false
     @Volatile var hold = false
     @Volatile var steps: List<YavoraStep> = emptyList()
     @Volatile var error: Exception? = null
@@ -31,10 +35,10 @@ class FakeYavoraAi(@Volatile var on: Boolean = true, @Volatile var reply: Yavora
         private set
     @Volatile private var gate = CompletableDeferred<Unit>()
 
-    override suspend fun ready(): Boolean { checks++; return on }
+    override suspend fun ready(): YavoraReady { checks++; return YavoraReady(bggpt = on, claude = claude) }
 
-    override suspend fun ask(question: String, previous: List<String>, onStep: (YavoraStep) -> Unit): YavoraAiReply {
-        sent += Sent(question, previous)
+    override suspend fun ask(question: String, previous: List<String>, engine: YavoraEngine, onStep: (YavoraStep) -> Unit): YavoraAiReply {
+        sent += Sent(question, previous, engine)
         step = onStep
         steps.forEach(onStep)
         if (hold) gate.await()
@@ -76,7 +80,7 @@ class FakeYavoraReports(@Volatile var result: YavoraReportResult = YavoraReportR
 class MemoryYavoraConsent(start: YavoraConsent = YavoraConsent()) : YavoraConsentStore {
     val state = MutableStateFlow(start)
     override val yavoraConsent get() = state
-    override suspend fun acceptYavoraTerms(terms: String) = state.update { it.copy(terms = terms) }
-    override suspend fun withdrawYavoraTerms() = state.update { it.copy(terms = null) }
+    override suspend fun acceptYavoraTerms(terms: String, onlyBgGpt: Boolean) = state.update { it.copy(terms = terms, onlyBgGpt = onlyBgGpt) }
+    override suspend fun withdrawYavoraTerms() = state.update { it.copy(terms = null, onlyBgGpt = false) }
     override suspend fun setYavoraAuto(on: Boolean) = state.update { it.copy(auto = on) }
 }

@@ -61,7 +61,8 @@ class YavoraServicesTest {
     private fun stream(vararg rows: String) =
         MockResponse().setHeader("Content-Type", "application/x-ndjson; charset=utf-8").setChunkedBody(rows.joinToString("") { "$it\n" }, 7)
 
-    private fun ask(question: String = q, previous: List<String> = emptyList()) = runBlocking { ai.ask(question, previous) { steps += it } }
+    private fun ask(question: String = q, previous: List<String> = emptyList(), engine: YavoraEngine = YavoraEngine.BGGPT) =
+        runBlocking { ai.ask(question, previous, engine) { steps += it } }
 
     private fun RecordedRequest.json(): JsonObject = Json.parseToJsonElement(body.readUtf8()).jsonObject
 
@@ -72,14 +73,14 @@ class YavoraServicesTest {
 
     @Test fun readyOnlyWhenTheServerSaysSo() = runBlocking {
         server.enqueue(json("""{"ready":true}"""))
-        assertTrue(ai.ready())
+        assertEquals(YavoraReady(bggpt = true), ai.ready())
         assertEquals("GET /api/javora HTTP/1.1", server.takeRequest().requestLine)
         for (r in listOf(json("""{"ready":false}"""), json("""{"ready":"true"}"""), json("""{"ready":true}""", 503), json("<html>"), json("[]"), json("x".repeat(9000)))) {
             server.enqueue(r)
-            assertFalse(ai.ready())
+            assertFalse(ai.ready().any)
         }
         server.shutdown()
-        assertFalse(ai.ready())
+        assertFalse(ai.ready().any)
     }
 
     // ── заявката ──
@@ -172,6 +173,40 @@ class YavoraServicesTest {
         }
     }
 
+    @Test fun claudeIsAskedWithItsOwnTermsAndLongerQuestions() {
+        server.enqueue(json("""{"ready":true,"claude":true}"""))
+        assertEquals(YavoraReady(bggpt = true, claude = true), runBlocking { ai.ready() })
+        server.enqueue(json("""{"ready":false,"claude":true}"""))
+        assertEquals(YavoraReady(claude = true), runBlocking { ai.ready() })
+        repeat(2) { server.takeRequest() }
+        server.enqueue(json("""{"found":false,"engine":"claude"}"""))
+        assertEquals(YavoraAiReply.NotFound(null, engine = YavoraEngine.CLAUDE), ask("а".repeat(600), engine = YavoraEngine.CLAUDE))
+        assertEquals("2026-12-c", server.takeRequest().json().getValue("terms").jsonPrimitive.content)
+        assertFailed(YavoraAiReply.Reason.SERVER, "Въпросът е твърде дълъг — до 600 знака.", ask("а".repeat(601), engine = YavoraEngine.CLAUDE))
+        assertFailed(YavoraAiReply.Reason.PERSONAL, null, ask("Чий е 0888 123 456", engine = YavoraEngine.CLAUDE))
+        assertNull(server.takeRequest(200, TimeUnit.MILLISECONDS))
+    }
+
+    @Test fun claudeAnswersInParagraphsFromTheInternet() {
+        server.enqueue(
+            stream(
+                """{"step":"site"}""", """{"step":"deep"}""", """{"step":"web"}""", """{"step":"write"}""",
+                """{"done":true,"found":true,"from":"web","engine":"claude","answer":"Първи  абзац.\n\nВтори\tабзац.","sources":[""" +
+                    """{"title":"Община Габрово","url":"https://gabrovo.bg/bg/news/1?a=b","kind":"gabrovo.bg","date":""},{"title":"а","url":"http://gabrovo.bg/x"},""" +
+                    """{"title":"б","url":"/news/x"},{"title":"в","url":"javascript:alert(1)"},{"title":"г","url":"https://gabrovo.bg@evil.example/x"}]}""",
+            ),
+        )
+        val source = YavoraSource("Община Габрово", "https://gabrovo.bg/bg/news/1?a=b", "gabrovo.bg")
+        assertEquals(YavoraAiReply.Found("Първи абзац.\n\nВтори абзац.", YavoraOrigin.WEB, listOf(source), YavoraEngine.CLAUDE), ask(engine = YavoraEngine.CLAUDE))
+        assertEquals(listOf(YavoraStep.SITE, YavoraStep.DEEP, YavoraStep.WEB, YavoraStep.WRITE), steps)
+    }
+
+    /** Claude не отговаря — отговаря резервата и това се вижда. */
+    @Test fun theReserveIsNamed() {
+        server.enqueue(stream("""{"done":true,"found":true,"from":"site","engine":"bggpt","answer":"Да.","sources":[]}"""))
+        assertEquals(YavoraEngine.BGGPT, assertIs<YavoraAiReply.Found>(ask(engine = YavoraEngine.CLAUDE)).engine)
+    }
+
     @Test fun plainJsonIsAcceptedToo() {
         // Повторен въпрос идва от кеша на сървъра — без поток.
         server.enqueue(json("""{"found":true,"from":"site","answer":"Да.","sources":[{"title":"За нас","url":"/about"}]}"""))
@@ -256,7 +291,7 @@ class YavoraServicesTest {
         server.enqueue(stream().setChunkedBody(rows + done, rows.length).throttleBody(rows.length + 6L, 1500, TimeUnit.MILLISECONDS))
         val written = CompletableDeferred<Unit>()
         val reply = async(Dispatchers.IO) {
-            ai.ask(q, emptyList()) { steps += it; if (it == YavoraStep.WRITE) written.complete(Unit) }
+            ai.ask(q, emptyList(), YavoraEngine.BGGPT) { steps += it; if (it == YavoraStep.WRITE) written.complete(Unit) }
         }
         withTimeout(10_000) { written.await() }
         assertFalse(reply.isCompleted, "стъпките идват преди отговора")
@@ -267,7 +302,7 @@ class YavoraServicesTest {
     @Test fun cancellingStopsTheCallAtOnce() = runBlocking {
         server.enqueue(stream("""{"step":"site"}""", " ".repeat(5000)).throttleBody(40, 1, TimeUnit.SECONDS))
         val started = CompletableDeferred<Unit>()
-        val asking = async(Dispatchers.IO) { ai.ask(q, emptyList()) { steps += it; started.complete(Unit) } }
+        val asking = async(Dispatchers.IO) { ai.ask(q, emptyList(), YavoraEngine.BGGPT) { steps += it; started.complete(Unit) } }
         withTimeout(10_000) { started.await() }
         withTimeout(3_000) { asking.cancelAndJoin() }
         assertTrue(asking.isCancelled)
@@ -275,7 +310,7 @@ class YavoraServicesTest {
         assertEquals(listOf(YavoraStep.SITE), steps.toList())
         // И преди първия байт.
         server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.NO_RESPONSE))
-        val waiting = async(Dispatchers.IO) { ai.ask(q, emptyList()) {} }
+        val waiting = async(Dispatchers.IO) { ai.ask(q, emptyList(), YavoraEngine.BGGPT) {} }
         server.takeRequest(5, TimeUnit.SECONDS)
         server.takeRequest(5, TimeUnit.SECONDS)
         withTimeout(3_000) { waiting.cancelAndJoin() }
@@ -284,7 +319,7 @@ class YavoraServicesTest {
 
     @Test fun nothingIsKeptInTheHttpCache() = runBlocking {
         server.enqueue(json("""{"ready":true}""").setHeader("Cache-Control", "max-age=600"))
-        assertTrue(ai.ready())
+        assertEquals(YavoraReady(bggpt = true), ai.ready())
         server.enqueue(json("""{"found":false}""").setHeader("Cache-Control", "max-age=600"))
         ask()
         assertFalse(cache.urls().hasNext())
@@ -303,7 +338,7 @@ class YavoraServicesTest {
         assertEquals("1", r.getHeader("X-Yavora-App"))
         for (h in listOf("Origin", "Referer", "Authorization")) assertNull(r.getHeader(h), h)
         assertEquals(
-            mapOf("reason" to "wrong", "q" to q, "answer" to "На 18 юли 1837 г.", "from" to "wiki"),
+            mapOf("reason" to "wrong", "q" to q, "answer" to "На 18 юли 1837 г.", "from" to "wiki", "engine" to "bggpt"),
             r.json().mapValues { it.value.jsonPrimitive.content },
         )
     }

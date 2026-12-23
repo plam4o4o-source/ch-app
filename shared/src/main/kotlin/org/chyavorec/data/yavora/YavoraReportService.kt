@@ -27,9 +27,10 @@ class YavoraReportService(
         val body = buildJsonObject {
             put("reason", report.reason.name.lowercase(Locale.ROOT))
             // Лични данни не напускат телефона и с доклада.
-            put("q", if (YavoraRules.isPersonal(question)) "" else question.take(YavoraRules.MAX_QUESTION))
+            put("q", if (YavoraRules.isPersonal(question)) "" else question.take(YavoraRules.MAX_QUESTION_CLAUDE))
             put("answer", YavoraText.question(report.answer).take(MAX_ANSWER))
             put("from", report.origin.name.lowercase(Locale.ROOT))
+            put("engine", report.engine.name.lowercase(Locale.ROOT))
         }
         return try {
             val accepted = http.post(endpoint, body, "application/json") { r ->

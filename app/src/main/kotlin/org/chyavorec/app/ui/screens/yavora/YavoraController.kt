@@ -21,8 +21,10 @@ import org.chyavorec.data.yavora.YavoraAi
 import org.chyavorec.data.yavora.YavoraAiOffer
 import org.chyavorec.data.yavora.YavoraAiReply
 import org.chyavorec.data.yavora.YavoraBrain
+import org.chyavorec.data.yavora.YavoraEngine
 import org.chyavorec.data.yavora.YavoraLocalAnswer
 import org.chyavorec.data.yavora.YavoraOrigin
+import org.chyavorec.data.yavora.YavoraReady
 import org.chyavorec.data.yavora.YavoraReport
 import org.chyavorec.data.yavora.YavoraReportReason
 import org.chyavorec.data.yavora.YavoraReportResult
@@ -43,7 +45,7 @@ sealed interface YavoraMessage {
      */
     data class Local(override val id: Long, val question: String, val answer: YavoraLocalAnswer?, val seen: Boolean = false) : YavoraMessage
 
-    /** Отговорът на BgGPT: [reply] е [YavoraAiReply.Found] или [YavoraAiReply.NotFound]. [seen] — думите вече са се появили. */
+    /** Отговорът на изкуствения интелект: [reply] е [YavoraAiReply.Found] или [YavoraAiReply.NotFound]. [seen] — думите вече са се появили. */
     data class Ai(
         override val id: Long,
         val question: String,
@@ -61,20 +63,37 @@ sealed interface YavoraMessage {
                 is YavoraAiReply.NotFound -> reply.article?.let { it to YavoraOrigin.WIKI }
                 is YavoraAiReply.Failed -> null
             }
+
+        /** Кой е отговорил наистина — при питане към Claude може да е и резервата BgGPT. */
+        val engine: YavoraEngine
+            get() = when (reply) {
+                is YavoraAiReply.Found -> reply.engine
+                is YavoraAiReply.NotFound -> reply.engine
+                is YavoraAiReply.Failed -> YavoraEngine.BGGPT
+            }
     }
 }
 
-/** Докладът за един отговор на BgGPT. */
+/** Докладът за един отговор на изкуствения интелект. */
 enum class YavoraReportState { NONE, SENDING, SENT, OFFLINE, UNAVAILABLE }
 
 /** Какво има под последния отговор — най-много едно нещо. */
 @Immutable
 sealed interface YavoraPanel {
-    /** „Попитай BgGPT“; [small] — дискретно („Питахте за друго?“). Показва се само при включен BgGPT. */
+    /** „Попитай Claude“ или „Попитай BgGPT“; [small] — дискретно („Питахте за друго?“). Показва се само когато е включен. */
     data class Offer(val question: String, val small: Boolean) : YavoraPanel
 
-    /** Условията преди първото питане (или при нова версия). [id] — всяко показване е с празна отметка. */
-    data class Consent(val question: String, val id: Long) : YavoraPanel
+    /**
+     * Условията на [engine] преди първото питане (или при нова версия). [id] — всяко показване е с празна отметка.
+     * [canPickBgGpt] — към условията на Claude има и „Само BgGPT“; [picked] — той вече е избран.
+     */
+    data class Consent(
+        val question: String,
+        val id: Long,
+        val engine: YavoraEngine = YavoraEngine.BGGPT,
+        val canPickBgGpt: Boolean = false,
+        val picked: Boolean = false,
+    ) : YavoraPanel
 
     /** Неуспех; [message] — готовият текст на сървъра, а без него екранът казва своя за [reason]. */
     data class Failed(val question: String, val reason: YavoraAiReply.Reason, val message: String?) : YavoraPanel
@@ -86,19 +105,21 @@ sealed interface YavoraPanel {
     data object Outdated : YavoraPanel
 }
 
-/** [step] — докъде е BgGPT (`null` — не пита); [searching] — ЯВОРА търси в данните на сайта. */
+/** [step] — докъде е изкуственият интелект (`null` — не се пита), [asking] — кой е попитан; [searching] — ЯВОРА търси в данните на сайта. */
 @Immutable
 data class YavoraUi(
     val messages: List<YavoraMessage> = emptyList(),
     val searching: Boolean = false,
     val step: YavoraStep? = null,
+    val asking: YavoraEngine = YavoraEngine.BGGPT,
     val panel: YavoraPanel? = null,
-    /** BgGPT е включен на сървъра и има връзка; иначе никъде не се споменава. */
-    val ready: Boolean = false,
+    /** Кой е включен на сървъра (и има връзка); иначе никъде не се споменава. */
+    val available: YavoraReady = YavoraReady(),
     /** „Покажи всички“ — търсенето да се отвори с тази заявка (веднъж, [YavoraController.searchOpened]). */
     val openSearch: String? = null,
 ) {
     val busy: Boolean get() = searching || step != null
+    val ready: Boolean get() = available.any
 }
 
 /**
@@ -106,7 +127,7 @@ data class YavoraUi(
  * разговорът, недописаният въпрос и вървящото питане оцеляват при смяна на екрана и завъртане.
  * Само в паметта: нищо от него не се записва на диска и не влиза в дневника.
  *
- * Редът е като на сайта (javora-chat.js): първо отговаря самата ЯВОРА ([brain]); BgGPT ([ai]) —
+ * Редът е като на сайта (javora-chat.js): първо отговаря самата ЯВОРА ([brain]); Claude или BgGPT ([ai]) —
  * само ако няма точен отговор, след прието съгласие и ако въпросът е без лични данни.
  *
  * Функциите се викат от главната нишка и [scope] е на нея; търсенето върви на [worker].
@@ -125,7 +146,7 @@ class YavoraController(
     /** Недописаният въпрос (полето го чете при показване и го връща при всяка промяна). */
     var draft: String = ""
 
-    /** Вървящият отговор (на ЯВОРА или на BgGPT) — най-много един. */
+    /** Вървящият отговор (на ЯВОРА или на изкуствения интелект) — най-много един. */
     private var job: Job? = null
     private var readyJob: Job? = null
 
@@ -133,7 +154,7 @@ class YavoraController(
     @Volatile private var talk = 0
     private var lastId = 0L
 
-    // ── Включен ли е BgGPT ────────────────────────────────────────────────
+    // ── Кой е включен ─────────────────────────────────────────────────────
 
     /** При отваряне на екрана и при върната връзка. Дотогава важи последното известно. */
     fun checkReady() {
@@ -144,16 +165,16 @@ class YavoraController(
             } catch (e: Exception) {
                 rethrowIfCancelled()
                 note("ready", e)
-                false
+                YavoraReady()
             }
-            _ui.update { it.copy(ready = on) }
+            _ui.update { it.copy(available = on) }
         }
     }
 
-    /** Няма връзка — BgGPT не се предлага. */
+    /** Няма връзка — изкуственият интелект не се предлага. */
     fun offline() {
         readyJob?.cancel()
-        _ui.update { it.copy(ready = false) }
+        _ui.update { it.copy(available = YavoraReady()) }
     }
 
     // ── Въпросът ──────────────────────────────────────────────────────────
@@ -170,8 +191,10 @@ class YavoraController(
             val answer = localAnswer(q)
             val agreement = consent.yavoraConsent.first()
             if (my != talk) return@launch
-            val offer = offerFor(q, answer)
-            val auto = offer?.small == false && _ui.value.ready && agreement.agreed && agreement.auto && !YavoraRules.isPersonal(q)
+            val available = _ui.value.available
+            val engine = agreement.engine(available.claude)
+            val offer = offerFor(q, answer, engine)
+            val auto = offer?.small == false && available.any && agreement.agreed(available.claude) && agreement.auto && !YavoraRules.isPersonal(q)
             val local = YavoraMessage.Local(nextId(), q, answer)
             _ui.update {
                 it.copy(
@@ -179,11 +202,12 @@ class YavoraController(
                     searching = false,
                     // Пита се сам — без предложението, което иначе би мигнало.
                     step = if (auto) YavoraStep.SITE else null,
+                    asking = engine,
                     panel = if (auto) null else offer,
                     openSearch = (answer as? YavoraLocalAnswer.OpenSearch)?.query,
                 )
             }
-            if (auto) askAi(q, my)
+            if (auto) askAi(q, my, engine)
         }
         return true
     }
@@ -204,9 +228,9 @@ class YavoraController(
         null
     }
 
-    /** Без връзка или изключен BgGPT предложението се помни и се появява, щом [checkReady] каже „да“. */
-    private fun offerFor(q: String, answer: YavoraLocalAnswer?): YavoraPanel.Offer? {
-        if (q.length !in YavoraRules.MIN_QUESTION..YavoraRules.MAX_QUESTION) return null
+    /** Без връзка или изключен изкуствен интелект предложението се помни и се появява, щом [checkReady] каже „да“. */
+    private fun offerFor(q: String, answer: YavoraLocalAnswer?, engine: YavoraEngine): YavoraPanel.Offer? {
+        if (q.length !in YavoraRules.MIN_QUESTION..engine.maxQuestion) return null
         return when (answer?.offer) {
             YavoraAiOffer.FULL -> YavoraPanel.Offer(q, small = false)
             YavoraAiOffer.SMALL -> YavoraPanel.Offer(q, small = true)
@@ -214,24 +238,40 @@ class YavoraController(
         }
     }
 
-    // ── BgGPT ─────────────────────────────────────────────────────────────
+    // ── Claude и BgGPT ────────────────────────────────────────────────────
 
-    /** „Попитай BgGPT“ и „Опитай пак“. Без прието съгласие — първо условията. */
-    fun askBgGpt(question: String) = start { my ->
+    /** „Попитай …“ и „Опитай пак“. Без прието съгласие — първо условията. */
+    fun askModel(question: String) = start { my ->
         if (YavoraRules.isPersonal(question)) {
             _ui.update { it.copy(panel = YavoraPanel.Personal) }
-        } else if (!consent.yavoraConsent.first().agreed) {
-            val panel = YavoraPanel.Consent(question, nextId())
-            if (my == talk) _ui.update { it.copy(panel = panel) }
-        } else {
-            askAi(question, my)
+            return@start
         }
+        val agreement = consent.yavoraConsent.first()
+        val claude = _ui.value.available.claude
+        val engine = agreement.engine(claude)
+        if (agreement.agreed(claude)) return@start askAi(question, my, engine)
+        val panel = consentPanel(question, engine)
+        if (my == talk) _ui.update { it.copy(panel = panel) }
+    }
+
+    private fun consentPanel(question: String, engine: YavoraEngine) =
+        YavoraPanel.Consent(question, nextId(), engine, canPickBgGpt = engine == YavoraEngine.CLAUDE && _ui.value.available.bggpt)
+
+    /** „Само BgGPT“ под условията на Claude: показват се неговите условия. Запомня се едва когато бъдат приети. */
+    fun pickBgGpt() {
+        val panel = _ui.value.panel as? YavoraPanel.Consent ?: return
+        val own = YavoraPanel.Consent(panel.question, nextId(), YavoraEngine.BGGPT, picked = true)
+        _ui.update { if (it.panel == panel) it.copy(panel = own) else it }
     }
 
     /** „Приемам и питам“ — само с отбелязана отметка (проверява я екранът). */
-    fun accept(question: String) = start { my ->
-        consent.acceptYavoraTerms(YavoraRules.TERMS)
-        askAi(question, my, justAccepted = true)
+    fun accept(question: String) {
+        // Приема се точно показаното — и ако междувременно на сървъра е включен друг.
+        val shown = _ui.value.panel as? YavoraPanel.Consent ?: return
+        start { my ->
+            consent.acceptYavoraTerms(shown.engine.terms, onlyBgGpt = shown.picked)
+            askAi(question, my, shown.engine, justAccepted = true)
+        }
     }
 
     /** „Не, благодаря“. */
@@ -256,14 +296,14 @@ class YavoraController(
         job = scope.launch { block(my) }
     }
 
-    private suspend fun askAi(q: String, my: Int, justAccepted: Boolean = false) {
+    private suspend fun askAi(q: String, my: Int, engine: YavoraEngine, justAccepted: Boolean = false) {
         if (my != talk) return
         // Последната врата: въпрос с лични данни не напуска телефона, откъдето и да е дошъл.
         if (YavoraRules.isPersonal(q)) return _ui.update { it.copy(step = null, panel = YavoraPanel.Personal) }
-        _ui.update { it.copy(step = YavoraStep.SITE, panel = null) }
+        _ui.update { it.copy(step = YavoraStep.SITE, asking = engine, panel = null) }
         val reply = try {
             withTimeoutOrNull(REPLY_TIMEOUT_MS) {
-                ai.ask(q, previous(q)) { step ->
+                ai.ask(q, previous(q), engine) { step ->
                     // Стъпка от предишен разговор или след края на питането — нищо.
                     _ui.update { if (my == talk && it.step != null) it.copy(step = step) else it }
                 }
@@ -284,7 +324,7 @@ class YavoraController(
             YavoraAiReply.Reason.TERMS -> {
                 consent.withdrawYavoraTerms()
                 // Току-що приетите условия пак не стигат — новите са за по-нова версия на приложението.
-                if (justAccepted) YavoraPanel.Outdated else YavoraPanel.Consent(q, nextId())
+                if (justAccepted) YavoraPanel.Outdated else consentPanel(q, engine)
             }
             YavoraAiReply.Reason.BUSY, YavoraAiReply.Reason.SERVER, YavoraAiReply.Reason.OFFLINE -> YavoraPanel.Failed(q, reply.reason, reply.message)
         }
@@ -306,7 +346,7 @@ class YavoraController(
         setReport(id, YavoraReportState.SENDING)
         scope.launch {
             val result = try {
-                reports.send(YavoraReport(reason, message.question, answer, origin))
+                reports.send(YavoraReport(reason, message.question, answer, origin, message.engine))
             } catch (e: Exception) {
                 rethrowIfCancelled()
                 note("report", e)
@@ -351,7 +391,7 @@ class YavoraController(
         job = null
         draft = ""
         brain.forget()
-        _ui.update { YavoraUi(ready = it.ready) }
+        _ui.update { YavoraUi(available = it.available) }
     }
 
     private fun change(id: Long, block: (YavoraMessage) -> YavoraMessage) =

@@ -145,6 +145,12 @@ private fun reasonLabel(reason: YavoraReportReason): String = stringResource(
 @Composable
 private fun reportLetter(message: YavoraMessage.Ai, reason: YavoraReportReason): String {
     val (answer, origin) = message.reportable ?: ("" to YavoraOrigin.SITE)
-    val from = stringResource(if (origin == YavoraOrigin.WIKI) R.string.yavora_report_from_wiki else R.string.yavora_report_from_site)
-    return stringResource(R.string.yavora_report_email_body, reasonLabel(reason), message.question, answer, from)
+    val from = stringResource(
+        when (origin) {
+            YavoraOrigin.SITE -> R.string.yavora_report_from_site
+            YavoraOrigin.WIKI -> R.string.yavora_report_from_wiki
+            YavoraOrigin.WEB -> R.string.yavora_report_from_web
+        },
+    )
+    return stringResource(R.string.yavora_report_email_body, reasonLabel(reason), message.question, answer, from, engineName(message.engine))
 }

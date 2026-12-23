@@ -68,6 +68,7 @@ import org.chyavorec.data.yavora.YavoraAiOffer
 import org.chyavorec.data.yavora.YavoraAiReply
 import org.chyavorec.data.yavora.YavoraBookFilter
 import org.chyavorec.data.yavora.YavoraBookKind
+import org.chyavorec.data.yavora.YavoraEngine
 import org.chyavorec.data.yavora.YavoraLocalAnswer
 import org.chyavorec.data.yavora.YavoraNear
 import org.chyavorec.data.yavora.YavoraOrigin
@@ -329,9 +330,9 @@ class W39YavoraScreenshotTest {
         ask(question)
         waitFor(text(R.string.yavora_offer_title))
         shot("w39-yavora-04-offer")
-        tap(text(R.string.yavora_ask_bggpt))
+        tap(text(R.string.yavora_ask_ai, "BgGPT"))
         waitFor("Ще отговори изкуствен интелект — BgGPT 4 на INSAIT, създаден върху модела Gemma на Google.")
-        listOf(R.string.yavora_consent_1, R.string.yavora_consent_2, R.string.yavora_consent_3, R.string.yavora_consent_4).forEach { assertTrue(shown(text(it))) }
+        listOf(R.string.yavora_consent_1, R.string.yavora_consent_2, R.string.yavora_consent_3, R.string.yavora_consent_4).forEach { assertTrue(shown(text(it, "BgGPT"))) }
         val box = compose.onNode(isToggleable() and hasText("На поне 14 години съм", substring = true))
         box.assertIsOff()
         shot("w39-yavora-05-consent")
@@ -352,7 +353,7 @@ class W39YavoraScreenshotTest {
     @Test fun consentDarkAndDecline() {
         open(ThemeMode.DARK)
         ask(question)
-        tap(text(R.string.yavora_ask_bggpt))
+        tap(text(R.string.yavora_ask_ai, "BgGPT"))
         waitFor("Ще отговори изкуствен интелект")
         shot("w39-yavora-07-consent-dark")
         tap(text(R.string.yavora_consent_terms))
@@ -361,6 +362,156 @@ class W39YavoraScreenshotTest {
         compose.waitUntil(5_000) { !shown("Ще отговори изкуствен интелект") }
         assertNull(consent().terms)
         assertTrue(ai.sent.isEmpty())
+    }
+
+    // ── Claude ────────────────────────────────────────────────────────────
+
+    private val claudeSite = YavoraAiReply.Found(
+        "Фолклорна група „Явор“ е създадена през 2021 г. и за пет години се превърна в едно от лицата на селото.\n\n" +
+            "В началото групата участва главно в местни прояви. През 2026 г. тя вече пее на национални фестивали — във Водица и на „Песни в полите на Балкана“, откъдето се връща с медал.\n\n" +
+            "Репертоарът ѝ остава верен на Габровския край, но включва и песни от другите фолклорни области.",
+        YavoraOrigin.SITE,
+        listOf(
+            YavoraSource("Фолклорна група", "https://chyavorec.org/folklorna-grupa", "страница"),
+            YavoraSource("С хоро и песен във Водица", "https://chyavorec.org/news/s-horo-i-pesen-vav-voditsa", "новина", "26 септември 2026 г."),
+        ),
+        YavoraEngine.CLAUDE,
+    )
+    private val claudeWeb = YavoraAiReply.Found(
+        "Автобусите от Габрово за Яворец тръгват от централната автогара. Разписанието се сменя по празници.",
+        YavoraOrigin.WEB, listOf(YavoraSource("Разписание на автобусите", "https://gabrovo.example/avtobusi", "gabrovo.example")), YavoraEngine.CLAUDE,
+    )
+
+    private fun claude(reply: YavoraAiReply, expected: String, name: String, mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f) {
+        ai.claude = true
+        runBlocking { container.settings.acceptYavoraTerms(YavoraRules.TERMS_CLAUDE) }
+        ai.reply = reply
+        open(mode, fontScale = fontScale)
+        ask(question)
+        waitFor(expected)
+        shot(name)
+        until { ai.sent.size == 1 }
+        assertEquals(YavoraEngine.CLAUDE, ai.sent.single().engine)
+    }
+
+    private fun claudeConsent(name: String, mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f) {
+        ai.claude = true
+        ai.reply = claudeSite
+        open(mode, fontScale = fontScale)
+        ask(question)
+        tap(text(R.string.yavora_ask_ai, "Claude"))
+        waitFor("Ще отговори изкуствен интелект — Claude на Anthropic (САЩ).")
+        shot(name)
+    }
+
+    @Test fun claudeGreetingAndOffer() {
+        ai.claude = true
+        open()
+        waitFor("Попитай Claude")
+        shot("w39-claude-01-greeting")
+        ask(question)
+        waitFor("Claude ще прочете новините и страниците на сайта, а ако отговорът не е там — Уикипедия и интернет.")
+        shot("w39-claude-02-offer")
+    }
+
+    @Test fun claudeConsentAccepted() {
+        claudeConsent("w39-claude-03-consent")
+        listOf(R.string.yavora_consent_1_claude, R.string.yavora_consent_kept_claude, R.string.yavora_consent_2, R.string.yavora_consent_only_bggpt)
+            .forEach { assertTrue(shown(text(it))) }
+        tap(text(R.string.yavora_consent_accept))
+        waitFor("Отбележете, че приемате условията.")
+        assertTrue(ai.sent.isEmpty())
+        tap("На поне 18 години съм")
+        tap(text(R.string.yavora_consent_accept))
+        waitFor("Фолклорна група „Явор“ е създадена")
+        assertEquals(YavoraRules.TERMS_CLAUDE, consent().terms)
+        assertFalse(consent().onlyBgGpt)
+        assertEquals(YavoraEngine.CLAUDE, ai.sent.single().engine)
+    }
+
+    @Test fun claudeConsentDark() = claudeConsent("w39-claude-04-consent-dark", ThemeMode.DARK)
+
+    @Test fun claudeConsentLargeFont() {
+        claudeConsent("w39-claude-05-consent-font2", fontScale = 2f)
+        tap(text(R.string.yavora_consent_only_bggpt))
+        waitFor("На поне 14 години съм")
+    }
+
+    @Test fun onlyBgGptInsteadOfClaude() {
+        claudeConsent("w39-claude-06-consent-again")
+        ai.reply = site
+        tap(text(R.string.yavora_consent_only_bggpt))
+        waitFor("На поне 14 години съм")
+        assertFalse(shown(text(R.string.yavora_consent_only_bggpt)))
+        assertNull(consent().terms)
+        shot("w39-claude-07-only-bggpt")
+        tap("На поне 14 години съм")
+        tap(text(R.string.yavora_consent_accept))
+        waitFor("златен медал")
+        assertEquals(YavoraRules.TERMS, consent().terms)
+        assertTrue(consent().onlyBgGpt)
+        assertEquals(YavoraEngine.BGGPT, ai.sent.single().engine)
+        waitFor("BgGPT се включва сам")
+    }
+
+    @Test fun claudeAnswer() {
+        claude(claudeSite, "Фолклорна група „Явор“ е създадена", "w39-claude-08-site")
+        listOf("Изкуствен интелект · Claude", "Създадено от Claude на Anthropic по текстове от сайта. Може да съдържа грешки.", "Claude се включва сам").forEach { assertTrue(shown(it), it) }
+        assertFalse(shown("BgGPT 4"))
+    }
+
+    @Test fun claudeAnswerDark() = claude(claudeSite, "Фолклорна група „Явор“ е създадена", "w39-claude-09-site-dark", ThemeMode.DARK)
+
+    @Test fun claudeAnswerFromTheInternet() {
+        claude(claudeWeb, "Автобусите от Габрово", "w39-claude-10-web")
+        listOf(
+            "На нашия сайт няма отговор. Това е намерено в интернет — проверете източника:",
+            "Създадено от Claude на Anthropic по текстове от посочените страници. Може да съдържа грешки.",
+        ).forEach { assertTrue(shown(it), it) }
+        tap("Разписание на автобусите · gabrovo.example")
+        assertEquals("https://gabrovo.example/avtobusi", assertNotNull(shadowOf(app).nextStartedActivity).dataString)
+    }
+
+    @Test fun claudeAnswerFromTheInternetDark() = claude(claudeWeb, "Автобусите от Габрово", "w39-claude-11-web-dark", ThemeMode.DARK)
+
+    @Test fun claudeAnswerLargeFont() = claude(claudeWeb, "Автобусите от Габрово", "w39-claude-12-web-font2", fontScale = 2f)
+
+    /** Claude не е достъпен: отговаря резервата и надписът го казва. */
+    @Test fun theReserveIsNamed() {
+        claude(site, "златен медал", "w39-claude-13-reserve")
+        assertTrue(shown("Изкуствен интелект · BgGPT 4"))
+    }
+
+    @Test fun claudeSteps() {
+        ai.claude = true
+        runBlocking { container.settings.acceptYavoraTerms(YavoraRules.TERMS_CLAUDE) }
+        ai.hold = true
+        ai.reply = claudeSite
+        open()
+        ask(question)
+        waitFor("Claude чете сайта…")
+        compose.runOnUiThread { ai.step!!(YavoraStep.DEEP) }
+        waitFor("Обмислям по-задълбочено…")
+        shot("w39-claude-14-step-deep")
+        compose.runOnUiThread { ai.step!!(YavoraStep.WEB) }
+        waitFor("Търся в интернет…")
+        ai.release()
+        waitFor("Фолклорна група „Явор“ е създадена")
+    }
+
+    @Test fun claudeSettings() {
+        ai.claude = true
+        runBlocking { container.settings.acceptYavoraTerms(YavoraRules.TERMS_CLAUDE) }
+        home()
+        tab(R.string.tab_more)
+        compose.onAllNodes(hasText(text(R.string.settings_title)) and hasClickAction()).onFirst().performScrollTo().performClick()
+        waitFor(text(R.string.settings_yavora_withdraw_both))
+        val withdraw = compose.onNode(hasText(text(R.string.settings_yavora_withdraw_both)) and hasClickAction())
+        withdraw.performScrollTo()
+        assertTrue(shown("Claude се включва сам"))
+        shot("w39-claude-15-settings")
+        withdraw.performClick()
+        until { consent().terms == null }
     }
 
     // ── Стъпки ────────────────────────────────────────────────────────────
@@ -411,7 +562,7 @@ class W39YavoraScreenshotTest {
         ).forEach { assertTrue(shown(it), it) }
         assertFalse(shown("Уикипедия:"))
         // Превключвателят е под полето и се помни.
-        val auto = compose.onNode(isToggleable() and hasText(text(R.string.yavora_auto)))
+        val auto = compose.onNode(isToggleable() and hasText(text(R.string.yavora_auto, "BgGPT")))
         auto.assertIsOn()
         auto.performClick()
         until { !consent().auto }
@@ -475,7 +626,7 @@ class W39YavoraScreenshotTest {
         // Без текст от сървъра — собственият за причината.
         ai.reply = YavoraAiReply.Failed(YavoraAiReply.Reason.SERVER, null)
         tap("Опитай пак")
-        waitFor("BgGPT не отговаря в момента.")
+        waitFor("Изкуственият интелект не отговаря в момента.")
         ai.reply = site
         tap("Опитай пак")
         waitFor("златен медал")
@@ -483,14 +634,14 @@ class W39YavoraScreenshotTest {
     }
 
     @Test fun offlineErrorDark() = answered(
-        YavoraAiReply.Failed(YavoraAiReply.Reason.OFFLINE, null), "Няма връзка с BgGPT. Опитайте пак след малко.", "w39-yavora-20-offline-dark", ThemeMode.DARK,
+        YavoraAiReply.Failed(YavoraAiReply.Reason.OFFLINE, null), "Няма връзка с изкуствения интелект. Опитайте пак след малко.", "w39-yavora-20-offline-dark", ThemeMode.DARK,
     )
 
     @Test fun personalDataIsStopped() {
         agree()
         open()
         ask("Телефонът ми е 0888 123 456, кога е репетицията?")
-        tap(text(R.string.yavora_ask_bggpt))
+        tap(text(R.string.yavora_ask_ai, "BgGPT"))
         waitFor("Във въпроса има лични данни")
         assertFalse(shown("Опитай пак"))
         assertTrue(ai.sent.isEmpty())
@@ -732,7 +883,7 @@ class W39YavoraScreenshotTest {
     @Test fun consentLargeFontDark() {
         open(ThemeMode.DARK, fontScale = 2f)
         ask(question)
-        tap(text(R.string.yavora_ask_bggpt))
+        tap(text(R.string.yavora_ask_ai, "BgGPT"))
         waitFor("Ще отговори изкуствен интелект")
         shot("w39-yavora-38-consent-font2-dark")
         tap("На поне 14 години съм")
@@ -812,7 +963,7 @@ class W39YavoraScreenshotTest {
         tab(R.string.tab_more)
         compose.onAllNodes(hasText(text(R.string.settings_title)) and hasClickAction()).onFirst().performScrollTo().performClick()
         waitFor(text(R.string.settings_yavora_withdraw))
-        val auto = compose.onNode(hasText(text(R.string.yavora_auto)) and hasClickAction())
+        val auto = compose.onNode(hasText(text(R.string.yavora_auto, "BgGPT")) and hasClickAction())
         auto.performScrollTo().performClick()
         until { !consent().auto }
         val withdraw = compose.onNode(hasText(text(R.string.settings_yavora_withdraw)) and hasClickAction())
