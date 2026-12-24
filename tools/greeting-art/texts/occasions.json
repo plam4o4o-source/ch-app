@@ -1,0 +1,822 @@
+[
+ {
+  "key": "spring",
+  "titleBg": "Честита пролет!",
+  "titleEn": "Happy spring!",
+  "wishBg": "Денят вече надделява над нощта — нека и в дома ви става все по-светло!",
+  "wishEn": "Day is already overtaking night — may your home grow brighter, too!",
+  "label": "season",
+  "factBg": "Днес е пролетното равноденствие: денят и нощта са почти равни и започва астрономическата пролет.",
+  "factEn": "Today is the spring equinox: day and night are almost equal, and astronomical spring begins.",
+  "art": "spring",
+  "sources": [
+   {
+    "url": "https://www.bta.bg/en/news/1084949-bulgaria-to-welcome-spring-and-switch-to-daylight-saving-time-by-end-march-phys",
+    "says": "Астрономическата пролет започва с равноденствието; у нас денят тогава вече е с около 8,5 минути по-дълъг от нощта (П. Маркишки)."
+   },
+   {
+    "url": "https://bntnews.bg/news/astronomical-spring-arrives-in-bulgaria-more-sunlight-and-longer-days-ahead-1384599news.html",
+    "says": "В момента на равноденствието Слънцето е на небесния екватор и денят и нощта са почти равни."
+   }
+  ],
+  "note": "Етикетът „ПРАЗНИКЪТ“ не пасва съвсем на сезон — фактът е астрономически, не обичай."
+ },
+ {
+  "key": "summer",
+  "titleBg": "Хубаво лято!",
+  "titleEn": "Have a lovely summer!",
+  "wishBg": "Най-дългият ден в годината — нека бъде светъл и за вас.",
+  "wishEn": "The longest day of the year — may it be bright for you, too.",
+  "label": "season",
+  "factBg": "Днес е лятното слънцестоене и започва астрономическото лято. У нас този ден трае над 15 часа.",
+  "factEn": "Today is the summer solstice, the start of astronomical summer. In Bulgaria the day lasts over 15 hours.",
+  "art": "summer",
+  "sources": [
+   {
+    "url": "https://new.bnr.bg/en/post/100844460/astronomical-summer-begins-in-bulgaria",
+    "says": "21 юни е най-дългият ден в годината — 15 часа и 19 минути."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101296959/astronomical-summer-comes-to-bulgaria-at-0043-hours-on-21-june",
+    "says": "Астрономическото лято у нас започва в момента на лятното слънцестоене."
+   }
+  ],
+  "note": "Етикетът „ПРАЗНИКЪТ“ не пасва съвсем на сезон — фактът е астрономически, не обичай."
+ },
+ {
+  "key": "autumn",
+  "titleBg": "Красива есен!",
+  "titleEn": "Have a beautiful autumn!",
+  "wishBg": "Вечерите стават по-дълги — нека ги изпълнят топлина, близки хора и хубави книги!",
+  "wishEn": "The evenings are growing longer — may they be filled with warmth, dear people and good books!",
+  "label": "season",
+  "factBg": "Днес е есенното равноденствие: денят и нощта са почти равни и започва астрономическата есен.",
+  "factEn": "Today is the autumn equinox: day and night are almost equal, and astronomical autumn begins.",
+  "art": "autumn",
+  "sources": [
+   {
+    "url": "https://www.novinite.com/articles/153855/articles/225194/Peyo+Yavorov%3A+The+Genius+of+Bulgarian+Poetry",
+    "says": "Институтът по астрономия и НАО „Рожен“: есента започва с равноденствието, когато денят и нощта са почти еднакво дълги."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101881347",
+    "says": "Есенното равноденствие бележи началото на астрономическата есен."
+   }
+  ],
+  "note": "Етикетът „ПРАЗНИКЪТ“ не пасва съвсем на сезон — фактът е астрономически, не обичай."
+ },
+ {
+  "key": "winter",
+  "titleBg": "Светла зима!",
+  "titleEn": "Have a bright winter!",
+  "wishBg": "Оттук нататък денят расте — нека светлината и топлината растат и във вашия дом!",
+  "wishEn": "From here on the days grow longer — may light and warmth grow in your home, too!",
+  "label": "season",
+  "factBg": "Днес е зимното слънцестоене — най-късият ден в годината, у нас около 9 часа. Започва астрономическата зима.",
+  "factEn": "Today is the winter solstice, the shortest day of the year — about 9 hours in Bulgaria. Astronomical winter begins.",
+  "art": "winter",
+  "sources": [
+   {
+    "url": "https://new.bnr.bg/en/post/101575350/astronomical-winter-arrives-on-december-21",
+    "says": "Най-късият ден трае 9 ч. 2 мин. 41 сек. (Институт по астрономия, БАН); след него денят започва да расте."
+   },
+   {
+    "url": "https://img.bnr.bg/en/post/101392496/astronomical-winter-starts-at-12-02-o-clock",
+    "says": "Около 9 ч. и 2 мин. за географската ширина на София; начало на астрономическата зима."
+   }
+  ],
+  "note": "Етикетът „ПРАЗНИКЪТ“ не пасва съвсем на сезон — фактът е астрономически, не обичай."
+ },
+ {
+  "key": "new_year",
+  "titleBg": "Сурва, весела година!",
+  "titleEn": "Surva, a merry New Year!",
+  "wishBg": "Сурва, сурва година, весела година!\nЗлатен клас на нива, червена ябълка в градина.\nЖиво-здраво догодина, догодина, до амина!",
+  "wishEn": "Surva, surva, a merry year!\nGolden ears in the field, red apples in the garden.\nAlive and well next year, amen!",
+  "label": "custom",
+  "factBg": "На 1 януари, Васильовден, най-малките сурвакат близките си с украсена дрянова сурвачка — за здраве през годината.",
+  "factEn": "On 1 January, Vasilyovden (St Basil’s Day), the youngest tap their loved ones with a decorated cornel twig, a survachka — for health all year.",
+  "art": "new_year",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-55-vasilyovden.html",
+    "says": "На Васильовден деца сурвакат стопаните с украсени дрянови сурвачки (дряновици)."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Survakane",
+    "says": "Обикновено най-младият леко потупва близките си по гърба с украсена дрянова сурвачка и казва стих за здраве през годината."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101393261/survachka-the-magic-wand-of-bulgarians",
+    "says": "За сурвачката и пожеланието с нея."
+   }
+  ],
+  "note": "одобрен"
+ },
+ {
+  "key": "liberation",
+  "titleBg": "Честит 3 март!",
+  "titleEn": "Happy 3 March!",
+  "wishBg": "Да пазим свободата с благодарност към всички, които я извоюваха!",
+  "wishEn": "Let us cherish our freedom, with gratitude to all who won it!",
+  "label": "feast",
+  "factBg": "На 3 март 1878 г. е подписан Санстефанският договор — край на Руско-турската война и ново начало за българската държава.",
+  "factEn": "The Treaty of San Stefano was signed on 3 March 1878, ending the Russo-Turkish War and giving the Bulgarian state a new beginning.",
+  "art": "liberation",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/101234473/march-3-as-a-national-day-and-a-new-beginning",
+    "says": "Предварителният Санстефански договор е подписан на 3 март 1878 г. (19 февруари стар стил); национален празник от 1990 г."
+   },
+   {
+    "url": "https://www.bta.bg/en/news/culture/1075683-bulgaria-celebrates-its-national-day",
+    "says": "3 март е годишнината от Освобождението след войната от 1877–1878 г.; обявен за национален празник на 27 февруари 1990 г."
+   }
+  ],
+  "note": "Датата на решението от 1990 г. се разминава (БТА — 27 февруари, БНР — 5 март), затова не е в текста."
+ },
+ {
+  "key": "labour",
+  "titleBg": "Честит 1 май!",
+  "titleEn": "Happy May Day!",
+  "wishBg": "Честит празник на всички, които работят с ръце, ум и сърце!",
+  "wishEn": "Happy holiday to everyone who works with hands, mind and heart!",
+  "label": "feast",
+  "factBg": "Денят напомня за 1 май 1886 г., когато работници в САЩ излизат на стачка за осемчасов работен ден. Отбелязва се от 1890 г.",
+  "factEn": "The day recalls 1 May 1886, when workers in the USA went on strike for an eight-hour working day. It has been marked since 1890.",
+  "art": "labour",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/101268003/is-1-may-returning-to-its-essence",
+    "says": "На 1 май 1886 г. американски работници стачкуват за осемчасов работен ден."
+   },
+   {
+    "url": "https://en.wikipedia.com/wiki/Workers%27_Day",
+    "says": "Датата е избрана заради общата стачка в САЩ, започнала на 1 май 1886 г."
+   },
+   {
+    "url": "https://www.bta.bg/bg/galleries/archive/37932",
+    "says": "Първият опит денят да се отбележи в България е през 1890 г."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "gergyovden",
+  "titleBg": "Честит Гергьовден!",
+  "titleEn": "Happy St George’s Day!",
+  "wishBg": "Нека свети Георги пази дома ви, а зелената клонка на вратата посрещне здраве и берекет!",
+  "wishEn": "May St George watch over your home, and the green branch on your door welcome health and plenty!",
+  "label": "custom",
+  "factBg": "Къщите се кичат със зелени клонки и цветя, а на зелено дърво се връзват люлки — люлеят се за здраве. 6 май е и Ден на храбростта.",
+  "factEn": "Homes are decked with green branches and flowers, and swings are tied to a green tree — people swing for health. 6 May is also the Day of Valour.",
+  "art": "gergyovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-53-gergyovden-sv-vmchk-georgi-pobedonosets.html",
+    "says": "Жените и децата берат цветя и кичат с тях вратите и прозорците; св. Георги е покровител на земеделците и пастирите."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100553366/songs-celebrating-gergiovden",
+    "says": "Гергьовденските люлки, вързани на зелено дърво, са задължителни из цялата страна."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100402627/gergiovden-greenery-lamb-and-merrymaking",
+    "says": "Момите и ергените се люлеят на окичени със зеленина люлки за здраве."
+   },
+   {
+    "url": "https://lifestyle.framar.bg/традиции-и-обичаи-на-гергьовден",
+    "says": "6 май е и Ден на храбростта и Българската армия."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "may24",
+  "titleBg": "Честит 24 май!",
+  "titleEn": "Happy 24 May!",
+  "wishBg": "„Върви, народе възродени!“ Нека словото и знанието винаги ви водят напред.",
+  "wishEn": "“March ahead, O revived people!” May words and knowledge always lead you forward.",
+  "label": "feast",
+  "factBg": "Празникът на светите братя Кирил и Методий като ден на просветата е отбелязан за първи път през 1851 г. в Пловдив, по почин на Найден Геров.",
+  "factEn": "The feast of the holy brothers Cyril and Methodius was first marked as a day of education in Plovdiv in 1851, on Nayden Gerov’s initiative.",
+  "art": "may24",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-65-sveti-sveti-kiril-i-metodiy.html",
+    "says": "Първото честване е организирано от Найден Геров през 1851 г. в Пловдив."
+   },
+   {
+    "url": "https://fakti.bg/en/bulgaria/879482-11-mai-1851-g-v-plovdiv-se-rajda-tradiciata-da-se-chestvat-sv-sv-kiril-i-metodii",
+    "says": "11 май 1851 г., Пловдив — в епархийското училище, по инициатива на Найден Геров."
+   },
+   {
+    "url": "https://bnrnews.bg/en/post/134017/the-anthem-of-bulgarian-enlightenment",
+    "says": "„Върви, народе възродени“ — стихове от Стоян Михайловски (1892), музика от Панайот Пипков (1901), химнът на празника."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "unification",
+  "titleBg": "Честито Съединение!",
+  "titleEn": "Happy Unification Day!",
+  "wishBg": "„Съединението прави силата“ — нека и днес заедно можем повече!",
+  "wishEn": "“Unity makes strength” — may we achieve more together today, too!",
+  "label": "feast",
+  "factBg": "На 6 септември 1885 г. в Пловдив е обявено съединението на Източна Румелия с Княжество България.",
+  "factEn": "On 6 September 1885 the unification of Eastern Rumelia with the Principality of Bulgaria was proclaimed in Plovdiv.",
+  "art": "unification",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/101521311/on-september-6-1885-bulgaria-became-a-united-state-again",
+    "says": "На 6 септември 1885 г. България отново става единна държава."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Unification_Day_(Bulgaria)",
+    "says": "Празникът отбелязва съединението на Източна Румелия и Княжество България през 1885 г."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Unity_makes_strength",
+    "says": "„Съединението прави силата“ е националният девиз, изписан на герба."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "independence",
+  "titleBg": "Честита Независимост!",
+  "titleEn": "Happy Independence Day!",
+  "wishBg": "Честит празник! Нека пазим свободата си с достойнство, знание и българско слово.",
+  "wishEn": "Happy holiday! May we keep our freedom with dignity, knowledge and the Bulgarian language.",
+  "label": "feast",
+  "factBg": "На 22 септември 1908 г. във Велико Търново, в църквата „Св. Четиридесет мъченици“, е прочетен Манифестът за независимостта на България.",
+  "factEn": "On 22 September 1908 the Manifesto of Bulgaria’s independence was read in the Church of the Holy Forty Martyrs in Veliko Tarnovo.",
+  "art": "independence",
+  "sources": [
+   {
+    "url": "https://www.wikipedia.org/wiki/Independence_of_Bulgaria",
+    "says": "Независимостта е провъзгласена на 22 септември (5 октомври нов стил) 1908 г. във Велико Търново, в църквата „Св. Четиридесет мъченици“."
+   },
+   {
+    "url": "https://www.nsi.bg/en/news/111-godini-ot-obyavyavaneto-na-nezavisimostta-na-balgariya-1144",
+    "says": "22 септември 1908 г., Велико Търново — манифестът на княз Фердинанд; официален празник от 1998 г."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "easter",
+  "titleBg": "Христос воскресе!",
+  "titleEn": "Christ is risen!",
+  "wishBg": "Воистина воскресе! Нека първото червено яйце донесе здраве на целия дом.",
+  "wishEn": "Truly He is risen! May the first red egg bring health to the whole home.",
+  "label": "custom",
+  "factBg": "Първото яйце се боядисва в червено на Велики четвъртък — по обичай от най-възрастната жена в семейството — и се пази до следващия Великден.",
+  "factEn": "The first egg is dyed red on Maundy Thursday — by custom, by the oldest woman in the family — and kept until next Easter.",
+  "art": "easter",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-64-velikden-vazkresenie-hristovo.html",
+    "says": "Яйцата се боядисват обикновено на Велики четвъртък; първото е червено и се слага пред домашната икона."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101984494/the-egg-a-symbol-of-fertility-and-new-life-in-bulgarian-folklore",
+    "says": "Боядисва ги най-възрастната жена; първото е червено и стои пред иконата, докато не бъде сменено следващата година."
+   }
+  ],
+  "note": "одобрен"
+ },
+ {
+  "key": "christmas_eve",
+  "titleBg": "Весела Бъдни вечер!",
+  "titleEn": "Happy Christmas Eve!",
+  "wishBg": "Нека питата се разчупи с обич, а паричката в нея донесе късмет на целия дом.",
+  "wishEn": "May the bread be broken with love, and the coin inside bring luck to the whole home.",
+  "label": "custom",
+  "factBg": "Трапезата е постна, но богата — с нечетен брой ястия: 7, 9 или 11. На когото се падне парата от питата, той е късметлията през годината.",
+  "factEn": "The table is Lenten but rich, with an odd number of dishes: 7, 9 or 11. Whoever finds the coin in the bread will be the lucky one all year.",
+  "art": "christmas_eve",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-34-badni-vecher.html",
+    "says": "Постни храни, нечетен брой; обреден хляб в средата на трапезата."
+   },
+   {
+    "url": "https://www.bta.bg/bg/videos/18882",
+    "says": "Етнологът Елена Ковачка: постни ястия, нечетен брой, питка с късмети."
+   },
+   {
+    "url": "https://www.inyourpocket.com/78588f",
+    "says": "7, 9 или 11 постни ястия."
+   },
+   {
+    "url": "https://bnr.bg/en/post/102086767/a-gift-for-a-gift-ritual-breads-and-an-odd-number-of-dishes-on-christmas-eve",
+    "says": "Най-често ястията са нечетен брой — 7 или 9; споменава се и 12."
+   }
+  ],
+  "note": "одобрен"
+ },
+ {
+  "key": "christmas",
+  "titleBg": "Честито Рождество Христово!",
+  "titleEn": "Merry Christmas!",
+  "wishBg": "Нека коледарските благословии за здраве и берекет стигнат и до вашия дом.",
+  "wishEn": "May the carol singers’ blessings for health and plenty reach your home, too.",
+  "label": "custom",
+  "factBg": "В нощта срещу Коледа коледарите тръгват в полунощ и обикалят къщите до сутринта — с песни и благословии за здраве и плодородие.",
+  "factEn": "On the night before Christmas the koledari (carol singers) set out at midnight and go from house to house until morning, with songs and blessings for health and fertility.",
+  "art": "christmas",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/100775032/christmas-carols-from-different-bulgarian-regions",
+    "says": "От полунощ до зори групи млади мъже влизат във всяка къща с песни и обреди за берекет и плодородие."
+   },
+   {
+    "url": "https://www.wikiwand.com/en/Koledari",
+    "says": "Обикалят от полунощ до зори и пожелават здраве, богатство и щастие."
+   }
+  ],
+  "note": "одобрен"
+ },
+ {
+  "key": "levski_birth",
+  "titleBg": "Рожденият ден на Апостола",
+  "titleEn": "The Apostle’s birthday",
+  "wishBg": "Нека мечтата на Левски за „чиста и свята република“ ни прави по-честни и по-смели!",
+  "wishEn": "May Levski’s dream of a “pure and sacred republic” make us more honest and more courageous!",
+  "label": "feast",
+  "factBg": "Васил Левски е роден на 18 юли 1837 г. (6 юли по стар стил) в Карлово. Неговото име носи и нашето читалище.",
+  "factEn": "Vasil Levski was born in Karlovo on 18 July 1837 (6 July Old Style). Our community centre bears his name.",
+  "art": "levski_birth",
+  "sources": [
+   {
+    "url": "https://chyavorec.org/history",
+    "says": "Приетата дата е 18 юли 1837 г. (6 юли по стар стил), Карлово; читалището е наречено на Апостола."
+   },
+   {
+    "url": "https://bta.bg/en/news/710950-bulgaria-marks-187th-birth-anniversary-of-national-hero-vasil-levski",
+    "says": "БТА отбелязва 187 години от рождението му на 18 юли 2024 г."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101786129",
+    "says": "Представял си е „чиста и свята република“ с правда и равенство за всички народности."
+   }
+  ],
+  "note": "1837 г. е общоприетата година; част от историците сочат 1840 г. (сайтът също го споменава). Заглавието е сменено от „Ден на Апостола“ — то звучи като паметния 19 февруари."
+ },
+ {
+  "key": "enlighteners",
+  "titleBg": "Ден на будителите",
+  "titleEn": "Enlighteners’ Day",
+  "wishBg": "Благодарим на будителите — и на всеки, който и днес учи, пише и пази българското слово!",
+  "wishEn": "Thank you to the enlighteners — and to all who still teach, write and keep the Bulgarian language!",
+  "label": "feast",
+  "factBg": "Отбелязан е за първи път през 1909 г. в Пловдив. През 1922 г. Народното събрание го обявява за празник на заслужилите българи.",
+  "factEn": "It was first marked in Plovdiv in 1909. In 1922 the National Assembly declared it a holiday honouring distinguished Bulgarians.",
+  "art": "enlighteners",
+  "sources": [
+   {
+    "url": "https://mfa.bg/bg/news/5653",
+    "says": "Почин на пловдивски учители от 1908–1909 г.; законът обявява 1 ноември за празник на заслужилите българи."
+   },
+   {
+    "url": "https://www.bta.bg/bg/galleries/archive/256172",
+    "says": "19-ото Народно събрание приема закона на 13 декември 1922 г.; указ от 3 февруари 1923 г.; възстановен през 1992 г."
+   },
+   {
+    "url": "https://www.imenata.com/h-33-den-na-narodnite-buditeli.html",
+    "says": "Общ всенароден празник на „заслужилите българи“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "children_book",
+  "titleBg": "Ден на детската книга",
+  "titleEn": "Children’s Book Day",
+  "wishBg": "Нека всяко дете намери своята приказка — и някого, който да му я прочете!",
+  "wishEn": "May every child find their own story — and someone to read it to them!",
+  "label": "feast",
+  "factBg": "2 април е рожденият ден на Ханс Кристиан Андерсен. Денят се отбелязва от 1967 г. по почин на Международния съвет за детска книга.",
+  "factEn": "2 April is Hans Christian Andersen’s birthday. The day has been marked since 1967 on the initiative of IBBY, the international children’s book board.",
+  "art": "children_book",
+  "sources": [
+   {
+    "url": "https://www.ibby.org/awards-activities/activities/international-childrens-book-day",
+    "says": "Международният съвет за детска книга (IBBY) организира деня; всяка година домакин е една национална секция."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/International_Children%27s_Book_Day",
+    "says": "От 1967 г., на или около рождения ден на Андерсен — 2 април."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "book_day",
+  "titleBg": "Честит Ден на книгата!",
+  "titleEn": "Happy World Book Day!",
+  "wishBg": "Нека днес ви намери книга, която няма да искате да затворите!",
+  "wishEn": "May a book you won’t want to close find you today!",
+  "label": "feast",
+  "factBg": "Световният ден на книгата е обявен от ЮНЕСКО през 1995 г. Датата е избрана в памет на Сервантес, Шекспир и други големи писатели.",
+  "factEn": "UNESCO proclaimed World Book Day in 1995. The date was chosen in memory of Cervantes, Shakespeare and other great writers.",
+  "art": "book_day",
+  "sources": [
+   {
+    "url": "https://en.unesco.org/commemorations/worldbookday",
+    "says": "23 април е символична дата за световната литература — свързана с Шекспир, Сервантес и Инка Гарсиласо де ла Вега."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/World_Book_Day",
+    "says": "ЮНЕСКО обявява деня през 1995 г."
+   }
+  ],
+  "note": "Сервантес и Шекспир не са починали в един и същи ден (различни календари) — затова текстът казва само „в памет на“."
+ },
+ {
+  "key": "children_day",
+  "titleBg": "Честит Ден на детето!",
+  "titleEn": "Happy Children’s Day!",
+  "wishBg": "Повече игри, приказки и прегръдки — за всички деца и за детето във всеки от нас!",
+  "wishEn": "More games, stories and hugs — for all children and for the child in each of us!",
+  "label": "feast",
+  "factBg": "Датата 1 юни е избрана през 1949 г., а още през 1950 г. денят е отбелязан тържествено в цяла България.",
+  "factEn": "The date of 1 June was chosen in 1949, and by 1950 the day was already being celebrated all over Bulgaria.",
+  "art": "children_day",
+  "sources": [
+   {
+    "url": "https://bta.bg/bg/ot-arhivite/1136387-otbelyazvame-se-mezhdunarodniyat-den-na-deteto",
+    "says": "Датата е приета след конгреса на Международната демократична федерация на жените през 1949 г."
+   },
+   {
+    "url": "https://www.bta.bg/en/news/archives/901882",
+    "says": "Архивна новина от 1 юни 1950 г.: денят е отбелязан тържествено в цялата страна."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "jordan",
+  "titleBg": "Честит Йордановден!",
+  "titleEn": "Happy Epiphany!",
+  "wishBg": "Нека осветената днес вода донесе мир, светлина и здраве във вашия дом!",
+  "wishEn": "May the water blessed today bring peace, light and health to your home!",
+  "label": "custom",
+  "factBg": "Чества се Кръщението на Христос в река Йордан. Кръстът се хвърля във водата — вярва се, че който го извади, ще е здрав през цялата година.",
+  "factEn": "The feast of Christ’s baptism in the River Jordan. A cross is thrown into the water, and whoever retrieves it is believed to stay healthy all year.",
+  "art": "jordan",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-44-yordanovden-sveto-bogoyavlenie.html",
+    "says": "Денят е посветен на Кръщението на Христос в Йордан; след водосвета свещеникът хвърля кръста и мъжете се спускат да го вземат."
+   },
+   {
+    "url": "https://bnr.bg/en/post/102097908/bulgarians-across-the-country-take-out-the-cross-on-epiphany",
+    "says": "Вярва се, че който извади кръста, ще бъде здрав през цялата година."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "babinden",
+  "titleBg": "Честит Бабинден!",
+  "titleEn": "Happy Babinden!",
+  "wishBg": "С благодарност и обич към всички баби и акушерки — за грижата и добрите им ръце!",
+  "wishEn": "With gratitude and love to all grandmothers and midwives — for their care and their kind hands!",
+  "label": "custom",
+  "factBg": "Младите майки поливат на бабата, помогнала при раждането, да измие ръцете си и я даряват. Тя благославя децата за здраве.",
+  "factEn": "Young mothers pour water for the midwife who helped at the birth to wash her hands, and bring her gifts. She blesses the children with health.",
+  "art": "babinden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-5-babinden.html",
+    "says": "Невестите поливат на бабата-акушерка и я даряват; тя благославя децата „за берекет и здраве“. По стар стил — 21 януари."
+   },
+   {
+    "url": "https://www.bta.bg/bg/videos/19045",
+    "says": "Йоглав: младите майки поливат ръцете на бабата с наричания за здраве, а тя дарява децата."
+   }
+  ],
+  "note": "Бабинден се отбелязва и на 8 януари (нов стил); приложението го показва на 21 януари."
+ },
+ {
+  "key": "trifon",
+  "titleBg": "Наздраве за Трифон Зарезан!",
+  "titleEn": "Cheers to Trifon Zarezan!",
+  "wishBg": "Нека лозите родят богато, а виното в чашите ви е все за добри поводи!",
+  "wishEn": "May the vines bear richly, and may the wine in your glasses always be for happy occasions!",
+  "label": "custom",
+  "factBg": "Лозарите зарязват първите пръчки, поливат лозата с червено вино за богата реколта и избират „цар на лозята“.",
+  "factEn": "Vine-growers cut the first twigs, pour red wine over the vine for a rich harvest and choose a “king of the vineyards”.",
+  "art": "trifon",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-77-trifon-zarezan-trifonovden.html",
+    "says": "Стопанинът отрязва първите три пръчки, полива мястото с червено вино; после избират „цар на лозята“."
+   },
+   {
+    "url": "https://bntnews.bg/news/the-tradition-of-pruning-the-vines-on-trifon-zarezan-wine-and-vine-day-see-pics-1326885news.html",
+    "says": "След първите три пръчки лозата се полива с червено вино."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101949126/trifon-zarezan-vine-and-wine-day-as-part-of-bulgarian-culture-and-tradition",
+    "says": "Лозите се поливат с вино, за да е плодородна годината."
+   }
+  ],
+  "note": "Църквата чества св. Трифон на 1 февруари; народният празник тук е на 14 февруари (стар стил)."
+ },
+ {
+  "key": "baba_marta",
+  "titleBg": "Честита Баба Марта!",
+  "titleEn": "Happy Baba Marta!",
+  "wishBg": "Носете мартеницата със здраве — докато видите първия щъркел или цъфнало дръвче!",
+  "wishEn": "Wear your martenitsa in good health — until you see the first stork or a tree in blossom!",
+  "label": "custom",
+  "factBg": "Бялата кукла е Пижо, червената — Пенда. Щом дойде пролетта, мартеницата се сваля и се връзва на цъфнало дърво.",
+  "factEn": "The white doll is Pizho, the red one is Penda. When spring comes, the martenitsa is taken off and tied to a tree in blossom.",
+  "art": "baba_marta",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-48-baba-marta.html",
+    "says": "Мартеницата се носи до първата поява на щъркелите, лястовичките или кукувиците."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Martenitsa",
+    "says": "Пижо е бялата мъжка кукла, Пенда — червената женска; носи се до първия щъркел, лястовица или цъфнало дърво и се връзва на клонка."
+   }
+  ],
+  "note": "одобрен"
+ },
+ {
+  "key": "lazarovden",
+  "titleBg": "Честит Лазаровден!",
+  "titleEn": "Happy Lazarus Day!",
+  "wishBg": "Нека песните на лазарките влязат и във вашия дом — с пролет, младост и берекет!",
+  "wishEn": "May the songs of the Lazarki enter your home, too — with spring, youth and plenty!",
+  "label": "custom",
+  "factBg": "Лазарките — пременени моми с венци и китки — обикалят домовете с песни за здраве и берекет, а стопаните ги даряват с яйца.",
+  "factEn": "The Lazarki, girls in festive dress and wreaths, go from house to house singing for health and plenty, and are given eggs in return.",
+  "art": "lazarovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-50-lazarovden.html",
+    "says": "Лазарките с момински носии и венци обикалят домовете с обредни песни; стопанката ги дарява с яйца."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100816927/lazarus-do-you-feel-joy-that-spring-has-come",
+    "says": "Лазарките благославят домовете за здраве, щастие и късмет; има песен за всеки член на семейството."
+   },
+   {
+    "url": "https://www.calend.ru/holidays/0/0/1843/43/",
+    "says": "За песните стопаните им дават яйца и пари."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "tsvetnitsa",
+  "titleBg": "Честита Цветница!",
+  "titleEn": "Happy Palm Sunday!",
+  "wishBg": "Нека осветената върбова клонка пази дома ви, а пролетта цъфти и в душата ви!",
+  "wishEn": "May the blessed willow branch protect your home, and may spring blossom in your soul, too!",
+  "label": "custom",
+  "factBg": "Денят припомня влизането на Христос в Йерусалим. У нас вместо палми в храма се освещават върбови клонки и се пазят у дома до иконата.",
+  "factEn": "The day recalls Christ’s entry into Jerusalem. In Bulgaria willow branches are blessed instead of palms and kept at home beside the icon.",
+  "art": "tsvetnitsa",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-51-tsvetnitsa-vrabnitsa.html",
+    "says": "Посветена на посрещането на Христос в Йерусалим; осветените върбови венчета се поставят пред домашната икона."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100952926/colorful-tsvetnitsa-has-come-a-song-is-heard",
+    "says": "Върбата замества палмите; осветените клонки се слагат пред иконата и на входната врата и пазят от беди."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "forgiveness",
+  "titleBg": "Сирни заговезни",
+  "titleEn": "Forgiveness Sunday",
+  "wishBg": "„Прости ми!“ — „Простено да ти е!“ Нека продължим с леко сърце и мир помежду си.",
+  "wishEn": "“Forgive me!” — “You are forgiven!” May we go on with a light heart and peace between us.",
+  "label": "custom",
+  "factBg": "Последната неделя преди Великия пост. По-младите искат прошка от по-старите, а на трапезата има млечни ястия, яйца и бяла халва.",
+  "factEn": "The last Sunday before Lent. The young ask their elders for forgiveness, and the table is laid with dairy dishes, eggs and white halva.",
+  "art": "forgiveness",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-94-sirni-zagovezni.html",
+    "says": "Последната неделя преди Великия пост; ядат се млечни и яйчени ястия; всеки иска и дава прошка."
+   },
+   {
+    "url": "https://www.bta.bg/bg/news/bulgaria/43630-Sirni-zagovezni-e-den-za-proshka",
+    "says": "Прошка си вземат по-млади от по-стари, деца от родители, младоженци от кумове."
+   },
+   {
+    "url": "https://bntnews.bg/news/bulgaria-marks-sirni-zagovezni-–-the-day-of-forgiveness-1328930news.html",
+    "says": "Казва се „Прости ми“, а отговорът е „Простено да ти е“."
+   },
+   {
+    "url": "https://bnr.bg/post/100668075/cheesefare-sunday-rituals-and-tradition",
+    "says": "След трапезата се хамка с варено яйце и бяла халва."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "ascension",
+  "titleBg": "Честит Спасовден!",
+  "titleEn": "Happy Ascension Day!",
+  "wishBg": "Нека Възнесението Господне повдигне духа ви и ви дари с мир и светла надежда!",
+  "wishEn": "May the Ascension of the Lord lift your spirit and bring you peace and bright hope!",
+  "label": "feast",
+  "factBg": "Възнесение Господне е винаги в четвъртък, на 40-ия ден от Великден. До Спасовден православните се поздравяват с „Христос воскресе!“.",
+  "factEn": "The Ascension is always on a Thursday, the 40th day of Easter. Until this feast Orthodox Christians greet each other with “Christ is risen!”.",
+  "art": "ascension",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/102005467/spasovden-is-among-the-favorite-feasts-of-bulgarians",
+    "says": "Винаги в четвъртък, четиридесет дни след Възкресение; последният ден за поздрава „Христос воскресе!“."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100201761/ascension-day-and-pentecost",
+    "says": "Спасовден е на 40-ия ден след Великден."
+   }
+  ],
+  "note": "Народните обичаи на Спасовден са свързани с гробищата и болести — нарочно не са включени."
+ },
+ {
+  "key": "enyovden",
+  "titleBg": "Честит Еньовден!",
+  "titleEn": "Happy Enyovden!",
+  "wishBg": "Нека еньовският венец от билки и цветя донесе здраве и любов във вашия дом!",
+  "wishEn": "May the Enyovden wreath of herbs and flowers bring health and love to your home!",
+  "label": "custom",
+  "factBg": "Вярва се, че преди изгрев на Еньовден билките са най-силни. Берат се 77 и половина — за 77 болести и за една без име.",
+  "factEn": "Herbs are believed to be strongest before sunrise on Enyovden. People gather 77 and a half — for 77 illnesses and one without a name.",
+  "art": "enyovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-16-rozhdestvo-na-yoan-krastitel-enyovden.html",
+    "says": "Жените берат цветя и билки, правят голям венец и се провират през него за здраве."
+   },
+   {
+    "url": "https://www.bta.bg/en/news/bulgaria/1153736-enyovden-where-st-john-s-feast-meets-ancient-midsummer-traditions",
+    "says": "77 билки за 77 болести, а половинката — за болестта без име."
+   },
+   {
+    "url": "https://www.bta.bg/bg/videos/21239",
+    "says": "Еньовски венец от 77 билки и половина, наричан за здраве и любов (Горна Арда)."
+   }
+  ],
+  "note": "Фактът е поверие („вярва се“), не медицински съвет."
+ },
+ {
+  "key": "ilinden",
+  "titleBg": "Честит Илинден!",
+  "titleEn": "Happy St Elijah’s Day!",
+  "wishBg": "Нека свети Илия праща тих дъжд на нивите, а небето над дома ви да е ясно!",
+  "wishEn": "May St Elijah send gentle rain to the fields, and may the sky above your home be clear!",
+  "label": "custom",
+  "factBg": "В народните вярвания свети Илия е господар на летните бури — гърми, когато препуска с колесницата си по небето.",
+  "factEn": "In folk belief St Elijah is the lord of summer storms — it thunders when he drives his chariot across the sky.",
+  "art": "ilinden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-69-ilinden-sveti-prorok-iliya.html",
+    "says": "Българите тачат св. Илия като господар на градушката, гръмотевиците и светкавиците; гърми, когато препуска с конете си по небето."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100439362/of-st-elijah-hail-and-thunder-storms",
+    "says": "Владее летните небесни стихии и обикаля небето със златна колесница, за да пази посевите."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "assumption",
+  "titleBg": "Честита Голяма Богородица!",
+  "titleEn": "Happy Dormition Day!",
+  "wishBg": "Нека Божията майка закриля дома ви, а хлябът на трапезата винаги да стига и за споделяне!",
+  "wishEn": "May the Mother of God protect your home, and may there always be bread on your table to share!",
+  "label": "custom",
+  "factBg": "На Успение Богородично в храма се освещават хляб от новото брашно, грозде и мед, а жените раздават обредния хляб за здраве.",
+  "factEn": "On the Dormition, bread from the new flour, grapes and honey are blessed in church, and women hand out the ritual bread for health.",
+  "art": "assumption",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/100447698/the-assumption-in-popular-christianity",
+    "says": "На литургията се освещават грозде, диня, мед и хляб от ново брашно."
+   },
+   {
+    "url": "https://bntnews.bg/news/bulgarian-orthodox-church-celebrates-the-great-christian-feast-of-the-assumption-of-the-virgin-mary-1408182news.html",
+    "says": "След литургията обредните хлябове се освещават и жените ги раздават за здраве."
+   },
+   {
+    "url": "https://www.imenata.com/h-18-uspenie-na-presveta-bogoroditsa.html",
+    "says": "Успение на Пресвета Богородица — 15 август."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "dimitrovden",
+  "titleBg": "Честит Димитровден!",
+  "titleEn": "Happy St Demetrius’ Day!",
+  "wishBg": "Нека зимата, която свети Димитър носи, ви завари с пълен хамбар и топъл дом!",
+  "wishEn": "May the winter that St Demetrius brings find you with a full barn and a warm home!",
+  "label": "custom",
+  "factBg": "„Свети Георги носи лятото, а свети Димитър — зимата.“ На този ден свършвала работата на наетите от Гергьовден овчари и ратаи.",
+  "factEn": "“St George brings the summer, St Demetrius the winter.” On this day the work of shepherds and farmhands hired on St George’s Day came to an end.",
+  "art": "dimitrovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-70-dimitrovden.html",
+    "says": "Поговорката за св. Георги и св. Димитър; на 26 октомври свършва наемът на пастири и ратаи — затова „Разпус“."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100618021/folk-songs-and-customs-during-month-of-st-demetrius",
+    "says": "Наемали се на 6 май и приключвали на 26 октомври, когато получавали заплатата си."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100476630/dimitrovden-st-demetrius-feast",
+    "says": "„Свети Димитър носи зимата, а свети Георги — лятото.“"
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "nikulden",
+  "titleBg": "Честит Никулден!",
+  "titleEn": "Happy St Nicholas’ Day!",
+  "wishBg": "Спокойни води, богата трапеза и добро завръщане за всеки, който е на път!",
+  "wishEn": "Calm waters, a rich table and a safe return for everyone on a journey!",
+  "label": "custom",
+  "factBg": "Според преданието в морска буря свети Никола запушил пробойната на кораба с шаран и спасил хората. Затова на трапезата има риба.",
+  "factEn": "Legend says that in a storm at sea St Nicholas plugged the ship’s leak with a carp and saved everyone. That is why there is fish on the table.",
+  "art": "nikulden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-1-sveti-nikolay-nikulden.html",
+    "says": "Св. Никола запушил пукнатината в лодката с шаран и спасил спътниците си; затова на този ден се яде риба."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101054304/on-nikulden-put-carp-on-the-table",
+    "says": "Покровител на моряци и рибари; спрял пробойната в кораба с шаран."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "ignazhden",
+  "titleBg": "Честит Игнажден!",
+  "titleEn": "Happy Ignazhden!",
+  "wishBg": "Нека пръв прекрачи прага ви добър човек и донесе късмет за цялата година!",
+  "wishEn": "May a good person be the first to cross your threshold and bring luck for the whole year!",
+  "label": "custom",
+  "factBg": "Първият гост в дома е полазникът — по него гадаят каква ще е годината. От Игнажден започват коледните празници.",
+  "factEn": "The first guest of the day is the polaznik — by them people foretell what the year will be like. Ignazhden opens the Christmas season.",
+  "art": "ignazhden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-41-ignazhden.html",
+    "says": "Цял ден следят кой пръв ще прекрачи прага („полязване“); от този ден започват Новата година и коледните празници."
+   },
+   {
+    "url": "https://www.bta.bg/bg/news/113651-Koledari-stanaha-polaznitsi-v-Obshtina-Varna",
+    "says": "От късмета на полазника зависи благополучието на семейството през годината."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101752028",
+    "says": "Коледните празници в народния календар започват на Игнажден."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "chitalishte_birthday",
+  "titleBg": "Честит рожден ден, читалище!",
+  "titleEn": "Happy birthday, community centre!",
+  "wishBg": "За още много години с книги, песни и хора, които се събират около тях!",
+  "wishEn": "Here’s to many more years of books, songs and people who gather around them!",
+  "label": "feast",
+  "factBg": "На 17 декември 1922 г. читалището в Яворец се възобновява след войните като Народно читалище „Васил Левски“.",
+  "factEn": "On 17 December 1922 the community centre of Yavorets resumed its work after the wars as the “Vasil Levski” Community Centre.",
+  "art": "chitalishte_birthday",
+  "sources": [
+   {
+    "url": "https://chyavorec.org/history",
+    "says": "„Дейността се възобновява едва на 17 декември 1922 година, вече под наименованието Народно читалище „Васил Левски“.“"
+   },
+   {
+    "url": "shared/src/main/kotlin/org/chyavorec/domain/occasion/ChitalishteBirthday.kt",
+    "says": "Възстановено и официално учредено на 17 декември 1922 г."
+   }
+  ],
+  "note": "Първото читалище „Васил Левски“ в селото е от 1900 г. (по сайта); 1922 г. е възстановяването и официалното учредяване. Заглавието не ползва броя години (%1$d)."
+ }
+]
