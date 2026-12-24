@@ -123,14 +123,16 @@ fun GreetingComposerBody(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val kinds = remember(occasion) { GreetingTexts.kinds(occasion) }
+    // Имен ден в първия ден на сезона: по избор — и картичката на сезона.
+    val season = remember(occasion, date) { GreetingCards.season(occasion, date) }
+    val kinds = remember(occasion, season) { if (season != null) listOf(GreetingKind.NAME_DAY, GreetingKind.HOLIDAY) else GreetingTexts.kinds(occasion) }
     val names = remember(occasion, context) { GreetingTexts.names(context, occasion) }
     val letter = remember(occasion) { GreetingCards.nameDay(occasion)?.let(GreetingTexts::hasLetter) == true }
     var kind by rememberSaveable(occasion.id) { mutableStateOf(kinds.first()) }
     var name by rememberSaveable(occasion.id) { mutableIntStateOf(0) }
     val clean = GreetingCards.sanitizeLine(line.text.toString())
-    val card = remember(occasion, date, url, kind, name, clean, context) {
-        GreetingTexts.card(context, occasion, date, url, kind, name, clean)
+    val card = remember(occasion, season, date, url, kind, name, clean, context) {
+        GreetingTexts.card(context, season?.takeIf { kind == GreetingKind.HOLIDAY } ?: occasion, date, url, kind, name, clean)
     } ?: return
     // Празните знаци (поставен нов ред) стават интервал; непозволените (емоджита, символи) не се приемат.
     val input = remember { limitedInput(GreetingCards.MAX_LINE, map = { if (it.isWhitespace()) ' ' else it }, keep = GreetingCards::isAllowed) }
@@ -150,7 +152,12 @@ fun GreetingComposerBody(
             )
             if (kinds.size > 1) {
                 ConnectedButtonGroup(kinds, kind, { kind = it }, Modifier.fillMaxWidth()) { option, _ ->
-                    Text(stringResource(if (option == GreetingKind.HOLIDAY) R.string.greeting_kind_holiday else R.string.greeting_kind_name_day))
+                    val label = when {
+                        option == GreetingKind.NAME_DAY -> R.string.greeting_kind_name_day
+                        season != null -> R.string.greeting_kind_season
+                        else -> R.string.greeting_kind_holiday
+                    }
+                    Text(stringResource(label))
                 }
             }
             GreetingPreview(card)

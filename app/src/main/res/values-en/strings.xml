@@ -414,6 +414,7 @@
     <string name="greeting_fact_season">THE SEASON</string>
     <string name="greeting_kind_holiday">Holiday</string>
     <string name="greeting_kind_name_day">Name day</string>
+    <string name="greeting_kind_season">Season</string>
     <string name="greeting_letter">The letter on the card</string>
     <string name="greeting_line_label">Personal line (optional)</string>
     <string name="greeting_line_placeholder">For example: For Grandma Maria</string>

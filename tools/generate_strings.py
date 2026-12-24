@@ -2305,6 +2305,7 @@ _W40_CARD = {
 "greeting_and_others": ("и други", "and others"),
 "greeting_kind_holiday": ("Празник", "Holiday"),
 "greeting_kind_name_day": ("Имен ден", "Name day"),
+"greeting_kind_season": ("Сезон", "Season"),
 "greeting_letter": ("Буквата на картичката", "The letter on the card"),
 # Без буква в рисунката, но с два слети именни дни: името решава кой от тях се честити.
 "greeting_name_choice": ("За чие име е картичката", "Whose name the card is for"),

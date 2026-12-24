@@ -1,5 +1,6 @@
 package org.chyavorec.domain.occasion
 
+import kotlin.test.assertNull
 import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -114,5 +115,19 @@ class GreetingCardsTest {
             val ok = c in 0x20..0x7E || c in 0xA1..0x17F || c in 0x400..0x45F || c == 0x490 || c == 0x491 || c in 0x2010..0x2026 || c == 0x2116
             assertTrue(ok, "U+${c.toString(16)}")
         }
+    }
+
+    /** Всеки сезон има ден за картичката си: като поздрав или — в имен ден — по избор в редактора. */
+    @Test fun everySeasonCardIsReachable() {
+        for (year in 2026..2032) {
+            val days = generateSequence(LocalDate.of(year, 1, 1)) { it.plusDays(1) }.takeWhile { it.year == year }
+            val seen = days.mapNotNull { d ->
+                val o = HolidayCalendar.decorFor(d).greeting ?: return@mapNotNull null
+                (GreetingCards.season(o, d) ?: o).id.takeIf { it in setOf("spring", "summer", "autumn", "winter") }
+            }.toSet()
+            assertTrue("winter" in seen && "spring" in seen && "summer" in seen, "$year: $seen")
+        }
+        val stefan = LocalDate.of(2026, 12, 27)
+        assertNull(GreetingCards.season(HolidayCalendar.decorFor(stefan).greeting!!, stefan))
     }
 }

@@ -1,5 +1,7 @@
 package org.chyavorec.domain.occasion
 
+import java.time.LocalDate
+
 /**
  * „Честитка от Яворец“: за кои поводи има картичка и какво може да е личният ред върху нея.
  * Текстовете са в [CardTexts]; тук е чистата логика.
@@ -62,6 +64,13 @@ object GreetingCards {
      * ([HolidayCalendar.NAMEDAY_ID]) — само така; празник с имен ден — по избор.
      */
     fun nameDay(o: Occasion): NameDay? = o.nameDay?.takeIf { o.mood != OccasionMood.QUIET }
+
+    /**
+     * Сезонът, който започва в деня на чистия имен ден [o]: поздравът е на имения ден, но и сезонът има
+     * картичка („Светла зима!“ — зимното слънцестоене винаги е в имен ден). Иначе `null`.
+     */
+    fun season(o: Occasion, date: LocalDate): Occasion? = if (o.id != HolidayCalendar.NAMEDAY_ID) null
+    else HolidayCalendar.occasionsOn(date).firstOrNull { it.greeting && it.priority == HolidayCalendar.SEASON }
 
     /** Най-много знаци на ред в заглавие на два реда. */
     private const val TITLE_LINE = 26

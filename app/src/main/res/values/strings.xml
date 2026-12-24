@@ -414,6 +414,7 @@
     <string name="greeting_fact_season">СЕЗОНЪТ</string>
     <string name="greeting_kind_holiday">Празник</string>
     <string name="greeting_kind_name_day">Имен ден</string>
+    <string name="greeting_kind_season">Сезон</string>
     <string name="greeting_letter">Буквата на картичката</string>
     <string name="greeting_line_label">Лично за (по желание)</string>
     <string name="greeting_line_placeholder">Например: За баба Мария</string>
