@@ -125,8 +125,8 @@ object DayNoticeTexts {
     private fun holiday(o: Occasion, notice: DayNotice, en: Boolean): Holiday? {
         if (o.id == ChitalishteBirthday.ID) {
             val years = o.years ?: return null
-            return if (en) Holiday("our community centre’s birthday", "Our community centre turns $years — it was founded on 17 December 1922.")
-            else Holiday("рожденият ден на читалището", "Читалището в Яворец навършва $years години — основано е на 17 декември 1922 г.")
+            return if (en) Holiday("our community centre’s birthday", "Our community centre turns $years — since 17 December 1922 it has been the “Vasil Levski” Community Centre.")
+            else Holiday("рожденият ден на читалището", "Читалището в Яворец навършва $years години — от 17 декември 1922 г. е Народно читалище „Васил Левски“.")
         }
         val date = notice.date
         val key = when {

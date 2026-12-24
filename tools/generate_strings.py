@@ -1815,7 +1815,7 @@ S.update(_W34_WELCOME)
 # (с броя на годините) и честитката.
 _W34_SEASONS = {
 "occ_chitalishte_birthday_title": ("Честит рожден ден, читалище!", "Happy birthday, community centre!"),
-"occ_chitalishte_birthday_text": ("Днес читалището в Яворец навършва %1$d години — от 17 декември 1922 г. Благодарим ти, че си част от него!", "Today our community centre turns %1$d — it was founded on 17 December 1922. Thank you for being part of it!"),
+"occ_chitalishte_birthday_text": ("Днес читалището в Яворец навършва %1$d години — от 17 декември 1922 г. Благодарим ти, че си част от него!", "Today our community centre turns %1$d — counting from 17 December 1922. Thank you for being part of it!"),
 "greeting_title_chitalishte_birthday": ("Честит рожден ден, читалище!", "Happy birthday, community centre!"),
 "greeting_wish_chitalishte_birthday": ("От 17 декември 1922 г. — читалището на Яворец. За още много години с книги, песни и хора!", "Since 17 December 1922 — the community centre of Yavorets. Here’s to many more years of books, songs and people!"),
 }
