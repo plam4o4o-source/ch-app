@@ -19,45 +19,75 @@
 
 ## Кратко описание (до 80 знака)
 
-**BG:** Новини, събития, библиотечен каталог и читателска карта на читалището.
+**BG:** Новини, книги, събития и честитки за имен ден от читалището в Яворец.
 
-**EN:** News, events, library catalogue and library card of the community centre.
+**EN:** News, books, events and name day cards from a Bulgarian village community centre
 
 ## Пълно описание (до 4000 знака)
 
 **BG**
 
-Официалното мобилно приложение на Народно читалище „Васил Левски – 1922“, с. Яворец.
+Официалното приложение на Народно читалище „Васил Левски – 1922“, с. Яворец. Новините, библиотеката, празниците и хората на читалището — в телефона ти.
 
-• Новини и събития — всички публикации от сайта chyavorec.org, с търсене, категории, запазване и споделяне; календар на предстоящите събития с напомняне.
-• Абонамент за календара — събитията на читалището влизат в календара на телефона и се обновяват сами.
-• Съобщения от читалището — покани и важни известия направо на телефона, отделно за членове.
-• Библиотечен каталог — търсене в книгите на библиотеката по заглавие, автор, ключова дума или инвентарен номер; филтри по вид, раздел, отдел, език и година; актуална наличност.
-• „Искам да прочета“ — списък с книгите, които искаш да прочетеш; за заетата книга „Кажи ми“ изпраща известие, щом е отново на рафта.
-• Моите книги — читателите с ПИН от библиотеката виждат заетите книги и сроковете за връщане, с напомняне преди срока.
+ЧЕСТИТКИ И ИМЕНИ ДНИ
+• Честитка с рисунка и пожелание за празниците и за 129 имени дни в годината, с обичая или историята на деня.
+• На картичките с буква избираш името, а буквата му се появява в рисунката. Добавяш личен ред и споделяш.
+• Известие в 8:00 сутринта: кой празник е днес и кой има имен ден — за всички или само за имената, които добавиш.
+
+БИБЛИОТЕКА
+• Търсене в каталога по заглавие, автор, ключова дума или инвентарен номер, с филтри и наличност.
+• „Искам да прочета“ — избираш заета книга и получаваш известие, щом е отново на рафта.
 • Дигитална читателска карта с баркод за гишето.
-• Дейности на читалището — фолклорни групи, клубове, проекти, история.
-• Галерия със снимки и контакти с бутони за обаждане, имейл и карта.
-• Работи и без интернет — последно заредените данни остават достъпни, с ясно отбелязана дата.
-• Светла и тъмна тема, български и английски интерфейс, поддръжка на екранни четци.
+• За читатели с ПИН от библиотеката: заетите книги, сроковете за връщане и напомняне преди срока.
 
-Поверителност: без реклами, без проследяване и без анализ на поведението. Данните на устройството се пазят шифровани.
+НОВИНИ И СЪБИТИЯ
+• Всички публикации от chyavorec.org, с търсене, запазване и споделяне.
+• Календар на събитията с напомняне, който можеш да добавиш и към календара на телефона.
+• Фолклорни групи, клубове, проекти, история и галерия със снимки.
+
+ЯВОРА — ПОМОЩНИКЪТ НА ЧИТАЛИЩЕТО
+• Отговаря на въпроси за работното време, проявите, книгите и историята на Яворец.
+• Когато няма точен отговор, може да попита изкуствен интелект — само с твое съгласие и с посочен източник. Лош отговор се докладва направо от приложението.
+
+УДОБНО ЗА ВСЕКИ
+• Работи и без интернет с последно заредените данни.
+• Уиджети за началния екран, светла и тъмна тема.
+• Български и английски, едър шрифт и поддръжка на екранни четци.
+
+Без реклами и без проследяване. Личните данни на телефона се пазят шифровани.
 
 **EN**
 
-The official mobile app of the “Vasil Levski – 1922” Community Centre (chitalishte) in Yavorets, Bulgaria.
+The official app of the “Vasil Levski – 1922” community centre (chitalishte) in the village of Yavorets, Bulgaria. Its news, library, holidays and people — on your phone, wherever you live.
 
-• News from chyavorec.org with search, categories, saving and sharing.
-• Events calendar with reminders, and a calendar subscription that keeps the centre’s events in your phone’s calendar.
-• Library catalogue search by title, author, keyword or inventory number, with filters and availability.
-• “Want to read” list: get a notification as soon as a borrowed book is back on the shelf.
-• New arrivals and library showcases.
+GREETING CARDS AND NAME DAYS
+• A card with a drawing and a wish for the holidays and for 129 Bulgarian name days a year, with the custom or the story of the day.
+• On cards with a letter, choose a name and its letter appears in the drawing. Add a personal line and share.
+• A notification at 8:00 in the morning: which holiday it is and who has a name day — for everyone, or only for the names you add.
+
+LIBRARY
+• Search the catalogue by title, author, keyword or inventory number, with filters and availability.
+• “Want to read”: choose a borrowed book and get a notification when it is back on the shelf.
 • Digital library card with a barcode for the desk.
-• The centre’s activities, gallery and contacts.
-• Works offline with clearly dated data.
-• Light and dark themes, Bulgarian and English, screen-reader support.
+• For readers with a PIN from the library: borrowed books, due dates and reminders.
 
-Privacy: no ads, no tracking, no analytics.
+NEWS AND EVENTS
+• All posts from chyavorec.org, with search, saving and sharing.
+• Events calendar with reminders, which you can also add to your phone’s calendar.
+• Folklore groups, clubs, projects, history and a photo gallery.
+
+YAVORA, THE CENTRE’S ASSISTANT
+• Answers questions (in Bulgarian) about opening hours, events, books and the history of Yavorets.
+• When there is no exact answer, it can ask an artificial intelligence — only with your consent and with the source shown. A bad answer can be reported in the app.
+
+COMFORTABLE FOR EVERYONE
+• Works offline with the last loaded data.
+• Home screen widgets, light and dark themes.
+• Bulgarian and English, large text and screen reader support.
+
+News, book titles and most of the content are in Bulgarian.
+
+No ads and no tracking. Personal data on the phone is stored encrypted.
 
 ## Графики
 
