@@ -1,0 +1,25 @@
+app pids seen: ['11289']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=77 total=77
+   02-19 07:55:30.248 11289 11289 I Choreographer: Skipped 77 frames!  The application may be doing too much work on its main thread.
+== Davey: 4
+   davey events=4 max=1509ms median=762ms
+   02-19 07:55:29.425 11289 11301 I HWUI    : Davey! duration=802ms; Flags=1, FrameTimelineVsyncId=10438, IntendedVsync=777262018018, Vsync=777495351342, InputEventId=0, HandleInputStart=777511612713, AnimationStart=777511613414, PerformTraver
+   02-19 07:55:30.641 11289 11346 I HWUI    : Davey! duration=1509ms; Flags=0, FrameTimelineVsyncId=10479, IntendedVsync=777612018004, Vsync=777778684664, InputEventId=0, HandleInputStart=777788999162, AnimationStart=777788999653, PerformTrave
+   02-19 07:55:31.694 11289 11297 I HWUI    : Davey! duration=722ms; Flags=0, FrameTimelineVsyncId=10659, IntendedVsync=779745351252, Vsync=779745351252, InputEventId=0, HandleInputStart=779745507865, AnimationStart=779745508397, PerformTraver
+   02-19 07:55:40.148 11289 11346 I HWUI    : Davey! duration=715ms; Flags=0, FrameTimelineVsyncId=11344, IntendedVsync=788195350914, Vsync=788528684234, InputEventId=0, HandleInputStart=788544091410, AnimationStart=788544091851, PerformTraver
+== NativeLink: 1
+   02-19 07:55:37.763 11289 11412 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:07:11.729  3661  3661 I PERFCHECK: w30c
+   12-24 13:07:55.179  4524  4524 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:08:35.673  5185  5185 I PERFCHECK: section: N1. 25.12.2026: clock 07:58 → the notice at 8:00 once, picture, „Изпрати честитка“ / „За празника“
+   12-25 08:00:25.443  5877  5877 I PERFCHECK: section: N2. „Изпрати честитка“ → the editor for 25.12; then reopen and a clock change after 8:00 → no second notice
+   12-25 08:30:12.222  6129  6129 I PERFCHECK: section: N3. 27.12.2026 Стефановден: 07:59 → the notice; next day „Всички имена“ keeps the date
+   12-28 09:00:29.080  7002  7002 I PERFCHECK: section: N4. 01.01.2027: clock 07:56, framework restart before 8:00 → the notice still comes
+   01-01 08:00:15.477 10923 10923 I PERFCHECK: section: N5. 19.02.2027 quiet: no card button, no picture; the device forced into Doze before 8:00
+   02-19 07:55:22.012 11266 11266 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   02-19 07:55:26.336 11280 11280 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

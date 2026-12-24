@@ -1,0 +1,33 @@
+12-27 08:00:01.909  5849  5858 E StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on avoiding resource leaks.
+12-27 08:00:01.909  5849  5858 E StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:223)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:107)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at java.net.Socket.createImpl(Socket.java:484)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at java.net.Socket.getImpl(Socket.java:547)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:1595)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:96)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:312)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okhttp3.internal.http2.Http2Writer.close(Http2Writer.kt:331)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okhttp3.internal.http2.Http2Connection.close$okhttp(Http2Connection.kt:474)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okhttp3.internal.http2.Http2Connection$ReaderRunnable.invoke(Http2Connection.kt:638)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okhttp3.internal.http2.Http2Connection$ReaderRunnable.invoke(Http2Connection.kt:619)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okhttp3.internal.concurrent.TaskQueue$execute$1.runOnce(TaskQueue.kt:112)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at okhttp3.internal.concurrent.TaskRunner$runnable$1.run(TaskRunner.kt:81)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-27 08:00:01.909  5849  5858 E StrictMode: 	at java.lang.Thread.run(Thread.java:764)
+01-01 07:56:02.415  1931  2149 E AndroidRuntime: FATAL EXCEPTION: DcHandlerThread
+01-01 07:56:02.491  5768  8011 E AndroidRuntime: FATAL EXCEPTION: SignalCollector.ScannerThread
+01-01 07:56:02.540  2545  2904 E AndroidRuntime: FATAL EXCEPTION: GcoreGoogleApiClient
+01-01 07:56:02.541  2456  2456 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.542  7607  7607 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.548  2425  2425 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:07.670  8130  8145 I ServiceThread: Enabled StrictMode logging for ActivityManager looper.
+01-01 07:56:07.670  8130  8146 I ServiceThread: Enabled StrictMode logging for android.ui looper.
+01-01 07:56:07.706  8130  8152 I ServiceThread: Enabled StrictMode logging for android.display looper.
+01-01 07:56:07.716  8130  8154 I ServiceThread: Enabled StrictMode logging for PowerManagerService looper.
+01-01 07:56:07.934  8130  8175 I ServiceThread: Enabled StrictMode logging for android.anim looper.
+01-01 07:56:08.000  8130  8180 I ServiceThread: Enabled StrictMode logging for CameraService_proxy looper.
+01-01 07:56:08.161  8130  8200 I ServiceThread: Enabled StrictMode logging for NetworkPolicy.uid looper.
+01-01 07:56:08.385  8130  8220 I ServiceThread: Enabled StrictMode logging for RetailDemoModeService looper.
+01-01 07:56:08.891  8130  8130 I SystemServer: Enabled StrictMode for system server main thread.

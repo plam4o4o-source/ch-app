@@ -1,0 +1,31 @@
+APP W/E lines (pids ['5849', '9803', '10811', '11159']): 53 in 30 groups
+       4  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       4  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+       4  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+       4  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+       4  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       4  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       2  E/ResourceType: Style contains key with bad entry: #
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+       2  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#ead#-#d-#f#-b#-#f#a#, generation=#)
+       1  E/StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on a
+       1  E/StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
+       1  E/StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:#)
+       1  E/StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:#)
+       1  E/StrictMode: 	at java.net.Socket.createImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.getImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:#)
+       1  E/StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:#)
+       1  E/StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Writer.close(Http#Writer.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection.close$okhttp(Http#Connection.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskQueue$execute$#.runOnce(TaskQueue.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskRunner$runnable$#.run(TaskRunner.kt:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.lang.Thread.run(Thread.java:#)
+       1  W/Sensors: sensorservice died [#]
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#fd#f#-#a#-#a-#b#-c#cfd#f#e, generation=#)

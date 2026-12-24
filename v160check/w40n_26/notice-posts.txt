@@ -1,0 +1,3 @@
+12-25 08:00:02.651 I/notification_enqueue( 1655): [10079,5849,org.chyavorec.app.dev,530,NULL,0,Notification(channel=holidays pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 colo
+12-27 08:00:01.869 I/notification_enqueue( 1655): [10079,5849,org.chyavorec.app.dev,530,NULL,0,Notification(channel=holidays pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 colo
+01-01 08:00:01.309 I/notification_enqueue( 8130): [10079,10811,org.chyavorec.app.dev,530,NULL,0,Notification(channel=holidays pri=0 contentView=null vibrate=null sound=null defaults=0x0 flags=0x10 col

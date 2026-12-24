@@ -1,0 +1,16 @@
+app pids seen: ['7711']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:07:01.545  4129  4129 I PERFCHECK: w30c
+   12-24 13:07:36.090  4670  4670 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:08:11.019  4909  4909 I PERFCHECK: section: E1. The editor dark: 25.12 Празник / Имен ден, 27.12 names, personal line, share, 22.12 Имен ден / Сезон, 01.01.2027, 02.05.2027, 06.05.2027, 17.12.2027
+   12-25 10:00:10.178  5975  5975 I PERFCHECK: section: E2. Dark: the 8:00 notice of 27.12 expanded
+   12-27 08:04:15.760  6583  6583 I PERFCHECK: section: E3. Large font 1.5, light: the editor of 25.12
+   12-25 10:00:21.511  6852  6852 I PERFCHECK: section: E4. English: the editor of 27.12, the day sheet and the 8:00 notice of 01.01.2027
+   01-01 08:04:10.720  7686  7686 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   01-01 08:04:14.665  7701  7701 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,0 +1,3 @@
+12-25 08:00:01.069 I/notification_enqueue(  555): [10211,4133,org.chyavorec.app.dev,530,NULL,0,Notification(channel=holidays shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUT
+12-27 08:00:01.037 I/notification_enqueue(  555): [10211,4133,org.chyavorec.app.dev,530,NULL,0,Notification(channel=holidays shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUT
+01-01 08:00:01.135 I/notification_enqueue( 6354): [10211,8586,org.chyavorec.app.dev,530,NULL,0,Notification(channel=holidays shortcut=null contentView=null vibrate=null sound=null defaults=0 flags=AUT

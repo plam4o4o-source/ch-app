@@ -1,0 +1,135 @@
+part w40n_26; APK: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+installed:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60-dev 
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1744 ms
+CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
+## N1. 25.12.2026: clock 07:58 → the notice at 8:00 (once, picture, „Изпрати честитка“ / „За празника“)
+CLOCK → 122507582026.00: device Fri Dec 25 07:58:02 UTC 2026
+ALARM n1-0758: RTC_WAKEUP #1: Alarm{b336e23 type 0 when 1798185601000 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=0 whenElapsed=+1m58s699ms when=2026-12-25 08:00:01 RTC_WAKEUP #0: Alarm{e59ba9e type 0 when 1798185601000 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=0 whenElapsed=+1m58s699ms when=2026-12-25 08:00:01 
+NOTICE 25.12: APPEARED at device 08:00:02 (after 121 s of waiting); posts so far 1; enqueue event [12-25 08:00:02.651]
+NOTICE 25.12 detail: title=[Днес е Рождество Христово] text=[Честита Коледа! Изпрати на близките си честитка от Яворец. Имен ден имат Христо, Христина, Емил, Младен, Радослав, Радослава и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays: vis=PUBLIC publicVersion=no timeout=1970-01-01 when=? (runner TZ) records=1
+SHADE 25.12: [text="Android" content-desc="Батерията се зарежда – 100 процента." text="100%" text="8:00" content-desc="8:00" text="Вкл." content-desc="Wi-Fi,Сигналът за Wi-Fi е пълен.,AndroidWifi" text="Изкл." content-desc="Не безпокойте." text="Изкл." content-desc="Задали сте Вертикален режим,Автоматично завъртане на екрана" text="Изкл." content-desc="Режим за запазване на батерията" text="Вкл." ]
+LOCK owner/notice-n26/n02-25-12-lockscreen: keyguard isStatusBarKeyguard=false; [text="25 декември" content-desc="25 декември" text="ПЕТЪК, 2026 Г." content-desc="петък, 2026 г." text="Maps" content-desc="Maps" content-desc="Търсене" content-desc="Списък с приложения" text="Телефон" content-desc="Телефон" text="Messages" content-desc="Messages" text="Gmail" content-desc="Gmail" ]
+## N2. „Изпрати честитка“ → the editor for 25.12; then reopen and a clock change after 8:00 → no second notice
+TAP send 25.12: editor no; front org.chyavorec.app.dev/org.chyavorec.app.MainActivity; preview [content-desc="Преглед на картичката: Честито Рождество Христово!. Нека коледарските благословии за здраве и берекет стигнат и до вашия дом. В нощта срещу Коледа коледарите тръгват в полунощ и обикалят къщите до сутринта — с песни и благословии за здраве и плодородие"]
+AFTER the tap: notice still shown 0
+CLOCK → 122508302026.00: device Fri Dec 25 08:30:02 UTC 2026
+NO SECOND 25.12: shown now 0; posts for the day 1 (must be 1)
+## N2b. API 26: the card render time (share)
+CLOCK → 122510002026.00: device Fri Dec 25 10:00:02 UTC 2026
+EDITOR 2026-12-25: opened NO; kinds [text="Празник" text="Имен ден" ]; preview [content-desc="Преглед на картичката: Честито Рождество Христово!. Нека коледарските благословии за здраве и берекет стигнат и до вашия дом. В нощта срещу Коледа коледарите тръгват в полунощ и обикалят къщите до сутринта — с песни и благословии за здраве и плодородие"]
+SHARE render-n26: system sheet after 1468 ms (tap → sheet in front, incl. the card render; adb overhead ~0.1–0.3 s); front android/com.android.internal.app.ChooserActivity; [text="Сподели" text="Запазване в Диск" text="Качване във Фото" text="НЧ Яворец" text="Add to Maps" text="Gmail" ]
+SHARED FILE render-n26: cache/share/chyavorec-greeting-christmas-1798192809980.jpg, 230443 bytes, 65536x4292542531
+CLOCK → 122510002026.00: device Fri Dec 25 10:00:02 UTC 2026
+EDITOR 2026-12-25: opened yes; kinds [text="Празник" text="Имен ден" ]; preview [content-desc="Преглед на картичката: Честито Рождество Христово!. Нека коледарските благословии за здраве и берекет стигнат и до вашия дом. В нощта срещу Коледа коледарите тръгват в полунощ и обикалят къщите до сутринта — с песни и благословии за здраве и плодородие"]
+SHARE render-n26-2: system sheet after 1778 ms (tap → sheet in front, incl. the card render; adb overhead ~0.1–0.3 s); front android/com.android.internal.app.ChooserActivity; [text="Сподели" text="Запазване в Диск" text="Качване във Фото" text="НЧ Яворец" text="Add to Maps" text="Gmail" ]
+SHARED FILE render-n26-2: cache/share/chyavorec-greeting-christmas-1798192809980.jpg, 230443 bytes, 65536x4292542531
+## N3. 27.12.2026 Стефановден: 07:59 → the notice; next day „Всички имена“ keeps the date
+CLOCK → 122707592026.00: device Sun Dec 27 07:59:02 UTC 2026
+NOTICE 27.12: APPEARED at device 08:00:02 (after 60 s of waiting); posts so far 2; enqueue event [12-27 08:00:01.869]
+NOTICE 27.12 detail: title=[Днес е Стефановден] text=[Имен ден имат Стефан, Стефка, Стефания, Стоян, Стоянка, Станислав и други. Честити им с картичка.] bigText=[-] actions=['Изпрати честитка', 'Всички имена'] picture=YES template=BigPictureStyle channel=holidays: vis=PUBLIC publicVersion=no timeout=1970-01-01 when=? (runner TZ) records=1
+CLOCK → 122809002026.00: device Mon Dec 28 09:00:02 UTC 2026
+NEXT DAY 28.12 09:00: the 27.12 notice still shown 1
+TAP all names (28.12): sheet date 27 декември NO; Стефан yes; [content-desc="Затваряне на таблицата" content-desc="Манипулатор за преместване с плъзгане" text="НЕДЕЛЯ, 27 ДЕКЕМВРИ 2026 Г." text="Стефановден" text="Имен ден имат" text="Стефан, Стефка, Стефания, Стоян, Стоянка, Станислав, Венчо, Венцислав, Венцислава, Запрян, Стамен, Стамена, Стан, Стана, Стане, Станимир, Станимира, Станислава, Станчо, Стефана, Стефанка, Стефи, Стефко, Стефчо, Стоил, Стоила, Ст]
+## N4. 01.01.2027: clock 07:56, framework restart before 8:00 → the notice still comes
+CLOCK → 010107562027.00: device Fri Jan  1 07:56:02 UTC 2027
+ALARM n4-before: RTC_WAKEUP #3: Alarm{da11614 type 0 when 1798790401000 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=0 whenElapsed=+3m58s743ms when=2027-01-01 08:00:01 RTC_WAKEUP #2: Alarm{2de2cb2 type 0 when 1798790401000 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=0 whenElapsed=+3m58s743ms when=2027-01-01 08:00:01 +335ms running, 6 wakeups, 6 alarms: u0a79:org.chyavorec.app.dev *walarm*:org.chyavorec.app.action.DAY_NOTICE +328ms running, 0 wakeups, 34 alarms: u0a12:com.google.android.gms +335ms 6 wakes 6 alarms, last -36s197ms: *walarm*:org.chyavorec.app.action.DAY_NOTICE  
+SOFT RESTART at device 07:56:02
+SOFT RESTART done at device 07:56:37 (after 28 s); boot broadcasts to the app: 13
+ALARM n4-after-restart: RTC_WAKEUP #1: Alarm{830f7f1 type 0 when 1798790401000 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=0 whenElapsed=+3m22s821ms when=2027-01-01 08:00:01 RTC_WAKEUP #0: Alarm{8657144 type 0 when 1798790401000 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=0 whenElapsed=+3m22s821ms when=2027-01-01 08:00:01 
+NOTICE 01.01: APPEARED at device 08:00:02 (after 205 s of waiting); posts so far 3; enqueue event [01-01 08:00:01.309]
+NOTICE 01.01 detail: title=[Днес е Нова година] text=[Честита Нова година! Изпрати на близките си честитка от Яворец. Имен ден имат Васил, Василка, Веселин, Весела, Веселина и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays: vis=PUBLIC publicVersion=no timeout=1970-01-01 when=? (runner TZ) records=1
+## N5. 19.02.2027 (quiet: no card button, no picture)
+CLOCK → 021907592027.00: device Fri Feb 19 07:59:02 UTC 2027
+NOTICE 19.02: APPEARED at device 07:59:02 (after 0 s of waiting); posts so far 3; enqueue event [01-01 08:00:01.309]
+NOTICE 19.02 detail: title=[Днес е Нова година] text=[Честита Нова година! Изпрати на близките си честитка от Яворец. Имен ден имат Васил, Василка, Веселин, Весела, Веселина и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays: vis=PUBLIC publicVersion=no timeout=1970-01-01 when=? (runner TZ) records=1
+SHADE 19.02: [text="Android" content-desc="Батерията се зарежда – 100 процента." text="100%" text="7:59" content-desc="7:59" text="Вкл." content-desc="Wi-Fi,Сигналът за Wi-Fi е пълен.,AndroidWifi" text="Изкл." content-desc="Не безпокойте." text="Изкл." content-desc="Задали сте Вертикален режим,Автоматично завъртане на екрана" text="Изкл." ]
+POSTS of the whole part: 3 (25.12, 27.12, 01.01, 19.02 → 4 expected)
+POST times: 12-25 08:00:02.651 12-27 08:00:01.869 01-01 08:00:01.309 
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w40n_26 (API 26, 1.2.60): FATAL(any process)=6 of the app=0 ANR=0; FATAL lines 6, ANR lines 0, app process deaths 0
+W30C w40n_26 app FATAL blocks: 0; ANR of the app: 0
+01-01 07:56:02.415  1931  2149 E AndroidRuntime: FATAL EXCEPTION: DcHandlerThread
+01-01 07:56:02.415  1931  2149 E AndroidRuntime: Process: com.android.phone, PID: 1931
+01-01 07:56:02.415  1931  2149 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+--
+01-01 07:56:02.491  5768  8011 E AndroidRuntime: FATAL EXCEPTION: SignalCollector.ScannerThread
+01-01 07:56:02.491  5768  8011 E AndroidRuntime: Process: com.google.android.gms.persistent, PID: 5768
+01-01 07:56:02.491  5768  8011 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+--
+01-01 07:56:02.540  2545  2904 E AndroidRuntime: FATAL EXCEPTION: GcoreGoogleApiClient
+01-01 07:56:02.540  2545  2904 E AndroidRuntime: Process: com.google.android.googlequicksearchbox:search, PID: 2545
+01-01 07:56:02.540  2545  2904 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+--
+01-01 07:56:02.541  2456  2456 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.541  2456  2456 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 2456
+01-01 07:56:02.541  2456  2456 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+--
+01-01 07:56:02.542  7607  7607 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.542  7607  7607 E AndroidRuntime: Process: com.google.android.apps.wallpaper, PID: 7607
+01-01 07:56:02.542  7607  7607 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+--
+01-01 07:56:02.548  2425  2425 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.548  2425  2425 E AndroidRuntime: Process: com.google.android.dialer, PID: 2425
+01-01 07:56:02.548  2425  2425 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60 (2002000) | Профил: няма | Студен старт · 1 | Първи кадър: медиана 503 мс, последен 503 мс | Пълно показване: медиана 503 мс, последно 503 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60 (2002000)" text="Профил: няма" text="Студен старт · 1" text="Първи кадър: медиана 503 мс, последен 503 мс" text="Пълно показване: медиана 503 мс, последно 503 мс" text="Няма записани грешки." content-desc="Назад" tex
+APP W/E lines (pids ['5849', '9803', '10811', '11159']): 53 in 30 groups
+       4  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       4  W/IInputConnectionWrapper: beginBatchEdit on inactive InputConnection
+       4  W/IInputConnectionWrapper: getTextBeforeCursor on inactive InputConnection
+       4  W/IInputConnectionWrapper: getTextAfterCursor on inactive InputConnection
+       4  W/IInputConnectionWrapper: getSelectedText on inactive InputConnection
+       4  W/IInputConnectionWrapper: endBatchEdit on inactive InputConnection
+       2  E/ResourceType: Style contains key with bad entry: #
+       2  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       2  W/ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+       2  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection$ReaderRunnable.invoke(Http#Connection.kt:#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#ead#-#d-#f#-b#-#f#a#, generation=#)
+       1  E/StrictMode: A resource was acquired at attached stack trace but never released. See java.io.Closeable for information on a
+       1  E/StrictMode: java.lang.Throwable: Explicit termination method 'close' not called
+       1  E/StrictMode: 	at dalvik.system.CloseGuard.open(CloseGuard.java:#)
+       1  E/StrictMode: 	at java.net.AbstractPlainSocketImpl.create(AbstractPlainSocketImpl.java:#)
+       1  E/StrictMode: 	at java.net.Socket.createImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.getImpl(Socket.java:#)
+       1  E/StrictMode: 	at java.net.Socket.shutdownOutput(Socket.java:#)
+       1  E/StrictMode: 	at okio.internal.DefaultSocket$SocketSink.close(DefaultSocket.kt:#)
+       1  E/StrictMode: 	at okio.RealBufferedSink.close(RealBufferedSink.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Writer.close(Http#Writer.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.http#.Http#Connection.close$okhttp(Http#Connection.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskQueue$execute$#.runOnce(TaskQueue.kt:#)
+       1  E/StrictMode: 	at okhttp#.internal.concurrent.TaskRunner$runnable$#.run(TaskRunner.kt:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:#)
+       1  E/StrictMode: 	at java.lang.Thread.run(Thread.java:#)
+       1  W/Sensors: sensorservice died [#]
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['11159']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 6 block(s) {'FATAL': 6} → crashes.txt

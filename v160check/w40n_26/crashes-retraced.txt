@@ -1,0 +1,24 @@
+01-01 07:56:02.415  1931  2149 E AndroidRuntime: FATAL EXCEPTION: DcHandlerThread
+01-01 07:56:02.415  1931  2149 E AndroidRuntime: Process: com.android.phone, PID: 1931
+01-01 07:56:02.415  1931  2149 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+01-01 07:56:02.491  5768  8011 E AndroidRuntime: FATAL EXCEPTION: SignalCollector.ScannerThread
+01-01 07:56:02.491  5768  8011 E AndroidRuntime: Process: com.google.android.gms.persistent, PID: 5768
+01-01 07:56:02.491  5768  8011 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+01-01 07:56:02.540  2545  2904 E AndroidRuntime: FATAL EXCEPTION: GcoreGoogleApiClient
+01-01 07:56:02.540  2545  2904 E AndroidRuntime: Process: com.google.android.googlequicksearchbox:search, PID: 2545
+01-01 07:56:02.540  2545  2904 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+01-01 07:56:02.541  2456  2456 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.541  2456  2456 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 2456
+01-01 07:56:02.541  2456  2456 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+01-01 07:56:02.542  7607  7607 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.542  7607  7607 E AndroidRuntime: Process: com.google.android.apps.wallpaper, PID: 7607
+01-01 07:56:02.542  7607  7607 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+01-01 07:56:02.548  2425  2425 E AndroidRuntime: FATAL EXCEPTION: main
+01-01 07:56:02.548  2425  2425 E AndroidRuntime: Process: com.google.android.dialer, PID: 2425
+01-01 07:56:02.548  2425  2425 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+

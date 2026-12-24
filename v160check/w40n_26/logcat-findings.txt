@@ -1,0 +1,20 @@
+app pids seen: ['11159']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:07:28.667  5203  5203 I PERFCHECK: w30c
+   12-24 13:08:02.222  6310  6310 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:08:27.153  6459  6459 I PERFCHECK: section: N1. 25.12.2026: clock 07:58 → the notice at 8:00 once, picture, „Изпрати честитка“ / „За празника“
+   12-25 08:00:23.282  6934  6934 I PERFCHECK: section: N2. „Изпрати честитка“ → the editor for 25.12; then reopen and a clock change after 8:00 → no second notice
+   12-25 08:30:11.516  7202  7202 I PERFCHECK: section: N2b. API 26: the card render time share
+   12-25 10:00:18.468  7581  7581 I PERFCHECK: section: N3. 27.12.2026 Стефановден: 07:59 → the notice; next day „Всички имена“ keeps the date
+   12-28 09:00:23.145  8024  8024 I PERFCHECK: section: N4. 01.01.2027: clock 07:56, framework restart before 8:00 → the notice still comes
+   01-01 07:59:00.002  8130  8130 I ActivityManager: Killing 9803:org.chyavorec.app.dev/u0a79 (adj 906): empty #17
+   01-01 08:00:13.039 10938 10938 I PERFCHECK: section: N5. 19.02.2027 quiet: no card button, no picture
+   02-19 07:59:13.628  8130  9546 I ActivityManager: Killing 10811:org.chyavorec.app.dev/u0a79 (adj 900): stop org.chyavorec.app.dev
+   02-19 07:59:13.672 11136 11136 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   02-19 07:59:17.657 11151 11151 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

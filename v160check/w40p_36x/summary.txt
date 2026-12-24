@@ -1,0 +1,82 @@
+part w40p_36x; APK: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+installed:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2905 ms
+CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
+CLOCK → 122410002026.00: device Thu Dec 24 10:00:02 UTC 2026
+## P1. Settings › Известия: the three switches; „Само за моите хора“ on; Стефан and Лазар added
+WARN: settings item Празници и имени дни not found
+SWITCHES: Празници ; Имени дни ; Само за моите хора 
+ONLY MINE on: []
+IME now: org.pc.helper/.Ime
+PEOPLE: []
+## P2. 26.12.2026 with „Само за моите хора“: the notice without names
+CLOCK → 122607592026.00: device Sat Dec 26 07:59:02 UTC 2026
+NOTICE 26.12: APPEARED at device 08:00:02 (after 60 s of waiting); posts so far 1; enqueue event [12-26 08:00:01.255]
+NOTICE 26.12 detail: title=[Днес е вторият ден на Коледа] text=[Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M59.017S when=2026-12-26 08:00:01 (runner TZ) records=1
+## P3. 27.12.2026: „от твоя списък“; the lock screen hides the names
+CLOCK → 122707592026.00: device Sun Dec 27 07:59:02 UTC 2026
+NOTICE 27.12: APPEARED at device 07:59:02 (after 0 s of waiting); posts so far 1; enqueue event [12-26 08:00:01.255]
+NOTICE 27.12 detail: title=[Днес е вторият ден на Коледа] text=[Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M59.017S when=2026-12-26 08:00:01 (runner TZ) records=1
+LOCK owner/notice-settings/p05-27-12-lock-swipe: keyguard KeyguardShowing=false; [content-desc="At a glance" text="Sun, Dec 27" content-desc="Sun, Dec 27" text="Gmail" content-desc="Gmail" text="Photos" content-desc="Photos" text="YouTube" content-desc="YouTube" content-desc="Home" text="Phone" content-desc="Phone" text="Messages" content-desc="Messages" ]
+LOCK owner/notice-settings/p06-27-12-lock-pin-hide-sensitive: keyguard KeyguardShowing=true; [text="Днес е вторият ден на Коледа" text="•" text="23 hours ago" text="Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други." content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, signal full." content-desc="Battery charging, 100 percent." text="100%" text="7:59" content-desc="7]
+LOCK owner/notice-settings/p07-27-12-lock-pin-show-all: keyguard KeyguardShowing=true; [text="Днес е вторият ден на Коледа" text="•" text="23 hours ago" text="Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други." content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, signal full." content-desc="Battery charging, 100 percent." text="100%" text="7:59" content-desc="7]
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w40p_36x (API 36, 1.2.60): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w40p_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+WARN: tab bar not reached
+WARN: Settings not found
+APP W/E lines (pids ['4276', '7174']): 97 in 26 groups
+      24  W/Codec2Client: query -- param skipped: index = #.
+      17  W/ColorUtils: expected specified color aspects (#:#:#:#)
+       9  W/HWUI: Image decoding logging dropped!
+       6  E/MediaCodec: Media Quality Service not found.
+       6  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       6  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.site.ChyavorecSiteService.fetchEventsIfChanged(java.lang.S
+       1  W/yavorec.app.dev: Verification of okio.Source okio.Okio__JvmOkioKt.source(java.io.File) took #.#ms (#.# bytecodes/s) (#B arena a
+       1  W/yavorec.app.dev: Verification of java.lang.String androidx.work.impl.background.systemjob.JobSchedulerExtKt.createErrorMessage(
+       1  W/yavorec.app.dev: Verification of kotlinx.serialization.json.JsonElement kotlinx.serialization.json.internal.StreamingJsonDecode
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#beabc#-#f#-#df-#-#f#b#cb#, generation=#)
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#d#-#-#eb-#c-#e#c#e#d#e, generation=#)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['7174']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

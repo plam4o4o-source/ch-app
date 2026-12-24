@@ -1,0 +1,15 @@
+app pids seen: ['7174']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:07:35.048  4021  4021 I PERFCHECK: w30c
+   12-24 13:08:15.280  4844  4844 I PERFCHECK: section: W. First launch and warm-up
+   12-24 10:00:02.389  5183  5183 I PERFCHECK: section: P1. Settings › Известия: the three switches; „Само за моите хора“ on; Стефан and Лазар added
+   12-24 10:01:52.439  6168  6168 I PERFCHECK: section: P2. 26.12.2026 with „Само за моите хора“: the notice without names
+   12-26 08:00:14.598  6775  6775 I PERFCHECK: section: P3. 27.12.2026: „от твоя списък“; the lock screen hides the names
+   12-27 07:59:51.768  7151  7151 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 07:59:55.829  7165  7165 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

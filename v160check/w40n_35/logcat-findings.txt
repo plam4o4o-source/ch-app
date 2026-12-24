@@ -1,0 +1,22 @@
+app pids seen: ['10324']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=42 total=42
+   02-19 07:55:28.415 10324 10324 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+== Davey: 2
+   davey events=2 max=787ms median=785ms
+   02-19 07:55:28.087 10324 10334 I HWUI    : Davey! duration=783ms; Flags=1, FrameTimelineVsyncId=5763, IntendedVsync=744541044493, Vsync=744541044493, InputEventId=0, HandleInputStart=744542332483, AnimationStart=744542332763, PerformTravers
+   02-19 07:55:28.425 10324 10334 I HWUI    : Davey! duration=787ms; Flags=0, FrameTimelineVsyncId=5805, IntendedVsync=745091044471, Vsync=745141044469, InputEventId=0, HandleInputStart=745145185620, AnimationStart=745145186361, PerformTravers
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:06:47.218  3978  3978 I PERFCHECK: w30c
+   12-24 13:07:25.748  4563  4563 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:08:02.355  4881  4881 I PERFCHECK: section: N1. 25.12.2026: clock 07:58 → the notice at 8:00 once, picture, „Изпрати честитка“ / „За празника“
+   12-25 08:00:26.721  5384  5384 I PERFCHECK: section: N2. „Изпрати честитка“ → the editor for 25.12; then reopen and a clock change after 8:00 → no second notice
+   12-25 08:30:12.573  5628  5628 I PERFCHECK: section: N3. 27.12.2026 Стефановден: 07:59 → the notice; next day „Всички имена“ keeps the date
+   12-28 09:00:27.521  6215  6215 I PERFCHECK: section: N4. 01.01.2027: clock 07:56, framework restart before 8:00 → the notice still comes
+   01-01 08:00:13.604  9758  9758 I PERFCHECK: section: N5. 19.02.2027 quiet: no card button, no picture; the device forced into Doze before 8:00
+   02-19 07:55:21.602 10301 10301 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   02-19 07:55:25.577 10315 10315 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

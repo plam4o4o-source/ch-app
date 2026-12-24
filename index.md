@@ -1,5 +1,7 @@
 # Emulator results
 
+Wave 40 (a3433eed): greeting cards and the 8:00 holiday / name-day notice on API 26, 35, 36 — notice times, Doze, restart, taps, editor, settings, owner screenshots: [v160check/index.md](v160check/index.md)
+
 ЯВОРА (a5e22732, wave39, not a release candidate) against 1.2.58 (7cad1cec): entries, local answers, BgGPT consent / replies / report via an in-app demo (nothing sent to /api/javora), motion, rotation, offline, API 26, tablet, cold start, APK size, owner screenshots: [v159check/index.md](v159check/index.md)
 
 1.2.58 candidate (ac060b9a) against 1.2.57 (e83829d4): member hub, library validity, member card (years, sheen, flight, paid stamp), press plates, pill, mini card, flick-as-tap, widget „Моята карта“, wallet corners; crash crawl, upgrade, cold start + opening Моето + scroll, APK size, owner screenshots; API 26/36, tablet: [v158check/index.md](v158check/index.md)

@@ -1,0 +1,41 @@
+APP W/E lines (pids ['3897', '9979', '11289']): 180 in 48 groups
+      40  W/Codec2Client: query -- param skipped: index = #.
+      30  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      14  W/HWUI: Image decoding logging dropped!
+      10  E/MediaCodec: Media Quality Service not found.
+      10  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       8  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       6  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       4  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       3  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       3  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       2  W/HWUI: Unknown dataspace #
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]##) as ready
+       2  E/SurfaceSyncGroup: Failed to receive transaction ready in #ms. Marking SurfaceSyncGroup(VRI[MainActivity]##) as ready
+       1  W/yavorec.app.dev: Verification of java.util.List androidx.compose.runtime.Recomposer.performInsertValues(java.util.List, android
+       1  W/yavorec.app.dev: Verification of java.lang.String org.chyavorec.app.widget.WidgetState.toString() took #.#ms (#.# bytecodes/s) 
+       1  W/yavorec.app.dev: Verification of okhttp#.internal.cache.CacheRequest okhttp#.Cache.put$okhttp(okhttp#.Response) took #.#ms (#.#
+       1  W/yavorec.app.dev: Verification of org.chyavorec.data.site.SiteCalendar org.chyavorec.data.site.ChyavorecSiteService.fetchEventsI
+       1  W/yavorec.app.dev: Verification of java.lang.Object kotlinx.coroutines.flow.internal.CombineKt$combineInternal$#.invokeSuspend(ja
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.screens.home.HomeScreenKt.HomeScreen(kotlin.jvm.functions.Function#,
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Http#Connection$ReaderRunnable.ping(boolean, int, int) took #.#ms 
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp chyavorec.org (#) at void okhttp#.internal.http#.Http#Stream$Framing
+       1  W/yavorec.app.dev: Verification of androidx.work.WorkInfo$PeriodicityInfo androidx.work.impl.model.WorkSpec$WorkInfoPojo.getPerio
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.SiteRepository.feastToday(kotlin.coroutines.Con
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.domain.model.GalleryPhoto.<init>(int, java.lang.String, java.lang.String, j
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#-#-#f-a#-cd#e#b#c, generation=#)
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TreeBuilder.<init>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at okio.Sink okhttp#.internal.cache.Di
+       1  W/yavorec.app.dev: Verification of void androidx.compose.material#.TooltipKt.PlainTooltip-gv#ox#I(androidx.compose.material#.Tool
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#d#a
+       1  E/FrameEvents: addRelease: Did not find frame.
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@d#b#c
+       1  W/yavorec.app.dev: No such thread id # for suspend
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
