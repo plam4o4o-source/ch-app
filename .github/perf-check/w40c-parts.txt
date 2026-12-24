@@ -5,4 +5,8 @@
 # w40p_36x — Settings › Известия: switches, „Моите хора“ (Стефан, Лазар), 26.12 / 27.12 notices, lock screen
 # w40e_36x — the editor, light: 25.12, 27.12 (names, personal line, share + the shared file), 22.12, 01.01.2027,
 #   02.05.2027, 06.05.2027, 17.12.2027, day sheets · w40d_35 — dark, large font, English
-w40n_26 w40n_35 w40n_36x w40p_36x w40e_36x w40d_35
+# run 1 (51589736282): w40n_26 w40n_35 w40n_36x w40p_36x w40e_36x w40d_35
+# run 2: the notice re-check (w40q: a new post is waited for — run 1 counted the earlier day's notice still in the shade as
+# 19.02; lock screen with a PIN; API 26 focus in the editor), Settings › „Избери известията“, editor (chip with another
+# letter, the personal line without Back, 21.12 for the season), dark/English notices on days the editor did not touch
+w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35
