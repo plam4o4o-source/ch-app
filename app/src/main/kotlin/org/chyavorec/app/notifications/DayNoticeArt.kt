@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.components.drawHolidayOrnament
 import org.chyavorec.app.ui.theme.Brand
-import org.chyavorec.app.ui.theme.ShevitsaCalendar
+import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.domain.occasion.DayNotice
 import org.chyavorec.domain.occasion.OccasionOrnament
 
@@ -33,7 +33,7 @@ internal object DayNoticeArt {
     const val HEIGHT = 512
     private const val ART = 300f
 
-    /** Бордо фон, златно сияние и орнаментът на деня (без орнамент — шевицата за датата); `null` в тих ден. */
+    /** Бордо фон, златно сияние и орнаментът на деня (без орнамент — фирмената розетка); `null` в тих ден. */
     fun bitmap(notice: DayNotice): Bitmap? {
         if (notice.quiet) return null
         val image = ImageBitmap(WIDTH, HEIGHT)
@@ -58,7 +58,7 @@ internal object DayNoticeArt {
             } else {
                 val path = Path().apply {
                     fillType = PathFillType.EvenOdd
-                    addShevitsaMotif(ShevitsaCalendar.motifFor(notice.date), (this@inset.size.width - ART) / 2f, 0f, ART)
+                    addShevitsaMotif(ShevitsaMotif.ROSETTE, (this@inset.size.width - ART) / 2f, 0f, ART)
                 }
                 drawPath(path, Brand.Gold)
             }

@@ -52,6 +52,9 @@ import org.chyavorec.domain.occasion.NameDays
 import java.time.LocalDate
 import java.time.format.TextStyle
 
+/** Именният ден на 25 декември: „Коледа“ под „Рождество Христово“ е същият празник. */
+private const val CHRISTMAS_NAMES = "koleda"
+
 /** Денят от известието: [full] — всичко за датата (независимо от настройките), [send] — поводът на честитката. */
 private data class DayContent(val full: DayNotice?, val send: DayNotice?)
 
@@ -111,7 +114,7 @@ internal fun DaySheetBody(notice: DayNotice, onSend: (() -> Unit)?, modifier: Mo
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 SectionLabel(date)
-                Text(heading, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text(heading, style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.semantics { heading() })
             }
             Spacer(Modifier.width(12.dp))
             HolidayOrnament(notice.ornament, quiet = notice.quiet)
@@ -129,10 +132,11 @@ internal fun DaySheetBody(notice: DayNotice, onSend: (() -> Unit)?, modifier: Mo
             val feast = day.feast(english)
             Text(
                 // Празникът на имената — само ако не е същият като в заглавието (17 декември: пророк Даниил).
-                if (feast == heading || feast in heading) stringResource(R.string.day_names_title) else stringResource(R.string.day_names_title_feast, feast),
-                style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 6.dp).semantics { heading() },
+                if (feast in heading || day.id == CHRISTMAS_NAMES) stringResource(R.string.day_names_title) else stringResource(R.string.day_names_title_feast, feast),
+                style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(top = 6.dp).semantics { heading() },
             )
-            Text(nameDayAllNames(context, day), style = MaterialTheme.typography.bodyLarge)
+            Text(nameDayAllNames(context, day), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
         }
         if (onSend != null) {
             Button(onClick = onSend, modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 48.dp)) {

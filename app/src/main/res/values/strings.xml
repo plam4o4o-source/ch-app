@@ -217,7 +217,7 @@
     <string name="copied">Копирано: %1$s</string>
     <string name="day_also">На тази дата е и %1$s.</string>
     <string name="day_names_title">Имен ден имат</string>
-    <string name="day_names_title_feast">Имен ден имат · %1$s</string>
+    <string name="day_names_title_feast">Имен ден · %1$s</string>
     <string name="demo_banner">ДЕМО ДАННИ — само за разработка, не са реални</string>
     <string name="diagnostics_cleared">Дневникът е изчистен</string>
     <string name="diagnostics_count">Записи: %1$d</string>

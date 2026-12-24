@@ -79,6 +79,7 @@ private fun PeopleEditor(people: List<String>, today: LocalDate, onPeople: (List
     Column(Modifier.fillMaxWidth().padding(bottom = 4.dp)) {
         Text(
             stringResource(R.string.notice_people_title, people.size, NoticePeople.MAX), style = MaterialTheme.typography.titleSmall,
+            color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp).semantics { heading() },
         )
         Text(

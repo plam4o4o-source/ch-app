@@ -2341,7 +2341,7 @@ _W40_NOTIF = {
 "notif_day_about_quiet": ("За деня", "About the day"),
 "notif_day_names": ("Всички имена", "All names"),
 "day_names_title": ("Имен ден имат", "Name day"),
-"day_names_title_feast": ("Имен ден имат · %1$s", "Name day · %1$s"),
+"day_names_title_feast": ("Имен ден · %1$s", "Name day · %1$s"),
 "day_also": ("На тази дата е и %1$s.", "This date is also %1$s."),
 "notice_group": ("Празници и имени дни", "Holidays and name days"),
 "notice_holidays": ("Празници", "Holidays"),
