@@ -1,5 +1,33 @@
 # Check of wave 40 a3433eed (wave40/integ: greeting cards, the 8:00 notice) against release 1.2.58 (7cad1cec)
 
+## Results (runs 1–4, 24 Dec 2026)
+
+Runs: 1 = 51589736282 (all six parts), 2 = 51597538023 (w40q 26/35/36, w40p, w40e, w40d), 3 = 51603438950 (w40p), 4 = 51608762886 (w40p, trimmed). devDebug a3433eed; the clock was moved as root (`date` + TIME_SET); device time zone GMT. Nothing was sent anywhere.
+
+| check | API 26 | API 35 | API 36 |
+|---|---|---|---|
+| 25.12, clock 07:58/07:59 → posted (enqueue event) | 08:00:02.6 · 08:00:01.2 | 08:00:01.1 · 08:00:01.1 | 08:00:01.1 · 08:00:01.1 |
+| one post per day; the picture (BigPicture); „Изпрати честитка“ / „За празника“ | PASS | PASS | PASS |
+| after 8:00: app reopened + clock moved to 08:30 → no second post (posts for the day 1) | PASS | PASS | PASS |
+| 27.12 Стефановден: posted; „Изпрати честитка“ / „Всички имена“, picture with „С“ | 08:00:01.9 | 08:00:01.0 | 08:00:01.1 |
+| 01.01.2027: framework restart (stop/start) at 07:56 → still posted | 08:00:01.3 | 08:00:01.1 | 08:00:01.2 |
+| 19.02.2027 quiet: no card button, no picture, only „За деня“ (BigText) | 08:00:02.0 | 08:00:01.0 (Doze, IDLE since 07:55) | 08:00:01.0 (Doze, IDLE since 07:55) |
+| lock screen with a PIN: the notice shown | PASS | PASS | PASS |
+| „Изпрати честитка“ → the editor of that date | PASS | PASS | PASS |
+| next day (28.12 09:00) „Всички имена“ on the 27.12 notice → sheet of 27.12 | PASS | PASS | PASS |
+| dark (06.01.2027) / English (07.01.2027: „Today is St John’s Day“, „Send a card“, „All names“) | | PASS / PASS | |
+
+Settings › Известия (w40p_36x, run 4): the three switches (Празници on, Имени дни on, Само за моите хора off → on); Стефан („Имен ден: 27 декември · Стефановден“) and Лазар („24 април · Лазаровден“) added and listed („Моите хора (2 от 50)“); 22.12 (Анастасия, not in the list) silent; 27.12 at 08:00:01.1 „Имен ден има Стефан от твоя списък. Изпрати честитка от Яворец.“, vis=PRIVATE with a public version; lock screen with a PIN and „hide sensitive content“ — „Днес има имен ден“ only; with „show all“ — the full text. 26.12 with „Само за моите хора“ (run 2/3): the holiday without names.
+
+Editor (w40e_36x light, w40d_35 dark): 25.12 Празник / Имен ден; 27.12 the letter chips (Стефан, Стефка, Стефания, Стоян … — all „С“, so the letter cannot change on this day); 21.12.2026 Имен ден / Сезон („Светла зима!“) — the solstice is 21.12 in Sofia time, 22.12 has no choice (pure name day Анастасия); 01.01.2027 „2027“ behind the сурвачка; 02.05.2027 Великден; 06.05.2027 Гергьовден; 17.12.2027 „105“; „Сподели картичката“ → the system share sheet with the image; the shared file (JPEG 1080×1920) kept in shots/owner/shared/. Tap → share sheet: API 26 1.47 s and 1.78 s; API 35 2.1 s / 3.0 s; API 36 3.0 s (incl. the card render and the share sheet start; adb overhead ~0.1–0.3 s). Large font (1.5): the editor of 25.12. English: the editor of 27.12 (run 3: „A greeting from Yavorets“, „The letter on the card“, „Share the card“) and the day sheet.
+
+Crashes / ANR: 0 of the app in every part of every run. Others: system processes during the framework restart on API 26 (com.android.phone, gms, launcher…), ANRs of com.google.android.gms.persistent / com.google.android.as.
+
+Not proven: another letter by another name (25.12 Христо → Емил — the part was written but not run, the release did not wait for it); the personal line on the card and a share with it (harness: run 1 Back closed the sheet, run 2 the field was off screen); API 26 run 1 showed the editor from the notice with the keyboard up — not reproduced in run 2 (keyboard hidden, nothing focused).
+
+Harness faults (fixed): run 1 counted the earlier day's notice still in the shade as the next one (19.02 — now a new post is waited for); the emulator has no lock screen without a PIN; Settings item is „Избери известията“; the editor's catch-up at 10:00 made the dark/English notices on 27.12 / 01.01 already shown (moved to 06.01 / 07.01); hide_ime (ESC/Back) closed the sheet / left Settings; the queued deletes ate the first letters of the names (run 3).
+
+
 Emulator check of wave 40 (wave40/integ a3433eed): greeting cards („Честитки“) and the 8:00 notice „Празници и имени
 дни“. Only the devDebug build (org.chyavorec.app.dev, no FLAG_SECURE) is used. The device clock is moved as root
 (`settings put global auto_time 0`, `date`, TIME_SET), the editor is opened through the app's own non-exported link
