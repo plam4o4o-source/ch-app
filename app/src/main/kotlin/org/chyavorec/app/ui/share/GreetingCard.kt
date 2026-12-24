@@ -157,15 +157,14 @@ private fun slots(card: ShareCard.Greeting, art: GreetingArt, measurer: TextMeas
     fun one(slot: GreetingSlot?, text: String, style: (Float) -> TextStyle, width: Float): SlotText? {
         if (slot == null || text.isBlank()) return null
         val full = measurer.measure(text, style(slot.size), softWrap = false)
-        // Две цифри на мястото на една буква или дълъг месец — по-дребно, в същата ширина.
+        // Дълъг месец („27 СЕПТЕМВРИ“) — по-дребно, в същата ширина.
         val max = with(density) { width.dp.toPx() }
         val fitted = if (full.size.width > max) measurer.measure(text, style(slot.size * max / full.size.width), softWrap = false) else full
         return SlotText(slot, fitted)
     }
     return listOfNotNull(
         one(art.year, card.year, { serif600(it, 1.2f, Color.Black) }, WIDTH - 30f),
-        // Буквата: най-много 1.08 от размера си — колкото „Щ“ и „Ж“ на Cormorant.
-        one(art.initial, card.initial, { serif600(it, 1.2f, Color.Black) }, (art.initial?.size ?: 0f) * 1.08f),
+        one(art.initial, card.initial, { serif600(it, 1.2f, Color.Black) }, WIDTH - 30f),
         one(art.date, card.date, { size ->
             val spacing = art.date?.let { it.spacing / it.size } ?: 0f
             sansSemi(size, Color.Black, spacing)
@@ -275,8 +274,11 @@ internal class GreetingBody private constructor(
         fun add(text: String, style: TextStyle, width: Float, lines: Int = Int.MAX_VALUE): TextLayoutResult {
             val w = with(density) { width.dp.roundToPx() }
             val l = measurer.measure(text, style, TextOverflow.Ellipsis, maxLines = lines, constraints = Constraints(minWidth = w, maxWidth = w))
-            pieces += Piece(l, y)
-            y += with(density) { l.size.height.toDp().value }
+            // Височината е тази на редовете: при сбит ред (заглавието) Android добавя въздух над първия и
+            // под последния, за да не отреже буквите — той не измества текста надолу.
+            val height = l.lineCount * style.lineHeight.value
+            pieces += Piece(l, y + (height - with(density) { l.size.height.toDp().value }) / 2f)
+            y += height
             return l
         }
         // На един ред, ако се събира в пълния си размер; иначе — на два равни.

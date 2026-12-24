@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -35,6 +36,7 @@ import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.ui.share.GreetingArtRenderer
 import org.chyavorec.app.ui.share.GreetingComposerBody
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
@@ -262,6 +264,7 @@ class W32NightPaletteScreenshotTest {
 
     /** Редакторът на честитката в „Нощ“: самата карта е с цветовете на читалището (споделя се навън). */
     private fun greeting(dark: Boolean) {
+        GreetingArtRenderer.dispatcher = Dispatchers.Unconfined // рисунката — още в първия кадър
         compose.setContent {
             ChitalishteTheme(mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, style = ThemeStyle(ThemePalette.NIGHT)) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
