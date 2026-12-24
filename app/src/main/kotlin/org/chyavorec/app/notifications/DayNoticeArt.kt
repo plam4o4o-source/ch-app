@@ -32,6 +32,6 @@ internal object DayNoticeArt {
         "atanasovden" to 100f, "winter" to 100f, "may24" to 100f, "andreevden" to 110f, "dimitrovden" to 110f, "summer" to 110f,
         "antonovden" to 115f, "konstantin_elena" to 115f, "trifon" to 115f, "liberation" to 120f, "book_day" to 120f, "labour" to 120f,
         "christmas" to 124f, "nikulden" to 125f, "baba_marta" to 140f, "blagoveshtenie" to 140f, "ivanovden" to 145f, "forgiveness" to 145f,
-        "petkovden" to 145f, "children_book" to 150f, "enlighteners" to 150f, "autumn" to 160f, "todorovden" to 160f, "krastovden" to 165f,
+        "petkovden" to 145f, "children_book" to 150f, "enlighteners" to 150f, "autumn" to 160f, "todorovden" to 146f, "krastovden" to 165f,
     )
 }
