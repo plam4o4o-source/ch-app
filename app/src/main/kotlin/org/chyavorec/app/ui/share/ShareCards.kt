@@ -165,7 +165,9 @@ sealed interface ShareCard {
 
 /** Картата в размера на формата си (в „картови“ dp — виж [ShareFormat.DENSITY]). */
 @Composable
-fun ShareCardContent(card: ShareCard, photo: ImageBitmap?) = ShareCardContent(card, photo, null)
+fun ShareCardContent(card: ShareCard, photo: ImageBitmap?) {
+    ShareCardContent(card, photo, picture = null)
+}
 
 /** [picture] — готовата рисунка на честитката (без нея картичката си я зарежда сама — за прегледа). */
 @Composable

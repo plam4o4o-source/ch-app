@@ -11,7 +11,7 @@ class CardTextsTest {
     private val both = listOf(false, true)
 
     @Test fun theApprovedCardsAreThere() {
-        assertTrue(CardTexts.OCCASIONS.keys.containsAll(setOf("christmas_eve", "christmas", "new_year", "baba_marta", "easter")))
+        assertEquals("Весела\nБъдни вечер!", CardTexts.OCCASIONS.getValue("christmas_eve").title(english = false))
         val stefan = CardTexts.NAME_DAYS.getValue("stefanovden")
         assertEquals("Честит Стефановден!", stefan.title(english = false))
         assertEquals("Името Стефан идва от гръцката дума за „венец“. Носете го със здраве и радост!", stefan.wish(english = false))
@@ -19,14 +19,10 @@ class CardTextsTest {
         assertEquals(CardFact.FEAST, stefan.fact)
     }
 
-    @Test fun keysAreRealDays() {
-        val occasions = GreetingCards.IDS - HolidayCalendar.NAMEDAY_ID
-        val nameDays = NameDays.all.map { it.id }.toSet()
-        assertEquals(emptySet(), CardTexts.OCCASIONS.keys - occasions)
-        assertEquals(emptySet(), CardTexts.NAME_DAYS.keys - nameDays)
-        // Генераторът отбелязва дали са всички — и отбелязаното е вярно.
-        val complete = CardTexts.OCCASIONS.keys == occasions && CardTexts.NAME_DAYS.keys == nameDays
-        assertEquals(complete, CARD_TEXTS_COMPLETE)
+    @Test fun everyOccasionAndNameDayHasItsText() {
+        assertEquals(GreetingCards.IDS - HolidayCalendar.NAMEDAY_ID, CardTexts.OCCASIONS.keys)
+        assertEquals(NameDays.all.map { it.id }.toSet(), CardTexts.NAME_DAYS.keys)
+        assertEquals(129, CardTexts.NAME_DAYS.size)
         assertEquals(CARD_TEXT_ROWS.size, all.size, "повторен ключ")
     }
 

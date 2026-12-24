@@ -89,7 +89,7 @@
  },
  {
   "key": "new_year",
-  "titleBg": "Сурва, весела година!",
+  "titleBg": "Сурва,\nвесела година!",
   "titleEn": "Surva, a merry New Year!",
   "wishBg": "Сурва, сурва година, весела година!\nЗлатен клас на нива, червена ябълка в градина.\nЖиво-здраво догодина, догодина, до амина!",
   "wishEn": "Surva, surva, a merry year!\nGolden ears in the field, red apples in the garden.\nAlive and well next year, amen!",
@@ -289,7 +289,7 @@
  },
  {
   "key": "christmas_eve",
-  "titleBg": "Весела Бъдни вечер!",
+  "titleBg": "Весела\nБъдни вечер!",
   "titleEn": "Happy Christmas Eve!",
   "wishBg": "Нека питата се разчупи с обич, а паричката в нея донесе късмет на целия дом.",
   "wishEn": "May the bread be broken with love, and the coin inside bring luck to the whole home.",
@@ -529,7 +529,7 @@
  },
  {
   "key": "baba_marta",
-  "titleBg": "Честита Баба Марта!",
+  "titleBg": "Честита\nБаба Марта!",
   "titleEn": "Happy Baba Marta!",
   "wishBg": "Носете мартеницата със здраве — докато видите първия щъркел или цъфнало дръвче!",
   "wishEn": "Wear your martenitsa in good health — until you see the first stork or a tree in blossom!",

@@ -279,7 +279,9 @@ internal class GreetingBody private constructor(
             y += with(density) { l.size.height.toDp().value }
             return l
         }
-        val title = GreetingCards.titleLines(card.title)
+        // На един ред, ако се събира в пълния си размер; иначе — на два равни.
+        val oneLine = measurer.measure(card.title, serif600(50f, 1.04f, c.title), softWrap = false).size.width <= with(density) { TEXT_WIDTH.dp.toPx() }
+        val title = if (oneLine) card.title else GreetingCards.titleLines(card.title)
         val heading = add(title, serif600(50f * scale, 1.04f, c.title).copy(lineBreak = LineBreak.Heading), TEXT_WIDTH, lines = 5)
         titleFits = heading.lineCount == title.count { it == '\n' } + 1
         if (card.line.isNotBlank()) {

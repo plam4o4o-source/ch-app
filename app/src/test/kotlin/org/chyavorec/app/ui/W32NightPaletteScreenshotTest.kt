@@ -37,12 +37,11 @@ import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.share.GreetingComposerBody
 import org.chyavorec.app.ui.theme.ChitalishteTheme
-import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.app.ui.theme.ThemePalette
 import org.chyavorec.app.ui.theme.ThemeStyle
 import org.chyavorec.core.FixedClock
-import org.chyavorec.domain.occasion.OccasionOrnament
+import org.chyavorec.domain.occasion.HolidayCalendar
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -54,6 +53,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
 import java.time.Instant
+import java.time.LocalDate
 import kotlin.test.assertTrue
 
 /**

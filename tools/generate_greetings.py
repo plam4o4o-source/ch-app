@@ -1,16 +1,13 @@
 # -*- coding: utf-8 -*-
 # Генератор на текстовете на честитките (shared/.../domain/occasion/CardTextsData.kt) от
-# tools/greeting-art/texts/*.json: списък от {key, titleBg, titleEn, wishBg, wishEn, label (custom|feast|name|season),
-# factBg, factEn, art, sources, note}. namedays*.json са именните дни (key — id от NameDaysData.kt или дата „ММ-ДД“),
-# останалите — празниците (key — Occasion.id); запис с "nameday": true е имен ден и в друг файл.
-# Един ключ в два файла: approved.json (одобрените) е с предимство.
+# tools/greeting-art/texts/*.json (одобрени от собственика на 24.12.2026): списък от {key, titleBg, titleEn,
+# wishBg, wishEn, label (custom|feast|name|season), factBg, factEn, art, sources, note}. namedays*.json са именните
+# дни (key — id от NameDaysData.kt), останалите — празниците (key — Occasion.id). Нов ред в пожеланието — стих,
+# в заглавието — нарочно пренасяне (иначе е на един ред, ако се събира).
+# Всеки празник от GreetingCards.IDS и всеки имен ден трябва да има текст, а всяка рисунка — да е изнесена.
 #
-#   python3 tools/generate_greetings.py                    # само одобрените (note започва с „одобрен“)
-#   python3 tools/generate_greetings.py --all              # всички — след одобрението; липсващ ден е грешка
-#   python3 tools/generate_greetings.py --texts ПАПКА      # текстовете от друга папка (заедно с тези тук)
-#   python3 tools/generate_greetings.py --all --partial    # всички готови; за липсващите остават общите низове
-#
-# Преди това — рисунките: node tools/greeting-art/export.js (проверява се, че всяка рисунка я има).
+# Изпълнение от корена (след node tools/greeting-art/export.js, ако има нова рисунка):
+#   python3 tools/generate_greetings.py
 import glob
 import json
 import os
@@ -32,44 +29,33 @@ ART_ALIAS = {"chitalishte_birthday": "birthday"}
 
 
 def known_keys():
+    """(поводите с картичка, именните дни) — от самия код."""
     cards = open(SHARED + "GreetingCards.kt", encoding="utf-8").read()
     ids = set(re.findall(r'"([a-z0-9_]+)"', cards[cards.index("val IDS"):cards.index("fun available")]))
-    ids.add("chitalishte_birthday")
-    rows = re.findall(r'^    "([^|"]+)\|([^|]+)\|', open(SHARED + "NameDaysData.kt", encoding="utf-8").read(), re.M)
-    return ids, {i for _, i in rows}, dict(rows)
-
-
-def load(dirs, ids, days, dates):
-    entries, errors = {}, []
-    files = [f for d in dirs for f in sorted(glob.glob(d + "/*.json"))]
-    for path in sorted(files, key=lambda f: os.path.basename(f) == "approved.json"):  # одобрените — последни
-        name = os.path.basename(path)
-        for e in json.load(open(path, encoding="utf-8")):
-            nameday = name.startswith("namedays") or e.get("nameday") is True
-            key = dates.get(e["key"], e["key"]) if nameday else e["key"]
-            if key not in (days if nameday else ids):
-                errors.append("%s: непознат ключ „%s“" % (name, e["key"]))
-                continue
-            old = entries.get((nameday, key))
-            if old and name != "approved.json":
-                errors.append("%s: „%s“ вече е в %s" % (name, key, old[0]))
-            entries[(nameday, key)] = (name, dict(e, key=key))
-    return entries, errors
+    ids.add("chitalishte_birthday")  # там е ChitalishteBirthday.ID
+    days = re.findall(r'^    "[^|"]+\|([^|]+)\|', open(SHARED + "NameDaysData.kt", encoding="utf-8").read(), re.M)
+    return ids, days
 
 
 def main():
-    args = sys.argv[1:]
-    dirs = [DIR]
-    if "--texts" in args:
-        dirs.insert(0, args[args.index("--texts") + 1])
-    everything, partial = "--all" in args, "--partial" in args
-    ids, days, dates = known_keys()
-    entries, errors = load(dirs, ids, days, dates)
-    if not everything:
-        entries = {k: v for k, v in entries.items() if v[1].get("note", "").strip().lower().startswith("одобрен")}
+    ids, days = known_keys()
+    entries, errors = {}, []
+    for path in sorted(glob.glob(DIR + "/*.json")):
+        name = os.path.basename(path)
+        nameday = name.startswith("namedays")
+        for e in json.load(open(path, encoding="utf-8")):
+            if e["key"] not in (days if nameday else ids):
+                errors.append("%s: непознат ключ „%s“" % (name, e["key"]))
+            elif (nameday, e["key"]) in entries:
+                errors.append("%s: „%s“ вече е в %s" % (name, e["key"], entries[(nameday, e["key"])][0]))
+            else:
+                entries[(nameday, e["key"])] = (name, e)
+    missing = sorted(ids - {k for n, k in entries if not n}), [d for d in days if (True, d) not in entries]
+    for title, m in zip(("празници", "именни дни"), missing):
+        if m:
+            errors.append("без текст — %s: %s" % (title, ", ".join(m)))
     cmaps = [(n, set(TTFont("app/src/main/res/font/%s.ttf" % n).getBestCmap())) for n in FONTS]
     wishes, rows, no_art = {}, [], {}
-    # В реда на календара: празниците — по GreetingCards.IDS, именните дни — по датите.
     for (nameday, key), (name, e) in sorted(entries.items()):
         where = "%s „%s“" % (name, key)
         for f, limit in LIMITS.items():
@@ -97,15 +83,6 @@ def main():
             no_art.setdefault(art, []).append(key)
         rows.append("|".join(["n" if nameday else "o", key, e["titleBg"], e["titleEn"], e["wishBg"], e["wishEn"],
                               e["label"].upper(), e["factBg"], e["factEn"], art]))
-    have = {k for n, k in entries if not n}, {k for n, k in entries if n}
-    missing = sorted(ids - {"nameday"} - have[0]), sorted(days - have[1])
-    print("%d празника (липсват %d), %d именни дни (липсват %d)" % (len(have[0]), len(missing[0]), len(have[1]), len(missing[1])))
-    if everything:
-        for title, m in zip(("празници", "именни дни"), missing):
-            if m:
-                print("  без текст — %s: %s" % (title, ", ".join(m)))
-        if any(missing) and not partial:
-            errors.append("има дни без текст (--partial — остават с общите низове)")
     if no_art:
         errors.append("няма рисунка (node tools/greeting-art/export.js): " + "; ".join("%s ← %s" % (a, ", ".join(k)) for a, k in sorted(no_art.items())))
     if errors:
@@ -118,13 +95,9 @@ def main():
         "// Генерирано от tools/generate_greetings.py — не се редактира на ръка.",
         "// Ред: o (празник) или n (имен ден) | ключ | заглавие bg | en | пожелание bg | en | вид на факта | факт bg | en | рисунка.",
         "internal val CARD_TEXT_ROWS: List<String> = listOf(",
-    ] + ['    "%s",' % esc(r) for r in rows] + [
-        ")",
-        "",
-        "/** Има ли всеки празник и имен ден свой текст (иначе за липсващите са общите низове на приложението). */",
-        "internal const val CARD_TEXTS_COMPLETE: Boolean = %s" % ("false" if any(missing) else "true"),
-    ]
+    ] + ['    "%s",' % esc(r) for r in rows] + [")"]
     open(OUT, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    print("%d празника и %d именни дни" % (len(ids), len(days)))
 
 
 main()

@@ -125,6 +125,7 @@ fun GreetingComposerBody(
     val context = LocalContext.current
     val kinds = remember(occasion) { GreetingTexts.kinds(occasion) }
     val names = remember(occasion, context) { GreetingTexts.names(context, occasion) }
+    val letter = remember(occasion) { GreetingCards.nameDay(occasion)?.let(GreetingTexts::hasLetter) == true }
     var kind by rememberSaveable(occasion.id) { mutableStateOf(kinds.first()) }
     var name by rememberSaveable(occasion.id) { mutableIntStateOf(0) }
     val clean = GreetingCards.sanitizeLine(line.text.toString())
@@ -153,7 +154,7 @@ fun GreetingComposerBody(
                 }
             }
             GreetingPreview(card)
-            if (kind == GreetingKind.NAME_DAY && names.size > 1) NameChips(names, name) { name = it }
+            if (kind == GreetingKind.NAME_DAY && names.isNotEmpty()) NameChips(names, name, letter) { name = it }
             OutlinedTextField(
                 state = line,
                 inputTransformation = input,
@@ -183,12 +184,12 @@ fun GreetingComposerBody(
     }
 }
 
-/** Чии имена празнуват: избраното сменя буквата в картичката (дългият списък се плъзга настрани). */
+/** Чие име е на картичката: избраното сменя буквата ([letter]) или — при два слети дни — текста; дългият списък се плъзга. */
 @Composable
-private fun NameChips(names: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+private fun NameChips(names: List<String>, selected: Int, letter: Boolean, onSelect: (Int) -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Text(
-            stringResource(R.string.greeting_letter), style = MaterialTheme.typography.labelLarge,
+            stringResource(if (letter) R.string.greeting_letter else R.string.greeting_name_choice), style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Row(

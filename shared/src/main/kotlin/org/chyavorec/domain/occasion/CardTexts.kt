@@ -33,8 +33,8 @@ data class CardText(
 }
 
 /**
- * Текстовете на картичките — само одобрените от читалището ([CARD_TEXT_ROWS], от
- * tools/generate_greetings.py). За ден без запис приложението ползва общите си низове.
+ * Текстовете на картичките — одобрени от читалището, с източници в tools/greeting-art/texts
+ * ([CARD_TEXT_ROWS], от tools/generate_greetings.py). Има ги за всеки повод и всеки имен ден.
  */
 object CardTexts {
     /** По [Occasion.id]. */

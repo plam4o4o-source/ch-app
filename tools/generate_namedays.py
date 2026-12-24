@@ -11,7 +11,7 @@ OUT = "shared/src/main/kotlin/org/chyavorec/domain/occasion/NameDaysData.kt"
 
 # ключ (дата „ММ-ДД“ или id на подвижния) → (id, заглавие bg, заглавие en, главни имена)
 C = {
-"01-01": ("vasilovden", "Василовден", "St Basil’s Day", "Васил Василка Веселин Весела Веселина"),
+"01-01": ("vasilovden", "Васильовден", "St Basil’s Day", "Васил Василка Веселин Весела Веселина"),
 "01-02": ("silvestar", "Ден на св. Силвестър", "St Sylvester’s Day", "Силвестър Силвия Силвана Пламен Огнян"),
 "01-04": ("sedemdeset_apostoli", "Събор на 70-те апостоли", "Synaxis of the Seventy Apostles", "Тихомир Тихомира Тихомирка"),
 "01-05": ("zimen_krastovden", "Зимен Кръстовден", "Winter Cross Day", "Кръстьо Кръстана"),

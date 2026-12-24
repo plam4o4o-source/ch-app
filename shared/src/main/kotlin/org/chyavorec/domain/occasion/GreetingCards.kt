@@ -9,8 +9,7 @@ object GreetingCards {
     const val MAX_LINE = 60
 
     /**
-     * Поводите с готови текстове за картичка ([CardTexts], а докато няма запис — `greeting_*` в
-     * приложението; за имен ден — `nameday_*` с имената). Паметните дни (Левски, Ботев) и Разпети петък нямат: честитка в
+     * Поводите с картичка — всеки с проверен текст в [CardTexts] (за имен ден — по [NameDay.id]). Паметните дни (Левски, Ботев) и Разпети петък нямат: честитка в
      * такъв ден е неуместна.
      */
     val IDS: Set<String> = setOf(
@@ -64,19 +63,18 @@ object GreetingCards {
      */
     fun nameDay(o: Occasion): NameDay? = o.nameDay?.takeIf { o.mood != OccasionMood.QUIET }
 
-    /** Най-много знаци на заглавие в един ред на картичката (Cormorant 50 px на 456 px). */
-    private const val ONE_LINE = 17
-    private const val TWO_LINES = 26
+    /** Най-много знаци на ред в заглавие на два реда. */
+    private const val TITLE_LINE = 26
 
     /**
-     * Заглавието, разделено на редове: краткото — на един; иначе на два — след запетаята („Сурва, /
-     * весела година!“) или възможно най-равни („Честито Рождество / Христово!“), без предлог в края
-     * на реда. Даденият нов ред се пази, а много дългото (празник от сайта) се пренася само.
+     * Заглавие, което не се събира на един ред, на два: след запетаята („Честит рожден ден, /
+     * читалище!“) или възможно най-равни („Честито Рождество / Христово!“), без предлог в края на реда.
+     * Даденият нов ред се пази, а много дългото (празник от сайта) се пренася само.
      */
     fun titleLines(title: String): String {
-        if ('\n' in title || title.length <= ONE_LINE) return title
+        if ('\n' in title) return title
         val comma = title.indexOf(", ")
-        if (comma > 0 && comma < TWO_LINES && title.length - comma - 2 <= TWO_LINES) return title.replaceRange(comma + 1, comma + 2, "\n")
+        if (comma > 0 && comma < TITLE_LINE && title.length - comma - 2 <= TITLE_LINE) return title.replaceRange(comma + 1, comma + 2, "\n")
         val words = title.split(' ')
         val best = (1 until words.size).minByOrNull { i ->
             val first = words.take(i)
@@ -84,7 +82,7 @@ object GreetingCards {
             maxOf(first.joinToString(" ").length, words.drop(i).joinToString(" ").length) + if (short) 5 else 0
         } ?: return title
         val lines = listOf(words.take(best).joinToString(" "), words.drop(best).joinToString(" "))
-        return if (lines.all { it.length <= TWO_LINES }) lines.joinToString("\n") else title
+        return if (lines.all { it.length <= TITLE_LINE }) lines.joinToString("\n") else title
     }
 
     /** Буквата в картичката на имен ден: първата на името („Йордан“ → „Й“). */

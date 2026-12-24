@@ -185,7 +185,7 @@ class GreetingCardScreenshotTest {
     }
 
     /** Всяка рисунка, която текстовете искат, е в приложението и се чертае докрай. */
-    @Test fun everyArtOfTheTextsIsDrawn() = runBlocking {
+    @Test fun everyArtOfTheTextsIsDrawn() = runBlocking<Unit> {
         val used = (CardTexts.OCCASIONS.values + CardTexts.NAME_DAYS.values).map { it.art }.toSet()
         assertEquals(emptySet(), used - GREETING_ART.keys)
         for (id in GREETING_ART.keys) {
@@ -199,17 +199,10 @@ class GreetingCardScreenshotTest {
         }
     }
 
-    // Докато текстът за деня не е одобрен — общите низове на приложението.
-    @Test fun generalNameDay() {
+    @Test fun aninden() {
         val c = card(LocalDate.of(2026, 12, 9), "За баба Ани")
-        if ("aninden" !in CardTexts.NAME_DAYS) {
-            assertEquals("Честит имен ден!", c.title)
-            assertEquals(
-                "Анинден — честит имен ден на Анна, Ана, Анелия, Анета, Аня, Яна и всички, които празнуват! " +
-                    "Живи и здрави да сте и да носите името си с радост и гордост.",
-                c.wish,
-            )
-        }
+        assertEquals("Честит Анинден!", c.title)
+        assertEquals("Празнуват Анна, Ана, Анелия, Анета, Аня, Яна и други.", c.names)
         assertEquals("А", c.initial)
         shoot(c, "w40-card-09-aninden")
     }
@@ -223,6 +216,27 @@ class GreetingCardScreenshotTest {
         assertEquals("В", card(date).initial)
         assertTrue(c.wish != card(date).wish)
         shoot(c, "w40-card-10-merged")
+    }
+
+    /** Рожденият ден на читалището: годините са в рисунката, а празникът е и имен ден. */
+    @Test fun birthday() {
+        val c = card(LocalDate.of(2026, 12, 17))
+        assertEquals("birthday" to "104", c.art to c.initial)
+        shoot(c, "w40-card-13-birthday")
+        assertEquals("Д", card(LocalDate.of(2026, 12, 17), kind = GreetingKind.NAME_DAY).initial)
+    }
+
+    @Test fun ivanovden() { shoot(card(LocalDate.of(2027, 1, 7), "За дядо Иван"), "w40-card-14-ivanovden") }
+
+    @Test fun ascension() { shoot(card(LocalDate.of(2027, 6, 10)), "w40-card-15-ascension") }
+
+    /** Чиповете обещават смяна на буквата само ако рисунката има място за нея. */
+    @Test fun namesAreOfferedOnlyWhenTheyChangeTheCard() {
+        fun names(y: Int, m: Int, d: Int) = GreetingTexts.names(context, HolidayCalendar.decorFor(LocalDate.of(y, m, d)).greeting!!)
+        assertEquals(6, names(2026, 12, 27).size)
+        assertEquals(emptyList(), names(2026, 12, 6)) // Никулден: рибата е без буква
+        assertEquals(emptyList(), names(2027, 1, 19)) // Св. Макарий: едно име
+        assertTrue(names(2026, 6, 7).size > 4) // слети дни
     }
 
     @Config(qualifiers = "en-w360dp-h640dp-xxhdpi")
@@ -295,7 +309,7 @@ class GreetingCardScreenshotTest {
         assertEquals(GreetingKind.NAME_DAY, shared?.second)
     }
 
-    /** Празник и имен ден: по подразбиране — празникът; „Имен ден“ сменя картичката и показва имената. */
+    /** Празник и имен ден: по подразбиране — празникът; „Имен ден“ сменя картичката. */
     @Config(qualifiers = "bg-w411dp-h891dp-xhdpi")
     @Test fun composerHolidayOrNameDay() {
         var shared: Pair<ShareCard.Greeting, GreetingKind>? = null
@@ -304,10 +318,11 @@ class GreetingCardScreenshotTest {
         compose.onNode(hasText("Христо") and hasClickAction()).assertDoesNotExist()
         save("w40-composer-03-holiday-dark")
         compose.onNode(hasText("Имен ден") and hasClickAction()).performClick()
-        compose.onNode(hasText("Христо") and hasClickAction()).assertIsSelected()
+        // Коледната рисунка е без буква — няма и чипове, които да я обещават.
+        compose.onNode(hasText("Христо") and hasClickAction()).assertDoesNotExist()
         save("w40-composer-04-holiday-as-name-day-dark")
         compose.onNode(hasText("Сподели картичката")).performClick()
-        assertEquals("Х", shared?.first?.initial)
+        assertEquals("Празнуват Христо, Христина, Емил, Младен, Радослав, Радослава и други.", shared?.first?.names)
         assertEquals(GreetingKind.NAME_DAY, shared?.second)
     }
 
