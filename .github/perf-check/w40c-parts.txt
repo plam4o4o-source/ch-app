@@ -1,0 +1,8 @@
+# Parts of the wave 40 check (w40c.sh): greeting cards and the 8:00 notice; one emulator job each
+# w40n_26 / w40n_35 / w40n_36x — the notice: 25.12 (07:58 → 8:00, once, picture, buttons, lock screen, tap → editor, no
+#   second), 27.12 (next day „Всички имена“ keeps the date), 01.01.2027 (framework restart before 8:00), 19.02.2027 (quiet;
+#   Doze on 35 and 36); API 26 also the card render time
+# w40p_36x — Settings › Известия: switches, „Моите хора“ (Стефан, Лазар), 26.12 / 27.12 notices, lock screen
+# w40e_36x — the editor, light: 25.12, 27.12 (names, personal line, share + the shared file), 22.12, 01.01.2027,
+#   02.05.2027, 06.05.2027, 17.12.2027, day sheets · w40d_35 — dark, large font, English
+w40n_26 w40n_35 w40n_36x w40p_36x w40e_36x w40d_35
