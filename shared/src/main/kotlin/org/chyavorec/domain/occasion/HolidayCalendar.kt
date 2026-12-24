@@ -193,6 +193,9 @@ object HolidayCalendar {
  * минава през Нова година) или само в една година, ако е дадена [year].
  */
 data class SiteOccasion(val from: MonthDay, val to: MonthDay, val year: Int?, val occasion: Occasion) {
+    /** Първият ден на празника — само за него има сутрешно известие ([DayNotices]). */
+    fun startsOn(date: LocalDate): Boolean = MonthDay.from(date) == from && matches(date)
+
     fun matches(date: LocalDate): Boolean {
         val md = MonthDay.from(date)
         val inRange = if (!to.isBefore(from)) !md.isBefore(from) && !md.isAfter(to) else !md.isBefore(from) || !md.isAfter(to)
