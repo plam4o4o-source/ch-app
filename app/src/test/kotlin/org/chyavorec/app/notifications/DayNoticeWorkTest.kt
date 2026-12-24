@@ -22,6 +22,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -38,6 +39,7 @@ import kotlin.test.assertTrue
  * наваксване до 20:00, бутоните и какво се вижда на заключен екран; без нито една заявка.
  */
 @RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(application = WorkerTestApp::class, qualifiers = "bg")
 class DayNoticeWorkTest {
     private val app get() = ApplicationProvider.getApplicationContext<WorkerTestApp>()
@@ -211,7 +213,8 @@ class DayNoticeWorkTest {
     @Test fun eightInTheZoneOfThePhone() {
         val chicago = ZoneId.of("America/Chicago")
         run(chicago)
-        assertAlarmsFor("2026-12-25T08:00:00", chicago)
+        // Там още е 4 сутринта на Бъдни вечер.
+        assertAlarmsFor("2026-12-24T08:00:00", chicago)
         // Върнал се е в България: алармата е по новата зона.
         run(sofia)
         assertAlarmsFor("2026-12-25T08:00:00")
