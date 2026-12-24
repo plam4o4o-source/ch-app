@@ -1,18 +1,23 @@
-app pids seen: ['7477']
+app pids seen: ['8207']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 0
-== Davey: 1
-   davey events=1 max=1096ms median=1096ms
-   12-27 08:04:16.573  7477  7540 I HWUI    : Davey! duration=1096ms; Flags=0, FrameTimelineVsyncId=16264, IntendedVsync=668464965907, Vsync=668614965901, InputEventId=0, HandleInputStart=668628296076, AnimationStart=668628297038, PerformTrave
+== Skipped: 1
+   skipped-frames events=1 max=37 total=37
+   12-27 10:00:24.885  8207  8207 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+== Davey: 2
+   davey events=2 max=1138ms median=999ms
+   12-27 10:00:25.414  8207  8248 I HWUI    : Davey! duration=1138ms; Flags=0, FrameTimelineVsyncId=16025, IntendedVsync=896150816970, Vsync=896150816970, InputEventId=0, HandleInputStart=896155440231, AnimationStart=896155440471, PerformTrave
+   12-27 10:00:25.627  8207  8215 I HWUI    : Davey! duration=860ms; Flags=0, FrameTimelineVsyncId=16047, IntendedVsync=896167483636, Vsync=896784150278, InputEventId=0, HandleInputStart=896803618647, AnimationStart=896803619178, PerformTraver
 == NativeLink: 1
-   12-27 08:04:23.625  7477  7596 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 10:00:32.664  8207  8347 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-24 13:55:32.493  3984  3984 I PERFCHECK: w30c
-   12-24 13:56:13.527  4981  4981 I PERFCHECK: section: W. First launch and warm-up
-   12-24 10:00:02.433  5411  5411 I PERFCHECK: section: P1. Settings › Известия: the three switches; „Само за моите хора“ on; Стефан and Лазар added
-   12-24 10:01:38.315  6275  6275 I PERFCHECK: section: P2. 26.12.2026 with „Само за моите хора“: the notice without names
-   12-26 08:00:14.058  6810  6810 I PERFCHECK: section: P3. 27.12.2026: „от твоя списък“; the lock screen hides the names
-   12-27 08:04:09.440  7454  7454 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-27 08:04:12.997  7468  7468 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-24 14:31:24.730  3813  3813 I PERFCHECK: w30c
+   12-24 14:32:18.785  5044  5044 I PERFCHECK: section: W. First launch and warm-up
+   12-21 10:00:02.546  5478  5478 I PERFCHECK: section: P1. Settings › Известия: the three switches; „Само за моите хора“ on; Стефан and Лазар added
+   12-21 10:01:45.669  6391  6391 I PERFCHECK: section: P1b. 22.12.2026: a pure name day of names not in the list Анастасия … — must stay silent
+   12-22 08:01:33.196  6563  6563 I PERFCHECK: section: P2. 26.12.2026 with „Само за моите хора“: the notice without names
+   12-26 08:00:14.691  7080  7080 I PERFCHECK: section: P3. 27.12.2026: „от твоя списък“; the lock screen hides the names
+   12-27 08:04:11.275  7674  7674 I PERFCHECK: section: P4. English: the editor of 27.12 run 2: the shot caught the splash of the cold start
+   12-27 10:00:17.499  8184  8184 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 10:00:22.032  8198  8198 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
