@@ -10,6 +10,7 @@
 # 19.02; lock screen with a PIN; API 26 focus in the editor), Settings › „Избери известията“, editor (chip with another
 # letter, the personal line without Back, 21.12 for the season), dark/English notices on days the editor did not touch
 # run 2 (51597538023): w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35
-# run 3: only w40p — „Моите хора“ typed into the field itself (run 2: the label was tapped, then ESC left the screen),
-# 22.12 silent (no listed name), 26.12 without names, 27.12 „от твоя списък“, lock screen, the English editor shot
+# run 3 (51603438950): w40p_36x — the names were cut by the queued deletes („фан“, „ар“)
+# run 4: only w40p, trimmed — names typed without deletes and checked (hint „Имен ден“), listed; 22.12 silent; 27.12 with
+# Стефан; lock screen with a PIN and hidden content
 w40p_36x

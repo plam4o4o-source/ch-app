@@ -206,33 +206,35 @@ part_w40p() {
   tap text '=Само за моите хора' >/dev/null; sleep 2; dump; log "ONLY MINE on: [$(texts 30 | grep -oE 'text="(Моите хора[^"]*|Добави поне[^"]*|Име)"' | tr '\n' ' ')]"
   ime_use pc
   for n in Стефан Лазар; do
-    # run 2: the label „Име“ was tapped and nothing was typed — the field itself (EditText) is tapped now
+    # run 3: ime_del and ime_type were queued together in the helper and the deletes ate the first letters („фан“, „ар“) —
+    # no delete now (the field starts empty, „Добави“ clears it); wait for the whole name and the hint „Имен ден: …“
     dump; p=$(python3 $W39 field $OUT/ui.xml); [ -n "$p" ] || { a input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*40/100)) 500; sleep 1; dump; p=$(python3 $W39 field $OUT/ui.xml); }
-    [ -n "$p" ] && { set -- $p; a input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 1.5; ime_del 40 5; ime_type "$n" 60; sleep 3; dump; shot y40/$CFG40/person-$n >/dev/null
-      log "PERSON $n typed: field [$(grep -oE "text=\"$n\"" $OUT/ui.xml | head -1)]; [$(grep -oE 'text="Имен ден: [^"]*"' $OUT/ui.xml | head -1)]; IME $(ime_shown)"
-      tap text '=Добави' >/dev/null || ime_action; sleep 2; }
+    [ -n "$p" ] || { log "PERSON $n: FAIL — no field on the screen"; continue; }
+    set -- $p; a input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 1.5; ime_type "$n" 80
+    for i in $(seq 1 15); do sleep 1; dump; has "text=\"$n\"" && has 'text="Имен ден: ' && break; done
+    shot y40/$CFG40/person-$n >/dev/null
+    if has "text=\"$n\"" && has 'text="Имен ден: '; then
+      log "PERSON $n typed: OK — field [$n]; hint [$(grep -oE 'text="Имен ден: [^"]*"' $OUT/ui.xml | head -1)]"
+    else
+      log "PERSON $n typed: FAIL — field [$(grep -oE 'class="android.widget.EditText"[^>]*' $OUT/ui.xml | grep -oE 'text="[^"]*"' | head -1)]; hint [$(grep -oE 'text="(Имен ден: |Само малкото|„)[^"]*"' $OUT/ui.xml | head -1)]"
+    fi
+    # „Добави“ may be cut off at the bottom: brought up first; the IME action (Done → add) otherwise
+    bring_any '=Добави' 3 >/dev/null && { a input tap $P_FOUND; sleep 2; } || { ime_action; sleep 2; }
+    dump; log "PERSON $n after „Добави“: listed $(has "text=\"$n\"" && echo yes || echo NO); title [$(grep -oE 'text="Моите хора[^"]*"' $OUT/ui.xml | head -1)]"
   done
-  dump;  # run 2: hide_ime (ESC) left the screen log "PEOPLE: [$(grep -oE 'text="(Моите хора[^"]*|Стефан|Лазар|[0-9]+ [а-я]+[^"]*)"' $OUT/ui.xml | tr '\n' ' ' | cut -c1-400)]"
+  top38 >/dev/null 2>&1; bring_any 'Моите хора' 6 >/dev/null; dump
+  log "PEOPLE: [$(grep -oE 'text="(Моите хора[^"]*|Стефан|Лазар|Имен ден[^"]*|[0-9]+ [а-я]+[^"]*)"' $OUT/ui.xml | tr '\n' ' ' | cut -c1-500)]"
   shot $o/p02-my-people >/dev/null
   leave
   sec "P1b. 22.12.2026: a pure name day of names not in the list (Анастасия …) — must stay silent"
   ehome; nset 122207592026.00; b=$(nposted); sleep 150
   log "SILENT 22.12: posts $b → $(nposted) (must stay); device $(dnow); shown now $(nshown)"
-  sec "P2. 26.12.2026 with „Само за моите хора“: the notice without names"
-  ehome; nset 122607592026.00; nwait 26.12 300 && { ndetail 26.12; nexpand; shot $o/p03-26-12-only-mine >/dev/null; ncollapse; }
-  sec "P3. 27.12.2026: „от твоя списък“; the lock screen hides the names"
+  sec "P3. 27.12.2026: „от твоя списък“; the lock screen with a PIN hides the names"
   nset 122707592026.00; nwait 27.12 300 && { ndetail 27.12; nexpand; shot $o/p04-27-12-from-my-list >/dev/null; ncollapse
-    nlock $o/p05-27-12-lock-swipe
     a locksettings set-pin 1111 >/dev/null 2>&1; a settings put secure lock_screen_allow_private_notifications 0; sleep 1
     nlock $o/p06-27-12-lock-pin-hide-sensitive
     a settings put secure lock_screen_allow_private_notifications 1; nlock $o/p07-27-12-lock-pin-show-all
     a locksettings clear --old 1111 >/dev/null 2>&1; sleep 1; a wm dismiss-keyguard >/dev/null 2>&1; sleep 1; }
-  sec "P4. English: the editor of 27.12 (run 2: the shot caught the splash of the cold start)"
-  a cmd locale set-app-locales $PKG --locales en-US; a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 8; dismiss >/dev/null 2>&1
-  nset 122710002026.00; dl day/2026-12-27/greeting; sleep 3; dump
-  log "EDITOR EN 27.12: [$(grep -oE 'text="(A greeting from Yavorets|Share the card|The letter[^"]*)"' $OUT/ui.xml | tr '\n' ' ')]; preview [$(grep -oE 'content-desc="Card preview[^"]*"' $OUT/ui.xml | head -1 | cut -c1-300)]"
-  shot owner/greet-extra/en-e-12-27-2026 >/dev/null; back 1.5
-  a cmd locale set-app-locales $PKG --locales bg-BG
   a am force-stop $PKG; use_pkg org.chyavorec.app
   grep -E '^CLOCK|^NOTICE|^SWITCHES|^ONLY|^PERSON|^PEOPLE|^LOCK|^CHANNEL|^SILENT|^EDITOR' $SUM | cut -c1-700 > $OUT/w40-summary.txt
   w30_end
