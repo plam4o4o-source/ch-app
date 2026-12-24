@@ -23,6 +23,7 @@ import org.chyavorec.app.ui.components.Barcodes
 import org.chyavorec.app.ui.screens.my.YearSlideKind
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
+import org.chyavorec.domain.occasion.HolidayCalendar
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -30,6 +31,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowToast
 import java.io.File
+import java.time.LocalDate
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -119,6 +121,22 @@ class ShareImagesTest {
         val bitmap = render(ShareCard.Year(ShareFixtures.year, YearSlideKind.BOOKS, "https://chyavorec.org"))
         save(bitmap, "share-render-year")
         assertEquals(1080 to 1920, bitmap.width to bitmap.height)
+    }
+
+    /** Честитката: рисунката е на картинката, файлът е JPEG под 1 MB и QR кодът се чете от него. */
+    @Test fun greetingIsSharedWithItsArt() {
+        val url = "https://chyavorec.org"
+        val date = LocalDate.of(2027, 1, 1)
+        val card = assertNotNull(GreetingTexts.card(context, HolidayCalendar.decorFor(date).greeting!!, date, url, GreetingKind.HOLIDAY))
+        val bitmap = render(card)
+        save(bitmap, "share-render-greeting")
+        assertEquals(1080 to 1920, bitmap.width to bitmap.height)
+        // Зеленият конец в горната шевица — от рисунката, не от фона, докато тя се чертае.
+        assertEquals("ff4c9a66", Integer.toHexString(bitmap.getPixel(45, 41)))
+        val file = ShareFiles.write(context, bitmap, card.fileName, photo = true)
+        assertEquals("image/jpeg", ShareFiles.mimeType(file))
+        assertTrue(file.length() < 1_000_000, "${file.length()}")
+        assertEquals(url, decodeQr(qrCorner(BitmapFactory.decodeFile(file.path))))
     }
 
     @Test fun shareIntentCarriesThePngTheLinkAndTheReadGrant() {

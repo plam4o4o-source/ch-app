@@ -121,18 +121,28 @@ sealed interface ShareCard {
         override val fileName get() = "news"
     }
 
-    /** „Честитка от Яворец“ за празник: орнаментът на деня, пожеланието и личният ред (без лични данни). */
+    /**
+     * „Честитка от Яворец“ за празник или имен ден — вече на езика на интерфейса ([GreetingTexts.card]),
+     * без лични данни освен реда, който изпращачът сам е написал.
+     */
     data class Greeting(
         val occasionId: String,
         val title: String,
+        /** С нови редове — стих (курсив). */
         val wish: String,
         /** Личният ред („За баба Мария“) — вече изчистен ([org.chyavorec.domain.occasion.GreetingCards.sanitizeLine]). */
         val line: String,
-        val ornament: org.chyavorec.domain.occasion.OccasionOrnament,
-        val motif: ShevitsaMotif,
+        /** Рисунката — ключ в [GREETING_ART]. */
+        val art: String,
         override val url: String,
-        /** Празник, който е и имен ден: „Честит имен ден на Никола, Николай…!“ (иначе празно). */
-        val nameLine: String = "",
+        /** Кутията: „ОБИЧАЯТ“, фактът и — при имен ден — „Празнуват …“; всичко може да е празно. */
+        val factLabel: String = "",
+        val fact: String = "",
+        val names: String = "",
+        /** Живият текст в рисунката (показва се само ако тя има място за него). */
+        val initial: String = "",
+        val date: String = "",
+        val year: String = "",
     ) : ShareCard {
         override val format get() = ShareFormat.STORY
         override val photoUrl: String? get() = null
@@ -156,11 +166,17 @@ sealed interface ShareCard {
 /** Картата в размера на формата си (в „картови“ dp — виж [ShareFormat.DENSITY]). */
 @Composable
 fun ShareCardContent(card: ShareCard, photo: ImageBitmap?) {
+    ShareCardContent(card, photo, picture = null)
+}
+
+/** [picture] — готовата рисунка на честитката (без нея картичката си я зарежда сама — за прегледа). */
+@Composable
+internal fun ShareCardContent(card: ShareCard, photo: ImageBitmap?, picture: GreetingPicture?) {
     when (card) {
         is ShareCard.Event -> EventShareCard(card, photo)
         is ShareCard.Book -> BookShareCard(card, photo)
         is ShareCard.News -> NewsShareCard(card, photo)
-        is ShareCard.Greeting -> GreetingShareCard(card)
+        is ShareCard.Greeting -> GreetingShareCard(card, picture)
         is ShareCard.Embroidery -> EmbroideryShareCard(card)
         is ShareCard.Recommend -> RecommendShareCard(card)
         is ShareCard.Year -> YearShareCard(card.summary, card.slide, card.url)

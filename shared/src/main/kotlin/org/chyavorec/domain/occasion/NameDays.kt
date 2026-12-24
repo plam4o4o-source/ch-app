@@ -76,6 +76,14 @@ object NameDays {
         }
     }
 
+    private val byId: Map<String, NameDay> by lazy { all.associateBy { it.id } }
+
+    /** Именният ден на [name] в [day]: при слят ден („a+b“) — онзи от двата, в който е името; иначе [day]. */
+    fun partOf(day: NameDay, name: String): NameDay {
+        val parts = day.id.split('+').mapNotNull { byId[it] }
+        return parts.firstOrNull { name in it.names } ?: parts.firstOrNull { name in it.all } ?: day
+    }
+
     /** „Анна, Ана и Ани“ — запетаи и [and] („и“/„and“) пред последното. */
     fun join(names: List<String>, and: String): String = when (names.size) {
         0 -> ""

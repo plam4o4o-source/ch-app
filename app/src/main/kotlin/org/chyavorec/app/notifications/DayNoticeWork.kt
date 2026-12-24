@@ -138,7 +138,7 @@ object DayNoticeWork {
     )
 
     /** Докосването и „За празника“ отварят листа за деня, „Изпрати честитка“ — редактора ѝ; и двете — с датата. */
-    internal fun show(context: Context, notice: DayNotice, millisLeft: Long) {
+    internal suspend fun show(context: Context, notice: DayNotice, millisLeft: Long) {
         val text = AppLanguage.localized(context)
         val english = !Formatters.isBulgarian(text)
         val about = when {
@@ -158,7 +158,7 @@ object DayNoticeWork {
                 if (notice.canSend) action(context, text.getString(R.string.notif_day_send), DeepLinks.dayGreeting(notice.date)) else null,
                 action(context, text.getString(about), DeepLinks.day(notice.date)),
             ),
-            art = runCatching { DayNoticeArt.bitmap(notice) }.logFailure("day-notice.art").getOrNull(),
+            art = runCatching { DayNoticeArt.bitmap(text, notice) }.logFailure("day-notice.art").getOrNull(),
             timeoutAfter = millisLeft,
         )
     }

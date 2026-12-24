@@ -1,0 +1,1780 @@
+[
+ {
+  "key": "vasilovden",
+  "titleBg": "Честит Васильовден!",
+  "titleEn": "Happy St Basil’s Day!",
+  "wishBg": "Името Васил означава „царски“. Нека годината ви посрещне с царска щедрост и весели дни!",
+  "wishEn": "The name Vasil means “royal”. May the year greet you with royal generosity and merry days!",
+  "label": "custom",
+  "factBg": "Сурвачката е от дрян — с нея се потупват близките за здраве. В народния календар денят се нарича още Сурваки и Василица.",
+  "factEn": "The survachka is made of cornel twigs — people tap their loved ones with it for good health. In the folk calendar the day is also called Survaki or Vasilitsa.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-55-vasilyovden.html",
+    "says": "Народни имена Василица, Сурваки, Сурва; сурвакарите носят дряновици."
+   },
+   {
+    "url": "https://www.imenata.com/ime-247-vasil.html",
+    "says": "Гръцко име, означава „царски“."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100914837/traditions-on-first-day-of-new-year-the-day-of-st-basils",
+    "says": "Сурвачката е от дрянови клонки; потупват се близки и съседи с пожелание за здраве."
+   },
+   {
+    "url": "https://www.behindthename.com/name/basil-1",
+    "says": "Basil — от гръцки Basileios, „royal, kingly“; Vasil е българската форма."
+   }
+  ],
+  "note": "В приложението денят е изписан „Василовден“; тук е „Васильовден“ (както на imenata.com) — да се избере едно."
+ },
+ {
+  "key": "silvestar",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Силвестър идва от латинската дума за „гора“. Нека годината ви е свежа и силна като нея!",
+  "wishEn": "The name Silvestar comes from the Latin word for “forest”. May your year be just as fresh and strong!",
+  "label": "feast",
+  "factBg": "Почита се св. Силвестър, папа Римски от 314 до 335 г. Народът нарича деня и Карамановден, а светеца смята за закрилник на добитъка.",
+  "factEn": "The day honours St Sylvester, Pope of Rome from 314 to 335. In folk tradition it is also called Karamanovden, and the saint is seen as a protector of cattle.",
+  "art": "w_fir",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-56-sveti-silvestar-rimski.html",
+    "says": "Почита се св. Силвестър; денят е известен и като Караманов ден."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101578856/day-of-st-sylvester-folk-customs-and-beliefs",
+    "says": "Папа от 314 до смъртта си през 335 г.; в народната вяра покровител на едрия добитък; Карамановден."
+   },
+   {
+    "url": "https://www.etymonline.com/word/sylvester",
+    "says": "От латински silva — гора."
+   },
+   {
+    "url": "https://www.imenata.com/ime-1874-silviya.html",
+    "says": "„Гора, лес“."
+   }
+  ],
+  "note": "Има и народно име „Силвестровден“ — ако се предпочита в заглавието, вместо „Честит имен ден!“."
+ },
+ {
+  "key": "sedemdeset_apostoli",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Тихомир носи „тишина“ и „мир“. Нека ги има в дома ви през цялата година!",
+  "wishEn": "The name Tihomir carries “quiet” and “peace”. May your home have both all year long!",
+  "label": "feast",
+  "factBg": "Освен дванадесетте апостоли Христос избира и още седемдесет ученици, които изпраща да проповядват. Днес църквата ги почита заедно.",
+  "factEn": "Besides the Twelve Apostles, Christ chose seventy more disciples and sent them out to preach. Today the Church honours them all together.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-182-sabor-na-sveti-70-apostoli.html",
+    "says": "Освен 12-те Христос избрал и други седемдесет; днес църквата чества паметта на всички заедно."
+   },
+   {
+    "url": "https://pravoslavie.ru/89702.html",
+    "says": "Synaxis of the Seventy Apostles, 4 януари."
+   },
+   {
+    "url": "https://www.imenata.com/ime-72489-tihomir.html",
+    "says": "„Тишина и мир“."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Tihomir",
+    "says": "Южнославянско име от „тих“ и „мир“."
+   }
+  ],
+  "note": "Името Тихомир няма потвърдена връзка с празника — в текста такава не се твърди."
+ },
+ {
+  "key": "zimen_krastovden",
+  "titleBg": "Честит Зимен Кръстовден!",
+  "titleEn": "Happy Winter Cross Day!",
+  "wishBg": "Нека осветената вода и китката босилек донесат чистота и светлина в дома ви!",
+  "wishEn": "May the blessed water and the sprig of basil bring purity and light into your home!",
+  "label": "custom",
+  "factBg": "Свещеникът освещава вода и ръси домовете с китка босилек. Замръзне ли босилекът, според поверието годината ще е плодородна.",
+  "factEn": "The priest blesses water and sprinkles homes with a bunch of basil. If the basil freezes, folk belief says the year will be a fruitful one.",
+  "art": "w_basil",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-87-zimen-krastovden-popova-koleda.html",
+    "says": "Попът ръси по къщите с китка босилек; ако замръзне, годината ще е плодородна."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100916415/bulgarian-orthodox-church-marks-winter-holy-cross-day",
+    "says": "Свещеникът обхожда домовете с осветена вода и босилек; замръзнал босилек — плодородна година."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "yordanovden",
+  "titleBg": "Честит Йордановден!",
+  "titleEn": "Happy Epiphany!",
+  "wishBg": "Нека дните ви са светли като Богоявление и чисти като осветената вода!",
+  "wishEn": "May your days be bright as Epiphany and clear as the blessed water!",
+  "label": "custom",
+  "factBg": "Чества се Кръщението на Христос в река Йордан. Свещеникът хвърля кръста във водата — вярва се, че който го извади, ще е здрав през годината.",
+  "factEn": "The feast marks Christ’s Baptism in the River Jordan. The priest casts a cross into the water — whoever retrieves it is believed to enjoy good health all year.",
+  "art": "jordan",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-44-yordanovden-sveto-bogoyavlenie.html",
+    "says": "Кръщението на Исус Христос в река Йордан; кръстът се хвърля в реката или морето."
+   },
+   {
+    "url": "https://www.bta.bg/bg/news/1037617-chestvame-praznika-bogoyavlenie",
+    "says": "Богоявление — ритуалът с хвърлянето и изваждането на кръста."
+   },
+   {
+    "url": "https://bnrnews.bg/en/post/122962/bulgarians-across-the-country-take-out-the-cross-on-epiphany",
+    "says": "Кръстът се изважда на Богоявление в цялата страна."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "ivanovden",
+  "titleBg": "Честит Ивановден!",
+  "titleEn": "Happy St John’s Day!",
+  "wishBg": "Името Иван означава „Бог е милостив“. Бъдете здрави и обградени с верни приятели!",
+  "wishEn": "The name Ivan means “God is gracious”. Be well and surrounded by loyal friends!",
+  "label": "custom",
+  "factBg": "Днес именниците се къпят или ги пръскат с вода за здраве. Св. Йоан Кръстител се почита като покровител на кумството и побратимството.",
+  "factEn": "Those celebrating are bathed or sprinkled with water for good health. St John the Baptist is honoured as patron of wedding sponsors and sworn brothers.",
+  "art": "ivanovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-4-ivanovden-sveti-yoan-krastitel.html",
+    "says": "Къпят се всички именици; светецът е покровител на кумството и побратимството."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101582557/festive-rituals-on-ivanovden-saint-john-the-baptists-day-in-bulgaria",
+    "says": "Именниците се къпят за здраве; обреди за побратимяване; гостуване у кумовете."
+   },
+   {
+    "url": "https://www.imenata.com/ime-784-ivan.html",
+    "says": "Евр. „Бог се е смилил“."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Ivan",
+    "says": "Yohanan — „YHWH has been gracious“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "teodosiy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Имената Теодосий и Богдан означават „даден от Бога“. Нека всеки ден ви е малък подарък!",
+  "wishEn": "The names Teodosiy and Bogdan mean “given by God”. May every day be a small gift to you!",
+  "label": "feast",
+  "factBg": "Св. Теодосий Велики урежда общия живот на монасите в Палестина. В манастира му имало подслон за странници и болници.",
+  "factEn": "St Theodosius the Great organised the communal life of monks in Palestine. His monastery had shelter for travellers and hospitals for the sick.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-91-prep-teodosiy-veliki.html",
+    "says": "Пръв въвел общежитийната форма на монашеството; грижел се за страдащите в болниците си."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Theodosius_the_Cenobiarch",
+    "says": "Theodosius the Cenobiarch — основател на общежитийното монашество, 11 януари."
+   },
+   {
+    "url": "https://glavcom.ua/ru/news/kakoj-relihioznyj-prazdnik-otmechaetsja-11-janvarja-2026-hoda-traditsii-i-molitva-1097427.html",
+    "says": "Към манастира имало дом за странници и болници."
+   },
+   {
+    "url": "https://www.imenata.com/ime-1660-teodosiy.html",
+    "says": "Грц. „дар от Бога“."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Bogdan",
+    "says": "Bogdan — „given by God“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "tatyana",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека добротата, която раздавате, се връща при вас — както при св. Татяна, помагала на мнозина!",
+  "wishEn": "May the kindness you give come back to you — in the spirit of St Tatiana, who helped so many!",
+  "label": "feast",
+  "factBg": "Св. Татяна живяла в Рим през III век. Като дякониса се грижела за болни и нуждаещи се. Почитат я и като покровителка на студентите.",
+  "factEn": "St Tatiana lived in Rome in the 3rd century. As a deaconess she cared for the sick and the needy. She is also honoured as a patron saint of students.",
+  "art": "w_roses",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-57-mchtsa-tatyana.html",
+    "says": "Родена в Рим от знатни родители, възпитана в благочестие."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Tatiana_of_Rome",
+    "says": "Дякониса в Рим, III век; грижела се за болни и нуждаещи се."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Saint_Tatiana",
+    "says": "Patronage: students."
+   }
+  ],
+  "note": "Покровителството над студентите е главно руска традиция (Татянин ден); българският студентски празник е на 8 декември."
+ },
+ {
+  "key": "nina",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Вяра, кураж и добри хора по пътя — това ви желаем в деня на св. Нина!",
+  "wishEn": "Faith, courage and good people along the way — our wish for you on St Nina’s Day!",
+  "label": "feast",
+  "factBg": "Св. Нина се почита като просветителка на Грузия. Според преданието тя носела кръст, сплетен от лозови пръчки.",
+  "factEn": "St Nina is honoured as the Enlightener of Georgia. According to tradition she carried a cross woven from vine branches.",
+  "art": "w_lily",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-183-prep-ottsi-izbiti-v-sinay-i-raita-sveta-nina-.html",
+    "says": "Св. равноапостолна Нина, просветителката на Грузия."
+   },
+   {
+    "url": "https://www.oca.org/saints/lives/2008/01/14/100191-saint-nino-nina-equal-of-the-apostles-enlightener-of-georgia",
+    "says": "Equal of the Apostles, Enlightener of Georgia; 14 януари."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Grapevine_cross",
+    "says": "Преданието за кръста от лозови пръчки."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "gavriil_lesnovski",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Спокойно сърце и силен дух — като тишината на планината, в която е живял св. Гавриил!",
+  "wishEn": "A calm heart and a strong spirit — like the quiet of the mountain where St Gabriel lived!",
+  "label": "feast",
+  "factBg": "Св. Гавриил Лесновски е сред големите последователи на св. Иван Рилски. Основал е Лесновския манастир в Лесновската планина.",
+  "factEn": "St Gabriel of Lesnovo is among the great followers of St John of Rila. He founded the Lesnovo Monastery in the Lesnovo mountains.",
+  "art": "w_fir",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-239-prep-gavriil-lesnovski-sveti-gerasim.html",
+    "says": "Един от тримата последователи на св. Иван Рилски; построил манастир в Лесновската планина."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101586458/bulgarian-orthodox-church-pays-tribute-to-saints-gavriil-lesnovski-and-prohor-pczynski",
+    "says": "БПЦ го почита на 15 януари; последовател на св. Иван Рилски."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Gabriel_of_Lesnovo",
+    "says": "Основател на Лесновския манастир."
+   }
+  ],
+  "note": "Източниците се разминават за века (X или XI–XII), затова не е посочен."
+ },
+ {
+  "key": "verigi_petar",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека всяка тежест падне от вас така, както са паднали веригите на апостол Петър!",
+  "wishEn": "May every burden fall away from you, just as the chains fell from the Apostle Peter!",
+  "label": "feast",
+  "factBg": "Църквата се покланя на веригите на св. апостол Петър. Днес се почита и преп. Ромил, роден във Видин, ученик на св. Григорий Синаит.",
+  "factEn": "The Church venerates the chains of St Peter the Apostle. It also honours St Romil, born in Vidin, a disciple of St Gregory of Sinai.",
+  "art": "w_basil",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-240-poklonenie-na-chestnite-verigi-na-sveti-apostol-petar.html",
+    "says": "Веригите паднали и Ангелът извел ап. Петър; на деня и преп. Ромил Видински."
+   },
+   {
+    "url": "https://azbyka.ru/otechnik/Zhitija_svjatykh/afonskij-paterik/6",
+    "says": "Преп. Ромил е родом от Бдин (Видин)."
+   },
+   {
+    "url": "https://orthochristian.com/110118.html",
+    "says": "Romilus, ученик на св. Григорий Синаит, 16 януари."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "antonovden",
+  "titleBg": "Честит Антоновден!",
+  "titleEn": "Happy St Anthony’s Day!",
+  "wishBg": "Дни, сладки като медена питка, и здраве, яко като ковано желязо!",
+  "wishEn": "Days as sweet as honeyed bread, and health as strong as wrought iron!",
+  "label": "custom",
+  "factBg": "За здраве се раздават питки, намазани с мед или петмез. Антоновден и Атанасовден са празници и на ковачите, железарите и ножарите.",
+  "factEn": "Small loaves spread with honey or molasses are given out for health. The days of St Anthony and St Athanasius are also feasts of smiths and cutlers.",
+  "art": "antonovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-6-antonovden.html",
+    "says": "Содени питки с петмез се раздават за здраве; празник на ковачи, железари, ножари."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101404752/day-of-st-anthony-antonovden-beliefs-and-rituals",
+    "says": "Питки с мед или петмез; двамата светци-близнаци ковачи."
+   },
+   {
+    "url": "https://bnrnews.bg/en/post/414306/sweet-and-honeyed-the-days-of-st-anthony-and-st-athanasius",
+    "says": "Дните на св. Антоний и св. Атанасий — „сладки и медени“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "atanasovden",
+  "titleBg": "Честит Атанасовден!",
+  "titleEn": "Happy St Athanasius’ Day!",
+  "wishBg": "Името Атанас означава „безсмъртен“. Нека доброто, което правите, остава за дълго!",
+  "wishEn": "The name Atanas means “immortal”. May the good you do live on for a long time!",
+  "label": "custom",
+  "factBg": "Според преданието днес св. Атанас облича копринена риза, язди към планината и вика: „Иди си, зимо, идвай, лято!“",
+  "factEn": "Legend has it that today St Athanasius puts on a silk shirt, rides to the mountain and calls out: “Go away, winter! Come, summer!”",
+  "art": "atanasovden",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/100922034/on-st-athanasius-day-go-away-winter-so-summer-can-come",
+    "says": "Светецът облича копринена риза, язди към планината и вика зимата да си иде, а лятото да дойде."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101765640/orthodox-church-honors-the-memory-of-st-athanasius-the-great",
+    "says": "Същото предание; начало на прехода от зима към лято."
+   },
+   {
+    "url": "https://www.imenata.com/h-7-atanasovden.html",
+    "says": "18 януари — св. Атанасий Велики."
+   },
+   {
+    "url": "https://www.imenata.com/ime-20-atanas.html",
+    "says": "От гръцки — „безсмъртен“."
+   },
+   {
+    "url": "https://behindthename.com/name/athanasius",
+    "says": "Athanasios — „immortal“."
+   }
+  ],
+  "note": "Един източник: преданието е потвърдено само от БНР (два отделни материала); imenata.com не го описва."
+ },
+ {
+  "key": "makariy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Макарий означава „блажен, щастлив“. Нека щастието е тихо и трайно у дома ви!",
+  "wishEn": "The name Makariy means “blessed, happy”. May happiness dwell in your home, quiet and lasting!",
+  "label": "feast",
+  "factBg": "Св. Макарий Египетски, наричан и Велики, е монах от IV век. Прекарал е десетилетия в пустинята Скит в Египет.",
+  "factEn": "St Macarius of Egypt, also called the Great, was a 4th-century monk. He spent decades in the desert of Scetis in Egypt.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-241-prepodobni-makariy-egipetski-sv-mark-ep-efeski.html",
+    "says": "Преп. Макарий Египетски, съвременник на св. Атанасий Велики; подвизавал се в пост и молитви."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Macarius_the_Great",
+    "says": "Монах от IV век, прекарал около 60 години в Скит."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Macarius",
+    "says": "Macarius — от гръцки makarios, „happy, blessed“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "evtimiy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Евтимий означава „благодушен“. Нека доброто настроение не ви напуска цяла година!",
+  "wishEn": "The name Evtimiy means “in good spirits”. May a cheerful mood stay with you all year!",
+  "label": "feast",
+  "factBg": "Св. патриарх Евтимий поставя началото на Търновската книжовна школа и поправя преводите на църковните книги. Народното име на деня е Петльовден.",
+  "factEn": "St Patriarch Euthymius founded the Tarnovo Literary School and corrected the translations of the church books. The day’s folk name is Petlyovden (Rooster’s Day).",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-46-petlyovden-sv-patriarh-evtimiy-tarnovski.html",
+    "says": "Памет на св. Евтимий Търновски; народните имена Петльовден, Петларовден."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100117112/st-patriarch-evtimii-of-tarnovo",
+    "says": "Св. патриарх Евтимий, книжовник и реформатор."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Tarnovo_Literary_School",
+    "says": "Школата и нейните езикови и правописни правила."
+   },
+   {
+    "url": "https://www.imenata.com/ime-682-evtimiy.html",
+    "says": "Грц. „благодушен“."
+   },
+   {
+    "url": "https://behindthename.com/name/euthymius",
+    "says": "„In good spirits, generous“."
+   }
+  ],
+  "note": "Обичаят на Петльовден е жертвоприношение на петел — нарочно не е описан в картичката."
+ },
+ {
+  "key": "maksim",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Максим означава „най-голям“. Нека точно такава да е и радостта ви днес!",
+  "wishEn": "The name Maksim means “the greatest”. May your joy today be exactly that!",
+  "label": "feast",
+  "factBg": "Св. Максим Изповедник е богослов от VII век, почитан като един от големите учители на Православната църква.",
+  "factEn": "St Maximus the Confessor was a 7th-century theologian, honoured as one of the great teachers of the Orthodox Church.",
+  "art": "w_fir",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-58-prep-maksim-izpovednik-sv-mchk-neofit.html",
+    "says": "Един от най-големите и авторитетни православни църковни отци."
+   },
+   {
+    "url": "https://bigenc.ru/c/maksim-ispovednik-f4a1a2",
+    "says": "Максим Изповедник, богослов (ок. 580–662)."
+   },
+   {
+    "url": "https://www.behindthename.com/name/maximus",
+    "says": "Римско име, „greatest“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "timotey",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Тимотей означава „почитащ Бога“. Нека имате верни спътници във всяко начинание!",
+  "wishEn": "The name Timotey means “honouring God”. May you have loyal companions in everything you do!",
+  "label": "feast",
+  "factBg": "Св. Тимотей е ученик и спътник на св. апостол Павел. Преданието го почита като първия епископ на град Ефес.",
+  "factEn": "St Timothy was a disciple and companion of St Paul the Apostle. Tradition honours him as the first bishop of the city of Ephesus.",
+  "art": "w_basil",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-59-sveti-apostol-timotey.html",
+    "says": "Ученик и спътник на ап. Павел; първият епископ в град Ефес."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Apostle_Timothy",
+    "says": "Памет на 22 януари; спътник на ап. Павел."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Saint_Timothy",
+    "says": "Името — „honouring God“; Евсевий го сочи за първи епископ на Ефес."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "kseniya",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека всяка врата ви посреща гостоприемно и навсякъде се чувствате у дома си!",
+  "wishEn": "May every door welcome you warmly, and may you feel at home wherever you go!",
+  "label": "name",
+  "factBg": "Името Ксения идва от гръцката дума за „чужденка, странница“. Така се нарекла св. Ксения Римлянка, когато напуснала родния си дом.",
+  "factEn": "The name Kseniya (Xenia) comes from the Greek word for “foreigner, stranger”. St Xenia of Rome took it when she left her family home.",
+  "art": "w_roses",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-60-prep-kseniya-rimlyanka.html",
+    "says": "Напуснала дома си и помолила да я наричат Ксения (странница)."
+   },
+   {
+    "url": "https://www.oca.org/saints/id/lives/100286",
+    "says": "Сменила името си на Xenia — „stranger“ или „foreigner“ на гръцки."
+   },
+   {
+    "url": "https://www.imenata.com/ime-4571-kseniya.html",
+    "says": "От гръцки — „чужденка“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "grigoriy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Григорий означава „бдящ“. Нека умът ви е все така буден, а словото — добро!",
+  "wishEn": "The name Grigoriy means “watchful”. May your mind stay ever alert and your words kind!",
+  "label": "feast",
+  "factBg": "Св. Григорий Богослов е архиепископ на Константинопол от IV век, забележителен оратор и поет, приятел на св. Василий Велики.",
+  "factEn": "St Gregory the Theologian was a 4th-century Archbishop of Constantinople, a remarkable orator and poet, and a friend of St Basil the Great.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-61-sveti-grigoriy-bogoslov-arhiep-konstantinopolski.html",
+    "says": "Голям богослов, писател, поет; учил със св. Василий Велики в Атина; архиепископ в Цариград."
+   },
+   {
+    "url": "https://www.oca.org/saints/id/lives/100298",
+    "says": "Saint Gregory the Theologian, Archbishop of Constantinople; 25 януари."
+   },
+   {
+    "url": "https://www.studylight.org/dictionaries/eng/ncd/g/gregory-of-nazianzus-saint.html",
+    "says": "Greek gregoreo — „watch, be vigilant“."
+   },
+   {
+    "url": "https://www.imenata.com/ime-469-grigor.html",
+    "says": "„Който бди“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "ksenofont",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "„Живко“ и „Зоя“ носят в себе си живота. Нека вашият е дълъг и пълен с обич!",
+  "wishEn": "The names Zhivko and Zoya carry life itself within them. May yours be long and full of love!",
+  "label": "feast",
+  "factBg": "Синовете на св. Ксенофонт и Мария се разделят при корабокрушение, но след години цялото семейство се събира в Йерусалим.",
+  "factEn": "The sons of Sts Xenophon and Mary were parted by a shipwreck, but years later the whole family was reunited in Jerusalem.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-242-prep-ksenofont-mariya-i-sinovete-mu.html",
+    "says": "Корабокрушение разделило братята; в Йерусалим станала срещата с родителите им."
+   },
+   {
+    "url": "https://azbyka.ru/otechnik/Viktor_Gurev/prolog-v-pouchenijah-na-kazhdyj-den-goda/187",
+    "says": "Същият разказ: корабокрушението и срещата в Йерусалим."
+   },
+   {
+    "url": "https://www.imenata.com/ime-2496-zoya.html",
+    "says": "От гръцки — живот."
+   },
+   {
+    "url": "https://www.behindthename.com/name/zhivko",
+    "says": "От славянската дума „жив“."
+   }
+  ],
+  "note": "Имената Живко и Зоя нямат потвърдена връзка със светците — в текста такава не се твърди."
+ },
+ {
+  "key": "efrem",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека в сърцето ви винаги звучи песен — като в химните на св. Ефрем!",
+  "wishEn": "May there always be a song in your heart — like the hymns of St Ephrem!",
+  "label": "feast",
+  "factBg": "Св. Ефрем Сирин е християнски поет от IV век. От него са запазени около 400 химна, а съвременниците му го наричали „арфа на Светия Дух“.",
+  "factEn": "St Ephrem the Syrian was a 4th-century Christian poet. About 400 of his hymns survive, and people of his time called him “the harp of the Holy Spirit”.",
+  "art": "w_fir",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-244-sveti-prepodobni-efrem-siriets.html",
+    "says": "Св. Ефрем бил от Едеса, млад станал монах."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Ephrem_the_Syrian",
+    "says": "IV век, автор на химни; титла „Harp of the Spirit“; запазени около 400."
+   },
+   {
+    "url": "https://www.vaticannews.va/en/saints/06/09/st--ephrem--deacon-and-doctor--of-the-church.print.html",
+    "says": "Хората около него го наричали „арфата на Светия Дух“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "trifonovden",
+  "titleBg": "Честит Трифоновден!",
+  "titleEn": "Happy St Tryphon’s Day!",
+  "wishBg": "Щедри лози, весела трапеза и добри приятели край нея през цялата година!",
+  "wishEn": "Generous vines, a merry table and good friends around it all year long!",
+  "label": "custom",
+  "factBg": "Лозарите зарязват лозите и ги поливат с вино за богата реколта. Св. Трифон се почита като покровител на лозарството и винарството.",
+  "factEn": "Vine-growers prune the vines and pour wine over them for a rich harvest. St Tryphon is honoured as the patron of vine-growing and winemaking.",
+  "art": "trifon",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-77-trifon-zarezan-trifonovden.html",
+    "says": "Покровител на лозарството и винарството; зарязване и поливане с вино."
+   },
+   {
+    "url": "https://bnr.bg/en/post/102108794/trifon-zarezan-comes-around-with-vine-pruning-and-wine-drinking",
+    "says": "1 февруари — зарязване; виното се излива върху лозите за богата година."
+   },
+   {
+    "url": "https://www.bta.bg/bg/videos/470",
+    "says": "Плевен — лозите са зарязани и полети с червено вино."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "sretenie",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Повече радост в дните ви и само сърдечни срещи по пътя ви!",
+  "wishEn": "More joy in your days and only heartfelt meetings along your way!",
+  "label": "feast",
+  "factBg": "„Сретение“ значи „среща“. На 40-ия ден след Рождество Богородица занася младенеца Иисус в храма, където го посреща праведният Симеон.",
+  "factEn": "“Sretenie” means “meeting”. On the 40th day after the Nativity the Virgin Mary took the infant Jesus to the temple, where righteous Simeon met him.",
+  "art": "w_lily",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-63-sretenie-gospodne.html",
+    "says": "На 40-ия ден св. Богородица отнесла Младенеца в ерусалимския храм."
+   },
+   {
+    "url": "https://azbyka.ru/days/prazdnik-sretenie-gospoda-boga-i-spasa-nashego-iisusa-hrista",
+    "says": "Празникът Сретение Господне — срещата със Симеон в храма."
+   },
+   {
+    "url": "https://aif.ru/society/9291",
+    "says": "Църковнославянското „сретение“ означава „среща“."
+   },
+   {
+    "url": "https://bntnews.bg/news/bulgarian-orthodox-church-marks-the-presentation-of-the-lord-at-the-temple-1377133news.html",
+    "says": "2 февруари — въвеждането на младенеца Иисус в храма."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "simeonovden",
+  "titleBg": "Честит Симеоновден!",
+  "titleEn": "Happy St Simeon’s Day!",
+  "wishBg": "Нека дочакате всичко, на което се надявате — както търпеливият Симеон своята среща!",
+  "wishEn": "May you live to see all that you hope for — just as patient Simeon saw his meeting come true!",
+  "label": "feast",
+  "factBg": "Св. Симеон, благочестив старец от Йерусалим, дълго очаквал Спасителя и посрещнал младенеца Иисус в храма. Почита се и св. пророчица Анна.",
+  "factEn": "St Simeon, a devout elder of Jerusalem, long awaited the Saviour and met the infant Jesus in the temple. St Anna the Prophetess is honoured too.",
+  "art": "w_fir",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-86-sveti-simeon-bogopriimets-i-anna-prorochitsa.html",
+    "says": "Благочестив старец от Йерусалим, очаквал идването на Христос; в храма била и прор. Анна."
+   },
+   {
+    "url": "https://bntnews.bg/news/orthodox-church-marks-st-simeon-the-god-receiver-and-prophetess-anna-1377342news.html",
+    "says": "3 февруари — св. Симеон Богоприимец и пророчица Анна."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "agatia",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Агата на гръцки значи „добра“, а Добрин е от „добър“. Доброто да ви намира всеки ден!",
+  "wishEn": "Agata means “good” in Greek, and Dobrin comes from “good” too. May goodness find you every day!",
+  "label": "feast",
+  "factBg": "Света Агатия е почитана светица от остров Сицилия. Жителите на град Катания я смятат за своя закрилница.",
+  "factEn": "St Agatha is a revered saint from the island of Sicily. The people of the city of Catania regard her as their protector.",
+  "art": "w_roses",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-79-sveta-mchtsa-agatiya-sveti-polievkt.html",
+    "says": "Агатия (Добра) от Сицилия; жителите на града я смятат за своя закрилница."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Agatha_of_Sicily",
+    "says": "5 февруари; покровителка на Катания."
+   },
+   {
+    "url": "https://www.bibleportal.com/dictionary/1910-new-catholic-dictionary/Agatha-Saint",
+    "says": "„Greek: good“."
+   },
+   {
+    "url": "https://www.imenata.com/ime-579-dobrin.html",
+    "says": "От „добър“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "fotiy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Фотий носи „светлина“. Светли дни и искра в очите ви желаем!",
+  "wishEn": "The name Fotiy carries “light”. We wish you bright days and a spark in your eyes!",
+  "label": "feast",
+  "factBg": "Св. Фотий е патриарх на Константинопол през IX век. Той изпраща на българския княз Борис I послание за християнската вяра и живот.",
+  "factEn": "St Photius was Patriarch of Constantinople in the 9th century. He sent the Bulgarian ruler Boris I an epistle on Christian faith and life.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-220-sveti-fotiy-patriarh-tsarigradski.html",
+    "says": "6 февруари — св. Фотий, патриарх Цариградски."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Photius_the_Great",
+    "says": "Патриарх на Константинопол, IX век."
+   },
+   {
+    "url": "https://plovdivguide.com/Current-News/-Today---St-Photius-2343/_p1/",
+    "says": "Посланието до Борис I; името е от гръцки „светлина“; празнуват имената със „светлина“."
+   },
+   {
+    "url": "https://fakti.bg/en/life/752923-who-has-a-name-day-today-february-6-2025-congratulations",
+    "says": "Имен ден на Фотий, Светла, Светлана."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "nikifor",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Никифор означава „победоносец“. Нека най-хубавите ви победи са с добра дума!",
+  "wishEn": "The name Nikifor means “bearer of victory”. May your finest victories be won with a kind word!",
+  "label": "feast",
+  "factBg": "Св. Никифор се помни с това, че пръв потърсил прошка от скаран приятел и не се отказал да търси помирение.",
+  "factEn": "St Nicephorus is remembered for being the first to seek forgiveness from an estranged friend and for never giving up on reconciliation.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-251-sveti-machenik-nikifor-otdanie-na-sretenie-gospodne.html",
+    "says": "Скарал се с приятеля си Саприкий, после потърсил прошка от него."
+   },
+   {
+    "url": "https://oca.org/saints/lives/2017/02/09/100466-martyr-nicephorus-of-antioch-in-syria",
+    "says": "Неведнъж молил Саприкий за прошка."
+   },
+   {
+    "url": "https://www.imenata.com/ime-3114-nikifor.html",
+    "says": "От гръцки „победоносец“."
+   },
+   {
+    "url": "https://www.behindthename.com/name/nikiforos",
+    "says": "От nike (победа) и phero (нося)."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "haralampiy",
+  "titleBg": "Честит Харалампиевден!",
+  "titleEn": "Happy St Charalambos’ Day!",
+  "wishBg": "Дни, сладки като мед, и сговор у дома като в пчелен кошер!",
+  "wishEn": "Days as sweet as honey, and a home as harmonious as a beehive!",
+  "label": "custom",
+  "factBg": "Св. Харалампий се почита като покровител на пчеларите. На празника му в храма се освещава мед, който се пази през цялата година.",
+  "factEn": "St Charalambos is honoured as the patron saint of beekeepers. On his feast honey is blessed in church and kept throughout the year.",
+  "art": "w_basil",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-10-sv-sveshtenomachenik-haralampiy-magneziyski-chumin-den.html",
+    "says": "Носи се мед за освещаване и се пази през цялата година."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101599155/songs-and-legends-in-honor-of-st-haralambos-patron-saint-of-beekeepers",
+    "says": "Св. Харалампий — покровител на пчеларите."
+   },
+   {
+    "url": "https://www.bta.bg/bg/videos/34235",
+    "says": "Освещаване на меда в Благоевград на 10 февруари."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "zoya",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Зоя значи „живот“, а Евлогий носи „благословия“. Нека имате изобилно и от двете!",
+  "wishEn": "Zoya means “life” and Evlogiy carries “blessing”. May you have plenty of both!",
+  "label": "feast",
+  "factBg": "Днес се почитат преподобна Зоя и св. Евлогий, патриарх на Александрия от края на VI и началото на VII век.",
+  "factEn": "Today the Church honours St Zoe and St Eulogius, Patriarch of Alexandria in the late 6th and early 7th centuries.",
+  "art": "w_fir",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-80-prep-zoya-sv-evlogiy-arhiep-aleksandriyski-prep-martinian.html",
+    "says": "13 февруари — преп. Зоя, св. Евлогий, архиеп. Александрийски."
+   },
+   {
+    "url": "https://www.oca.org/saints/all-lives/2026/02/13",
+    "says": "Св. Зоя и св. Евлогий, патриарх от 579 г., починал 607–608 г."
+   },
+   {
+    "url": "https://behindthename.com/name/eulogius",
+    "says": "Свързано с eulogia — „blessing“."
+   },
+   {
+    "url": "https://www.imenata.com/ime-2496-zoya.html",
+    "says": "От гръцки — живот."
+   },
+   {
+    "url": "https://www.lgpn.ox.ac.uk/article/zoe",
+    "says": "Гръцката дума за „живот“."
+   }
+  ],
+  "note": "Двамата светци само се почитат на една дата; връзка между тях не се твърди."
+ },
+ {
+  "key": "valentin",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Валентин идва от латинското „силен, здрав“. Бъдете такива — и много обичани!",
+  "wishEn": "The name Valentin comes from the Latin for “strong, healthy”. May you be both — and much loved!",
+  "label": "feast",
+  "factBg": "14 февруари е денят на св. Валентин в западния календар. С влюбените празникът започва да се свързва през Средновековието.",
+  "factEn": "14 February is St Valentine’s Day in the Western calendar. The feast came to be linked with people in love during the Middle Ages.",
+  "art": "w_roses",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-11-sveti-valentin.html",
+    "says": "Първоначално стар католически празник; с романтичната любов се свързва през Средновековието."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Saint_Valentine",
+    "says": "14 февруари в западното християнство; името — от valens, „strong“."
+   },
+   {
+    "url": "https://www.newadvent.org/advent/cathen/15254a.htm",
+    "says": "Средновековното поверие във Франция и Англия, свързало деня с влюбените."
+   },
+   {
+    "url": "https://www.imenata.com/ime-1974-valentin.html",
+    "says": "„Здрав“, от латинското valens."
+   }
+  ],
+  "note": "Православната църква не чества св. Валентин на 14 февруари; там имен ден има на 10 февруари (св. мъченица Валентина)."
+ },
+ {
+  "key": "evstatiy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Евстатий означава „устойчив“. Стойте здраво на краката си при всеки вятър!",
+  "wishEn": "The name Evstatiy means “steadfast”. Stand firm on your feet whatever wind may blow!",
+  "label": "feast",
+  "factBg": "Св. Евстатий е архиепископ на Антиохия и участник в Първия вселенски събор в Никея през 325 г.",
+  "factEn": "St Eustathius was Archbishop of Antioch and took part in the First Ecumenical Council at Nicaea in 325.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-81-sv-evstatiy-arhiepiskop-antiohiyski.html",
+    "says": "21 февруари — св. Евстатий, архиепископ Антиохийски."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Eustathius_of_Antioch",
+    "says": "Епископ на Антиохия, участник в събора в Никея през 325 г."
+   },
+   {
+    "url": "https://behindthename.com/name/eustathius",
+    "says": "От eustathes — „well-built, stable“."
+   },
+   {
+    "url": "https://www.imenata.com/ime-1935-evstati.html",
+    "says": "От гръцки „издръжлив“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "evdokia",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Евдокия носи „добра воля“. Нека и Баба Марта е благосклонна към вас цяла година!",
+  "wishEn": "The name Evdokia carries “good will”. May Baba Marta be kind to you all year too!",
+  "label": "feast",
+  "factBg": "Св. Евдокия раздала богатството си на бедните и постъпила в манастир. Денят ѝ съвпада с празника на Баба Марта.",
+  "factEn": "St Eudocia gave her wealth to the poor and entered a monastery. Her day coincides with the feast of Baba Marta (Granny March).",
+  "art": "baba_marta",
+  "sources": [
+   {
+    "url": "https://www.oca.org/saints/id/lives/100625",
+    "says": "Раздала богатството си на бедните и постъпила в манастир; 1 март."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Eudokia_of_Heliopolis",
+    "says": "Същото; памет на 1 март."
+   },
+   {
+    "url": "https://www.imenata.com/ime-1936-evdokiya.html",
+    "says": "От гръцки „благопожелание, добра воля“; 1 март."
+   },
+   {
+    "url": "https://bntnews.bg/news/the-bulgarian-tradition-of-baba-marta-and-the-martenitsa-on-march-1-1328914news.html",
+    "says": "На 1 март имен ден имат Марта, Мартин и Евдокия."
+   },
+   {
+    "url": "https://www.imenata.com/h-48-baba-marta.html",
+    "says": "1 март — Баба Марта."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "gerasim",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека доброто, което правите, ви води верни приятели — както на св. Герасим!",
+  "wishEn": "May the good you do bring you loyal friends — just as it did for St Gerasimus!",
+  "label": "feast",
+  "factBg": "Преданието разказва, че св. Герасим Йордански извадил трън от лапата на лъв, а звярът останал негов верен спътник.",
+  "factEn": "Tradition tells how St Gerasimus of the Jordan drew a thorn from a lion’s paw, and the beast stayed on as his faithful companion.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-196-prep-gerasim-yordanski.html",
+    "says": "Герасим извадил тръна от лапата на лъва, който останал негов дългогодишен спътник."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Gerasimus_of_Jordan",
+    "says": "4 март в Православната църква; разказът на Йоан Мосх за лъва."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "amoriyski_machenitsi",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Красимир събира „краса“ и „мир“. Нека и двете намерят място в дома ви!",
+  "wishEn": "The name Krasimir brings together “beauty” and “peace”. May both find a place in your home!",
+  "label": "feast",
+  "factBg": "На 6 март църквата почита светите 42 мъченици от Амория — византийски военачалници от IX век, останали верни на вярата си.",
+  "factEn": "On 6 March the Church honours the Forty-Two Martyrs of Amorium — 9th-century Byzantine commanders who stayed true to their faith.",
+  "art": "w_blossom",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-189-sv-42-mchtsi-v-amoriya.html",
+    "says": "42 военачалници, пострадали за вярата; имен ден — Красен, Красимир, Красимира."
+   },
+   {
+    "url": "https://orthodoxwiki.org/42_Martyrs_of_Amorium",
+    "says": "Видни офицери от Аморион, памет на 6 март, † 845 г."
+   },
+   {
+    "url": "https://www.behindthename.com/name/krasimir",
+    "says": "krasa „beauty, adornment“ и miru „peace, world“."
+   }
+  ],
+  "note": "Името Красимир се празнува днес по традиция; връзка със светците не е потвърдена и не се твърди."
+ },
+ {
+  "key": "mladentsi",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Вивиан идва от латинската дума за „жив“. Живи и здрави, с пролет в сърцето!",
+  "wishEn": "The name Vivian comes from the Latin word for “alive”. Stay well, with spring in your heart!",
+  "label": "custom",
+  "factBg": "На Младенци се месят малки питки, мажат се с мед и се раздават на децата. Църквата почита светите 40 мъченици от Севастия.",
+  "factEn": "On Mladentsi small loaves are baked, spread with honey and handed out to children. The Church honours the Forty Holy Martyrs of Sebaste.",
+  "art": "mladentsi",
+  "sources": [
+   {
+    "url": "https://traditions-bg.com/en/march/muchenici.php",
+    "says": "Питките „младенци“ са четиридесет, мажат се с мед и се раздават на децата."
+   },
+   {
+    "url": "https://rosa.uniroma1.it/rosa03/uomo/article/download/16118/15507/31377",
+    "says": "Научна статия: 40-те малки хлебчета на 9 март."
+   },
+   {
+    "url": "https://www.imenata.com/h-204-sv-40-mchtsi-v-sevastiya-sv-mchk-isihiy.html",
+    "says": "Св. 40 мъченици; сред имената им е Вивиан."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101433461/the-bulgarian-orthodox-church-marks-the-holy-forty-martyrs-day",
+    "says": "9 март — светите 40 мъченици от Севастия."
+   },
+   {
+    "url": "https://www.etymonline.com/word/vivian",
+    "says": "Vivianus — „living, alive“."
+   }
+  ],
+  "note": "Първият източник сочи, че обичаят с питките е главно от Западна България."
+ },
+ {
+  "key": "galina",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Бъдете силни по дух като св. Галина и все така топли към хората до вас!",
+  "wishEn": "Be strong in spirit like St Galina, and stay as warm as ever to those around you!",
+  "label": "feast",
+  "factBg": "Света Галина е мъченица от III век. Паметта ѝ се почита в един ден със св. Кодрат и другите мъченици от Коринт.",
+  "factEn": "St Galina was a 3rd-century martyr. She is commemorated on the same day as St Codratus and the other martyrs of Corinth.",
+  "art": "w_lily",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-118-sv-machenitsi-kodrat-satorin-rufin-galina-i-dr-ot-korint-†-ok-250.html",
+    "says": "Св. мъченици Кодрат, Саторин, Руфин, Галина и др. от Коринт (ок. 250 г.)."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Galina",
+    "says": "Мъченица Галина, † 252 г., памет на 10 март."
+   },
+   {
+    "url": "https://www.oca.org/saints/all-lives/1952/03/10",
+    "says": "Галина е сред жените, пострадали в Коринт; св. Кодрат Коринтски — същия ден."
+   }
+  ],
+  "note": "Значението на името е спорно (гръцки „тишина, спокойствие“ или народно „гал“, „галун“) и не е използвано."
+ },
+ {
+  "key": "aleksiy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Алексий означава „защитник“. Нека и до вас винаги има сигурна опора!",
+  "wishEn": "The name Aleksiy means “defender”. May you, too, always have someone to lean on!",
+  "label": "feast",
+  "factBg": "Св. Алексий, роден в Рим, напуска дома си и живее в смирение и неизвестност. Почитан е като „човек Божий“.",
+  "factEn": "St Alexius, born in Rome, left his home and lived in humility and obscurity. He is revered as “the Man of God”.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-218-prep-aleksiy-chovek-bozhiy.html",
+    "says": "Роден в Рим; изоставил близките си и укривал самоличността си; наречен „Божи човек“."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Alexios_the_Man_of_God",
+    "says": "IV век, известен с посвещението си на Христос в неизвестност."
+   },
+   {
+    "url": "https://www.imenata.com/ime-16-aleksi.html",
+    "says": "От гръцки „защитник, помощник“."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Alexios",
+    "says": "„Defender“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "hrisant_daria",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека до вас винаги има човек, с когото да споделяте вяра, мечти и радост!",
+  "wishEn": "May there always be someone beside you to share your faith, dreams and joy!",
+  "label": "feast",
+  "factBg": "Светите Хрисант и Дария били съпрузи в древния Рим. Дария приела християнството от Хрисант и църквата ги почита заедно.",
+  "factEn": "Sts Chrysanthus and Daria were husband and wife in ancient Rome. Daria embraced Christianity through him, and the Church honours them together.",
+  "art": "w_blossom",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-216-sv-mchtsi-hrisant-i-dariya-zlat-liturgiya.html",
+    "says": "Хрисант поучил Дария и тя приела неговата вяра."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Chrysanthus_and_Daria",
+    "says": "Съпрузи в Рим; памет на 19 март в източното християнство."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "yakov",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Пролетта вече е тук! Нека ви даде сили да отстоявате всичко, което ви е скъпо.",
+  "wishEn": "Spring is here! May it give you the strength to stand up for all that you hold dear.",
+  "label": "feast",
+  "factBg": "Св. Яков Изповедник е епископ от времето на иконоборството. Почитан е заради смелостта, с която защитавал светите икони.",
+  "factEn": "St James the Confessor was a bishop in the age of iconoclasm. He is honoured for the courage with which he defended the holy icons.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.oca.org/saints/id/lives/100858",
+    "says": "Saint James the Confessor, 21 март; гонен заради почитането на иконите."
+   },
+   {
+    "url": "https://www.johnsanidopoulos.com/2017/03/saint-james-confessor-and-bishop.html",
+    "says": "Изповедник и епископ; сведенията за живота му са непълни."
+   },
+   {
+    "url": "https://www.imenata.com/h-113-parva-prolet.html",
+    "says": "21 март — първа пролет."
+   }
+  ],
+  "note": "На imenata.com за този светец няма отделен разказ. Градът му (Катания) и точното време са спорни — не са посочени."
+ },
+ {
+  "key": "lidia",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека домът ви е сплотен, а пролетта — щедра на цвят и добри вести!",
+  "wishEn": "May your home be close-knit, and may spring be generous with blossoms and good news!",
+  "label": "feast",
+  "factBg": "Света Лидия се почита заедно със съпруга си Филит и синовете им Македон и Теопрепий — семейство, единно във вярата си.",
+  "factEn": "St Lydia is honoured with her husband Philetus and their sons Macedo and Theoprepius — a family united in its faith.",
+  "art": "w_roses",
+  "sources": [
+   {
+    "url": "https://orthodoxwiki.org/Lydia_the_Martyr",
+    "says": "Св. Лидия мъченица, 23 март, със съпруга и синовете си."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Philetus_(martyr)",
+    "says": "Филит, съпругата му Лидия и синовете им Македон и Теопрепий."
+   },
+   {
+    "url": "https://www.imenata.com/h-210-sv-prpmchtsi-nikon-i-luka-odrinski-mchtsa-lidiya-prezhd-liturgiya.html",
+    "says": "23 март — мчца Лидия."
+   }
+  ],
+  "note": "Не е св. Лидия от Деянията (търговката на багрени платове), с която imenata.com обяснява името."
+ },
+ {
+  "key": "zahariy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Захарий означава „Бог помни“. Нека и хората винаги ви помнят с добро!",
+  "wishEn": "The name Zahariy means “God remembers”. May people always remember you kindly too!",
+  "label": "feast",
+  "factBg": "Преподобни Захарий живял през IV век в египетската пустиня заедно с баща си Карион, също почитан като светец.",
+  "factEn": "St Zachary lived in the Egyptian desert in the 4th century together with his father Carion, who is also honoured as a saint.",
+  "art": "w_blossom",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-211-prep-zahariya-sv-artemiy-solunski.html",
+    "says": "Син на египтянина Карион; голямо светило между монасите в пустинята."
+   },
+   {
+    "url": "https://www.oca.org/saints/id/lives/103480",
+    "says": "Venerable Karion and his son, Venerable Zachariah, of Egypt."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Zachariah_the_Recluse",
+    "says": "Египетски монах от IV век в Скит; памет на 24 март."
+   },
+   {
+    "url": "https://behindthename.com/name/zechariah",
+    "says": "„Yahweh remembers“."
+   },
+   {
+    "url": "https://www.imenata.com/ime-737-zahari.html",
+    "says": "Евр. „памет на Бога“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "blagoveshtenie",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името ви носи благост. Нека и пролетта ви донесе блага вест на прага!",
+  "wishEn": "Your name carries kindness. May spring, too, bring glad tidings to your door!",
+  "label": "custom",
+  "factBg": "Архангел Гавриил известява на Дева Мария, че ще роди Спасителя. Според народа на Благовец кукувицата съобщава, че пролетта е дошла.",
+  "factEn": "The Archangel Gabriel tells the Virgin Mary she will bear the Saviour. In folk belief, on this day the cuckoo announces that spring has come.",
+  "art": "blagoveshtenie",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-49-blagoveshtenie.html",
+    "says": "Благата вест за раждането на Спасителя; кукувиците долитат с вестта, че зимата си е отишла."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100146453/the-day-of-the-annunciation-in-bulgarian-folklore",
+    "says": "Благовец; кукувицата подвиква на 25 март — вест, че пролетта е дошла."
+   },
+   {
+    "url": "https://www.bta.bg/bg/galleries/archive/293491",
+    "says": "Празникът на Благата вест; имен ден на Блага, Благой, Благовеста."
+   },
+   {
+    "url": "https://www.imenata.com/ime-111-blagoy.html",
+    "says": "От „благ“ — кротък, мил, добър."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "arhangel_gavriil",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека добрите вести идват първо при вас — като от архангела, чието име носите!",
+  "wishEn": "May good news always reach you first — as if from the archangel whose name you bear!",
+  "label": "feast",
+  "factBg": "В деня след Благовещение църквата почита архангел Гавриил — вестителя, който носи радостната вест на Дева Мария.",
+  "factEn": "On the day after the Annunciation the Church honours the Archangel Gabriel — the messenger who brought the glad tidings to the Virgin Mary.",
+  "art": "w_lily",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-203-sabor-na-sv-arhangel-gavriil-sv-mchk-georgi-sofiyski.html",
+    "says": "Празник в чест на св. архангел Гавриил — Божия пратеник."
+   },
+   {
+    "url": "https://www.oca.org/saints/lives/2021/03/26/100886-synaxis-of-the-archangel-gabriel",
+    "says": "В деня след Благовещение църквата почита архангел Гавриил."
+   }
+  ],
+  "note": "Значението на името се тълкува различно („Бог е моята сила“, „Божи човек“) — не е използвано."
+ },
+ {
+  "key": "boyan",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека имате смелостта на княз Боян да следвате сърцето и убежденията си!",
+  "wishEn": "May you have Prince Boyan’s courage to follow your heart and your convictions!",
+  "label": "feast",
+  "factBg": "Св. княз Боян, наричан и Енравота, е син на хан Омуртаг. Почитан е като първия български християнски мъченик.",
+  "factEn": "St Boyan, also called Enravota, was a prince and son of Khan Omurtag. He is honoured as the first Bulgarian Christian martyr.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-194-prep-ilarion-sv-stefan-sv-svshtmchtsi-georgi-i-petar-sv-mchk-boyan.html",
+    "says": "28 март — св. мчк Боян."
+   },
+   {
+    "url": "https://www.imenata.com/ime-167-boyana.html",
+    "says": "28 март — св. мъченик Боян-Енравота, княз Български."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Enravota",
+    "says": "Най-големият син на Омуртаг и първият български мъченик; памет на 28 март."
+   },
+   {
+    "url": "https://orthochristian.com/112549.html",
+    "says": "Martyr Enravota — Boyan, Prince of Bulgaria."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "maria_egipetska",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Щедрото сърце се помни дълго. Нека добрината ви се връща многократно!",
+  "wishEn": "A generous heart is long remembered. May your kindness return to you many times over!",
+  "label": "feast",
+  "factBg": "Св. Аврамий Български бил търговец от Волжка България през XIII век. Печалбата си раздавал на бедните.",
+  "factEn": "St Abraham of Bulgaria was a 13th-century merchant from Volga Bulgaria. He gave his profits to the poor.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-279-prep-mariya-egipetska-sv-mchk-avramiy-balgarski.html",
+    "says": "1 април — преп. Мария Египетска, св. мчк Аврамий Български."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Abraham_of_Bulgaria",
+    "says": "Търговец от Волжка България, † 1 април 1229 г."
+   },
+   {
+    "url": "https://www.oca.org/saints/lives/1999/04/01/100965-martyr-abraham-of-bulgaria",
+    "says": "Martyr Abraham of Bulgaria; щедър към нуждаещите се."
+   }
+  ],
+  "note": "В приложението денят е озаглавен „Св. Мария Египетска“, а имен ден има Аврам — затова фактът е за св. Аврамий, почитан на същата дата."
+ },
+ {
+  "key": "metodiy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека имате упоритостта на св. Методий — всяко започнато дело да стига до добър край!",
+  "wishEn": "May you have St Methodius’ perseverance — may all you begin reach a good end!",
+  "label": "feast",
+  "factBg": "Църквата почита успението на св. Методий през 885 г. Според житието му той превел на славянски почти цялата Библия.",
+  "factEn": "The Church marks the repose of St Methodius in 885. According to his Life, he translated almost the entire Bible into Slavonic.",
+  "art": "w_lily",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/101627814/the-bulgarian-orthodox-church-commemorates-saint-methodius-on-april-6",
+    "says": "БПЦ почита св. Методий на 6 април; преставил се през 885 г."
+   },
+   {
+    "url": "https://oca.org/orthodoxy/the-orthodox-faith/church-history/ninth-century/saints-cyril-and-methodiusevangelizers-of-the-slavs-and-equal-to-the-apostl",
+    "says": "Продължил делото на славянски език в Моравия до смъртта си през 885 г."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Methodius_of_Moravia",
+    "says": "Превел цялото Писание без книгите на Макавеите."
+   },
+   {
+    "url": "https://www.imenata.com/h-65-sveti-sveti-kiril-i-metodiy.html",
+    "says": "6 април — памет на св. Методий още в най-старите български ръкописи."
+   }
+  ],
+  "note": "Имен ден има Страхил — по традиция, без потвърдена връзка със св. Методий; в текста не се твърди. Някои учени се съмняват, че преводът е бил завършен — затова е казано „според житието му“."
+ },
+ {
+  "key": "martin",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека твърдостта на св. Мартин ви дава сили винаги да стоите зад думата си!",
+  "wishEn": "May St Martin’s firmness give you the strength always to stand by your word!",
+  "label": "feast",
+  "factBg": "Св. Мартин е папа на Рим от 649 г. Почитан е като изповедник заради твърдостта, с която отстоявал вярата си.",
+  "factEn": "St Martin became Pope of Rome in 649. He is honoured as a confessor for the firmness with which he upheld his faith.",
+  "art": "w_blossom",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-206-sveti-martin-papa-rimski.html",
+    "says": "Папа (649–653 г.), останал непоколебим изповедник на православното учение."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Pope_Martin_I",
+    "says": "Избран на 21 юли 649 г.; памет на 14 април във византийския обред."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Martin_the_Confessor",
+    "says": "Martin the Confessor, папа Римски."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "viktor",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Виктор означава „победител“, а Виктория — „победа“. Нека успехът е винаги с вас!",
+  "wishEn": "Viktor means “winner” and Viktoria “victory”. May success always be with you!",
+  "label": "feast",
+  "factBg": "Св. мъченик Виктор се почита заедно със светите Зотик, Акиндин, Зинон, Севериан и Кесарий, живели по времето на император Диоклетиан.",
+  "factEn": "St Victor the Martyr is honoured with Sts Zoticus, Acindynus, Zeno, Severian and Caesarius, who lived in the time of Emperor Diocletian.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-291-prep-yoan-sv-mchk-viktor.html",
+    "says": "18 април — св. мчк Виктор."
+   },
+   {
+    "url": "https://orthochristian.com/102959.html",
+    "says": "Виктор, Зотик, Акиндин, Зинон, Севериан и Кесарий; 18 април; при Диоклетиан."
+   },
+   {
+    "url": "https://www.imenata.com/ime-1915-viktor.html",
+    "says": "От латински — „победител“."
+   },
+   {
+    "url": "https://www.imenata.com/ime-1916-viktoriya.html",
+    "says": "От латински — „победа“."
+   },
+   {
+    "url": "https://www.behindthename.com/element/victor",
+    "says": "„Victor, conqueror“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "tamara",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Тамара означава „финикова палма“. Нека сте все така стройни, силни и щедри!",
+  "wishEn": "The name Tamara means “date palm”. May you always stand as tall, strong and generous!",
+  "label": "feast",
+  "factBg": "Св. Тамара е царица на Грузия. Управлява самостоятелно от 1184 г., а Православната църква я почита като светица.",
+  "factEn": "St Tamara was Queen of Georgia. She ruled in her own right from 1184, and the Orthodox Church honours her as a saint.",
+  "art": "w_roses",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/ime-4087-tamara.html",
+    "says": "„Палма“; 1 май — св. Тамара, грузинска царица."
+   },
+   {
+    "url": "https://www.oca.org/saints/lives/2023/05/01/101261-right-believing-tamara-queen-of-georgia",
+    "says": "1 май; след смъртта на баща ѝ през 1184 г. управлява цяла Грузия."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Tamara_(given_name)",
+    "says": "От Тамар, евр. „date palm“."
+   },
+   {
+    "url": "https://www.imenata.com/h-97-sv-pror-ieremiya-prpmchk-akakiy-serski-sv-tamara.html",
+    "says": "1 май — св. Тамара."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "borisovden",
+  "titleBg": "Честит Борисовден!",
+  "titleEn": "Happy St Boris’ Day!",
+  "wishBg": "Нека мъдростта на княз Борис води решенията ви, а делата ви се помнят с добро!",
+  "wishEn": "May the wisdom of Prince Boris guide your decisions, and may your deeds be fondly remembered!",
+  "label": "feast",
+  "factBg": "Св. Борис-Михаил покръства българите и посреща учениците на св. св. Кирил и Методий, които развиват тук славянската книжовност.",
+  "factEn": "St Boris-Michael converted the Bulgarians to Christianity and welcomed the disciples of Sts Cyril and Methodius, who developed Slavonic letters here.",
+  "art": "w_blossom",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-84-sv-tsar-boris-mihail.html",
+    "says": "Покръстител; посрещнал радушно Климент, Наум и Ангеларий."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101268980/bulgarian-orthodox-church-honors-saint-boris-i-michael-baptiser-of-bulgaria",
+    "says": "2 май; дал убежище на учениците на Кирил и Методий."
+   },
+   {
+    "url": "https://www.bta.bg/bg/news/1118380-sabitiyata-dnes-dneven-kalendar",
+    "says": "2 май — памет на св. цар Борис-Михаил."
+   }
+  ],
+  "note": "Произходът на името Борис е спорен — не е използван."
+ },
+ {
+  "key": "irina",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Мир в дома, мир в душата и слънчев май за вас и близките ви!",
+  "wishEn": "Peace at home, peace of mind and a sunny May to you and your loved ones!",
+  "label": "name",
+  "factBg": "Според житието св. Ирина се наричала Пенелопа, преди да приеме кръщение. Новото ѝ име на гръцки означава „мир“.",
+  "factEn": "According to her Life, St Irene was called Penelope before her baptism. Her new name means “peace” in Greek.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-127-sveta-machenitsa-irina.html",
+    "says": "Пенелопа, както се казвала светицата до покръстването си."
+   },
+   {
+    "url": "https://greekcitytimes.com/2020/05/05/feast-day-of-irene-the-great-martyr/",
+    "says": "5 май; родено име Пенелопа, при кръщението — Ирина („мир“)."
+   },
+   {
+    "url": "https://www.imenata.com/ime-803-irina.html",
+    "says": "Грц. „мир“."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "gergyovden",
+  "titleBg": "Честит Гергьовден!",
+  "titleEn": "Happy St George’s Day!",
+  "wishBg": "Името Георги означава „земеделец“. Нека всичко, което посеете, ви се отплати богато!",
+  "wishEn": "The name Georgi means “farmer”. May everything you sow reward you richly!",
+  "label": "custom",
+  "factBg": "Хората се кичат със зеленина, люлеят се на люлки и се мият с утринна роса за здраве. Св. Георги е закрилник на овчарите и земеделците.",
+  "factEn": "People deck themselves with greenery, ride on swings and wash in the morning dew for health. St George is the protector of shepherds and farmers.",
+  "art": "gergyovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-53-gergyovden-sv-vmchk-georgi-pobedonosets.html",
+    "says": "Кичат се със зеленина; събират роса и се мият; покровител на пастирите и земеделците."
+   },
+   {
+    "url": "https://bnr.bg/en/post/100402627/gergiovden-greenery-lamb-and-merrymaking",
+    "says": "Зеленина, люлки, къпане в утринна роса, покровител на овчари и земеделци."
+   },
+   {
+    "url": "https://www.imenata.com/ime-408-georgi.html",
+    "says": "Грц. „земеделец“."
+   },
+   {
+    "url": "https://www.etymonline.com/word/george",
+    "says": "От гръцки georgos — земеделец."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "kiril_metodiy",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека думите ви отварят врати, а знанието ви води напред — в духа на светите братя!",
+  "wishEn": "May your words open doors and knowledge lead you on — in the spirit of the holy brothers!",
+  "label": "feast",
+  "factBg": "Светите братя Кирил и Методий създават глаголицата — първата славянска азбука. Почитат ги и като съпокровители на Европа.",
+  "factEn": "The holy brothers Cyril and Methodius created the Glagolitic script — the first Slavic alphabet. They are also honoured as co-patrons of Europe.",
+  "art": "w_lily",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-65-sveti-sveti-kiril-i-metodiy.html",
+    "says": "Създатели на първата славянска азбука — глаголицата; общ празник на 11 май."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101988496/on-may-11-the-bulgarian-orthodox-church-honours-the-holy-brothers-cyril-and-methodius",
+    "says": "11 май; равноапостолни и съпокровители на Европа, създатели на глаголицата."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "german",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Благодатен дъжд за нивите и ясно небе над вашия дом!",
+  "wishEn": "Gentle rain for the fields and a clear sky above your home!",
+  "label": "custom",
+  "factBg": "В народния календар Герман пази нивите от градушка, затова днес не се работи на полето. Църквата почита св. Герман Константинополски.",
+  "factEn": "In the folk calendar German guards the fields from hail, so no one works the land today. The Church honours St Germanus of Constantinople.",
+  "art": "w_meadow",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-188-sv-epifaniy-kiparski-i-sv-german-konstantinopolski-sv-mchk-pankratiy.html",
+    "says": "Герман Градушкар пази от градушка; на 12 май се почита патриарх Герман."
+   },
+   {
+    "url": "https://traditions-bg.com/en/may/german.php",
+    "says": "Празник за дъжд и против градушка; на полето не се работи."
+   },
+   {
+    "url": "https://burgasmuseums.bg/en/encdetail/german-56",
+    "says": "Обредът „Герман — Градушкар“ на 12 май в Странджа."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "konstantin_elena",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Константин означава „постоянен“. Нека такава е и обичта около вас!",
+  "wishEn": "The name Konstantin means “steadfast”. May the love around you be just the same!",
+  "label": "feast",
+  "factBg": "Св. Константин Велики и майка му св. Елена се почитат като равноапостолни. В Странджа днес нестинари играят боси върху жарава.",
+  "factEn": "St Constantine the Great and his mother St Helen are honoured as Equal-to-the-Apostles. In Strandzha, nestinari dance barefoot on embers today.",
+  "art": "konstantin_elena",
+  "sources": [
+   {
+    "url": "https://bnr.bg/en/post/101279557/christians-honor-saints-constantine-and-helen",
+    "says": "21 май — равноапостолните Константин и Елена; нестинарите в Странджа танцуват боси върху жарава."
+   },
+   {
+    "url": "https://www.imenata.com/ime-873-konstantin.html",
+    "says": "Лат. „постоянен“; 21 май."
+   },
+   {
+    "url": "https://www.etymonline.com/word/constantine",
+    "says": "От constans — „standing firm, steadfast“."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Helen",
+    "says": "Майка на св. Константин Велики; памет заедно със сина си на 21 май."
+   }
+  ],
+  "note": "Църквата не признава нестинарството (по БНР); по стария календар обредът се прави и на 3 юни. Значението на името Елена е спорно — не е използвано."
+ },
+ {
+  "key": "emilia",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека грижата, която давате на близките си, ви се връща с много обич!",
+  "wishEn": "May the care you give your loved ones come back to you with plenty of love!",
+  "label": "feast",
+  "factBg": "Св. Емилия е майка на св. Василий Велики, св. Григорий Нисийски и св. Макрина. Затова я наричат „майка на светци“.",
+  "factEn": "St Emilia was the mother of St Basil the Great, St Gregory of Nyssa and St Macrina. That is why she is called “the mother of saints”.",
+  "art": "w_roses",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/ime-694-emiliya.html",
+    "says": "30 май — св. Емилия."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Emmelia_of_Caesarea",
+    "says": "Майка на Василий Велики, Григорий Нисийски, Петър Севастийски и Макрина; 30 май."
+   },
+   {
+    "url": "https://www.oca.org/saints/id/lives/100005",
+    "says": "Saint Emilia, Mother of Saint Basil the Great; по гръцкия календар — 30 май."
+   }
+  ],
+  "note": "Тълкуването на името („съперник“) не е използвано."
+ },
+ {
+  "key": "dorotey",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Доротей и Доротея означават „Божи дар“. Нека днес получите подарък от сърце!",
+  "wishEn": "Dorotey and Doroteya mean “gift of God”. May today bring you a gift from the heart!",
+  "label": "feast",
+  "factBg": "Св. Доротей е епископ на град Тир през IV век. Преданието свързва края на живота му с Одесос — днешна Варна.",
+  "factEn": "St Dorotheus was Bishop of Tyre in the 4th century. Tradition links the end of his life with Odessos — present-day Varna.",
+  "art": "w_lily",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-217-sv-svshtmchk-dorotey-prep-petar.html",
+    "says": "Св. Доротей завършил живота си в Одесос (сегашна Варна)."
+   },
+   {
+    "url": "https://orthodoxwiki.org/Dorotheus_of_Tyre",
+    "says": "Оттеглил се от Тир в днешна Варна; 5 юни."
+   },
+   {
+    "url": "https://www.imenata.com/ime-3969-doroteya.html",
+    "says": "„Божи дар“ от гръцки."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Dorotheus",
+    "says": "„God’s Gift“, от doron и theos."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "valeria",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Валерия идва от латинското „силен съм“. Бъдете силни, здрави и усмихнати!",
+  "wishEn": "The name Valeria comes from the Latin “to be strong”. Be strong, healthy and full of smiles!",
+  "label": "feast",
+  "factBg": "Св. Валерия се почита заедно със светите Кириакия и Мария. Трите живели в уединение и молитва край Кесария Палестинска.",
+  "factEn": "St Valeria is honoured with Sts Kyriake and Mary. The three lived in seclusion and prayer near Caesarea in Palestine.",
+  "art": "w_meadow",
+  "sources": [
+   {
+    "url": "https://orthochristian.com/104510.html",
+    "says": "Мъченици Кирия, Калерия (Валерия) и Мария от Кесария Палестинска; 7 юни."
+   },
+   {
+    "url": "https://www.holytrinityorthodox.com/htc/ocalendar/los/June/07-04.htm",
+    "says": "Заселили се в уединено място и живеели в молитва."
+   },
+   {
+    "url": "https://www.imenata.com/ime-3325-valeriya.html",
+    "says": "От valeo — „силен съм“, здрав."
+   },
+   {
+    "url": "https://www.behindthename.com/name/valerius",
+    "says": "От латински valeo „to be strong“."
+   }
+  ],
+  "note": "В част от календарите името на светицата е „Калерия“ (Валерия)."
+ },
+ {
+  "key": "akilina",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Носите име на български владетел — носете го с гордост, сила и добри дела!",
+  "wishEn": "You bear the name of a Bulgarian ruler — carry it with pride, strength and good deeds!",
+  "label": "name",
+  "factBg": "Хан Аспарух създава Дунавска България около 681 г. Братята Асен и Петър възстановяват българската държава в края на XII век.",
+  "factEn": "Khan Asparuh founded Danubian Bulgaria around 681. The brothers Asen and Peter restored the Bulgarian state in the late 12th century.",
+  "art": "w_laurel",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-193-sv-mchtsa-akilina-sv-trifiliy-ep-nikoziyski.html",
+    "says": "13 юни — св. мчца Акилина; имен ден — Асен, Аспарух."
+   },
+   {
+    "url": "https://www.imenata.com/ime-31-asparuh.html",
+    "says": "Име на старобългарски хан."
+   },
+   {
+    "url": "https://www.imenata.com/ime-28-asen.html",
+    "says": "Популярно след царуването на цар Асен."
+   },
+   {
+    "url": "https://courses.lumenlearning.com/atd-herkimer-westerncivilization/?p=872",
+    "says": "Аспарух и създаването на държавата около 681 г."
+   },
+   {
+    "url": "https://bnr.bg/en/post/386916/tsars-peter-and-asen-restored-the-bulgarian-state-840-years-ago",
+    "says": "Царете Петър и Асен възстановяват българската държава."
+   },
+   {
+    "url": "https://www.bta.bg/bg/news/1146429-chestvame-pametta-na-machenitsa-akilina",
+    "says": "13 юни — памет на мъченица Акилина."
+   }
+  ],
+  "note": "Имената нямат потвърдена връзка със св. Акилина — затова фактът е за имената. Имен ден на 13 юни е само по imenata.com; мнозина с тези имена празнуват в Неделята на българските светии."
+ },
+ {
+  "key": "amos",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Нека ви водят мъдрост и жив, търсещ ум — като на блажени Августин!",
+  "wishEn": "May wisdom and a lively, searching mind guide you — like that of Blessed Augustine!",
+  "label": "feast",
+  "factBg": "Днес се почитат св. пророк Амос, пастир от Текоа, и блажени Августин — епископ на Хипон и голям християнски мислител.",
+  "factEn": "Today honours the Prophet Amos, a shepherd from Tekoa, and Blessed Augustine — Bishop of Hippo and a great Christian thinker.",
+  "art": "w_olive",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-190-sv-pror-amos-sv-mchk-isihiy-dorostolski.html",
+    "says": "15 юни — св. прор. Амос; имен ден — Августин."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Amos_(prophet)",
+    "says": "Пророк от Текоа, пастир."
+   },
+   {
+    "url": "https://www.oca.org/saints/lives/2011/06/15/101736-blessed-augustine-bishop-of-hippo",
+    "says": "Blessed Augustine, Bishop of Hippo; 15 юни."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "enyovden",
+  "titleBg": "Честит Еньовден!",
+  "titleEn": "Happy Midsummer Day!",
+  "wishBg": "Бъдете свежи като билка в утринна роса и греяни от еньовденското слънце!",
+  "wishEn": "May you be fresh as a herb in the morning dew and warmed by the midsummer sun!",
+  "label": "custom",
+  "factBg": "Вярва се, че билките, набрани преди изгрев, са най-лековити, а слънцето днес „играе“. Църквата празнува рождеството на св. Йоан Кръстител.",
+  "factEn": "Herbs picked before sunrise are believed to be the most healing, and the sun “dances” today. The Church marks the Nativity of St John the Baptist.",
+  "art": "enyovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-16-rozhdestvo-na-yoan-krastitel-enyovden.html",
+    "says": "Рождество на Йоан Кръстител; слънцето играе; берат се билки."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101488014/healing-herbs-on-midsummers-day-enyovden",
+    "says": "Билките и слънцето, което играе на Еньовден."
+   },
+   {
+    "url": "https://www.bta.bg/bg/news/bulgaria/1146325-direktsiyata-na-priroden-park-shumensko-plato-organizira-traditsionniya-festiv",
+    "says": "Набраните преди изгрев билки имат най-голяма сила."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "petrovden",
+  "titleBg": "Честит Петровден!",
+  "titleEn": "Happy St Peter’s Day!",
+  "wishBg": "Името Петър означава „камък“. Нека щастието ви е стабилно и здраво като скала!",
+  "wishEn": "The name Petar means “stone”. May your happiness be as firm and solid as rock!",
+  "label": "custom",
+  "factBg": "Петровият пост свършва и на трапезата има младо „петровско“ пиле. В храма се носят първите зрели ябълки — „петровките“.",
+  "factEn": "St Peter’s Fast ends, and a young “Peter’s” chicken is served. The first ripe apples, called petrovki, are taken to church.",
+  "art": "petrovden",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-67-sveti-apostoli-petar-i-pavel-petrovden.html",
+    "says": "„Петровско пиле“, ябълки „петровки“; името Петър означава „камък“."
+   },
+   {
+    "url": "https://bnr.bg/en/post/101668841/legends-describe-st-peter-as-a-stern-and-strict-old-man-and-st-paul-as-a-fair-and-kinder-man",
+    "says": "Край на поста; младо петле на трапезата; първите ябълки „петровки“ се освещават."
+   },
+   {
+    "url": "https://en.wikipedia.org/wiki/Peter_(given_name)",
+    "says": "От гръцки Petros — камък, скала."
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "dvanadeset_apostoli",
+  "titleBg": "Честит имен ден!",
+  "titleEn": "Happy Name Day!",
+  "wishBg": "Името Апостол означава „пратеник“. Нека носите добри вести и навсякъде сте желан гост!",
+  "wishEn": "The name Apostol means “messenger”. May you carry good news and be a welcome guest everywhere!",
+  "label": "feast",
+  "factBg": "В деня след Петровден църквата почита заедно дванадесетте апостоли — учениците, които Христос изпраща да проповядват вярата.",
+  "factEn": "On the day after St Peter’s Day the Church honours together the Twelve Apostles — the disciples whom Christ sent out to preach the faith.",
+  "art": "w_wheat",
+  "sources": [
+   {
+    "url": "https://www.imenata.com/h-112-sabor-na-12-apostoli.html",
+    "says": "30 юни — Събор на 12 апостоли."
+   },
+   {
+    "url": "https://www.oca.org/saints/all-lives/2025/06/30",
+    "says": "Synaxis of the Twelve Apostles, 30 юни."
+   },
+   {
+    "url": "https://www.imenata.com/ime-3600-apostol.html",
+    "says": "„Пратеник“ (гръцки)."
+   },
+   {
+    "url": "https://www.merriam-webster.com/dictionary/apostle",
+    "says": "От гръцки apostellein — „изпращам“."
+   }
+  ],
+  "note": ""
+ }
+]

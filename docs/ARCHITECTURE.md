@@ -108,6 +108,14 @@ UI показва `SyncBanner` („Няма интернет връзка. По�
   конфетито за постижение (`ConfettiState.celebrate`, веднъж — `Celebrations` и
   `CelebrationStore`), празникът в самия ден до поздрава на „Начало“ (`FestiveDays`)
   и лампата за четене на реда „Тема“.
+- **Честитките** (`ui/share/Greeting*.kt`): картичка 9:16 за всеки празник и имен ден. Рисунките се
+  пишат в `tools/greeting-art/art/<id>.js` (макет 540×960), а `node tools/greeting-art/export.js` ги
+  изнася в `res/raw/greet_<id>.txt` (ред = фигура: запълване, щрих, път) и сравнява изнесеното с
+  оригинала пиксел по пиксел; `GreetingArtRenderer` ги чертае извън главната нишка. Не са
+  VectorDrawable: там всяка преливка е отделен файл в APK-то. Текстовете (с източниците) са в
+  `tools/greeting-art/texts/*.json` → `python3 tools/generate_greetings.py` → `CardTextsData.kt`;
+  генераторът спира, ако липсва ден, рисунка или знак в шрифта. Годината, буквата на името и датата
+  са жив текст върху рисунката.
 - **Достъпност**: семантични заглавия, `contentDescription`, live regions за
   грешки/офлайн, статусите имат текст (не само цвят), мащабируем текст (sp),
   touch targets ≥ 48 dp, shimmer уважава „Премахване на анимациите“.

@@ -13,6 +13,20 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.60
+
+### bg
+- Изцяло нови честитки: собствена рисунка и пожелание за всеки празник и за 129 имени дни в годината, с обичая или историята на деня.
+- В картичката за имен ден избираш името, а буквата му се появява в рисунката. Добавяш и личен ред, например „За баба Мария“.
+- Сутринта в 8:00 телефонът ти казва кой празник е днес и кой има имен ден — и можеш веднага да изпратиш честитка.
+- Известията се избират в „Настройки › Известия“: празници, имени дни или „Само за моите хора“ — имената, които си добавиш, остават на телефона.
+
+### en
+- Brand-new greeting cards: a drawing and a wish of its own for every holiday and for 129 name days a year, with the custom or the story of the day.
+- On a name day card you choose the name and its letter appears in the drawing. Add a personal line too, such as “For Grandma Maria”.
+- At 8:00 in the morning your phone tells you which holiday it is and who has a name day — and you can send a greeting card right away.
+- Choose the notifications in “Settings › Notifications”: holidays, name days or “Only for my people” — the names you add stay on the phone.
+
 ## 1.2.59
 
 ### bg

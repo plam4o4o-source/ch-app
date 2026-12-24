@@ -88,7 +88,9 @@ fun DayLinkHost(link: String?, onClose: () -> Unit) {
         return
     }
     if (sending && send != null) {
-        GreetingComposerSheet(send.lead, send.ornament, ShevitsaCalendar.motifFor(day.date), container.config.siteBaseUrl, share, onDismiss = onClose)
+        GreetingComposerSheet(
+            send.lead, send.ornament, ShevitsaCalendar.motifFor(day.date), container.config.siteBaseUrl, share, date = day.date, onDismiss = onClose,
+        )
     } else {
         AppBottomSheet(onDismissRequest = onClose) {
             DaySheetBody(full, onSend = if (send != null) ({ sending = true }) else null)

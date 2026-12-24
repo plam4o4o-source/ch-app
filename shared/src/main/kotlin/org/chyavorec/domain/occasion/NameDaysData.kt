@@ -4,7 +4,7 @@ package org.chyavorec.domain.occasion
 // Източник: календарът на именните дни на imenata.com (tools/namedays-imenata.json).
 // Ред: дата (ММ-ДД или E±N дни от Великден) | id | заглавие bg | заглавие en | главни имена | останалите имена.
 internal val NAME_DAY_ROWS: List<String> = listOf(
-    "01-01|vasilovden|Василовден|St Basil’s Day|Васил Василка Веселин Весела Веселина|Василен Василена Василий Василия Васка Вълко Вълчо",
+    "01-01|vasilovden|Васильовден|St Basil’s Day|Васил Василка Веселин Весела Веселина|Василен Василена Василий Василия Васка Вълко Вълчо",
     "01-02|silvestar|Ден на св. Силвестър|St Sylvester’s Day|Силвестър Силвия Силвана Пламен Огнян|Горан Горица Огняна Пламена Серафим Силва",
     "01-04|sedemdeset_apostoli|Събор на 70-те апостоли|Synaxis of the Seventy Apostles|Тихомир Тихомира Тихомирка|",
     "01-05|zimen_krastovden|Зимен Кръстовден|Winter Cross Day|Кръстьо Кръстана|",

@@ -23,6 +23,7 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.unit.Density
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
@@ -35,14 +36,14 @@ import org.chyavorec.app.TestResources
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.ui.share.GreetingArtRenderer
 import org.chyavorec.app.ui.share.GreetingComposerBody
 import org.chyavorec.app.ui.theme.ChitalishteTheme
-import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.app.ui.theme.ThemePalette
 import org.chyavorec.app.ui.theme.ThemeStyle
 import org.chyavorec.core.FixedClock
-import org.chyavorec.domain.occasion.OccasionOrnament
+import org.chyavorec.domain.occasion.HolidayCalendar
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -54,6 +55,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowNetworkCapabilities
 import java.io.File
 import java.time.Instant
+import java.time.LocalDate
 import kotlin.test.assertTrue
 
 /**
@@ -262,13 +264,14 @@ class W32NightPaletteScreenshotTest {
 
     /** Редакторът на честитката в „Нощ“: самата карта е с цветовете на читалището (споделя се навън). */
     private fun greeting(dark: Boolean) {
+        GreetingArtRenderer.dispatcher = Dispatchers.Unconfined // рисунката — още в първия кадър
         compose.setContent {
             ChitalishteTheme(mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, style = ThemeStyle(ThemePalette.NIGHT)) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    val date = LocalDate.of(2027, 3, 1)
                     GreetingComposerBody(
-                        "Честита Баба Марта!", "Бъдете здрави и честити! Нека мартеницата ви донесе здраве, късмет и усмивки.",
-                        "baba_marta", OccasionOrnament.MARTENITSA, ShevitsaMotif.RHOMBUS, "https://chyavorec.org",
-                        rememberTextFieldState("За баба Мария"), busy = false, onShare = {},
+                        HolidayCalendar.decorFor(date).greeting!!, date, "https://chyavorec.org",
+                        rememberTextFieldState("За баба Мария"), busy = false, onShare = { _, _ -> },
                     )
                 }
             }

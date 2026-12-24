@@ -32,12 +32,14 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.runBlocking
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.notifications.DayNoticeArt
 import org.chyavorec.app.ui.components.LocalReducedMotion
 import org.chyavorec.app.ui.day.DaySheetBody
 import org.chyavorec.app.ui.screens.settings.DayNoticeRows
+import org.chyavorec.app.ui.share.GREETING_ART
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.core.FixedClock
@@ -56,6 +58,7 @@ import java.time.LocalDate
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 /**
  * Вълна 40, снимки `w40n-*.png`: „Празници и имени дни“ в Настройки › Известия (светла, тъмна,
@@ -193,12 +196,17 @@ class W40NoticeScreenshotTest {
     }
 
     /** Картинката на известието: във всеки ден с честитка — и никога в тих. */
-    @Test fun notificationArt() {
-        for ((name, date) in listOf("christmas" to "2026-12-25", "nameday" to "2026-12-27", "easter" to "2027-05-02", "liberation" to "2027-03-03", "assumption" to "2027-08-15")) {
-            val bmp = assertNotNull(DayNoticeArt.bitmap(assertNotNull(DayNotices.on(LocalDate.parse(date)))), date)
+    @Test fun notificationArt() = runBlocking {
+        for ((name, date) in listOf(
+            "christmas" to "2026-12-25", "nameday" to "2026-12-27", "easter" to "2027-05-02", "liberation" to "2027-03-03", "assumption" to "2027-08-15",
+            "newyear" to "2027-01-01", "birthday" to "2026-12-17", "petrovden" to "2027-06-29", "todorovden" to "2027-03-20",
+        )) {
+            val bmp = assertNotNull(DayNoticeArt.bitmap(ApplicationProvider.getApplicationContext(), assertNotNull(DayNotices.on(LocalDate.parse(date)))), date)
             assertEquals(DayNoticeArt.WIDTH to DayNoticeArt.HEIGHT, bmp.width to bmp.height)
             save("w40n-11-art-$name", bmp)
         }
-        assertNull(DayNoticeArt.bitmap(assertNotNull(DayNotices.on(LocalDate.of(2027, 6, 2)))))
+        assertNull(DayNoticeArt.bitmap(ApplicationProvider.getApplicationContext(), assertNotNull(DayNotices.on(LocalDate.of(2027, 6, 2)))))
+        // Изрезката е в горната част на макета — над текста — за всяка рисунка.
+        for ((id, art) in GREETING_ART) assertTrue(DayNoticeArt.top(id) + 270f <= art.top + 10f, id)
     }
 }

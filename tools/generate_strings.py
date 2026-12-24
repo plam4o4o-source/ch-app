@@ -59,74 +59,7 @@ _W21 = {
 "greeting_line_placeholder": ("Например: За баба Мария", "For example: For Grandma Maria"),
 "greeting_line_support": ("Букви, цифри и обичайна пунктуация", "Letters, digits and ordinary punctuation"),
 "greeting_share": ("Сподели картичката", "Share the card"),
-"greeting_card_label": ("Честитка", "Greeting"),
 "greeting_preview_cd": ("Преглед на картичката: %1$s. %2$s", "Card preview: %1$s. %2$s"),
-"greeting_title_spring": ("Честита пролет!", "Happy spring!"),
-"greeting_wish_spring": ("Нека новата пролет донесе светлина, здраве и радост във всеки дом.", "May the new spring bring light, health and joy to every home."),
-"greeting_title_summer": ("Хубаво лято!", "Have a lovely summer!"),
-"greeting_wish_summer": ("Най-дългият ден в годината — нека бъде светъл и за вас.", "The longest day of the year — may it be bright for you, too."),
-"greeting_title_autumn": ("Красива есен!", "Have a beautiful autumn!"),
-"greeting_wish_autumn": ("Нека есента ви донесе богата трапеза, топли вечери и хубави книги.", "May autumn bring you a rich table, warm evenings and good books."),
-"greeting_title_winter": ("Светла зима!", "Have a bright winter!"),
-"greeting_wish_winter": ("От днес денят расте. Нека светлината и топлината са с вас.", "From today the days grow longer. May light and warmth be with you."),
-"greeting_title_new_year": ("Честита Нова година!", "Happy New Year!"),
-"greeting_wish_new_year": ("Сурва, сурва година, весела година! Здраве, радост и късмет през цялата година.", "Surva, surva godina — a merry year! Health, joy and luck all year long."),
-"greeting_title_liberation": ("Честит 3 март!", "Happy 3 March!"),
-"greeting_wish_liberation": ("Честит Ден на Освобождението! Поклон пред всички, дали живота си за свободна България.", "Happy Liberation Day! Honour to all who gave their lives for a free Bulgaria."),
-"greeting_title_labour": ("Честит 1 май!", "Happy May Day!"),
-"greeting_wish_labour": ("Честит празник на всички, които работят с ръце, ум и сърце!", "Happy holiday to everyone who works with hands, mind and heart!"),
-"greeting_title_gergyovden": ("Честит Гергьовден!", "Happy St George’s Day!"),
-"greeting_wish_gergyovden": ("Здраве, сила и берекет! Нека пролетта е щедра, а трапезата — богата.", "Health, strength and abundance! May spring be generous and the table rich."),
-"greeting_title_may24": ("Честит 24 май!", "Happy 24 May!"),
-"greeting_wish_may24": ("Честит празник на българската азбука, на просветата и културата!", "Happy Day of the Bulgarian Alphabet, Education and Culture!"),
-"greeting_title_unification": ("Честито Съединение!", "Happy Unification Day!"),
-"greeting_wish_unification": ("Съединението прави силата. Честит празник на всички българи!", "Unity makes strength. Happy holiday to all Bulgarians!"),
-"greeting_title_independence": ("Честита Независимост!", "Happy Independence Day!"),
-"greeting_wish_independence": ("Честит празник! Нека пазим свободата си и българското слово.", "Happy holiday! May we keep our freedom and the Bulgarian language."),
-"greeting_title_easter": ("Христос воскресе!", "Christ is risen!"),
-"greeting_wish_easter": ("Честит Великден! Нека червеното яйце донесе здраве, мир и радост във всеки дом.", "Happy Easter! May the red egg bring health, peace and joy to every home."),
-"greeting_title_christmas_eve": ("Весела Бъдни вечер!", "Happy Christmas Eve!"),
-"greeting_wish_christmas_eve": ("Нека трапезата е богата, а домът — топъл и пълен с обич.", "May the table be rich and the home warm and full of love."),
-"greeting_title_christmas": ("Христос се роди!", "Merry Christmas!"),
-"greeting_wish_christmas": ("Честито Рождество Христово! Мир, здраве и радост за вас и близките ви.", "Merry Christmas! Peace, health and joy to you and your loved ones."),
-"greeting_title_levski_birth": ("Ден на Апостола", "The Apostle’s birthday"),
-"greeting_wish_levski_birth": ("Днес е роден Васил Левски — Апостолът на свободата. Помним го с благодарност.", "Today Vasil Levski, the Apostle of Freedom, was born. We remember him with gratitude."),
-"greeting_title_enlighteners": ("Ден на будителите", "Enlighteners’ Day"),
-"greeting_wish_enlighteners": ("Почит към народните будители и към всички, които пазят българското слово живо!", "Honour to the national enlighteners and to everyone who keeps the Bulgarian language alive!"),
-"greeting_title_children_book": ("Ден на детската книга", "Children’s Book Day"),
-"greeting_wish_children_book": ("Нека всяко дете открие книга, която да обикне. Приятно четене!", "May every child find a book to love. Happy reading!"),
-"greeting_title_book_day": ("Честит Ден на книгата!", "Happy World Book Day!"),
-"greeting_wish_book_day": ("Нека до вас винаги има хубава книга. Приятно четене!", "May there always be a good book beside you. Happy reading!"),
-"greeting_title_children_day": ("Честит Ден на детето!", "Happy Children’s Day!"),
-"greeting_wish_children_day": ("Усмивки, игри, приказки и много обич за всички деца!", "Smiles, games, stories and lots of love for all children!"),
-"greeting_title_jordan": ("Честит Йордановден!", "Happy Epiphany!"),
-"greeting_wish_jordan": ("Богоявление Господне. Здраве и благослов за вас и близките ви!", "The Epiphany of the Lord. Health and blessings to you and your loved ones!"),
-"greeting_title_babinden": ("Честит Бабинден!", "Happy Babinden!"),
-"greeting_wish_babinden": ("Здраве и дълги години на всички баби и майки — с почит и обич!", "Health and long years to all grandmothers and mothers — with respect and love!"),
-"greeting_title_trifon": ("Наздраве за Трифон Зарезан!", "Cheers to Trifon Zarezan!"),
-"greeting_wish_trifon": ("Нека лозите родят, а чашите са пълни с радост. Наздраве!", "May the vines bear fruit and the glasses be full of joy. Cheers!"),
-"greeting_title_baba_marta": ("Честита Баба Марта!", "Happy Baba Marta!"),
-"greeting_wish_baba_marta": ("Бъдете здрави и честити! Нека мартеницата ви донесе здраве, късмет и усмивки.", "Be healthy and happy! May the martenitsa bring you health, luck and smiles."),
-"greeting_title_lazarovden": ("Честит Лазаровден!", "Happy Lazarus Day!"),
-"greeting_wish_lazarovden": ("Нека песента на лазарките донесе здраве, обич и берекет във всеки дом.", "May the song of the Lazarki bring health, love and abundance to every home."),
-"greeting_title_tsvetnitsa": ("Честита Цветница!", "Happy Palm Sunday!"),
-"greeting_wish_tsvetnitsa": ("Нека домът ви разцъфти от здраве и радост, а пролетта е светла и топла.", "May your home bloom with health and joy, and may spring be bright and warm."),
-"greeting_title_forgiveness": ("Сирни заговезни", "Forgiveness Sunday"),
-"greeting_wish_forgiveness": ("Простено да ти е! Нека започнем наново — със светло сърце и мир в душата.", "You are forgiven! May we begin anew — with a bright heart and peace in the soul."),
-"greeting_title_ascension": ("Честит Спасовден!", "Happy Ascension Day!"),
-"greeting_wish_ascension": ("Възнесение Господне. Здраве, мир и благослов за вас и близките ви!", "The Ascension of the Lord. Health, peace and blessings to you and your loved ones!"),
-"greeting_title_enyovden": ("Честит Еньовден!", "Happy Enyovden!"),
-"greeting_wish_enyovden": ("Нека билките и утринната роса ви дарят със здраве и сила през цялата година.", "May the herbs and the morning dew give you health and strength all year."),
-"greeting_title_ilinden": ("Честит Илинден!", "Happy St Elijah’s Day!"),
-"greeting_wish_ilinden": ("Свети Илия да пази нивите и домовете ви! Здраве и берекет.", "May St Elijah keep your fields and homes! Health and abundance."),
-"greeting_title_assumption": ("Честита Голяма Богородица!", "Happy Dormition Day!"),
-"greeting_wish_assumption": ("Успение на Пресвета Богородица. Здраве, мир и благодат за вас и близките ви!", "The Dormition of the Most Holy Mother of God. Health, peace and grace to you and your loved ones!"),
-"greeting_title_dimitrovden": ("Честит Димитровден!", "Happy St Demetrius’ Day!"),
-"greeting_wish_dimitrovden": ("Здраве и берекет! Нека есента е щедра, а зимата — мека и спокойна.", "Health and abundance! May autumn be generous and winter mild and peaceful."),
-"greeting_title_nikulden": ("Честит Никулден!", "Happy St Nicholas’ Day!"),
-"greeting_wish_nikulden": ("Спокойни води и богата трапеза! Нека свети Никола пази дома ви.", "Calm waters and a rich table! May St Nicholas keep your home safe."),
-"greeting_title_ignazhden": ("Честит Игнажден!", "Happy Ignazhden!"),
-"greeting_wish_ignazhden": ("Започват коледните празници. Нека първият гост донесе късмет и берекет в дома ви!", "The Christmas season begins. May your first guest bring luck and abundance to your home!"),
 # Закачане на пряк път на началния екран.
 "pin_add": ("Добави на началния екран", "Add to home screen"),
 "pin_more_cd": ("Още действия", "More actions"),
@@ -1599,9 +1532,8 @@ P = {
 "event_days_ago": (("преди %1$d ден", "преди %1$d дни"), ("%1$d day ago", "%1$d days ago")),
 }
 # Вълна 28 „namedays“: именните дни — поздрав на „Начало“ и честитка (имената идват от NameDays в shared;
-# на английски са на латиница). Празничните пожелания с имен ден вече не изброяват имената — на картата
-# има отделен ред с тях (nameday_card_line). Показват се главните имена (до 6) и „всички, които
-# празнуват“; всички имена от календара (imenata.com) — под „Всички имена“ и в споделения текст.
+# на английски са на латиница). Показват се главните имена (до 6) и „всички, които празнуват“; всички
+# имена от календара (imenata.com) — под „Всички имена“ и в споделения текст.
 _W28_NAMEDAYS = {
 # Между последните две имена: „Анна, Ана и Ани“.
 "nameday_and": ("и", "and"),
@@ -1612,10 +1544,7 @@ _W28_NAMEDAYS = {
 # Разгъва/свива всички имена в поздрава на „Начало“ (%1$d — колко са).
 "nameday_all_names": ("Всички имена (%1$d)", "All names (%1$d)"),
 "nameday_all_names_hide": ("Скрий имената", "Hide the names"),
-"nameday_card_title": ("Честит имен ден!", "Happy name day!"),
-# %1$s — празникът (Анинден), %2$s — имената.
-"nameday_card_wish": ("%1$s — честит имен ден на %2$s! Живи и здрави да сте и да носите името си с радост и гордост.", "%1$s — happy name day to %2$s! Health and happiness, and may you carry your name with joy and pride."),
-# Чист имен ден на „Начало“ (под заглавието-празник) и в празник — допълнителният ред на картата.
+# Чист имен ден на „Начало“ (под заглавието-празник); в празник — ред в споделения текст.
 "nameday_card_line": ("Честит имен ден на %1$s!", "Happy name day to %1$s!"),
 }
 # Вълна 29 „events“: календарът на сайта е по години — прояви без обявен ден (под месеца си),
@@ -1812,12 +1741,10 @@ _W34_WELCOME = {
 }
 S.update(_W34_WELCOME)
 # Вълна 34 „seasons“: рожденият ден на читалището (17 декември 1922) — поздравът на „Начало“
-# (с броя на годините) и честитката.
+# (с броя на годините); текстът на честитката е в generate_greetings.py.
 _W34_SEASONS = {
 "occ_chitalishte_birthday_title": ("Честит рожден ден, читалище!", "Happy birthday, community centre!"),
 "occ_chitalishte_birthday_text": ("Днес читалището в Яворец навършва %1$d години — от 17 декември 1922 г. Благодарим ти, че си част от него!", "Today our community centre turns %1$d — counting from 17 December 1922. Thank you for being part of it!"),
-"greeting_title_chitalishte_birthday": ("Честит рожден ден, читалище!", "Happy birthday, community centre!"),
-"greeting_wish_chitalishte_birthday": ("От 17 декември 1922 г. — читалището на Яворец. За още много години с книги, песни и хора!", "Since 17 December 1922 — the community centre of Yavorets. Here’s to many more years of books, songs and people!"),
 }
 S.update(_W34_SEASONS)
 # Вълна 34 „reader“: именният ден на читателя в „Моето“ (китка здравец), серията на четене
@@ -2365,6 +2292,24 @@ _W40_NOTIF = {
 "notice_people_private": ("Имената остават само на този телефон.", "The names stay on this phone only."),
 }
 S.update(_W40_NOTIF)
+# Вълна 40 „card“: новите картички за честитка — етикетът на кутията с факта, кой празнува и редакторът
+# (празник или имен ден, буквата). Самите текстове са в tools/greeting-art/texts (generate_greetings.py).
+_W40_CARD = {
+"greeting_fact_custom": ("ОБИЧАЯТ", "THE CUSTOM"),
+"greeting_fact_feast": ("ПРАЗНИКЪТ", "THE FEAST"),
+"greeting_fact_name": ("ИМЕТО", "THE NAME"),
+"greeting_fact_season": ("СЕЗОНЪТ", "THE SEASON"),
+# „Празнуват Стефан, Стефка, Стефания и други.“; само едно име — „Празнува Гаврил.“
+"greeting_celebrate": ("Празнуват %1$s.", "Celebrating: %1$s."),
+"greeting_celebrates_one": ("Празнува %1$s.", "Celebrating: %1$s."),
+"greeting_and_others": ("и други", "and others"),
+"greeting_kind_holiday": ("Празник", "Holiday"),
+"greeting_kind_name_day": ("Имен ден", "Name day"),
+"greeting_letter": ("Буквата на картичката", "The letter on the card"),
+# Без буква в рисунката, но с два слети именни дни: името решава кой от тях се честити.
+"greeting_name_choice": ("За чие име е картичката", "Whose name the card is for"),
+}
+S.update(_W40_CARD)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
