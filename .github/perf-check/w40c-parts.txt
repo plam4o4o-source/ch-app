@@ -9,4 +9,7 @@
 # run 2: the notice re-check (w40q: a new post is waited for — run 1 counted the earlier day's notice still in the shade as
 # 19.02; lock screen with a PIN; API 26 focus in the editor), Settings › „Избери известията“, editor (chip with another
 # letter, the personal line without Back, 21.12 for the season), dark/English notices on days the editor did not touch
-w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35
+# run 2 (51597538023): w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35
+# run 3: only w40p — „Моите хора“ typed into the field itself (run 2: the label was tapped, then ESC left the screen),
+# 22.12 silent (no listed name), 26.12 without names, 27.12 „от твоя списък“, lock screen, the English editor shot
+w40p_36x

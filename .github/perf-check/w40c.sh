@@ -2,7 +2,7 @@
 # („Честитки“) and the 8:00 notice for holidays and name days (wave40/integ a3433eed). devDebug build only (no FLAG_SECURE;
 # ЯВОРА still answered inside the app by w39-devstamp.py). The device clock is moved with `date` as root (auto_time 0)
 # and TIME_SET; nothing is sent anywhere, no sign-in, no form, no e-mail.
-W40C_PARTS=" w40n_26 w40n_35 w40n_36x w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35 "
+W40C_PARTS=" w40n_26 w40n_35 w40n_36x w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35 w40f_36x "
 W20_PARTS="$W20_PARTS $W40C_PARTS"
 W40=$H_/w40c.py
 NID=530
@@ -197,7 +197,7 @@ part_w40p() {
   CFG40=p36
   [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
   einstall
-  nset 122410002026.00
+  nset 122110002026.00  # run 3: from 21.12, so that 22.12 (Анастасия — not in the list) can be checked as silent
   sec "P1. Settings › Известия: the three switches; „Само за моите хора“ on; Стефан and Лазар added"
   leave; open_settings && settings_item '=Избери известията|=Choose notifications' >/dev/null; sleep 2.5  # run 1: the item is „Избери известията“
   settings_find '=Само за моите хора' >/dev/null; a input swipe $((W/2)) $((H*55/100)) $((W/2)) $((H*35/100)) 500; sleep 1.5; dump
@@ -206,12 +206,18 @@ part_w40p() {
   tap text '=Само за моите хора' >/dev/null; sleep 2; dump; log "ONLY MINE on: [$(texts 30 | grep -oE 'text="(Моите хора[^"]*|Добави поне[^"]*|Име)"' | tr '\n' ' ')]"
   ime_use pc
   for n in Стефан Лазар; do
-    dump; p=$(xy text '=Име'); [ -n "$p" ] || { a input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*40/100)) 500; sleep 1; dump; p=$(xy text '=Име'); }
-    [ -n "$p" ] && { a input tap $p; sleep 1; ime_del 40 5; ime_type "$n" 60; sleep 2.5; dump; log "PERSON $n typed: [$(grep -oE 'text="Имен ден: [^"]*"' $OUT/ui.xml | head -1)]"; tap text '=Добави' >/dev/null; sleep 2; }
+    # run 2: the label „Име“ was tapped and nothing was typed — the field itself (EditText) is tapped now
+    dump; p=$(python3 $W39 field $OUT/ui.xml); [ -n "$p" ] || { a input swipe $((W/2)) $((H*65/100)) $((W/2)) $((H*40/100)) 500; sleep 1; dump; p=$(python3 $W39 field $OUT/ui.xml); }
+    [ -n "$p" ] && { set -- $p; a input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 1.5; ime_del 40 5; ime_type "$n" 60; sleep 3; dump; shot y40/$CFG40/person-$n >/dev/null
+      log "PERSON $n typed: field [$(grep -oE "text=\"$n\"" $OUT/ui.xml | head -1)]; [$(grep -oE 'text="Имен ден: [^"]*"' $OUT/ui.xml | head -1)]; IME $(ime_shown)"
+      tap text '=Добави' >/dev/null || ime_action; sleep 2; }
   done
-  hide_ime; dump; log "PEOPLE: [$(grep -oE 'text="(Моите хора[^"]*|Стефан|Лазар|[0-9]+ [а-я]+[^"]*)"' $OUT/ui.xml | tr '\n' ' ' | cut -c1-400)]"
+  dump;  # run 2: hide_ime (ESC) left the screen log "PEOPLE: [$(grep -oE 'text="(Моите хора[^"]*|Стефан|Лазар|[0-9]+ [а-я]+[^"]*)"' $OUT/ui.xml | tr '\n' ' ' | cut -c1-400)]"
   shot $o/p02-my-people >/dev/null
   leave
+  sec "P1b. 22.12.2026: a pure name day of names not in the list (Анастасия …) — must stay silent"
+  ehome; nset 122207592026.00; b=$(nposted); sleep 150
+  log "SILENT 22.12: posts $b → $(nposted) (must stay); device $(dnow); shown now $(nshown)"
   sec "P2. 26.12.2026 with „Само за моите хора“: the notice without names"
   ehome; nset 122607592026.00; nwait 26.12 300 && { ndetail 26.12; nexpand; shot $o/p03-26-12-only-mine >/dev/null; ncollapse; }
   sec "P3. 27.12.2026: „от твоя списък“; the lock screen hides the names"
@@ -221,8 +227,14 @@ part_w40p() {
     nlock $o/p06-27-12-lock-pin-hide-sensitive
     a settings put secure lock_screen_allow_private_notifications 1; nlock $o/p07-27-12-lock-pin-show-all
     a locksettings clear --old 1111 >/dev/null 2>&1; sleep 1; a wm dismiss-keyguard >/dev/null 2>&1; sleep 1; }
+  sec "P4. English: the editor of 27.12 (run 2: the shot caught the splash of the cold start)"
+  a cmd locale set-app-locales $PKG --locales en-US; a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 8; dismiss >/dev/null 2>&1
+  nset 122710002026.00; dl day/2026-12-27/greeting; sleep 3; dump
+  log "EDITOR EN 27.12: [$(grep -oE 'text="(A greeting from Yavorets|Share the card|The letter[^"]*)"' $OUT/ui.xml | tr '\n' ' ')]; preview [$(grep -oE 'content-desc="Card preview[^"]*"' $OUT/ui.xml | head -1 | cut -c1-300)]"
+  shot owner/greet-extra/en-e-12-27-2026 >/dev/null; back 1.5
+  a cmd locale set-app-locales $PKG --locales bg-BG
   a am force-stop $PKG; use_pkg org.chyavorec.app
-  grep -E '^CLOCK|^NOTICE|^SWITCHES|^ONLY|^PERSON|^PEOPLE|^LOCK|^CHANNEL' $SUM | cut -c1-700 > $OUT/w40-summary.txt
+  grep -E '^CLOCK|^NOTICE|^SWITCHES|^ONLY|^PERSON|^PEOPLE|^LOCK|^CHANNEL|^SILENT|^EDITOR' $SUM | cut -c1-700 > $OUT/w40-summary.txt
   w30_end
 }
 
@@ -231,13 +243,15 @@ eday() {  # $1 — YYYY-MM-DD, $2 — shot dir: the editor of the day and its ch
   local d=$1 o=$2 k=${1:5:2}-${1:8:2}-${1:0:4} p
   eopen $d; shot $o/e-$k >/dev/null
   case $d in
-    2026-12-25) tap text '=Имен ден|=Name day' >/dev/null && { sleep 2; dump; log "EDITOR $d name day: [$(grep -oE 'content-desc="(Преглед на картичката|Card preview)[^"]*"' $OUT/ui.xml | head -1 | cut -c1-300)]; chips [$(echips)]"; shot $o/e-$k-name-day >/dev/null; };;
+    2026-12-25) tap text '=Имен ден|=Name day' >/dev/null && { sleep 2; dump; log "EDITOR $d name day: [$(grep -oE 'content-desc="(Преглед на картичката|Card preview)[^"]*"' $OUT/ui.xml | head -1 | cut -c1-300)]; chips [$(echips)]"; shot $o/e-$k-name-day >/dev/null
+      [ "${W40F:-0}" = 1 ] && { p=$(echip 'Емил'); [ -n "$p" ] && { a input tap $p; sleep 2.5; dump; shot $o/e-$k-name-day-emil >/dev/null
+        log "EDITOR $d letter: Емил selected [$(python3 $W40 chipsel $OUT/ui.xml)]; preview changed $(python3 $W40 pdiff $OUT/shots/$o/e-$k-name-day.png $OUT/shots/$o/e-$k-name-day-emil.png "$(python3 $W40 bounds $OUT/ui.xml 'Преглед на картичката|Card preview' box)") % of its pixels"; }; }; };;
     2026-12-21|2026-12-22) tap text '=Сезон|=Season' >/dev/null && { sleep 2; dump; log "EDITOR $d season: [$(grep -oE 'content-desc="(Преглед на картичката|Card preview)[^"]*"' $OUT/ui.xml | head -1 | cut -c1-300)]"; shot $o/e-$k-season >/dev/null; };;
     2026-12-27)
       log "EDITOR $d chips: [$(echips)]"; cp $OUT/shots/$o/e-$k.png $OUT/e-a.png 2>/dev/null
-      p=$(echip 'Венцислав'); [ -n "$p" ] && { a input tap $p; sleep 2.5; dump; shot $o/e-$k-other-name >/dev/null  # run 1: Стефка — the same С
+      p=""; [ "${W40F:-0}" = 1 ] || p=$(echip 'Венцислав'); [ -n "$p" ] && {  # run 2: 27.12 has only С-names (Стефан … Станислав) — W40F skips it a input tap $p; sleep 2.5; dump; shot $o/e-$k-other-name >/dev/null  # run 1: Стефка — the same С
         log "EDITOR $d other name: Венцислав selected [$(python3 $W40 chipsel $OUT/ui.xml)]; preview changed $(python3 $W40 pdiff $OUT/e-a.png $OUT/shots/$o/e-$k-other-name.png "$(python3 $W40 bounds $OUT/ui.xml 'Преглед на картичката|Card preview' box)") % of its pixels"; }
-      ime_use pc; p=$(xy text 'Лично за|Personal'); [ -n "$p" ] && { a input tap $p; sleep 1; ime_type "За Стефан — с обич от Яворец" 50; sleep 3; dump  # run 1: hide_ime (Back) closed the sheet
+      ime_use pc; bring_any 'Лично за|Personal' 3 >/dev/null; p=$(python3 $W39 field $OUT/ui.xml); [ -n "$p" ] && { set -- $p; a input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 1; ime_type "За Стефан — с обич от Яворец" 50; sleep 3; dump  # run 1: hide_ime (Back) closed the sheet
         log "EDITOR $d personal line (field: [$(grep -oE 'text="За Стефан[^"]*"' $OUT/ui.xml | head -1)]): [$(grep -oE 'content-desc="(Преглед на картичката|Card preview)[^"]*"' $OUT/ui.xml | head -1 | cut -c1-400)]"; shot $o/e-$k-personal-line >/dev/null; }
       eshare $CFG40-27-12 $o/e-$k-share-sheet;;
   esac
@@ -275,6 +289,18 @@ part_w40e() {
   w30_end
 }
 
+part_w40f() {  # run 3: the letter (25.12 Христо → Емил), the personal line and the share with it (27.12)
+  local o=owner/greet-light
+  helper_install; mark w30c; ime_init
+  CFG40=light; W40F=1
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  einstall
+  sec "F1. 25.12 name day: another name → another letter; 27.12: the personal line, share with it"
+  eday 2026-12-25 $o; eday 2026-12-27 $o
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  grep -E '^CLOCK|^EDITOR|^SHARE|^SHARED' $SUM | cut -c1-700 > $OUT/w40-summary.txt
+  w30_end
+}
 part_w40c_all() {
   case "$W40C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -283,6 +309,7 @@ part_w40c_all() {
     w40q*) part_w40q;;
     w40p*) part_w40p;;
     w40e*|w40d*) part_w40e;;
+    w40f*) part_w40f;;
   esac
   return 0
 }
