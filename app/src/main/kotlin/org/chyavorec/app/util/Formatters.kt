@@ -57,6 +57,12 @@ object Formatters {
         if (isBulgarian(context)) "%02d.%02d".format(Locale.ROOT, d.dayOfMonth, d.monthValue)
         else d.format(DAY_MONTH_EN)
 
+    /** Денят и месецът с думи, без година — повтарящите се дни (имени дни): „27 декември“ / „27 December“. */
+    fun dayAndMonth(context: Context, d: LocalDate): String =
+        if (isBulgarian(context)) "${d.dayOfMonth} ${BulgarianDates.monthName(d.monthValue)}"
+        else d.format(DAY_AND_MONTH_EN)
+
+    private val DAY_AND_MONTH_EN: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMMM", Locale.ENGLISH)
     private val LONG_EN: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ENGLISH)
     private val SHORT_EN: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.ENGLISH)
     private val DAY_MONTH_EN: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.ENGLISH)

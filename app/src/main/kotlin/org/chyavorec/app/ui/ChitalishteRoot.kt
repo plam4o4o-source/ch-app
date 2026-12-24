@@ -161,6 +161,7 @@ import org.chyavorec.app.ui.navigation.DETAIL_KEY
 import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.navigation.KeyCommand
 import org.chyavorec.app.ui.navigation.ListDetail
+import org.chyavorec.app.ui.day.DayLinkHost
 import org.chyavorec.app.ui.navigation.LinkTarget
 import org.chyavorec.app.ui.screens.member.MemberCardScreen
 import org.chyavorec.app.ui.screens.member.VerifierScreen
@@ -334,6 +335,8 @@ private fun MainScaffold(
     val context = LocalContext.current
     val online by container.connectivity.online.collectAsStateWithLifecycle(initialValue = true)
     val link by deepLink.collectAsState()
+    // Известието за празник/имен ден: листът за деня или честитката му (виж DayLinkHost).
+    var dayLink by rememberSaveable { mutableStateOf<String?>(null) }
     val reselect = remember { TabReselectBus() }
     val searchShortcut = remember { SearchShortcutBus() }
     // Таблет (хоризонтално): книгата/статията — отдясно на списъка си (виж ListDetailPane).
@@ -353,6 +356,8 @@ private fun MainScaffold(
             // Неуспешна навигация не срива приложението — причината остава в локалния дневник.
             is LinkTarget.Screen -> runCatching { nav.openLinkTarget(t, twoPane) }.logFailure("deeplink")
             LinkTarget.UpdatePrompt -> container.updater.showPrompt()
+            // Листът за деня — над текущия екран; остаряла връзка само отваря приложението.
+            is LinkTarget.Day -> if (t.isCurrent(container.clock.today())) dayLink = target
             // Адрес от сайта без native екран — в браузъра; непознатите връзки се пренебрегват (без самата връзка в дневника).
             null -> if (target.startsWith("https://")) Intents.openUrl(context, target) else Diagnostics.note("deeplink", "unknown link")
         }
@@ -363,6 +368,7 @@ private fun MainScaffold(
     // Съобщенията (и известие за нови лични) — веднъж на процес, не при всяко показване на „Начало“.
     LaunchedEffect(Unit) { MessagesOnLaunch.run(context, container) }
     container.updater.Dialog()
+    DayLinkHost(dayLink, onClose = { dayLink = null })
 
     /**
      * Таблет: [target] (книга, статия, раздел) отдясно на текущия списък, ако той го показва до себе

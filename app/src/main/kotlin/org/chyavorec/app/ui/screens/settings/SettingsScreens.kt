@@ -95,6 +95,7 @@ import org.chyavorec.app.data.local.TextScale
 import org.chyavorec.app.data.local.YavoraConsent
 import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.notifications.Channel
+import org.chyavorec.app.notifications.DayNoticeWork
 import org.chyavorec.core.logFailure
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppAlertDialog
@@ -106,6 +107,7 @@ import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SectionLabel
+import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.yavora.engineName
@@ -753,7 +755,7 @@ internal fun <T> ChoiceDialog(
 private val ChoiceDialogPadding = 24.dp
 
 /** Каналите, които се управляват от превключвателите на [NotificationSettingsScreen]. */
-private val settingsChannels = listOf(Channel.LOANS, Channel.EVENTS, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT, Channel.NEWS, Channel.LIBRARY, Channel.DIGEST, Channel.MEMBER_DUES)
+private val settingsChannels = listOf(Channel.LOANS, Channel.EVENTS, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT, Channel.NEWS, Channel.LIBRARY, Channel.DIGEST, Channel.MEMBER_DUES, Channel.HOLIDAYS)
 
 @Composable
 fun NotificationSettingsScreen(onBack: () -> Unit) {
@@ -841,6 +843,16 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 onToggleSection = { key -> scope.launch { c.settings.setDigestSections(if (key in s.digestSections) s.digestSections - key else s.digestSections + key) } },
                 tomorrow = s.tomorrowReminder,
                 onTomorrow = { on -> enable(on, { v -> c.settings.setTomorrowReminder(v) }) },
+            )
+            // Празници и имени дни (8:00): всяка промяна мести алармата за следващия ден с повод.
+            suspend fun replan() = runCatching { DayNoticeWork.run(context.applicationContext, c) }.logFailure("settings.day-notice")
+            DayNoticeRows(
+                prefs = s.dayNotice,
+                today = rememberToday(),
+                onHolidays = { on -> enable(on, { v -> c.settings.setNoticeHolidays(v); replan() }) },
+                onNameDays = { on -> enable(on, { v -> c.settings.setNoticeNameDays(v); replan() }) },
+                onOnlyMine = { on -> scope.launch { c.settings.setNoticeOnlyMine(on); replan() } },
+                onPeople = { people -> scope.launch { c.settings.setNoticePeople(people); replan() } },
             )
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
             NavItem(Icons.Outlined.Palette, stringResource(R.string.notifications_system)) { openNotificationSettings(context) }

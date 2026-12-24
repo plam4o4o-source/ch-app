@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.inset
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -113,6 +114,15 @@ fun EasterEggs(modifier: Modifier = Modifier) {
         Spacer(Modifier.width(2.dp))
         Canvas(Modifier.size(18.dp, 24.dp)) { rotate(14f) { drawEgg(Color(0xFF3F5E4A), Brand.GoldLight) } }
     }
+}
+
+/** Двете яйца върху цялото платно (18+2+18 × 24, както в [EasterEggs]) — за картинката на известието. */
+internal fun DrawScope.drawEasterEggs() {
+    val k = minOf(size.width / 38f, size.height / 24f)
+    val left = (size.width - 38f * k) / 2f
+    val top = (size.height - 24f * k) / 2f
+    inset(left, top, size.width - left - 18f * k, top) { drawEgg(Brand.Burgundy, Brand.Gold) }
+    inset(left + 20f * k, top, left, top) { rotate(14f) { drawEgg(Color(0xFF3F5E4A), Brand.GoldLight) } }
 }
 
 private fun DrawScope.drawEgg(base: Color, pattern: Color) {

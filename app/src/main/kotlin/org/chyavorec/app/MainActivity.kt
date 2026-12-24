@@ -19,10 +19,12 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.diagnostics.AppPerf
 import org.chyavorec.app.messages.MessagePollWorker
+import org.chyavorec.app.notifications.DayNoticeWork
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.ui.ChitalishteRoot
 import org.chyavorec.app.ui.navigation.AppShortcuts
@@ -135,6 +137,10 @@ class MainActivity : ComponentActivity() {
                 container.settings.markAppOpened(container.clock.now().toEpochMilli(), MessagePollPolicy.BASE_MILLIS, OPEN_RECORD_GAP_MS)
             }
             runCatching { MessagePollWorker.schedule(applicationContext, container) }.logFailure("startup.schedule-poll")
+            // Празници и имени дни: алармата наново (принудително спряно приложение я губи; известията може
+            // да са пуснати или спрени от системата) и наваксване на изпуснатото — след първите кадри.
+            delay(DAY_NOTICE_DELAY_MS)
+            runCatching { DayNoticeWork.run(applicationContext, container) }.logFailure("startup.day-notice")
         }
     }
 
@@ -177,6 +183,8 @@ class MainActivity : ComponentActivity() {
         // „Сподели → Читалище Яворец“ от галерията: снимките чакат екрана „Дари спомен“.
         val link = DonateIntake.receive(this, intent) ?: LaunchIntents.linkOf(intent, siteBaseUrl)
         deepLink.value = link
+        // Избрано действие от известието за празника — бутоните му не го махат сами.
+        if (link != null && DeepLinks.dayOf(link) != null) DayNoticeWork.dismiss(this)
         // Отворено от пряк път — ползването му се отчита (извън главната нишка — IPC към системата).
         // Членската карта идва през собствения вход (пряк път, плочка, известие) — отчита се и тя.
         if (link != null && (intent.action == LaunchIntents.ACTION_SHORTCUT || link == DeepLinks.MEMBER_CARD)) {
@@ -191,5 +199,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         /** Времето на отваряне се записва най-много веднъж на час (стига за 14-дневния срок). */
         private const val OPEN_RECORD_GAP_MS = 60 * 60 * 1000L
+        /** Утринната аларма се преглежда след първите кадри. */
+        private const val DAY_NOTICE_DELAY_MS = 3_000L
     }
 }

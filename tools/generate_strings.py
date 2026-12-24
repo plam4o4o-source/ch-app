@@ -1031,7 +1031,7 @@ S = {
 "notifications_blocked_channels": ("Изключени в системните настройки: %1$s.", "Turned off in system settings: %1$s."),
 "notifications_denied": ("Без разрешение за известия това известие няма да се показва.", "Without notification permission this notification won’t be shown."),
 "notifications_rationale_title": ("Известия от читалището", "Notifications from the community centre"),
-"notifications_rationale_text": ("Искаш ли известия за сроковете на книгите, нови съобщения и събития? Можеш да ги промениш по всяко време от „Настройки › Известия“.", "Would you like notifications about book due dates, new messages and events? You can change this any time in “Settings › Notifications”."),
+"notifications_rationale_text": ("Искаш ли известия за сроковете на книгите, съобщения, събития, празници и имени дни? Можеш да ги промениш по всяко време от „Настройки › Известия“.", "Would you like notifications about book due dates, messages, events, holidays and name days? You can change this any time in “Settings › Notifications”."),
 "notifications_rationale_yes": ("Да", "Yes"),
 "notifications_rationale_later": ("Не сега", "Not now"),
 "reminder_set_at": ("Ще получиш напомняне на %1$s.", "You’ll get a reminder on %1$s."),
@@ -1323,7 +1323,7 @@ S = {
 }
 S.update(_W27_POLISH)
 
-PRIVACY_BG = """Последна актуализация: 23 декември 2026 г.
+PRIVACY_BG = """Последна актуализация: 24 декември 2026 г.
 
 # Кой обработва данните
 
@@ -1391,7 +1391,7 @@ Claude в ЯВОРА (по избор, за лица на поне 18 годин
 
 # Известия
 
-Известията се подготвят на устройството (периодична проверка за нови публикации, съобщения, срокове и наличност на книгите от „Искам да прочета“). Не се използват сървъри за push известия. Незадължителният седмичен преглед „Тази седмица в Яворец“ се съставя на телефона от публичните събития, новини и каталог. Когато заключеният екран е настроен да скрива чувствително съдържание, личните известия (за срокове на заети книги, лични съобщения и книги от „Искам да прочета“, върнати на рафта) показват там само общ текст (напр. „Наближава срок за връщане на книга“) — без заглавия и съдържание. Тази настройка е в системните настройки на телефона (известия на заключен екран); при показване на цялото съдържание се виждат и заглавията.
+Известията се подготвят на устройството (периодична проверка за нови публикации, съобщения, срокове и наличност на книгите от „Искам да прочета“). Не се използват сървъри за push известия. Незадължителният седмичен преглед „Тази седмица в Яворец“ се съставя на телефона от публичните събития, новини и каталог. Известията за празници и имени дни (сутринта в 8:00) се подготвят на телефона по календара в приложението и вече свалените местни празници от сайта — без интернет и без да се изпращат данни. Имената, които добавиш в „Само за моите хора“, остават само на телефона; изходът не ги изтрива, а „Изчисти списъка“ (под самия списък) и деинсталирането — да. Когато заключеният екран е настроен да скрива чувствително съдържание, личните известия (за срокове на заети книги, лични съобщения, книги от „Искам да прочета“, върнати на рафта, и имени дни на имена от твоя списък) показват там само общ текст (напр. „Наближава срок за връщане на книга“) — без заглавия и съдържание. Тази настройка е в системните настройки на телефона (известия на заключен екран); при показване на цялото съдържание се виждат и заглавията.
 
 # Твоите права
 
@@ -1405,7 +1405,7 @@ Claude в ЯВОРА (по избор, за лица на поне 18 годин
 
 При промяна на тази политика новата версия се публикува в приложението и в сайта на читалището."""
 
-PRIVACY_EN = """Last updated: 23 December 2026
+PRIVACY_EN = """Last updated: 24 December 2026
 
 # Who processes the data
 
@@ -1473,7 +1473,7 @@ Calendar subscription: if you add the centre’s calendar (https://chyavorec.org
 
 # Notifications
 
-Notifications are prepared on the device (periodic checks for new posts, messages, due dates and the availability of “Want to read” books). No push notification servers are used. The optional weekly digest “This week in Yavorets” is put together on the phone from the public events, news and catalogue. When the lock screen is set to hide sensitive content, personal notifications (about due dates, personal messages and “Want to read” books back on the shelf) show only a generic text there (e.g. “A library book is due soon”) — no titles or content. This is chosen in the phone’s system settings (notifications on the lock screen); when all content is shown, titles are visible too.
+Notifications are prepared on the device (periodic checks for new posts, messages, due dates and the availability of “Want to read” books). No push notification servers are used. The optional weekly digest “This week in Yavorets” is put together on the phone from the public events, news and catalogue. Holiday and name day notifications (at 8:00 in the morning) are prepared on the phone from the calendar in the app and the local holidays already downloaded from the website — without the internet and without sending any data. The names you add under “Only for my people” stay on the phone only; signing out does not delete them, but “Clear list” (under the list itself) and uninstalling do. When the lock screen is set to hide sensitive content, personal notifications (about due dates, personal messages, “Want to read” books back on the shelf and name days of names from your list) show only a generic text there (e.g. “A library book is due soon”) — no titles or content. This is chosen in the phone’s system settings (notifications on the lock screen); when all content is shown, titles are visible too.
 
 # Your rights
 
@@ -2330,6 +2330,41 @@ _W39_YAVORA_P = {
 }
 S.update(_W39_YAVORA)
 P.update(_W39_YAVORA_P)
+
+# Вълна 40 „известие в 8:00“: празници и имени дни. Самите текстове на известията са в shared
+# (DayNoticeTexts) — тук са каналът, бутоните, листът за деня и настройките.
+_W40_NOTIF = {
+"channel_holidays": ("Празници и имени дни", "Holidays and name days"),
+"channel_holidays_desc": ("Сутринта в 8:00: кой празник е днес и кой има имен ден", "At 8:00 in the morning: today’s holiday and who has a name day"),
+"notif_day_send": ("Изпрати честитка", "Send a card"),
+"notif_day_about": ("За празника", "About the holiday"),
+"notif_day_about_quiet": ("За деня", "About the day"),
+"notif_day_names": ("Всички имена", "All names"),
+"day_names_title": ("Имен ден имат", "Name day"),
+"day_names_title_feast": ("Имен ден имат · %1$s", "Name day · %1$s"),
+"day_also": ("На тази дата е и %1$s.", "This date is also %1$s."),
+"notice_group": ("Празници и имени дни", "Holidays and name days"),
+"notice_holidays": ("Празници", "Holidays"),
+"notice_holidays_desc": ("Сутринта в 8:00 в деня на празника", "At 8:00 in the morning on the day itself"),
+"notice_name_days": ("Имени дни", "Name days"),
+"notice_name_days_desc": ("Сутринта в 8:00 — кой празнува днес", "At 8:00 in the morning — who celebrates today"),
+"notice_only_mine": ("Само за моите хора", "Only for my people"),
+"notice_only_mine_desc": ("Известие за имен ден само ако празнува име от твоя списък", "A name day notification only if a name from your list celebrates"),
+"notice_note": ("Известията се подготвят на телефона, без интернет и без да се изпращат данни. В дни на памет известието е без покана за честитка.", "These notifications are prepared on the phone, without the internet and without sending any data. On days of remembrance there is no invitation to send a card."),
+"notice_people_title": ("Моите хора (%1$d от %2$d)", "My people (%1$d of %2$d)"),
+"notice_people_empty": ("Добави поне едно име — докато списъкът е празен, известия за имени дни няма.", "Add at least one name — while the list is empty, there are no name day notifications."),
+"notice_people_field": ("Име", "Name"),
+"notice_people_hint": ("Само малкото име, напр. Стефан", "First name only, e.g. Stefan"),
+"notice_people_found": ("Имен ден: %1$s", "Name day: %1$s"),
+"notice_people_unknown": ("„%1$s“ няма имен ден в календара на приложението.", "“%1$s” has no name day in the app’s calendar."),
+"notice_people_duplicate": ("„%1$s“ вече е в списъка.", "“%1$s” is already on the list."),
+"notice_people_full": ("Списъкът е пълен — премахни име, за да добавиш друго.", "The list is full — remove a name to add another."),
+"notice_people_add": ("Добави", "Add"),
+"notice_people_remove": ("Премахни %1$s", "Remove %1$s"),
+"notice_people_clear_confirm": ("Всички имена от „Моите хора“ ще бъдат премахнати от този телефон.", "All names in “My people” will be removed from this phone."),
+"notice_people_private": ("Имената остават само на този телефон.", "The names stay on this phone only."),
+}
+S.update(_W40_NOTIF)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

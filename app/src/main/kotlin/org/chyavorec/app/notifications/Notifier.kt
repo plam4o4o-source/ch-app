@@ -46,6 +46,8 @@ enum class Channel(val id: String, val nameRes: Int, val descRes: Int, val impor
     MESSAGES_IMPORTANT("messages_important", R.string.channel_messages_important, R.string.channel_messages_important_desc, NotificationManager.IMPORTANCE_HIGH, ChannelGroup.CENTRE),
     /** „Тази седмица в Яворец“ — тих седмичен преглед: без звук и вибрация. */
     DIGEST("digest", R.string.channel_digest, R.string.channel_digest_desc, NotificationManager.IMPORTANCE_LOW, ChannelGroup.CENTRE),
+    /** Празници и имени дни — едно известие сутринта в 8:00 ([DayNoticeWork]). */
+    HOLIDAYS("holidays", R.string.channel_holidays, R.string.channel_holidays_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
     /** Членският внос на читалището — най-много две напомняния през декември ([MemberDuesStep]). */
     MEMBER_DUES("member_dues", R.string.channel_member_dues, R.string.channel_member_dues_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
     UPDATES("updates", R.string.channel_updates, R.string.channel_updates_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.APP),
@@ -63,6 +65,8 @@ object NotificationIds {
     const val DIGEST = 510
     /** Напомнянето за членския внос — едно; второто (от 20 декември) подменя първото. */
     const val MEMBER_DUES = 520
+    /** Празникът и/или именният ден — най-много едно; следващият ден подменя предишния. */
+    const val DAY_NOTICE = 530
     const val UPDATE = 700
     /** Хода на изтеглянето на нова версия ([org.chyavorec.app.update.UpdateDownloadWorker]); резултатът е под [UPDATE]. */
     const val UPDATE_PROGRESS = 701
@@ -154,6 +158,13 @@ object Notifier {
         image: Bitmap? = null,
         /** Текстът на разгънатото известие, ако е различен от кратката [text] (седмичният преглед). */
         bigText: String? = null,
+        /**
+         * Рисунка от самото приложение ([DayNoticeArt]) — нищо лично в нея, затова стои и в скрито
+         * известие (публичната му версия за заключен екран е без картинка).
+         */
+        art: Bitmap? = null,
+        /** След толкова (ms) системата маха известието — напр. в края на деня, за който е. */
+        timeoutAfter: Long? = null,
     ) {
         if (!canNotify(context)) return
         // Каналите се създават във фон веднъж за версия (ChitalishteApp) — при много ранно
@@ -183,7 +194,7 @@ object Notifier {
                 .build()
         } else null
         // Снимка — никога в известие с данни на читателя (заемания, лични съобщения) или скрито съдържание.
-        val picture = image?.takeIf { !hidden && !personal }
+        val picture = art ?: image?.takeIf { !hidden && !personal }
         val style = if (picture != null) {
             // Разгънато — голямата снимка и текстът (без малката снимка вдясно); свито — малката снимка.
             NotificationCompat.BigPictureStyle().bigPicture(picture).bigLargeIcon(null as Bitmap?).setSummaryText(text)
@@ -210,6 +221,7 @@ object Notifier {
             .apply { category?.let { setCategory(it) } }
             .apply { actions.forEach { addAction(it) } }
             .apply { if (silent) setSilent(true) }
+            .apply { timeoutAfter?.let { setTimeoutAfter(it) } }
             // Няколко книги за връщане — една група с обобщение, а не отделни редове в лентата.
             .apply { if (channel == Channel.LOANS) setGroup(LOANS_GROUP) }
             .build()

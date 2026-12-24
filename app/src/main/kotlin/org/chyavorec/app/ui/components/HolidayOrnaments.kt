@@ -7,6 +7,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -44,6 +45,26 @@ fun HolidayOrnament(ornament: OccasionOrnament, modifier: Modifier = Modifier, q
         }) {
             drawOrnament(ornament, ink)
         }
+    }
+}
+
+/**
+ * Същата рисунка извън Compose дървото (картинката на известието) — вписана в средата на платното.
+ * Плътността на платното е височината му / 28 (дебелините на великденските яйца са по нея).
+ */
+internal fun DrawScope.drawHolidayOrnament(ornament: OccasionOrnament) {
+    if (ornament == OccasionOrnament.NONE) return
+    if (ornament == OccasionOrnament.EASTER_EGGS) {
+        drawEasterEggs()
+        return
+    }
+    val w = artWidth(ornament)
+    val k = minOf(size.width / w, size.height / ART_H)
+    withTransform({
+        translate((size.width - w * k) / 2f, (size.height - ART_H * k) / 2f)
+        scale(k, k, Offset.Zero)
+    }) {
+        drawOrnament(ornament, FestiveInk)
     }
 }
 

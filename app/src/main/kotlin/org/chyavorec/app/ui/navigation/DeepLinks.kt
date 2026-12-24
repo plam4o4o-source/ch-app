@@ -4,6 +4,7 @@ import android.net.Uri
 import org.chyavorec.core.ScanCodes
 import org.chyavorec.core.ScanTarget
 import org.chyavorec.core.TrustedLinks
+import java.time.LocalDate
 
 /** Къде води една връзка — от известие, пряк път на иконата или адрес от сайта. */
 sealed interface LinkTarget {
@@ -13,6 +14,15 @@ sealed interface LinkTarget {
      * [segment] — сегментът вътре в раздела (напр. [Routes.SEGMENT_CALENDAR] в „Новини“).
      */
     data class Screen(val tab: String, val stack: List<String> = emptyList(), val segment: String? = null) : LinkTarget
+
+    /**
+     * Денят от известието за празник/имен ден — лист над текущия екран (без навигация): празникът и
+     * всички имена или, при [greeting], направо редакторът на честитката за [date].
+     */
+    data class Day(val date: LocalDate, val greeting: Boolean = false) : LinkTarget {
+        /** Известието е от последните дни: до седмица назад и ден напред (друга часова зона). */
+        fun isCurrent(today: LocalDate): Boolean = !date.isBefore(today.minusDays(7)) && !date.isAfter(today.plusDays(1))
+    }
 
     /** Диалогът за нова версия (без навигация). */
     data object UpdatePrompt : LinkTarget
@@ -26,6 +36,7 @@ sealed interface LinkTarget {
  * - `message/<id>` — съобщенията, превъртени до това съобщение;
  * - `book/<инв. №>` — книга от „Искам да прочета“ (над списъка, отворена като лична);
  * - `catalog/book/<инв. №>` — книга от публичния каталог (над каталога; динамичният пряк път);
+ * - `day/<ГГГГ-ММ-ДД>` и `day/<ГГГГ-ММ-ДД>/greeting` — листът за деня и честитката му (само от известието);
  * - `events`, `messages`, `catalog`, `scan`, `login`, `my`, `my/loans`, `my/card`, `my/history`,
  *   `my/want-to-read`, `update`;
  * - `https://chyavorec.org/...` — адрес от сайта (App Links), виж [forUrl].
@@ -54,6 +65,9 @@ object DeepLinks {
     private const val BOOK_PREFIX = "book/"
     private const val CATALOG_BOOK_PREFIX = "catalog/book/"
 
+    /** Само цяла ISO дата — нищо друго не минава. */
+    private val DAY = Regex("day/([0-9]{4}-[0-9]{2}-[0-9]{2})(/greeting)?")
+
     /** Страницата на електронния каталог на сайта (App Link към раздела „Каталог“). */
     private const val CATALOG_PATH = "/elektronen-katalog"
 
@@ -68,6 +82,15 @@ object DeepLinks {
     fun message(id: String) = MESSAGE_PREFIX + Uri.encode(id)
     fun book(inv: Long) = BOOK_PREFIX + inv
     fun catalogBook(inv: Long) = CATALOG_BOOK_PREFIX + inv
+    fun day(date: LocalDate) = "day/$date"
+    fun dayGreeting(date: LocalDate) = "day/$date/greeting"
+
+    /** Денят от връзката или `null` — не е такава връзка или датата е невъзможна. */
+    fun dayOf(link: String): LinkTarget.Day? {
+        val m = DAY.matchEntire(link) ?: return null
+        val date = runCatching { LocalDate.parse(m.groupValues[1]) }.getOrNull() ?: return null
+        return LinkTarget.Day(date, greeting = m.groupValues[2].isNotEmpty())
+    }
 
     /**
      * Публичният адрес на книга — същият, който споделя каталогът на сайта
@@ -103,6 +126,7 @@ object DeepLinks {
             link == EVENTS -> eventsTab()
             link == MESSAGES -> LinkTarget.Screen(Routes.HOME, listOf(Routes.MESSAGES))
             link == UPDATE -> LinkTarget.UpdatePrompt
+            link.startsWith("day/") -> dayOf(link)
             // Под новината — „Новини и събития“ на сегмента „Новини“ („Назад“ води към списъка).
             link.startsWith(ARTICLE_PREFIX) -> idOf(link, ARTICLE_PREFIX)
                 ?.let { newsTab(listOf(Routes.article(it))) }

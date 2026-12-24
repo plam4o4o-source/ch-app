@@ -19,6 +19,10 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.app.ui.theme.ThemeStyle
+import org.chyavorec.domain.occasion.DayNoticePlan
+import org.chyavorec.domain.occasion.DayNoticePrefs
+import org.chyavorec.domain.occasion.NoticePeople
+import java.time.LocalDate
 
 /**
  * Повреден файл с настройки (прекъснат запис, пълна памет…) не бива да спира приложението
@@ -35,7 +39,11 @@ internal fun resetOnCorruption(name: String): ReplaceFileCorruptionHandler<Prefe
     emptyPreferences()
 }
 
-/** Несекретни настройки (DataStore). Лични данни тук НЕ се пазят. */
+/**
+ * Несекретни настройки (DataStore). Лични данни тук НЕ се пазят — освен малките имена от „Моите
+ * хора“ ([DayNoticePrefs.people]), които читателят сам е написал; само на телефона (без резервно
+ * копие), както списъкът „Искам да прочета“ остават след изход.
+ */
 data class AppSettings(
     val onboardingDone: Boolean = false,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
@@ -79,6 +87,8 @@ data class AppSettings(
     val tomorrowReminder: Boolean = false,
     /** Напомняне за членския внос на читалището през декември (само за член с вход). */
     val notifyMemberDues: Boolean = true,
+    /** Сутрешното известие за празници и имени дни ([org.chyavorec.app.notifications.DayNoticeWork]). */
+    val dayNotice: DayNoticePrefs = DayNoticePrefs(),
     /** Приетите условия за BgGPT в ЯВОРА и дали се включва сам. Разговорът никога не се записва. */
     val yavora: YavoraConsent = YavoraConsent(),
 )
@@ -174,6 +184,14 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         val notifyMemberDues = booleanPreferencesKey("notify_member_dues")
         /** „година:брой“ — колко напомняния за членския внос са показани за годината (без лични данни). */
         val memberDuesReminded = stringPreferencesKey("member_dues_reminded")
+        val noticeHolidays = booleanPreferencesKey("notice_holidays")
+        val noticeNameDays = booleanPreferencesKey("notice_name_days")
+        val noticeOnlyMine = booleanPreferencesKey("notice_only_mine")
+        /** „Моите хора“ — по едно име на ред. */
+        val noticePeople = stringPreferencesKey("notice_people")
+        /** Денят, за който е поставена алармата (ГГГГ-ММ-ДД), и последните показани дни (по един на ред). */
+        val dayNoticePlanned = stringPreferencesKey("day_notice_planned")
+        val dayNoticeShown = stringPreferencesKey("day_notice_shown")
         val yavoraTerms = stringPreferencesKey("yavora_terms")
         val yavoraAuto = booleanPreferencesKey("yavora_auto")
         val yavoraOnlyBgGpt = booleanPreferencesKey("yavora_only_bggpt")
@@ -206,6 +224,12 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
             digestSections = p[Keys.digestSections].orEmpty(),
             tomorrowReminder = p[Keys.tomorrowReminder] ?: false,
             notifyMemberDues = p[Keys.notifyMemberDues] ?: true,
+            dayNotice = DayNoticePrefs(
+                holidays = p[Keys.noticeHolidays] ?: true,
+                nameDays = p[Keys.noticeNameDays] ?: true,
+                onlyMine = p[Keys.noticeOnlyMine] ?: false,
+                people = NoticePeople.sanitize(p[Keys.noticePeople]?.split('\n').orEmpty()),
+            ),
             yavora = YavoraConsent(terms = p[Keys.yavoraTerms], auto = p[Keys.yavoraAuto] ?: true, onlyBgGpt = p[Keys.yavoraOnlyBgGpt] ?: false),
         )
     }
@@ -576,6 +600,41 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     suspend fun addTomorrowReminded(keys: Collection<String>) = context.dataStore.edit {
         it[Keys.tomorrowReminded] = (it[Keys.tomorrowReminded].orEmpty() + keys).toList().takeLast(MAX_TOMORROW_KEYS).toSet()
     }
+
+    // --- Празници и имени дни, 8:00 (виж DayNoticeWork) ---
+
+    suspend fun setNoticeHolidays(on: Boolean) = context.dataStore.edit { it[Keys.noticeHolidays] = on }
+    suspend fun setNoticeNameDays(on: Boolean) = context.dataStore.edit { it[Keys.noticeNameDays] = on }
+    suspend fun setNoticeOnlyMine(on: Boolean) = context.dataStore.edit { it[Keys.noticeOnlyMine] = on }
+
+    /** „Моите хора“; празен списък — ключът се маха. Изходът на читателя не го пипа ([clearPersonal]). */
+    suspend fun setNoticePeople(people: List<String>) = context.dataStore.edit {
+        val clean = NoticePeople.sanitize(people)
+        if (clean.isEmpty()) it.remove(Keys.noticePeople) else it[Keys.noticePeople] = clean.joinToString("\n")
+    }
+
+    /** За кой ден е поставена алармата; `null` — не е планирано (изключено, без разрешение, нова инсталация). */
+    suspend fun dayNoticePlanned(): LocalDate? = context.dataStore.data.first()[Keys.dayNoticePlanned]?.let(::parseDay)
+    suspend fun setDayNoticePlanned(date: LocalDate?) = context.dataStore.edit {
+        if (date == null) it.remove(Keys.dayNoticePlanned) else it[Keys.dayNoticePlanned] = date.toString()
+    }
+
+    /** Дните, за които известието вече е показано (последните [DayNoticePlan.MAX_SHOWN]). */
+    suspend fun dayNoticeShown(): Set<LocalDate> = shownDays(context.dataStore.data.first())
+
+    /** Отбелязва [date] като показан; `false` — вече е бил (в една транзакция — никога два пъти). */
+    suspend fun claimDayNotice(date: LocalDate): Boolean {
+        var first = false
+        context.dataStore.edit {
+            val shown = shownDays(it)
+            first = date !in shown
+            if (first) it[Keys.dayNoticeShown] = DayNoticePlan.remember(shown, date).joinToString("\n")
+        }
+        return first
+    }
+
+    private fun shownDays(p: Preferences): Set<LocalDate> = p[Keys.dayNoticeShown]?.split('\n')?.mapNotNull(::parseDay).orEmpty().toSet()
+    private fun parseDay(s: String): LocalDate? = runCatching { LocalDate.parse(s) }.getOrNull()
 
     /**
      * Изчистване на личните следи (история на търсенето, известия за заемания,

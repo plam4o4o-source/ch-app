@@ -45,6 +45,7 @@ import java.util.concurrent.TimeUnit
  * - „Искам да прочета“ с „Кажи ми, когато е на рафта“ → известие — при всяко пускане, само ако има
  *   такава книга и известията „Отново на рафта“ са включени; каталогът се пита условно (ETag, 304 без тяло)
  *   и не по-често от веднъж на 30 минути ([WantToReadAlerts.refreshAndCheck]); не и ако приложението „спи“;
+ * - празници и имени дни ([DayNoticeWork]) — само проверка дали утринната аларма не е изпусната, без мрежа;
  * - членският внос на читалището ([MemberDuesStep]) — през декември, само за член с вход, най-много два пъти;
  * - „Тази седмица в Яворец“ (седмичен преглед, [WeeklyDigestStep]) и „Утре: …“ — само при включена настройка
  *   и разрешени известия, не и ако приложението „спи“; прегледът е един на седмица (неделя вечер), без аларми;
@@ -96,6 +97,10 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
             if (settings.weeklyDigest) step("sync.digest") { WeeklyDigestStep.run(applicationContext, c) }
             if (settings.tomorrowReminder) step("sync.tomorrow") { WeeklyDigestStep.runTomorrow(applicationContext, c) }
         }
+
+        // Празници и имени дни: изпусната аларма (спряно приложение, пестене на батерията) — наваксва се
+        // същия ден до 20:00; алармата за следващия ден се поставя наново. Без мрежа.
+        step("sync.day-notice") { DayNoticeWork.run(applicationContext, c) }
 
         // Членският внос на читалището — през декември, само за член с вход (най-много две напомняния годишно).
         if (settings.notifyMemberDues && canNotify) {

@@ -51,6 +51,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainerOwner
 import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.notifications.Channel
+import org.chyavorec.app.notifications.DayNoticeWork
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.core.logFailure
 
@@ -91,11 +92,14 @@ fun rememberNotificationPermission(): NotificationPermissionRequester {
                 activity?.shouldShowRequestPermissionRationale(Manifest.permission.POST_NOTIFICATIONS) == true -> NotificationAccess.DENIED
             else -> NotificationAccess.BLOCKED
         }
-        // Току-що разрешени — фоновата проверка за съобщения (ако е включена) се планира веднага.
+        // Току-що разрешени — фоновата проверка за съобщения и утринното известие (ако са включени) се планират веднага.
         val app = context.applicationContext
         val container = (app as? AppContainerOwner)?.appContainer
         if (access == NotificationAccess.GRANTED && container != null) {
-            scope.launch { runCatching { MessagePollWorker.schedule(app, container) }.logFailure("permission.schedule-poll") }
+            scope.launch {
+                runCatching { MessagePollWorker.schedule(app, container) }.logFailure("permission.schedule-poll")
+                runCatching { DayNoticeWork.run(app, container) }.logFailure("permission.day-notice")
+            }
         }
         pending[0]?.invoke(access)
         pending[0] = null

@@ -8,6 +8,9 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Известия (Android 13+): искат се едва когато потребителят включи известие. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Празници и имени дни, 8:00: алармите не преживяват рестарт — поставят се наново (DayNoticeReceiver).
+         Обикновено разрешение (WorkManager също го носи); без точни аларми. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Живи известия (Android 16+): ходът на изтеглянето и „събитието започва скоро“ —
          отгоре в панела и като чип в лентата на състоянието (обикновено разрешение). -->
     <uses-permission android:name="android.permission.POST_PROMOTED_NOTIFICATIONS" />
@@ -274,6 +277,20 @@
         <receiver
             android:name=".notifications.RenewActionReceiver"
             android:exported="false" />
+
+        <!-- Празници и имени дни: утринната аларма (собствен PendingIntent) и кога тя трябва наново —
+             рестарт, сверен часовник или сменена дата (TIME_SET), часова зона, нова версия. Не е
+             exported: системата праща и до такъв приемник, друго приложение — не. -->
+        <receiver
+            android:name=".notifications.DayNoticeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
 
         <!-- WorkManager се инициализира от ChitalishteApp (Configuration.Provider).
              EmojiCompat (androidx.emoji2, идва с Compose) остава: на сайта има и нови емоджи

@@ -6,8 +6,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.io.File
+import java.time.LocalDate
 import javax.xml.parsers.DocumentBuilderFactory
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -80,6 +82,25 @@ class DeepLinksTest {
         assertEquals(LinkTarget.UpdatePrompt, target("update"))
         assertNull(target("nonsense"))
         assertNull(target(""))
+    }
+
+    /** Известието за празник/имен ден: листът за деня или честитката му — само с истинска ISO дата. */
+    @Test fun dayNoticeLinks() {
+        val date = LocalDate.of(2026, 12, 27)
+        assertEquals("day/2026-12-27", DeepLinks.day(date))
+        assertEquals("day/2026-12-27/greeting", DeepLinks.dayGreeting(date))
+        assertEquals(LinkTarget.Day(date), target(DeepLinks.day(date)))
+        assertEquals(LinkTarget.Day(date, greeting = true), target(DeepLinks.dayGreeting(date)))
+        listOf(
+            "day/", "day/2026-12-32", "day/2027-02-29", "day/26-12-27", "day/2026-12-27/", "day/2026-12-27/greeting/x",
+            "day/2026-12-27?x", "day/+2026-12-27", "day/../my/card", "day/2026-12-27\n",
+        ).forEach { assertNull(target(it), it) }
+        // На следващия ден пак отваря своята дата; след седмица (или от бъдещето) — вече не.
+        assertTrue(LinkTarget.Day(date).isCurrent(date) && LinkTarget.Day(date).isCurrent(date.plusDays(1)))
+        assertTrue(LinkTarget.Day(date).isCurrent(date.plusDays(7)) && LinkTarget.Day(date).isCurrent(date.minusDays(1)))
+        assertFalse(LinkTarget.Day(date).isCurrent(date.plusDays(8)) || LinkTarget.Day(date).isCurrent(date.minusDays(2)))
+        // Не е пряк път и не е закачена връзка — друго приложение не може да я отвори.
+        assertFalse(LaunchIntents.isShortcutLink(DeepLinks.day(date)) || LaunchIntents.isPinnedLink(DeepLinks.day(date)))
     }
 
     @Test fun everyTargetHasATabUnderneath() {
