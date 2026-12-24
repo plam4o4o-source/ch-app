@@ -633,6 +633,9 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         return first
     }
 
+    /** Тестовете: като на нов телефон — нищо не е планирано и показвано. */
+    internal suspend fun forgetDayNotices() { context.dataStore.edit { it.remove(Keys.dayNoticePlanned); it.remove(Keys.dayNoticeShown) } }
+
     private fun shownDays(p: Preferences): Set<LocalDate> = p[Keys.dayNoticeShown]?.split('\n')?.mapNotNull(::parseDay).orEmpty().toSet()
     private fun parseDay(s: String): LocalDate? = runCatching { LocalDate.parse(s) }.getOrNull()
 

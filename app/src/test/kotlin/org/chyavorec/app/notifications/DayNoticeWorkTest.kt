@@ -72,7 +72,7 @@ class DayNoticeWorkTest {
         s.setNoticeNameDays(true)
         s.setNoticeOnlyMine(false)
         s.setNoticePeople(emptyList())
-        s.setDayNoticePlanned(null)
+        s.forgetDayNotices()
     }
 
     @After fun tearDown() {
