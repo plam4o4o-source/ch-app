@@ -131,9 +131,8 @@ class ShareImagesTest {
         val bitmap = render(card)
         save(bitmap, "share-render-greeting")
         assertEquals(1080 to 1920, bitmap.width to bitmap.height)
-        // Златото на шевицата в горната лента — от рисунката, не от фона, докато тя се чертае.
-        val gold = bitmap.getPixel(45, 41)
-        assertTrue(android.graphics.Color.green(gold) > 170, Integer.toHexString(gold))
+        // Зеленият конец в горната шевица — от рисунката, не от фона, докато тя се чертае.
+        assertEquals("ff4c9a66", Integer.toHexString(bitmap.getPixel(45, 41)))
         val file = ShareFiles.write(context, bitmap, card.fileName, photo = true)
         assertEquals("image/jpeg", ShareFiles.mimeType(file))
         assertTrue(file.length() < 1_000_000, "${file.length()}")
