@@ -1,11 +1,12 @@
-APP W/E lines (pids ['4276', '7174']): 97 in 26 groups
-      24  W/Codec2Client: query -- param skipped: index = #.
-      17  W/ColorUtils: expected specified color aspects (#:#:#:#)
-       9  W/HWUI: Image decoding logging dropped!
-       6  E/MediaCodec: Media Quality Service not found.
-       6  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+APP W/E lines (pids ['4313', '7477']): 146 in 34 groups
+      40  W/Codec2Client: query -- param skipped: index = #.
+      27  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      14  W/HWUI: Image decoding logging dropped!
+      10  E/MediaCodec: Media Quality Service not found.
+      10  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
        6  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       3  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
        3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
        2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
@@ -13,15 +14,22 @@ APP W/E lines (pids ['4276', '7174']): 97 in 26 groups
        2  W/HWUI: Unknown dataspace #
        1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.site.ChyavorecSiteService.fetchEventsIfChanged(java.lang.S
-       1  W/yavorec.app.dev: Verification of okio.Source okio.Okio__JvmOkioKt.source(java.io.File) took #.#ms (#.# bytecodes/s) (#B arena a
-       1  W/yavorec.app.dev: Verification of java.lang.String androidx.work.impl.background.systemjob.JobSchedulerExtKt.createErrorMessage(
-       1  W/yavorec.app.dev: Verification of kotlinx.serialization.json.JsonElement kotlinx.serialization.json.internal.StreamingJsonDecode
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#beabc#-#f#-#df-#-#f#b#cb#, generation=#)
+       1  W/yavorec.app.dev: Verification of kotlinx.serialization.KSerializer kotlinx.serialization.builtins.BuiltinSerializersKt.serializ
+       1  W/yavorec.app.dev: Verification of java.util.List kotlin.collections.builders.ListBuilder.subList(int, int) took #.#ms (#.# bytec
+       1  W/yavorec.app.dev: Verification of boolean okhttp#.internal.cache.DiskLruCache.remove(java.lang.String) took #.#ms (#.# bytecodes
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.widget.WidgetViews.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena al
+       1  W/yavorec.app.dev: Verification of androidx.datastore.preferences.protobuf.Parser androidx.datastore.preferences.protobuf.Generat
+       1  W/yavorec.app.dev: Verification of void com.airbnb.lottie.LottieDrawable.setMaxProgress(float) took #.#ms (#.# bytecodes/s) (#B a
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.SiteRepository.documents(boolean, kotlin.corout
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.domain.model.SiteLink$$serializer.serialize(kotlinx.serialization.encoding.
        1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TreeBuilder.<init>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
        1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#d#-#-#eb-#c-#e#c#e#d#e, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#d-#-#ba#-bcb#-#cc#c#f#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@#e#b
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
+       1  W/AMessage: failed to deliver message as target handler # is gone.

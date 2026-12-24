@@ -1,0 +1,28 @@
+APP W/E lines (pids ['4429', '6321']): 89 in 27 groups
+      57  E/HeifDecoderImpl: getSize: not supported!
+       2  W/HWUI: Unknown dataspace #
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  W/g.chyavorec.app: Missing inline cache for void bg#.u()
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object rr.t(java.lang.Object)
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/ziparchive: Unable to open '/data/app/~~AyMweE#ooseXzsoxcTuuQ==/org.chyavorec.app.dev-i#tY#-sbWYNQQSnuJB#A==/base.dm': No 
+       1  W/yavorec.app.dev: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, 
+       1  W/yavorec.app.dev: Verification of void androidx.compose.ui.text.TextStyle.<init>(androidx.compose.ui.graphics.Brush, float, long
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.CatalogRepository.findSearcher(boolean, kotlin.
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.site.ChyavorecSiteService$$ExternalSyntheticLambda#.<init>(org.chyavor
+       1  W/yavorec.app.dev: Verification of java.lang.Object kotlinx.serialization.internal.NullableSerializer.deserialize(kotlinx.seriali
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#be#ba-#d#-#c#-#fed-#b#ed#d#b, generation=#)
+       1  W/JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override 
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.XmlTreeBuilder$#.<clinit>() took #.#ms (#.# bytecodes/s) (#B approximate
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@b#f#
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
+       1  W/g.chyavorec.app: Missing inline cache for boolean a#.w(xy#)
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/System: A resource failed to call release. 
+       1  W/g.chyavorec.app: Missing inline cache for boolean r#.e(android.content.Context, hk#)

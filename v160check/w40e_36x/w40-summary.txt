@@ -4,10 +4,12 @@ EDITOR 2026-12-25: opened yes; kinds [text="Празник" text="Имен де�
 EDITOR 2026-12-25 name day: [content-desc="Преглед на картичката: Честит имен ден!. Нека радостта, родена днес, свети в дома ви през цялата година!. Името Христо идва от гръцкото „Христос“ — „помазаник“. Именният му ден е на самото Рождество Христово. Празнуват Христо, Христина, Емил, Младен, Радослав, Радослава и други"]; chips []
 CLOCK → 122710002026.00: device Sun Dec 27 10:00:02 UTC 2026
 EDITOR 2026-12-27: opened yes; kinds []; preview [content-desc="Преглед на картичката: Честит Стефановден!. Името Стефан идва от гръцката дума за „венец“. Носете го със здраве и радост!. Св. първомъченик и архидякон Стефан — третият ден на Коледа. Празнуват Стефан, Стефка, Стефания, Стоян, Стоянка, Станислав и други"]
-EDITOR 2026-12-27 chips: [text="Буквата на картичката" text="" text="" text="Стефан" text="" text="" text="Стефка" text="" text="" text="Стефания" text="" text="" text="Стоян" text="" text="" text="" text="Лично за (по желание)" ]
-EDITOR 2026-12-27 other name: chip 2 selected [Стефка | all: Стефан, Стефка, Стефания, Стоян]; preview changed 0.0 % of its pixels
-EDITOR 2026-12-27 personal line: []
-SHARE light-27-12: no share button
+EDITOR 2026-12-27 chips: [text="Буквата на картичката" text="" text="" text="Стефан" text="" text="" text="Стефка" text="" text="" text="Стефания" text="" text="" text="Стоян" text="" text="" text="" text="" text="Сподели картичката" text="" ]
+SHARE light-27-12: system sheet after 2973 ms (tap → sheet in front, incl. the card render; adb overhead ~0.1–0.3 s); front com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher; [text="Sharing image" text="Честит Стефановден!&#10;Името Стефан идва от гръцката дума за „венец“. Носете го със здраве и радост!&#10;Имен ден: Стефан, Стефка, Стефания, Стоян, Стоянка, Станислав, Венч]
+SHARED FILE light-27-12: cache/share/chyavorec-greeting-nameday-1798365637504.jpg, 256757 bytes, 65536x4293001688
+CLOCK → 122110002026.00: device Mon Dec 21 10:00:02 UTC 2026
+EDITOR 2026-12-21: opened NO; kinds []; preview []
+EDITOR 2026-12-21 season: [content-desc="Преглед на картичката: Светла зима!. Оттук нататък денят расте — нека светлината и топлината растат и във вашия дом!. Днес е зимното слънцестоене — най-късият ден в годината, у нас около 9 часа. Започва астрономическата зима"]
 CLOCK → 122210002026.00: device Tue Dec 22 10:00:02 UTC 2026
 EDITOR 2026-12-22: opened yes; kinds []; preview [content-desc="Преглед на картичката: Честит имен ден!. Името Анастасия означава „възкресение“. Нека всеки ден ви носи ново начало!. Св. Анастасия носела храна и дрехи на затворниците и лекувала болни. Затова е почитана и от лекари и аптекари. Празнуват Анастасия, Ася, Сийка, Сия"]
 CLOCK → 010110002027.00: device Fri Jan  1 10:00:02 UTC 2027

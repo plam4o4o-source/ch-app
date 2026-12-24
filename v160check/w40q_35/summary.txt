@@ -1,0 +1,80 @@
+part w40q_35; APK: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 15 sdk 35; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+installed:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2678 ms
+CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
+## Q1. 25.12.2026 07:59 → the notice; the lock screen (with a PIN)
+CLOCK → 122507592026.00: device Fri Dec 25 07:59:02 UTC 2026
+NOTICE 25.12: APPEARED at device 08:00:01 (after 59 s of waiting); posts so far 1; enqueue event [12-25 08:00:01.057]
+NOTICE 25.12 detail: title=[Днес е Рождество Христово] text=[Честита Коледа! Изпрати на близките си честитка от Яворец. Имен ден имат Христо, Христина, Емил, Младен, Радослав, Радослава и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M58.996S when=2026-12-25 08:00:01 (runner TZ) records=1
+LOCK owner/notice-q35/q01-25-12-lockscreen-pin: keyguard KeyguardShowing=true; [text="Днес е Рождество Христово" text="•" text="now" content-desc="Alerted" text="Честита Коледа! Изпрати на близките си честитка от Яворец. Имен ден имат Христо, Христина, Емил, Младен, Радослав, Радослава и други." content-desc="Expand" text="8:00" content-desc="8:00" text="Fri, Dec 25" content-desc="Fri, Dec 25" text="T-Mobile" content-desc="Wifi signal full." content-desc="Phone three bars." c]
+## Q2. 19.02.2027 (quiet: no card button, no picture); the device forced into Doze before 8:00
+CLOCK → 021907552027.00: device Fri Feb 19 07:55:02 UTC 2027
+ALARM q2-before: RTC_WAKEUP #10: Alarm{68529e3 type 0 origWhen 1803023872155 whenElapsed 395762 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=RTC_WAKEUP origWhen=2027-02-19 07:57:52.155 window=+2m8s831ms repeatInterval=0 count=0 flags=0x20 RTC_WAKEUP #11: Alarm{1c4795e type 0 origWhen 1803023872155 whenElapsed 395763 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=RTC_WAKEUP origWhen=2027-02-19 07:57:52.155 window=+2m8s845ms repeatInterval=0 count=0 flags=0x0 +498ms running, 8 wakeups, 8 alarms: u0a211:org.chyavorec.app.dev *walarm*:org.chyavorec.app.action.DAY_NOTICE +424ms running, 2 wakeups, 2 alarms: u0a100:com.android.providers.calendar +498ms 8 wakes 8 alarms, last -2s613ms: *walarm*:org.chyavorec.app.action.DAY_NOTICE  
+DOZE: Now forced in to deep idle mode ; state IDLE at device 07:55:05
+NOTICE 19.02-doze: APPEARED at device 08:00:02 (after 296 s of waiting); posts so far 2; enqueue event [02-19 08:00:01.021]
+DOZE state when it came: IDLE
+NOTICE 19.02 detail: title=[Днес почитаме паметта на Васил Левски] text=[Поклон пред Апостола на свободата, чието име носи нашето читалище.] bigText=[Поклон пред Апостола на свободата, чието име носи нашето читалище.] actions=['За деня'] picture=no template=BigTextStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M59.003S when=2027-02-19 08:00:01 (runner TZ) records=1
+SHADE 19.02: [text="Internet, AndroidWifi" content-desc="Internet,AndroidWifi" text="Internet" text="Bluetooth, On" content-desc="Bluetooth." text="Bluetooth" text="Flashlight, Camera in use" text="Flashlight" text="Do Not Disturb, Off" content-desc="Do Not Disturb." text="Do Not Disturb" text="Chitalishte Yavorets (dev)" ]
+POST times: 12-25 08:00:01.057 02-19 08:00:01.021 
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w40q_35 (API 35, 1.2.60): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w40q_35 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60 (2002000) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1052 мс, последен 1052 мс | Пълно показване: медиана 1052 мс, последно 1052 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60 (2002000)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1052 мс, последен 1052 мс" text="Пълно показване: медиана 1052 мс, последно 1052 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4429', '6321']): 89 in 27 groups
+      57  E/HeifDecoderImpl: getSize: not supported!
+       2  W/HWUI: Unknown dataspace #
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  W/g.chyavorec.app: Missing inline cache for void bg#.u()
+       2  W/g.chyavorec.app: Missing inline cache for java.lang.Object rr.t(java.lang.Object)
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/ziparchive: Unable to open '/data/app/~~AyMweE#ooseXzsoxcTuuQ==/org.chyavorec.app.dev-i#tY#-sbWYNQQSnuJB#A==/base.dm': No 
+       1  W/yavorec.app.dev: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, 
+       1  W/yavorec.app.dev: Verification of void androidx.compose.ui.text.TextStyle.<init>(androidx.compose.ui.graphics.Brush, float, long
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.CatalogRepository.findSearcher(boolean, kotlin.
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.site.ChyavorecSiteService$$ExternalSyntheticLambda#.<init>(org.chyavor
+       1  W/yavorec.app.dev: Verification of java.lang.Object kotlinx.serialization.internal.NullableSerializer.deserialize(kotlinx.seriali
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#be#ba-#d#-#c#-#fed-#b#ed#d#b, generation=#)
+       1  W/JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override 
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.XmlTreeBuilder$#.<clinit>() took #.#ms (#.# bytecodes/s) (#B approximate
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@b#f#
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
+       1  W/g.chyavorec.app: Missing inline cache for boolean a#.w(xy#)
+       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/System: A resource failed to call release. 
+       1  W/g.chyavorec.app: Missing inline cache for boolean r#.e(android.content.Context, hk#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6321']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

@@ -1,0 +1,14 @@
+app pids seen: ['6321']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:55:01.100  4289  4289 I PERFCHECK: w30c
+   12-24 13:55:32.420  4717  4717 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:56:02.393  4948  4948 I PERFCHECK: section: Q1. 25.12.2026 07:59 → the notice; the lock screen with a PIN
+   12-25 08:00:15.275  5358  5358 I PERFCHECK: section: Q2. 19.02.2027 quiet: no card button, no picture; the device forced into Doze before 8:00
+   02-19 08:00:17.473  6297  6297 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   02-19 08:00:21.050  6312  6312 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

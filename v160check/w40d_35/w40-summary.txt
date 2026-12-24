@@ -5,21 +5,23 @@ EDITOR 2026-12-25 name day: [content-desc="Преглед на картичка�
 CLOCK → 122710002026.00: device Sun Dec 27 10:00:02 UTC 2026
 EDITOR 2026-12-27: opened yes; kinds []; preview [content-desc="Преглед на картичката: Честит Стефановден!. Името Стефан идва от гръцката дума за „венец“. Носете го със здраве и радост!. Св. първомъченик и архидякон Стефан — третият ден на Коледа. Празнуват Стефан, Стефка, Стефания, Стоян, Стоянка, Станислав и други"]
 EDITOR 2026-12-27 chips: [text="Буквата на картичката" text="" text="" text="Стефан" text="" text="" text="Стефка" text="" text="" text="Стефания" text="" text="" text="Стоян" text="" text="" text="" text="" text="Сподели картичката" text="" ]
-EDITOR 2026-12-27 other name: chip 2 selected [Стефка | all: Стефан, Стефка, Стефания, Стоян]; preview changed 0.0 % of its pixels
-SHARE dark-27-12: system sheet after 2131 ms (tap → sheet in front, incl. the card render; adb overhead ~0.1–0.3 s); front com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher; [text="Sharing image" text="Честит Стефановден!&#10;Името Стефан идва от гръцката дума за „венец“. Носете го със здраве и радост!&#10;Имен ден: Стефан, Стефка, Стефания, Стоян, Стоянка, Станислав, Венч]
-SHARED FILE dark-27-12: cache/share/chyavorec-greeting-nameday-1798365618782.jpg, 256750 bytes, 65536x4293001688
-CLOCK → 122210002026.00: device Tue Dec 22 10:00:02 UTC 2026
-EDITOR 2026-12-22: opened yes; kinds []; preview [content-desc="Преглед на картичката: Честит имен ден!. Името Анастасия означава „възкресение“. Нека всеки ден ви носи ново начало!. Св. Анастасия носела храна и дрехи на затворниците и лекувала болни. Затова е почитана и от лекари и аптекари. Празнуват Анастасия, Ася, Сийка, Сия"]
+SHARE dark-27-12: system sheet after 3039 ms (tap → sheet in front, incl. the card render; adb overhead ~0.1–0.3 s); front com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher; [text="Sharing image" text="Честит Стефановден!&#10;Името Стефан идва от гръцката дума за „венец“. Носете го със здраве и радост!&#10;Имен ден: Стефан, Стефка, Стефания, Стоян, Стоянка, Станислав, Венч]
+SHARED FILE dark-27-12: cache/share/chyavorec-greeting-nameday-1798365638288.jpg, 256740 bytes, 65536x4293001688
+CLOCK → 122110002026.00: device Mon Dec 21 10:00:02 UTC 2026
+EDITOR 2026-12-21: opened yes; kinds [text="Имен ден" text="Сезон" ]; preview [content-desc="Преглед на картичката: Честит имен ден!. Нека и в най-късите дни край вас е светло — от обич и добри хора!. Св. мъченица Юлиания живяла в Никомидия, в Мала Азия. Почитаме я на 21 декември, дни преди Коледа. Празнуват Юлиана, Юлияна, Юлиян, Юлиан"]
+EDITOR 2026-12-21 season: [content-desc="Преглед на картичката: Светла зима!. Оттук нататък денят расте — нека светлината и топлината растат и във вашия дом!. Днес е зимното слънцестоене — най-късият ден в годината, у нас около 9 часа. Започва астрономическата зима"]
 CLOCK → 010110002027.00: device Fri Jan  1 10:00:02 UTC 2027
 EDITOR 2027-01-01: opened yes; kinds [text="Празник" text="Имен ден" ]; preview [content-desc="Преглед на картичката: Сурва, весела година!. Сурва, сурва година, весела година!&#10;Златен клас на нива, червена ябълка в градина.&#10;Живо-здраво догодина, догодина, до амина!. На 1 януари, Васильовден, най-малките сурвакат близките си с украсена дрянова сурвачка — за здраве през годината"]
 CLOCK → 122510002026.00: device Fri Dec 25 10:00:02 UTC 2026
-CLOCK → 122707592026.00: device Sun Dec 27 07:59:03 UTC 2026
-NOTICE 27.12-dark: NOT posted within 300 s (device 08:04:10)
-CLOCK → 122510002026.00: device Fri Dec 25 10:00:03 UTC 2026
+CLOCK → 010607592027.00: device Wed Jan  6 07:59:03 UTC 2027
+NOTICE 06.01-dark: APPEARED at device 08:00:02 (after 59 s of waiting); posts so far 4; enqueue event [01-06 08:00:01.006]
+NOTICE 06.01-dark detail: title=[Днес е Йордановден] text=[Честит празник Богоявление! Изпрати на близките си честитка от Яворец. Имен ден имат Йордан, Йорданка, Божидар, Богдан, Боян, Бояна и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M59.048S when=2027-01-06 08:00:01 (runner TZ) records=1
+CLOCK → 122510002026.00: device Fri Dec 25 10:00:02 UTC 2026
 EDITOR 2026-12-25: opened yes; kinds [text="Празник" text="Имен ден" ]; preview [content-desc="Преглед на картичката: Честито Рождество Христово!. Нека коледарските благословии за здраве и берекет стигнат и до вашия дом. В нощта срещу Коледа коледарите тръгват в полунощ и обикалят къщите до сутринта — с песни и благословии за здраве и плодородие"]
 EDITOR 2026-12-25 name day: [content-desc="Преглед на картичката: Честит имен ден!. Нека радостта, родена днес, свети в дома ви през цялата година!. Името Христо идва от гръцкото „Христос“ — „помазаник“. Именният му ден е на самото Рождество Христово. Празнуват Христо, Христина, Емил, Младен, Радослав, Радослава и други"]; chips []
-CLOCK → 122710002026.00: device Sun Dec 27 10:00:03 UTC 2026
-EDITOR 2026-12-27: opened NO; kinds []; preview [content-desc="Card preview: Happy St Stephen’s Day!. The name Stefan comes from the Greek word for “wreath”. Wear it with health and joy!. The First Martyr and Archdeacon Stephen — the third day of Christmas. Celebrating: Stefan, Stefka, Stefania, Stoyan, Stoyanka, Stanislav and others"]
+CLOCK → 122710002026.00: device Sun Dec 27 10:00:02 UTC 2026
+EDITOR 2026-12-27: opened NO; kinds []; preview []
 DAY SHEET EN 27.12: [content-desc="Close sheet" content-desc="Drag handle" text="SUNDAY, 27 DECEMBER 2026" text="St Stephen’s Day" text="Name day" text="Stefan, Stefka, Stefania, Stoyan, Stoyanka, Stanislav, Vencho, Ventsislav, Ventsislava, Zapryan, Stamen, Stamena, Stan, Stana, Stane, Stanimir, Stanimira, Stanislava, S]
-CLOCK → 010107592027.00: device Fri Jan  1 07:59:02 UTC 2027
-NOTICE 01.01-en: NOT posted within 300 s (device 08:04:10)
+CLOCK → 010707592027.00: device Thu Jan  7 07:59:02 UTC 2027
+NOTICE 07.01-en: APPEARED at device 08:00:02 (after 59 s of waiting); posts so far 5; enqueue event [01-07 08:00:01.102]
+NOTICE 07.01-en detail: title=[Today is St John’s Day] text=[Name day: Ivan, Ivanka, Ivaylo, Yoan, Vanya, Zhana and others. Send them a greeting card.] bigText=[-] actions=['Send a card', 'All names'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M58.999S when=2027-01-07 08:00:01 (runner TZ) records=1

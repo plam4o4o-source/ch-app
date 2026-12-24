@@ -1,0 +1,18 @@
+app pids seen: ['7179']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=37 total=72
+   02-19 08:00:22.493  7179  7179 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   02-19 08:00:24.453  7179  7179 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 1
+   02-19 08:00:31.767  7179  7301 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:55:43.342  3828  3828 I PERFCHECK: w30c
+   12-24 13:56:25.154  4800  4800 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:57:03.265  5260  5260 I PERFCHECK: section: Q1. 25.12.2026 07:59 → the notice; the lock screen with a PIN
+   12-25 08:00:17.060  5959  5959 I PERFCHECK: section: Q2. 19.02.2027 quiet: no card button, no picture; the device forced into Doze before 8:00
+   02-19 08:00:17.833  7156  7156 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   02-19 08:00:21.370  7170  7170 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,14 +1,12 @@
 CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
 CLOCK → 122410002026.00: device Thu Dec 24 10:00:02 UTC 2026
-SWITCHES: Празници ; Имени дни ; Само за моите хора 
-ONLY MINE on: []
+SWITCHES: Празници checked=true selected=false bounds=[0,1485][1080,1674]; Имени дни checked=true selected=false bounds=[0,1674][1080,1863]; Само за моите хора checked=false selected=false bounds=[0,1863][1080,2104]
+ONLY MINE on: [text="Моите хора (0 от 50)" text="Добави поне едно име — докато списъкът е празен, известия за имени дни няма." ]
+PERSON Стефан typed: []
+PERSON Лазар typed: []
 PEOPLE: []
 CLOCK → 122607592026.00: device Sat Dec 26 07:59:02 UTC 2026
-NOTICE 26.12: APPEARED at device 08:00:02 (after 60 s of waiting); posts so far 1; enqueue event [12-26 08:00:01.255]
-NOTICE 26.12 detail: title=[Днес е вторият ден на Коледа] text=[Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M59.017S when=2026-12-26 08:00:01 (runner TZ) records=1
+NOTICE 26.12: APPEARED at device 08:00:02 (after 59 s of waiting); posts so far 1; enqueue event [12-26 08:00:01.141]
+NOTICE 26.12 detail: title=[Днес е вторият ден на Коледа] text=[Честито Рождество Христово! Изпрати на близките си честитка от Яворец.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M58.98S when=2026-12-26 08:00:01 (runner TZ) records=1
 CLOCK → 122707592026.00: device Sun Dec 27 07:59:02 UTC 2026
-NOTICE 27.12: APPEARED at device 07:59:02 (after 0 s of waiting); posts so far 1; enqueue event [12-26 08:00:01.255]
-NOTICE 27.12 detail: title=[Днес е вторият ден на Коледа] text=[Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M59.017S when=2026-12-26 08:00:01 (runner TZ) records=1
-LOCK owner/notice-settings/p05-27-12-lock-swipe: keyguard KeyguardShowing=false; [content-desc="At a glance" text="Sun, Dec 27" content-desc="Sun, Dec 27" text="Gmail" content-desc="Gmail" text="Photos" content-desc="Photos" text="YouTube" content-desc="YouTube" content-desc="Home" text="Phone" content-desc="Phone" text="Messages" content-desc="Messages" ]
-LOCK owner/notice-settings/p06-27-12-lock-pin-hide-sensitive: keyguard KeyguardShowing=true; [text="Днес е вторият ден на Коледа" text="•" text="23 hours ago" text="Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други." content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, signal full." content-desc="Battery charging, 100 percent." text="100%" text="7:59" content-desc="7]
-LOCK owner/notice-settings/p07-27-12-lock-pin-show-all: keyguard KeyguardShowing=true; [text="Днес е вторият ден на Коледа" text="•" text="23 hours ago" text="Честито Рождество Христово! Изпрати на близките си честитка от Яворец. Имен ден имат Йосиф, Давид и други." content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, signal full." content-desc="Battery charging, 100 percent." text="100%" text="7:59" content-desc="7]
+NOTICE 27.12: NOT posted within 300 s (device 08:04:08)

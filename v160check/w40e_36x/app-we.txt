@@ -1,40 +1,41 @@
-APP W/E lines (pids ['4365', '7316']): 252 in 39 groups
-      72  W/Codec2Client: query -- param skipped: index = #.
-      50  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      22  W/HWUI: Image decoding logging dropped!
-      18  E/MediaCodec: Media Quality Service not found.
-      18  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      14  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      12  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-       5  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+APP W/E lines (pids ['4449', '7703']): 212 in 40 groups
+      56  W/Codec2Client: query -- param skipped: index = #.
+      40  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      18  W/HWUI: Image decoding logging dropped!
+      14  E/MediaCodec: Media Quality Service not found.
+      14  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+      10  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
        4  E/g.chyavorec.app: Failed to query component interface for required system resources: #
        3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
        2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        2  W/HWUI: Unknown dataspace #
-       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#ef#c-#f#-#b#-afbc-a#b#d#cf, generation=#)
        1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void okhttp#.internal.cache.DiskLruCache.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#ce#-#f#d-#-#-#f#f#cc, generation=#)
-       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.messages.MessageCenter.refresh(boolean, boolean, kotlin.cor
+       1  W/yavorec.app.dev: Verification of void okio.internal.ResourceFileSystem.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.data.local.FilePayloadCache.<init>(java.io.File, org.chyavorec.app.data
        1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#a#b#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#c#edd#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#d#c#fd
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@e#f#b
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@a#c#af
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#b#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@b#a#b#
-       1  W/yavorec.app.dev: Long monitor contention with owner lottie-#-thread-# (#) at java.io.InputStream android.content.res.AssetManag
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#ee#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@e#ef#b
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#fde#
+       1  W/yavorec.app.dev: Verification of java.util.List org.jsoup.parser.Parser.parseXmlFragment(java.lang.String, java.lang.String) to
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp Dispatcher (#) at okio.Sink okhttp#.internal.cache.DiskLruCache$Edit
+       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at okhttp#.internal.cache.DiskLruCache
+       1  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@e#f
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#c
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@d#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#e#f
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@be#c#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#a#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@d#c#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#eb#c
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@ec#de#e
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@a#a
        1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#f-e#d-#a#-aaa#-#ed#c#, generation=#)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@bc#d#
-       1  W/g.chyavorec.app: Suspending all threads took: #.#ms
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@abef#fb
        1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)

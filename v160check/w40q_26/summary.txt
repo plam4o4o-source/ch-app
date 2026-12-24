@@ -1,0 +1,61 @@
+part w40q_26; APK: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+installed:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60-dev 
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1594 ms
+CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
+## Q1. 25.12.2026 07:59 → the notice; the lock screen (with a PIN)
+CLOCK → 122507592026.00: device Fri Dec 25 07:59:02 UTC 2026
+NOTICE 25.12: APPEARED at device 08:00:03 (after 61 s of waiting); posts so far 1; enqueue event [12-25 08:00:01.211]
+NOTICE 25.12 detail: title=[Днес е Рождество Христово] text=[Честита Коледа! Изпрати на близките си честитка от Яворец. Имен ден имат Христо, Христина, Емил, Младен, Радослав, Радослава и други.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays: vis=PUBLIC publicVersion=no timeout=1970-01-01 when=? (runner TZ) records=1
+LOCK owner/notice-q26/q01-25-12-lockscreen-pin: keyguard isStatusBarKeyguard=true; [text="Заредена" content-desc="Гласова помощ" content-desc="Unlock" content-desc="Камера" text="Читалище Яворец (dev)" text="•" text="сега" content-desc="Expand" text="Днес е Рождество Христово" text="Честита Коледа! Изпрати на близките си честитка от Яворец. Имен ден имат Христо, Христина, Емил, Младен, Радослав, Радослава и други." text="Android System" text="USB debugging connected" text="Tap to]
+## Q1b. API 26: the editor opened from the notice — is the personal line focused / the keyboard up? (run 1 screenshot)
+(ntap: no „Изпрати честитка“ on the screen: text="Заредена" content-desc="Гласова помощ" content-desc="Unlock" content-desc="Камера" text="Читалище Яворец (dev)" text="•" text="сега" content-desc="Expand" text="Днес е Рождество Христово" text="Честита Коледа! Изпрати на близките си ч)
+FOCUS from the notice: keyboard mInputShown=false; focused []; IME com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME
+FOCUS from the link (cold): keyboard mInputShown=false; focused []
+## Q2. 19.02.2027 (quiet: no card button, no picture)
+CLOCK → 021907592027.00: device Fri Feb 19 07:59:02 UTC 2027
+NOTICE 19.02: APPEARED at device 08:00:03 (after 61 s of waiting); posts so far 2; enqueue event [02-19 08:00:01.959]
+NOTICE 19.02 detail: title=[Днес почитаме паметта на Васил Левски] text=[Поклон пред Апостола на свободата, чието име носи нашето читалище.] bigText=[Поклон пред Апостола на свободата, чието име носи нашето читалище.] actions=['За деня'] picture=no template=BigTextStyle channel=holidays: vis=PUBLIC publicVersion=no timeout=1970-01-01 when=? (runner TZ) records=1
+SHADE 19.02: [content-desc="Гласова помощ" content-desc="Unlock" content-desc="Камера" text="Android" content-desc="Батерията се зарежда – 100 процента." text="100%" text="8:00" content-desc="8:00" text="Вкл." content-desc="Wi-Fi,Сигналът за Wi-Fi е пълен.,AndroidWifi" text="Изкл." content-desc="Не безпокойте." ]
+POST times: 12-25 08:00:01.211 02-19 08:00:01.959 
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w40q_26 (API 26, 1.2.60): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w40q_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+WARN: tab bar not reached
+WARN: Settings not found
+APP W/E lines (pids ['5814', '6730', '7175']): 16 in 7 groups
+       4  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       3  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       3  E/ResourceType: Style contains key with bad entry: #
+       3  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#bf-ff#a-#fa-bce#-#eac#a#b#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e#-f#-#f#-#b#e-#e#b#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=fa#-c#-#a#-bbc#-db#d#a#db#, generation=#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['7175']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4278', '6973', '7711']): 198 in 44 groups
+APP W/E lines (pids ['4260', '6856', '7288']): 204 in 48 groups
      127  E/HeifDecoderImpl: getSize: not supported!
       12  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
        5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
        3  W/HWUI: Unknown dataspace #
+       3  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       3  W/JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override 
        2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       2  W/ziparchive: Unable to open '/data/app/~~fsliVOAYT-CT#hMJK#oP#Q==/org.chyavorec.app.dev-DZcC-hTxjcaB#GPD#gwIIQ==/base.dm': 
-       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       2  W/ziparchive: Unable to open '/data/app/~~zZeCgnVR#Dy#TrazfhLv#g==/org.chyavorec.app.dev-yHJnUVEXgSL_dE-#kKVH#A==/base.dm': 
        2  W/yavorec.app.dev: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (unsupported, 
-       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
-       2  W/JobService: onNetworkChanged() not implemented in androidx.work.impl.background.systemjob.SystemJobService. Must override 
-       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.data.local.SettingsStore.withdrawYavoraTerms(kotlin.corouti
-       1  W/yavorec.app.dev: Verification of java.lang.Object kotlinx.coroutines.channels.ChannelsKt__Channels_commonKt.toList(kotlinx.coro
-       1  W/yavorec.app.dev: Verification of int androidx.work.impl.model.WorkSpecDao_Impl.countNonFinishedContentUriTriggerWorkers() took 
-       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void androidx.work.impl.WorkManagerImpl.i
-       1  W/yavorec.app.dev: Verification of java.util.Set androidx.collection.ArrayMap.entrySet() took #.#ms (#.# bytecodes/s) (#B approxi
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@b#e#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@e#a#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@b#c#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#df#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@e#d#e
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#d#ad
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#dcf#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#b#f
+       2  W/g.chyavorec.app: Missing inline cache for void bg#.u()
+       1  W/yavorec.app.dev: Verification of void okio.ByteString.<init>(byte[]) took #.#ms (#.# bytecodes/s) (#B approximate peak alloc)
+       1  W/yavorec.app.dev: Verification of androidx.graphics.shapes.RoundedPolygon androidx.graphics.shapes.ShapesKt.rectangle(androidx.g
+       1  W/yavorec.app.dev: Verification of boolean androidx.metrics.performance.DelegatingFrameMetricsListener$Companion.addDelegateToWin
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#df#-be#-#-aec#-#c#f#, generation=#)
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.data.repository.SiteRepository.<init>(org.chyavorec.domain.service.SiteCont
+       1  W/yavorec.app.dev: Verification of java.util.List org.chyavorec.domain.occasion.HolidayCalendar.occasionsOn(java.time.LocalDate, 
+       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TreeBuilder.trackNodePosition(org.jsoup.nodes.Node, boolean) took #.#ms 
+       1  W/yavorec.app.dev: Verification of void coil#.network.ConcurrentRequestStrategy.<clinit>() took #.#ms (#.# bytecodes/s) (#B appro
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#ccc#
+       1  W/yavorec.app.dev: Accessing hidden method Landroid/view/ViewTreeObserver;->dispatchOnScrollChanged()V (unsupported, reflection, 
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#a#ca#c
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at coil#.disk.DiskLruCache$Snapshot coil#.di
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#f#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#cd#ce
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#bf#ea
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#b#
        1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#a#
-       1  W/yavorec.app.dev: Verification of java.util.List org.chyavorec.data.site.HtmlContentExtractor.normalizeRunsRaw(java.util.List) t
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#cb-#f-#eb-a#d-bc#a#, generation=#)
-       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void androidx.work.impl.utils.SerialExecu
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@e#
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@e#e#ec
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@#f#c#fe
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Activity$$ExternalSyntheticLambda#@f#c#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#-#-#f#-#-d#dfeea#b#f#, generation=#)
+       1  W/yavorec.app.dev: Verification of kotlin.Unit org.chyavorec.app.ui.share.GreetingComposerKt.$r#$lambda$AOW#lWZOdyf#Ak__tQpzIG#Of
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@b#b#d#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#a
        1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#abc#-#d#-#-#ba-d#cafe#db#a, generation=#)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@#f#
-       1  W/g.chyavorec.app: Missing inline cache for void bg#.u()
-       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object rr.t(java.lang.Object)
-       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#cde#-#f-#-bfdc-#fc#e#, generation=#)

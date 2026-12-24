@@ -1,16 +1,14 @@
-app pids seen: ['7316']
+app pids seen: ['7703']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
 == Skipped: 0
-== Davey: 1
-   davey events=1 max=754ms median=754ms
-   12-27 10:00:17.597  7316  7326 I HWUI    : Davey! duration=754ms; Flags=0, FrameTimelineVsyncId=16027, IntendedVsync=309730644936, Vsync=309863978264, InputEventId=0, HandleInputStart=309871182646, AnimationStart=309871183205, PerformTraver
+== Davey: 0
 == NativeLink: 1
-   12-27 10:00:24.638  7316  7431 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 10:00:26.442  7703  7807 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-24 13:07:16.852  4181  4181 I PERFCHECK: w30c
-   12-24 13:07:51.453  4937  4937 I PERFCHECK: section: W. First launch and warm-up
-   12-24 13:08:21.792  5441  5441 I PERFCHECK: section: E1. The editor light: 25.12 Празник / Имен ден, 27.12 names, personal line, share, 22.12 Имен ден / Сезон, 01.01.2027, 02.05.2027, 06.05.2027, 17.12.2027
-   12-27 10:00:10.778  7286  7286 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-27 10:00:15.074  7304  7304 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-24 13:55:22.332  4282  4282 I PERFCHECK: w30c
+   12-24 13:56:00.030  5036  5036 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:56:30.132  5245  5245 I PERFCHECK: section: E1. The editor light: 25.12 Празник / Имен ден, 27.12 names, personal line, share, 22.12 Имен ден / Сезон, 01.01.2027, 02.05.2027, 06.05.2027, 17.12.2027
+   12-27 10:00:10.650  7679  7679 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 10:00:15.765  7694  7694 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

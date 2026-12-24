@@ -1,0 +1,17 @@
+app pids seen: ['7175']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 13:54:45.383  5029  5029 I PERFCHECK: w30c
+   12-24 13:55:21.742  6049  6049 I PERFCHECK: section: W. First launch and warm-up
+   12-24 13:55:46.370  6239  6239 I PERFCHECK: section: Q1. 25.12.2026 07:59 → the notice; the lock screen with a PIN
+   12-25 08:00:16.008  6561  6561 I PERFCHECK: section: Q1b. API 26: the editor opened from the notice — is the personal line focused / the keyboard up? run 1 screenshot
+   12-25 08:00:32.642  1636  4280 I ActivityManager: Killing 5814:org.chyavorec.app.dev/u0a79 (adj 700): stop org.chyavorec.app.dev
+   12-25 08:00:45.209  6850  6850 I PERFCHECK: section: Q2. 19.02.2027 quiet: no card button, no picture
+   02-19 08:00:13.205  1636  4280 I ActivityManager: Killing 6730:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   02-19 08:00:13.240  7154  7154 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   02-19 08:00:16.672  7167  7167 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
