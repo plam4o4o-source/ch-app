@@ -1,0 +1,19 @@
+app pids seen: ['6528']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=41 total=41
+   01-07 10:01:12.847  6528  6528 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+== Davey: 1
+   davey events=1 max=1061ms median=1061ms
+   01-07 10:01:12.910  6528  6536 I HWUI    : Davey! duration=1061ms; Flags=0, FrameTimelineVsyncId=15500, IntendedVsync=250674863454, Vsync=250824863448, InputEventId=0, HandleInputStart=250836192080, AnimationStart=250836192611, PerformTrave
+== NativeLink: 1
+   01-07 10:01:20.062  6528  6635 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-24 15:31:04.503  4231  4231 I PERFCHECK: w30c
+   12-24 15:31:42.918  4875  4875 I PERFCHECK: section: W. First launch and warm-up
+   12-24 15:32:16.236  5385  5385 I PERFCHECK: section: G1. 07.01.2027: the letter chips; Иван → Ваня changes the letter on the preview
+   01-07 10:00:22.332  5807  5807 I PERFCHECK: section: G2. The personal line „За баба Мария“ typed in full, no delete, no Back: in the preview, then shared
+   01-07 10:01:05.418  6505  6505 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   01-07 10:01:09.411  6519  6519 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

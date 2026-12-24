@@ -1,33 +1,5 @@
 # Check of wave 40 a3433eed (wave40/integ: greeting cards, the 8:00 notice) against release 1.2.58 (7cad1cec)
 
-## Results (runs 1–4, 24 Dec 2026)
-
-Runs: 1 = 51589736282 (all six parts), 2 = 51597538023 (w40q 26/35/36, w40p, w40e, w40d), 3 = 51603438950 (w40p), 4 = 51608762886 (w40p, trimmed). devDebug a3433eed; the clock was moved as root (`date` + TIME_SET); device time zone GMT. Nothing was sent anywhere.
-
-| check | API 26 | API 35 | API 36 |
-|---|---|---|---|
-| 25.12, clock 07:58/07:59 → posted (enqueue event) | 08:00:02.6 · 08:00:01.2 | 08:00:01.1 · 08:00:01.1 | 08:00:01.1 · 08:00:01.1 |
-| one post per day; the picture (BigPicture); „Изпрати честитка“ / „За празника“ | PASS | PASS | PASS |
-| after 8:00: app reopened + clock moved to 08:30 → no second post (posts for the day 1) | PASS | PASS | PASS |
-| 27.12 Стефановден: posted; „Изпрати честитка“ / „Всички имена“, picture with „С“ | 08:00:01.9 | 08:00:01.0 | 08:00:01.1 |
-| 01.01.2027: framework restart (stop/start) at 07:56 → still posted | 08:00:01.3 | 08:00:01.1 | 08:00:01.2 |
-| 19.02.2027 quiet: no card button, no picture, only „За деня“ (BigText) | 08:00:02.0 | 08:00:01.0 (Doze, IDLE since 07:55) | 08:00:01.0 (Doze, IDLE since 07:55) |
-| lock screen with a PIN: the notice shown | PASS | PASS | PASS |
-| „Изпрати честитка“ → the editor of that date | PASS | PASS | PASS |
-| next day (28.12 09:00) „Всички имена“ on the 27.12 notice → sheet of 27.12 | PASS | PASS | PASS |
-| dark (06.01.2027) / English (07.01.2027: „Today is St John’s Day“, „Send a card“, „All names“) | | PASS / PASS | |
-
-Settings › Известия (w40p_36x, run 4): the three switches (Празници on, Имени дни on, Само за моите хора off → on); Стефан („Имен ден: 27 декември · Стефановден“) and Лазар („24 април · Лазаровден“) added and listed („Моите хора (2 от 50)“); 22.12 (Анастасия, not in the list) silent; 27.12 at 08:00:01.1 „Имен ден има Стефан от твоя списък. Изпрати честитка от Яворец.“, vis=PRIVATE with a public version; lock screen with a PIN and „hide sensitive content“ — „Днес има имен ден“ only; with „show all“ — the full text. 26.12 with „Само за моите хора“ (run 2/3): the holiday without names.
-
-Editor (w40e_36x light, w40d_35 dark): 25.12 Празник / Имен ден; 27.12 the letter chips (Стефан, Стефка, Стефания, Стоян … — all „С“, so the letter cannot change on this day); 21.12.2026 Имен ден / Сезон („Светла зима!“) — the solstice is 21.12 in Sofia time, 22.12 has no choice (pure name day Анастасия); 01.01.2027 „2027“ behind the сурвачка; 02.05.2027 Великден; 06.05.2027 Гергьовден; 17.12.2027 „105“; „Сподели картичката“ → the system share sheet with the image; the shared file (JPEG 1080×1920) kept in shots/owner/shared/. Tap → share sheet: API 26 1.47 s and 1.78 s; API 35 2.1 s / 3.0 s; API 36 3.0 s (incl. the card render and the share sheet start; adb overhead ~0.1–0.3 s). Large font (1.5): the editor of 25.12. English: the editor of 27.12 (run 3: „A greeting from Yavorets“, „The letter on the card“, „Share the card“) and the day sheet.
-
-Crashes / ANR: 0 of the app in every part of every run. Others: system processes during the framework restart on API 26 (com.android.phone, gms, launcher…), ANRs of com.google.android.gms.persistent / com.google.android.as.
-
-Not proven: another letter by another name (25.12 Христо → Емил — the part was written but not run, the release did not wait for it); the personal line on the card and a share with it (harness: run 1 Back closed the sheet, run 2 the field was off screen); API 26 run 1 showed the editor from the notice with the keyboard up — not reproduced in run 2 (keyboard hidden, nothing focused).
-
-Harness faults (fixed): run 1 counted the earlier day's notice still in the shade as the next one (19.02 — now a new post is waited for); the emulator has no lock screen without a PIN; Settings item is „Избери известията“; the editor's catch-up at 10:00 made the dark/English notices on 27.12 / 01.01 already shown (moved to 06.01 / 07.01); hide_ime (ESC/Back) closed the sheet / left Settings; the queued deletes ate the first letters of the names (run 3).
-
-
 Emulator check of wave 40 (wave40/integ a3433eed): greeting cards („Честитки“) and the 8:00 notice „Празници и имени
 дни“. Only the devDebug build (org.chyavorec.app.dev, no FLAG_SECURE) is used. The device clock is moved as root
 (`settings put global auto_time 0`, `date`, TIME_SET), the editor is opened through the app's own non-exported link
@@ -41,12 +13,13 @@ only opens the system share sheet. Times in the logs are the device's (GMT).
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 51608762886 @ e1d0e2d). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 51613458423 @ 7357b51). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
 | w40d_35 | COMPLETE; part=w40d_35 target=google_apis api=35 gpu=swangle_indirect emulator-step=success |
 | w40e_36x | COMPLETE; part=w40e_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w40g_36x | COMPLETE; part=w40g_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w40n_26 | COMPLETE; part=w40n_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | w40n_35 | COMPLETE; part=w40n_35 target=google_apis api=35 gpu=swangle_indirect emulator-step=success |
 | w40n_36x | COMPLETE; part=w40n_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
@@ -57,7 +30,7 @@ debug/w30-check (runs in runs.txt, latest 51608762886 @ e1d0e2d). google_apis x8
 
 ```
 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest)
-devDebug 1.2.60 a3433ee (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002000, w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
+devDebug 1.2.60 f88281b (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002000, w39-devstamp.py (yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest)
 app-base.apk 5456252 bytes
 app-devstamp.apk 33405287 bytes
@@ -298,6 +271,93 @@ app pids seen: ['7703']
 == StrictMode: 0
 == Skipped: 0
 == Davey: 0
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
+```
+
+## w40g_36x
+
+```
+part w40g_36x; APK: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+base APK: 1.2.58 7cad1ce built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2001800; update manifest: the real one (releases/latest) size 5456252 bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: 1.2.60 a3433ee built prodRelease (minified), x86_64 added, applicationId org.chyavorec.app, throwaway key; versionCode 2002000; update manifest: the real one (releases/latest) size 6165788 bytes
+installed:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60 
+app locale: Locales for org.chyavorec.app for user 0 are [bg-BG]
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+installed the ЯВОРА demo build:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60-dev 
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3425 ms
+CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
+## G1. 07.01.2027: the letter chips; Иван → Ваня changes the letter on the preview
+CLOCK → 010710002027.00: device Thu Jan  7 10:00:02 UTC 2027
+EDITOR 2027-01-07: opened yes; kinds []; preview [content-desc="Преглед на картичката: Честит Ивановден!. Името Иван означава „Бог е милостив“. Бъдете здрави и обградени с верни приятели!. Днес именниците се къпят или ги пръскат с вода за здраве. Св. Йоан Кръстител се почита като покровител на кумството и побратимството. Празнуват Иван, Иванка, Ивайло, Йоан, Ваня, Жана и други"]
+LETTER chips: [Иван | all: Иван, Иванка, Ивайло, Йоан, Ваня]; preview [content-desc="Преглед на картичката: Честит Ивановден!. Името Иван означава „Бог е милостив“. Бъдете здрави и обградени с верни приятели!. Днес именниците се къпят или ги пръскат с вода за здраве. Св.]
+LETTER Ваня: selected [Ваня | all: Иван, Иванка, Ивайло, Йоан, Ваня]; preview changed 0.37 % of its pixels (box 149 489 931 1880)
+## G2. The personal line „За баба Мария“ (typed in full, no delete, no Back): in the preview, then shared
+IME now: org.pc.helper/.Ime
+LINE: field OK [За баба Мария]; in the preview description YES; [content-desc="Преглед на картичката: Честит Ивановден!. За баба Мария. Името Иван означава „Бог е милостив“. Бъдете здрави и обградени с верни приятели!. Днес именниците се къпят или ги пръскат с вода за здраве. Св. Йоан Кръстител се почита като покровител на ]
+SHARE g-07-01-line: system sheet after 3154 ms (tap → sheet in front, incl. the card render; adb overhead ~0.1–0.3 s); front com.android.intentresolver/com.android.intentresolver.ChooserActivityLauncher; [text="Sharing image" text="Честит Ивановден!&#10;За баба Мария&#10;Името Иван означава „Бог е милостив“. Бъдете здрави и обградени с верни приятели!&#10;Имен ден: Иван, Иванка, Ивайло, Йоан, Ваня, Жан]
+SHARED FILE g-07-01-line: cache/share/chyavorec-greeting-nameday-1799316054316.jpg, 297187 bytes
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w40g_36x (API 36, 1.2.60): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
+W30C w40g_36x app FATAL blocks: 0; ANR of the app: 0
+12-24 15:30:37.942   657  3155 E ActivityManager: ANR in com.google.android.as
+12-24 15:30:37.942   657  3155 E ActivityManager: PID: 1666
+12-24 15:30:37.942   657  3155 E ActivityManager: Reason: No response to onStartJob
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60 (2002000) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1763 мс, последен 1763 мс | Пълно показване: медиана 1763 мс, последно 1763 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60 (2002000)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1763 мс, последен 1763 мс" text="Пълно показване: медиана 1763 мс, последно 1763 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['4488', '6528']): 140 in 28 groups
+      40  W/Codec2Client: query -- param skipped: index = #.
+      26  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      14  W/HWUI: Image decoding logging dropped!
+      10  E/MediaCodec: Media Quality Service not found.
+      10  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       6  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.data.repository.LoginThrottle.restore(kotlin.coroutines.Continu
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#a#e#-#b#-#f#-bd#f-a#f#d#bf#, generation=#)
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.update.AppUpdater.check(boolean, kotlin.coroutines.Continua
+       1  W/yavorec.app.dev: Verification of org.jsoup.nodes.Attributes org.jsoup.parser.Parser.parseAttributes(java.lang.String) took #.#m
+       1  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#a#-#e#e-#c#-b#e-cc#ce#f, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@e#e#
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6528']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 1
+   skipped-frames events=1 max=41 total=41
+== Davey: 1
+   davey events=1 max=1061ms median=1061ms
 == NativeLink: 1
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
