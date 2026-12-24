@@ -1,38 +1,33 @@
-APP W/E lines (pids ['4115', '7690', '8207']): 220 in 37 groups
-      59  W/Codec2Client: query -- param skipped: index = #.
-      43  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      19  W/HWUI: Image decoding logging dropped!
-      15  E/MediaCodec: Media Quality Service not found.
-      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      11  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-       9  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-       4  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       3  W/HWUI: Unknown dataspace #
-       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
-       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=fc#a#-#b#-#ca-a#ba-#e#d#df#, generation=#)
-       2  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/yavorec.app.dev: Verification of kotlinx.coroutines.flow.Flow kotlinx.coroutines.flow.FlowKt__BuildersKt.asFlow(kotlin.jvm.func
-       1  W/yavorec.app.dev: Verification of kotlin.Unit org.chyavorec.app.ui.screens.home.HomeScreenKt.HomeScreen$lambda$#$#$#$#(androidx.
-       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.components.LivingShevitsaKt.ProvidePowerSaveMode(kotlin.jvm.function
-       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.notifications.LoanReminderScheduler.schedule(java.util.List, org.chyavo
-       1  W/yavorec.app.dev: Verification of kotlin.Unit androidx.room.RoomRawQuery.bindingFunction$lambda$#(kotlin.jvm.functions.Function#
-       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TreeBuilder.<init>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
-       1  W/yavorec.app.dev: Verification of void kotlinx.coroutines.AwaitAll$DisposeHandlersOnCancel.disposeAll() took #.#ms (#.# bytecode
-       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.datastore.preferences.core.PreferenceDataStore.updateData(kotlin.jvm
-       1  W/yavorec.app.dev: Verification of java.lang.Object kotlin.collections.builders.ListBuilder.writeReplace() took #.#ms (#.# byteco
-       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.data.local.AppSettings.<init>(boolean, org.chyavorec.app.ui.theme.Theme
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#ae#d-#a-#d#-#-de#f#ec, generation=#)
-       1  W/yavorec.app.dev: Verification of android.graphics.Paint$Cap com.airbnb.lottie.model.content.ShapeStroke$LineCapType.toPaintCap(
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.app.Dialog$$ExternalSyntheticLambda#@#fdc#b
+APP W/E lines (pids ['4233', '7355']): 108 in 32 groups
+      24  W/Codec2Client: query -- param skipped: index = #.
+      18  W/ColorUtils: expected specified color aspects (#:#:#:#)
+       9  W/HWUI: Image decoding logging dropped!
+       6  E/MediaCodec: Media Quality Service not found.
+       6  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       6  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of android.graphics.Typeface androidx.core.graphics.TypefaceCompatBaseImpl.createFromFontInfo(and
+       1  W/yavorec.app.dev: Verification of androidx.graphics.shapes.MeasuredPolygon androidx.graphics.shapes.MeasuredPolygon.cutAndShift(
+       1  W/yavorec.app.dev: Verification of kotlin.sequences.Sequence kotlin.sequences.SequencesKt___SequencesKt.minus(kotlin.sequences.Se
+       1  W/yavorec.app.dev: Verification of androidx.work.WorkContinuation androidx.work.WorkManager.beginUniqueWork(java.lang.String, and
+       1  W/yavorec.app.dev: Verification of kotlin.Unit org.chyavorec.app.ui.screens.home.HomeScreenKt.HeroCarousel_oilTxCY$lambda$#$#$#$#
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.datastore.preferences.PreferencesProto$StringSet.dynamicMethod(andro
+       1  W/yavorec.app.dev: Verification of java.lang.AutoCloseable kotlin.jdk#.AutoCloseableKt.AutoCloseable(kotlin.jvm.functions.Functio
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=dba#bd-#-#-adf#-e#be#d#a#, generation=#)
+       1  W/yavorec.app.dev: Verification of java.lang.String org.jsoup.parser.Parser.unescape(java.lang.String, boolean) took #.#ms (#.# b
+       1  W/yavorec.app.dev: Verification of void org.jsoup.nodes.Document.<init>(java.lang.String, java.lang.String, org.jsoup.parser.Pars
+       1  W/yavorec.app.dev: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
        1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
        1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#e#ec#-#e#c-#d#-#ca#-#cc#c#e#, generation=#)
-       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=up#@#dcd#
-       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-#d#-#bc-ad#b-ec#b#ec#b, generation=#)
        1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)

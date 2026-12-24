@@ -1,15 +1,16 @@
 CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
 CLOCK → 122110002026.00: device Mon Dec 21 10:00:02 UTC 2026
-SWITCHES: Празници checked=true selected=false bounds=[0,1284][1080,1473]; Имени дни checked=true selected=false bounds=[0,1473][1080,1662]; Само за моите хора checked=false selected=false bounds=[0,1662][1080,1903]
+SWITCHES: Празници checked=true selected=false bounds=[0,1367][1080,1556]; Имени дни checked=true selected=false bounds=[0,1556][1080,1745]; Само за моите хора checked=false selected=false bounds=[0,1745][1080,1986]
 ONLY MINE on: [text="Моите хора (0 от 50)" text="Добави поне едно име — докато списъкът е празен, известия за имени дни няма." text="Име" ]
-PERSON Стефан typed: field []; []; IME mInputShown=true
-PERSON Лазар typed: field []; []; IME mInputShown=true
+PERSON Стефан typed: OK — field [Стефан]; hint [text="Имен ден: 27 декември · Стефановден"]
+PERSON Стефан after „Добави“: listed yes; title [text="Моите хора (1 от 50)"]
+PERSON Лазар typed: OK — field [Лазар]; hint [text="Имен ден: 24 април · Лазаровден"]
+PERSON Лазар after „Добави“: listed yes; title [text="Моите хора (2 от 50)"]
+PEOPLE: []
 CLOCK → 122207592026.00: device Tue Dec 22 07:59:02 UTC 2026
 SILENT 22.12: posts 0 → 0 (must stay); device 08:01:33; shown now 0
-CLOCK → 122607592026.00: device Sat Dec 26 07:59:02 UTC 2026
-NOTICE 26.12: APPEARED at device 08:00:02 (after 59 s of waiting); posts so far 1; enqueue event [12-26 08:00:01.127]
-NOTICE 26.12 detail: title=[Днес е вторият ден на Коледа] text=[Честито Рождество Христово! Изпрати на близките си честитка от Яворец.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M58.993S when=2026-12-26 08:00:01 (runner TZ) records=1
 CLOCK → 122707592026.00: device Sun Dec 27 07:59:02 UTC 2026
-NOTICE 27.12: NOT posted within 300 s (device 08:04:11)
-CLOCK → 122710002026.00: device Sun Dec 27 10:00:02 UTC 2026
-EDITOR EN 27.12: [text="A greeting from Yavorets" text="The letter on the card" text="Share the card" ]; preview [content-desc="Card preview: Happy St Stephen’s Day!. The name Stefan comes from the Greek word for “wreath”. Wear it with health and joy!. The First Martyr and Archdeacon Stephen — the third day of Christmas. Celebrating: Stefan, Stefka, Stefania, Stoyan, Stoyanka, Stanislav and others"]
+NOTICE 27.12: APPEARED at device 08:00:02 (after 60 s of waiting); posts so far 1; enqueue event [12-27 08:00:01.110]
+NOTICE 27.12 detail: title=[Днес е Стефановден] text=[Имен ден има Стефан от твоя списък. Изпрати честитка от Яворец.] bigText=[-] actions=['Изпрати честитка', 'Всички имена'] picture=YES template=BigPictureStyle channel=holidays vis=PRIVATE publicVersion=yes timeout=PT15H59M58.992S when=2026-12-27 08:00:01 (runner TZ) records=1
+LOCK owner/notice-settings/p06-27-12-lock-pin-hide-sensitive: keyguard KeyguardShowing=true; [text="Днес има имен ден" text="•" text="now" content-desc="Alerted" content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, three bars." content-desc="Battery charging, 100 percent." text="100%" text="8:00" content-desc="8:00" text="Sun, Dec 27" ]
+LOCK owner/notice-settings/p07-27-12-lock-pin-show-all: keyguard KeyguardShowing=true; [text="Днес е Стефановден" text="•" text="now" text="Имен ден има Стефан от твоя списък. Изпрати честитка от Яворец." content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, three bars." content-desc="Battery charging, 100 percent." text="100%" text="8:00" content-desc="8:00" text="Sun, Dec 27" ]

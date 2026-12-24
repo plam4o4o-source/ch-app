@@ -13,82 +13,75 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 installed the ЯВОРА demo build:  versionCode=2002000 minSdk=26 targetSdk=37  versionName=1.2.60-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 6695 ms
+first-install catalogue results after 8479 ms
 CHANNEL holidays: NotificationChannel{mId='holidays', mName=Празници и имени дни, mDescription=hasDescription , mImportance=3, mBypassDnd=false, mLockscreenVisibility=-1000, mSound=content://settings/system/notification_sound, mLights=fal
 CLOCK → 122110002026.00: device Mon Dec 21 10:00:02 UTC 2026
 ## P1. Settings › Известия: the three switches; „Само за моите хора“ on; Стефан and Лазар added
-SWITCHES: Празници checked=true selected=false bounds=[0,1284][1080,1473]; Имени дни checked=true selected=false bounds=[0,1473][1080,1662]; Само за моите хора checked=false selected=false bounds=[0,1662][1080,1903]
+SWITCHES: Празници checked=true selected=false bounds=[0,1367][1080,1556]; Имени дни checked=true selected=false bounds=[0,1556][1080,1745]; Само за моите хора checked=false selected=false bounds=[0,1745][1080,1986]
 ONLY MINE on: [text="Моите хора (0 от 50)" text="Добави поне едно име — докато списъкът е празен, известия за имени дни няма." text="Име" ]
 IME now: org.pc.helper/.Ime
-PERSON Стефан typed: field []; []; IME mInputShown=true
-PERSON Лазар typed: field []; []; IME mInputShown=true
+PERSON Стефан typed: OK — field [Стефан]; hint [text="Имен ден: 27 декември · Стефановден"]
+PERSON Стефан after „Добави“: listed yes; title [text="Моите хора (1 от 50)"]
+PERSON Лазар typed: OK — field [Лазар]; hint [text="Имен ден: 24 април · Лазаровден"]
+PERSON Лазар after „Добави“: listed yes; title [text="Моите хора (2 от 50)"]
+PEOPLE: []
 ## P1b. 22.12.2026: a pure name day of names not in the list (Анастасия …) — must stay silent
 CLOCK → 122207592026.00: device Tue Dec 22 07:59:02 UTC 2026
 SILENT 22.12: posts 0 → 0 (must stay); device 08:01:33; shown now 0
-## P2. 26.12.2026 with „Само за моите хора“: the notice without names
-CLOCK → 122607592026.00: device Sat Dec 26 07:59:02 UTC 2026
-NOTICE 26.12: APPEARED at device 08:00:02 (after 59 s of waiting); posts so far 1; enqueue event [12-26 08:00:01.127]
-NOTICE 26.12 detail: title=[Днес е вторият ден на Коледа] text=[Честито Рождество Христово! Изпрати на близките си честитка от Яворец.] bigText=[-] actions=['Изпрати честитка', 'За празника'] picture=YES template=BigPictureStyle channel=holidays vis=PUBLIC publicVersion=no timeout=PT15H59M58.993S when=2026-12-26 08:00:01 (runner TZ) records=1
-## P3. 27.12.2026: „от твоя списък“; the lock screen hides the names
+## P3. 27.12.2026: „от твоя списък“; the lock screen with a PIN hides the names
 CLOCK → 122707592026.00: device Sun Dec 27 07:59:02 UTC 2026
-NOTICE 27.12: NOT posted within 300 s (device 08:04:11)
-ALARM 27.12-missing: RTC_WAKEUP #39: Alarm{6bc9b61 type 0 origWhen 1798786801000 whenElapsed 429005034 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=RTC_WAKEUP origWhen=2027-01-01 07:00:01.000 window=+1h0m0s0ms repeatInterval=0 count=0 flags=0x20 RTC_WAKEUP #40: Alarm{ad63f74 type 0 origWhen 1798789801000 whenElapsed 432005033 org.chyavorec.app.dev} tag=*walarm*:org.chyavorec.app.action.DAY_NOTICE type=RTC_WAKEUP origWhen=2027-01-01 07:50:01.000 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0 +988ms 4 wakes 4 alarms, last -5m24s940ms: *walarm*:org.chyavorec.app.action.DAY_NOTICE  
-## P4. English: the editor of 27.12 (run 2: the shot caught the splash of the cold start)
-CLOCK → 122710002026.00: device Sun Dec 27 10:00:02 UTC 2026
-EDITOR EN 27.12: [text="A greeting from Yavorets" text="The letter on the card" text="Share the card" ]; preview [content-desc="Card preview: Happy St Stephen’s Day!. The name Stefan comes from the Greek word for “wreath”. Wear it with health and joy!. The First Martyr and Archdeacon Stephen — the third day of Christmas. Celebrating: Stefan, Stefka, Stefania, Stoyan, Stoyanka, Stanislav and others"]
+NOTICE 27.12: APPEARED at device 08:00:02 (after 60 s of waiting); posts so far 1; enqueue event [12-27 08:00:01.110]
+NOTICE 27.12 detail: title=[Днес е Стефановден] text=[Имен ден има Стефан от твоя списък. Изпрати честитка от Яворец.] bigText=[-] actions=['Изпрати честитка', 'Всички имена'] picture=YES template=BigPictureStyle channel=holidays vis=PRIVATE publicVersion=yes timeout=PT15H59M58.992S when=2026-12-27 08:00:01 (runner TZ) records=1
+LOCK owner/notice-settings/p06-27-12-lock-pin-hide-sensitive: keyguard KeyguardShowing=true; [text="Днес има имен ден" text="•" text="now" content-desc="Alerted" content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, three bars." content-desc="Battery charging, 100 percent." text="100%" text="8:00" content-desc="8:00" text="Sun, Dec 27" ]
+LOCK owner/notice-settings/p07-27-12-lock-pin-show-all: keyguard KeyguardShowing=true; [text="Днес е Стефановден" text="•" text="now" text="Имен ден има Стефан от твоя списък. Изпрати честитка от Яворец." content-desc="Expand" content-desc="Lock screen" text="T-Mobile" content-desc="Wifi signal full." content-desc="T-Mobile, three bars." content-desc="Battery charging, 100 percent." text="100%" text="8:00" content-desc="8:00" text="Sun, Dec 27" ]
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
-W30C w40p_36x (API 36, 1.2.60): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
+W30C w40p_36x (API 36, 1.2.60): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w40p_36x app FATAL blocks: 0; ANR of the app: 0
-12-24 14:30:50.866   654  2416 E ActivityManager: ANR in com.google.android.gms.persistent
-12-24 14:30:50.866   654  2416 E ActivityManager: PID: 1347
-12-24 14:30:50.866   654  2416 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.DOMAINS_NEED_VERIFICATION flg=0x10000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedRecei
-contact sheets: 3 in sheets/
+contact sheets: 2 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60 (2002000) | Профил: чака | Студен старт · 1 | Първи кадър: медиана 1919 мс, последен 1919 мс | Пълно показване: медиана 1919 мс, последно 1919 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60 (2002000)" text="Профил: чака" text="Студен старт · 1" text="Първи кадър: медиана 1919 мс, последен 1919 мс" text="Пълно показване: медиана 1919 мс, последно 1919 мс" text="Няма записани грешки." content-desc="Назад"
-APP W/E lines (pids ['4115', '7690', '8207']): 220 in 37 groups
-      59  W/Codec2Client: query -- param skipped: index = #.
-      43  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      19  W/HWUI: Image decoding logging dropped!
-      15  E/MediaCodec: Media Quality Service not found.
-      15  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      11  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-       9  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
-       4  E/g.chyavorec.app: Failed to query component interface for required system resources: #
-       3  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       3  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       3  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       3  W/HWUI: Unknown dataspace #
-       2  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
-       2  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=fc#a#-#b#-#ca-a#ba-#e#d#df#, generation=#)
-       2  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       1  W/yavorec.app.dev: Verification of kotlinx.coroutines.flow.Flow kotlinx.coroutines.flow.FlowKt__BuildersKt.asFlow(kotlin.jvm.func
-       1  W/yavorec.app.dev: Verification of kotlin.Unit org.chyavorec.app.ui.screens.home.HomeScreenKt.HomeScreen$lambda$#$#$#$#(androidx.
-       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.components.LivingShevitsaKt.ProvidePowerSaveMode(kotlin.jvm.function
-       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.notifications.LoanReminderScheduler.schedule(java.util.List, org.chyavo
-       1  W/yavorec.app.dev: Verification of kotlin.Unit androidx.room.RoomRawQuery.bindingFunction$lambda$#(kotlin.jvm.functions.Function#
-       1  W/yavorec.app.dev: Verification of void org.jsoup.parser.TreeBuilder.<init>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
-       1  W/yavorec.app.dev: Verification of void kotlinx.coroutines.AwaitAll$DisposeHandlersOnCancel.disposeAll() took #.#ms (#.# bytecode
-       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.datastore.preferences.core.PreferenceDataStore.updateData(kotlin.jvm
-       1  W/yavorec.app.dev: Verification of java.lang.Object kotlin.collections.builders.ListBuilder.writeReplace() took #.#ms (#.# byteco
-       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.data.local.AppSettings.<init>(boolean, org.chyavorec.app.ui.theme.Theme
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#ae#d-#a-#d#-#-de#f#ec, generation=#)
-       1  W/yavorec.app.dev: Verification of android.graphics.Paint$Cap com.airbnb.lottie.model.content.ShapeStroke$LineCapType.toPaintCap(
-contact sheets: 4 in sheets/
+WARN: tab bar not reached
+WARN: Settings not found
+APP W/E lines (pids ['4233', '7355']): 108 in 32 groups
+      24  W/Codec2Client: query -- param skipped: index = #.
+      18  W/ColorUtils: expected specified color aspects (#:#:#:#)
+       9  W/HWUI: Image decoding logging dropped!
+       6  E/MediaCodec: Media Quality Service not found.
+       6  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       6  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of android.graphics.Typeface androidx.core.graphics.TypefaceCompatBaseImpl.createFromFontInfo(and
+       1  W/yavorec.app.dev: Verification of androidx.graphics.shapes.MeasuredPolygon androidx.graphics.shapes.MeasuredPolygon.cutAndShift(
+       1  W/yavorec.app.dev: Verification of kotlin.sequences.Sequence kotlin.sequences.SequencesKt___SequencesKt.minus(kotlin.sequences.Se
+       1  W/yavorec.app.dev: Verification of androidx.work.WorkContinuation androidx.work.WorkManager.beginUniqueWork(java.lang.String, and
+       1  W/yavorec.app.dev: Verification of kotlin.Unit org.chyavorec.app.ui.screens.home.HomeScreenKt.HeroCarousel_oilTxCY$lambda$#$#$#$#
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.datastore.preferences.PreferencesProto$StringSet.dynamicMethod(andro
+       1  W/yavorec.app.dev: Verification of java.lang.AutoCloseable kotlin.jdk#.AutoCloseableKt.AutoCloseable(kotlin.jvm.functions.Functio
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=dba#bd-#-#-adf#-e#be#d#a#, generation=#)
+       1  W/yavorec.app.dev: Verification of java.lang.String org.jsoup.parser.Parser.unescape(java.lang.String, boolean) took #.#ms (#.# b
+       1  W/yavorec.app.dev: Verification of void org.jsoup.nodes.Document.<init>(java.lang.String, java.lang.String, org.jsoup.parser.Pars
+       1  W/yavorec.app.dev: Long monitor contention with owner binder:#_# (#) at boolean android.os.MessageQueue.enqueueMessageLegacy(andr
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+contact sheets: 3 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['8207']
+app pids seen: ['7355']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 1
-   skipped-frames events=1 max=37 total=37
-== Davey: 2
-   davey events=2 max=1138ms median=999ms
-== NativeLink: 1
+== Skipped: 3
+   skipped-frames events=3 max=33 total=96
+== Davey: 0
+== NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
+CRASHES: 0 block(s)  → crashes.txt
