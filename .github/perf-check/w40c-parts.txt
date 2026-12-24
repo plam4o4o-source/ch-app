@@ -13,4 +13,7 @@
 # run 3 (51603438950): w40p_36x — the names were cut by the queued deletes („фан“, „ар“)
 # run 4: only w40p, trimmed — names typed without deletes and checked (hint „Имен ден“), listed; 22.12 silent; 27.12 with
 # Стефан; lock screen with a PIN and hidden content
-w40p_36x
+# run 4 (51608762886): w40p_36x
+# run 5 (main f88281be): only w40g — another letter by another name on 07.01.2027 (Иван → Ваня; 25.12 has no letter) and the
+# personal line „За баба Мария“ on the shared card
+w40g_36x

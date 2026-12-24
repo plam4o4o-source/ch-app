@@ -2,7 +2,7 @@
 # („Честитки“) and the 8:00 notice for holidays and name days (wave40/integ a3433eed). devDebug build only (no FLAG_SECURE;
 # ЯВОРА still answered inside the app by w39-devstamp.py). The device clock is moved with `date` as root (auto_time 0)
 # and TIME_SET; nothing is sent anywhere, no sign-in, no form, no e-mail.
-W40C_PARTS=" w40n_26 w40n_35 w40n_36x w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35 w40f_36x "
+W40C_PARTS=" w40n_26 w40n_35 w40n_36x w40q_26 w40q_35 w40q_36x w40p_36x w40e_36x w40d_35 w40f_36x w40g_36x "
 W20_PARTS="$W20_PARTS $W40C_PARTS"
 W40=$H_/w40c.py
 NID=530
@@ -91,7 +91,8 @@ eshare() {  # $1 — label: „Сподели картичката“ → the sy
   shot ${2:-y40/$CFG40/share-$1} >/dev/null
   f=$(a "run-as $PKG ls -t cache/share" 2>/dev/null | tr -d '\r' | head -1)
   if [ -n "$f" ]; then mkdir -p $OUT/shots/owner/shared; timeout 30 adb exec-out run-as $PKG cat "cache/share/$f" > "$OUT/shots/owner/shared/$1.png" 2>/dev/null
-    log "SHARED FILE $1: cache/share/$f, $(stat -c %s "$OUT/shots/owner/shared/$1.png") bytes, $(python3 $W40 pngsize "$OUT/shots/owner/shared/$1.png")"
+    log "SHARED FILE $1: cache/share/$f, $(stat -c %s "$OUT/shots/owner/shared/$1.png") bytes"
+    mkdir -p $OUT/shared; cp "$OUT/shots/owner/shared/$1.png" "$OUT/shared/$1-original.${f##*.}"
   else log "SHARED FILE $1: none in cache/share"; fi
   back 1.5; dump; has 'Честитка от Яворец|Greetings from Yavorets' && back 1.5
 }
@@ -303,6 +304,34 @@ part_w40f() {  # run 3: the letter (25.12 Христо → Емил), the person
   grep -E '^CLOCK|^EDITOR|^SHARE|^SHARED' $SUM | cut -c1-700 > $OUT/w40-summary.txt
   w30_end
 }
+part_w40g() {  # run 5: another letter by another name (07.01.2027 Ивановден: Иван → Ваня, the card with the letter) and the
+  # personal line „За баба Мария“ on the shared card (25.12 has the star drawing without a letter and no name chips)
+  local o=owner/greet-letter p i t
+  helper_install; mark w30c; ime_init
+  CFG40=light
+  [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
+  einstall
+  sec "G1. 07.01.2027: the letter chips; Иван → Ваня changes the letter on the preview"
+  eopen 2027-01-07; sleep 2; dump; shot $o/g01-07-01-ivan >/dev/null
+  log "LETTER chips: [$(python3 $W40 chipsel $OUT/ui.xml)]; preview [$(grep -oE 'content-desc="Преглед на картичката[^"]*"' $OUT/ui.xml | head -1 | cut -c1-200)]"
+  p=$(echip 'Ваня')
+  if [ -n "$p" ]; then a input tap $p; sleep 3; dump; shot $o/g02-07-01-vanya >/dev/null
+    log "LETTER Ваня: selected [$(python3 $W40 chipsel $OUT/ui.xml)]; preview changed $(python3 $W40 pdiff $OUT/shots/$o/g01-07-01-ivan.png $OUT/shots/$o/g02-07-01-vanya.png "$(python3 $W40 bounds $OUT/ui.xml 'Преглед на картичката' box)") % of its pixels (box $(python3 $W40 bounds $OUT/ui.xml 'Преглед на картичката' box))"
+  else log "LETTER Ваня: FAIL — chip not found"; fi
+  sec "G2. The personal line „За баба Мария“ (typed in full, no delete, no Back): in the preview, then shared"
+  ime_use pc; bring_any 'Лично за' 3 >/dev/null; dump; p=$(python3 $W39 field $OUT/ui.xml)
+  if [ -n "$p" ]; then set -- $p; a input tap $(( ($1 + $3) / 2 )) $(( ($2 + $4) / 2 )); sleep 1.5; ime_type "За баба Мария" 80
+    for i in $(seq 1 15); do sleep 1; dump; has 'text="За баба Мария"' && break; done
+    t=$(grep -oE 'content-desc="Преглед на картичката[^"]*"' $OUT/ui.xml | head -1)
+    log "LINE: field $(has 'text="За баба Мария"' && echo 'OK [За баба Мария]' || echo "FAIL [$(grep -oE 'class="android.widget.EditText"[^>]*' $OUT/ui.xml | grep -oE 'text="[^"]*"' | head -1)]"); in the preview description $(echo "$t" | grep -q 'За баба Мария' && echo YES || echo NO); [$(echo "$t" | cut -c1-260)]"
+    shot $o/g03-07-01-line-field >/dev/null
+    top38 >/dev/null 2>&1; sleep 1; shot $o/g04-07-01-line-preview >/dev/null
+    eshare g-07-01-line $o/g05-share-sheet
+  else log "LINE: FAIL — no field"; fi
+  a am force-stop $PKG; use_pkg org.chyavorec.app
+  grep -E '^CLOCK|^EDITOR|^LETTER|^LINE|^SHARE|^SHARED' $SUM | cut -c1-700 > $OUT/w40-summary.txt
+  w30_end
+}
 part_w40c_all() {
   case "$W40C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-ref.txt 2>/dev/null)
@@ -312,6 +341,7 @@ part_w40c_all() {
     w40p*) part_w40p;;
     w40e*|w40d*) part_w40e;;
     w40f*) part_w40f;;
+    w40g*) part_w40g;;
   esac
   return 0
 }
