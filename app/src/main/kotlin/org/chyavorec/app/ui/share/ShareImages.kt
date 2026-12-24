@@ -95,7 +95,7 @@ object ShareFiles {
     fun dir(context: Context): File = File(context.cacheDir, DIR)
 
     /**
-     * Записва [bitmap]: картата със снимка ([photo]) — като JPEG (PNG на снимка е няколко MB),
+     * Записва [bitmap]: картата със снимка или рисунка ([photo]) — като JPEG (PNG на снимка е няколко MB),
      * плоската (слайдовете, събитие без снимка) — като PNG (ясни ръбове, малък файл). Преди това маха старите.
      */
     fun write(context: Context, bitmap: Bitmap, name: String, photo: Boolean = false, nowMs: Long = System.currentTimeMillis()): File {
@@ -243,9 +243,22 @@ fun rememberShareImageState(): ShareImageState = remember { ShareImageState() }
 fun ShareImageHost(state: ShareImageState, onRendered: ((Bitmap, ShareImageRequest) -> Unit)? = null) {
     val request = state.pending ?: return
     val context = LocalContext.current
-    // Снимката — преди картата: картата се рисува веднъж, вече със снимката (или без нея).
+    // Снимката (рисунката на честитката) — преди картата: картата се рисува веднъж, вече с нея (или без снимка).
     var photo by remember(request) { mutableStateOf<Loaded?>(null) }
-    LaunchedEffect(request) { photo = Loaded(loadSharePhoto(context, request.card.photoUrl)) }
+    LaunchedEffect(request) {
+        val card = request.card
+        if (card is ShareCard.Greeting) {
+            val picture = GreetingArtRenderer.load(context, card.art, card.format.widthPx)
+            if (picture != null) {
+                photo = Loaded(null, picture)
+            } else {
+                Toast.makeText(context, R.string.share_image_memory, Toast.LENGTH_LONG).show()
+                state.pending = null
+            }
+        } else {
+            photo = Loaded(loadSharePhoto(context, card.photoUrl))
+        }
+    }
     val loaded = photo ?: return
     val format = request.card.format
     val layer = rememberGraphicsLayer()
@@ -265,7 +278,7 @@ fun ShareImageHost(state: ShareImageState, onRendered: ((Bitmap, ShareImageReque
             },
     ) {
         CompositionLocalProvider(LocalDensity provides Density(ShareFormat.DENSITY, 1f), LocalLayoutDirection provides LayoutDirection.Ltr) {
-            ShareCardContent(request.card, loaded.image)
+            ShareCardContent(request.card, loaded.image, loaded.picture)
         }
     }
     LaunchedEffect(request, loaded) {
@@ -280,7 +293,7 @@ fun ShareImageHost(state: ShareImageState, onRendered: ((Bitmap, ShareImageReque
                 onRendered != null -> onRendered(bitmap, request)
                 else -> {
                     val file = withContext(Dispatchers.IO) {
-                        ShareFiles.write(context, bitmap, request.card.fileName, photo = loaded.image != null).also { bitmap.recycle() }
+                        ShareFiles.write(context, bitmap, request.card.fileName, photo = loaded.image != null || loaded.picture != null).also { bitmap.recycle() }
                     }
                     val uri = ShareFiles.uri(context, file)
                     context.startActivity(
@@ -303,5 +316,5 @@ fun ShareImageHost(state: ShareImageState, onRendered: ((Bitmap, ShareImageReque
     }
 }
 
-/** Заредената (или липсващата) снимка — различно от „още се зарежда“. */
-private class Loaded(val image: ImageBitmap?)
+/** Заредената (или липсващата) снимка и рисунката на честитката — различно от „още се зарежда“. */
+private class Loaded(val image: ImageBitmap?, val picture: GreetingPicture? = null)

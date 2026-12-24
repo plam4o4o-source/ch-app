@@ -2,15 +2,15 @@ package org.chyavorec.domain.occasion
 
 /**
  * „Честитка от Яворец“: за кои поводи има картичка и какво може да е личният ред върху нея.
- * Текстовете (заглавие и пожелание) са в приложението по [Occasion.id]; тук е чистата логика.
+ * Текстовете са в [CardTexts]; тук е чистата логика.
  */
 object GreetingCards {
     /** Най-много знаци в личния ред („За баба Мария“). */
     const val MAX_LINE = 60
 
     /**
-     * Поводите с готови текстове за картичка (виж `greeting_*` в приложението; за имен ден —
-     * `nameday_*` с имената). Паметните дни (Левски, Ботев) и Разпети петък нямат: честитка в
+     * Поводите с готови текстове за картичка ([CardTexts], а докато няма запис — `greeting_*` в
+     * приложението; за имен ден — `nameday_*` с имената). Паметните дни (Левски, Ботев) и Разпети петък нямат: честитка в
      * такъв ден е неуместна.
      */
     val IDS: Set<String> = setOf(
@@ -59,13 +59,34 @@ object GreetingCards {
     }
 
     /**
-     * Колко голям да е личният ред според дължината му (картата е с постоянен размер):
-     * кратък — едър, дълъг — по-дребен, за да се събира на два реда.
+     * Може ли денят да се честити и като имен ден: веселият повод [o] носи имена. Чистият имен ден
+     * ([HolidayCalendar.NAMEDAY_ID]) — само така; празник с имен ден — по избор.
      */
-    fun lineSizeSp(line: String): Float = when {
-        line.length <= 18 -> 30f
-        line.length <= 32 -> 25f
-        line.length <= 46 -> 21f
-        else -> 18f
+    fun nameDay(o: Occasion): NameDay? = o.nameDay?.takeIf { o.mood != OccasionMood.QUIET }
+
+    /** Най-много знаци на заглавие в един ред на картичката (Cormorant 50 px на 456 px). */
+    private const val ONE_LINE = 17
+    private const val TWO_LINES = 26
+
+    /**
+     * Заглавието, разделено на редове: краткото — на един; иначе на два — след запетаята („Сурва, /
+     * весела година!“) или възможно най-равни („Честито Рождество / Христово!“), без предлог в края
+     * на реда. Даденият нов ред се пази, а много дългото (празник от сайта) се пренася само.
+     */
+    fun titleLines(title: String): String {
+        if ('\n' in title || title.length <= ONE_LINE) return title
+        val comma = title.indexOf(", ")
+        if (comma > 0 && comma < TWO_LINES && title.length - comma - 2 <= TWO_LINES) return title.replaceRange(comma + 1, comma + 2, "\n")
+        val words = title.split(' ')
+        val best = (1 until words.size).minByOrNull { i ->
+            val first = words.take(i)
+            val short = first.last().length <= 2 && first.last().all { it.isLetter() }
+            maxOf(first.joinToString(" ").length, words.drop(i).joinToString(" ").length) + if (short) 5 else 0
+        } ?: return title
+        val lines = listOf(words.take(best).joinToString(" "), words.drop(best).joinToString(" "))
+        return if (lines.all { it.length <= TWO_LINES }) lines.joinToString("\n") else title
     }
+
+    /** Буквата в картичката на имен ден: първата на името („Йордан“ → „Й“). */
+    fun initial(name: String): String = name.firstOrNull { it.isLetter() }?.uppercase().orEmpty()
 }

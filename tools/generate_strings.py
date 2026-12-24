@@ -59,7 +59,6 @@ _W21 = {
 "greeting_line_placeholder": ("Например: За баба Мария", "For example: For Grandma Maria"),
 "greeting_line_support": ("Букви, цифри и обичайна пунктуация", "Letters, digits and ordinary punctuation"),
 "greeting_share": ("Сподели картичката", "Share the card"),
-"greeting_card_label": ("Честитка", "Greeting"),
 "greeting_preview_cd": ("Преглед на картичката: %1$s. %2$s", "Card preview: %1$s. %2$s"),
 "greeting_title_spring": ("Честита пролет!", "Happy spring!"),
 "greeting_wish_spring": ("Нека новата пролет донесе светлина, здраве и радост във всеки дом.", "May the new spring bring light, health and joy to every home."),
@@ -2330,6 +2329,23 @@ _W39_YAVORA_P = {
 }
 S.update(_W39_YAVORA)
 P.update(_W39_YAVORA_P)
+
+# Вълна 40 „card“: новите картички за честитка — етикетът на кутията с факта, кой празнува и редакторът
+# (празник или имен ден, буквата). Самите текстове са в tools/greeting-art/texts (generate_greetings.py).
+_W40_CARD = {
+"greeting_fact_custom": ("ОБИЧАЯТ", "THE CUSTOM"),
+"greeting_fact_feast": ("ПРАЗНИКЪТ", "THE FEAST"),
+"greeting_fact_name": ("ИМЕТО", "THE NAME"),
+"greeting_fact_season": ("СЕЗОНЪТ", "THE SEASON"),
+# „Празнуват Стефан, Стефка, Стефания и други.“; само едно име — „Празнува Гаврил.“
+"greeting_celebrate": ("Празнуват %1$s.", "Celebrating: %1$s."),
+"greeting_celebrates_one": ("Празнува %1$s.", "Celebrating: %1$s."),
+"greeting_and_others": ("и други", "and others"),
+"greeting_kind_holiday": ("Празник", "Holiday"),
+"greeting_kind_name_day": ("Имен ден", "Name day"),
+"greeting_letter": ("Буквата на картичката", "The letter on the card"),
+}
+S.update(_W40_CARD)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

@@ -80,10 +80,33 @@ class GreetingCardsTest {
         }
     }
 
-    @Test fun lineGetsSmallerAsItGetsLonger() {
-        val sizes = listOf(5, 20, 40, 60).map { GreetingCards.lineSizeSp("а".repeat(it)) }
-        assertEquals(sizes.sortedDescending(), sizes)
-        assertTrue(sizes.first() > sizes.last())
+    @Test fun titlesBreakLikeTheApprovedCards() {
+        for (title in listOf(
+            "Весела\nБъдни вечер!", "Честито Рождество\nХристово!", "Честит\nСтефановден!", "Сурва,\nвесела година!", "Честита\nБаба Марта!",
+            "Честит рожден ден,\nчиталище!", "Честит Ден\nна книгата!", "Рожденият ден\nна Апостола", "Наздраве\nза Трифон Зарезан!",
+            "Happy\nChristmas Eve!",
+        )) assertEquals(title, GreetingCards.titleLines(title.replace('\n', ' ')))
+        for (title in listOf("Христос воскресе!", "Честит 24 май!", "Честит имен ден!", "Merry Christmas!", "Ш".repeat(40))) {
+            assertEquals(title, GreetingCards.titleLines(title))
+        }
+        // Нарочното пренасяне се пази; много дългото се пренася само.
+        assertEquals("Ден\nна Апостола и на Левски", GreetingCards.titleLines("Ден\nна Апостола и на Левски"))
+        val long = "Празник на селото и среща на всички поколения яворчани на мегдана"
+        assertEquals(long, GreetingCards.titleLines(long))
+    }
+
+    @Test fun theLetterOfTheName() {
+        assertEquals("Й", GreetingCards.initial("Йордан"))
+        assertEquals("Щ", GreetingCards.initial("щерян"))
+        assertEquals("", GreetingCards.initial(""))
+    }
+
+    @Test fun nameDayOnlyInFestiveDays() {
+        assertEquals("aninden", GreetingCards.nameDay(HolidayCalendar.decorFor(LocalDate.of(2026, 12, 9)).greeting!!)?.id)
+        assertEquals("nikulden", GreetingCards.nameDay(HolidayCalendar.decorFor(LocalDate.of(2026, 12, 6)).greeting!!)?.id)
+        assertEquals(null, GreetingCards.nameDay(HolidayCalendar.decorFor(LocalDate.of(2027, 9, 6)).greeting!!))
+        val quiet = Occasion("site_x", HolidayCalendar.MEMORIAL, OccasionMood.QUIET, nameDay = NameDays.on(LocalDate.of(2026, 12, 9)))
+        assertEquals(null, GreetingCards.nameDay(quiet))
     }
 
     @Test fun allowedCharsAreInsideTheFontRanges() {

@@ -265,10 +265,10 @@ class W32NightPaletteScreenshotTest {
         compose.setContent {
             ChitalishteTheme(mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, style = ThemeStyle(ThemePalette.NIGHT)) {
                 Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    val date = LocalDate.of(2027, 3, 1)
                     GreetingComposerBody(
-                        "Честита Баба Марта!", "Бъдете здрави и честити! Нека мартеницата ви донесе здраве, късмет и усмивки.",
-                        "baba_marta", OccasionOrnament.MARTENITSA, ShevitsaMotif.RHOMBUS, "https://chyavorec.org",
-                        rememberTextFieldState("За баба Мария"), busy = false, onShare = {},
+                        HolidayCalendar.decorFor(date).greeting!!, date, "https://chyavorec.org",
+                        rememberTextFieldState("За баба Мария"), busy = false, onShare = { _, _ -> },
                     )
                 }
             }
