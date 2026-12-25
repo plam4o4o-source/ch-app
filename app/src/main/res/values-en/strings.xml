@@ -505,6 +505,12 @@
     <string name="hub38_tap_for_qr">Tap for the QR code</string>
     <string name="hub38_valid">Valid</string>
     <string name="hub38_valid_until">Valid until %1$s</string>
+    <string name="hub42_all_count">All (%1$d)</string>
+    <string name="hub42_next_book">Next book</string>
+    <string name="hub42_previous_book">Previous book</string>
+    <string name="hub42_tab_profile">Profile</string>
+    <string name="hub42_tab_reading">Reading</string>
+    <string name="hub42_tab_today">Today</string>
     <string name="hub_pane_hint">Pick a section on the left — it opens here.</string>
     <string name="hub_pane_hint_my">Pick a section on the left — your card and books open here.</string>
     <string name="ics_copy_link">Copy link</string>

@@ -2,35 +2,19 @@ package org.chyavorec.app.ui.screens.my
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.GenericShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Rect
@@ -42,13 +26,8 @@ import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -59,11 +38,9 @@ import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.LocalAppContainer
-import org.chyavorec.app.ui.components.BookCover
+import org.chyavorec.app.ui.components.LimitFontScale
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.STATUS_PILL_ALPHA
-import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.dueColor
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberToday
@@ -74,14 +51,14 @@ import org.chyavorec.domain.model.DueStatus
 import org.chyavorec.domain.model.NowReading
 
 /*
- * Вълна 35 „shelf“: рафтът „Сега чета“ в „Моето“ — заетите книги като корици в ред, всяка с
- * лентичка „остават N дни“ / „просрочена“ и „пръстен на срока“ около корицата (запълнен колкото
+ * Вълна 35 „shelf“ (въртележка от вълна 42 — [CoverCarousel]): рафтът „Сега чета“ в „Моето“ — заетите
+ * книги като корици, всяка с лентичка „остават N дни“ / „просрочена“ и „пръстен на срока“ около корицата (запълнен колкото
  * остава от срока, червен при просрочие). Логиката е в [NowReading] (shared).
  */
 
 /**
  * „Сега чета“: заетите книги на влезлия читател (от кеша, без мрежа — [rememberCachedLoans])
- * като корици в хоризонтален ред. Докосване на корица → страницата на книгата (ако я има в
+ * като корици — първата голяма, следващите се подават. Докосване на корица → страницата на книгата (ако я има в
  * каталога), иначе „Моите книги“; „Всички“ → „Моите книги“. Без вход или без заети книги —
  * нищо (и без празно място). Кориците са само генерирани ([PersonalCovers]).
  */
@@ -128,17 +105,10 @@ private suspend fun lookupBooks(c: AppContainer, invs: Set<Long>): Map<Long, Cat
     emptyMap()
 }
 
-/** Ширината на корицата на рафта (височината е 1.42 пъти). */
-private val ShelfCoverWidth = 80.dp
-
 /** Колко отстои пръстенът от корицата и колко е дебел. */
 private val RingGap = 5.dp
 private val RingStroke = 3.dp
-private val RingInset = RingGap + RingStroke
-
-/** Ширината на една книга на рафта (корицата и пръстенът) и разстоянието между книгите. */
-private val ShelfItemWidth = ShelfCoverWidth + RingInset * 2
-private val ShelfSpacing = 8.dp
+internal val RingInset = RingGap + RingStroke
 
 /**
  * Рафтът без данни от приложението — за [NowReadingShelf] и снимките. [catalog] — каталожните
@@ -154,30 +124,15 @@ internal fun NowReadingShelfContent(
 ) {
     if (books.isEmpty()) return
     Column(modifier.fillMaxWidth()) {
-        Row(
-            Modifier.fillMaxWidth().padding(start = ScreenGutter, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            SectionLabel(stringResource(R.string.my_shelf_title), Modifier.weight(1f).semantics { heading() })
-            val allCd = stringResource(R.string.my_shelf_all_cd)
-            TextButton(onClick = onAll, modifier = Modifier.heightIn(min = 48.dp)) {
-                // Екранният четец казва „Всички заети книги“ — само „Всички“ не казва какво.
-                Text(stringResource(R.string.action_all), Modifier.clearAndSetSemantics { contentDescription = allCd })
-                Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, Modifier.size(18.dp))
-            }
-        }
-        LazyRow(
-            contentPadding = PaddingValues(horizontal = ScreenGutter, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(ShelfSpacing),
-        ) {
-            items(books, key = { it.loan.loanId }) { b ->
-                val cover = b.loan.inv?.let { catalog[it] }
-                    ?: remember(b.loan.loanId, b.loan.title, b.loan.author, b.loan.coverUrl) {
-                        CatalogBook(inv = b.loan.inv ?: 0L, author = b.loan.author, title = b.loan.title, coverUrl = b.loan.coverUrl.orEmpty())
-                    }
-                val inCatalog = b.loan.inv?.let { it in catalog } == true
-                ShelfBook(b, cover, inCatalog, onClick = { onOpen(b) })
-            }
+        CoverShelfHeader(stringResource(R.string.my_shelf_title), stringResource(R.string.action_all), stringResource(R.string.my_shelf_all_cd), onAll)
+        CoverCarousel(books.size, Modifier.padding(vertical = 4.dp)) { i, slot ->
+            val b = books.getOrNull(i) ?: return@CoverCarousel
+            val cover = b.loan.inv?.let { catalog[it] }
+                ?: remember(b.loan.loanId, b.loan.title, b.loan.author, b.loan.coverUrl) {
+                    CatalogBook(inv = b.loan.inv ?: 0L, author = b.loan.author, title = b.loan.title, coverUrl = b.loan.coverUrl.orEmpty())
+                }
+            val inCatalog = b.loan.inv?.let { it in catalog } == true
+            ShelfBook(slot, b, cover, inCatalog, onClick = { onOpen(b) })
         }
     }
 }
@@ -187,33 +142,21 @@ internal fun NowReadingShelfContent(
  * е под корицата, не върху нея — така не скрива автора на генерираната корица, нито пръстена.
  */
 @Composable
-private fun ShelfBook(book: NowReading.Book, cover: CatalogBook, inCatalog: Boolean, onClick: () -> Unit) {
+private fun ShelfBook(slot: CoverSlot, book: NowReading.Book, cover: CatalogBook, inCatalog: Boolean, onClick: () -> Unit) {
     val ribbon = ribbonText(book)
-    val clickLabel = stringResource(if (inCatalog) R.string.loan_open_book else R.string.my_shelf_open_loans)
-    Column(
-        Modifier
-            .width(ShelfItemWidth)
-            .clickable(onClickLabel = clickLabel, role = Role.Button, onClick = onClick)
-            .semantics(mergeDescendants = true) {}
-            .padding(bottom = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        val color = book.status?.let { dueColor(it) }
-        Box(contentAlignment = Alignment.Center) {
-            DueRing(book.ring, color, Modifier.matchParentSize())
-            BookCover(cover, width = ShelfCoverWidth, showStatusDot = false, decorative = true, modifier = Modifier.padding(RingInset))
-        }
-        if (ribbon != null && color != null) DueRibbon(ribbon, color, Modifier.padding(top = 2.dp, bottom = 2.dp))
-        Text(
-            book.loan.title,
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 4.dp),
-        )
-    }
+    val color = book.status?.let { dueColor(it) }
+    CoverTile(
+        slot, cover, title = book.loan.title, author = book.loan.author,
+        clickLabel = stringResource(if (inCatalog) R.string.loan_open_book else R.string.my_shelf_open_loans),
+        onClick = onClick,
+        ring = CoverRing(book.ring, color),
+        note = when {
+            ribbon != null && color != null -> ({ DueRibbon(ribbon, color) })
+            // Без срок — празен ред със същата височина: заглавията стоят на една линия.
+            slot.aside -> null
+            else -> ({ DueRibbon(" ", Color.Transparent, Modifier.clearAndSetSemantics { }) })
+        },
+    )
 }
 
 /** „остават 5 дни“ / „срокът е днес“ / „просрочена“; без срок — `null` (няма лентичка). */
@@ -241,24 +184,21 @@ private val RibbonShape = GenericShape { size, _ ->
 
 /**
  * Цветът е като на етикетите за статус ([STATUS_PILL_ALPHA] върху повърхността — контрастът им е
- * проверен), плътен. Може да е малко по-широка от корицата (до половината разстояние до съседната
- * книга от всяка страна) — „остават 22 дни“ се събира и на един ред.
+ * проверен), плътен. Шрифтът ѝ расте до 1.5× — „остават 22 дни“ не бива да се отреже по средата.
  */
 @Composable
 private fun DueRibbon(text: String, color: Color, modifier: Modifier = Modifier) {
-    val bg = color.copy(alpha = STATUS_PILL_ALPHA).compositeOver(MaterialTheme.colorScheme.surface)
-    Text(
-        text,
-        style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
-        color = color,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier
-            .wrapContentWidth(unbounded = true)
-            .widthIn(max = ShelfItemWidth + ShelfSpacing)
-            .background(bg, RibbonShape)
-            .padding(horizontal = 10.dp, vertical = 3.dp),
-    )
+    val bg = if (color == Color.Transparent) color else color.copy(alpha = STATUS_PILL_ALPHA).compositeOver(MaterialTheme.colorScheme.surface)
+    LimitFontScale(1.5f) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
+            color = color,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier.background(bg, RibbonShape).padding(horizontal = 10.dp, vertical = 3.dp),
+        )
+    }
 }
 
 /**

@@ -2311,6 +2311,17 @@ _W40_CARD = {
 "greeting_name_choice": ("За чие име е картичката", "Whose name the card is for"),
 }
 S.update(_W40_CARD)
+# Вълна 42 „hub“: разделите на „Моето“ и въртележката с корици.
+_W42_HUB = {
+"hub42_tab_today": ("Днес", "Today"),
+"hub42_tab_reading": ("Четене", "Reading"),
+"hub42_tab_profile": ("Профил", "Profile"),
+"hub42_next_book": ("Следваща книга", "Next book"),
+"hub42_previous_book": ("Предишна книга", "Previous book"),
+# Броят на книгите в списъка; с думи е за екранния четец.
+"hub42_all_count": ("Всички (%1$d)", "All (%1$d)"),
+}
+S.update(_W42_HUB)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

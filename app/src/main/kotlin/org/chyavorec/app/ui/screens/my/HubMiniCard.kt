@@ -129,9 +129,61 @@ internal class HubMiniCardState(val scroll: ScrollState, private val range: Floa
     /** Показва ли се (и отчасти) — сменя се само на границата, не на всеки кадър. */
     val shown: Boolean by derivedStateOf { fraction > 0f }
 
-    /** Колко от горния край на съдържанието покрива (px). */
-    val covered: Int get() = if (shown) height else 0
+    /** Колко от горния край на съдържанието покриват малката карта и останалите горе раздели (px). */
+    val covered: Int get() = (if (shown) height else 0) + (if (tabsPinned) tabsHeight else 0)
+
+    // ── Редът с разделите ([HubTabRow]) ──
+    private var tabsTop by mutableIntStateOf(0)
+    private var tabsHeight by mutableIntStateOf(0)
+
+    /** Видимата височина на превъртаното съдържание (px). */
+    var viewport by mutableIntStateOf(0)
+        internal set
+
+    /** Включен е екранен четец: малката карта си има място, а разделите вървят със съдържанието. */
+    var screenReader by mutableStateOf(false)
+        internal set
+
+    /** На реда с разделите (преди отместването му). */
+    val tabs: Modifier = Modifier.onPlaced {
+        tabsTop = it.positionInParent().y.roundToInt()
+        tabsHeight = it.size.height
+    }
+
+    private val tabsY: Int get() = contentTop + tabsTop
+
+    /**
+     * С колко е отместен редът с разделите, за да остане горе — на мястото си под цялата малка карта
+     * още докато тя излиза (иначе тя би го избутвала надолу).
+     */
+    val tabsShift: Float get() = if (screenReader || tabsHeight == 0) 0f else pinnedShift(scroll.value, tabsY, height)
+
+    /** Стои ли редът горе — сменя се само на границата. */
+    val tabsPinned: Boolean by derivedStateOf { tabsShift > 0f }
+
+    /** Колко място има под реда с разделите — толкова е най-малката височина на раздел. */
+    val roomBelowTabs: Int get() = (viewport - tabsHeight).coerceAtLeast(0)
+
+    /** Докъде да се върне превъртането при смяна на раздел: редът е горе, а новият раздел — от началото си. */
+    fun tabStart(): Int = if (tabsPinned) tabStartScroll(tabsY - height, contentTop + cardsBottom, range).coerceIn(0, scroll.value) else scroll.value
 }
+
+/**
+ * Отместването на ред, който в съдържанието е на [top], а трябва да остане на [covered] под горния
+ * край на видимото, щом при превъртане [scroll] би излязъл над него.
+ */
+internal fun pinnedShift(scroll: Int, top: Int, covered: Int): Float = (scroll + covered - top).coerceAtLeast(0).toFloat()
+
+/**
+ * Превъртането, при което редът с разделите е точно на мястото си горе ([pinned]). Ако там малката
+ * карта още не е излязла цялата (картите свършват на [cardsEnd]), — съвсем малко по-нагоре, където
+ * изобщо я няма: не остава наполовина.
+ */
+internal fun tabStartScroll(pinned: Int, cardsEnd: Int, range: Float): Int =
+    if (pinned >= cardsEnd) pinned else minOf(pinned, (cardsEnd - range).toInt())
+
+/** За тестовете: превъртаното съдържание на „Моето“. */
+internal const val HUB_CONTENT_TAG = "my-hub-content"
 
 /** [talkBack] — включен е екранен четец (тогава картата не се плъзга, а съдържанието ѝ прави място). */
 @Composable
@@ -139,13 +191,17 @@ internal fun rememberHubMiniCard(scroll: ScrollState, talkBack: Boolean = rememb
     val range = with(LocalDensity.current) { MiniReveal.toPx() }
     val snap = rememberReducedMotion() || talkBack
     val state = remember(scroll, range) { HubMiniCardState(scroll, range) }
-    SideEffect { state.snap = snap }
+    SideEffect {
+        state.snap = snap
+        state.screenReader = talkBack
+    }
     return state
 }
 
 /**
  * Превъртаната колона на „Моето“. Елемент, който получава фокус от клавиатурата, се довежда под
- * малката карта, а не зад нея: горният край на видимото е с толкова по-надолу, колкото тя покрива.
+ * малката карта и разделите, а не зад тях: горният край на видимото е с толкова по-надолу, колкото
+ * покриват.
  * Хоризонталните редове вътре (кориците) остават с обичайното си поведение.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -161,7 +217,7 @@ internal fun HubScrollColumn(mini: HubMiniCardState, content: @Composable Column
         }
     }
     CompositionLocalProvider(LocalBringIntoViewSpec provides belowMini) {
-        Column(Modifier.fillMaxSize().verticalScroll(mini.scroll)) {
+        Column(Modifier.fillMaxSize().onSizeChanged { mini.viewport = it.height }.testTag(HUB_CONTENT_TAG).verticalScroll(mini.scroll)) {
             CompositionLocalProvider(LocalBringIntoViewSpec provides usual) { content() }
         }
     }

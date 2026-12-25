@@ -48,14 +48,14 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Вълна 35 „shelf“: рафтът „Сега чета“ (корици с лентичка и пръстен на срока) и картичката
+ * Вълна 35 „shelf“: рафтът „Сега чета“ (въртележка от корици с лентичка и пръстен на срока, вълна 42) и картичката
  * „Преди година четеше…“ — самостоятелно (в „Моето“ ги нарежда интеграцията), в „Яворец“ светла
  * и тъмна и „Нощ“ (`w35-shelf-*`). Примерни данни; за визуален преглед (клонът „screenshots“) —
  * не сравнява пиксели.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(application = Application::class, qualifiers = "bg-w411dp-h891dp-xhdpi")
+@Config(application = Application::class, qualifiers = "bg-w411dp-h2000dp-xhdpi")
 class W35ShelfScreenshotTest {
     @get:Rule val compose = createComposeRule()
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }

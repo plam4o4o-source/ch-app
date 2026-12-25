@@ -73,6 +73,7 @@ import org.chyavorec.app.util.Formatters
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.DueStatus
 import org.chyavorec.domain.model.Loan
+import org.chyavorec.domain.model.LoanDueCalculator
 import org.chyavorec.domain.model.ReaderToday
 
 /*
@@ -149,7 +150,7 @@ internal fun MyTodaySection(
 /**
  * Самата карта „Днес“ (без модела — и за снимките): етикетът „Днес“, знак за състоянието
  * (отметка — всичко е наред; пясъчен часовник — наближава/просрочено), какво да се направи и
- * голямото число на дните вдясно; отдолу — „Удължи“ за спешната книга ([renewTarget]; `null` —
+ * голямото число на дните вдясно; под тях — вълнистата лента на срока ([DueWave]); отдолу — „Удължи“ за спешната книга ([renewTarget]; `null` —
  * без бутон) и „Моите книги“. Тонът (ивица отляво и фон) е спокоен, предупредителен или червен —
  * но и думите казват същото. [closedNote] — срокът е в почивен ден на библиотеката.
  */
@@ -220,6 +221,12 @@ internal fun TodayCard(
                     DueDaysNumeral(days, if (today is ReaderToday.DueSoon) dueNumeralColor(today.next.status) else cs.onErrorContainer)
                 }
             }
+            // Колко от срока е минал: спешната книга или (при спокойните) следващата за връщане. При няколко
+            // просрочени няма един срок — казва го броят.
+            waveLoan(today)?.let { loan ->
+                val due = LoanDueCalculator.parse(loan.dueOn)
+                if (due != null) DueWave(LoanDueCalculator.parse(loan.borrowedOn), due, rememberToday(), tone, Modifier.padding(top = 12.dp, end = 4.dp))
+            }
             closedNote?.let { ClosedDueLine(it, Modifier.padding(top = 8.dp)) }
             if (today !is ReaderToday.NoLoans) {
                 FlowRow(
@@ -251,6 +258,14 @@ internal fun TodayCard(
             }
         }
     }
+}
+
+/** Книгата, чийто срок рисува вълнистата лента ([DueWave]); `null` — няма една такава. */
+private fun waveLoan(today: ReaderToday): Loan? = when (today) {
+    ReaderToday.NoLoans -> null
+    is ReaderToday.Calm -> today.next?.loan
+    is ReaderToday.DueSoon -> today.next.loan
+    is ReaderToday.Overdue -> today.summary.first.takeIf { today.summary.count == 1 }
 }
 
 /** Знакът вляво: отметка в кръг (спокойно) или пясъчният часовник (наближава/просрочено). */

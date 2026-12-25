@@ -212,6 +212,10 @@ class W37HubScreenshotTest {
         assertEquals(0, count("Член си и на читалището?"))
         assertEquals(0, count("Четеш и в библиотеката?"))
         shot("w37-hub-03-wallet-member-front")
+        segment("Профил").performClick()
+        waitFor("Моят профил")
+        assertEquals(0, count("Член си и на читалището?"))
+        assertEquals(0, count("Четеш и в библиотеката?"))
     }
 
     /** Със заети книги отпред е библиотеката; превключвателят „Читалище“ сменя картите и съдържанието. */
@@ -327,6 +331,8 @@ class W37HubScreenshotTest {
         signInReader()
         launch()
         waitFor("Валидна до 30.06.2027")
+        // Поканата е в раздела „Профил“ (вълна 42).
+        segment("Профил").performClick()
         waitFor("Член си и на читалището?")
         compose.onAllNodes(hasText("Член си и на читалището?", substring = true) and hasClickAction()).onFirst()
             .performScrollTo().performClick()

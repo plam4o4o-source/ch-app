@@ -66,7 +66,7 @@ import kotlin.test.assertTrue
 
 /**
  * Вълна 35 „hub“: новото „Моето“, снимки `w35-hub-*.png` (клонът „screenshots“, за визуален преглед):
- * влязъл читател (светла, тъмна и „Нощ“; декември — голямата година, октомври — тясната лента със
+ * влязъл читател в трите раздела (вълна 42: „Днес“, „Четене“, „Профил“; светла, тъмна и „Нощ“; декември — голямата година, октомври — тясната лента със
  * „Сподели“), гостът (трите врати: примерната карта и „Вход“, членът, заявлението), таблет, и картата „Днес“ във всичките ѝ
  * състояния. Проверява и че бързото действие „Книги“ води към „Моите книги“, а „Удължи“ на „Днес“
  * праща същата заявка като там (към примерния сървър).
@@ -171,26 +171,37 @@ class W35HubScreenshotTest {
 
     // ── Влязъл читател ────────────────────────────────────────────────────
 
-    /** [whole] — висок екран: цялото „Моето“ на една снимка (и поканата за членската карта най-долу). */
-    private fun signedInHub(mode: ThemeMode, palette: ThemePalette, name: String, whole: Boolean = true) {
+    /** Раздел на „Моето“ (вълна 42): „Днес“, „Четене“ или „Профил“. */
+    private fun hubTab(label: String) = compose.onAllNodes(hasText(label) and isSelectable()).onFirst().performScrollTo().performClick()
+
+    private fun signedInHub(mode: ThemeMode, palette: ThemePalette, name: String) {
         signIn()
         launch(mode, palette)
         waitFor("Мария Петрова")
         waitFor("Срокът наближава")
-        // Заглавката (картата), „Днес“, бързите действия, списъкът и членството — на един екран.
+        // Заглавката (картата) и под разделите — „Днес“: срокът, валидността и бързите действия.
         shown("Читателски № 1024-5678")
         shown("Върни до 21.12: Под игото")
-        shown("Искам да прочета")
-        shown("Прочетени книги")
+        compose.onAllNodes(hasText("Книги") and hasClickAction()).onFirst().assertIsDisplayed()
         // Валидността — етикет под картата (вълна 38) вместо „Активно“ и отделния ред; без групата „Членство“.
         shown("Валидна до 30.06.2027")
         assertEquals(0, count("Активно"))
         assertEquals(0, count("Моето членство"))
-        if (whole) {
-            // Само с читателската карта — поканата за членската карта на читалището.
-            shown("Член си и на читалището?")
-        }
         shot(name)
+        // „Четене“: списъкът и прочетеното.
+        hubTab("Четене")
+        waitFor("Прочетени книги")
+        shown("Искам да прочета")
+        shown("Прочетени книги")
+        assertEquals(0, count("Срокът наближава"))
+        // „Профил“: данните, известията и — само с читателската карта — поканата за членската на читалището.
+        hubTab("Профил")
+        waitFor("Моят профил")
+        shown("Моят профил")
+        shown("Известия")
+        shown("Член си и на читалището?")
+        shown("Изход")
+        assertEquals(0, count("Прочетени книги"))
     }
 
     @Test fun signedInLight() = signedInHub(ThemeMode.LIGHT, ThemePalette.YAVORETS, "w35-hub-01-signed-in-light")
@@ -207,6 +218,10 @@ class W35HubScreenshotTest {
         signIn()
         launch()
         waitFor("Мария Петрова")
+        waitFor("Валидна до")
+        // На „Днес“ през октомври я няма — тясната лента е в „Четене“.
+        assertEquals(0, count("Моята читателска година"))
+        hubTab("Четене")
         waitFor("Моята читателска година 2026")
         compose.onAllNodes(hasText("Моята читателска година 2026")).onFirst().performScrollTo()
         shown("Моята читателска година 2026")
@@ -281,7 +296,7 @@ class W35HubScreenshotTest {
     // ── Таблет ────────────────────────────────────────────────────────────
 
     @Config(qualifiers = "bg-w800dp-h1280dp-xhdpi")
-    @Test fun tabletPortrait() = signedInHub(ThemeMode.LIGHT, ThemePalette.YAVORETS, "w35-hub-09-tablet-portrait", whole = false)
+    @Test fun tabletPortrait() = signedInHub(ThemeMode.LIGHT, ThemePalette.YAVORETS, "w35-hub-09-tablet-portrait")
 
     @Config(qualifiers = "bg-w1280dp-h800dp-land-hdpi")
     @Test fun tabletLandscape() {
