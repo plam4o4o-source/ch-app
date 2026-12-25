@@ -23,7 +23,7 @@
 - Задръж върху икона, за да видиш какво прави бутонът.
 
 ### en
-- “My” now has three tabs — “Today”, “Reading” and “Profile”, with a carousel of covers and a new line showing when a book is due.
+- “My library” now has three tabs — “Today”, “Reading” and “Profile”, with a carousel of covers and a new line showing when a book is due.
 - “Renew all” requests a renewal of all your books at once, and a due date can go into your phone’s calendar.
 - A notification 30 and 7 days before your library card expires; news notifications now have a sound.
 - In the catalogue and the news the bottom bar hides while you scroll, and on a tablet the chosen book is marked in the list.
