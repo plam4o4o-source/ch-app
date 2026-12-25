@@ -222,7 +222,7 @@ internal fun CoverTile(
 
 /**
  * Видимата част от корица с отстъп [inset] в мястото ѝ — маската на въртележката със заоблени ъгли.
- * Цяла корица не се реже (сянката ѝ остава). Чете се при рисуване — следва превъртането.
+ * Цялата корица остава със своите ъгли; във въртележката кориците са без сянка (и подаващите се). Чете се при рисуване — следва превъртането.
  */
 private class MaskedCover(private val info: CarouselItemDrawInfo, private val inset: Dp) : Shape {
     override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
@@ -230,8 +230,8 @@ private class MaskedCover(private val info: CarouselItemDrawInfo, private val in
         val mask = info.maskRect
         val left = mask.left - gap
         val right = mask.right - gap
-        if (left <= 0f && right >= size.width) {
-            return Outline.Rectangle(Rect(-size.width, -size.height, size.width * 2f, size.height * 2f))
+        if (left <= 0.5f && right >= size.width - 0.5f) {
+            return Outline.Rectangle(Rect(0f, 0f, size.width, size.height))
         }
         val from = left.coerceIn(0f, size.width)
         val to = right.coerceIn(from, size.width)

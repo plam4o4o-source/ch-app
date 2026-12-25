@@ -8,8 +8,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -184,18 +185,21 @@ private val RibbonShape = GenericShape { size, _ ->
 
 /**
  * Цветът е като на етикетите за статус ([STATUS_PILL_ALPHA] върху повърхността — контрастът им е
- * проверен), плътен. Шрифтът ѝ расте до 1.5× — „остават 22 дни“ не бива да се отреже по средата.
+ * проверен), плътен. Шрифтът ѝ расте до 1.5×, а на тясна корица се
+ * смалява — „остават 22 дни“ не бива да се отреже по средата.
  */
 @Composable
 private fun DueRibbon(text: String, color: Color, modifier: Modifier = Modifier) {
     val bg = if (color == Color.Transparent) color else color.copy(alpha = STATUS_PILL_ALPHA).compositeOver(MaterialTheme.colorScheme.surface)
     LimitFontScale(1.5f) {
-        Text(
+        val style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold, color = color)
+        BasicText(
             text,
-            style = MaterialTheme.typography.labelMedium.copy(letterSpacing = 0.sp, fontWeight = FontWeight.SemiBold),
-            color = color,
+            style = style,
             maxLines = 1,
+            softWrap = false,
             overflow = TextOverflow.Ellipsis,
+            autoSize = TextAutoSize.StepBased(minFontSize = style.fontSize * 0.6f, maxFontSize = style.fontSize),
             modifier = modifier.background(bg, RibbonShape).padding(horizontal = 10.dp, vertical = 3.dp),
         )
     }
