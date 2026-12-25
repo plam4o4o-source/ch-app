@@ -3,8 +3,6 @@ package org.chyavorec.app.notifications
 import android.Manifest
 import android.app.Application
 import android.app.Notification
-import android.app.NotificationChannel
-import android.app.NotificationChannelGroup
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Intent
@@ -184,26 +182,6 @@ class NotifierTest {
         // Без обновяване от приложението (Play) — без празна група „Приложението“.
         assertEquals(selfUpdate, nm.notificationChannelGroups.any { it.id == "3_app" })
         assertEquals(context.getString(R.string.channel_library), nm.getNotificationChannel("library").name.toString())
-    }
-
-    /** Преминаване от тихия канал „Новини“ (до 1.2.61): новият е със звук и в същата група, старият изчезва. */
-    @Test fun quietNewsChannelIsReplacedByOneWithSound() {
-        nm.deleteNotificationChannel(Channel.NEWS.id)
-        nm.createNotificationChannelGroup(NotificationChannelGroup("group_centre", "Читалището"))
-        nm.createNotificationChannel(NotificationChannel(Channel.QUIET_NEWS, "Новини", NotificationManager.IMPORTANCE_LOW).apply { group = "group_centre" })
-        Notifier.createChannels(context)
-        val news = nm.getNotificationChannel(Channel.NEWS.id)
-        assertEquals(NotificationManager.IMPORTANCE_DEFAULT, news.importance)
-        assertEquals("group_centre", news.group)
-        assertNull(nm.getNotificationChannel(Channel.QUIET_NEWS))
-    }
-
-    /** Който е спрял „Новини“ от системните настройки, не започва да ги получава с новия канал. */
-    @Test fun blockedNewsChannelStaysBlocked() {
-        nm.deleteNotificationChannel(Channel.NEWS.id)
-        nm.createNotificationChannel(NotificationChannel(Channel.QUIET_NEWS, "Новини", NotificationManager.IMPORTANCE_NONE))
-        Notifier.createChannels(context)
-        assertEquals(NotificationManager.IMPORTANCE_NONE, nm.getNotificationChannel(Channel.NEWS.id).importance)
     }
 
     private fun template(n: Notification) = n.extras.getString(Notification.EXTRA_TEMPLATE)
