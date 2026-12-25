@@ -4,6 +4,7 @@ import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.ButtonIcon
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.StitchSpec
 import android.content.Context
 import androidx.compose.animation.core.Spring
@@ -375,7 +376,7 @@ fun BookDiarySection(book: CatalogBook, share: ShareImageState, modifier: Modifi
     val actions = rememberDiaryActions(store, diaryBook)
     val context = androidx.compose.ui.platform.LocalContext.current
     var sheet by remember { mutableStateOf<ReadingDiaryEntity?>(null) }
-    DiaryPanel(entry, actions, onRecommend = { sheet = it }, modifier = modifier.padding(horizontal = 20.dp, vertical = 8.dp), dismissible = false)
+    DiaryPanel(entry, actions, onRecommend = { sheet = it }, modifier = modifier.padding(horizontal = ScreenGutter, vertical = 8.dp), dismissible = false)
     sheet?.let { e ->
         RecommendSheet(e, onDismiss = { sheet = null }) { include ->
             sheet = null

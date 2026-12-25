@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.my
 
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.bookCoverShared
 import org.chyavorec.app.ui.components.appFilterChipColors
 import androidx.compose.foundation.clickable
@@ -264,7 +265,7 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
                             }
                             shown.forEach { (y, list) ->
                                 item("year-$y") {
-                                    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.Bottom) {
+                                    Row(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter, vertical = 10.dp), verticalAlignment = Alignment.Bottom) {
                                         Text(y?.toString() ?: "—", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
                                         Text(
                                             pluralStringResource(R.plurals.history_year_count, list.size, list.size),
@@ -287,7 +288,7 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
                                 Text(
                                     stringResource(R.string.history_source_note),
                                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(horizontal = 20.dp, vertical = 6.dp),
+                                    modifier = Modifier.padding(horizontal = ScreenGutter, vertical = 6.dp),
                                 )
                             }
                             if (recs.isNotEmpty()) {
@@ -300,7 +301,7 @@ fun HistoryScreen(onBack: () -> Unit, navigate: (String) -> Unit, onLogin: () ->
                                 }
                                 item("similar") { BookRow(recs) { navigate(Routes.book(it.inv, personal = true)) } }
                                 item("similar-note") {
-                                    Row(Modifier.padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = Alignment.Top) {
+                                    Row(Modifier.padding(horizontal = ScreenGutter, vertical = 10.dp), verticalAlignment = Alignment.Top) {
                                         Icon(Icons.Outlined.Info, null, modifier = Modifier.size(16.dp).padding(top = 1.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                                         Spacer(Modifier.width(8.dp))
                                         Text(stringResource(R.string.history_similar_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -94,6 +94,7 @@ import org.chyavorec.app.ui.components.ScanFrameState
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequest
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.core.ScanCodes
@@ -389,7 +390,7 @@ internal fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Un
     val availableCopies = hit.copies.count { it.available }
     // Този екземпляр не е на рафта, а други са — както на страницата на книгата.
     val othersOnShelf = if (b.available) 0 else hit.copies.count { it.available && it.inv != b.inv }
-    Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp)) {
+    Column(Modifier.padding(horizontal = AppSpacing.Sheet).padding(bottom = 28.dp)) {
         Row(verticalAlignment = Alignment.Top) {
             // Без sharedElementKey: листът е отделен прозорец и се затваря преди прехода —
             // корицата няма откъде да „прелети“.
@@ -426,7 +427,7 @@ internal fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Un
             Text(codeLabel(hit.target), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
             AppOutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_close)) }
             AppButton(onClick = onOpen, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.scan_open_book)) }
         }
@@ -435,7 +436,7 @@ internal fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Un
 
 @Composable
 private fun MissSheet(miss: ScanResult.Miss, onSearch: () -> Unit, onClose: () -> Unit) {
-    Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(Modifier.padding(horizontal = AppSpacing.Sheet).padding(bottom = 28.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(Icons.Outlined.SearchOff, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(40.dp))
         Spacer(Modifier.height(10.dp))
         Text(stringResource(R.string.scan_not_found_title), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
@@ -445,7 +446,7 @@ private fun MissSheet(miss: ScanResult.Miss, onSearch: () -> Unit, onClose: () -
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
             AppOutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_close)) }
             AppButton(onClick = onSearch, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.scan_search_catalog)) }
         }

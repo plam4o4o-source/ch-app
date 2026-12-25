@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.settings
 
+import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.LargeTitleTopBar
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
@@ -106,7 +107,6 @@ import androidx.compose.ui.geometry.Offset
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.navigation.Routes
@@ -141,16 +141,10 @@ import org.chyavorec.app.widget.WidgetKind
 import org.chyavorec.app.widget.WidgetPinning
 import org.chyavorec.app.widget.WidgetUpdater
 
-/** Заглавката на група — стебният етикет като на „Начало“ и „Още“ (не отделен златен шрифт). */
-@Composable
-private fun GroupTitle(text: String) = SectionLabel(
-    text, Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 22.dp, bottom = 10.dp).semantics { heading() },
-)
-
 /** Група настройки: етикет и под него една карта ([AppCard]) с редовете на групата. */
 @Composable
 private fun SettingsGroup(title: String, content: @Composable ColumnScope.() -> Unit) {
-    GroupTitle(title)
+    GroupLabel(title)
     AppCard(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter), content = content)
 }
 
@@ -298,7 +292,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
             val updater = c.updater
             // Само APK-ът от GitHub; Google Play build-ът няма самообновяване (виж SelfUpdate).
             if (updater.enabled) {
-                GroupTitle(stringResource(R.string.settings_updates))
+                GroupLabel(stringResource(R.string.settings_updates))
                 // Готовата версия — своя карта над групата (не карта в картата).
                 updater.ReadyCard(Modifier.padding(start = 16.dp, end = 16.dp, bottom = 8.dp))
                 AppCard(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {

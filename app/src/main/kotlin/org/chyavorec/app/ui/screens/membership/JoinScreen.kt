@@ -96,11 +96,11 @@ import org.chyavorec.app.ui.components.EmbroideredMedallion
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
+import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.appFilterChipColors
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.components.AppLottie
@@ -231,9 +231,9 @@ private fun Bullet(text: String) {
 
 @Composable
 private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
-    SectionLabel(title, Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 22.dp, bottom = 10.dp).semantics { heading() })
+    GroupLabel(title)
     AppCard(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
 }
 

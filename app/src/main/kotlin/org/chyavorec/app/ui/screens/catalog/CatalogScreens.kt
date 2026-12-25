@@ -7,9 +7,12 @@ import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.ButtonIcon
+import org.chyavorec.app.ui.components.ContentHeading
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.showAnimated
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import androidx.compose.foundation.shape.CircleShape
@@ -762,9 +765,9 @@ private fun FiltersSheet(state: CatalogUiState, onDismiss: () -> Unit, onChange:
     val facets = state.facets ?: return
     val q = state.query
     AppBottomSheet(onDismissRequest = onDismiss, sheetState = rememberExpandedSheetState()) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = AppSpacing.Sheet).padding(bottom = 32.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.catalog_filters), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f).semantics { heading() })
+                Text(stringResource(R.string.catalog_filters), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
                 TextButton(onClick = onClear, enabled = q.hasFilters) { Text(stringResource(R.string.action_clear_filters)) }
             }
             OnlyAvailableRow(q.onlyAvailable) { v -> onChange { it.copy(onlyAvailable = v) } }
@@ -854,7 +857,7 @@ private fun FacetGroup(title: String, values: List<String>, selected: String?, l
 }
 
 /** Ширината до колоната със заглавието: отстъпите (2 × 20), корицата (124) и празното между тях (18). */
-private val BookHeaderBeside = 182.dp
+private val BookHeaderBeside = 172.dp
 
 /** Под толкова „широчини на шрифта“ колоната до корицата не побира дълга дума от заглавието. */
 private const val BookTitleMinEms = 6f
@@ -983,23 +986,23 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                     Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.background)),
                 )
                 if (titleBelow) {
-                    Column(hero.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 16.dp)) {
+                    Column(hero.fillMaxWidth().padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp, bottom = 16.dp)) {
                         BookCover(b, width = 124.dp, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
                         Spacer(Modifier.height(16.dp))
                         header(Modifier.fillMaxWidth())
                     }
                 } else {
-                    Row(hero.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 16.dp), verticalAlignment = Alignment.Top) {
+                    Row(hero.fillMaxWidth().padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp, bottom = 16.dp), verticalAlignment = Alignment.Top) {
                         // Заглавието и наличността са текст до корицата — четат се оттам.
                         BookCover(b, width = 124.dp, modifier = Modifier.bookCoverShared(b.inv), decorative = true)
-                        Spacer(Modifier.width(18.dp))
+                        Spacer(Modifier.width(AppSpacing.Large))
                         header(Modifier.weight(1f))
                     }
                 }
                 // Година · сигнатура · раздел · език — с един поглед, без таблицата.
-                BookFactStrip(b, Modifier.padding(horizontal = 20.dp))
+                BookFactStrip(b, Modifier.padding(horizontal = ScreenGutter))
                 // Едно главно действие според състоянието; второстепенните — под него, свързани.
-                val primaryModifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 16.dp)
+                val primaryModifier = Modifier.fillMaxWidth().padding(start = ScreenGutter, end = ScreenGutter, top = 16.dp)
                 when (plan.primary) {
                     // Вече заявена от този телефон — не втори път; обяснение какво следва.
                     BookPrimaryAction.HELD -> {
@@ -1012,7 +1015,7 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                     }
                     BookPrimaryAction.WANT_TO_READ -> BookWantToReadButton(b, snackbar, primaryModifier)
                 }
-                val secondary = Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp)
+                val secondary = Modifier.fillMaxWidth().padding(start = ScreenGutter, end = ScreenGutter, top = 8.dp)
                 // Главното е заявката — „Искам да прочета“ остава под нея.
                 if (plan.wantSecondary) BookWantToReadButton(b, snackbar, secondary, prominent = false)
                 // Не е на рафта — не задънена улица: обаждане или имейл до библиотеката и известие,
@@ -1029,11 +1032,11 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                 // „Читателски дневник“ — само за книга, която влезлият читател е прочел (върната).
                 org.chyavorec.app.ui.screens.my.BookDiarySection(b, share, Modifier.padding(top = 8.dp))
                 if (b.annotation.isNotBlank()) {
-                    Text(stringResource(R.string.book_description), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 20.dp, top = 16.dp).semantics { heading() })
-                    Text(b.annotation, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+                    ContentHeading(stringResource(R.string.book_description), Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 16.dp))
+                    Text(b.annotation, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(horizontal = ScreenGutter, vertical = 8.dp))
                 }
-                BookDetailsTable(b, labels, navigate, Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 8.dp))
-                Column(Modifier.padding(horizontal = 20.dp)) {
+                BookDetailsTable(b, labels, navigate, Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp, bottom = 8.dp))
+                Column(Modifier.padding(horizontal = ScreenGutter)) {
                     HorizontalDivider(Modifier.padding(bottom = 8.dp))
                     Text(stringResource(R.string.book_availability_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     SyncStamp(ui.syncedAt, Modifier.padding(top = 4.dp), horizontalPadding = 0.dp)
@@ -1042,14 +1045,14 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                     Text(
                         pluralStringResource(R.plurals.book_copies, ui.copies.size + 1, ui.copies.size + 1) + ": " +
                             pluralStringResource(R.plurals.book_available_copies, (ui.copies + b).count { it.available }, (ui.copies + b).count { it.available }),
-                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
+                        style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(horizontal = ScreenGutter, vertical = 8.dp),
                     )
                 }
                 if (ui.sameAuthor.isNotEmpty()) {
-                    Row(Modifier.padding(start = 20.dp, end = 8.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.padding(start = ScreenGutter, end = 8.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.AutoMirrored.Outlined.LibraryBooks, null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.book_same_author), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f).semantics { heading() })
+                        ContentHeading(stringResource(R.string.book_same_author), Modifier.weight(1f))
                         // Всички книги на автора — търсене в каталога по автор.
                         TextButton(onClick = { CatalogSearchRequests.byAuthor(b.author, navigate) }) { Text(stringResource(R.string.action_all)) }
                     }
@@ -1157,10 +1160,7 @@ private fun BookDetailsTable(b: CatalogBook, labels: DataLabels, navigate: (Stri
     }
     Column(modifier) {
         val title: @Composable (Modifier) -> Unit = { m ->
-            Text(
-                stringResource(R.string.book_details), style = MaterialTheme.typography.titleLarge,
-                modifier = m.padding(vertical = 8.dp).semantics { heading() },
-            )
+            ContentHeading(stringResource(R.string.book_details), m.padding(vertical = 8.dp))
         }
         if (stacked) {
             title(Modifier)

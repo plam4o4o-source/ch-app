@@ -128,14 +128,14 @@ internal fun MemberDuesBody(ui: MemberUi, dues: MemberDues, onRetry: () -> Unit,
             }
 
             // Печатите по години — платените „ударени“, текущата чака, неплатените минали в червено.
-            SectionLabel(stringResource(R.string.member_dues_history), Modifier.padding(top = 8.dp))
+            SectionLabel(stringResource(R.string.member_dues_history), Modifier.padding(top = 8.dp).semantics { heading() })
             AppCard(Modifier.fillMaxWidth()) {
                 DuesStampsGrid(dues, onPay = showPayment, modifier = Modifier.fillMaxWidth().padding(12.dp))
             }
 
             SectionLabel(
                 stringResource(R.string.member_dues_how),
-                Modifier.padding(top = 8.dp).onGloballyPositioned { payTop = it.positionInParent().y.roundToInt() },
+                Modifier.padding(top = 8.dp).onGloballyPositioned { payTop = it.positionInParent().y.roundToInt() }.semantics { heading() },
             )
             PaymentCard(dues.payment)
             PageEndMark()

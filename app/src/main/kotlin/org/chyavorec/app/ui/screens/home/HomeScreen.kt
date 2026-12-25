@@ -54,6 +54,7 @@ import org.chyavorec.app.ui.components.HolidaySky
 import org.chyavorec.app.ui.components.rememberDayDecor
 import org.chyavorec.app.ui.components.rememberToday
 import kotlinx.coroutines.flow.map
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.domain.occasion.FestiveDay
 import org.chyavorec.domain.occasion.FestiveDays
 import org.chyavorec.domain.occasion.ChitalishteBirthday
@@ -959,7 +960,7 @@ private fun HomeSidePanel(upcoming: List<org.chyavorec.domain.model.Event>, pend
         if (upcoming.isNotEmpty() || pending) {
             UpcomingHeader(navigate, Modifier.padding(top = 8.dp, bottom = 8.dp))
             val shown = remember(upcoming) { upcoming.distinctBy { it.id }.take(HOME_SIDE_EVENTS) }
-            Column(Modifier.padding(horizontal = ScreenGutter), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.padding(horizontal = ScreenGutter), verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium)) {
                 if (shown.isEmpty()) {
                     val desc = stringResource(R.string.loading)
                     repeat(2) {

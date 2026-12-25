@@ -169,6 +169,15 @@ internal fun StitchMark(thread: ThreadColors, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * Заглавието на раздел в съдържанието („Предстоящи събития“, „Библиографски данни“) — един стил
+ * навсякъде. В тъмна тема „Яворец“ е по-топло — златисто-пергаментово (heading).
+ */
+@Composable
+fun ContentHeading(text: String, modifier: Modifier = Modifier) = Text(
+    text, style = MaterialTheme.typography.sectionTitle, color = LocalExtendedColors.current.heading, modifier = modifier.semantics { heading() },
+)
+
 @Composable
 fun SectionHeader(
     title: String,
@@ -184,8 +193,7 @@ fun SectionHeader(
                 SectionLabel(label)
                 Spacer(Modifier.height(4.dp))
             }
-            // В тъмна тема „Яворец“ заглавията са по-топли — златисто-пергаментови (heading).
-            Text(title, style = MaterialTheme.typography.sectionTitle, color = LocalExtendedColors.current.heading, modifier = Modifier.semantics { heading() })
+            ContentHeading(title)
         }
         if (actionLabel != null && onAction != null) {
             // Поне 48 dp за докосване и при едър шрифт (бутонът расте с текста, но не и минимумът).
@@ -320,7 +328,7 @@ fun LargeTitleTopBar(
             Column(
                 Modifier.fillMaxWidth()
                     .windowInsetsPadding(appBarWindowInsets().only(WindowInsetsSides.Horizontal))
-                    .padding(start = ScreenGutter + 4.dp, end = ScreenGutter, top = 4.dp, bottom = 10.dp)
+                    .padding(start = ScreenGutter, end = ScreenGutter, top = 4.dp, bottom = 10.dp)
                     .then(if (collapsed) Modifier.clearAndSetSemantics { } else Modifier),
             ) {
                 Text(

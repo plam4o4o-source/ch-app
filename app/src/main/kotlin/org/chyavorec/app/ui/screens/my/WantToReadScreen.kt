@@ -101,6 +101,7 @@ import org.chyavorec.app.ui.components.BookStatusPill
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.PersonalCovers
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SkeletonList
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.coverGridFits
@@ -244,7 +245,7 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                                         onRemove = { remove(row.saved) },
                                     )
                                 }
-                                HorizontalDivider(Modifier.padding(start = 92.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                                HorizontalDivider(Modifier.padding(start = 88.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
                             }
                         }
                     }
@@ -273,7 +274,7 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
 
 /** Над списъка: към коя дата е наличността (по каталога, не „в момента“) и как се маха книга. */
 @Composable
-internal fun WantToReadHeader(generatedOn: String?, horizontal: Dp = 20.dp) {
+internal fun WantToReadHeader(generatedOn: String?, horizontal: Dp = ScreenGutter) {
     val context = LocalContext.current
     Column(Modifier.padding(horizontal = horizontal, vertical = 8.dp)) {
         generatedOn?.let { date ->
@@ -337,7 +338,7 @@ private fun WantToReadItem(
             .background(MaterialTheme.colorScheme.surface)
             .clickable(onClick = onOpen)
             .heightIn(min = 72.dp)
-            .padding(start = 20.dp, end = 4.dp, top = 10.dp, bottom = 10.dp)
+            .padding(start = ScreenGutter, end = 4.dp, top = 10.dp, bottom = 10.dp)
             // Без жест: махането и „Кажи ми“ — и като действия за екранния четец.
             .semantics {
                 customActions = listOfNotNull(

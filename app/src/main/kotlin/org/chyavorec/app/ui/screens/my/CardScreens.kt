@@ -5,6 +5,7 @@ import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.ButtonIcon
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.sharedTransitionsActive
 import org.chyavorec.app.ui.components.InfoBanner
@@ -392,7 +393,7 @@ fun CardScreen(onBack: () -> Unit, onFullscreen: () -> Unit, onLogin: () -> Unit
     Scaffold(topBar = { BackTopBar(stringResource(R.string.my_card), onBack) }) { padding ->
         Column(
             // Формата за карта — над клавиатурата (полетата и „Запази“ се превъртат до видимо).
-            Modifier.padding(padding).consumeWindowInsets(padding).imePadding().verticalScroll(rememberScrollState()).padding(20.dp).widthIn(max = 640.dp),
+            Modifier.padding(padding).consumeWindowInsets(padding).imePadding().verticalScroll(rememberScrollState()).padding(ScreenGutter).widthIn(max = 640.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             DemoBanner(vm.isDemo && data?.verified == true)

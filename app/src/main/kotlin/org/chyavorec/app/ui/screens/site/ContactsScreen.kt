@@ -3,9 +3,11 @@ package org.chyavorec.app.ui.screens.site
 import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LargeTitleTopBar
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import org.chyavorec.app.ui.components.PageEndMark
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.app.ui.components.AppCard
 import androidx.compose.foundation.layout.Arrangement
@@ -86,7 +88,7 @@ fun ContactsScreen(onBack: () -> Unit) {
                         Icons.Outlined.CloudOff, stringResource(R.string.contacts_fallback_note),
                         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
                     )
-                    Column(Modifier.padding(20.dp).widthIn(max = 720.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Column(Modifier.padding(ScreenGutter).widthIn(max = 720.dp), verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium)) {
                         Text(c.organization, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
                         // Кратки надписи с икона; TalkBack чете пълното описание на действието.
                         ActionButtons(Modifier.fillMaxWidth()) {

@@ -31,6 +31,7 @@ import androidx.compose.material.icons.outlined.PhotoAlbum
 import androidx.compose.foundation.lazy.itemsIndexed
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppListItem
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.animateEntrance
 import androidx.compose.material.icons.outlined.LibraryMusic
 import androidx.compose.material.icons.outlined.Photo
@@ -60,6 +61,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.domain.model.ArticleDetail
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
@@ -142,7 +144,7 @@ fun ActivitiesScreen(onBack: () -> Unit, navigate: (String) -> Unit, openExterna
                 LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
                     item {
                         Text(stringResource(R.string.activities_intro), style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = ScreenGutter, vertical = 8.dp))
                     }
                     itemsIndexed(links, key = { _, l -> l.url }) { i, l ->
                         AppListItem(
@@ -219,7 +221,7 @@ fun SitePageScreen(
                             }
                         }
                         item {
-                            ReaderContent(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
+                            ReaderContent(Modifier.padding(horizontal = AppSpacing.Reading, vertical = 12.dp)) {
                                 ContentBlocksView(
                                     page.blocks,
                                     onLink = openLink,

@@ -2,6 +2,7 @@ package org.chyavorec.app.ui.screens.news
 
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BookmarkIcon
+import org.chyavorec.app.ui.components.ContentHeading
 import org.chyavorec.app.ui.components.rememberAppHaptics
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.sharedBoundsKey
@@ -131,6 +132,7 @@ import org.chyavorec.app.ui.screens.events.eventsViewModel
 import org.chyavorec.app.ui.components.HideBottomBarOnScroll
 import org.chyavorec.app.ui.components.aboveBottomBar
 import org.chyavorec.app.ui.components.underBarPadding
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.Intents
@@ -515,7 +517,7 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                         )
                     }
                     // Текстът — в колона до ~680 dp в средата на широкия екран (на телефон — цялата ширина).
-                    Column(Modifier.centredColumn(ReadingMaxWidth).readingText(textSpan).padding(horizontal = 20.dp, vertical = 16.dp)) {
+                    Column(Modifier.centredColumn(ReadingMaxWidth).readingText(textSpan).padding(horizontal = AppSpacing.Reading, vertical = 16.dp)) {
                         MetaLine(a.category, a.publishedAtMillis)
                         Spacer(Modifier.height(6.dp))
                         Text(
@@ -554,9 +556,8 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                     }
                     val extra = gallery.filter { it != a.imageUrl }
                     if (extra.isNotEmpty()) {
-                        Text(stringResource(R.string.article_gallery), style = MaterialTheme.typography.titleLarge,
-                            modifier = Modifier.centredColumn(ReadingMaxWidth).padding(horizontal = 20.dp, vertical = 8.dp).semantics { heading() })
-                        LazyRow(Modifier.centredColumn(ReadingMaxWidth), contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                        ContentHeading(stringResource(R.string.article_gallery), Modifier.centredColumn(ReadingMaxWidth).padding(horizontal = AppSpacing.Reading, vertical = 8.dp))
+                        LazyRow(Modifier.centredColumn(ReadingMaxWidth), contentPadding = PaddingValues(horizontal = AppSpacing.Reading), horizontalArrangement = Arrangement.spacedBy(AppSpacing.Small)) {
                             itemsIndexed(extra) { i, url ->
                                 SiteImage(url, width = 150.dp, contentDescription = detail.galleryAlts[url] ?: stringResource(R.string.photo_n, i + 1), thumbnail = true,
                                     modifier = Modifier.size(150.dp, 112.dp).clip(MaterialTheme.shapes.small).clickable { navigate(viewer(gallery.indexOf(url))) })

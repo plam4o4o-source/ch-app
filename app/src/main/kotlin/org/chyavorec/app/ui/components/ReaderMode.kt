@@ -32,6 +32,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.ReaderFontSize
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appFontScale
+import org.chyavorec.app.ui.theme.AppSpacing
 
 /**
  * Режим за четене (статии и страници от сайта): размер на шрифта S/M/L/XL и
@@ -74,8 +75,8 @@ fun ReaderSettingsSheet(onDismiss: () -> Unit) {
     val s = settings ?: return
     AppBottomSheet(onDismissRequest = onDismiss) {
         // При едър шрифт листът може да не се събере — превърта се.
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).padding(bottom = 32.dp)) {
-            Text(stringResource(R.string.reader_mode), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = AppSpacing.Sheet).padding(bottom = 32.dp)) {
+            Text(stringResource(R.string.reader_mode), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(16.dp))
             Text(stringResource(R.string.reader_font_size), style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(8.dp))

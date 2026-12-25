@@ -55,6 +55,7 @@ import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.EmptyView
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.util.Intents
 import org.chyavorec.core.DiagnosticEntry
 import java.time.Instant
@@ -91,7 +92,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
         LazyColumn(
             Modifier.padding(padding).fillMaxSize().widthIn(max = 760.dp),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
+            verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
         ) {
             item {
                 Text(

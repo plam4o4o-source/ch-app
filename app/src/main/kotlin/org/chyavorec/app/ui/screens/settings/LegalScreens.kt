@@ -45,7 +45,9 @@ import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BrandImage
 import org.chyavorec.app.ui.components.Emblem
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.navigation.Routes
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.util.Intents
 import org.chyavorec.app.util.rememberDataLabels
 import org.chyavorec.core.Outcome
@@ -74,7 +76,7 @@ private fun LegalScreen(title: String, body: String, siteSection: SiteSection, o
         siteLink = (c.siteRepository.links(false) as? Outcome.Success)?.value?.data?.firstOrNull { it.kind == siteSection }
     }
     Scaffold(topBar = { BackTopBar(title, onBack) }) { padding ->
-        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(20.dp).widthIn(max = 760.dp)) {
+        Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(AppSpacing.Reading).widthIn(max = 760.dp)) {
             // Ако сайтът има собствена страница (напр. политика на читалището) — предлагаме и нея.
             siteLink?.let { l ->
                 AppOutlinedButton(onClick = { navigate(Routes.page(l.url, l.title)) }) {
@@ -104,7 +106,7 @@ fun AboutAppScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     Scaffold(topBar = { BackTopBar(stringResource(R.string.about_title), onBack) }) { padding ->
         Column(
-            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(24.dp).widthIn(max = 720.dp),
+            Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(ScreenGutter).widthIn(max = 720.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {

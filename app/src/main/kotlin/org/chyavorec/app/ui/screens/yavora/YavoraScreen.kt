@@ -89,6 +89,7 @@ import org.chyavorec.app.ui.components.centredColumn
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.navigation.Routes
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.data.yavora.YavoraEngine
@@ -196,7 +197,7 @@ internal fun YavoraContent(
             LazyColumn(
                 Modifier.weight(1f).fillMaxWidth().testTag(YAVORA_LIST_TAG), state = list,
                 contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium),
             ) {
                 itemsIndexed(rows, key = { _, r -> r.key }, contentType = { _, r -> r.javaClass }) { _, row ->
                     val modifier = Modifier.centredColumn(ReadingMaxWidth)

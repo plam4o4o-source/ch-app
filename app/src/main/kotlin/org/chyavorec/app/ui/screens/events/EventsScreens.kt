@@ -8,6 +8,7 @@ import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.HideBottomBarOnScroll
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.appFilterChipColors
@@ -112,6 +113,7 @@ import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.navigation.Routes
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.LocalThemeStyle
 import org.chyavorec.app.ui.theme.paletteDateBadge
@@ -780,7 +782,7 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
         val scroll = Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(bottom = 32.dp)
         // От 720 dp (таблет, телефон хоризонтално) листът и действията са отляво, текстът — отдясно.
         if (date != null && windowWidth() >= 720.dp) {
-            Row(scroll.padding(20.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            Row(scroll.padding(ScreenGutter), horizontalArrangement = Arrangement.spacedBy(AppSpacing.Section)) {
                 Column(Modifier.width(340.dp), verticalArrangement = Arrangement.spacedBy(20.dp)) {
                     EventLeaf(e, date, today, torn = torn)
                     actions(Modifier)
@@ -791,7 +793,7 @@ fun EventDetailScreen(id: String, onBack: () -> Unit, openLink: (String) -> Unit
                 }
             }
         } else {
-            Column(scroll.padding(horizontal = 20.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(scroll.padding(horizontal = ScreenGutter, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (date != null) EventLeaf(e, date, today, Modifier.align(Alignment.CenterHorizontally), torn = torn)
                 photo(Modifier)
                 details()

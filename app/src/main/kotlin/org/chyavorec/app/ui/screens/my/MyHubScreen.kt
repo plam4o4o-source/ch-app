@@ -51,9 +51,9 @@ import org.chyavorec.app.ui.components.AppTopBar
 import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.DemoBanner
 import org.chyavorec.app.ui.components.FolkIcons
+import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SecureScreen
-import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
@@ -63,6 +63,7 @@ import org.chyavorec.app.ui.share.ShareCard
 import org.chyavorec.app.ui.share.ShareImageHost
 import org.chyavorec.app.ui.share.ShareImageRequest
 import org.chyavorec.app.ui.share.rememberShareImageState
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.data.catalog.ReadingYear
 import org.chyavorec.data.repository.AuthState
@@ -336,7 +337,7 @@ fun MyHubScreen(navigate: (String) -> Unit) {
 internal val HubMaxWidth = 720.dp
 
 /** Разстоянието между картите. */
-private val BlockGap = 16.dp
+private val BlockGap = AppSpacing.Large
 
 /** Колко книги има в „Искам да прочета“ (на телефона, и без вход) — числото върху бързото действие. */
 @Composable
@@ -447,7 +448,7 @@ private fun ColumnScope.HubProfileTab(member: MemberHubUi, navigate: (String) ->
     )
     // Само с читателската карта — покана за членската (скрива се с „×“).
     if (member.ready && !member.signedIn) OtherCardHint(member = false, navigate = navigate)
-    AppOutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+    AppOutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter, vertical = 8.dp)) {
         ButtonIcon(Icons.AutoMirrored.Outlined.Logout); Text(stringResource(R.string.action_logout))
     }
 }
@@ -465,7 +466,7 @@ private fun ReadingSection(onOpenHistory: () -> Unit, navigate: (String) -> Unit
     ) {
         stats?.let { s ->
             Column {
-                SectionLabel(stringResource(R.string.reading_title), Modifier.padding(start = ScreenGutter, top = 12.dp, bottom = 12.dp))
+                GroupLabel(stringResource(R.string.reading_title), top = AppSpacing.Small)
                 YearCards(prominent = false, navigate = navigate)
                 ReadingStatsCard(s, onOpenHistory)
             }

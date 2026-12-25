@@ -381,7 +381,7 @@ internal fun LoanCard(
         val shownDue = if (renewed != null && flip?.turned == false) LoanDueCalculator.parse(renewed.oldDue) ?: due else due
         val shownStatus = shownDue?.let { calc.status(it, today) }
         val shownDays = shownDue?.let { calc.daysLeft(it, today) }
-        Column(open.fillMaxWidth().padding(start = 14.dp, end = 14.dp, top = 14.dp, bottom = 10.dp)) {
+        Column(open.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 12.dp)) {
             Row(Modifier.fillMaxWidth()) {
                 // Същата „издателска“ корица като в каталога (на този личен екран — само генерирана, вж. PersonalCovers).
                 val cover = remember(loan.loanId, loan.title, loan.author, loan.coverUrl) {
@@ -391,7 +391,7 @@ internal fun LoanCard(
                 val loanInv = loan.inv
                 val shared = if (onOpen != null && loanInv != null) Modifier.bookCoverShared(loanInv) else Modifier
                 BookCover(cover, width = 64.dp, showStatusDot = false, modifier = shared, decorative = true)
-                Spacer(Modifier.width(14.dp))
+                Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     // Цветът — изрично: върху полупрозрачния фон на просрочената карта Surface не го знае.
                     Text(loan.title, style = MaterialTheme.typography.titleMedium, color = cs.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -589,7 +589,7 @@ fun MembershipScreen(onBack: () -> Unit, onLogin: () -> Unit, onJoin: (() -> Uni
                     skeleton = { SkeletonList(rows = 3, withImage = false) }, empty = {},
                     errorSubject = stringResource(R.string.subject_membership),
                 ) { m ->
-                    Column(Modifier.padding(20.dp).widthIn(max = 640.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Column(Modifier.padding(ScreenGutter).widthIn(max = 640.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(m.holderName, style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
                         // Статусът се изчислява и от реалната дата на валидност.
                         MembershipPill(MembershipEvaluator.effectiveStatus(m, today))
@@ -630,7 +630,7 @@ fun ProfileScreen(onBack: () -> Unit) {
             skeleton = { SkeletonList(rows = 3, withImage = false) }, empty = {},
             modifier = Modifier.padding(padding),
         ) { p ->
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(20.dp).widthIn(max = 640.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(ScreenGutter).widthIn(max = 640.dp)) {
                 DemoBanner(vm.isDemo)
                 if (p.photoUrl != null) {
                     RemoteImage(p.photoUrl, stringResource(R.string.profile_photo), Modifier.size(96.dp).clip(RoundedCornerShape(50)))

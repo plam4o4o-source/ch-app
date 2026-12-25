@@ -35,7 +35,7 @@ import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.AppTonalButton
-import org.chyavorec.app.ui.components.SectionLabel
+import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.domain.occasion.DayNoticePrefs
@@ -56,7 +56,7 @@ internal fun DayNoticeRows(
     onOnlyMine: (Boolean) -> Unit,
     onPeople: (List<String>) -> Unit,
 ) {
-    SectionLabel(stringResource(R.string.notice_group), Modifier.padding(start = 16.dp, end = 16.dp, top = 20.dp, bottom = 4.dp).semantics { heading() })
+    GroupLabel(stringResource(R.string.notice_group))
     SwitchItem(stringResource(R.string.notice_holidays), stringResource(R.string.notice_holidays_desc), prefs.holidays, onChange = onHolidays)
     SwitchItem(stringResource(R.string.notice_name_days), stringResource(R.string.notice_name_days_desc), prefs.nameDays, onChange = onNameDays)
     if (prefs.nameDays) {

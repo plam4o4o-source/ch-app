@@ -91,6 +91,7 @@ import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.ButtonIcon
+import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.components.BackTopBar
@@ -99,7 +100,6 @@ import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.SectionLabel
 import java.io.File
 
 /** Една избрана снимка: смаленото копие (за писмото) и миниатюрата (за екрана). */
@@ -205,13 +205,8 @@ private fun send(context: Context, to: String, state: DonateFormState) {
 }
 
 @Composable
-private fun GroupTitle(text: String) = SectionLabel(
-    text, Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 22.dp, bottom = 10.dp).semantics { heading() },
-)
-
-@Composable
 private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
-    GroupTitle(title)
+    GroupLabel(title)
     AppCard(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
     }
