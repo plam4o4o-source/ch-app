@@ -1,3 +1,3 @@
 # Smoothness of 1.2.62 against 1.2.60 (w42c.sh), devRelease org.chyavorec.app.dev; 2 cores
-# Run 4 (7a824455c, alongside run 51812925882): only the three points the release waits for — „Удължи всички“ (confirm + summary), „В календара“, the carousel swipe by screenshots — and the idle frames of „Днес“/„Четене“, on API 26 and 36
-w42x_26 w42x_36x
+# Run 5 (7a824455c): only the bottom bar with touch exploration (control, turned on while the app runs, app started with it on) — API 36, mouse wheel
+w42t_36x

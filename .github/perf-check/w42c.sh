@@ -12,7 +12,7 @@
 #     screen after the action is INVALID (not 0) and is retried once. 3 numbered rounds; one more profiled round (p):
 #     Perfetto (36) / atrace (28) + simpleperf (cpu-clock samples by thread and function, R8 names mapped back).
 # Nothing reaches the live site except its public read-only pages (news); no real sign-in, no real renewal.
-W42C_PARTS=" w42x_26 w42x_36x w42a_28 w42a_36x w42b_28 w42b_36x w42c_28 w42c_36x w42d_28 w42d_36x w42k_28 w42k_36x w42w_28 w42w_36x w42s_28 w42s_36x w42f_36x w42f_26 "
+W42C_PARTS=" w42t_36x w42x_26 w42x_36x w42a_28 w42a_36x w42b_28 w42b_36x w42c_28 w42c_36x w42d_28 w42d_36x w42k_28 w42k_36x w42w_28 w42w_36x w42s_28 w42s_36x w42f_36x w42f_26 "
 W20_PARTS="$W20_PARTS $W42C_PARTS"
 W42P=$H_/w42p.py
 P42=org.chyavorec.app.dev
@@ -568,12 +568,41 @@ part_w42x() {
   else log "CHECK carousel swipe: NOT RUN — no „Четене“ tab"; fi
   w30_end
 }
+# ---------------------------------------------------------------- w42t: the bar with touch exploration (API 36, mouse wheel — finger swipes are taken by touch exploration)
+wheel42() { a input mouse scroll $((W/2)) $((H/2)) --axis VSCROLL,$1 >/dev/null 2>&1; }
+wdown42() { wheel42 -3; sleep 1.2; wheel42 -6; sleep 1.8; }
+wtop42() { local i; for i in 1 2 3 4; do wheel42 10; sleep 0.6; done; sleep 1.2; }
+catlink42() { a am start -W -a org.chyavorec.app.PIN_SHORTCUT -d chyavorec://app/catalog -n $ACT 2>&1 | tr -d '\r' | grep -m1 -E 'Status' ; }
+part_w42t() {
+  local b0 b1 b2 c0 c1
+  p42_common || { w30_end; return; }
+  NOMEMBER42=1 prep42 new
+  sec "T. The bottom bar with touch exploration (as TalkBack): control, turned on while the app runs, app started with it on"
+  catview42 Списък || log "HARNESS: catalogue list: $SU_WHY"
+  wtop42; b0=$(barnow); c0=$(texts 40 | md5sum | cut -c1-8); wdown42; b1=$(barnow); c1=$(texts 40 | md5sum | cut -c1-8)
+  log "T0 control (no TalkBack): top [$b0] → mouse wheel down [$b1], the list moved $c0 → $c1 → $(case "$b1" in HIDDEN*) echo 'the wheel hides the bar (control OK)';; *) echo 'control did NOT hide — the checks below are inconclusive';; esac)"
+  wtop42; log "  back at the top: [$(barnow)]"
+  a11y_on; touchx true; sleep 4
+  log "  accessibility: $(a dumpsys accessibility 2>/dev/null | tr -d '\r' | grep -m3 -oE 'touchExplorationEnabled=\w+|Bound services:\{[^}]{0,80}' | tr '\n' ' ')"
+  b0=$(barnow); c0=$(texts 40 | md5sum | cut -c1-8); wdown42; b1=$(barnow); c1=$(texts 40 | md5sum | cut -c1-8); shot w42/bar-touchx-runtime >/dev/null
+  wdown42; b2=$(barnow)
+  log "CHECK T1 touch exploration turned on while the app runs: before [$b0] → wheel down [$b1] → more [$b2]; the list moved $c0 → $c1 → $(case "$b1:$b2" in VISIBLE*:VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
+  wtop42
+  a am force-stop $PKG; sleep 1; log "  cold start with touch exploration on, straight into the catalogue: $(catlink42)"; sleep 6; dims
+  b0=$(barnow); log "  screen: $(texts 4 | cut -c1-120)"; c0=$(texts 40 | md5sum | cut -c1-8); wdown42; b1=$(barnow); c1=$(texts 40 | md5sum | cut -c1-8); shot w42/bar-touchx-coldstart >/dev/null
+  wdown42; b2=$(barnow)
+  log "CHECK T2 app started with touch exploration on: before [$b0] → wheel down [$b1] → more [$b2]; the list moved $c0 → $c1 → $(case "$b1:$b2" in VISIBLE*:VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
+  touchx false; a11y_off; sleep 3
+  wtop42; wdown42; log "T3 control again after turning it off: [$(barnow)] (HIDDEN expected)"
+  w30_end
+}
 part_w42c_all() {
   case "$W42C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null)
   case $PART in
     w42a*) part_w42a;; w42b*) part_w42b;; w42c*) part_w42c;; w42d*) part_w42d;;
     w42x*) part_w42x;;
+    w42t*) part_w42t;;
     w42k*) part_w42k;; w42w*) part_w42w;; w42s*) part_w42s;; w42f*) part_w42f;;
   esac
   return 0
