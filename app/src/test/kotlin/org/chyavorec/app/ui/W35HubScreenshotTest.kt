@@ -235,6 +235,8 @@ class W35HubScreenshotTest {
         launch()
         waitFor("Срокът наближава")
         compose.onAllNodes(hasText("Книги") and hasClickAction()).onFirst().performClick()
+        // Кориците на „Сега чета“ също имат заглавията — „Моето“ вече не е на екрана.
+        compose.waitUntil(15_000) { count("Срокът наближава") == 0 }
         waitFor("Тютюн")
         shown("Моите книги")
     }

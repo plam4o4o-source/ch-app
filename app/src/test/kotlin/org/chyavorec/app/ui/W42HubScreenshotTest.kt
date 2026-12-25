@@ -203,6 +203,8 @@ class W42HubScreenshotTest {
     private val profile = listOf("Моят профил", "Известия", "Членство в библиотеката", "Член си и на читалището?", "Изход")
 
     private fun assertOnly(shown: List<String>, vararg hidden: List<String>) {
+        // Профилът, заеманията и историята идват поотделно.
+        shown.forEach { text -> compose.waitUntil(15_000) { count(text) > 0 } }
         compose.waitForIdle()
         shown.forEach { assertEquals(1, count(it), "„$it“ — точно веднъж") }
         hidden.forEach { list -> list.forEach { assertEquals(0, count(it), "„$it“ е в друг раздел") } }

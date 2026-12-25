@@ -126,6 +126,10 @@ fun MyHubScreen(navigate: (String) -> Unit) {
     val loansState by loans.state.collectAsStateWithLifecycle()
     val cachedLoanList by cachedLoans.loans.collectAsStateWithLifecycle()
 
+    // „Сега чета“ е от запазените заемания: след първото им теглене (нов вход) се прочитат наново —
+    // иначе рафтът се появяваше чак при следващото връщане в „Моето“.
+    LaunchedEffect(loansState.data) { if (loansState.data != null) cachedLoans.reload() }
+
     // Портфейлът: кое е отпред — изборът на човека (пази се и при завъртане); иначе библиотеката,
     // ако читателят има заети книги (докато още не са прочетени — също), а без тях — читалището.
     val wallet = hasLibrary && hasMember
