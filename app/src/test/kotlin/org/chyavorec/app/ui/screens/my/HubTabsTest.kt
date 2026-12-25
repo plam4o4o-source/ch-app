@@ -62,6 +62,21 @@ class HubTabsTest {
         assertNull(coverRowWidth(720.dp, 4))
     }
 
+    /** Подаващата се корица се вижда от началото си; преходът от цяла към подаваща се е без скок. */
+    @Test fun peekingCoverShowsItsStart() {
+        // Без пръстен: корица 200, видимо 40..160 — преместена с 40, вижда се от 0 до 120.
+        assertEquals(40f, coverShift(40f, 0f))
+        assertEquals(120f, coverVisible(40f, 160f, 0f, 200f))
+        // С пръстен (отстъп 8, корица 184 в място 200): цялата е на мястото си.
+        assertEquals(0f, coverShift(0f, 8f))
+        assertEquals(184f, coverVisible(0f, 200f, 8f, 184f))
+        // Точно когато изрязването стигне до корицата — още цяла и непреместена.
+        assertEquals(0f, coverShift(8f, 8f))
+        assertEquals(184f, coverVisible(8f, 192f, 8f, 184f))
+        assertEquals(2f, coverShift(10f, 8f))
+        assertEquals(180f, coverVisible(10f, 190f, 8f, 184f))
+    }
+
     @Test fun halfHiddenCoverHasNoText() {
         assertEquals(1f, focalShare(200f, 200f))
         assertEquals(0f, focalShare(140f, 200f))

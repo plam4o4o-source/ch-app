@@ -126,7 +126,7 @@ internal fun NowReadingShelfContent(
     if (books.isEmpty()) return
     Column(modifier.fillMaxWidth()) {
         CoverShelfHeader(stringResource(R.string.my_shelf_title), stringResource(R.string.action_all), stringResource(R.string.my_shelf_all_cd), onAll)
-        CoverCarousel(books.size, Modifier.padding(vertical = 4.dp)) { i, slot ->
+        CoverCarousel(remember(books) { books.map { it.loan.title } }, Modifier.padding(vertical = 4.dp)) { i, slot ->
             val b = books.getOrNull(i) ?: return@CoverCarousel
             val cover = b.loan.inv?.let { catalog[it] }
                 ?: remember(b.loan.loanId, b.loan.title, b.loan.author, b.loan.coverUrl) {
@@ -206,9 +206,10 @@ private fun DueRibbon(text: String, color: Color, modifier: Modifier = Modifier)
 }
 
 /**
- * Пръстенът на срока около корицата: тънка следа и над нея дъга от горната среда по часовника,
- * колкото е [fraction] (0..1) от целия пръстен, в [color] (цветът на срока — червен при
- * просрочие). При появата се „навива“ до мястото си; при намалено движение — направо там.
+ * Пръстенът на срока около корицата: цял, в приглушения [color] (цветът на срока — червен при
+ * просрочие), и върху него дъга в пълния цвят — [fraction] (0..1) от пръстена, от долната среда по
+ * часовника. Започва до лентичката със срока и лежи върху пръстен: малкият остатък („2 дни“) иначе
+ * стоеше като откъсната чертица на горния ръб, под реда с разделите. При появата се „навива“ до мястото си; при намалено движение — направо там.
  * Само рисунка: лентичката казва същото с думи. [color] `null` — без срок: само следата.
  */
 @Composable
@@ -220,7 +221,7 @@ internal fun DueRing(fraction: Float, color: Color?, modifier: Modifier = Modifi
         if (reduced) progress.snapTo(target)
         else progress.animateTo(target, tween(AppMotion.StitchMs, easing = AppMotion.StandardEasing))
     }
-    val track = MaterialTheme.colorScheme.outlineVariant
+    val track = color?.copy(alpha = RING_TRACK_ALPHA) ?: MaterialTheme.colorScheme.outlineVariant
     Box(
         modifier
             .clearAndSetSemantics { }
@@ -233,7 +234,7 @@ internal fun DueRing(fraction: Float, color: Color?, modifier: Modifier = Modifi
                 val stroke = Stroke(width = sw, cap = StrokeCap.Round)
                 // Цял пръстен — без закръглени краища (иначе на мястото на срещата им има подутина).
                 val fullStroke = Stroke(width = sw)
-                val trackStroke = Stroke(width = sw * 0.5f)
+                val trackStroke = if (color != null) fullStroke else Stroke(width = sw * 0.5f)
                 onDrawBehind {
                     drawPath(path, track, style = trackStroke)
                     val p = progress.value
@@ -247,18 +248,21 @@ internal fun DueRing(fraction: Float, color: Color?, modifier: Modifier = Modifi
     )
 }
 
-/** Заоблен правоъгълник, който започва от горната среда и върви по часовника (за дъгата на срока). */
+/** Плътността на пръстена под дъгата. */
+private const val RING_TRACK_ALPHA = 0.28f
+
+/** Заоблен правоъгълник, който започва от долната среда и върви по часовника (за дъгата на срока). */
 private fun ringPath(r: Rect, radius: Float): Path = Path().apply {
     val rad = radius.coerceAtMost(minOf(r.width, r.height) / 2f)
     val d = rad * 2f
-    moveTo(r.center.x, r.top)
-    lineTo(r.right - rad, r.top)
-    arcTo(Rect(r.right - d, r.top, r.right, r.top + d), -90f, 90f, false)
-    lineTo(r.right, r.bottom - rad)
-    arcTo(Rect(r.right - d, r.bottom - d, r.right, r.bottom), 0f, 90f, false)
+    moveTo(r.center.x, r.bottom)
     lineTo(r.left + rad, r.bottom)
     arcTo(Rect(r.left, r.bottom - d, r.left + d, r.bottom), 90f, 90f, false)
     lineTo(r.left, r.top + rad)
     arcTo(Rect(r.left, r.top, r.left + d, r.top + d), 180f, 90f, false)
+    lineTo(r.right - rad, r.top)
+    arcTo(Rect(r.right - d, r.top, r.right, r.top + d), -90f, 90f, false)
+    lineTo(r.right, r.bottom - rad)
+    arcTo(Rect(r.right - d, r.bottom - d, r.right, r.bottom), 0f, 90f, false)
     close()
 }

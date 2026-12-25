@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.Density
@@ -114,6 +115,20 @@ class DialogFontScaleTest {
             }
         }
         assertEquals(1.3f, fontScaleOf("С ограничение"), 0.001f)
+    }
+
+    /** Диалогът не опира в ръбовете: поне 24 dp от всяка страна, и с дълъг текст. */
+    @Test fun dialogKeepsAMarginFromTheScreenEdges() {
+        compose.setContent {
+            AppScale(1f) {
+                AppAlertDialog(onDismissRequest = {}, confirmButton = {}, text = { Text("Дълъг текст, който иска цялата ширина на екрана. ".repeat(4)) })
+            }
+        }
+        compose.waitForIdle()
+        val roots = compose.onAllNodes(isRoot()).fetchSemanticsNodes()
+        assertEquals(2, roots.size)
+        val density = roots.first().layoutInfo.density.density
+        assertTrue(roots.last().size.width <= (411 - 48) * density + 1f, "широк е ${roots.last().size.width / density} dp")
     }
 
     @Test fun bottomSheetKeepsTheAppScale() {

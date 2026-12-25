@@ -26,7 +26,7 @@ class FormattersDatesTest {
     private val day = LocalDate.of(2026, 12, 5)
 
     @Test fun bulgarianDates() {
-        assertEquals("5 декември 2026 г.", Formatters.date(app, day))
+        assertEquals("5 декември 2026\u00A0г.", Formatters.date(app, day))
         assertEquals("05.12.2026", Formatters.shortDate(app, day))
         assertEquals("05.12", Formatters.dayMonth(app, day))
         assertEquals("21.10.2026", Formatters.shortDate(app, "2026-10-21"))

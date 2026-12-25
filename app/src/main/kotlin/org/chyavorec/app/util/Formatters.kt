@@ -33,9 +33,10 @@ object Formatters {
     /**
      * Дълга дата — една за всички „текстови“ дати (събития, новини, членство):
      * „5 декември 2026 г.“ на български (както в текстовете на приложението), „5 December 2026“ на английски.
+     * „г.“ е с неразделен интервал — не остава сам на нов ред.
      */
     fun date(context: Context, d: LocalDate): String =
-        if (isBulgarian(context)) BulgarianDates.formatLong(d) + " г."
+        if (isBulgarian(context)) BulgarianDates.formatLong(d) + "\u00A0г."
         else d.format(LONG_EN)
 
     /**

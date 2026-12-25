@@ -1,5 +1,9 @@
 package org.chyavorec.app.ui.screens.news
 
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.em
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.ContentHeading
@@ -387,18 +391,33 @@ private fun FeaturedNews(a: NewsArticle, onClick: () -> Unit) {
     }
 }
 
-/** Категория · дата. Текстът се запомня за новината — не се форматира наново при всяко превъртане. */
+/**
+ * Категория · дата. Датата не се къса — ако не се събира до категорията, минава цяла на втория ред — и
+ * е без разредката на главните букви (стига за един ред на телефон). Текстът се запомня за новината —
+ * не се форматира наново при всяко превъртане.
+ */
 @Composable
 internal fun MetaLine(category: String?, publishedAtMillis: Long?) {
     val context = LocalContext.current
     // Разделът е от сайта — на английски познатите се превеждат.
     val labels = rememberDataLabels()
     val text = remember(category, publishedAtMillis, context, labels) {
-        listOfNotNull(category?.let(labels::category)?.uppercase(), Formatters.millisDate(context, publishedAtMillis)).joinToString("  ·  ")
+        val date = Formatters.millisDate(context, publishedAtMillis)?.replace(' ', NBSP)
+        buildAnnotatedString {
+            category?.let(labels::category)?.let { append(it.uppercase()) }
+            if (date != null) withStyle(DateSpan) {
+                if (length > 0) append(" · ")
+                append(date)
+            }
+        }
     }
     if (text.isEmpty()) return
     Text(text, style = MaterialTheme.typography.labelSmall, color = LocalExtendedColors.current.gold)
 }
+
+/** Датата в [MetaLine] — с обикновена разредка: тази на labelSmall е за главни букви. */
+private val DateSpan = SpanStyle(letterSpacing = 0.02.em)
+private const val NBSP = '\u00A0'
 
 @Composable
 fun NewsRow(

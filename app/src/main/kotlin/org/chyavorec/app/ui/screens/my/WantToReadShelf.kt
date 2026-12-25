@@ -66,7 +66,7 @@ internal fun WantToReadShelfContent(
             stringResource(R.string.want_title), stringResource(R.string.hub42_all_count, books.size),
             allDescription = stringResource(R.string.action_all) + ", " + count, onAll = onAll,
         )
-        CoverCarousel(books.size, Modifier.padding(vertical = 4.dp)) { i, slot ->
+        CoverCarousel(remember(books) { books.map { it.title } }, Modifier.padding(vertical = 4.dp)) { i, slot ->
             val b = books.getOrNull(i) ?: return@CoverCarousel
             val cover = catalog[b.inv] ?: remember(b.inv, b.title, b.author) { CatalogBook(b.inv, b.author, b.title, available = b.lastKnownAvailable) }
             CoverTile(slot, cover, title = b.title, author = b.author, clickLabel = stringResource(R.string.loan_open_book), onClick = { onOpen(b) })

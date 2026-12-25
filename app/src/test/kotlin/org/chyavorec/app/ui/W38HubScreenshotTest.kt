@@ -235,7 +235,7 @@ class W38HubScreenshotTest {
         signInMember()
         launch()
         waitFor("Валидна до 30.06.2027")
-        waitForDescription("Валидна до 30 юни 2027 г.")
+        waitForDescription("Валидна до 30 юни 2027\u00A0г.")
         assertEquals(0, count("Активно"), "едно съобщение вместо две")
         shot("w38-hub-04-both-library-front")
         val centre = hasText("Читалище") and isSelectable()

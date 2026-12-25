@@ -317,6 +317,8 @@ fun BookCover(
      * org.chyavorec.app.ui.screens.catalog.ArrivingRows). Семантиката е същата.
      */
     filled: Boolean = true,
+    /** Върху заглавието, лентата и автора на генерираната корица (подаващата се във въртележката ги разтваря към ръба). */
+    textModifier: Modifier = Modifier,
 ) {
     val style = LocalThemeStyle.current
     val ext = LocalExtendedColors.current
@@ -441,7 +443,8 @@ fun BookCover(
                 val authorLineHeight = maxOf(11f, 10f * scale).sp
                 CoverText(
                     authorLineHeight = authorLineHeight,
-                    modifier = Modifier.fillMaxSize().padding(start = (12 * scale).dp, end = (7 * scale).dp, top = (9 * scale).dp, bottom = (10 * scale).dp),
+                    modifier = Modifier.fillMaxSize().then(textModifier)
+                        .padding(start = (12 * scale).dp, end = (7 * scale).dp, top = (9 * scale).dp, bottom = (10 * scale).dp),
                     title = {
                         Text(
                             book.title,

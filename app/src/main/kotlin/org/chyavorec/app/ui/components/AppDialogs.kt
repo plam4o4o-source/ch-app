@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui.components
 
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.DropdownMenu
@@ -15,6 +16,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
+import org.chyavorec.app.ui.theme.AppSpacing
 
 /*
  * Диалогът, листът и менюто са отделни прозорци: композицията им започва с плътността на
@@ -28,6 +31,13 @@ fun KeepDensity(density: Density, content: @Composable () -> Unit) =
     CompositionLocalProvider(LocalDensity provides density, content = content)
 
 private fun (@Composable () -> Unit).withDensity(density: Density): @Composable () -> Unit = { KeepDensity(density, this) }
+
+/**
+ * Диалогът никога не опира в ръбовете на екрана: поне [AppSpacing.Section] (24 dp) от всяка страна. Колко
+ * широк го прави прозорецът зависи от телефона и производителя.
+ */
+@Composable
+private fun Modifier.dialogWidth(): Modifier = widthIn(max = (windowWidth() - AppSpacing.Section * 2).coerceAtLeast(0.dp))
 
 /** [AlertDialog] с мащаба на текста от приложението. */
 @Composable
@@ -44,7 +54,7 @@ fun AppAlertDialog(
     AlertDialog(
         onDismissRequest = onDismissRequest,
         confirmButton = confirmButton.withDensity(density),
-        modifier = modifier,
+        modifier = modifier.dialogWidth(),
         dismissButton = dismissButton?.withDensity(density),
         icon = icon?.withDensity(density),
         title = title?.withDensity(density),
@@ -57,7 +67,7 @@ fun AppAlertDialog(
 @Composable
 fun AppBasicAlertDialog(onDismissRequest: () -> Unit, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val density = LocalDensity.current
-    BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = modifier) { KeepDensity(density, content) }
+    BasicAlertDialog(onDismissRequest = onDismissRequest, modifier = modifier.dialogWidth()) { KeepDensity(density, content) }
 }
 
 /**

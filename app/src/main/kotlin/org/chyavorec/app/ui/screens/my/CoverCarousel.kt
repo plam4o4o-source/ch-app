@@ -30,14 +30,19 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
@@ -46,7 +51,9 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -77,6 +84,8 @@ internal class CoverSlot(
     val mask: CarouselItemDrawInfo? = null,
     /** За екранния четец: „Следваща книга“ и „Предишна книга“. */
     val actions: List<CustomAccessibilityAction> = emptyList(),
+    /** Колко реда да пази заглавието под корицата — колкото иска най-дългото в реда. */
+    val titleLines: Int = 1,
 )
 
 /** Разстоянието между кориците. */
@@ -107,10 +116,27 @@ internal fun coverRowWidth(width: Dp, count: Int): Dp? {
     return if (each >= wanted || count == 2) minOf(each, wanted) else null
 }
 
-/** Кориците на [count] книги; [item] рисува книгата с този номер в мястото ѝ ([CoverTile]). */
+/**
+ * Колко реда искат заглавията под кориците (1 или 2) при ширина [width]: еднакво за целия ред, за да не
+ * се мени височината му при превъртане — и без празен ред, ако всички се събират на един.
+ */
+@Composable
+private fun rememberTitleLines(titles: List<String>, width: Dp): Int {
+    val measurer = rememberTextMeasurer(cacheSize = 0)
+    val style = MaterialTheme.typography.titleSmall
+    val density = LocalDensity.current
+    return remember(titles, width, style, density) {
+        val room = with(density) { (width - TitleInset * 2).roundToPx() }
+        // Спира на първото по-дълго — в дълъг списък не се мерят всички.
+        if (titles.any { measurer.measure(it, style, constraints = Constraints(maxWidth = room), density = density).lineCount > 1 }) 2 else 1
+    }
+}
+
+/** Кориците на книгите със заглавия [titles]; [item] рисува книгата с този номер в мястото ѝ ([CoverTile]). */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-internal fun CoverCarousel(count: Int, modifier: Modifier = Modifier, item: @Composable (index: Int, slot: CoverSlot) -> Unit) {
+internal fun CoverCarousel(titles: List<String>, modifier: Modifier = Modifier, item: @Composable (index: Int, slot: CoverSlot) -> Unit) {
+    val count = titles.size
     if (count <= 0) return
     if (count == 1) {
         Box(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) { item(0, remember { CoverSlot(CoverAlone, aside = true) }) }
@@ -119,7 +145,8 @@ internal fun CoverCarousel(count: Int, modifier: Modifier = Modifier, item: @Com
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val row = coverRowWidth(maxWidth, count)
         if (row != null) {
-            val slot = remember(row) { CoverSlot(row) }
+            val lines = rememberTitleLines(titles, row)
+            val slot = remember(row, lines) { CoverSlot(row, titleLines = lines) }
             Row(Modifier.padding(horizontal = ScreenGutter), horizontalArrangement = Arrangement.spacedBy(CoverGap)) {
                 repeat(count) { item(it, slot) }
             }
@@ -130,9 +157,11 @@ internal fun CoverCarousel(count: Int, modifier: Modifier = Modifier, item: @Com
         val reduced = rememberReducedMotion()
         val next = stringResource(R.string.hub42_next_book)
         val previous = stringResource(R.string.hub42_previous_book)
+        val preferred = coverSlotWidth(maxWidth - ScreenGutter * 2)
+        val lines = rememberTitleLines(titles, preferred)
         HorizontalMultiBrowseCarousel(
             state = state,
-            preferredItemWidth = coverSlotWidth(maxWidth - ScreenGutter * 2),
+            preferredItemWidth = preferred,
             // Полетата са извън въртележката: с contentPadding тя смалява голямата корица в началото и реже пръстена ѝ.
             modifier = Modifier.padding(horizontal = ScreenGutter),
             itemSpacing = CoverGap,
@@ -148,7 +177,10 @@ internal fun CoverCarousel(count: Int, modifier: Modifier = Modifier, item: @Com
             }
             BoxWithConstraints {
                 val width = maxWidth
-                item(index, remember(width, info, actions) { CoverSlot(width, focal = { focalShare(info.size, info.maxSize) }, mask = info, actions = actions) })
+                val slot = remember(width, info, actions, lines) {
+                    CoverSlot(width, focal = { focalShare(info.size, info.maxSize) }, mask = info, actions = actions, titleLines = lines)
+                }
+                item(index, slot)
             }
         }
     }
@@ -162,6 +194,71 @@ internal fun focalShare(size: Float, max: Float): Float =
     if (max <= 0f) 1f else ((size / max - FOCAL_FROM) / (1f - FOCAL_FROM)).coerceIn(0f, 1f)
 
 private const val FOCAL_FROM = 0.75f
+
+/**
+ * Подаващата се корица се вижда от началото си (гръбчето и началото на заглавието), а не от средата, както
+ * я изрязва въртележката: с толкова пиксела се мести надясно. [maskLeft] — лявата граница на видимото в
+ * мястото на книгата, [inset] — отстъпът на корицата в него (пръстенът).
+ */
+internal fun coverShift(maskLeft: Float, inset: Float): Float = (maskLeft - inset).coerceAtLeast(0f)
+
+/** Колко от корица, широка [cover], се вижда — от началото ѝ. */
+internal fun coverVisible(maskLeft: Float, maskRight: Float, inset: Float, cover: Float): Float =
+    (maskRight - inset - coverShift(maskLeft, inset)).coerceIn(0f, cover)
+
+/** Подаваща се корица ([info]): преместена до началото си и изрязана със заоблени ъгли. Чете се при рисуване — следва превъртането. */
+private fun Modifier.peekingCover(info: CarouselItemDrawInfo, inset: Dp): Modifier = graphicsLayer {
+    val gap = inset.toPx()
+    val mask = info.maskRect
+    val visible = coverVisible(mask.left, mask.right, gap, size.width)
+    val peeking = visible < size.width - 0.5f
+    translationX = if (peeking) coverShift(mask.left, gap) else 0f
+    // И цялата е изрязана (по правоъгълника си): във въртележката кориците са без сянка — иначе тя би примигвала.
+    clip = true
+    shape = if (peeking) PeekShape(visible) else RectangleShape
+}
+
+/** Видимата част от корицата. Цялата корица остава със своите ъгли. */
+private data class PeekShape(private val visible: Float) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline =
+        Outline.Rounded(RoundRect(0f, 0f, visible, size.height, CornerRadius(with(density) { PeekCorner.toPx() })))
+}
+
+private val PeekCorner = 8.dp
+
+/**
+ * Текстът на подаваща се корица: разтваря се към ръба ѝ, вместо буквите да се режат, а на съвсем
+ * тясната го няма (остават цветът и гръбчето). На цялата корица — без промяна и без отделен слой.
+ */
+private fun Modifier.peekingText(info: CarouselItemDrawInfo, inset: Dp): Modifier = graphicsLayer {
+    val mask = info.maskRect
+    val visible = coverVisible(mask.left, mask.right, inset.toPx(), size.width)
+    if (visible < size.width - 0.5f) {
+        compositingStrategy = CompositingStrategy.Offscreen
+        alpha = ((visible - TextGone.toPx()) / (TextWhole - TextGone).toPx()).coerceIn(0f, 1f)
+    }
+}.drawWithContent {
+    drawContent()
+    val mask = info.maskRect
+    val visible = coverVisible(mask.left, mask.right, inset.toPx(), size.width)
+    if (visible < size.width - 0.5f) {
+        drawRect(
+            Brush.horizontalGradient(listOf(Color.Black, Color.Transparent), startX = visible - TextFadeFrom.toPx(), endX = visible - TextFadeTo.toPx()),
+            blendMode = BlendMode.DstIn,
+        )
+    }
+}
+
+/** Под [TextGone] видима ширина текстът го няма, от [TextWhole] — е целият. */
+private val TextGone = 56.dp
+private val TextWhole = 80.dp
+
+/** Разтварянето — толкова преди видимия ръб започва и толкова преди него е свършило. */
+private val TextFadeFrom = 44.dp
+private val TextFadeTo = 10.dp
+
+/** Отстъпът на заглавието под корицата от ръбовете ѝ. */
+private val TitleInset = 6.dp
 
 /** Пръстенът на срока около корицата ([DueRing]). */
 internal class CoverRing(val fraction: Float, val color: Color?)
@@ -186,8 +283,12 @@ internal fun CoverTile(
     val picture: @Composable () -> Unit = {
         Box(contentAlignment = Alignment.Center) {
             if (ring != null) DueRing(ring.fraction, ring.color, Modifier.matchParentSize().graphicsLayer { alpha = slot.focal() })
-            val masked = if (slot.mask != null) Modifier.clip(remember(slot.mask, inset) { MaskedCover(slot.mask, inset) }) else Modifier
-            BookCover(cover, width = slot.width - inset * 2, showStatusDot = false, decorative = true, modifier = Modifier.padding(inset).then(masked))
+            val mask = slot.mask
+            BookCover(
+                cover, width = slot.width - inset * 2, showStatusDot = false, decorative = true,
+                modifier = Modifier.padding(inset).then(if (mask != null) Modifier.peekingCover(mask, inset) else Modifier),
+                textModifier = if (mask != null) Modifier.peekingText(mask, inset) else Modifier,
+            )
         }
     }
     val touch = modifier
@@ -208,38 +309,20 @@ internal fun CoverTile(
             }
         }
     } else {
-        Column(touch.width(slot.width).padding(bottom = 6.dp)) {
+        Column(touch.width(slot.width).padding(bottom = 4.dp)) {
             picture()
-            Column(Modifier.graphicsLayer { alpha = slot.focal() }.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.graphicsLayer { alpha = slot.focal() }.padding(horizontal = TitleInset), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Spacer(Modifier.height(4.dp))
                 note?.invoke()
-                // Авторът е на самата корица. Винаги два реда за заглавието — при превъртане височината на реда не се мени.
-                Text(title, style = MaterialTheme.typography.titleSmall, color = cs.onSurface, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                // Авторът е на самата корица. Редовете са колкото иска най-дългото заглавие — при превъртане височината не се мени.
+                Text(
+                    title, style = MaterialTheme.typography.titleSmall, color = cs.onSurface,
+                    minLines = slot.titleLines, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
 }
-
-/**
- * Видимата част от корица с отстъп [inset] в мястото ѝ — маската на въртележката със заоблени ъгли.
- * Цялата корица остава със своите ъгли; във въртележката кориците са без сянка (и подаващите се). Чете се при рисуване — следва превъртането.
- */
-private class MaskedCover(private val info: CarouselItemDrawInfo, private val inset: Dp) : Shape {
-    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
-        val gap = with(density) { inset.toPx() }
-        val mask = info.maskRect
-        val left = mask.left - gap
-        val right = mask.right - gap
-        if (left <= 0.5f && right >= size.width - 0.5f) {
-            return Outline.Rectangle(Rect(0f, 0f, size.width, size.height))
-        }
-        val from = left.coerceIn(0f, size.width)
-        val to = right.coerceIn(from, size.width)
-        return Outline.Rounded(RoundRect(from, 0f, to, size.height, CornerRadius(with(density) { MaskCorner.toPx() })))
-    }
-}
-
-private val MaskCorner = 8.dp
 
 /** Заглавието на ред с корици и „Всички“ отдясно; [allDescription] — какво отваря то (за екранния четец). */
 @Composable
