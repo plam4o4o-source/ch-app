@@ -1,0 +1,2 @@
+# Parts of the 1.2.61 check (w41c.sh): new-article notifications every ~2 h inside MessagePollWorker; one part, API 36
+w41n_36x
