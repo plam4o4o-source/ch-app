@@ -50,7 +50,7 @@ sp_stop() {
 }
 sp_report() {  # $1 — name
   [ -n "${SPBG:-}" ] || return 0
-  T=150 a "simpleperf report -i /data/local/tmp/sp42.data --sort tid,comm,symbol --percent-limit 0.3" > $OUT/sp-$1.txt 2>&1
+  T=150 a "simpleperf report -i /data/local/tmp/sp42.data --sort tid,comm,symbol --percent-limit 0.02" > $OUT/sp-$1.txt 2>&1
   python3 $W42P sp $OUT/sp-$1.txt "$MAPF" "$SPP" $1 2>&1 | cut -c1-1600 | tee -a $SUM
   mkdir -p $OUT/sp; gzip -c $OUT/sp-$1.txt > $OUT/sp/$1.txt.gz 2>/dev/null; rm -f $OUT/sp-$1.txt; SPBG=""
 }
@@ -104,6 +104,10 @@ hswipe() { a input swipe $((W*85/100)) $1 $((W*15/100)) $1 ${2:-250}; }
 hswipe_back() { a input swipe $((W*15/100)) $1 $((W*85/100)) $1 ${2:-250}; }
 flings() { local i; for i in $(seq 1 ${1:-5}); do a input swipe $((W/2)) $((H*78/100)) $((W/2)) $((H*28/100)) 120; sleep 0.6; done; for i in $(seq 1 ${1:-5}); do a input swipe $((W/2)) $((H*28/100)) $((W/2)) $((H*78/100)) 120; sleep 0.6; done; }
 pagescroll() { local i; for i in 1 2 3 4 5 6; do a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*30/100)) 280; sleep 0.5; done; for i in 1 2 3 4 5 6; do a input swipe $((W/2)) $((H*30/100)) $((W/2)) $((H*75/100)) 280; sleep 0.5; done; }
+scroll1() {  # like with like: only the first screen height of „Днес“ (the wallet and the covers stay in view): 2 × 45 % down and back, twice
+  local i; for i in 1 2; do a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*30/100)) 280; sleep 0.5; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*30/100)) 280; sleep 0.5
+    a input swipe $((W/2)) $((H*30/100)) $((W/2)) $((H*75/100)) 280; sleep 0.5; a input swipe $((W/2)) $((H*30/100)) $((W/2)) $((H*75/100)) 280; sleep 0.5; done
+}
 pull() { a input swipe $((W/2)) $((H*28/100)) $((W/2)) $((H*72/100)) 700; }
 tabseq() { a input tap $T_READ; sleep 1.3; a input tap $T_PROF; sleep 1.3; a input tap $T_TODAY; sleep 1.3; }
 tilt42() { local t; for t in 2:3:9 -3:2:9 4:-2:9 -2:-3:9 0:0:9.8; do adb emu sensor set acceleration $t >/dev/null 2>&1; sleep 0.6; done; }
@@ -299,6 +303,7 @@ rounds42() {  # $1 — the round function, $2 — an extra step per build: for e
 r42a() {
   meas42 my-open 3 su_home 'text="(Моето|My library)"' eval 'tapxy $MYT'
   meas42 my-scroll 1.5 su_hub 'Тихомир Демо' pagescroll
+  meas42 my-scroll-1screen 1.5 su_hub 'Тихомир Демо' scroll1
   POST42='Тихомир Демо' meas42 my-refresh 3 su_hub 'Тихомир Демо' pull
 }
 r42b() {
@@ -413,6 +418,7 @@ part_w42f() {
   member42 || true; hub38; s1=$(python3 $W37 seg $OUT/ui.xml 2>/dev/null); case "$s1" in none*|'') M42_OK=0;; *) M42_OK=1;; esac; log "MEMBER: wallet [$s1]"
   sec "F3. The tabs of „Моето“ keep their place"
   if su_tabs; then
+    shot w42/owner-my-today >/dev/null; a input tap $T_READ; sleep 3; shot w42/owner-my-reading >/dev/null; a input tap $T_PROF; sleep 3; shot w42/owner-my-profile >/dev/null
     a input tap $T_READ; sleep 2; tab home >/dev/null; sleep 2.5; tab my >/dev/null; sleep 3; dump; s1=$(python3 $W42P tabsel $OUT/ui.xml)
     a input keyevent KEYCODE_HOME; sleep 2; a am start -n $ACT >/dev/null 2>&1; sleep 4; dump; s2=$(python3 $W42P tabsel $OUT/ui.xml)
     log "CHECK tabs keep place: Четене → Home tab → back [$s1]; app to background → back [$s2] → $([ "$s1" = Четене ] && [ "$s2" = Четене ] && echo PASS || echo FAIL)"
@@ -468,7 +474,7 @@ part_w42f() {
     loans42
     if bring_any 'Добави срока в календара' 10; then
       mark w42-cal; a input tap $P_FOUND; sleep 4
-      log "CHECK „В календара“: in front $(fg); the calendar editor got: $(since w42-cal 'PCCATCH' | head -1 | sed 's/.*PCCATCH *: //' | cut -c1-400)"
+      log "CHECK „В календара“: in front $(fg); the calendar editor got: $(since w42-cal 'PCCATCH' | head -1 | sed 's/.*PCCATCH *: //' | cut -c1-400)"; shot w42/owner-calendar-fields >/dev/null
       shot w42/calendar >/dev/null; back 2
     else log "CHECK „В календара“: NOT FOUND on the loans screen"; fi
   else log "SAFETY: the loans screen does not show the demo data — nothing tapped: $(texts 8 | cut -c1-200)"; fi
