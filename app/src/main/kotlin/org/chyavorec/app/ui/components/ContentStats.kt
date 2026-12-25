@@ -45,7 +45,7 @@ fun ContentStats(items: List<Stat>, modifier: Modifier = Modifier) {
 @Composable
 private fun StatCard(stat: Stat, modifier: Modifier = Modifier) {
     AppCard(modifier.semantics(mergeDescendants = true) {}) {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+        Column(Modifier.padding(12.dp)) {
             Text(stat.value, style = MaterialTheme.typography.headlineMedium, color = MaterialTheme.colorScheme.primary, maxLines = 1)
             // Тънка златна черта между числото и надписа — като под заглавията на сайта.
             Spacer(Modifier.padding(top = 4.dp, bottom = 6.dp).width(24.dp).height(2.dp).background(LocalExtendedColors.current.gold))
