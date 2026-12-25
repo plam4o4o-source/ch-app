@@ -77,6 +77,9 @@ import org.chyavorec.app.ui.components.LinearBarcode
 import org.chyavorec.app.ui.components.ListGroup
 import org.chyavorec.app.ui.components.OrnamentFrame
 import org.chyavorec.app.ui.components.ScreenGutter
+import org.chyavorec.app.ui.components.cardBorder
+import org.chyavorec.app.ui.components.darkTopHighlight
+import org.chyavorec.app.ui.components.nightCloth
 import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.share.serif
 import org.chyavorec.app.ui.theme.AppSpacing
@@ -237,9 +240,18 @@ private fun QuickActionCell(action: QuickAction, wide: Boolean, modifier: Modifi
             },
         ) { FolkPressPlate(action.icon, interactions, size = if (wide) 44.dp else 52.dp) }
     }
-    AppCard(
-        modifier.semantics { action.badgeDescription?.let { stateDescription = it } },
-        onClick = action.onClick, interactionSource = interactions,
+    // Както AppCard, но без колоната ѝ: съдържанието е в средата и когато съседната плочка е по-висока.
+    val shape = MaterialTheme.shapes.medium
+    Surface(
+        onClick = action.onClick,
+        shape = shape,
+        color = cs.surfaceContainerLow,
+        border = cardBorder(),
+        interactionSource = interactions,
+        modifier = modifier.darkTopHighlight(shape).nightCloth(shape).semantics {
+            role = Role.Button
+            action.badgeDescription?.let { stateDescription = it }
+        },
     ) {
         if (wide) {
             Row(Modifier.heightIn(min = 64.dp).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {

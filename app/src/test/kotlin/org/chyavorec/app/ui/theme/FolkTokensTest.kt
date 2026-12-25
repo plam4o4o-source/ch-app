@@ -58,14 +58,11 @@ class FolkTokensTest {
         "embroidery/StitchDrawing.kt" to (0 to 10),
         // Листът от календара: хартия.
         "events/EventLeaf.kt" to (0 to 1),
-        // Галерията: плочките и лентата над снимката на цял екран (върху черно).
-        "gallery/GalleryScreens.kt" to (1 to 0),
-        "gallery/ViewerToolbar.kt" to (2 to 0),
         // Снегът на зимния празник в светла тема.
         "home/HomeScreen.kt" to (0 to 1),
         // Читателската карта — физически предмет (фолио, пластмаса, бял баркод).
         "my/CardFoil.kt" to (0 to 7),
-        "my/CardScreens.kt" to (4 to 2),
+        "my/CardScreens.kt" to (3 to 2),
         // „Без раздел“ в диаграмите на дневника.
         "my/ReadingCharts.kt" to (0 to 1),
         // „Годината ми“ — историите имат собствена (винаги тъмна) палитра.
@@ -75,8 +72,6 @@ class FolkTokensTest {
         "newspaper/PaperSheet.kt" to (0 to 10),
         // Въвеждането: винаги тъмен фон.
         "onboarding/OnboardingScreen.kt" to (0 to 1),
-        // Листът с резултата от сканирането (горни ъгли като на лист отдолу).
-        "scan/ScanScreen.kt" to (1 to 0),
         // Знакът на ЯВОРА: златото е същото като на сайта.
         "yavora/YavoraIcons.kt" to (0 to 1),
     )

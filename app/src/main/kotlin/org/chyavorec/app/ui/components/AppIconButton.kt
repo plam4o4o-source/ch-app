@@ -32,8 +32,10 @@ fun AppIconButton(
     enabled: Boolean = true,
     /** Без цвят — цветът на бутона (с приглушения за изключен). */
     tint: Color = Color.Unspecified,
-) = AppIconButton(label, onClick, modifier, enabled) {
-    if (tint.isSpecified) Icon(icon, contentDescription = label, tint = tint) else Icon(icon, contentDescription = label)
+) {
+    AppIconButton(label, onClick, modifier, enabled) {
+        if (tint.isSpecified) Icon(icon, contentDescription = label, tint = tint) else Icon(icon, contentDescription = label)
+    }
 }
 
 /** Същият бутон със своя картинка (отметка, значка с брой, индикатор) — името [label] стои и на нея. */
@@ -44,7 +46,9 @@ fun AppIconButton(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     content: @Composable () -> Unit,
-) = AppTooltip(label, modifier) { IconButton(onClick = onClick, enabled = enabled, content = content) }
+) {
+    AppTooltip(label, modifier) { IconButton(onClick = onClick, enabled = enabled, content = content) }
+}
 
 /**
  * Подсказката на Material 3 (plain tooltip) над бутон само с икона [content]. [modifier] е на мястото
