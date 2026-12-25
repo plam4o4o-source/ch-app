@@ -1,9 +1,9 @@
-part w42k_36x; APK: devRelease 1.2.62 49f433c (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+part w42k_36x; APK: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
 base APK:  size  bytes
 host: 4 cpu, 15983 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
-APK for this part: devRelease 1.2.62 49f433c (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+APK for this part: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
 installed: 
 app locale: Unknown package org.chyavorec.app for userId 0
 camera permission: 
@@ -12,142 +12,113 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
 TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
 DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
-INSTALL new: Success 6250944 bytes
-INSTALL base: Success 6194236 bytes
+## w42k_36x — new (1.2.62) alone: install, demo reader and member, 3 rounds + 1 profiled
+INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 3104 ms
+first-install catalogue results after 5753 ms
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
-## M-w42k_36x-new. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
-HINT w42k_36x-new: no hint for the other card at the end of the hub
-MEMBER-IN w42k_36x-new: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
-STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
-(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-## W. First launch and warm-up
-first-install catalogue results after 3058 ms
-LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
-READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
-## M-w42k_36x-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
-HINT w42k_36x-base: [text="Член си и на читалището? Добави членската си карта" ]
-MEMBER-IN w42k_36x-base: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
-STATE base: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
 COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+G42 cat-fling [new r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [new r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [new r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [new r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-fling [new r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [new r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [new r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [new r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-fling [new r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [new r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [new r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [new r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-fling [new rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [new rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [new rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [new rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+## w42k_36x — base (1.2.60) alone: install, demo reader and member, 3 rounds + 1 profiled
+INSTALL base alone: Success 6194232 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3169 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
 COMPILE base: Success
-## K. Catalogue: fling (the bottom bar slides away and back in 1.2.62), shelf view — 3 rounds
-G42 cat-fling [new r1]: frames 57, janky 98.2% | total P50/P90/P95/P99 300/550/600/650 ms | GPU P50/P90 4950/4950 | UI thread (last 57) P50/P90/P99 211.9/338.1/408.7 ms, >16.7 81%, >32 81% | slow UI 15, slow draw 56
-G42 cat-shelf [new r1]: frames 64, janky 100.0% | total P50/P90/P95/P99 250/350/350/400 ms | GPU P50/P90 4950/4950 | UI thread (last 64) P50/P90/P99 196.6/267.0/287.2 ms, >16.7 91%, >32 91% | slow UI 31, slow draw 64
-G42 cat-fling [base r1]: frames 0, janky 0.0% | total P50/P90/P95/P99 -/-/-/- ms | GPU P50/P90 -/- | UI thread (last 0) P50/P90/P99 -/-/- ms, >16.7 0%, >32 0% | slow UI -, slow draw -
-G42 cat-shelf [base r1]: frames 0, janky 0.0% | total P50/P90/P95/P99 -/-/-/- ms | GPU P50/P90 -/- | UI thread (last 0) P50/P90/P99 -/-/- ms, >16.7 0%, >32 0% | slow UI -, slow draw -
-G42 cat-fling [new r2]: frames 88, janky 98.9% | total P50/P90/P95/P99 250/300/350/400 ms | GPU P50/P90 4950/4950 | UI thread (last 88) P50/P90/P99 190.9/245.3/262.6 ms, >16.7 94%, >32 92% | slow UI 53, slow draw 87
-G42 cat-shelf [new r2]: frames 48, janky 95.8% | total P50/P90/P95/P99 300/550/550/600 ms | GPU P50/P90 4950/4950 | UI thread (last 48) P50/P90/P99 188.6/398.9/564.0 ms, >16.7 75%, >32 75% | slow UI 16, slow draw 46
-G42 cat-fling [base r2]: frames 0, janky 0.0% | total P50/P90/P95/P99 -/-/-/- ms | GPU P50/P90 -/- | UI thread (last 0) P50/P90/P99 -/-/- ms, >16.7 0%, >32 0% | slow UI -, slow draw -
-G42 cat-shelf [base r2]: frames 0, janky 0.0% | total P50/P90/P95/P99 -/-/-/- ms | GPU P50/P90 -/- | UI thread (last 0) P50/P90/P99 -/-/- ms, >16.7 0%, >32 0% | slow UI -, slow draw -
-G42 cat-fling [new r3]: frames 70, janky 100.0% | total P50/P90/P95/P99 250/350/350/400 ms | GPU P50/P90 4950/4950 | UI thread (last 70) P50/P90/P99 192.2/264.7/290.9 ms, >16.7 91%, >32 90% | slow UI 33, slow draw 70
-G42 cat-shelf [new r3]: frames 58, janky 100.0% | total P50/P90/P95/P99 300/350/400/500 ms | GPU P50/P90 4950/4950 | UI thread (last 58) P50/P90/P99 228.6/276.5/322.3 ms, >16.7 93%, >32 93% | slow UI 21, slow draw 58
-G42 cat-fling [base r3]: frames 67, janky 98.5% | total P50/P90/P95/P99 250/400/450/500 ms | GPU P50/P90 4950/4950 | UI thread (last 67) P50/P90/P99 143.9/301.2/369.0 ms, >16.7 73%, >32 70% | slow UI 16, slow draw 66
-G42 cat-shelf [base r3]: frames 72, janky 100.0% | total P50/P90/P95/P99 250/300/300/300 ms | GPU P50/P90 4950/4950 | UI thread (last 72) P50/P90/P99 192.1/228.5/251.9 ms, >16.7 93%, >32 93% | slow UI 41, slow draw 72
-## K-T. Once more with a trace
-G42 cat-fling [new rt]: frames 0, janky 0.0% | total P50/P90/P95/P99 4950/4950/4950/4950 ms | GPU P50/P90 4950/4950 | UI thread (last 0) P50/P90/P99 -/-/- ms, >16.7 0%, >32 0% | slow UI 0, slow draw 0
-FS cat-fling-new: frames=0 | UI thread as JankStats (vsync→sync done): >32ms 0, >80ms 0, max 0 | total: >32ms 0, >80ms 0, max 0
-   (trace 13.2 s, pid 10188, 7 main-thread slices / 7 names, thread states yes, MONOTONIC→trace offset -0 ms)
-TR cat-fling-new (perfetto): doFrame n=1; main-thread CPU per frame: >16ms 0, >32ms 0, >80ms 0, max 1.4 (wall max 3, mostly waiting for the RenderThread: DrawFrame max 0); outside frames: max 1.4 ms CPU
-G42 cat-shelf [new rt]: frames 0, janky 0.0% | total P50/P90/P95/P99 4950/4950/4950/4950 ms | GPU P50/P90 4950/4950 | UI thread (last 0) P50/P90/P99 -/-/- ms, >16.7 0%, >32 0% | slow UI 0, slow draw 0
-FS cat-shelf-new: frames=0 | UI thread as JankStats (vsync→sync done): >32ms 0, >80ms 0, max 0 | total: >32ms 0, >80ms 0, max 0
-   (trace 11.5 s, pid 10188, 9 main-thread slices / 9 names, thread states yes, MONOTONIC→trace offset -0 ms)
-TR cat-shelf-new (perfetto): doFrame n=1; main-thread CPU per frame: >16ms 0, >32ms 0, >80ms 0, max 0.1 (wall max 0, mostly waiting for the RenderThread: DrawFrame max 0); outside frames: max 0.4 ms CPU
-G42 cat-fling [base rt]: frames 58, janky 96.5% | total P50/P90/P95/P99 250/400/450/500 ms | GPU P50/P90 4950/4950 | UI thread (last 58) P50/P90/P99 126.7/293.8/344.2 ms, >16.7 64%, >32 64% | slow UI 14, slow draw 56
-FS cat-fling-base: frames=58 | UI thread as JankStats (vsync→sync done): >32ms 37, >80ms 35, max 389 | total: >32ms 58, >80ms 58, max 584
-  FRAME ui=390 total=579 ms at +1167 ms flags=0 [delay 104.6 input 0.0 anim 0.1 layout 0.0 draw 0.1 | rt 189.6]
-  FRAME ui=344 total=521 ms at +6800 ms flags=0 [delay 228.2 input 0.3 anim 1.5 layout 0.0 draw 0.9 | rt 176.9]
-  FRAME ui=333 total=546 ms at +8000 ms flags=0 [delay 157.3 input 0.0 anim 0.1 layout 0.0 draw 0.1 | rt 213.4]
-  FRAME ui=316 total=556 ms at +9300 ms flags=0 [delay 150.2 input 0.0 anim 0.3 layout 0.0 draw 0.3 | rt 240.9]
-  FRAME ui=309 total=488 ms at +8917 ms flags=0 [delay 220.8 input 0.4 anim 0.2 layout 0.0 draw 1.0 | rt 178.7]
-  FRAME ui=303 total=574 ms at +6000 ms flags=0 [delay 158.9 input 0.0 anim 0.0 layout 0.0 draw 0.1 | rt 271.8]
-  FRAME ui=294 total=584 ms at +2083 ms flags=0 [delay 166.0 input 0.0 anim 0.4 layout 0.0 draw 0.1 | rt 290.0]
-  FRAME ui=283 total=430 ms at +3383 ms flags=0 [delay 0.2 input 0.0 anim 0.0 layout 0.0 draw 0.1 | rt 147.1]
-   (trace 13.8 s, pid 11777, 2151 main-thread slices / 537 names, thread states yes, MONOTONIC→trace offset -0 ms)
-TR cat-fling-base (perfetto): doFrame n=94; main-thread CPU per frame: >16ms 0, >32ms 0, >80ms 0, max 4.4 (wall max 295, mostly waiting for the RenderThread: DrawFrame max 300); outside frames: max 6.1 ms CPU
-  FS frames over 40 ms (ui) → main-thread CPU in [vsync, sync]: ui 248/cpu 5, ui 182/cpu 4, ui 258/cpu 3, ui 242/cpu 3, ui 200/cpu 3, ui 252/cpu 3, ui 247/cpu 3, ui 344/cpu 3
-G42 cat-shelf [base rt]: frames 63, janky 98.4% | total P50/P90/P95/P99 200/300/300/300 ms | GPU P50/P90 4950/4950 | UI thread (last 63) P50/P90/P99 169.1/228.3/251.9 ms, >16.7 87%, >32 84% | slow UI 31, slow draw 62
-FS cat-shelf-base: frames=63 | UI thread as JankStats (vsync→sync done): >32ms 53, >80ms 49, max 283 | total: >32ms 63, >80ms 58, max 428
-  FRAME ui=282 total=371 ms at +6283 ms flags=0 [delay 110.5 input 0.0 anim 47.2 layout 0.0 draw 0.3 | rt 88.3]
-  FRAME ui=252 total=400 ms at +3350 ms flags=0 [delay 139.5 input 0.0 anim 0.0 layout 0.0 draw 0.2 | rt 148.5]
-  FRAME ui=248 total=359 ms at +4750 ms flags=0 [delay 109.2 input 0.0 anim 0.2 layout 0.0 draw 0.0 | rt 111.3]
-  FRAME ui=242 total=428 ms at +2250 ms flags=0 [delay 133.9 input 0.0 anim 0.0 layout 0.0 draw 0.2 | rt 186.6]
-  FRAME ui=239 total=419 ms at +3250 ms flags=0 [delay 80.1 input 0.0 anim 0.0 layout 0.0 draw 0.2 | rt 180.0]
-  FRAME ui=231 total=378 ms at +5267 ms flags=0 [delay 131.9 input 0.1 anim 0.0 layout 0.0 draw 0.3 | rt 147.2]
-  FRAME ui=228 total=385 ms at +5167 ms flags=0 [delay 94.0 input 0.0 anim 0.3 layout 0.0 draw 0.0 | rt 156.9]
-  FRAME ui=227 total=330 ms at +2500 ms flags=0 [delay 108.1 input 0.0 anim 0.0 layout 0.0 draw 0.1 | rt 103.3]
-   (trace 11.1 s, pid 11777, 1428 main-thread slices / 475 names, thread states yes, MONOTONIC→trace offset -0 ms)
-TR cat-shelf-base (perfetto): doFrame n=118; main-thread CPU per frame: >16ms 0, >32ms 0, >80ms 0, max 4.5 (wall max 178, mostly waiting for the RenderThread: DrawFrame max 173); outside frames: max 2.4 ms CPU
-  FS frames over 40 ms (ui) → main-thread CPU in [vsync, sync]: ui 129/cpu 5, ui 282/cpu 3, ui 103/cpu 3, ui 204/cpu 3, ui 210/cpu 3, ui 134/cpu 2, ui 216/cpu 2, ui 178/cpu 2
-## K-B. The bottom bar: hides on scrolling down, returns on scrolling up and at the top; stays with touch exploration (TalkBack)
-BAR 1.2.62: at the top [VISIBLE (y 2253–2295)]; after scrolling down [VISIBLE (y 2253–2295)] (expected HIDDEN); after scrolling a little up [VISIBLE (y 2253–2295)] (expected VISIBLE)
-BAR 1.2.62: hidden [VISIBLE (y 2253–2295)] → another tab [VISIBLE (y 2253–2295)] (expected VISIBLE)
-BAR 1.2.60 after scrolling down: [VISIBLE (y 2253–2295)] (1.2.60 does not hide it)
-WHEEL sanity (no TalkBack): 
-BAR after a mouse-wheel scroll, no TalkBack: [VISIBLE (y 2253–2295)]
-A11Y service: 12-25 14:29:10.665 13802 13802 I PCA11Y  : connected flags=80
-touch exploration true: touchExplorationEnabled=true
-BAR with touch exploration (as TalkBack) after a mouse-wheel scroll: [VISIBLE (y 2253–2295)] (expected VISIBLE)
-touch exploration false: touchExplorationEnabled=false
-interaction | ver | rounds | frames | janky % | P50 | P90 | P99 | UI P90 | UI P99 | UI >16.7 % | GPU P90
----|---|---|---|---|---|---|---|---|---|---|---
-cat-fling | new | 4 | 64 (0–88) | 99 (0–100) | 275 (250–4950) | 450 (300–4950) | 525 (400–4950) | 265 (245–338) | 291 (263–409) | 86 (0–94) | 4950 (4950–4950)
-cat-shelf | new | 4 | 53 (0–64) | 98 (0–100) | 300 (250–4950) | 450 (350–4950) | 550 (400–4950) | 276 (267–399) | 322 (287–564) | 83 (0–93) | 4950 (4950–4950)
-cat-fling | base | 4 | 29 (0–67) | 48 (0–99) | 250 (250–250) | 400 (400–400) | 500 (500–500) | 298 (294–301) | 357 (344–369) | 32 (0–73) | 4950 (4950–4950)
-cat-shelf | base | 4 | 32 (0–72) | 49 (0–100) | 225 (200–250) | 300 (300–300) | 300 (300–300) | 228 (228–228) | 252 (252–252) | 44 (0–93) | 4950 (4950–4950)
+STATE base: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+G42 cat-fling [base r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [base r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [base r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [base r1]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-fling [base r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [base r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [base r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [base r2]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-fling [base r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [base r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [base r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [base r3]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-fling [base rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-fling [base rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+G42 cat-shelf [base rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 1)
+G42 cat-shelf [base rp]: INVALID — set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text= (attempt 2)
+interaction | ver | valid/attempts | frames | janky % | P50 | P90 | P99 | UI P90 | UI >16.7 % | main work P50 | main work P90 | layout P90 | RenderThread P90
+---|---|---|---|---|---|---|---|---|---|---|---|---|---
+cat-fling | new | 0/6 | - | - | - | - | - | - | - | - | - | - | -
+cat-shelf | new | 0/6 | - | - | - | - | - | - | - | - | - | - | -
+cat-fling | base | 0/6 | - | - | - | - | - | - | - | - | - | - | -
+cat-shelf | base | 0/6 | - | - | - | - | - | - | - | - | - | - | -
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w42k_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w42k_36x app FATAL blocks: 0; ANR of the app: 0
-contact sheets: 1 in sheets/
+contact sheets: 0 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.62-dev (2002200) | Профил: компилиран | Студен старт · 6 | Първи кадър: медиана 1777 мс, последен 1654 мс | Пълно показване: медиана 2126 мс, последно 1919 мс | Топъл старт · 4 | Първи кадър: медиана 434 мс, последен 750 мс | Насечени кадри по екрани 
-DIAG SCREEN (scrolled): text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.62-dev (2002200)" text="Профил: компилиран" text="Студен старт · 6" text="Първи кадър: медиана 1777 мс, последен 1654 мс" text="Пълно показване: медиана 2126 мс, последно 1919 мс" text="Топъл старт · 4" text="Първи кадър: медиана 434 мс, последен 750 мс" text="Насечени кадри по екрани" text="catalog: 2,5 % от 558 кадъра · най-бавен 318 мс" text="CPU време на кадъра (без видеокартата): средно 293 мс, най-бавен 739 мс" text="home: 0,0 % от 354 кадъра · най-бавен 609 мс" text="CPU време на кадъра (без в
-APP W/E lines (pids ['4702', '6347', '6599', '7635', '8047', '10188']): 544 in 107 groups
-     132  W/Codec2Client: query -- param skipped: index = #.
-      90  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      41  W/HWUI: Image decoding logging dropped!
-      33  E/MediaCodec: Media Quality Service not found.
-      33  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      33  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60-dev (2002000) | Профил: компилиран | Студен старт · 4 | Първи кадър: медиана 3079 мс, последен 3952 мс | Пълно показване: медиана 3611 мс, последно 4064 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60-dev (2002000)" text="Профил: компилиран" text="Студен старт · 4" text="Първи кадър: медиана 3079 мс, последен 3952 мс" text="Пълно показване: медиана 3611 мс, последно 4064 мс" text="Няма записани грешки." content-de
+APP W/E lines (pids ['4168', '6483', '6767', '6934', '9086', '9935', '10157', '10317']): 899 in 161 groups
+     183  W/Codec2Client: query -- param skipped: index = #.
+     133  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      55  W/HWUI: Image decoding logging dropped!
+      46  E/MediaCodec: Media Quality Service not found.
+      46  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      46  E/yavorec.app.dev: Failed to query component interface for required system resources: #
       11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       6  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
-       6  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       6  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
-       6  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       6  W/HWUI: Unknown dataspace #
-       6  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@f#dd#
-       3  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ro#.l()(r#-map-id-f#e#aeed#ffd#dfbd#
-       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#a#ab#
-       2  W/AMessage: failed to deliver message as target handler # is gone.
-       2  W/BasicSecureTextField: 	at go#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at rm#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       2  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@e#e#d
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#d#d
-       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cae#f#e#-#-#a#-#c#-#bb#, generation=#)
-       1  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at void qz#.flush()(r#-map-id-f#e#aeed
-contact sheets: 2 in sheets/
+      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/HWUI: Unknown dataspace #
+       8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       4  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       4  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+contact sheets: 1 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4702', '6347', '6599', '7635', '8047', '10188']
+app pids seen: ['4168', '6483', '6767', '6934', '9086', '9935', '10157', '10317']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 5
-   skipped-frames events=5 max=58 total=200
-== Davey: 23
-   davey events=23 max=1272ms median=843ms
-== NativeLink: 6
+== Skipped: 51
+   skipped-frames events=51 max=234 total=2992
+== Davey: 176
+   davey events=176 max=4378ms median=844ms
+== NativeLink: 8
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

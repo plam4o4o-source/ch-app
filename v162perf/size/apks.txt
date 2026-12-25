@@ -1,5 +1,5 @@
 devRelease 1.2.60 2f9f0f0 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002000; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)
-devRelease 1.2.62 49f433c (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)
-app-rel-base.apk 6194236 bytes
+devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)
+app-rel-base.apk 6194232 bytes
 app-rel-new.apk 6250944 bytes
 helper.apk 25115 bytes

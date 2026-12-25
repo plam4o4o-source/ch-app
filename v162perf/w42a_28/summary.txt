@@ -1,0 +1,333 @@
+part w42a_28; APK: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+base APK:  size  bytes
+host: 4 cpu, 15700 MB RAM
+android 9 sdk 28; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 28
+simpleperf: simpleperf I command.cpp:131] Simpleperf version 1.74f2a594236e
+DEVICE: Android SDK built for x86_64 API 28; cpus ; MemTotal 1530900 kB;  EGL
+## w42a_28 — new (1.2.62) alone: install, demo reader and member, 3 rounds + 1 profiled
+INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1891 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+MEMBER42 new: wallet switch library
+MEMBER new: two-card wallet (library)
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+G42 my-open [new r1] valid: frames 32, janky 96.9% | total P50/P90/P95/P99 113/250/250/300 ms | GPU P50/P90 -/- | UI thread (last 32) P50/P90/P99 140.8/154.4/228.2 ms, >16.7 81%, >32 81% | main-thread work P50/P90 0.5/4.1 (layout P90 0.0) | RenderThread P50/P90 68.2/133.6 ms | slow UI 11, slow draw 26
+G42 my-scroll [new r1] valid: frames 140, janky 96.4% | total P50/P90/P95/P99 125/300/350/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 156.1/196.9/275.0 ms, >16.7 96%, >32 96% | main-thread work P50/P90 0.3/1.1 (layout P90 0.0) | RenderThread P50/P90 95.1/173.1 ms | slow UI 37, slow draw 109
+G42 my-refresh [new r1] valid: frames 23, janky 95.7% | total P50/P90/P95/P99 61/250/250/250 ms | GPU P50/P90 -/- | UI thread (last 23) P50/P90/P99 142.1/170.7/174.0 ms, >16.7 91%, >32 91% | main-thread work P50/P90 0.6/1.0 (layout P90 0.0) | RenderThread P50/P90 40.7/143.2 ms | slow UI 6, slow draw 20
+G42 my-open [new r2] valid: frames 32, janky 100.0% | total P50/P90/P95/P99 105/250/250/300 ms | GPU P50/P90 -/- | UI thread (last 32) P50/P90/P99 141.4/157.2/162.5 ms, >16.7 81%, >32 78% | main-thread work P50/P90 0.6/8.3 (layout P90 0.0) | RenderThread P50/P90 101.4/141.9 ms | slow UI 11, slow draw 25
+G42 my-scroll [new r2] valid: frames 124, janky 96.0% | total P50/P90/P95/P99 121/350/350/400 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 157.4/213.6/254.4 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.4/3.4 (layout P90 0.0) | RenderThread P50/P90 89.9/183.4 ms | slow UI 48, slow draw 94
+G42 my-refresh [new r2] valid: frames 26, janky 96.2% | total P50/P90/P95/P99 150/250/250/250 ms | GPU P50/P90 -/- | UI thread (last 26) P50/P90/P99 142.3/158.0/223.1 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.6/1.0 (layout P90 0.0) | RenderThread P50/P90 82.3/136.1 ms | slow UI 6, slow draw 17
+G42 my-open [new r3] valid: frames 32, janky 93.8% | total P50/P90/P95/P99 89/250/300/300 ms | GPU P50/P90 -/- | UI thread (last 31) P50/P90/P99 137.7/186.9/206.4 ms, >16.7 90%, >32 90% | main-thread work P50/P90 0.5/2.7 (layout P90 0.0) | RenderThread P50/P90 76.2/135.5 ms | slow UI 10, slow draw 25
+G42 my-scroll [new r3] valid: frames 130, janky 95.4% | total P50/P90/P95/P99 109/300/350/400 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 159.9/210.1/240.7 ms, >16.7 94%, >32 94% | main-thread work P50/P90 0.4/1.1 (layout P90 0.0) | RenderThread P50/P90 80.3/178.7 ms | slow UI 39, slow draw 100
+G42 my-refresh [new r3] valid: frames 25, janky 96.0% | total P50/P90/P95/P99 113/250/250/250 ms | GPU P50/P90 -/- | UI thread (last 25) P50/P90/P99 133.6/164.4/198.5 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.6/1.6 (layout P90 0.0) | RenderThread P50/P90 82.1/138.7 ms | slow UI 10, slow draw 21
+G42 my-open [new rp] valid: frames 31, janky 96.8% | total P50/P90/P95/P99 117/250/300/300 ms | GPU P50/P90 -/- | UI thread (last 31) P50/P90/P99 139.8/185.1/204.3 ms, >16.7 84%, >32 84% | main-thread work P50/P90 0.6/6.7 (layout P90 0.0) | RenderThread P50/P90 103.1/137.2 ms | slow UI 11, slow draw 24
+FS my-open-new: frames=26 | UI thread as JankStats (vsync→sync done): >32ms 23, >80ms 23, max 204 | total: >32ms 26, >80ms 26, max 372
+  FRAME ui=204 total=232 ms at +655 ms flags=0 [delay 19.9 input 0.0 anim 0.2 layout 0.0 draw 0.5 | rt 27.9]
+  FRAME ui=203 total=228 ms at +1881 ms flags=0 [delay 101.0 input 0.0 anim 0.1 layout 0.0 draw 0.3 | rt 25.6]
+  FRAME ui=199 total=342 ms at +689 ms flags=0 [delay 185.4 input 0.0 anim 3.0 layout 0.0 draw 0.8 | rt 143.6]
+  FRAME ui=185 total=372 ms at +487 ms flags=0 [delay 160.0 input 0.0 anim 0.4 layout 0.0 draw 0.9 | rt 186.9]
+  FRAME ui=168 total=202 ms at +471 ms flags=0 [delay 10.6 input 0.0 anim 0.4 layout 0.0 draw 0.8 | rt 34.0]
+  FRAME ui=163 total=189 ms at +1192 ms flags=0 [delay 26.0 input 0.0 anim 0.1 layout 0.0 draw 0.4 | rt 25.9]
+  FRAME ui=158 total=187 ms at +1680 ms flags=0 [delay 22.4 input 0.0 anim 0.1 layout 0.0 draw 0.4 | rt 29.7]
+  FRAME ui=156 total=184 ms at +1360 ms flags=0 [delay 21.4 input 0.0 anim 0.2 layout 0.0 draw 0.4 | rt 28.9]
+   (atrace 6.9 s, pid 8482, 1138 main-thread slices, no thread states; offset assumed 0)
+TR my-open-new (atrace): doFrame n=94; main-thread CPU per frame: >16ms 49, >32ms 34, >80ms 26, max 198.3 (wall max 198, mostly waiting for the RenderThread: DrawFrame max 187); outside frames: max 1.3 ms CPU [no thread states: CPU = wall minus RenderThread waits]
+  FRAME cpu 198.3 ms (wall 198.3) at +3621 ms | Choreographer#doFrame
+      cpu  198.1 / wall  198.1 ms  d1  traversal
+        cpu  198.0 / wall  198.0 ms  d2  draw
+      self CPU by slice (ms): draw 197.6
+  FRAME cpu 165.9 ms (wall 165.9) at +3427 ms | Choreographer#doFrame
+      cpu  165.5 / wall  165.5 ms  d1  traversal
+        cpu  165.3 / wall  165.3 ms  d2  draw
+      self CPU by slice (ms): draw 164.5
+  FRAME cpu 156.8 ms (wall 156.8) at +908 ms | Choreographer#doFrame
+      cpu  156.7 / wall  156.7 ms  d1  traversal
+        cpu  156.7 / wall  156.7 ms  d2  draw
+      self CPU by slice (ms): draw 156.6
+  FRAME cpu 138.9 ms (wall 138.9) at +2 ms | Choreographer#doFrame
+      cpu  138.7 / wall  138.7 ms  d1  traversal
+        cpu  138.6 / wall  138.6 ms  d2  draw
+      self CPU by slice (ms): draw 137.9
+  FRAME cpu 138.7 ms (wall 138.7) at +4164 ms | Choreographer#doFrame
+      cpu  138.6 / wall  138.6 ms  d1  traversal
+        cpu  138.6 / wall  138.6 ms  d2  draw
+      self CPU by slice (ms): draw 138.2
+SP my-open-new: CPU samples by thread — main 6%, RenderThread 90%, other threads 3%
+  main: csd_lock_wait 0.7%; exit_to_usermode_loop 0.3%; preempt_schedule_irq 0.3%; QuickImtConflictTrampoline 0.2%; SkDashImpl::SkDashImpl(float const*, int, float) 0.2%; SkPath::addRect(SkRect const&, SkPath::Direction, unsigned int) 0.2%; SkTextBlobBuilder::SkTextBlobBuilder() 0.2%; __softirqentry_text_start 0.2%; _raw_spin_unlock_irq 0.2%; _raw_spin_unlock_irqrestore 0.2%
+  RenderThread: transfer_max_buffers 65.0%; preempt_schedule_irq 5.4%; get_user_pages_fast 3.6%; _raw_spin_unlock_irqrestore 3.1%; put_page 3.1%; _raw_spin_unlock_irq 1.6%; __softirqentry_text_start 1.5%; __bpf_prog_run 0.7%; mutex_unlock 0.5%; SkLiteDL::draw(SkCanvas*) const 0.3%
+G42 my-scroll [new rp] valid: frames 125, janky 95.2% | total P50/P90/P95/P99 117/350/350/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 154.2/209.2/238.6 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.5/1.7 (layout P90 0.0) | RenderThread P50/P90 92.0/184.7 ms | slow UI 39, slow draw 88
+FS my-scroll-new: frames=120 BUFFER-FULL(120) | UI thread as JankStats (vsync→sync done): >32ms 111, >80ms 110, max 287 | total: >32ms 116, >80ms 116, max 415
+  FRAME ui=287 total=309 ms at +2144 ms flags=0 [delay 173.6 input 0.0 anim 0.0 layout 0.0 draw 0.2 | rt 22.1]
+  FRAME ui=239 total=266 ms at +9291 ms flags=0 [delay 124.1 input 0.0 anim 0.2 layout 0.0 draw 0.0 | rt 27.7]
+  FRAME ui=228 total=256 ms at +3913 ms flags=0 [delay 25.0 input 0.0 anim 0.0 layout 0.0 draw 0.2 | rt 27.7]
+  FRAME ui=225 total=233 ms at +3284 ms flags=0 [delay 22.4 input 0.0 anim 0.1 layout 0.0 draw 0.1 | rt 27.8]
+  FRAME ui=224 total=253 ms at +8848 ms flags=0 [delay 134.2 input 0.0 anim 0.5 layout 0.0 draw 0.2 | rt 29.0]
+  FRAME ui=222 total=409 ms at +3948 ms flags=0 [delay 205.8 input 0.0 anim 0.0 layout 0.0 draw 0.1 | rt 186.5]
+  FRAME ui=219 total=232 ms at +10584 ms flags=0 [delay 139.5 input 0.0 anim 0.2 layout 0.0 draw 0.0 | rt 27.0]
+  FRAME ui=218 total=242 ms at +6262 ms flags=0 [delay 27.5 input 0.0 anim 0.0 layout 0.0 draw 0.1 | rt 24.3]
+   (atrace 16.4 s, pid 8482, 1257 main-thread slices, no thread states; offset assumed 0)
+TR my-scroll-new (atrace): doFrame n=139; main-thread CPU per frame: >16ms 102, >32ms 64, >80ms 60, max 224.1 (wall max 224, mostly waiting for the RenderThread: DrawFrame max 204); outside frames: max 16.7 ms CPU [no thread states: CPU = wall minus RenderThread waits]
+  FRAME cpu 224.1 ms (wall 224.1) at +4861 ms | Choreographer#doFrame
+      cpu  224.0 / wall  224.0 ms  d1  traversal
+        cpu  215.9 / wall  215.9 ms  d2  draw
+      self CPU by slice (ms): draw 212.8, traversal 8.1, AndroidOwner:draw 3.1
+  FRAME cpu 214.4 ms (wall 214.4) at +6137 ms | Choreographer#doFrame
+      cpu  214.4 / wall  214.4 ms  d1  traversal
+        cpu  214.3 / wall  214.3 ms  d2  draw
+      self CPU by slice (ms): draw 214.2
+  FRAME cpu 209.5 ms (wall 209.5) at +6784 ms | Choreographer#doFrame
+      cpu  209.5 / wall  209.5 ms  d1  traversal
+        cpu  209.5 / wall  209.5 ms  d2  draw
+      self CPU by slice (ms): draw 209.4
+  FRAME cpu 204.9 ms (wall 204.9) at +5505 ms | Choreographer#doFrame
+      cpu  199.3 / wall  199.3 ms  d1  traversal
+        cpu  199.2 / wall  199.2 ms  d2  draw
+      self CPU by slice (ms): draw 199.2, Choreographer#doFrame 5.5
+  FRAME cpu 191.7 ms (wall 191.7) at +8488 ms | Choreographer#doFrame
+      cpu  191.7 / wall  191.7 ms  d1  traversal
+        cpu  191.6 / wall  191.6 ms  d2  draw
+      self CPU by slice (ms): draw 191.5
+SP my-scroll-new: CPU samples by thread — main 3%, RenderThread 92%, other threads 5%
+  main: _raw_spin_unlock_irq 0.2%; exit_to_usermode_loop 0.1%; bz3.a 0.1%; fo1.b 0.1%; k21.o 0.1%; __vfprintf 0.1%; android.os.Looper.loop 0.1%; android.util.MemoryIntArray.enforceValidIndex 0.1%; android.view.Choreographer$FrameDisplayEventReceiver.run 0.1%; android.view.Choreographer.scheduleFrameLocked 0.1%
+  RenderThread: transfer_max_buffers 69.4%; preempt_schedule_irq 4.7%; get_user_pages_fast 4.4%; put_page 2.8%; _raw_spin_unlock_irqrestore 2.7%; __bpf_prog_run 0.7%; __softirqentry_text_start 0.7%; _raw_spin_unlock_irq 0.5%; mutex_unlock 0.2%; __vfs_read 0.1%
+G42 my-refresh [new rp] valid: frames 26, janky 96.2% | total P50/P90/P95/P99 113/250/250/250 ms | GPU P50/P90 -/- | UI thread (last 26) P50/P90/P99 140.7/155.2/178.3 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.7/1.6 (layout P90 0.0) | RenderThread P50/P90 33.2/136.8 ms | slow UI 2, slow draw 18
+FS my-refresh-new: frames=26 | UI thread as JankStats (vsync→sync done): >32ms 24, >80ms 24, max 178 | total: >32ms 25, >80ms 25, max 309
+  FRAME ui=178 total=187 ms at +1095 ms flags=0 [delay 20.5 input 0.0 anim 0.1 layout 0.0 draw 0.2 | rt 13.9]
+  FRAME ui=159 total=293 ms at +326 ms flags=0 [delay 135.5 input 0.3 anim 0.2 layout 0.0 draw 0.2 | rt 133.9]
+  FRAME ui=157 total=294 ms at +1300 ms flags=0 [delay 155.9 input 0.0 anim 0.2 layout 0.0 draw 0.4 | rt 136.8]
+  FRAME ui=155 total=174 ms at +1283 ms flags=0 [delay 0.4 input 0.0 anim 0.3 layout 0.0 draw 0.3 | rt 18.7]
+  FRAME ui=154 total=288 ms at +804 ms flags=0 [delay 121.0 input 0.0 anim 0.4 layout 0.0 draw 0.2 | rt 134.0]
+  FRAME ui=154 total=309 ms at +1129 ms flags=0 [delay 139.6 input 0.0 anim 0.1 layout 0.1 draw 0.3 | rt 156.0]
+  FRAME ui=153 total=176 ms at +309 ms flags=0 [delay 11.4 input 0.3 anim 3.6 layout 0.0 draw 0.2 | rt 24.0]
+  FRAME ui=152 total=174 ms at +941 ms flags=0 [delay 19.3 input 0.0 anim 0.1 layout 0.0 draw 0.0 | rt 22.9]
+   (atrace 6.1 s, pid 8482, 261 main-thread slices, no thread states; offset assumed 0)
+TR my-refresh-new (atrace): doFrame n=28; main-thread CPU per frame: >16ms 22, >32ms 13, >80ms 12, max 170.9 (wall max 171, mostly waiting for the RenderThread: DrawFrame max 156); outside frames: max 0.3 ms CPU [no thread states: CPU = wall minus RenderThread waits]
+  FRAME cpu 170.9 ms (wall 170.9) at +3523 ms | Choreographer#doFrame
+      cpu  170.5 / wall  170.5 ms  d1  traversal
+        cpu  170.5 / wall  170.5 ms  d2  draw
+      self CPU by slice (ms): draw 170.2
+      other app threads meanwhile: HeapTaskDaemon: Background concurrent copying GC 113.9; DefaultDispatch: Lock contention on a monitor lock (owner tid: 8533) 5.7; DefaultDispatch: monitor contention with owner arch_disk_io_0 (8533) at void  5.8
+  FRAME cpu 153.0 ms (wall 153.0) at +3355 ms | Choreographer#doFrame
+      cpu  152.9 / wall  152.9 ms  d1  traversal
+        cpu  152.8 / wall  152.8 ms  d2  draw
+      self CPU by slice (ms): draw 152.7
+  FRAME cpu 141.1 ms (wall 141.1) at +2560 ms | Choreographer#doFrame
+      cpu  137.2 / wall  137.2 ms  d1  traversal
+        cpu  137.2 / wall  137.2 ms  d2  draw
+      self CPU by slice (ms): draw 136.9, animation 3.6
+  FRAME cpu 136.5 ms (wall 136.5) at +2398 ms | Choreographer#doFrame
+      cpu  135.9 / wall  135.9 ms  d1  traversal
+        cpu  135.9 / wall  135.9 ms  d2  draw
+      self CPU by slice (ms): draw 135.7
+  FRAME cpu 133.9 ms (wall 133.9) at +2725 ms | Choreographer#doFrame
+      cpu  133.3 / wall  133.3 ms  d1  traversal
+        cpu  133.3 / wall  133.3 ms  d2  draw
+      self CPU by slice (ms): draw 133.1
+SP my-refresh-new: CPU samples by thread — main 3%, RenderThread 87%, other threads 10%
+  main: _raw_spin_unlock_irqrestore 0.5%; SkMatrix::preScale(float, float) 0.3%; __do_page_fault 0.3%; __softirqentry_text_start 0.3%; android.graphics.Canvas.restore 0.3%; art_quick_alloc_object_initialized_tlab 0.3%; art_quick_imt_conflict_trampoline 0.3%; art_quick_unlock_object 0.3%; java.util.concurrent.atomic.AtomicInteger.addAndGet 0.3%; mm6.g 0.3%
+  RenderThread: transfer_max_buffers 61.0%; preempt_schedule_irq 6.1%; get_user_pages_fast 4.8%; _raw_spin_unlock_irqrestore 4.2%; put_page 3.2%; __softirqentry_text_start 0.8%; _raw_spin_unlock_irq 0.8%; fput 0.5%; skpaint_to_grpaint_impl(GrContext*, GrColorSpaceInfo const&, SkPaint const&, SkMatrix const&, std::__1::unique 0.5%; Convexicator::addVec(SkPoint const&) 0.3%
+## w42a_28 — base (1.2.60) alone: install, demo reader and member, 3 rounds + 1 profiled
+INSTALL base alone: Success 6194232 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1777 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## M-w42a_28-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT w42a_28-base: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN w42a_28-base: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content
+MEMBER base: two-card wallet (library)
+COMPILE base: Success
+STATE base: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+G42 my-open [base r1] valid: frames 32, janky 100.0% | total P50/P90/P95/P99 113/250/300/350 ms | GPU P50/P90 -/- | UI thread (last 32) P50/P90/P99 154.2/195.1/218.4 ms, >16.7 81%, >32 78% | main-thread work P50/P90 0.7/5.5 (layout P90 0.0) | RenderThread P50/P90 82.6/151.1 ms | slow UI 11, slow draw 23
+G42 my-scroll [base r1] valid: frames 104, janky 90.4% | total P50/P90/P95/P99 89/200/200/250 ms | GPU P50/P90 -/- | UI thread (last 104) P50/P90/P99 118.6/155.0/173.5 ms, >16.7 81%, >32 81% | main-thread work P50/P90 0.9/4.0 (layout P90 0.0) | RenderThread P50/P90 38.6/124.9 ms | slow UI 31, slow draw 79
+G42 my-refresh [base r1] valid: frames 25, janky 96.0% | total P50/P90/P95/P99 133/300/300/300 ms | GPU P50/P90 -/- | UI thread (last 25) P50/P90/P99 149.4/189.5/211.6 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.6/1.4 (layout P90 0.0) | RenderThread P50/P90 88.5/154.0 ms | slow UI 9, slow draw 20
+G42 my-open [base r2] valid: frames 27, janky 96.3% | total P50/P90/P95/P99 113/300/300/300 ms | GPU P50/P90 -/- | UI thread (last 27) P50/P90/P99 162.7/196.6/227.0 ms, >16.7 89%, >32 85% | main-thread work P50/P90 0.7/7.5 (layout P90 0.1) | RenderThread P50/P90 84.9/150.8 ms | slow UI 14, slow draw 21
+G42 my-scroll [base r2] valid: frames 87, janky 86.2% | total P50/P90/P95/P99 57/200/200/250 ms | GPU P50/P90 -/- | UI thread (last 87) P50/P90/P99 108.4/141.4/155.5 ms, >16.7 72%, >32 72% | main-thread work P50/P90 0.8/1.4 (layout P90 0.0) | RenderThread P50/P90 34.9/124.0 ms | slow UI 22, slow draw 64
+G42 my-refresh [base r2] valid: frames 25, janky 96.0% | total P50/P90/P95/P99 65/250/250/300 ms | GPU P50/P90 -/- | UI thread (last 25) P50/P90/P99 155.4/172.3/180.5 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.6/1.6 (layout P90 0.0) | RenderThread P50/P90 42.6/146.1 ms | slow UI 10, slow draw 21
+G42 my-open [base r3] valid: frames 31, janky 100.0% | total P50/P90/P95/P99 105/250/300/300 ms | GPU P50/P90 -/- | UI thread (last 31) P50/P90/P99 145.1/168.1/276.5 ms, >16.7 84%, >32 84% | main-thread work P50/P90 0.6/3.5 (layout P90 0.0) | RenderThread P50/P90 92.9/147.9 ms | slow UI 11, slow draw 23
+G42 my-scroll [base r3] valid: frames 94, janky 86.2% | total P50/P90/P95/P99 48/200/250/300 ms | GPU P50/P90 -/- | UI thread (last 94) P50/P90/P99 109.4/149.0/169.7 ms, >16.7 74%, >32 73% | main-thread work P50/P90 0.6/1.1 (layout P90 0.0) | RenderThread P50/P90 35.4/129.3 ms | slow UI 21, slow draw 62
+G42 my-refresh [base r3] valid: frames 24, janky 95.8% | total P50/P90/P95/P99 129/250/300/300 ms | GPU P50/P90 -/- | UI thread (last 24) P50/P90/P99 154.3/174.2/205.4 ms, >16.7 92%, >32 92% | main-thread work P50/P90 0.6/0.9 (layout P90 0.0) | RenderThread P50/P90 85.4/149.0 ms | slow UI 11, slow draw 20
+G42 my-open [base rp] valid: frames 36, janky 97.2% | total P50/P90/P95/P99 109/250/250/300 ms | GPU P50/P90 -/- | UI thread (last 36) P50/P90/P99 120.3/185.0/245.5 ms, >16.7 75%, >32 75% | main-thread work P50/P90 0.6/7.2 (layout P90 0.0) | RenderThread P50/P90 100.1/146.5 ms | slow UI 12, slow draw 30
+FS my-open-base: frames=30 | UI thread as JankStats (vsync→sync done): >32ms 24, >80ms 21, max 245 | total: >32ms 30, >80ms 30, max 330
+  FRAME ui=246 total=267 ms at +655 ms flags=0 [delay 102.7 input 0.0 anim 15.9 layout 0.0 draw 1.8 | rt 24.8]
+  FRAME ui=219 total=250 ms at +1259 ms flags=0 [delay 82.3 input 0.0 anim 0.1 layout 0.0 draw 0.6 | rt 31.6]
+  FRAME ui=204 total=295 ms at +940 ms flags=0 [delay 174.1 input 0.0 anim 0.3 layout 0.1 draw 0.9 | rt 90.9]
+  FRAME ui=185 total=221 ms at +924 ms flags=0 [delay 1.8 input 0.0 anim 0.2 layout 0.0 draw 0.5 | rt 35.7]
+  FRAME ui=184 total=319 ms at +1159 ms flags=0 [delay 78.1 input 0.0 anim 0.6 layout 0.0 draw 0.5 | rt 136.4]
+  FRAME ui=175 total=305 ms at +2031 ms flags=0 [delay 158.1 input 0.0 anim 0.2 layout 0.0 draw 0.4 | rt 129.7]
+  FRAME ui=174 total=302 ms at +1863 ms flags=0 [delay 139.0 input 0.0 anim 0.1 layout 0.0 draw 0.4 | rt 129.3]
+  FRAME ui=173 total=321 ms at +1511 ms flags=0 [delay 147.0 input 0.0 anim 0.2 layout 0.0 draw 0.5 | rt 148.6]
+   (atrace 7.2 s, pid 13504, 1320 main-thread slices, no thread states; offset assumed 0)
+TR my-open-base (atrace): doFrame n=104; main-thread CPU per frame: >16ms 51, >32ms 41, >80ms 27, max 188.9 (wall max 189, mostly waiting for the RenderThread: DrawFrame max 180); outside frames: max 0.9 ms CPU [no thread states: CPU = wall minus RenderThread waits]
+  FRAME cpu 188.9 ms (wall 188.9) at +3912 ms | Choreographer#doFrame
+      cpu  188.6 / wall  188.6 ms  d1  traversal
+        cpu  188.6 / wall  188.6 ms  d2  draw
+      self CPU by slice (ms): draw 188.1
+  FRAME cpu 152.8 ms (wall 152.8) at +4671 ms | Choreographer#doFrame
+      cpu  152.6 / wall  152.6 ms  d1  traversal
+        cpu  152.6 / wall  152.6 ms  d2  draw
+      self CPU by slice (ms): draw 152.1
+  FRAME cpu 152.5 ms (wall 152.5) at +5024 ms | Choreographer#doFrame
+      cpu  132.3 / wall  132.3 ms  d1  traversal
+        cpu  132.2 / wall  132.2 ms  d2  draw
+      self CPU by slice (ms): draw 131.9, Choreographer#doFrame 20.1
+  FRAME cpu 146.8 ms (wall 146.8) at +5342 ms | Choreographer#doFrame
+      cpu  146.5 / wall  146.5 ms  d1  traversal
+        cpu  146.5 / wall  146.5 ms  d2  draw
+      self CPU by slice (ms): draw 145.7, AndroidOwner:draw 0.7
+  FRAME cpu 145.9 ms (wall 145.9) at +4499 ms | Choreographer#doFrame
+      cpu  145.7 / wall  145.7 ms  d1  traversal
+        cpu  145.7 / wall  145.7 ms  d2  draw
+      self CPU by slice (ms): draw 145.3
+SP my-open-base: CPU samples by thread — main 6%, RenderThread 92%, other threads 1%
+  main: artInstanceOfFromCode 0.3%; preempt_schedule_irq 0.3%; (anonymous namespace)::RunFont::RunFont(SkPaint const&) 0.1%; @plt 0.1%; SkPathRef::CreateTransformedCopy(sk_sp<SkPathRef>*, SkPathRef const&, SkMatrix const&) 0.1%; _raw_spin_unlock_irq 0.1%; _raw_spin_unlock_irqrestore 0.1%; ag3.c 0.1%; android.text.Layout.ellipsize 0.1%; android.text.TextLine.handleRun 0.1%
+  RenderThread: transfer_max_buffers 68.4%; preempt_schedule_irq 7.4%; get_user_pages_fast 3.4%; put_page 3.3%; _raw_spin_unlock_irqrestore 2.4%; __bpf_prog_run 1.0%; _raw_spin_unlock_irq 0.7%; __softirqentry_text_start 0.4%; __vfs_read 0.3%; fput 0.3%
+G42 my-scroll [base rp] valid: frames 86, janky 84.9% | total P50/P90/P95/P99 44/200/250/250 ms | GPU P50/P90 -/- | UI thread (last 86) P50/P90/P99 102.3/136.3/161.4 ms, >16.7 72%, >32 72% | main-thread work P50/P90 0.9/1.6 (layout P90 0.0) | RenderThread P50/P90 28.5/123.4 ms | slow UI 11, slow draw 53
+FS my-scroll-base: frames=86 | UI thread as JankStats (vsync→sync done): >32ms 62, >80ms 60, max 194 | total: >32ms 74, >80ms 74, max 278
+  FRAME ui=194 total=224 ms at +1265 ms flags=0 [delay 121.7 input 0.0 anim 0.0 layout 0.0 draw 0.0 | rt 30.6]
+  FRAME ui=161 total=188 ms at +155 ms flags=0 [delay 19.8 input 0.3 anim 0.9 layout 0.1 draw 1.4 | rt 27.1]
+  FRAME ui=154 total=273 ms at +189 ms flags=0 [delay 137.1 input 0.3 anim 0.3 layout 0.0 draw 0.3 | rt 118.5]
+  FRAME ui=146 total=268 ms at +6110 ms flags=0 [delay 119.3 input 0.3 anim 0.3 layout 0.0 draw 23.9 | rt 123.0]
+  FRAME ui=144 total=152 ms at +8112 ms flags=0 [delay 0.3 input 0.0 anim 0.3 layout 0.0 draw 0.6 | rt 17.4]
+  FRAME ui=141 total=264 ms at +5134 ms flags=0 [delay 118.2 input 0.2 anim 0.3 layout 0.0 draw 0.3 | rt 123.3]
+  FRAME ui=141 total=250 ms at +4192 ms flags=0 [delay 101.6 input 0.3 anim 0.4 layout 0.0 draw 0.2 | rt 113.3]
+  FRAME ui=140 total=166 ms at +9845 ms flags=0 [delay 17.9 input 0.2 anim 0.3 layout 0.0 draw 0.3 | rt 25.9]
+   (atrace 15.6 s, pid 13504, 1071 main-thread slices, no thread states; offset assumed 0)
+TR my-scroll-base (atrace): doFrame n=110; main-thread CPU per frame: >16ms 57, >32ms 38, >80ms 35, max 151.3 (wall max 151, mostly waiting for the RenderThread: DrawFrame max 149); outside frames: max 0.7 ms CPU [no thread states: CPU = wall minus RenderThread waits]
+  FRAME cpu 151.3 ms (wall 151.3) at +2741 ms | Choreographer#doFrame
+      cpu  150.1 / wall  150.1 ms  d1  traversal
+        cpu  150.0 / wall  150.0 ms  d2  draw
+      self CPU by slice (ms): draw 148.6, AndroidOwner:measureAndLayout 0.7
+  FRAME cpu 151.0 ms (wall 151.0) at +10678 ms | Choreographer#doFrame
+      cpu  150.7 / wall  150.7 ms  d1  traversal
+        cpu  150.7 / wall  150.7 ms  d2  draw
+      self CPU by slice (ms): draw 150.0, AndroidOwner:draw 0.6
+  FRAME cpu 132.4 ms (wall 132.4) at +7841 ms | Choreographer#doFrame
+      cpu  132.3 / wall  132.3 ms  d1  traversal
+        cpu  132.3 / wall  132.3 ms  d2  draw
+      self CPU by slice (ms): draw 132.3
+  FRAME cpu 131.3 ms (wall 131.3) at +11506 ms | Choreographer#doFrame
+      cpu  130.7 / wall  130.7 ms  d1  traversal
+        cpu  130.6 / wall  130.6 ms  d2  draw
+      self CPU by slice (ms): draw 130.4
+  FRAME cpu 130.1 ms (wall 130.1) at +11654 ms | Choreographer#doFrame
+      cpu  130.0 / wall  130.0 ms  d1  traversal
+        cpu  129.9 / wall  129.9 ms  d2  draw
+      self CPU by slice (ms): draw 129.9
+SP my-scroll-base: CPU samples by thread — main 5%, RenderThread 95%, other threads 0%
+  main: _raw_spin_unlock_irqrestore 0.3%; SkOpContour::setBounds() 0.1%; __bpf_prog_run 0.1%; __softirqentry_text_start 0.1%; _raw_spin_unlock_irq 0.1%; ab4.l 0.1%; android.app.Activity.dispatchTouchEvent 0.1%; android.view.View.invalidate 0.1%; android.view.View.isOpaque 0.1%; android.view.ViewGroup.dispatchTouchEvent 0.1%
+  RenderThread: transfer_max_buffers 67.2%; preempt_schedule_irq 6.1%; put_page 2.9%; get_user_pages_fast 2.8%; _raw_spin_unlock_irqrestore 2.1%; __softirqentry_text_start 1.4%; _raw_spin_unlock_irq 1.1%; __bpf_prog_run 0.6%; @plt 0.4%; exit_to_usermode_loop 0.4%
+G42 my-refresh [base rp] valid: frames 27, janky 96.3% | total P50/P90/P95/P99 121/250/250/250 ms | GPU P50/P90 -/- | UI thread (last 27) P50/P90/P99 151.2/163.2/218.5 ms, >16.7 93%, >32 93% | main-thread work P50/P90 0.5/0.9 (layout P90 0.0) | RenderThread P50/P90 84.7/144.6 ms | slow UI 9, slow draw 22
+FS my-refresh-base: frames=27 | UI thread as JankStats (vsync→sync done): >32ms 25, >80ms 25, max 218 | total: >32ms 26, >80ms 26, max 316
+  FRAME ui=218 total=246 ms at +926 ms flags=0 [delay 135.9 input 0.0 anim 0.2 layout 0.0 draw 0.0 | rt 28.1]
+  FRAME ui=216 total=242 ms at +673 ms flags=0 [delay 138.0 input 0.3 anim 0.3 layout 0.0 draw 0.2 | rt 26.9]
+  FRAME ui=168 total=316 ms at +1363 ms flags=0 [delay 142.4 input 0.0 anim 0.1 layout 0.0 draw 0.2 | rt 148.4]
+  FRAME ui=163 total=298 ms at +1548 ms flags=0 [delay 136.0 input 0.0 anim 0.1 layout 0.0 draw 0.2 | rt 139.8]
+  FRAME ui=160 total=180 ms at +320 ms flags=0 [delay 17.9 input 0.2 anim 0.4 layout 0.1 draw 0.1 | rt 24.0]
+  FRAME ui=160 total=302 ms at +1716 ms flags=0 [delay 132.4 input 0.0 anim 0.1 layout 0.0 draw 0.2 | rt 142.9]
+  FRAME ui=158 total=297 ms at +1885 ms flags=0 [delay 137.2 input 0.0 anim 0.2 layout 0.0 draw 0.0 | rt 138.4]
+  FRAME ui=157 total=186 ms at +152 ms flags=0 [delay 33.5 input 0.1 anim 0.2 layout 0.0 draw 0.2 | rt 28.7]
+   (atrace 6.0 s, pid 13504, 272 main-thread slices, no thread states; offset assumed 0)
+TR my-refresh-base (atrace): doFrame n=28; main-thread CPU per frame: >16ms 24, >32ms 15, >80ms 13, max 151.2 (wall max 151, mostly waiting for the RenderThread: DrawFrame max 157); outside frames: max 0.6 ms CPU [no thread states: CPU = wall minus RenderThread waits]
+  FRAME cpu 151.2 ms (wall 151.2) at +3431 ms | Choreographer#doFrame
+      cpu  151.1 / wall  151.1 ms  d1  traversal
+        cpu  148.9 / wall  148.9 ms  d2  draw
+      self CPU by slice (ms): draw 148.7, traversal 2.2
+      other app threads meanwhile: arch_disk_io_2: Lock contention on a thread wait mutex (owner tid: 13526) 36.9
+  FRAME cpu 148.7 ms (wall 148.7) at +3258 ms | Choreographer#doFrame
+      cpu  148.6 / wall  148.6 ms  d1  traversal
+        cpu  148.6 / wall  148.6 ms  d2  draw
+      self CPU by slice (ms): draw 148.5
+  FRAME cpu 147.9 ms (wall 147.9) at +3609 ms | Choreographer#doFrame
+      cpu  147.8 / wall  147.8 ms  d1  traversal
+        cpu  147.8 / wall  147.8 ms  d2  draw
+      self CPU by slice (ms): draw 147.6
+      other app threads meanwhile: DefaultDispatch: Lock contention on a thread wait mutex (owner tid: 13557) 5.6; arch_disk_io_2: Lock contention on a thread wait mutex (owner tid: 13526) 36.9
+  FRAME cpu 143.9 ms (wall 143.9) at +3955 ms | Choreographer#doFrame
+      cpu  143.8 / wall  143.8 ms  d1  traversal
+        cpu  143.8 / wall  143.8 ms  d2  draw
+      self CPU by slice (ms): draw 143.8
+  FRAME cpu 142.2 ms (wall 142.2) at +2996 ms | Choreographer#doFrame
+      cpu  141.7 / wall  141.7 ms  d1  traversal
+        cpu  141.7 / wall  141.7 ms  d2  draw
+      self CPU by slice (ms): draw 141.5
+SP my-refresh-base: CPU samples by thread — main 4%, RenderThread 87%, other threads 10%
+  main: _raw_spin_unlock_irqrestore 0.3%; android::SkMatrixGlue::reset(long) 0.3%; art::CodeInfoEncoding::CodeInfoEncoding(void const*) 0.3%; art::JNI::SetIntField(_JNIEnv*, _jobject*, _jfieldID*, int) 0.3%; art_quick_lock_object 0.3%; com.android.internal.policy.DecorView.onContentDrawn 0.3%; exit_to_usermode_loop 0.3%; java.lang.Object.hashCode 0.3%; java.util.concurrent.atomic.AtomicBoolean.<init> [DEDUPED] 0.3%; m1.invoke 0.3%
+  RenderThread: transfer_max_buffers 63.9%; _raw_spin_unlock_irqrestore 4.8%; preempt_schedule_irq 4.8%; get_user_pages_fast 3.0%; put_page 3.0%; exit_to_usermode_loop 1.1%; selinux_file_permission 0.8%; (anonymous namespace)::simplify((anonymous namespace)::VertexList*, (anonymous namespace)::Comparator&, SkAren 0.3%; GLSharedGroup::isShaderOrProgramObject(unsigned int) 0.3%; GrDefaultPathRenderer::onCanDrawPath(GrPathRenderer::CanDrawPathArgs const&) const 0.3%
+interaction | ver | valid/attempts | frames | janky % | P50 | P90 | P99 | UI P90 | UI >16.7 % | main work P50 | main work P90 | layout P90 | RenderThread P90
+---|---|---|---|---|---|---|---|---|---|---|---|---|---
+my-open | new | 3/3 | 32 (32–32) | 97 (94–100) | 105 (89–113) | 250 (250–250) | 300 (300–300) | 157 (154–187) | 81 (81–90) | 0.5 (0.5–0.6) | 4.1 (2.7–8.3) | 0.0 (0.0–0.0) | 136 (134–142)
+my-scroll | new | 3/3 | 130 (124–140) | 96 (95–96) | 121 (109–125) | 300 (300–350) | 400 (350–400) | 210 (197–214) | 94 (92–96) | 0.4 (0.3–0.4) | 1.1 (1.1–3.4) | 0.0 (0.0–0.0) | 179 (173–183)
+my-refresh | new | 3/3 | 25 (23–26) | 96 (96–96) | 113 (61–150) | 250 (250–250) | 250 (250–250) | 164 (158–171) | 92 (91–92) | 0.6 (0.6–0.6) | 1.0 (1.0–1.6) | 0.0 (0.0–0.0) | 139 (136–143)
+my-open | base | 3/3 | 31 (27–32) | 100 (96–100) | 113 (105–113) | 250 (250–300) | 300 (300–350) | 195 (168–197) | 84 (81–89) | 0.7 (0.6–0.7) | 5.5 (3.5–7.5) | 0.0 (0.0–0.1) | 151 (148–151)
+my-scroll | base | 3/3 | 94 (87–104) | 86 (86–90) | 57 (48–89) | 200 (200–200) | 250 (250–300) | 149 (141–155) | 74 (72–81) | 0.8 (0.6–0.9) | 1.4 (1.1–4.0) | 0.0 (0.0–0.0) | 125 (124–129)
+my-refresh | base | 3/3 | 25 (24–25) | 96 (96–96) | 129 (65–133) | 250 (250–300) | 300 (300–300) | 174 (172–190) | 92 (92–92) | 0.6 (0.6–0.6) | 1.4 (0.9–1.6) | 0.0 (0.0–0.0) | 149 (146–154)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w42a_28 (API 28, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w42a_28 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 0 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60-dev (2002000) | Профил: компилиран | Студен старт · 6 | Първи кадър: медиана 1053 мс, последен 999 мс | Пълно показване: медиана 1289 мс, последно 1068 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60-dev (2002000)" text="Профил: компилиран" text="Студен старт · 6" text="Първи кадър: медиана 1053 мс, последен 999 мс" text="Пълно показване: медиана 1289 мс, последно 1068 мс" text="Няма записани грешки." content-des
+APP W/E lines (pids ['6219', '7484', '7657', '7994', '8166', '8363', '8482', '11508', '12429', '12600', '13180', '13376', '13504']): 502 in 124 groups
+      17  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      13  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      13  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+      12  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       8  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       6  W/BasicSecureTextField: 	at d#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       6  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+       6  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+contact sheets: 1 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6219', '7484', '7657', '7994', '8166', '8363', '8482', '11508', '12429', '12600', '13180', '13376', '13504']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 7
+   skipped-frames events=7 max=37 total=231
+== Davey: 7
+   davey events=7 max=982ms median=785ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

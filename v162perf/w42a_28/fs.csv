@@ -1,0 +1,7 @@
+name,frames,ui32,ui80,uimax,tot32,tot80,totmax
+my-open-new,26,23,23,204.3,26,26,371.8
+my-scroll-new,120,111,110,287.1,116,116,415.5
+my-refresh-new,26,24,24,178.3,25,25,308.9
+my-open-base,30,24,21,245.5,30,30,329.7
+my-scroll-base,86,62,60,194.2,74,74,277.7
+my-refresh-base,27,25,25,218.5,26,26,316.3

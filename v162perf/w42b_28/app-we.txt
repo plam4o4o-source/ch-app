@@ -1,0 +1,41 @@
+APP W/E lines (pids ['6004', '7163', '7940', '8115', '8367', '8556', '8677', '14747', '15266', '16177', '16353', '16922', '17120', '17242']): 719 in 124 groups
+      18  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      17  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      14  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      14  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      14  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+      12  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+      10  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       9  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+       9  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+       9  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
+       9  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       9  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+       9  W/BasicSecureTextField: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
+       9  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+       9  W/BasicSecureTextField: 	at hk#.d(r#-map-id-#e#eaf#ce#ccf#b#efcbf#ac#bf#d#cc#cbbeb#e#d:#)
+       8  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       8  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       8  W/BasicSecureTextField: 	at d#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       7  W/BasicSecureTextField: 	at t#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       7  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       7  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       7  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       7  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)

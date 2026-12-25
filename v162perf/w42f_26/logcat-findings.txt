@@ -1,0 +1,30 @@
+app pids seen: ['5671', '6119', '6202', '7122', '7766', '8091', '8249']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=41 total=148
+   12-25 15:34:50.718  6202  6202 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-25 15:36:36.606  7122  7122 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-25 15:38:34.815  8091  8091 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-25 15:38:56.400  8249  8249 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 15:34:14.247  4900  4900 I PERFCHECK: w30c
+   12-25 15:34:18.214  4976  4976 I PERFCHECK: section: F1. Update from 1.2.60: the news channel news_sound, importance 3, with sound and no old „news“
+   12-25 15:34:46.945  1637  1664 I ActivityManager: Killing 5671:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:34:48.731  1637  1648 I ActivityManager: Killing 6119:org.chyavorec.app.dev/u0a79 (adj 900): stop org.chyavorec.app.dev
+   12-25 15:35:10.940  6320  6320 I PERFCHECK: section: F2. The demo reader; a horizontal swipe on the ONE card no member yet — does it end as a tap?
+   12-25 15:35:10.986  6325  6325 I PERFCHECK: section: W. First launch and warm-up
+   12-25 15:36:34.532  1637  2506 I ActivityManager: Killing 6202:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:37:44.835  1637  4636 I ActivityManager: Killing 7122:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:38:32.746  1637  1875 I ActivityManager: Killing 7766:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:38:54.304  1637  1787 I ActivityManager: Killing 8091:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:39:13.626  8383  8383 I PERFCHECK: section: F3. The tabs of „Моето“ keep their place
+   12-25 15:41:01.852  9218  9218 I PERFCHECK: section: F4. The wallet swipe and the carousel swipe: no stolen gesture, no tap at the end
+   12-25 15:42:28.294  9977  9977 I PERFCHECK: section: F5. The bottom bar: the catalogue LIST, a tab switch while hidden, news; touch exploration
+   12-25 15:43:11.266 10387 10387 I PERFCHECK: section: F6. „Удължи всички“ with the demo reader DemoInvLibServices: answered inside the app and „В календара“
+   12-25 15:43:17.457 10411 10411 I PERFCHECK: section: F7. Tooltip on long press does not press the button the save button of the first news row; the search button
+   12-25 15:43:58.049 10760 10760 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 15:44:01.507 10772 10772 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

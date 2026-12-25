@@ -1,0 +1,7 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+my-open-new,44,1,1,48.5, > traversal 43 > draw-VRI[MainActivity] 43 > Record View#draw() 43 > AndroidOwner:measureAndLayout 40 > Compose:recompose 12,unnamed main-thread burst 2
+my-scroll-new,126,0,0,5.2, > AIDL::cpp::IDisplayEventConnection::getLatest 3,dispatchInputEvent MotionEvent ACTION_DOWN deviceId=-1 sourc 4 > deliverInputEvent src=0x1002 eventTimeNano=86 4 > ViewPostImeInputStage id=0x
+my-refresh-new,28,0,0,5.6, > Choreographer#doFrame - resynced to 67802 in  5 > animation 5 > Recomposer:recompose 4,unnamed main-thread burst 3
+my-open-base,39,3,1,41.7, > traversal 39 > draw-VRI[MainActivity] 39 > Record View#draw() 39 > AndroidOwner:measureAndLayout 33 > Compose:recompose 8,Choreographer#onVsync 122977 9
+my-scroll-base,120,0,0,9.6, > Choreographer#doFrame - resynced to 128734 in 9 > animation 9 > Recomposer:recompose 5,unnamed main-thread burst 3
+my-refresh-base,28,0,0,5.8, > Choreographer#doFrame - resynced to 129827 in 6 > animation 4 > Recomposer:recompose 1,unnamed main-thread burst 3

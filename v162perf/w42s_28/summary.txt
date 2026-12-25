@@ -1,9 +1,9 @@
-part w42s_28; APK: devRelease 1.2.62 49f433c (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+part w42s_28; APK: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
 base APK:  size  bytes
 host: 4 cpu, 15983 MB RAM
 android 9 sdk 28; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
-APK for this part: devRelease 1.2.62 49f433c (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+APK for this part: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
 installed: 
 app locale: 
 camera permission: 
@@ -12,93 +12,98 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
 TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 28
+simpleperf: simpleperf I command.cpp:131] Simpleperf version 1.74f2a594236e
 DEVICE: Android SDK built for x86_64 API 28; cpus ; MemTotal 1530900 kB;  EGL
-INSTALL new: Success 6250944 bytes
-INSTALL base: Success 6194236 bytes
+## S — new alone: cold start ×5 (am start -W TotalTime), then the memory after five minutes of use
+INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
 DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 1824 ms
+first-install catalogue results after 2022 ms
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
-## M-w42s_28-new. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
 (hub38: not on the tab root — back: )
-HINT w42s_28-new: no hint for the other card at the end of the hub
-MEMBER-IN w42s_28-new: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
-STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+MEMBER42 new: wallet switch library
+MEMBER new: two-card wallet (library)
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+COLD new: TotalTime ms [ 1216 1419 1375 1348 1546 ]; median 1375
+PROCESS new: pid before the 5 min 9143, after 9143 (the same process — never killed); in front: org.chyavorec.app.dev/org.chyavorec.app.MainActivity
+MEM 5min-new         PSS=108522KB  Java=16496KB  Native=40472KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=16)  RSS=?KB  Views=14 Activities=1
+  MEM new:  Native Heap 40565 40472 0 0 57344 42284 15059
+  MEM new:  Java Heap: 16496
+  MEM new:  Native Heap: 40472
+  MEM new:  TOTAL: 108522 TOTAL SWAP PSS: 0
+## S — base alone: cold start ×5 (am start -W TotalTime), then the memory after five minutes of use
+INSTALL base alone: Success 6194232 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 1813 ms
+first-install catalogue results after 1920 ms
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
 ## M-w42s_28-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
 HINT w42s_28-base: [text="Член си и на читалището? Добави членската си карта" ]
 MEMBER-IN w42s_28-base: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Членски внос за 2026" text="Платен" content
-STATE base: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
-COMPILE new: Success
+MEMBER base: two-card wallet (library)
 COMPILE base: Success
-## S. Cold start: 6 per build, alternating (am start -W TotalTime)
-COLD new: TotalTime ms [ 868 1053 ]; median 868
-COLD base: TotalTime ms [ 1480 1293 ]; median 1293
-COLD new: TotalTime ms [ 1428 973 ]; median 973
-COLD base: TotalTime ms [ 1622 1112 ]; median 1112
-COLD new: TotalTime ms [ 1440 1034 ]; median 1034
-COLD base: TotalTime ms [ 1336 1201 ]; median 1201
-## S-M. Memory after five minutes of use (each build)
-POS new: my tab [540 2211] home [99 2211] tabs [216 1290 |  | ] card y 684
-MEM 5min-new         PSS=77016KB  Java=10496KB  Native=24964KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=16)  RSS=?KB  Views=7 Activities=1
-PROCESS new: 12121 alive after 5 min
-POS base: my tab [540 2211] home [99 2211] tabs [216 1290 |  | ] card y 684
-MEM 5min-base        PSS=116943KB  Java=21328KB  Native=46984KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=16)  RSS=?KB  Views=14 Activities=1
-PROCESS base: 12258 alive after 5 min
+STATE base: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+COLD base: TotalTime ms [ 1133 1278 1315 1273 1223 ]; median 1273
+PROCESS base: pid before the 5 min 14472, after 14472 (the same process — never killed); in front: org.chyavorec.app.dev/org.chyavorec.app.MainActivity
+MEM 5min-base        PSS=101191KB  Java=14432KB  Native=39612KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=16)  RSS=?KB  Views=14 Activities=1
+  MEM base:  Native Heap 39696 39612 0 0 55296 41049 14246
+  MEM base:  Java Heap: 14432
+  MEM base:  Native Heap: 39612
+  MEM base:  TOTAL: 101191 TOTAL SWAP PSS: 0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C w42s_28 (API 28, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C w42s_28 app FATAL blocks: 0; ANR of the app: 0
-contact sheets: 0 in sheets/
+contact sheets: 2 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-WARN: Settings not found
-APP W/E lines (pids ['6373', '7596', '7776', '8802', '9195', '11504', '11586', '11775', '11846', '12042', '12121']): 191 in 77 groups
-      11  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
-      11  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-      11  E/eglCodecCommon: glUtilsParamSize: unknow param #
-      11  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
-       4  W/BasicSecureTextField: 	at rm#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       2  W/BasicSecureTextField: 	at v#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at go#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at j#.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at zz#.c(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at zz#.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at nh#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at l#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at wu#.f(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at zz#.e(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at zz#.f(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at xa.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at qo#.x(Unknown Source:#)
-       2  W/BasicSecureTextField: 	at bl#.n(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at h#.j(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at fm#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at zk#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at h#.B(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at ph#.m(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-       2  W/BasicSecureTextField: 	at kh#.V(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
-contact sheets: 1 in sheets/
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60-dev (2002000) | Профил: компилиран | Студен старт · 11 | Първи кадър: медиана 1210 мс, последен 1142 мс | Пълно показване: медиана 1370 мс, последно 1183 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60-dev (2002000)" text="Профил: компилиран" text="Студен старт · 11" text="Първи кадър: медиана 1210 мс, последен 1142 мс" text="Пълно показване: медиана 1370 мс, последно 1183 мс" text="Няма записани грешки." content-d
+APP W/E lines (pids ['6145', '7608', '7784', '8130', '8362', '8559', '8676', '8860', '8935', '9009', '9073', '9143', '12007', '12904', '13081', '13678', '13883', '14009', '14195', '14257', '14336', '14404', '14472']): 709 in 127 groups
+      32  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      23  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      23  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      23  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+      17  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       9  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       9  W/BasicSecureTextField: 	at hk#.d(r#-map-id-#e#eaf#ce#ccf#b#efcbf#ac#bf#d#cc#cbbeb#e#d:#)
+       8  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       8  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       8  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       8  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+       8  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+       8  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+contact sheets: 3 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['9385', '10562', '10732', '11293', '11646', '11714', '11915', '11982', '12181', '12258']
+app pids seen: ['6145', '7608', '7784', '8130', '8362', '8559', '8676', '8860', '8935', '9009', '9073', '9143', '12007', '12904', '13081', '13678', '13883', '14009', '14195', '14257', '14336', '14404', '14472']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 4
-   skipped-frames events=4 max=38 total=133
-== Davey: 3
-   davey events=3 max=845ms median=710ms
+== Skipped: 33
+   skipped-frames events=33 max=44 total=1132
+== Davey: 48
+   davey events=48 max=1292ms median=798ms
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

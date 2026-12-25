@@ -1,0 +1,4 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+my-wallet-new,60,0,0,12.2, > Choreographer#doFrame - resynced to 82904 in  12 > traversal 7 > draw-VRI[MainActivity] 7 > Record View#draw() 7 > AndroidOwner:measureAndLayout 6,unnamed main-thread burst 1
+my-tabs-new,55,0,0,11.5, > Choreographer#doFrame - resynced to 84885 in  11 > traversal 10 > draw-VRI[MainActivity] 10 > Record View#draw() 10 > AndroidOwner:measureAndLayout 8 > Compose:recompose 1,unnamed main-thread burst 2
+my-wallet-base,42,2,0,25.3, > Choreographer#doFrame - resynced to 140322 in 25 > traversal 18 > draw-VRI[MainActivity] 18 > Record View#draw() 18 > AndroidOwner:measureAndLayout 15,unnamed main-thread burst 3

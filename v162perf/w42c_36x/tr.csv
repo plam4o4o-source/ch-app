@@ -1,9 +1,7 @@
 name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
-card-open-new,1,0,0,0.1,,unnamed main-thread burst 1
-member-open-new,1,0,0,0.1,,unnamed main-thread burst 0
-member-tilt-new,1,0,0,0.1,,unnamed main-thread burst 0
-member-flip-new,0,0,0,0.0,,unnamed main-thread burst 0
-card-open-base,76,0,0,7.6, > Choreographer#doFrame - resynced to 162419 in 7 > animation 4 > Recomposer:recompose 4 > Compose:recompose 2,unnamed main-thread burst 3
-member-open-base,18,0,0,8.9, > traversal 8 > draw-VRI[MainActivity] 8 > Record View#draw() 7 > AndroidOwner:measureAndLayout 6 > Compose:recompose 2,Choreographer#scheduleVsyncLocked 3
-member-tilt-base,38,0,0,1.1, > traversal 1 > draw-VRI[MainActivity] 1,unnamed main-thread burst 2
-member-flip-base,22,0,0,12.3, > Choreographer#doFrame - resynced to 167247 in 12 > traversal 9 > draw-VRI[MainActivity] 9 > Record View#draw() 9 > AndroidOwner:measureAndLayout 5 > Compose:recompose 4,unnamed main-thread burst 1
+card-open-new,86,0,0,7.2, > Choreographer#doFrame - resynced to 70959 in  7 > animation 5 > Recomposer:recompose 1,unnamed main-thread burst 2
+card-open-new,77,0,0,8.5, > Choreographer#doFrame - resynced to 74370 in  8 > animation 8 > Recomposer:recompose 8 > Compose:applyChanges 6,Choreographer#onVsync 74609 3
+member-open-new,27,1,1,35.0, > traversal 33 > draw-VRI[MainActivity] 33 > Record View#draw() 33 > AndroidOwner:measureAndLayout 30 > Compose:recompose 13,unnamed main-thread burst 1
+card-open-base,82,0,0,13.2, > Choreographer#doFrame - resynced to 144313 in 13 > traversal 8 > draw-VRI[MainActivity] 8 > Record View#draw() 8 > AndroidOwner:draw 7,unnamed main-thread burst 4
+card-open-base,87,0,0,6.1, > Choreographer#doFrame - resynced to 147671 in 6 > traversal 5 > draw-VRI[MainActivity] 5 > Record View#draw() 5 > AndroidOwner:measureAndLayout 4 > TextAnnotatedStringNode:measure 3,unnamed main-thread burst 1
+member-open-base,25,0,0,7.8, > traversal 7 > draw-VRI[MainActivity] 6 > Record View#draw() 6 > AndroidOwner:measureAndLayout 5 > Compose:recompose 2,unnamed main-thread burst 2

@@ -1,0 +1,5 @@
+name,frames,ui32,ui80,uimax,tot32,tot80,totmax
+member-tilt-new,36,32,24,205.4,36,36,379.6
+member-flip-new,14,12,11,198.2,14,14,329.7
+member-tilt-base,38,36,31,145.0,38,37,373.0
+member-flip-base,13,11,11,235.3,13,12,370.1

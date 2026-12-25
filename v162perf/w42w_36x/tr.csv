@@ -1,0 +1,2 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+news-scroll-base,89,0,0,8.5, > Choreographer#doFrame - resynced to 72950 in  8 > animation 8 > AndroidOwner:measureAndLayout 7 > Compose:onRemembered 3,unnamed main-thread burst 11

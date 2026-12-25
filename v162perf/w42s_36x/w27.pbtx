@@ -17,7 +17,6 @@ data_sources { config { name: "linux.ftrace" target_buffer: 0 ftrace_config {
   atrace_categories: "binder_driver"
   atrace_categories: "aidl"
   atrace_apps: "org.chyavorec.app.dev"
-  atrace_apps: "org.chyavorec.app.devb"
   buffer_size_kb: 16384 drain_period_ms: 250
 } } }
 data_sources { config { name: "linux.process_stats" target_buffer: 1 process_stats_config { scan_all_processes_on_start: true } } }

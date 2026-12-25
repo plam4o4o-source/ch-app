@@ -1,0 +1,5 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+member-tilt-new,41,0,0,0.5,,unnamed main-thread burst 5
+member-flip-new,24,0,0,9.6, > Choreographer#doFrame - resynced to 57246 in  10 > traversal 8 > draw-VRI[MainActivity] 8 > Record View#draw() 8 > AndroidOwner:measureAndLayout 7 > Compose:recompose 6,dispatchInputEvent MotionEvent ACTION_DOWN deviceId=-1 sourc 0
+member-tilt-base,41,0,0,3.3, > traversal 3 > draw-VRI[MainActivity] 3 > Record View#draw() 3 > AndroidOwner:draw 3,unnamed main-thread burst 2
+member-flip-base,21,0,0,6.4, > Choreographer#doFrame - resynced to 105653 in 6 > traversal 6 > draw-VRI[MainActivity] 6 > Record View#draw() 6 > AndroidOwner:measureAndLayout 5,dispatchInputEvent MotionEvent ACTION_DOWN deviceId=-1 sourc 1

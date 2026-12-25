@@ -1,0 +1,105 @@
+part w42f_26; APK: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+base APK:  size  bytes
+host: 4 cpu, 15700 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver sched; mapping app-mapping.txt; android 26
+simpleperf: simpleperf I 12-25 15:34:18  4962  4962 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
+DEVICE: Android SDK built for x86_64 API 26; cpus ; MemTotal 2046988 kB;  EGL
+## F1. Update from 1.2.60: the news channel (news_sound, importance 3, with sound) and no old „news“
+INSTALL base alone: Success 6194232 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+CHANNELS 1.2.60: UPDATES(importance 2, sound content://settings/system/notification_s, deleted false); RETAIL_MODE(importance 2, sound content://settings/system/notification_s, deleted false); CAR_MODE(importance 2, sound content://settings/system/notification_s, deleted false); VIRTUAL_KEYBOARD(importance 2, sound content://settings/system/notification_s, deleted false); SECURITY(importance 2, sound content://settings/system/notification_s, deleted false); NETWORK_AVAILABLE(importance 2, sound content://settings/system/notification_s, deleted false); ALERTS(importance 3, sound content://settings/system/notification_s, deleted false); digest(importance 2, sound content://settings/system/notification_s, deleted false); events(importance 3, sound content://settings/system/notification_s, deleted false); holidays(importance 3, sound content://settings/system/notification_s, deleted false); messages(importance 3, sound content://settings/system/notification_s, deleted false); news(importance 2, sound content://settings/system/notification_s, deleted false); loans(importance 4, sound content://settings/system/notification_s, deleted false); library(importance 3, sound content://settings/system/notification_s, deleted false); messages_important(importance 4, sound content://settings/system/notification_s, deleted false); member_dues(importance 3, sound content://settings/system/notification_s, deleted false)
+UPDATE to 1.2.62 (adb install -r, data kept): Success;  versionName=1.2.62-dev
+CHANNELS 1.2.62 after the update: UPDATES(importance 2, sound content://settings/system/notification_s, deleted false); RETAIL_MODE(importance 2, sound content://settings/system/notification_s, deleted false); CAR_MODE(importance 2, sound content://settings/system/notification_s, deleted false); VIRTUAL_KEYBOARD(importance 2, sound content://settings/system/notification_s, deleted false); SECURITY(importance 2, sound content://settings/system/notification_s, deleted false); NETWORK_AVAILABLE(importance 2, sound content://settings/system/notification_s, deleted false); ALERTS(importance 3, sound content://settings/system/notification_s, deleted false); digest(importance 2, sound content://settings/system/notification_s, deleted false); events(importance 3, sound content://settings/system/notification_s, deleted false); holidays(importance 3, sound content://settings/system/notification_s, deleted false); messages(importance 3, sound content://settings/system/notification_s, deleted false); news(importance 2, sound content://settings/system/notification_s, deleted true); loans(importance 4, sound content://settings/system/notification_s, deleted false); library(importance 3, sound content://settings/system/notification_s, deleted false); reader_card(importance 3, sound content://settings/system/notification_s, deleted false); news_sound(importance 3, sound content://settings/system/notification_s, deleted false); messages_important(importance 4, sound content://settings/system/notification_s, deleted false); member_dues(importance 3, sound content://settings/system/notification_s, deleted false)
+CHECK news channel: PASS (news_sound importance 3 present; old „news“ gone or deleted)
+## F2. The demo reader; a horizontal swipe on the ONE card (no member yet) — does it end as a tap?
+## W. First launch and warm-up
+first-install catalogue results after 1622 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+SWIPE lone-card-300: start (918,422) is on: View[] > ScrollView[s] > View[c] > View[] > Button[]
+SWIPE lone-card-300 (300 ms): FAIL — the swipe ended as a TAP (opened: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихом)
+SWIPE lone-card-700: start (918,422) is on: View[] > ScrollView[s] > View[c] > View[] > Button[]
+SWIPE lone-card-700 (700 ms): FAIL — the swipe ended as a TAP (opened: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихом)
+MEMBER42 new: wallet switch library
+MEMBER: wallet [library]
+## F3. The tabs of „Моето“ keep their place
+CHECK tabs keep place: Четене → Home tab → back [Четене]; app to background → back [Четене] → PASS
+CHECK tabs keep place: Профил → Каталог → back [Профил] → PASS
+## F4. The wallet swipe and the carousel swipe: no stolen gesture, no tap at the end
+AT my-wallet [new] swipe start (918,684): View[] > View[] > View[c] > View[] > Button[]
+SWIPE wallet-300: start (918,684) is on: View[] > View[] > View[c] > View[] > Button[]
+SWIPE wallet-300 (300 ms): no tap; wallet [library] → [centre]; screen content 312d65fa → 02700fc4
+AT my-wallet [new] swipe start (918,724): View[] > View[] > View[c] > View[]「Членска карта. НЧ „Васил Левски – 1922“.」 > Button[]
+SWIPE wallet-700: start (918,724) is on: View[] > View[] > View[c] > View[]「Членска карта. НЧ „Васил Левски – 1922“.」 > Button[]
+SWIPE wallet-700 (700 ms): no tap; wallet [centre] → [library]; screen content 02700fc4 → 14ed5c53
+SWIPE carousel: NOT RUN — no carousel row on screen (header [])
+## F5. The bottom bar: the catalogue LIST, a tab switch while hidden, news; touch exploration
+CHECK bar catalogue list: NOT RUN — no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text=
+CHECK bar news: after scrolling down [HIDDEN (not in the tree)] (HIDDEN expected), a little up [VISIBLE (y 2190–2232)] (VISIBLE expected) → PASS
+CHECK bar with touch exploration: API 26 — checked on API 36 only (the mouse-wheel scroll needs API 33+; a finger swipe is taken by touch exploration)
+## F6. „Удължи всички“ with the demo reader (DemoInvLibServices: answered inside the app) and „В календара“
+SAFETY: the loans screen does not show the demo data — nothing tapped: text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Събитие" text="Библиотека" text="Тази Коледа ще остане специална за Яворец! След десетилетия прекъсване един о
+## F7. Tooltip on long press does not press the button (the save button of the first news row; the search button)
+CHECK tooltip long press (news save): popup windows right after [0]; the button before [content-desc="Запази: Коледно тържество събра приятели и самодейци в читалището в Яворец"] after [content-desc="Премахни от запазените: Коледно тържество събра приятели и самодейци в читалището в Яворец"] → FAIL (pressed or not found)
+CHECK tooltip long press (search): popup windows [0]; the search OPENED → FAIL
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w42f_26 (API 26, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w42f_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+WARN: Settings not found
+APP W/E lines (pids ['5671', '6119', '6202', '7122', '7766', '8091', '8249']): 249 in 77 groups
+       7  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       6  E/ResourceType: Style contains key with bad entry: #
+       6  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       6  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       6  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/BasicSecureTextField: 	at d#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       4  W/BasicSecureTextField: 	at no#.a(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       3  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       3  W/BasicSecureTextField: 	at d#.a(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at r#.invoke(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at d#.invoke(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at if#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at t#.a(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at d#.e(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at d#.f(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at a#.C(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at cl#.n(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at k#.j(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at lm#.a(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at al#.a(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at k#.B(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at qh#.m(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       3  W/BasicSecureTextField: 	at lh#.V(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5671', '6119', '6202', '7122', '7766', '8091', '8249']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=41 total=148
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

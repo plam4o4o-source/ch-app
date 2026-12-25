@@ -1,0 +1,5 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+member-tilt-new,48,37,25,166.3, > traversal 147 > draw 141,
+member-flip-new,9,7,6,177.6, > traversal 177 > draw 176 > Record View#draw() 2 > AndroidOwner:measureAndLayout 2,AndroidOwner:onTouch 1
+member-tilt-base,47,25,22,168.2, > traversal 167 > draw 167,
+member-flip-base,8,6,5,212.0, > traversal 211 > draw 211,AndroidOwner:onTouch 0

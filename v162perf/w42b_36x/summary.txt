@@ -1,0 +1,198 @@
+part w42b_36x; APK: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532296 kB; emulation EGL
+## w42b_36x — new (1.2.62) alone: install, demo reader and member, 3 rounds + 1 profiled
+INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3328 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+MEMBER42 new: wallet switch library
+MEMBER new: two-card wallet (library)
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+AT my-wallet [new] swipe start (918,749): View[] > View[] > View[c] > View[] > Button[]
+G42 my-wallet [new r1] valid: frames 27, janky 100.0% | total P50/P90/P95/P99 400/550/550/600 ms | GPU P50/P90 4950/4950 | UI thread (last 27) P50/P90/P99 309.7/399.0/538.1 ms, >16.7 96%, >32 93% | main-thread work P50/P90 1.0/4.3 (layout P90 0.0) | RenderThread P50/P90 277.1/334.9 ms | slow UI 15, slow draw 27
+G42 my-tabs [new r1] valid: frames 32, janky 100.0% | total P50/P90/P95/P99 350/500/550/550 ms | GPU P50/P90 4950/4950 | UI thread (last 31) P50/P90/P99 242.5/396.6/546.8 ms, >16.7 97%, >32 97% | main-thread work P50/P90 3.8/15.6 (layout P90 0.0) | RenderThread P50/P90 218.2/364.0 ms | slow UI 21, slow draw 32
+G42 my-carousel [new r1]: INVALID — set-up: no carousel row on screen (header []) (attempt 1)
+G42 my-carousel [new r1]: INVALID — set-up: no carousel row on screen (header []) (attempt 2)
+G42 my-wallet [new r2] valid: frames 29, janky 100.0% | total P50/P90/P95/P99 350/450/450/500 ms | GPU P50/P90 4950/4950 | UI thread (last 29) P50/P90/P99 239.3/292.5/332.5 ms, >16.7 93%, >32 93% | main-thread work P50/P90 0.9/5.0 (layout P90 0.0) | RenderThread P50/P90 244.6/271.7 ms | slow UI 13, slow draw 29
+G42 my-tabs [new r2] valid: frames 32, janky 93.8% | total P50/P90/P95/P99 250/400/500/500 ms | GPU P50/P90 4950/4950 | UI thread (last 31) P50/P90/P99 159.9/346.2/399.4 ms, >16.7 87%, >32 84% | main-thread work P50/P90 1.3/12.8 (layout P90 0.0) | RenderThread P50/P90 220.8/289.6 ms | slow UI 13, slow draw 30
+G42 my-carousel [new r2]: INVALID — set-up: no carousel row on screen (header []) (attempt 1)
+G42 my-carousel [new r2]: INVALID — set-up: no carousel row on screen (header []) (attempt 2)
+G42 my-wallet [new r3] valid: frames 32, janky 100.0% | total P50/P90/P95/P99 350/450/450/550 ms | GPU P50/P90 4950/4950 | UI thread (last 32) P50/P90/P99 285.4/346.1/378.5 ms, >16.7 88%, >32 88% | main-thread work P50/P90 0.9/4.3 (layout P90 0.0) | RenderThread P50/P90 262.0/294.8 ms | slow UI 17, slow draw 32
+G42 my-tabs [new r3] valid: frames 32, janky 100.0% | total P50/P90/P95/P99 250/450/500/500 ms | GPU P50/P90 4950/4950 | UI thread (last 31) P50/P90/P99 148.4/341.8/560.4 ms, >16.7 90%, >32 90% | main-thread work P50/P90 1.5/7.9 (layout P90 0.0) | RenderThread P50/P90 219.9/305.6 ms | slow UI 15, slow draw 32
+G42 my-carousel [new r3]: INVALID — set-up: no carousel row on screen (header []) (attempt 1)
+G42 my-carousel [new r3]: INVALID — set-up: no carousel row on screen (header []) (attempt 2)
+G42 my-wallet [new rp] valid: frames 29, janky 100.0% | total P50/P90/P95/P99 400/450/450/500 ms | GPU P50/P90 4950/4950 | UI thread (last 31) P50/P90/P99 278.9/344.5/427.8 ms, >16.7 94%, >32 94% | main-thread work P50/P90 1.0/3.4 (layout P90 0.0) | RenderThread P50/P90 255.0/306.3 ms | slow UI 13, slow draw 29
+FS my-wallet-new: frames=31 | UI thread as JankStats (vsync→sync done): >32ms 29, >80ms 29, max 428 | total: >32ms 31, >80ms 31, max 658
+  FRAME ui=428 total=526 ms at +283 ms flags=0 [delay 140.1 input 2.3 anim 59.7 layout 0.1 draw 5.9 | rt 98.1]
+  FRAME ui=353 total=658 ms at +2250 ms flags=0 [delay 184.6 input 0.0 anim 2.5 layout 0.0 draw 0.8 | rt 305.3]
+  FRAME ui=350 total=587 ms at +2617 ms flags=0 [delay 150.9 input 0.0 anim 0.4 layout 0.0 draw 1.6 | rt 237.3]
+  FRAME ui=344 total=589 ms at +1333 ms flags=0 [delay 227.2 input 0.0 anim 0.0 layout 0.0 draw 0.2 | rt 245.0]
+  FRAME ui=343 total=613 ms at +4083 ms flags=0 [delay 180.6 input 0.0 anim 0.5 layout 0.0 draw 0.5 | rt 270.4]
+  FRAME ui=339 total=564 ms at +2783 ms flags=0 [delay 186.2 input 0.0 anim 0.5 layout 0.0 draw 0.7 | rt 225.0]
+  FRAME ui=333 total=571 ms at +3217 ms flags=0 [delay 179.1 input 0.0 anim 0.3 layout 0.0 draw 0.5 | rt 239.8]
+  FRAME ui=333 total=624 ms at +2100 ms flags=0 [delay 146.5 input 0.0 anim 32.5 layout 0.0 draw 24.6 | rt 291.5]
+   (trace 8.7 s, pid 7456, 921 main-thread slices / 215 names, thread states yes, MONOTONIC→trace offset -0 ms)
+TR my-wallet-new (perfetto): doFrame n=60; main-thread CPU per frame: >16ms 0, >32ms 0, >80ms 0, max 12.2 (wall max 289, mostly waiting for the RenderThread: DrawFrame max 271); outside frames: max 1.0 ms CPU
+  FS frames over 40 ms (ui) → main-thread CPU in [vsync, sync]: ui 353/cpu 14, ui 333/cpu 13, ui 428/cpu 9, ui 286/cpu 7, ui 313/cpu 4, ui 350/cpu 3, ui 214/cpu 2, ui 305/cpu 2
+SP my-wallet-new: CPU samples by thread — main 0%, RenderThread 93%, other threads 0%
+  main: 
+  RenderThread: goldfish_pipe_read_write 74.2%; internal_get_user_pages_fast 10.3%; preempt_schedule_irq 5.0%; unpin_user_pages 2.2%; mod_node_page_state 1.1%; _raw_spin_unlock_irqrestore 0.5%
+G42 my-tabs [new rp] valid: frames 32, janky 96.9% | total P50/P90/P95/P99 200/500/500/550 ms | GPU P50/P90 4950/4950 | UI thread (last 31) P50/P90/P99 146.8/366.3/478.8 ms, >16.7 90%, >32 90% | main-thread work P50/P90 1.6/10.1 (layout P90 0.0) | RenderThread P50/P90 213.8/295.3 ms | slow UI 15, slow draw 31
+FS my-tabs-new: frames=31 | UI thread as JankStats (vsync→sync done): >32ms 28, >80ms 28, max 479 | total: >32ms 31, >80ms 31, max 764
+  FRAME ui=479 total=728 ms at +433 ms flags=0 [delay 286.0 input 0.0 anim 0.4 layout 0.0 draw 0.3 | rt 249.7]
+  FRAME ui=469 total=764 ms at +250 ms flags=0 [delay 169.4 input 0.0 anim 0.7 layout 0.0 draw 0.5 | rt 295.3]
+  FRAME ui=372 total=554 ms at +2967 ms flags=0 [delay 116.0 input 0.0 anim 1.4 layout 0.0 draw 30.0 | rt 189.1]
+  FRAME ui=366 total=537 ms at +2100 ms flags=0 [delay 189.1 input 0.0 anim 0.4 layout 0.0 draw 0.8 | rt 171.1]
+  FRAME ui=338 total=554 ms at +1950 ms flags=0 [delay 135.1 input 0.0 anim 0.7 layout 0.0 draw 0.5 | rt 216.5]
+  FRAME ui=304 total=504 ms at +3083 ms flags=0 [delay 293.7 input 0.0 anim 6.8 layout 0.0 draw 1.9 | rt 199.8]
+  FRAME ui=285 total=741 ms at +133 ms flags=0 [delay 113.0 input 0.0 anim 5.7 layout 0.0 draw 1.4 | rt 455.8]
+  FRAME ui=263 total=369 ms at +1500 ms flags=0 [delay 0.8 input 0.0 anim 1.9 layout 0.0 draw 11.6 | rt 106.5]
+   (trace 9.7 s, pid 7456, 1291 main-thread slices / 170 names, thread states yes, MONOTONIC→trace offset -0 ms)
+TR my-tabs-new (perfetto): doFrame n=55; main-thread CPU per frame: >16ms 0, >32ms 0, >80ms 0, max 11.5 (wall max 299, mostly waiting for the RenderThread: DrawFrame max 300); outside frames: max 1.9 ms CPU
+  FS frames over 40 ms (ui) → main-thread CPU in [vsync, sync]: ui 304/cpu 15, ui 372/cpu 12, ui 105/cpu 10, ui 191/cpu 6, ui 263/cpu 5, ui 469/cpu 5, ui 285/cpu 4, ui 129/cpu 4
+SP my-tabs-new: CPU samples by thread — main 0%, RenderThread 92%, other threads 0%
+  main: 
+  RenderThread: goldfish_pipe_read_write 75.8%; internal_get_user_pages_fast 9.1%; preempt_schedule_irq 3.9%; unpin_user_pages 2.4%; mod_node_page_state 0.9%
+G42 my-carousel [new rp]: INVALID — set-up: no carousel row on screen (header []) (attempt 1)
+G42 my-carousel [new rp]: INVALID — set-up: no carousel row on screen (header []) (attempt 2)
+## w42b_36x — idle „Моето“ [new]
+IDLE my-today [new]: 0 frames in 8 s without input (no continuous redraw)
+IDLE my-reading [new]: 0 frames in 8 s without input (no continuous redraw)
+IDLE my-profile [new]: 0 frames in 8 s without input (no continuous redraw)
+## w42b_36x — base (1.2.60) alone: install, demo reader and member, 3 rounds + 1 profiled
+INSTALL base alone: Success 6194232 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2920 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## M-w42b_36x-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT w42b_36x-base: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN w42b_36x-base: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
+MEMBER base: two-card wallet (library)
+COMPILE base: Success
+STATE base: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+AT my-wallet [base] swipe start (918,749): View[] > View[] > View[c] > View[] > Button[]
+G42 my-wallet [base r1] valid: frames 21, janky 100.0% | total P50/P90/P95/P99 350/600/600/650 ms | GPU P50/P90 4950/4950 | UI thread (last 21) P50/P90/P99 277.0/426.2/547.1 ms, >16.7 81%, >32 81% | main-thread work P50/P90 0.8/1.1 (layout P90 0.0) | RenderThread P50/P90 262.5/393.9 ms | slow UI 8, slow draw 21
+G42 my-wallet [base r2] valid: frames 23, janky 100.0% | total P50/P90/P95/P99 450/550/600/600 ms | GPU P50/P90 4950/4950 | UI thread (last 23) P50/P90/P99 315.6/435.3/467.6 ms, >16.7 91%, >32 91% | main-thread work P50/P90 1.1/5.7 (layout P90 0.0) | RenderThread P50/P90 323.7/374.7 ms | slow UI 13, slow draw 23
+G42 my-wallet [base r3] valid: frames 25, janky 100.0% | total P50/P90/P95/P99 400/550/550/700 ms | GPU P50/P90 4950/4950 | UI thread (last 25) P50/P90/P99 293.1/408.9/568.6 ms, >16.7 92%, >32 92% | main-thread work P50/P90 1.3/3.9 (layout P90 0.0) | RenderThread P50/P90 285.5/360.8 ms | slow UI 12, slow draw 25
+G42 my-wallet [base rp] valid: frames 22, janky 95.5% | total P50/P90/P95/P99 450/600/600/700 ms | GPU P50/P90 4950/4950 | UI thread (last 22) P50/P90/P99 315.3/442.4/536.6 ms, >16.7 91%, >32 91% | main-thread work P50/P90 1.3/3.7 (layout P90 0.0) | RenderThread P50/P90 285.7/400.4 ms | slow UI 15, slow draw 21
+FS my-wallet-base: frames=22 | UI thread as JankStats (vsync→sync done): >32ms 20, >80ms 20, max 537 | total: >32ms 22, >80ms 22, max 842
+  FRAME ui=537 total=821 ms at +1217 ms flags=0 [delay 196.2 input 0.0 anim 0.4 layout 0.0 draw 0.9 | rt 284.3]
+  FRAME ui=510 total=721 ms at +2083 ms flags=0 [delay 196.0 input 1.8 anim 19.8 layout 0.0 draw 3.0 | rt 210.9]
+  FRAME ui=442 total=625 ms at +2850 ms flags=0 [delay 165.1 input 0.0 anim 0.3 layout 0.0 draw 1.6 | rt 182.8]
+  FRAME ui=427 total=812 ms at +1850 ms flags=0 [delay 229.0 input 0.0 anim 0.8 layout 0.0 draw 2.8 | rt 386.1]
+  FRAME ui=425 total=842 ms at +983 ms flags=0 [delay 228.7 input 0.0 anim 0.8 layout 0.0 draw 1.7 | rt 416.7]
+  FRAME ui=425 total=675 ms at +2283 ms flags=0 [delay 315.9 input 0.0 anim 0.3 layout 0.0 draw 0.5 | rt 250.1]
+  FRAME ui=419 total=819 ms at +1417 ms flags=0 [delay 341.5 input 0.0 anim 2.6 layout 0.0 draw 0.6 | rt 400.4]
+  FRAME ui=388 total=642 ms at +317 ms flags=0 [delay 204.7 input 0.0 anim 20.7 layout 0.0 draw 34.7 | rt 254.9]
+   (trace 8.3 s, pid 14671, 982 main-thread slices / 168 names, thread states yes, MONOTONIC→trace offset -0 ms)
+TR my-wallet-base (perfetto): doFrame n=42; main-thread CPU per frame: >16ms 2, >32ms 0, >80ms 0, max 25.3 (wall max 345, mostly waiting for the RenderThread: DrawFrame max 345); outside frames: max 3.2 ms CPU
+  FRAME cpu 25.3 ms (wall 236.2) at +3978 ms | Choreographer#doFrame 140314
+      main thread states (ms): S 131.7 R 74.1 Running 25.3 R+ 5.1
+      cpu   25.2 / wall  236.1 ms  d1  Choreographer#doFrame - resynced to 140322 in 28,8ms
+        cpu    6.9 / wall   20.7 ms  d2  animation
+          cpu    6.5 / wall   19.8 ms  d3  Recomposer:recompose
+            cpu    4.2 / wall    8.3 ms  d4  Compose:recompose
+            cpu    1.3 / wall    1.3 ms  d4  Compose:applyChanges
+        cpu   18.3 / wall  215.4 ms  d2  traversal
+          cpu   18.1 / wall  215.1 ms  d3  draw-VRI[MainActivity]
+            cpu   18.1 / wall   34.7 ms  d4  Record View#draw()
+              cpu   14.7 / wall   27.4 ms  d5  AndroidOwner:measureAndLayout
+              cpu    3.2 / wall    7.2 ms  d5  AndroidOwner:draw
+      self CPU by slice (ms): AndroidOwner:measureAndLayout 8.4, Compose:recompose 6.7, AndroidOwner:draw 3.2, Compose:applyChanges 2.0, TextStringSimpleNode::measure 1.6, Constructing StaticLayout 1.2
+      other app threads meanwhile: Jit thread pool: JIT compiling void b23.a(ne0, m74, float, boolean, boolean,  36.9; Jit thread pool: Compiling baseline 36.7; RenderThread: auto skgpu::ganesh::OpsTask::onPrepare(GrOpFlushState *)::(a 148.8; RenderThread: auto skgpu::ganesh::OpsTask::onPrepare(GrOpFlushState *)::(a 137.2
+  FRAME cpu 25.2 ms (wall 236.1) at +3978 ms | Choreographer#doFrame - resynced to 140322 in 28,8ms | inside: Choreographer#doFrame 140314
+      main thread states (ms): S 131.7 R 74.1 Running 25.2 R+ 5.0
+      cpu    6.9 / wall   20.7 ms  d1  animation
+        cpu    6.5 / wall   19.8 ms  d2  Recomposer:recompose
+          cpu    4.2 / wall    8.3 ms  d3  Compose:recompose
+          cpu    1.3 / wall    1.3 ms  d3  Compose:applyChanges
+      cpu   18.3 / wall  215.4 ms  d1  traversal
+        cpu   18.1 / wall  215.1 ms  d2  draw-VRI[MainActivity]
+          cpu   18.1 / wall   34.7 ms  d3  Record View#draw()
+            cpu   14.7 / wall   27.4 ms  d4  AndroidOwner:measureAndLayout
+            cpu    3.2 / wall    7.2 ms  d4  AndroidOwner:draw
+      self CPU by slice (ms): AndroidOwner:measureAndLayout 8.4, Compose:recompose 6.7, AndroidOwner:draw 3.2, Compose:applyChanges 2.0, TextStringSimpleNode::measure 1.6, Constructing StaticLayout 1.2
+      other app threads meanwhile: Jit thread pool: JIT compiling void b23.a(ne0, m74, float, boolean, boolean,  36.9; Jit thread pool: Compiling baseline 36.7; RenderThread: auto skgpu::ganesh::OpsTask::onPrepare(GrOpFlushState *)::(a 148.8; RenderThread: auto skgpu::ganesh::OpsTask::onPrepare(GrOpFlushState *)::(a 137.2
+  FS frames over 40 ms (ui) → main-thread CPU in [vsync, sync]: ui 315/cpu 26, ui 388/cpu 26, ui 510/cpu 10, ui 425/cpu 10, ui 361/cpu 7, ui 203/cpu 3, ui 425/cpu 3, ui 442/cpu 2
+SP my-wallet-base: CPU samples by thread — main 0%, RenderThread 94%, other threads 0%
+  main: 
+  RenderThread: goldfish_pipe_read_write 75.7%; internal_get_user_pages_fast 10.3%; preempt_schedule_irq 4.4%; unpin_user_pages 2.8%; mod_node_page_state 1.0%
+## w42b_36x — idle „Моето“ [base]
+IDLE my-today [base]: 0 frames in 8 s without input (no continuous redraw)
+interaction | ver | valid/attempts | frames | janky % | P50 | P90 | P99 | UI P90 | UI >16.7 % | main work P50 | main work P90 | layout P90 | RenderThread P90
+---|---|---|---|---|---|---|---|---|---|---|---|---|---
+my-wallet | new | 3/3 | 29 (27–32) | 100 (100–100) | 350 (350–400) | 450 (450–550) | 550 (500–600) | 346 (292–399) | 93 (88–96) | 0.9 (0.9–1.0) | 4.3 (4.3–5.0) | 0.0 (0.0–0.0) | 295 (272–335)
+my-tabs | new | 3/3 | 32 (32–32) | 100 (94–100) | 250 (250–350) | 450 (400–500) | 500 (500–550) | 346 (342–397) | 90 (87–97) | 1.5 (1.3–3.8) | 13 (7.9–16) | 0.0 (0.0–0.0) | 306 (290–364)
+my-carousel | new | 0/6 | - | - | - | - | - | - | - | - | - | - | -
+my-wallet | base | 3/3 | 23 (21–25) | 100 (100–100) | 400 (350–450) | 550 (550–600) | 650 (600–700) | 426 (409–435) | 91 (81–92) | 1.1 (0.8–1.3) | 3.9 (1.1–5.7) | 0.0 (0.0–0.0) | 375 (361–394)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w42b_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w42b_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 0 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60-dev (2002000) | Профил: компилиран | Студен старт · 6 | Първи кадър: медиана 1725 мс, последен 1847 мс | Пълно показване: медиана 2008 мс, последно 1920 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60-dev (2002000)" text="Профил: компилиран" text="Студен старт · 6" text="Първи кадър: медиана 1725 мс, последен 1847 мс" text="Пълно показване: медиана 2008 мс, последно 1920 мс" text="Няма записани грешки." content-de
+APP W/E lines (pids ['4637', '6213', '6400', '6835', '7061', '7283', '7456', '12717', '13560', '13746', '14296', '14509', '14671']): 1468 in 170 groups
+     280  W/Codec2Client: query -- param skipped: index = #.
+     196  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      85  W/HWUI: Image decoding logging dropped!
+      70  E/MediaCodec: Media Quality Service not found.
+      70  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      70  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      26  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      23  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      14  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      14  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      13  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      13  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      13  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      13  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      13  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      13  W/HWUI: Unknown dataspace #
+      13  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       8  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       7  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+contact sheets: 1 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4637', '6213', '6400', '6835', '7061', '7283', '7456', '12717', '13560', '13746', '14296', '14509', '14671']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 11
+   skipped-frames events=11 max=94 total=495
+== Davey: 57
+   davey events=57 max=1741ms median=831ms
+== NativeLink: 13
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

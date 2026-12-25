@@ -1,9 +1,5 @@
 name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
-card-open-new,0,0,0,0.0,,
-member-open-new,0,0,0,0.0,,
-member-tilt-new,0,0,0,0.0,,
-member-flip-new,0,0,0,0.0,,
-card-open-base,13,5,4,361.0, > traversal 340 > draw 325,monitor contention with owner DefaultDispatcher-worker-2 (12 24
-member-open-base,13,5,4,378.6, > traversal 377 > draw 377 > Record View#draw() 6 > AndroidOwner:measureAndLayout 6,AndroidOwner:onTouch 3
-member-tilt-base,39,27,24,244.8, > traversal 245 > draw 218,
-member-flip-base,9,7,7,252.3, > traversal 252 > draw 252 > Record View#draw() 4 > AndroidOwner:measureAndLayout 3,AndroidOwner:onTouch 0
+card-open-new,157,12,11,274.4, > traversal 274 > draw 274,AndroidOwner:onTouch 1
+member-open-new,14,6,5,331.6, > traversal 328 > draw 327 > Record View#draw() 268 > AndroidOwner:measureAndLayout 253 > FullSuspendCheck 94,AndroidOwner:onTouch 6
+card-open-base,184,10,8,274.3, > traversal 248 > draw 248 > Record View#draw() 4 > AndroidOwner:measureAndLayout 4,monitor contention with owner kx.DefaultExecutor (17254) at  6
+member-open-base,16,10,9,307.4, > traversal 303 > draw 303 > Record View#draw() 7 > AndroidOwner:measureAndLayout 6 > TextStringSimpleNode::measure 1,AndroidOwner:onTouch 6

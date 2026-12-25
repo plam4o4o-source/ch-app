@@ -1,0 +1,47 @@
+app pids seen: ['5897', '7415', '7618', '7742', '9684', '10588', '10779', '10907']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 7
+   skipped-frames events=7 max=54 total=280
+   12-25 15:34:44.645  5897  5897 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-25 15:36:35.147  7415  7415 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-25 15:37:07.702  7618  7618 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-25 15:37:24.380  7742  7742 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
+   12-25 15:40:44.446  9684  9684 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+   12-25 15:42:32.635 10588 10588 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 15:43:04.645 10779 10779 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+== Davey: 8
+   davey events=8 max=1249ms median=812ms
+   12-25 15:34:55.427  5897  5952 I OpenGLRenderer: Davey! duration=727ms; Flags=1, IntendedVsync=115038065793, Vsync=115471399109, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=115479854776, AnimationStart=1154798
+   12-25 15:36:35.898  7415  7447 I OpenGLRenderer: Davey! duration=704ms; Flags=1, IntendedVsync=215553143206, Vsync=215786476530, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=215803109892, AnimationStart=2158031
+   12-25 15:37:24.730  7742  7769 I OpenGLRenderer: Davey! duration=1249ms; Flags=1, IntendedVsync=263841808678, Vsync=264741808642, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=264743582841, AnimationStart=264743
+   12-25 15:40:44.701  9684  9711 I OpenGLRenderer: Davey! duration=1052ms; Flags=1, IntendedVsync=464007863534, Vsync=464807863502, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=464809373432, AnimationStart=464809
+   12-25 15:42:32.548 10588 10614 I OpenGLRenderer: Davey! duration=909ms; Flags=1, IntendedVsync=571996578053, Vsync=572413244703, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=572413322987, AnimationStart=5724133
+   12-25 15:42:32.960 10588 10614 I OpenGLRenderer: Davey! duration=802ms; Flags=0, IntendedVsync=572478183746, Vsync=572994850392, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=572998089395, AnimationStart=5729980
+   12-25 15:43:04.887 10779 10805 I OpenGLRenderer: Davey! duration=822ms; Flags=1, IntendedVsync=604334812117, Vsync=605001478757, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=605008056818, AnimationStart=6050080
+   12-25 15:43:21.529 10907 10933 I OpenGLRenderer: Davey! duration=762ms; Flags=1, IntendedVsync=621080403189, Vsync=621563736503, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=621578638860, AnimationStart=6215786
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 15:34:30.336  5410  5410 I PERFCHECK: w30c
+   12-25 15:34:33.801  5466  5466 I PERFCHECK: section: w42w_28 — new 1.2.62 alone: install, demo reader and member, 3 rounds + 1 profiled
+   12-25 15:35:02.634  6611  6611 I PERFCHECK: section: W. First launch and warm-up
+   12-25 15:36:32.635  1967  4564 I ActivityManager: Killing 5897:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:36:55.478  1967  4066 I ActivityManager: Killing 7415:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:37:20.719  1967  2959 I ActivityManager: Killing 7618:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:38:20.725  8212  8212 I PERFCHECK: w42 news-scroll new r1
+   12-25 15:38:59.661  8564  8564 I PERFCHECK: w42 news-scroll new r2
+   12-25 15:39:37.908  8920  8920 I PERFCHECK: w42 news-scroll new r3
+   12-25 15:40:19.295  9297  9297 I PERFCHECK: w42 news-scroll new rp
+   12-25 15:40:34.419  9419  9419 I PERFCHECK: section: w42w_28 — base 1.2.60 alone: install, demo reader and member, 3 rounds + 1 profiled
+   12-25 15:40:34.438  1967  4414 I ActivityManager: Killing 7742:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:41:03.765  9863  9863 I PERFCHECK: section: W. First launch and warm-up
+   12-25 15:42:29.988  1967  3954 I ActivityManager: Killing 9684:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:42:52.659  1967  3345 I ActivityManager: Killing 10588:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:43:18.124  1967  2747 I ActivityManager: Killing 10779:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 15:44:09.714 11318 11318 I PERFCHECK: w42 news-scroll base r1
+   12-25 15:44:54.633 11717 11717 I PERFCHECK: w42 news-scroll base r2
+   12-25 15:45:33.344 12075 12075 I PERFCHECK: w42 news-scroll base r3
+   12-25 15:46:14.122 12435 12435 I PERFCHECK: w42 news-scroll base rp
+   12-25 15:46:29.232 12557 12557 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 15:46:32.371 12569 12569 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
