@@ -536,7 +536,12 @@ part_w42x() {
     sec "X2. „В календара“ (the image has no calendar app: the helper's catcher takes the ACTION_INSERT and logs its fields)"
     loansx >/dev/null
     if bring_any 'Добави срока в календара' 12; then
-      mark w42x-cal; a input tap $P_FOUND; sleep 4; shot w42/owner-calendar-fields >/dev/null
+      mark w42x-cal; a input tap $P_FOUND; sleep 4
+      if fg | grep -q 'ResolverActivity\|ChooserActivity'; then  # more than one calendar app on the image: pick the helper's catcher
+        dump; log "CALENDAR: a chooser of the system: $(texts 8 | cut -c1-200)"; shot w42/calendar-chooser >/dev/null
+        q=$(xy text 'PC catcher|PC helper'); [ -n "$q" ] && { a input tap $q; sleep 2; dump; q=$(xy text '=Just once|=Само веднъж|=Само този път|=JUST ONCE|=САМО ВЕДНЪЖ'); [ -n "$q" ] && a input tap $q; sleep 4; log "CALENDAR: after the choice: $(fg)"; }
+      fi
+      shot w42/owner-calendar-fields >/dev/null
       s1=$(since w42x-cal 'PCCATCH' | head -1 | sed 's/.*PCCATCH *: //')
       log "CALENDAR: in front $(fg); fields: $(echo "$s1" | cut -c1-500)"
       log "CHECK „В календара“: $(echo "$s1" | grep -q 'action=android.intent.action.INSERT' && echo "$s1" | grep -q 'title=Да върна' && echo "$s1" | grep -q 'allDay=true' && echo "$s1" | grep -q 'beginTime=' && echo 'PASS (INSERT with title „Да върна …“, all day, begin/end time, description)' || echo 'FAIL (fields missing — see CALENDAR)')"

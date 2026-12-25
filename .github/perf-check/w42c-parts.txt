@@ -1,3 +1,3 @@
 # Smoothness of 1.2.62 against 1.2.60 (w42c.sh), devRelease org.chyavorec.app.dev; 2 cores
-# Run 6 (7a824455c): only the bottom bar with touch exploration — no uiautomator between turning it on and the verdict, ≥ 12 s after the last dump, touch exploration read before and after (system + an ordinary app process), the verdict by screenshots; API 36, mouse wheel
-w42t_36x
+# Run 7 (7a824455c): w42x again — „В календара“ through the system chooser (the images have a second INSERT handler: the helper's catcher is picked), with „Удължи всички“, the carousel swipe and the idle frames
+w42x_26 w42x_36x
