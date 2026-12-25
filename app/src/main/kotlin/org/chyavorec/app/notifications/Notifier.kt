@@ -40,7 +40,12 @@ enum class Channel(val id: String, val nameRes: Int, val descRes: Int, val impor
      */
     LOANS("loans", R.string.channel_loans, R.string.channel_loans_desc, NotificationManager.IMPORTANCE_HIGH, ChannelGroup.MY_LIBRARY),
     EVENTS("events", R.string.channel_events, R.string.channel_events_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
-    NEWS("news", R.string.channel_news, R.string.channel_news_desc, NotificationManager.IMPORTANCE_LOW, ChannelGroup.CENTRE),
+    /**
+     * Новините — с обикновен звук (от 1.2.62; нощем не идват — NewsPollPolicy). Важността на вече създаден
+     * канал не може да се вдигне от приложението, затова ID-то е ново; предишният тих канал ([QUIET_NEWS])
+     * се маха, а ако човекът го е спрял, новият също е спрян ([Notifier.createChannels]).
+     */
+    NEWS("news_sound", R.string.channel_news, R.string.channel_news_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
     /** Читателската карта изтича — 30 и 7 дни преди датата ([CardExpiryStep]). */
     READER_CARD("reader_card", R.string.channel_reader_card, R.string.channel_reader_card_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.MY_LIBRARY),
     LIBRARY("library", R.string.channel_library, R.string.channel_library_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.MY_LIBRARY),
@@ -53,6 +58,13 @@ enum class Channel(val id: String, val nameRes: Int, val descRes: Int, val impor
     /** Членският внос на читалището — най-много две напомняния през декември ([MemberDuesStep]). */
     MEMBER_DUES("member_dues", R.string.channel_member_dues, R.string.channel_member_dues_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
     UPDATES("updates", R.string.channel_updates, R.string.channel_updates_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.APP),
+    ;
+
+    companion object {
+        /** Тихият канал „Новини“ до версия 1.2.61. */
+        const val QUIET_NEWS = "news"
+        internal const val QUIET_NEWS_IMPORTANCE = NotificationManager.IMPORTANCE_LOW
+    }
 }
 
 /**
@@ -110,8 +122,10 @@ object Notifier {
         val nm = context.getSystemService(NotificationManager::class.java) ?: return
         val channels = Channel.entries.filter { it != Channel.UPDATES || org.chyavorec.app.BuildConfig.SELF_UPDATE }
         // Каналът от по-стара версия остава в групата, в която е (виж [ChannelGroup]).
+        val quietNews = nm.getNotificationChannel(Channel.QUIET_NEWS)
         val groupIds = channels.associateWith { c ->
-            nm.getNotificationChannel(c.id)?.group?.takeIf { it == c.group.legacyId } ?: c.group.id
+            val existing = nm.getNotificationChannel(c.id) ?: quietNews.takeIf { c == Channel.NEWS }
+            existing?.group?.takeIf { it == c.group.legacyId } ?: c.group.id
         }
         // Групите — преди каналите и в реда на показване; празна група (без обновяване в Play) не се създава.
         nm.createNotificationChannelGroups(
@@ -119,13 +133,16 @@ object Notifier {
                 .map { (id, g) -> NotificationChannelGroup(id, context.getString(g.nameRes)) },
         )
         channels.forEach { c ->
+            // Спрян или сведен до минимум от човека канал „Новини“ остава такъв и с новото ID.
+            val importance = quietNews?.importance?.takeIf { c == Channel.NEWS && it < Channel.QUIET_NEWS_IMPORTANCE } ?: c.importance
             nm.createNotificationChannel(
-                NotificationChannel(c.id, context.getString(c.nameRes), c.importance).apply {
+                NotificationChannel(c.id, context.getString(c.nameRes), importance).apply {
                     description = context.getString(c.descRes)
                     group = groupIds.getValue(c)
                 },
             )
         }
+        if (quietNews != null) nm.deleteNotificationChannel(Channel.QUIET_NEWS)
     }
 
     fun canNotify(context: Context): Boolean =
