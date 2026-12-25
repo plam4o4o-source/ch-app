@@ -29,7 +29,7 @@ the news channel, tabs keep place, swipes vs taps, the bar in the catalogue list
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 51818087663 @ a449cae). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 51816789745 @ 4fd299e). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
@@ -51,10 +51,12 @@ debug/w30-check (runs in runs.txt, latest 51818087663 @ a449cae). google_apis x8
 | w42s_36x | COMPLETE; part=w42s_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w42w_28 | COMPLETE; part=w42w_28 target=google_apis api=28 gpu=swangle_indirect emulator-step=success |
 | w42w_36x | COMPLETE; part=w42w_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w42x_26 | COMPLETE; part=w42x_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
+| w42x_36x | COMPLETE; part=w42x_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 
 ```
 devRelease 1.2.60 2f9f0f0 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002000; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)
-devRelease 1.2.62 4090c58 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)
+devRelease 1.2.62 7a82445 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)
 app-rel-base.apk 6194232 bytes
 app-rel-new.apk 6250944 bytes
 helper.apk 25115 bytes
@@ -3625,6 +3627,220 @@ app pids seen: ['4547', '6285', '6504', '6697', '7970', '8848', '9094', '9253']
 == Davey: 43
    davey events=43 max=2021ms median=1030ms
 == NativeLink: 8
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w42x_26
+
+```
+part w42x_26; APK: devRelease 1.2.62 7a82445 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.62 7a82445 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver sched; mapping app-mapping.txt; android 26
+simpleperf: simpleperf I 12-25 16:56:34  5003  5003 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
+DEVICE: Android SDK built for x86_64 API 26; cpus ; MemTotal 2046988 kB;  EGL
+INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1964 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+  (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Бал на чувствата Най-доброто парти праве」)
+WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+## X1. „Удължи всички“ (DemoInvLibServices — the demo reader inside the app; nothing real) with confirm and summary
+LOANS: the quick action „Книги“ at [797 1944] (ScrollView[s] > View[] > View[c] > TextView[]「Книги」 > Button[])
+CHECK title „Моите книги“: PASS
+RENEW-ALL dialog: text="Удължаване на 2 книги" text="За всяка книга изпращаме отделна заявка до библиотеката. Новият срок ще видиш тук, когато тя го потвърди." text="Останалите ти книги не могат да се удължат сега." text="Удължи" text="Отказ" 
+RENEW-ALL summary: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Всички заявки са приети" text="Заявено е удължаване на 2 книги. Библиотеката ще удължи сроковете при следващото обновяване на програмата си." text="Добре" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 15.11.2026" text="Срокът изтече на 22.12.2026" text="У
+CHECK „Удължи всички“: confirm dialog shown, „Удължи“ tapped → summary [text="Всички заявки са приети"] → PASS
+## X2. „В календара“ (the image has no calendar app: the helper's catcher takes the ACTION_INSERT and logs its fields)
+LOANS: the quick action „Книги“ at [797 1944] (ScrollView[s] > View[] > View[c] > TextView[]「Книги」 > Button[])
+CALENDAR: in front android/com.android.internal.app.ResolverActivity; fields: 
+CHECK „В календара“: FAIL (fields missing — see CALENDAR)
+## X3. The cover carousel of „Четене“ by screenshots (no uiautomator in the measured part), idle frames
+IDLE5 dnes-top: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+  uiautomator on „Днес“ top: UI hierchary dumped to: /sdcard/x42.xml
+IDLE5 dnes-scrolled-to-Сега-чета: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+  uiautomator there: UI hierchary dumped to: /sdcard/x42.xml
+IDLE5 chetene: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+  uiautomator on „Четене“: UI hierchary dumped to: /sdcard/x42.xml
+CAROUSEL: header [], scrolling row [] → swipe y 1320 (start on: View[] > Button[] > View[c] > View[] > Button[])
+CHECK carousel swipe (300 ms): the cover row changed by 15.7 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
+CHECK carousel swipe (700 ms): the cover row changed by 20.1 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
+IDLE5 chetene-after-swipes: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w42x_26 (API 26, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w42x_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.62-dev (2002200) | Профил: няма | Студен старт · 4 | Първи кадър: медиана 1035 мс, последен 1048 мс | Пълно показване: медиана 1302 мс, последно 1323 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.62-dev (2002200)" text="Профил: няма" text="Студен старт · 4" text="Първи кадър: медиана 1035 мс, последен 1048 мс" text="Пълно показване: медиана 1302 мс, последно 1323 мс" text="Няма записани грешки." content-desc="На
+APP W/E lines (pids ['5620', '6732', '7860', '7975']): 173 in 76 groups
+       6  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       5  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       4  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       4  E/ResourceType: Style contains key with bad entry: #
+       4  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       3  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at t#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at q#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at wg#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at d#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at po#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at r#.invoke(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at d#.invoke(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at if#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at t#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at av#.f(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at d#.e(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at d#.f(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at a#.C(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5620', '6732', '7860', '7975']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 3
+   skipped-frames events=3 max=32 total=94
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w42x_36x
+
+```
+part w42x_36x; APK: devRelease 1.2.62 7a82445 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.62 7a82445 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3592 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+  (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Ако върнеш времето назад」)
+  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+## X1. „Удължи всички“ (DemoInvLibServices — the demo reader inside the app; nothing real) with confirm and summary
+LOANS: the quick action „Книги“ at [797 2009] (ScrollView[s] > View[] > View[c] > TextView[]「Книги」 > Button[])
+CHECK title „Моите книги“: PASS
+RENEW-ALL dialog: text="Удължаване на 2 книги" text="За всяка книга изпращаме отделна заявка до библиотеката. Новият срок ще видиш тук, когато тя го потвърди." text="Останалите ти книги не могат да се удължат сега." text="Удължи" text="Отказ" 
+RENEW-ALL summary: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Всички заявки са приети" text="Заявено е удължаване на 2 книги. Библиотеката ще удължи сроковете при следващото обновяване на програмата си." text="Добре" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 15.11.2026" text="Срокът изтече на 22.12.2026" text="У
+CHECK „Удължи всички“: confirm dialog shown, „Удължи“ tapped → summary [text="Всички заявки са приети"] → PASS
+## X2. „В календара“ (the image has no calendar app: the helper's catcher takes the ACTION_INSERT and logs its fields)
+LOANS: the quick action „Книги“ at [797 2009] (ScrollView[s] > View[] > View[c] > TextView[]「Книги」 > Button[])
+CALENDAR: in front android/com.android.internal.app.ResolverActivity; fields: 
+CHECK „В календара“: FAIL (fields missing — see CALENDAR)
+## X3. The cover carousel of „Четене“ by screenshots (no uiautomator in the measured part), idle frames
+IDLE5 dnes-top: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+  uiautomator on „Днес“ top: UI hierchary dumped to: /sdcard/x42.xml
+IDLE5 dnes-scrolled-to-Сега-чета: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+  uiautomator there: UI hierchary dumped to: /sdcard/x42.xml
+IDLE5 chetene: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+  uiautomator on „Четене“: UI hierchary dumped to: /sdcard/x42.xml
+CAROUSEL: header [], scrolling row [] → swipe y 1320 (start on: View[] > Button[] > View[c] > View[] > Button[])
+CHECK carousel swipe (300 ms): the cover row changed by 8.5 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
+CHECK carousel swipe (700 ms): the cover row changed by 19.5 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
+IDLE5 chetene-after-swipes: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w42x_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w42x_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.62-dev (2002200) | Профил: компилиран | Студен старт · 4 | Първи кадър: медиана 2094 мс, последен 2085 мс | Пълно показване: медиана 2296 мс, последно 2109 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.62-dev (2002200)" text="Профил: компилиран" text="Студен старт · 4" text="Първи кадър: медиана 2094 мс, последен 2085 мс" text="Пълно показване: медиана 2296 мс, последно 2109 мс" text="Няма записани грешки." content-de
+APP W/E lines (pids ['4679', '6221', '7556', '7719']): 453 in 103 groups
+      92  W/Codec2Client: query -- param skipped: index = #.
+      66  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      28  W/HWUI: Image decoding logging dropped!
+      23  E/MediaCodec: Media Quality Service not found.
+      23  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      23  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#f#
+       4  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       4  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       4  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       4  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       4  W/HWUI: Unknown dataspace #
+       4  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       4  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#
+       2  W/BasicSecureTextField: 	at po#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at t#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4679', '6221', '7556', '7719']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=77 total=249
+== Davey: 13
+   davey events=13 max=1541ms median=881ms
+== NativeLink: 4
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
 ```

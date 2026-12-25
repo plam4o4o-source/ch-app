@@ -1,0 +1,23 @@
+app pids seen: ['5620', '6732', '7860', '7975']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 3
+   skipped-frames events=3 max=32 total=94
+   12-25 16:56:46.269  5620  5620 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 16:58:39.362  6732  6732 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 16:58:39.998  6732  6732 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 16:56:29.295  4903  4903 I PERFCHECK: w30c
+   12-25 16:57:05.764  5939  5939 I PERFCHECK: section: W. First launch and warm-up
+   12-25 16:58:37.497  1643  4007 I ActivityManager: Killing 5620:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 17:01:07.581  1643  4161 I ActivityManager: Killing 6732:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 17:01:31.686  1643  4430 I ActivityManager: Killing 7860:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-25 17:01:55.236  8127  8127 I PERFCHECK: section: X1. „Удължи всички“ DemoInvLibServices — the demo reader inside the app; nothing real with confirm and summary
+   12-25 17:02:39.025  8422  8422 I PERFCHECK: section: X2. „В календара“ the image has no calendar app: the helpers catcher takes the ACTION_INSERT and logs its fields
+   12-25 17:03:08.434  8658  8658 I PERFCHECK: w42x-cal
+   12-25 17:03:15.746  8741  8741 I PERFCHECK: section: X3. The cover carousel of „Четене“ by screenshots no uiautomator in the measured part, idle frames
+   12-25 17:04:49.954  9259  9259 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 17:04:53.777  9271  9271 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
