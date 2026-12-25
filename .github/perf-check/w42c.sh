@@ -24,6 +24,10 @@ front42() {  # the app in front (without a restart when it is only behind someth
   infront42 && return 0
   a am start -n $ACT >/dev/null 2>&1; sleep 3; dismiss >/dev/null 2>&1
   infront42 || { launch >/dev/null; sleep 4; dismiss >/dev/null 2>&1; }
+  infront42 && return 0
+  # something on top of the app's task (a browser tab opened from the app, a system dialog): log it, Back twice, then a fresh start
+  log "  (front42: in front is [$(fg)] — Back)"; back 2; infront42 && return 0; back 2; infront42 && return 0
+  log "  (front42: still [$(fg)] — fresh start of $PKG)"; a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 5; dismiss >/dev/null 2>&1
   infront42
 }
 inval42() { python3 $W42P inval "$1" $VER ${ROUND:-1} "$2" $CSV42 2>&1 | tee -a $SUM; }
@@ -118,7 +122,7 @@ member42() {  # the demo member through the hint for the other card (1.2.62: in 
   hub38; sleep 1
   [ "$VER" = new ] && { dump; p=$(xy text '=Профил'); [ -n "$p" ] && { a input tap $p; sleep 2.5; }; }
   bring_any 'Член си и на читалището' 25 || { log "MEMBER42 $VER: no hint for the member card: $(texts 6 | cut -c1-160)"; return 1; }
-  b=$(xy text '=Добави карта'); if [ -n "$b" ]; then a input tap $b; else a input tap $P_FOUND; fi; sleep 4; dump
+  b=$(xy text '=Добави карта'); if [ -n "$b" ]; then a input tap $b; else a input tap $P_FOUND; fi; sleep 3; waitfor 'ТЕСТОВО ДЕМО' 25 >/dev/null; dump
   has 'ТЕСТОВО ДЕМО' || { log "SAFETY: no „ТЕСТОВО ДЕМО“ on the member sign-in screen — nothing typed: $(texts 6 | cut -c1-200)"; back 2; return 1; }
   p1=$(xy --all class EditText | sed -n 1p); p2=$(xy --all class EditText | sed -n 2p)
   [ -n "$p1" ] && [ -n "$p2" ] || { log "MEMBER42 $VER: fields not found"; back 2; return 1; }
@@ -127,16 +131,32 @@ member42() {  # the demo member through the hint for the other card (1.2.62: in 
   a input tap $b; sleep 8
   hub38; log "MEMBER42 $VER: wallet switch $(python3 $W37 seg $OUT/ui.xml 2>/dev/null)"
 }
+want42() {  # 4 catalogue books into „Искам да прочета“ (a local list on the phone — nothing is sent) → the cover carousel of the tab „Четене“
+  local i k p y n=0
+  catview42 Списък >/dev/null 2>&1 || catpos42
+  for k in 1 2 3 4 5 6; do
+    [ $n -ge 4 ] && break
+    catpos42; for i in $(seq 1 $((k - 1))); do slowdown; done; dump
+    log "  (want42 $k: tapping the row under (W/2, 55 %): $(python3 $W42P at $OUT/ui.xml $((W/2)) $((H*55/100)) | cut -c1-120))"
+    a input tap $((W/2)) $((H*55/100)); sleep 4
+    bring_any '=Искам да прочета' 8 || { log "  (want42: no „Искам да прочета“ on the book page: $(texts 4 | cut -c1-100))"; back 2; continue; }
+    a input tap $P_FOUND; sleep 2; dump
+    has 'Добавена в „Искам да прочета“|Първата ти книга в „Искам да прочета“' && n=$((n + 1))
+    back 2; back 1
+  done
+  log "WANT: $n books added to „Искам да прочета“ (local list) for the carousel"
+}
 prep42() {  # $1 — new | base: install alone, first start, the demo reader and member (asserted), compile, restart
   local s
   install42 $1; CFG37=$PART-$1; M42_OK=0
   ft_app_restart; warmup
   if DEVSTAMP_PKG=$PKG reader_in38; then R42_OK=1; else R42_OK=0; log "HARNESS: the demo reader is NOT signed in for $1"; fi
   if [ "${NOMEMBER42:-0}" != 1 ]; then
-    if [ $1 = new ]; then member42 || true; else DEVSTAMP_PKG=$PKG MEMBER_REF=apk-rel-ref.txt member_in37 >/dev/null 2>&1 || true; fi
+    if [ $1 = new ]; then member42 || { log "  (member42: second attempt)"; member42 || true; }; else DEVSTAMP_PKG=$PKG MEMBER_REF=apk-rel-ref.txt member_in37 >/dev/null 2>&1 || true; fi
     hub38; s=$(python3 $W37 seg $OUT/ui.xml 2>/dev/null)
     case "$s" in none*|'') log "HARNESS: the demo member is NOT signed in for $1 (wallet: $s)";; *) M42_OK=1; log "MEMBER $1: two-card wallet ($s)";; esac
   fi
+  [ "${WANT42:-0}" = 1 ] && [ $1 = new ] && want42
   compile42; ft_app_restart; hub38
   log "STATE $1: $(state37 | cut -c1-300)"
 }
@@ -172,7 +192,7 @@ su_wallet() {  # the two-card wallet: WALY on the pager row (or the card itself)
   return 0
 }
 su_carousel() {  # the cover carousel under „Сега чета“ / „Искам да прочета“ → CARY on the scrolling row itself
-  local i b r
+  local i b r p
   su_hub || return 1
   CARY=""
   for i in 1 2 3 4 5 6 7 8; do
@@ -181,7 +201,14 @@ su_carousel() {  # the cover carousel under „Сега чета“ / „Иск�
       [ -n "$r" ] && { CARY=${r%% *}; [ $CARY -lt $((H*82/100)) ] && [ $CARY -gt $((H*15/100)) ] && break; CARY=""; }; fi
     slowdown; dump
   done
-  [ -n "$CARY" ] || { SU_WHY="no carousel row on screen (header [$b])"; return 1; }
+  if [ -z "$CARY" ] && [ "$VER" = new ]; then  # „Искам да прочета“ is in the tab „Четене“
+    p=$(xy text '=Четене'); [ -n "$p" ] || { top38 >/dev/null 2>&1; dump; p=$(xy text '=Четене'); }
+    if [ -n "$p" ]; then a input tap $p; sleep 3; dump
+      for i in 1 2 3 4; do b=$(python3 $W40 bounds $OUT/ui.xml 'Сега чета|Искам да прочета|Чета сега' box 2>/dev/null | head -1)
+        if [ -n "$b" ]; then set -- $b; r=$(python3 $W42P hrow $OUT/ui.xml '' $4 | head -1); [ -n "$r" ] && { CARY=${r%% *}; [ $CARY -lt $((H*82/100)) ] && break; CARY=""; }; fi
+        slowdown; dump; done; fi
+  fi
+  [ -n "$CARY" ] || { SU_WHY="no carousel row on screen (header [$b]; texts with чета/прочета: $(grep -oE '(text|content-desc)="[^"]*(чета|прочета)[^"]*"' $OUT/ui.xml | head -3 | tr '\n' ' ' | cut -c1-160); rows: $(python3 $W42P hrow $OUT/ui.xml '' 0 | head -3 | tr '\n' ' ' | cut -c1-160))"; return 1; }
   [ "${ROUND:-1}" = 1 ] && log "AT my-carousel [$VER] swipe start ($((W*85/100)),$CARY): $(python3 $W42P at $OUT/ui.xml $((W*85/100)) $CARY)"
   return 0
 }
@@ -198,16 +225,32 @@ su_memscreen() {  # the member card full screen, face up → QBTN
   fi
   QBTN=$(xy text '=Покажи QR кода')
 }
-catpos42() { ready >/dev/null; tab catalog >/dev/null; sleep 3; waitfor "$RX_RESULTS" 60 >/dev/null; dims; dump; SHELF=$(xy text '=Полица'); LIST=$(xy text '=Списък'); }
-catview42() {  # $1 — Списък | Полица: the catalogue in that view, asserted
-  local p
+catpos42() {
+  local i
+  ready >/dev/null; tab catalog >/dev/null; sleep 3; waitfor "$RX_RESULTS" 60 >/dev/null; dims
+  for i in 1 2 3; do
+    dump; SHELF=$(xy text '=Полица'); [ -n "$SHELF" ] || SHELF=$(xy content-desc 'Полица'); [ -n "$SHELF" ] || SHELF=$(xy text 'Полица')
+    LIST=$(xy text '=Списък'); [ -n "$SHELF" ] && break
+    [ $i = 1 ] && log "  (catalogue: no „Полица“ yet: $(texts 30 | cut -c1-600))"; top38 >/dev/null 2>&1; sleep 2
+  done
+}
+catview42() {  # $1 — Списък | Полица: the catalogue in that view, asserted (1.2.60: segmented Списък | Полица; 1.2.62 after the design pass: one chip „Полица“, selected = shelf)
+  local p st
   front42 || { SU_WHY="not in front"; return 1; }
   catpos42
-  [ -n "$LIST" ] && [ -n "$SHELF" ] || { SU_WHY="no list/shelf switch: $(texts 4 | cut -c1-100)"; return 1; }
-  p=$LIST; [ "$1" = Полица ] && p=$SHELF
-  [ "$(python3 $W42P sel $OUT/ui.xml "^$1\$")" = selected ] || { a input tap $p; sleep 2.5; dump; }
-  CATSEL=$(python3 $W42P sel $OUT/ui.xml "^$1\$")
-  [ "$CATSEL" = 'not selected' ] && { SU_WHY="„$1“ is not selected after tapping it"; return 1; }
+  [ -n "$SHELF" ] || { SU_WHY="no „Полица“ control: $(texts 4 | cut -c1-100)"; return 1; }
+  if [ -n "$LIST" ]; then
+    p=$LIST; [ "$1" = Полица ] && p=$SHELF
+    [ "$(python3 $W42P sel $OUT/ui.xml "^$1\$")" = selected ] || { a input tap $p; sleep 2.5; dump; }
+    st=$(python3 $W42P sel $OUT/ui.xml "^$1\$"); CATSEL="segmented, $1 $st"
+    [ "$st" = 'not selected' ] && { SU_WHY="„$1“ is not selected after tapping it"; return 1; }
+  else
+    st=$(python3 $W42P sel $OUT/ui.xml '^Полица$')
+    if { [ "$1" = Полица ] && [ "$st" != selected ]; } || { [ "$1" = Списък ] && [ "$st" = selected ]; }; then a input tap $SHELF; sleep 2.5; dump; st=$(python3 $W42P sel $OUT/ui.xml '^Полица$'); fi
+    CATSEL="chip „Полица“ $st"
+    if [ "$1" = Полица ] && [ "$st" != selected ]; then SU_WHY="the chip „Полица“ is not selected after tapping it"; return 1; fi
+    if [ "$1" = Списък ] && [ "$st" = selected ]; then SU_WHY="the chip „Полица“ stays selected (no list view)"; return 1; fi
+  fi
   return 0
 }
 su_news() {
@@ -219,9 +262,9 @@ su_news() {
 }
 
 # ---------------------------------------------------------------- idle: frames without input (and what draws them)
-idle42() {  # $1 — label, $2 — regex of the screen: frames in 8 s; on a redraw a profiled 8 s (trace + simpleperf)
+idle42() {  # $1 — label, $2 — regex of the screen, [$3 — regex it must NOT show]: frames in 8 s; on a redraw a profiled 8 s (trace + simpleperf)
   local f
-  infront42 && dump && has "$2" || { log "IDLE $1 [$VER]: NOT MEASURED — the screen is not /$2/ (front $(fg)): $(texts 4 | cut -c1-100)"; return 1; }
+  infront42 && dump && has "$2" && { [ -z "${3:-}" ] || ! has "$3"; } || { log "IDLE $1 [$VER]: NOT MEASURED — the screen is not /$2/ (front $(fg)): $(texts 4 | cut -c1-100)"; return 1; }
   a dumpsys gfxinfo $PKG reset >/dev/null 2>&1; sleep 8
   f=$(a dumpsys gfxinfo $PKG 2>/dev/null | tr -d '\r' | grep -m1 -oE 'Total frames rendered: *[0-9]+' | grep -oE '[0-9]+$')
   log "IDLE $1 [$VER]: ${f:-?} frames in 8 s without input ($([ "${f:-0}" -le 2 ] && echo 'no continuous redraw' || echo 'REDRAWS while idle'))"
@@ -271,12 +314,12 @@ idle42b() {
   if [ $VER = new ] && su_tabs; then a input tap $T_READ; sleep 3; idle42 my-reading 'text="Четене"'; a input tap $T_PROF; sleep 3; idle42 my-profile 'text="Профил"'; a input tap $T_TODAY; sleep 2; fi
 }
 r42c() {
-  POST42='content-desc="(Затвори|Close)"' AFTER42='back 2' meas42 card-open 4 su_card 'Читателска карта|ЧИТАТЕЛСКА КАРТА|Тихомир Демо Читател' eval 'tapxy $((W/2)) $CARDY'
+  POST42='ЧИТАТЕЛСКА КАРТА' NOPOST42='text="(Начало|Home)"' AFTER42='back 2' meas42 card-open 4 su_card 'Читателска карта|ЧИТАТЕЛСКА КАРТА|Тихомир Демо Читател' eval 'tapxy $((W/2)) $CARDY'
   POST42='text="Покажи QR кода"' AFTER42='back 2' meas42 member-open 4 su_member 'Членска карта|ЧЛЕНСКА КАРТА|Тихомир Демо Член' eval 'tapxy $((W/2)) $MEMY'
 }
 idle42c() {
   sec "$PART — idle card screens [$VER] (right after opening, and after 17 s more without input — CardTilt rests after 15 s)"
-  if su_card; then a input tap $((W/2)) $CARDY; sleep 4; idle42 card-screen 'content-desc="(Затвори|Close)"'; sleep 9; idle42 card-screen-after-17s 'content-desc="(Затвори|Close)"'; shot w42/card-$VER >/dev/null; back 2; fi
+  if su_card; then a input tap $((W/2)) $CARDY; sleep 4; idle42 card-screen 'ЧИТАТЕЛСКА КАРТА' 'text="(Начало|Home)"'; sleep 9; idle42 card-screen-after-17s 'ЧИТАТЕЛСКА КАРТА' 'text="(Начало|Home)"'; shot w42/card-$VER >/dev/null; back 2; fi
   if su_memscreen; then idle42 member-screen 'text="Покажи QR кода"'; sleep 9; idle42 member-screen-after-17s 'text="Покажи QR кода"'; shot w42/member-$VER >/dev/null; back 2; fi
 }
 r42d() {
@@ -285,13 +328,13 @@ r42d() {
   back 2
 }
 r42k() {
-  meas42 cat-fling 2 'catview42 Списък' 'text="Списък"' flings 5
+  meas42 cat-fling 2 'catview42 Списък' 'text="Полица"' flings 5
   meas42 cat-shelf 2 'catview42 Полица' 'text="Полица"' flings 4
 }
 r42w() { meas42 news-scroll 2 su_news 'content-desc="(Запази|Премахни)' flings 5; }
 
 part_w42a() { p42_common || { w30_end; return; }; rounds42 r42a; w30_end; }
-part_w42b() { p42_common || { w30_end; return; }; rounds42 r42b idle42b; w30_end; }
+part_w42b() { p42_common || { w30_end; return; }; WANT42=1 rounds42 r42b idle42b; w30_end; }
 part_w42c() { p42_common || { w30_end; return; }; rounds42 r42c idle42c; w30_end; }
 part_w42d() { p42_common || { w30_end; return; }; rounds42 r42d; w30_end; }
 part_w42k() { p42_common || { w30_end; return; }; NOMEMBER42=1 rounds42 r42k; w30_end; }
@@ -330,6 +373,13 @@ part_w42s() {
 }
 
 # ---------------------------------------------------------------- functional pass (API 36 and API 26)
+loans42() {  # „Моите книги“ through the quick action „Книги“ on „Моето“ (the deep link did not open it in run 2)
+  local p
+  su_hub || return 1
+  p=$(xy text '=Книги'); [ -n "$p" ] || p=$(xy content-desc '^Книги')
+  [ -n "$p" ] && { a input tap $p; sleep 4; }; dump
+  log "LOANS screen: $(texts 6 | cut -c1-200)"
+}
 chan42() {
   a dumpsys notification --noredact > $OUT/notif-$1.txt 2>/dev/null
   grep -q "NotificationChannel{" $OUT/notif-$1.txt || a dumpsys notification > $OUT/notif-$1.txt 2>/dev/null
@@ -342,7 +392,7 @@ fswipe42() {  # $1 — label, $2 — y, $3 — duration: a horizontal swipe; wha
   log "SWIPE $1: start ($((W*85/100)),$2) is on: $(python3 $W42P at $OUT/ui.xml $((W*85/100)) $2)"
   hswipe $2 $3; sleep 2; dump; after=$(texts 60 | md5sum | cut -c1-8); sa=$(python3 $W37 seg $OUT/ui.xml 2>/dev/null)
   if ! infront42; then SWRES="FAIL (another app in front: $(fg))"
-  elif has 'content-desc="(Затвори|Close)"|text="Моят профил"|text="Покажи QR кода"' || ! has 'text="(Начало|Home)"'; then SWRES="FAIL — the swipe ended as a TAP (opened: $(texts 4 | cut -c1-120))"
+  elif has 'text="Моят профил"|text="Покажи QR кода"' || ! has 'text="(Начало|Home)"'; then SWRES="FAIL — the swipe ended as a TAP (opened: $(texts 4 | cut -c1-120))"
   else SWRES="no tap; wallet [$sb] → [$sa]; screen content $before → $after"; fi
   log "SWIPE $1 ($3 ms): $SWRES"; shot w42/swipe-$1 >/dev/null
 }
@@ -359,6 +409,7 @@ part_w42f() {
   sec "F2. The demo reader; a horizontal swipe on the ONE card (no member yet) — does it end as a tap?"
   CFG37=$PART-new; warmup; DEVSTAMP_PKG=$PKG reader_in38 || log "HARNESS: the demo reader is NOT signed in"
   if su_hub; then p=$(cardy42 'Читателска карта|ЧИТАТЕЛСКА КАРТА|Тихомир Демо Читател'); [ -n "$p" ] && { fswipe42 lone-card-300 $p 300; front42; su_hub; fswipe42 lone-card-700 $p 700; }; fi
+  want42
   member42 || true; hub38; s1=$(python3 $W37 seg $OUT/ui.xml 2>/dev/null); case "$s1" in none*|'') M42_OK=0;; *) M42_OK=1;; esac; log "MEMBER: wallet [$s1]"
   sec "F3. The tabs of „Моето“ keep their place"
   if su_tabs; then
@@ -378,9 +429,15 @@ part_w42f() {
     a input swipe $((W/2)) $((H*45/100)) $((W/2)) $((H*58/100)) 400; sleep 1.5; s1=$(barnow)
     log "CHECK bar catalogue list: after scrolling down [$b] (HIDDEN expected), a little up [$s1] (VISIBLE expected) → $(case "$b:$s1" in HIDDEN*:VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
     a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*40/100)) 400; sleep 1.5; b=$(barnow)
-    link chyavorec://app/news >/dev/null; sleep 4; s1=$(barnow); shot w42/bar-after-tab-switch >/dev/null
-    log "CHECK bar after a tab switch while hidden (deep link to „Новини“): before [$b], in news [$s1] → $(case "$s1" in VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
-    link chyavorec://app/catalog >/dev/null; sleep 4; log "  back in the catalogue: [$(barnow)]"
+    log "  tab switch while hidden (the pinned-shortcut intent for „Новини“ — ACTION_VIEW takes only https site links): $(a am start -W -a org.chyavorec.app.PIN_SHORTCUT -d chyavorec://app/news -n $ACT 2>&1 | tr -d '\r' | grep -E 'Status|Error' | tr '\n' ' ' | cut -c1-120)"; sleep 4; s1=$(barnow); q=$(texts 3 | cut -c1-80); shot w42/bar-after-tab-switch >/dev/null
+    log "CHECK bar after a tab switch while hidden (pinned shortcut to „Новини“): before [$b], after [$s1] on [$q] → $(case "$b:$s1" in HIDDEN*:VISIBLE*) echo PASS;; VISIBLE*:*) echo 'INCONCLUSIVE (not hidden before)';; *) echo FAIL;; esac)"
+    if catview42 Списък; then
+      a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*40/100)) 400; sleep 0.8; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*40/100)) 400; sleep 1.5; b=$(barnow)
+      a input swipe $((W/2)) $((H*45/100)) $((W/2)) $((H*58/100)) 400; sleep 1.5; tab news >/dev/null; sleep 3; s1=$(barnow); tab catalog >/dev/null; sleep 3; s2=$(barnow)
+      log "CHECK bar after switching tabs from a scrolled list: hidden [$b] → (shown, „Новини“) [$s1] → back to the scrolled catalogue [$s2] → $(case "$s1:$s2" in VISIBLE*:VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
+      a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*40/100)) 400; sleep 0.8; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*40/100)) 400; sleep 1.5; b=$(barnow)
+      back 3; s1=$(barnow); log "CHECK bar after Back while hidden: [$b] → [$s1] on [$(texts 3 | cut -c1-80)]"
+    fi
   else log "CHECK bar catalogue list: NOT RUN — $SU_WHY"; fi
   if su_news; then
     a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*45/100)) 400; sleep 0.8; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*45/100)) 400; sleep 1.5; b=$(barnow)
@@ -398,7 +455,7 @@ part_w42f() {
     shot w42/bar-touch-exploration >/dev/null; touchx false; a11y_off
   else log "CHECK bar with touch exploration: API $SDK — checked on API 36 only (the mouse-wheel scroll needs API 33+; a finger swipe is taken by touch exploration)"; fi
   sec "F6. „Удължи всички“ with the demo reader (DemoInvLibServices: answered inside the app) and „В календара“"
-  link chyavorec://app/my/loans >/dev/null; sleep 5; dump
+  loans42
   if has 'ДЕМО ДАННИ|Демо заглавие'; then
     log "LOANS: $(texts 12 | cut -c1-300)"; shot w42/loans >/dev/null
     if bring_any '=Удължи всички' 10; then
@@ -408,7 +465,7 @@ part_w42f() {
         log "CHECK renew all: $(has 'Всички заявки са приети|удължен|Удължена|заявено|Новият срок|приети' && echo 'PASS (the summary is shown)' || echo 'CHECK the shot (no summary text found)')"
       else log "CHECK renew all: FAIL — no confirm button in the dialog"; fi
     else log "CHECK renew all: NOT SHOWN — „Удължи всички“ not on the loans screen (needs ≥ 2 renewable loans): $(texts 10 | cut -c1-200)"; fi
-    link chyavorec://app/my/loans >/dev/null; sleep 4
+    loans42
     if bring_any 'Добави срока в календара' 10; then
       mark w42-cal; a input tap $P_FOUND; sleep 4
       log "CHECK „В календара“: in front $(fg); the calendar editor got: $(since w42-cal 'PCCATCH' | head -1 | sed 's/.*PCCATCH *: //' | cut -c1-400)"
@@ -421,10 +478,12 @@ part_w42f() {
     a input swipe $p $p 1100; sleep 0.3; i=$(a dumpsys window windows 2>/dev/null | grep -E 'Window #' | grep -ciE 'popup|tooltip'); shot w42/tooltip-news >/dev/null; sleep 2.5; dump
     s2=$(grep -oE 'content-desc="(Запази|Премахни)[^"]*"' $OUT/ui.xml | head -1)
     log "CHECK tooltip long press (news save): popup windows right after [$i]; the button before [$s1] after [$s2] → $([ -n "$s1" ] && [ "$s1" = "$s2" ] && echo 'PASS (not pressed)' || echo 'FAIL (pressed or not found)')"
+    [ -n "$s1" ] && [ "$s1" != "$s2" ] && { a input tap $p; sleep 2; log "  (the saved state put back: $(dump; grep -oE 'content-desc="(Запази|Премахни)[^"]*"' $OUT/ui.xml | head -1 | cut -c1-60))"; }
     q=$(xy content-desc '=Търсене|=Search'); if [ -n "$q" ]; then
-      a input swipe $q $q 1100; sleep 0.3; i=$(a dumpsys window windows 2>/dev/null | grep -E 'Window #' | grep -ciE 'popup|tooltip'); shot w42/tooltip-search >/dev/null; sleep 2.5; dump
-      log "CHECK tooltip long press (search): popup windows [$i]; the search $(has 'class="android.widget.EditText"|Лента за търсене' && echo 'OPENED → FAIL' || echo 'did not open → PASS')"
-      has 'class="android.widget.EditText"|Лента за търсене' && back 2
+      s1=$(texts 25 | md5sum | cut -c1-8); b=$(texts 3 | cut -c1-80)
+      a input swipe $q $q 1100; sleep 0.3; i=$(a dumpsys window windows 2>/dev/null | grep -E 'Window #' | grep -ciE 'popup|tooltip'); shot w42/tooltip-search >/dev/null; sleep 2.5; dump; s2=$(texts 25 | md5sum | cut -c1-8)
+      log "CHECK tooltip long press (search): popup windows [$i]; screen [$b] $s1 → [$(texts 3 | cut -c1-80)] $s2 → $([ "$s1" = "$s2" ] && echo 'unchanged → PASS (not pressed)' || echo 'CHANGED → FAIL (pressed?)')"
+      [ "$s1" != "$s2" ] && back 2
     fi
   fi
   w30_end
