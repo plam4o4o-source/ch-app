@@ -329,15 +329,25 @@ internal enum class PhotoFailure {
  */
 @Composable
 internal fun PhotoTile(url: String?, width: Dp, contentDescription: String?, modifier: Modifier = Modifier, reload: Int = 0) {
-    var failure by remember(url) { mutableStateOf<PhotoFailure?>(null) }
-    LaunchedEffect(reload) { if (failure == PhotoFailure.Transient) failure = null }
+    var failed by remember(url) { mutableStateOf<FailedLoad?>(null) }
+    // Временният неуспех важи до следващото връщане на връзката — смята се тук, а не се нулира от
+    // ефект: заявка без връзка понякога завършва още в първото измерване, преди ефектите, и такова
+    // нулиране изтриваше неуспеха, а плочката оставаше празна — без „Опитай отново“.
+    val failure = failed?.takeIf { it.kind == PhotoFailure.Missing || it.reload == reload }?.kind
     LaunchedEffect(failure, url) { if (failure == PhotoFailure.Missing) recordMissingPhoto(url) }
     when (failure) {
         PhotoFailure.Missing -> MissingPhoto(contentDescription, modifier)
-        PhotoFailure.Transient -> UnloadedPhoto(contentDescription, modifier, onRetry = { failure = null })
-        null -> SiteImage(url, width = width, contentDescription = contentDescription, modifier = modifier, thumbnail = true, onFailure = { failure = PhotoFailure.of(it) })
+        PhotoFailure.Transient -> UnloadedPhoto(contentDescription, modifier, onRetry = { failed = null })
+        // Всеки нов опит е с ново изображение: вече показаното с грешка не прави нова заявка.
+        null -> key(failed) {
+            SiteImage(url, width = width, contentDescription = contentDescription, modifier = modifier, thumbnail = true,
+                onFailure = { failed = FailedLoad(PhotoFailure.of(it), reload) })
+        }
     }
 }
+
+/** Неуспешен опит за плочка: защо ([kind]) и при кое връщане на връзката ([reload]) е бил. */
+private class FailedLoad(val kind: PhotoFailure, val reload: Int)
 
 /** Липсва на сайта (до махането ѝ от мрежата): икона и „Снимката липсва“ — с името на снимката (и за екранния четец). */
 @Composable
