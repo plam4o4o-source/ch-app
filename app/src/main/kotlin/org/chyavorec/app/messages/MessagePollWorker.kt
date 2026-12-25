@@ -13,42 +13,63 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
+import org.chyavorec.app.notifications.NewsCheck
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.logFailure
 import org.chyavorec.domain.model.MessagePollPolicy
+import org.chyavorec.domain.model.NewsPollPolicy
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 
 /**
- * Съобщенията от читалището (важни и обикновени) — адаптивна проверка ([MessagePollPolicy]):
- * непроменен файл удвоява интервала (1 → 6 ч.), ново съобщение или отваряне на приложението
- * го връща на 1 ч. Задачата е ЕДНОКРАТНА и е планирана точно за следващата дължима проверка
+ * Честата проверка на сайта — с едно събуждане за двете:
+ * - съобщенията от читалището (важни и обикновени), адаптивно ([MessagePollPolicy]): непроменен файл
+ *   удвоява интервала (1 → 6 ч.), ново съобщение или отваряне на приложението го връща на 1 ч.;
+ * - новините ([NewsPollPolicy], [NewsCheck]) — на ~2 ч. през деня, нощем — не.
+ *
+ * Задачата е ЕДНОКРАТНА и е планирана точно за следващата дължима проверка
  * (само с интернет и достатъчно батерия); в края на всяка проверка се планира следващата.
  * Така процесът не се стартира на всеки час само за да установи, че не е време.
  *
- * Не се планира изобщо, ако известията за съобщения са изключени или забранени, или ако
+ * Не се планира изобщо, ако и двата вида известия са изключени или забранени, или ако
  * приложението не е отваряно 14 дни — до следващото отваряне (MainActivity.onStart), включване
- * на настройката или даване на разрешение. Пита само статичния `/data/app-messages.json`
- * (CDN кеш, условна заявка) — без моста и без Blob операции; личните съобщения остават
+ * на настройката или даване на разрешение. Пита само статичните `/data/app-messages.json` и
+ * `/data/news.json` (условни заявки, 304 без тяло) — без моста и без Blob операции; личните съобщения остават
  * в общата фонова задача.
  */
 class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
-        val ok = try {
-            poll(c)
-        } catch (e: CancellationException) {
-            // Спряна задача (напр. изгубена мрежа) — WorkManager я пуска отново сам.
-            throw e
-        } catch (e: Exception) {
-            Diagnostics.record("worker.poll", e)
-            false
-        }
+        // Грешка при съобщенията не спира новините.
+        val messagesOk = attempt("worker.poll") { poll(c) }
+        val newsOk = attempt("worker.poll-news") { pollNews(c) }
+        val ok = messagesOk && newsOk
         // Следващата проверка: след неуспех (грешка/офлайн) — след най-краткия интервал, не веднага.
         runCatching { schedule(applicationContext, c, fromWorker = true, minDelayMillis = if (ok) 0 else MessagePollPolicy.BASE_MILLIS) }
             .logFailure("worker.poll-schedule")
         return Result.success()
+    }
+
+    private inline fun attempt(tag: String, block: () -> Boolean): Boolean = try {
+        block()
+    } catch (e: CancellationException) {
+        // Спряна задача (напр. изгубена мрежа) — WorkManager я пуска отново сам.
+        throw e
+    } catch (e: Exception) {
+        Diagnostics.record(tag, e)
+        false
+    }
+
+    /** Нова новина → известие. @return false — дължима, но неуспешна проверка. */
+    private suspend fun pollNews(c: AppContainer): Boolean {
+        if (!newsEnabled(applicationContext, c)) return true
+        val now = c.clock.now().toEpochMilli()
+        val lastOpen = c.settings.messagePoll().lastOpen
+        if (lastOpen == 0L) c.settings.setLastAppOpenIfMissing(now)
+        if (MessagePollPolicy.isDormant(now, lastOpen) || !NewsPollPolicy.isAllowed(now, ZoneId.systemDefault())) return true
+        return NewsCheck.run(applicationContext, c, NewsPollPolicy::isDue)
     }
 
     /** @return false — проверката е била дължима, но не е успяла (нов опит по-късно). */
@@ -83,9 +104,13 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
         private suspend fun enabled(context: Context, c: AppContainer): Boolean =
             c.settings.current().notifyMessages && Notifier.canNotify(context)
 
+        /** Известията за новини са включени и разрешени. */
+        private suspend fun newsEnabled(context: Context, c: AppContainer): Boolean =
+            c.settings.current().notifyNews && Notifier.canNotify(context)
+
         /**
-         * Планира следващата проверка за момента, в който стане дължима — или я отменя, ако
-         * известията за съобщения са изключени/забранени или приложението „спи“.
+         * Планира следващата проверка за момента, в който съобщенията или новините станат дължими (по-ранното)
+         * — или я отменя, ако и двата вида известия са изключени/забранени или приложението „спи“.
          *
          * - от приложението (отваряне, настройката, разрешението) — REPLACE: новият момент
          *   (напр. след отваряне интервалът е отново 1 ч.) замества стария;
@@ -107,7 +132,11 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
             val on = enabled(context, c)
             val now = c.clock.now().toEpochMilli()
             val state = c.settings.messagePoll()
-            val delay = MessagePollPolicy.nextRunDelay(on, now, state.lastOpen, state.lastPoll, state.interval, minDelayMillis)
+            val messages = MessagePollPolicy.nextRunDelay(on, now, state.lastOpen, state.lastPoll, state.interval, minDelayMillis)
+            val news = NewsPollPolicy.nextRunDelay(
+                newsEnabled(context, c), now, state.lastOpen, c.settings.lastSyncStep(NewsCheck.STEP), ZoneId.systemDefault(), minDelayMillis,
+            )
+            val delay = listOfNotNull(messages, news).minOrNull()
             if (delay == null) {
                 if (!fromWorker) wm.cancelUniqueWork(NAME)
                 return@withLock

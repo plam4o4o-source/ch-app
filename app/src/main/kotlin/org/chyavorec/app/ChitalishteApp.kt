@@ -229,7 +229,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         if (fresh) runCatching { Notifier.createChannels(this) }
         // Една обща периодична задача (съобщения, новини, заемания, уиджет, обновяване).
         val sync = runCatching { PeriodicSyncWorker.schedule(this, update = fresh) }.logFailure("startup.schedule-sync")
-        // Съобщенията от читалището — по-често (адаптивно 1–6 ч.), само статичният файл от сайта:
+        // Съобщенията от читалището (адаптивно 1–6 ч.) и новините (~2 ч. през деня) — само статичните файлове от сайта:
         // еднократна задача за следващата дължима проверка (вж. MessagePollWorker). Старата
         // периодична (на всеки час) се отменя; KEEP — само ако веригата е изгубена.
         if (fresh) runCatching { MessagePollWorker.cancelLegacy(this) }.logFailure("startup.cancel-poll")

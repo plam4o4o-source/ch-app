@@ -802,14 +802,19 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                     else scope.launch { snackbar.showNotificationsBlocked(context, access, deniedMsg) }
                 }
             }
-            // Фоновата проверка за съобщения се планира (или отменя) веднага с настройката.
+            // Фоновата проверка за съобщения и новини се планира (или отменя) веднага с настройката.
             SwitchItem(stringResource(R.string.channel_messages), stringResource(R.string.channel_messages_desc), s.notifyMessages) {
                 enable(it, { v ->
                     c.settings.setNotifyMessages(v)
                     runCatching { MessagePollWorker.schedule(context.applicationContext, c) }.logFailure("settings.schedule-poll")
                 })
             }
-            SwitchItem(stringResource(R.string.channel_news), stringResource(R.string.channel_news_desc), s.notifyNews) { enable(it, { v -> c.settings.setNotifyNews(v) }) }
+            SwitchItem(stringResource(R.string.channel_news), stringResource(R.string.channel_news_desc), s.notifyNews) {
+                enable(it, { v ->
+                    c.settings.setNotifyNews(v)
+                    runCatching { MessagePollWorker.schedule(context.applicationContext, c) }.logFailure("settings.schedule-poll")
+                })
+            }
             // „Събития“ спира и звънчетата на събитията, и живото известие (Android 16) — виж EventReminderWorker.
             SwitchItem(stringResource(R.string.channel_events), stringResource(R.string.settings_events_switch_desc), s.notifyEvents) { enable(it, { v -> c.settings.setNotifyEvents(v) }) }
             SwitchItem(

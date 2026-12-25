@@ -15,15 +15,18 @@ import okhttp3.mockwebserver.MockResponse
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.notifications.Channel
+import org.chyavorec.app.notifications.NewsCheck
 import org.chyavorec.app.notifications.NotificationIds
 import org.chyavorec.core.FixedClock
 import org.chyavorec.domain.model.MessagePollPolicy
+import org.chyavorec.domain.model.NewsPollPolicy
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import java.time.Instant
+import java.time.ZoneId
 import java.util.UUID
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
@@ -58,13 +61,19 @@ class MessagePollWorkerTest {
         app.container = backend.container(app, clock)
         val s = app.container.settings
         s.setNotifyMessages(true)
+        // Новините — само в техните тестове.
+        s.setNotifyNews(false)
+        s.setLastSyncStep(NewsCheck.STEP, 0)
         s.setMessagesInitialized()
         // Отворено току-що, интервалът е най-краткият, без предишна проверка.
         s.markAppOpened(now, MessagePollPolicy.BASE_MILLIS, 0)
         s.setMessagePoll(0, MessagePollPolicy.BASE_MILLIS, "")
     }
 
-    @After fun tearDown() = backend.shutdown()
+    @After fun tearDown() = runBlocking<Unit> {
+        app.container.settings.setNotifyNews(true)
+        backend.shutdown()
+    }
 
     /** Пуска задачата; планираното преди това се отменя — остава само каквото планира тя. */
     private fun run(): ListenableWorker.Result = runBlocking {
@@ -171,5 +180,83 @@ class MessagePollWorkerTest {
         assertEquals(0L, app.container.settings.messagePoll().lastPoll)
         assertTrue(ours().isEmpty())
         assertEquals(MessagePollPolicy.BASE_MILLIS, next()!!.initialDelayMillis)
+    }
+
+    // --- Новините (по обяд — извън тихите часове и по UTC, и по София) ---
+
+    private fun article(newsId: String) = """{"id":"$newsId","title":"Новина $newsId","date":"2026-10-16","excerpt":"Покана","content":"<p>Текст</p>"}"""
+
+    private fun news() = nm.activeNotifications.filter { it.id == NotificationIds.NEWS }
+
+    /** Само новините са включени; видяна е [seenId]. */
+    private suspend fun onlyNews(seenId: String) {
+        clock.advanceSeconds(4 * 60 * 60)
+        backend.json("/rss.xml", "<rss><channel></channel></rss>")
+        backend.json("/data/news.json", "[${article(seenId)}]")
+        val s = app.container.settings
+        s.markAppOpened(now, MessagePollPolicy.BASE_MILLIS, 0)
+        s.setNotifyMessages(false)
+        s.setNotifyNews(true)
+        s.setSeenNewsIds(listOf(seenId))
+        s.setLastNewsId(seenId)
+        s.setLastSyncStep(NewsCheck.STEP, 0)
+        nm.cancelAll()
+    }
+
+    @Test fun newArticleIsAnnouncedWithinTwoHoursOnce() = runBlocking<Unit> {
+        val old = "old-$id"
+        val fresh = "new-$id"
+        onlyNews(old)
+        try {
+            run()
+            assertTrue(news().isEmpty())
+            assertEquals(now, app.container.settings.lastSyncStep(NewsCheck.STEP))
+            assertEquals(NewsPollPolicy.INTERVAL_MILLIS, next()!!.initialDelayMillis)
+            // Публикувана е новина: час по-късно още не се пита, на втория час — известие.
+            backend.json("/data/news.json", "[${article(fresh)},${article(old)}]")
+            clock.advanceSeconds(60 * 60)
+            run()
+            assertEquals(1, backend.count("/data/news.json"))
+            assertTrue(news().isEmpty())
+            clock.advanceSeconds(60 * 60)
+            run()
+            assertEquals(2, backend.count("/data/news.json"))
+            assertEquals(Channel.NEWS.id, news().single().notification.channelId)
+            // Не се повтаря.
+            nm.cancelAll()
+            clock.advanceSeconds(2 * 60 * 60)
+            run()
+            assertTrue(news().isEmpty())
+            // Съобщенията са изключени — файлът им не е искан.
+            assertEquals(0, backend.count("/data/app-messages.json"))
+        } finally {
+            app.container.settings.setNotifyMessages(true)
+        }
+    }
+
+    @Test fun newsAreNotCheckedAtNight() = runBlocking<Unit> {
+        onlyNews("old-$id")
+        try {
+            clock.advanceSeconds(12 * 60 * 60) // 23:00 UTC
+            assertIs<ListenableWorker.Result.Success>(run())
+            assertEquals(0, backend.count("/data/news.json"))
+            val expected = NewsPollPolicy.nextRunDelay(true, now, now, 0, ZoneId.systemDefault())
+            assertTrue(expected!! > 0)
+            assertEquals(expected, next()!!.initialDelayMillis)
+        } finally {
+            app.container.settings.setNotifyMessages(true)
+        }
+    }
+
+    @Test fun newsErrorRetriesAfterAnHour() = runBlocking<Unit> {
+        onlyNews("old-$id")
+        backend.json("/data/news.json", "boom", code = 503)
+        try {
+            run()
+            assertEquals(0L, app.container.settings.lastSyncStep(NewsCheck.STEP))
+            assertEquals(MessagePollPolicy.BASE_MILLIS, next()!!.initialDelayMillis)
+        } finally {
+            app.container.settings.setNotifyMessages(true)
+        }
     }
 }

@@ -11,21 +11,20 @@ import androidx.work.WorkerParameters
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import org.chyavorec.app.R
-import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
 import org.chyavorec.app.messages.MessageWorker
-import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.widget.WidgetUpdater
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.repository.AuthState
-import org.chyavorec.domain.model.NewArticles
 import org.chyavorec.domain.model.DueStatus
 import org.chyavorec.domain.model.LoanDueCalculator
 import org.chyavorec.domain.model.LoanNotificationLog
 import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.MessagePollPolicy
+import org.chyavorec.domain.model.NewsPollPolicy
+import java.time.ZoneId
 import java.util.concurrent.TimeUnit
 
 /**
@@ -38,7 +37,8 @@ import java.util.concurrent.TimeUnit
  * - съобщения от сайта и лични (при вход) — при всяко пускане, ако известията
  *   за съобщения са включени и разрешени; тези от сайта — само ако приложението е
  *   отваряно през последните 14 дни ([MessagePollPolicy.isDormant]);
- * - нова новина → известие — на 12 часа, ако е включено и известията са разрешени;
+ * - нова новина → известие ([NewsCheck]) — на 12 часа, само ако честата проверка ([org.chyavorec.app.messages.MessagePollWorker],
+ *   на ~2 ч.) не е питала междувременно, и не в тихите часове; ако е включено и известията са разрешени;
  * - заемания → известие за просрочие и за отговора на заявка за удължаване — на 12 часа, ако е включено и разрешено,
  *   или ако има уиджет (той показва броя книги за връщане, а „Моята карта“ — най-близкия срок); напомнянията за
  *   наближаващ срок са локални ([LoanReminderScheduler]) и не зависят от мрежата;
@@ -75,8 +75,9 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
             step("sync.messages") { MessageWorker.refreshAndNotify(applicationContext, c, force = false, includeSite = !dormant) }
         }
 
-        if (settings.notifyNews && canNotify && due(c, STEP_NEWS, now, SYNC_INTERVAL_MS)) {
-            step("sync.news") { if (syncNews(c, settings)) c.settings.setLastSyncStep(STEP_NEWS, now) }
+        // Новините — на ~2 ч. през деня от MessagePollWorker; тук само ако той не е питал (приложението „спи“).
+        if (settings.notifyNews && canNotify && NewsPollPolicy.isAllowed(now, ZoneId.systemDefault())) {
+            step("sync.news") { NewsCheck.run(applicationContext, c) { at, last -> last > at || at - last >= SYNC_INTERVAL_MS } }
         }
 
         val notifyLoans = settings.notifyLoans && canNotify
@@ -147,31 +148,6 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
     }
 
     /**
-     * Нова новина на сайта → известие (първия път само се запомня). Помнят се видените новини
-     * ([NewArticles]), не само най-новата: изтрита най-нова не прави по-старата „нова“.
-     * @return true при свежи данни.
-     */
-    private suspend fun syncNews(c: AppContainer, settings: AppSettings): Boolean {
-        val synced = (c.newsRepository.latest(force = true) as? Outcome.Success)?.value ?: return false
-        if (synced.fromCache) return false
-        val newest = synced.data.firstOrNull() ?: return true
-        val found = NewArticles.detect(synced.data, c.settings.seenNewsIds(), settings.lastNewsId)
-        // Първо се записва, после се показва: рестарт по средата не повтаря известието.
-        c.settings.setSeenNewsIds(found.seen)
-        c.settings.setLastNewsId(newest.id)
-        found.announce?.let { article ->
-            // Със снимката на новината (ако се свали навреме) и „Сподели“; докосването я отваря.
-            Notifier.show(
-                applicationContext, Channel.NEWS, NotificationIds.NEWS,
-                applicationContext.getString(R.string.notif_new_article), article.title, DeepLinks.article(article.id),
-                actions = listOfNotNull(RichNotifications.shareAction(applicationContext, article, NotificationIds.NEWS)),
-                image = RichNotifications.image(applicationContext, c, article.imageUrl),
-            )
-        }
-        return true
-    }
-
-    /**
      * Заеманията (само при вход и наличен API). Записът в кеша сам пренасрочва
      * локалните напомняния за срок ([LoanReminderScheduler]). При [notify] — известие
      * за ПРОСРОЧЕНА книга, веднъж на заемане: само от свежи данни (кешът може да не знае,
@@ -235,7 +211,6 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
         /** Предишните отделни задачи — отменят се (веднъж за версия), за да не се будят паралелно с тази. */
         private val LEGACY_NAMES = listOf("app-messages", "background-sync", "app-update")
 
-        private const val STEP_NEWS = "news"
         private const val STEP_LOANS = "loans"
         private const val STEP_EVENTS = "events"
         /** Малко под 12 ч, за да не се пропусне цял 6-часов цикъл заради отклонение в планирането. */

@@ -7,6 +7,9 @@ import org.chyavorec.domain.model.MessagePollPolicy
 import org.chyavorec.domain.model.MessagePollPolicy.BASE_MILLIS
 import org.chyavorec.domain.model.MessagePollPolicy.MAX_MILLIS
 import org.chyavorec.domain.model.MessagePriority
+import org.chyavorec.domain.model.NewsPollPolicy
+import java.time.Instant
+import java.time.ZoneId
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -119,6 +122,41 @@ class BackgroundPoliciesTest {
         assertEquals(BASE_MILLIS, MessagePollPolicy.nextRunDelay(true, now, now, 0L, BASE_MILLIS, minDelayMillis = BASE_MILLIS))
         // Неизвестно отваряне (0) не е „заспиване“.
         assertEquals(0L, MessagePollPolicy.nextRunDelay(true, now, 0L, 0L, BASE_MILLIS))
+    }
+
+    // --- NewsPollPolicy ---
+
+    private val sofia = ZoneId.of("Europe/Sofia")
+    private fun at(iso: String) = Instant.parse(iso).toEpochMilli()
+
+    private fun newsDelay(now: Long, last: Long, enabled: Boolean = true, open: Long = now, min: Long = 0, zone: ZoneId = sofia) =
+        NewsPollPolicy.nextRunDelay(enabled, now, open, last, zone, min)
+
+    @Test fun newsAreCheckedEveryTwoHoursByDay() {
+        val now = at("2026-12-25T10:00:00Z") // 12:00 в София
+        assertEquals(0L, newsDelay(now, 0L))
+        assertEquals(2 * BASE_MILLIS, newsDelay(now, now))
+        assertEquals(BASE_MILLIS, newsDelay(now, now - BASE_MILLIS))
+        assertEquals(0L, newsDelay(now, now - 3 * BASE_MILLIS))
+        assertTrue(NewsPollPolicy.isDue(now, now - 2 * BASE_MILLIS))
+        assertFalse(NewsPollPolicy.isDue(now, now - BASE_MILLIS))
+        // След неуспех — след час, не веднага; изключено или „заспало“ — без задача.
+        assertEquals(BASE_MILLIS, newsDelay(now, 0L, min = BASE_MILLIS))
+        assertNull(newsDelay(now, 0L, enabled = false))
+        assertNull(newsDelay(now, 0L, open = now - 15 * 24 * BASE_MILLIS))
+    }
+
+    @Test fun newsWaitForTheMorningInQuietHours() {
+        // 20:30 в София + 2 ч. = 22:30 → 8:00 на другия ден.
+        val evening = at("2026-12-25T18:30:00Z")
+        assertEquals(at("2026-12-26T06:00:00Z") - evening, newsDelay(evening, evening))
+        // 02:00 през нощта, дължима → 8:00 същия ден.
+        val night = at("2026-12-26T00:00:00Z")
+        assertEquals(6 * BASE_MILLIS, newsDelay(night, 0L))
+        assertFalse(NewsPollPolicy.isAllowed(night, sofia))
+        // Нощта е по часа на телефона: тогава в Ню Йорк е 19:00.
+        assertTrue(NewsPollPolicy.isAllowed(night, ZoneId.of("America/New_York")))
+        assertEquals(0L, newsDelay(night, 0L, zone = ZoneId.of("America/New_York")))
     }
 
     @Test fun openingTheAppDuringAPollWinsOverDoubling() {

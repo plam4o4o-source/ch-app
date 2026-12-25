@@ -13,6 +13,16 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.61
+
+### bg
+- Известията за нови публикации идват по-бързо: приложението проверява сайта на около 2 часа през деня.
+- Нощем телефонът не те безпокои с новини — публикуваното вечерта идва сутринта след 8:00.
+
+### en
+- Notifications about new posts arrive sooner: the app checks the website about every 2 hours during the day.
+- No news notifications at night — what is posted in the evening arrives in the morning after 8:00.
+
 ## 1.2.60
 
 ### bg
