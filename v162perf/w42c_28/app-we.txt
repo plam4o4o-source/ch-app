@@ -1,0 +1,41 @@
+APP W/E lines (pids ['6038', '7589', '7772', '8745', '9146', '11250']): 126 in 79 groups
+       8  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       6  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+       6  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       6  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+       3  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/BasicSecureTextField: 	at go#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at rm#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+       2  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+       2  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+       2  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
+       2  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       2  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+       2  W/BasicSecureTextField: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
+       2  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at long java.util.regex.Pattern.compileImpl(
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#d#d-a#fd-#bc-#ceb-#a#bb#cf#f, generation=#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void go#.d()(r#-map-id-f#e#aeed#ffd#dfbd#
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at v#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       1  W/BasicSecureTextField: 	at v#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       1  W/BasicSecureTextField: 	at j#.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       1  W/BasicSecureTextField: 	at zz#.c(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       1  W/BasicSecureTextField: 	at zz#.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)

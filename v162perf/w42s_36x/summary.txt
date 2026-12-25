@@ -1,0 +1,103 @@
+part w42s_36x; APK: devRelease 1.2.62 49f433c (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.62 49f433c (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+INSTALL new: Success 6250944 bytes
+INSTALL base: Success 6194236 bytes
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 3162 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## M-w42s_36x-new. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT w42s_36x-new: no hint for the other card at the end of the hub
+MEMBER-IN w42s_36x-new: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
+STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2556 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## M-w42s_36x-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT w42s_36x-base: [text="Член си и на читалището? Добави членската си карта" ]
+MEMBER-IN w42s_36x-base: DEMO MEMBER SHOWN: content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Покажи QR кода" text="Докосни картата, за да я обърнеш" text="Добави в бързите настройки" content-desc="Н
+STATE base: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+COMPILE new: Success
+COMPILE base: Success
+## S. Cold start: 6 per build, alternating (am start -W TotalTime)
+COLD new: TotalTime ms [ 1745 2584 ]; median 1745
+COLD base: TotalTime ms [ 1560 1661 ]; median 1560
+COLD new: TotalTime ms [ 1497 1619 ]; median 1497
+COLD base: TotalTime ms [ 1702 1555 ]; median 1555
+COLD new: TotalTime ms [ 1461 2008 ]; median 1461
+COLD base: TotalTime ms [ 1603 1596 ]; median 1596
+## S-M. Memory after five minutes of use (each build)
+POS new: my tab [540 2274] home [100 2274] tabs [214 1355 |  | ] card y 749
+MEM 5min-new         PSS=46513KB  Java=160KB  Native=308KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=74)  RSS=129616KB  Views=7 Activities=1
+PROCESS new: 10693 alive after 5 min
+POS base: my tab [540 2274] home [100 2274] tabs [214 1355 |  | ] card y 749
+MEM 5min-base        PSS=96628KB  Java=15868KB  Native=40512KB  Graphics=0KB (GL=? EGL=? GfxDev=? OtherDev=46)  RSS=212396KB  Views=14 Activities=1
+PROCESS base: 10844 alive after 5 min
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w42s_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w42s_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 0 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.60-dev (2002000) | Профил: компилиран | Студен старт · 10 | Първи кадър: медиана 1358 мс, последен 1387 мс | Пълно показване: медиана 1444 мс, последно 1413 мс | Топъл старт · 2 | Първи кадър: медиана 258 мс, последен 267 мс | Насечени кадри по екрани
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.60-dev (2002000)" text="Профил: компилиран" text="Студен старт · 10" text="Първи кадър: медиана 1358 мс, последен 1387 мс" text="Пълно показване: медиана 1444 мс, последно 1413 мс" text="Топъл старт · 2" text="Първи кад
+APP W/E lines (pids ['4672', '6159', '6400', '7438', '7842', '9937', '10041', '10296', '10375', '10610', '10693']): 789 in 106 groups
+     208  W/Codec2Client: query -- param skipped: index = #.
+     144  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      64  W/HWUI: Image decoding logging dropped!
+      52  E/MediaCodec: Media Quality Service not found.
+      52  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      52  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      13  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      11  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      11  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      11  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      11  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      11  W/HWUI: Unknown dataspace #
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#c
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#d#ee
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#b#
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/BasicSecureTextField: 	at go#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at rm#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@bbaa#d#
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ro#.l()(r#-map-id-f#e#aeed#ffd#dfbd#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#abad#-#dd#-#-a#f#-a#cd#d#, generation=#)
+contact sheets: 1 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['8062', '8968', '9156', '9696', '10118', '10209', '10456', '10534', '10769', '10844']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 8
+   skipped-frames events=8 max=64 total=319
+== Davey: 69
+   davey events=69 max=1061ms median=731ms
+== NativeLink: 10
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

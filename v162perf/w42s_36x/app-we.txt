@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4672', '6159', '6400', '7438', '7842', '9937', '10041', '10296', '10375', '10610', '10693']): 789 in 106 groups
+     208  W/Codec2Client: query -- param skipped: index = #.
+     144  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      64  W/HWUI: Image decoding logging dropped!
+      52  E/MediaCodec: Media Quality Service not found.
+      52  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      52  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      13  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      11  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      11  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      11  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      11  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      11  W/HWUI: Unknown dataspace #
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#c
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#d#ee
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#b#
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       2  W/BasicSecureTextField: 	at go#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at rm#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@bbaa#d#
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ro#.l()(r#-map-id-f#e#aeed#ffd#dfbd#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#abad#-#dd#-#-a#f#-a#cd#d#, generation=#)
+       1  W/yavorec.app.dev: Missing inline cache for java.lang.Object da#.t(java.lang.Object)
+       1  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       1  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       1  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       1  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       1  W/BasicSecureTextField: 	at v#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       1  W/BasicSecureTextField: 	at v#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       1  W/BasicSecureTextField: 	at j#.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       1  W/BasicSecureTextField: 	at zz#.c(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)

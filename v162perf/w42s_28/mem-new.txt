@@ -1,0 +1,67 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 1144795 Realtime: 1144795
+
+** MEMINFO in pid 12121 [org.chyavorec.app.dev] **
+                   Pss  Private  Private  SwapPss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------
+  Native Heap    25056    24964        0        0    34816    28308     6507
+  Dalvik Heap     4023     3952        0        0     5889     4417     1472
+ Dalvik Other      277      276        0        0                           
+        Stack      144      144        0        0                           
+       Ashmem        2        0        0        0                           
+    Other dev       16        0       16        0                           
+     .so mmap     5005      140        0        0                           
+    .apk mmap     1121        0      336        0                           
+    .ttf mmap       16        0        0        0                           
+    .dex mmap    30541        4    28536        0                           
+    .oat mmap     2011        0        0        0                           
+    .art mmap     7599     6508       36        0                           
+   Other mmap      359        4       96        0                           
+      Unknown      846      824        0        0                           
+        TOTAL    77016    36816    29020        0    40705    32725     7979
+ 
+ App Summary
+                       Pss(KB)
+                        ------
+           Java Heap:    10496
+         Native Heap:    24964
+                Code:    29016
+               Stack:      144
+            Graphics:        0
+       Private Other:     1216
+              System:    11180
+ 
+               TOTAL:    77016       TOTAL SWAP PSS:        0
+ 
+ Objects
+               Views:        7         ViewRootImpl:        1
+         AppContexts:        4           Activities:        1
+              Assets:        7        AssetManagers:        0
+       Local Binders:       25        Proxy Binders:       28
+       Parcel memory:        8         Parcel count:       35
+    Death Recipients:        0      OpenSSL Sockets:        0
+            WebViews:        0
+ 
+ SQL
+         MEMORY_USED:     2930
+  PAGECACHE_OVERFLOW:     1842          MALLOC_SIZE:      117
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b)          cache  Dbname
+         4      104            100       99/87/25  /data/user/0/org.chyavorec.app.dev/no_backup/androidx.work.workdb
+         4        8                         0/0/0    (attached) temp
+         4      104             59         5/25/6  /data/user/0/org.chyavorec.app.dev/no_backup/androidx.work.workdb (1)
+         4     2064             19         0/21/1  /data/user/0/org.chyavorec.app.dev/databases/catalog-index.db
+         4        8                         0/0/0    (attached) temp
+         4     2064            108         5/24/6  /data/user/0/org.chyavorec.app.dev/databases/catalog-index.db (1)
+         4       44             19         0/21/1  /data/user/0/org.chyavorec.app.dev/databases/chitalishte.db
+         4        8                         0/0/0    (attached) temp
+         4       44             68         6/23/5  /data/user/0/org.chyavorec.app.dev/databases/chitalishte.db (1)
+ 
+ Asset Allocations
+    : 124K
+    : 124K
+    : 64K
+    : 64K
+    : 64K

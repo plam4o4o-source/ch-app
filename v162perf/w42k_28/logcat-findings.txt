@@ -1,0 +1,48 @@
+app pids seen: ['9157', '10046', '10219', '10795', '14129']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=39 total=143
+   12-25 14:13:18.028  9157  9157 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-25 14:15:00.043 10046 10046 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 14:16:26.573 10795 10795 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 14:22:49.502 14129 14129 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+== Davey: 4
+   davey events=4 max=931ms median=866ms
+   12-25 14:13:18.205  9157  9187 I OpenGLRenderer: Davey! duration=817ms; Flags=1, IntendedVsync=399387464592, Vsync=400020797900, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=400034815761, AnimationStart=4000348
+   12-25 14:15:00.406 10046 10075 I OpenGLRenderer: Davey! duration=916ms; Flags=1, IntendedVsync=501493199586, Vsync=502043199564, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=502050259499, AnimationStart=5020502
+   12-25 14:16:26.803 10795 10822 I OpenGLRenderer: Davey! duration=770ms; Flags=1, IntendedVsync=588014142076, Vsync=588564142054, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=588579667717, AnimationStart=5885796
+   12-25 14:22:49.780 14129 14160 I OpenGLRenderer: Davey! duration=931ms; Flags=1, IntendedVsync=970852823178, Vsync=971502823152, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=971509065265, AnimationStart=9715090
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 14:07:57.378  5376  5376 I PERFCHECK: w30c
+   12-25 14:08:30.954  6613  6613 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:10:16.600  7568  7568 I PERFCHECK: section: M-w42k_28-new. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:13:35.025  9319  9319 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:14:57.935  1951  3443 I ActivityManager: Killing 9157:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:15:16.647 10198 10198 I PERFCHECK: section: M-w42k_28-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:15:16.661  1951  3443 I ActivityManager: Killing 10046:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:16:24.621  1951  4808 I ActivityManager: Killing 10219:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:16:48.933  1951  1963 I ActivityManager: Killing 10795:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:16:53.990 10997 10997 I PERFCHECK: section: K. Catalogue: fling the bottom bar slides away and back in 1.2.62, shelf view — 3 rounds
+   12-25 14:17:17.405 11207 11207 I PERFCHECK: w42 cat-fling new r1
+   12-25 14:17:32.862 11338 11338 I PERFCHECK: w42 cat-shelf new r1
+   12-25 14:17:55.200 11538 11538 I PERFCHECK: w42 cat-fling base r1
+   12-25 14:18:10.850 11664 11664 I PERFCHECK: w42 cat-shelf base r1
+   12-25 14:18:33.051 11877 11877 I PERFCHECK: w42 cat-fling new r2
+   12-25 14:18:48.299 12004 12004 I PERFCHECK: w42 cat-shelf new r2
+   12-25 14:19:10.633 12206 12206 I PERFCHECK: w42 cat-fling base r2
+   12-25 14:19:26.242 12331 12331 I PERFCHECK: w42 cat-shelf base r2
+   12-25 14:19:52.984 12575 12575 I PERFCHECK: w42 cat-fling new r3
+   12-25 14:20:08.277 12701 12701 I PERFCHECK: w42 cat-shelf new r3
+   12-25 14:20:30.789 12899 12899 I PERFCHECK: w42 cat-fling base r3
+   12-25 14:20:46.623 13023 13023 I PERFCHECK: w42 cat-shelf base r3
+   12-25 14:20:57.891 13124 13124 I PERFCHECK: section: K-T. Once more with a trace
+   12-25 14:21:09.854 13241 13241 I PERFCHECK: w42 cat-fling new rt
+   12-25 14:21:27.483 13379 13379 I PERFCHECK: w42 cat-shelf new rt
+   12-25 14:21:51.449 13584 13584 I PERFCHECK: w42 cat-fling base rt
+   12-25 14:22:08.832 13719 13719 I PERFCHECK: w42 cat-shelf base rt
+   12-25 14:22:21.268 13825 13825 I PERFCHECK: section: K-B. The bottom bar: hides on scrolling down, returns on scrolling up and at the top; stays with touch exploration TalkBack
+   12-25 14:23:10.103 14369 14369 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 14:23:13.517 14384 14384 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,0 +1,5 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+cat-fling-new,118,70,51,106.9, > traversal 107 > draw 107,compose:lazy:prefetch:execute:urgent 17 > compose:lazy:prefetch:compose 16 > Compose:recompose 16
+cat-shelf-new,101,73,48,114.0, > traversal 113 > draw 113,compose:lazy:prefetch:execute:urgent 6 > compose:lazy:prefetch:compose 5 > Compose:recompose 5
+cat-fling-base,0,0,0,0.0,,
+cat-shelf-base,0,0,0,0.0,,

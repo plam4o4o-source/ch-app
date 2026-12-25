@@ -1,0 +1,9 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+card-open-new,1,0,0,0.1,,unnamed main-thread burst 1
+member-open-new,1,0,0,0.1,,unnamed main-thread burst 0
+member-tilt-new,1,0,0,0.1,,unnamed main-thread burst 0
+member-flip-new,0,0,0,0.0,,unnamed main-thread burst 0
+card-open-base,76,0,0,7.6, > Choreographer#doFrame - resynced to 162419 in 7 > animation 4 > Recomposer:recompose 4 > Compose:recompose 2,unnamed main-thread burst 3
+member-open-base,18,0,0,8.9, > traversal 8 > draw-VRI[MainActivity] 8 > Record View#draw() 7 > AndroidOwner:measureAndLayout 6 > Compose:recompose 2,Choreographer#scheduleVsyncLocked 3
+member-tilt-base,38,0,0,1.1, > traversal 1 > draw-VRI[MainActivity] 1,unnamed main-thread burst 2
+member-flip-base,22,0,0,12.3, > Choreographer#doFrame - resynced to 167247 in 12 > traversal 9 > draw-VRI[MainActivity] 9 > Record View#draw() 9 > AndroidOwner:measureAndLayout 5 > Compose:recompose 4,unnamed main-thread burst 1

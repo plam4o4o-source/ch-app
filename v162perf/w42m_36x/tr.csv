@@ -1,0 +1,10 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+my-open-new,1,0,0,2.9, > commit 3 > trimMemory: 40 3,unnamed main-thread burst 1
+my-scroll-new,2,0,0,0.1,,unnamed main-thread burst 1
+my-wallet-new,1,0,0,0.1,,unnamed main-thread burst 1
+my-carousel-new,1,0,0,0.1,,unnamed main-thread burst 1
+my-refresh-new,33,0,0,3.2, > Choreographer#doFrame - resynced to 203313 in 3 > animation 2,unnamed main-thread burst 1
+my-open-base,0,0,0,0.0,,unnamed main-thread burst 1
+my-scroll-base,3,0,0,2.9, > Choreographer#doFrame - resynced to 207324 in 3 > commit 3 > trimMemory: 40 3,unnamed main-thread burst 2
+my-wallet-base,1,0,0,0.1,,unnamed main-thread burst 0
+my-refresh-base,37,0,0,3.6, > Choreographer#doFrame - resynced to 214392 in 4 > animation 2 > Recomposer:recompose 2,unnamed main-thread burst 1

@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4640', '6155', '6399', '7475', '7902', '10073']): 617 in 107 groups
+     132  W/Codec2Client: query -- param skipped: index = #.
+      96  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      40  W/HWUI: Image decoding logging dropped!
+      33  E/MediaCodec: Media Quality Service not found.
+      33  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      33  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       6  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       6  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       6  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       6  W/HWUI: Unknown dataspace #
+       6  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#f#
+       4  W/BasicSecureTextField: 	at rm#.d(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#a#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@#f
+       2  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at go# qo#.i(long, java.lang.String)(r
+       2  W/AMessage: failed to deliver message as target handler # is gone.
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at v#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at go#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at j#.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at zz#.c(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at zz#.invoke(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at nh#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at l#.a(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at wu#.f(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)
+       2  W/BasicSecureTextField: 	at zz#.e(r#-map-id-f#e#aeed#ffd#dfbd#eb#bf#a#e#dc#b#cfe#d#bc#c#b#b#fc:#)

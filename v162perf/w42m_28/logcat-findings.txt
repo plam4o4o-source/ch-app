@@ -1,0 +1,78 @@
+app pids seen: ['6046', '7544', '7731', '8696', '9094', '11246', '12447', '15674', '18251', '20893', '22682']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 6
+   skipped-frames events=6 max=48 total=216
+   12-25 14:08:43.787  6046  6046 I Choreographer: Skipped 48 frames!  The application may be doing too much work on its main thread.
+   12-25 14:10:31.111  7544  7544 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 14:10:31.981  7544  7544 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-25 14:11:08.172  7731  7731 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-25 14:13:31.339  9094  9094 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 14:20:23.630 12447 12447 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+== Davey: 1
+   davey events=1 max=878ms median=878ms
+   12-25 14:10:32.226  7544  7574 I OpenGLRenderer: Davey! duration=878ms; Flags=0, IntendedVsync=251361958671, Vsync=251995291979, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=252023645450, AnimationStart=2520236
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 14:08:23.239  5423  5423 I PERFCHECK: w30c
+   12-25 14:09:03.093  6740  6740 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:10:29.176  2004  4604 I ActivityManager: Killing 6046:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:10:50.025  7714  7714 I PERFCHECK: section: M-w42m_28-new. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:10:50.042  2004  3534 I ActivityManager: Killing 7544:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:12:41.946  2004  4562 I ActivityManager: Killing 7731:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:13:29.526  2004  2859 I ActivityManager: Killing 8696:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:14:14.311  9436  9436 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:15:52.956  2004  2605 I ActivityManager: Killing 9270:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:16:13.582 10410 10410 I PERFCHECK: section: M-w42m_28-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:16:13.599  2004  2756 I ActivityManager: Killing 10261:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:17:22.504  2004  2166 I ActivityManager: Killing 10431:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:17:45.452  2004  3534 I ActivityManager: Killing 9094:org.chyavorec.app.dev/u0a88 (adj 700): stop org.chyavorec.app.dev
+   12-25 14:17:50.037  2004  2060 I ActivityManager: Killing 11002:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:17:57.364 11211 11211 I PERFCHECK: section: M. „Моето“: open, scroll the page, wallet, tabs, cover carousel, pull to refresh 3 rounds, alternating
+   12-25 14:18:32.179 11498 11498 I PERFCHECK: w42 my-open new r1
+   12-25 14:18:53.457 11678 11678 I PERFCHECK: w42 my-scroll new r1
+   12-25 14:19:30.607 12027 12027 I PERFCHECK: w42 my-wallet new r1
+   12-25 14:20:21.797  2004  2166 I ActivityManager: Killing 11246:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:21:01.233 12707 12707 I PERFCHECK: w42 my-tabs new r1
+   12-25 14:22:03.603 13254 13254 I PERFCHECK: w42 my-refresh new r1
+   12-25 14:22:29.550 13449 13449 I PERFCHECK: w42 my-open base r1
+   12-25 14:22:50.746 13628 13628 I PERFCHECK: w42 my-scroll base r1
+   12-25 14:23:27.815 13982 13982 I PERFCHECK: w42 my-wallet base r1
+   12-25 14:24:01.884 14284 14284 I PERFCHECK: w42 my-refresh base r1
+   12-25 14:24:28.005 14485 14485 I PERFCHECK: w42 my-open new r2
+   12-25 14:24:49.441 14672 14672 I PERFCHECK: w42 my-scroll new r2
+   12-25 14:25:25.301 15009 15009 I PERFCHECK: w42 my-wallet new r2
+   12-25 14:25:55.341 15263 15263 I PERFCHECK: w42 my-carousel new r2
+   12-25 14:26:49.637  2004  2017 I ActivityManager: Killing 12447:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:27:14.737 15866 15866 I PERFCHECK: w42 my-refresh new r2
+   12-25 14:27:40.676 16063 16063 I PERFCHECK: w42 my-open base r2
+   12-25 14:28:01.954 16246 16246 I PERFCHECK: w42 my-scroll base r2
+   12-25 14:28:38.582 16596 16596 I PERFCHECK: w42 my-wallet base r2
+   12-25 14:29:13.518 16872 16872 I PERFCHECK: w42 my-refresh base r2
+   12-25 14:29:39.253 17064 17064 I PERFCHECK: w42 my-open new r3
+   12-25 14:30:00.774 17261 17261 I PERFCHECK: w42 my-scroll new r3
+   12-25 14:30:36.743 17597 17597 I PERFCHECK: w42 my-wallet new r3
+   12-25 14:31:06.596 17854 17854 I PERFCHECK: w42 my-carousel new r3
+   12-25 14:32:02.450  2004  4562 I ActivityManager: Killing 15674:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:32:28.545 18451 18451 I PERFCHECK: w42 my-refresh new r3
+   12-25 14:32:54.341 18648 18648 I PERFCHECK: w42 my-open base r3
+   12-25 14:33:15.744 18829 18829 I PERFCHECK: w42 my-scroll base r3
+   12-25 14:33:51.883 19174 19174 I PERFCHECK: w42 my-wallet base r3
+   12-25 14:34:27.041 19452 19452 I PERFCHECK: w42 my-refresh base r3
+   12-25 14:34:32.027 19473 19473 I PERFCHECK: section: M-T. 1.2.62 and 1.2.60 once more with a trace
+   12-25 14:34:55.100 19665 19665 I PERFCHECK: w42 my-open new rt
+   12-25 14:35:18.887 19859 19859 I PERFCHECK: w42 my-scroll new rt
+   12-25 14:35:57.891 20204 20204 I PERFCHECK: w42 my-wallet new rt
+   12-25 14:36:29.568 20472 20472 I PERFCHECK: w42 my-carousel new rt
+   12-25 14:37:24.662  2004  4634 I ActivityManager: Killing 18251:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 14:37:50.858 21090 21090 I PERFCHECK: w42 my-refresh new rt
+   12-25 14:38:18.684 21296 21296 I PERFCHECK: w42 my-open base rt
+   12-25 14:38:41.718 21487 21487 I PERFCHECK: w42 my-scroll base rt
+   12-25 14:39:23.007 21841 21841 I PERFCHECK: w42 my-wallet base rt
+   12-25 14:39:59.714 22125 22125 I PERFCHECK: w42 my-refresh base rt
+   12-25 14:40:05.270 22156 22156 I PERFCHECK: section: M-I. Idle: „Моето“ wavy due line, cards without input
+   12-25 14:41:08.000 22512 22512 I PERFCHECK: section: M-C. Checks: the tabs keep their place; wallet and carousel swipes do not take each others gesture
+   12-25 14:41:24.955  2004  2957 I ActivityManager: Killing 20893:org.chyavorec.app.dev/u0a88 (adj 700): stop org.chyavorec.app.dev
+   12-25 14:43:02.474 23487 23487 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 14:43:06.979 23499 23499 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

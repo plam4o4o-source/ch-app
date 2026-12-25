@@ -1,0 +1,10 @@
+name,frames,ui32,ui80,uimax,tot32,tot80,totmax
+my-open-new,0,0,0,0.0,0,0,0.0
+my-scroll-new,0,0,0,0.0,0,0,0.0
+my-wallet-new,0,0,0,0.0,0,0,0.0
+my-carousel-new,0,0,0,0.0,0,0,0.0
+my-refresh-new,18,16,15,313.7,18,17,502.3
+my-open-base,0,0,0,0.0,0,0,0.0
+my-scroll-base,0,0,0,0.0,0,0,0.0
+my-wallet-base,0,0,0,0.0,0,0,0.0
+my-refresh-base,19,17,17,784.4,19,19,1053.6

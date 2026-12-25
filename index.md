@@ -1,5 +1,7 @@
 # Emulator results
 
+Smoothness 1.2.62 (49f433c1) vs 1.2.60 on a weak emulator (API 28 / 36, 2 cores): „Моето“, cards, catalogue, cold start, memory: [v162perf/index.md](v162perf/index.md)
+
 1.2.61 (2d576661): new-article notifications every ~2 h by day, quiet at night, site messages (fake site inside the devDebug app): [v161check/index.md](v161check/index.md)
 
 Wave 40 (a3433eed): greeting cards and the 8:00 holiday / name-day notice on API 26, 35, 36 — notice times, Doze, restart, taps, editor, settings, owner screenshots: [v160check/index.md](v160check/index.md)

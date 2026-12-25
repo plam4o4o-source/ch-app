@@ -1,0 +1,68 @@
+app pids seen: ['8156', '9065', '9256', '9814', '10992']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=36 total=165
+   12-25 14:15:12.393  8156  8156 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-25 14:17:25.699  9065  9065 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 14:18:13.559  9256  9256 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-25 14:22:28.713 10992 10992 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-25 14:33:40.488 10992 10992 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 111
+   davey events=111 max=1012ms median=751ms
+   12-25 14:15:12.687  8156  8210 I HWUI    : Davey! duration=719ms; Flags=0, FrameTimelineVsyncId=59736, IntendedVsync=532279465540, Vsync=532812798852, InputEventId=0, HandleInputStart=532830732856, AnimationStart=532830734398, PerformTraver
+   12-25 14:15:13.247  8156  8210 I HWUI    : Davey! duration=806ms; Flags=0, FrameTimelineVsyncId=59793, IntendedVsync=532862798850, Vsync=532929465514, InputEventId=0, HandleInputStart=532939330274, AnimationStart=532939330374, PerformTraver
+   12-25 14:15:13.589  8156  8210 I HWUI    : Davey! duration=850ms; Flags=0, FrameTimelineVsyncId=59822, IntendedVsync=532946132180, Vsync=533112798840, InputEventId=0, HandleInputStart=533125486623, AnimationStart=533125487334, PerformTraver
+   12-25 14:15:13.976  8156  8210 I HWUI    : Davey! duration=959ms; Flags=0, FrameTimelineVsyncId=59861, IntendedVsync=533129465506, Vsync=533396132162, InputEventId=0, HandleInputStart=533400963828, AnimationStart=533400964950, PerformTraver
+   12-25 14:15:14.250  8156  8210 I HWUI    : Davey! duration=898ms; Flags=0, FrameTimelineVsyncId=59899, IntendedVsync=533412798828, Vsync=533729465482, InputEventId=0, HandleInputStart=533736101869, AnimationStart=533736103031, PerformTraver
+   12-25 14:15:14.382  8156  8210 I HWUI    : Davey! duration=728ms; Flags=0, FrameTimelineVsyncId=59931, IntendedVsync=533746132148, Vsync=534112798800, InputEventId=0, HandleInputStart=534116288051, AnimationStart=534116288902, PerformTraver
+   12-25 14:17:25.519  9065  9107 I HWUI    : Davey! duration=955ms; Flags=0, FrameTimelineVsyncId=71141, IntendedVsync=664979460232, Vsync=665162793558, InputEventId=0, HandleInputStart=665170384233, AnimationStart=665170384874, PerformTraver
+   12-25 14:17:25.712  9065  9074 I HWUI    : Davey! duration=716ms; Flags=0, FrameTimelineVsyncId=71212, IntendedVsync=665179460224, Vsync=665562793542, InputEventId=0, HandleInputStart=665577230390, AnimationStart=665577231511, PerformTraver
+   12-25 14:17:52.606  9256  9266 I HWUI    : Davey! duration=856ms; Flags=0, FrameTimelineVsyncId=74886, IntendedVsync=692129459146, Vsync=692512792464, InputEventId=0, HandleInputStart=692517244063, AnimationStart=692517244955, PerformTraver
+   12-25 14:18:06.774  9256  9265 I HWUI    : Davey! duration=775ms; Flags=0, FrameTimelineVsyncId=76901, IntendedVsync=706279458580, Vsync=706679458564, InputEventId=0, HandleInputStart=706689503665, AnimationStart=706689504376, PerformTraver
+   12-25 14:18:13.614  9256  9266 I HWUI    : Davey! duration=894ms; Flags=0, FrameTimelineVsyncId=77747, IntendedVsync=713046124976, Vsync=713229458302, InputEventId=0, HandleInputStart=713240791055, AnimationStart=713240791666, PerformTraver
+   12-25 14:18:14.087  9256  9266 I HWUI    : Davey! duration=794ms; Flags=0, FrameTimelineVsyncId=77791, IntendedVsync=713412791628, Vsync=713979458272, InputEventId=0, HandleInputStart=713994322196, AnimationStart=713994322667, PerformTraver
+== NativeLink: 5
+   12-25 14:15:22.712  8156  8265 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:17:25.085  9065  9116 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:17:52.241  9256  9301 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:19:28.266  9814  9854 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:22:28.902 10992 11041 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 14:07:43.659  4202  4202 I PERFCHECK: w30c
+   12-25 14:08:33.431  5083  5083 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:10:50.043  6387  6387 I PERFCHECK: section: M-w42c_36x-new. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:15:36.692  8335  8335 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:17:49.416  9244  9244 I PERFCHECK: section: M-w42c_36x-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:19:58.931 10035 10035 I PERFCHECK: section: C. Cards: the reader card full screen, the member card open, tilt sheen, flip to QR — 3 rounds
+   12-25 14:20:56.160 10515 10515 I PERFCHECK: w42 card-open new r1
+   12-25 14:21:50.690 10825 10825 I PERFCHECK: w42 member-open new r1
+   12-25 14:22:01.727 10893 10893 I PERFCHECK: w42 member-tilt new r1
+   12-25 14:23:22.974 11407 11407 I PERFCHECK: w42 card-open base r1
+   12-25 14:24:05.957 11640 11640 I PERFCHECK: w42 member-open base r1
+   12-25 14:24:16.897 11693 11693 I PERFCHECK: w42 member-tilt base r1
+   12-25 14:25:20.571 12034 12034 I PERFCHECK: w42 card-open new r2
+   12-25 14:26:02.276 12248 12248 I PERFCHECK: w42 member-open new r2
+   12-25 14:26:10.753 12287 12287 I PERFCHECK: w42 member-tilt new r2
+   12-25 14:27:14.353 12616 12616 I PERFCHECK: w42 card-open base r2
+   12-25 14:27:56.956 12858 12858 I PERFCHECK: w42 member-open base r2
+   12-25 14:28:05.974 12897 12897 I PERFCHECK: w42 member-tilt base r2
+   12-25 14:29:08.522 13203 13203 I PERFCHECK: w42 card-open new r3
+   12-25 14:29:50.670 13411 13411 I PERFCHECK: w42 member-open new r3
+   12-25 14:29:59.632 13482 13482 I PERFCHECK: w42 member-tilt new r3
+   12-25 14:31:00.776 13791 13791 I PERFCHECK: w42 card-open base r3
+   12-25 14:31:45.607 13995 13995 I PERFCHECK: w42 member-open base r3
+   12-25 14:31:53.281 14041 14041 I PERFCHECK: w42 member-tilt base r3
+   12-25 14:32:09.686 14085 14085 I PERFCHECK: w42 member-flip base r3
+   12-25 14:32:18.865 14132 14132 I PERFCHECK: section: C-T. Once more with a trace
+   12-25 14:33:03.800 14406 14406 I PERFCHECK: w42 card-open new rt
+   12-25 14:33:51.606 14633 14633 I PERFCHECK: w42 member-open new rt
+   12-25 14:34:02.500 14694 14694 I PERFCHECK: w42 member-tilt new rt
+   12-25 14:34:22.592 14754 14754 I PERFCHECK: w42 member-flip new rt
+   12-25 14:35:18.787 15088 15088 I PERFCHECK: w42 card-open base rt
+   12-25 14:36:06.371 15304 15304 I PERFCHECK: w42 member-open base rt
+   12-25 14:36:17.175 15381 15381 I PERFCHECK: w42 member-tilt base rt
+   12-25 14:36:36.841 15440 15440 I PERFCHECK: w42 member-flip base rt
+   12-25 14:36:47.690 15492 15492 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 14:36:51.229 15507 15507 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

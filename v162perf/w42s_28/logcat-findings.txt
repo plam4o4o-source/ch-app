@@ -1,0 +1,35 @@
+app pids seen: ['9385', '10562', '10732', '11293', '11646', '11714', '11915', '11982', '12181', '12258']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=38 total=133
+   12-25 14:18:24.783 11646 11646 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 14:18:32.391 11714 11714 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-25 14:18:54.302 11915 11915 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-25 14:19:31.538 12258 12258 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 3
+   davey events=3 max=845ms median=710ms
+   12-25 14:16:03.422 10562 10587 I OpenGLRenderer: Davey! duration=700ms; Flags=1, IntendedVsync=581218561661, Vsync=581501894983, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=581512196720, AnimationStart=5815122
+   12-25 14:17:36.386 11293 11318 I OpenGLRenderer: Davey! duration=710ms; Flags=1, IntendedVsync=674171314550, Vsync=674554647868, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=674559579860, AnimationStart=6745596
+   12-25 14:18:55.221 11915 11939 I OpenGLRenderer: Davey! duration=845ms; Flags=1, IntendedVsync=752824728552, Vsync=753308061866, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=753311424690, AnimationStart=7533114
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 14:08:19.174  5424  5424 I PERFCHECK: w30c
+   12-25 14:09:04.806  6787  6787 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:10:50.072  7761  7761 I PERFCHECK: section: M-w42s_28-new. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:14:21.768  9560  9560 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:16:01.014  1898  2664 I ActivityManager: Killing 9385:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:16:22.943 10714 10714 I PERFCHECK: section: M-w42s_28-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:16:22.958  1898  4034 I ActivityManager: Killing 10562:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:17:34.156  1898  2665 I ActivityManager: Killing 10732:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:18:00.425  1898  2516 I ActivityManager: Killing 11293:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:18:08.257 11495 11495 I PERFCHECK: section: S. Cold start: 6 per build, alternating am start -W TotalTime
+   12-25 14:18:29.566  1898  2654 I ActivityManager: Killing 11646:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:18:51.741  1898  3945 I ActivityManager: Killing 11714:org.chyavorec.app.devb/u0a89 (adj 700): stop org.chyavorec.app.devb
+   12-25 14:18:59.372  1898  3945 I ActivityManager: Killing 11915:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:19:21.226  1898  3091 I ActivityManager: Killing 11982:org.chyavorec.app.devb/u0a89 (adj 700): stop org.chyavorec.app.devb
+   12-25 14:19:28.577  1898  2648 I ActivityManager: Killing 12181:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:19:35.834 12313 12313 I PERFCHECK: section: S-M. Memory after five minutes of use each build
+   12-25 14:31:13.049 17788 17788 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 14:31:16.186 17800 17800 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,0 +1,9 @@
+name,frames,ui32,ui80,uimax,tot32,tot80,totmax
+card-open-new,0,0,0,0.0,0,0,0.0
+member-open-new,0,0,0,0.0,0,0,0.0
+member-tilt-new,0,0,0,0.0,0,0,0.0
+member-flip-new,0,0,0,0.0,0,0,0.0
+card-open-base,7,6,6,362.4,6,6,653.4
+member-open-base,7,6,6,406.9,6,6,644.5
+member-tilt-base,39,25,21,224.0,37,37,285.1
+member-flip-base,9,7,7,410.7,8,8,535.7

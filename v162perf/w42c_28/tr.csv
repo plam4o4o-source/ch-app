@@ -1,0 +1,9 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+card-open-new,0,0,0,0.0,,
+member-open-new,0,0,0,0.0,,
+member-tilt-new,0,0,0,0.0,,
+member-flip-new,0,0,0,0.0,,
+card-open-base,13,5,4,361.0, > traversal 340 > draw 325,monitor contention with owner DefaultDispatcher-worker-2 (12 24
+member-open-base,13,5,4,378.6, > traversal 377 > draw 377 > Record View#draw() 6 > AndroidOwner:measureAndLayout 6,AndroidOwner:onTouch 3
+member-tilt-base,39,27,24,244.8, > traversal 245 > draw 218,
+member-flip-base,9,7,7,252.3, > traversal 252 > draw 252 > Record View#draw() 4 > AndroidOwner:measureAndLayout 3,AndroidOwner:onTouch 0

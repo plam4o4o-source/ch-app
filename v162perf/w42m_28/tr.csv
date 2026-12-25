@@ -1,0 +1,10 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+my-open-new,0,0,0,0.0,,
+my-scroll-new,0,0,0,0.0,,
+my-wallet-new,0,0,0,0.0,,
+my-carousel-new,0,0,0,0.0,,
+my-refresh-new,31,27,17,130.6, > traversal 130 > draw 130,OnPositionedDispatch 1
+my-open-base,0,0,0,0.0,,
+my-scroll-base,0,0,0,0.0,,
+my-wallet-base,0,0,0,0.0,,
+my-refresh-base,31,24,15,142.9, > traversal 138 > draw 138,AndroidOwner:onTouch 1

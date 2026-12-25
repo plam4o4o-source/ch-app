@@ -1,0 +1,72 @@
+app pids seen: ['9344', '10226', '10402', '10995', '12157', '12405']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 9
+   skipped-frames events=9 max=46 total=320
+   12-25 14:16:40.309 10226 10226 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-25 14:17:03.788 10402 10402 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-25 14:17:04.415 10402 10402 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-25 14:18:18.007 10402 10402 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-25 14:18:22.154 10995 10995 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   12-25 14:18:23.147 10995 10995 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-25 14:21:54.296 12405 12405 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-25 14:21:54.837 12405 12405 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 14:30:00.755 12405 12405 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 30
+   davey events=30 max=1152ms median=776ms
+   12-25 14:14:47.578  9344  9369 I OpenGLRenderer: Davey! duration=778ms; Flags=1, IntendedVsync=509708953552, Vsync=510158953534, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=510172776900, AnimationStart=5101728
+   12-25 14:16:40.158 10226 10251 I OpenGLRenderer: Davey! duration=1011ms; Flags=1, IntendedVsync=622117108778, Vsync=622433775432, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=622439115920, AnimationStart=622439
+   12-25 14:16:40.599 10226 10251 I OpenGLRenderer: Davey! duration=1028ms; Flags=0, IntendedVsync=622542108956, Vsync=623275442260, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=623281216400, AnimationStart=623281
+   12-25 14:17:04.319 10402 10428 I OpenGLRenderer: Davey! duration=1152ms; Flags=1, IntendedVsync=646136380117, Vsync=646753046759, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=646760341520, AnimationStart=646760
+   12-25 14:17:04.694 10402 10428 I OpenGLRenderer: Davey! duration=820ms; Flags=0, IntendedVsync=646841178299, Vsync=647374511611, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=647391417460, AnimationStart=6473914
+   12-25 14:18:18.226 10402 10428 I OpenGLRenderer: Davey! duration=795ms; Flags=0, IntendedVsync=720401190193, Vsync=720967856837, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=720979498050, AnimationStart=7209795
+   12-25 14:18:23.049 10995 11022 I OpenGLRenderer: Davey! duration=865ms; Flags=1, IntendedVsync=725152784702, Vsync=725486118022, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=725501280270, AnimationStart=7255013
+   12-25 14:18:23.476 10995 11022 I OpenGLRenderer: Davey! duration=828ms; Flags=0, IntendedVsync=725562208393, Vsync=726112208371, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=726118880670, AnimationStart=7261189
+   12-25 14:21:24.818 12157 12184 I OpenGLRenderer: Davey! duration=727ms; Flags=1, IntendedVsync=907056195650, Vsync=907439528968, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=907443319430, AnimationStart=9074433
+   12-25 14:21:55.248 12405 12434 I OpenGLRenderer: Davey! duration=934ms; Flags=1, IntendedVsync=937283613532, Vsync=937800280178, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=937808878010, AnimationStart=9378089
+   12-25 14:22:56.053 12405 12434 I OpenGLRenderer: Davey! duration=784ms; Flags=0, IntendedVsync=998221653640, Vsync=998688320288, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=998691399540, AnimationStart=9986914
+   12-25 14:23:16.052 12405 12434 I OpenGLRenderer: Davey! duration=847ms; Flags=0, IntendedVsync=1018155846975, Vsync=1018572513625, OldestInputEvent=1018157000000, NewestInputEvent=1018157000000, HandleInputStart=1018580566310, AnimationStar
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 14:08:36.019  5448  5448 I PERFCHECK: w30c
+   12-25 14:09:26.552  6776  6776 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:11:19.127  7754  7754 I PERFCHECK: section: M-w42c_28-new. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:15:08.258  9509  9509 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:16:37.074  1895  4624 I ActivityManager: Killing 9344:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:17:01.258 10382 10382 I PERFCHECK: section: M-w42c_28-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:17:01.278  1895  2739 I ActivityManager: Killing 10226:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:18:19.683  1895  1906 I ActivityManager: Killing 10402:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:18:52.106  1895  4624 I ActivityManager: Killing 10995:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:19:03.192 11213 11213 I PERFCHECK: section: C. Cards: the reader card full screen, the member card open, tilt sheen, flip to QR — 3 rounds
+   12-25 14:19:57.869 11643 11643 I PERFCHECK: w42 card-open new r1
+   12-25 14:20:57.246 12028 12028 I PERFCHECK: w42 member-open new r1
+   12-25 14:21:04.656 12078 12078 I PERFCHECK: w42 member-tilt new r1
+   12-25 14:21:52.214  1895  2845 I ActivityManager: Killing 12157:org.chyavorec.app.devb/u0a89 (adj 0): stop org.chyavorec.app.devb
+   12-25 14:22:41.059 12762 12762 I PERFCHECK: w42 card-open base r1
+   12-25 14:23:20.072 13037 13037 I PERFCHECK: w42 member-open base r1
+   12-25 14:23:27.341 13097 13097 I PERFCHECK: w42 member-tilt base r1
+   12-25 14:23:42.896 13139 13139 I PERFCHECK: w42 member-flip base r1
+   12-25 14:24:32.416 13543 13543 I PERFCHECK: w42 card-open new r2
+   12-25 14:25:10.933 13792 13792 I PERFCHECK: w42 member-open new r2
+   12-25 14:25:17.977 13851 13851 I PERFCHECK: w42 member-tilt new r2
+   12-25 14:26:21.197 14260 14260 I PERFCHECK: w42 card-open base r2
+   12-25 14:27:00.919 14519 14519 I PERFCHECK: w42 member-open base r2
+   12-25 14:27:07.955 14559 14559 I PERFCHECK: w42 member-tilt base r2
+   12-25 14:28:03.697 14929 14929 I PERFCHECK: w42 card-open new r3
+   12-25 14:28:43.313 15183 15183 I PERFCHECK: w42 member-open new r3
+   12-25 14:28:50.395 15223 15223 I PERFCHECK: w42 member-tilt new r3
+   12-25 14:29:46.207 15590 15590 I PERFCHECK: w42 card-open base r3
+   12-25 14:30:25.501 15849 15849 I PERFCHECK: w42 member-open base r3
+   12-25 14:30:32.631 15889 15889 I PERFCHECK: w42 member-tilt base r3
+   12-25 14:30:49.046 15939 15939 I PERFCHECK: section: C-T. Once more with a trace
+   12-25 14:31:29.352 16278 16278 I PERFCHECK: w42 card-open new rt
+   12-25 14:32:11.049 16547 16547 I PERFCHECK: w42 member-open new rt
+   12-25 14:32:20.321 16607 16607 I PERFCHECK: w42 member-tilt new rt
+   12-25 14:32:37.931 16655 16655 I PERFCHECK: w42 member-flip new rt
+   12-25 14:33:28.561 17050 17050 I PERFCHECK: w42 card-open base rt
+   12-25 14:34:10.059 17324 17324 I PERFCHECK: w42 member-open base rt
+   12-25 14:34:19.444 17384 17384 I PERFCHECK: w42 member-tilt base rt
+   12-25 14:34:36.984 17432 17432 I PERFCHECK: w42 member-flip base rt
+   12-25 14:34:46.727 17499 17499 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 14:34:50.356 17511 17511 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

@@ -1,0 +1,92 @@
+app pids seen: ['4546', '6327', '6515', '7564', '7977', '10078', '11239', '14048', '16324', '18671', '20828']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 41
+   skipped-frames events=41 max=161 total=2070
+   12-25 14:08:43.463  4546  4546 I Choreographer: Skipped 45 frames!  The application may be doing too much work on its main thread.
+   12-25 14:08:47.080  4546  4546 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   12-25 14:08:48.026  4546  4546 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-25 14:08:49.286  4546  4546 I Choreographer: Skipped 75 frames!  The application may be doing too much work on its main thread.
+   12-25 14:08:50.691  4546  4546 I Choreographer: Skipped 63 frames!  The application may be doing too much work on its main thread.
+   12-25 14:08:56.883  4546  4546 I Choreographer: Skipped 79 frames!  The application may be doing too much work on its main thread.
+   12-25 14:08:59.064  4546  4546 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-25 14:09:37.639  4546  4546 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-25 14:11:20.888  6327  6327 I Choreographer: Skipped 161 frames!  The application may be doing too much work on its main thread.
+   12-25 14:11:22.368  6327  6327 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-25 14:11:22.882  6327  6327 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-25 14:12:00.026  6515  6515 I Choreographer: Skipped 106 frames!  The application may be doing too much work on its main thread.
+== Davey: 320
+   davey events=320 max=1963ms median=790ms
+   12-25 14:08:47.218  4546  4558 I HWUI    : Davey! duration=1068ms; Flags=0, FrameTimelineVsyncId=8752, IntendedVsync=124633864528, Vsync=124633864528, InputEventId=0, HandleInputStart=124643675017, AnimationStart=124643675666, PerformTraver
+   12-25 14:08:47.646  4546  4554 I HWUI    : Davey! duration=942ms; Flags=0, FrameTimelineVsyncId=8760, IntendedVsync=124650531194, Vsync=124800531188, InputEventId=0, HandleInputStart=124816454151, AnimationStart=124816454998, PerformTravers
+   12-25 14:08:48.665  4546  4555 I HWUI    : Davey! duration=1933ms; Flags=0, FrameTimelineVsyncId=8798, IntendedVsync=124817197854, Vsync=125583864490, InputEventId=0, HandleInputStart=125585770600, AnimationStart=125585771184, PerformTraver
+   12-25 14:08:49.319  4546  4612 I HWUI    : Davey! duration=1630ms; Flags=0, FrameTimelineVsyncId=8847, IntendedVsync=125600531156, Vsync=125983864474, InputEventId=0, HandleInputStart=125991558906, AnimationStart=125991559637, PerformTraver
+   12-25 14:08:49.408  4546  4612 I HWUI    : Davey! duration=798ms; Flags=0, FrameTimelineVsyncId=8863, IntendedVsync=126000531140, Vsync=126517197786, InputEventId=0, HandleInputStart=126531856481, AnimationStart=126531857071, PerformTravers
+   12-25 14:08:49.504  4546  4555 I HWUI    : Davey! duration=1474ms; Flags=0, FrameTimelineVsyncId=8908, IntendedVsync=126533864452, Vsync=127783864402, InputEventId=0, HandleInputStart=127825380179, AnimationStart=127825381107, PerformTraver
+   12-25 14:08:50.834  4546  4555 I HWUI    : Davey! duration=1286ms; Flags=0, FrameTimelineVsyncId=9012, IntendedVsync=127917197730, Vsync=127983864394, InputEventId=0, HandleInputStart=127996460300, AnimationStart=127996460761, PerformTraver
+   12-25 14:08:51.277  4546  4612 I HWUI    : Davey! duration=1400ms; Flags=0, FrameTimelineVsyncId=9039, IntendedVsync=128133864388, Vsync=129183864346, InputEventId=0, HandleInputStart=129199605479, AnimationStart=129199606067, PerformTraver
+   12-25 14:08:57.270  4546  4558 I HWUI    : Davey! duration=1350ms; Flags=0, FrameTimelineVsyncId=9402, IntendedVsync=134033864152, Vsync=134050530818, InputEventId=0, HandleInputStart=134055242763, AnimationStart=134055243154, PerformTraver
+   12-25 14:08:57.418  4546  4558 I HWUI    : Davey! duration=1598ms; Flags=0, FrameTimelineVsyncId=9410, IntendedVsync=134067197484, Vsync=135383864098, InputEventId=0, HandleInputStart=135389619053, AnimationStart=135389619746, PerformTraver
+   12-25 14:08:59.188  4546  4555 I HWUI    : Davey! duration=1414ms; Flags=0, FrameTimelineVsyncId=9636, IntendedVsync=136017197406, Vsync=136500530720, InputEventId=0, HandleInputStart=136511760877, AnimationStart=136511761432, PerformTraver
+   12-25 14:08:59.474  4546  4555 I HWUI    : Davey! duration=946ms; Flags=0, FrameTimelineVsyncId=9686, IntendedVsync=136867197372, Vsync=137567197344, InputEventId=0, HandleInputStart=137571140574, AnimationStart=137571141204, PerformTravers
+== NativeLink: 11
+   12-25 14:08:58.558  4546  4854 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:11:22.789  6327  6376 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:12:02.457  6515  6587 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:14:57.614  7564  7617 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:16:07.526  7977  8023 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:22:09.882 10078 10130 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:25:14.354 11239 11294 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:33:02.947 14048 14097 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:39:36.251 16324 16367 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:46:25.347 18671 18716 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-25 14:53:04.513 20828 20875 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 14:08:26.298  4122  4122 I PERFCHECK: w30c
+   12-25 14:09:22.236  5090  5090 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:11:56.086  6503  6503 I PERFCHECK: section: M-w42m_36x-new. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:17:13.933  8372  8372 I PERFCHECK: section: W. First launch and warm-up
+   12-25 14:19:32.082  9208  9208 I PERFCHECK: section: M-w42m_36x-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 14:21:58.821 10040 10040 I PERFCHECK: section: M. „Моето“: open, scroll the page, wallet, tabs, cover carousel, pull to refresh 3 rounds, alternating
+   12-25 14:22:48.971 10400 10400 I PERFCHECK: w42 my-open new r1
+   12-25 14:23:13.689 10575 10575 I PERFCHECK: w42 my-scroll new r1
+   12-25 14:23:54.892 10806 10806 I PERFCHECK: w42 my-wallet new r1
+   12-25 14:25:51.597 11509 11509 I PERFCHECK: w42 my-tabs new r1
+   12-25 14:27:08.519 11993 11993 I PERFCHECK: w42 my-refresh new r1
+   12-25 14:27:37.685 12153 12153 I PERFCHECK: w42 my-open base r1
+   12-25 14:28:02.763 12316 12316 I PERFCHECK: w42 my-scroll base r1
+   12-25 14:28:42.569 12578 12578 I PERFCHECK: w42 my-wallet base r1
+   12-25 14:29:28.819 12908 12908 I PERFCHECK: w42 my-refresh base r1
+   12-25 14:29:58.322 13065 13065 I PERFCHECK: w42 my-open new r2
+   12-25 14:30:24.382 13213 13213 I PERFCHECK: w42 my-scroll new r2
+   12-25 14:31:06.761 13434 13434 I PERFCHECK: w42 my-wallet new r2
+   12-25 14:31:46.969 13667 13667 I PERFCHECK: w42 my-carousel new r2
+   12-25 14:33:33.951 14318 14318 I PERFCHECK: w42 my-refresh new r2
+   12-25 14:34:03.580 14480 14480 I PERFCHECK: w42 my-open base r2
+   12-25 14:34:28.038 14627 14627 I PERFCHECK: w42 my-scroll base r2
+   12-25 14:35:10.664 14850 14850 I PERFCHECK: w42 my-wallet base r2
+   12-25 14:35:57.573 15137 15137 I PERFCHECK: w42 my-refresh base r2
+   12-25 14:36:29.118 15314 15314 I PERFCHECK: w42 my-open new r3
+   12-25 14:36:55.069 15461 15461 I PERFCHECK: w42 my-scroll new r3
+   12-25 14:37:37.512 15681 15681 I PERFCHECK: w42 my-wallet new r3
+   12-25 14:38:20.029 15923 15923 I PERFCHECK: w42 my-carousel new r3
+   12-25 14:40:10.786 16591 16591 I PERFCHECK: w42 my-refresh new r3
+   12-25 14:40:40.157 16747 16747 I PERFCHECK: w42 my-open base r3
+   12-25 14:41:04.723 16911 16911 I PERFCHECK: w42 my-scroll base r3
+   12-25 14:41:45.109 17135 17135 I PERFCHECK: w42 my-wallet base r3
+   12-25 14:42:32.556 17425 17425 I PERFCHECK: w42 my-refresh base r3
+   12-25 14:42:37.936 17440 17440 I PERFCHECK: section: M-T. 1.2.62 and 1.2.60 once more with a trace
+   12-25 14:43:06.049 17615 17615 I PERFCHECK: w42 my-open new rt
+   12-25 14:43:36.252 17791 17791 I PERFCHECK: w42 my-scroll new rt
+   12-25 14:44:21.891 18027 18027 I PERFCHECK: w42 my-wallet new rt
+   12-25 14:45:07.094 18281 18281 I PERFCHECK: w42 my-carousel new rt
+   12-25 14:46:58.762 18954 18954 I PERFCHECK: w42 my-refresh new rt
+   12-25 14:47:31.781 19126 19126 I PERFCHECK: w42 my-open base rt
+   12-25 14:47:59.414 19290 19290 I PERFCHECK: w42 my-scroll base rt
+   12-25 14:48:45.014 19535 19535 I PERFCHECK: w42 my-wallet base rt
+   12-25 14:49:36.680 19828 19828 I PERFCHECK: w42 my-refresh base rt
+   12-25 14:49:43.826 19853 19853 I PERFCHECK: section: M-I. Idle: „Моето“ wavy due line, cards without input
+   12-25 14:50:56.583 20141 20141 I PERFCHECK: section: M-C. Checks: the tabs keep their place; wallet and carousel swipes do not take each others gesture
+   12-25 14:53:47.893 21078 21078 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 14:53:54.855 21092 21092 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

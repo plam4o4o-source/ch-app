@@ -1,0 +1,5 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+cat-fling-new,1,0,0,1.4, > commit 1 > trimMemory: 40 1,unnamed main-thread burst 1
+cat-shelf-new,1,0,0,0.1,,unnamed main-thread burst 0
+cat-fling-base,94,0,0,4.4, > Choreographer#doFrame - resynced to 113183 in 4 > animation 4 > AndroidOwner:measureAndLayout 1,compose:lazy:prefetch:compose 6 > Compose:recompose 6
+cat-shelf-base,118,0,0,4.5, > Choreographer#doFrame - resynced to 114156 in 4 > traversal 3 > draw-VRI[MainActivity] 3 > Record View#draw() 3 > AndroidOwner:draw 3,unnamed main-thread burst 2
