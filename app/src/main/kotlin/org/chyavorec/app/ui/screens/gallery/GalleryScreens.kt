@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui.screens.gallery
 
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.LargeTitleTopBar
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
@@ -52,7 +53,6 @@ import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import org.chyavorec.app.ui.components.LeafRefreshBox
@@ -759,8 +759,9 @@ private fun PhotoLoadError(missing: Boolean, onRetry: () -> Unit, modifier: Modi
             textAlign = TextAlign.Center, modifier = Modifier.padding(top = 12.dp),
         )
         if (!missing) {
-            OutlinedButton(
-                onClick = onRetry, modifier = Modifier.padding(top = 16.dp),
+            AppOutlinedButton(
+                onClick = onRetry,
+                modifier = Modifier.padding(top = 16.dp),
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White),
             ) { Text(stringResource(R.string.action_retry)) }
         }

@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -33,10 +32,8 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -73,9 +70,12 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.InlineNotice
@@ -201,10 +201,11 @@ internal fun VerifierLoginForm(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).semantics { liveRegion = LiveRegionMode.Assertive },
             )
         }
-        Button(
+        AppButton(
             onClick = onSubmit,
             enabled = !ui.submitting && !locked && code.text.isNotBlank(),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            modifier = Modifier.fillMaxWidth(),
+            prominent = true,
         ) {
             if (ui.submitting) ChLoadingIndicator(Modifier.size(28.dp)) else Text(stringResource(R.string.action_login))
         }
@@ -257,18 +258,17 @@ internal fun VerifierBody(ui: VerifierUi, onScan: () -> Unit, onLogout: () -> Un
             )
         }
         if (ui.scanner == ScannerState.UNAVAILABLE) InlineNotice(Icons.Outlined.Info, stringResource(R.string.verify_scanner_unavailable), announce = true)
-        Button(
+        AppButton(
             onClick = onScan,
             enabled = !ui.checking && ui.scanner != ScannerState.OPEN,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+            modifier = Modifier.fillMaxWidth(),
+            prominent = true,
         ) {
-            Icon(Icons.Outlined.QrCodeScanner, null)
-            Spacer(Modifier.width(8.dp))
+            ButtonIcon(Icons.Outlined.QrCodeScanner)
             Text(stringResource(if (ui.result != null) R.string.verify_scan_next else R.string.verify_scan))
         }
-        OutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.Logout, null)
-            Spacer(Modifier.width(8.dp))
+        AppOutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth()) {
+            ButtonIcon(Icons.AutoMirrored.Outlined.Logout)
             Text(stringResource(R.string.verify_logout))
         }
         PageEndMark()

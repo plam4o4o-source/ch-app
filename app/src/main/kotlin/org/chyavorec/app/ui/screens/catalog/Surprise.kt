@@ -33,12 +33,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Casino
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,7 +54,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.AppTonalButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.rememberAppHaptics
 import androidx.compose.ui.input.pointer.pointerInput
@@ -434,17 +434,16 @@ private fun SurpriseDetails(book: CatalogBook, onOpen: () -> Unit, onAgain: () -
         }
         Spacer(Modifier.height(20.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally), modifier = Modifier.fillMaxWidth()) {
-            OutlinedButton(
+            AppOutlinedButton(
                 onClick = onAgain,
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Brand.GoldLight),
                 border = androidx.compose.foundation.BorderStroke(1.dp, Brand.Gold.copy(alpha = 0.7f)),
                 modifier = Modifier.weight(1f, fill = false),
             ) {
-                Icon(Icons.Outlined.Casino, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
+                ButtonIcon(Icons.Outlined.Casino)
                 Text(stringResource(R.string.surprise_again), maxLines = 1)
             }
-            Button(
+            AppButton(
                 onClick = onOpen,
                 colors = ButtonDefaults.buttonColors(containerColor = Brand.Gold, contentColor = Brand.Ink),
                 modifier = Modifier.weight(1f, fill = false),
@@ -469,16 +468,13 @@ fun SurpriseButton(onClick: () -> Unit, labelled: Boolean = false) {
         AppIconButton(Icons.Outlined.Casino, text, onClick = onClick)
         return
     }
-    val c = MaterialTheme.colorScheme
-    FilledTonalButton(
+    AppTonalButton(
         onClick = onClick,
-        colors = ButtonDefaults.filledTonalButtonColors(containerColor = c.primaryContainer, contentColor = c.onPrimaryContainer),
         contentPadding = PaddingValues(start = 12.dp, end = 16.dp),
         // Същото описание като на иконката (TalkBack го казва веднъж; намира се по него и в тестовете).
         modifier = Modifier.padding(end = 8.dp).semantics { contentDescription = text },
     ) {
-        Icon(Icons.Outlined.Casino, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+        ButtonIcon(Icons.Outlined.Casino)
         Text(text, maxLines = 1)
     }
 }

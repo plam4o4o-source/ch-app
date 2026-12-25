@@ -1,5 +1,8 @@
 package org.chyavorec.app.ui.screens.my
 
+import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.StitchSpec
 import android.content.Context
 import androidx.compose.animation.core.Spring
@@ -26,11 +29,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -216,9 +217,8 @@ fun DiaryPanel(
                 DiaryNote(entry.note, actions.note)
                 // При едър шрифт бутоните се пренасят на нов ред, а не се смачкват.
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.Center, itemVerticalAlignment = Alignment.CenterVertically) {
-                    OutlinedButton(onClick = { onRecommend(entry) }, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Icon(Icons.Outlined.Share, null, Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
+                    AppOutlinedButton(onClick = { onRecommend(entry) }) {
+                        ButtonIcon(Icons.Outlined.Share)
                         Text(stringResource(R.string.diary_recommend))
                     }
                     TextButton(onClick = actions.remove) { Text(stringResource(R.string.diary_remove)) }
@@ -322,7 +322,7 @@ fun RecommendSheet(entry: ReadingDiaryEntity, onDismiss: () -> Unit, onShare: (i
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Button(onClick = { onShare(includeNote && entry.note.isNotBlank()) }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp).heightIn(min = 48.dp)) {
+            AppButton(onClick = { onShare(includeNote && entry.note.isNotBlank()) }, modifier = Modifier.fillMaxWidth().padding(top = 16.dp), prominent = true) {
                 Text(stringResource(R.string.share_as_image))
             }
         }

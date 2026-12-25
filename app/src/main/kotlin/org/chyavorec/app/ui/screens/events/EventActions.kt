@@ -33,6 +33,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
@@ -58,9 +60,8 @@ internal fun EventActions(
 ) {
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         if (showCalendar) {
-            Button(onClick = onCalendar, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                Icon(Icons.Outlined.CalendarMonth, null)
-                Spacer(Modifier.width(8.dp))
+            AppButton(onClick = onCalendar, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                ButtonIcon(Icons.Outlined.CalendarMonth)
                 Text(stringResource(R.string.event_add_calendar))
             }
         }

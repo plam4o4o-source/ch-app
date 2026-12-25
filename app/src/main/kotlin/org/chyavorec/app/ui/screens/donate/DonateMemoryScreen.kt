@@ -40,7 +40,6 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -86,9 +85,12 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppLottie
+import org.chyavorec.app.ui.components.AppTonalButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.components.BackTopBar
@@ -254,12 +256,13 @@ fun DonateMemoryContent(
             Spacer(Modifier.height(12.dp))
             Consent(state.consent) { state.consent = it }
 
-            Button(
-                onClick = onSend, enabled = state.canSend,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 8.dp).height(52.dp),
+            AppButton(
+                onClick = onSend,
+                enabled = state.canSend,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 8.dp),
+                prominent = true,
             ) {
-                Icon(Icons.AutoMirrored.Outlined.Send, null, Modifier.size(20.dp))
-                Spacer(Modifier.width(10.dp))
+                ButtonIcon(Icons.AutoMirrored.Outlined.Send)
                 Text(stringResource(R.string.action_send))
             }
             // Писмото е в приложението за имейл: пликът се запечатва и отлита, с благодарност.
@@ -349,9 +352,8 @@ private fun Photos(state: DonateFormState, onPick: () -> Unit, onRemove: (Donate
     val empty = state.photos.isEmpty() && state.preparing == 0
     if (empty) {
         Text(stringResource(R.string.donate_photos_empty), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        FilledTonalButton(onClick = onPick) {
-            Icon(Icons.Outlined.AddPhotoAlternate, null, Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
+        AppTonalButton(onClick = onPick) {
+            ButtonIcon(Icons.Outlined.AddPhotoAlternate)
             Text(stringResource(R.string.donate_pick))
         }
     } else {

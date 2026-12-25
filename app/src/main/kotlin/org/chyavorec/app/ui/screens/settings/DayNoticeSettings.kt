@@ -3,7 +3,6 @@ package org.chyavorec.app.ui.screens.settings
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -11,7 +10,6 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -36,6 +34,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppListItem
+import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.util.Formatters
@@ -152,7 +151,7 @@ private fun AddPerson(people: List<String>, today: LocalDate, onAdd: (String) ->
             onKeyboardAction = { add() },
             modifier = Modifier.fillMaxWidth(),
         )
-        FilledTonalButton(onClick = ::add, enabled = ready, modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp)) {
+        AppTonalButton(onClick = ::add, enabled = ready, modifier = Modifier.align(Alignment.End)) {
             Text(stringResource(R.string.notice_people_add))
         }
     }

@@ -27,11 +27,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.EmojiEvents
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -54,8 +51,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.BrandedImageFallback
 import org.chyavorec.app.ui.components.ContentStats
 import org.chyavorec.app.ui.components.Emblem
@@ -72,7 +72,6 @@ import org.chyavorec.app.ui.components.StateContent
 import org.chyavorec.app.ui.components.SyncBanner
 import org.chyavorec.app.ui.components.TabletMinSide
 import org.chyavorec.app.ui.components.animateEntrance
-import org.chyavorec.app.ui.components.appTonalButtonColors
 import org.chyavorec.app.ui.components.centredColumn
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
@@ -161,7 +160,7 @@ internal fun AboutStoryContent(
             if (story.isBare) item(key = "bare") {
                 Column(text.padding(top = 20.dp)) {
                     Text(stringResource(R.string.about_story_bare), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    FilledTonalButton(onClick = { openSite(story.aboutUrl) }, colors = appTonalButtonColors(), modifier = Modifier.padding(top = 12.dp)) {
+                    AppTonalButton(onClick = { openSite(story.aboutUrl) }, modifier = Modifier.padding(top = 12.dp)) {
                         Text(stringResource(R.string.action_open_site))
                     }
                 }
@@ -174,7 +173,7 @@ internal fun AboutStoryContent(
                         h.lead?.let { Text(it, style = MaterialTheme.typography.bodyLarge, modifier = text.padding(bottom = 12.dp)) }
                         Moments(h.moments, text)
                         FlowRow2(text.padding(top = 8.dp)) {
-                            FilledTonalButton(onClick = { navigate(Routes.TIMELINE) }, colors = appTonalButtonColors(), modifier = Modifier.heightIn(min = 48.dp)) {
+                            AppTonalButton(onClick = { navigate(Routes.TIMELINE) }) {
                                 Text(stringResource(R.string.about_story_timeline))
                             }
                             TextButton(onClick = { open(h.url, h.title) }, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -444,8 +443,8 @@ private fun JoinCard(story: AboutStory, navigate: (String) -> Unit, openSite: (S
             Text(stringResource(R.string.about_story_join_text), style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 8.dp, bottom = 14.dp))
             FlowRow2(Modifier.fillMaxWidth()) {
-                Button(onClick = { navigate(Routes.JOIN) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.join_title)) }
-                OutlinedButton(onClick = { navigate(Routes.CONTACTS) }, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.contacts_title)) }
+                AppButton(onClick = { navigate(Routes.JOIN) }) { Text(stringResource(R.string.join_title)) }
+                AppOutlinedButton(onClick = { navigate(Routes.CONTACTS) }) { Text(stringResource(R.string.contacts_title)) }
                 TextButton(onClick = { openSite(story.aboutUrl) }, modifier = Modifier.heightIn(min = 48.dp)) {
                     Text(stringResource(R.string.action_open_site))
                 }

@@ -65,9 +65,11 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.BookmarkIcon
+import org.chyavorec.app.ui.components.ButtonMinHeight
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.LocalConfetti
 import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.ProminentButtonMinHeight
 import org.chyavorec.app.ui.components.rememberAppHaptics
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
@@ -124,7 +126,7 @@ private val InnerPressed = 4.dp
 private val ConnectedGap = 3.dp
 
 /** Главното действие е малко по-високо от второстепенните. */
-internal val BookPrimaryMinHeight = 52.dp
+internal val BookPrimaryMinHeight = ProminentButtonMinHeight
 
 /** Мястото на бутон в свързаната група: кои външни ъгли са напълно заоблени. */
 internal data class ConnectedSlot(val start: Boolean, val end: Boolean, val top: Boolean, val bottom: Boolean) {
@@ -237,7 +239,7 @@ internal fun BookWantToReadButton(
         text = stringResource(R.string.want_title),
         color = content,
         modifier = modifier
-            .heightIn(min = if (prominent) BookPrimaryMinHeight else 48.dp)
+            .heightIn(min = if (prominent) BookPrimaryMinHeight else ButtonMinHeight)
             .clip(shape)
             .background(container)
             .selectable(isSaved, interactionSource = interaction, indication = ripple(), role = Role.Checkbox) {

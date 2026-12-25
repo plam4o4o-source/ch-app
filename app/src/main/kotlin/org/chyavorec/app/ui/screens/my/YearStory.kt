@@ -50,7 +50,6 @@ import androidx.compose.material.icons.outlined.ChevronLeft
 import androidx.compose.material.icons.outlined.ChevronRight
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -116,6 +115,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import org.chyavorec.app.data.local.toEntry
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.domain.model.ReadingDiary
 import org.chyavorec.app.R
@@ -328,17 +328,16 @@ internal fun StoryMessage(title: String, text: String?, onClose: () -> Unit, onR
         }
         Spacer(Modifier.height(20.dp))
         if (onRetry != null) {
-            Button(
+            AppButton(
                 onClick = onRetry,
                 colors = ButtonDefaults.buttonColors(containerColor = Brand.Gold, contentColor = Brand.Ink),
-                modifier = Modifier.heightIn(min = 48.dp),
             ) { Text(stringResource(R.string.action_retry)) }
             Spacer(Modifier.height(8.dp))
             TextButton(onClick = onClose, colors = ButtonDefaults.textButtonColors(contentColor = Brand.Parchment), modifier = Modifier.heightIn(min = 48.dp)) {
                 Text(stringResource(R.string.action_close))
             }
         } else {
-            Button(onClick = onClose, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_close)) }
+            AppButton(onClick = onClose) { Text(stringResource(R.string.action_close)) }
         }
     }
 }
@@ -561,11 +560,10 @@ fun YearStory(
                 AppIconButton(Icons.Outlined.ChevronLeft, previousLabel, onClick = ::previous, enabled = index > 0, tint = Brand.Parchment)
                 Spacer(Modifier.width(12.dp))
             }
-            Button(
+            AppButton(
                 onClick = { share.share(ShareImageRequest(ShareCard.Year(summary, kind, siteUrl), shareSubject, shareText)) },
                 enabled = !share.busy,
                 colors = ButtonDefaults.buttonColors(containerColor = Brand.Gold, contentColor = Brand.Ink),
-                modifier = Modifier.heightIn(min = 48.dp),
             ) {
                 if (share.busy) {
                     CircularProgressIndicator(Modifier.size(18.dp), color = Brand.Ink, strokeWidth = 2.dp)

@@ -2,10 +2,12 @@ package org.chyavorec.app.ui.screens.embroidery
 
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.AppTooltip
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.components.PillToggle
-import org.chyavorec.app.ui.components.appTonalButtonColors
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -47,10 +49,8 @@ import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -503,9 +503,8 @@ private fun FillRows(gap: androidx.compose.ui.unit.Dp = 8.dp, content: @Composab
 
 @Composable
 private fun ActionButton(icon: ImageVector, label: Int, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp), contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
-        Icon(icon, null, Modifier.size(18.dp))
-        Spacer(Modifier.size(8.dp))
+    AppOutlinedButton(onClick = onClick, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)) {
+        ButtonIcon(icon)
         Text(stringResource(label))
     }
 }
@@ -603,7 +602,7 @@ private fun CursorPad(editor: EmbroideryEditor) {
         PadButton(Icons.Outlined.KeyboardArrowUp, R.string.embroidery_up) { editor.moveCursor(0, -1) }
         Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
             PadButton(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, R.string.embroidery_left) { editor.moveCursor(-1, 0) }
-            FilledTonalButton(onClick = { editor.placeAtCursor() }, modifier = Modifier.heightIn(min = 56.dp), colors = appTonalButtonColors()) {
+            AppTonalButton(onClick = { editor.placeAtCursor() }, modifier = Modifier.heightIn(min = 56.dp)) {
                 Text(stringResource(if (removes && cell != 0) R.string.embroidery_remove else R.string.embroidery_place))
             }
             PadButton(Icons.AutoMirrored.Outlined.KeyboardArrowRight, R.string.embroidery_right) { editor.moveCursor(1, 0) }
@@ -616,7 +615,7 @@ private fun CursorPad(editor: EmbroideryEditor) {
 private fun PadButton(icon: ImageVector, label: Int, onClick: () -> Unit) {
     val text = stringResource(label)
     AppTooltip(text) {
-        FilledTonalButton(onClick = onClick, modifier = Modifier.size(56.dp), contentPadding = PaddingValues(0.dp), colors = appTonalButtonColors()) {
+        AppTonalButton(onClick = onClick, modifier = Modifier.size(56.dp), contentPadding = PaddingValues(0.dp)) {
             Icon(icon, contentDescription = text, modifier = Modifier.size(28.dp))
         }
     }

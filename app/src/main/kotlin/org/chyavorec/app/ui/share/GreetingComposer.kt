@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
@@ -25,7 +24,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -61,6 +59,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.ConnectedButtonGroup
 import org.chyavorec.app.ui.components.appFilterChipColors
 import org.chyavorec.app.ui.components.limitedInput
@@ -179,7 +178,7 @@ fun GreetingComposerBody(
             )
         }
         // Извън превъртането: прегледът е голям, а „Сподели“ е винаги под ръка.
-        Button(onClick = { onShare(card, kind) }, enabled = !busy, modifier = Modifier.padding(horizontal = 24.dp).fillMaxWidth().heightIn(min = 48.dp)) {
+        AppButton(onClick = { onShare(card, kind) }, enabled = !busy, modifier = Modifier.padding(horizontal = 24.dp).fillMaxWidth(), prominent = true) {
             if (busy) {
                 CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
             } else {

@@ -21,8 +21,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material.icons.outlined.Update
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDuration
@@ -57,6 +55,7 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.DuePill
 import org.chyavorec.app.ui.components.HapticSignature
@@ -313,15 +312,11 @@ private fun todayLine(today: ReaderToday): String? {
 private fun RenewNow(loan: Loan, renewing: Boolean, onRenew: (Loan) -> Unit, modifier: Modifier = Modifier) {
     val busy = stringResource(R.string.loan_renewing)
     val label = stringResource(R.string.my35_renew_cd, loan.title)
-    FilledTonalButton(
+    AppTonalButton(
         onClick = { onRenew(loan) },
         enabled = !renewing,
-        colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ),
         contentPadding = PaddingValues(start = 16.dp, end = 20.dp),
-        modifier = modifier.heightIn(min = 48.dp).semantics {
+        modifier = modifier.semantics {
             contentDescription = label
             if (renewing) stateDescription = busy
         },

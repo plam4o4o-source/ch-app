@@ -5,16 +5,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CardGiftcard
-import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +32,8 @@ import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.HolidayOrnament
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.navigation.DeepLinks
@@ -141,9 +139,8 @@ internal fun DaySheetBody(notice: DayNotice, onSend: (() -> Unit)?, modifier: Mo
             Text(nameDayAllNames(context, day), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurface)
         }
         if (onSend != null) {
-            Button(onClick = onSend, modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 48.dp)) {
-                Icon(Icons.Outlined.CardGiftcard, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
+            AppButton(onClick = onSend, modifier = Modifier.padding(top = 8.dp).fillMaxWidth(), prominent = true) {
+                ButtonIcon(Icons.Outlined.CardGiftcard)
                 Text(stringResource(R.string.greeting_send))
             }
         }

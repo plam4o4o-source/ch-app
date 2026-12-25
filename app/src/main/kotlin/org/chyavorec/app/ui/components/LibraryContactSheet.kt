@@ -2,21 +2,15 @@ package org.chyavorec.app.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Call
 import androidx.compose.material.icons.outlined.Email
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -61,16 +55,16 @@ fun LibraryContactSheet(
                 )
                 else -> {
                     contacts.phones.firstOrNull()?.let { phone ->
-                        Button(onClick = { Intents.dial(context, phone) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                            Icon(Icons.Outlined.Call, null); Spacer(Modifier.size(8.dp)); Text(stringResource(R.string.contacts_call) + " · " + phone)
+                        AppButton(onClick = { Intents.dial(context, phone) }, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                            ButtonIcon(Icons.Outlined.Call); Text(stringResource(R.string.contacts_call) + " · " + phone)
                         }
                     }
                     contacts.emails.firstOrNull()?.let { email ->
-                        OutlinedButton(
+                        AppOutlinedButton(
                             onClick = { Intents.email(context, email, subject = emailSubject, body = emailBody) },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                            modifier = Modifier.fillMaxWidth(),
                         ) {
-                            Icon(Icons.Outlined.Email, null); Spacer(Modifier.size(8.dp)); Text(stringResource(R.string.contacts_email) + " · " + email)
+                            ButtonIcon(Icons.Outlined.Email); Text(stringResource(R.string.contacts_email) + " · " + email)
                         }
                     }
                 }

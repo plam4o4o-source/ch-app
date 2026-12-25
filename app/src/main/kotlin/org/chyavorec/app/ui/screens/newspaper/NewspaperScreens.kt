@@ -1,6 +1,8 @@
 package org.chyavorec.app.ui.screens.newspaper
 
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.theme.FolkTokens
 import android.app.ActivityManager
 import androidx.compose.foundation.background
@@ -32,10 +34,8 @@ import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.outlined.BrokenImage
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -327,16 +327,15 @@ private fun PageFailed(onRetry: () -> Unit, modifier: Modifier = Modifier) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainerHigh, shape = MaterialTheme.shapes.medium, modifier = modifier.padding(24.dp), shadowElevation = 3.dp) {
         Column(Modifier.padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.newspaper_page_failed), style = MaterialTheme.typography.bodyMedium)
-            OutlinedButton(onClick = onRetry, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_retry)) }
+            AppOutlinedButton(onClick = onRetry) { Text(stringResource(R.string.action_retry)) }
         }
     }
 }
 
 @Composable
 private fun ExternalButton(onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, modifier = Modifier.padding(12.dp).heightIn(min = 48.dp)) {
-        Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp))
-        Spacer(Modifier.width(8.dp))
+    AppOutlinedButton(onClick = onClick, modifier = Modifier.padding(12.dp)) {
+        ButtonIcon(Icons.AutoMirrored.Outlined.OpenInNew)
         Text(stringResource(R.string.newspaper_open_external))
     }
 }

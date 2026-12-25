@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,7 +44,9 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
@@ -235,9 +236,8 @@ internal fun InviteFriendCard(onInvite: () -> Unit, onFillHere: () -> Unit, modi
             }
             Text(stringResource(R.string.member_invite_text), style = MaterialTheme.typography.bodyMedium, color = cs.onSecondaryContainer)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Button(onClick = onInvite, modifier = Modifier.heightIn(min = 48.dp)) {
-                    Icon(Icons.Outlined.Share, null)
-                    Spacer(Modifier.width(8.dp))
+                AppButton(onClick = onInvite) {
+                    ButtonIcon(Icons.Outlined.Share)
                     Text(stringResource(R.string.member_invite_share))
                 }
                 TextButton(onClick = onFillHere, modifier = Modifier.heightIn(min = 48.dp)) {

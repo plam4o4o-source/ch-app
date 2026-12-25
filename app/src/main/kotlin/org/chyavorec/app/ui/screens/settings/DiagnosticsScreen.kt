@@ -17,7 +17,6 @@ import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -51,6 +50,7 @@ import org.chyavorec.app.diagnostics.PerfSummary
 import org.chyavorec.app.diagnostics.StartStats
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.BackTopBar
@@ -102,7 +102,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
             }
             item {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    OutlinedButton(
+                    AppOutlinedButton(
                         enabled = hasData,
                         onClick = {
                             val text = log.export(AppDiagnostics.header(c.config.versionName, c.config.versionCode), c.clock.zone()) +
@@ -113,7 +113,7 @@ fun DiagnosticsScreen(onBack: () -> Unit) {
                         Icon(Icons.Outlined.Share, null, Modifier.padding(end = ButtonDefaults.IconSpacing))
                         Text(stringResource(R.string.action_share))
                     }
-                    OutlinedButton(
+                    AppOutlinedButton(
                         enabled = hasData,
                         onClick = {
                             log.clear()

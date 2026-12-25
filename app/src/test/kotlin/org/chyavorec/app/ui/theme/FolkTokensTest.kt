@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Density
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.StitchKind
 import org.chyavorec.app.ui.components.StitchSpec
 import org.junit.Test
@@ -116,9 +117,15 @@ class FolkTokensTest {
 
     /**
      * Едно и също нещо — един и същ компонент навсякъде в `ui/`: бутон само с икона е `AppIconButton`
-     * (с подсказка). Изключенията са самите компоненти.
+     * (с подсказка), останалите — `AppButton`, `AppTonalButton` и `AppOutlinedButton` (една
+     * най-малка височина и едни цветове). Изключенията са самите компоненти.
      */
-    private val rawAllowed = mapOf("IconButton" to setOf("components/AppIconButton.kt"))
+    private val rawAllowed = mapOf(
+        "IconButton" to setOf("components/AppIconButton.kt"),
+        "Button" to setOf("components/AppButtons.kt"),
+        "OutlinedButton" to setOf("components/AppButtons.kt"),
+        "FilledTonalButton" to setOf("components/AppButtons.kt"),
+    )
 
     @Test fun buttonsComeFromTheSharedComponents() {
         val root = File("src/main/kotlin")
@@ -130,7 +137,7 @@ class FolkTokensTest {
             for ((name, allowed) in rawAllowed) {
                 if (key in allowed) continue
                 for (m in Regex("""(?<![\w.])$name\(""").findAll(code)) {
-                    problems += "ui/$key:${code.substring(0, m.range.first).count { it == '\n' } + 1}: $name( — ползвай App$name"
+                    problems += "ui/$key:${code.substring(0, m.range.first).count { it == '\n' } + 1}: $name( — ползвай App… (AppButtons.kt, AppIconButton.kt)"
                 }
             }
         }

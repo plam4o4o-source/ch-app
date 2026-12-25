@@ -11,20 +11,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
@@ -50,8 +45,10 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.orOnDbError
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.AppTopBar
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.DemoBanner
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.ScreenGutter
@@ -450,11 +447,8 @@ private fun ColumnScope.HubProfileTab(member: MemberHubUi, navigate: (String) ->
     )
     // Само с читателската карта — покана за членската (скрива се с „×“).
     if (member.ready && !member.signedIn) OtherCardHint(member = false, navigate = navigate)
-    OutlinedButton(
-        onClick = onLogout,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp).heightIn(min = 48.dp),
-    ) {
-        Icon(Icons.AutoMirrored.Outlined.Logout, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_logout))
+    AppOutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
+        ButtonIcon(Icons.AutoMirrored.Outlined.Logout); Text(stringResource(R.string.action_logout))
     }
 }
 

@@ -17,9 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Remove
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -57,7 +55,9 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.AppTooltip
 import org.chyavorec.app.ui.components.LocalConfetti
 import org.chyavorec.app.ui.components.darkTopHighlight
@@ -159,7 +159,7 @@ private fun GoalInvite(year: Int, onSet: () -> Unit) {
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Spacer(Modifier.height(12.dp))
-    FilledTonalButton(onClick = onSet, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.goal_set_action)) }
+    AppTonalButton(onClick = onSet) { Text(stringResource(R.string.goal_set_action)) }
 }
 
 @Composable
@@ -290,7 +290,7 @@ internal fun ReadingGoalSheetContent(
         Spacer(Modifier.height(16.dp))
         Text(stringResource(R.string.goal_private_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(16.dp))
-        Button(onClick = onSave, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.goal_save)) }
+        AppButton(onClick = onSave, modifier = Modifier.fillMaxWidth(), prominent = true) { Text(stringResource(R.string.goal_save)) }
         if (hasGoal) {
             TextButton(onClick = onRemove, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.goal_remove)) }
         }

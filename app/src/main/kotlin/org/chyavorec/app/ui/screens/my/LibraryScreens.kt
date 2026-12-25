@@ -1,11 +1,15 @@
 package org.chyavorec.app.ui.screens.my
 
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.runtime.Stable
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.AppSnackbarHost
+import org.chyavorec.app.ui.components.AppTonalButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.theme.AppMotion
@@ -69,11 +73,8 @@ import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
@@ -174,8 +175,8 @@ internal fun rememberIsGuest(): Boolean {
 internal fun GuestInvitation(invite: GuestInvite, onLogin: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         MessageView(invite.icon, stringResource(invite.title), stringResource(invite.text), ornament = true)
-        Button(onClick = onLogin, modifier = Modifier.heightIn(min = 48.dp)) {
-            Icon(Icons.AutoMirrored.Outlined.Login, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_login))
+        AppButton(onClick = onLogin) {
+            ButtonIcon(Icons.AutoMirrored.Outlined.Login); Text(stringResource(R.string.action_login))
         }
         Text(
             stringResource(R.string.guest_pin_note), style = MaterialTheme.typography.bodySmall,
@@ -196,8 +197,8 @@ internal fun NeedsLogin(error: AppError, onLogin: () -> Unit, guest: GuestInvite
     } else if (error == AppError.Unauthorized) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             ErrorView(error, onRetry = null)
-            Button(onClick = onLogin) {
-                Icon(Icons.AutoMirrored.Outlined.Login, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_login))
+            AppButton(onClick = onLogin) {
+                ButtonIcon(Icons.AutoMirrored.Outlined.Login); Text(stringResource(R.string.action_login))
             }
         }
     } else {
@@ -492,15 +493,11 @@ private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renew
         loan.renewPending || stale -> Unit
         serverRenews && loan.canRenew -> {
             val busy = stringResource(R.string.loan_renewing)
-            FilledTonalButton(
+            AppTonalButton(
                 onClick = onRenew,
                 enabled = !renewing && !queued,
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
                 contentPadding = PaddingValues(start = 16.dp, end = 20.dp),
-                modifier = Modifier.heightIn(min = 48.dp).semantics { if (renewing) stateDescription = busy },
+                modifier = Modifier.semantics { if (renewing) stateDescription = busy },
             ) {
                 if (renewing) {
                     // Индикаторът на приложението; за екранните четци „изпраща се“ е в stateDescription на бутона.
@@ -651,10 +648,10 @@ fun ProfileScreen(onBack: () -> Unit) {
                 Text(stringResource(R.string.profile_edit_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(16.dp))
                 if (caps?.accountDeletion == true) {
-                    OutlinedButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.profile_delete_request)) }
+                    AppOutlinedButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.profile_delete_request)) }
                 } else {
                     // Сървърът не поддържа искане от приложението → публичната страница за изтриване.
-                    OutlinedButton(onClick = { Intents.openUrl(context, Intents.ACCOUNT_DELETION_URL) }) {
+                    AppOutlinedButton(onClick = { Intents.openUrl(context, Intents.ACCOUNT_DELETION_URL) }) {
                         Text(stringResource(R.string.account_delete_web))
                     }
                 }

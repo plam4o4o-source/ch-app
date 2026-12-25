@@ -19,7 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -46,6 +45,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.animateEntrance
 import org.chyavorec.app.ui.components.coverColor
 import org.chyavorec.app.ui.components.sharedElementKey
@@ -138,7 +138,7 @@ fun CatalogShelfView(
             }
             if (canLoadMore) {
                 item(contentType = "more") {
-                    OutlinedButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                    AppOutlinedButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
                         Text(stringResource(R.string.action_load_more))
                     }
                 }

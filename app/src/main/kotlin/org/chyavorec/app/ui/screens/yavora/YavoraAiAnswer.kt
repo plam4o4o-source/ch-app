@@ -21,13 +21,9 @@ import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Flag
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -53,7 +49,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -259,13 +258,7 @@ private fun OfferPanel(offer: YavoraPanel.Offer, engine: YavoraEngine, onAsk: ()
                 stringResource(if (engine == YavoraEngine.CLAUDE) R.string.yavora_offer_text_claude else R.string.yavora_offer_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = 4.dp, bottom = 12.dp),
             )
-            FilledTonalButton(
-                onClick = onAsk, modifier = Modifier.heightIn(min = 48.dp),
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
-            ) { AskLabel(engine) }
+            AppTonalButton(onClick = onAsk) { AskLabel(engine) }
         }
     }
 }
@@ -331,11 +324,11 @@ private fun ConsentPanel(
         LinkButton(stringResource(R.string.yavora_consent_terms), external = true, onClick = onTerms)
         if (claude) LinkButton(stringResource(R.string.privacy_title), onClick = onPrivacy)
         Column(Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp)) {
-            Button(onClick = { if (checked) onAccept() else missing = true }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            AppButton(onClick = { if (checked) onAccept() else missing = true }, modifier = Modifier.fillMaxWidth(), prominent = true) {
                 Text(stringResource(R.string.yavora_consent_accept))
             }
             if (panel.canPickBgGpt) {
-                OutlinedButton(onClick = onBgGpt, modifier = Modifier.fillMaxWidth().padding(top = 4.dp).heightIn(min = 48.dp)) {
+                AppOutlinedButton(onClick = onBgGpt, modifier = Modifier.fillMaxWidth().padding(top = 4.dp)) {
                     Text(stringResource(R.string.yavora_consent_only_bggpt))
                 }
             }

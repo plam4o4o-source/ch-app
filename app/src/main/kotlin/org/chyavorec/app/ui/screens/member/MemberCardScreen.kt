@@ -8,17 +8,14 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -38,11 +35,8 @@ import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.QrCode2
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Button
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -83,9 +77,13 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.InlineNotice
@@ -315,10 +313,11 @@ internal fun MemberLoginForm(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).semantics { liveRegion = LiveRegionMode.Assertive },
             )
         }
-        Button(
+        AppButton(
             onClick = onSubmit,
             enabled = !ui.submitting && !locked && number.text.isNotBlank() && pin.text.isNotEmpty(),
-            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+            modifier = Modifier.fillMaxWidth(),
+            prominent = true,
         ) {
             if (ui.submitting) ChLoadingIndicator(Modifier.size(28.dp)) else Text(stringResource(R.string.action_login))
         }
@@ -379,9 +378,8 @@ internal fun MemberCardBody(
                         modifier = Modifier.widthIn(max = MEMBER_CARD_MAX_WIDTH).fillMaxWidth()
                             .then(if (showBack) Modifier else Modifier.sharedBoundsKey(MEMBER_CARD_KEY)),
                     )
-                    FilledTonalButton(onClick = onToggleSide, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Icon(if (showBack) Icons.Outlined.Badge else Icons.Outlined.QrCode2, null)
-                        Spacer(Modifier.width(8.dp))
+                    AppTonalButton(onClick = onToggleSide) {
+                        ButtonIcon(if (showBack) Icons.Outlined.Badge else Icons.Outlined.QrCode2)
                         Text(stringResource(if (showBack) R.string.member_card_show_front else R.string.member_card_show_qr), textAlign = TextAlign.Center)
                     }
                     Text(
@@ -394,9 +392,8 @@ internal fun MemberCardBody(
                 MembersCorner(corner, onNavigate)
                 InviteFriendCard(onInvite = onInvite, onFillHere = { onNavigate(Routes.JOIN) }, modifier = Modifier.padding(top = 8.dp))
             }
-            OutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Icon(Icons.AutoMirrored.Outlined.Logout, null)
-                Spacer(Modifier.width(8.dp))
+            AppOutlinedButton(onClick = onLogout, modifier = Modifier.fillMaxWidth()) {
+                ButtonIcon(Icons.AutoMirrored.Outlined.Logout)
                 Text(stringResource(R.string.member_logout))
             }
             PageEndMark()

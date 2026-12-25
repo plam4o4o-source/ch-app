@@ -32,13 +32,11 @@ import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Schedule
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
@@ -89,8 +87,11 @@ import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.EmbroideredMedallion
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
@@ -313,9 +314,11 @@ private fun JoinForm(state: JoinFormState, onSend: () -> Unit, onOpenPrivacy: ()
 
     ReadyHeart(state)
 
-    Button(
-        onClick = onSend, enabled = enabled,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 8.dp).heightIn(min = 52.dp),
+    AppButton(
+        onClick = onSend,
+        enabled = enabled,
+        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 8.dp),
+        prominent = true,
     ) {
         if (state.sending) {
             CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp, color = MaterialTheme.colorScheme.onPrimary)
@@ -380,11 +383,11 @@ private fun StatusNotice(status: JoinStatus, onRetry: () -> Unit, onEmail: () ->
         JoinStatus.Unavailable -> Column(modifier) {
             InlineNotice(Icons.Outlined.ErrorOutline, stringResource(R.string.join_unavailable), announce = true)
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = onEmail, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                    Icon(Icons.Outlined.Email, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.join_by_email))
+                AppOutlinedButton(onClick = onEmail, modifier = Modifier.weight(1f)) {
+                    ButtonIcon(Icons.Outlined.Email); Text(stringResource(R.string.join_by_email))
                 }
-                OutlinedButton(onClick = onOpenSite, modifier = Modifier.weight(1f).heightIn(min = 48.dp)) {
-                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.join_open_site))
+                AppOutlinedButton(onClick = onOpenSite, modifier = Modifier.weight(1f)) {
+                    ButtonIcon(Icons.AutoMirrored.Outlined.OpenInNew); Text(stringResource(R.string.join_open_site))
                 }
             }
         }
@@ -524,7 +527,7 @@ private fun SentView(sent: JoinStatus.Sent, onOpenContacts: () -> Unit, onDone: 
             }
         }
         Spacer(Modifier.height(20.dp))
-        Button(onClick = onDone, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) { Text(stringResource(R.string.join_done)) }
+        AppButton(onClick = onDone, modifier = Modifier.fillMaxWidth(), prominent = true) { Text(stringResource(R.string.join_done)) }
     }
 }
 
@@ -542,7 +545,7 @@ fun JoinInvite(onJoin: () -> Unit, modifier: Modifier = Modifier) {
                 Text(stringResource(R.string.join_invite_title), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                 Text(stringResource(R.string.join_invite_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.height(8.dp))
-                Button(onClick = onJoin, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.join_title)) }
+                AppButton(onClick = onJoin) { Text(stringResource(R.string.join_title)) }
             }
         }
     }

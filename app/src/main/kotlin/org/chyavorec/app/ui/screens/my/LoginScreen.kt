@@ -20,7 +20,9 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
@@ -51,7 +53,6 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import androidx.compose.material3.Icon
@@ -195,8 +196,8 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
                 !c.login -> {
                     // Няма онлайн вход в InvLib — НЕ показваме фиктивна форма.
                     InfoBanner(Icons.Outlined.Info, notAvailableMessage(Feature.LOGIN))
-                    Button(onClick = onAddCard, modifier = Modifier.fillMaxWidth()) {
-                        Icon(Icons.Outlined.Badge, null); Spacer(Modifier.size(8.dp)); Text(stringResource(R.string.card_add_manual))
+                    AppButton(onClick = onAddCard, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                        ButtonIcon(Icons.Outlined.Badge); Text(stringResource(R.string.card_add_manual))
                     }
                 }
                 else -> {
@@ -283,10 +284,11 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
                         Spacer(Modifier.width(14.dp))
                         Text(rememberLabel, style = MaterialTheme.typography.bodyMedium)
                     }
-                    Button(
+                    AppButton(
                         onClick = vm::submit,
                         enabled = !ui.submitting && !locked && vm.card.text.isNotBlank() && vm.pin.text.isNotEmpty(),
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                        modifier = Modifier.fillMaxWidth(),
+                        prominent = true,
                     ) {
                         if (ui.submitting) ChLoadingIndicator(Modifier.size(28.dp))
                         else Text(stringResource(R.string.action_login))

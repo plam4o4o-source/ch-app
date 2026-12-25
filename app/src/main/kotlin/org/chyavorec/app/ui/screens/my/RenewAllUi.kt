@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -13,12 +12,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Update
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -38,6 +34,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.AppTonalButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.core.AppError
@@ -52,9 +51,8 @@ import org.chyavorec.data.repository.RenewAllLoans
 internal fun RenewAllSection(state: RenewAllLoans.State?, eligible: Int, total: Int, onStart: () -> Unit, onSeen: () -> Unit) {
     var confirm by rememberSaveable { mutableStateOf(false) }
     when {
-        state == null -> OutlinedButton(onClick = { confirm = true }, modifier = Modifier.heightIn(min = 48.dp)) {
-            Icon(Icons.Outlined.Update, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(8.dp))
+        state == null -> AppOutlinedButton(onClick = { confirm = true }) {
+            ButtonIcon(Icons.Outlined.Update)
             Text(stringResource(R.string.renew_all))
         }
         state.finished -> RenewAllSummary(state, onSeen)
@@ -139,13 +137,7 @@ private fun RenewAllSummary(state: RenewAllLoans.State, onSeen: () -> Unit) = Re
         state.stoppedBy?.let { Line(errorMessage(it)) }
     }
     // Цветовете на бутона са като в InlineNotice — върху същия фон.
-    FilledTonalButton(
-        onClick = onSeen,
-        colors = ButtonDefaults.filledTonalButtonColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        ),
-        modifier = Modifier.heightIn(min = 48.dp),
-    ) { Text(stringResource(R.string.action_ok)) }
+    AppTonalButton(onClick = onSeen) { Text(stringResource(R.string.action_ok)) }
 }
 
 @Composable

@@ -17,7 +17,6 @@ import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -41,7 +40,9 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.OTHER_CARD_HINT_MEMBER
 import org.chyavorec.app.data.local.OTHER_CARD_HINT_READER
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
@@ -152,8 +153,8 @@ private fun LibraryDoor(caps: CapabilitiesStatus, onLogin: () -> Unit, onAddCard
             Spacer(Modifier.height(12.dp))
             when {
                 canLogin -> Column(Modifier.widthIn(max = 420.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Button(onClick = onLogin, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Icon(Icons.AutoMirrored.Outlined.Login, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_login))
+                    AppButton(onClick = onLogin, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                        ButtonIcon(Icons.AutoMirrored.Outlined.Login); Text(stringResource(R.string.action_login))
                     }
                     Text(
                         stringResource(R.string.guest_pin_note), style = MaterialTheme.typography.bodySmall,
@@ -183,8 +184,8 @@ private fun LibraryDoor(caps: CapabilitiesStatus, onLogin: () -> Unit, onAddCard
 
 @Composable
 private fun DoorAddCardButton(onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp)) {
-        Icon(Icons.Outlined.Badge, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_add_card))
+    AppButton(onClick = onClick) {
+        ButtonIcon(Icons.Outlined.Badge); Text(stringResource(R.string.action_add_card))
     }
     Spacer(Modifier.height(12.dp))
 }

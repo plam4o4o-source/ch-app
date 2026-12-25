@@ -1,6 +1,9 @@
 package org.chyavorec.app.ui.screens.events
 
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppSnackbarHost
@@ -63,7 +66,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
@@ -353,12 +355,12 @@ private fun CalendarSubscribeSheet(onDismiss: () -> Unit) {
         ) {
             Text(stringResource(R.string.ics_subscribe), style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
             Text(stringResource(R.string.ics_sheet_text), style = MaterialTheme.typography.bodyMedium)
-            Button(onClick = { Intents.subscribeCalendar(context, url); onDismiss() }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.EventRepeat, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.ics_subscribe_action))
+            AppButton(onClick = { Intents.subscribeCalendar(context, url); onDismiss() }, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                ButtonIcon(Icons.Outlined.EventRepeat); Text(stringResource(R.string.ics_subscribe_action))
             }
             Text(stringResource(R.string.ics_google_hint), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-            OutlinedButton(onClick = { Intents.copy(context, linkLabel, url) }, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.ContentCopy, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.ics_copy_link))
+            AppOutlinedButton(onClick = { Intents.copy(context, linkLabel, url) }, modifier = Modifier.fillMaxWidth()) {
+                ButtonIcon(Icons.Outlined.ContentCopy); Text(stringResource(R.string.ics_copy_link))
             }
             Text(
                 url, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,

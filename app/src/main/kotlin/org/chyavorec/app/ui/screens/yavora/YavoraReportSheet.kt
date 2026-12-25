@@ -16,9 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -40,6 +38,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.rememberExpandedSheetState
 import org.chyavorec.app.util.Intents
@@ -78,7 +78,7 @@ internal fun YavoraReportContent(
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
             Spacer(Modifier.height(16.dp))
-            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.yavora_report_close)) }
+            AppButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth(), prominent = true) { Text(stringResource(R.string.yavora_report_close)) }
             return@Column
         }
         val sending = message.report == YavoraReportState.SENDING
@@ -110,13 +110,12 @@ internal fun YavoraReportContent(
         if (unavailable) {
             val subject = stringResource(R.string.yavora_report_email_subject)
             val body = reportLetter(message, reason)
-            Button(onClick = { Intents.email(context, email, subject, body); onDismiss() }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                Icon(Icons.Outlined.Email, contentDescription = null)
-                Spacer(Modifier.width(8.dp))
+            AppButton(onClick = { Intents.email(context, email, subject, body); onDismiss() }, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                ButtonIcon(Icons.Outlined.Email)
                 Text(stringResource(R.string.yavora_report_email))
             }
         } else {
-            Button(onClick = { onSend(reason) }, enabled = !sending, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            AppButton(onClick = { onSend(reason) }, enabled = !sending, modifier = Modifier.fillMaxWidth(), prominent = true) {
                 Text(
                     stringResource(
                         when (message.report) {

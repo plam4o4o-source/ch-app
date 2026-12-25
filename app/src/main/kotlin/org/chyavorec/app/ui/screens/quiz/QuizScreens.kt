@@ -1,6 +1,5 @@
 package org.chyavorec.app.ui.screens.quiz
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -26,7 +25,6 @@ import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -65,8 +63,11 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.CrossStitchSpec
 import org.chyavorec.app.ui.components.MessageView
@@ -226,7 +227,7 @@ private fun BandAndNext(s: QuizUi.Playing, onNext: () -> Unit, compact: Boolean)
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         // Лентата е и напредъкът: TalkBack чете колко са верните (знаците над въпроса ги няма — само „Въпрос N от M“).
         AnswersBand(s.results, total, current = if (s.chosen == null) s.index else null, compact = compact, describeProgress = true)
-        Button(onClick = onNext, enabled = s.chosen != null, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+        AppButton(onClick = onNext, enabled = s.chosen != null, modifier = Modifier.fillMaxWidth(), prominent = true) {
             Text(stringResource(if (s.index + 1 >= total) R.string.quiz_see_result else R.string.quiz_next))
         }
     }
@@ -416,17 +417,13 @@ private fun ResultContent(f: QuizUi.Finished, onShare: () -> Unit, onBack: () ->
                     }
                 }
                 Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Button(onClick = onShare, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                        Icon(Icons.Outlined.Share, null, Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
+                    AppButton(onClick = onShare, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                        ButtonIcon(Icons.Outlined.Share)
                         Text(stringResource(R.string.quiz_share))
                     }
                     // „Затвори“, не второ „Назад“ — TalkBack не чете две еднакви действия (стрелката горе е „Назад“).
                     // Рамката е в основния цвят: в тъмна тема сивата почти не се вижда.
-                    OutlinedButton(
-                        onClick = onBack, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-                    ) { Text(stringResource(R.string.action_close)) }
+                    AppOutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth(), prominent = true) { Text(stringResource(R.string.action_close)) }
                 }
             }
         }

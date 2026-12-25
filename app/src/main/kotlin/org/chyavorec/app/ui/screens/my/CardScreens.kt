@@ -1,7 +1,10 @@
 package org.chyavorec.app.ui.screens.my
 
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.sharedTransitionsActive
 import org.chyavorec.app.ui.components.InfoBanner
@@ -67,9 +70,7 @@ import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.Fullscreen
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -411,24 +412,24 @@ fun CardScreen(onBack: () -> Unit, onFullscreen: () -> Unit, onLogin: () -> Unit
                     onCancel = if (data != null) ({ editing = false }) else null,
                 )
                 if (caps?.login == true && auth !is AuthState.SignedIn) {
-                    OutlinedButton(onClick = onLogin, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.card_login_instead)) }
+                    AppOutlinedButton(onClick = onLogin, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.card_login_instead)) }
                 }
             } else {
                 // Картата „прелита“ към екрана на цял екран (общи граници, виж CardFullscreen).
                 LibraryCard(data, Modifier.sharedBoundsKey(LIBRARY_CARD_KEY).clickable(onClick = onFullscreen))
-                Button(onClick = onFullscreen, modifier = Modifier.fillMaxWidth()) {
-                    Icon(Icons.Outlined.Fullscreen, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.card_show))
+                AppButton(onClick = onFullscreen, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                    ButtonIcon(Icons.Outlined.Fullscreen); Text(stringResource(R.string.card_show))
                 }
                 if (data.verified) {
                     SyncStamp(profile.syncedAt)
                 } else {
                     InfoBanner(Icons.Outlined.Info, stringResource(R.string.card_self_note))
                     Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        OutlinedButton(onClick = { editing = true }, modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Outlined.Edit, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.action_edit))
+                        AppOutlinedButton(onClick = { editing = true }, modifier = Modifier.weight(1f)) {
+                            ButtonIcon(Icons.Outlined.Edit); Text(stringResource(R.string.action_edit))
                         }
-                        OutlinedButton(onClick = { confirmRemove = true }, modifier = Modifier.weight(1f)) {
-                            Icon(Icons.Outlined.Delete, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.action_remove))
+                        AppOutlinedButton(onClick = { confirmRemove = true }, modifier = Modifier.weight(1f)) {
+                            ButtonIcon(Icons.Outlined.Delete); Text(stringResource(R.string.action_remove))
                         }
                     }
                 }
@@ -481,10 +482,11 @@ private fun SelfCardForm(
             label = { Text(stringResource(R.string.card_name_label)) }, lineLimits = TextFieldLineLimits.SingleLine, modifier = Modifier.fillMaxWidth(),
         )
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (onCancel != null) OutlinedButton(onClick = onCancel, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
-            Button(
+            if (onCancel != null) AppOutlinedButton(onClick = onCancel, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_cancel)) }
+            AppButton(
                 onClick = { val n = number.text.toString(); onSave(n, name.text.toString()) { ok -> invalidFor = if (ok) null else n } },
-                enabled = number.text.isNotBlank(), modifier = Modifier.weight(1f),
+                enabled = number.text.isNotBlank(),
+                modifier = Modifier.weight(1f),
             ) {
                 Text(stringResource(R.string.action_save))
             }

@@ -2,8 +2,11 @@ package org.chyavorec.app.ui.screens.catalog
 
 import android.os.Build
 import androidx.activity.compose.LocalActivity
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.AppSnackbarHost
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.showAnimated
@@ -88,7 +91,6 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.RangeSlider
 import androidx.compose.material3.RangeSliderState
@@ -633,7 +635,7 @@ internal fun CatalogResultList(
         }
         if (canLoadMore) {
             item(contentType = "more") {
-                OutlinedButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                AppOutlinedButton(onClick = onLoadMore, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
                     Text(stringResource(R.string.action_load_more))
                 }
             }
@@ -784,7 +786,7 @@ private fun FiltersSheet(state: CatalogUiState, onDismiss: () -> Unit, onChange:
                 YearRangeSlider(min, max, q.yearFrom, q.yearTo) { yearFrom, yearTo -> onChange { it.copy(yearFrom = yearFrom, yearTo = yearTo) } }
             }
             Spacer(Modifier.height(12.dp))
-            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth()) {
+            AppButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth(), prominent = true) {
                 Text(pluralStringResource(R.plurals.catalog_show_results, state.totalResults, state.totalResults))
             }
         }
@@ -1005,8 +1007,8 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                         val fresh = rememberSaveable(b.inv) { ui.heldAt?.let { holdIsFresh(it, container.clock.now()) } ?: false }
                         HeldNotice(ui.heldAt?.let { Formatters.millisDate(context, it.toEpochMilli()) } ?: "—", primaryModifier, play = fresh)
                     }
-                    BookPrimaryAction.HOLD -> Button(onClick = { vm.placeHold() }, modifier = primaryModifier.heightIn(min = BookPrimaryMinHeight)) {
-                        Icon(Icons.Outlined.BookmarkAdd, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.book_hold))
+                    BookPrimaryAction.HOLD -> AppButton(onClick = { vm.placeHold() }, modifier = primaryModifier, prominent = true) {
+                        ButtonIcon(Icons.Outlined.BookmarkAdd); Text(stringResource(R.string.book_hold))
                     }
                     BookPrimaryAction.WANT_TO_READ -> BookWantToReadButton(b, snackbar, primaryModifier)
                 }
@@ -1109,8 +1111,8 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
 internal fun HeldNotice(date: String, modifier: Modifier = Modifier, play: Boolean = false, stillProgress: Float? = null) {
     val note = stringResource(R.string.book_held_note, date)
     Column(modifier) {
-        OutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-            Icon(Icons.Outlined.BookmarkAdded, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.book_held))
+        AppOutlinedButton(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
+            ButtonIcon(Icons.Outlined.BookmarkAdded); Text(stringResource(R.string.book_held))
         }
         Row(Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             AppLottie(LottieSpec.HOLD_PLACED, Modifier.size(HeldRibbonSize), play = if (play) Unit else null, stillProgress = stillProgress)

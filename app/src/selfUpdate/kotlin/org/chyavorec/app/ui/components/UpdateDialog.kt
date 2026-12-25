@@ -18,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -206,7 +205,7 @@ fun WhatsNewSheet(versionName: String, notes: String, onDismiss: () -> Unit) {
                 modifier = Modifier.semantics { heading() },
             )
             Text(notes.take(1500), style = MaterialTheme.typography.bodyLarge)
-            Button(onClick = onDismiss, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+            AppButton(onClick = onDismiss, modifier = Modifier.fillMaxWidth(), prominent = true) {
                 Text(stringResource(R.string.action_ok))
             }
         }
@@ -260,13 +259,13 @@ fun UpdateReadyCard(state: UpdateState, updater: AppUpdater, modifier: Modifier 
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp),
                 )
-                Button(
+                AppButton(
                     onClick = {
                         if (state is UpdateState.Ready) updater.startInstall()
                         else if (state is UpdateState.Available) updater.startDownloadAndInstall()
                         updater.showPrompt()
                     },
-                    modifier = Modifier.padding(top = 10.dp).heightIn(min = 48.dp),
+                    modifier = Modifier.padding(top = 10.dp),
                 ) {
                     Text(stringResource(if (ready) R.string.update_install else R.string.update_download))
                 }

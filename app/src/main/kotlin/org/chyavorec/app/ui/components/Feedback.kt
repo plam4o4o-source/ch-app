@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -41,8 +40,6 @@ import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Sync
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -217,15 +214,8 @@ fun MessageView(
         }
         if (actionLabel != null && onAction != null) {
             Spacer(Modifier.height(20.dp))
-            FilledTonalButton(
-                onClick = onAction,
-                colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                ),
-            ) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
+            AppTonalButton(onClick = onAction) {
+                ButtonIcon(Icons.Outlined.Refresh)
                 Text(actionLabel)
             }
         }
@@ -375,14 +365,10 @@ fun InlineNotice(
             }
             if (actionLabel != null && onAction != null) {
                 Spacer(Modifier.height(12.dp))
-                FilledTonalButton(
+                AppTonalButton(
                     onClick = onAction,
                     // Подравнен с текста (след иконата), не с ръба на лентата.
-                    modifier = Modifier.padding(start = 36.dp).heightIn(min = 48.dp),
-                    colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    ),
+                    modifier = Modifier.padding(start = 36.dp),
                 ) {
                     if (actionIcon != null) {
                         Icon(actionIcon, contentDescription = null, modifier = Modifier.size(18.dp))

@@ -62,8 +62,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.Barcodes
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.components.FolkMotif
@@ -359,8 +361,8 @@ internal fun GuestHero(
         }
         when {
             canLogin -> Column(Modifier.widthIn(max = GuestMaxWidth).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Button(onClick = onLogin, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
-                    Icon(Icons.AutoMirrored.Outlined.Login, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_login))
+                AppButton(onClick = onLogin, modifier = Modifier.fillMaxWidth(), prominent = true) {
+                    ButtonIcon(Icons.AutoMirrored.Outlined.Login); Text(stringResource(R.string.action_login))
                 }
                 Text(
                     stringResource(R.string.guest_pin_note), style = MaterialTheme.typography.bodySmall,
@@ -395,8 +397,8 @@ private val GuestMaxWidth = 420.dp
 
 @Composable
 private fun GuestAddCardButton(onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp)) {
-        Icon(Icons.Outlined.Badge, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.action_add_card))
+    AppButton(onClick = onClick) {
+        ButtonIcon(Icons.Outlined.Badge); Text(stringResource(R.string.action_add_card))
     }
     Spacer(Modifier.height(12.dp))
 }

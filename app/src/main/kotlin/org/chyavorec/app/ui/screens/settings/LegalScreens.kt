@@ -18,7 +18,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +41,7 @@ import org.chyavorec.app.BuildConfig
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BrandImage
 import org.chyavorec.app.ui.components.Emblem
@@ -77,7 +77,7 @@ private fun LegalScreen(title: String, body: String, siteSection: SiteSection, o
         Column(Modifier.padding(padding).verticalScroll(rememberScrollState()).padding(20.dp).widthIn(max = 760.dp)) {
             // Ако сайтът има собствена страница (напр. политика на читалището) — предлагаме и нея.
             siteLink?.let { l ->
-                OutlinedButton(onClick = { navigate(Routes.page(l.url, l.title)) }) {
+                AppOutlinedButton(onClick = { navigate(Routes.page(l.url, l.title)) }) {
                     Icon(Icons.AutoMirrored.Outlined.OpenInNew, null)
                     // Заглавието на страницата е от сайта (на български) — на английски връзката е без него.
                     val label = if (rememberDataLabels().isEnglish) stringResource(R.string.legal_site_page) else stringResource(R.string.legal_site_version, l.title)
@@ -118,7 +118,7 @@ fun AboutAppScreen(onBack: () -> Unit) {
             }
             Spacer(Modifier.height(8.dp))
             RichText(stringResource(R.string.about_body))
-            OutlinedButton(onClick = { Intents.openUrl(context, c.config.siteBaseUrl) }) { Text(stringResource(R.string.contacts_site)) }
+            AppOutlinedButton(onClick = { Intents.openUrl(context, c.config.siteBaseUrl) }) { Text(stringResource(R.string.contacts_site)) }
             Spacer(Modifier.height(12.dp))
             // Библиотечната система, от която идва каталогът.
             AppCard(Modifier.fillMaxWidth(), onClick = { Intents.openUrl(context, "https://invlib.com/") }) {

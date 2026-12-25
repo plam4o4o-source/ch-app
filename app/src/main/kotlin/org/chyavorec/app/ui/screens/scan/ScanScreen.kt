@@ -34,12 +34,9 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Keyboard
 import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -81,6 +78,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.rememberExpandedSheetState
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BookCover
@@ -241,9 +241,8 @@ internal fun ScanIntro(
             style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         Spacer(Modifier.height(20.dp))
-        Button(onClick = onScan, enabled = !opening, modifier = Modifier.heightIn(min = 48.dp)) {
-            Icon(Icons.Outlined.QrCodeScanner, contentDescription = null)
-            Spacer(Modifier.width(8.dp))
+        AppButton(onClick = onScan, enabled = !opening) {
+            ButtonIcon(Icons.Outlined.QrCodeScanner)
             Text(stringResource(if (unavailable) R.string.action_retry else R.string.scan_action))
         }
         Spacer(Modifier.height(8.dp))
@@ -375,7 +374,7 @@ private fun BoxScope.ManualEntryPanel(backProgress: Float, note: String?, onSubm
             Spacer(Modifier.height(12.dp))
             Row(Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
-                Button(onClick = submit, enabled = text.text.isNotBlank()) { Text(stringResource(R.string.scan_manual_search)) }
+                AppButton(onClick = submit, enabled = text.text.isNotBlank()) { Text(stringResource(R.string.scan_manual_search)) }
             }
         }
     }
@@ -427,8 +426,8 @@ internal fun HitSheet(hit: ScanResult.Hit, onOpen: () -> Unit, onClose: () -> Un
         }
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_close)) }
-            Button(onClick = onOpen, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.scan_open_book)) }
+            AppOutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_close)) }
+            AppButton(onClick = onOpen, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.scan_open_book)) }
         }
     }
 }
@@ -446,8 +445,8 @@ private fun MissSheet(miss: ScanResult.Miss, onSearch: () -> Unit, onClose: () -
         )
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_close)) }
-            FilledTonalButton(onClick = onSearch, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.scan_search_catalog)) }
+            AppOutlinedButton(onClick = onClose, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.action_close)) }
+            AppButton(onClick = onSearch, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.scan_search_catalog)) }
         }
     }
 }

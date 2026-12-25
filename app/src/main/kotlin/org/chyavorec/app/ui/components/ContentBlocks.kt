@@ -14,9 +14,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -113,9 +111,8 @@ fun ContentBlocksView(
                         Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
                     }
                 }
-                is ContentBlock.LinkButton -> OutlinedButton(onClick = { onLink(block.url) }) {
-                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
+                is ContentBlock.LinkButton -> AppOutlinedButton(onClick = { onLink(block.url) }) {
+                    ButtonIcon(Icons.AutoMirrored.Outlined.OpenInNew)
                     Text(block.text.ifBlank { openFileLabel })
                 }
                 is ContentBlock.Stats -> ContentStats(block.items, Modifier.padding(vertical = 4.dp))

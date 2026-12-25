@@ -30,13 +30,10 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Event
 import androidx.compose.material.icons.outlined.NotificationsActive
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -68,6 +65,9 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.TextScale
 import org.chyavorec.app.notifications.Notifier
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.AppOutlinedButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.screens.settings.NotificationAccess
 import org.chyavorec.app.ui.screens.settings.rememberNotificationPermission
@@ -148,14 +148,14 @@ fun OnboardingScreen(onFinish: (link: String?) -> Unit) {
             val outlinedBorder = BorderStroke(1.dp, Brand.Gold)
             Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 if (pager.currentPage < PAGES - 1) {
-                    Button(onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }, colors = primaryColors, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    AppButton(onClick = { scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } }, colors = primaryColors, modifier = Modifier.fillMaxWidth(), prominent = true) {
                         Text(stringResource(R.string.onb_next), textAlign = TextAlign.Center)
                     }
                 } else {
-                    Button(onClick = { onFinish(if (loginOff) "my/card" else "login") }, colors = primaryColors, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    AppButton(onClick = { onFinish(if (loginOff) "my/card" else "login") }, colors = primaryColors, modifier = Modifier.fillMaxWidth(), prominent = true) {
                         Text(stringResource(if (loginOff) R.string.action_add_card else R.string.onb_login), textAlign = TextAlign.Center)
                     }
-                    OutlinedButton(onClick = { onFinish(null) }, colors = outlinedColors, border = outlinedBorder, modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp)) {
+                    AppOutlinedButton(onClick = { onFinish(null) }, colors = outlinedColors, border = outlinedBorder, modifier = Modifier.fillMaxWidth(), prominent = true) {
                         Text(stringResource(if (loginOff) R.string.onb_continue else R.string.onb_guest), textAlign = TextAlign.Center)
                     }
                 }
@@ -265,7 +265,7 @@ private fun SettingsPage(large: Boolean, titleStyle: TextStyle, current: Boolean
         Spacer(Modifier.height(12.dp))
         val result = access
         if (result == null) {
-            OutlinedButton(
+            AppOutlinedButton(
                 onClick = {
                     permission.requestWithResult { answer ->
                         access = answer
@@ -275,10 +275,8 @@ private fun SettingsPage(large: Boolean, titleStyle: TextStyle, current: Boolean
                 },
                 colors = ButtonDefaults.outlinedButtonColors(contentColor = Brand.Parchment),
                 border = BorderStroke(1.dp, Brand.Gold),
-                modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Icon(Icons.Outlined.NotificationsActive, contentDescription = null, modifier = Modifier.size(18.dp))
-                Spacer(Modifier.width(8.dp))
+                ButtonIcon(Icons.Outlined.NotificationsActive)
                 Text(stringResource(R.string.onb_notif_allow), textAlign = TextAlign.Center)
             }
         } else {

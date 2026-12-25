@@ -1,11 +1,12 @@
 package org.chyavorec.app.ui.screens.site
 
+import org.chyavorec.app.ui.components.AppTonalButton
+import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LargeTitleTopBar
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
 import org.chyavorec.app.ui.components.PageEndMark
 import org.chyavorec.app.util.rememberDataLabels
-import org.chyavorec.app.ui.components.appTonalButtonColors
 import org.chyavorec.app.ui.components.AppCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Public
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -146,13 +146,12 @@ fun ContactsScreen(onBack: () -> Unit) {
 
 @Composable
 private fun ActionButton(icon: ImageVector, text: String, description: String, onClick: () -> Unit) {
-    FilledTonalButton(
-        onClick = onClick, modifier = Modifier.semantics { contentDescription = description },
-        // Тоналните цветове на приложението (злато + мастило), не бордо върху пергамент.
-        colors = appTonalButtonColors(),
+    AppTonalButton(
+        onClick = onClick,
+        modifier = Modifier.semantics { contentDescription = description },
         contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
     ) {
-        Icon(icon, null, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(8.dp)); Text(text)
+        ButtonIcon(icon); Text(text)
     }
 }
 
