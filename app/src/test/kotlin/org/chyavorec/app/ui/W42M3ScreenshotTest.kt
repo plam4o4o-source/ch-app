@@ -32,6 +32,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.Instant
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 
 /**
  * Вълна 42 „m3“, снимки `w42-m3-1*.png`: датата в реда на новина не се къса (и „г.“ не остава сама) на
@@ -64,19 +65,23 @@ class W42M3ScreenshotTest {
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
-    /** Датата [date] в текста, който я съдържа, е на един ред и не е отрязана. */
-    private fun assertOnOneLine(date: String) {
-        val node = compose.onNode(hasText(date, substring = true), useUnmergedTree = true).fetchSemanticsNode()
-        val layout = mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }.first()
-        val from = layout.layoutInput.text.text.indexOf(date)
-        assertEquals(layout.getLineForOffset(from), layout.getLineForOffset(from + date.length - 1), date)
-        assertEquals(false, layout.hasVisualOverflow, date)
+    /** [part] във всеки текст, който го съдържа, е на един ред и не е отрязан. */
+    private fun assertOnOneLine(part: String) {
+        val nodes = compose.onAllNodes(hasText(part, substring = true), useUnmergedTree = true).fetchSemanticsNodes()
+        assertTrue(nodes.isNotEmpty(), part)
+        for (node in nodes) {
+            val layout = mutableListOf<TextLayoutResult>().also { node.config[SemanticsActions.GetTextLayoutResult].action!!(it) }.first()
+            val from = layout.layoutInput.text.text.indexOf(part)
+            assertEquals(layout.getLineForOffset(from), layout.getLineForOffset(from + part.length - 1), part)
+            assertEquals(false, layout.hasVisualOverflow, part)
+        }
     }
 
-    private fun rows(mode: ThemeMode, palette: ThemePalette, fontScale: Float, name: String) {
+    private fun rows(mode: ThemeMode, palette: ThemePalette, fontScale: Float, name: String, whole: Boolean = true) {
         show(mode, palette, fontScale) { news.forEach { NewsRow(it, onClick = {}, isFavorite = false, onToggleFavorite = {}) } }
-        assertOnOneLine("25\u00A0август\u00A02026\u00A0г.")
-        assertOnOneLine("28\u00A0септември\u00A02026\u00A0г.")
+        // При 200 % датата е по-широка от реда: пренася се между думите, но „г.“ остава до годината.
+        val parts = if (whole) listOf("25\u00A0август\u00A02026\u00A0г.", "28\u00A0септември\u00A02026\u00A0г.") else listOf("2026\u00A0г.", "август", "септември")
+        parts.forEach { assertOnOneLine(it) }
         shot(name)
     }
 
@@ -84,7 +89,7 @@ class W42M3ScreenshotTest {
 
     @Test fun newsRowsNightDark() = rows(ThemeMode.DARK, ThemePalette.NIGHT, 1f, "w42-m3-11-news-narrow-night-dark")
 
-    @Test fun newsRowsLargeFont() = rows(ThemeMode.LIGHT, ThemePalette.YAVORETS, 2f, "w42-m3-12-news-narrow-font2")
+    @Test fun newsRowsLargeFont() = rows(ThemeMode.LIGHT, ThemePalette.YAVORETS, 2f, "w42-m3-12-news-narrow-font2", whole = false)
 
     private fun books(mode: ThemeMode, palette: ThemePalette, name: String) {
         val b = CatalogBook(136, "Колев, Симеон", "Белият дома", year = "2010", available = false)

@@ -401,8 +401,10 @@ internal fun MetaLine(category: String?, publishedAtMillis: Long?) {
     val context = LocalContext.current
     // Разделът е от сайта — на английски познатите се превеждат.
     val labels = rememberDataLabels()
-    val text = remember(category, publishedAtMillis, context, labels) {
-        val date = Formatters.millisDate(context, publishedAtMillis)?.replace(' ', NBSP)
+    val whole = LocalDensity.current.fontScale <= WHOLE_DATE_MAX_FONT_SCALE
+    val text = remember(category, publishedAtMillis, context, labels, whole) {
+        // При едър шрифт цялата дата може да е по-широка от реда — тогава се пренася между думите (без „г.“).
+        val date = Formatters.millisDate(context, publishedAtMillis)?.let { if (whole) it.replace(' ', NBSP) else it }
         buildAnnotatedString {
             category?.let(labels::category)?.let { append(it.uppercase()) }
             if (date != null) withStyle(DateSpan) {
@@ -418,6 +420,9 @@ internal fun MetaLine(category: String?, publishedAtMillis: Long?) {
 /** Датата в [MetaLine] — с обикновена разредка: тази на labelSmall е за главни букви. */
 private val DateSpan = SpanStyle(letterSpacing = 0.02.em)
 private const val NBSP = '\u00A0'
+
+/** До този мащаб на шрифта датата се събира цяла на реда и на тесен телефон. */
+private const val WHOLE_DATE_MAX_FONT_SCALE = 1.3f
 
 @Composable
 fun NewsRow(
