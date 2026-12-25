@@ -19,7 +19,7 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 49f433c1c90a141978986b160806cb30c1fba3f2
+  NEW_REF: 4090c5855016f72d7f802a55f1e766adcfa3eda4
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
   # run 7 — bea13790 (ЯВОРА with Claude)
@@ -120,11 +120,10 @@ jobs:
         run: |
           python3 harness/.github/perf-check/w41-devstamp.py
           git diff --stat
-      - name: The test patch of the devRelease builds (w38-devstamp.py --member — the demo reader and member; 1.2.60 as org.chyavorec.app.devb)
+      - name: The test patch of the devRelease builds (w38-devstamp.py --member — the demo reader and member; both org.chyavorec.app.dev, measured one at a time)
         if: ${{ startsWith(matrix.app, 'rel') }}
         run: |
           python3 harness/.github/perf-check/w38-devstamp.py --member
-          if [ ${{ matrix.app }} = relbase ]; then sed -i 's|applicationIdSuffix = ".dev"|applicationIdSuffix = ".devb" // TEMPORARY|' app/build.gradle.kts; fi
           grep -n 'applicationIdSuffix' app/build.gradle.kts; git diff --stat
       - uses: actions/setup-java@v6
         with:
@@ -405,7 +404,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Smoothness 1.2.62 (${NEW_REF:0:8}) vs 1.2.60 on a weak emulator (API 28 / 36, 2 cores): „Моето“, cards, catalogue, cold start, memory: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Smoothness 1.2.62 (${NEW_REF:0:8}) vs 1.2.60 on a weak emulator (API 28 / 36, 2 cores): „Моето“, cards, catalogue, news, cold start, memory; functional pass on API 36 / 26: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" "$V/size/apk-delta.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }
