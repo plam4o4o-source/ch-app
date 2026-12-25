@@ -26,6 +26,7 @@ import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.Synced
 import org.chyavorec.data.repository.AuthState
+import org.chyavorec.data.repository.RenewAllLoans
 import org.chyavorec.data.repository.CapabilitiesStatus
 import org.chyavorec.data.repository.CapabilitiesTracker
 import org.chyavorec.domain.model.Contacts
@@ -409,8 +410,12 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
         _leaves.update { m -> m[loanId]?.let { m + (loanId to it.copy(played = true)) } ?: m }
     }
 
+    /** „Удължи всички“ — ходът и обобщението; на ниво приложение, за да не спира с излизането от екрана. */
+    val renewAllState: StateFlow<RenewAllLoans.State?> = c.renewAll.state
+
     init {
         viewModelScope.launch { canRenew.value = c.authRepository.capabilities().renew }
+        viewModelScope.launch { c.renewAll.updates.collect { showRenewed(it.before, it.after) } }
         // Следва входа: зарежда при вход (и при нов вход), изчиства при изход.
         viewModelScope.launch {
             if (c.authRepository.state.value is AuthState.Unknown) c.authRepository.restore()
@@ -468,6 +473,8 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
      * то се сменя на място (и в кеша, от репозиторито), без ново теглене на целия списък.
      */
     fun renew(loan: Loan) {
+        // Чака реда си в „Удължи всички“ — заявката и без това тръгва.
+        if (c.renewAll.state.value?.isWaiting(loan.loanId) == true) return
         // Двойно натискане (или второ, докато първата заявка тече) не праща втора заявка.
         var started = false
         _renewing.update { cur ->
@@ -479,19 +486,36 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
             try {
                 val r = c.libraryRepository.renew(loan.loanId)
                 renewResult.value = r
-                if (r is Outcome.Success) {
-                    val updated = r.value
-                    // Удължено веднага (не заявка) и с нов срок — листът се обръща от стария на новия.
-                    val newDue = updated.dueOn
-                    if (!updated.renewPending && newDue != null && newDue != loan.dueOn) {
-                        _leaves.update { it + (loan.loanId to DueLeaf(loan.dueOn, newDue)) }
-                    }
-                    _state.update { s -> s.copy(data = s.data?.map { if (it.loanId == loan.loanId) updated else it }) }
-                }
+                if (r is Outcome.Success) showRenewed(loan, r.value)
             } finally {
                 _renewing.update { it - loan.loanId }
             }
         }
+    }
+
+    /** Приета заявка: [loan] се сменя на място с върнатото от сървъра [updated]. */
+    private fun showRenewed(loan: Loan, updated: Loan) {
+        // Удължено веднага (не заявка) и с нов срок — листът се обръща от стария на новия.
+        val newDue = updated.dueOn
+        if (!updated.renewPending && newDue != null && newDue != loan.dueOn) {
+            _leaves.update { it + (loan.loanId to DueLeaf(loan.dueOn, newDue)) }
+        }
+        _state.update { s -> s.copy(data = s.data?.map { if (it.loanId == loan.loanId) updated else it }) }
+    }
+
+    /** „Удължи всички“, потвърдено: по една заявка за всяка книга, която може да се удължи в момента. */
+    fun renewAll() {
+        val s = _state.value
+        c.renewAll.start(RenewAllLoans.eligible(s.data.orEmpty(), canRenew.value, stale = s.fromCache, renewing = _renewing.value))
+    }
+
+    /** Обобщението е прочетено („Добре“). */
+    fun renewAllSeen() = c.renewAll.dismiss()
+
+    override fun onCleared() {
+        // Показано в „Моите книги“ и екранът е затворен — при следващото отваряне не се повтаря.
+        // Още вървящото остава: обобщението му чака връщането.
+        if (celebrateStamps) c.renewAll.dismiss()
     }
 
     /**

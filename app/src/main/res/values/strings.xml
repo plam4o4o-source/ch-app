@@ -186,6 +186,8 @@
     <string name="channel_messages_important_desc">Съобщения, отбелязани от читалището като важни</string>
     <string name="channel_news">Новини</string>
     <string name="channel_news_desc">Нова публикация в сайта</string>
+    <string name="channel_reader_card">Читателска карта</string>
+    <string name="channel_reader_card_desc">Напомняне 30 и 7 дни преди читателската карта да изтече</string>
     <string name="channel_updates">Обновления</string>
     <string name="channel_updates_desc">Нови версии на приложението</string>
     <string name="contacts_address">Адрес</string>
@@ -338,6 +340,7 @@
     <string name="error_maintenance_title">В ремонт</string>
     <string name="error_network">Провери интернет връзката си и опитай отново.</string>
     <string name="error_no_app">Няма приложение, което да отвори това.</string>
+    <string name="error_no_calendar">На този телефон няма приложение за календар.</string>
     <string name="error_not_found">Не открихме търсеното съдържание.</string>
     <string name="error_offline_title">Няма връзка</string>
     <string name="error_rate_limited_wait">Твърде много опити. Опитай отново след %1$s.</string>
@@ -590,6 +593,9 @@
     <string name="loading_pages_catalog">Прелистваме каталога…</string>
     <string name="loading_pages_news">Прелистваме новините…</string>
     <string name="loan_borrowed">Взета на %1$s</string>
+    <string name="loan_calendar">Добави срока в календара</string>
+    <string name="loan_calendar_event">Да върна „%1$s“</string>
+    <string name="loan_calendar_note">Краен срок за връщане в: %1$s\nАко удължиш книгата, новият срок е в „Моите книги“ — тук датата не се променя сама.</string>
     <string name="loan_cannot_renew">Не може да се удължи онлайн — попитай в библиотеката</string>
     <string name="loan_due">Връщане: %1$s</string>
     <string name="loan_due_overdue">Срокът изтече на %1$s</string>
@@ -900,8 +906,13 @@
     <string name="notif_public_member">Напомняне от читалището</string>
     <string name="notif_public_message">Имаш лично съобщение от библиотеката</string>
     <string name="notif_public_overdue">Изтекъл е срокът за връщане на книга</string>
+    <string name="notif_public_reader_card">Напомняне от библиотеката</string>
     <string name="notif_public_renew">Отговор за удължаване на книга</string>
     <string name="notif_public_want">Книга от списъка ти е на рафта</string>
+    <string name="notif_reader_card_check_text">По данни от %1$s е валидна до %2$s. Виж как се подновява.</string>
+    <string name="notif_reader_card_check_title">Провери срока на читателската карта</string>
+    <string name="notif_reader_card_text">Валидна е до %1$s. Виж как се подновява.</string>
+    <string name="notif_reader_card_title">Читателската карта изтича скоро</string>
     <string name="notif_renew_done">Срокът на „%1$s“ е удължен до %2$s</string>
     <string name="notif_renew_done_title">Срокът е удължен</string>
     <string name="notif_renew_failed">Удължаването не е заявено</string>
@@ -1196,6 +1207,15 @@
     <string name="reminder_removed">Напомнянето е премахнато.</string>
     <string name="reminder_set">Ще получиш напомняне преди събитието.</string>
     <string name="reminder_set_at">Ще получиш напомняне на %1$s.</string>
+    <string name="renew_all">Удължи всички</string>
+    <string name="renew_all_book">„%1$s“</string>
+    <string name="renew_all_confirm_rest">Останалите ти книги не могат да се удължат сега.</string>
+    <string name="renew_all_confirm_text">За всяка книга изпращаме отделна заявка до библиотеката. Новият срок ще видиш тук, когато тя го потвърди.</string>
+    <string name="renew_all_done">Всички заявки са приети</string>
+    <string name="renew_all_no_answer">„%1$s“: не получихме отговор. Дръпни списъка надолу, за да видиш дали удължаването е заявено.</string>
+    <string name="renew_all_none">Няма приета заявка</string>
+    <string name="renew_all_partial">Не всички заявки са приети</string>
+    <string name="renew_all_progress">Изпращаме заявки за удължаване: %1$d от %2$d</string>
     <string name="renew_conflict_not_allowed">Тази книга не може да се удължи онлайн. Попитай в библиотеката.</string>
     <string name="renew_conflict_other">Удължаването не беше прието. Опитай отново по-късно.</string>
     <string name="renew_conflict_pending">Удължаването вече е заявено и чака библиотеката.</string>
@@ -1841,6 +1861,22 @@
     <plurals name="reading_week_streak">
         <item quantity="one">%1$d седмица поред</item>
         <item quantity="other">%1$d седмици поред</item>
+    </plurals>
+    <plurals name="renew_all_confirm_title">
+        <item quantity="one">Удължаване на %1$d книга</item>
+        <item quantity="other">Удължаване на %1$d книги</item>
+    </plurals>
+    <plurals name="renew_all_not_sent">
+        <item quantity="one">За %1$d книга не е изпратена заявка: %2$s.</item>
+        <item quantity="other">За %1$d книги не са изпратени заявки: %2$s.</item>
+    </plurals>
+    <plurals name="renew_all_renewed">
+        <item quantity="one">Удължен е срокът на %1$d книга. Новата дата е на картата ѝ.</item>
+        <item quantity="other">Удължени са сроковете на %1$d книги. Новите дати са на картите им.</item>
+    </plurals>
+    <plurals name="renew_all_requested">
+        <item quantity="one">Заявено е удължаване на %1$d книга. Библиотеката ще удължи срока при следващото обновяване на програмата си.</item>
+        <item quantity="other">Заявено е удължаване на %1$d книги. Библиотеката ще удължи сроковете при следващото обновяване на програмата си.</item>
     </plurals>
     <plurals name="share_card_quiz_streak">
         <item quantity="one">Серия: %1$d ден подред</item>

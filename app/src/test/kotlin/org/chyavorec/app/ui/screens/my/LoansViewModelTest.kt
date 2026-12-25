@@ -94,4 +94,71 @@ class LoansViewModelTest {
         // Отказът не изхвърля читателя.
         assertTrue(c.authRepository.state.value is org.chyavorec.data.repository.AuthState.SignedIn)
     }
+
+    // ── „Удължи всички“ ──────────────────────────────────────────────────
+
+    private fun accept(id: String, title: String) {
+        backend.routes["$api/v1/me/loans/$id/renew"] = {
+            MockResponse().setResponseCode(202).setBody("""{"loanId":"$id","title":"$title","dateDue":"2026-10-20","canRenew":true,"renewPending":true}""")
+        }
+    }
+
+    private fun renewAllDone(vm: LoansViewModel) = until { vm.renewAllState.value?.finished == true }
+
+    /** Частичен успех: приетата се сменя на място, отказаната остава с причината; по една заявка за книга. */
+    @Test fun renewAllAsksOncePerBookAndSumsUp() {
+        accept("L1", "Под игото")
+        backend.json("$api/v1/me/loans/L2/renew", """{"error":"not_allowed"}""", code = 409)
+        val vm = loaded()
+        vm.renewAll()
+        vm.renewAll()
+        renewAllDone(vm)
+        until { vm.state.value.data!!.first { it.loanId == "L1" }.renewPending }
+        val s = vm.renewAllState.value!!
+        assertEquals(1, s.requested)
+        assertEquals(listOf("Тютюн"), s.refused.map { it.title })
+        assertEquals(1, backend.count("$api/v1/me/loans/L1/renew"))
+        assertEquals(1, backend.count("$api/v1/me/loans/L2/renew"))
+        assertFalse(vm.state.value.data!!.first { it.loanId == "L2" }.renewPending)
+        // Единичният диалог/снекбар мълчат — казва го обобщението.
+        assertEquals(null, vm.renewResult.value)
+        vm.renewAllSeen()
+        assertEquals(null, vm.renewAllState.value)
+    }
+
+    /** Излизане от екрана по средата: заявките продължават, новият екран показва докъде са и обобщението. */
+    @Test fun leavingTheScreenKeepsTheRequestsGoing() {
+        val gate = java.util.concurrent.CountDownLatch(1)
+        backend.routes["$api/v1/me/loans/L1/renew"] = {
+            gate.await(10, java.util.concurrent.TimeUnit.SECONDS)
+            MockResponse().setResponseCode(202).setBody("""{"loanId":"L1","title":"Под игото","dateDue":"2026-10-20","canRenew":true,"renewPending":true}""")
+        }
+        accept("L2", "Тютюн")
+        val store = androidx.lifecycle.ViewModelStore()
+        val first = loaded()
+        store.put("loans", first)
+        first.renewAll()
+        until { backend.count("$api/v1/me/loans/L1/renew") == 1 }
+        // Единичният бутон на чакаща книга не праща втора заявка.
+        first.renew(first.state.value.data!!.first { it.loanId == "L2" })
+        store.clear()
+        val second = LoansViewModel(c)
+        assertEquals("L1", second.renewAllState.value?.current)
+        gate.countDown()
+        renewAllDone(second)
+        assertEquals(2, second.renewAllState.value!!.requested)
+        assertEquals(1, backend.count("$api/v1/me/loans/L1/renew"))
+        assertEquals(1, backend.count("$api/v1/me/loans/L2/renew"))
+        until { second.state.value.data?.all { it.renewPending } == true }
+    }
+
+    @Test fun signOutForgetsTheSummary() {
+        accept("L1", "Под игото")
+        accept("L2", "Тютюн")
+        val vm = loaded()
+        vm.renewAll()
+        renewAllDone(vm)
+        runBlocking { c.authRepository.logout() }
+        assertEquals(null, vm.renewAllState.value)
+    }
 }

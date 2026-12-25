@@ -30,13 +30,13 @@ object Intents {
         startOrToast(intent)
     }
 
-    /** `true` — приложението е отворено; `false` — няма такова (кратко съобщение). */
-    private fun Context.startOrToast(intent: Intent): Boolean =
+    /** `true` — приложението е отворено; `false` — няма такова (кратко съобщение [missing]). */
+    private fun Context.startOrToast(intent: Intent, missing: Int = R.string.error_no_app): Boolean =
         try {
             startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
             true
         } catch (_: ActivityNotFoundException) {
-            Toast.makeText(this, getString(R.string.error_no_app), Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(missing), Toast.LENGTH_SHORT).show()
             false
         }
 
@@ -185,8 +185,10 @@ object Intents {
         return Intent.createChooser(send, context.getString(R.string.action_share))
     }
 
-    /** Добавя събитие в календара на Android (без разрешения — през системния екран). */
-    /** `true` — календарът е отворен с новото събитие. */
+    /**
+     * Добавя събитие в календара на Android (без разрешения — през системния екран).
+     * `true` — календарът е отворен с новото събитие.
+     */
     fun addToCalendar(context: Context, event: Event, zone: ZoneId): Boolean =
         calendarIntent(event, zone)?.let { context.startOrToast(it) } ?: false
 
@@ -205,12 +207,33 @@ object Intents {
                 putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, start.toInstant().toEpochMilli())
                 putExtra(CalendarContract.EXTRA_EVENT_END_TIME, start.plusHours(2).toInstant().toEpochMilli())
             } else {
-                putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
-                putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, date.atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli())
                 // Многодневна („18–23 декември“) — до края на последния ден.
-                val last = org.chyavorec.domain.model.EventCalendar.end(event) ?: date
-                putExtra(CalendarContract.EXTRA_EVENT_END_TIME, last.plusDays(1).atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli())
+                putAllDay(date, org.chyavorec.domain.model.EventCalendar.end(event) ?: date)
             }
         }
     }
+
+    /** Целодневно от [first] до края на [last] — календарът на Android иска границите в UTC. */
+    private fun Intent.putAllDay(first: LocalDate, last: LocalDate) {
+        putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
+        putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, first.atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli())
+        putExtra(CalendarContract.EXTRA_EVENT_END_TIME, last.plusDays(1).atStartOfDay(ZoneId.of("UTC")).toInstant().toEpochMilli())
+    }
+
+    /**
+     * Срокът на заета книга в календара: системният екран „ново събитие“, попълнен със заглавието,
+     * библиотеката и целия ден на [dueOn]. Без разрешение за календара — записва го (или не) самият
+     * читател. `false` — няма приложение за календар (кратко съобщение).
+     */
+    fun addLoanToCalendar(context: Context, title: String, dueOn: LocalDate): Boolean =
+        context.startOrToast(loanCalendarIntent(context, title, dueOn), missing = R.string.error_no_calendar)
+
+    internal fun loanCalendarIntent(context: Context, title: String, dueOn: LocalDate): Intent =
+        Intent(Intent.ACTION_INSERT).setData(CalendarContract.Events.CONTENT_URI).apply {
+            putExtra(CalendarContract.Events.TITLE, context.getString(R.string.loan_calendar_event, title))
+            putExtra(CalendarContract.Events.DESCRIPTION, context.getString(R.string.loan_calendar_note, context.getString(R.string.org_library_name)))
+            putAllDay(dueOn, dueOn)
+            // Денят не е „зает“ — това е само напомняне.
+            putExtra(CalendarContract.Events.AVAILABILITY, CalendarContract.Events.AVAILABILITY_FREE)
+        }
 }

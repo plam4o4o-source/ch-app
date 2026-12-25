@@ -41,6 +41,8 @@ enum class Channel(val id: String, val nameRes: Int, val descRes: Int, val impor
     LOANS("loans", R.string.channel_loans, R.string.channel_loans_desc, NotificationManager.IMPORTANCE_HIGH, ChannelGroup.MY_LIBRARY),
     EVENTS("events", R.string.channel_events, R.string.channel_events_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
     NEWS("news", R.string.channel_news, R.string.channel_news_desc, NotificationManager.IMPORTANCE_LOW, ChannelGroup.CENTRE),
+    /** Читателската карта изтича — 30 и 7 дни преди датата ([CardExpiryStep]). */
+    READER_CARD("reader_card", R.string.channel_reader_card, R.string.channel_reader_card_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.MY_LIBRARY),
     LIBRARY("library", R.string.channel_library, R.string.channel_library_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.MY_LIBRARY),
     MESSAGES("messages", R.string.channel_messages, R.string.channel_messages_desc, NotificationManager.IMPORTANCE_DEFAULT, ChannelGroup.CENTRE),
     MESSAGES_IMPORTANT("messages_important", R.string.channel_messages_important, R.string.channel_messages_important_desc, NotificationManager.IMPORTANCE_HIGH, ChannelGroup.CENTRE),
@@ -67,6 +69,8 @@ object NotificationIds {
     const val MEMBER_DUES = 520
     /** Празникът и/или именният ден — най-много едно; следващият ден подменя предишния. */
     const val DAY_NOTICE = 530
+    /** „Читателската карта изтича“ — едно; второто (7 дни преди датата) подменя първото. */
+    const val READER_CARD = 540
     const val UPDATE = 700
     /** Хода на изтеглянето на нова версия ([org.chyavorec.app.update.UpdateDownloadWorker]); резултатът е под [UPDATE]. */
     const val UPDATE_PROGRESS = 701

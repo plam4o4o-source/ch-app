@@ -87,6 +87,8 @@ data class AppSettings(
     val tomorrowReminder: Boolean = false,
     /** Напомняне за членския внос на читалището през декември (само за член с вход). */
     val notifyMemberDues: Boolean = true,
+    /** Напомнянето, че читателската карта изтича ([org.chyavorec.app.notifications.CardExpiryStep]). */
+    val notifyReaderCard: Boolean = true,
     /** Сутрешното известие за празници и имени дни ([org.chyavorec.app.notifications.DayNoticeWork]). */
     val dayNotice: DayNoticePrefs = DayNoticePrefs(),
     /** Приетите условия за BgGPT в ЯВОРА и дали се включва сам. Разговорът никога не се записва. */
@@ -184,6 +186,9 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         val notifyMemberDues = booleanPreferencesKey("notify_member_dues")
         /** „година:брой“ — колко напомняния за членския внос са показани за годината (без лични данни). */
         val memberDuesReminded = stringPreferencesKey("member_dues_reminded")
+        val notifyReaderCard = booleanPreferencesKey("notify_reader_card")
+        /** „дата:дни“ — последното показано напомняне, че картата изтича; изчиства се при изход. */
+        val cardExpiryReminded = stringPreferencesKey("card_expiry_reminded")
         val noticeHolidays = booleanPreferencesKey("notice_holidays")
         val noticeNameDays = booleanPreferencesKey("notice_name_days")
         val noticeOnlyMine = booleanPreferencesKey("notice_only_mine")
@@ -224,6 +229,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
             digestSections = p[Keys.digestSections].orEmpty(),
             tomorrowReminder = p[Keys.tomorrowReminder] ?: false,
             notifyMemberDues = p[Keys.notifyMemberDues] ?: true,
+            notifyReaderCard = p[Keys.notifyReaderCard] ?: true,
             dayNotice = DayNoticePrefs(
                 holidays = p[Keys.noticeHolidays] ?: true,
                 nameDays = p[Keys.noticeNameDays] ?: true,
@@ -252,6 +258,15 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
     suspend fun setNotifyLoans(on: Boolean) = context.dataStore.edit { it[Keys.notifyLoans] = on }
     suspend fun setNotifyLibrary(on: Boolean) = context.dataStore.edit { it[Keys.notifyLibrary] = on }
     suspend fun setNotifyMemberDues(on: Boolean) = context.dataStore.edit { it[Keys.notifyMemberDues] = on }
+
+    suspend fun setNotifyReaderCard(on: Boolean) = context.dataStore.edit { it[Keys.notifyReaderCard] = on }
+
+    /** Последното показано напомняне, че читателската карта изтича. */
+    suspend fun cardExpiryReminded(): org.chyavorec.domain.model.CardExpiryReminder.Sent? =
+        org.chyavorec.domain.model.CardExpiryReminder.Sent.decode(context.dataStore.data.first()[Keys.cardExpiryReminded])
+
+    suspend fun setCardExpiryReminded(sent: org.chyavorec.domain.model.CardExpiryReminder.Sent) =
+        context.dataStore.edit { it[Keys.cardExpiryReminded] = sent.encode() }
 
     /** Колко напомняния за членския внос са показани за [year] (за друга година — 0). */
     suspend fun memberDuesReminded(year: Int): Int {
@@ -647,6 +662,7 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         it.remove(Keys.recentSearches)
         it.remove(Keys.notifiedLoans)
         it.remove(Keys.loanNotificationLog)
+        it.remove(Keys.cardExpiryReminded)
         it.remove(Keys.renewWatch)
         it.remove(Keys.renewNotified)
         it.remove(Keys.returnStampKnown)

@@ -102,6 +102,7 @@ import org.chyavorec.data.repository.NewsRepository
 import org.chyavorec.data.repository.PersonalImageTrackingCache
 import org.chyavorec.data.repository.ProfileRepository
 import org.chyavorec.data.repository.ReaderDataRepository
+import org.chyavorec.data.repository.RenewAllLoans
 import org.chyavorec.data.repository.ReaderMessagesRepository
 import org.chyavorec.data.repository.SelfCardRepository
 import org.chyavorec.data.repository.SiteRepository
@@ -340,6 +341,11 @@ class AppContainer(
         ProfileRepository(readerServices.reader, authRepository, readerCache, clock, readerServices.membership, readerDataRepository)
     }
     val libraryRepository by lazy { LibraryRepository(readerServices.reader, authRepository, readerCache, clock, readerDataRepository) }
+    /** „Удължи всички“ — на ниво приложение: излизането от „Моите книги“ не го прекъсва; изходът на читателя — да. */
+    val renewAll by lazy {
+        RenewAllLoans(appScope, libraryRepository::renew) { libraryRepository.cachedLoans()?.data }
+            .also { authRepository.addReaderResetListener(it::clear) }
+    }
     val membershipRepository by lazy {
         MembershipRepository(readerServices.membership, authRepository, readerCache, clock, readerDataRepository)
     }
