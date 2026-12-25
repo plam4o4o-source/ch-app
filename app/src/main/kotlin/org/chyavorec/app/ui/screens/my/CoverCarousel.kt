@@ -65,6 +65,7 @@ import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.domain.model.CatalogBook
+import kotlin.math.roundToInt
 
 /*
  * Вълна 42 „hub“: кориците на „Сега чета“ и „Искам да прочета“ в „Моето“ като въртележка на Material 3
@@ -206,16 +207,29 @@ internal fun coverShift(maskLeft: Float, inset: Float): Float = (maskLeft - inse
 internal fun coverVisible(maskLeft: Float, maskRight: Float, inset: Float, cover: Float): Float =
     (maskRight - inset - coverShift(maskLeft, inset)).coerceIn(0f, cover)
 
-/** Подаваща се корица ([info]): преместена до началото си и изрязана със заоблени ъгли. Чете се при рисуване — следва превъртането. */
+/**
+ * Подаваща се корица ([info]): преместена до началото си и изрязана със заоблени ъгли. Чете се при рисуване — следва превъртането.
+ *
+ * Корицата (преливки, шарка, текст) е голяма и скъпа за рисуване на слаб телефон, затова слоят ѝ се пази като
+ * картинка (Offscreen): докато „Моето“ се превърта, тя само се мести, вместо да се рисува наново на всеки кадър.
+ * Отместването е в цели пиксели — иначе запазеният текст би се размил.
+ */
 private fun Modifier.peekingCover(info: CarouselItemDrawInfo, inset: Dp): Modifier = graphicsLayer {
+    compositingStrategy = CompositingStrategy.Offscreen
     val gap = inset.toPx()
     val mask = info.maskRect
     val visible = coverVisible(mask.left, mask.right, gap, size.width)
     val peeking = visible < size.width - 0.5f
-    translationX = if (peeking) coverShift(mask.left, gap) else 0f
+    translationX = if (peeking) coverShift(mask.left, gap).roundToInt().toFloat() else 0f
     // И цялата е изрязана (по правоъгълника си): във въртележката кориците са без сянка — иначе тя би примигвала.
     clip = true
     shape = if (peeking) PeekShape(visible) else RectangleShape
+}
+
+/** Избледнява с отдръпването на корицата. Нищо в него не се застъпва, затова прозрачността е без междинен слой. */
+private fun Modifier.fadeWith(slot: CoverSlot): Modifier = graphicsLayer {
+    alpha = slot.focal()
+    compositingStrategy = CompositingStrategy.ModulateAlpha
 }
 
 /** Видимата част от корицата. Цялата корица остава със своите ъгли. */
@@ -282,7 +296,7 @@ internal fun CoverTile(
     val inset = if (ring != null) RingInset else 0.dp
     val picture: @Composable () -> Unit = {
         Box(contentAlignment = Alignment.Center) {
-            if (ring != null) DueRing(ring.fraction, ring.color, Modifier.matchParentSize().graphicsLayer { alpha = slot.focal() })
+            if (ring != null) DueRing(ring.fraction, ring.color, Modifier.matchParentSize().fadeWith(slot))
             val mask = slot.mask
             BookCover(
                 cover, width = slot.width - inset * 2, showStatusDot = false, decorative = true,
@@ -311,7 +325,7 @@ internal fun CoverTile(
     } else {
         Column(touch.width(slot.width).padding(bottom = 4.dp)) {
             picture()
-            Column(Modifier.graphicsLayer { alpha = slot.focal() }.padding(horizontal = TitleInset), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.fadeWith(slot).padding(horizontal = TitleInset), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Spacer(Modifier.height(4.dp))
                 note?.invoke()
                 // Авторът е на самата корица. Редовете са колкото иска най-дългото заглавие — при превъртане височината не се мени.
