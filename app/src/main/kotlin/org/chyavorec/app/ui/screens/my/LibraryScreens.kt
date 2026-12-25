@@ -290,8 +290,9 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
                         // Елементът е винаги тук (и празен): появи ли се по-късно (отговорът на сървъра идва след
                         // кеша), списъкът би останал закотвен за първата книга, а бутонът — скрит над нея.
                         item(key = "renew-all") {
-                            Box(Modifier.fillMaxWidth()) {
-                                if (renewAll != null || eligible.size >= RenewAllLoans.MIN_BOOKS) {
+                            val shown = renewAll != null || eligible.size >= RenewAllLoans.MIN_BOOKS
+                            Box(Modifier.fillMaxWidth().padding(top = if (shown) 8.dp else 0.dp)) {
+                                if (shown) {
                                     RenewAllSection(renewAll, eligible.size, loans.size, onStart = vm::renewAll, onSeen = vm::renewAllSeen)
                                 }
                             }
@@ -450,7 +451,7 @@ internal fun LoanCard(
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                RenewAction(loan, serverRenews = serverRenews, stale = stale, renewing = renewing, queued = queued, onRenew = onRenew)
+                RenewAction(loan, serverRenews = serverRenews, stale = stale, renewing = renewing, queued = queued, onRenew = onRenew, textModifier = Modifier.align(Alignment.CenterVertically))
                 // Срокът в календара на телефона — само за срок, който предстои и е от пресни данни.
                 if (onCalendar != null && due != null && !overdue && !stale) {
                     // Надписът е къс, за да стои до „Удължи срока“; екранният четец казва цялото.
@@ -486,7 +487,7 @@ private const val OVERDUE_TINT = 0.45f
  * показано от [RenewState]; при остарели данни бутон няма (може вече да е върната).
  */
 @Composable
-private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renewing: Boolean, queued: Boolean, onRenew: () -> Unit) {
+private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renewing: Boolean, queued: Boolean, onRenew: () -> Unit, textModifier: Modifier) {
     when {
         loan.renewPending || stale -> Unit
         serverRenews && loan.canRenew -> {
@@ -517,7 +518,7 @@ private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renew
             stringResource(R.string.loan_cannot_renew),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(vertical = 4.dp),
+            modifier = textModifier.padding(vertical = 4.dp),
         )
     }
 }

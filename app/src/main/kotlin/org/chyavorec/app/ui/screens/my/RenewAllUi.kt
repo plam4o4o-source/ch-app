@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Update
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -137,7 +138,14 @@ private fun RenewAllSummary(state: RenewAllLoans.State, onSeen: () -> Unit) = Re
         }
         state.stoppedBy?.let { Line(errorMessage(it)) }
     }
-    FilledTonalButton(onClick = onSeen, modifier = Modifier.heightIn(min = 48.dp)) { Text(stringResource(R.string.action_ok)) }
+    // Цветовете на бутона са като в InlineNotice — върху същия фон.
+    FilledTonalButton(
+        onClick = onSeen,
+        colors = ButtonDefaults.filledTonalButtonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+        modifier = Modifier.heightIn(min = 48.dp),
+    ) { Text(stringResource(R.string.action_ok)) }
 }
 
 @Composable

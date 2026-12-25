@@ -2347,8 +2347,8 @@ _W42_LOANS_P = {
 ),
 # %2$s — заглавията
 "renew_all_not_sent": (
-    ("За %1$d книга не е изпратена заявка: %2$s.", "За %1$d книги не са изпратени заявки: %2$s."),
-    ("No request was sent for %1$d book: %2$s.", "No requests were sent for %1$d books: %2$s."),
+    ("Без заявка остана %1$d книга: %2$s.", "Без заявка останаха %1$d книги: %2$s."),
+    ("%1$d book still has no renewal request: %2$s.", "%1$d books still have no renewal request: %2$s."),
 ),
 }
 S.update(_W42_LOANS)

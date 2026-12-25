@@ -1868,8 +1868,8 @@
         <item quantity="other">Renew %1$d books</item>
     </plurals>
     <plurals name="renew_all_not_sent">
-        <item quantity="one">No request was sent for %1$d book: %2$s.</item>
-        <item quantity="other">No requests were sent for %1$d books: %2$s.</item>
+        <item quantity="one">%1$d book still has no renewal request: %2$s.</item>
+        <item quantity="other">%1$d books still have no renewal request: %2$s.</item>
     </plurals>
     <plurals name="renew_all_renewed">
         <item quantity="one">%1$d book renewed. The new due date is on its card.</item>

@@ -1868,8 +1868,8 @@
         <item quantity="other">Удължаване на %1$d книги</item>
     </plurals>
     <plurals name="renew_all_not_sent">
-        <item quantity="one">За %1$d книга не е изпратена заявка: %2$s.</item>
-        <item quantity="other">За %1$d книги не са изпратени заявки: %2$s.</item>
+        <item quantity="one">Без заявка остана %1$d книга: %2$s.</item>
+        <item quantity="other">Без заявка останаха %1$d книги: %2$s.</item>
     </plurals>
     <plurals name="renew_all_renewed">
         <item quantity="one">Удължен е срокът на %1$d книга. Новата дата е на картата ѝ.</item>
