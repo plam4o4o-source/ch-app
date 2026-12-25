@@ -16,6 +16,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 
 /*
@@ -75,9 +76,15 @@ fun AppOutlinedButton(
     onClick, modifier.buttonHeight(prominent), enabled = enabled, colors = colors, border = border, contentPadding = contentPadding, content = content,
 )
 
-/** Иконата пред надписа на бутон: 18 dp и 8 dp до текста. Името е в надписа — иконата не се чете. */
+/**
+ * Иконата пред надписа на бутон: 18 dp (при едър шрифт расте с него до 24) и 8 dp до текста. Името е в
+ * надписа — иконата не се чете.
+ */
 @Composable
 fun ButtonIcon(icon: ImageVector) {
-    Icon(icon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+    val size = ButtonDefaults.IconSize * LocalDensity.current.fontScale.coerceIn(1f, MAX_ICON_SCALE)
+    Icon(icon, contentDescription = null, modifier = Modifier.size(size))
     Spacer(Modifier.width(ButtonDefaults.IconSpacing))
 }
+
+private const val MAX_ICON_SCALE = 1.34f

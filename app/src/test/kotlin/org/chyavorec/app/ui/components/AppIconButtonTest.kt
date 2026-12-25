@@ -79,12 +79,13 @@ class AppIconButtonTest {
         val button = compose.onNodeWithContentDescription("Сподели")
         compose.mainClock.autoAdvance = false
         button.performTouchInput { down(center) }
-        compose.mainClock.advanceTimeBy(1_000)
+        // На стъпки: задържането, прозорецът на подсказката, появяването ѝ.
+        repeat(8) { compose.mainClock.advanceTimeBy(200); compose.waitForIdle() }
         assertTrue(shown("Сподели"), "подсказката се вижда, докато пръстът е върху бутона")
         val bmp = compose.captureScreen()
         File(outDir, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
         button.performTouchInput { up() }
-        compose.mainClock.advanceTimeBy(3_000)
+        repeat(8) { compose.mainClock.advanceTimeBy(400); compose.waitForIdle() }
         assertEquals(0, clicks, "задържането не натиска бутона")
         assertTrue(!shown("Сподели"), "подсказката се скрива сама")
         compose.mainClock.autoAdvance = true

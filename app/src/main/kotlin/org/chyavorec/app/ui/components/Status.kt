@@ -33,11 +33,14 @@ import org.chyavorec.domain.model.MembershipStatus
  */
 const val STATUS_PILL_ALPHA = 0.12f
 
-/** Статус с цветна точка + текст (цветът никога не е единственият носител на смисъл). */
+/**
+ * Статус с цветна точка + текст (цветът никога не е единственият носител на смисъл). [container] — фонът:
+ * обикновено полупрозрачният цвят на статуса; върху цветен контейнер — плътна повърхност ([BookStatusPill]).
+ */
 @Composable
-fun StatusPill(text: String, color: Color, modifier: Modifier = Modifier) {
+fun StatusPill(text: String, color: Color, modifier: Modifier = Modifier, container: Color = color.copy(alpha = STATUS_PILL_ALPHA)) {
     Row(
-        modifier.clip(RoundedCornerShape(50)).background(color.copy(alpha = STATUS_PILL_ALPHA)).padding(horizontal = 10.dp, vertical = 5.dp),
+        modifier.clip(RoundedCornerShape(50)).background(container).padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Spacer(Modifier.size(8.dp).background(color, CircleShape))
@@ -67,15 +70,16 @@ fun bookStatusText(status: BookStatus): String = stringResource(
     },
 )
 
+/** Наличността като етикет; [onTinted] — върху цветен контейнер (отбелязаният ред): на плътна повърхност, за да е четима. */
 @Composable
-fun BookStatusPill(status: BookStatus, modifier: Modifier = Modifier) {
+fun BookStatusPill(status: BookStatus, modifier: Modifier = Modifier, onTinted: Boolean = false) {
     val ext = LocalExtendedColors.current
     val color = when (status) {
         BookStatus.AVAILABLE -> ext.ok
         BookStatus.ON_LOAN, BookStatus.NOT_ON_SHELF -> ext.warn
         BookStatus.UNAVAILABLE -> ext.bad
     }
-    StatusPill(bookStatusText(status), color, modifier)
+    StatusPill(bookStatusText(status), color, modifier, if (onTinted) MaterialTheme.colorScheme.surface else color.copy(alpha = STATUS_PILL_ALPHA))
 }
 
 /**

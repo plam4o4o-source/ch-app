@@ -751,8 +751,8 @@ fun BookListItem(
                 }
                 Text(line, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            // На отбелязания ред етикетът стои върху цвета на списъка: върху червеникавия контейнер цветът му е под 4.5:1.
-            if (!available) BookStatusPill(b.status, Modifier.padding(top = 4.dp).then(if (isSelected) Modifier.background(cs.surface, CircleShape) else Modifier))
+            // Полупрозрачен върху червеникавия контейнер на отбелязания ред, етикетът е под 4.5:1.
+            if (!available) BookStatusPill(b.status, Modifier.padding(top = 4.dp), onTinted = isSelected)
         }
     }
 }
