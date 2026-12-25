@@ -13,17 +13,17 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
 TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
 simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
-DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532296 kB; emulation EGL
 INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 3592 ms
+first-install catalogue results after 3098 ms
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
   (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
-  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
-  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Ако върнеш времето назад」)
-  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Аз обичам Париж」)
+  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Бал на чувствата Най-доброто парти праве」)
 WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
 COMPILE new: Success
 STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
@@ -35,7 +35,9 @@ RENEW-ALL summary: text="ДЕМО ДАННИ — само за разработ�
 CHECK „Удължи всички“: confirm dialog shown, „Удължи“ tapped → summary [text="Всички заявки са приети"] → PASS
 ## X2. „В календара“ (the image has no calendar app: the helper's catcher takes the ACTION_INSERT and logs its fields)
 LOANS: the quick action „Книги“ at [797 2009] (ScrollView[s] > View[] > View[c] > TextView[]「Книги」 > Button[])
-CALENDAR: in front android/com.android.internal.app.ResolverActivity; fields: 
+CALENDAR: a chooser of the system: text="Complete action using" text="Calendar" text="PC helper" text="PC catcher" text="Just once" text="Always" 
+CALENDAR: after the choice: org.pc.helper/org.pc.helper.Catch
+CALENDAR: in front org.pc.helper/org.pc.helper.Catch; fields: action=android.intent.action.INSERT data=content://com.android.calendar/events | description=Краен срок за връщане в: Библиотека при НЧ „Васил Левски – 1922“, с. Яворец
 CHECK „В календара“: FAIL (fields missing — see CALENDAR)
 ## X3. The cover carousel of „Четене“ by screenshots (no uiautomator in the measured part), idle frames
 IDLE5 dnes-top: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
@@ -45,58 +47,61 @@ IDLE5 dnes-scrolled-to-Сега-чета: 0 frames in 5 s without touch (front o
 IDLE5 chetene: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
   uiautomator on „Четене“: UI hierchary dumped to: /sdcard/x42.xml
 CAROUSEL: header [], scrolling row [] → swipe y 1320 (start on: View[] > Button[] > View[c] > View[] > Button[])
-CHECK carousel swipe (300 ms): the cover row changed by 8.5 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
-CHECK carousel swipe (700 ms): the cover row changed by 19.5 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
+CHECK carousel swipe (300 ms): the cover row changed by 15.2 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
+CHECK carousel swipe (700 ms): the cover row changed by 20.8 (mean |Δ| 0–255), the title bar by 0.0; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity → PASS (the row moved, no book page opened)
 IDLE5 chetene-after-swipes: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
-W30C w42x_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C w42x_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
 W30C w42x_36x app FATAL blocks: 0; ANR of the app: 0
+12-25 17:19:10.991   644  2800 E ActivityManager: ANR in com.google.android.gms.persistent
+12-25 17:19:10.991   644  2800 E ActivityManager: PID: 1353
+12-25 17:19:10.991   644  2800 E ActivityManager: Reason: Broadcast of Intent { act=android.safetycenter.action.REFRESH_SAFETY_SOURCES flg=0x10000010 xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperation
 contact sheets: 1 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.62-dev (2002200) | Профил: компилиран | Студен старт · 4 | Първи кадър: медиана 2094 мс, последен 2085 мс | Пълно показване: медиана 2296 мс, последно 2109 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.62-dev (2002200)" text="Профил: компилиран" text="Студен старт · 4" text="Първи кадър: медиана 2094 мс, последен 2085 мс" text="Пълно показване: медиана 2296 мс, последно 2109 мс" text="Няма записани грешки." content-de
-APP W/E lines (pids ['4679', '6221', '7556', '7719']): 453 in 103 groups
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.62-dev (2002200) | Профил: компилиран | Студен старт · 4 | Първи кадър: медиана 1694 мс, последен 1103 мс | Пълно показване: медиана 1913 мс, последно 1215 мс | Топъл старт · 1 | Първи кадър: медиана 107 мс, последен 107 мс | Насечени кадри по екрани 
+DIAG SCREEN (scrolled): text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.62-dev (2002200)" text="Профил: компилиран" text="Студен старт · 4" text="Първи кадър: медиана 1694 мс, последен 1103 мс" text="Пълно показване: медиана 1913 мс, последно 1215 мс" text="Топъл старт · 1" text="Първи кадър: медиана 107 мс, последен 107 мс" text="Насечени кадри по екрани" text="loans: 6,2 % от 65 кадъра · най-бавен 923 мс" text="CPU време на кадъра (без видеокартата): средно 338 мс, най-бавен 1167 мс" text="my: 2,6 % от 189 кадъра · най-бавен 443 мс" text="CPU време на кадъра (без видео
+APP W/E lines (pids ['4493', '6166', '7538', '7701']): 463 in 104 groups
       92  W/Codec2Client: query -- param skipped: index = #.
-      66  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      62  W/ColorUtils: expected specified color aspects (#:#:#:#)
       28  W/HWUI: Image decoding logging dropped!
       23  E/MediaCodec: Media Quality Service not found.
       23  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       23  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#f#
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@e#df#
        4  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        4  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        4  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
        4  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       4  W/HWUI: Unknown dataspace #
        4  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        4  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/HWUI: Unknown dataspace #
        4  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       4  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
        4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at t#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at q#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at wg#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#
-       2  W/BasicSecureTextField: 	at po#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at t#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#a#
 contact sheets: 2 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4679', '6221', '7556', '7719']
+app pids seen: ['4493', '6166', '7538', '7701']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
 == Skipped: 5
-   skipped-frames events=5 max=77 total=249
-== Davey: 13
-   davey events=13 max=1541ms median=881ms
+   skipped-frames events=5 max=71 total=223
+== Davey: 20
+   davey events=20 max=1171ms median=822ms
 == NativeLink: 4
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 0 block(s)  → crashes.txt
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt

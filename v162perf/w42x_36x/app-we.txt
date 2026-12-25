@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4679', '6221', '7556', '7719']): 453 in 103 groups
+APP W/E lines (pids ['4493', '6166', '7538', '7701']): 463 in 104 groups
       92  W/Codec2Client: query -- param skipped: index = #.
-      66  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      62  W/ColorUtils: expected specified color aspects (#:#:#:#)
       28  W/HWUI: Image decoding logging dropped!
       23  E/MediaCodec: Media Quality Service not found.
       23  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       23  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#f#
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@e#df#
        4  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        4  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        4  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
        4  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       4  W/HWUI: Unknown dataspace #
        4  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        4  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       4  W/HWUI: Unknown dataspace #
        4  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       4  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
        4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       3  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at t#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at q#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at wg#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
        2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@#a#
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at d#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
        2  W/BasicSecureTextField: 	at po#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at t#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at q#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at wg#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at c#.h(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at rv#.h(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at z#.h(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at dh.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at xz#.h(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at e#.h(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at ug.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at bh.h(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
-       2  W/BasicSecureTextField: 	at x#.b(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at r#.invoke(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at d#.invoke(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       2  W/BasicSecureTextField: 	at if#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
