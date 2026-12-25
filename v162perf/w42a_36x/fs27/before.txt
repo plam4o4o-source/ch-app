@@ -1,9 +1,9 @@
 Applications Graphics Acceleration Info:
-Uptime: 1765697 Realtime: 1765697
+Uptime: 2045922 Realtime: 2045922
 
-** Graphics info for pid 14525 [org.chyavorec.app.dev] **
+** Graphics info for pid 14782 [org.chyavorec.app.dev] **
 
-Stats since: 1765366224593ns
+Stats since: 2045594308858ns
 Total frames rendered: 0
 Janky frames: 0 (0.00%)
 Janky frames (legacy): 0 (0.00%)
@@ -33,44 +33,44 @@ Memory policy:
   GPU Context timeout: 10
 Contexts: 1 (stopped = 0)
 CPU Caches:
-  Glyph Cache: 527.90 KB (1 entry)
-  Shadows: 19.25 KB (3 entries)
+  Glyph Cache: 549.70 KB (1 entry)
+  Shadows: 19.28 KB (3 entries)
   Glyph Count: 115 
 Total CPU memory usage:
-  560277 bytes, 547.15 KB (0.00 bytes is purgeable)
+  582637 bytes, 568.98 KB (0.00 bytes is purgeable)
 GPU Caches:
   SW Path Mask:
     Texture: 1.77 MB (5 entries)
-  Other:
-    Other: 65.94 KB (1 entry)
-    Buffer Object: 2.94 KB (6 entries)
-    StencilAttachment: 29.19 MB (10 entries)
   Image:
-    Texture: 5.84 MB (36 entries)
+    Texture: 475.36 KB (27 entries)
   Scratch:
-    RenderTarget: 53.50 MB (13 entries)
-    Texture: 6.35 MB (33 entries)
+    RenderTarget: 43.59 MB (6 entries)
     Buffer Object: 990.00 KB (13 entries)
+    Texture: 3.90 MB (16 entries)
+  Other:
+    Other: 57.52 KB (1 entry)
+    Buffer Object: 2.94 KB (6 entries)
+    StencilAttachment: 33.38 MB (8 entries)
 Total GPU memory usage:
-  102426128 bytes, 97.68 MB (67.23 MB is purgeable)
+  88211648 bytes, 84.13 MB (61.43 MB is purgeable)
 
 GraphicBufferAllocator buffers:
             Handle |         Size |     W (Stride) x H | Layers |   Format |      Usage | Requestor
-    0x7abdb57d6020 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
-    0x7abdb57d6330 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
-    0x7abdb57d7830 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
+    0x72042cf30bc0 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
+    0x72042cf322f0 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
+    0x72042cf330f0 |      unknown | 1080 (   0) x 2400 |      1 |        1 | 0x     b00 | VRI[MainActivity]#0(BLAST Consumer)0
 Total allocated by GraphicBufferAllocator (estimate): 0.00 KB
 Imported gralloc buffers:
-+ name:VRI[MainActivity]#0(BLAST Consumer)0, id:589, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[MainActivity]#0(BLAST Consumer)0, id:587, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
-+ name:VRI[MainActivity]#0(BLAST Consumer)0, id:586, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:574, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:573, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
++ name:VRI[MainActivity]#0(BLAST Consumer)0, id:572, size:10125.31KiB, w/h:1080x2400, usage: 0xb00, req fmt:1, fourcc/mod:875708993/0, dataspace: 0x8810000, compressed: false
 Total imported by gralloc: 30375.94KiB
 
 Profile data in ms:
 
-	org.chyavorec.app.dev/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@8a59966 (visibility=0)
+	org.chyavorec.app.dev/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@a73456a (visibility=0)
 Window: org.chyavorec.app.dev/org.chyavorec.app.MainActivity
-Stats since: 1765366221298ns
+Stats since: 2045594308577ns
 Total frames rendered: 0
 Janky frames: 0 (0.00%)
 Janky frames (legacy): 0 (0.00%)
@@ -101,11 +101,11 @@ Flags,FrameTimelineVsyncId,IntendedVsync,Vsync,InputEventId,HandleInputStart,Ani
 
 View hierarchy:
 
-  org.chyavorec.app.dev/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@8a59966
-  11 views, 19,80 kB of render nodes
+  org.chyavorec.app.dev/org.chyavorec.app.MainActivity/android.view.ViewRootImpl@a73456a
+  14 views, 27,47 kB of render nodes
 
 
 Total ViewRootImpl   : 1
-Total attached Views : 11
-Total RenderNode     : 19,80 kB (used) / 51,64 kB (capacity)
+Total attached Views : 14
+Total RenderNode     : 27,47 kB (used) / 63,19 kB (capacity)
 

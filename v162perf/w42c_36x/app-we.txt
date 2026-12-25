@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4581', '6224', '6462', '6838', '7033', '7285', '7447', '11098', '11932', '12134', '12731', '12963', '13104']): 1488 in 164 groups
+APP W/E lines (pids ['4749', '6274', '6514', '6897', '7149', '7371', '7511', '10487', '11320', '11506', '12140', '12358', '12499']): 1470 in 169 groups
      280  W/Codec2Client: query -- param skipped: index = #.
-     195  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     193  W/ColorUtils: expected specified color aspects (#:#:#:#)
       85  W/HWUI: Image decoding logging dropped!
       70  E/MediaCodec: Media Quality Service not found.
       70  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       70  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      27  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-      25  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-      14  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-      14  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      26  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      23  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
       13  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
       13  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
       13  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
-      13  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-      13  W/HWUI: Unknown dataspace #
       13  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
       13  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      13  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      13  W/HWUI: Unknown dataspace #
       13  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       8  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       8  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       7  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
-       7  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
-       7  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
-       7  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
-       7  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
-       7  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
-       7  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
-       7  W/BasicSecureTextField: 	at android.os.Looper.loopOnce(Looper.java:#)
-       7  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
-       7  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
-       7  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+      12  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      10  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       7  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       7  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       7  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       7  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       7  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       7  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       6  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       6  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       5  W/BasicSecureTextField: 	at t#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/BasicSecureTextField: 	at q#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/BasicSecureTextField: 	at wg#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       5  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       5  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       5  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)

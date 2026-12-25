@@ -1,7 +1,9 @@
 name,frames,ui32,ui80,uimax,tot32,tot80,totmax
-my-open-new,11,11,11,519.1,11,11,820.8
-my-scroll-new,60,44,44,770.2,60,60,1324.2
-my-refresh-new,14,12,12,584.4,14,14,945.1
-my-open-base,8,8,8,796.1,8,8,1283.2
-my-scroll-base,54,37,35,770.0,54,54,1225.3
-my-refresh-base,13,11,11,918.1,13,13,1400.6
+my-open-new,11,11,10,539.2,11,11,861.2
+my-scroll-new,72,62,61,564.8,72,70,1009.9
+my-scroll-1screen-new,56,44,40,418.9,56,53,711.9
+my-refresh-new,12,10,10,456.5,12,12,807.3
+my-open-base,11,11,11,599.5,11,11,961.4
+my-scroll-base,63,44,43,650.8,63,62,1026.7
+my-scroll-1screen-base,39,26,25,571.6,39,39,980.4
+my-refresh-base,13,11,11,658.0,13,13,1026.1

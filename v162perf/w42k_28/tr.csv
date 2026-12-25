@@ -1,0 +1,5 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+cat-fling-new,78,37,33,124.1, > traversal 123 > draw 123,compose:lazy:prefetch:idle_frame 8 > compose:lazy:prefetch:measure 8 > AndroidOwner:measureAndLayout 8 > TextAnnot
+cat-shelf-new,115,73,51,126.7, > traversal 118 > draw 107,compose:lazy:prefetch:execute:urgent 2
+cat-fling-base,72,31,23,106.2, > traversal 106 > draw 106,compose:lazy:prefetch:idle_frame 34 > compose:lazy:prefetch:execute:urgent 34 > compose:lazy:prefetch:measure 26 > 
+cat-shelf-base,109,73,57,135.6, > traversal 128 > draw 128,AndroidOwner:onTouch 7

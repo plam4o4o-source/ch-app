@@ -1,5 +1,5 @@
 name,frames,ui32,ui80,uimax,tot32,tot80,totmax
-card-open-new,13,12,12,312.4,12,12,576.6
-member-open-new,8,7,7,371.1,7,7,512.7
-card-open-base,12,10,10,376.7,11,11,558.7
-member-open-base,13,12,12,393.1,12,12,627.7
+card-open-new,14,10,10,330.8,13,13,503.9
+member-open-new,14,12,11,204.0,13,13,381.7
+card-open-base,15,12,12,295.5,14,14,444.4
+member-open-base,13,10,9,275.9,12,12,422.0

@@ -1,0 +1,5 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+cat-fling-new,97,0,0,15.7, > Choreographer#doFrame - resynced to 42659 in  16 > animation 9 > AndroidOwner:measureAndLayout 7 > Compose:recompose 3,unnamed main-thread burst 4
+cat-shelf-new,99,2,1,32.0, > Choreographer#doFrame - resynced to 44559 in  32 > traversal 26 > draw-VRI[MainActivity] 26 > Record View#draw() 26 > AndroidOwner:measureAndLayout 24 > Compose:recompose 5,unnamed main-thread burst 3
+cat-fling-base,106,0,0,5.1, > traversal 4 > draw-VRI[MainActivity] 4 > Record View#draw() 4 > AndroidOwner:draw 4,compose:lazy:prefetch:measure 3 > AndroidOwner:measureAndLayout 3 > TextStringSimpleNode::measure 3
+cat-shelf-base,92,4,0,23.4, > Choreographer#doFrame - resynced to 78364 in  23 > traversal 21 > draw-VRI[MainActivity] 21 > Record View#draw() 21 > AndroidOwner:measureAndLayout 19 > Compose:recompose 6,Choreographer#scheduleVsyncLocked 2 > AIDL::cpp::IDisplayEventConnection::requestNe 2

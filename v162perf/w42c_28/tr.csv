@@ -1,5 +1,5 @@
 name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
-card-open-new,157,12,11,274.4, > traversal 274 > draw 274,AndroidOwner:onTouch 1
-member-open-new,14,6,5,331.6, > traversal 328 > draw 327 > Record View#draw() 268 > AndroidOwner:measureAndLayout 253 > FullSuspendCheck 94,AndroidOwner:onTouch 6
-card-open-base,184,10,8,274.3, > traversal 248 > draw 248 > Record View#draw() 4 > AndroidOwner:measureAndLayout 4,monitor contention with owner kx.DefaultExecutor (17254) at  6
-member-open-base,16,10,9,307.4, > traversal 303 > draw 303 > Record View#draw() 7 > AndroidOwner:measureAndLayout 6 > TextStringSimpleNode::measure 1,AndroidOwner:onTouch 6
+card-open-new,212,11,8,305.4, > traversal 305 > draw 305 > Record View#draw() 1,AndroidOwner:onTouch 1
+member-open-new,16,12,8,188.1, > traversal 180 > draw 180 > Record View#draw() 109 > AndroidOwner:measureAndLayout 96 > TextStringSimpleNode::measure 27 > TextLayout:initLayout 27,monitor contention with owner DefaultDispatcher-worker-3 (85 11 > Lock contention on a monitor lock (owner tid: 5
+card-open-base,197,12,10,268.9, > traversal 268 > draw 268 > Record View#draw() 5 > AndroidOwner:measureAndLayout 4,AndroidOwner:onTouch 1
+member-open-base,16,9,7,275.6, > traversal 274 > draw 274 > Record View#draw() 2 > AndroidOwner:draw 2,monitor contention with owner DefaultDispatcher-worker-7 (13 3

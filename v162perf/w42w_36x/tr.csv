@@ -1,2 +1,3 @@
 name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
-news-scroll-base,89,0,0,8.5, > Choreographer#doFrame - resynced to 72950 in  8 > animation 8 > AndroidOwner:measureAndLayout 7 > Compose:onRemembered 3,unnamed main-thread burst 11
+news-scroll-new,102,0,0,9.8, > animation 6 > AndroidOwner:measureAndLayout 2,compose:lazy:prefetch:execute:urgent 4 > compose:lazy:prefetch:measure 2 > AndroidOwner:measureAndLayout 2 > TextAnnot
+news-scroll-base,87,0,0,9.9, > Choreographer#doFrame - resynced to 73288 in  10 > animation 9 > AndroidOwner:measureAndLayout 5 > TextStringSimpleNode::measure 2 > TextLayout:initLayout 2 > Constructing StaticLayout 2,compose:lazy:prefetch:execute:urgent 2

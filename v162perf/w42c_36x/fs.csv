@@ -1,7 +1,7 @@
 name,frames,ui32,ui80,uimax,tot32,tot80,totmax
-card-open-new,33,30,23,452.5,33,33,694.6
-card-open-new,33,30,25,488.4,33,33,683.1
-member-open-new,16,14,13,346.4,16,16,609.2
-card-open-base,32,28,23,546.9,32,32,662.8
-card-open-base,34,30,26,448.8,34,34,711.1
-member-open-base,16,14,14,351.1,16,16,640.9
+card-open-new,35,34,26,429.0,35,35,574.9
+member-open-new,17,16,15,438.5,17,17,622.4
+idle-card-screen-new,50,43,23,166.2,50,50,327.4
+card-open-base,35,32,28,446.1,35,35,637.6
+member-open-base,17,15,14,434.2,17,17,678.2
+idle-card-screen-base,49,38,22,129.4,49,49,314.4

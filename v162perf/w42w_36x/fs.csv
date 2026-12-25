@@ -1,2 +1,3 @@
 name,frames,ui32,ui80,uimax,tot32,tot80,totmax
-news-scroll-base,35,20,13,206.6,35,28,334.0
+news-scroll-new,41,25,16,195.9,38,32,325.1
+news-scroll-base,34,22,14,184.9,34,25,318.8

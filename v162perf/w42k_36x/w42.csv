@@ -1,33 +1,17 @@
 name,ver,round,frames,janky,p50,p90,p95,p99,gpu50,gpu90,ui50,ui90,ui99,ui16,ui32,wk50,wk90,lay90,rt50,rt90,status
-cat-fling,new,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,new,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,new,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,new,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,new,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,new,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,new,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,new,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,new,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,1,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,2,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,3,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-fling,base,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
-cat-shelf,base,p,,,,,,,,,,,,,,,,,,,INVALID: set-up: no list/shelf switch: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подход
+cat-fling,new,1,50,100.0,400,550,600,850,4950,4950,285.8,403.4,549.8,91.8,91.8,0.7,4.7,0.0,286.3,412.7,OK
+cat-shelf,new,1,42,100.0,350,450,500,500,4950,4950,266.7,371.4,435.8,81.0,81.0,0.6,3.2,0.0,242.0,309.8,OK
+cat-fling,new,2,51,100.0,400,650,750,950,4950,4950,234.3,536.2,661.1,86.3,86.3,0.7,5.3,0.0,392.9,466.7,OK
+cat-shelf,new,2,54,100.0,300,450,500,550,4950,4950,235.9,350.3,393.7,81.5,81.5,0.7,3.0,0.0,220.2,295.5,OK
+cat-fling,new,3,52,100.0,400,650,750,750,4950,4950,269.2,511.2,585.4,76.9,73.1,1.6,4.9,0.0,386.8,439.2,OK
+cat-shelf,new,3,50,100.0,300,450,450,500,4950,4950,248.8,367.3,468.8,84.0,84.0,0.9,7.2,0.0,221.1,301.8,OK
+cat-fling,new,p,48,100.0,350,650,650,800,4950,4950,272.3,498.1,621.3,77.1,72.9,1.9,6.1,0.0,329.9,433.1,OK
+cat-shelf,new,p,54,96.3,300,400,450,450,4950,4950,261.8,361.8,389.2,92.6,92.6,0.4,6.5,0.0,231.1,284.9,OK
+cat-fling,base,1,54,96.3,400,550,550,700,4950,4950,327.2,464.2,496.5,85.2,85.2,0.6,8.4,0.0,315.8,363.9,OK
+cat-shelf,base,1,51,98.04,300,450,500,500,4950,4950,241.1,349.4,467.9,88.2,88.2,0.8,6.7,0.0,207.9,297.4,OK
+cat-fling,base,2,61,98.36,350,550,550,650,4950,4950,231.6,401.2,437.4,78.7,78.7,1.1,4.4,0.0,314.9,368.8,OK
+cat-shelf,base,2,57,100.0,350,450,500,500,4950,4950,277.4,356.5,396.3,96.5,96.5,0.3,5.4,0.0,242.8,298.0,OK
+cat-fling,base,3,61,98.36,400,600,600,650,4950,4950,236.3,438.4,509.9,88.5,88.5,0.7,5.6,0.1,341.9,404.3,OK
+cat-shelf,base,3,49,97.96,350,450,450,500,4950,4950,264.4,339.8,404.2,83.7,83.7,0.5,4.9,0.0,234.2,295.8,OK
+cat-fling,base,p,52,100.0,350,550,600,600,4950,4950,171.6,449.2,516.9,71.2,71.2,1.4,4.1,0.1,327.7,390.2,OK
+cat-shelf,base,p,51,98.04,350,450,500,550,4950,4950,272.2,354.9,509.5,88.2,88.2,0.9,6.6,0.1,237.5,299.8,OK

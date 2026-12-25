@@ -1,7 +1,9 @@
 name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
-my-open-new,94,49,34,198.3, > traversal 198 > draw 198,AndroidOwner:onTouch 1
-my-scroll-new,139,102,64,224.1, > traversal 224 > draw 216 > Record View#draw() 3 > AndroidOwner:draw 3,AndroidOwner:onTouch 17
-my-refresh-new,28,22,13,170.9, > traversal 171 > draw 171,AndroidOwner:onTouch 0
-my-open-base,104,51,41,188.9, > traversal 189 > draw 189,AndroidOwner:onTouch 1
-my-scroll-base,110,57,38,151.3, > traversal 150 > draw 150 > Record View#draw() 1 > AndroidOwner:measureAndLayout 1,AndroidOwner:onTouch 1
-my-refresh-base,28,24,15,151.2, > traversal 151 > draw 149,AndroidOwner:onTouch 1
+my-open-new,74,37,35,273.6, > traversal 273 > draw 273 > Record View#draw() 5 > AndroidOwner:draw 5,AndroidOwner:onTouch 1
+my-scroll-new,132,95,79,222.2, > traversal 222 > draw 222,AndroidOwner:onTouch 1
+my-scroll-1screen-new,72,40,36,177.1, > traversal 177 > draw 177,AndroidOwner:onTouch 0
+my-refresh-new,21,13,11,217.6, > traversal 217 > draw 217,AndroidOwner:onTouch 0
+my-open-base,72,33,29,235.3, > traversal 235 > draw 235 > Record View#draw() 1,AndroidOwner:onTouch 1
+my-scroll-base,130,84,70,236.7, > traversal 237 > draw 236 > Record View#draw() 3 > AndroidOwner:draw 3,AndroidOwner:onTouch 4
+my-scroll-1screen-base,71,36,29,198.2, > traversal 198 > draw 198,AndroidOwner:onTouch 1
+my-refresh-base,24,19,15,229.4, > traversal 229 > draw 229,AndroidOwner:onTouch 0

@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4547', '6285', '6504', '6697', '7970', '8848', '9094', '9253']): 1233 in 156 groups
-     316  W/Codec2Client: query -- param skipped: index = #.
-     223  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      89  W/HWUI: Image decoding logging dropped!
-      79  E/MediaCodec: Media Quality Service not found.
-      79  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      79  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+APP W/E lines (pids ['4499', '6295', '6548', '6734', '8526', '9408', '9622', '9777']): 1263 in 160 groups
+     320  W/Codec2Client: query -- param skipped: index = #.
+     221  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      90  W/HWUI: Image decoding logging dropped!
+      80  E/MediaCodec: Media Quality Service not found.
+      80  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      80  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      10  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
        8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        8  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
        8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
        8  W/HWUI: Unknown dataspace #
        8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
        6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       5  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       5  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       4  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/yavorec.app.dev: Suspending all threads took: #.#ms
-       3  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       3  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       3  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-       3  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       3  W/BasicSecureTextField: 	at d#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/BasicSecureTextField: 	at t#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/BasicSecureTextField: 	at mw#.a(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/BasicSecureTextField: 	at hh#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/BasicSecureTextField: 	at nw#.O#(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/BasicSecureTextField: 	at nw#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/BasicSecureTextField: 	at q#.c(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       3  W/BasicSecureTextField: 	at wg#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       4  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       4  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       4  W/BasicSecureTextField: 	at hk#.d(r#-map-id-#e#eaf#ce#ccf#b#efcbf#ac#bf#d#cc#cbbeb#e#d:#)
+       3  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
        3  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
        3  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
        3  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
        3  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       3  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       3  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)

@@ -1,28 +1,26 @@
-APP W/E lines (pids ['4168', '6483', '6767', '6934', '9086', '9935', '10157', '10317']): 899 in 161 groups
-     183  W/Codec2Client: query -- param skipped: index = #.
-     133  W/ColorUtils: expected specified color aspects (#:#:#:#)
+APP W/E lines (pids ['4389', '6268', '6554', '6740', '9143', '9992', '10216', '10368']): 879 in 155 groups
+     180  W/Codec2Client: query -- param skipped: index = #.
+     128  W/ColorUtils: expected specified color aspects (#:#:#:#)
       55  W/HWUI: Image decoding logging dropped!
-      46  E/MediaCodec: Media Quality Service not found.
-      46  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      46  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      45  E/MediaCodec: Media Quality Service not found.
+      45  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      45  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      15  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
       11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
        8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        8  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
        8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Unknown dataspace #
        8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
-       8  W/HWUI: Unknown dataspace #
        8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
        6  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
-       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
-       5  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
-       5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
-       4  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
-       4  W/BasicSecureTextField: 	at c#.h(r#-map-id-#f#a#f#dda#ffd#a#c#ddbbcc#aae#f#c#:#)
+       4  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
        4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
        4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
        4  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
@@ -39,3 +37,5 @@ APP W/E lines (pids ['4168', '6483', '6767', '6934', '9086', '9935', '10157', '1
        4  W/BasicSecureTextField: 	at android.os.Looper.loopOnce(Looper.java:#)
        4  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
        4  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       4  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+       4  W/BasicSecureTextField: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)

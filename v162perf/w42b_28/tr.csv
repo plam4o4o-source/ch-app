@@ -1,3 +1,4 @@
 name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
-my-tabs-new,30,21,16,384.5, > traversal 281 > draw 281 > Record View#draw() 149 > AndroidOwner:measureAndLayout 132 > TextStringSimpleNode::measure 14,AndroidOwner:onTouch 1
-my-wallet-base,27,20,18,433.8, > traversal 363 > draw 363 > Record View#draw() 145 > AndroidOwner:measureAndLayout 121 > Compose:applyChanges 14 > FullSuspendCheck 12,AndroidOwner:onTouch 2
+my-wallet-new,37,25,23,361.9, > traversal 335 > draw 335 > Record View#draw() 77 > AndroidOwner:measureAndLayout 75 > TextAnnotatedStringNode:measure 16 > TextLayout:initLayout 15,AndroidOwner:onTouch 1
+my-tabs-new,29,20,17,535.6, > traversal 531 > draw 531 > Record View#draw() 2 > AndroidOwner:draw 2,AndroidOwner:measureAndLayout 2
+my-wallet-base,25,21,20,394.4, > traversal 391 > draw 385,AndroidOwner:onTouch 1

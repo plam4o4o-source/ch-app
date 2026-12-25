@@ -1,76 +1,51 @@
-app pids seen: ['5935', '7518', '7691', '8035', '8208', '8399', '8516', '12507', '13410', '13579', '14153', '14353', '14473']
+app pids seen: ['6347', '7508', '7673', '8023', '8187', '8383', '8501', '11874', '12775', '12958', '13507', '13699', '13860']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 34
-   skipped-frames events=34 max=54 total=1190
-   12-25 15:35:46.682  5935  5935 I Choreographer: Skipped 54 frames!  The application may be doing too much work on its main thread.
-   12-25 15:35:55.048  5935  5935 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-   12-25 15:35:55.623  5935  5935 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
-   12-25 15:36:38.360  5935  5935 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
-   12-25 15:37:47.842  7518  7518 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
-   12-25 15:37:48.435  7518  7518 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
-   12-25 15:37:49.195  7518  7518 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
-   12-25 15:38:14.694  7691  7691 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
-   12-25 15:38:15.382  7691  7691 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-25 15:39:30.185  8208  8208 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
-   12-25 15:39:30.817  8208  8208 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
-   12-25 15:39:31.368  8208  8208 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
-== Davey: 51
-   davey events=51 max=1254ms median=818ms
-   12-25 15:35:46.489  5935  6010 I OpenGLRenderer: Davey! duration=1254ms; Flags=1, IntendedVsync=166628393041, Vsync=167011726359, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=167016570850, AnimationStart=167016
-   12-25 15:35:46.778  5935  6010 I OpenGLRenderer: Davey! duration=1009ms; Flags=1, IntendedVsync=167170427712, Vsync=168070427676, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=168084109180, AnimationStart=168084
-   12-25 15:35:55.611  5935  6010 I OpenGLRenderer: Davey! duration=1087ms; Flags=1, IntendedVsync=175925108398, Vsync=176441775044, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=176450482420, AnimationStart=176450
-   12-25 15:35:55.805  5935  6010 I OpenGLRenderer: Davey! duration=725ms; Flags=0, IntendedVsync=176480904857, Vsync=177014238169, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=177025424950, AnimationStart=1770254
-   12-25 15:36:38.546  5935  6010 I OpenGLRenderer: Davey! duration=708ms; Flags=0, IntendedVsync=219239779200, Vsync=219756445846, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=219761951140, AnimationStart=2197620
-   12-25 15:37:49.018  7518  7544 I OpenGLRenderer: Davey! duration=1158ms; Flags=1, IntendedVsync=289258197863, Vsync=289824864507, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=289837769470, AnimationStart=289837
-   12-25 15:37:49.461  7518  7544 I OpenGLRenderer: Davey! duration=818ms; Flags=0, IntendedVsync=289976077019, Vsync=290592743661, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=290597869340, AnimationStart=2905979
-   12-25 15:38:15.268  7691  7716 I OpenGLRenderer: Davey! duration=1081ms; Flags=1, IntendedVsync=315585647168, Vsync=316085647148, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=316096452110, AnimationStart=316096
-   12-25 15:38:15.682  7691  7716 I OpenGLRenderer: Davey! duration=892ms; Flags=0, IntendedVsync=316191033687, Vsync=316774366997, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=316784305850, AnimationStart=3167843
-   12-25 15:39:07.068  8035  8064 I OpenGLRenderer: Davey! duration=867ms; Flags=1, IntendedVsync=367598368060, Vsync=367998368044, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=368003606660, AnimationStart=3680037
-   12-25 15:39:07.447  8035  8064 I OpenGLRenderer: Davey! duration=800ms; Flags=0, IntendedVsync=368048469628, Vsync=368531802942, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=368532830740, AnimationStart=3685328
-   12-25 15:39:31.290  8208  8233 I OpenGLRenderer: Davey! duration=1094ms; Flags=1, IntendedVsync=391595655098, Vsync=392212321740, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=392219831150, AnimationStart=392219
+== Skipped: 2
+   skipped-frames events=2 max=37 total=67
+   12-25 16:29:51.943  8187  8187 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-25 16:39:24.291 12958 12958 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 1
+   davey events=1 max=765ms median=765ms
+   12-25 16:28:42.571  7673  7699 I OpenGLRenderer: Davey! duration=765ms; Flags=1, IntendedVsync=265323760759, Vsync=265773760741, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=265783715340, AnimationStart=2657837
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-   12-25 15:35:23.307  5382  5382 I PERFCHECK: w30c
-   12-25 15:35:27.295  5439  5439 I PERFCHECK: section: w42c_28 — new 1.2.62 alone: install, demo reader and member, 3 rounds + 1 profiled
-   12-25 15:36:16.859  6717  6717 I PERFCHECK: section: W. First launch and warm-up
-   12-25 15:37:45.501  1903  4077 I ActivityManager: Killing 5935:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:38:11.883  1903  2717 I ActivityManager: Killing 7518:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:39:04.127  1903  2781 I ActivityManager: Killing 7691:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:39:28.189  1903  2781 I ActivityManager: Killing 8035:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:39:52.408  1903  3398 I ActivityManager: Killing 8208:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:40:25.452  1903  3292 I ActivityManager: Killing 8399:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:41:10.905  8858  8858 I PERFCHECK: w42 card-open new r1
-   12-25 15:41:38.018  9084  9084 I PERFCHECK: w42 card-open new r1
-   12-25 15:42:09.975  9344  9344 I PERFCHECK: w42 member-open new r1
-   12-25 15:42:42.655  9613  9613 I PERFCHECK: w42 card-open new r2
-   12-25 15:43:09.900  9831  9831 I PERFCHECK: w42 card-open new r2
-   12-25 15:43:41.652 10092 10092 I PERFCHECK: w42 member-open new r2
-   12-25 15:44:33.331 10519 10519 I PERFCHECK: w42 card-open new r3
-   12-25 15:45:05.959 10781 10781 I PERFCHECK: w42 member-open new r3
-   12-25 15:46:03.736 11251 11251 I PERFCHECK: w42 card-open new rp
-   12-25 15:46:42.885 11533 11533 I PERFCHECK: w42 member-open new rp
-   12-25 15:46:55.335 11612 11612 I PERFCHECK: section: w42c_28 — idle card screens [new] right after opening, and after 17 s more without input — CardTilt rests after 15 s
-   12-25 15:48:37.401 12257 12257 I PERFCHECK: section: w42c_28 — base 1.2.60 alone: install, demo reader and member, 3 rounds + 1 profiled
-   12-25 15:48:37.421  1903  4077 I ActivityManager: Killing 8516:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:49:12.396 12681 12681 I PERFCHECK: section: W. First launch and warm-up
-   12-25 15:50:42.723  1903  2169 I ActivityManager: Killing 12507:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:51:08.212 13561 13561 I PERFCHECK: section: M-w42c_28-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
-   12-25 15:51:08.232  1903  2169 I ActivityManager: Killing 13410:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:52:23.447  1903  4539 I ActivityManager: Killing 13579:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:52:47.926  1903  2772 I ActivityManager: Killing 14153:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:53:19.967  1903  2772 I ActivityManager: Killing 14353:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
-   12-25 15:54:05.052 14813 14813 I PERFCHECK: w42 card-open base r1
-   12-25 15:54:32.357 15029 15029 I PERFCHECK: w42 card-open base r1
-   12-25 15:55:04.172 15296 15296 I PERFCHECK: w42 member-open base r1
-   12-25 15:56:06.930 15808 15808 I PERFCHECK: w42 card-open base r2
-   12-25 15:56:39.233 16069 16069 I PERFCHECK: w42 member-open base r2
-   12-25 15:57:12.112 16342 16342 I PERFCHECK: w42 card-open base r3
-   12-25 15:57:39.436 16566 16566 I PERFCHECK: w42 card-open base r3
-   12-25 15:58:11.923 16824 16824 I PERFCHECK: w42 member-open base r3
-   12-25 15:59:09.354 17294 17294 I PERFCHECK: w42 card-open base rp
-   12-25 15:59:48.282 17574 17574 I PERFCHECK: w42 member-open base rp
-   12-25 16:00:00.619 17656 17656 I PERFCHECK: section: w42c_28 — idle card screens [base] right after opening, and after 17 s more without input — CardTilt rests after 15 s
-   12-25 16:01:05.767 18159 18159 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
-   12-25 16:01:09.323 18171 18171 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
+   12-25 16:26:13.210  5467  5467 I PERFCHECK: w30c
+   12-25 16:26:16.550  5520  5520 I PERFCHECK: section: w42c_28 — new 1.2.62 alone: install, demo reader and member, 3 rounds + 1 profiled
+   12-25 16:26:55.374  6670  6670 I PERFCHECK: section: W. First launch and warm-up
+   12-25 16:28:20.099  1900  2272 I ActivityManager: Killing 6347:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:28:40.284  1900  2488 I ActivityManager: Killing 7508:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:29:28.284  1900  2600 I ActivityManager: Killing 7673:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:29:49.980  1900  2565 I ActivityManager: Killing 8023:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:30:10.296  1900  2354 I ActivityManager: Killing 8187:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:30:33.685  1900  2057 I ActivityManager: Killing 8383:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:31:12.674  8837  8837 I PERFCHECK: w42 card-open new r1
+   12-25 16:31:59.044  9257  9257 I PERFCHECK: w42 member-open new r1
+   12-25 16:32:29.248  9526  9526 I PERFCHECK: w42 card-open new r2
+   12-25 16:32:58.988  9788  9788 I PERFCHECK: w42 member-open new r2
+   12-25 16:33:29.089 10056 10056 I PERFCHECK: w42 card-open new r3
+   12-25 16:33:59.098 10315 10315 I PERFCHECK: w42 member-open new r3
+   12-25 16:34:32.638 10613 10613 I PERFCHECK: w42 card-open new rp
+   12-25 16:35:07.893 10900 10900 I PERFCHECK: w42 member-open new rp
+   12-25 16:35:18.168 10980 10980 I PERFCHECK: section: w42c_28 — idle card screens [new] right after opening, and after 17 s more without input — CardTilt rests after 15 s
+   12-25 16:37:10.968 11645 11645 I PERFCHECK: section: w42c_28 — base 1.2.60 alone: install, demo reader and member, 3 rounds + 1 profiled
+   12-25 16:37:10.986  1900  2603 I ActivityManager: Killing 8501:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:37:34.933 12048 12048 I PERFCHECK: section: W. First launch and warm-up
+   12-25 16:39:01.673  1900  2272 I ActivityManager: Killing 11874:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:39:22.465 12936 12936 I PERFCHECK: section: M-w42c_28-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-25 16:39:22.481  1900  2610 I ActivityManager: Killing 12775:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:40:29.009  1900  4236 I ActivityManager: Killing 12958:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:40:48.614  1900  4236 I ActivityManager: Killing 13507:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:41:20.589  1900  3816 I ActivityManager: Killing 13699:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-25 16:41:59.457 14193 14193 I PERFCHECK: w42 card-open base r1
+   12-25 16:42:29.578 14451 14451 I PERFCHECK: w42 member-open base r1
+   12-25 16:42:59.945 14736 14736 I PERFCHECK: w42 card-open base r2
+   12-25 16:43:30.104 14995 14995 I PERFCHECK: w42 member-open base r2
+   12-25 16:44:00.139 15274 15274 I PERFCHECK: w42 card-open base r3
+   12-25 16:44:30.169 15535 15535 I PERFCHECK: w42 member-open base r3
+   12-25 16:45:02.434 15820 15820 I PERFCHECK: w42 card-open base rp
+   12-25 16:45:37.931 16112 16112 I PERFCHECK: w42 member-open base rp
+   12-25 16:45:48.091 16190 16190 I PERFCHECK: section: w42c_28 — idle card screens [base] right after opening, and after 17 s more without input — CardTilt rests after 15 s
+   12-25 16:47:41.020 16828 16828 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-25 16:47:44.464 16840 16840 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
