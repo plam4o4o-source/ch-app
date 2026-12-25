@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.62
+
+### bg
+- „Моето“ е подредено в три раздела — „Днес“, „Четене“ и „Профил“, с въртележка от корици и нова лента за срока на книгата.
+- „Удължи всички“ заявява удължаване на всички книги наведнъж, а срокът може да влезе и в календара на телефона.
+- Известие 30 и 7 дни преди читателската карта да изтече; известията за новини вече са със звук.
+- В каталога и новините долната лента се скрива при превъртане, а на таблет избраната книга е отбелязана в списъка.
+- Задръж върху икона, за да видиш какво прави бутонът.
+
+### en
+- “My” now has three tabs — “Today”, “Reading” and “Profile”, with a carousel of covers and a new line showing when a book is due.
+- “Renew all” requests a renewal of all your books at once, and a due date can go into your phone’s calendar.
+- A notification 30 and 7 days before your library card expires; news notifications now have a sound.
+- In the catalogue and the news the bottom bar hides while you scroll, and on a tablet the chosen book is marked in the list.
+- Hold an icon to see what the button does.
+
 ## 1.2.61
 
 ### bg
