@@ -11,11 +11,12 @@ jobs:
       matrix:
         code: [before, after]
         pin: ["0", "1"]
-    name: ${{ matrix.code }} pin=${{ matrix.pin }}
+        part: [a, b]
+    name: ${{ matrix.code }} pin=${{ matrix.pin }} ${{ matrix.part }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      LOOPS: "500"
+      LOOPS: "1500"
       PIN: ${{ matrix.pin }}
       CODE: ${{ matrix.code }}
     steps:
@@ -30,7 +31,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
       - name: Old PhotoTile
         if: matrix.code == 'before'
-        run: git checkout 2d5766614 -- app/src/main/kotlin/org/chyavorec/app/ui/screens/gallery/GalleryScreens.kt
+        run: |
+          git checkout 2d5766614 -- app/src/main/kotlin/org/chyavorec/app/ui/screens/gallery/GalleryScreens.kt
+          sed -i 's/if (failure == PhotoFailure.Transient) failure = null }/if (failure == PhotoFailure.Transient) { failure = null; println("RESET ефектът изтри неуспеха") } }/' app/src/main/kotlin/org/chyavorec/app/ui/screens/gallery/GalleryScreens.kt
+          git diff HEAD --stat; grep -n 'RESET' app/src/main/kotlin/org/chyavorec/app/ui/screens/gallery/GalleryScreens.kt
       - name: Compile
         run: bash .github/scripts/gradle-retry.sh ./gradlew compileProdDebugUnitTestKotlin
       - name: Loop
@@ -40,8 +44,9 @@ jobs:
           code=$?
           grep -E "FAILED|Condition still|e: file" out.txt | sort | uniq -c | sort -rn | head -30
           grep -hoE "LOOP [0-9]+ .*" out.txt | sed -E 's/LOOP [0-9]+ //; s/@coroutine#[0-9]+//' | cut -c1-150 | sort | uniq -c | sort -rn | head -20
+          grep -h INTERCEPTOR out.txt; grep -nE 'RESET|STUCK' out.txt | head -80
           grep -hoE "LOOP [0-9]+ (STUCK|ok).*INLINE.*" out.txt | cut -c1-150 | head -20
-          echo "SUMMARY $CODE pin=$PIN loops=$(grep -c 'LOOP ' out.txt) ok=$(grep -cE 'LOOP [0-9]+ ok' out.txt) stuck=$(grep -c STUCK out.txt) inline=$(grep -c INLINE out.txt) gradle=$code"
-          tail -5 out.txt
+          echo "SUMMARY $CODE pin=$PIN loops=$(grep -c 'LOOP ' out.txt) ok=$(grep -cE 'LOOP [0-9]+ ok' out.txt) stuck=$(grep -c STUCK out.txt) reset=$(grep -c RESET out.txt) inline=$(grep -c INLINE out.txt) gradle=$code"
+          grep -q 'LOOP ' out.txt || tail -60 out.txt
           if [ "$CODE" = after ]; then exit $code; fi
           grep -q "LOOP " out.txt

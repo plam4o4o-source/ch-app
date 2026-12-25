@@ -96,7 +96,10 @@ class BrokenPhotoLoopTest(private val n: Int) {
 
     @Test fun offlineThumbnailRetriesOnTap() {
         val url = server.url("/pictures/izlozhba/4.jpg").toString()
-        compose.setContent { ChitalishteTheme { PhotoTile(url, 110.dp, "Снимка 4", Modifier.size(110.dp)) } }
+        compose.setContent {
+            if (n == 1) println("INTERCEPTOR " + androidx.compose.runtime.rememberCoroutineScope().coroutineContext[kotlin.coroutines.ContinuationInterceptor]?.let { it.javaClass.name + " dispatcher=" + (it is kotlinx.coroutines.CoroutineDispatcher) })
+            ChitalishteTheme { PhotoTile(url, 110.dp, "Снимка 4", Modifier.size(110.dp)) }
+        }
         val retry = app.getString(R.string.action_retry)
         val shown = runCatching { compose.waitUntil(5_000) { hasDescription(retry) } }
         println("LOOP $n ${if (shown.isSuccess) "ok" else "STUCK"} първа грешка: $firstError")
