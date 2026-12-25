@@ -3,6 +3,8 @@ package org.chyavorec.app.ui.screens.events
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppSnackbarHost
+import org.chyavorec.app.ui.components.HideBottomBarOnScroll
+import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.appFilterChipColors
 import androidx.compose.animation.AnimatedContent
@@ -429,8 +431,9 @@ fun EventsContent(
                             // По месеци: заглавката на месеца стои залепена горе, докато се превърта през него.
                             val groups = remember(list, ui.today) { EventMonths.group(list, ui.today) }
                             // На таблет списъкът не се разтяга по цялата ширина (до 720 dp, в средата).
+                            HideBottomBarOnScroll(listState)
                             LazyColumn(
-                                state = listState, contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 16.dp),
+                                state = listState, contentPadding = underBarPadding(start = 16.dp, end = 16.dp, bottom = 16.dp),
                                 verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
                             ) {
                                 var first = 0
@@ -516,9 +519,10 @@ private fun CalendarLayout(
         }
     } else {
         EventsState(ui, vm, emptyIsContent = true) { list ->
+            HideBottomBarOnScroll(listState)
             LazyColumn(
                 state = listState,
-                contentPadding = PaddingValues(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = underBarPadding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 item("calendar") {

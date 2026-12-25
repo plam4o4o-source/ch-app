@@ -1,12 +1,12 @@
 package org.chyavorec.app.ui.screens.catalog
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,6 +38,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
@@ -47,6 +49,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.animateEntrance
 import org.chyavorec.app.ui.components.coverColor
 import org.chyavorec.app.ui.components.sharedElementKey
+import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.Raleway
@@ -108,13 +111,15 @@ fun CatalogShelfView(
     modifier: Modifier = Modifier,
     /** Колко от първите рафтове „влизат“ с анимация (0 — без анимация, напр. след ново търсене). */
     staggered: Int = 10,
+    /** Книгата, отворена отдясно на рафтовете (таблет); `null` — няма. */
+    selectedInv: Long? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxSize()) {
         val rowWidth = maxWidth - SHELF_PADDING * 2
         val rows = remember(books, rowWidth) { shelves(books, rowWidth) }
         // Екземплярите на едно заглавие: „екземпляр 2 от 3“ — TalkBack ги различава.
         val copies = remember(books) { copyNumbers(books) }
-        LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
+        LazyColumn(state = listState, contentPadding = underBarPadding(bottom = 24.dp)) {
             item(contentType = "header") { header() }
             rows.forEachIndexed { r, row ->
                 item(key = "shelf-" + row.first().inv, contentType = "shelf") {
@@ -124,7 +129,7 @@ fun CatalogShelfView(
                             verticalAlignment = Alignment.Bottom,
                             horizontalArrangement = Arrangement.spacedBy(SPINE_GAP),
                         ) {
-                            row.forEach { b -> BookSpine(b, copies[b.inv], onOpen = { onOpen(b) }) }
+                            row.forEach { b -> BookSpine(b, copies[b.inv], isSelected = b.inv == selectedInv, onOpen = { onOpen(b) }) }
                         }
                         ShelfBoard()
                         Spacer(Modifier.height(14.dp))
@@ -208,7 +213,7 @@ private val TOUCH_WIDTH = 48.dp
  * застъпване печели гръбчето под пръста. [copy] — „екземпляр N от M“ за еднаквите заглавия.
  */
 @Composable
-private fun BookSpine(b: CatalogBook, copy: Pair<Int, Int>?, onOpen: () -> Unit) {
+private fun BookSpine(b: CatalogBook, copy: Pair<Int, Int>?, isSelected: Boolean, onOpen: () -> Unit) {
     val base = coverColor(b)
     val w = spineWidth(b)
     val h = spineHeight(b)
@@ -226,21 +231,24 @@ private fun BookSpine(b: CatalogBook, copy: Pair<Int, Int>?, onOpen: () -> Unit)
             .clearAndSetSemantics {
                 role = Role.Button
                 contentDescription = description
+                // Отворена отдясно — „избрана“ и за TalkBack (другите — без „не е избрана“ на всяко гръбче).
+                if (isSelected) selected = true
                 onClick { onOpen(); true }
             },
         contentAlignment = Alignment.Center,
     ) {
-        BookSpineFace(b, base, w, h, onOpen)
+        BookSpineFace(b, base, w, h, isSelected, onOpen)
     }
 }
 
 @Composable
-private fun BookSpineFace(b: CatalogBook, base: Color, w: Dp, h: Dp, onOpen: () -> Unit) {
+private fun BookSpineFace(b: CatalogBook, base: Color, w: Dp, h: Dp, isSelected: Boolean, onOpen: () -> Unit) {
+    val shape = RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp)
     Box(
         Modifier
             .size(w, h)
             .sharedElementKey("book-${b.inv}")
-            .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
+            .clip(shape)
             .background(Brush.horizontalGradient(listOf(base.copy(alpha = 0.8f), base, Color(base.red * 0.7f, base.green * 0.7f, base.blue * 0.7f))))
             .drawBehind {
                 // ръб на страниците отгоре и релефни ивици в двата края на гръбчето
@@ -250,6 +258,11 @@ private fun BookSpineFace(b: CatalogBook, base: Color, w: Dp, h: Dp, onOpen: () 
                 drawRect(band, topLeft = Offset(0f, size.height - 10.dp.toPx()), size = size.copy(height = 1.5.dp.toPx()))
                 drawRect(Color.Black.copy(alpha = 0.18f), topLeft = Offset(size.width - 2.dp.toPx(), 0f), size = size.copy(width = 2.dp.toPx()))
             }
+            // Двойна рамка (цветът на темата и под нея фонът) — вижда се върху гръбче с всякакъв цвят.
+            .then(
+                if (isSelected) Modifier.border(3.dp, MaterialTheme.colorScheme.primary, shape).padding(3.dp).border(1.5.dp, MaterialTheme.colorScheme.surface, shape)
+                else Modifier,
+            )
             .clickable(onClick = onOpen),
         contentAlignment = Alignment.Center,
     ) {

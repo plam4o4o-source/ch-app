@@ -278,4 +278,31 @@ class TabNavigationTest {
         assertTrue(!ListDetail.accepts(Routes.HOME, Routes.book(1)))
         assertTrue(!ListDetail.accepts(Routes.NEWS, Routes.event("A")))
     }
+
+    /** Разгънат телефон: книгата на цял екран — отдясно на каталога, с книгите под нея в стека на панела. */
+    @Test fun unfoldingMovesTheBookAndTheOnesUnderItIntoThePane() {
+        start()
+        act { navigateTab(Routes.CATALOG); navigate(Routes.book(1)); navigate(Routes.book(2)) }
+        act { assertTrue(moveDetailIntoPane()) }
+        assertEquals(listOf("home", "catalog"), stack())
+        assertEquals(Routes.book(2), detailOf(Routes.CATALOG))
+        assertEquals(listOf(Routes.book(1)), compose.runOnIdle { nav.getBackStackEntry(Routes.CATALOG).savedStateHandle.detailStack() })
+    }
+
+    /** Книга над търсенето или „Начало“ (няма списък, който да я покаже до себе си) остава на цял екран. */
+    @Test fun unfoldingLeavesABookWithoutAListFullScreen() {
+        start()
+        act { navigate(Routes.book(1)); navigate(Routes.book(2)) }
+        act { assertTrue(!moveDetailIntoPane()) }
+        assertEquals(3, stack().size)
+        act { navigateTab(Routes.CATALOG) }
+        act { assertTrue(!moveDetailIntoPane()) }
+        assertEquals(listOf("home", "catalog"), stack())
+    }
+
+    @Test fun bookInvFromRoute() {
+        assertEquals(624L, Routes.bookInv(Routes.book(624)))
+        assertEquals(624L, Routes.bookInv(Routes.book(624, personal = true)))
+        assertEquals(null, Routes.bookInv(Routes.article("624")))
+    }
 }

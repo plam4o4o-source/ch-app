@@ -83,6 +83,9 @@ object Routes {
     fun article(id: String) = "article/" + Uri.encode(id)
     fun event(id: String) = "event/" + Uri.encode(id)
     fun book(inv: Long, personal: Boolean = false) = if (personal) "book/$inv?personal=true" else "book/$inv"
+    /** Инвентарният номер от маршрут на книга ([book]); друг маршрут — `null`. */
+    fun bookInv(route: String): Long? =
+        if (route.startsWith("book/")) route.removePrefix("book/").substringBefore('?').toLongOrNull() else null
     fun message(id: String) = "messages/" + Uri.encode(id)
     fun year(year: Int) = "my/year/$year"
     fun page(url: String, title: String) = "page?url=" + Uri.encode(url) + "&title=" + Uri.encode(title)

@@ -128,6 +128,9 @@ import org.chyavorec.app.ui.navigation.DETAIL_KEY
 import org.chyavorec.app.ui.screens.events.EventsActions
 import org.chyavorec.app.ui.screens.events.EventsContent
 import org.chyavorec.app.ui.screens.events.eventsViewModel
+import org.chyavorec.app.ui.components.HideBottomBarOnScroll
+import org.chyavorec.app.ui.components.aboveBottomBar
+import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.Intents
@@ -202,7 +205,7 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
 
     Scaffold(
         modifier = Modifier.nestedScroll(scroll.nestedScrollConnection),
-        snackbarHost = { SnackbarHost(snackbar) },
+        snackbarHost = { SnackbarHost(snackbar, Modifier.aboveBottomBar()) },
         topBar = {
             AppTopBar(stringResource(R.string.news_events_title), onSearch = { navigate(Routes.SEARCH) }, scrollBehavior = scroll)
         },
@@ -270,7 +273,8 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
                             )
                             return@BoxWithConstraints
                         }
-                        LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
+                        HideBottomBarOnScroll(listState)
+                        LazyColumn(state = listState, contentPadding = underBarPadding(bottom = 24.dp)) {
                             itemsIndexed(
                                 list, key = { _, a -> a.id },
                                 contentType = { index, _ -> if (index == 0 && featured) "featured" else "row" },

@@ -382,6 +382,8 @@ private fun MacrobenchmarkScope.openTab(label: Pattern): Boolean {
         device.pressBack()
         device.waitForIdle()
     }
+    // Долната лента се отдръпва при превъртане надолу в дългите списъци — връща я превъртане нагоре.
+    if (device.wait(Until.hasObject(By.text(label)), 2_000) != true) swipeDown()
     if (device.wait(Until.hasObject(By.text(label)), TIMEOUT) != true) {
         note("tab not found: $label")
         return false

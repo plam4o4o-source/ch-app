@@ -10,6 +10,7 @@ import org.chyavorec.domain.model.BookStatus
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
@@ -19,6 +20,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.fadeOut
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import org.chyavorec.app.util.DataLabels
 import org.chyavorec.app.ui.components.rememberReducedMotion
@@ -121,6 +123,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -132,6 +135,10 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.appViewModelWithState
 import org.chyavorec.app.ui.components.BackTopBar
+import org.chyavorec.app.ui.components.HideBottomBarOnScroll
+import org.chyavorec.app.ui.components.LocalPaneSelection
+import org.chyavorec.app.ui.components.LocalUnderBottomBar
+import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.BookSkeletonList
 import org.chyavorec.app.ui.theme.CoverTintedTheme
@@ -241,6 +248,8 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     val listState = rememberLazyListState()
     val shelfState = rememberLazyListState()
     val q = state.query
+    // Таблет: книгата, отворена отдясно, е отбелязана в списъка (и на полицата).
+    val selectedInv = LocalPaneSelection.current?.let(Routes::bookInv)
     // Поява с анимация само при първото показване на резултатите — не при всяко ново търсене
     // (вече започналата анимация на първите редове не се прекъсва, виж animateEntrance).
     var rowsIntroduced by rememberSaveable { mutableStateOf(false) }
@@ -480,8 +489,12 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                         if (!rowsReady) {
                             Box(Modifier.fillMaxSize())
                         } else if (state.results.isEmpty() && !state.searching) {
-                            EmptyView(stringResource(R.string.catalog_no_results), stringResource(R.string.catalog_no_results_hint), icon = Icons.Outlined.SearchOff)
+                            EmptyView(
+                                stringResource(R.string.catalog_no_results), stringResource(R.string.catalog_no_results_hint),
+                                modifier = Modifier.padding(LocalUnderBottomBar.current), icon = Icons.Outlined.SearchOff,
+                            )
                         } else if (shelf) {
+                            HideBottomBarOnScroll(shelfState)
                             CatalogShelfView(
                                 books = state.pageBooks,
                                 listState = shelfState,
@@ -490,10 +503,12 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                 onLoadMore = vm::loadMore,
                                 onOpen = { navigate(Routes.book(it.inv)) },
                                 staggered = staggered,
+                                selectedInv = selectedInv,
                             )
                         } else {
                             // Азбучният показалец — само при дълъг азбучен списък без текст (буквите идват от търсачката).
                             val letters = if (state.lettersQuery == q && CatalogTitles.lettersApply(q)) state.letters else emptyList()
+                            HideBottomBarOnScroll(listState)
                             Box(Modifier.fillMaxSize()) {
                                 CatalogResultList(
                                     page = state.page,
@@ -505,6 +520,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                     standIn = standInOf,
                                     onOpen = openFromList,
                                     onLoadMore = loadMore,
+                                    selectedInv = selectedInv,
                                     modifier = if (letters.isNotEmpty()) Modifier.padding(end = ScrubberWidth) else Modifier,
                                 )
                                 if (letters.isNotEmpty()) {
@@ -526,7 +542,10 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                         letters = letters,
                                         listState = listState,
                                         onJump = { jumps.trySend(it) },
-                                        modifier = Modifier.align(Alignment.CenterEnd).padding(vertical = 4.dp),
+                                        modifier = Modifier.align(Alignment.CenterEnd)
+                                            // Над долната лента; отдръпне ли се тя, буквите остават на местата си под пръста.
+                                            .padding(LocalUnderBottomBar.current)
+                                            .padding(vertical = 4.dp),
                                     )
                                 }
                             }
@@ -571,7 +590,8 @@ private const val JUMP_WAIT_MS = 2_000L
  * редовете със същата книга: [onOpen] и [standIn] трябва да са едни и същи (запомнени) функции, а
  * ламбдата на реда държи само тях и книгата. [returnStage] — етапът при връщане от книга (RETURN_*):
  * [standIn] дава височината (px) на празното място вместо реда или null. [row] — самият ред (за тестове):
- * вторият аргумент е дали корицата е пълна (виж [ArrivingRows]).
+ * вторият аргумент е дали корицата е пълна (виж [ArrivingRows]). [selectedInv] — книгата, отворена
+ * отдясно на списъка (таблет): редът ѝ е отбелязан.
  */
 @Composable
 internal fun CatalogResultList(
@@ -585,8 +605,9 @@ internal fun CatalogResultList(
     onOpen: (CatalogBook) -> Unit,
     onLoadMore: () -> Unit,
     modifier: Modifier = Modifier,
+    selectedInv: Long? = null,
     row: @Composable (CatalogTitle, Boolean, () -> Unit, Modifier) -> Unit = { t, filled, onClick, m ->
-        BookListItem(t.book, onClick, m, coverFilled = filled, copies = t.copies, onShelf = t.onShelf)
+        BookListItem(t.book, onClick, m, coverFilled = filled, copies = t.copies, onShelf = t.onShelf, isSelected = t.book.inv == selectedInv)
     },
 ) {
     val density = LocalDensity.current
@@ -594,7 +615,7 @@ internal fun CatalogResultList(
     val arriving = remember { ArrivingRows() }
     androidx.compose.runtime.SideEffect { arriving.show(page) }
     LaunchedEffect(page) { withFrameNanos { arriving.settle(page) } }
-    LazyColumn(modifier, state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
+    LazyColumn(modifier, state = listState, contentPadding = underBarPadding(bottom = 24.dp)) {
         item(contentType = "header") { header() }
         // Ред на заглавие (екземплярите му са един ред); ключът — показаният екземпляр, който отваря книгата.
         itemsIndexed(page, key = { _, t -> t.book.inv }, contentType = { _, _ -> "book" }) { i, t ->
@@ -659,6 +680,7 @@ internal class ArrivingRows {
  * Статусът е и текст, затова цветната лента под корицата тук не е нужна.
  * [copies] > 1 — заглавие с няколко екземпляра (един ред в списъка): „3 екземпляра · 2 на рафта“
  * вместо „налична“; етикет има само ако никой от тях не е на рафта ([onShelf] = 0).
+ * [isSelected] — книгата е отворена отдясно (таблет): отбелязана като разделите в „Още“.
  */
 @Composable
 fun BookListItem(
@@ -668,23 +690,38 @@ fun BookListItem(
     coverFilled: Boolean = true,
     copies: Int = 1,
     onShelf: Int = if (b.available) 1 else 0,
+    isSelected: Boolean = false,
 ) {
+    val cs = MaterialTheme.colorScheme
+    val shape = MaterialTheme.shapes.medium
     val available = if (copies > 1) onShelf > 0 else b.status == BookStatus.AVAILABLE
     Row(
-        modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 6.dp),
+        modifier.fillMaxWidth()
+            // Отбелязаният ред е със същия размер — съдържанието му не се мести.
+            .then(
+                if (isSelected) Modifier.padding(horizontal = SelectedRowInset).clip(shape).background(cs.secondaryContainer).border(1.5.dp, cs.primary, shape)
+                else Modifier,
+            )
+            .clickable(onClick = onClick)
+            // „Избрана“ и за TalkBack — само отворената (другите — без „не е избрана“ на всеки ред).
+            .then(if (isSelected) Modifier.semantics { selected = true } else Modifier)
+            .padding(horizontal = if (isSelected) 16.dp - SelectedRowInset else 16.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BookCover(b, width = 50.dp, showStatusDot = false, modifier = Modifier.bookCoverShared(b.inv), decorative = true, filled = coverFilled)
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            Text(b.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val muted = if (isSelected) cs.onSecondaryContainer else cs.onSurfaceVariant
+            Text(
+                b.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                color = if (isSelected) cs.onSecondaryContainer else Color.Unspecified,
+            )
             if (b.author.isNotBlank()) {
-                Text(b.author, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(b.author, style = MaterialTheme.typography.bodyMedium, color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             val labels = rememberDataLabels()
             val meta = listOf(b.year, labels.docType(b.docType), labels.department(b.department)).filter { it.isNotBlank() }.joinToString(" · ")
-            val ok = LocalExtendedColors.current.ok
-            val muted = MaterialTheme.colorScheme.onSurfaceVariant
+            val ok = if (isSelected) cs.onSecondaryContainer else LocalExtendedColors.current.ok
             val copiesText = if (copies > 1) pluralStringResource(R.plurals.book_copies, copies, copies) else null
             val shelfText = when {
                 copies > 1 && onShelf > 0 -> pluralStringResource(R.plurals.catalog_copies_on_shelf, onShelf, onShelf)
@@ -716,6 +753,9 @@ fun BookListItem(
         }
     }
 }
+
+/** Отстъпът на отбелязания ред от ръбовете на списъка. */
+private val SelectedRowInset = 6.dp
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable

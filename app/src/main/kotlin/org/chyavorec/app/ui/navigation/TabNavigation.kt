@@ -1,7 +1,10 @@
 package org.chyavorec.app.ui.navigation
 
+import android.annotation.SuppressLint
+import android.net.Uri
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.SavedStateHandle
+import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 
@@ -146,4 +149,36 @@ fun SavedStateHandle.popDetail() {
 /** Отдясно на списъка: от детайла ([FROM_DETAIL_KEY]) — над него ([pushDetail]), иначе — наново ([showDetail]). */
 fun SavedStateHandle.openDetail(route: String) {
     if (get<Boolean>(FROM_DETAIL_KEY) == true) pushDetail(route) else showDetail(route)
+}
+
+/** Маршрутът на книга или статия на цял екран, както го познава панелът ([ListDetail]); друг екран — `null`. */
+private fun NavBackStackEntry.detailRoute(): String? {
+    val args = arguments ?: return null
+    return when (destination.route) {
+        Routes.BOOK -> {
+            val inv = args.getLong("inv", 0L).takeIf { it > 0L } ?: args.getString("inv")?.toLongOrNull() ?: return null
+            Routes.book(inv, args.getBoolean("personal", false))
+        }
+        Routes.ARTICLE -> args.getString("id")?.let { Routes.article(Uri.decode(it)) }
+        else -> null
+    }
+}
+
+/**
+ * Прозорецът стана широк (завъртане, разгънат телефон), а най-отгоре е книга или статия на цял екран
+ * над списъка си: отива отдясно на списъка — заедно с книгите под нея (книга, отворена от друга
+ * книга), за да води „Назад“ към тях, както преди. Обратното на прибирането в [ListDetailPane]
+ * (org.chyavorec.app.ui.components). `false` — отдолу няма списък, който ги показва до себе си.
+ */
+@SuppressLint("RestrictedApi") // currentBackStack: само четене; previousBackStackEntry дава едва един екран надолу.
+fun NavController.moveDetailIntoPane(): Boolean {
+    val entries = currentBackStack.value
+    val details = entries.reversed().map { it.detailRoute() }.takeWhile { it != null }.filterNotNull().reversed()
+    if (details.isEmpty()) return false
+    val host = entries.getOrNull(entries.lastIndex - details.size) ?: return false
+    val list = host.destination.route ?: return false
+    if (details.any { !ListDetail.accepts(list, it) }) return false
+    host.savedStateHandle.showDetail(null)
+    details.forEach(host.savedStateHandle::pushDetail)
+    return popBackStack(list, inclusive = false)
 }

@@ -504,7 +504,9 @@ fun <T> StateContent(
         },
         label = "state",
     ) { target ->
-        Box(Modifier.fillMaxSize()) {
+        // Под скриващата се долна лента минава само самото съдържание (списъкът отстъпва от нея сам);
+        // скелетът, грешката с „Опитай отново“ и празното състояние са над нея.
+        Box(Modifier.fillMaxSize().then(if (target == StatePhase.CONTENT) Modifier else Modifier.padding(LocalUnderBottomBar.current))) {
             when (target) {
                 StatePhase.SKELETON -> skeleton()
                 StatePhase.ERROR -> state.error?.let { ErrorView(it, onRetry, Modifier.align(Alignment.Center), errorSubject) }
