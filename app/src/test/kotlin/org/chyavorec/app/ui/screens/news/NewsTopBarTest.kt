@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui.screens.news
 
 import android.app.Application
+import android.view.accessibility.AccessibilityManager
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -35,6 +36,7 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.time.Instant
 import kotlin.math.abs
@@ -71,6 +73,15 @@ class NewsTopBarTest {
 
     @After fun stop() = server.shutdown()
 
+    /**
+     * Екранен четец: долната лента с разделите не се скрива при превъртане (виж BottomBarAutoHide) —
+     * иначе „Новини“ няма как да се докосне повторно, без списъкът първо да се превърти нагоре.
+     */
+    private fun screenReader() {
+        val am = ApplicationProvider.getApplicationContext<Application>().getSystemService(AccessibilityManager::class.java)
+        shadowOf(am).setTouchExplorationEnabled(true)
+    }
+
     private fun launch() {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
@@ -96,6 +107,7 @@ class NewsTopBarTest {
         compose.onAllNodes(hasText("Календар") and isSelectable()).onFirst().fetchSemanticsNode().boundsInRoot.top
 
     @Test fun reselectingTheTabShowsTheCollapsedTitleBarAgain() {
+        screenReader()
         launch()
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("Новина номер 1")).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()
@@ -120,6 +132,7 @@ class NewsTopBarTest {
      * са изрязани над екрана); щом лентата се покаже отново — са пак там.
      */
     @Test fun collapsedTitleBarLeavesNothingFocusableBehind() {
+        screenReader()
         launch()
         compose.waitUntil(15_000) { compose.onAllNodes(hasText("Новина номер 1")).fetchSemanticsNodes().isNotEmpty() }
         compose.waitForIdle()

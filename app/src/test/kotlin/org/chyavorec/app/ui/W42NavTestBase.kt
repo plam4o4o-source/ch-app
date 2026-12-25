@@ -107,10 +107,22 @@ abstract class W42NavTestBase {
         JsonObject(sample + ("items" to JsonArray(sample.getValue("items").jsonArray + items))).toString()
     }
 
+    /** Дълъг списък с новини (на телефон — няколко екрана). */
+    private val newsJson: String = listOf(
+        "45-ти общински фолклорен събор", "Нови книги за деца в библиотеката", "Лятна читалня под липите", "Концерт на женския хор",
+        "Работилница за мартеници", "Ден на отворените врати", "Среща с млади автори", "Изложба „Старият Яворец“", "Курс по народни танци",
+        "Четене на глас с първокласници", "Коледуване по домовете", "Лазаруване в центъра на селото", "Дарение от бивши ученици",
+        "Поход до местността Чифлика", "Прожекция на открито", "Обучение за работа с компютър", "Майски празници", "Ден на народните будители",
+        "Ремонтът на голямата зала завърши", "Награда за танцовия състав",
+    ).mapIndexed { i, title ->
+        """{"id":"n-$i","title":"$title","date":"2026-08-${(30 - i).toString().padStart(2, '0')}",
+            "category":"${if (i % 3 == 0) "Събитие" else "Библиотека"}","excerpt":"Подробности — в читалището.","content":"<p>Текст.</p>"}"""
+    }.joinToString(",", "[", "]")
+
     @Before fun startServer() {
         server.dispatcher = object : Dispatcher() {
             override fun dispatch(request: RecordedRequest): MockResponse = when (request.path?.substringBefore('?')) {
-                "/data/news.json" -> MockResponse().setBody(TestResources.text("site-news.json"))
+                "/data/news.json" -> MockResponse().setBody(newsJson)
                 "/rss.xml" -> MockResponse().setBody(TestResources.text("site-rss.xml"))
                 "/javora/index.json" -> MockResponse().setBody(TestResources.text("site-index.json"))
                 "/katalog.json" -> MockResponse().setBody(catalogJson)
@@ -162,20 +174,20 @@ abstract class W42NavTestBase {
         }
     }
 
-    /** Прозорецът — в режим на докосване (Robolectric го пуска без него, т.е. като с клавиатура). */
-    protected fun touchMode() {
-        runCatching { InstrumentationRegistry.getInstrumentation().setInTouchMode(true) }
+    /** Прозорецът — в режим на докосване или (`false`) като след клавиш от клавиатура. */
+    protected fun touchMode(touch: Boolean = true) {
+        InstrumentationRegistry.getInstrumentation().setInTouchMode(touch)
         compose.waitForIdle()
         val view = (compose.onRoot().fetchSemanticsNode().root as ViewRootForTest).view
         compose.runOnUiThread {
-            if (!view.isInTouchMode) {
+            if (view.isInTouchMode != touch) {
                 val root = View::class.java.getMethod("getViewRootImpl").invoke(view)!!
                 root.javaClass.getDeclaredMethod("ensureTouchModeLocally", Boolean::class.javaPrimitiveType)
-                    .apply { isAccessible = true }.invoke(root, true)
+                    .apply { isAccessible = true }.invoke(root, touch)
             }
         }
         settle()
-        check(view.isInTouchMode) { "прозорецът не е в режим на докосване" }
+        check(view.isInTouchMode == touch) { "режимът на докосване не се смени" }
     }
 
     /** Системната навигация отдолу ([dp]) — три бутона 48, жестове около 20. */

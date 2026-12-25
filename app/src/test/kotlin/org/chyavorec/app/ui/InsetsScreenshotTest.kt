@@ -196,11 +196,23 @@ class InsetsScreenshotTest {
      * собствени дребни отстъпи на екраните; двойният отстъп на навигацията е поне 20 dp.
      */
     private fun assertListReachesBar(label: String) {
+        if (label in underBar) return assertListPassesUnderBar(label)
         val gap = measureGap(label)
         assertTrue(gap >= -1f && gap <= px(SLACK_DP), "„$label“: между списъка и долната лента остават ${gap.roundToInt()} px (${(gap / density).roundToInt()} dp)")
     }
 
+    /**
+     * Каталогът и новините минават под скриващата се лента (виж BottomBarAutoHide) — до долния край на
+     * прозореца, без празна ивица; последният им ред отстъпва от нея (W42BottomBarScreenshotTest).
+     */
+    private fun assertListPassesUnderBar(label: String) {
+        tab(label)
+        val gap = rootHeight - listBottom()
+        assertTrue(gap >= -1f && gap <= px(SLACK_DP), "„$label“: списъкът свършва ${(gap / density).roundToInt()} dp над края на прозореца")
+    }
+
     private companion object {
+        val underBar = setOf("Каталог", "Новини")
         const val SLACK_DP = 8
     }
 

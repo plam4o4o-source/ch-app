@@ -54,10 +54,11 @@ class W42BottomBarScreenshotTest : W42NavTestBase() {
         compose.onAllNodes(tabMatcher("Начало")).onFirst().assertIsDisplayed()
     }
 
+    /** Скритата лента не оставя невидими раздели в дървото за достъпност. */
     private fun assertBarHidden(why: String) {
         settle()
-        val top = barTop()
-        assertTrue(top >= rootHeight - 1, "$why: лентата още е на екрана (горен ръб ${dp(top)} dp от ${dp(rootHeight)})")
+        assertTrue(nodes(barMatcher).isEmpty(), "$why: лентата още е на екрана")
+        assertTrue(nodes(tabMatcher("Начало")).isEmpty(), "$why: разделите още са в дървото")
     }
 
     private fun content(): SemanticsNodeInteraction = compose.onRoot()
@@ -182,8 +183,8 @@ class W42BottomBarScreenshotTest : W42NavTestBase() {
         openCatalog()
         touchMode()
         navigationInset(48)
-        val offline = hasText("Няма интернет връзка", substring = true) and
-            SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion) and !hasSetTextAction()
+        // Точният текст — не „Няма интернет връзка. Показваме…“ над списъка.
+        val offline = hasText("Няма интернет връзка")
         val before = nodes(offline).map(::place).maxOf { it.bottom }
         assertTrue(before <= barTop() + 1, "над лентата")
         drag(-300)
@@ -213,7 +214,11 @@ class W42BottomBarScreenshotTest : W42NavTestBase() {
     @Test fun staysWithKeyboard() {
         launch()
         openCatalog()
-        // Без touchMode(): прозорецът е в режим на клавиатура.
+        touchMode()
+        drag(-300)
+        assertBarHidden("преди клавиатурата")
+        touchMode(false)
+        assertBarShown("натиснат клавиш")
         drag(-300)
         assertBarShown("с клавиатура")
         assertTrue(listBounds().bottom <= barTop() + 1, "списъкът е под лентата")

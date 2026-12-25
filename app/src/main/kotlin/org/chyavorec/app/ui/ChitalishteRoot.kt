@@ -87,6 +87,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -508,7 +509,8 @@ private fun MainScaffold(
                                 enter = if (reduced) EnterTransition.None else slideInVertically { it } + fadeIn(),
                                 // Вече скрита (отворена е книга от превъртян списък) — без празна ивица на мястото ѝ.
                                 exit = if (reduced || bar.hidden) ExitTransition.None else slideOutVertically { it } + fadeOut(),
-                                modifier = Modifier.slidingBottomBar(bar),
+                                // Скритата я няма и в дървото за достъпност — без невидими раздели извън екрана.
+                                modifier = Modifier.slidingBottomBar(bar).then(if (bar.hidden) Modifier.clearAndSetSemantics { } else Modifier),
                             ) {
                                 AppNavigationBar(route, reduced, onTab)
                             }
