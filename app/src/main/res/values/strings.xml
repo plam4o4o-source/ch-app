@@ -596,6 +596,7 @@
     <string name="loan_calendar">Добави срока в календара</string>
     <string name="loan_calendar_event">Да върна „%1$s“</string>
     <string name="loan_calendar_note">Краен срок за връщане в: %1$s\nАко удължиш книгата, новият срок е в „Моите книги“ — тук датата не се променя сама.</string>
+    <string name="loan_calendar_short">В календара</string>
     <string name="loan_cannot_renew">Не може да се удължи онлайн — попитай в библиотеката</string>
     <string name="loan_due">Връщане: %1$s</string>
     <string name="loan_due_overdue">Срокът изтече на %1$s</string>

@@ -211,7 +211,7 @@ class MyGuestScreenshotTest {
         shown("В събота библиотеката не работи — върни книгата до днес 12:00")
         shot("w26-my-06-loans-closed-day")
         // Книгата до сряда (работен ден) е без бележка; „Бай Ганьо“ (събота след седмица) — „до петък“.
-        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("Бай Ганьо"))
+        compose.onAllNodes(hasScrollToNodeAction()).onFirst().performScrollToNode(hasText("до петък 12:00", substring = true))
         shown("В събота библиотеката не работи — върни книгата до петък 12:00")
         assertEquals(1, count("до петък 12:00"))
     }

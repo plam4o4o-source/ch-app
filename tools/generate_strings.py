@@ -2323,6 +2323,7 @@ _W42_LOANS = {
 "renew_all_no_answer": ("„%1$s“: не получихме отговор. Дръпни списъка надолу, за да видиш дали удължаването е заявено.", "“%1$s”: we got no answer. Pull the list down to see whether the renewal was requested."),
 "renew_all_book": ("„%1$s“", "“%1$s”"),
 "loan_calendar": ("Добави срока в календара", "Add due date to calendar"),
+"loan_calendar_short": ("В календара", "To calendar"),
 "loan_calendar_event": ("Да върна „%1$s“", "Return “%1$s”"),
 "loan_calendar_note": ("Краен срок за връщане в: %1$s\nАко удължиш книгата, новият срок е в „Моите книги“ — тук датата не се променя сама.", "Due back at: %1$s\nIf you renew the book, the new due date is in “My books” — the date here doesn’t change on its own."),
 "error_no_calendar": ("На този телефон няма приложение за календар.", "There’s no calendar app on this phone."),

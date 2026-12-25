@@ -292,7 +292,8 @@ class PlayScreenshotTest {
     /** „Моите книги“ на влязъл читател: сроковете, просрочената книга, „Удължи“. */
     @Test fun loans() {
         launch(deepLink = "my/loans", signedIn = true)
-        waitFor("Бай Ганьо")
+        // Третата книга е под екрана — над списъка е „Удължи всички“.
+        waitFor("Удължи всички")
         shown("Моите книги")
         shown("Тютюн")
         shown("просрочена")

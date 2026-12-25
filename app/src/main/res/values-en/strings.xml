@@ -596,6 +596,7 @@
     <string name="loan_calendar">Add due date to calendar</string>
     <string name="loan_calendar_event">Return “%1$s”</string>
     <string name="loan_calendar_note">Due back at: %1$s\nIf you renew the book, the new due date is in “My books” — the date here doesn’t change on its own.</string>
+    <string name="loan_calendar_short">To calendar</string>
     <string name="loan_cannot_renew">Can’t be renewed online — please ask at the library</string>
     <string name="loan_due">Due: %1$s</string>
     <string name="loan_due_overdue">Was due on %1$s</string>

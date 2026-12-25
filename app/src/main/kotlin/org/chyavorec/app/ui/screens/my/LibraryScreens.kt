@@ -444,31 +444,33 @@ internal fun LoanCard(
             }
             if (stale) Text(stringResource(R.string.loan_stale_note), style = MaterialTheme.typography.labelMedium, color = cs.error, modifier = Modifier.padding(top = 6.dp))
             RenewState(loan)
-            // Удължаването и колко пъти е удължавана — на един ред (при едър шрифт — един под друг).
+            // Удължаването, срокът в календара и колко пъти е удължавана — на един ред (при едър шрифт — един под друг).
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 RenewAction(loan, serverRenews = serverRenews, stale = stale, renewing = renewing, queued = queued, onRenew = onRenew)
+                // Срокът в календара на телефона — само за срок, който предстои и е от пресни данни.
+                if (onCalendar != null && due != null && !overdue && !stale) {
+                    // Надписът е къс, за да стои до „Удължи срока“; екранният четец казва цялото.
+                    val label = stringResource(R.string.loan_calendar)
+                    TextButton(
+                        onClick = { onCalendar(due) },
+                        contentPadding = PaddingValues(start = 12.dp, end = 16.dp),
+                        modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = label },
+                    ) {
+                        Icon(Icons.Outlined.CalendarMonth, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.loan_calendar_short), Modifier.clearAndSetSemantics { })
+                    }
+                }
                 if (loan.renewals > 0) {
                     Text(
                         pluralStringResource(R.plurals.loan_renewed_times, loan.renewals, loan.renewals),
                         style = MaterialTheme.typography.bodyMedium, color = cs.onSurfaceVariant,
                         modifier = Modifier.align(Alignment.CenterVertically).padding(vertical = 4.dp),
                     )
-                }
-            }
-            // Срокът в календара на телефона — само за срок, който предстои и е от пресни данни.
-            if (onCalendar != null && due != null && !overdue && !stale) {
-                TextButton(
-                    onClick = { onCalendar(due) },
-                    contentPadding = PaddingValues(start = 12.dp, end = 16.dp),
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Icon(Icons.Outlined.CalendarMonth, contentDescription = null, modifier = Modifier.size(20.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.loan_calendar))
                 }
             }
         }
