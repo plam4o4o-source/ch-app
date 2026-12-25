@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.61 (2d576661): new-article notifications every ~2 h by day, quiet at night, site messages (fake site inside the devDebug app): [v161check/index.md](v161check/index.md)
+
 Wave 40 (a3433eed): greeting cards and the 8:00 holiday / name-day notice on API 26, 35, 36 — notice times, Doze, restart, taps, editor, settings, owner screenshots: [v160check/index.md](v160check/index.md)
 
 ЯВОРА (a5e22732, wave39, not a release candidate) against 1.2.58 (7cad1cec): entries, local answers, BgGPT consent / replies / report via an in-app demo (nothing sent to /api/javora), motion, rotation, offline, API 26, tablet, cold start, APK size, owner screenshots: [v159check/index.md](v159check/index.md)

@@ -1,0 +1,14 @@
+--------- beginning of main
+12-28 10:00:26.939  4547  4596 I WM-DiagnosticsWrkr: Recently completed work:
+12-28 10:00:26.939  4547  4596 I WM-DiagnosticsWrkr: 
+12-28 10:00:26.940  4547  4596 I WM-DiagnosticsWrkr:  Id 	 Class Name	 Job Id	 State	 Unique Name	 Tags	
+12-28 10:00:26.940  4547  4596 I WM-DiagnosticsWrkr: bc75b92d-8fcd-4702-9dd3-fc6ce5fffb8e	 org.chyavorec.app.messages.MessagePollWorker	 2	 SUCCEEDED	 message-poll-next	 org.chyavorec.app.messages.MessagePollWorker	
+12-28 10:00:26.940  4547  4596 I WM-DiagnosticsWrkr: Running work:
+12-28 10:00:26.940  4547  4596 I WM-DiagnosticsWrkr: 
+12-28 10:00:26.942  4547  4596 I WM-DiagnosticsWrkr:  Id 	 Class Name	 Job Id	 State	 Unique Name	 Tags	
+12-28 10:00:26.942  4547  4596 I WM-DiagnosticsWrkr: e93dfd0b-7ed9-430f-a368-87edc00aca05	 androidx.work.impl.workers.DiagnosticsWorker	 4	 RUNNING	 	 androidx.work.impl.workers.DiagnosticsWorker	
+12-28 10:00:26.942  4547  4596 I WM-DiagnosticsWrkr: Enqueued work:
+12-28 10:00:26.942  4547  4596 I WM-DiagnosticsWrkr: 
+12-28 10:00:26.945  4547  4596 I WM-DiagnosticsWrkr:  Id 	 Class Name	 Job Id	 State	 Unique Name	 Tags	
+12-28 10:00:26.945  4547  4596 I WM-DiagnosticsWrkr: 66f643c8-35fc-4188-8a52-7025d7fbba95	 org.chyavorec.app.notifications.PeriodicSyncWorker	 0	 ENQUEUED	 periodic-sync	 org.chyavorec.app.notifications.PeriodicSyncWorker	
+12-28 10:00:26.945  4547  4596 I WM-DiagnosticsWrkr: c7b27d39-1b99-4ed9-a60b-cc927f4efe69	 org.chyavorec.app.messages.MessagePollWorker	 3	 ENQUEUED	 message-poll-next	 org.chyavorec.app.messages.MessagePollWorker	

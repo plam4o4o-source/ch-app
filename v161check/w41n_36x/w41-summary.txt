@@ -1,0 +1,44 @@
+FAKE fake-site: 2 bytes on the device (2 local)
+FAKE fake-news.json: 1650 bytes on the device (1650 local)
+FAKE fake-messages.json: 161 bytes on the device (161 local)
+CLOCK → 122809582026.00: device Mon Dec 28 09:58:05 UTC 2026
+SWITCH Новини: checked=true selected=false bounds=[0,757][1080,946]; Съобщения checked=true selected=false bounds=[0,516][1080,757]
+WM s1-first-before: 66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 0 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;c7b27d39-1b99-4ed9-a60b-cc927f4efe69 MessagePollWorker 3 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;
+RUN s1-first: job 3 [] → Could not find job 3 in package org.chyavorec.app.dev / user 0 at device 10:00:31
+WM s1-first-after: 66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 0 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;c7b27d39-1b99-4ed9-a60b-cc927f4efe69 MessagePollWorker 3 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;
+AFTER s1-first: fake-site [GET /data/app-messages.json 200;GET /data/news.json 200;]; news posts 0 → 0; message posts 0 → 0; leak 0; next job 3 []
+FIRST CHECK: news posts 0 (must be 0 — only remembered); fake-site log [GET /data/app-messages.json 200;GET /data/news.json 200;]
+FAKE fake-news.json: 2250 bytes on the device (2250 local)
+CLOCK → 122812052026.00: device Mon Dec 28 12:05:02 UTC 2026
+WM s2-new-before: 66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 0 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;c7b27d39-1b99-4ed9-a60b-cc927f4efe69 MessagePollWorker 3 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;
+RUN s2-new: job 3 [] → Could not find job 3 in package org.chyavorec.app.dev / user 0 at device 12:05:07
+WM s2-new-after: 66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 0 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;d8bd0329-4eac-4eb8-b83d-1fe1ffacf87c MessagePollWorker 7 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;
+AFTER s2-new: fake-site [GET /data/news.json 200;GET /data/app-messages.json 200;GET /data/news.json 200;]; news posts 1 → 1; message posts 0 → 0; leak 0; next job 7 []
+NEWS NOTICE s2: title=[Нова публикация] text=[Нова тестова публикация 1 — концерт в читалището] bigText=[Нова тестова публикация 1 — концерт в читалището] actions=['Сподели'] picture=no template=BigTextStyle channel=news vis=PUBLIC publicVersion=no timeout=PT72H when=2026-12-28 12:05:03 (runner TZ) records=1
+SHADE s2: [text="Нова публикация" text="Нова тестова публикация 1 — концерт в читалището" ]
+TAP s2: front org.chyavorec.app.dev/org.chyavorec.app.MainActivity; article title on the screen YES; [text="СЪБИТИЕ  ·  28 декември 2026 г." text="Нова тестова публикация 1 — концерт в читалището" text="Нова тестова публикация 1 — концерт в читалището." text="Тестов текст само за проверката на известията (v161check)." content-desc="Режим за]
+FAKE fake-news.json: 2817 bytes on the device (2817 local)
+CLOCK → 122822302026.00: device Mon Dec 28 22:30:02 UTC 2026
+WM s3-night-before: 66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 0 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;45c49089-efc8-4cc6-b800-cdcdb0280e97 MessagePollWorker 9 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;
+RUN s3-night: job 9 [] → Could not find job 9 in package org.chyavorec.app.dev / user 0 at device 22:30:07
+WM s3-night-after: 2c1abdc9-1cf7-4744-802f-3a64d2299ff4 MessagePollWorker 11 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 12 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;
+AFTER s3-night: fake-site [GET /data/app-messages.json 200;GET /data/news.json 200;GET /data/app-messages.json 200;]; news posts 1 → 1; message posts 0 → 0; leak 0; next job 11 []
+CLOCK → 122908052026.00: device Tue Dec 29 08:05:02 UTC 2026
+WM s3-morning-before: 2c1abdc9-1cf7-4744-802f-3a64d2299ff4 MessagePollWorker 11 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 12 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;
+RUN s3-morning: job 11 [] → Could not find job 11 in package org.chyavorec.app.dev / user 0 at device 08:05:07
+WM s3-morning-after: 6b9964b1-df1b-4a1f-9ef5-52283c8aed66 MessagePollWorker 15 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 12 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;
+AFTER s3-morning: fake-site [GET /data/app-messages.json 200;GET /data/app-messages.json 200;GET /data/news.json 200;]; news posts 2 → 2; message posts 0 → 0; leak 0; next job 15 []
+NEWS NOTICE s3: title=[Нова публикация] text=[Нова тестова публикация 2 — вечерна новина] bigText=[Нова тестова публикация 2 — вечерна новина] actions=['Сподели'] picture=no template=BigTextStyle channel=news vis=PUBLIC publicVersion=no timeout=PT72H when=2026-12-29 08:05:03 (runner TZ) records=1
+SHADE s3: [text="Нова публикация" text="Нова тестова публикация 2 — вечерна новина" ]
+WM s3-again-before: 6b9964b1-df1b-4a1f-9ef5-52283c8aed66 MessagePollWorker 15 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 12 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;
+RUN s3-again: job 15 [] → Could not find job 15 in package org.chyavorec.app.dev / user 0 at device 08:05:37
+WM s3-again-after: 6b9964b1-df1b-4a1f-9ef5-52283c8aed66 MessagePollWorker 15 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 12 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;
+AFTER s3-again: fake-site [GET /data/app-messages.json 200;GET /data/app-messages.json 200;GET /data/news.json 200;]; news posts 2 → 2; message posts 0 → 0; leak 0; next job 15 []
+FAKE fake-messages.json: 345 bytes on the device (345 local)
+CLOCK → 122915002026.00: device Tue Dec 29 15:00:02 UTC 2026
+WM s4-message-before: 6b9964b1-df1b-4a1f-9ef5-52283c8aed66 MessagePollWorker 15 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 12 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;
+RUN s4-message: job 15 [] → Could not find job 15 in package org.chyavorec.app.dev / user 0 at device 15:00:07
+WM s4-message-after: 5e6d84ad-9022-43e6-93f1-54b08aeff5a0 MessagePollWorker 20 ENQUEUED message-poll-next org.chyavorec.app.messages.MessagePollWorker ;66f643c8-35fc-4188-8a52-7025d7fbba95 PeriodicSyncWorker 12 ENQUEUED periodic-sync org.chyavorec.app.notifications.PeriodicSyncWorker ;
+AFTER s4-message: fake-site [GET /data/news.json 200;GET /data/app-messages.json 200;GET /data/news.json 304;]; news posts 2 → 2; message posts 1 → 1; leak 0; next job 20 []
+MESSAGE NOTICE: NOTIF id=44224 tag=null channel=messages title=[Тестово съобщение 2 — ново] text=[Ново тестово съобщение (v161check).] bigText=[Ново тестово съобщение (v161check).] actions=[] NOTIF total for org.chyavorec.app.dev: 2 
+SAFETY: requests to news.json / app-messages.json that reached the network: 0 (must be 0); answered inside the app: 9

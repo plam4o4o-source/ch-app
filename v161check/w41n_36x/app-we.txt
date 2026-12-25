@@ -1,0 +1,34 @@
+APP W/E lines (pids ['4547', '7613']): 97 in 33 groups
+      16  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      16  W/Codec2Client: query -- param skipped: index = #.
+      11  W/ColorUtils: expected specified color aspects (#:#:#:#)
+       8  W/HWUI: Image decoding logging dropped!
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
+       4  E/MediaCodec: Media Quality Service not found.
+       4  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       4  E/g.chyavorec.app: Failed to query component interface for required system resources: #
+       2  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       2  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       2  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       2  W/HWUI: Unknown dataspace #
+       2  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       1  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  W/yavorec.app.dev: Verification of long okio.Timeout.deadlineNanoTime() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Verification of java.lang.Object androidx.datastore.preferences.protobuf.GeneratedMessageLite.newMessageInfo(a
+       1  W/yavorec.app.dev: Verification of java.lang.Object org.chyavorec.app.messages.MessagePollWorker.poll(org.chyavorec.app.di.AppCon
+       1  W/yavorec.app.dev: Verification of void androidx.datastore.preferences.protobuf.ExtensionSchemas.<clinit>() took #.#ms (#.# bytec
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.screens.home.HomeScreenKt.HeroPoster-DzVHIIc(java.lang.String, float
+       1  W/yavorec.app.dev: Verification of void org.chyavorec.app.ui.screens.home.HomeScreenKt.HomeScreen(kotlin.jvm.functions.Function#,
+       1  W/yavorec.app.dev: Verification of java.util.List org.chyavorec.app.ui.screens.home.HomeScreenKt.quickActions(org.chyavorec.app.u
+       1  W/yavorec.app.dev: Verification of void okhttp#.internal.http#.Settings.<clinit>() took #.#ms (#.# bytecodes/s) (#B arena alloc)
+       1  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ea#-e#f#-#ee-bb#d-a#a#dfede#d, generation=#)
+       1  W/yavorec.app.dev: Verification of int org.chyavorec.data.catalog.ReadingRecommender.authorScore(org.chyavorec.domain.model.Catal
+       1  W/g.chyavorec.app: Unexpected CPU variant for x#: x#_#.
+       1  W/g.chyavorec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       1  E/g.chyavorec.app: Not starting debugger since process cannot load the jdwp agent.
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=aq#@f#c
+       1  W/g.chyavorec.app: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/g.chyavorec.app: Missing inline cache for java.lang.Object y#.t(java.lang.Object)
+       1  W/g.chyavorec.app: No such thread id # for suspend

@@ -1,0 +1,13 @@
+group | 1.2.58 (bytes, compressed) | 1.2.61 | delta
+---|---|---|---
+dex | 4460726 | 4633780 | +173054
+res (other) | 498378 | 997412 | +499034
+resources.arsc | 409828 | 446268 | +36440
+assets | 23898 | 24211 | +313
+lib/arm64-v8a | 8498 | 8498 | +0
+lib/x86_64 | 6970 | 6970 | +0
+lib/armeabi-v7a | 6523 | 6523 | +0
+other | 5929 | 6025 | +96
+META-INF | 847 | 847 | +0
+APK file | 5456252 | 6170764 | +714512 (+697.8 KiB, +13.10 %)
+without lib/x86_64 (the shipped ABIs) | | | +714512 (+697.8 KiB)

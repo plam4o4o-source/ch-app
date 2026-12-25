@@ -1,0 +1,23 @@
+app pids seen: ['7613']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 2
+   skipped-frames events=2 max=46 total=88
+   12-29 15:00:37.111  7613  7613 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-29 15:00:39.172  7613  7613 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+== Davey: 2
+   davey events=2 max=1105ms median=920ms
+   12-29 15:00:38.441  7613  7622 I HWUI    : Davey! duration=736ms; Flags=1, FrameTimelineVsyncId=16030, IntendedVsync=445271147676, Vsync=445471147668, InputEventId=0, HandleInputStart=445487458107, AnimationStart=445487459161, PerformTraver
+   12-29 15:00:39.312  7613  7665 I HWUI    : Davey! duration=1105ms; Flags=0, FrameTimelineVsyncId=16094, IntendedVsync=445854480986, Vsync=446037814312, InputEventId=0, HandleInputStart=446041991712, AnimationStart=446041992593, PerformTrave
+== NativeLink: 1
+   12-29 15:00:45.793  7613  7768 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-25 12:28:33.406  4004  4004 I PERFCHECK: w30c
+   12-25 12:28:37.333  4263  4263 I PERFCHECK: section: S1. 28.12.2026 ~10:00: first start, „Новини“ on; the first check only remembers the articles
+   12-28 09:58:43.463  5216  5216 I PERFCHECK: section: W. First launch and warm-up
+   12-28 10:00:51.037  6538  6538 I PERFCHECK: section: S2. A new article; the clock +2 h 05 min → one „Нова публикация“, the tap opens the article
+   12-28 12:05:41.715  6769  6769 I PERFCHECK: section: S3. Another article at 22:30 quiet hours: nothing at night; at 08:05 next morning it comes once
+   12-29 08:05:57.518  7113  7113 I PERFCHECK: section: S4. Site messages: a new message in app-messages.json still notifies
+   12-29 15:00:31.493  7578  7578 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-29 15:00:35.506  7604  7604 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
