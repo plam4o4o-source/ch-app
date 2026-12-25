@@ -29,7 +29,7 @@ the news channel, tabs keep place, swipes vs taps, the bar in the catalogue list
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 51812925882 @ b607c69). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 51818380243 @ f6a4b74). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
@@ -49,6 +49,7 @@ debug/w30-check (runs in runs.txt, latest 51812925882 @ b607c69). google_apis x8
 | w42m_36x | COMPLETE; part=w42m_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w42s_28 | COMPLETE; part=w42s_28 target=google_apis api=28 gpu=swangle_indirect emulator-step=success |
 | w42s_36x | COMPLETE; part=w42s_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
+| w42t_36x | COMPLETE; part=w42t_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w42w_28 | COMPLETE; part=w42w_28 target=google_apis api=28 gpu=swangle_indirect emulator-step=success |
 | w42w_36x | COMPLETE; part=w42w_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | w42x_26 | COMPLETE; part=w42x_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
@@ -3798,6 +3799,102 @@ app pids seen: ['4515', '6190', '6433', '6870', '7054', '7318', '7473', '7675', 
 == NativeLink: 23
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
+```
+
+## w42t_36x
+
+```
+part w42t_36x; APK: devRelease 1.2.62 7a82445 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.62 7a82445 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002200; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6250944 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+INSTALL new alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 4988 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+## T. The bottom bar with touch exploration (as TalkBack), verdict by screenshots — no uiautomator between turning it on and the verdict
+T0 control (no TalkBack, uiautomator allowed here): top [VISIBLE (y 2253–2295)] → mouse wheel down [HIDDEN (not in the tree)], the list moved aed82e31 → b0fee2cb; touch exploration now [system touchExplorationEnabled=false; app process: TX flg=0x400000 cmp=org.pc.helper/.Cmd }] → control OK (visible and hidden reference screenshots taken)
+A11Y service: 12-25 17:15:36.420  7396  7396 I PCA11Y  : connected flags=80
+touch exploration true: touchExplorationEnabled=true
+  T1-turned-on-while-running: before the scroll [system touchExplorationEnabled=true; app process: TX flg=0x400000 cmp=org.pc.helper/.Cmd }], after [system touchExplorationEnabled=true; app process: TX flg=0x400000 cmp=org.pc.helper/.Cmd }]; before: VISIBLE (Δ to the visible bar 0.0, to hidden 37.7)
+CHECK T1-turned-on-while-running: INCONCLUSIVE — touch exploration not on in both readings; bar after [VISIBLE (Δ to the visible bar 0.0, to hidden 37.7)], +5 s [VISIBLE (Δ to the visible bar 0.0, to hidden 37.7)]
+  cold start with touch exploration on, straight into the catalogue (no tap): Status: ok
+  T2-started-with-it-on: before the scroll [system touchExplorationEnabled=true; app process: TX flg=0x400000 cmp=org.pc.helper/.Cmd }], after [system touchExplorationEnabled=true; app process: TX flg=0x400000 cmp=org.pc.helper/.Cmd }]; before: VISIBLE (Δ to the visible bar 0.0, to hidden 37.7)
+CHECK T2-started-with-it-on: INCONCLUSIVE — touch exploration not on in both readings; bar after [VISIBLE (Δ to the visible bar 0.0, to hidden 37.7)], +5 s [VISIBLE (Δ to the visible bar 0.0, to hidden 37.7)]
+touch exploration false: touchExplorationEnabled=false
+T3 touch exploration off again: [system touchExplorationEnabled=false; app process: TX flg=0x400000 cmp=org.pc.helper/.Cmd }]
+CHECK T3 control after turning it off: VISIBLE (Δ to the visible bar 0.0, to hidden 37.7) (HIDDEN expected)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C w42t_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 1, app process deaths 0
+W30C w42t_36x app FATAL blocks: 0; ANR of the app: 0
+12-25 17:09:31.456   640  2527 E ActivityManager: ANR in com.google.android.gms.persistent
+12-25 17:09:31.456   640  2527 E ActivityManager: PID: 1364
+12-25 17:09:31.456   640  2527 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has
+contact sheets: 1 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.62-dev (2002200) | Профил: компилиран | Студен старт · 5 | Първи кадър: медиана 3292 мс, последен 3127 мс | Пълно показване: медиана 3852 мс, последно 3192 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.62-dev (2002200)" text="Профил: компилиран" text="Студен старт · 5" text="Първи кадър: медиана 3292 мс, последен 3127 мс" text="Пълно показване: медиана 3852 мс, последно 3192 мс" text="Няма записани грешки." content-de
+APP W/E lines (pids ['4060', '6499', '6752', '6914', '7586']): 496 in 111 groups
+     104  W/Codec2Client: query -- param skipped: index = #.
+      80  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      29  W/HWUI: Image decoding logging dropped!
+      27  E/MediaCodec: Media Quality Service not found.
+      27  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      27  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       5  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       5  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       5  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       5  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       5  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       5  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       5  W/HWUI: Unknown dataspace #
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       4  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       4  W/AccessibilityDelegate: Drawing order is not available, was AccessibilityNodeInfo requested for a child node before its parent?
+       3  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       3  W/BasicSecureTextField: 	at d#.c(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/BasicSecureTextField: 	at zm#.d(r#-map-id-#e#eafd#db#b#b#fde#af#ccf#df#bcb#dbf#:#)
+       3  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@a#fbfd#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=eq#@c#f#f
+       2  W/yavorec.app.dev: Long monitor contention with owner OkHttp https://chyavorec.org/... (#) at fo# po#.i(long, java.lang.String)(r
+       2  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+contact sheets: 2 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4060', '6499', '6752', '6914', '7586']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 25
+   skipped-frames events=25 max=163 total=1456
+== Davey: 85
+   davey events=85 max=3073ms median=912ms
+== NativeLink: 4
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
 ```
 
 ## w42w_28
