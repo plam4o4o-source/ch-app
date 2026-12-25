@@ -12,7 +12,7 @@
 #     screen after the action is INVALID (not 0) and is retried once. 3 numbered rounds; one more profiled round (p):
 #     Perfetto (36) / atrace (28) + simpleperf (cpu-clock samples by thread and function, R8 names mapped back).
 # Nothing reaches the live site except its public read-only pages (news); no real sign-in, no real renewal.
-W42C_PARTS=" w42a_28 w42a_36x w42b_28 w42b_36x w42c_28 w42c_36x w42d_28 w42d_36x w42k_28 w42k_36x w42w_28 w42w_36x w42s_28 w42s_36x w42f_36x w42f_26 "
+W42C_PARTS=" w42x_26 w42x_36x w42a_28 w42a_36x w42b_28 w42b_36x w42c_28 w42c_36x w42d_28 w42d_36x w42k_28 w42k_36x w42w_28 w42w_36x w42s_28 w42s_36x w42f_36x w42f_26 "
 W20_PARTS="$W20_PARTS $W42C_PARTS"
 W42P=$H_/w42p.py
 P42=org.chyavorec.app.dev
@@ -495,11 +495,85 @@ part_w42f() {
   w30_end
 }
 
+# ---------------------------------------------------------------- w42x: the three points the release waits for (API 26, 36)
+W42X=$H_/w42x.py
+rawdump42() { T=40 a uiautomator dump /sdcard/x42.xml 2>&1 | tr -d '\r' | tail -1 | cut -c1-120; }
+idle5() {  # $1 — label: frames rendered in 5 s without touch, 5 s after the screen opened
+  local f
+  sleep 5; a dumpsys gfxinfo $PKG reset >/dev/null 2>&1; sleep 5
+  f=$(a dumpsys gfxinfo $PKG 2>/dev/null | tr -d '\r' | grep -m1 -oE 'Total frames rendered: *[0-9]+' | grep -oE '[0-9]+$')
+  log "IDLE5 $1: ${f:-?} frames in 5 s without touch (front $(fg | cut -c1-60)) → $(case "${f:-}" in '') echo 'UNKNOWN (no frame count)';; *) [ "$f" -le 2 ] && echo 'PASS (no continuous redraw)' || echo "REDRAWS — $f frames while idle";; esac)"
+  IDLEF=${f:-?}
+}
+loansx() {  # „Моите книги“ from the quick action „Книги“ (startsWith/contains), the title asserted
+  local p
+  su_hub || return 1
+  p=$(python3 $W40 bounds $OUT/ui.xml 'Книги' center 2>/dev/null | head -1); [ -n "$p" ] || p=$(xy content-desc 'Книги' | head -1); [ -n "$p" ] || p=$(xy text 'Книги' | head -1)
+  log "LOANS: the quick action „Книги“ at [$p] ($(python3 $W42P at $OUT/ui.xml ${p:-0 0} | cut -c1-120))"
+  [ -n "$p" ] && { a input tap $p; sleep 4; }; dump
+  has 'text="Моите книги"' && return 0
+  log "LOANS: no title „Моите книги“ after the tap: $(texts 6 | cut -c1-200) — the loans screen has no intent of its own (my/loans is not in SHORTCUT_LINKS/PINNED_LINKS), so no fallback"
+  return 1
+}
+part_w42x() {
+  local p q y b0 i n before after s1 s2 top row
+  p42_common || { w30_end; return; }
+  NOMEMBER42=1 WANT42=1 prep42 new
+  sec "X1. „Удължи всички“ (DemoInvLibServices — the demo reader inside the app; nothing real) with confirm and summary"
+  if loansx && has 'ДЕМО ДАННИ|Демо заглавие|DEMO-'; then
+    log "CHECK title „Моите книги“: PASS"; shot w42/owner-loans >/dev/null
+    if bring_any '=Удължи всички' 12; then
+      a input tap $P_FOUND; sleep 3; dump; log "RENEW-ALL dialog: $(texts 8 | cut -c1-300)"; shot w42/owner-renew-all-dialog >/dev/null
+      q=$(xy text '=Удължи' --last)
+      if has 'За всяка книга изпращаме' && [ -n "$q" ]; then
+        a input tap $q; sleep 10; dump; shot w42/owner-renew-all-summary >/dev/null
+        b0=$(grep -oE 'text="(Всички заявки са приети|Не всички заявки са приети|Няма приета заявка)"' $OUT/ui.xml | head -1)
+        log "RENEW-ALL summary: $(texts 14 | cut -c1-400)"
+        log "CHECK „Удължи всички“: confirm dialog shown, „Удължи“ tapped → summary [$b0] → $(case "$b0" in *'Всички заявки са приети'*) echo PASS;; *'Не всички'*|*'Няма приета'*) echo 'PASS with a partial result (see the summary)';; *) echo 'FAIL (no summary)';; esac)"
+        p=$(xy text '=Добре'); [ -n "$p" ] && { a input tap $p; sleep 2; }
+      else log "CHECK „Удължи всички“: FAIL — no confirm dialog with „Удължи“: $(texts 8 | cut -c1-200)"; back 2; fi
+    else log "CHECK „Удължи всички“: NOT SHOWN on „Моите книги“ (it needs ≥ 2 renewable loans): $(texts 14 | cut -c1-300)"; fi
+    sec "X2. „В календара“ (the image has no calendar app: the helper's catcher takes the ACTION_INSERT and logs its fields)"
+    loansx >/dev/null
+    if bring_any 'Добави срока в календара' 12; then
+      mark w42x-cal; a input tap $P_FOUND; sleep 4; shot w42/owner-calendar-fields >/dev/null
+      s1=$(since w42x-cal 'PCCATCH' | head -1 | sed 's/.*PCCATCH *: //')
+      log "CALENDAR: in front $(fg); fields: $(echo "$s1" | cut -c1-500)"
+      log "CHECK „В календара“: $(echo "$s1" | grep -q 'action=android.intent.action.INSERT' && echo "$s1" | grep -q 'title=Да върна' && echo "$s1" | grep -q 'allDay=true' && echo "$s1" | grep -q 'beginTime=' && echo 'PASS (INSERT with title „Да върна …“, all day, begin/end time, description)' || echo 'FAIL (fields missing — see CALENDAR)')"
+      back 2
+    else log "CHECK „В календара“: NOT FOUND on „Моите книги“ (only for a loan with an upcoming due date): $(texts 10 | cut -c1-200)"; fi
+  else log "CHECK „Удължи всички“ / „В календара“: NOT RUN — „Моите книги“ not reached or no demo data"; fi
+  sec "X3. The cover carousel of „Четене“ by screenshots (no uiautomator in the measured part), idle frames"
+  su_tabs || log "HARNESS: tabs not found: $SU_WHY"
+  idle5 dnes-top
+  log "  uiautomator on „Днес“ top: $(rawdump42)"
+  for i in 1 2; do slowdown; done; idle5 dnes-scrolled-to-Сега-чета; log "  uiautomator there: $(rawdump42)"; shot w42/owner-dnes-sega-cheta >/dev/null
+  top38 >/dev/null 2>&1; dims; dump; T_READ=$(xy text '=Четене')
+  if [ -n "$T_READ" ]; then
+    a input tap $T_READ; idle5 chetene; log "  uiautomator on „Четене“: $(rawdump42)"; shot w42/owner-my-reading >/dev/null
+    dump; b0=$(python3 $W40 bounds $OUT/ui.xml 'Искам да прочета' box 2>/dev/null | head -1); row=""
+    if [ -n "$b0" ]; then set -- $b0; row=$(python3 $W42P hrow $OUT/ui.xml '' $4 | head -1); y=$(( $4 + H*13/100 )); else y=$((H*55/100)); fi
+    [ -n "$row" ] && y=${row%% *}
+    top=$((H*12/100))
+    log "CAROUSEL: header [$b0], scrolling row [$row] → swipe y $y (start on: $(python3 $W42P at $OUT/ui.xml $((W*85/100)) $y | cut -c1-120))"
+    for d in 300 700; do
+      a screencap -p /sdcard/c0.png; timeout 30 adb pull /sdcard/c0.png $OUT/c0.png >/dev/null 2>&1
+      hswipe $y $d; sleep 2
+      a screencap -p /sdcard/c1.png; timeout 30 adb pull /sdcard/c1.png $OUT/c1.png >/dev/null 2>&1; mkdir -p $OUT/shots/w42; cp $OUT/c1.png $OUT/shots/w42/owner-carousel-after-$d.png
+      s1=$(python3 $W42X diff $OUT/c0.png $OUT/c1.png $((y - H*9/100)) $((y + H*9/100)) 2>&1); s2=$(python3 $W42X diff $OUT/c0.png $OUT/c1.png 0 $top 2>&1)
+      log "CHECK carousel swipe ($d ms): the cover row changed by $s1 (mean |Δ| 0–255), the title bar by $s2; in front $(fg | cut -c1-60) → $(awk -v r="$s1" -v t="$s2" 'BEGIN{ if (r+0 > 8 && t+0 < 3) print "PASS (the row moved, no book page opened)"; else if (r+0 <= 8) print "FAIL? the row did not move"; else print "FAIL — the title bar changed (a book page opened?)" }')"
+      infront42 || front42
+    done
+    a input tap $T_READ >/dev/null 2>&1; sleep 1; idle5 chetene-after-swipes
+  else log "CHECK carousel swipe: NOT RUN — no „Четене“ tab"; fi
+  w30_end
+}
 part_w42c_all() {
   case "$W42C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null)
   case $PART in
     w42a*) part_w42a;; w42b*) part_w42b;; w42c*) part_w42c;; w42d*) part_w42d;;
+    w42x*) part_w42x;;
     w42k*) part_w42k;; w42w*) part_w42w;; w42s*) part_w42s;; w42f*) part_w42f;;
   esac
   return 0
