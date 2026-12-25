@@ -1,3 +1,3 @@
 # Smoothness of 1.2.62 against 1.2.60 (w42c.sh), devRelease org.chyavorec.app.dev; 2 cores
-# Run 5 (7a824455c): only the bottom bar with touch exploration (control, turned on while the app runs, app started with it on) — API 36, mouse wheel
+# Run 6 (7a824455c): only the bottom bar with touch exploration — no uiautomator between turning it on and the verdict, ≥ 12 s after the last dump, touch exploration read before and after (system + an ordinary app process), the verdict by screenshots; API 36, mouse wheel
 w42t_36x

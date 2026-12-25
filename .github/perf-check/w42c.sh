@@ -561,7 +561,7 @@ part_w42x() {
       hswipe $y $d; sleep 2
       a screencap -p /sdcard/c1.png; timeout 30 adb pull /sdcard/c1.png $OUT/c1.png >/dev/null 2>&1; mkdir -p $OUT/shots/w42; cp $OUT/c1.png $OUT/shots/w42/owner-carousel-after-$d.png
       s1=$(python3 $W42X diff $OUT/c0.png $OUT/c1.png $((y - H*9/100)) $((y + H*9/100)) 2>&1); s2=$(python3 $W42X diff $OUT/c0.png $OUT/c1.png 0 $top 2>&1)
-      log "CHECK carousel swipe ($d ms): the cover row changed by $s1 (mean |Δ| 0–255), the title bar by $s2; in front $(fg | cut -c1-60) → $(awk -v r="$s1" -v t="$s2" 'BEGIN{ if (r+0 > 8 && t+0 < 3) print "PASS (the row moved, no book page opened)"; else if (r+0 <= 8) print "FAIL? the row did not move"; else print "FAIL — the title bar changed (a book page opened?)" }')"
+      log "CHECK carousel swipe ($d ms): the cover row changed by $s1 (mean |Δ| 0–255), the title bar by $s2; in front $(fg | cut -c1-60) → $(echo "$s1$s2" | grep -qE '^[0-9.]+$' 2>/dev/null; awk -v r="$s1" -v t="$s2" 'BEGIN{ if (r !~ /^[0-9.]+$/ || t !~ /^[0-9.]+$/) { print "UNKNOWN (no screenshot diff)"; exit } if (r+0 > 8 && t+0 < 3) print "PASS (the row moved, no book page opened)"; else if (r+0 <= 8) print "FAIL? the row did not move"; else print "FAIL — the title bar changed (a book page opened?)" }')"
       infront42 || front42
     done
     a input tap $T_READ >/dev/null 2>&1; sleep 1; idle5 chetene-after-swipes
@@ -573,27 +573,47 @@ wheel42() { a input mouse scroll $((W/2)) $((H/2)) --axis VSCROLL,$1 >/dev/null 
 wdown42() { wheel42 -3; sleep 1.2; wheel42 -6; sleep 1.8; }
 wtop42() { local i; for i in 1 2 3 4; do wheel42 10; sleep 0.6; done; sleep 1.2; }
 catlink42() { a am start -W -a org.chyavorec.app.PIN_SHORTCUT -d chyavorec://app/catalog -n $ACT 2>&1 | tr -d '\r' | grep -m1 -E 'Status' ; }
+axstate42() {  # touch exploration right now: the system (dumpsys accessibility) and an ordinary app process (the helper's receiver) — no uiautomator
+  local d h
+  d=$(a dumpsys accessibility 2>/dev/null | tr -d '\r' | grep -m1 -oE 'touchExplorationEnabled=\w+')
+  h=$(a am broadcast -n org.pc.helper/.Cmd -a org.pc.helper.TX 2>/dev/null | tr -d '\r' | grep -oE 'TX [^"]*' | head -1)
+  echo "system $d; app process: ${h:-?}"
+}
+scap42() { a screencap -p /sdcard/t42.png; timeout 30 adb pull /sdcard/t42.png $OUT/$1.png >/dev/null 2>&1; mkdir -p $OUT/shots/w42; cp $OUT/$1.png $OUT/shots/w42/bar-$1.png 2>/dev/null; }
+barshot42() {  # $1 — screenshot name: the bottom strip (91–96 % of the height) against T0's visible and hidden screenshots
+  local dv dh
+  dv=$(python3 $W42X diff $OUT/$1.png $OUT/t0-visible.png $((H*91/100)) $((H*96/100)) 2>&1); dh=$(python3 $W42X diff $OUT/$1.png $OUT/t0-hidden.png $((H*91/100)) $((H*96/100)) 2>&1)
+  echo "$dv" | grep -qE '^[0-9.]+$' || { echo "UNKNOWN (no screenshot diff: $(echo "$dv" | tail -1 | cut -c1-80))"; return; }
+  awk -v v="$dv" -v h="$dh" 'BEGIN{ if (v+0 < 6) printf "VISIBLE (Δ to the visible bar %s, to hidden %s)", v, h; else printf "HIDDEN? (Δ to the visible bar %s, to hidden %s)", v, h }'
+}
+txcase42() {  # $1 — label: the scroll under touch exploration; no uiautomator from here to the verdict
+  local s0 s1 r1 r2
+  sleep 12; s0=$(axstate42); scap42 $1-before
+  wdown42; s1=$(axstate42); scap42 $1-after; r1=$(barshot42 $1-after)
+  sleep 5; scap42 $1-after5s; r2=$(barshot42 $1-after5s)
+  log "  $1: before the scroll [$s0], after [$s1]; before: $(barshot42 $1-before)"
+  if ! echo "$s0" | grep -q 'touchExplorationEnabled=true.*touchExploration=true' || ! echo "$s1" | grep -q 'touchExplorationEnabled=true.*touchExploration=true'; then
+    log "CHECK $1: INCONCLUSIVE — touch exploration not on in both readings; bar after [$r1], +5 s [$r2]"
+  else
+    log "CHECK $1: bar after the wheel scroll [$r1], 5 s later [$r2] → $(case "$r1:$r2" in VISIBLE*:VISIBLE*) echo PASS;; *) echo 'FAIL — the bar hid with touch exploration on';; esac)"
+  fi
+}
 part_w42t() {
-  local b0 b1 b2 c0 c1
+  local b0 b1 c0 c1
   p42_common || { w30_end; return; }
   NOMEMBER42=1 prep42 new
-  sec "T. The bottom bar with touch exploration (as TalkBack): control, turned on while the app runs, app started with it on"
+  sec "T. The bottom bar with touch exploration (as TalkBack), verdict by screenshots — no uiautomator between turning it on and the verdict"
   catview42 Списък || log "HARNESS: catalogue list: $SU_WHY"
-  wtop42; b0=$(barnow); c0=$(texts 40 | md5sum | cut -c1-8); wdown42; b1=$(barnow); c1=$(texts 40 | md5sum | cut -c1-8)
-  log "T0 control (no TalkBack): top [$b0] → mouse wheel down [$b1], the list moved $c0 → $c1 → $(case "$b1" in HIDDEN*) echo 'the wheel hides the bar (control OK)';; *) echo 'control did NOT hide — the checks below are inconclusive';; esac)"
-  wtop42; log "  back at the top: [$(barnow)]"
-  a11y_on; touchx true; sleep 4
-  log "  accessibility: $(a dumpsys accessibility 2>/dev/null | tr -d '\r' | grep -m3 -oE 'touchExplorationEnabled=\w+|Bound services:\{[^}]{0,80}' | tr '\n' ' ')"
-  b0=$(barnow); c0=$(texts 40 | md5sum | cut -c1-8); wdown42; b1=$(barnow); c1=$(texts 40 | md5sum | cut -c1-8); shot w42/bar-touchx-runtime >/dev/null
-  wdown42; b2=$(barnow)
-  log "CHECK T1 touch exploration turned on while the app runs: before [$b0] → wheel down [$b1] → more [$b2]; the list moved $c0 → $c1 → $(case "$b1:$b2" in VISIBLE*:VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
+  wtop42; b0=$(barnow); scap42 t0-visible; c0=$(texts 40 | md5sum | cut -c1-8); wdown42; scap42 t0-hidden; b1=$(barnow); c1=$(texts 40 | md5sum | cut -c1-8)
+  log "T0 control (no TalkBack, uiautomator allowed here): top [$b0] → mouse wheel down [$b1], the list moved $c0 → $c1; touch exploration now [$(axstate42)] → $(case "$b0:$b1" in VISIBLE*:HIDDEN*) echo 'control OK (visible and hidden reference screenshots taken)';; *) echo 'control NOT OK — the checks below are inconclusive';; esac)"
   wtop42
-  a am force-stop $PKG; sleep 1; log "  cold start with touch exploration on, straight into the catalogue: $(catlink42)"; sleep 6; dims
-  b0=$(barnow); log "  screen: $(texts 4 | cut -c1-120)"; c0=$(texts 40 | md5sum | cut -c1-8); wdown42; b1=$(barnow); c1=$(texts 40 | md5sum | cut -c1-8); shot w42/bar-touchx-coldstart >/dev/null
-  wdown42; b2=$(barnow)
-  log "CHECK T2 app started with touch exploration on: before [$b0] → wheel down [$b1] → more [$b2]; the list moved $c0 → $c1 → $(case "$b1:$b2" in VISIBLE*:VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
-  touchx false; a11y_off; sleep 3
-  wtop42; wdown42; log "T3 control again after turning it off: [$(barnow)] (HIDDEN expected)"
+  a11y_on; touchx true
+  txcase42 T1-turned-on-while-running
+  wtop42
+  a am force-stop $PKG; sleep 1; log "  cold start with touch exploration on, straight into the catalogue (no tap): $(catlink42)"; sleep 8
+  txcase42 T2-started-with-it-on
+  touchx false; a11y_off; sleep 12
+  log "T3 touch exploration off again: [$(axstate42)]"; wtop42; wdown42; scap42 t3-after; log "CHECK T3 control after turning it off: $(barshot42 t3-after) (HIDDEN expected)"
   w30_end
 }
 part_w42c_all() {

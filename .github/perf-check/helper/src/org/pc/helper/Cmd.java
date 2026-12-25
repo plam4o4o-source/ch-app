@@ -14,6 +14,14 @@ import android.util.Log;
 public class Cmd extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
+        if ("org.pc.helper.TX".equals(intent.getAction())) {
+            // v162perf w42t: what an ordinary app process sees (the same AccessibilityManager as the app under test)
+            android.view.accessibility.AccessibilityManager am = (android.view.accessibility.AccessibilityManager) context.getSystemService(Context.ACCESSIBILITY_SERVICE);
+            String r = "TX enabled=" + (am != null && am.isEnabled()) + " touchExploration=" + (am != null && am.isTouchExplorationEnabled());
+            Log.i("PCHELPER", r);
+            setResultData(r);
+            return;
+        }
         String tags = intent.getStringExtra("tags");
         try {
             Class<?> c = Class.forName("com.android.internal.app.LocalePicker");

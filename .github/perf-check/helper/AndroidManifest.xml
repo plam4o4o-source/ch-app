@@ -67,6 +67,8 @@
         <receiver android:name=".Cmd" android:exported="true">
             <intent-filter>
                 <action android:name="org.pc.helper.LOCALE" />
+                <!-- v162perf w42t: AccessibilityManager as an ordinary app process sees it -->
+                <action android:name="org.pc.helper.TX" />
             </intent-filter>
         </receiver>
     </application>
