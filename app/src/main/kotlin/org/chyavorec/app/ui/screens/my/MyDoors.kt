@@ -19,7 +19,6 @@ import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -42,6 +41,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.OTHER_CARD_HINT_MEMBER
 import org.chyavorec.app.data.local.OTHER_CARD_HINT_READER
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
@@ -229,9 +229,10 @@ internal fun OtherCardHint(member: Boolean, navigate: (String) -> Unit, modifier
                     ) { Text(stringResource(R.string.hub37_hint_add_card)) }
                 }
             }
-            IconButton(onClick = { scope.launch { settings.dismissOtherCardHint(kind) } }) {
-                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.hub37_hint_dismiss))
-            }
+            AppIconButton(
+                Icons.Outlined.Close, stringResource(R.string.hub37_hint_dismiss),
+                onClick = { scope.launch { settings.dismissOtherCardHint(kind) } },
+            )
         }
     }
 }

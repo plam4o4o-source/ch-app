@@ -46,7 +46,6 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.HistoryEdu
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -105,6 +104,7 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.RefreshOnReconnect
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.LeafRefreshBox
 import org.chyavorec.app.ui.components.MessageView
@@ -230,9 +230,7 @@ internal fun TimelineTopBar(
             }
         },
         navigationIcon = {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
-            }
+            AppIconButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.action_back), onClick = onBack)
         },
         colors = TopAppBarDefaults.topAppBarColors(
             containerColor = MaterialTheme.colorScheme.surface,

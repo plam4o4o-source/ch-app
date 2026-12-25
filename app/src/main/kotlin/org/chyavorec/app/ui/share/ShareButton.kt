@@ -16,7 +16,6 @@ import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -40,6 +39,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.theme.Brand
 
@@ -58,7 +58,9 @@ fun ShareActionButton(onShareLink: () -> Unit, image: () -> ShareImageRequest?, 
     val share = state ?: own!!
     var sheet by remember { mutableStateOf<ShareImageRequest?>(null) }
     Box(contentAlignment = Alignment.Center) {
-        IconButton(
+        val label = stringResource(if (share.busy) R.string.share_image_busy else R.string.action_share)
+        AppIconButton(
+            label,
             onClick = {
                 val request = image()
                 if (request == null) onShareLink() else sheet = request
@@ -66,10 +68,9 @@ fun ShareActionButton(onShareLink: () -> Unit, image: () -> ShareImageRequest?, 
             enabled = !share.busy,
         ) {
             if (share.busy) {
-                val busy = stringResource(R.string.share_image_busy)
-                CircularProgressIndicator(Modifier.size(22.dp).semantics { contentDescription = busy }, strokeWidth = 2.dp)
+                CircularProgressIndicator(Modifier.size(22.dp).semantics { contentDescription = label }, strokeWidth = 2.dp)
             } else {
-                Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.action_share))
+                Icon(Icons.Outlined.Share, contentDescription = label)
             }
         }
         if (own != null) ShareImageHost(own)

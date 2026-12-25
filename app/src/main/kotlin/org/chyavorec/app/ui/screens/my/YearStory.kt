@@ -54,7 +54,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -117,6 +116,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import org.chyavorec.app.data.local.toEntry
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.domain.model.ReadingDiary
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
@@ -546,9 +546,7 @@ fun YearStory(
                         Text(stringResource(R.string.year_title), style = sans(13.sp, Brand.Parchment, FontWeight.SemiBold), maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Text(summary.year.toString(), style = sans(12.sp, Brand.GoldLight), maxLines = 1)
                     }
-                    IconButton(onClick = onClose) {
-                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = Brand.Parchment)
-                    }
+                    AppIconButton(Icons.Outlined.Close, stringResource(R.string.action_close), onClick = onClose, tint = Brand.Parchment)
                 }
             }
         }
@@ -560,9 +558,7 @@ fun YearStory(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (talkBack) {
-                IconButton(onClick = ::previous, enabled = index > 0) {
-                    Icon(Icons.Outlined.ChevronLeft, contentDescription = previousLabel, tint = Brand.Parchment)
-                }
+                AppIconButton(Icons.Outlined.ChevronLeft, previousLabel, onClick = ::previous, enabled = index > 0, tint = Brand.Parchment)
                 Spacer(Modifier.width(12.dp))
             }
             Button(
@@ -581,9 +577,7 @@ fun YearStory(
             }
             if (talkBack) {
                 Spacer(Modifier.width(12.dp))
-                IconButton(onClick = ::next) {
-                    Icon(Icons.Outlined.ChevronRight, contentDescription = nextLabel, tint = Brand.Parchment)
-                }
+                AppIconButton(Icons.Outlined.ChevronRight, nextLabel, onClick = ::next, tint = Brand.Parchment)
             }
         }
         ShareImageHost(share)

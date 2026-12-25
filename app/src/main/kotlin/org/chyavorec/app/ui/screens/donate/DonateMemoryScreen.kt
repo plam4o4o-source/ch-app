@@ -42,7 +42,6 @@ import androidx.compose.material3.Checkbox
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -88,6 +87,7 @@ import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -385,9 +385,10 @@ private fun Thumb(photo: DonatePhoto, n: Int, onRemove: () -> Unit) {
             modifier = Modifier.fillMaxSize().clip(shape).border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape),
         )
         // Кръгче „×“ в ъгъла; самият бутон е с пълния размер за докосване.
-        IconButton(onClick = onRemove, modifier = Modifier.align(Alignment.TopEnd)) {
+        val remove = stringResource(R.string.donate_remove_photo, n)
+        AppIconButton(remove, onClick = onRemove, modifier = Modifier.align(Alignment.TopEnd)) {
             Box(Modifier.size(26.dp).background(Color.Black.copy(alpha = 0.55f), CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.Close, stringResource(R.string.donate_remove_photo, n), tint = Color.White, modifier = Modifier.size(16.dp))
+                Icon(Icons.Outlined.Close, remove, tint = Color.White, modifier = Modifier.size(16.dp))
             }
         }
     }

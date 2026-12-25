@@ -114,6 +114,29 @@ class FolkTokensTest {
         assertEquals(emptyList<String>(), problems)
     }
 
+    /**
+     * Едно и също нещо — един и същ компонент навсякъде в `ui/`: бутон само с икона е `AppIconButton`
+     * (с подсказка). Изключенията са самите компоненти.
+     */
+    private val rawAllowed = mapOf("IconButton" to setOf("components/AppIconButton.kt"))
+
+    @Test fun buttonsComeFromTheSharedComponents() {
+        val root = File("src/main/kotlin")
+        val files = root.walk().filter { it.isFile && it.extension == "kt" && it.invariantSeparatorsPath.contains("/ui/") }.toList()
+        val problems = mutableListOf<String>()
+        for (f in files) {
+            val key = f.invariantSeparatorsPath.substringAfter("/ui/")
+            val code = comments.replace(f.readText()) { m -> m.value.filter { it == '\n' } }
+            for ((name, allowed) in rawAllowed) {
+                if (key in allowed) continue
+                for (m in Regex("""(?<![\w.])$name\(""").findAll(code)) {
+                    problems += "ui/$key:${code.substring(0, m.range.first).count { it == '\n' } + 1}: $name( — ползвай App$name"
+                }
+            }
+        }
+        assertEquals(emptyList<String>(), problems)
+    }
+
     @Test fun motionScaleIsOrdered() {
         val scale = listOf(AppMotion.StaggerMs, AppMotion.QuickMs, AppMotion.ShortMs, AppMotion.MediumMs, AppMotion.LongMs, AppMotion.StitchMs)
         assertEquals(scale.sorted(), scale)

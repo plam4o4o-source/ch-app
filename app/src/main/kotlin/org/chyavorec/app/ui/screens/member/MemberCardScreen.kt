@@ -41,7 +41,6 @@ import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
@@ -64,7 +63,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.contentType
 import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
@@ -86,6 +84,7 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.Emblem
@@ -296,12 +295,11 @@ internal fun MemberLoginForm(
             label = { Text(stringResource(R.string.member_login_pin)) },
             leadingIcon = { Icon(Icons.Outlined.Lock, null) },
             trailingIcon = {
-                IconButton(onClick = { showPin = !showPin }) {
-                    Icon(
-                        if (showPin) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                        contentDescription = stringResource(if (showPin) R.string.login_hide_password else R.string.login_show_password),
-                    )
-                }
+                AppIconButton(
+                    if (showPin) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                    stringResource(if (showPin) R.string.login_hide_password else R.string.login_show_password),
+                    onClick = { showPin = !showPin },
+                )
             },
             isError = errText != null,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.NumberPassword, autoCorrectEnabled = false),
@@ -485,9 +483,10 @@ internal fun MemberQrFullscreen(card: MemberCard, ui: MemberUi, qrShown: Boolean
     // Белият фон (за четеца) — тъмни икони в лентите и при тъмна тема.
     SystemBarIcons(darkStatusBackground = false, darkNavigationBackground = false)
     Box(Modifier.fillMaxSize().background(Color.White)) {
-        IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 12.dp)) {
-            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = Color.Black)
-        }
+        AppIconButton(
+            Icons.Outlined.Close, stringResource(R.string.action_close),
+            onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 12.dp), tint = Color.Black,
+        )
         BoxWithConstraints(Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
             val side = minOf(maxWidth, maxHeight * 0.62f, 420.dp)
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {

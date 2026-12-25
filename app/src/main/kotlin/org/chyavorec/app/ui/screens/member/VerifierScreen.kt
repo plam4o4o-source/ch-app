@@ -35,7 +35,6 @@ import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedSecureTextField
@@ -75,6 +74,7 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.Emblem
@@ -181,12 +181,11 @@ internal fun VerifierLoginForm(
             label = { Text(stringResource(R.string.verify_login_code)) },
             leadingIcon = { Icon(Icons.Outlined.Lock, null) },
             trailingIcon = {
-                IconButton(onClick = { showCode = !showCode }) {
-                    Icon(
-                        if (showCode) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                        contentDescription = stringResource(if (showCode) R.string.login_hide_password else R.string.login_show_password),
-                    )
-                }
+                AppIconButton(
+                    if (showCode) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                    stringResource(if (showCode) R.string.login_hide_password else R.string.login_show_password),
+                    onClick = { showCode = !showCode },
+                )
             },
             isError = errText != null,
             keyboardOptions = KeyboardOptions(

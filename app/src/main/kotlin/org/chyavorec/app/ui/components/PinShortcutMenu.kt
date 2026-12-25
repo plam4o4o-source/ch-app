@@ -10,7 +10,6 @@ import androidx.compose.material.icons.outlined.AddHome
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -48,7 +47,7 @@ fun PinShortcutMenu(info: () -> ShortcutInfoCompat?, snackbar: SnackbarHostState
     val scope = rememberCoroutineScope()
     val failed = stringResource(R.string.pin_failed)
     Box {
-        IconButton(onClick = { open = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = stringResource(R.string.pin_more_cd)) }
+        AppIconButton(Icons.Outlined.MoreVert, stringResource(R.string.pin_more_cd), onClick = { open = true })
         AppDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.pin_add)) },

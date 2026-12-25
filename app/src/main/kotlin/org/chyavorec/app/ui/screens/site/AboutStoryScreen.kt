@@ -30,7 +30,6 @@ import androidx.compose.material.icons.outlined.EmojiEvents
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -56,6 +55,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BrandedImageFallback
 import org.chyavorec.app.ui.components.ContentStats
 import org.chyavorec.app.ui.components.Emblem
@@ -105,9 +105,10 @@ fun AboutChitalishteScreen(onBack: () -> Unit, navigate: (String) -> Unit, openL
     val titleBar = rememberLargeTitleBehavior()
     Scaffold(topBar = {
         LargeTitleTopBar(stringResource(R.string.qa_about), onBack, titleBar, actions = {
-            IconButton(onClick = { Intents.openUrl(context, aboutUrl) }) {
-                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = stringResource(R.string.action_open_site))
-            }
+            AppIconButton(
+                Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open_site),
+                onClick = { Intents.openUrl(context, aboutUrl) },
+            )
         })
     }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {

@@ -16,7 +16,6 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +27,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.SiteImage
 import org.chyavorec.app.ui.components.animateEntrance
@@ -147,10 +147,11 @@ private fun NewsCard(
                 }
             }
             val haptics = rememberAppHaptics()
-            IconButton(onClick = { haptics.save(!isFavorite); onToggleFavorite() }) {
+            val save = stringResource(if (isFavorite) R.string.action_unsave_named else R.string.action_save_named, a.title)
+            AppIconButton(save, onClick = { haptics.save(!isFavorite); onToggleFavorite() }) {
                 BookmarkIcon(
                     isFavorite,
-                    contentDescription = stringResource(if (isFavorite) R.string.action_unsave_named else R.string.action_save_named, a.title),
+                    contentDescription = save,
                     tint = if (isFavorite) LocalExtendedColors.current.gold else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }

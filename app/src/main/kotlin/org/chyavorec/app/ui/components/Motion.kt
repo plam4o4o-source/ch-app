@@ -73,11 +73,21 @@ fun rememberReducedMotion(): Boolean {
 }
 
 /**
- * Дали е включен екранен четец с изследване чрез докосване (TalkBack) — следи и промяната,
- * докато екранът е отворен. Тогава нищо не се сменя само (въртележката), а контролите не се крият.
+ * Екранният четец, следен веднъж в корена ([observeTouchExploration]) — всеки бутон с подсказка
+ * ([AppTooltip]) пита за него. `null` = не е подаден → следи се на място.
+ */
+val LocalTouchExploration = staticCompositionLocalOf<Boolean?> { null }
+
+/**
+ * Дали е включен екранен четец с изследване чрез докосване (TalkBack). Тогава нищо не се сменя
+ * само (въртележката), а контролите не се крият.
  */
 @Composable
-fun rememberIsTouchExplorationEnabled(): Boolean {
+fun rememberIsTouchExplorationEnabled(): Boolean = LocalTouchExploration.current ?: observeTouchExploration()
+
+/** Следи включването и изключването на екранния четец, докато екранът е отворен. */
+@Composable
+fun observeTouchExploration(): Boolean {
     val context = LocalContext.current
     val am = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
     var enabled by remember(am) { mutableStateOf(am?.isTouchExplorationEnabled == true) }

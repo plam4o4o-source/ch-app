@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -19,6 +18,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -42,8 +42,11 @@ import org.chyavorec.app.ui.appFontScale
 @Composable
 fun ReaderModeButton(onClick: () -> Unit) {
     val label = stringResource(R.string.reader_mode)
-    IconButton(onClick = onClick, modifier = Modifier.semantics { contentDescription = label }) {
-        Text(stringResource(R.string.reader_mode_glyph), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    AppIconButton(label, onClick = onClick) {
+        Text(
+            stringResource(R.string.reader_mode_glyph), fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1,
+            modifier = Modifier.clearAndSetSemantics { contentDescription = label },
+        )
     }
 }
 

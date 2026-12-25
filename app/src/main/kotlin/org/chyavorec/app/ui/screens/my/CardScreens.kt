@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui.screens.my
 
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.limitedInput
 import org.chyavorec.app.ui.components.sharedTransitionsActive
 import org.chyavorec.app.ui.components.InfoBanner
@@ -67,7 +68,6 @@ import androidx.compose.material.icons.outlined.Fullscreen
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -556,9 +556,10 @@ fun CardFullscreen(onClose: () -> Unit) {
     val flipInteraction = remember { MutableInteractionSource() }
 
     Box(Modifier.fillMaxSize().background(Color.White)) {
-        IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 12.dp)) {
-            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = Color.Black)
-        }
+        AppIconButton(
+            Icons.Outlined.Close, stringResource(R.string.action_close),
+            onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(top = 8.dp, end = 12.dp), tint = Color.Black,
+        )
         if (data == null) return@Box
         // Наклонът и шевицата — общи за лицето и гърба: обръщането не ги започва отначало.
         val motion = rememberCardMotion()

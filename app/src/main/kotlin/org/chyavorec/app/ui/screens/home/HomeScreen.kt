@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.runtime.derivedStateOf
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.bookCoverShared
 import androidx.compose.animation.core.Animatable
@@ -111,7 +112,6 @@ import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.TheaterComedy
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -606,8 +606,8 @@ private fun HomeHeader(
         else if (season != null && today != null) SeasonScene(season, today, Modifier.padding(end = 6.dp))
         // Съобщенията от читалището — същата икона (високоговорител) като в „Още › Съобщения“;
         // звънчето в приложението е само за настройките на известията.
-        IconButton(onClick = onMessages, modifier = Modifier.size(48.dp)) {
-            val label = if (unread > 0) pluralStringResource(R.plurals.messages_unread, unread, unread) else stringResource(R.string.messages_title)
+        val label = if (unread > 0) pluralStringResource(R.plurals.messages_unread, unread, unread) else stringResource(R.string.messages_title)
+        AppIconButton(label, onClick = onMessages, modifier = Modifier.size(48.dp)) {
             BadgedBox(
                 badge = {
                     if (unread > 0) {

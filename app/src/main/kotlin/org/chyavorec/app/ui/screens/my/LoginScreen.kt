@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
@@ -54,7 +55,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedSecureTextField
 import androidx.compose.material3.OutlinedTextField
@@ -234,12 +234,11 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
                         label = { Text(stringResource(R.string.login_password)) },
                         leadingIcon = { Icon(Icons.Outlined.Lock, null) },
                         trailingIcon = {
-                            IconButton(onClick = { showPassword = !showPassword }) {
-                                Icon(
-                                    if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
-                                    contentDescription = stringResource(if (showPassword) R.string.login_hide_password else R.string.login_show_password),
-                                )
-                            }
+                            AppIconButton(
+                                if (showPassword) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility,
+                                stringResource(if (showPassword) R.string.login_hide_password else R.string.login_show_password),
+                                onClick = { showPassword = !showPassword },
+                            )
                         },
                         isError = errText != null,
                         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done, keyboardType = KeyboardType.NumberPassword, autoCorrectEnabled = false),

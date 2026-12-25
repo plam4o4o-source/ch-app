@@ -38,7 +38,6 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -86,6 +85,7 @@ import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.appViewModelWithState
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.util.rememberDataLabels
@@ -247,8 +247,10 @@ fun SearchScreen(
             SearchInput(
                 value = ui.query, onValueChange = vm::setQuery,
                 placeholder = stringResource(R.string.search_hint),
-                leadingIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.action_back)) } },
-                trailingIcon = { if (ui.query.isNotEmpty()) IconButton(onClick = { vm.setQuery("") }) { Icon(Icons.Outlined.Clear, stringResource(R.string.action_clear)) } },
+                leadingIcon = { AppIconButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.action_back), onClick = onBack) },
+                trailingIcon = {
+                    if (ui.query.isNotEmpty()) AppIconButton(Icons.Outlined.Clear, stringResource(R.string.action_clear), onClick = { vm.setQuery("") })
+                },
                 // „Търси“ на клавиатурата я скрива — резултатите се виждат целите.
                 keyboardActions = KeyboardActions(onSearch = { vm.commit(); keyboard?.hide() }),
                 modifier = Modifier.fillMaxWidth().focusRequester(focus),

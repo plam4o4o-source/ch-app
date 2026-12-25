@@ -21,7 +21,6 @@ import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +33,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppTooltip
 import org.chyavorec.app.ui.theme.Brand
 
 /** Мастилен фон и златен кант — като рамката на снимка в албум. */
@@ -82,19 +83,22 @@ internal fun ViewerToolbar(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val tint = Brand.Cream
-            IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, stringResource(R.string.action_share), tint = tint) }
+            AppIconButton(Icons.Outlined.Share, stringResource(R.string.action_share), onClick = onShare, tint = tint)
             if (onOpenSite != null) {
-                IconButton(onClick = onOpenSite) { Icon(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open_site), tint = tint) }
+                AppIconButton(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open_site), onClick = onOpenSite, tint = tint)
             }
             if (caption.isNotBlank()) {
                 // Включено — златен кръг с мастилена икона.
-                IconToggleButton(
-                    checked = info, onCheckedChange = onInfo,
-                    colors = IconButtonDefaults.iconToggleButtonColors(
-                        contentColor = tint, checkedContainerColor = Brand.Gold, checkedContentColor = Brand.Ink,
-                        containerColor = Color.Transparent,
-                    ),
-                ) { Icon(Icons.Outlined.Info, stringResource(R.string.photo_info)) }
+                val label = stringResource(R.string.photo_info)
+                AppTooltip(label) {
+                    IconToggleButton(
+                        checked = info, onCheckedChange = onInfo,
+                        colors = IconButtonDefaults.iconToggleButtonColors(
+                            contentColor = tint, checkedContainerColor = Brand.Gold, checkedContentColor = Brand.Ink,
+                            containerColor = Color.Transparent,
+                        ),
+                    ) { Icon(Icons.Outlined.Info, label) }
+                }
             }
         }
     }

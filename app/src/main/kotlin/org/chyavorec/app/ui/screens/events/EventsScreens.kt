@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.events
 
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppSnackbarHost
@@ -61,7 +62,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -326,15 +326,12 @@ fun eventsViewModel(): EventsViewModel = appViewModel { EventsViewModel(it.event
 fun EventsActions(vm: EventsViewModel) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     var subscribe by rememberSaveable { mutableStateOf(false) }
-    IconButton(onClick = { subscribe = true }) {
-        Icon(Icons.Outlined.EventRepeat, contentDescription = stringResource(R.string.ics_subscribe))
-    }
-    IconButton(onClick = { vm.setCalendarMode(!ui.calendarMode) }) {
-        Icon(
-            if (ui.calendarMode) Icons.AutoMirrored.Outlined.ViewList else Icons.Outlined.CalendarMonth,
-            contentDescription = stringResource(if (ui.calendarMode) R.string.events_list_view else R.string.events_calendar_view),
-        )
-    }
+    AppIconButton(Icons.Outlined.EventRepeat, stringResource(R.string.ics_subscribe), onClick = { subscribe = true })
+    AppIconButton(
+        if (ui.calendarMode) Icons.AutoMirrored.Outlined.ViewList else Icons.Outlined.CalendarMonth,
+        stringResource(if (ui.calendarMode) R.string.events_list_view else R.string.events_calendar_view),
+        onClick = { vm.setCalendarMode(!ui.calendarMode) },
+    )
     if (subscribe) CalendarSubscribeSheet(onDismiss = { subscribe = false })
 }
 
@@ -563,12 +560,12 @@ private fun MonthCalendar(ui: EventsUiState, onPrev: () -> Unit, onNext: () -> U
         val circle = minOf(maxWidth / 7, cellHeight) - 4.dp
         Column {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onPrev) { Icon(Icons.Outlined.ChevronLeft, contentDescription = stringResource(R.string.calendar_prev)) }
+                AppIconButton(Icons.Outlined.ChevronLeft, stringResource(R.string.calendar_prev), onClick = onPrev)
                 Text(
                     monthTitle.replaceFirstChar { it.uppercase() } + " " + month.year,
                     style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center, modifier = Modifier.weight(1f).semantics { heading() },
                 )
-                IconButton(onClick = onNext) { Icon(Icons.Outlined.ChevronRight, contentDescription = stringResource(R.string.calendar_next)) }
+                AppIconButton(Icons.Outlined.ChevronRight, stringResource(R.string.calendar_next), onClick = onNext)
             }
             val dayNames = stringResource(R.string.calendar_weekdays).split(',')
             Row(Modifier.fillMaxWidth()) {

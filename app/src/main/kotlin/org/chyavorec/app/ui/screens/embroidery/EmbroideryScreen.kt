@@ -1,6 +1,8 @@
 package org.chyavorec.app.ui.screens.embroidery
 
 import androidx.compose.ui.unit.sp
+import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppTooltip
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.components.PillToggle
 import org.chyavorec.app.ui.components.appTonalButtonColors
@@ -47,7 +49,6 @@ import androidx.compose.material.icons.outlined.TouchApp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -236,15 +237,15 @@ fun EmbroideryScaffold(
     Scaffold(
         topBar = {
             BackTopBar(stringResource(R.string.embroidery_title), onBack, actions = {
-                IconButton(onClick = editor::undo, enabled = editor.canUndo) {
-                    Icon(Icons.AutoMirrored.Outlined.Undo, contentDescription = stringResource(R.string.embroidery_undo))
-                }
-                IconButton(onClick = editor::redo, enabled = editor.canRedo) {
-                    Icon(Icons.AutoMirrored.Outlined.Redo, contentDescription = stringResource(R.string.embroidery_redo))
-                }
-                IconButton(onClick = onShare) {
-                    Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.embroidery_share))
-                }
+                AppIconButton(
+                    Icons.AutoMirrored.Outlined.Undo, stringResource(R.string.embroidery_undo),
+                    onClick = editor::undo, enabled = editor.canUndo,
+                )
+                AppIconButton(
+                    Icons.AutoMirrored.Outlined.Redo, stringResource(R.string.embroidery_redo),
+                    onClick = editor::redo, enabled = editor.canRedo,
+                )
+                AppIconButton(Icons.Outlined.Share, stringResource(R.string.embroidery_share), onClick = onShare)
             })
         },
         snackbarHost = { SnackbarHost(snackbar) },
@@ -613,8 +614,11 @@ private fun CursorPad(editor: EmbroideryEditor) {
 
 @Composable
 private fun PadButton(icon: ImageVector, label: Int, onClick: () -> Unit) {
-    FilledTonalButton(onClick = onClick, modifier = Modifier.size(56.dp), contentPadding = PaddingValues(0.dp), colors = appTonalButtonColors()) {
-        Icon(icon, contentDescription = stringResource(label), modifier = Modifier.size(28.dp))
+    val text = stringResource(label)
+    AppTooltip(text) {
+        FilledTonalButton(onClick = onClick, modifier = Modifier.size(56.dp), contentPadding = PaddingValues(0.dp), colors = appTonalButtonColors()) {
+            Icon(icon, contentDescription = text, modifier = Modifier.size(28.dp))
+        }
     }
 }
 
@@ -659,9 +663,7 @@ private fun SavedPatternsSheet(
                             )
                         }
                     }
-                    IconButton(onClick = { onDelete(item) }) {
-                        Icon(Icons.Outlined.DeleteOutline, contentDescription = stringResource(R.string.embroidery_delete))
-                    }
+                    AppIconButton(Icons.Outlined.DeleteOutline, stringResource(R.string.embroidery_delete), onClick = { onDelete(item) })
                 }
             }
         }

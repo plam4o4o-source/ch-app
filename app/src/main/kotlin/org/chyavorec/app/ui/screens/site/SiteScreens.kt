@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.ChildCare
 import androidx.compose.material.icons.outlined.Cottage
 import androidx.compose.material.icons.outlined.PhotoAlbum
 import androidx.compose.foundation.lazy.itemsIndexed
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.animateEntrance
 import androidx.compose.material.icons.outlined.LibraryMusic
@@ -39,7 +40,6 @@ import androidx.compose.material.icons.outlined.Rocket
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.TheaterComedy
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -188,9 +188,10 @@ fun SitePageScreen(
     Scaffold(topBar = {
         BackTopBar(title.ifBlank { state.data?.title.orEmpty() }, onBack, actions = {
             ReaderModeButton(onClick = { readerSheet = true })
-            IconButton(onClick = { Intents.openUrl(context, url) }) {
-                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = stringResource(R.string.action_open_site))
-            }
+            AppIconButton(
+                Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open_site),
+                onClick = { Intents.openUrl(context, url) },
+            )
         })
     }) { padding ->
         LeafRefreshBox(state.refreshing, onRefresh = { vm.refresh() }, modifier = Modifier.padding(padding).fillMaxSize()) {

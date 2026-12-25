@@ -2,6 +2,7 @@ package org.chyavorec.app.ui.screens.catalog
 
 import android.os.Build
 import androidx.activity.compose.LocalActivity
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.AppLottie
@@ -86,7 +87,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SuggestionChip
@@ -389,11 +389,8 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                             trailingIcon = {
                                 // Празно поле → скенер на баркодове (както в търсачката на началния екран);
                                 // с текст → „Изчисти“. Така горната лента не реже заглавието.
-                                if (q.text.isNotEmpty()) IconButton(onClick = { vm.setText("") }) {
-                                    Icon(Icons.Outlined.Clear, contentDescription = stringResource(R.string.action_clear))
-                                } else IconButton(onClick = { navigate(Routes.SCAN) }) {
-                                    Icon(Icons.Outlined.QrCodeScanner, contentDescription = stringResource(R.string.scan_action))
-                                }
+                                if (q.text.isNotEmpty()) AppIconButton(Icons.Outlined.Clear, stringResource(R.string.action_clear), onClick = { vm.setText("") })
+                                else AppIconButton(Icons.Outlined.QrCodeScanner, stringResource(R.string.scan_action), onClick = { navigate(Routes.SCAN) })
                             },
                             keyboardOptions = KeyboardOptions(
                                 imeAction = ImeAction.Search,

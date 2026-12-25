@@ -23,7 +23,6 @@ import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -303,20 +302,20 @@ fun HolidayGreeting(
                 }
                 if (canSend) {
                     // Златна плочка с подаръка — главното действие, но тихо: само иконка с етикет.
-                    FilledTonalIconButton(
-                        onClick = { composer = true },
-                        colors = IconButtonDefaults.filledTonalIconButtonColors(
-                            containerColor = accent.copy(alpha = 0.16f), contentColor = if (decor.quiet) accent else MaterialTheme.colorScheme.primary,
-                        ),
-                    ) {
-                        Icon(Icons.Outlined.CardGiftcard, contentDescription = stringResource(R.string.greeting_send), modifier = Modifier.size(22.dp))
+                    val send = stringResource(R.string.greeting_send)
+                    AppTooltip(send) {
+                        FilledTonalIconButton(
+                            onClick = { composer = true },
+                            colors = IconButtonDefaults.filledTonalIconButtonColors(
+                                containerColor = accent.copy(alpha = 0.16f), contentColor = if (decor.quiet) accent else MaterialTheme.colorScheme.primary,
+                            ),
+                        ) { Icon(Icons.Outlined.CardGiftcard, contentDescription = send, modifier = Modifier.size(22.dp)) }
                     }
                 }
-                IconButton(onClick = {
-                    scope.launch { container.settings.setDismissedOccasion(key) }
-                }) {
-                    Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.occ_dismiss), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
+                AppIconButton(
+                    Icons.Outlined.Close, stringResource(R.string.occ_dismiss),
+                    onClick = { scope.launch { container.settings.setDismissedOccasion(key) } }, tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }

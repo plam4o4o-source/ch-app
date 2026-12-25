@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.news
 
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.rememberAppHaptics
 import org.chyavorec.app.ui.components.rememberReducedMotion
@@ -55,7 +56,6 @@ import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
@@ -418,11 +418,12 @@ fun NewsRow(
         }
         if (isFavorite != null && onToggleFavorite != null) {
             val haptics = rememberAppHaptics()
-            IconButton(onClick = { haptics.save(!isFavorite); onToggleFavorite() }) {
+            // С заглавието — в списъка TalkBack иначе чете само „Запази“ при всяка новина.
+            val save = stringResource(if (isFavorite) R.string.action_unsave_named else R.string.action_save_named, a.title)
+            AppIconButton(save, onClick = { haptics.save(!isFavorite); onToggleFavorite() }) {
                 BookmarkIcon(
                     isFavorite,
-                    // С заглавието — в списъка TalkBack иначе чете само „Запази“ при всяка новина.
-                    contentDescription = stringResource(if (isFavorite) R.string.action_unsave_named else R.string.action_save_named, a.title),
+                    contentDescription = save,
                     tint = if (isFavorite) LocalExtendedColors.current.gold else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
@@ -579,10 +580,11 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                     onHeight = { h -> if (h > 0 && h != toolbarHeight) toolbarHeight = h },
                 ) {
                     ReaderModeButton(onClick = { readerSheet = true })
-                    IconButton(onClick = { haptics.save(!fav); vm.toggleFavorite() }) {
+                    val save = stringResource(if (fav) R.string.action_unsave else R.string.action_save)
+                    AppIconButton(save, onClick = { haptics.save(!fav); vm.toggleFavorite() }) {
                         BookmarkIcon(
                             fav,
-                            contentDescription = stringResource(if (fav) R.string.action_unsave else R.string.action_save),
+                            contentDescription = save,
                             tint = if (fav) LocalExtendedColors.current.gold else LocalContentColor.current,
                         )
                     }
@@ -594,9 +596,10 @@ fun ArticleScreen(id: String, onBack: () -> Unit, navigate: (String) -> Unit, op
                         },
                         state = share,
                     )
-                    IconButton(onClick = { Intents.openUrl(context, a.url) }) {
-                        Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = stringResource(R.string.action_open_site))
-                    }
+                    AppIconButton(
+                        Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.action_open_site),
+                        onClick = { Intents.openUrl(context, a.url) },
+                    )
                 }
                 ShareImageHost(share)
             }

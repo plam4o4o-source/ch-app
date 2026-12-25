@@ -12,8 +12,6 @@ import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -36,6 +34,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppListItem
 import org.chyavorec.app.ui.components.SectionLabel
 import org.chyavorec.app.ui.components.limitedInput
@@ -91,9 +90,10 @@ private fun PeopleEditor(people: List<String>, today: LocalDate, onPeople: (List
                 headlineContent = { Text(name) },
                 supportingContent = { Text(nameDaysOf(name, today) ?: stringResource(R.string.notice_people_unknown, name)) },
                 trailingContent = {
-                    IconButton(onClick = { onPeople(people - name) }) {
-                        Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.notice_people_remove, name), tint = secondary)
-                    }
+                    AppIconButton(
+                        Icons.Outlined.Close, stringResource(R.string.notice_people_remove, name),
+                        onClick = { onPeople(people - name) }, tint = secondary,
+                    )
                 },
             )
         }

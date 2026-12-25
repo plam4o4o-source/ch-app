@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.gallery
 
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.LargeTitleTopBar
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
@@ -49,7 +50,6 @@ import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -381,7 +381,7 @@ private fun UnloadedPhoto(title: String?, modifier: Modifier, onRetry: () -> Uni
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        IconButton(onClick = onRetry) { Icon(Icons.Outlined.Refresh, stringResource(R.string.action_retry), tint = muted) }
+        AppIconButton(Icons.Outlined.Refresh, stringResource(R.string.action_retry), onClick = onRetry, tint = muted)
         Text(label, style = MaterialTheme.typography.labelSmall, color = muted, textAlign = TextAlign.Center, maxLines = 2,
             overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics { contentDescription = spoken })
     }
@@ -521,7 +521,7 @@ internal fun PhotoViewer(photos: List<GalleryPhoto>, index: Int, onClose: () -> 
                     .statusBarsPadding().padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onClose) { Icon(Icons.Outlined.Close, stringResource(R.string.action_close), tint = Color.White) }
+                AppIconButton(Icons.Outlined.Close, stringResource(R.string.action_close), onClick = onClose, tint = Color.White)
                 Text(
                     "${pager.currentPage + 1} / ${photos.size}" + if (current.title.isNotBlank()) "  ·  ${current.title}" else "",
                     color = Color.White, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -30,6 +29,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.SettingsStore
 import org.chyavorec.app.tile.MemberCardTile
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 
 /**
@@ -66,9 +66,7 @@ fun MemberTilePrompt(
                 stringResource(R.string.card_tile_add), style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f).padding(vertical = 12.dp),
             )
-            IconButton(onClick = finish) {
-                Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.card_tile_dismiss))
-            }
+            AppIconButton(Icons.Outlined.Close, stringResource(R.string.card_tile_dismiss), onClick = finish)
         }
     }
 }

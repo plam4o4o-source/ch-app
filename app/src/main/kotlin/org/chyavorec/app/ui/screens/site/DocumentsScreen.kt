@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.site
 
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.LargeTitleTopBar
 import org.chyavorec.app.ui.components.largeTitleScroll
 import org.chyavorec.app.ui.components.rememberLargeTitleBehavior
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.IconButton
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.semantics.semantics
@@ -142,17 +142,18 @@ private fun PdfAppButton(title: String, download: DocumentsViewModel.PdfDownload
     if (download == null) {
         // С името на документа — иначе TalkBack чете едно и също на всеки ред.
         val label = if (title.isBlank()) stringResource(R.string.pdf_open_with_app) else stringResource(R.string.pdf_open_with_app_named, title)
-        IconButton(onClick = onOpen) { Icon(Icons.Outlined.FileOpen, label) }
+        AppIconButton(Icons.Outlined.FileOpen, label, onClick = onOpen)
         return
     }
     val label = stringResource(R.string.pdf_downloading)
-    IconButton(onClick = onCancel, modifier = Modifier.semantics { stateDescription = label }) {
-        Box(contentAlignment = Alignment.Center) {
+    val cancel = stringResource(R.string.pdf_cancel_download)
+    AppIconButton(cancel, onClick = onCancel) {
+        Box(Modifier.semantics { stateDescription = label }, contentAlignment = Alignment.Center) {
             val p = download.progress
             // Без проценти — меката „превръщаща се“ форма на приложението (светла, под кръстчето).
             if (p == null) ChLoadingIndicator(Modifier.size(32.dp), contentDescription = null, color = MaterialTheme.colorScheme.primaryContainer)
             else CircularProgressIndicator(progress = { p }, modifier = Modifier.size(28.dp), strokeWidth = 3.dp)
-            Icon(Icons.Outlined.Close, stringResource(R.string.pdf_cancel_download), Modifier.size(16.dp))
+            Icon(Icons.Outlined.Close, cancel, Modifier.size(16.dp))
         }
     }
 }

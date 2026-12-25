@@ -22,7 +22,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -38,6 +38,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -56,6 +57,8 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.AppTooltip
 import org.chyavorec.app.ui.components.LocalConfetti
 import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.rememberExpandedSheetState
@@ -130,7 +133,7 @@ internal fun ReadingGoalContent(
                     modifier = Modifier.weight(1f).semantics { heading() },
                 )
                 if (view.goal != null) {
-                    IconButton(onClick = onEdit) { Icon(Icons.Outlined.Edit, stringResource(R.string.goal_edit)) }
+                    AppIconButton(Icons.Outlined.Edit, stringResource(R.string.goal_edit), onClick = onEdit)
                 } else {
                     // Същата височина на реда като с бутона — заглавието не „скача“ след поставяне на цел.
                     Spacer(Modifier.height(48.dp))
@@ -268,18 +271,14 @@ internal fun ReadingGoalSheetContent(
         // Точното число — с „по-малко/повече“ (1–100).
         val countText = pluralStringResource(R.plurals.goal_books, value, value)
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-            FilledTonalIconButton(onClick = { onValue(value - 1) }, enabled = value > ReadingGoal.MIN) {
-                Icon(Icons.Outlined.Remove, stringResource(R.string.goal_less))
-            }
+            StepButton(Icons.Outlined.Remove, stringResource(R.string.goal_less), enabled = value > ReadingGoal.MIN) { onValue(value - 1) }
             Text(
                 value.toString(),
                 style = MaterialTheme.typography.displaySmall,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.widthIn(min = 96.dp).semantics { stateDescription = countText },
             )
-            FilledTonalIconButton(onClick = { onValue(value + 1) }, enabled = value < ReadingGoal.MAX) {
-                Icon(Icons.Outlined.Add, stringResource(R.string.goal_more))
-            }
+            StepButton(Icons.Outlined.Add, stringResource(R.string.goal_more), enabled = value < ReadingGoal.MAX) { onValue(value + 1) }
         }
         Text(
             countText.substringAfter(' '),
@@ -296,6 +295,17 @@ internal fun ReadingGoalSheetContent(
             TextButton(onClick = onRemove, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.goal_remove)) }
         }
     }
+}
+
+/** „По-малко“/„повече“ до точното число — тонален, с подсказка като другите бутони само с икона. */
+@Composable
+private fun StepButton(icon: ImageVector, label: String, enabled: Boolean, onClick: () -> Unit) = AppTooltip(label) {
+    FilledTonalIconButton(
+        onClick = onClick, enabled = enabled,
+        colors = IconButtonDefaults.filledTonalIconButtonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer, contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ),
+    ) { Icon(icon, contentDescription = label) }
 }
 
 /** Описанието на готовия избор. */

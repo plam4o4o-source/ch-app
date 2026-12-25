@@ -34,7 +34,6 @@ import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -63,6 +62,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.Barcodes
 import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.FolkListPlate
@@ -465,7 +465,8 @@ internal fun YearBand(summary: ReadingYear.Summary, onOpen: () -> Unit, onShare:
 /** „Сподели годината“ — иконата (картинката е на YearStory, [org.chyavorec.app.ui.share.ShareCard.Year]). */
 @Composable
 internal fun YearShareButton(onShare: () -> Unit, enabled: Boolean, tint: Color, modifier: Modifier = Modifier) {
-    IconButton(onClick = onShare, enabled = enabled, modifier = modifier) {
-        Icon(Icons.Outlined.Share, contentDescription = stringResource(R.string.my35_year_share), tint = tint)
-    }
+    AppIconButton(
+        Icons.Outlined.Share, stringResource(R.string.my35_year_share),
+        onClick = onShare, enabled = enabled, modifier = modifier, tint = tint,
+    )
 }

@@ -13,7 +13,7 @@ import org.chyavorec.app.ui.components.StitchSpec
  * шевица/бордюр) и един знаков елемент (розетка, печат, медалия); картите получават само рамка
  * — без собствени шевици, пунктири и текстури отгоре. Пунктирите и „X“-овете идват само от
  * [StitchSpec]; заобляния — само [RadiusSmall]/[RadiusCard]/[RadiusLarge] (или
- * `MaterialTheme.shapes`), златната рамка — само [goldBorder]. `ScreenTokensTest` следи
+ * `MaterialTheme.shapes`), златната рамка — само [goldBorder]. `FolkTokensTest` следи
  * `ui/screens/` за сурови `dashPathEffect(`, `RoundedCornerShape(N.dp)` и `Color(0x…)`.
  */
 object FolkTokens {

@@ -36,7 +36,6 @@ import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
@@ -93,6 +92,7 @@ import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.AppDropdownMenu
 import org.chyavorec.app.ui.components.AppAlertDialog
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.BookCover
@@ -210,9 +210,7 @@ fun WantToReadScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
             topBar = {
                 BackTopBar(stringResource(R.string.want_title), onBack, actions = {
                     if (ui.rows.isNotEmpty()) {
-                        IconButton(onClick = { confirmClear = true }) {
-                            Icon(Icons.Outlined.DeleteSweep, contentDescription = stringResource(R.string.want_clear))
-                        }
+                        AppIconButton(Icons.Outlined.DeleteSweep, stringResource(R.string.want_clear), onClick = { confirmClear = true })
                     }
                 })
             },
@@ -403,7 +401,7 @@ internal fun WantToReadMenu(saved: WantToReadEntity, canNotify: Boolean, onToggl
     Box {
         // С името на книгата — TalkBack различава бутоните на редовете (без заглавие — общото „Още действия“).
         val label = if (saved.title.isBlank()) stringResource(R.string.want_more) else stringResource(R.string.want_more_book, saved.title)
-        IconButton(onClick = { menu = true }) { Icon(Icons.Outlined.MoreVert, contentDescription = label) }
+        AppIconButton(Icons.Outlined.MoreVert, label, onClick = { menu = true })
         AppDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             if (canNotify) DropdownMenuItem(
                 text = { Text(stringResource(if (saved.notifyWhenAvailable) R.string.want_notify_stop else R.string.want_notify)) },

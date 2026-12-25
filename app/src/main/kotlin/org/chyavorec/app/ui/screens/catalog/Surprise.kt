@@ -37,7 +37,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -59,6 +58,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.rememberAppHaptics
 import androidx.compose.ui.input.pointer.pointerInput
@@ -390,9 +390,10 @@ fun SurpriseOverlay(
                 }
             }
         }
-        IconButton(onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp)) {
-            Icon(Icons.Outlined.Close, contentDescription = stringResource(R.string.action_close), tint = Brand.Cream)
-        }
+        AppIconButton(
+            Icons.Outlined.Close, stringResource(R.string.action_close),
+            onClick = onClose, modifier = Modifier.align(Alignment.TopEnd).systemBarsPadding().padding(8.dp), tint = Brand.Cream,
+        )
     }
 }
 
@@ -465,7 +466,7 @@ fun SurpriseButton(onClick: () -> Unit, labelled: Boolean = false) {
     val widthDp = LocalWindowInfo.current.containerSize.width / density.density
     val fits = labelled && density.fontScale <= SURPRISE_LABEL_MAX_FONT_SCALE && widthDp >= SURPRISE_LABEL_MIN_WIDTH_DP
     if (!fits) {
-        IconButton(onClick = onClick) { Icon(Icons.Outlined.Casino, contentDescription = text) }
+        AppIconButton(Icons.Outlined.Casino, text, onClick = onClick)
         return
     }
     val c = MaterialTheme.colorScheme

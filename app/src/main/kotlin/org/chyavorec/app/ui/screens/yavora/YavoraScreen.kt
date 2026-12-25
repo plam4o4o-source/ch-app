@@ -35,8 +35,6 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.AddComment
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SuggestionChip
@@ -84,6 +82,7 @@ import org.chyavorec.app.R
 import org.chyavorec.app.data.local.YavoraConsent
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.ReadingMaxWidth
 import org.chyavorec.app.ui.components.centredColumn
@@ -277,7 +276,7 @@ private fun NewTalkAction(enabled: Boolean, onClick: () -> Unit) {
     val label = stringResource(R.string.yavora_new)
     // При едър шрифт надписът не се събира до заглавието — остава иконата със същото име.
     if (LocalDensity.current.fontScale > NEW_LABEL_MAX_FONT_SCALE) {
-        IconButton(onClick = onClick, enabled = enabled) { Icon(Icons.Outlined.AddComment, contentDescription = label) }
+        AppIconButton(Icons.Outlined.AddComment, label, onClick = onClick, enabled = enabled)
     } else {
         TextButton(onClick = onClick, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) { Text(label) }
     }
@@ -354,9 +353,7 @@ private fun InputBar(field: TextFieldState, maxLength: Int, busy: Boolean, onSen
         state = field,
         placeholder = { Text(stringResource(R.string.yavora_input_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
         trailingIcon = {
-            IconButton(onClick = onSend, enabled = canSend) {
-                Icon(Icons.AutoMirrored.Outlined.Send, contentDescription = stringResource(R.string.action_send))
-            }
+            AppIconButton(Icons.AutoMirrored.Outlined.Send, stringResource(R.string.action_send), onClick = onSend, enabled = canSend)
         },
         inputTransformation = remember(maxLength) { limitedInput(maxLength, map = { if (it == '\n') ' ' else it }) },
         lineLimits = TextFieldLineLimits.MultiLine(1, INPUT_LINES),

@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.newspaper
 
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.theme.FolkTokens
 import android.app.ActivityManager
 import androidx.compose.foundation.background
@@ -32,7 +33,6 @@ import androidx.compose.material.icons.outlined.BrokenImage
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -228,7 +228,7 @@ fun NewspaperReaderScreen(url: String, title: String, subtitle: String, onBack: 
     Scaffold(
         topBar = {
             BackTopBar(title, onBack, actions = {
-                IconButton(onClick = openExternal) { Icon(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.newspaper_open_external)) }
+                AppIconButton(Icons.AutoMirrored.Outlined.OpenInNew, stringResource(R.string.newspaper_open_external), onClick = openExternal)
                 ShareActionButton(
                     onShareLink = { Intents.share(context, title, shareText) },
                     image = { ShareImageRequest(ContentShareCards.newspaper(title, subtitle, url), title, shareText) },
@@ -346,12 +346,18 @@ private fun ExternalButton(onClick: () -> Unit) {
 fun PageBar(index: Int, count: Int, onPrev: () -> Unit, onNext: () -> Unit) {
     Surface(color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
         Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
-            IconButton(onClick = onPrev, enabled = index > 0) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(R.string.newspaper_prev_page)) }
+            AppIconButton(
+                Icons.AutoMirrored.Outlined.KeyboardArrowLeft, stringResource(R.string.newspaper_prev_page),
+                onClick = onPrev, enabled = index > 0,
+            )
             Text(
                 stringResource(R.string.newspaper_page_of, index + 1, count),
                 style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(horizontal = 16.dp),
             )
-            IconButton(onClick = onNext, enabled = index < count - 1) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(R.string.newspaper_next_page)) }
+            AppIconButton(
+                Icons.AutoMirrored.Outlined.KeyboardArrowRight, stringResource(R.string.newspaper_next_page),
+                onClick = onNext, enabled = index < count - 1,
+            )
         }
     }
 }

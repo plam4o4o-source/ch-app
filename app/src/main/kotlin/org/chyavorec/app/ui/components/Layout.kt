@@ -38,8 +38,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -231,9 +229,7 @@ fun BackTopBar(
             )
         },
         navigationIcon = {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = stringResource(R.string.action_back))
-            }
+            AppIconButton(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.action_back), onClick = onBack)
         },
         actions = actions,
         scrollBehavior = scrollBehavior,
@@ -395,9 +391,7 @@ fun AppTopBar(
             Row(hiddenSemantics, verticalAlignment = Alignment.CenterVertically) {
                 actions()
                 if (onSearch != null) {
-                    IconButton(onClick = onSearch) {
-                        Icon(Icons.Outlined.Search, contentDescription = stringResource(R.string.action_search))
-                    }
+                    AppIconButton(Icons.Outlined.Search, stringResource(R.string.action_search), onClick = onSearch)
                 }
             }
         },

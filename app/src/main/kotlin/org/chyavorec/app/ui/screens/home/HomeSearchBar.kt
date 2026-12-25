@@ -3,7 +3,6 @@ package org.chyavorec.app.ui.screens.home
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
@@ -15,7 +14,6 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
@@ -41,7 +39,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -50,6 +47,7 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModelWithState
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.KeepDensity
 import org.chyavorec.app.ui.components.LocalTabReselect
 import org.chyavorec.app.ui.components.SearchShortcutEffect
@@ -191,31 +189,31 @@ fun HomeSearchBar(
                 placeholder = { Text(stringResource(R.string.home_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = {
                     if (expanded) {
-                        IconButton(onClick = { scope.launch { state.animateToCollapsed() } }) {
-                            Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.action_back))
-                        }
+                        AppIconButton(
+                            Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.action_back),
+                            onClick = { scope.launch { state.animateToCollapsed() } },
+                        )
                     } else {
                         Icon(Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 trailingIcon = {
                     if (expanded && text.text.isNotEmpty()) {
-                        IconButton(onClick = { text.clearText() }) { Icon(Icons.Outlined.Clear, stringResource(R.string.action_clear)) }
+                        AppIconButton(Icons.Outlined.Clear, stringResource(R.string.action_clear), onClick = { text.clearText() })
                     } else {
                         Row {
                             // Разгънато, поканата към ЯВОРА е първият ред под полето — тук само в прибраното.
                             if (!expanded) {
-                                IconButton(onClick = { go(Routes.YAVORA) }) {
-                                    Icon(
-                                        YavoraIcons.Mono, contentDescription = stringResource(R.string.yavora_entry),
-                                        tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(24.dp),
-                                    )
-                                }
+                                AppIconButton(
+                                    YavoraIcons.Mono, stringResource(R.string.yavora_entry),
+                                    onClick = { go(Routes.YAVORA) }, tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                             // Скенер на баркодове: ISBN на книга или етикет с инвентарен номер.
-                            IconButton(onClick = { go(Routes.SCAN) }) {
-                                Icon(Icons.Outlined.QrCodeScanner, contentDescription = stringResource(R.string.scan_action), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            }
+                            AppIconButton(
+                                Icons.Outlined.QrCodeScanner, stringResource(R.string.scan_action),
+                                onClick = { go(Routes.SCAN) }, tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
                         }
                     }
                 },

@@ -1,6 +1,8 @@
 package org.chyavorec.app.ui
 
 import org.chyavorec.app.ui.components.HemState
+import org.chyavorec.app.ui.components.LocalTouchExploration
+import org.chyavorec.app.ui.components.observeTouchExploration
 import org.chyavorec.app.ui.components.stitchedHem
 import org.chyavorec.app.ui.components.ProvidePowerSaveMode
 import org.chyavorec.app.ui.components.ShaderWarmup
@@ -252,6 +254,7 @@ fun ChitalishteRoot(
         LocalDensity provides scaled,
         LocalAppContainer provides container,
         LocalReducedMotion provides observeReducedMotion(),
+        LocalTouchExploration provides observeTouchExploration(),
         LocalOnlineCovers provides settings.coversOnline,
         LocalCoverNetwork provides observeCoverNetwork(container.connectivity, settings.coversWifiOnly),
         // Украсите — от вече прочетените настройки: вярни още в първия кадър на началния екран.

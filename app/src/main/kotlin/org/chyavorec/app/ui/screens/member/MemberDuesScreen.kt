@@ -15,8 +15,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -42,6 +40,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.BackTopBar
 import org.chyavorec.app.ui.components.ChLoadingIndicator
 import org.chyavorec.app.ui.components.InfoRow
@@ -176,12 +175,13 @@ private fun CopyRow(label: String, value: String, copyValue: String = value) {
             Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
             Text(value, style = MaterialTheme.typography.bodyLarge)
         }
-        IconButton(onClick = {
-            haptic.performHapticFeedback(HapticFeedbackType.Confirm)
-            Intents.copy(context, label, copyValue)
-        }) {
-            Icon(Icons.Outlined.ContentCopy, contentDescription = stringResource(R.string.member_copy, label))
-        }
+        AppIconButton(
+            Icons.Outlined.ContentCopy, stringResource(R.string.member_copy, label),
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                Intents.copy(context, label, copyValue)
+            },
+        )
     }
 }
 
