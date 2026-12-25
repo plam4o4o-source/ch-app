@@ -66,6 +66,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
+import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -119,6 +120,7 @@ import org.chyavorec.app.ui.components.RemoteImage
 import org.chyavorec.app.ui.components.SecureScreen
 import org.chyavorec.app.ui.components.MessageView
 import org.chyavorec.data.repository.AuthState
+import org.chyavorec.data.repository.RenewAllLoans
 import androidx.compose.runtime.Immutable
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -135,6 +137,7 @@ import org.chyavorec.app.ui.components.bookCoverShared
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.util.Formatters
+import org.chyavorec.app.util.Intents
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.CatalogBook
@@ -222,6 +225,7 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
     val renew by vm.renewResult.collectAsStateWithLifecycle()
     val stamps by vm.stamps.collectAsStateWithLifecycle()
     val leaves by vm.leaves.collectAsStateWithLifecycle()
+    val renewAll by vm.renewAllState.collectAsStateWithLifecycle()
     val today = LocalAppContainer.current.clock.today()
     val calc = LoanDueCalculator()
     val snackbar = remember { SnackbarHostState() }
@@ -280,19 +284,33 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
                     val sorted = loans.sortedWith(compareBy(nullsLast<String>()) { it.dueOn })
                     // Работното време на библиотеката — веднъж за списъка (за реда „библиотеката не работи в деня на срока“).
                     val hours = rememberLibraryHours()
-                    LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val eligible = RenewAllLoans.eligible(loans, canRenew, stale = state.fromCache, renewing = renewing)
+                    LazyColumn(contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        // „Удължи всички“ — при поне две такива книги; после на същото място са ходът и обобщението.
+                        // Елементът е винаги тук (и празен): появи ли се по-късно (отговорът на сървъра идва след
+                        // кеша), списъкът би останал закотвен за първата книга, а бутонът — скрит над нея.
+                        item(key = "renew-all") {
+                            val shown = renewAll != null || eligible.size >= RenewAllLoans.MIN_BOOKS
+                            Box(Modifier.fillMaxWidth().padding(top = if (shown) 8.dp else 0.dp)) {
+                                if (shown) {
+                                    RenewAllSection(renewAll, eligible.size, loans.size, onStart = vm::renewAll, onSeen = vm::renewAllSeen)
+                                }
+                            }
+                        }
                         items(sorted, key = { it.loanId }) { loan ->
                             // Към страницата на книгата — само ако я има в каталога (иначе „не е намерена“).
                             val open = loan.inv?.takeIf { it in inCatalog && onOpenBook != null }?.let { inv -> { onOpenBook?.invoke(inv); Unit } }
                             LoanCard(
                                 loan, calc, today, stale = state.fromCache,
                                 serverRenews = canRenew,
-                                renewing = loan.loanId in renewing,
+                                renewing = loan.loanId in renewing || renewAll?.current == loan.loanId,
+                                queued = renewAll?.isWaiting(loan.loanId) == true,
                                 onRenew = { vm.renew(loan) },
                                 onOpen = open,
                                 leaf = leaves[loan.loanId],
                                 onLeafPlayed = { vm.leafPlayed(loan.loanId) },
                                 closedNote = rememberClosedDueNote(LoanDueCalculator.parse(loan.dueOn), hours),
+                                onCalendar = { due -> Intents.addLoanToCalendar(context, loan.title, due) },
                             )
                         }
                     }
@@ -336,6 +354,10 @@ internal fun LoanCard(
     onLeafPlayed: () -> Unit = {},
     /** Срокът е в почивен ден: „В събота библиотеката не работи — върни книгата до петък 16:00“. */
     closedNote: String? = null,
+    /** Чака реда си в „Удължи всички“ — бутонът ѝ е неактивен, но без индикатор (той е на текущата). */
+    queued: Boolean = false,
+    /** „Добави срока в календара“ с деня на срока; `null` — без това действие. */
+    onCalendar: ((java.time.LocalDate) -> Unit)? = null,
 ) {
     val context = LocalContext.current
     val due = LoanDueCalculator.parse(loan.dueOn)
@@ -423,13 +445,27 @@ internal fun LoanCard(
             }
             if (stale) Text(stringResource(R.string.loan_stale_note), style = MaterialTheme.typography.labelMedium, color = cs.error, modifier = Modifier.padding(top = 6.dp))
             RenewState(loan)
-            // Удължаването и колко пъти е удължавана — на един ред (при едър шрифт — един под друг).
+            // Удължаването, срокът в календара и колко пъти е удължавана — на един ред (при едър шрифт — един под друг).
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                RenewAction(loan, serverRenews = serverRenews, stale = stale, renewing = renewing, onRenew = onRenew)
+                RenewAction(loan, serverRenews = serverRenews, stale = stale, renewing = renewing, queued = queued, onRenew = onRenew, textModifier = Modifier.align(Alignment.CenterVertically))
+                // Срокът в календара на телефона — само за срок, който предстои и е от пресни данни.
+                if (onCalendar != null && due != null && !overdue && !stale) {
+                    // Надписът е къс, за да стои до „Удължи срока“; екранният четец казва цялото.
+                    val label = stringResource(R.string.loan_calendar)
+                    TextButton(
+                        onClick = { onCalendar(due) },
+                        contentPadding = PaddingValues(start = 12.dp, end = 16.dp),
+                        modifier = Modifier.heightIn(min = 48.dp).semantics { contentDescription = label },
+                    ) {
+                        Icon(Icons.Outlined.CalendarMonth, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.loan_calendar_short), Modifier.clearAndSetSemantics { })
+                    }
+                }
                 if (loan.renewals > 0) {
                     Text(
                         pluralStringResource(R.plurals.loan_renewed_times, loan.renewals, loan.renewals),
@@ -451,14 +487,14 @@ private const val OVERDUE_TINT = 0.45f
  * показано от [RenewState]; при остарели данни бутон няма (може вече да е върната).
  */
 @Composable
-private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renewing: Boolean, onRenew: () -> Unit) {
+private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renewing: Boolean, queued: Boolean, onRenew: () -> Unit, textModifier: Modifier) {
     when {
         loan.renewPending || stale -> Unit
         serverRenews && loan.canRenew -> {
             val busy = stringResource(R.string.loan_renewing)
             FilledTonalButton(
                 onClick = onRenew,
-                enabled = !renewing,
+                enabled = !renewing && !queued,
                 colors = ButtonDefaults.filledTonalButtonColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -482,7 +518,7 @@ private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renew
             stringResource(R.string.loan_cannot_renew),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(vertical = 4.dp),
+            modifier = textModifier.padding(vertical = 4.dp),
         )
     }
 }
@@ -618,7 +654,7 @@ fun ProfileScreen(onBack: () -> Unit) {
                     OutlinedButton(onClick = { confirmDelete = true }) { Text(stringResource(R.string.profile_delete_request)) }
                 } else {
                     // Сървърът не поддържа искане от приложението → публичната страница за изтриване.
-                    OutlinedButton(onClick = { org.chyavorec.app.util.Intents.openUrl(context, org.chyavorec.app.util.Intents.ACCOUNT_DELETION_URL) }) {
+                    OutlinedButton(onClick = { Intents.openUrl(context, Intents.ACCOUNT_DELETION_URL) }) {
                         Text(stringResource(R.string.account_delete_web))
                     }
                 }

@@ -169,7 +169,7 @@ class NotifierTest {
     @Test fun channelsAreGroupedWithUnchangedIds() {
         val selfUpdate = org.chyavorec.app.BuildConfig.SELF_UPDATE
         val expected = mapOf(
-            "loans" to "1_my_library", "library" to "1_my_library",
+            "loans" to "1_my_library", "library" to "1_my_library", "reader_card" to "1_my_library",
             "news" to "2_centre", "events" to "2_centre",
             "messages" to "2_centre", "messages_important" to "2_centre", "digest" to "2_centre",
             "member_dues" to "2_centre", "holidays" to "2_centre",

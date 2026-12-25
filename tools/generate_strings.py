@@ -2311,6 +2311,48 @@ _W40_CARD = {
 "greeting_name_choice": ("За чие име е картичката", "Whose name the card is for"),
 }
 S.update(_W40_CARD)
+# Вълна 42 „loans“: „Удължи всички“, срокът в календара на телефона и напомнянето, че читателската карта изтича.
+_W42_LOANS = {
+"renew_all": ("Удължи всички", "Renew all"),
+"renew_all_confirm_text": ("За всяка книга изпращаме отделна заявка до библиотеката. Новият срок ще видиш тук, когато тя го потвърди.", "We send the library a separate request for each book. You’ll see the new due date here once the library confirms it."),
+"renew_all_confirm_rest": ("Останалите ти книги не могат да се удължат сега.", "Your other books can’t be renewed right now."),
+"renew_all_progress": ("Изпращаме заявки за удължаване: %1$d от %2$d", "Sending renewal requests: %1$d of %2$d"),
+"renew_all_done": ("Всички заявки са приети", "All requests were accepted"),
+"renew_all_partial": ("Не всички заявки са приети", "Not all requests were accepted"),
+"renew_all_none": ("Няма приета заявка", "No request was accepted"),
+"renew_all_no_answer": ("„%1$s“: не получихме отговор. Дръпни списъка надолу, за да видиш дали удължаването е заявено.", "“%1$s”: we got no answer. Pull the list down to see whether the renewal was requested."),
+"renew_all_book": ("„%1$s“", "“%1$s”"),
+"loan_calendar": ("Добави срока в календара", "Add due date to calendar"),
+"loan_calendar_short": ("В календара", "To calendar"),
+"loan_calendar_event": ("Да върна „%1$s“", "Return “%1$s”"),
+"loan_calendar_note": ("Краен срок за връщане в: %1$s\nАко удължиш книгата, новият срок е в „Моите книги“ — тук датата не се променя сама.", "Due back at: %1$s\nIf you renew the book, the new due date is in “My books” — the date here doesn’t change on its own."),
+"error_no_calendar": ("На този телефон няма приложение за календар.", "There’s no calendar app on this phone."),
+"channel_reader_card": ("Читателска карта", "Library card"),
+"channel_reader_card_desc": ("Напомняне 30 и 7 дни преди читателската карта да изтече", "A reminder 30 and 7 days before your library card expires"),
+"notif_reader_card_title": ("Читателската карта изтича скоро", "Your library card expires soon"),
+"notif_reader_card_text": ("Валидна е до %1$s. Виж как се подновява.", "It’s valid until %1$s. See how to renew it."),
+"notif_reader_card_check_title": ("Провери срока на читателската карта", "Check when your library card expires"),
+"notif_reader_card_check_text": ("По данни от %1$s е валидна до %2$s. Виж как се подновява.", "As of %1$s it was valid until %2$s. See how to renew it."),
+"notif_public_reader_card": ("Напомняне от библиотеката", "A reminder from the library"),
+}
+_W42_LOANS_P = {
+"renew_all_confirm_title": (("Удължаване на %1$d книга", "Удължаване на %1$d книги"), ("Renew %1$d book", "Renew %1$d books")),
+"renew_all_requested": (
+    ("Заявено е удължаване на %1$d книга. Библиотеката ще удължи срока при следващото обновяване на програмата си.", "Заявено е удължаване на %1$d книги. Библиотеката ще удължи сроковете при следващото обновяване на програмата си."),
+    ("Renewal requested for %1$d book. The library will extend the due date when its library software next syncs.", "Renewal requested for %1$d books. The library will extend the due dates when its library software next syncs."),
+),
+"renew_all_renewed": (
+    ("Удължен е срокът на %1$d книга. Новата дата е на картата ѝ.", "Удължени са сроковете на %1$d книги. Новите дати са на картите им."),
+    ("%1$d book renewed. The new due date is on its card.", "%1$d books renewed. The new due dates are on their cards."),
+),
+# %2$s — заглавията
+"renew_all_not_sent": (
+    ("Без заявка остана %1$d книга: %2$s.", "Без заявка останаха %1$d книги: %2$s."),
+    ("%1$d book still has no renewal request: %2$s.", "%1$d books still have no renewal request: %2$s."),
+),
+}
+S.update(_W42_LOANS)
+P.update(_W42_LOANS_P)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

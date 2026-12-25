@@ -186,6 +186,8 @@
     <string name="channel_messages_important_desc">Messages the community centre marks as important</string>
     <string name="channel_news">News</string>
     <string name="channel_news_desc">A new post on the website</string>
+    <string name="channel_reader_card">Library card</string>
+    <string name="channel_reader_card_desc">A reminder 30 and 7 days before your library card expires</string>
     <string name="channel_updates">Updates</string>
     <string name="channel_updates_desc">New versions of the app</string>
     <string name="contacts_address">Address</string>
@@ -338,6 +340,7 @@
     <string name="error_maintenance_title">Under maintenance</string>
     <string name="error_network">Check your internet connection and try again.</string>
     <string name="error_no_app">There’s no app that can open this.</string>
+    <string name="error_no_calendar">There’s no calendar app on this phone.</string>
     <string name="error_not_found">We couldn’t find this content.</string>
     <string name="error_offline_title">You’re offline</string>
     <string name="error_rate_limited_wait">Too many attempts. Try again in %1$s.</string>
@@ -590,6 +593,10 @@
     <string name="loading_pages_catalog">Leafing through the catalogue…</string>
     <string name="loading_pages_news">Leafing through the news…</string>
     <string name="loan_borrowed">Borrowed on %1$s</string>
+    <string name="loan_calendar">Add due date to calendar</string>
+    <string name="loan_calendar_event">Return “%1$s”</string>
+    <string name="loan_calendar_note">Due back at: %1$s\nIf you renew the book, the new due date is in “My books” — the date here doesn’t change on its own.</string>
+    <string name="loan_calendar_short">To calendar</string>
     <string name="loan_cannot_renew">Can’t be renewed online — please ask at the library</string>
     <string name="loan_due">Due: %1$s</string>
     <string name="loan_due_overdue">Was due on %1$s</string>
@@ -900,8 +907,13 @@
     <string name="notif_public_member">A reminder from the community centre</string>
     <string name="notif_public_message">You have a personal message from the library</string>
     <string name="notif_public_overdue">A library book is overdue</string>
+    <string name="notif_public_reader_card">A reminder from the library</string>
     <string name="notif_public_renew">Update on a book renewal</string>
     <string name="notif_public_want">A book from your list is on the shelf</string>
+    <string name="notif_reader_card_check_text">As of %1$s it was valid until %2$s. See how to renew it.</string>
+    <string name="notif_reader_card_check_title">Check when your library card expires</string>
+    <string name="notif_reader_card_text">It’s valid until %1$s. See how to renew it.</string>
+    <string name="notif_reader_card_title">Your library card expires soon</string>
     <string name="notif_renew_done">“%1$s” is now due back on %2$s</string>
     <string name="notif_renew_done_title">Due date extended</string>
     <string name="notif_renew_failed">Renewal not requested</string>
@@ -1196,6 +1208,15 @@
     <string name="reminder_removed">Reminder removed.</string>
     <string name="reminder_set">You’ll get a reminder before the event.</string>
     <string name="reminder_set_at">You’ll get a reminder on %1$s.</string>
+    <string name="renew_all">Renew all</string>
+    <string name="renew_all_book">“%1$s”</string>
+    <string name="renew_all_confirm_rest">Your other books can’t be renewed right now.</string>
+    <string name="renew_all_confirm_text">We send the library a separate request for each book. You’ll see the new due date here once the library confirms it.</string>
+    <string name="renew_all_done">All requests were accepted</string>
+    <string name="renew_all_no_answer">“%1$s”: we got no answer. Pull the list down to see whether the renewal was requested.</string>
+    <string name="renew_all_none">No request was accepted</string>
+    <string name="renew_all_partial">Not all requests were accepted</string>
+    <string name="renew_all_progress">Sending renewal requests: %1$d of %2$d</string>
     <string name="renew_conflict_not_allowed">This book can’t be renewed online. Please ask at the library.</string>
     <string name="renew_conflict_other">The renewal wasn’t accepted. Please try again later.</string>
     <string name="renew_conflict_pending">A renewal has already been requested and is waiting for the library.</string>
@@ -1841,6 +1862,22 @@
     <plurals name="reading_week_streak">
         <item quantity="one">%1$d week in a row</item>
         <item quantity="other">%1$d weeks in a row</item>
+    </plurals>
+    <plurals name="renew_all_confirm_title">
+        <item quantity="one">Renew %1$d book</item>
+        <item quantity="other">Renew %1$d books</item>
+    </plurals>
+    <plurals name="renew_all_not_sent">
+        <item quantity="one">%1$d book still has no renewal request: %2$s.</item>
+        <item quantity="other">%1$d books still have no renewal request: %2$s.</item>
+    </plurals>
+    <plurals name="renew_all_renewed">
+        <item quantity="one">%1$d book renewed. The new due date is on its card.</item>
+        <item quantity="other">%1$d books renewed. The new due dates are on their cards.</item>
+    </plurals>
+    <plurals name="renew_all_requested">
+        <item quantity="one">Renewal requested for %1$d book. The library will extend the due date when its library software next syncs.</item>
+        <item quantity="other">Renewal requested for %1$d books. The library will extend the due dates when its library software next syncs.</item>
     </plurals>
     <plurals name="share_card_quiz_streak">
         <item quantity="one">Streak: %1$d day in a row</item>

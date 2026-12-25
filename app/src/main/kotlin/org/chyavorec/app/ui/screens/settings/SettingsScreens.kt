@@ -755,7 +755,7 @@ internal fun <T> ChoiceDialog(
 private val ChoiceDialogPadding = 24.dp
 
 /** Каналите, които се управляват от превключвателите на [NotificationSettingsScreen]. */
-private val settingsChannels = listOf(Channel.LOANS, Channel.EVENTS, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT, Channel.NEWS, Channel.LIBRARY, Channel.DIGEST, Channel.MEMBER_DUES, Channel.HOLIDAYS)
+private val settingsChannels = listOf(Channel.LOANS, Channel.READER_CARD, Channel.EVENTS, Channel.MESSAGES, Channel.MESSAGES_IMPORTANT, Channel.NEWS, Channel.LIBRARY, Channel.DIGEST, Channel.MEMBER_DUES, Channel.HOLIDAYS)
 
 @Composable
 fun NotificationSettingsScreen(onBack: () -> Unit) {
@@ -822,6 +822,9 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 if (loansSupported.value == false) stringResource(R.string.notifications_loans_na) else stringResource(R.string.channel_loans_desc),
                 s.notifyLoans,
             ) { enable(it, { v -> c.settings.setNotifyLoans(v) }) }
+            SwitchItem(stringResource(R.string.channel_reader_card), stringResource(R.string.channel_reader_card_desc), s.notifyReaderCard) {
+                enable(it, { v -> c.settings.setNotifyReaderCard(v) })
+            }
             SwitchItem(stringResource(R.string.channel_library), stringResource(R.string.notifications_library_desc), s.notifyLibrary) { enable(it, { v -> c.settings.setNotifyLibrary(v) }) }
             // Членският внос на читалището — през декември, само за член с вход в „Членска карта“.
             SwitchItem(stringResource(R.string.channel_member_dues), stringResource(R.string.notifications_member_dues_desc), s.notifyMemberDues) {

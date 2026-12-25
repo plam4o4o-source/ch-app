@@ -38,7 +38,7 @@ sealed interface LinkTarget {
  * - `catalog/book/<инв. №>` — книга от публичния каталог (над каталога; динамичният пряк път);
  * - `day/<ГГГГ-ММ-ДД>` и `day/<ГГГГ-ММ-ДД>/greeting` — листът за деня и честитката му (само от известието);
  * - `events`, `messages`, `catalog`, `scan`, `login`, `my`, `my/loans`, `my/card`, `my/history`,
- *   `my/want-to-read`, `update`;
+ *   `my/membership`, `my/want-to-read`, `update`;
  * - `https://chyavorec.org/...` — адрес от сайта (App Links), виж [forUrl].
  * Идентификаторите се кодират ([Uri.encode]), както в [Routes].
  */
@@ -49,6 +49,8 @@ object DeepLinks {
     /** Разделът „Моето“ (поканата в уиджета „Моята карта“ — входът и картите са там). */
     const val MY = "my"
     const val WANT_TO_READ = "my/want-to-read"
+    /** „Членство в библиотеката“ — до кога е валидна читателската карта и как се подновява (напомнянето, че изтича). */
+    const val MEMBERSHIP = "my/membership"
     /** Електронната членска карта на читалището и „Членски внос“ (напомнянето през декември). */
     const val MEMBER_CARD = "my/member-card"
     const val MEMBER_DUES = "my/member-dues"
@@ -109,6 +111,7 @@ object DeepLinks {
             link == MY -> LinkTarget.Screen(Routes.MY)
             link == "my/loans" -> LinkTarget.Screen(Routes.MY, listOf(Routes.LOANS))
             link == "my/card" -> LinkTarget.Screen(Routes.MY, listOf(Routes.CARD))
+            link == MEMBERSHIP -> LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBERSHIP))
             link == MEMBER_CARD -> LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD))
             // Напомнянето за вноса: „Членски внос“ над картата („Назад“ — към нея, там е и входът).
             link == MEMBER_DUES -> LinkTarget.Screen(Routes.MY, listOf(Routes.MEMBER_CARD, Routes.MEMBER_DUES))
