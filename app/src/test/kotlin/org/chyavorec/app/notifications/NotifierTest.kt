@@ -3,6 +3,8 @@ package org.chyavorec.app.notifications
 import android.Manifest
 import android.app.Application
 import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationChannelGroup
 import android.app.NotificationManager
 import android.content.ComponentName
 import android.content.Intent
