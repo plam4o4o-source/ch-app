@@ -198,7 +198,7 @@ class W42HubScreenshotTest {
     // ── Трите раздела ─────────────────────────────────────────────────────
 
     /** Заглавията, които трябва да ги има точно веднъж в „Моето“ — и в кой раздел. */
-    private val today = listOf("Срокът наближава", "Валидна до 30.06.2027", "Сега чета", "Моята читателска година 2026")
+    private val today = listOf("Срокът наближава", "Валидна до 30.06.2027", "Сега чета", "Моята читателска година")
     private val reading = listOf("Искам да прочета", "Прочетени книги", "Моето четене", "Цел за 20")
     private val profile = listOf("Моят профил", "Известия", "Членство в библиотеката", "Член си и на читалището?", "Изход")
 
@@ -212,7 +212,7 @@ class W42HubScreenshotTest {
         signInReader()
         launch(mode, palette, fontScale)
         waitFor("Срокът наближава")
-        waitFor("Моята читателска година 2026")
+        waitFor("Моята читателска година")
         assertOnly(today, reading, profile)
         shot("$name-1-today")
         tab("Четене")
@@ -251,7 +251,7 @@ class W42HubScreenshotTest {
         waitFor("Докосни за QR кода")
         compose.waitUntil(5_000) { count("Срокът наближава") == 0 }
         assertEquals(1, count("Вносът за 2026"))
-        waitFor("Моята читателска година 2026")
+        waitFor("Моята читателска година")
         shot("w42-hub-07-both-centre-front")
         tab("Четене")
         waitFor("Прочетени книги")
@@ -295,7 +295,7 @@ class W42HubScreenshotTest {
         signInReader()
         launch()
         waitFor("Срокът наближава")
-        waitFor("Моята читателска година 2026")
+        waitFor("Моята читателска година")
         compose.waitForIdle()
         val density = compose.onRoot().fetchSemanticsNode().layoutInfo.density.density
         fun row() = compose.onAllNodes(hasText("Четене") and isSelectable()).onFirst()
