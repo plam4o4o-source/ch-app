@@ -1,4 +1,4 @@
-name: Emulator check of 1.2.61 — news every ~2 h (temporary)
+name: Smoothness of 1.2.62 against 1.2.60 on a weak emulator (temporary)
 # TEMPORARY (branch debug/w30-check): emulator check of ЯВОРА (wave39/integ a5e22732, the assistant with BgGPT) — not a
 # release candidate — against release 1.2.58 (v1.2.58 = 7cad1cecf) for start-up and size. No app code is changed: the
 # dev build carries test-only patches (no FLAG_SECURE, the demo reader's name, ЯВОРА's /api/javora answered inside the
@@ -10,7 +10,7 @@ name: Emulator check of 1.2.61 — news every ~2 h (temporary)
 #   app.apk          — prodRelease (minified) x86_64 of NEW_REF (ЯВОРА), throwaway key, versionCode 2001900 — cold start only
 #   app-base.apk     — prodRelease (minified) x86_64 of BASE_REF (1.2.58), the same key, versionCode 2001800
 #   app-devstamp.apk — devDebug of NEW_REF with w39-devstamp.py (the ЯВОРА demo inside the app + the network guard)
-# Which parts run: .github/perf-check/w41c-parts.txt.
+# Which parts run: .github/perf-check/w42c-parts.txt.
 on:
   push:
     branches: [debug/w30-check]
@@ -19,15 +19,15 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 2d57666146bc8aab1f4ffb06a900f0ba9ecefa40
+  NEW_REF: 49f433c1c90a141978986b160806cb30c1fba3f2
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
   # run 7 — bea13790 (ЯВОРА with Claude)
   DEV_REF: 2d57666146bc8aab1f4ffb06a900f0ba9ecefa40
-  BASE_REF: 7cad1cecffdb7e41e7bfe6031b90a08f35ae4c2d
-  VN_NEW: "1.2.61"
-  VC_NEW: "2002100"
-  V: v161check
+  BASE_REF: 2f9f0f0ac2ee6a7ea257001986526f73eb12dbf8
+  VN_NEW: "1.2.62"
+  VC_NEW: "2002200"
+  V: v162perf
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -39,9 +39,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w41c-parts.txt)
+        name: Parts of this run (from w42c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w41c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w42c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -94,13 +94,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: new, vname: "1.2.61", vc: "2002100", suffix: "" }
-          - { app: base, vname: "1.2.58", vc: "2001800", suffix: "" }
-          - { app: devstamp, vname: "1.2.61", vc: "2002100", suffix: "" }
+          - { app: relnew, vname: "1.2.62", vc: "2002200", suffix: "" }
+          - { app: relbase, vname: "1.2.60", vc: "2002000", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: ${{ (matrix.app == 'base' || matrix.app == 'devbase') && env.BASE_REF || (matrix.app == 'devstamp' && env.DEV_REF || env.NEW_REF) }}
+          ref: ${{ (matrix.app == 'base' || matrix.app == 'devbase' || matrix.app == 'relbase') && env.BASE_REF || (matrix.app == 'devstamp' && env.DEV_REF || env.NEW_REF) }}
       - uses: actions/checkout@v7
         with:
           path: harness
@@ -121,13 +120,19 @@ jobs:
         run: |
           python3 harness/.github/perf-check/w41-devstamp.py
           git diff --stat
+      - name: The test patch of the devRelease builds (w38-devstamp.py --member — the demo reader and member; 1.2.60 as org.chyavorec.app.devb)
+        if: ${{ startsWith(matrix.app, 'rel') }}
+        run: |
+          python3 harness/.github/perf-check/w38-devstamp.py --member
+          if [ ${{ matrix.app }} = relbase ]; then sed -i 's|applicationIdSuffix = ".dev"|applicationIdSuffix = ".devb" // TEMPORARY|' app/build.gradle.kts; fi
+          grep -n 'applicationIdSuffix' app/build.gradle.kts; git diff --stat
       - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "25"
       - uses: gradle/actions/setup-gradle@v6
       - name: prodRelease with x86_64 added, optional applicationId suffix (emulator only, not committed)
-        if: ${{ !startsWith(matrix.app, 'dev') }}
+        if: ${{ !startsWith(matrix.app, 'dev') && !startsWith(matrix.app, 'rel') }}
         run: |
           sed -i 's|^val releaseAbis = listOf("arm64-v8a", "armeabi-v7a")$|val releaseAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64") // TEMPORARY|' app/build.gradle.kts
           grep -nE '^val releaseAbis' app/build.gradle.kts
@@ -183,6 +188,23 @@ jobs:
           print(f"TOTAL (entries) | {sum(g.values())} | {sum(u.values())}")
           EOF
           cat dist/apk-content.txt
+      - name: devRelease (R8, the baseline profile merged into main, x86_64 added, throwaway key; demo data of the dev flavour)
+        if: ${{ startsWith(matrix.app, 'rel') }}
+        run: |
+          sed -i 's|^val releaseAbis = listOf("arm64-v8a", "armeabi-v7a")$|val releaseAbis = listOf("arm64-v8a", "armeabi-v7a", "x86_64") // TEMPORARY|' app/build.gradle.kts
+          grep -nE '^val releaseAbis' app/build.gradle.kts
+          K="$RUNNER_TEMP/key"; P=$(cat "$K/pass")
+          export SIGNING_STORE_FILE="$K/t.jks" SIGNING_STORE_PASSWORD="$P" SIGNING_KEY_ALIAS=t SIGNING_KEY_PASSWORD="$P" VERSION_CODE=${{ matrix.vc }}
+          I="$RUNNER_TEMP/mirror.init.gradle"
+          printf '%s\n' "def m = new URI('https://maven-central.storage-download.googleapis.com/maven2/')" \
+            "beforeSettings { s ->" "  s.pluginManagement.repositories { maven { url = m } }" "  s.dependencyResolutionManagement.repositories { maven { url = m } }" "}" > "$I"
+          ./gradlew --no-daemon assembleDevRelease || { echo "first attempt failed; once more, with the mirror"; sleep 60; ./gradlew --no-daemon --init-script "$I" assembleDevRelease; } || { echo "second attempt failed; a third time"; sleep 150; ./gradlew --no-daemon --init-script "$I" assembleDevRelease; }
+          mkdir -p dist
+          case ${{ matrix.app }} in relnew) O=app-rel-new; R=apk-rel-ref.txt;; relbase) O=app-rel-base; R=apk-rel-base-ref.txt;; esac
+          cp app/build/outputs/apk/dev/release/app-dev-release.apk dist/$O.apk
+          cp app/build/outputs/mapping/devRelease/mapping.txt dist/$O-mapping.txt || true
+          echo "devRelease ${{ matrix.vname }} $(git rev-parse --short HEAD) (R8, baseline profile merged, x86_64 added, throwaway key, versionCode ${{ matrix.vc }}; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)" > dist/$R
+          cat dist/$R; ls -l dist
       - name: devDebug (demo data, shared debug keystore)
         if: ${{ startsWith(matrix.app, 'dev') }}
         run: |
@@ -226,6 +248,8 @@ jobs:
         run: |
           case "${{ matrix.part }}" in *28) A=28;; *26) A=26;; *35) A=35;; *36x|c36) A=36;; *) A=33;; esac
           echo "level=$A" >> "$GITHUB_OUTPUT"; echo "API $A"
+          # the smoothness parts: a weak phone — 2 cores, 1.5 GB on API 28, 2 GB on API 36
+          case "${{ matrix.part }}" in w42*28) echo "ram=1536M" >> "$GITHUB_OUTPUT";; *) echo "ram=2048M" >> "$GITHUB_OUTPUT";; esac
       - name: Enable KVM
         continue-on-error: true
         run: |
@@ -236,6 +260,8 @@ jobs:
           case "${{ matrix.part }}" in w30f49*|w30v49*|w30s*|w30h*)
             if [ -f app49.apk ]; then cp app49.apk app.apk; cp apk49-ref.txt apk-ref.txt; cp app49-mapping.txt app-mapping.txt 2>/dev/null || true; echo "1.2.49 as app.apk"; else echo "app49.apk MISSING"; fi;;
           esac
+          # the smoothness parts: run.sh installs app.apk first — the devRelease of 1.2.62 (the part installs both builds itself)
+          case "${{ matrix.part }}" in w42*) cp app-rel-new.apk app.apk; cp apk-rel-ref.txt apk-ref.txt; cp app-rel-new-mapping.txt app-mapping.txt 2>/dev/null || true; echo "devRelease 1.2.62 as app.apk";; esac
           case "${{ matrix.part }}" in w30h*)
             if [ -f app-dev49.apk ]; then cp app-dev49.apk app-dev.apk; cp apk-dev49-ref.txt apk-dev-ref.txt; else rm -f app-dev.apk; fi;;
           esac
@@ -260,6 +286,8 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
+          cores: 2
+          ram-size: ${{ steps.api.outputs.ram }}
           disable-animations: true
           emulator-options: -no-window -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: bash .github/perf-check/run.sh ${{ matrix.part }}
@@ -347,7 +375,7 @@ jobs:
               if [ -s "$W/apks/app.apk" ] && [ -s "$W/apks/app-base.apk" ]; then python3 "$W/.github/perf-check/w35c.py" apkdelta "$W/apks/app.apk" "$W/apks/app-base.apk" 1.2.58 1.2.61 > "$V/size/apk-delta.txt" 2>&1 || true; fi
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (1.2.61 ${NEW_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (1.2.62 ${NEW_REF:0:8} vs 1.2.60 ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -357,9 +385,9 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Check of 1.2.61 ${NEW_REF:0:8} (wave41/integ: news every ~2 h inside MessagePollWorker) — release 1.2.58 (${BASE_REF:0:8}) for the size only"
+              echo "# Smoothness of 1.2.62 ${NEW_REF:0:8} (wave42/integ) against 1.2.60 (${BASE_REF:0:8}) on a weak emulator"
               echo
-              cat "$W/.github/perf-check/w41c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w42c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
@@ -377,7 +405,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.61 (${NEW_REF:0:8}): new-article notifications every ~2 h by day, quiet at night, site messages (fake site inside the devDebug app): [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Smoothness 1.2.62 (${NEW_REF:0:8}) vs 1.2.60 on a weak emulator (API 28 / 36, 2 cores): „Моето“, cards, catalogue, cold start, memory: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" "$V/size/apk-delta.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }

@@ -1,0 +1,3 @@
+# Smoothness of 1.2.62 against 1.2.60 (w42c.sh), devRelease builds side by side, 2 cores; API 28 (1.5 GB) and API 36 (2 GB)
+# w42m — „Моето“ · w42c — the cards · w42k — the catalogue and the bottom bar · w42s — cold start and memory after 5 min
+w42m_28 w42m_36x w42c_28 w42c_36x w42k_28 w42k_36x w42s_28 w42s_36x
