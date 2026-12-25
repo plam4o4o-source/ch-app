@@ -58,6 +58,7 @@ import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberToday
+import org.chyavorec.app.ui.components.swipeIsNotATap
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.share.ShareCard
 import org.chyavorec.app.ui.share.ShareImageHost
@@ -216,8 +217,8 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                                     swapped = swapped, onSelect = showFront, modifier = Modifier.hubEntrance(entrance, 1),
                                 )
                             }
-                            hasLibrary -> libraryCard(true, mini.cards.hubEntrance(entrance, 0))
-                            hasMember -> Column(mini.cards.hubEntrance(entrance, 0), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            hasLibrary -> libraryCard(true, mini.cards.swipeIsNotATap().hubEntrance(entrance, 0))
+                            hasMember -> Column(mini.cards.swipeIsNotATap().hubEntrance(entrance, 0), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 MemberWalletCard(member, front = true, onOpen = openMemberCard)
                                 MemberQrHint(onOpen = openMemberCard)
                             }

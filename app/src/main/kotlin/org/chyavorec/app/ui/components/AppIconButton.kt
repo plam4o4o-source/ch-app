@@ -53,14 +53,15 @@ fun AppIconButton(
 /**
  * Подсказката на Material 3 (plain tooltip) над бутон само с икона [content]. [modifier] е на мястото
  * на бутона (подравняване, отстъп) — не му се дава отделно. С екранен четец подсказката я няма: името
- * на бутона вече е прочетено и не бива да се чуе втори път. Задържането не натиска бутона.
+ * на бутона вече е прочетено и не бива да се чуе втори път. Задържането не натиска бутона ([holdIsNotATap]).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppTooltip(label: String, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val density = LocalDensity.current
+    val hold = !rememberIsTouchExplorationEnabled()
     // TooltipBox не дава модификатора на най-външната си кутия — подравняването би се изгубило.
-    Box(modifier, propagateMinConstraints = true) {
+    Box(modifier.holdIsNotATap(hold), propagateMinConstraints = true) {
         TooltipBox(
             positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
             tooltip = {
@@ -68,7 +69,7 @@ fun AppTooltip(label: String, modifier: Modifier = Modifier, content: @Composabl
                 KeepDensity(density) { PlainTooltip { Text(label, style = MaterialTheme.typography.bodyMedium) } }
             },
             state = rememberTooltipState(),
-            enableUserInput = !rememberIsTouchExplorationEnabled(),
+            enableUserInput = hold,
             content = content,
         )
     }

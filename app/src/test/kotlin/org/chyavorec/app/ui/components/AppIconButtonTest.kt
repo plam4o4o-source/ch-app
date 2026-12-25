@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
@@ -100,6 +101,26 @@ class AppIconButtonTest {
 
     /** Подсказката е отделен прозорец, но текстът ѝ е с мащаба на приложението. */
     @Test fun holdShowsTheNameLargeFont() = holdAndCapture("w42-m3-03-tooltip-font2", fontScale = 2f)
+
+    /** Истинският пръст леко мърда, докато задържа — вдигането пак не натиска бутона, а кратко докосване — да. */
+    @Test fun aTremblingHoldDoesNotPress() {
+        compose.setContent { Screen(ThemeMode.LIGHT, ThemePalette.YAVORETS, 1f) }
+        val button = compose.onNodeWithContentDescription("Сподели")
+        button.performTouchInput {
+            down(center)
+            repeat(30) { moveBy(Offset(if (it % 2 == 0) 1f else -1f, 0f), delayMillis = 40) }
+            up()
+        }
+        compose.waitForIdle()
+        assertEquals(0, clicks, "задържане с леко движение не натиска бутона")
+        button.performTouchInput {
+            down(center)
+            repeat(3) { moveBy(Offset(1f, 0f), delayMillis = 20) }
+            up()
+        }
+        compose.waitForIdle()
+        assertEquals(1, clicks, "краткото докосване натиска")
+    }
 
     @Test fun keepsPlaceSizeAndRole() {
         compose.setContent { Screen(ThemeMode.LIGHT, ThemePalette.YAVORETS, 1f) }

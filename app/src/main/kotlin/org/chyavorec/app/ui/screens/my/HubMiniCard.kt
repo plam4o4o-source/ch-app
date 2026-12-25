@@ -68,6 +68,7 @@ import org.chyavorec.app.ui.components.LimitFontScale
 import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.rememberIsTouchExplorationEnabled
 import org.chyavorec.app.ui.components.rememberReducedMotion
+import org.chyavorec.app.ui.components.swipeIsNotATap
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.FolkTokens
@@ -269,6 +270,7 @@ private fun MiniCardFace(member: Boolean, name: String?, onClick: () -> Unit) {
         Modifier
             .widthIn(max = HubMaxWidth).fillMaxWidth().padding(horizontal = ScreenGutter)
             .testTag(MINI_CARD_TAG)
+            .swipeIsNotATap()
             .clip(shape)
             .background(brush)
             .border(FolkTokens.BorderWidth, Brand.Gold.copy(alpha = FolkTokens.GOLD_BORDER_ALPHA), shape)
