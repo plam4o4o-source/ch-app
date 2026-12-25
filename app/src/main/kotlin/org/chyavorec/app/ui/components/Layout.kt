@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.draw.clip
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.sectionTitle
@@ -91,7 +92,7 @@ import androidx.compose.ui.unit.Constraints
 import kotlin.math.roundToInt
 
 /** Едно поле отстрани за всички екрани (заглавки на раздели, ленти, карти). */
-val ScreenGutter = 16.dp
+val ScreenGutter = AppSpacing.ScreenEdge
 
 /**
  * Етикет над заглавие (както на сайта: малки главни букви + три кръстати бода в златно).

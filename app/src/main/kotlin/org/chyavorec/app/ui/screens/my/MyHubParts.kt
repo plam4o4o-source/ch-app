@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Login
@@ -63,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.Barcodes
 import org.chyavorec.app.ui.components.ButtonIcon
@@ -70,16 +70,16 @@ import org.chyavorec.app.ui.components.Emblem
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.components.FolkMotif
 import org.chyavorec.app.ui.components.FolkPressPlate
+import org.chyavorec.app.ui.components.GroupRow
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.LimitFontScale
 import org.chyavorec.app.ui.components.LinearBarcode
+import org.chyavorec.app.ui.components.ListGroup
 import org.chyavorec.app.ui.components.OrnamentFrame
 import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.cardBorder
-import org.chyavorec.app.ui.components.darkTopHighlight
-import org.chyavorec.app.ui.components.nightCloth
 import org.chyavorec.app.ui.components.sharedBoundsKey
 import org.chyavorec.app.ui.share.serif
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.FolkTokens
@@ -219,7 +219,6 @@ private val QuickCellMinWidth = 100.dp
 
 @Composable
 private fun QuickActionCell(action: QuickAction, wide: Boolean, modifier: Modifier) {
-    val shape = MaterialTheme.shapes.medium
     val cs = MaterialTheme.colorScheme
     // Натиснатото действие „разцъфва“: ромбът на плочката става розетка и се връща с пружина.
     val interactions = remember { MutableInteractionSource() }
@@ -238,16 +237,9 @@ private fun QuickActionCell(action: QuickAction, wide: Boolean, modifier: Modifi
             },
         ) { FolkPressPlate(action.icon, interactions, size = if (wide) 44.dp else 52.dp) }
     }
-    Surface(
-        onClick = action.onClick,
-        shape = shape,
-        color = cs.surfaceContainerLow,
-        border = cardBorder(),
-        interactionSource = interactions,
-        modifier = modifier.darkTopHighlight(shape).nightCloth(shape).semantics {
-            role = Role.Button
-            action.badgeDescription?.let { stateDescription = it }
-        },
+    AppCard(
+        modifier.semantics { action.badgeDescription?.let { stateDescription = it } },
+        onClick = action.onClick, interactionSource = interactions,
     ) {
         if (wide) {
             Row(Modifier.heightIn(min = 64.dp).padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -283,52 +275,12 @@ internal data class HubRow(
     val onClick: () -> Unit,
 )
 
-/**
- * Група редове като едно цяло (както в „Още“): един под друг с тънка пролука, горният и долният —
- * със заоблените ъгли на картата, вътрешните — с малки. Нов ред — само още един [HubRow] в списъка.
- */
+/** Група редове (както в „Още“ — [ListGroup]). Нов ред — само още един [HubRow] в списъка. */
 @Composable
-internal fun HubRowGroup(rows: List<HubRow>, modifier: Modifier = Modifier) {
-    Column(modifier.fillMaxWidth().padding(horizontal = ScreenGutter), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        rows.forEachIndexed { i, row ->
-            val top = if (i == 0) FolkTokens.RadiusCard else InnerCorner
-            val bottom = if (i == rows.lastIndex) FolkTokens.RadiusCard else InnerCorner
-            HubRowItem(row, RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom))
-        }
-    }
+internal fun HubRowGroup(rows: List<HubRow>, modifier: Modifier = Modifier) = ListGroup(rows.size, modifier) { i, shape ->
+    val row = rows[i]
+    GroupRow(row.title, row.subtitle, shape, onClick = row.onClick) { FolkListPlate(row.icon, row.motif) }
 }
-
-@Composable
-private fun HubRowItem(row: HubRow, shape: RoundedCornerShape) {
-    val cs = MaterialTheme.colorScheme
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(cs.surfaceContainerLow)
-            .nightCloth(shape)
-            .clickable(role = Role.Button, onClick = row.onClick)
-            .heightIn(min = 64.dp)
-            .padding(start = 12.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        FolkListPlate(row.icon, row.motif)
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text(row.title, style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
-            row.subtitle?.let {
-                Text(
-                    it, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant,
-                    maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = cs.onSurfaceVariant)
-    }
-}
-
-/** Вътрешните ъгли на редовете в група (външните — като на картите). */
-private val InnerCorner = 6.dp
 
 /**
  * Читател без вход: примерната карта ([SampleCardPreview], „Така ще изглежда картата ти“; с вече
@@ -406,12 +358,8 @@ private fun GuestAddCardButton(onClick: () -> Unit) {
 /** Трите ползи от входа — кратко, с иконка в златото на темата. */
 @Composable
 private fun GuestBenefits(modifier: Modifier = Modifier) {
-    val shape = MaterialTheme.shapes.medium
-    Surface(
-        shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow, border = cardBorder(),
-        modifier = modifier.fillMaxWidth().darkTopHighlight(shape).nightCloth(shape),
-    ) {
-        Column(Modifier.padding(horizontal = 18.dp, vertical = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    AppCard(modifier.fillMaxWidth()) {
+        Column(Modifier.padding(AppSpacing.Large), verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium)) {
             Text(stringResource(R.string.my35_guest_title), style = MaterialTheme.typography.titleMedium)
             Benefit(Icons.Outlined.EventAvailable, stringResource(R.string.my35_guest_benefit_due))
             Benefit(Icons.Outlined.NotificationsActive, stringResource(R.string.my35_guest_benefit_remind))
@@ -436,13 +384,7 @@ private fun Benefit(icon: ImageVector, text: String) {
 @Composable
 internal fun YearBand(summary: ReadingYear.Summary, onOpen: () -> Unit, onShare: () -> Unit, shareEnabled: Boolean, modifier: Modifier = Modifier) {
     val cs = MaterialTheme.colorScheme
-    val shape = MaterialTheme.shapes.medium
-    Surface(
-        onClick = onOpen,
-        shape = shape,
-        color = cs.surfaceContainer,
-        modifier = modifier.fillMaxWidth().padding(horizontal = ScreenGutter).darkTopHighlight(shape),
-    ) {
+    AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter), onClick = onOpen) {
         Row(Modifier.heightIn(min = 64.dp).padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(
                 Modifier.size(48.dp).clip(MaterialTheme.shapes.small).background(Brush.linearGradient(listOf(Brand.Burgundy, Brand.Ink))),

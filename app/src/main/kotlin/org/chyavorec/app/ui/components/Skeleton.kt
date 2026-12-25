@@ -16,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -156,7 +155,7 @@ private fun DrawScope.drawBastingRow(brush: Brush?, color: Color, alpha: Float) 
 fun SkeletonBox(modifier: Modifier = Modifier, height: Dp = 16.dp, width: Dp? = null) {
     Box(
         modifier.then(if (width != null) Modifier.width(width) else Modifier.fillMaxWidth())
-            .height(height).clip(RoundedCornerShape(8.dp)).shimmer(),
+            .height(height).clip(MaterialTheme.shapes.extraSmall).shimmer(),
     )
 }
 

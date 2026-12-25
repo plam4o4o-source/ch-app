@@ -283,7 +283,7 @@ internal fun VerifierBody(ui: VerifierUi, onScan: () -> Unit, onLogout: () -> Un
 internal fun VerifyResultCard(result: CardCheck, modifier: Modifier = Modifier) {
     val valid = result is CardCheck.Valid
     Surface(
-        color = if (valid) VALID_GREEN else INVALID_RED, contentColor = Color.White, shape = MaterialTheme.shapes.large,
+        color = if (valid) VALID_GREEN else INVALID_RED, contentColor = Color.White, shape = MaterialTheme.shapes.medium,
         modifier = modifier.fillMaxWidth().semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Assertive },
     ) {
         Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {

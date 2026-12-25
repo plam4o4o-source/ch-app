@@ -334,7 +334,7 @@ internal fun LibraryCard(
         } else {
             Spacer(Modifier.height(8.dp))
         }
-        Surface(color = Color.White, shape = RoundedCornerShape(8.dp)) {
+        Surface(color = Color.White, shape = MaterialTheme.shapes.extraSmall) {
             LinearBarcode(
                 data.barcode,
                 description = stringResource(R.string.card_barcode_desc, data.number),

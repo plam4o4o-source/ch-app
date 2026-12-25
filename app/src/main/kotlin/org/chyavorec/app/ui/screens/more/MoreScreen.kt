@@ -1,6 +1,5 @@
 package org.chyavorec.app.ui.screens.more
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -14,13 +13,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AddHome
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PrivacyTip
@@ -46,12 +42,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
@@ -61,10 +54,13 @@ import org.chyavorec.app.ui.components.FolkIconPlate
 import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkListPlate
 import org.chyavorec.app.ui.components.FolkMotif
+import org.chyavorec.app.ui.components.GroupLabel
+import org.chyavorec.app.ui.components.GroupRow
+import org.chyavorec.app.ui.components.ListGroup
 import org.chyavorec.app.ui.components.LocalPaneSelection
 import org.chyavorec.app.ui.components.PinSectionsSheet
-import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.SectionLabel
+import org.chyavorec.app.ui.components.SelectedBorder
+import org.chyavorec.app.ui.components.SelectedSemantics
 import org.chyavorec.app.ui.components.TabReselectEffect
 import org.chyavorec.app.ui.components.animateEntrance
 import org.chyavorec.app.ui.components.rememberTabContentReady
@@ -72,7 +68,7 @@ import org.chyavorec.app.ui.navigation.PinnedShortcuts
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.home.quickActionsPerRow
 import org.chyavorec.app.ui.screens.yavora.YavoraIcons
-import org.chyavorec.app.ui.theme.FolkTokens
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.SiteLink
 import org.chyavorec.domain.model.SiteSection
@@ -149,7 +145,7 @@ fun MoreScreen(navigate: (String) -> Unit) {
                 add(MoreEntry(FolkIcons.Profile, stringResource(R.string.donate_title), stringResource(R.string.more_donate_desc), Routes.DONATE, onClick = go(Routes.DONATE)))
                 add(MoreEntry(FolkIcons.Documents, stringResource(R.string.documents_title), stringResource(R.string.more_documents_desc), Routes.DOCUMENTS, onClick = go(Routes.DOCUMENTS)))
             }
-            GroupLabel(stringResource(R.string.more_group_chitalishte), top = 16.dp)
+            GroupLabel(stringResource(R.string.more_group_chitalishte), top = AppSpacing.Large)
             EntryGroup(centre, selected, firstIndex = quick.size)
             if (split && !tabReady) return@Column
             GroupLabel(stringResource(R.string.more_group_pastimes))
@@ -171,12 +167,6 @@ fun MoreScreen(navigate: (String) -> Unit) {
             Spacer(Modifier.height(24.dp))
         }
     }
-}
-
-/** Етикетът на група (шевичените бодове и главни букви) — заглавие за TalkBack. */
-@Composable
-private fun GroupLabel(text: String, top: Dp = 24.dp) {
-    SectionLabel(text, Modifier.padding(start = ScreenGutter, top = top, bottom = 10.dp).semantics { heading() })
 }
 
 /**
@@ -225,67 +215,15 @@ private fun QuickCell(entry: MoreEntry, isSelected: Boolean, index: Int, modifie
     }
 }
 
-/**
- * Група редове като едно цяло: редовете са един под друг с тънка пролука, горният и долният —
- * със заоблените ъгли на картата, вътрешните — с малки.
- */
+/** Група входове ([ListGroup]); отвореният отдясно на таблета е отбелязан. */
 @Composable
-private fun EntryGroup(entries: List<MoreEntry>, selected: String?, firstIndex: Int) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        entries.forEachIndexed { i, e ->
-            val top = if (i == 0) FolkTokens.RadiusCard else InnerCorner
-            val bottom = if (i == entries.lastIndex) FolkTokens.RadiusCard else InnerCorner
-            EntryRow(
-                e, isSelected = e.route != null && e.route == selected,
-                shape = RoundedCornerShape(topStart = top, topEnd = top, bottomStart = bottom, bottomEnd = bottom),
-                modifier = Modifier.animateEntrance(firstIndex + i),
-            )
-        }
-    }
-}
-
-@Composable
-private fun EntryRow(entry: MoreEntry, isSelected: Boolean, shape: RoundedCornerShape, modifier: Modifier) {
-    val cs = MaterialTheme.colorScheme
-    Row(
-        modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(if (isSelected) cs.secondaryContainer else cs.surfaceContainerHigh)
-            .then(if (isSelected) Modifier.border(BorderStroke(SelectedBorder, cs.primary), shape) else Modifier)
-            .clickable(role = Role.Button, onClick = entry.onClick)
-            .then(if (isSelected) SelectedSemantics else Modifier)
-            .heightIn(min = 56.dp)
-            .padding(start = 12.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
+private fun EntryGroup(entries: List<MoreEntry>, selected: String?, firstIndex: Int) = ListGroup(entries.size) { i, shape ->
+    val e = entries[i]
+    GroupRow(
+        e.title, e.subtitle, shape, onClick = e.onClick, isSelected = e.route != null && e.route == selected,
+        modifier = Modifier.animateEntrance(firstIndex + i),
     ) {
-        if (entry.plate) {
-            FolkListPlate(entry.icon, FolkMotif.ROSETTE)
-        } else {
-            Icon(entry.icon, null, tint = cs.onSurfaceVariant, modifier = Modifier.padding(horizontal = 6.dp).size(24.dp))
-        }
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            val ink = if (isSelected) cs.onSecondaryContainer else cs.onSurface
-            // На цялата ширина: едноредов текст с многоточие иначе е по-тесен от абзаца си (и се брои за отрязан).
-            Text(entry.title, style = MaterialTheme.typography.titleMedium, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
-            entry.subtitle?.let {
-                Text(
-                    it, style = MaterialTheme.typography.bodySmall,
-                    color = if (isSelected) cs.onSecondaryContainer else cs.onSurfaceVariant,
-                    maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth(),
-                )
-            }
-        }
-        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = cs.onSurfaceVariant)
+        if (e.plate) FolkListPlate(e.icon, FolkMotif.ROSETTE)
+        else Icon(e.icon, null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 6.dp).size(24.dp))
     }
 }
-
-/** Вътрешните ъгли на редовете в група (външните — като на картите). */
-private val InnerCorner = 6.dp
-
-/** Отвореният отдясно раздел е „избран“ за TalkBack (другите — без „не е избран“ на всеки ред). */
-private val SelectedSemantics = Modifier.semantics { selected = true }
-
-/** Рамката на отметнатия (отворен отдясно на таблета) вход. */
-private val SelectedBorder = 1.5.dp

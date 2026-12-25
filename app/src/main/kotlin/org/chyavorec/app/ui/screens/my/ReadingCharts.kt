@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
@@ -67,9 +66,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.ui.components.AppCard
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.StitchChart
 import org.chyavorec.app.ui.components.StitchCharts
-import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.drawStitches
 import org.chyavorec.app.ui.components.stitchBurgundy
 import org.chyavorec.app.ui.theme.AppMotion
@@ -178,12 +178,8 @@ fun ReadingStatsCard(stats: ReadingStats.Summary, onOpenHistory: () -> Unit, mod
     val stitches = remember(stats.months) { stats.months.sumOf { it.count.coerceAtLeast(0) } }
     val bars = rememberReveal(ReadingRevealSession.bars, ReadingReveal.stitchMs(stitches))
     val ring = rememberReveal(ReadingRevealSession.ring, AppMotion.StitchMs + AppMotion.ShortMs, FastOutSlowInEasing)
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.large,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).darkTopHighlight(MaterialTheme.shapes.large),
-    ) {
-        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 14.dp)) {
+    AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
+        Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 16.dp, bottom = 16.dp)) {
             Column(Modifier.padding(end = 8.dp)) {
                 StatRow(stats)
                 Spacer(Modifier.height(14.dp))

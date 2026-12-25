@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.runtime.derivedStateOf
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.bookCoverShared
@@ -1094,12 +1095,7 @@ private fun EventsSkeleton(cardWidth: Dp, height: Dp) {
 /** „Читалището в числа“ — анимирани броячи (като на сайта); нулите не се показват („0 събития“). */
 @Composable
 private fun StatsRow(yearsSinceFounding: Int, catalogCount: Int?, eventsThisMonth: Int?, onYears: () -> Unit = {}) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.medium,
-        modifier = Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 24.dp, bottom = 8.dp)
-            .darkTopHighlight(MaterialTheme.shapes.medium),
-    ) {
+    AppCard(Modifier.fillMaxWidth().padding(horizontal = ScreenGutter).padding(top = 24.dp, bottom = 8.dp)) {
         // Отброяване от 0 само при първото показване за деня; после — направо крайните стойности.
         // Докато настройката се чете (обикновено вече е прочетена), редът заема мястото си, но е невидим.
         val countUp = rememberCountUpToday()

@@ -94,6 +94,7 @@ import org.chyavorec.app.ui.components.ScanFrameState
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequest
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
+import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.core.ScanCodes
 import org.chyavorec.core.ScanTarget
@@ -330,7 +331,7 @@ private fun BoxScope.ManualEntryPanel(backProgress: Float, note: String?, onSubm
     )
     val title = stringResource(R.string.scan_manual)
     Surface(
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = RoundedCornerShape(topStart = FolkTokens.RadiusLarge, topEnd = FolkTokens.RadiusLarge),
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().widthIn(max = 640.dp)
             // Като ModalBottomSheet при жест „назад“: свива се леко към долния ръб.

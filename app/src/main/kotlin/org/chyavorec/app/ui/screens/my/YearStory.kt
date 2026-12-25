@@ -116,7 +116,11 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.CancellationException
 import org.chyavorec.app.data.local.toEntry
 import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
+import org.chyavorec.app.ui.components.ButtonMinHeight
+import org.chyavorec.app.ui.components.ScreenGutter
+import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.domain.model.ReadingDiary
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
@@ -623,13 +627,13 @@ private fun StoryProgress(count: Int, index: Int, progress: () -> Float) {
 fun YearStoryCard(summary: ReadingYear.Summary, prominent: Boolean, onOpen: () -> Unit, modifier: Modifier = Modifier) {
     val title = stringResource(R.string.year_title_with, summary.year)
     if (prominent) {
-        val shape = MaterialTheme.shapes.large
+        val shape = MaterialTheme.shapes.medium
         Surface(
             onClick = onOpen,
             shape = shape,
             color = Brand.Ink,
             contentColor = Brand.Parchment,
-            modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).border(1.dp, Brand.Gold.copy(alpha = 0.55f), shape),
+            modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).border(FolkTokens.BorderWidth, Brand.Gold.copy(alpha = FolkTokens.GOLD_BORDER_ALPHA), shape),
         ) {
             Box(
                 Modifier.drawWithCache {
@@ -664,7 +668,7 @@ fun YearStoryCard(summary: ReadingYear.Summary, prominent: Boolean, onOpen: () -
                             style = sans(14.sp, Brand.Parchment, FontWeight.SemiBold), modifier = Modifier.padding(end = 12.dp),
                         )
                         Surface(shape = RoundedCornerShape(50), color = Brand.Gold, contentColor = Brand.Ink) {
-                            Row(Modifier.heightIn(min = 40.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Row(Modifier.heightIn(min = ButtonMinHeight).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Text(stringResource(R.string.year_card_open), style = MaterialTheme.typography.labelLarge)
                                 Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, modifier = Modifier.size(20.dp))
                             }
@@ -674,12 +678,7 @@ fun YearStoryCard(summary: ReadingYear.Summary, prominent: Boolean, onOpen: () -
             }
         }
     } else {
-        Surface(
-            onClick = onOpen,
-            shape = MaterialTheme.shapes.medium,
-            color = MaterialTheme.colorScheme.surfaceContainer,
-            modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp),
-        ) {
+        AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter), onClick = onOpen) {
             Row(Modifier.heightIn(min = 72.dp).padding(horizontal = 14.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     Modifier.size(48.dp).clip(MaterialTheme.shapes.small).background(Brush.linearGradient(listOf(Brand.Burgundy, Brand.Ink))),

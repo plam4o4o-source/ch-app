@@ -297,7 +297,7 @@ fun AlbumScreen(name: String, onBack: () -> Unit, navigate: (String) -> Unit) {
                         // Плочката „израства“ в прегледа на цял екран и при „Назад“ се прибира обратно в нея.
                         modifier = Modifier.aspectRatio(1f).padding(2.dp)
                             .then(if (p.id == fadeOnly) Modifier else Modifier.sharedElementKey(galleryPhotoKey(p)))
-                            .clip(RoundedCornerShape(6.dp)).clickable {
+                            .clip(MaterialTheme.shapes.extraSmall).clickable {
                             ViewerReturn.opened(name, p.id)
                             navigate(Routes.viewer(name, i))
                         },

@@ -1,6 +1,5 @@
 package org.chyavorec.app.ui.screens.my
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -18,7 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -35,11 +32,13 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.PersonalCovers
-import org.chyavorec.app.ui.components.darkTopHighlight
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.app.ui.navigation.Routes
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
@@ -108,24 +107,13 @@ internal fun OneYearAgoContent(pick: OneYearAgo.Pick, book: CatalogBook?, onClic
     val cover = book ?: remember(item.loanId, item.title, item.author) {
         CatalogBook(inv = item.inv ?: 0L, author = item.author, title = item.title)
     }
-    val shape = MaterialTheme.shapes.large
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = shape,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).darkTopHighlight(shape),
+    AppCard(
+        modifier.fillMaxWidth().padding(horizontal = ScreenGutter), onClick = onClick,
+        onClickLabel = stringResource(if (book != null) R.string.loan_open_book else R.string.my_year_ago_open_history),
     ) {
-        Row(
-            Modifier
-                .clickable(
-                    onClickLabel = stringResource(if (book != null) R.string.loan_open_book else R.string.my_year_ago_open_history),
-                    role = Role.Button,
-                    onClick = onClick,
-                )
-                .padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
+        Row(Modifier.padding(AppSpacing.Large), verticalAlignment = Alignment.CenterVertically) {
             BookCover(cover, width = 52.dp, showStatusDot = false, decorative = true)
-            Spacer(Modifier.width(14.dp))
+            Spacer(Modifier.width(AppSpacing.Large))
             Column(Modifier.weight(1f)) {
                 Text(
                     stringResource(R.string.my_year_ago_title),

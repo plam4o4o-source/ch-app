@@ -6,7 +6,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.unit.Density
-import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.StitchKind
 import org.chyavorec.app.ui.components.StitchSpec
 import org.junit.Test

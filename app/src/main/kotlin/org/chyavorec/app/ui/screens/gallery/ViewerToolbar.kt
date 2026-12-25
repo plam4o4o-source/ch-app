@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Info
@@ -69,8 +68,8 @@ internal fun ViewerToolbar(
                 style = MaterialTheme.typography.bodyMedium,
                 maxLines = 8,
                 modifier = Modifier.widthIn(max = 560.dp)
-                    .background(ToolbarFill, RoundedCornerShape(20.dp))
-                    .border(1.dp, ToolbarEdge, RoundedCornerShape(20.dp))
+                    .background(ToolbarFill, MaterialTheme.shapes.medium)
+                    .border(1.dp, ToolbarEdge, MaterialTheme.shapes.medium)
                     .padding(horizontal = 16.dp, vertical = 12.dp),
             )
         }

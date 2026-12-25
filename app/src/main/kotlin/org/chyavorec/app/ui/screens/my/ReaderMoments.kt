@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -32,10 +31,11 @@ import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.LottieColors
 import org.chyavorec.app.ui.components.LottieSpec
-import org.chyavorec.app.ui.components.darkTopHighlight
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.loadSync
 import org.chyavorec.app.ui.components.rememberLottieThemeProperties
 import org.chyavorec.app.ui.theme.Brand
@@ -80,11 +80,7 @@ private val GeraniumSize = 72.dp
  */
 @Composable
 internal fun NameDayGreeting(name: String, play: Boolean?, today: LocalDate, modifier: Modifier = Modifier, stillProgress: Float? = null) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.large,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).darkTopHighlight(MaterialTheme.shapes.large),
-    ) {
+    AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
         Row(Modifier.padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(GeraniumSize)) {
                 if (play != null || stillProgress != null) {

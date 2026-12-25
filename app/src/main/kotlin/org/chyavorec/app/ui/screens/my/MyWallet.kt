@@ -421,7 +421,8 @@ internal fun MemberWalletCard(
     onSwap: (() -> Unit)? = null,
     dot: Boolean = false,
 ) {
-    val shape = MaterialTheme.shapes.large
+    // Колкото самата карта ([MemberCardFace]) — по-голямото заобляне би отрязало ъглите ѝ.
+    val shape = MaterialTheme.shapes.medium
     val openLabel = stringResource(R.string.hub37_show_qr)
     val touch = when {
         front -> Modifier.clip(shape).clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpen)
@@ -455,7 +456,7 @@ private fun MemberCardSkeleton() {
     Surface(
         color = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
         contentColor = MaterialTheme.colorScheme.onPrimary,
-        shape = MaterialTheme.shapes.large,
+        shape = MaterialTheme.shapes.medium,
         modifier = Modifier.fillMaxWidth().heightIn(min = MemberSkeletonHeight).clearAndSetSemantics { contentDescription = loading },
     ) {
         Box(contentAlignment = Alignment.Center, modifier = Modifier.padding(20.dp)) {

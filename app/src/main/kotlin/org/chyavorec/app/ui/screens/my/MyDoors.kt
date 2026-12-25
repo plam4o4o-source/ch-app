@@ -41,6 +41,7 @@ import org.chyavorec.app.data.local.OTHER_CARD_HINT_MEMBER
 import org.chyavorec.app.data.local.OTHER_CARD_HINT_READER
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.FolkIconPlate
@@ -48,9 +49,7 @@ import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.FolkMotif
 import org.chyavorec.app.ui.components.InlineNotice
 import org.chyavorec.app.ui.components.ScreenGutter
-import org.chyavorec.app.ui.components.cardBorder
 import org.chyavorec.app.ui.components.darkTopHighlight
-import org.chyavorec.app.ui.components.nightCloth
 import org.chyavorec.app.ui.navigation.Routes
 import org.chyavorec.data.repository.CapabilitiesStatus
 
@@ -135,12 +134,8 @@ private fun Door(
 @Composable
 private fun LibraryDoor(caps: CapabilitiesStatus, onLogin: () -> Unit, onAddCard: () -> Unit, onRetry: () -> Unit) {
     val cs = MaterialTheme.colorScheme
-    val shape = MaterialTheme.shapes.medium
     val canLogin = caps is CapabilitiesStatus.Known && caps.caps.login
-    Surface(
-        shape = shape, color = cs.surfaceContainerLow, border = cardBorder(),
-        modifier = Modifier.fillMaxWidth().darkTopHighlight(shape).nightCloth(shape),
-    ) {
+    AppCard(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
             DoorHeader(
                 FolkIcons.Books, FolkMotif.RHOMBUS,

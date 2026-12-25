@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,12 +41,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppBottomSheet
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.CrossStitchSpec
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.crossStitch
-import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.drawMedallion
 import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.app.ui.components.stitchBurgundy
+import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.UdcCoverColors
 import org.chyavorec.data.catalog.ReaderBadges
@@ -82,12 +83,8 @@ fun ReaderBadgesRow(modifier: Modifier = Modifier) {
 @Composable
 internal fun ReaderBadgesContent(badges: List<ReaderBadges.Badge>, modifier: Modifier = Modifier) {
     var open by rememberSaveable { mutableStateOf<Kind?>(null) }
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.large,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).darkTopHighlight(MaterialTheme.shapes.large),
-    ) {
-        Column(Modifier.padding(top = 14.dp, bottom = 10.dp)) {
+    AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
+        Column(Modifier.padding(top = AppSpacing.Large, bottom = AppSpacing.Medium)) {
             Text(
                 stringResource(R.string.badges_title),
                 style = MaterialTheme.typography.titleSmall,

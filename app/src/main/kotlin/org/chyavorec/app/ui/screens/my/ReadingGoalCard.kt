@@ -56,11 +56,12 @@ import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppButton
+import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.AppTooltip
 import org.chyavorec.app.ui.components.LocalConfetti
-import org.chyavorec.app.ui.components.darkTopHighlight
+import org.chyavorec.app.ui.components.ScreenGutter
 import org.chyavorec.app.ui.components.rememberExpandedSheetState
 import org.chyavorec.app.ui.components.rememberToday
 import org.chyavorec.data.catalog.ReadingGoal
@@ -120,11 +121,7 @@ internal fun ReadingGoalContent(
     /** Каква част от запълването на лентата е минала (снимките: 1); `null` — запълва се при първото показване. */
     stillProgress: Float? = null,
 ) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.large,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).darkTopHighlight(MaterialTheme.shapes.large),
-    ) {
+    AppCard(modifier.fillMaxWidth().padding(horizontal = ScreenGutter)) {
         Column(Modifier.padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
