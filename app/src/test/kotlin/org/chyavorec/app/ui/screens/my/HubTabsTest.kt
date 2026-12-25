@@ -56,7 +56,7 @@ class HubTabsTest {
     @Test fun coversThatFitStandInARow() {
         // Две — винаги една до друга; три на телефон — въртележка, на широка колона — в ред.
         assertEquals(185.5f, coverRowWidth(411.dp, 2)!!.value)
-        assertEquals(140f, coverRowWidth(320.dp, 2)!!.value)
+        assertEquals(132f, coverRowWidth(320.dp, 2)!!.value)
         assertNull(coverRowWidth(411.dp, 3))
         assertEquals(200f, coverRowWidth(720.dp, 3)!!.value)
         assertNull(coverRowWidth(720.dp, 4))

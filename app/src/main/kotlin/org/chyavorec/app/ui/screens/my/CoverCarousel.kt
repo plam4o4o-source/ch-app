@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -90,19 +89,20 @@ private val CoverMin = 132.dp
 /** Корицата на единствената книга (текстът е до нея). */
 private val CoverAlone = 132.dp
 
-/** Най-много толкова от реда е за съвсем подаващата се корица и пролуките. */
+/** Толкова от реда е за съвсем подаващата се корица, пролуките и разликата до полускритата. */
 private val CoverPeekRoom = 100.dp
 
 /**
- * Ширината на голямата корица в ред, широк [width]: до нея остава място за една полускрита (около две
+ * Ширината на голямата корица в ред, широк [width] (без полетата отстрани): до нея остава място за една полускрита (около две
  * трети от голямата) и една подаваща се.
  */
 internal fun coverSlotWidth(width: Dp): Dp = ((width - CoverPeekRoom) / 1.5f).coerceIn(CoverMin, CoverMax)
 
 /** Колко широка е всяка от [count] корици, ако се събират цели в [width] — иначе `null` (въртележка). */
 internal fun coverRowWidth(width: Dp, count: Int): Dp? {
-    val each = (width - ScreenGutter * 2 - CoverGap * (count - 1)) / count
-    val wanted = coverSlotWidth(width)
+    val inner = width - ScreenGutter * 2
+    val each = (inner - CoverGap * (count - 1)) / count
+    val wanted = coverSlotWidth(inner)
     // Две книги — винаги една до друга: едва подаваща се втора изглежда като грешка.
     return if (each >= wanted || count == 2) minOf(each, wanted) else null
 }
@@ -132,9 +132,10 @@ internal fun CoverCarousel(count: Int, modifier: Modifier = Modifier, item: @Com
         val previous = stringResource(R.string.hub42_previous_book)
         HorizontalMultiBrowseCarousel(
             state = state,
-            preferredItemWidth = coverSlotWidth(maxWidth),
+            preferredItemWidth = coverSlotWidth(maxWidth - ScreenGutter * 2),
+            // Полетата са извън въртележката: с contentPadding тя смалява голямата корица в началото и реже пръстена ѝ.
+            modifier = Modifier.padding(horizontal = ScreenGutter),
             itemSpacing = CoverGap,
-            contentPadding = PaddingValues(horizontal = ScreenGutter),
         ) { index ->
             val info = carouselItemDrawInfo
             // Екранният четец стига до всяка корица и с действие — и до тези, които още не се подават.
@@ -167,7 +168,7 @@ internal class CoverRing(val fraction: Float, val color: Color?)
 
 /**
  * Една книга: корицата (с [ring] — в пръстена на срока), под нея (или до нея) [note] и заглавието.
- * Цялата е един бутон със заглавието, автора и [note] за екранния четец — и когато само се подава.
+ * Цялата е един бутон със заглавието и [note] за екранния четец — и когато само се подава.
  */
 @Composable
 internal fun CoverTile(
@@ -212,12 +213,8 @@ internal fun CoverTile(
             Column(Modifier.graphicsLayer { alpha = slot.focal() }.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Spacer(Modifier.height(4.dp))
                 note?.invoke()
-                // Винаги два реда за заглавието — при превъртане височината на реда не се мени.
+                // Авторът е на самата корица. Винаги два реда за заглавието — при превъртане височината на реда не се мени.
                 Text(title, style = MaterialTheme.typography.titleSmall, color = cs.onSurface, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                Text(
-                    author.ifBlank { " " }, style = MaterialTheme.typography.bodySmall, color = cs.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                    modifier = if (author.isBlank()) Modifier.clearAndSetSemantics { } else Modifier,
-                )
             }
         }
     }

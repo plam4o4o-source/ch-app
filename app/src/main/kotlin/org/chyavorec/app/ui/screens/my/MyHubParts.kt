@@ -226,8 +226,11 @@ private fun QuickActionCell(action: QuickAction, wide: Boolean, modifier: Modifi
             badge = {
                 val n = action.badge
                 if (n != null && n > 0) {
-                    Badge(containerColor = cs.primary, contentColor = cs.onPrimary) {
-                        Text(if (n > 99) "99+" else n.toString(), modifier = Modifier.clearAndSetSemantics { })
+                    // Значката не расте повече от плочката под нея — иначе ръбът на реда я реже.
+                    LimitFontScale(1.3f) {
+                        Badge(containerColor = cs.primary, contentColor = cs.onPrimary) {
+                            Text(if (n > 99) "99+" else n.toString(), modifier = Modifier.clearAndSetSemantics { })
+                        }
                     }
                 }
             },
