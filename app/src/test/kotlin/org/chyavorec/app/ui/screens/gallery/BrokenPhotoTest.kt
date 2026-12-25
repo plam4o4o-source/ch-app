@@ -15,10 +15,13 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import coil3.ImageLoader
 import coil3.SingletonImageLoader
+import coil3.Uri
 import coil3.annotation.DelicateCoilApi
 import coil3.annotation.ExperimentalCoilApi
+import coil3.fetch.Fetcher
 import coil3.network.ConnectivityChecker
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
+import kotlinx.coroutines.CompletableDeferred
 import okhttp3.OkHttpClient
 import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
@@ -35,7 +38,9 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
@@ -129,6 +134,48 @@ class BrokenPhotoTest {
         compose.onNodeWithContentDescription(retry).performClick()
         compose.waitUntil(10_000) { hasDescription(app.getString(R.string.photo_unavailable_named, "Снимка 4")) && requests.get() >= 1 }
     }
+
+    /**
+     * Заявката се проваля още докато плочката се измерва за първи път — преди ефектите ѝ. Плочката
+     * пак показва „Опитай отново“. Случва се и без този тест: ако грешката дойде, преди главната
+     * нишка да е спряла да я чака, корутината продължава направо, а не през опашката. А в тестовете
+     * на Compose Coil съобщава грешката от своята нишка (диспечерът им не е CoroutineDispatcher) —
+     * оттам беше случайният неуспех на [offlineThumbnailRetriesOnTap].
+     */
+    @Test fun failureDuringTheFirstLayoutStillShowsRetry() {
+        val calls = AtomicInteger()
+        useFetcher { calls.incrementAndGet(); throw IOException("без връзка") }
+        compose.setContent { ChitalishteTheme { PhotoTile("https://example.org/6.jpg", 110.dp, "Снимка 6", Modifier.size(110.dp)) } }
+        val retry = app.getString(R.string.action_retry)
+        compose.waitUntil(10_000) { hasDescription(retry) }
+        assertEquals(1, calls.get(), "една заявка — без излишен втори опит")
+        compose.onNodeWithContentDescription(retry).performClick()
+        compose.waitUntil(10_000) { hasDescription(retry) && calls.get() == 2 }
+    }
+
+    /** Грешката на стария опит идва точно когато връзката се върне — плочката опитва пак, не остава празна. */
+    @Test fun failureAtTheMomentOfReconnectStartsANewAttempt() {
+        val calls = AtomicInteger()
+        val gate = CompletableDeferred<Unit>()
+        useFetcher { calls.incrementAndGet(); gate.await(); throw IOException("без връзка") }
+        val reload = mutableIntStateOf(0)
+        compose.setContent {
+            ChitalishteTheme { PhotoTile("https://example.org/7.jpg", 110.dp, "Снимка 7", Modifier.size(110.dp), reload = reload.intValue) }
+        }
+        compose.waitUntil(10_000) { compose.waitForIdle(); calls.get() == 1 }
+        compose.runOnIdle { reload.intValue++; gate.complete(Unit) }
+        compose.waitUntil(10_000) { hasDescription(app.getString(R.string.action_retry)) && calls.get() == 2 }
+    }
+
+    /** Coil, който зарежда с [fetch] на самата нишка на заявката — моментът на грешката е точно определен. */
+    @OptIn(DelicateCoilApi::class)
+    private fun useFetcher(fetch: suspend () -> Nothing) = SingletonImageLoader.setUnsafe(
+        ImageLoader.Builder(app)
+            .components { add(Fetcher.Factory<Uri> { _, _, _ -> Fetcher { fetch() } }) }
+            .coroutineContext(EmptyCoroutineContext)
+            .diskCache { null }
+            .build(),
+    )
 
     @Test fun missingPhotoInTheViewerSaysSoWithoutRetry() {
         val photo = GalleryPhoto("2", "", server.url("/pictures/izlozhba/2-thumb.jpg").toString(), server.url("/pictures/izlozhba/2.jpg").toString(), "Изложба", "")
