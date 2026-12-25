@@ -301,7 +301,9 @@ class W32HomeScreenshotTest {
     @Config(qualifiers = "bg-w1280dp-h800dp-land-hdpi")
     @Test fun tabletLandscape() {
         launch()
-        waitFor("Предстоящи събития")
+        // Заглавието е там още докато събитията се зареждат (скелетът под него) — чака се самото събитие.
+        waitFor("Есенен събор")
+        shown("Предстоящи събития")
         shown("Добър ден")
         shown("Есенен събор", substring = true)
         shot("w32-home-tablet-landscape")
