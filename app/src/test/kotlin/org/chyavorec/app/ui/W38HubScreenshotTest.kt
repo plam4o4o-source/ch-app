@@ -6,11 +6,9 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
-import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
@@ -37,6 +35,7 @@ import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.data.local.AppSettings
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.ui.screens.my.HUB_CONTENT_TAG
 import org.chyavorec.app.ui.screens.my.MINI_CARD_TAG
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
@@ -156,9 +155,7 @@ class W38HubScreenshotTest {
     }
 
     /** Превъртаната колона на „Моето“ (на таблет и страничната лента се превърта). */
-    private fun content() = compose.onAllNodes(
-        SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange) and hasAnyDescendant(hasText("Известия", substring = true)),
-    ).onFirst()
+    private fun content() = compose.onNodeWithTag(HUB_CONTENT_TAG)
 
     /** Превърта съдържанието на „Моето“ с [dp] (отрицателно — нагоре). */
     private fun scrollBy(dp: Float) {

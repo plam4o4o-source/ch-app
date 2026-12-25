@@ -1,10 +1,7 @@
 package org.chyavorec.app.ui.screens.my
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,7 +38,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
@@ -60,16 +56,10 @@ import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.components.AppBottomSheet
-import org.chyavorec.app.ui.components.CrossStitchSpec
 import org.chyavorec.app.ui.components.LocalConfetti
-import org.chyavorec.app.ui.components.crossStitch
 import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.rememberExpandedSheetState
-import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.components.rememberToday
-import org.chyavorec.app.ui.components.stitchBurgundy
-import org.chyavorec.app.ui.theme.AppMotion
-import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.data.catalog.ReadingGoal
 import java.time.LocalDate
 
@@ -82,7 +72,7 @@ import java.time.LocalDate
 
 /**
  * Картата с целта за годината. Само за влязъл читател с известна история (и празна — нов
- * читател); иначе — нищо. Без цел — покана „Постави цел“; с цел — напредъкът като ред от бодове.
+ * читател); иначе — нищо. Без цел — покана „Постави цел“; с цел — напредъкът като вълниста лента.
  */
 @Composable
 fun ReadingGoalCard(modifier: Modifier = Modifier) {
@@ -124,7 +114,7 @@ internal fun ReadingGoalContent(
     today: LocalDate,
     onEdit: () -> Unit,
     modifier: Modifier = Modifier,
-    /** Колко от бодовете са избродирани (снимките: 1); `null` — бродират се при първото показване. */
+    /** Каква част от запълването на лентата е минала (снимките: 1); `null` — запълва се при първото показване. */
     stillProgress: Float? = null,
 ) {
     Surface(
@@ -207,7 +197,7 @@ private fun GoalProgress(view: ReadingGoal.View, today: LocalDate, stillProgress
         }
     }
     Spacer(Modifier.height(10.dp))
-    GoalStitches(view, Modifier.fillMaxWidth(), stillProgress)
+    GoalWave(view, Modifier.fillMaxWidth(), stillProgress)
     Spacer(Modifier.height(10.dp))
     val perMonth = ReadingGoal.perMonthNeeded(view, today)
     val line = when {
@@ -222,63 +212,19 @@ private fun GoalProgress(view: ReadingGoal.View, today: LocalDate, stillProgress
     }
 }
 
-/** Най-много бодове в реда; по-голяма цел — всеки бод е част от нея. */
-internal const val GOAL_MAX_STITCHES = 24
-
-/** Колко бода има редът за [goal] и колко от тях са избродирани при [view]. */
-internal fun goalStitches(view: ReadingGoal.View): Pair<Int, Int> {
-    val goal = view.goal ?: return 0 to 0
-    val cells = goal.coerceAtMost(GOAL_MAX_STITCHES)
-    val filled = if (view.reached) cells else (view.fraction * cells).toInt().coerceIn(0, cells)
-    return cells to filled
-}
-
 /**
- * Напредъкът като ред от кръстати бодове: по бод на книга (до [GOAL_MAX_STITCHES]), избродираните —
- * в злато и бордо през един, оставащите — бледи. При първото показване се бродират един след друг
- * (при намалено движение — направо готови). За TalkBack — лента на напредъка.
+ * Напредъкът към целта — вълнистата лента на Material 3 ([WaveProgress]); постигнатата цел е пълна.
+ * При първото показване се запълва (при намалено движение — направо готова). За TalkBack — лента на
+ * напредъка в книги; числата са и с думи над нея.
  */
 @Composable
-private fun GoalStitches(view: ReadingGoal.View, modifier: Modifier, stillProgress: Float?) {
-    val (cells, filled) = goalStitches(view)
-    if (cells == 0) return
-    val reduced = rememberReducedMotion()
-    var played by rememberSaveable { mutableStateOf(false) }
-    val progress = remember { Animatable(if (reduced || played || stillProgress != null) 1f else 0f) }
-    LaunchedEffect(Unit) {
-        if (progress.value < 1f) progress.animateTo(1f, tween(AppMotion.StitchMs, easing = LinearOutSlowInEasing))
-        played = true
-    }
-    val gold = LocalExtendedColors.current.gold
-    val burgundy = stitchBurgundy()
-    val empty = MaterialTheme.colorScheme.outlineVariant
-    Canvas(
-        modifier.height(18.dp).semantics {
-            progressBarRangeInfo = ProgressBarRangeInfo(view.done.toFloat().coerceAtMost((view.goal ?: 1).toFloat()), 0f..(view.goal ?: 1).toFloat())
+private fun GoalWave(view: ReadingGoal.View, modifier: Modifier, stillProgress: Float?) {
+    val goal = (view.goal ?: return).toFloat()
+    Box(
+        modifier.clearAndSetSemantics {
+            progressBarRangeInfo = ProgressBarRangeInfo(view.done.toFloat().coerceAtMost(goal), 0f..goal)
         },
-    ) {
-        // Между бодовете остава въздух и при 24 бода на тесен екран.
-        val cell = minOf(size.width / cells * 0.78f, size.height)
-        val gap = (size.width - cell * cells) / cells
-        val inset = cell * CrossStitchSpec.INSET
-        val top = (size.height - cell) / 2f
-        val p = stillProgress ?: progress.value
-        for (i in 0 until cells) {
-            val left = i * (cell + gap) + gap / 2f
-            val l = left + inset
-            val t = top + inset
-            val r = left + cell - inset
-            val b = top + cell - inset
-            if (i < filled) {
-                // Бодовете се бродират един след друг: първо „/“, после „\“.
-                val f = (p * filled - i).coerceIn(0f, 1f)
-                crossStitch(l, t, r, b, empty, cell, alpha = 0.45f)
-                if (f > 0f) crossStitch(l, t, r, b, if (i % 2 == 0) burgundy else gold, cell, first = (f * 2f).coerceAtMost(1f), second = (f * 2f - 1f).coerceAtLeast(0f))
-            } else {
-                drawCircle(empty, radius = cell * 0.09f, center = Offset((l + r) / 2f, (t + b) / 2f))
-            }
-        }
-    }
+    ) { WaveProgress(view.fraction, MaterialTheme.colorScheme.primary, still = stillProgress) }
 }
 
 /** Листът за избор на целта: готовите избори, „по-малко/повече“, запис и премахване. */

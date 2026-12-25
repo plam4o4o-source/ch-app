@@ -21,6 +21,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -36,7 +38,6 @@ import org.chyavorec.app.ui.screens.my.NextBookForYouContent
 import org.chyavorec.app.ui.screens.my.ReaderBadgesContent
 import org.chyavorec.app.ui.screens.my.ReadingGoalContent
 import org.chyavorec.app.ui.screens.my.ReadingGoalSheetContent
-import org.chyavorec.app.ui.screens.my.goalStitches
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.app.ui.theme.ThemePalette
@@ -145,12 +146,12 @@ class W35GoalsScreenshotTest {
         }
     }
 
-    /** Бодовете в средата на бродирането (кадър от анимацията). */
+    /** Лентата в средата на запълването (кадър от анимацията). */
     @Test fun goalStitching() {
         compose.setContent {
             Themed(looks[0], Modifier.fillMaxSize()) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Caption("Бродиране: 30 % и 70 %")
+                    Caption("Запълване: 30 % и 70 %")
                     ReadingGoalContent(ReadingGoal.view(mapOf(2026 to 12), 8, june), june, onEdit = {}, stillProgress = 0.3f)
                     ReadingGoalContent(ReadingGoal.view(mapOf(2026 to 12), 8, june), june, onEdit = {}, stillProgress = 0.7f)
                 }
@@ -189,12 +190,19 @@ class W35GoalsScreenshotTest {
         compose.onNodeWithText("Премахни целта").assertDoesNotExist()
     }
 
-    @Test fun stitchesPerBook() {
-        assertEquals(12 to 5, goalStitches(ReadingGoal.View(2026, 12, 5)))
-        // По-голяма цел — до 24 бода, всеки е част от нея.
-        assertEquals(24 to 12, goalStitches(ReadingGoal.View(2026, 52, 26)))
-        assertEquals(24 to 24, goalStitches(ReadingGoal.View(2026, 52, 60)))
-        assertEquals(0 to 0, goalStitches(ReadingGoal.View(2026, null, 3)))
+    /** Лентата казва напредъка в книги (не в проценти); надмината цел — пълна, без цел — няма лента. */
+    @Test fun progressIsCountedInBooks() {
+        compose.setContent {
+            Themed(looks[0], Modifier.fillMaxSize()) {
+                Column {
+                    listOf(ReadingGoal.View(2026, 12, 5), ReadingGoal.View(2026, 52, 26), ReadingGoal.View(2026, 52, 60), ReadingGoal.View(2026, null, 3))
+                        .forEach { ReadingGoalContent(it, june, onEdit = {}) }
+                }
+            }
+        }
+        val bars = compose.onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.ProgressBarRangeInfo)).fetchSemanticsNodes()
+            .map { it.config[SemanticsProperties.ProgressBarRangeInfo] }.map { it.current to it.range }
+        assertEquals(listOf(5f to 0f..12f, 26f to 0f..52f, 52f to 0f..52f), bars)
     }
 
     // ───────────── значките ─────────────

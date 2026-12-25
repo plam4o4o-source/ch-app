@@ -25,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -93,8 +94,12 @@ internal fun ReaderBadgesContent(badges: List<ReaderBadges.Badge>, modifier: Mod
                 modifier = Modifier.padding(horizontal = 16.dp).semantics { heading() },
             )
             Spacer(Modifier.height(8.dp))
-            Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
-                badges.forEach { b -> BadgeItem(b, onClick = { open = b.kind }, modifier = Modifier.weight(1f)) }
+            // При много едър шрифт — по две на ред: в четири колони думите се пренасят по букви.
+            val perRow = if (LocalDensity.current.fontScale >= STACKED_FONT_SCALE) 2 else badges.size.coerceAtLeast(1)
+            badges.chunked(perRow).forEach { row ->
+                Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                    row.forEach { b -> BadgeItem(b, onClick = { open = b.kind }, modifier = Modifier.weight(1f)) }
+                }
             }
         }
     }

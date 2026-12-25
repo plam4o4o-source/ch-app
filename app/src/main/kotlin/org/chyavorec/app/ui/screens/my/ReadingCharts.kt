@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Row
@@ -188,11 +189,15 @@ fun ReadingStatsCard(stats: ReadingStats.Summary, onOpenHistory: () -> Unit, mod
                 Spacer(Modifier.height(14.dp))
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             }
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 4.dp)) {
+            // При едър шрифт „Цялата история“ минава на свой ред (иначе заглавието се пренася по букви).
+            FlowRow(
+                Modifier.fillMaxWidth().padding(top = 4.dp),
+                horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     stringResource(R.string.reading_months_label),
                     style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.padding(end = 12.dp),
                 )
                 TextButton(onClick = onOpenHistory) { Text(stringResource(R.string.reading_open_history)) }
             }
@@ -522,38 +527,62 @@ private fun StatRow(stats: ReadingStats.Summary) {
     val reveal = rememberReveal(ReadingRevealSession.numbers, ReadingReveal.numbersMs(count))
     val stagger = ReadingReveal.NUMBER_STAGGER_MS.toFloat() / ReadingReveal.numbersMs(count)
     val numberStyle = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold)
-    // Еднаква височина на колоните (по най-високата) — чертите между тях са от горе до долу.
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).revealWhenVisible(reveal)) {
-        // Първата колона — подравнена с текста под нея (без отстъп отляво).
-        StatColumn(pluralStringResource(R.plurals.reading_stat_books, stats.thisYear), Modifier.weight(1f), first = true) {
+    // Първата колона — подравнена с текста под нея (без отстъп отляво).
+    val books: @Composable (Modifier) -> Unit = { m ->
+        StatColumn(pluralStringResource(R.plurals.reading_stat_books, stats.thisYear), m, first = true) {
             CountingText(stats.thisYear, { ReadingReveal.staggered(reveal.progress(), 0, count, stagger) }, numberStyle) { it.toString() }
         }
-        if (author != null) {
-            StatDivider()
-            StatColumn(stringResource(R.string.reading_favourite_author), Modifier.weight(1.2f)) {
+    }
+    val favourite: (@Composable (Modifier, Boolean) -> Unit)? = author?.let { name ->
+        { m, first ->
+            StatColumn(stringResource(R.string.reading_favourite_author), m, first) {
                 // Името — също в Cormorant, по-дребно; до два реда. На един ред — колкото реда
                 // на числата, та думите под трите стойности да са на една линия.
                 val numberLine = with(LocalDensity.current) { numberStyle.lineHeight.toDp() }
                 Box(Modifier.heightIn(min = numberLine), contentAlignment = Alignment.CenterStart) {
                     Text(
-                        author,
+                        name,
                         style = MaterialTheme.typography.titleLarge.copy(fontSize = 20.sp, lineHeight = 23.sp),
                         maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
         }
-        StatDivider()
-        StatColumn(pluralStringResource(R.plurals.reading_stat_months, stats.longestStreak), Modifier.weight(1f)) {
+    }
+    val months: @Composable (Modifier, Boolean) -> Unit = { m, first ->
+        StatColumn(pluralStringResource(R.plurals.reading_stat_months, stats.longestStreak), m, first) {
             CountingText(stats.longestStreak, { ReadingReveal.staggered(reveal.progress(), 1, count, stagger) }, numberStyle) { it.toString() }
         }
     }
+    // При много едър шрифт — едно под друго: в три тесни колони думите се пренасят по букви.
+    if (LocalDensity.current.fontScale >= STACKED_FONT_SCALE) {
+        Column(Modifier.fillMaxWidth().revealWhenVisible(reveal), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            books(Modifier.fillMaxWidth())
+            favourite?.invoke(Modifier.fillMaxWidth(), true)
+            months(Modifier.fillMaxWidth(), true)
+        }
+        return
+    }
+    // Еднаква височина на колоните (по най-високата) — чертите между тях са от горе до долу.
+    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min).revealWhenVisible(reveal)) {
+        books(Modifier.weight(1f))
+        if (favourite != null) {
+            StatDivider()
+            favourite(Modifier.weight(1.2f), false)
+        }
+        StatDivider()
+        months(Modifier.weight(1f), false)
+    }
 }
+
+/** От този мащаб на шрифта числата и значките не се събират в един ред. */
+internal const val STACKED_FONT_SCALE = 1.7f
 
 /** Колона от реда с числата: стойността отгоре, думите под нея; за четеца — заедно. */
 @Composable
 private fun StatColumn(label: String, modifier: Modifier = Modifier, first: Boolean = false, value: @Composable () -> Unit) {
     Column(
+        // (Едно под друго височината е неограничена — fillMaxHeight не прави нищо.)
         modifier.fillMaxHeight().padding(start = if (first) 0.dp else 10.dp, end = 8.dp).semantics(mergeDescendants = true) {},
     ) {
         value()

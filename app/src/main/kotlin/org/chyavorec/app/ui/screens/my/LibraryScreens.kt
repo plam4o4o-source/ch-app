@@ -333,8 +333,8 @@ internal fun renewSnackbarAnimation(pending: Boolean): LottieSpec = if (pending)
 
 /**
  * Една заета книга: корицата, заглавието и колко остава (с думи и с голямо число вдясно), под
- * тях — „шевът на срока“ (бод на ден, изминалите — запълнени, [DueStitchRow]) и датите на двата
- * му края, отдолу — „Удължи срока“ и колко пъти е удължавана. Цветът никога не е единственият
+ * тях — вълнистата лента на срока (изминалите дни — запълнени, [DueWave]) и датите на двата
+ * ѝ края, отдолу — „Удължи срока“ и колко пъти е удължавана. Цветът никога не е единственият
  * знак: числото, чипът и датите казват същото с думи. [serverRenews] — дали сървърът изобщо
  * приема удължаване; ако тази книга не може да се удължи, картата казва защо, вместо просто да
  * няма бутон. [onOpen] (`null` — книгата я няма в каталога) отваря страницата на книгата.
@@ -376,7 +376,7 @@ internal fun LoanCard(
         // Току-що удължено: срокът е „нов лист“ от календара (само докато е същият срок).
         val renewed = leaf?.takeIf { !overdue && it.newDue == loan.dueOn }
         val flip = if (renewed != null) rememberLeafFlip(renewed, onLeafPlayed) else null
-        // Чипът, числото и шевът показват стария срок до средата на обръщането — сменят се заедно с листа.
+        // Чипът, числото и лентата показват стария срок до средата на обръщането — сменят се заедно с листа.
         val shownDue = if (renewed != null && flip?.turned == false) LoanDueCalculator.parse(renewed.oldDue) ?: due else due
         val shownStatus = shownDue?.let { calc.status(it, today) }
         val shownDays = shownDue?.let { calc.daysLeft(it, today) }
@@ -410,12 +410,12 @@ internal fun LoanCard(
                     DueDaysNumeral(shownDays, dueNumeralColor(shownStatus))
                 }
             }
-            // Шевът на срока — по един бод на ден от заемането до срока (без дата на заемане — няма).
+            // Вълнистата лента на срока — от заемането до срока (без дата на заемане — няма).
             val borrowed = LoanDueCalculator.parse(loan.borrowedOn)
             if (shownStatus != null && shownDue != null && borrowed != null && !shownDue.isBefore(borrowed)) {
-                DueStitchRow(borrowed, shownDue, today, dueColor(shownStatus), Modifier.padding(top = 12.dp))
+                DueWave(borrowed, shownDue, today, dueColor(shownStatus), Modifier.padding(top = 12.dp))
             }
-            // Двата края на шева: кога е взета и срокът (просрочен — в цвета за грешка).
+            // Двата края на лентата: кога е взета и срокът (просрочен — в цвета за грешка).
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = 4.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,

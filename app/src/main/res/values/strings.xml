@@ -508,6 +508,12 @@
     <string name="hub38_tap_for_qr">Докосни за QR кода</string>
     <string name="hub38_valid">Валидна</string>
     <string name="hub38_valid_until">Валидна до %1$s</string>
+    <string name="hub42_all_count">Всички (%1$d)</string>
+    <string name="hub42_next_book">Следваща книга</string>
+    <string name="hub42_previous_book">Предишна книга</string>
+    <string name="hub42_tab_profile">Профил</string>
+    <string name="hub42_tab_reading">Четене</string>
+    <string name="hub42_tab_today">Днес</string>
     <string name="hub_pane_hint">Избери раздел вляво — той ще се отвори тук.</string>
     <string name="hub_pane_hint_my">Избери раздел вляво — картата и книгите ти ще се отворят тук.</string>
     <string name="ics_copy_link">Копирай връзката</string>

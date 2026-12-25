@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -660,10 +661,15 @@ fun YearStoryCard(summary: ReadingYear.Summary, prominent: Boolean, onOpen: () -
                     Spacer(Modifier.height(14.dp))
                     ShevitsaStrip(ShevitsaMotif.ROSETTE, Brand.Gold.copy(alpha = 0.7f), Modifier.fillMaxWidth().height(8.dp))
                     Spacer(Modifier.height(14.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+                    // При едър шрифт бутонът минава под броя (иначе „6 книги“ се пренася по букви).
+                    FlowRow(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween, verticalArrangement = Arrangement.spacedBy(10.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
+                    ) {
                         Text(
                             pluralStringResource(R.plurals.history_year_count, summary.books, summary.books),
-                            style = sans(14.sp, Brand.Parchment, FontWeight.SemiBold), modifier = Modifier.weight(1f),
+                            style = sans(14.sp, Brand.Parchment, FontWeight.SemiBold), modifier = Modifier.padding(end = 12.dp),
                         )
                         Surface(shape = RoundedCornerShape(50), color = Brand.Gold, contentColor = Brand.Ink) {
                             Row(Modifier.heightIn(min = 40.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
