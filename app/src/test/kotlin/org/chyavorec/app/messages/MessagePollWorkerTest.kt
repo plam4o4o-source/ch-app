@@ -203,7 +203,7 @@ class MessagePollWorkerTest {
         nm.cancelAll()
     }
 
-    @Test fun newArticleIsAnnouncedWithinTwoHoursOnce() = runBlocking<Unit> {
+    @Test fun newArticleIsAnnouncedWithinAnHourOnce() = runBlocking<Unit> {
         val old = "old-$id"
         val fresh = "new-$id"
         onlyNews(old)
@@ -212,20 +212,21 @@ class MessagePollWorkerTest {
             assertTrue(news().isEmpty())
             assertEquals(now, app.container.settings.lastSyncStep(NewsCheck.STEP))
             assertEquals(NewsPollPolicy.INTERVAL_MILLIS, next()!!.initialDelayMillis)
-            // Публикувана е новина: час по-късно още не се пита, на втория час — известие.
+            // Публикувана е новина: половин час по-късно още не се пита, на първия час — известие.
             backend.json("/data/news.json", "[${article(fresh)},${article(old)}]")
-            clock.advanceSeconds(60 * 60)
+            clock.advanceSeconds(30 * 60)
             run()
             assertEquals(1, backend.count("/data/news.json"))
             assertTrue(news().isEmpty())
-            clock.advanceSeconds(60 * 60)
+            clock.advanceSeconds(30 * 60)
             run()
             assertEquals(2, backend.count("/data/news.json"))
             assertEquals(Channel.NEWS.id, news().single().notification.channelId)
             // Не се повтаря.
             nm.cancelAll()
-            clock.advanceSeconds(2 * 60 * 60)
+            clock.advanceSeconds(60 * 60)
             run()
+            assertEquals(3, backend.count("/data/news.json"))
             assertTrue(news().isEmpty())
             // Съобщенията са изключени — файлът им не е искан.
             assertEquals(0, backend.count("/data/app-messages.json"))

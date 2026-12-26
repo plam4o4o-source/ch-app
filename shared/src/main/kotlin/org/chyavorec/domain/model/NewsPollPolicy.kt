@@ -13,7 +13,7 @@ import java.time.ZoneId
  *   остава само рядката (на ~12 ч.) от общата фонова задача.
  */
 object NewsPollPolicy {
-    const val INTERVAL_MILLIS = 2 * MessagePollPolicy.BASE_MILLIS
+    const val INTERVAL_MILLIS = MessagePollPolicy.BASE_MILLIS
 
     /** Дали е време за проверка. Без предишна или с върнат назад часовник — да. */
     fun isDue(nowMillis: Long, lastPollMillis: Long): Boolean =

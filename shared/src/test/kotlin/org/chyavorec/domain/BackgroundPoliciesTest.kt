@@ -132,14 +132,14 @@ class BackgroundPoliciesTest {
     private fun newsDelay(now: Long, last: Long, enabled: Boolean = true, open: Long = now, min: Long = 0, zone: ZoneId = sofia) =
         NewsPollPolicy.nextRunDelay(enabled, now, open, last, zone, min)
 
-    @Test fun newsAreCheckedEveryTwoHoursByDay() {
+    @Test fun newsAreCheckedEveryHourByDay() {
         val now = at("2026-12-25T10:00:00Z") // 12:00 в София
         assertEquals(0L, newsDelay(now, 0L))
-        assertEquals(2 * BASE_MILLIS, newsDelay(now, now))
-        assertEquals(BASE_MILLIS, newsDelay(now, now - BASE_MILLIS))
-        assertEquals(0L, newsDelay(now, now - 3 * BASE_MILLIS))
-        assertTrue(NewsPollPolicy.isDue(now, now - 2 * BASE_MILLIS))
-        assertFalse(NewsPollPolicy.isDue(now, now - BASE_MILLIS))
+        assertEquals(BASE_MILLIS, newsDelay(now, now))
+        assertEquals(BASE_MILLIS / 2, newsDelay(now, now - BASE_MILLIS / 2))
+        assertEquals(0L, newsDelay(now, now - 2 * BASE_MILLIS))
+        assertTrue(NewsPollPolicy.isDue(now, now - BASE_MILLIS))
+        assertFalse(NewsPollPolicy.isDue(now, now - BASE_MILLIS / 2))
         // След неуспех — след час, не веднага; изключено или „заспало“ — без задача.
         assertEquals(BASE_MILLIS, newsDelay(now, 0L, min = BASE_MILLIS))
         assertNull(newsDelay(now, 0L, enabled = false))
@@ -147,7 +147,7 @@ class BackgroundPoliciesTest {
     }
 
     @Test fun newsWaitForTheMorningInQuietHours() {
-        // 20:30 в София + 2 ч. = 22:30 → 8:00 на другия ден.
+        // 20:30 в София + 1 ч. = 21:30 → 8:00 на другия ден.
         val evening = at("2026-12-25T18:30:00Z")
         assertEquals(at("2026-12-26T06:00:00Z") - evening, newsDelay(evening, evening))
         // 02:00 през нощта, дължима → 8:00 същия ден.

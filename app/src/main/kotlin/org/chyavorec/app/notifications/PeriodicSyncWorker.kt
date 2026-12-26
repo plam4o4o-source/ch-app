@@ -38,7 +38,7 @@ import java.util.concurrent.TimeUnit
  *   за съобщения са включени и разрешени; тези от сайта — само ако приложението е
  *   отваряно през последните 14 дни ([MessagePollPolicy.isDormant]);
  * - нова новина → известие ([NewsCheck]) — на 12 часа, само ако честата проверка ([org.chyavorec.app.messages.MessagePollWorker],
- *   на ~2 ч.) не е питала междувременно, и не в тихите часове; ако е включено и известията са разрешени;
+ *   на ~1 ч.) не е питала междувременно, и не в тихите часове; ако е включено и известията са разрешени;
  * - заемания → известие за просрочие и за отговора на заявка за удължаване — на 12 часа, ако е включено и разрешено,
  *   или ако има уиджет (той показва броя книги за връщане, а „Моята карта“ — най-близкия срок); напомнянията за
  *   наближаващ срок са локални ([LoanReminderScheduler]) и не зависят от мрежата;
@@ -77,7 +77,7 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
             step("sync.messages") { MessageWorker.refreshAndNotify(applicationContext, c, force = false, includeSite = !dormant) }
         }
 
-        // Новините — на ~2 ч. през деня от MessagePollWorker; тук само ако той не е питал (приложението „спи“).
+        // Новините — на ~1 ч. през деня от MessagePollWorker; тук само ако той не е питал (приложението „спи“).
         if (settings.notifyNews && canNotify && NewsPollPolicy.isAllowed(now, ZoneId.systemDefault())) {
             step("sync.news") { NewsCheck.run(applicationContext, c) { at, last -> last > at || at - last >= SYNC_INTERVAL_MS } }
         }
