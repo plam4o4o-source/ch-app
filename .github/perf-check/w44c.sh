@@ -6,7 +6,7 @@
 # idle / motion verdict depends on it (screenshots and gfxinfo only, ≥ 5 s after the last dump), screenshots for motion.
 # The catalogue (katalog.json) is a public read-only GET; the slow network is the emulator's own (adb emu network speed/delay).
 # Uses the functions of w42c.sh (meas42, prep42, member42, su_*, catview42, idle5 …).
-W44C_PARTS=" v4a_26 v4a_36x v4b_26 v4b_36x v4c_26 v4c_36x p4s_28 p4s_36x p4m_28 p4m_36x p4k_28 p4k_36x p4f_28 p4f_36x "
+W44C_PARTS=" v4d_26 v4d_36x v4a_26 v4a_36x v4b_26 v4b_36x v4c_26 v4c_36x p4s_28 p4s_36x p4m_28 p4m_36x p4k_28 p4k_36x p4f_28 p4f_36x "
 W20_PARTS="$W20_PARTS $W44C_PARTS"
 W44P=$H_/w44p.py
 CATKEYS44="catalog:katalog.json catalog:fetchedAt catalog:meta catalog:home:2"
@@ -21,26 +21,26 @@ catclear44() {  # only the catalogue cache (the index database and the cached ka
   log "  catalogue cache cleared (index db + $n cache keys); left: $(a "ls /data/data/$PKG/databases/ 2>/dev/null | tr '\n' ' '" | tr -d '\r' | cut -c1-120)"
 }
 burst44() {  # $1 — label, $2 — seconds: screenshots as fast as adb allows, named by ms since the start → $OUT/b44/$1/
-  local t0 t d=$OUT/b44/$1 i=0
-  mkdir -p $d; a "rm -rf /sdcard/b44; mkdir -p /sdcard/b44" >/dev/null 2>&1; t0=$(now_ms)
+  local t0 t d=$OUT/b44/$1-$VER i=0
+  rm -rf $d; mkdir -p $d; a "rm -rf /sdcard/b44; mkdir -p /sdcard/b44" >/dev/null 2>&1; t0=$(now_ms)
   while [ $(( $(now_ms) - t0 )) -lt $(( $2 * 1000 )) ]; do t=$(( $(now_ms) - t0 )); a screencap -p /sdcard/b44/$t.png >/dev/null 2>&1; i=$((i + 1)); done
   timeout 120 adb pull /sdcard/b44/. $d/ >/dev/null 2>&1
   BURSTN=$i
 }
 bookline44() {  # $1 — label: the book timeline of a burst; the frame with the most book → shots/w44/$2.png
   local r best
-  r=$(python3 $W44P book $OUT/b44/$1 ${BOOKMIN:-0} 2>&1); echo "$r" > $OUT/b44/$1.txt
+  r=$(python3 $W44P book $OUT/b44/$1-$VER ${BOOKMIN:-0} 2>&1); echo "$r" > $OUT/b44/$1-$VER.txt
   BOOKSUM=$(echo "$r" | grep '^BOOK' | head -1); best=$(echo "$r" | grep '^BEST' | awk '{print $2}')
   log "  burst $1 ($BURSTN frames): $BOOKSUM"
   echo "$r" | grep -E '^  t=' | head -40 | tr '\n' ' ' | cut -c1-900 | sed 's/^/    /' >> $SUM
-  [ -n "${2:-}" ] && [ -n "$best" ] && { mkdir -p $OUT/shots/w44; cp $OUT/b44/$1/$best $OUT/shots/w44/$2.png; }
-  mkdir -p $OUT/shots/w44/b44-$1; ls $OUT/b44/$1 | awk 'NR % 3 == 1' | head -12 | while read f; do cp $OUT/b44/$1/$f $OUT/shots/w44/b44-$1/; done
+  [ -n "${2:-}" ] && [ -n "$best" ] && { mkdir -p $OUT/shots/w44; cp $OUT/b44/$1-$VER/$best $OUT/shots/w44/$2.png; }
+  mkdir -p $OUT/shots/w44/b44-$1-$VER; ls $OUT/b44/$1-$VER | sort -n | awk 'NR % 2 == 1' | head -16 | while read f; do cp $OUT/b44/$1-$VER/$f $OUT/shots/w44/b44-$1-$VER/; done
 }
 scap44() { mkdir -p $OUT/shots/w44; a screencap -p /sdcard/s44.png; timeout 30 adb pull /sdcard/s44.png $OUT/shots/w44/$1.png >/dev/null 2>&1; }
 both44() {  # $1 — new | base: prep (alone) with the demo reader AND member asserted (a second member attempt if needed)
   prep42 $1
   if [ "${M42_OK:-0}" != 1 ]; then
-    if [ $1 = new ]; then member42 || true; else DEVSTAMP_PKG=$PKG MEMBER_REF=apk-rel-ref.txt member_in37 >/dev/null 2>&1 || true; fi
+    VER=new member42 || true; VER=$1  # 1.2.63 has the „Профил“ tab too (since 1.2.62): the same way for both builds
     hub38; case "$(python3 $W37 seg $OUT/ui.xml 2>/dev/null)" in none*|'') M42_OK=0;; *) M42_OK=1;; esac
   fi
   log "SIGNED-IN $1: demo reader $([ "${R42_OK:-0}" = 1 ] && echo yes || echo NO), demo member $([ "${M42_OK:-0}" = 1 ] && echo yes || echo NO) $([ "${R42_OK:-0}${M42_OK:-0}" = 11 ] && echo '— both confirmed' || echo '— HARNESS: not both; rows of this build are marked')"
@@ -90,12 +90,12 @@ part_v4b() {
   p42_common || { w30_end; return; }
   sec "B. 1.2.63 with the demo reader, member and „Искам да прочета“ → adb install -r the candidate (data kept) → starts, same state"
   both44 base; want42
-  hub38; s0=$(python3 $W37 seg $OUT/ui.xml 2>/dev/null); su_tabs >/dev/null 2>&1 && { a input tap $T_READ; sleep 3; dump; }; w0=$(grep -oE 'text="Всички \([0-9]+\)"|Искам да прочета[^"]{0,30}' $OUT/ui.xml | head -2 | tr '\n' ' ')
+  hub38; s0=$(python3 $W37 seg $OUT/ui.xml 2>/dev/null); su_tabs >/dev/null 2>&1 && { a input tap $T_READ; sleep 3; dump; }; w0=$(grep -oE '(text|content-desc)="[^"]*Всички \([0-9]+\)[^"]*"' $OUT/ui.xml | head -1)
   log "BEFORE (1.2.63): wallet [$s0]; reader $(has 'Тихомир Демо' && echo yes || echo no); want-to-read [$w0]"; scap44 update-before
   v42 new; mark w44-update
   log "UPDATE: $(timeout 240 adb install -r $APK42 2>&1 | tail -1); $(a dumpsys package $PKG | tr -d '\r' | grep -m1 versionName | tr -s ' ')"
   launch >/dev/null; sleep 8; dismiss >/dev/null; ready >/dev/null; hub38; s1=$(python3 $W37 seg $OUT/ui.xml 2>/dev/null)
-  su_tabs >/dev/null 2>&1 && { a input tap $T_READ; sleep 3; dump; }; w1=$(grep -oE 'text="Всички \([0-9]+\)"|Искам да прочета[^"]{0,30}' $OUT/ui.xml | head -2 | tr '\n' ' ')
+  su_tabs >/dev/null 2>&1 && { a input tap $T_READ; sleep 3; dump; }; w1=$(grep -oE '(text|content-desc)="[^"]*Всички \([0-9]+\)[^"]*"' $OUT/ui.xml | head -1)
   log "AFTER (1.2.64): wallet [$s1]; reader $(has 'Тихомир Демо' && echo yes || echo no); want-to-read [$w1]; in front $(fg | cut -c1-60)"; scap44 update-after
   log "CHECK B update keeps the data and starts: $([ -n "$s1" ] && [ "$s0" = "$s1" ] && [ "$w0" = "$w1" ] && infront42 && echo PASS || echo 'FAIL? (compare BEFORE/AFTER)')"
   sec "B2. The catalogue after the update (data cached): no large book expected"
@@ -135,12 +135,13 @@ part_v4c() {
     d=$OUT/b44/year; mkdir -p $d; for q in 400 1400 3000; do sleep 0.6; a screencap -p /sdcard/y.png; timeout 20 adb pull /sdcard/y.png $d/$q.png >/dev/null 2>&1; done
     cp $d/3000.png $OUT/shots/w44/owner-year-first-slide.png
     s1=$(python3 $W44P strip $d/400.png $d/3000.png 0.2 0.7 2>&1); log "  year first slide: 0.4 s → 3 s the middle changed by $s1 (the book plays)"
-    idle5 year-first-slide-after-3s
+    idle5 year-first-slide-after-3s; log "  (the story auto-advances every 5.5 s with a progress bar — YearStory SLIDE_MS; frames while it plays are by design)"
     a screencap -p /sdcard/y.png; timeout 20 adb pull /sdcard/y.png $d/s1.png >/dev/null 2>&1
     a input tap $((W*88/100)) $((H/2)); sleep 2.5; a screencap -p /sdcard/y.png; timeout 20 adb pull /sdcard/y.png $d/s2.png >/dev/null 2>&1
     a input tap $((W*88/100)) $((H/2)); sleep 2.5; a screencap -p /sdcard/y.png; timeout 20 adb pull /sdcard/y.png $d/s3.png >/dev/null 2>&1
     cp $d/s2.png $OUT/shots/w44/year-slide-2.png; cp $d/s3.png $OUT/shots/w44/year-slide-3.png
     s1=$(python3 $W44P strip $d/s1.png $d/s2.png 0.15 0.85 2>&1); s2=$(python3 $W44P strip $d/s2.png $d/s3.png 0.15 0.85 2>&1)
+    sleep 50; a screencap -p /sdcard/y.png; timeout 20 adb pull /sdcard/y.png $d/end.png >/dev/null 2>&1; cp $d/end.png $OUT/shots/w44/year-after-50s.png; idle5 year-after-the-last-slide
     back 2; dump; b=$(has 'Тихомир Демо' && echo 'back on „Моето“' || echo "after Back: $(texts 4 | cut -c1-100)")
     log "CHECK C4 year: slide 1→2 changed by $s1, 2→3 by $s2; Back: $b → $(awk -v a="$s1" -v c="$s2" 'BEGIN{ if (a+0 > 5 && c+0 > 5) print "slides advance"; else print "slides did NOT change?" }'); $(echo "$b" | grep -q 'back on' && echo 'Back PASS' || echo 'Back FAIL?')"
   else log "CHECK C4 year: NOT RUN — no entry"; fi
@@ -177,7 +178,7 @@ part_v4c() {
     if bring_any '=Удължи срока' 12 || bring_any 'Удължи срока на' 4; then
       a input tap $P_FOUND; sleep 1; dump; q=$(xy text '=Удължи' --last); has 'Удължаване на|За всяка книга' && [ -n "$q" ] && { a input tap $q; sleep 1; }
       d=$OUT/b44/renew; mkdir -p $d; for q in 1 2 3 4; do a screencap -p /sdcard/r.png; timeout 20 adb pull /sdcard/r.png $d/$q.png >/dev/null 2>&1; done
-      idle5 loans-after-renewal; scap44 renew-after; dump
+      idle5 loans-after-renewal; scap44 renew-after; sleep 6; idle5 loans-12s-after-renewal; dump
       log "CHECK C7 renew: chip $(has 'Заявено удължаване' && echo '„Заявено удължаване · чака библиотеката“ shown' || echo NOT shown); idle after: $IDLEF frames in 5 s → $([ "$IDLEF" = 0 ] && has 'Заявено удължаване' && echo PASS || echo 'see the shots')"
     else log "CHECK C7 renew: NOT RUN — no „Удължи срока“ on „Моите книги“: $(texts 10 | cut -c1-200)"; fi
   else log "CHECK C7 renew: NOT RUN — „Моите книги“ not reached"; fi
@@ -215,18 +216,32 @@ rounds44() {  # $1 — round function: each build alone, both sign-ins asserted,
 }
 part_p4m() { p42_common || { w30_end; return; }; rounds44 r44m; w30_end; }
 part_p4k() { p42_common || { w30_end; return; }; rounds44 r44k; w30_end; }
+gcmem44() {  # $1 — label: a forced GC (root: SIGUSR1 to the app = ART GC; then trim RUNNING_CRITICAL, 5 s), then meminfo at Начало
+  local pid j n t
+  front42 >/dev/null; ready >/dev/null; tab home >/dev/null; sleep 3; pid=$(pidof_app)
+  a "kill -10 $pid" >/dev/null 2>&1; sleep 1; a am send-trim-memory $PKG RUNNING_CRITICAL >/dev/null 2>&1; sleep 5; a "kill -10 $pid" >/dev/null 2>&1; sleep 2
+  a dumpsys meminfo $PKG > $OUT/mem-$1.txt 2>/dev/null
+  j=$(grep -m1 -E '^ *Java Heap:' $OUT/mem-$1.txt | grep -oE '[0-9]+' | head -1); n=$(grep -m1 -E '^ *Native Heap:' $OUT/mem-$1.txt | grep -oE '[0-9]+' | head -1); t=$(grep -m1 -E 'TOTAL PSS:|^ *TOTAL:' $OUT/mem-$1.txt | grep -oE '[0-9]+' | head -1)
+  log "MEMGC $1 [$VER pid $pid]: Java heap ${j:-?} KB, native ${n:-?} KB, total PSS ${t:-?} KB (after GC + trim)"
+  GCJ=${j:-0}
+}
+route44() { tab my >/dev/null; sleep 2.5; tab catalog >/dev/null; sleep 2.5; flings 1; tab news >/dev/null; sleep 2.5; tab home >/dev/null; sleep 2; }
 part_p4s() {
-  local V p0 p1
+  local V p0 p1 k jn jb
   p42_common || { w30_end; return; }
   log "APK SIZE: 1.2.64 $(stat -c %s app-rel-new.apk) bytes, 1.2.63 $(stat -c %s app-rel-base.apk) bytes (devRelease x86_64 + arm; the release AAB differs)"
   for V in new base; do
-    sec "S — $V alone: cold start ×5, memory after five minutes of use"
+    sec "S — $V alone: cold start ×5; five minutes of use; 3 memory readings after a forced GC (same route, same screen); before/after the living book (year story)"
     both44 $V; cold42 5
-    front42; p0=$(pidof_app); use5; front42; ready >/dev/null; tab home >/dev/null; sleep 4; p1=$(pidof_app)
+    front42; p0=$(pidof_app); use5; p1=$(pidof_app)
     log "PROCESS $V: pid $p0 → $p1 ($([ "$p0" = "$p1" ] && echo 'the same process' || echo 'RESTARTED'))"
+    for k in 1 2 3; do route44; gcmem44 $V-gc$k; done
+    gcmem44 $V-before-book
+    if openyear44; then sleep 4; back 2; sleep 1; fi
+    gcmem44 $V-after-book
     a dumpsys meminfo $PKG > $OUT/mem-$V.txt 2>/dev/null; python3 $H_/parse.py mem $OUT/mem-$V.txt "5min-$V" | tee -a $SUM
-    grep -E 'Java Heap|Native Heap|TOTAL PSS|TOTAL:' $OUT/mem-$V.txt | head -4 | tr -s ' ' | sed "s/^/  MEM $V: /" | tee -a $SUM
   done
+  grep -h '^MEMGC' $SUM | sed 's/^/  /' > /dev/null
   w30_end
 }
 part_p4f() {  # the catalogue's first load with the book: large (clean data) and small (catalogue cache cleared), slow network; 1.2.63 = the Lottie page_flip
@@ -247,10 +262,57 @@ part_p4f() {  # the catalogue's first load with the book: large (clean data) and
   w30_end
 }
 
+# ---------------------------------------------------------------- v4d: the large book as the first item of the ready list (the new commit)
+firstopen44() {  # $1 — label, $2 — seconds: the catalogue opened by its intent with a burst, then the list awaited; book timeline
+  BOOKMIN=1200 loadsi44 $1 $2; BOOKMIN=1200 bookline44 $1 ${3:-}
+  dims; waitfor "$RX_RESULTS" 240 >/dev/null; FIRSTLIST=$(has "$RX_RESULTS" && echo shown || echo 'NOT shown')
+}
+part_v4d() {
+  local s b1 b2 p q
+  p42_common || { w30_end; return; }
+  mkdir -p $OUT/shots/w44 $OUT/b44
+  sec "D1. Clean install, slow network: the first plain opening — the large book as the first item of the list, once"
+  install42 new; netslow; launch >/dev/null; sleep 4; dismiss >/dev/null
+  firstopen44 d1-clean-slow 40 owner-catalog-large-book; s=$BOOKSUM; scap44 d1-list-top
+  log "CHECK D1 clean install, slow network: $s; the list $FIRSTLIST"
+  sleep 6; idle5 d1-list-idle
+  sec "D2. Second plain opening (same install): no large book"
+  a am force-stop $PKG; sleep 1; firstopen44 d2-second-open 12; log "CHECK D2 second opening: $(case "$BOOKSUM" in *'not seen'*) echo "PASS — $BOOKSUM";; *) echo "a book seen? — $BOOKSUM";; esac)"
+  sec "D3. Only the catalogue cache cleared, slow network: the small (loading) book, not the large one"
+  catclear44; firstopen44 d3-cache-cleared-slow 40 owner-catalog-small-book; log "CHECK D3 small book: $BOOKSUM (small ≈ 1–3 % of the middle, large more)"
+  sleep 6; idle5 d3-list-idle
+  sec "D4. Clean install, fast network: the large book as the first item, the scrubber and the bottom bar with it"
+  netfast; install42 new; launch >/dev/null; sleep 4; dismiss >/dev/null
+  firstopen44 d4-clean-fast 20; s=$BOOKSUM; scap44 d4-list-top; log "CHECK D4 clean install, fast network: $s; the list $FIRSTLIST"
+  dump; b1=$(python3 $W42P bar $OUT/ui.xml $H); log "  top: bar [$b1]; first rows: $(texts 12 | cut -c1-200)"
+  p=$(xy text '=Б' --miny $((H*20/100))); q=$(xy text '=М' --miny $((H*20/100)))
+  if [ -n "$p" ]; then a input tap $p; sleep 2; dump; log "CHECK D4 scrubber „Б“: first rows now: $(texts 14 | grep -oE 'text="[^"]{2,40}"' | sed -n 5,8p | tr '\n' ' ' | cut -c1-200)"; scap44 d4-scrubber-B
+    [ -n "$q" ] && { a input tap $q; sleep 2; dump; log "  scrubber „М“: $(texts 14 | grep -oE 'text="[^"]{2,40}"' | sed -n 5,8p | tr '\n' ' ' | cut -c1-200)"; }
+    p=$(xy text '=#' --miny $((H*20/100))); [ -n "$p" ] && { a input tap $p; sleep 2; scap44 d4-scrubber-top; log "  scrubber „#“ (back to the top, the book item again): see shots/w44/d4-scrubber-top"; }
+  else log "CHECK D4 scrubber: no letters found: $(texts 8 | cut -c1-120)"; fi
+  catview42 Списък >/dev/null 2>&1; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*45/100)) 400; sleep 0.8; a input swipe $((W/2)) $((H*75/100)) $((W/2)) $((H*45/100)) 400; sleep 1.5; b1=$(barnow)
+  a input swipe $((W/2)) $((H*45/100)) $((W/2)) $((H*58/100)) 400; sleep 1.5; b2=$(barnow)
+  log "CHECK D4 bottom bar with the book item: down [$b1] (HIDDEN expected), a little up [$b2] (VISIBLE expected) → $(case "$b1:$b2" in HIDDEN*:VISIBLE*) echo PASS;; *) echo FAIL;; esac)"
+  top38 >/dev/null 2>&1; sleep 6; idle5 d4-list-idle
+  sec "D4b. Rotate once while the book item is showing (a fresh first opening): no crash"
+  install42 new; launch >/dev/null; sleep 4; dismiss >/dev/null; a am start -a org.chyavorec.app.PIN_SHORTCUT -d chyavorec://app/catalog -n $ACT >/dev/null 2>&1; sleep 2.5; scap44 d4b-before-rotate
+  a settings put system accelerometer_rotation 0; a settings put system user_rotation 1; sleep 4; scap44 d4b-landscape
+  a settings put system user_rotation 0; sleep 4; scap44 d4b-portrait-again
+  log "CHECK D4b rotation with the book showing: in front $(fg | cut -c1-60); process $(pidof_app) (see shots d4b-*)"
+  sec "D5. 1.2.63 (catalogue used) → adb install -r the candidate: the large book once at the first catalogue opening"
+  v42 base; a am force-stop $PKG; timeout 60 adb uninstall $PKG >/dev/null 2>&1; log "  install 1.2.63: $(timeout 240 adb install -r $APK42 2>&1 | tail -1)"
+  launch >/dev/null; sleep 5; dismiss >/dev/null; ready >/dev/null; tab catalog >/dev/null; waitfor "$RX_RESULTS" 120 >/dev/null; log "  1.2.63 catalogue: $(has "$RX_RESULTS" && echo loaded || echo 'not loaded')"; tab home >/dev/null; sleep 2
+  v42 new; log "  update: $(timeout 240 adb install -r $APK42 2>&1 | tail -1)"; launch >/dev/null; sleep 6; dismiss >/dev/null
+  firstopen44 d5-after-update 15 owner-catalog-large-book-after-update; log "CHECK D5 after the update, first opening: $BOOKSUM"
+  a am force-stop $PKG; sleep 1; firstopen44 d5-after-update-second 10; log "CHECK D5 after the update, second opening: $(case "$BOOKSUM" in *'not seen'*) echo "PASS (no book) — $BOOKSUM";; *) echo "a book seen? — $BOOKSUM";; esac)"
+  sleep 6; idle5 d5-list-idle
+  w30_end
+}
 part_w44c_all() {
   case "$W44C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null)
   case $PART in
+    v4d*) part_v4d;;
     v4a*) part_v4a;; v4b*) part_v4b;; v4c*) part_v4c;;
     p4s*) part_p4s;; p4m*) part_p4m;; p4k*) part_p4k;; p4f*) part_p4f;;
   esac

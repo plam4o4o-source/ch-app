@@ -6,6 +6,9 @@
 """
 import os
 import sys
+import warnings
+
+warnings.filterwarnings('ignore')
 
 from PIL import Image
 
@@ -19,6 +22,9 @@ def book_share(path):
         n += 1
         # the cover and spine of the living book (Яворец light/dark: 7A212E, 54141E, 7E2432) — burgundy, not grey text
         if 60 <= r <= 175 and g <= 70 and b <= 85 and r - g >= 45 and r - b >= 30:
+            hit += 1
+        # the gilt edges / page edges of the open book (gild D9B45E / E3C06C, edge CDBB97) — the open book shows little cover
+        elif 185 <= r <= 240 and 145 <= g <= 200 and 60 <= b <= 125 and r - b >= 80:
             hit += 1
     return 100.0 * hit / n if n else 0.0
 
