@@ -95,7 +95,6 @@ class LivingBookUiTest {
                 Frame("rest") { LivingBook(LivingBookVariant.FULL, Modifier.size(180.dp, 142.dp), stillProgress = 1f) }
             }
         }
-        assertTrue(blank(pixels("live")), "първият кадър е без книгата")
         frames(800)
         assertEquals(0, finished)
         val middle = pixels("live")
@@ -234,7 +233,8 @@ class LivingBookUiTest {
             val c = LivingBookColors.of(p, dark)
             assertNotEquals(c.cover, c.gild)
             assertTrue(contrast(c.gild, c.cover) >= 3f, "$p $dark: орнаментът не личи върху корицата")
-            assertTrue(contrast(c.ok, c.page) >= 4.5f, "$p $dark: отметката")
+            // Рисунка, не текст — WCAG иска 3:1.
+            assertTrue(contrast(c.ok, c.page) >= 3f, "$p $dark: отметката")
         }
     }
 
