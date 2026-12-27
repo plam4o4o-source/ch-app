@@ -66,7 +66,7 @@ import org.chyavorec.app.ui.screens.my.shortAuthor
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.ChitalishteTheme
 import org.chyavorec.app.ui.theme.Cormorant
-import org.chyavorec.app.ui.theme.Raleway
+import org.chyavorec.app.ui.theme.SofiaSans
 import org.chyavorec.app.ui.theme.ShevitsaMotif
 import org.chyavorec.app.ui.theme.ThemeMode
 import org.chyavorec.data.catalog.ReadingYear
@@ -196,7 +196,7 @@ internal fun serif(size: TextUnit, color: Color = Paper, weight: FontWeight = Fo
         lineBreak = LineBreak.Heading, hyphens = Hyphens.None)
 
 internal fun sans(size: TextUnit, color: Color = Paper, weight: FontWeight = FontWeight.Normal, spacing: Float = 0f) =
-    TextStyle(fontFamily = Raleway, fontWeight = weight, fontSize = size, lineHeight = size * 1.4f, color = color, letterSpacing = spacing.em)
+    TextStyle(fontFamily = SofiaSans, fontWeight = weight, fontSize = size, lineHeight = size * 1.4f, color = color, letterSpacing = spacing.em)
 
 /** Заглавие: колкото по-дълго, толкова по-дребно (картата е с постоянен размер). */
 internal fun titleSize(title: String, base: Float): TextUnit = when {

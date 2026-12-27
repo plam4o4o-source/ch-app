@@ -28,7 +28,7 @@ import kotlin.math.roundToInt
 
 /**
  * Генерираната корица на книга като Bitmap за уиджета — същият вид като BookCover в приложението
- * (фон по автора от палитрата, Cormorant за заглавието, Raleway за автора, лентата шевица, гръбче),
+ * (фон по автора от палитрата, Cormorant за заглавието, Sofia Sans за автора, лентата шевица, гръбче),
  * само че с android.graphics: RemoteViews не може да рисува с Compose. Всички размери са в единици
  * на корица от 72 единици ширина — като в BookCover. Оскъдни записи (без автор) са добре.
  */
@@ -74,7 +74,7 @@ internal object BookWidgetCover {
         val left = 12 * u
         val textWidth = (wf - left - 7 * u).roundToInt().coerceAtLeast(1)
         val serif = ResourcesCompat.getFont(context, R.font.cormorant_garamond_semibold) ?: Typeface.SERIF
-        val sans = ResourcesCompat.getFont(context, R.font.raleway_regular) ?: Typeface.SANS_SERIF
+        val sans = ResourcesCompat.getFont(context, R.font.sofia_sans_regular) ?: Typeface.SANS_SERIF
 
         val authorPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply { color = ColorUtils.setAlphaComponent(ink, 235); typeface = sans; textSize = 8.5f * u }
         val author = book.author.takeIf { it.isNotBlank() }?.let { layout(it, authorPaint, textWidth, maxLines = 2, spacing = 1.15f) }

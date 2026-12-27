@@ -55,7 +55,7 @@ import org.chyavorec.app.ui.components.rememberReducedMotion
 import org.chyavorec.app.ui.theme.AppMotion
 import org.chyavorec.app.ui.theme.Cormorant
 import org.chyavorec.app.ui.theme.FolkTokens
-import org.chyavorec.app.ui.theme.Raleway
+import org.chyavorec.app.ui.theme.SofiaSans
 import org.chyavorec.data.catalog.CatalogLetter
 import org.chyavorec.data.catalog.CatalogTitles
 import kotlin.math.ceil
@@ -194,7 +194,7 @@ internal fun AlphabetScrubber(
                             ) {
                                 Text(
                                     letter.toString(),
-                                    style = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.SemiBold, fontSize = LETTER_SIZE),
+                                    style = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = LETTER_SIZE),
                                     color = when {
                                         selected -> c.onPrimary
                                         letter in present -> c.onSurface

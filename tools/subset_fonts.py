@@ -11,17 +11,20 @@
 locl за българските форми и т.н.) и TrueType hinting-ът (Android не го ползва при
 съвременните плътности на екрана).
 
-Цифри: и двата шрифта са със старинни (old-style) цифри по подразбиране — „1“
+Цифри: Cormorant е със старинни (old-style) цифри по подразбиране — „1“
 изглежда като „I“ („1 ДЕК“ → „I ДЕК“, „104“ → „IO4“). Затова `lnum` е „замразен“
 (както pyftfeatfreeze): cmap сочи право към изравнените (lining) цифри и знаци
 (№ $ € £ ¥ в Cormorant) — цифрите са изравнени навсякъде, без
 fontFeatureSettings. Функциите lnum/onum/pnum/tnum остават (Cormorant има
-tnum — таблични изравнени цифри; Raleway няма tnum/onum).
+tnum — таблични изравнени цифри). Sofia Sans е с изравнени цифри по подразбиране.
 
-Raleway е с „Reserved Font Name“ (OFL, т. 3): променена версия (подмножество +
-замразени цифри) не може да носи името „Raleway“, затова вътрешното име на
-семейството е „Yavorec Sans“ (авторските права и лицензът остават в name
-таблицата; текстът на лиценза — docs/fonts/). Cormorant Garamond няма RFN.
+Български форми: Cormorant ги дава през `locl` само когато езикът на текста е български. При
+английски интерфейс (и там, където езикът не е зададен) заглавието на българска новина би
+излязло с руски букви, затова и `locl` за български е „замразен“ в cmap. Sofia Sans е с
+български форми по подразбиране.
+
+И двата шрифта са без „Reserved Font Name“ (OFL, т. 3) — променените версии пазят името си;
+текстовете на лицензите — docs/fonts/.
 
 Проверка: всички знаци от strings.xml (двата езика), от низовете в Kotlin кода
 и типичните знаци от сайта/каталога, които оригиналният шрифт е покривал,
@@ -35,8 +38,9 @@ Raleway е с „Reserved Font Name“ (OFL, т. 3): променена верс
 Повторното изпълнение е безопасно (подмножество на подмножество е същото).
 
 Изходни шрифтове (за --source, със същите имена на файловете): пълните статични
-инстанции на Cormorant Garamond 4.001 и Raleway 4.026 (google/fonts, OFL) от
-първото им добавяне в хранилището, commit 7c86440 (`show 7c86440:<път>`).
+инстанции на Cormorant Garamond 4.001 (google/fonts, OFL) от първото им добавяне в
+хранилището, commit 7c86440 (`show 7c86440:<път>`), и инстанциите 400/600/700 на
+Sofia Sans (google/fonts, ofl/sofiasans, OFL; fontTools.varLib.instancer).
 """
 import glob
 import re
@@ -87,8 +91,6 @@ def needed_chars():
 
 # Цифрови функции, които подмножеството запазва (освен стандартните на fontTools).
 NUMERAL_FEATURES = ["lnum", "onum", "pnum", "tnum"]
-# Шрифтове с Reserved Font Name → вътрешно име на променената версия.
-RFN_RENAME = {"Raleway": "Yavorec Sans"}
 
 
 def lining_map(font):
@@ -117,15 +119,43 @@ def freeze_lining_figures(font):
                     table.cmap[u] = mapping[g]
 
 
-def rename_rfn(font):
-    """Маха Reserved Font Name от имената на променената версия."""
-    for rec in font["name"].names:
-        if rec.nameID not in (1, 3, 4, 6, 16, 21, 25):
+def bulgarian_map(font):
+    """Замените на `locl` за български (обща кирилска форма → българска) от GSUB."""
+    mapping = {}
+    if "GSUB" not in font:
+        return mapping
+    gsub = font["GSUB"].table
+    for sr in gsub.ScriptList.ScriptRecord:
+        if sr.ScriptTag != "cyrl":
             continue
-        text = rec.toUnicode()
-        for old, new in RFN_RENAME.items():
-            text = text.replace(old, new.replace(" ", "") if rec.nameID in (3, 6, 25) else new)
-        rec.string = text
+        for lang in sr.Script.LangSysRecord:
+            if lang.LangSysTag.strip() != "BGR":
+                continue
+            for fi in lang.LangSys.FeatureIndex:
+                fr = gsub.FeatureList.FeatureRecord[fi]
+                if fr.FeatureTag != "locl":
+                    continue
+                for li in fr.Feature.LookupListIndex:
+                    for st in gsub.LookupList.Lookup[li].SubTable:
+                        st = getattr(st, "ExtSubTable", st)
+                        mapping.update(getattr(st, "mapping", None) or {})
+    return mapping
+
+
+def freeze_bulgarian_forms(font):
+    """cmap → българските букви (замразен locl BGR). Повторно — без промяна."""
+    mapping = bulgarian_map(font)
+    for table in font["cmap"].tables:
+        if table.isUnicode():
+            for u, g in list(table.cmap.items()):
+                if g in mapping:
+                    table.cmap[u] = mapping[g]
+
+
+def default_russian_letters(font):
+    """Буквите, които без зададен език биха излезли с руската си форма."""
+    mapping = bulgarian_map(font)
+    return sorted(chr(u) for u, g in font.getBestCmap().items() if g in mapping)
 
 
 def has_lining_figures(font):
@@ -145,7 +175,7 @@ def subset_font(path):
     opts.layout_features = opts.layout_features + NUMERAL_FEATURES
     font = TTFont(path)
     freeze_lining_figures(font)
-    rename_rfn(font)
+    freeze_bulgarian_forms(font)
     s = subset.Subsetter(opts)
     s.populate(unicodes=UNICODES)
     s.subset(font)
@@ -184,6 +214,10 @@ def main():
             ok = False
         if not has_lining_figures(TTFont(path)):
             print("  старинни цифри по подразбиране („1“ като „I“) — lnum не е замразен")
+            ok = False
+        russian = default_russian_letters(TTFont(path))
+        if russian:
+            print(f"  руски форми по подразбиране — locl не е замразен: {''.join(russian)}")
             ok = False
     missing_basic = [c for c in "„“—–…€№«»’" if ord(c) not in allowed]
     if missing_basic:

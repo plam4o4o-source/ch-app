@@ -75,7 +75,7 @@ import org.chyavorec.app.ui.theme.GeneratedCover
 import org.chyavorec.app.ui.theme.LocalCoverColorSink
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.ui.theme.LocalThemeStyle
-import org.chyavorec.app.ui.theme.Raleway
+import org.chyavorec.app.ui.theme.SofiaSans
 import org.chyavorec.app.ui.theme.UdcCoverColors
 import org.chyavorec.app.ui.theme.paletteFallbackGradient
 import org.chyavorec.domain.model.BookStatus
@@ -290,7 +290,7 @@ fun coverColor(book: CatalogBook): Color = coverShade(UdcCoverColors[book.udcSec
 /**
  * Корица на книга. Почти няма сканирани корици в каталога, затова се рисува
  * генерирана „типографска“ корица: фон по автора (стабилен хеш → тон от палитрата
- * на темата), заглавие с Cormorant Garamond, автор с Raleway, тънка лента шевица с
+ * на темата), заглавие с Cormorant Garamond, автор със Sofia Sans, тънка лента шевица с
  * мотив според раздела/вида документ и ленена тъкан (една плочка 64 px за процеса). Сканираната корица, ако има, ляга отгоре. Ако книгата има ISBN и
  * настройката позволява, се опитва корица от Open Library (кешира се от Coil на
  * диска); при липса/грешка остава генерираната.
@@ -473,7 +473,7 @@ fun BookCover(
                         Text(
                             book.author,
                             color = CoverInk.copy(alpha = 0.92f),
-                            fontFamily = Raleway,
+                            fontFamily = SofiaSans,
                             fontSize = maxOf(9f, 8.5f * scale).sp,
                             lineHeight = authorLineHeight,
                             maxLines = 2,

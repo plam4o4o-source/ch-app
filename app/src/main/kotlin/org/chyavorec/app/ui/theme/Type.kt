@@ -17,11 +17,15 @@ val Cormorant = FontFamily(
     Font(R.font.cormorant_garamond_italic, FontWeight.Normal, FontStyle.Italic),
 )
 
-/** Raleway — основен текст и етикети. */
-val Raleway = FontFamily(
-    Font(R.font.raleway_regular, FontWeight.Normal),
-    Font(R.font.raleway_semibold, FontWeight.SemiBold),
-    Font(R.font.raleway_bold, FontWeight.Bold),
+/**
+ * Sofia Sans — основен текст и етикети. Буквите ѝ са български по подразбиране (руските форми са в
+ * `locl` за руски), затова са верни и при английски интерфейс. По-тясна е от предишния Raleway при
+ * същия размер — стиловете с нея са с 1 sp по-едри.
+ */
+val SofiaSans = FontFamily(
+    Font(R.font.sofia_sans_regular, FontWeight.Normal),
+    Font(R.font.sofia_sans_semibold, FontWeight.SemiBold),
+    Font(R.font.sofia_sans_bold, FontWeight.Bold),
 )
 
 /**
@@ -38,14 +42,14 @@ val AppTypography = Typography(
     headlineMedium = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.Normal, fontSize = 28.sp, lineHeight = 33.sp),
     headlineSmall = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = 23.sp, lineHeight = 28.sp),
     titleLarge = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 26.sp),
-    titleMedium = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
-    titleSmall = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 20.sp),
-    bodyLarge = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 25.sp),
-    bodyMedium = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 21.sp),
-    bodySmall = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 17.sp),
-    labelLarge = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.02.em),
-    labelMedium = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.04.em),
-    labelSmall = TextStyle(fontFamily = Raleway, fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.14.em),
+    titleMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 23.sp),
+    titleSmall = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 21.sp),
+    bodyLarge = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Normal, fontSize = 17.sp, lineHeight = 26.sp),
+    bodyMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
+    bodySmall = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
+    labelLarge = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = 0.02.em),
+    labelMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.04.em),
+    labelSmall = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.14.em),
 )
 
 /** Заглавие на раздел (SectionHeader): Cormorant Regular 22 — под заглавието на въртележката. */
