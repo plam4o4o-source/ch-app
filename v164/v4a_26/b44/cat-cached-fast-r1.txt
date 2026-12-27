@@ -1,30 +1,30 @@
 /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:18: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
   for r, g, b in box.getdata():
-  t=0.0s book 0.0%
-  t=0.9s book 8.5%  ← book
-  t=1.3s book 0.0%
-  t=1.8s book 0.0%
+  t=0.0s book 10.9%  ← book
+  t=1.0s book 0.0%
+  t=1.4s book 0.0%
+  t=1.9s book 0.0%
+  t=2.1s book 0.0%
   t=2.4s book 0.0%
-  t=2.9s book 0.0%
-  t=3.6s book 0.0%
-  t=4.1s book 0.0%
-  t=4.7s book 0.0%
-  t=5.2s book 0.0%
-  t=5.7s book 0.0%
+  t=2.7s book 0.0%
+  t=3.0s book 0.0%
+  t=3.2s book 0.0%
+  t=3.5s book 0.0%
+  t=3.8s book 0.0%
+  t=4.0s book 0.0%
+  t=4.3s book 0.0%
+  t=4.6s book 0.0%
+  t=4.8s book 0.0%
+  t=5.1s book 0.0%
+  t=5.4s book 0.0%
+  t=5.6s book 0.0%
+  t=5.9s book 0.0%
+  t=6.1s book 0.0%
   t=6.4s book 0.0%
   t=6.7s book 0.0%
   t=7.0s book 0.0%
-  t=7.4s book 0.0%
-  t=7.7s book 0.0%
-  t=7.9s book 0.0%
-  t=8.1s book 0.0%
-  t=8.3s book 0.0%
-  t=8.6s book 0.0%
-  t=8.8s book 0.0%
-  t=9.0s book 0.0%
-  t=9.3s book 0.0%
-  t=9.5s book 0.0%
-  t=9.7s book 0.0%
-  t=9.9s book 0.0%
-BOOK: not seen in 24 frames from t=1.2s (max 0.0% in 1812.png)
-BEST 1812.png
+  t=7.2s book 0.0%
+  t=7.5s book 0.0%
+  t=7.8s book 0.0%
+BOOK: seen in 1/26 frames, first t=0.0s, last t=0.0s; most in 19.png (10.9%); last frame 0.0% at t=7.8s
+BEST 19.png

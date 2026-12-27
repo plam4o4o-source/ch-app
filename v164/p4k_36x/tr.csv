@@ -1,0 +1,5 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+cat-fling-new,80,0,0,10.7, > animation 9 > AndroidOwner:measureAndLayout 9 > Compose:recompose 3,compose:lazy:prefetch:execute:urgent 3 > compose:lazy:prefetch:measure 1 > AndroidOwner:measureAndLayout 1
+news-scroll-new,101,0,0,6.2, > animation 5 > AndroidOwner:measureAndLayout 5,unnamed main-thread burst 3
+cat-fling-base,117,2,0,26.1, > Choreographer#doFrame - resynced to 152082 in 26 > traversal 24 > draw-VRI[MainActivity] 24 > Record View#draw() 24 > AndroidOwner:measureAndLayout 22 > Compose:recompose 6,compose:lazy:prefetch:execute:urgent 5 > compose:lazy:prefetch:apply 3 > PausedComposition:applyChanges 3
+news-scroll-base,108,0,0,8.1, > traversal 4 > draw-VRI[MainActivity] 4 > Record View#draw() 4 > AndroidOwner:measureAndLayout 4,compose:lazy:prefetch:execute:urgent 6 > compose:lazy:prefetch:compose 5 > Compose:recompose 5

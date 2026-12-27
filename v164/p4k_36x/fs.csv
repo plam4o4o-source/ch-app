@@ -1,0 +1,5 @@
+name,frames,ui32,ui80,uimax,tot32,tot80,totmax
+cat-fling-new,48,39,38,563.4,48,48,807.9
+news-scroll-new,42,26,19,189.8,37,35,303.4
+cat-fling-base,63,54,50,548.7,63,63,794.5
+news-scroll-base,47,29,22,219.1,42,39,327.8

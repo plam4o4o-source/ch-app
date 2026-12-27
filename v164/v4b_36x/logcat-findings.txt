@@ -1,0 +1,56 @@
+app pids seen: ['4567', '6368', '6555', '7551', '7958', '8176', '8325', '8544', '9480', '9909', '11429', '11835', '12031']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 31
+   skipped-frames events=31 max=181 total=2003
+   12-27 22:33:49.413  4567  4567 I Choreographer: Skipped 52 frames!  The application may be doing too much work on its main thread.
+   12-27 22:33:50.079  4567  4567 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-27 22:33:50.827  4567  4567 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-27 22:33:52.404  4567  4567 I Choreographer: Skipped 69 frames!  The application may be doing too much work on its main thread.
+   12-27 22:33:59.687  4567  4567 I Choreographer: Skipped 89 frames!  The application may be doing too much work on its main thread.
+   12-27 22:34:00.681  4567  4567 I Choreographer: Skipped 56 frames!  The application may be doing too much work on its main thread.
+   12-27 22:34:02.234  4567  4567 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-27 22:35:54.887  4567  4567 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-27 22:36:24.484  6368  6368 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-27 22:36:55.774  6555  6555 I Choreographer: Skipped 46 frames!  The application may be doing too much work on its main thread.
+   12-27 22:39:36.236  7551  7551 I Choreographer: Skipped 65 frames!  The application may be doing too much work on its main thread.
+   12-27 22:40:46.913  7958  7958 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+== Davey: 140
+   davey events=140 max=1848ms median=763ms
+   12-27 22:33:48.897  4567  4577 I HWUI    : Davey! duration=991ms; Flags=1, FrameTimelineVsyncId=8261, IntendedVsync=118311547814, Vsync=118361547812, InputEventId=0, HandleInputStart=118365916194, AnimationStart=118365917266, PerformTravers
+   12-27 22:33:49.540  4567  4577 I HWUI    : Davey! duration=1394ms; Flags=0, FrameTimelineVsyncId=8295, IntendedVsync=118728214464, Vsync=119061547784, InputEventId=0, HandleInputStart=119076721029, AnimationStart=119076721629, PerformTraver
+   12-27 22:33:50.820  4567  4577 I HWUI    : Davey! duration=1636ms; Flags=0, FrameTimelineVsyncId=8319, IntendedVsync=119128214448, Vsync=119994881080, InputEventId=0, HandleInputStart=120004227868, AnimationStart=120004228619, PerformTraver
+   12-27 22:33:50.831  4567  4577 I HWUI    : Davey! duration=1385ms; Flags=0, FrameTimelineVsyncId=8376, IntendedVsync=120011547746, Vsync=120661547720, InputEventId=0, HandleInputStart=120671595070, AnimationStart=120671595862, PerformTraver
+   12-27 22:33:51.151  4567  4577 I HWUI    : Davey! duration=873ms; Flags=0, FrameTimelineVsyncId=8438, IntendedVsync=120861547712, Vsync=121411547690, InputEventId=0, HandleInputStart=121420147129, AnimationStart=121420147750, PerformTravers
+   12-27 22:33:52.702  4567  4577 I HWUI    : Davey! duration=1580ms; Flags=0, FrameTimelineVsyncId=8493, IntendedVsync=121594881016, Vsync=121678214346, InputEventId=0, HandleInputStart=121694882708, AnimationStart=121694883439, PerformTraver
+   12-27 22:33:53.149  4567  4621 I HWUI    : Davey! duration=728ms; Flags=0, FrameTimelineVsyncId=8516, IntendedVsync=121711547678, Vsync=121811547674, InputEventId=0, HandleInputStart=121827172848, AnimationStart=121827173258, PerformTravers
+   12-27 22:33:53.194  4567  4575 I HWUI    : Davey! duration=1581ms; Flags=0, FrameTimelineVsyncId=8547, IntendedVsync=121828214340, Vsync=122978214294, InputEventId=0, HandleInputStart=123003057098, AnimationStart=123003057719, PerformTraver
+   12-27 22:34:00.036  4567  4577 I HWUI    : Davey! duration=1848ms; Flags=0, FrameTimelineVsyncId=8986, IntendedVsync=128544880738, Vsync=128761547396, InputEventId=0, HandleInputStart=128771325311, AnimationStart=128771325612, PerformTraver
+   12-27 22:34:00.228  4567  4577 I HWUI    : Davey! duration=1759ms; Flags=0, FrameTimelineVsyncId=9008, IntendedVsync=128778214062, Vsync=130261547336, InputEventId=0, HandleInputStart=130277926734, AnimationStart=130277927274, PerformTraver
+   12-27 22:34:01.051  4567  4621 I HWUI    : Davey! duration=1300ms; Flags=0, FrameTimelineVsyncId=9100, IntendedVsync=130328214000, Vsync=131261547296, InputEventId=0, HandleInputStart=131273035623, AnimationStart=131273036314, PerformTraver
+   12-27 22:34:01.831  4567  4621 I HWUI    : Davey! duration=700ms; Flags=0, FrameTimelineVsyncId=9490, IntendedVsync=131344880626, Vsync=131478213954, InputEventId=0, HandleInputStart=131484214446, AnimationStart=131484215697, PerformTravers
+== NativeLink: 13
+   12-27 22:34:06.530  4567  4937 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:36:24.202  6368  6413 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:36:54.611  6555  6599 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:39:37.775  7551  7600 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:40:47.279  7958  8002 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:41:26.313  8176  8222 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:41:49.523  8325  8387 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:42:25.149  8544  8606 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:45:06.959  9480  9553 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:46:17.712  9909  9957 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:50:37.562 11429 11503 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+   12-27 22:51:40.882 11835 11929 I ApexCodecsLazy: Failed to load libcom.android.media.swcodec.apexcodecs.so: dlopen failed: library "libcom.android.media.swcodec.apexcodecs.so" not found
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-27 22:33:28.589  4008  4008 I PERFCHECK: w30c
+   12-27 22:33:34.138  4298  4298 I PERFCHECK: section: B. 1.2.63 with the demo reader, member and „Искам да прочета“ → adb install -r the candidate data kept → starts, same state
+   12-27 22:34:24.795  5111  5111 I PERFCHECK: section: W. First launch and warm-up
+   12-27 22:36:49.929  6543  6543 I PERFCHECK: section: M-v4b_36x-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-27 22:42:19.270  8532  8532 I PERFCHECK: section: M-v4b_36x-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-27 22:51:32.046 11793 11793 I PERFCHECK: w44-update
+   12-27 22:51:33.057   640   695 I ActivityManager: Killing 11429:org.chyavorec.app.dev/u0a218 (adj 0): stop org.chyavorec.app.dev due to installPackageLI
+   12-27 22:53:06.678 12370 12370 I PERFCHECK: section: B2. The catalogue after the update data cached: no large book expected
+   12-27 22:53:29.310 12757 12757 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 22:53:33.543 12771 12771 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

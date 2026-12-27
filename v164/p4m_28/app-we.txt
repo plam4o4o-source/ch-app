@@ -1,0 +1,41 @@
+APP W/E lines (pids ['6039', '7623', '7794', '8137', '8299', '8494', '8611', '11346', '12243', '12411', '13374', '13772', '13968', '14098', '14286', '15223', '15617']): 385 in 124 groups
+      21  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      17  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      17  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      17  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       5  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       5  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       5  W/BasicSecureTextField: 	at jo#.d(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       4  W/BasicSecureTextField: 	at aq#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       4  W/BasicSecureTextField: 	at s#.h(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       4  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       4  W/BasicSecureTextField: 	at cn#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at m#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at d#.invoke(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at r#.c(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at r#.invoke(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at gj#.b(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at f#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at r#.e(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at r#.f(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at wa.invoke(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at jp#.H(Unknown Source:#)
+       3  W/BasicSecureTextField: 	at ul#.n(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at a#.j(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at wn#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at sl#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at a#.B(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at li#.m(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at gi#.V(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at ly#.invoke(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at ii#.c(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at l#.d(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at sx#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at ci#.c(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at tx#.O#(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       3  W/BasicSecureTextField: 	at tx#.d(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)

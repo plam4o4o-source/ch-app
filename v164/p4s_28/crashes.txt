@@ -1,0 +1,37 @@
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: *** FATAL EXCEPTION IN SYSTEM PROCESS: main
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: java.lang.ClassCastException: int[] cannot be cast to android.app.NotificationChannel
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.server.notification.RankingHelper.writeXml(RankingHelper.java:435)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.server.notification.NotificationManagerService.writePolicyXml(NotificationManagerService.java:609)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.server.notification.NotificationManagerService.handleSavePolicyFile(NotificationManagerService.java:592)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.server.notification.NotificationManagerService.access$7000(NotificationManagerService.java:240)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.server.notification.NotificationManagerService$WorkerHandler.handleMessage(NotificationManagerService.java:5347)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:193)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.server.SystemServer.run(SystemServer.java:454)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.server.SystemServer.main(SystemServer.java:294)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:493)
+12-27 22:34:24.824  2006  2006 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:838)
+
+12-27 22:34:25.315  2956  3239 E AndroidRuntime: FATAL EXCEPTION: NonUserFacing6
+12-27 22:34:25.315  2956  3239 E AndroidRuntime: Process: com.google.android.googlequicksearchbox:search, PID: 2956
+12-27 22:34:25.315  2956  3239 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+12-27 22:34:25.411  2866  2866 E AndroidRuntime: FATAL EXCEPTION: main
+12-27 22:34:25.411  2866  2866 E AndroidRuntime: Process: com.google.android.apps.nexuslauncher, PID: 2866
+12-27 22:34:25.411  2866  2866 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+12-27 22:34:25.466  2173  2173 E AndroidRuntime: FATAL EXCEPTION: main
+12-27 22:34:25.466  2173  2173 E AndroidRuntime: Process: com.google.android.gms.persistent, PID: 2173
+12-27 22:34:25.466  2173  2173 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+12-27 22:34:25.469  2210  2210 E AndroidRuntime: FATAL EXCEPTION: main
+12-27 22:34:25.469  2210  2210 E AndroidRuntime: Process: com.android.systemui, PID: 2210
+12-27 22:34:25.469  2210  2210 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+12-27 22:34:25.508  6162  6162 E AndroidRuntime: FATAL EXCEPTION: main
+12-27 22:34:25.508  6162  6162 E AndroidRuntime: PID: 6162
+12-27 22:34:25.508  6162  6162 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+
+12-27 22:34:25.513  5972  6147 F libc    : Fatal signal 5 (SIGTRAP), code 128 (SI_KERNEL), fault addr 0x0 in tid 6147 (ChromiumNet), pid 5972 (droid.apps.maps)
+

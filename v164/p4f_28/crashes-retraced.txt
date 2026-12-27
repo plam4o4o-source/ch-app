@@ -1,0 +1,2 @@
+12-27 22:56:21.891 14976 14977 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x0 in tid 14977 (Binder:14976_1), pid 14976 (cmd)
+

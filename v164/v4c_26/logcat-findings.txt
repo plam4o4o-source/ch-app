@@ -1,0 +1,40 @@
+app pids seen: ['5780', '6982', '7134', '7469', '7630', '7808', '7925', '8714', '8840']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 13
+   skipped-frames events=13 max=42 total=459
+   12-27 22:34:50.134  5780  5780 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-27 22:36:28.923  5780  5780 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-27 22:36:41.872  6982  6982 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-27 22:36:42.388  6982  6982 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-27 22:37:08.406  7134  7134 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-27 22:37:09.072  7134  7134 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-27 22:38:07.278  7469  7469 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-27 22:38:33.312  7630  7630 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-27 22:38:33.894  7630  7630 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-27 22:39:30.885  7925  7925 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-27 22:41:53.968  8840  8840 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-27 22:42:22.201  8840  8840 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-27 22:34:25.318  5037  5037 I PERFCHECK: w30c
+   12-27 22:35:03.912  6144  6144 I PERFCHECK: section: W. First launch and warm-up
+   12-27 22:36:39.147  1693  2495 I ActivityManager: Killing 5780:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:37:06.389  1693  4288 I ActivityManager: Killing 6982:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:38:04.616  1693  4288 I ActivityManager: Killing 7134:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:38:31.124  1693  2473 I ActivityManager: Killing 7469:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:38:58.643  1693  2466 I ActivityManager: Killing 7630:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:39:28.910  1693  2047 I ActivityManager: Killing 7808:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:39:56.573  8077  8077 I PERFCHECK: section: C3. Add a book to „Искам да прочета“: the snackbar with the small book and the tick screenshots
+   12-27 22:40:20.565  8291  8291 I PERFCHECK: section: C4. „Моята читателска година“: the first slide plays, the next slides work, Back works
+   12-27 22:41:39.174  8689  8689 I PERFCHECK: section: C5. The widget link book-of-the-day/<inv> the widgets own PendingIntent: OPEN_LINK to the non-exported alias, and the old link
+   12-27 22:41:39.216  1693  1863 I ActivityManager: Killing 7925:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:41:52.024  1693  1834 I ActivityManager: Killing 8714:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:42:05.015  8943  8943 I PERFCHECK: section: C6. Home search: lens → arrow on opening, the arrow closes the search, arrow → lens; again with animator scale 0
+   12-27 22:43:44.593  9746  9746 I PERFCHECK: section: C7. „Удължи срока“ on a demo loan DemoInvLibServices — inside the app: the arrow in the chip once, nothing keeps moving
+   12-27 22:44:27.041 10049 10049 I PERFCHECK: section: C8. Idle frames 5 s, ≥ 5 s after the last dump: Начало, Каталог list, Моето Днес / Четене
+   12-27 22:45:50.527 10491 10491 I PERFCHECK: section: C9. Owner screenshots: Още, a news article
+   12-27 22:46:34.125 10830 10830 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 22:46:38.755 10842 10842 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

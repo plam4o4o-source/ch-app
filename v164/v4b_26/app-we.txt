@@ -1,0 +1,41 @@
+APP W/E lines (pids ['5536', '6760', '6928', '7878', '8256', '8439', '8559', '8733', '9669', '10047', '11118', '11494', '11659']): 201 in 77 groups
+      15  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      13  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+      13  E/ResourceType: Style contains key with bad entry: #
+      13  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/BasicSecureTextField: 	at cn#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at k#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at so#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at w#.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at ex#.b(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at y#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at dv#.f(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.e(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.f(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at xa.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at q#.I(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at dl#.n(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at j#.j(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at um#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at bl#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at j#.B(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at vh#.m(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at qh#.V(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at hx#.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at sh#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at w#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at qw#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at mh#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at rw#.O#(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at rw#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at t#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at zf#.h(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at bh#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at g#.h(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)

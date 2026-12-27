@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4567', '6368', '6555', '7551', '7958', '8176', '8325', '8544', '9480', '9909', '11429', '11835', '12031']): 1060 in 109 groups
+     272  W/Codec2Client: query -- param skipped: index = #.
+     191  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      82  W/HWUI: Image decoding logging dropped!
+      68  E/MediaCodec: Media Quality Service not found.
+      68  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      68  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      13  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      13  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      13  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      13  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      13  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      13  W/HWUI: Unknown dataspace #
+      13  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@#b#c#
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  W/BasicSecureTextField: 	at cn#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@#cbf#
+       3  W/BasicSecureTextField: 	at w#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at qw#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at mh#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at rw#.O#(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at rw#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at t#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at bh#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@a#db#f
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at k#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at so#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at w#.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)

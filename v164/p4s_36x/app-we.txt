@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4587', '6189', '6425', '6792', '7053', '7284', '7433', '7660', '7739', '7819', '7903', '8001', '10183', '11034', '11221', '12112', '12531', '12768', '12906', '13109', '13990', '14406', '14592', '14680', '14759', '14836', '14916']): 2539 in 172 groups
+     636  W/Codec2Client: query -- param skipped: index = #.
+     448  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     188  W/HWUI: Image decoding logging dropped!
+     159  E/MediaCodec: Media Quality Service not found.
+     159  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     159  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      27  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      27  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      27  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      27  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      27  W/HWUI: Unknown dataspace #
+      27  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      27  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      19  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+      17  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      16  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      12  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      12  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      10  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@fca#d
+       9  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=rr#@#aaa#f#
+       8  W/AMessage: failed to deliver message as target handler # is gone.
+       8  W/BasicSecureTextField: 	at jo#.d(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       8  W/BasicSecureTextField: 	at s#.h(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       6  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       6  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       6  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       6  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       6  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)

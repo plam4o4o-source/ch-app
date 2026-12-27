@@ -1,0 +1,99 @@
+part v4b_26; APK: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver sched; mapping app-mapping.txt; android 26
+simpleperf: simpleperf I 12-27 22:34:00  5010  5010 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
+DEVICE: Android SDK built for x86_64 API 26; cpus ; MemTotal 2046988 kB;  EGL
+## B. 1.2.63 with the demo reader, member and „Искам да прочета“ → adb install -r the candidate (data kept) → starts, same state
+INSTALL base alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 1785 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## M-v4b_26-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT v4b_26-base: no hint for the other card at the end of the hub
+MEMBER-IN v4b_26-base: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
+HARNESS: the demo member is NOT signed in for base (wallet: none (no switch))
+COMPILE base: Success
+STATE base: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+## M-v4b_26-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT v4b_26-base: no hint for the other card at the end of the hub
+MEMBER-IN v4b_26-base: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
+SIGNED-IN base: demo reader yes, demo member NO — HARNESS: not both; rows of this build are marked
+  (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「налична  ·  2011 · книга · за възрастни」)
+  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Бал на чувствата Най-доброто парти праве」)
+WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
+BEFORE (1.2.63): wallet [none (no switch)]; reader yes; want-to-read []
+UPDATE: Success;  versionName=1.2.64-dev
+AFTER (1.2.64): wallet [none (no switch)]; reader yes; want-to-read []; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity
+CHECK B update keeps the data and starts: PASS
+## B2. The catalogue after the update (data cached): no large book expected
+G42 cat-after-update [new r1] valid: frames 24, janky 100.0% | total P50/P90/P95/P99 150/200/350/400 ms | GPU P50/P90 -/- | UI thread (last 24) P50/P90/P99 161.1/233.5/266.0 ms, >16.7 92%, >32 92% | main-thread work P50/P90 1.9/34.4 (layout P90 0.1) | RenderThread P50/P90 85.6/154.4 ms | slow UI 15, slow draw 24
+  burst cat-after-update-r1 (34 frames): BOOK: seen in 1/34 frames, first t=0.0s, last t=0.0s; most in 15.png (10.9%); last frame 0.0% at t=9.8s
+      t=0.0s book 10.9%  ← book   t=0.8s book 0.0%   t=1.3s book 0.0%   t=1.8s book 0.0%   t=2.0s book 0.0%   t=2.3s book 0.0%   t=2.6s book 0.0%   t=2.9s book 0.0%   t=3.1s book 0.0%   t=3.4s book 0.0%   t=3.7s book 0.0%   t=3.9s book 0.0%   t=4.2s book 0.0%   t=4.5s book 0.0%   t=4.8s book 0.0%   t=5.0s book 0.0%   t=5.3s book 0.0%   t=5.6s book 0.0%   t=5.8s book 0.0%   t=6.1s book 0.0%   t=6.4s book 0.0%   t=6.7s book 0.0%   t=6.9s book 0.0%   t=7.2s book 0.0%   t=7.4s book 0.0%   t=7.7s book 0.0%   t=8.0s book 0.0%   t=8.2s book 0.0%   t=8.5s book 0.0%   t=8.8s book 0.0%   t=9.0s book 0.0%   t=9.3s book 0.0%   t=9.5s book 0.0%   t=9.8s book 0.0% 
+  B2 (information): BOOK: seen in 1/34 frames, first t=0.0s, last t=0.0s; most in 15.png (10.9%); last frame 0.0% at t=9.8s
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C v4b_26 (API 26, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C v4b_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 3 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: няма | Първи старт след обновяването | Първи кадър 1281 мс, пълно показване 1643 мс | Студен старт · 1 | Първи кадър: медиана 1091 мс, последен 1091 мс | Пълно показване: медиана 1528 мс, последно 1528 мс | Преди това · Верс
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.64-dev (2002400)" text="Профил: няма" text="Първи старт след обновяването" text="Първи кадър 1281 мс, пълно показване 1643 мс" text="Студен старт · 1" text="Първи кадър: медиана 1091 мс, последен 1091 мс" text="Пълно по
+APP W/E lines (pids ['5536', '6760', '6928', '7878', '8256', '8439', '8559', '8733', '9669', '10047', '11118', '11494', '11659']): 201 in 77 groups
+      15  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      13  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+      13  E/ResourceType: Style contains key with bad entry: #
+      13  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       4  W/BasicSecureTextField: 	at cn#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       2  W/BasicSecureTextField: 	at k#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at so#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at w#.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at ex#.b(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at y#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at dv#.f(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.e(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at a#.f(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at xa.invoke(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at q#.I(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at dl#.n(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at j#.j(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at um#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at bl#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at j#.B(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at vh#.m(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/BasicSecureTextField: 	at qh#.V(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+contact sheets: 4 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5536', '6760', '6928', '7878', '8256', '8439', '8559', '8733', '9669', '10047', '11118', '11494', '11659']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 7
+   skipped-frames events=7 max=38 total=231
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

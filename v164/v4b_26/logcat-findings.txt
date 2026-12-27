@@ -1,0 +1,37 @@
+app pids seen: ['5536', '6760', '6928', '7878', '8256', '8439', '8559', '8733', '9669', '10047', '11118', '11494', '11659']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 7
+   skipped-frames events=7 max=38 total=231
+   12-27 22:35:58.817  6760  6760 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-27 22:36:22.054  6928  6928 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-27 22:36:38.239  6928  6928 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-27 22:38:18.059  7878  7878 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+   12-27 22:43:00.119 10047 10047 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-27 22:46:11.022 11494 11494 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-27 22:46:29.186 11659 11659 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-27 22:33:54.219  4949  4949 I PERFCHECK: w30c
+   12-27 22:34:00.751  5024  5024 I PERFCHECK: section: B. 1.2.63 with the demo reader, member and „Искам да прочета“ → adb install -r the candidate data kept → starts, same state
+   12-27 22:34:26.871  5926  5926 I PERFCHECK: section: W. First launch and warm-up
+   12-27 22:35:56.611  1624  1837 I ActivityManager: Killing 5536:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:36:19.716  6908  6908 I PERFCHECK: section: M-v4b_26-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-27 22:36:19.732  1624  3860 I ActivityManager: Killing 6760:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:38:15.850  1624  4065 I ActivityManager: Killing 6928:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:39:05.019  1624  4065 I ActivityManager: Killing 7878:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:39:27.232  1624  3699 I ActivityManager: Killing 8256:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:39:50.043  1624  4063 I ActivityManager: Killing 8439:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:40:13.427  8711  8711 I PERFCHECK: section: M-v4b_26-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-27 22:40:13.446  1624  3699 I ActivityManager: Killing 8559:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:42:08.710  1624  5879 I ActivityManager: Killing 8733:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:42:58.093  1624  4407 I ActivityManager: Killing 9669:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:45:21.811  1624  4276 I ActivityManager: Killing 10047:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:46:05.851 11450 11450 I PERFCHECK: w44-update
+   12-27 22:46:09.098  1624  1665 I ActivityManager: Killing 11118:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:46:26.874  1624  2411 I ActivityManager: Killing 11494:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 22:47:12.202 11989 11989 I PERFCHECK: section: B2. The catalogue after the update data cached: no large book expected
+   12-27 22:47:33.241 12412 12412 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 22:47:37.646 12424 12424 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

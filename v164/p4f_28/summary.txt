@@ -19,17 +19,107 @@ INSTALL new alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
 DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
   network slow: OK / OK
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-G42 catload-large [new r1] valid: frames 310, janky 99.3% | total P50/P90/P95/P99 150/300/350/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 176.2/206.8/282.4 ms, >16.7 100%, >32 99% | main-thread work P50/P90 0.7/2.2 (layout P90 0.1) | RenderThread P50/P90 110.4/161.1 ms | slow UI 157, slow draw 295
-  burst catload-large-r1 (24 frames): BOOK: not seen in 23 frames from t=1.2s (max 0.3% in 2856.png)
-      t=0.0s book 0.1%   t=2.9s book 0.3%   t=4.5s book 0.3%   t=6.3s book 0.3%   t=7.6s book 0.3%   t=8.8s book 0.3%   t=10.2s book 0.3%   t=11.8s book 0.3%   t=13.6s book 0.3%   t=15.2s book 0.3%   t=16.4s book 0.3%   t=17.5s book 0.3%   t=18.4s book 0.3%   t=19.3s book 0.3%   t=20.4s book 0.3%   t=21.4s book 0.3%   t=22.2s book 0.3%   t=23.3s book 0.3%   t=24.4s book 0.3%   t=25.3s book 0.3%   t=26.3s book 0.3%   t=27.3s book 0.3%   t=28.2s book 0.3%   t=29.0s book 0.3% 
+G42 catload-large [new r1] valid: frames 270, janky 98.9% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 169.5/208.4/256.6 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.6/2.0 (layout P90 0.1) | RenderThread P50/P90 97.7/160.9 ms | slow UI 107, slow draw 253
+  burst catload-large-r1 (24 frames): BOOK: not seen in 24 frames (max 0.3% in 3250.png)
+      t=0.0s book 0.1%   t=2.2s book 0.3%   t=3.2s book 0.3%   t=4.2s book 0.3%   t=5.3s book 0.3%   t=6.2s book 0.3%   t=7.4s book 0.3%   t=8.5s book 0.3%   t=9.7s book 0.3%   t=10.6s book 0.3%   t=11.6s book 0.3%   t=12.7s book 0.3%   t=13.7s book 0.3%   t=14.6s book 0.3%   t=15.7s book 0.3%   t=16.6s book 0.3%   t=17.6s book 0.3%   t=18.5s book 0.3%   t=19.4s book 0.3%   t=20.4s book 0.3%   t=21.5s book 0.3%   t=22.5s book 0.3%   t=23.2s book 0.3%   t=24.2s book 0.3% 
   catalogue cache cleared (index db + 4 cache keys); left: 
-G42 catload-small [new r1] valid: frames 290, janky 100.0% | total P50/P90/P95/P99 150/300/350/600 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 177.8/215.2/262.6 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.9/3.1 (layout P90 0.1) | RenderThread P50/P90 107.1/160.5 ms | slow UI 173, slow draw 283
-  burst catload-small-r1 (28 frames): BOOK: seen in 1/27 frames from t=1.2s, first t=2.1s, last t=2.1s; most in 2076.png (8.5%); last frame 0.0% at t=30.0s
-      t=0.0s book 0.0%   t=2.1s book 8.5%  ← book   t=2.8s book 0.0%   t=5.2s book 0.0%   t=6.4s book 0.0%   t=7.5s book 0.0%   t=8.5s book 0.0%   t=10.0s book 0.0%   t=11.1s book 0.0%   t=12.3s book 0.0%   t=13.4s book 0.0%   t=14.5s book 0.0%   t=15.5s book 0.0%   t=16.4s book 0.0%   t=17.5s book 0.0%   t=18.5s book 0.0%   t=19.7s book 0.0%   t=20.5s book 0.0%   t=21.3s book 0.0%   t=22.4s book 0.0%   t=23.2s book 0.0%   t=24.2s book 0.0%   t=25.2s book 0.0%   t=26.1s book 0.0%   t=26.9s book 0.0%   t=27.9s book 0.0%   t=29.0s book 0.0%   t=30.0s book 0.0% 
+G42 catload-small [new r1] valid: frames 277, janky 100.0% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 177.1/226.8/283.4 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.9/2.8 (layout P90 0.1) | RenderThread P50/P90 104.0/159.9 ms | slow UI 138, slow draw 270
+  burst catload-small-r1 (25 frames): BOOK: not seen in 25 frames (max 0.1% in 24.png)
+      t=0.0s book 0.1%   t=1.3s book 0.0%   t=2.3s book 0.0%   t=3.4s book 0.0%   t=4.5s book 0.0%   t=5.5s book 0.0%   t=6.9s book 0.0%   t=8.0s book 0.0%   t=8.9s book 0.0%   t=9.9s book 0.0%   t=10.9s book 0.0%   t=12.0s book 0.0%   t=13.0s book 0.0%   t=13.9s book 0.0%   t=15.0s book 0.0%   t=15.9s book 0.0%   t=16.7s book 0.0%   t=17.8s book 0.0%   t=18.7s book 0.0%   t=19.7s book 0.0%   t=20.6s book 0.0%   t=21.5s book 0.0%   t=22.5s book 0.0%   t=23.5s book 0.0%   t=24.4s book 0.0% 
   network full: OK / OK
   network slow: OK / OK
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
-G42 catload-large [new r2] valid: frames 318, janky 100.0% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 175.9/203.6/273.4 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.7/2.6 (layout P90 0.1) | RenderThread P50/P90 109.5/163.9 ms | slow UI 145, slow draw 311
-  burst catload-large-r2 (31 frames): BOOK: seen in 1/30 frames from t=1.2s, first t=1.7s, last t=1.7s; most in 1746.png (8.6%); last frame 0.3% at t=29.9s
-      t=0.0s book 0.1%   t=1.7s book 8.6%  ← book   t=2.6s book 0.3%   t=3.4s book 0.3%   t=4.3s book 0.3%   t=5.3s book 0.3%   t=6.3s book 0.3%   t=7.4s book 0.3%   t=8.3s book 0.3%   t=9.1s book 0.3%   t=10.4s book 0.3%   t=11.6s book 0.3%   t=12.8s book 0.3%   t=13.9s book 0.3%   t=14.8s book 0.3%   t=15.7s book 0.3%   t=16.7s book 0.3%   t=17.6s book 0.3%   t=18.6s book 0.3%   t=19.4s book 0.3%   t=20.3s book 0.3%   t=21.3s book 0.3%   t=22.2s book 0.3%   t=23.2s book 0.3%   t=24.2s book 0.3%   t=25.2s book 0.3%   t=25.9s book 0.3%   t=26.9s book 0.3%   t=27.9s book 0.3%   t=29.0s book 0.3%   t=29.9s book 0.3% 
-CRASHES: 0 block(s)  → crashes.txt
+G42 catload-large [new r2] valid: frames 276, janky 99.6% | total P50/P90/P95/P99 150/300/300/300 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 168.1/198.3/245.6 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.7/3.9 (layout P90 0.1) | RenderThread P50/P90 101.7/154.1 ms | slow UI 120, slow draw 269
+  burst catload-large-r2 (25 frames): BOOK: not seen in 25 frames (max 0.3% in 2613.png)
+      t=0.0s book 0.1%   t=1.7s book 0.3%   t=2.6s book 0.3%   t=3.5s book 0.3%   t=4.5s book 0.3%   t=5.5s book 0.3%   t=6.6s book 0.3%   t=7.6s book 0.3%   t=8.4s book 0.3%   t=9.3s book 0.3%   t=10.4s book 0.3%   t=11.3s book 0.3%   t=12.2s book 0.3%   t=13.2s book 0.3%   t=14.3s book 0.3%   t=15.1s book 0.3%   t=16.2s book 0.3%   t=17.0s book 0.3%   t=17.9s book 0.3%   t=18.8s book 0.3%   t=19.8s book 0.3%   t=20.9s book 0.3%   t=21.8s book 0.3%   t=22.9s book 0.3%   t=23.9s book 0.3% 
+  catalogue cache cleared (index db + 4 cache keys); left: 
+G42 catload-small [new r2] valid: frames 273, janky 99.6% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 178.3/215.6/254.6 ms, >16.7 100%, >32 100% | main-thread work P50/P90 1.1/3.5 (layout P90 0.1) | RenderThread P50/P90 99.2/162.0 ms | slow UI 133, slow draw 267
+  burst catload-small-r2 (26 frames): BOOK: not seen in 26 frames (max 0.1% in 24.png)
+      t=0.0s book 0.1%   t=1.8s book 0.0%   t=2.9s book 0.0%   t=3.8s book 0.0%   t=4.8s book 0.0%   t=5.7s book 0.0%   t=6.6s book 0.0%   t=7.4s book 0.0%   t=8.4s book 0.0%   t=9.3s book 0.0%   t=10.3s book 0.0%   t=11.2s book 0.0%   t=12.1s book 0.0%   t=13.0s book 0.0%   t=13.9s book 0.0%   t=14.8s book 0.0%   t=15.7s book 0.0%   t=16.6s book 0.0%   t=17.6s book 0.0%   t=18.6s book 0.0%   t=19.5s book 0.0%   t=20.4s book 0.0%   t=21.4s book 0.0%   t=22.4s book 0.0%   t=23.3s book 0.0%   t=24.2s book 0.0% 
+  network full: OK / OK
+  network slow: OK / OK
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 catload-large [new r3] valid: frames 281, janky 99.3% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 167.0/206.5/250.7 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.6/2.3 (layout P90 0.1) | RenderThread P50/P90 96.6/160.5 ms | slow UI 107, slow draw 266
+  burst catload-large-r3 (25 frames): BOOK: seen in 1/25 frames, first t=1.6s, last t=1.6s; most in 1582.png (5.3%); last frame 0.3% at t=24.2s
+      t=0.0s book 0.1%   t=1.6s book 5.3%  ← book   t=2.6s book 0.3%   t=3.7s book 0.3%   t=4.7s book 0.3%   t=5.7s book 0.3%   t=6.6s book 0.3%   t=7.6s book 0.3%   t=8.6s book 0.3%   t=9.7s book 0.3%   t=10.6s book 0.3%   t=11.7s book 0.3%   t=12.6s book 0.3%   t=13.5s book 0.3%   t=14.5s book 0.3%   t=15.5s book 0.3%   t=16.5s book 0.3%   t=17.5s book 0.3%   t=18.3s book 0.3%   t=19.1s book 0.3%   t=20.2s book 0.3%   t=21.2s book 0.3%   t=22.1s book 0.3%   t=23.0s book 0.3%   t=24.2s book 0.3% 
+  catalogue cache cleared (index db + 4 cache keys); left: 
+G42 catload-small [new r3] valid: frames 271, janky 100.0% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 177.7/222.5/271.6 ms, >16.7 100%, >32 100% | main-thread work P50/P90 1.0/2.7 (layout P90 0.1) | RenderThread P50/P90 103.3/160.9 ms | slow UI 130, slow draw 263
+  burst catload-small-r3 (26 frames): BOOK: not seen in 26 frames (max 0.1% in 25.png)
+      t=0.0s book 0.1%   t=1.4s book 0.0%   t=2.3s book 0.0%   t=3.7s book 0.0%   t=4.8s book 0.0%   t=5.7s book 0.0%   t=6.7s book 0.0%   t=7.6s book 0.0%   t=8.7s book 0.0%   t=9.6s book 0.0%   t=10.4s book 0.0%   t=11.4s book 0.0%   t=12.4s book 0.0%   t=13.2s book 0.0%   t=14.1s book 0.0%   t=15.1s book 0.0%   t=16.1s book 0.0%   t=16.8s book 0.0%   t=17.8s book 0.0%   t=18.8s book 0.0%   t=19.6s book 0.0%   t=20.5s book 0.0%   t=21.5s book 0.0%   t=22.5s book 0.0%   t=23.3s book 0.0%   t=24.1s book 0.0% 
+  network full: OK / OK
+## F — base alone: the catalogue first load (slow network), 3 × large (pm clear) and 3 × small (catalogue cache cleared)
+INSTALL base alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+  network slow: OK / OK
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 catload-large [base r1] valid: frames 292, janky 100.0% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 168.8/201.9/245.0 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.6/3.0 (layout P90 0.1) | RenderThread P50/P90 110.3/151.7 ms | slow UI 148, slow draw 279
+  burst catload-large-r1 (25 frames): BOOK: not seen in 49 frames (max 0.3% in 3250.png)
+      t=0.0s book 0.1%   t=0.0s book 0.1%   t=1.8s book 0.0%   t=2.2s book 0.3%   t=3.0s book 0.1%   t=3.2s book 0.3%   t=4.2s book 0.1%   t=4.2s book 0.3%   t=5.2s book 0.1%   t=5.3s book 0.3%   t=6.1s book 0.1%   t=6.2s book 0.3%   t=7.2s book 0.1%   t=7.4s book 0.3%   t=8.0s book 0.1%   t=8.5s book 0.3%   t=9.1s book 0.1%   t=9.7s book 0.3%   t=10.1s book 0.1%   t=10.6s book 0.3%   t=11.0s book 0.1%   t=11.6s book 0.3%   t=12.0s book 0.1%   t=12.7s book 0.3%   t=12.9s book 0.1%   t=13.7s book 0.3%   t=13.9s book 0.1%   t=14.6s book 0.3%   t=14.8s book 0.1%   t=15.6s book 0.1%   t=15.7s book 0.3%   t=16.6s book 0.3%   t=16.8s book 0.1%   t=17.6s book 0.3%   t=17.7s book 0.1%   t=18.5s book 0.1%   t=18.5s book 0.3%   t=19.4s book 0.3%   t=19.5s book 0.1%   t=20.4s book 0.3% 
+  catalogue cache cleared (index db + 4 cache keys); left: 
+G42 catload-small [base r1] valid: frames 283, janky 100.0% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 164.2/202.2/243.8 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.7/3.6 (layout P90 0.1) | RenderThread P50/P90 102.3/155.2 ms | slow UI 144, slow draw 270
+  burst catload-small-r1 (25 frames): BOOK: not seen in 50 frames (max 0.1% in 29.png)
+      t=0.0s book 0.1%   t=0.0s book 0.1%   t=1.3s book 0.0%   t=1.4s book 0.0%   t=2.3s book 0.0%   t=2.4s book 0.1%   t=3.4s book 0.1%   t=3.4s book 0.0%   t=4.3s book 0.1%   t=4.5s book 0.0%   t=5.3s book 0.1%   t=5.5s book 0.0%   t=6.2s book 0.1%   t=6.9s book 0.0%   t=7.1s book 0.1%   t=8.0s book 0.0%   t=8.2s book 0.1%   t=8.9s book 0.0%   t=9.2s book 0.1%   t=9.9s book 0.0%   t=10.3s book 0.1%   t=10.9s book 0.0%   t=11.1s book 0.1%   t=12.0s book 0.0%   t=12.1s book 0.1%   t=13.0s book 0.0%   t=13.0s book 0.1%   t=13.9s book 0.0%   t=14.0s book 0.1%   t=15.0s book 0.0%   t=15.1s book 0.1%   t=15.9s book 0.0%   t=16.0s book 0.1%   t=16.7s book 0.0%   t=16.9s book 0.1%   t=17.8s book 0.0%   t=18.0s book 0.1%   t=18.7s book 0.0%   t=19.1s book 0.1%   t=19.7s book 0.0% 
+  network full: OK / OK
+  network slow: OK / OK
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 catload-large [base r2] valid: frames 294, janky 100.0% | total P50/P90/P95/P99 150/300/300/300 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 167.9/211.4/241.5 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.6/1.1 (layout P90 0.1) | RenderThread P50/P90 95.3/152.7 ms | slow UI 142, slow draw 279
+  burst catload-large-r2 (26 frames): BOOK: not seen in 51 frames (max 0.3% in 2613.png)
+      t=0.0s book 0.1%   t=0.0s book 0.1%   t=1.5s book 0.0%   t=1.7s book 0.3%   t=2.4s book 0.1%   t=2.6s book 0.3%   t=3.5s book 0.3%   t=3.6s book 0.1%   t=4.5s book 0.3%   t=4.7s book 0.1%   t=5.5s book 0.3%   t=5.7s book 0.1%   t=6.6s book 0.3%   t=6.8s book 0.1%   t=7.6s book 0.3%   t=7.6s book 0.1%   t=8.4s book 0.3%   t=8.8s book 0.1%   t=9.3s book 0.3%   t=9.8s book 0.1%   t=10.4s book 0.3%   t=10.6s book 0.1%   t=11.3s book 0.3%   t=11.5s book 0.1%   t=12.2s book 0.3%   t=12.5s book 0.1%   t=13.2s book 0.3%   t=13.5s book 0.1%   t=14.3s book 0.3%   t=14.5s book 0.1%   t=15.1s book 0.3%   t=15.4s book 0.1%   t=16.2s book 0.3%   t=16.3s book 0.1%   t=17.0s book 0.3%   t=17.2s book 0.1%   t=17.9s book 0.3%   t=18.1s book 0.1%   t=18.8s book 0.3%   t=19.0s book 0.1% 
+  catalogue cache cleared (index db + 4 cache keys); left: 
+G42 catload-small [base r2] valid: frames 290, janky 99.7% | total P50/P90/P95/P99 150/300/300/300 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 168.2/205.8/257.7 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.6/2.7 (layout P90 0.1) | RenderThread P50/P90 97.8/153.6 ms | slow UI 139, slow draw 278
+  burst catload-small-r2 (26 frames): BOOK: not seen in 52 frames (max 0.1% in 27.png)
+      t=0.0s book 0.1%   t=0.0s book 0.1%   t=1.4s book 0.0%   t=1.8s book 0.0%   t=2.4s book 0.1%   t=2.9s book 0.0%   t=3.5s book 0.1%   t=3.8s book 0.0%   t=4.6s book 0.1%   t=4.8s book 0.0%   t=5.7s book 0.0%   t=5.8s book 0.1%   t=6.6s book 0.0%   t=6.9s book 0.1%   t=7.4s book 0.0%   t=7.6s book 0.1%   t=8.4s book 0.0%   t=8.6s book 0.1%   t=9.3s book 0.0%   t=9.5s book 0.1%   t=10.3s book 0.0%   t=10.3s book 0.1%   t=11.2s book 0.0%   t=11.2s book 0.1%   t=12.1s book 0.0%   t=12.3s book 0.1%   t=13.0s book 0.0%   t=13.3s book 0.1%   t=13.9s book 0.0%   t=14.2s book 0.1%   t=14.8s book 0.0%   t=15.2s book 0.1%   t=15.7s book 0.0%   t=16.2s book 0.1%   t=16.6s book 0.0%   t=17.1s book 0.1%   t=17.6s book 0.0%   t=18.0s book 0.1%   t=18.6s book 0.0%   t=19.0s book 0.1% 
+  network full: OK / OK
+  network slow: OK / OK
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 catload-large [base r3] valid: frames 272, janky 99.6% | total P50/P90/P95/P99 150/300/350/400 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 179.7/229.1/295.7 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.7/2.7 (layout P90 0.1) | RenderThread P50/P90 118.9/166.0 ms | slow UI 144, slow draw 265
+  burst catload-large-r3 (25 frames): BOOK: seen in 1/50 frames, first t=1.6s, last t=1.6s; most in 1582.png (5.3%); last frame 0.1% at t=24.3s
+      t=0.0s book 0.1%   t=0.0s book 0.1%   t=1.4s book 0.0%   t=1.6s book 5.3%  ← book   t=2.4s book 0.1%   t=2.6s book 0.3%   t=3.6s book 0.1%   t=3.7s book 0.3%   t=4.6s book 0.1%   t=4.7s book 0.3%   t=5.6s book 0.1%   t=5.7s book 0.3%   t=6.6s book 0.1%   t=6.6s book 0.3%   t=7.6s book 0.3%   t=7.6s book 0.1%   t=8.5s book 0.1%   t=8.6s book 0.3%   t=9.4s book 0.1%   t=9.7s book 0.3%   t=10.3s book 0.1%   t=10.6s book 0.3%   t=11.3s book 0.1%   t=11.7s book 0.3%   t=12.3s book 0.1%   t=12.6s book 0.3%   t=13.3s book 0.1%   t=13.5s book 0.3%   t=14.1s book 0.1%   t=14.5s book 0.3%   t=15.2s book 0.1%   t=15.5s book 0.3%   t=16.3s book 0.1%   t=16.5s book 0.3%   t=17.3s book 0.1%   t=17.5s book 0.3%   t=18.3s book 0.1%   t=18.3s book 0.3%   t=19.1s book 0.1%   t=19.1s book 0.3% 
+  catalogue cache cleared (index db + 4 cache keys); left: 
+G42 catload-small [base r3] valid: frames 277, janky 100.0% | total P50/P90/P95/P99 150/300/300/400 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 182.0/236.2/309.0 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.7/2.1 (layout P90 0.1) | RenderThread P50/P90 113.3/159.0 ms | slow UI 141, slow draw 266
+  burst catload-small-r3 (26 frames): BOOK: not seen in 52 frames (max 0.1% in 30.png)
+      t=0.0s book 0.1%   t=0.0s book 0.1%   t=1.4s book 0.0%   t=1.8s book 0.1%   t=2.3s book 0.0%   t=3.1s book 0.1%   t=3.7s book 0.0%   t=3.9s book 0.1%   t=4.8s book 0.0%   t=4.9s book 0.1%   t=5.7s book 0.0%   t=5.8s book 0.1%   t=6.5s book 0.1%   t=6.7s book 0.0%   t=7.4s book 0.1%   t=7.6s book 0.0%   t=8.3s book 0.1%   t=8.7s book 0.0%   t=9.3s book 0.1%   t=9.6s book 0.0%   t=10.1s book 0.1%   t=10.4s book 0.0%   t=11.0s book 0.1%   t=11.4s book 0.0%   t=11.8s book 0.1%   t=12.4s book 0.0%   t=12.6s book 0.1%   t=13.2s book 0.0%   t=13.6s book 0.1%   t=14.1s book 0.0%   t=14.6s book 0.1%   t=15.1s book 0.0%   t=15.8s book 0.1%   t=16.1s book 0.0%   t=16.8s book 0.0%   t=16.9s book 0.1%   t=17.8s book 0.0%   t=18.0s book 0.1%   t=18.8s book 0.0%   t=19.0s book 0.1% 
+  network full: OK / OK
+interaction | ver | valid/attempts | frames | janky % | P50 | P90 | P99 | UI P90 | UI >16.7 % | main work P50 | main work P90 | layout P90 | RenderThread P90
+---|---|---|---|---|---|---|---|---|---|---|---|---|---
+catload-large | new | 3/3 | 276 (270–281) | 99 (99–100) | 150 (150–150) | 300 (300–300) | 350 (300–350) | 206 (198–208) | 100 (100–100) | 0.6 (0.6–0.7) | 2.3 (2.0–3.9) | 0.1 (0.1–0.1) | 160 (154–161)
+catload-small | new | 3/3 | 273 (271–277) | 100 (100–100) | 150 (150–150) | 300 (300–300) | 350 (350–350) | 222 (216–227) | 100 (100–100) | 1.0 (0.9–1.1) | 2.8 (2.7–3.5) | 0.1 (0.1–0.1) | 161 (160–162)
+catload-large | base | 3/3 | 292 (272–294) | 100 (100–100) | 150 (150–150) | 300 (300–300) | 350 (300–400) | 211 (202–229) | 100 (100–100) | 0.6 (0.6–0.7) | 2.7 (1.1–3.0) | 0.1 (0.1–0.1) | 153 (152–166)
+catload-small | base | 3/3 | 283 (277–290) | 100 (100–100) | 150 (150–150) | 300 (300–300) | 350 (300–400) | 206 (202–236) | 100 (100–100) | 0.7 (0.6–0.7) | 2.7 (2.1–3.6) | 0.1 (0.1–0.1) | 155 (154–159)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C p4f_28 (API 28, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C p4f_28 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 12 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.63-dev (2002300) | Профил: чака | Студен старт · 2 | Първи кадър: медиана 1395 мс, последен 1469 мс | Пълно показване: медиана 17053 мс, последно 32785 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.63-dev (2002300)" text="Профил: чака" text="Студен старт · 2" text="Първи кадър: медиана 1395 мс, последен 1469 мс" text="Пълно показване: медиана 17053 мс, последно 32785 мс" text="Няма записани грешки." content-desc="
+APP W/E lines (pids ['6097', '8061', '9176', '10281', '11329', '12405', '13615', '14734', '15835', '16871', '17915', '18947']): 62 in 14 groups
+      15  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      12  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      12  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      12  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#b#c#-f#-#d-#-#d#a#c#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#b#d#d-#e#-#-b#-cf#ebee#e#, generation=#)
+       1  W/ConnectivityManager.CallbackHandler: callback not found for CALLBACK_AVAILABLE message
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#adf#f-#a#-#a#-beb#-#c#cfc#, generation=#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object sx#.getValue()(r#-map-id
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-ee#-#f#e-b#-#f#b#fba, generation=#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void java.lang.Thread.unpark$()(Thread.ja
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at long android.content.res.AssetManager.nat
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#e-#f#f-#-#a-#a#c#eb#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#dfcbf#-c#-#e#-#ef-#a#ca#d#, generation=#)
+contact sheets: 13 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6097', '8061', '9176', '10281', '11329', '12405', '13615', '14734', '15835', '16871', '17915', '18947']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 19
+   skipped-frames events=19 max=53 total=711
+== Davey: 24
+   davey events=24 max=1398ms median=811ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'SIGNAL': 1} → crashes.txt

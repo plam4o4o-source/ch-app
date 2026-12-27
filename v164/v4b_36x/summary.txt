@@ -1,0 +1,101 @@
+part v4b_36x; APK: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+## B. 1.2.63 with the demo reader, member and „Искам да прочета“ → adb install -r the candidate (data kept) → starts, same state
+INSTALL base alone: Success 6250944 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2918 ms
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## M-v4b_36x-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT v4b_36x-base: no hint for the other card at the end of the hub
+MEMBER-IN v4b_36x-base: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
+HARNESS: the demo member is NOT signed in for base (wallet: none (no switch))
+COMPILE base: Success
+STATE base: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+## M-v4b_36x-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT v4b_36x-base: no hint for the other card at the end of the hub
+MEMBER-IN v4b_36x-base: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
+SIGNED-IN base: demo reader yes, demo member NO — HARNESS: not both; rows of this build are marked
+  (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 5: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Андахази, Федерико」)
+  (want42 6: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「2 екземпляра · 2 на рафта  ·  2014 · кни」)
+WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
+BEFORE (1.2.63): wallet [none (no switch)]; reader yes; want-to-read []
+UPDATE: Success;  versionName=1.2.64-dev
+AFTER (1.2.64): wallet [none (no switch)]; reader yes; want-to-read []; in front org.chyavorec.app.dev/org.chyavorec.app.MainActivity
+CHECK B update keeps the data and starts: PASS
+## B2. The catalogue after the update (data cached): no large book expected
+G42 cat-after-update [new r1] valid: frames 12, janky 100.0% | total P50/P90/P95/P99 250/750/750/750 ms | GPU P50/P90 4950/4950 | UI thread (last 11) P50/P90/P99 219.6/546.7/605.9 ms, >16.7 64%, >32 55% | main-thread work P50/P90 9.3/269.7 (layout P90 0.0) | RenderThread P50/P90 189.2/360.7 ms | slow UI 7, slow draw 12
+  burst cat-after-update-r1 (25 frames): BOOK: seen in 1/25 frames, first t=0.0s, last t=0.0s; most in 29.png (6.7%); last frame 0.0% at t=9.7s
+      t=0.0s book 6.7%  ← book   t=1.5s book 0.0%   t=2.2s book 0.0%   t=2.5s book 0.0%   t=2.8s book 0.0%   t=3.2s book 0.0%   t=3.5s book 0.0%   t=3.9s book 0.0%   t=4.2s book 0.0%   t=4.5s book 0.0%   t=4.9s book 0.0%   t=5.2s book 0.0%   t=5.6s book 0.0%   t=5.9s book 0.0%   t=6.2s book 0.0%   t=6.6s book 0.0%   t=6.9s book 0.0%   t=7.2s book 0.0%   t=7.6s book 0.0%   t=7.9s book 0.0%   t=8.3s book 0.0%   t=8.6s book 0.0%   t=9.0s book 0.0%   t=9.3s book 0.0%   t=9.7s book 0.0% 
+  B2 (information): BOOK: seen in 1/25 frames, first t=0.0s, last t=0.0s; most in 29.png (6.7%); last frame 0.0% at t=9.7s
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C v4b_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C v4b_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: чака | Първи старт след обновяването | Първи кадър 4410 мс, пълно показване 5110 мс | Студен старт · 1 | Първи кадър: медиана 2673 мс, последен 2673 мс | Пълно показване: медиана 2999 мс, последно 2999 мс | Преди това · Верс
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.64-dev (2002400)" text="Профил: чака" text="Първи старт след обновяването" text="Първи кадър 4410 мс, пълно показване 5110 мс" text="Студен старт · 1" text="Първи кадър: медиана 2673 мс, последен 2673 мс" text="Пълно по
+APP W/E lines (pids ['4567', '6368', '6555', '7551', '7958', '8176', '8325', '8544', '9480', '9909', '11429', '11835', '12031']): 1060 in 109 groups
+     272  W/Codec2Client: query -- param skipped: index = #.
+     191  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      82  W/HWUI: Image decoding logging dropped!
+      68  E/MediaCodec: Media Quality Service not found.
+      68  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      68  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      13  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      13  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      13  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      13  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      13  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      13  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      13  W/HWUI: Unknown dataspace #
+      13  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@#b#c#
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       5  W/BasicSecureTextField: 	at cn#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@#cbf#
+       3  W/BasicSecureTextField: 	at w#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at qw#.a(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at mh#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at rw#.O#(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at rw#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at t#.c(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       3  W/BasicSecureTextField: 	at bh#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       2  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4567', '6368', '6555', '7551', '7958', '8176', '8325', '8544', '9480', '9909', '11429', '11835', '12031']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 31
+   skipped-frames events=31 max=181 total=2003
+== Davey: 140
+   davey events=140 max=1848ms median=763ms
+== NativeLink: 13
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

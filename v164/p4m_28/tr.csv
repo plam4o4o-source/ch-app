@@ -1,0 +1,7 @@
+name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
+my-open-new,23,20,15,187.4, > traversal 184 > draw 184 > Record View#draw() 1,AndroidOwner:onTouch 1
+my-scroll-1screen-new,88,53,41,157.5, > traversal 154 > draw 154,AndroidOwner:onTouch 6
+search-open-close-new,38,23,22,234.5, > traversal 233 > draw 192 > Record View#draw() 2 > AndroidOwner:measureAndLayout 2,frameComplete 2 15
+my-open-base,25,20,17,181.8, > traversal 180 > draw 180 > Record View#draw() 3 > AndroidOwner:draw 2,AndroidOwner:onTouch 1
+my-scroll-1screen-base,88,49,37,161.5, > traversal 161 > draw 154,AndroidOwner:onTouch 0
+search-open-close-base,39,20,19,335.0, > traversal 332 > draw 21,frameComplete 1 3

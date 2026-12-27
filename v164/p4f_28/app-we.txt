@@ -1,0 +1,15 @@
+APP W/E lines (pids ['6097', '8061', '9176', '10281', '11329', '12405', '13615', '14734', '15835', '16871', '17915', '18947']): 62 in 14 groups
+      15  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      12  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      12  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      12  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=e#b#c#-f#-#d-#-#d#a#c#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#b#d#d-#e#-#-b#-cf#ebee#e#, generation=#)
+       1  W/ConnectivityManager.CallbackHandler: callback not found for CALLBACK_AVAILABLE message
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#adf#f-#a#-#a#-beb#-#c#cfc#, generation=#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object sx#.getValue()(r#-map-id
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-ee#-#f#e-b#-#f#b#fba, generation=#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void java.lang.Thread.unpark$()(Thread.ja
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at long android.content.res.AssetManager.nat
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#e-#f#f-#-#a-#a#c#eb#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#dfcbf#-c#-#e#-#ef-#a#ca#d#, generation=#)
