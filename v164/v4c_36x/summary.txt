@@ -1,9 +1,9 @@
-part v4c_36x; APK: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+part v4c_36x; APK: devRelease 1.2.64 c47e4f5 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
 base APK:  size  bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15982 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
-APK for this part: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+APK for this part: devRelease 1.2.64 c47e4f5 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
 installed: 
 app locale: Unknown package org.chyavorec.app for userId 0
 camera permission: 
@@ -13,11 +13,11 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
 TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
 simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
-DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532296 kB; emulation EGL
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
 INSTALL new alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 3799 ms
+first-install catalogue results after 4989 ms
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
 MEMBER42 new: wallet switch library
@@ -28,15 +28,11 @@ SIGNED-IN new: demo reader yes, demo member yes — both confirmed
 ## C3. Add a book to „Искам да прочета“: the snackbar with the small book and the tick (screenshots)
 CHECK C3 snackbar: the snackbar text not in the dump after ~4 s (it may have gone) — see the screenshots: text="6 дни в Ал Араф" text="Райт, Мишел" text="Налична" text="Наличност към 24.12.2026" text="Отдел: за възрастни" 
 ## C4. „Моята читателска година“: the first slide plays, the next slides work, Back works
-  year first slide: 0.4 s → 3 s the middle changed by /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-97.9 (the book plays)
-IDLE5 year-first-slide-after-3s: 27 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → REDRAWS — 27 frames while idle
-CHECK C4 year: slide 1→2 changed by /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-13.7, 2→3 by /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-14.4; Back: back on „Моето“ → slides did NOT change?; Back PASS
+  year first slide: 0.4 s → 3 s the middle changed by 52.9 (the book plays)
+IDLE5 year-first-slide-after-3s: 22 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → REDRAWS — 22 frames while idle
+  (the story auto-advances every 5.5 s with a progress bar — YearStory SLIDE_MS; frames while it plays are by design)
+IDLE5 year-after-the-last-slide: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CHECK C4 year: slide 1→2 changed by 10.7, 2→3 by 14.4; Back: back on „Моето“ → slides advance; Back PASS
 ## C5. The widget link book-of-the-day/<inv> (the widget's own PendingIntent: OPEN_LINK to the non-exported alias), and the old link
   inv 8
   book-of-the-day/8: Status: ok
@@ -44,24 +40,15 @@ CHECK C5 book-of-the-day/8: [label „Книга на деня“] on [text="К�
   catalog/book/8: Status: ok
 CHECK C5 catalog/book/8: [no label] on [text="Сянката на войната" text="Ивана Пенчева" text="Налична" text="Наличност към 24.12.2026" ]; after one Back: [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" ] → the book page is gone after one Back (opened once)
 ## C6. Home search: lens → arrow on opening, the arrow closes the search, arrow → lens; again with animator scale 0
-CHECK C6 (animator scale 1): opened → the back arrow „Назад“ present; first frame after the tap vs the end state (icon corner) Δ /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-22.9 ; the arrow closes the search: closed; the closed bar vs before Δ /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-0.5 (lens back)
-CHECK C6 (animator scale 0): opened → the back arrow „Назад“ present; first frame after the tap vs the end state (icon corner) Δ /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-22.0 (scale 0: expected ~0 — end state at once); the arrow closes the search: closed; the closed bar vs before Δ /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-0.1 (lens back)
-CHECK C6 living book with animator scale 0 (year first slide): 1 s → 3 s the middle changed by /home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:59: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
-  pa, pb = list(A.crop(box).getdata()), list(B.crop(box).getdata())
-26.9 (≈ 0 = a still picture)
+CHECK C6 (animator scale 1): opened → the back arrow „Назад“ present; first frame after the tap vs the end state (icon corner) Δ 22.3 ; the arrow closes the search: closed; the closed bar vs before Δ 0.5 (lens back)
+CHECK C6 (animator scale 0): opened → the back arrow „Назад“ present; first frame after the tap vs the end state (icon corner) Δ 22.7 (scale 0: expected ~0 — end state at once); the arrow closes the search: closed; the closed bar vs before Δ 0.0 (lens back)
+CHECK C6 living book with animator scale 0 (year first slide): 1 s → 3 s the middle changed by 37.0 (≈ 0 = a still picture)
 IDLE5 year-scale0: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.OpenLink) → PASS (no continuous redraw)
 ## C7. „Удължи срока“ on a demo loan (DemoInvLibServices — inside the app): the arrow in the chip once, nothing keeps moving
 LOANS: the quick action „Книги“ at [250 1905] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
-IDLE5 loans-after-renewal: 5 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.OpenLink) → REDRAWS — 5 frames while idle
-CHECK C7 renew: chip „Заявено удължаване · чака библиотеката“ shown; idle after: 5 frames in 5 s → see the shots
+IDLE5 loans-after-renewal: 2 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.OpenLink) → PASS (no continuous redraw)
+IDLE5 loans-12s-after-renewal: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.OpenLink) → PASS (no continuous redraw)
+CHECK C7 renew: chip „Заявено удължаване · чака библиотеката“ shown; idle after: 0 frames in 5 s → PASS
 ## C8. Idle frames (5 s, ≥ 5 s after the last dump): Начало, Каталог (list), Моето Днес / Четене
 IDLE5 nachalo: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.OpenLink) → PASS (no continuous redraw)
 IDLE5 katalog-list: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.OpenLink) → PASS (no continuous redraw)
@@ -74,49 +61,49 @@ W30C v4c_36x app FATAL blocks: 0; ANR of the app: 0
 contact sheets: 3 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: компилиран | Студен старт · 9 | Първи кадър: медиана 2873 мс, последен 3158 мс | Пълно показване: медиана 3164 мс, последно 3164 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.64-dev (2002400)" text="Профил: компилиран" text="Студен старт · 9" text="Първи кадър: медиана 2873 мс, последен 3158 мс" text="Пълно показване: медиана 3164 мс, последно 3164 мс" text="Няма записани грешки." content-de
-APP W/E lines (pids ['4535', '5940', '6129', '6553', '6752', '6978', '7133', '7980', '8125']): 804 in 117 groups
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: компилиран | Студен старт · 9 | Първи кадър: медиана 3486 мс, последен 3486 мс | Пълно показване: медиана 4140 мс, последно 3609 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.64-dev (2002400)" text="Профил: компилиран" text="Студен старт · 9" text="Първи кадър: медиана 3486 мс, последен 3486 мс" text="Пълно показване: медиана 4140 мс, последно 3609 мс" text="Няма записани грешки." content-de
+APP W/E lines (pids ['4143', '6471', '6684', '7029', '7245', '7487', '7622', '8527', '8664']): 945 in 117 groups
      188  W/Codec2Client: query -- param skipped: index = #.
-     128  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      60  W/HWUI: Image decoding logging dropped!
+     137  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      61  W/HWUI: Image decoding logging dropped!
       47  E/MediaCodec: Media Quality Service not found.
       47  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       47  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        9  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        9  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        9  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
        9  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       9  W/HWUI: Unknown dataspace #
        9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       9  W/HWUI: Unknown dataspace #
        9  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=rr#@#fddb
-       4  W/BasicSecureTextField: 	at aq#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       4  W/BasicSecureTextField: 	at jo#.d(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       4  W/BasicSecureTextField: 	at s#.h(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=rr#@#bd#ea
-       3  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=rr#@fbb#f#
-       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       8  W/BasicSecureTextField: 	at lo#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@d#b#
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       4  W/BasicSecureTextField: 	at cq#.a(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at m#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at vx#.a(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at di#.c(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at wx#.O#(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at wx#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at e#.c(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at sh#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at j#.h(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
 contact sheets: 4 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4535', '5940', '6129', '6553', '6752', '6978', '7133', '7980', '8125']
+app pids seen: ['4143', '6471', '6684', '7029', '7245', '7487', '7622', '8527', '8664']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 26
-   skipped-frames events=26 max=154 total=1461
-== Davey: 129
-   davey events=129 max=2553ms median=808ms
+== Skipped: 56
+   skipped-frames events=56 max=179 total=2587
+== Davey: 353
+   davey events=353 max=2380ms median=810ms
 == NativeLink: 8
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

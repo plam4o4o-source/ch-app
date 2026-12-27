@@ -1,41 +1,41 @@
-APP W/E lines (pids ['4535', '5940', '6129', '6553', '6752', '6978', '7133', '7980', '8125']): 804 in 117 groups
+APP W/E lines (pids ['4143', '6471', '6684', '7029', '7245', '7487', '7622', '8527', '8664']): 945 in 117 groups
      188  W/Codec2Client: query -- param skipped: index = #.
-     128  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      60  W/HWUI: Image decoding logging dropped!
+     137  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      61  W/HWUI: Image decoding logging dropped!
       47  E/MediaCodec: Media Quality Service not found.
       47  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
       47  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      11  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        9  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        9  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        9  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
        9  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       9  W/HWUI: Unknown dataspace #
        9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       9  W/HWUI: Unknown dataspace #
        9  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
-       8  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
-       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       5  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=rr#@#fddb
-       4  W/BasicSecureTextField: 	at aq#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       4  W/BasicSecureTextField: 	at jo#.d(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       4  W/BasicSecureTextField: 	at s#.h(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       4  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       4  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=rr#@#bd#ea
-       3  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
-       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=rr#@fbb#f#
-       2  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       2  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       2  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
-       2  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
-       2  W/BasicSecureTextField: 	at m#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at m#.d(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at d#.invoke(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at r#.c(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at r#.invoke(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at gj#.b(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at f#.a(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at r#.e(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
-       2  W/BasicSecureTextField: 	at r#.f(r#-map-id-#cb#dd#dc#f#f#a#c#e#d#faf#aaa#d#a#eade#ed#e#d#d#a#f#:#)
+       8  W/BasicSecureTextField: 	at lo#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@d#b#
+       5  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       4  W/BasicSecureTextField: 	at cq#.a(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at m#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at vx#.a(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at di#.c(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at wx#.O#(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at wx#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at e#.c(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at sh#.d(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at j#.h(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at fx#.h(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at t#.h(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at ih.c(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at s#.h(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at r#.h(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at zg.c(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at gh.h(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at r#.b(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at r#.o(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at r#.k(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)
+       4  W/BasicSecureTextField: 	at y#.s(r#-map-id-f#f#bff#a#fc#fe#cc#c#c#cd#f#cbbd#bc#dea#:#)

@@ -1,0 +1,33 @@
+APP W/E lines (pids ['4390', '5799', '6376', '7308', '8359', '8636', '8956', '9485']): 349 in 32 groups
+      88  W/Codec2Client: query -- param skipped: index = #.
+      62  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      34  W/HWUI: Image decoding logging dropped!
+      22  E/MediaCodec: Media Quality Service not found.
+      22  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      22  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/HWUI: Unknown dataspace #
+       8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       6  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/yavorec.app.dev: Missing inline cache for java.lang.Object ta#.t(java.lang.Object)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@bbd#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@#e#b
+       2  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@#df#f#
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@f#ecf#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#-#-#f#-b#ca-d#f#d#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@#fdf#
+       1  W/AMessage: failed to deliver message as target handler # is gone.
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ed#e-#-#b-#efb-#c#f#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@d#a#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#e-cb#-#c#f-b#e-#d#bdd#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@#d#ef#
+       1  W/yavorec.app.dev: Missing inline cache for java.lang.Object ia#.t(java.lang.Object)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@d#d#c#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@#cbe

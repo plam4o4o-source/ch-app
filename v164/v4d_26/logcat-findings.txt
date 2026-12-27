@@ -1,0 +1,30 @@
+app pids seen: ['5286', '8053', '9469', '12063', '13123', '13374', '13629', '14164']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=42 total=193
+   12-27 23:38:59.055  8053  8053 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-27 23:43:17.817  9469  9469 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-27 23:50:11.702 13123 13123 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-27 23:50:57.405 13629 13629 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-27 23:51:30.154 14164 14164 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-27 23:33:23.148  4889  4889 I PERFCHECK: w30c
+   12-27 23:33:27.991  5006  5006 I PERFCHECK: section: D1. Clean install, slow network: the first plain opening — the large book as the first item of the list, once
+   12-27 23:38:56.584  8027  8027 I PERFCHECK: section: D2. Second plain opening same install: no large book
+   12-27 23:38:56.626  1649  1987 I ActivityManager: Killing 5286:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:43:15.264  9426  9426 I PERFCHECK: section: D3. Only the catalogue cache cleared, slow network: the small loading book, not the large one
+   12-27 23:43:15.301  1649  3514 I ActivityManager: Killing 8053:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:48:20.625 11744 11744 I PERFCHECK: section: D4. Clean install, fast network: the large book as the first item, the scrubber and the bottom bar with it
+   12-27 23:48:20.691  1649  1798 I ActivityManager: Killing 9469:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:49:49.872 13014 13014 I PERFCHECK: section: D4b. Rotate once while the book item is showing a fresh first opening: no crash
+   12-27 23:49:49.888  1649  4379 I ActivityManager: Killing 12063:org.chyavorec.app.dev/u0a80 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:50:19.298 13314 13314 I PERFCHECK: section: D5. 1.2.63 catalogue used → adb install -r the candidate: the large book once at the first catalogue opening
+   12-27 23:50:19.314  1649  2403 I ActivityManager: Killing 13123:org.chyavorec.app.dev/u0a81 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:50:55.907  1649  1677 I ActivityManager: Killing 13374:org.chyavorec.app.dev/u0a82 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:51:27.768  1649  3514 I ActivityManager: Killing 13629:org.chyavorec.app.dev/u0a82 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:51:59.033 14491 14491 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 23:52:09.251 14508 14508 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
