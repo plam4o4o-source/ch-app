@@ -78,6 +78,11 @@ class DeepLinksTest {
         // Динамичните преки пътища: списъкът и книга от публичния каталог (не като лична).
         assertEquals(LinkTarget.Screen(Routes.MY, listOf(Routes.WANT_TO_READ)), target(DeepLinks.WANT_TO_READ))
         assertEquals(LinkTarget.Screen(Routes.CATALOG, listOf(Routes.book(624))), target(DeepLinks.catalogBook(624)))
+        // От уиджета „Книга на деня“ — същата страница; само страницата знае откъде е отворена.
+        assertEquals(LinkTarget.Screen(Routes.CATALOG, listOf(Routes.book(624))), target(DeepLinks.bookOfTheDay(624)))
+        assertEquals(624L, DeepLinks.bookOfTheDayInv(DeepLinks.bookOfTheDay(624)))
+        assertEquals(null, DeepLinks.bookOfTheDayInv(DeepLinks.catalogBook(624)))
+        assertEquals(LinkTarget.Screen(Routes.CATALOG), target("book-of-the-day/не-число"))
         assertEquals(LinkTarget.Screen(Routes.CATALOG), target("catalog/book/x"))
         assertEquals(LinkTarget.Screen(Routes.CATALOG), target("catalog/book/0"))
         assertEquals(LinkTarget.UpdatePrompt, target("update"))

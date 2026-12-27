@@ -47,11 +47,11 @@ class CelebrationStore(private val context: Context) {
 
     /**
      * При изход на читателя: прочетените книги и годините са негови (следващият празнува своите).
-     * „Първата желана книга“ остава — списъкът „Искам да прочета“ е на телефона, не на читателя.
+     * Останалите ([Celebrations.DEVICE_KEYS]) са на телефона: списъкът „Искам да прочета“ и първото отваряне на каталога.
      */
     suspend fun clearReader() {
         context.celebrationsDataStore.edit { prefs ->
-            val kept = prefs[key].orEmpty().filter { it == Celebrations.FIRST_WANT }.toSet()
+            val kept = prefs[key].orEmpty().filter { it in Celebrations.DEVICE_KEYS }.toSet()
             if (kept.isEmpty()) prefs.remove(key) else prefs[key] = kept
         }
     }

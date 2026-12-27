@@ -36,6 +36,7 @@ sealed interface LinkTarget {
  * - `message/<id>` — съобщенията, превъртени до това съобщение;
  * - `book/<инв. №>` — книга от „Искам да прочета“ (над списъка, отворена като лична);
  * - `catalog/book/<инв. №>` — книга от публичния каталог (над каталога; динамичният пряк път);
+ * - `book-of-the-day/<инв. №>` — същата книга, но от уиджета „Книга на деня“ (само от него);
  * - `day/<ГГГГ-ММ-ДД>` и `day/<ГГГГ-ММ-ДД>/greeting` — листът за деня и честитката му (само от известието);
  * - `events`, `messages`, `catalog`, `scan`, `login`, `my`, `my/loans`, `my/card`, `my/history`,
  *   `my/membership`, `my/want-to-read`, `update`;
@@ -66,6 +67,7 @@ object DeepLinks {
     private const val MESSAGE_PREFIX = "message/"
     private const val BOOK_PREFIX = "book/"
     private const val CATALOG_BOOK_PREFIX = "catalog/book/"
+    private const val BOOK_OF_THE_DAY_PREFIX = "book-of-the-day/"
 
     /** Само цяла ISO дата — нищо друго не минава. */
     private val DAY = Regex("day/([0-9]{4}-[0-9]{2}-[0-9]{2})(/greeting)?")
@@ -84,6 +86,11 @@ object DeepLinks {
     fun message(id: String) = MESSAGE_PREFIX + Uri.encode(id)
     fun book(inv: Long) = BOOK_PREFIX + inv
     fun catalogBook(inv: Long) = CATALOG_BOOK_PREFIX + inv
+    fun bookOfTheDay(inv: Long) = BOOK_OF_THE_DAY_PREFIX + inv
+
+    /** Инвентарният номер от връзка на уиджета „Книга на деня“ или `null`. */
+    fun bookOfTheDayInv(link: String): Long? =
+        if (link.startsWith(BOOK_OF_THE_DAY_PREFIX)) link.removePrefix(BOOK_OF_THE_DAY_PREFIX).toLongOrNull()?.takeIf { it > 0 } else null
     fun day(date: LocalDate) = "day/$date"
     fun dayGreeting(date: LocalDate) = "day/$date/greeting"
 
@@ -126,6 +133,9 @@ object DeepLinks {
             link.startsWith(CATALOG_BOOK_PREFIX) -> link.removePrefix(CATALOG_BOOK_PREFIX).toLongOrNull()?.takeIf { it > 0 }
                 ?.let { LinkTarget.Screen(Routes.CATALOG, listOf(Routes.book(it))) }
                 ?: LinkTarget.Screen(Routes.CATALOG)
+            // Книгата на деня от уиджета — същата страница, над каталога.
+            link.startsWith(BOOK_OF_THE_DAY_PREFIX) ->
+                LinkTarget.Screen(Routes.CATALOG, listOfNotNull(bookOfTheDayInv(link)?.let { Routes.book(it) }))
             link == EVENTS -> eventsTab()
             link == MESSAGES -> LinkTarget.Screen(Routes.HOME, listOf(Routes.MESSAGES))
             link == UPDATE -> LinkTarget.UpdatePrompt

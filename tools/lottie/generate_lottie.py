@@ -656,52 +656,7 @@ def library_owl():
     return c
 
 
-# ---- Вълна 33 „actions“: книгата на рафта, баркодът, пликът, снимката в проявителя ----
-
-def book_shelf():
-    """„Искам да прочета“: книга прелита по дъга и застава в празното място на рафта между
-    другите (те леко се побутват), а над нея светва ромбче. За снекбара (36 dp). 1,0 s."""
-    c = Comp("book_shelf", 96, 96, 60)
-    shelf_y = 78
-    c.layer("accent", [group("shelf", [path([(8, shelf_y + 2.5), (88, shelf_y + 2.5)]), stroke("accent", 5)]),
-                       group("brackets", [path([(20, shelf_y + 5), (20, shelf_y + 12)]), path([(76, shelf_y + 5), (76, shelf_y + 12)]),
-                                          stroke("accent", 3.5)])])
-
-    def nudge(x_pivot, angle, t0=31):
-        """Съседната книга се побутва при приземяването и се връща."""
-        return tr(p=(x_pivot, shelf_y), a=(x_pivot, shelf_y),
-                  rot=anim((t0, 0, "out"), (t0 + 5, angle, "soft"), (t0 + 14, 0)))
-    # Книгите на рафта (по-бледите корици) и тънките гръбчета в цвета на фона.
-    standing = [("a", 13, 27, 40, 0), ("b", 29, 40, 33, -5), ("c", 60, 73, 44, 5), ("d", 75, 85, 28, 0)]
-    books, spines = [], []
-    for name, x0, x1, h, angle in standing:
-        cx, cy, w = (x0 + x1) / 2, shelf_y - h / 2, x1 - x0
-        pivot = x1 if angle < 0 else x0
-        t = nudge(pivot, angle) if angle else tr()
-        books.append(group(name, [rect(cx, cy, w, h, 2), fill("muted", 70)], t))
-        spines.append(group(name, [path([(x0 + 2.5, shelf_y - h + 7), (x1 - 2.5, shelf_y - h + 7)]),
-                                   path([(x0 + 2.5, shelf_y - 7), (x1 - 2.5, shelf_y - 7)]), stroke("paper", 2)], t))
-    c.layer("muted", books)
-    c.layer("paper", spines)
-    # Прелитащата книга: скелет с котва долу в средата (за „приклякането“ при кацането).
-    land = (50, shelf_y)
-    rig = c.rig(Comp.ks(
-        p=anim((0, [88, 48, 0], "out"), (16, [70, 40, 0], "in"), (29, [50, shelf_y, 0], "lin"), (31, [50, shelf_y, 0])),
-        a=land,
-        rot=anim((0, 38, "std"), (27, -6, "out"), (33, 3, "soft"), (40, 0)),
-        s=anim((0, [62, 62, 100], "std"), (28, [100, 100, 100], "out"), (31, [110, 90, 100], "out"), (38, [97, 103, 100], "soft"),
-               (44, [100, 100, 100]))))
-    appear = anim((0, 0, "lin"), (5, 100))
-    c.layer("ink", [group("book", [rect(50, shelf_y - 19, 14, 38, 2), fill("ink")])], Comp.ks(o=appear), parent=rig)
-    c.layer("accent", [group("bands", [path([(45, shelf_y - 31), (55, shelf_y - 31)]), path([(45, shelf_y - 7), (55, shelf_y - 7)]),
-                                       stroke("accent", 2.5)]),
-                       group("rhomb", [rhomb(50, shelf_y - 19, 6, 4), fill("accent")])], Comp.ks(o=appear), parent=rig)
-    # Ромбче и два бода светват над новата книга.
-    c.layer("accent", [group("spark", [rhomb(50, 27, 6, 4.6), fill("accent")], pop(33, (50, 27), dur=12, peak=135)),
-                       group("x1", cross(37, 31, 3) + [stroke("accent", 2.5)], pop(37, (37, 31), dur=10, peak=130)),
-                       group("x2", cross(63, 31, 3) + [stroke("accent", 2.5)], pop(39, (63, 31), dur=10, peak=130))])
-    return c
-
+# ---- Вълна 33 „actions“: баркодът, пликът, снимката в проявителя ----
 
 SCAN_W, SCAN_H = 120, 90
 SCAN_BOX = (16, 12, 104, 78)  # рамката на скенера: x0, y0, x1, y1
@@ -1085,60 +1040,6 @@ def shevitsa_row():
     c.layer("accent", [group("thread", [path(upper), path(lower),
                                         trim(anim((b, 0, "lin"), (b + 30, 100)), anim((b + 12, 0, "lin"), (b + 42, 100))),
                                         stroke("accent", 3, 90)])])
-    return c
-
-
-def page_flip():
-    """Първо зареждане (каталогът, новините): разтворена книга, чиито три страници се прелистват
-    една по една отдясно наляво; накрая пада лентичката и над гръбчето изскача ромбче — и
-    книгата остава отворена (спокойният кадър). 1,4 s, веднъж."""
-    c = Comp("page_flip", 120, 90, 84)
-    sp = 60
-    rig = c.rig(Comp.ks(p=(sp, 50), a=(sp, 50), s=anim((0, [90, 90], "out"), (16, [100, 100])), o=anim((0, 0, "lin"), (8, 100))))
-    cover = path([(12, 28), (12, 76), (32, 74, 48, 76, sp, 82), (72, 76, 88, 74, 108, 76), (108, 28)])
-    c.layer("accent", [group("cover", [cover, stroke("accent", 4.5, 75)])], parent=rig)
-    ribbon = path([(56, 76), (56, 89), (60, 85), (64, 89), (64, 76), (56, 76)], closed=True)
-    c.layer("ink", [group("ribbon", [ribbon, fill("ink")],
-                          tr(p=(sp, 76), a=(sp, 76), s=anim((60, [100, 0], "out"), (70, [100, 112]), (76, [100, 100]))))],
-            parent=rig)
-
-    def page_shape(mirror=False):
-        pts = [(sp, 30), (68, 24, 82, 22, 100, 24), (100, 72), (82, 70, 68, 72, sp, 78), (sp, 30)]
-        if mirror:
-            pts = [tuple(2 * sp - v if k % 2 == 0 else v for k, v in enumerate(p)) for p in pts]
-        return path(pts, closed=True)
-
-    def lines(mirror=False):
-        rows = [((68, 36), (92, 34)), ((68, 46), (92, 44)), ((68, 56), (86, 54.5))]
-        out = []
-        for a, b2 in rows:
-            if mirror:
-                a, b2 = (2 * sp - a[0], a[1]), (2 * sp - b2[0], b2[1])
-            out.append(path([a, b2]))
-        return out
-
-    # Неподвижните страници: лявата и дясната.
-    c.layer("paper", [group("left", [page_shape(True), fill("paper")]), group("right", [page_shape(), fill("paper")])], parent=rig)
-    c.layer("accent", [group("left", [page_shape(True), stroke("accent", 3.5)]), group("right", [page_shape(), stroke("accent", 3.5)])],
-            parent=rig)
-
-    # Прелистваните страници: обръщат се около гръбчето (мащаб по x от 100 до −100), леко
-    # повдигнати в средата. Хартията, позлатата и контурът — в слоевете на ролите си, закачени за
-    # един невидим слой с движението; по-късната страница е над по-ранната.
-    for i in range(3):
-        t0 = 12 + 15 * i
-        turn = c.rig(Comp.ks(p=(sp, 50), a=(sp, 50),
-                             s=anim((t0, [100, 100, 100], "in"), (t0 + 7, [55, 108, 100], "lin"), (t0 + 13, [-55, 108, 100], "out"),
-                                    (t0 + 20, [-100, 100, 100]))))
-        c.layers[-1]["parent"] = rig
-        c.layer("paper", [group("p%d" % i, [page_shape(), fill("paper")])], parent=turn)
-        # Докато се обръща, страницата е леко позлатена — иначе на светло не се различава от другите.
-        c.layer("accent", [group("p%d" % i, [page_shape(), fill("accent", anim((t0, 0, "out"), (t0 + 10, 26), (t0 + 20, 0)))])], parent=turn)
-        c.layer("accent", [group("p%d" % i, [page_shape(), stroke("accent", 3.5)])], parent=turn)
-    # Редовете — над страниците: при обръщането „текстът“ остава на мястото си.
-    c.layer("muted", [group("text", lines(True) + lines() + [stroke("muted", 2.6, 80)])], parent=rig)
-    c.layer("ink", [group("stitch", [rhomb(sp, 16, 5.5, 4.5), fill("ink")], pop(64, (sp, 16), dur=12))], parent=rig)
-    c.layer("accent", [group("spine", [path([(sp, 30), (sp, 78)]), stroke("accent", 2.5, 70)])], parent=rig)
     return c
 
 
@@ -2717,7 +2618,6 @@ ANIMATIONS = [
     ("ensembles", bagpipe),
     ("ensembles", drum),
     ("states", library_owl),
-    ("books", book_shelf),
     ("scan", barcode_sweep),
     ("scan", barcode_success),
     ("feedback", envelope_seal),
@@ -2727,7 +2627,6 @@ ANIMATIONS = [
     ("loans", hourglass_overdue),
     ("loans", card_issue),
     ("refresh", shevitsa_row),
-    ("loading", page_flip),
     ("celebrate", milestone_confetti),
     ("holiday", survachka),
     ("holiday", martenitsa),

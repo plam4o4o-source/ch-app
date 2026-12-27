@@ -3,13 +3,19 @@ package org.chyavorec.domain.model
 /**
  * Постиженията, които се празнуват с конфети — ВСЯКО ВЕДНЪЖ (ключовете на отпразнуваните се пазят
  * на телефона): кръглите числа прочетени книги, първата книга в „Искам да прочета“ и краят на
- * „Моята читателска година“ за всяка година.
+ * „Моята читателска година“ за всяка година. По същия начин веднъж се отваря и голямата книга в каталога.
  */
 object Celebrations {
     /** Кръглите числа прочетени (върнати) книги. */
     val READ_MILESTONES = listOf(10, 25, 50, 100, 250, 500)
 
     const val FIRST_WANT = "want:first"
+
+    /** Голямата „Жива книга“ при първото отваряне на каталога. */
+    const val FIRST_CATALOGUE = "catalogue:first"
+
+    /** На телефона, не на читателя: остават и след изход. */
+    val DEVICE_KEYS = setOf(FIRST_WANT, FIRST_CATALOGUE)
 
     fun readKey(milestone: Int): String = "read:$milestone"
 
@@ -45,6 +51,10 @@ object Celebrations {
         countAfterAdd == 1 -> Claim(1, setOf(FIRST_WANT))
         else -> Claim(null, setOf(FIRST_WANT))
     }
+
+    /** Първото отваряне на каталога — веднъж на инсталация. */
+    fun firstCatalogue(celebrated: Set<String>): Claim =
+        if (FIRST_CATALOGUE in celebrated) Claim(null, emptySet()) else Claim(1, setOf(FIRST_CATALOGUE))
 
     /** Краят на „Моята година“ за [year] — веднъж за година. */
     fun yearEnd(year: Int, celebrated: Set<String>): Claim =

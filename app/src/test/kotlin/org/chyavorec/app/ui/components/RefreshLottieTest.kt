@@ -30,7 +30,7 @@ import kotlin.test.assertNotNull
 
 /**
  * Вълна 33 „refresh“: редицата шевица при дърпане за опресняване ([StitchRefreshIndicator]) и
- * прелистващата се книга при първото зареждане ([BookSkeletonList]). Дърпането превърта само
+ * книгата над skeleton-а при първото зареждане ([BookSkeletonList]). Дърпането превърта само
  * бродирането (до маркера „stitched“); при опресняване конецът минава най-много [MAX_ITERATIONS]
  * пъти и после мястото заема осморъката — без безкраен цикъл на Lottie; при намалено движение —
  * готовата редица.
@@ -45,7 +45,6 @@ class RefreshLottieTest {
     @Before fun preload() {
         // Като второто показване: композициите са в кеша (иначе се четат в друга нишка).
         assertNotNull(LottieSpec.REFRESH_STITCH.loadSync(context))
-        assertNotNull(LottieSpec.PAGE_FLIP.loadSync(context))
     }
 
     /** Кадър по кадър (с празен ход между тях) — [ms] милисекунди. */

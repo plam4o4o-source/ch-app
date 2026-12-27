@@ -68,7 +68,7 @@ import org.chyavorec.app.ui.components.BookmarkIcon
 import org.chyavorec.app.ui.components.ButtonMinHeight
 import org.chyavorec.app.ui.components.HapticSignature
 import org.chyavorec.app.ui.components.LocalConfetti
-import org.chyavorec.app.ui.components.LottieSpec
+import org.chyavorec.app.ui.components.LivingBookSuccess
 import org.chyavorec.app.ui.components.ProminentButtonMinHeight
 import org.chyavorec.app.ui.components.rememberAppHaptics
 import org.chyavorec.app.ui.components.rememberReducedMotion
@@ -256,9 +256,9 @@ internal fun BookWantToReadButton(
                     scope.launch {
                         snackbar.currentSnackbarData?.dismiss()
                         if (removed == null) {
-                            // Книгата прелита и застава на рафта в снекбара (Lottie, веднъж) — добавена е в списъка.
+                            // Книгата в снекбара се отваря и получава отметка (веднъж) — добавена е в списъка.
                             val message = if (first) R.string.want_first_added else R.string.want_added
-                            snackbar.showAnimated(resources.getString(message), LottieSpec.BOOK_SHELF)
+                            snackbar.showAnimated(resources.getString(message), LivingBookSuccess)
                         } else if (snackbar.showUndo(resources.getString(R.string.want_removed, removed.title), resources)) {
                             vm.restore(removed)
                         }
