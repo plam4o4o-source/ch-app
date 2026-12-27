@@ -13,6 +13,7 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -41,6 +42,9 @@ class AnimatedBodTest {
     private lateinit var state: BodMotionState
     private var compositions = 0
 
+    /** Часовникът е спрян — промяната се съобщава сама, иначе никой не я вижда. */
+    private fun change(block: () -> Unit) = compose.runOnUiThread { block(); Snapshot.sendApplyNotifications() }
+
     private fun toggle(initial: Boolean, reduced: Boolean = false, startOn: Boolean = initial): (Boolean) -> Unit {
         var on by mutableStateOf(initial)
         compose.mainClock.autoAdvance = false
@@ -52,7 +56,7 @@ class AnimatedBodTest {
             }
         }
         compose.mainClock.advanceTimeByFrame()
-        return { on = it }
+        return { value -> change { on = value } }
     }
 
     @Test fun firstShownAtOnceInItsState() {
@@ -105,7 +109,7 @@ class AnimatedBodTest {
         compose.mainClock.advanceTimeBy(200)
         assertEquals(0f, state.progress.value)
         assertEquals(0, played)
-        play = true
+        change { play = true }
         return { played }
     }
 

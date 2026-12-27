@@ -22,6 +22,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -347,8 +348,7 @@ class W44IconsScreenshotTest {
         compose.waitForIdle()
         shot("24-download-progress")
         compose.mainClock.autoAdvance = false
-        done = true
-        download = null
+        compose.runOnUiThread { done = true; download = null; Snapshot.sendApplyNotifications() }
         repeat(12) { compose.mainClock.advanceTimeByFrame() }
         shot("25-download-turning")
         compose.mainClock.autoAdvance = true
