@@ -206,7 +206,8 @@ class LivingBookScene(private val sink: LivingBookSink) {
         simple = min(w / FIT_W, h / FIT_H) < SIMPLE_BELOW_DP * density
         if (simple) {
             u = min(w / FIT_SIMPLE_W, h / FIT_SIMPLE_H) * f.scale
-            midY = h * 0.62f
+            // Отворената книга е в средата; изправената корица се подава с ~1 dp за миг.
+            midY = h * 0.57f
             minStroke = 1.1f * density
         } else {
             u = min(w / FIT_W, h / FIT_H) * f.scale

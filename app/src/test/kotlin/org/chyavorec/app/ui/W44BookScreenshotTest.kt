@@ -115,7 +115,7 @@ class W44BookScreenshotTest {
     }
 
     /** Палитрите: светла и тъмна, пет момента. */
-    @Config(qualifiers = "bg-w1000dp-h1290dp-xhdpi")
+    @Config(qualifiers = "bg-w1000dp-h1400dp-xhdpi")
     @Test fun palettes() {
         compose.mainClock.autoAdvance = false
         compose.setContent {

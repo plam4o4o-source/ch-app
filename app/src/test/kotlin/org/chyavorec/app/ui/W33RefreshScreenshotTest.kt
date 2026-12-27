@@ -223,6 +223,8 @@ class W33RefreshScreenshotTest {
                 }
             }
         }
+        // Книгата идва, щом зареждането се усети (200 ms).
+        compose.mainClock.advanceTimeBy(400)
         shot("w33-refresh-news-loading-reduced")
     }
 }

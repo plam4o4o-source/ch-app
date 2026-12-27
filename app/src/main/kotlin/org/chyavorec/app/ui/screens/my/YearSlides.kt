@@ -298,6 +298,7 @@ private fun MotifMark(motif: ShevitsaMotif, size: Dp, color: Color, modifier: Mo
 
 /** Книгата на първия слайд при обикновена височина; на нисък екран се смалява с цифрите. */
 private val IntroBookHeight = 172.dp
+private val IntroBookHeightLow = 64.dp
 
 @Composable
 private fun IntroSlide(s: ReadingYear.Summary, appear: () -> Float) {
@@ -307,12 +308,14 @@ private fun IntroSlide(s: ReadingYear.Summary, appear: () -> Float) {
         Spacer(Modifier.height(22.dp))
     } else {
         // Годината започва с книга: пълната „Жива книга“ — на тъмно, със златото на историята.
-        val bookHeight = IntroBookHeight * LocalNumeralScale.current
+        // Хоризонтално — колкото беше розетката: иначе последният ред излиза под ръба.
+        val low = LocalSlideLandscape.current
+        val bookHeight = if (low) IntroBookHeightLow else IntroBookHeight * LocalNumeralScale.current
         LivingBook(
             LivingBookVariant.FULL, Modifier.size(bookHeight * LivingBookScene.ASPECT, bookHeight),
             colors = remember { LivingBookColors.of(ThemePalette.YAVORETS, dark = true) },
         )
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(if (low) 6.dp else 14.dp))
     }
     SlideLabel(stringResource(R.string.year_title), appear)
     // Цифрите на годината „падат“ една след друга.

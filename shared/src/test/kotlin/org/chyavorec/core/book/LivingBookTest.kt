@@ -165,10 +165,10 @@ class LivingBookTest {
             assertTrue(r.minX >= -1f && r.maxX <= 241f && r.minY >= -1f && r.maxY <= h + 1f, "$v $ms: ${r.minX}..${r.maxX}, ${r.minY}..${r.maxY}")
             assertTrue(r.draws <= 60, "$v $ms: ${r.draws} рисувания на кадър")
         }
-        // Значката в снекбара (36 dp, плътност 3).
+        // Значката в снекбара (36 dp, плътност 3): изправената корица може да се подаде с до 2 dp — лентата има повече поле.
         for (ms in 0..900 step 10) {
             val r = render(f.at(LivingBookVariant.SUCCESS, ms.toFloat()), 108f, 108f, 3f)
-            assertTrue(r.minX >= -1f && r.maxX <= 109f && r.minY >= -1f && r.maxY <= 109f, "значка $ms: ${r.minX}..${r.maxX}, ${r.minY}..${r.maxY}")
+            assertTrue(r.minX >= -1f && r.maxX <= 109f && r.minY >= -6f && r.maxY <= 109f, "значка $ms: ${r.minX}..${r.maxX}, ${r.minY}..${r.maxY}")
         }
     }
 
