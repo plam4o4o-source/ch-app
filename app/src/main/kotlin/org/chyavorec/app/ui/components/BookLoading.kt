@@ -48,7 +48,7 @@ fun BookLoading(
         felt = true
     }
     Column(
-        modifier.fillMaxWidth().clearAndSetSemantics { },
+        modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
@@ -64,7 +64,7 @@ fun BookLoading(
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.padding(horizontal = 16.dp).clearAndSetSemantics { },
         )
     }
 }

@@ -123,6 +123,7 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         val loading = nodes(hasContentDescription("Зареждане…")).isNotEmpty()
         val at = place(nodes(book).first())
         assertTrue(loading, "списъкът още се зарежда")
+        assertTrue(nodes(hasText("резултата", substring = true)).isEmpty())
         waitFor("резултата")
         settle()
         assertEquals(1, books(), "същата книга остава в началото на списъка")
@@ -154,18 +155,13 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         start()
         openCatalog()
         assertEquals(1, books())
-        val node = compose.onNode(scrubber)
-        val range = nodes(scrubber).first().config[SemanticsProperties.ProgressBarRangeInfo].range
-        node.performSemanticsAction(SemanticsActions.SetProgress) { it(range.endInclusive) }
+        // Дочитането до далечна буква върви извън главната нишка — чака се.
+        jump(nodes(scrubber).first().config[SemanticsProperties.ProgressBarRangeInfo].range.endInclusive)
+        compose.waitUntil(20_000) { letter() !in listOf("", "Други", "А") && books() == 0 }
+        // Обратно до „Б“ (след „#“ и „А“): най-горният ред е първото заглавие с нея.
+        jump(2f)
+        compose.waitUntil(20_000) { letter() == "Б" }
         settle()
-        val state = nodes(scrubber).first().config[SemanticsProperties.StateDescription]
-        assertTrue(state.isNotEmpty() && state != "#", state)
-        assertEquals(0, books(), "превъртяна със списъка")
-        // Обратно до „Б“: най-горният ред е първото заглавие с нея.
-        val letters = ("#АБ").length - 1
-        node.performSemanticsAction(SemanticsActions.SetProgress) { it(letters.toFloat()) }
-        settle()
-        assertEquals("Б", nodes(scrubber).first().config[SemanticsProperties.StateDescription])
         val listTop = place(nodes(results).first()).top
         assertEquals(listTop, top(row("Бай Ганьо")), 2f, "първото заглавие с Б е най-горе")
         // Връщане от книга — на същото място.
@@ -179,8 +175,15 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         settle()
         assertEquals(before, top(row("Боряна")), 1f)
         // Най-горе вече няма книга.
-        node.performSemanticsAction(SemanticsActions.SetProgress) { it(0f) }
+        jump(0f)
+        waitFor("резултата")
         settle()
         assertEquals(0, books())
+    }
+
+    private fun letter() = nodes(scrubber).first().config[SemanticsProperties.StateDescription]
+
+    private fun jump(value: Float) {
+        compose.onNode(scrubber).performSemanticsAction(SemanticsActions.SetProgress) { it(value); Unit }
     }
 }
