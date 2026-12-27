@@ -10,6 +10,7 @@ import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
@@ -157,7 +158,7 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         assertEquals(1, books())
         // Дочитането до далечна буква върви извън главната нишка — чака се.
         jump(nodes(scrubber).first().config[SemanticsProperties.ProgressBarRangeInfo].range.endInclusive)
-        compose.waitUntil(20_000) { letter() !in listOf("", "Други", "А") && books() == 0 }
+        compose.waitUntil(20_000) { letter() !in listOf("", "цифри и латиница", "А") && books() == 0 }
         // Обратно до „Б“ (след „#“ и „А“): най-горният ред е първото заглавие с нея.
         jump(2f)
         compose.waitUntil(20_000) { letter() == "Б" }
@@ -175,7 +176,7 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         settle()
         assertEquals(before, top(row("Боряна")), 1f)
         // Най-горе вече няма книга.
-        jump(0f)
+        compose.onAllNodes(results).onFirst().performScrollToIndex(0)
         waitFor("резултата")
         settle()
         assertEquals(0, books())
