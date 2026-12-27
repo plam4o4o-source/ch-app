@@ -2,7 +2,6 @@ package org.chyavorec.app.ui
 
 import android.appwidget.AppWidgetManager
 import android.graphics.Bitmap
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,6 +15,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -133,7 +133,7 @@ class W44IconsScreenshotTest {
             LocalDensity provides Density(d.density, fontScale), LocalReducedMotion provides reduced, LocalAppContainer provides c,
         ) {
             ChitalishteTheme(mode = if (dark) ThemeMode.DARK else ThemeMode.LIGHT, style = ThemeStyle(palette)) {
-                Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) { content() }
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { Column { content() } }
             }
         }
     }
@@ -241,7 +241,7 @@ class W44IconsScreenshotTest {
         shot("11-search-closed")
         compose.mainClock.autoAdvance = false
         compose.onAllNodes(hasSetTextAction()).onFirst().performClick()
-        repeat(12) { compose.mainClock.advanceTimeByFrame() }
+        repeat(9) { compose.mainClock.advanceTimeByFrame() }
         shot("12-search-opening")
         compose.mainClock.autoAdvance = true
         compose.waitUntil(10_000) { compose.onAllNodes(hasContentDescription("Назад")).fetchSemanticsNodes().isNotEmpty() }
@@ -349,7 +349,7 @@ class W44IconsScreenshotTest {
         shot("24-download-progress")
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { done = true; download = null; Snapshot.sendApplyNotifications() }
-        repeat(12) { compose.mainClock.advanceTimeByFrame() }
+        repeat(14) { compose.mainClock.advanceTimeByFrame() }
         shot("25-download-turning")
         compose.mainClock.autoAdvance = true
         compose.waitForIdle()

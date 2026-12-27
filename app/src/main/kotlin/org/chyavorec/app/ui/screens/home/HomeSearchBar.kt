@@ -190,11 +190,11 @@ fun HomeSearchBar(
                 placeholder = { Text(stringResource(R.string.home_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = {
                     // Лупата става стрелка „Назад“ още с тръгването на разгъването и се връща с прибирането.
-                    // Разгънатото поле е втори екземпляр: влезе ли по време на разгъването, тръгва от лупата,
-                    // а възстановено разгънато — направо със стрелката.
+                    // Разгънатото поле е втори екземпляр: влезе ли по време на разгъването (колкото и да е напреднало —
+                    // прозорецът се строи няколко кадъра), тръгва от лупата; възстановено разгънато — направо със стрелката.
                     val lens = rememberBodToggle(
                         BodMotions.Kind.SEARCH_BACK, on = state.targetValue == SearchBarValue.Expanded,
-                        startOn = remember { Snapshot.withoutReadObservation { state.progress > 0.5f } },
+                        startOn = remember { Snapshot.withoutReadObservation { !state.isAnimating && state.progress > 0.5f } },
                     )
                     if (expanded) {
                         val back = stringResource(R.string.action_back)
