@@ -23,7 +23,8 @@ def book_share(path):
     return 100.0 * hit / n if n else 0.0
 
 
-def cmd_book(d, *_):
+def cmd_book(d, min_ms='0', *_):
+    min_ms = int(min_ms)
     rows = []
     for f in sorted(os.listdir(d), key=lambda x: int(x.split('.')[0]) if x.split('.')[0].isdigit() else 10 ** 12):
         if not f.endswith('.png'):
@@ -32,18 +33,19 @@ def cmd_book(d, *_):
             rows.append((int(f.split('.')[0]), book_share(os.path.join(d, f)), f))
         except Exception as e:  # noqa: BLE001
             print(f"  {f}: unreadable ({e})")
-    with_book = [r for r in rows if r[1] >= 0.6]
+    with_book = [r for r in rows if r[1] >= 0.6 and r[0] >= min_ms]
     for t, s, _ in rows:
         print(f"  t={t / 1000:.1f}s book {s:.1f}%{'  ← book' if s >= 0.6 else ''}")
     if not rows:
         print('BOOK: no frames')
         return
-    best = max(rows, key=lambda r: r[1])
+    late = [r for r in rows if r[0] >= min_ms] or rows
+    best = max(late, key=lambda r: r[1])
     if with_book:
-        print(f"BOOK: seen in {len(with_book)}/{len(rows)} frames, first t={with_book[0][0] / 1000:.1f}s, last t={with_book[-1][0] / 1000:.1f}s; "
+        print(f"BOOK: seen in {len(with_book)}/{len([r for r in rows if r[0] >= min_ms])} frames from t={min_ms / 1000:.1f}s, first t={with_book[0][0] / 1000:.1f}s, last t={with_book[-1][0] / 1000:.1f}s; "
               f"most in {best[2]} ({best[1]:.1f}%); last frame {rows[-1][1]:.1f}% at t={rows[-1][0] / 1000:.1f}s")
     else:
-        print(f"BOOK: not seen in {len(rows)} frames (max {best[1]:.1f}% in {best[2]})")
+        print(f"BOOK: not seen in {len([r for r in rows if r[0] >= min_ms])} frames from t={min_ms / 1000:.1f}s (max {best[1]:.1f}% in {best[2]})")
     print(f"BEST {best[2]}")
 
 

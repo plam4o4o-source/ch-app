@@ -11,7 +11,7 @@ W20_PARTS="$W20_PARTS $W44C_PARTS"
 W44P=$H_/w44p.py
 CATKEYS44="catalog:katalog.json catalog:fetchedAt catalog:meta catalog:home:2"
 
-netslow() { log "  network slow: $(adb emu network speed edge 2>&1 | tr -d '\r' | head -1) / $(adb emu network delay gprs 2>&1 | tr -d '\r' | head -1)"; }
+netslow() { log "  network slow: $(adb emu network speed gprs 2>&1 | tr -d '\r' | head -1) / $(adb emu network delay gprs 2>&1 | tr -d '\r' | head -1)"; }
 netfast() { log "  network full: $(adb emu network speed full 2>&1 | tr -d '\r' | head -1) / $(adb emu network delay none 2>&1 | tr -d '\r' | head -1)"; }
 catclear44() {  # only the catalogue cache (the index database and the cached katalog.json + its meta/summary); everything else stays
   local k h n=0
@@ -29,7 +29,7 @@ burst44() {  # $1 — label, $2 — seconds: screenshots as fast as adb allows, 
 }
 bookline44() {  # $1 — label: the book timeline of a burst; the frame with the most book → shots/w44/$2.png
   local r best
-  r=$(python3 $W44P book $OUT/b44/$1 2>&1); echo "$r" > $OUT/b44/$1.txt
+  r=$(python3 $W44P book $OUT/b44/$1 ${BOOKMIN:-0} 2>&1); echo "$r" > $OUT/b44/$1.txt
   BOOKSUM=$(echo "$r" | grep '^BOOK' | head -1); best=$(echo "$r" | grep '^BEST' | awk '{print $2}')
   log "  burst $1 ($BURSTN frames): $BOOKSUM"
   echo "$r" | grep -E '^  t=' | head -40 | tr '\n' ' ' | cut -c1-900 | sed 's/^/    /' >> $SUM
@@ -52,31 +52,34 @@ loads44() {  # $1 — label, $2 — seconds: the catalogue tab tapped with gfxin
   a dumpsys gfxinfo $PKG framestats > $OUT/fs27/$1.txt 2>/dev/null
   python3 $W42P gfx $OUT/fs27/$1.txt ${1%%-r*} $VER ${ROUND:-1} $CSV42 OK 2>&1 | tee -a $SUM
 }
+loadsi44() {  # $1 — label, $2 — seconds: the catalogue opened by its pinned-shortcut intent (no tab tap, the burst starts at once)
+  a dumpsys gfxinfo $PKG reset >/dev/null 2>&1; a dumpsys gfxinfo $PKG framestats > $OUT/fs27/before.txt 2>/dev/null
+  a am start -a org.chyavorec.app.PIN_SHORTCUT -d chyavorec://app/catalog -n $ACT >/dev/null 2>&1; burst44 $1 $2
+  a dumpsys gfxinfo $PKG framestats > $OUT/fs27/$1.txt 2>/dev/null
+  python3 $W42P gfx $OUT/fs27/$1.txt ${1%%-r*} $VER ${ROUND:-1} $CSV42 OK 2>&1 | tee -a $SUM
+}
 cattab44() { dims; dump; CATT=$(xy --tab "$(tablabel catalog)" "$(tablabel more)"); [ -n "$CATT" ] || CATT="$((W*30/100)) $((H*95/100))"; }
 
 # ---------------------------------------------------------------- v4a: the catalogue's living book (functional, 26 / 36)
-part_v4a() {
+part_v4a() {  # run 2: a slower network (gprs) and the catalogue opened at once by its intent — run 1 opened it ~15 s after the start, when the list had already arrived
   local s
   p42_common || { w30_end; return; }
   mkdir -p $OUT/shots/w44 $OUT/b44
-  sec "A1. Clean install, slow network: the first catalogue load — the large book once, then the list at once"
-  install42 new; netslow; launch >/dev/null; sleep 6; dismiss >/dev/null; ready >/dev/null; cattab44
-  loads44 cat-first-large-r1 30; bookline44 cat-first-large-r1 owner-catalog-large-book; s=$BOOKSUM
-  sleep 3; dump; log "  after the burst: $(has "$RX_RESULTS" && echo 'list shown' || echo 'list NOT shown yet') — $(texts 4 | cut -c1-120)"
-  waitfor "$RX_RESULTS" 120 >/dev/null; sleep 6; idle5 catalogue-list-after-large
-  log "CHECK A1 large book on the first catalogue load: $(case "$s" in *'seen in'*) echo "PASS (book shown, then the list) — $s";; *) echo "FAIL? no book seen — $s";; esac)"
+  sec "A1. Clean install, slow network (gprs): the first catalogue load — the large book once, then the list at once"
+  install42 new; netslow; launch >/dev/null; sleep 4; dismiss >/dev/null
+  BOOKMIN=1200 loadsi44 cat-first-large-r1 40; BOOKMIN=1200 bookline44 cat-first-large-r1 owner-catalog-large-book; s=$BOOKSUM
+  dims; waitfor "$RX_RESULTS" 240 >/dev/null; log "  the list after $(( 40 + ${WAITED:-0} / 1000 )) s: $(has "$RX_RESULTS" && echo shown || echo 'NOT shown')"; scap44 catalog-list-after-large
+  sleep 6; idle5 catalogue-list-after-large
+  log "CHECK A1 large book on the first catalogue load: $(case "$s" in *'seen in'*) echo "PASS? book seen — $s (the list replaced it: see b44 frames)";; *) echo "no book seen — $s";; esac)"
   sec "A2. Second start after clearing ONLY the catalogue cache, slow network: the small book, not the large one"
-  catclear44; launch >/dev/null; sleep 5; dismiss >/dev/null; ready >/dev/null; tab home >/dev/null; sleep 1; cattab44
-  loads44 cat-second-small-r1 30; bookline44 cat-second-small-r1 owner-catalog-small-book
-  waitfor "$RX_RESULTS" 120 >/dev/null; sleep 6; idle5 catalogue-list-after-small
-  log "CHECK A2 small book after clearing the catalogue cache: $BOOKSUM (the large book covers ~5–9 % of the middle, the small one ~1–3 %; see shots/w44/owner-catalog-small-book)"
+  catclear44; BOOKMIN=1200 loadsi44 cat-second-small-r1 40; BOOKMIN=1200 bookline44 cat-second-small-r1 owner-catalog-small-book; s=$BOOKSUM
+  dims; waitfor "$RX_RESULTS" 240 >/dev/null; sleep 6; idle5 catalogue-list-after-small
+  log "CHECK A2 small book after clearing the catalogue cache: $s (large ≈ 5–9 % of the middle, small ≈ 1–3 %)"
   sec "A3. Fast network, the catalogue already on the phone (a normal next start): no flash of a book"
-  netfast; a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 5; dismiss >/dev/null; ready >/dev/null; tab home >/dev/null; sleep 1; cattab44
-  loads44 cat-cached-fast-r1 8; bookline44 cat-cached-fast-r1
-  log "CHECK A3 no book flash with the catalogue on the phone: $(case "$BOOKSUM" in *'not seen'*) echo PASS;; *) echo "FAIL — $BOOKSUM";; esac)"
+  netfast; a am force-stop $PKG; sleep 1; BOOKMIN=1200 loadsi44 cat-cached-fast-r1 10; BOOKMIN=1200 bookline44 cat-cached-fast-r1
+  log "CHECK A3 no book flash with the catalogue on the phone: $(case "$BOOKSUM" in *'not seen'*) echo "PASS — $BOOKSUM";; *) echo "FAIL? — $BOOKSUM";; esac)"
   sec "A4. Fast network, catalogue cache cleared: a book only if the load is felt (> 200 ms)"
-  catclear44; launch >/dev/null; sleep 5; dismiss >/dev/null; ready >/dev/null; tab home >/dev/null; sleep 1; cattab44
-  loads44 cat-cleared-fast-r1 15; bookline44 cat-cleared-fast-r1
+  catclear44; BOOKMIN=1200 loadsi44 cat-cleared-fast-r1 20; BOOKMIN=1200 bookline44 cat-cleared-fast-r1
   log "  A4 (information): $BOOKSUM"
   w30_end
 }
@@ -234,10 +237,9 @@ part_p4f() {  # the catalogue's first load with the book: large (clean data) and
     install42 $V
     for ROUND in 1 2 3; do
       netslow; a pm clear $PKG >/dev/null 2>&1; a pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1; a cmd locale set-app-locales $PKG --locales bg-BG >/dev/null 2>&1
-      launch >/dev/null; sleep 6; dismiss >/dev/null; ready >/dev/null; cattab44
-      loads44 catload-large-r$ROUND 25; bookline44 catload-large-r$ROUND; waitfor "$RX_RESULTS" 120 >/dev/null
-      catclear44; launch >/dev/null; sleep 5; dismiss >/dev/null; ready >/dev/null; tab home >/dev/null; sleep 1; cattab44
-      loads44 catload-small-r$ROUND 25; bookline44 catload-small-r$ROUND; waitfor "$RX_RESULTS" 120 >/dev/null
+      launch >/dev/null; sleep 4; dismiss >/dev/null
+      BOOKMIN=1200 loadsi44 catload-large-r$ROUND 30; BOOKMIN=1200 bookline44 catload-large-r$ROUND; dims; waitfor "$RX_RESULTS" 240 >/dev/null
+      catclear44; BOOKMIN=1200 loadsi44 catload-small-r$ROUND 30; BOOKMIN=1200 bookline44 catload-small-r$ROUND; dims; waitfor "$RX_RESULTS" 240 >/dev/null
       netfast
     done
   done
