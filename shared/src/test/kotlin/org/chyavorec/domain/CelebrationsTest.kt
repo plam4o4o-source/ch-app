@@ -47,6 +47,13 @@ class CelebrationsTest {
         assertEquals(100, Celebrations.readMilestone(100, c.keys).value)
     }
 
+    @Test fun firstCatalogueOpeningOnce() {
+        val first = Celebrations.firstCatalogue(emptySet())
+        assertTrue(first.celebrate)
+        assertFalse(Celebrations.firstCatalogue(first.keys).celebrate)
+        assertTrue(Celebrations.DEVICE_KEYS.containsAll(first.keys), "не е на читателя — остава и след изход")
+    }
+
     @Test fun firstWantToReadOnceEvenAfterEmptyingTheList() {
         val first = Celebrations.firstWant(1, emptySet())
         assertTrue(first.celebrate)

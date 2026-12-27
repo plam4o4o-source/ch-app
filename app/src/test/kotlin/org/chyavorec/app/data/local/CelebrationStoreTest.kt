@@ -42,8 +42,11 @@ class CelebrationStoreTest {
         if (Celebrations.FIRST_WANT !in again.celebrated()) assertEquals(1, again.claim { Celebrations.firstWant(1, it) })
         assertNull(again.claim { Celebrations.firstWant(1, it) })
         // Изход: прочетеното и годините са на читателя — следващият празнува своите; списъкът остава.
+        // Голямата книга в каталога — веднъж на инсталация, не веднъж на читател.
+        if (Celebrations.FIRST_CATALOGUE !in again.celebrated()) assertEquals(1, again.claim(Celebrations::firstCatalogue))
+        assertNull(again.claim(Celebrations::firstCatalogue))
         again.clearReader()
-        assertEquals(setOf(Celebrations.FIRST_WANT), again.celebrated())
+        assertEquals(Celebrations.DEVICE_KEYS, again.celebrated())
         assertEquals(10, again.claim { Celebrations.readMilestone(10, it) })
         assertTrue(Celebrations.readKey(10) in again.celebrated())
     }

@@ -187,6 +187,7 @@ import org.chyavorec.app.ui.navigation.navigationSettled
 import org.chyavorec.app.ui.navigation.openDetail
 import org.chyavorec.app.ui.navigation.openLinkTarget
 import org.chyavorec.app.ui.navigation.openSiteLink
+import org.chyavorec.app.ui.screens.catalog.BookOfTheDayRequests
 import org.chyavorec.app.ui.screens.catalog.BookScreen
 import org.chyavorec.app.ui.screens.catalog.CatalogScreen
 import org.chyavorec.app.ui.screens.catalog.CatalogSearchRequests
@@ -363,6 +364,8 @@ private fun MainScaffold(
         // При студен старт (докосване на известие) графът на навигацията още не е
         // зададен в първия кадър — изчакваме първия екран, преди да навигираме.
         nav.currentBackStackEntryFlow.first()
+        // От уиджета „Книга на деня“: страницата на книгата го казва (BookOfTheDayLabel).
+        BookOfTheDayRequests.request(DeepLinks.bookOfTheDayInv(target))
         // Известие, пряк път или адрес от сайта (App Links): първо разделът отдолу, после
         // екранът над него — „Назад“ води към раздела, а не извън приложението.
         when (val t = DeepLinks.target(target, container.config.siteBaseUrl)) {

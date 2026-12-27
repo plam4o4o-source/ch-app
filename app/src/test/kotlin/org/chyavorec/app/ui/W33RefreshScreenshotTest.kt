@@ -33,7 +33,6 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppListItem
-import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.BookSkeletonList
 import org.chyavorec.app.ui.components.LeafRefreshBox
 import org.chyavorec.app.ui.components.LocalReducedMotion
@@ -70,7 +69,6 @@ class W33RefreshScreenshotTest {
     @Before fun preload() {
         val context = ApplicationProvider.getApplicationContext<Application>()
         checkNotNull(LottieSpec.REFRESH_STITCH.loadSync(context))
-        checkNotNull(LottieSpec.PAGE_FLIP.loadSync(context))
     }
 
     /** Кадър по кадър (с празен ход между тях) — анимацията се чете и ефектите тръгват още в първия. */
@@ -180,37 +178,6 @@ class W33RefreshScreenshotTest {
         shot("w33-refresh-news-pull")
     }
 
-    /** Книгата: кадри от прелистването (страниците една по една) и спокойният край. */
-    @Config(qualifiers = "bg-w480dp-h900dp-xhdpi")
-    @Test fun bookFrames() {
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            Column {
-                for (look in looks) {
-                    ChitalishteTheme(mode = look.mode, style = ThemeStyle(look.palette)) {
-                        Row(
-                            Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.background).padding(horizontal = 6.dp, vertical = 2.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Text(
-                                look.label, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onBackground,
-                                modifier = Modifier.width(64.dp),
-                            )
-                            for (p in listOf(0.2f, 0.32f, 0.5f, 0.68f, 1f)) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    AppLottie(LottieSpec.PAGE_FLIP, Modifier.size(76.dp, 57.dp), stillProgress = p)
-                                    Label("p=$p")
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        settle(400)
-        shot("w33-refresh-book-frames")
-    }
-
     /** Първото зареждане на каталога (търсачка и чипове отгоре) с книгата над skeleton-а. */
     @Composable
     private fun CatalogLoading(still: Float?) {
@@ -240,7 +207,7 @@ class W33RefreshScreenshotTest {
                 ChitalishteTheme(mode = mode, style = ThemeStyle(palette)) { CatalogLoading(still) }
             }
         }
-        // Изиграна веднъж (1,4 s) — после остава отворена.
+        // „Живата книга“ прелиства, докато се зарежда (вълна 44).
         settle(1_800)
         shot(name)
     }

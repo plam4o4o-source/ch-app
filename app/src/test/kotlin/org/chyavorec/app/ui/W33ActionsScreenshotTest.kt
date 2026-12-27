@@ -35,8 +35,6 @@ import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.WorkerTestApp
-import org.chyavorec.app.ui.components.AnimatedSnackbar
-import org.chyavorec.app.ui.components.AnimatedSnackbarVisuals
 import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.LocalReducedMotion
 import org.chyavorec.app.ui.components.LottieSpec
@@ -72,7 +70,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * Вълна 33 „actions“: книгата, която застава на рафта (снекбарът за „Искам да прочета“), лъчът и
+ * Вълна 33 „actions“: лъчът и
  * „щракването“ на рамката в скенера, пликът, който се запечатва и отлита (изпратеното заявление и
  * „Дари спомен“), и старата снимка, която се проявява (галерията, докато се зарежда, и уводът на
  * „Дари спомен“). Ключовите кадри (`w33-actions-<име>-frames`: начало, среда, край в „Яворец“
@@ -107,7 +105,7 @@ class W33ActionsScreenshotTest {
         Look("Нощ · тъмна", ThemeMode.DARK, ThemePalette.NIGHT),
     )
 
-    private val specs = listOf(LottieSpec.BOOK_SHELF, LottieSpec.BARCODE_SWEEP, LottieSpec.BARCODE_SUCCESS, LottieSpec.ENVELOPE_SEAL, LottieSpec.PHOTO_DEVELOP)
+    private val specs = listOf(LottieSpec.BARCODE_SWEEP, LottieSpec.BARCODE_SUCCESS, LottieSpec.ENVELOPE_SEAL, LottieSpec.PHOTO_DEVELOP)
 
     /** Началото, средата и спокойният край. */
     private val frames = listOf(0.2f, 0.5f, 1f)
@@ -169,24 +167,6 @@ class W33ActionsScreenshotTest {
                 }
             }
         }
-    }
-
-    @Composable
-    private fun ShelfSnackbars() {
-        Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            for (p in listOf(0.25f, 0.45f, 0.6f, 1f)) {
-                AnimatedSnackbar(AnimatedSnackbarVisuals("Добавена в „Искам да прочета“", LottieSpec.BOOK_SHELF), {}, p)
-            }
-        }
-    }
-
-    @Test fun bookShelfSnackbar() {
-        screen { ShelfSnackbars() }
-        shot("w33-actions-int-shelf-snackbar-light")
-        screen(ThemeMode.DARK) { ShelfSnackbars() }
-        shot("w33-actions-int-shelf-snackbar-dark")
-        screen(ThemeMode.DARK, ThemePalette.NIGHT) { ShelfSnackbars() }
-        shot("w33-actions-int-shelf-snackbar-night")
     }
 
     @Composable

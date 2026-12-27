@@ -848,7 +848,7 @@ class ChitalishteWidgetTest {
         assertEquals("Димитър Димов", v.text(R.id.widget_book_author))
         assertTrue(v.visible(R.id.widget_book_cover))
         assertFalse(v.visible(R.id.widget_book_empty))
-        assertLink("catalog/book/42", v.click(android.R.id.background))
+        assertLink("book-of-the-day/42", v.click(android.R.id.background))
     }
 
     @Test fun bookWidgetToleratesSparseRecords() {

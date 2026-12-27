@@ -58,6 +58,7 @@ import com.airbnb.lottie.model.KeyPath
 import kotlinx.coroutines.delay
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.theme.LocalExtendedColors
+import org.chyavorec.core.book.LivingBookVariant
 import kotlin.math.max
 import kotlin.math.min
 
@@ -72,13 +73,12 @@ import kotlin.math.min
  * Само за смислени моменти (успех, включено известие, отбелязан ден, празно състояние/грешка) —
  * не за украса навсякъде. Индикаторът за зареждане остава народната форма (ChLoadingIndicator), а
  * празните състояния с Canvas анимации (EmptyAnimations.kt) — както са. Изключения: дърпането за
- * опресняване (редицата следва пръста, а при дълго опресняване отстъпва на осморъката) и първото
- * зареждане на каталога и новините (книгата над skeleton-а — веднъж, после остава отворена). Lottie не се зарежда при
- * старта: композицията се чете чак когато някой екран я покаже, после се пази в кеша на Lottie.
+ * опресняване (редицата следва пръста, а при дълго опресняване отстъпва на осморъката). Книгата при
+ * зареждане, успех и в „Моята читателска година“ не е Lottie, а рисунка ([LivingBook]). Lottie не се зарежда при старта: композицията се чете чак когато някой екран я покаже, после се пази в кеша на Lottie.
  */
 
 /** Анимациите (по раздели — както са в res/raw). */
-enum class LottieSpec(@param:RawRes val res: Int) {
+enum class LottieSpec(@param:RawRes val res: Int) : SnackbarAnimation {
     /** Успешно действие: заявка за членство, удължаване, заявена книга. */
     SUCCESS_CHECK(R.raw.lottie_feedback_success_check),
 
@@ -115,9 +115,6 @@ enum class LottieSpec(@param:RawRes val res: Int) {
     /** Совата библиотекар: примигва и върти глава — празните списъци на библиотеката и съобщенията. */
     LIBRARY_OWL(R.raw.lottie_states_library_owl),
 
-    /** „Искам да прочета“: книгата прелита и застава на рафта между другите (снекбарът). */
-    BOOK_SHELF(R.raw.lottie_books_book_shelf),
-
     /** Скенерът чака: лъч минава през рамката с баркода (повтаря се само докато скенерът се отваря). */
     BARCODE_SWEEP(R.raw.lottie_scan_barcode_sweep),
 
@@ -144,9 +141,6 @@ enum class LottieSpec(@param:RawRes val res: Int) {
 
     /** Дърпане за опресняване: ред шевица се бродира с дърпането, после конецът минава по нея (LeafRefresh.kt). */
     REFRESH_STITCH(R.raw.lottie_refresh_shevitsa_row),
-
-    /** Първото зареждане на каталога и новините: страниците на книгата се прелистват ([BookLoading]). */
-    PAGE_FLIP(R.raw.lottie_loading_page_flip),
 
     /** Постижение (10-ата прочетена книга, краят на „Моята година“, първата желана книга): конфети от ромбчета. */
     MILESTONE_CONFETTI(R.raw.lottie_celebrate_milestone_confetti),
@@ -587,10 +581,16 @@ fun LottieSpec.loadSync(context: Context): LottieComposition? =
 
 /* ---- Снекбар с анимация ---- */
 
+/** Рисунката пред съобщението: Lottie ([LottieSpec]) или [LivingBookSuccess]. */
+sealed interface SnackbarAnimation
+
+/** „Живата книга“ с отметка ([LivingBook]): книга е добавена в „Искам да прочета“. */
+data object LivingBookSuccess : SnackbarAnimation
+
 /** Съобщение с малка анимация отпред (успех, звънче, календар) — показва го [AppSnackbarHost]. */
 class AnimatedSnackbarVisuals(
     override val message: String,
-    val animation: LottieSpec,
+    val animation: SnackbarAnimation,
     override val duration: SnackbarDuration = SnackbarDuration.Short,
     override val actionLabel: String? = null,
 ) : SnackbarVisuals {
@@ -600,7 +600,7 @@ class AnimatedSnackbarVisuals(
 /** Снекбар с [animation] отпред (в хост [AppSnackbarHost]; в обикновения — само текстът). */
 suspend fun SnackbarHostState.showAnimated(
     message: String,
-    animation: LottieSpec,
+    animation: SnackbarAnimation,
     duration: SnackbarDuration = SnackbarDuration.Short,
     actionLabel: String? = null,
 ): SnackbarResult = showSnackbar(AnimatedSnackbarVisuals(message, animation, duration, actionLabel))
@@ -632,9 +632,15 @@ internal fun AnimatedSnackbar(visuals: AnimatedSnackbarVisuals, onAction: () -> 
         },
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            AppLottie(
-                visuals.animation, Modifier.size(SnackbarAnimationSize), colors = LottieColors.onInverse(), stillProgress = stillProgress,
-            )
+            when (val animation = visuals.animation) {
+                is LottieSpec -> AppLottie(
+                    animation, Modifier.size(SnackbarAnimationSize), colors = LottieColors.onInverse(), stillProgress = stillProgress,
+                )
+                LivingBookSuccess -> LivingBook(
+                    LivingBookVariant.SUCCESS, Modifier.size(SnackbarAnimationSize), colors = LivingBookColors.onInverse(),
+                    stillProgress = stillProgress,
+                )
+            }
             Spacer(Modifier.width(12.dp))
             Text(visuals.message)
         }

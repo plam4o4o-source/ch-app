@@ -251,7 +251,7 @@ fun NewsListScreen(navigate: (String) -> Unit, segmentState: SavedStateHandle? =
                     state = ui.state.map { ui.visible },
                     onRetry = { vm.refresh() },
                     isEmpty = { it.isEmpty() },
-                    skeleton = { BookSkeletonList(stringResource(R.string.loading_pages_news)) },
+                    skeleton = { BookSkeletonList(stringResource(R.string.loading_pages_news), loading = ui.state.showSkeleton) },
                     empty = {
                         EmptyView(
                             if (ui.filter.favoritesOnly) stringResource(R.string.news_no_saved) else stringResource(R.string.news_empty),

@@ -69,6 +69,8 @@ import java.time.format.TextStyle as DateStyle
 import kotlin.math.roundToInt
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.DarkBurgundyThread
+import org.chyavorec.app.ui.components.LivingBook
+import org.chyavorec.app.ui.components.LivingBookColors
 import org.chyavorec.app.ui.components.ShevitsaStrip
 import org.chyavorec.app.ui.components.addShevitsaMotif
 import org.chyavorec.app.ui.share.BrandCardFrame
@@ -80,9 +82,12 @@ import org.chyavorec.app.ui.share.serif
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.GeneratedCover
 import org.chyavorec.app.ui.theme.ShevitsaMotif
+import org.chyavorec.app.ui.theme.ThemePalette
 import org.chyavorec.app.ui.theme.UdcCoverColors
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.app.util.UdcLabels
+import org.chyavorec.core.book.LivingBookScene
+import org.chyavorec.core.book.LivingBookVariant
 import org.chyavorec.data.catalog.ReadingYear
 import org.chyavorec.data.catalog.ReadingYear.Archetype
 import org.chyavorec.domain.model.ReadingDiary
@@ -291,19 +296,24 @@ private fun MotifMark(motif: ShevitsaMotif, size: Dp, color: Color, modifier: Mo
     )
 }
 
+/** Книгата на първия слайд при обикновена височина; на нисък екран се смалява с цифрите. */
+private val IntroBookHeight = 172.dp
+
 @Composable
 private fun IntroSlide(s: ReadingYear.Summary, appear: () -> Float) {
-    MotifMark(
-        ShevitsaMotif.ROSETTE, 64.dp, Brand.Gold,
-        Modifier.graphicsLayer {
-            val t = part(appear(), 0f, 0.45f)
-            alpha = t
-            scaleX = 0.3f + 0.7f * t
-            scaleY = scaleX
-            rotationZ = -90f * (1f - t)
-        },
-    )
-    Spacer(Modifier.height(22.dp))
+    if (LocalSlideShare.current) {
+        // В картинката за споделяне мястото е за емблемата и надписите — само розетката.
+        MotifMark(ShevitsaMotif.ROSETTE, 64.dp, Brand.Gold)
+        Spacer(Modifier.height(22.dp))
+    } else {
+        // Годината започва с книга: пълната „Жива книга“ — на тъмно, със златото на историята.
+        val bookHeight = IntroBookHeight * LocalNumeralScale.current
+        LivingBook(
+            LivingBookVariant.FULL, Modifier.size(bookHeight * LivingBookScene.ASPECT, bookHeight),
+            colors = remember { LivingBookColors.of(ThemePalette.YAVORETS, dark = true) },
+        )
+        Spacer(Modifier.height(14.dp))
+    }
     SlideLabel(stringResource(R.string.year_title), appear)
     // Цифрите на годината „падат“ една след друга.
     Row {

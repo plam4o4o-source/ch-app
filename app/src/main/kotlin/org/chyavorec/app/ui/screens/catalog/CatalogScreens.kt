@@ -146,6 +146,7 @@ import org.chyavorec.app.ui.components.LocalUnderBottomBar
 import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.BookSkeletonList
+import org.chyavorec.app.ui.components.rememberFirstOpening
 import org.chyavorec.app.ui.theme.CoverTintedTheme
 import org.chyavorec.app.ui.components.BookStatusPill
 import org.chyavorec.app.ui.components.CopyStatus
@@ -473,7 +474,13 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                         state = state.engine,
                         onRetry = { vm.refresh() },
                         isEmpty = { false },
-                        skeleton = { BookSkeletonList(stringResource(R.string.loading_pages_catalog)) },
+                        skeleton = {
+                            BookSkeletonList(
+                                stringResource(R.string.loading_pages_catalog),
+                                opening = rememberFirstOpening(container.celebrations),
+                                loading = state.engine.showSkeleton,
+                            )
+                        },
                         empty = {},
                         errorSubject = stringResource(R.string.subject_catalog),
                     ) { engine ->
@@ -985,6 +992,11 @@ private fun BookScreenContent(inv: Long, onBack: () -> Unit, navigate: (String) 
                 // Заглавката — върху лек преход от тона на корицата към фона (CoverTintedTheme).
                 val hero = Modifier.background(
                     Brush.verticalGradient(listOf(MaterialTheme.colorScheme.surfaceContainer, MaterialTheme.colorScheme.background)),
+                )
+                // Отворена от уиджета „Книга на деня“ — надписът и малката книга над заглавката.
+                BookOfTheDayLabel(
+                    b.inv,
+                    Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surfaceContainer).padding(start = ScreenGutter, end = ScreenGutter, top = 8.dp),
                 )
                 if (titleBelow) {
                     Column(hero.fillMaxWidth().padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp, bottom = 16.dp)) {

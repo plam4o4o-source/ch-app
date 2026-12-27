@@ -195,8 +195,8 @@ internal object BookWidgetViews {
         v.setTextViewText(R.id.widget_book_author, book.author)
         v.setTextViewTextSize(R.id.widget_book_author, TypedValue.COMPLEX_UNIT_SP, look.authorSp)
         v.setViewVisibility(R.id.widget_book_empty, View.GONE)
-        // Докосването — книгата в каталога (като динамичния пряк път).
-        v.setOnClickPendingIntent(android.R.id.background, WidgetViews.link(context, DeepLinks.catalogBook(book.inv)))
+        // Докосването — страницата на книгата над каталога, с надписа „Книга на деня“.
+        v.setOnClickPendingIntent(android.R.id.background, WidgetViews.link(context, DeepLinks.bookOfTheDay(book.inv)))
         return v
     }
 }
