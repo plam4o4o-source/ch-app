@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.site
 
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LargeTitleTopBar
@@ -28,14 +29,12 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Call
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -85,7 +84,7 @@ fun ContactsScreen(onBack: () -> Unit) {
                     SyncBanner(state.fromCache, state.syncedAt, state.refreshError)
                     // Вградените основни данни (без връзка и без запазени от сайта) — бележката е най-отгоре.
                     if (!c.fromSite) InfoBanner(
-                        Icons.Outlined.CloudOff, stringResource(R.string.contacts_fallback_note),
+                        FolkIcons.Offline, stringResource(R.string.contacts_fallback_note),
                         Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
                     )
                     Column(Modifier.padding(ScreenGutter).widthIn(max = 720.dp), verticalArrangement = Arrangement.spacedBy(AppSpacing.Medium)) {
@@ -127,7 +126,7 @@ fun ContactsScreen(onBack: () -> Unit) {
                         if (centreWeek != null && libraryWeek != null) {
                             HoursTableCard(centreWeek, libraryWeek)
                         } else ContactCard(
-                            Icons.Outlined.Schedule, stringResource(R.string.contacts_hours), emptyList(),
+                            FolkIcons.OpeningHours, stringResource(R.string.contacts_hours), emptyList(),
                             header = {
                                 HoursBlock(stringResource(R.string.contacts_hours_centre), centreLines, centreFallback, first = true)
                                 HoursBlock(stringResource(R.string.contacts_hours_library), libraryLines, libraryFallback, first = false)

@@ -15,7 +15,6 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -161,7 +160,7 @@ private fun LibraryDoor(caps: CapabilitiesStatus, onLogin: () -> Unit, onAddCard
                 caps is CapabilitiesStatus.Failed -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     DoorAddCardButton(onAddCard)
                     InlineNotice(
-                        Icons.Outlined.CloudOff, stringResource(R.string.login_caps_failed_short),
+                        FolkIcons.Offline, stringResource(R.string.login_caps_failed_short),
                         actionLabel = stringResource(R.string.action_retry), onAction = onRetry,
                     )
                 }

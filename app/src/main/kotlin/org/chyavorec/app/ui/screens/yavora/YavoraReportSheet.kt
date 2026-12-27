@@ -13,7 +13,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -37,6 +36,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.ButtonIcon
@@ -101,7 +101,7 @@ internal fun YavoraReportContent(
         Spacer(Modifier.height(16.dp))
         val unavailable = message.report == YavoraReportState.UNAVAILABLE
         if (message.report == YavoraReportState.OFFLINE) {
-            InlineNotice(Icons.Outlined.CloudOff, stringResource(R.string.yavora_report_offline), announce = true)
+            InlineNotice(FolkIcons.Offline, stringResource(R.string.yavora_report_offline), announce = true)
             Spacer(Modifier.height(12.dp))
         } else if (unavailable) {
             InlineNotice(Icons.Outlined.ErrorOutline, stringResource(R.string.yavora_report_unavailable), announce = true)

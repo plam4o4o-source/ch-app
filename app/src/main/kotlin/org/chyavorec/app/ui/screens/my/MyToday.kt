@@ -1,5 +1,7 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -16,14 +18,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.TaskAlt
-import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -54,6 +53,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.ChLoadingIndicator
@@ -65,7 +65,6 @@ import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.components.rememberToday
-import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.theme.FolkTokens
 import org.chyavorec.app.ui.theme.LocalExtendedColors
 import org.chyavorec.app.util.Formatters
@@ -111,6 +110,8 @@ internal fun MyTodaySection(
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
+    // Току-що приетата заявка — стрелката в календара на рамчицата „заявено“ минава веднъж.
+    var requested by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(renew) {
         val r = renew as? Outcome.Success ?: return@LaunchedEffect
         vm.renewResult.value = null
@@ -118,12 +119,10 @@ internal fun MyTodaySection(
         onRenewed()
         val msg = if (r.value.renewPending) resources.getString(R.string.renew_requested)
         else resources.getString(R.string.renew_ok, Formatters.shortDate(context, r.value.dueOn) ?: "—")
+        if (r.value.renewPending) requested = r.value.loanId
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            snackbar.showAnimated(
-                msg, renewSnackbarAnimation(r.value.renewPending),
-                duration = if (r.value.renewPending) SnackbarDuration.Long else SnackbarDuration.Short,
-            )
+            snackbar.showRenewed(msg, r.value.renewPending)
         }
     }
     (renew as? Outcome.Failure)?.let { r ->
@@ -143,6 +142,8 @@ internal fun MyTodaySection(
         onRenew = vm::renew,
         onOpenLoans = onOpenLoans,
         modifier = modifier,
+        requested = requested != null && reader.urgent?.loanId == requested,
+        onRequestedShown = { requested = null },
     )
 }
 
@@ -163,6 +164,9 @@ internal fun TodayCard(
     onOpenLoans: () -> Unit,
     modifier: Modifier = Modifier,
     closedNote: String? = rememberClosedDueNote((today as? ReaderToday.DueSoon)?.next?.dueOn),
+    /** Заявката за удължаване току-що е приета (вж. [RenewPendingChip]). */
+    requested: Boolean = false,
+    onRequestedShown: () -> Unit = {},
 ) {
     val cs = MaterialTheme.colorScheme
     val ext = LocalExtendedColors.current
@@ -236,18 +240,9 @@ internal fun TodayCard(
                     when {
                         renewTarget != null -> RenewNow(renewTarget, renewing, onRenew, Modifier.align(Alignment.CenterVertically))
                         // Заявено удължаване — същата рамчица като в „Моите книги“, вместо бутона.
-                        today.urgent?.renewPending == true -> Surface(
-                            shape = RoundedCornerShape(percent = 50),
-                            color = Color.Transparent,
-                            border = BorderStroke(FolkTokens.BorderWidth, cs.primary),
-                            modifier = Modifier.align(Alignment.CenterVertically).padding(vertical = 8.dp),
-                        ) {
-                            Text(
-                                stringResource(R.string.loan_renew_pending),
-                                style = MaterialTheme.typography.labelMedium, color = cs.primary,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                            )
-                        }
+                        today.urgent?.renewPending == true -> RenewPendingChip(
+                            requested, onRequestedShown, Modifier.align(Alignment.CenterVertically).padding(vertical = 8.dp),
+                        )
                     }
                     TextButton(onClick = onOpenLoans, modifier = Modifier.heightIn(min = 48.dp).align(Alignment.CenterVertically)) {
                         Text(stringResource(R.string.my_books))
@@ -324,7 +319,7 @@ private fun RenewNow(loan: Loan, renewing: Boolean, onRenew: (Loan) -> Unit, mod
         if (renewing) {
             ChLoadingIndicator(Modifier.size(20.dp), contentDescription = null)
         } else {
-            Icon(Icons.Outlined.Update, contentDescription = null, modifier = Modifier.size(20.dp))
+            Icon(FolkIcons.Renew, contentDescription = null, modifier = Modifier.size(20.dp))
         }
         Spacer(Modifier.width(8.dp))
         Text(stringResource(R.string.my35_renew_short))

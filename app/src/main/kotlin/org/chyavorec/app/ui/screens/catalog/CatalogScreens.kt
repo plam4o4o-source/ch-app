@@ -2,6 +2,7 @@ package org.chyavorec.app.ui.screens.catalog
 
 import android.os.Build
 import androidx.activity.compose.LocalActivity
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
@@ -78,12 +79,7 @@ import androidx.compose.material.icons.automirrored.outlined.LibraryBooks
 import androidx.compose.material.icons.automirrored.outlined.ViewList
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.BookmarkAdded
-import androidx.compose.material.icons.outlined.ViewModule
 import androidx.compose.material.icons.outlined.Clear
-import androidx.compose.material.icons.outlined.SwapVert
-import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
@@ -395,7 +391,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                                 // Празно поле → скенер на баркодове (както в търсачката на началния екран);
                                 // с текст → „Изчисти“. Така горната лента не реже заглавието.
                                 if (q.text.isNotEmpty()) AppIconButton(Icons.Outlined.Clear, stringResource(R.string.action_clear), onClick = { vm.setText("") })
-                                else AppIconButton(Icons.Outlined.QrCodeScanner, stringResource(R.string.scan_action), onClick = { navigate(Routes.SCAN) })
+                                else AppIconButton(FolkIcons.Scan, stringResource(R.string.scan_action), onClick = { navigate(Routes.SCAN) })
                             },
                             keyboardOptions = KeyboardOptions(
                                 imeAction = ImeAction.Search,
@@ -1223,7 +1219,7 @@ private fun AuthorLink(author: String, style: TextStyle, onClick: (String) -> Un
     ) {
         Text(author, style = style, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f, fill = false))
         Spacer(Modifier.width(6.dp))
-        Icon(Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+        Icon(FolkIcons.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
     }
 }
 

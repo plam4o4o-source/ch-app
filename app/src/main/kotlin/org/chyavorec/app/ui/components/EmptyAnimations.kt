@@ -11,7 +11,6 @@ import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Campaign
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material.icons.outlined.Mail
 import androidx.compose.material.icons.outlined.SearchOff
@@ -69,7 +68,7 @@ fun emptyMotionFor(icon: ImageVector): EmptyMotion? = when (icon) {
     Icons.Outlined.Campaign, Icons.Outlined.Mail -> EmptyMotion.ENVELOPE
     Icons.Outlined.AutoStories, Icons.Outlined.CollectionsBookmark -> EmptyMotion.STACK
     Icons.Outlined.BookmarkBorder, Icons.Outlined.Bookmarks -> EmptyMotion.BOOKMARK
-    Icons.Outlined.CloudOff -> EmptyMotion.OFFLINE
+    FolkIcons.Offline -> EmptyMotion.OFFLINE
     else -> null
 }
 

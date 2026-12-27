@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.isImeVisible
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.ButtonIcon
@@ -48,7 +49,6 @@ import androidx.compose.foundation.text.input.TextObfuscationMode
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Badge
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Visibility
@@ -185,7 +185,7 @@ fun LoginScreen(onBack: () -> Unit, onLoggedIn: () -> Unit, onAddCard: () -> Uni
                 // „Опитай отново“, а при връщане на връзката се пита само (watchReconnect).
                 status is CapabilitiesStatus.Failed -> {
                     InlineNotice(
-                        Icons.Outlined.CloudOff, stringResource(R.string.login_caps_failed),
+                        FolkIcons.Offline, stringResource(R.string.login_caps_failed),
                         actionLabel = stringResource(R.string.action_retry), onAction = vm::refreshCapabilities,
                         announce = true,
                     )

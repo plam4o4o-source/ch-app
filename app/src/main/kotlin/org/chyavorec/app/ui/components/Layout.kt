@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -400,7 +399,7 @@ fun AppTopBar(
             Row(hiddenSemantics, verticalAlignment = Alignment.CenterVertically) {
                 actions()
                 if (onSearch != null) {
-                    AppIconButton(Icons.Outlined.Search, stringResource(R.string.action_search), onClick = onSearch)
+                    AppIconButton(FolkIcons.Search, stringResource(R.string.action_search), onClick = onSearch)
                 }
             }
         },

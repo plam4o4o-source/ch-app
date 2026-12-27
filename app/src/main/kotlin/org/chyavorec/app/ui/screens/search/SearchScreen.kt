@@ -34,7 +34,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Clear
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -343,7 +342,7 @@ internal fun GlobalSearchContent(
                                     modifier = Modifier.clickable { onRecent(q) }, colors = itemColors)
                             }
                         } else {
-                            item { EmptyView(stringResource(R.string.search_start), stringResource(R.string.search_start_hint), icon = Icons.Outlined.Search) }
+                            item { EmptyView(stringResource(R.string.search_start), stringResource(R.string.search_start_hint), icon = FolkIcons.Search) }
                         }
                     }
                 } else {

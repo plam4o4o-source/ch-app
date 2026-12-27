@@ -7,7 +7,11 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.Protocol
+import okhttp3.Response
+import okhttp3.ResponseBody.Companion.toResponseBody
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.chyavorec.app.MainDispatcherRule
@@ -94,6 +98,28 @@ class DocumentsPdfTest {
             assertEquals(url, r.url)
             withTimeout(5_000) { model.download.first { it == null } }
             assertNull(model.download.value)
+        } finally {
+            model.viewModelScope.cancel()
+        }
+    }
+
+    /** Успешно изтегленият документ остава отбелязан (отметката на бутона); другият — не. */
+    @Test fun downloadedDocumentStaysMarked(): Unit = runBlocking {
+        val site = OkHttpClient.Builder().addInterceptor { chain ->
+            val ok = chain.request().url.encodedPath.endsWith("ustav.pdf")
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(if (ok) 200 else 500).message("")
+                .body("%PDF-1.4 тест".toResponseBody("application/pdf".toMediaType())).build()
+        }.build()
+        val model = vm(FileDownloader(site, dir))
+        try {
+            assertEquals(emptySet(), model.downloaded.value)
+            for (name in listOf("ustav.pdf", "otchet.pdf")) {
+                val result = async(start = CoroutineStart.UNDISPATCHED) { withTimeout(10_000) { model.results.first() } }
+                model.openInPdfApp("https://chyavorec.org/files/$name")
+                result.await()
+                withTimeout(5_000) { model.download.first { it == null } }
+            }
+            assertEquals(setOf("https://chyavorec.org/files/ustav.pdf"), model.downloaded.value)
         } finally {
             model.viewModelScope.cancel()
         }

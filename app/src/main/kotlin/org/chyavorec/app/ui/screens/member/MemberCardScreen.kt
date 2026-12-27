@@ -29,7 +29,6 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.QrCode2
@@ -76,6 +75,7 @@ import kotlinx.coroutines.delay
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
@@ -411,7 +411,7 @@ internal fun MemberNotice(ui: MemberUi, onRetry: () -> Unit) {
         else -> memberErrorText(err)
     }
     InlineNotice(
-        if (err == AppError.Network) Icons.Outlined.CloudOff else Icons.Outlined.Info, text,
+        if (err == AppError.Network) FolkIcons.Offline else Icons.Outlined.Info, text,
         actionLabel = stringResource(R.string.action_retry), onAction = onRetry, announce = true,
     )
 }

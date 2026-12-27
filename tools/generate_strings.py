@@ -2368,6 +2368,11 @@ _W42_HUB = {
 "hub42_all_count": ("Всички (%1$d)", "All (%1$d)"),
 }
 S.update(_W42_HUB)
+# Вълна 44 „icons“: състоянието на бутона с отметката в „Документи“ (за екранния четец).
+_W44_ICONS = {
+"pdf_downloaded": ("Изтеглен", "Downloaded"),
+}
+S.update(_W44_ICONS)
 
 def esc(s):
     s = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")

@@ -28,7 +28,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Email
 import androidx.compose.material.icons.outlined.Schedule
@@ -375,7 +374,7 @@ private fun StatusNotice(status: JoinStatus, onRetry: () -> Unit, onEmail: () ->
     val modifier = Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 12.dp)
     when (status) {
         JoinStatus.Offline -> InlineNotice(
-            Icons.Outlined.CloudOff, stringResource(R.string.join_offline), modifier,
+            FolkIcons.Offline, stringResource(R.string.join_offline), modifier,
             actionLabel = stringResource(R.string.action_retry), onAction = onRetry, announce = true,
         )
         JoinStatus.TryAgain -> InlineNotice(Icons.Outlined.ErrorOutline, stringResource(R.string.join_try_again), modifier, announce = true)

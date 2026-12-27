@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.settings
 
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.GroupLabel
 import org.chyavorec.app.ui.components.LargeTitleTopBar
 import org.chyavorec.app.ui.components.largeTitleScroll
@@ -272,7 +273,7 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                         AppListItem(
                             headlineContent = { Text(stringResource(title)) },
                             supportingContent = { Text(stringResource(desc)) },
-                            leadingContent = { Icon(Icons.Outlined.Widgets, null) },
+                            leadingContent = { Icon(if (kind == WidgetKind.BOOK) FolkIcons.BookOfDay else Icons.Outlined.Widgets, null) },
                             modifier = Modifier.clickable {
                                 // Успехът е системното прозорче на началния екран; бележка — само при отказ.
                                 if (!WidgetPinning.request(context, kind)) scope.launch { snackbar.showSnackbar(pinFailed) }
@@ -857,7 +858,7 @@ fun NotificationSettingsScreen(onBack: () -> Unit) {
                 onPeople = { people -> scope.launch { c.settings.setNoticePeople(people); replan() } },
             )
             HorizontalDivider(Modifier.padding(vertical = 8.dp))
-            NavItem(Icons.Outlined.Palette, stringResource(R.string.notifications_system)) { openNotificationSettings(context) }
+            NavItem(FolkIcons.Settings, stringResource(R.string.notifications_system)) { openNotificationSettings(context) }
             Text(stringResource(R.string.notifications_push_note), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp))
         }

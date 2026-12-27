@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.my
 
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
@@ -11,7 +12,6 @@ import org.chyavorec.app.ui.components.AppSnackbarHost
 import org.chyavorec.app.ui.components.AppTonalButton
 import org.chyavorec.app.ui.components.ButtonIcon
 import org.chyavorec.app.ui.components.LottieSpec
-import org.chyavorec.app.ui.components.showAnimated
 import org.chyavorec.app.ui.theme.AppMotion
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -66,17 +66,14 @@ import org.chyavorec.app.ui.theme.LocalThemeStyle
 import org.chyavorec.app.ui.theme.paletteLeafTones
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material3.Surface
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Login
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material3.Button
-import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -235,6 +232,8 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
     val success = rememberSuccessFeedback(HapticSignature.SEAL)
     val context = LocalContext.current
     val resources = LocalResources.current
+    // Току-що приетата заявка — стрелката в календара на рамчицата „заявено“ минава веднъж.
+    var requested by remember { mutableStateOf<String?>(null) }
     // Успешното удължаване — кратко съобщение, потвърждение с вибрация и шевичено конфети, без диалог за затваряне.
     LaunchedEffect(renew) {
         val r = renew as? Outcome.Success ?: return@LaunchedEffect
@@ -242,12 +241,10 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
         success()
         val msg = if (r.value.renewPending) resources.getString(R.string.renew_requested)
         else resources.getString(R.string.renew_ok, Formatters.shortDate(context, r.value.dueOn) ?: "—")
+        if (r.value.renewPending) requested = r.value.loanId
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            // Заявката (удължава се при следващото обновяване) е по-дълъг текст — показва се по-дълго.
-            // Пред текста (Lottie, веднъж): удължен срок — стрелките се връщат назад и листът на календара
-            // се обръща към новата дата; само заявка (датата още е старата) — избродираната отметка.
-            snackbar.showAnimated(msg, renewSnackbarAnimation(r.value.renewPending), duration = if (r.value.renewPending) SnackbarDuration.Long else SnackbarDuration.Short)
+            snackbar.showRenewed(msg, r.value.renewPending)
         }
     }
 
@@ -312,6 +309,8 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
                                 onLeafPlayed = { vm.leafPlayed(loan.loanId) },
                                 closedNote = rememberClosedDueNote(LoanDueCalculator.parse(loan.dueOn), hours),
                                 onCalendar = { due -> Intents.addLoanToCalendar(context, loan.title, due) },
+                                requested = loan.loanId == requested,
+                                onRequestedShown = { requested = null },
                             )
                         }
                     }
@@ -328,9 +327,6 @@ private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((
         )
     }
 }
-
-/** Анимацията в снекбара след успешно удължаване: часовникът и календарът — само ако срокът вече е нов. */
-internal fun renewSnackbarAnimation(pending: Boolean): LottieSpec = if (pending) LottieSpec.SUCCESS_CHECK else LottieSpec.RENEW_CLOCK
 
 /**
  * Една заета книга: корицата, заглавието и колко остава (с думи и с голямо число вдясно), под
@@ -359,6 +355,9 @@ internal fun LoanCard(
     queued: Boolean = false,
     /** „Добави срока в календара“ с деня на срока; `null` — без това действие. */
     onCalendar: ((java.time.LocalDate) -> Unit)? = null,
+    /** Заявката за удължаване току-що е приета (вж. [RenewPendingChip]). */
+    requested: Boolean = false,
+    onRequestedShown: () -> Unit = {},
 ) {
     val context = LocalContext.current
     val due = LoanDueCalculator.parse(loan.dueOn)
@@ -445,7 +444,7 @@ internal fun LoanCard(
                 ClosedDueLine(closedNote, Modifier.padding(top = 8.dp))
             }
             if (stale) Text(stringResource(R.string.loan_stale_note), style = MaterialTheme.typography.labelMedium, color = cs.error, modifier = Modifier.padding(top = 6.dp))
-            RenewState(loan)
+            RenewState(loan, requested, onRequestedShown)
             // Удължаването, срокът в календара и колко пъти е удължавана — на един ред (при едър шрифт — един под друг).
             FlowRow(
                 Modifier.fillMaxWidth().padding(top = 6.dp),
@@ -503,7 +502,7 @@ private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renew
                     // Индикаторът на приложението; за екранните четци „изпраща се“ е в stateDescription на бутона.
                     ChLoadingIndicator(Modifier.size(20.dp), contentDescription = null)
                 } else {
-                    Icon(Icons.Outlined.Update, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Icon(FolkIcons.Renew, contentDescription = null, modifier = Modifier.size(20.dp))
                 }
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.loan_renew))
@@ -522,22 +521,10 @@ private fun RenewAction(loan: Loan, serverRenews: Boolean, stale: Boolean, renew
 
 /** Чакащо удължаване или последният отговор на библиотеката (до 7 дни). */
 @Composable
-private fun RenewState(loan: Loan) {
+private fun RenewState(loan: Loan, requested: Boolean, onRequestedShown: () -> Unit) {
     val result = loan.renewResult
     when {
-        loan.renewPending -> Surface(
-            shape = RoundedCornerShape(50),
-            color = Color.Transparent,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary),
-            modifier = Modifier.padding(top = 6.dp),
-        ) {
-            Text(
-                stringResource(R.string.loan_renew_pending),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-            )
-        }
+        loan.renewPending -> RenewPendingChip(requested, onRequestedShown, Modifier.padding(top = 6.dp))
         result?.status == "rejected" -> Text(
             result.reason?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.loan_renew_rejected, it) }
                 ?: stringResource(R.string.loan_renew_rejected_noreason),

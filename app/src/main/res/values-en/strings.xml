@@ -1091,6 +1091,7 @@
     <string name="palette_yavorets_desc">Gold and wheat</string>
     <string name="pdf_cancel_download">Cancel download</string>
     <string name="pdf_download_failed">Couldn’t download the file — opening it in the browser</string>
+    <string name="pdf_downloaded">Downloaded</string>
     <string name="pdf_downloading">Downloading…</string>
     <string name="pdf_open_with_app">Open with a PDF app</string>
     <string name="pdf_open_with_app_named">Open with a PDF app: %1$s</string>

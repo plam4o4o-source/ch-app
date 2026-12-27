@@ -230,7 +230,7 @@ fun DonateMemoryContent(
             // анимацията се чете или ако не се прочете — плочката на читалището (осморъка).
             Row(Modifier.padding(start = ScreenGutter, end = ScreenGutter, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 AppLottie(LottieSpec.PHOTO_DEVELOP, Modifier.size(80.dp, 60.dp), fallback = {
-                    FolkIconPlate(FolkIcons.Profile, FolkMotif.ROSETTE, Modifier.clearAndSetSemantics { }, size = 52.dp)
+                    FolkIconPlate(FolkIcons.DonateMemory, FolkMotif.ROSETTE, Modifier.clearAndSetSemantics { }, size = 52.dp)
                 })
                 Spacer(Modifier.width(14.dp))
                 Text(stringResource(R.string.donate_intro), style = MaterialTheme.typography.bodyLarge)

@@ -49,6 +49,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppOutlinedButton
@@ -224,7 +225,9 @@ internal fun YavoraPanelView(panel: YavoraPanel, engine: YavoraEngine, controlle
             onTerms = { links.openExternal(YavoraRules.TERMS_URL) }, onPrivacy = { links.navigate(Routes.PRIVACY) }, modifier,
         )
         is YavoraPanel.Failed -> InlineNotice(
-            Icons.Outlined.CloudOff, panel.message ?: failedText(panel.reason), modifier,
+            // „Без връзка“ — нашата икона; зает или неотговарящ сървър е друго.
+            if (panel.reason == YavoraAiReply.Reason.OFFLINE) FolkIcons.Offline else Icons.Outlined.CloudOff,
+            panel.message ?: failedText(panel.reason), modifier,
             actionLabel = stringResource(R.string.yavora_ai_retry), onAction = { controller.askModel(panel.question) }, announce = true,
         )
         YavoraPanel.Personal -> InlineNotice(Icons.Outlined.Lock, stringResource(R.string.yavora_ai_personal), modifier, announce = true)

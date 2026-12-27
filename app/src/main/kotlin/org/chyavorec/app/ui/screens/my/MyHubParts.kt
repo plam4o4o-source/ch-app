@@ -22,9 +22,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.Login
-import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Badge
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.EventAvailable
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.NotificationsActive
@@ -61,6 +59,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.AppIconButton
@@ -81,7 +80,6 @@ import org.chyavorec.app.ui.components.cardBorder
 import org.chyavorec.app.ui.components.darkTopHighlight
 import org.chyavorec.app.ui.components.nightCloth
 import org.chyavorec.app.ui.components.sharedBoundsKey
-import org.chyavorec.app.ui.share.serif
 import org.chyavorec.app.ui.theme.AppSpacing
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.Cormorant
@@ -342,7 +340,7 @@ internal fun GuestHero(
             caps is CapabilitiesStatus.Failed -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 if (!hasCard) GuestAddCardButton(onAddCard)
                 InlineNotice(
-                    Icons.Outlined.CloudOff, stringResource(R.string.login_caps_failed_short),
+                    FolkIcons.Offline, stringResource(R.string.login_caps_failed_short),
                     actionLabel = stringResource(R.string.action_retry), onAction = onRetry,
                 )
             }
@@ -375,7 +373,7 @@ private fun GuestBenefits(modifier: Modifier = Modifier) {
             Text(stringResource(R.string.my35_guest_title), style = MaterialTheme.typography.titleMedium)
             Benefit(Icons.Outlined.EventAvailable, stringResource(R.string.my35_guest_benefit_due))
             Benefit(Icons.Outlined.NotificationsActive, stringResource(R.string.my35_guest_benefit_remind))
-            Benefit(Icons.Outlined.AutoStories, stringResource(R.string.my35_guest_benefit_year))
+            Benefit(FolkIcons.ReadingYear, stringResource(R.string.my35_guest_benefit_year))
         }
     }
 }
@@ -390,7 +388,7 @@ private fun Benefit(icon: ImageVector, text: String) {
 }
 
 /**
- * „Моята читателска година“ извън декември и януари — тясна лента: годината в малка тъмна плочка,
+ * „Моята читателска година“ извън декември и януари — тясна лента: знакът ѝ в малка тъмна плочка (годината е в заглавието),
  * колко книги, „Сподели“ (картинката с числата на годината, [onShare]) и стрелка към историята.
  */
 @Composable
@@ -402,7 +400,7 @@ internal fun YearBand(summary: ReadingYear.Summary, onOpen: () -> Unit, onShare:
                 Modifier.size(48.dp).clip(MaterialTheme.shapes.small).background(Brush.linearGradient(listOf(Brand.Burgundy, Brand.Ink))),
                 contentAlignment = Alignment.Center,
             ) {
-                Text(summary.year.toString(), style = serif(17.sp, Brand.Gold))
+                Icon(FolkIcons.ReadingYear, contentDescription = null, tint = Brand.Gold, modifier = Modifier.size(28.dp))
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {

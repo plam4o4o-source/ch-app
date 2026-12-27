@@ -26,9 +26,9 @@ class W34BooksFeedbackTest {
         assertFalse(holdIsFresh(now.plusSeconds(60), now))
     }
 
-    /** Удължено — часовникът и календарът; само заявка (датата още е старата) — отметката. */
+    /** Удължено — часовникът и календарът; само заявка — нищо в снекбара (движи се календарът на картата). */
     @Test fun renewAnimationFollowsTheOutcome() {
         assertEquals(LottieSpec.RENEW_CLOCK, renewSnackbarAnimation(pending = false))
-        assertEquals(LottieSpec.SUCCESS_CHECK, renewSnackbarAnimation(pending = true))
+        assertEquals(null, renewSnackbarAnimation(pending = true))
     }
 }

@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CardGiftcard
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.ButtonIcon
@@ -140,7 +139,7 @@ internal fun DaySheetBody(notice: DayNotice, onSend: (() -> Unit)?, modifier: Mo
         }
         if (onSend != null) {
             AppButton(onClick = onSend, modifier = Modifier.padding(top = 8.dp).fillMaxWidth(), prominent = true) {
-                ButtonIcon(Icons.Outlined.CardGiftcard)
+                ButtonIcon(FolkIcons.GreetingCard)
                 Text(stringResource(R.string.greeting_send))
             }
         }
