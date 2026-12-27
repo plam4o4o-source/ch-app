@@ -1,6 +1,7 @@
 package org.chyavorec.app.data.local
 
 import android.content.Context
+import androidx.annotation.VisibleForTesting
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
@@ -23,7 +24,11 @@ private val Context.celebrationsDataStore: DataStore<Preferences> by preferences
 class CelebrationStore(private val context: Context) {
     private val key = stringSetPreferencesKey("celebrated")
 
-    suspend fun celebrated(): Set<String> = context.celebrationsDataStore.data.map { it[key].orEmpty() }.first()
+    /** Последно прочетеното или записаното — за решение в първия кадър на екран (`null` — още не е четено). */
+    @Volatile var known: Set<String>? = null
+        private set
+
+    suspend fun celebrated(): Set<String> = context.celebrationsDataStore.data.map { it[key].orEmpty() }.first().also { known = it }
 
     /**
      * Решението на [decide] над вече отпразнуваните и записът на новите му ключове — атомарно.
@@ -36,7 +41,7 @@ class CelebrationStore(private val context: Context) {
                 val claim = decide(prefs[key].orEmpty())
                 result = claim.value
                 if (claim.keys.isNotEmpty()) prefs[key] = prefs[key].orEmpty() + claim.keys
-            }
+            }.also { known = it[key].orEmpty() }
             result
         } catch (e: kotlinx.coroutines.CancellationException) {
             throw e
@@ -53,6 +58,13 @@ class CelebrationStore(private val context: Context) {
         context.celebrationsDataStore.edit { prefs ->
             val kept = prefs[key].orEmpty().filter { it in Celebrations.DEVICE_KEYS }.toSet()
             if (kept.isEmpty()) prefs.remove(key) else prefs[key] = kept
-        }
+        }.also { known = it[key].orEmpty() }
+    }
+
+    /** Като нова инсталация (DataStore е общ за тестовете в процеса). */
+    @VisibleForTesting
+    suspend fun forgetAll() {
+        context.celebrationsDataStore.edit { it.remove(key) }
+        known = null
     }
 }

@@ -39,6 +39,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -138,7 +139,7 @@ abstract class W42NavTestBase {
     /** Размерът на прозореца на приложението (dp); `null` — целият екран на теста. Сгъването го сменя. */
     protected var window by mutableStateOf<DpSize?>(null)
 
-    protected fun launch(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f, deepLink: String? = null, online: Boolean = true) {
+    protected fun launch(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f, deepLink: String? = null, online: Boolean = true, environment: String = "test") {
         // С връзка — без лентата „Няма интернет връзка“.
         val cm = ApplicationProvider.getApplicationContext<Application>().getSystemService(ConnectivityManager::class.java)
         val caps = ShadowNetworkCapabilities.newInstance()
@@ -150,12 +151,14 @@ abstract class W42NavTestBase {
         val base = server.url("/").toString().trimEnd('/')
         val config = AppConfig(
             siteBaseUrl = base, catalogUrls = listOf("$base/katalog.json"), inflibApiUrl = "",
-            environment = "test", useMockData = false, versionName = "test", versionCode = 1,
+            environment = environment, useMockData = false, versionName = "test", versionCode = 1,
         )
         val container = AppContainer(
             ApplicationProvider.getApplicationContext(), config,
             FixedClock(Instant.parse("2026-09-26T10:00:00Z")), XorTestCipher(), OkHttpClient(),
         )
+        // Извън „test“ приложението пита за известията — тук вече е отговорено.
+        if (environment != "test") runBlocking { container.settings.setNotificationPermissionAsked() }
         compose.setContent {
             val d = LocalDensity.current
             val real = LocalWindowInfo.current

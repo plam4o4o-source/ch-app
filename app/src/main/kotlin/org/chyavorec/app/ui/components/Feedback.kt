@@ -453,7 +453,8 @@ private enum class StatePhase { SKELETON, ERROR, EMPTY, CONTENT }
 /**
  * Контейнер: skeleton → грешка → празно → съдържание. Смяната между фазите е
  * плавна (skeleton-ът избледнява, а съдържанието „израства“ на мястото му), за
- * да не „изскача“; при намалено движение — мигновена.
+ * да не „изскача“; при намалено движение — мигновена. [instant] — също: когато нещо в skeleton-а
+ * продължава на същото място в съдържанието (голямата книга в каталога).
  */
 @Composable
 fun <T> StateContent(
@@ -464,9 +465,10 @@ fun <T> StateContent(
     empty: @Composable () -> Unit,
     modifier: Modifier = Modifier,
     errorSubject: String? = null,
+    instant: Boolean = false,
     content: @Composable (T) -> Unit,
 ) {
-    val reduced = rememberReducedMotion()
+    val reduced = rememberReducedMotion() || instant
     val data = state.data
     val phase = when {
         state.showSkeleton -> StatePhase.SKELETON

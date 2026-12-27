@@ -107,6 +107,9 @@ data class CatalogSearchRequest(
 object CatalogSearchRequests {
     val pending = MutableStateFlow<CatalogSearchRequest?>(null)
 
+    /** Каталогът се отваря заради търсене от друг екран (още непоето). */
+    val waiting: Boolean get() = pending.value != null
+
     /** Книгите на автора — каталогът с избран филтър „Автор“ (от книга, от глобалното търсене). */
     fun byAuthor(author: String, navigate: (String) -> Unit) {
         pending.value = CatalogSearchRequest(author.trim(), SearchField.AUTHOR)

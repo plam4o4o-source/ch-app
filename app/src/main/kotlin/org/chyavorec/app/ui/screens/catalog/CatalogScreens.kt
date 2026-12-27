@@ -130,7 +130,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
@@ -142,7 +145,10 @@ import org.chyavorec.app.ui.components.LocalUnderBottomBar
 import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.components.BookCover
 import org.chyavorec.app.ui.components.BookSkeletonList
-import org.chyavorec.app.ui.components.rememberFirstOpening
+import org.chyavorec.app.ui.components.FirstBook
+import org.chyavorec.app.ui.components.ScreenState
+import org.chyavorec.data.catalog.CatalogSearcher
+import org.chyavorec.domain.model.Celebrations
 import org.chyavorec.app.ui.theme.CoverTintedTheme
 import org.chyavorec.app.ui.components.BookStatusPill
 import org.chyavorec.app.ui.components.CopyStatus
@@ -158,6 +164,7 @@ import org.chyavorec.app.ui.components.errorMessage
 import org.chyavorec.app.ui.components.rememberSuccessFeedback
 import org.chyavorec.app.ui.navigation.Routes
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -297,6 +304,8 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     }
     val standInOf = remember(vm) { { b: CatalogBook -> vm.returnRows.standIn(b, currentLayoutKey.value) } }
     val loadMore = remember(vm) { { vm.loadMore() } }
+    // Отворен ли е заради търсене от друг екран — преди ефекта долу да го поеме.
+    val requested = remember { CatalogSearchRequests.waiting }
     // Заявка от друг екран (скенера): „Търси в каталога“ с предварително попълнен ISBN/заглавие.
     LaunchedEffect(Unit) {
         CatalogSearchRequests.pending.collect { r ->
@@ -334,6 +343,31 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     // Ниска височина (телефон хоризонтално, разделен екран): горната лента се скрива при
     // превъртане и се връща при обратно превъртане — иначе за резултатите остава малко място.
     val compactHeight = windowHeight() < 480.dp
+    // Голямата книга при първото отваряне (виж FirstCatalogueBook) — над skeleton-а, после в началото на списъка.
+    val firstBook = remember { FirstCatalogueBook() }
+    val firstVisible = firstBook.update(
+        seen = rememberFirstBookSeen(container), shelf = settings?.catalogShelf,
+        direct = !requested && selectedInv == null, plain = q == CatalogQuery(), fits = !compactHeight,
+        hasResults = state.results.isNotEmpty(), searchId = state.searchId,
+    )
+    val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
+    // Тръгва (и се брои за показана), щом екранът застане — не по време на прехода към него.
+    val settledHere = lifecycle.isAtLeast(Lifecycle.State.RESUMED)
+    var listHadBook by rememberSaveable { mutableStateOf(false) }
+    // Връщане в списък, оставен с книгата в началото: нея я няма — без отместването от нейната височина.
+    DisposableEffect(Unit) {
+        if (listHadBook && listState.firstVisibleItemIndex == 0) listState.requestScrollToItem(0)
+        listHadBook = false
+        onDispose { }
+    }
+    LaunchedEffect(firstVisible == true, settledHere) {
+        if (firstVisible != true) return@LaunchedEffect
+        listHadBook = true
+        if (settledHere) container.appScope.launch { container.celebrations.claim(Celebrations::firstCatalogue) }
+    }
+    // Докато се решава и докато първото търсене върви, остава skeleton-ът: без мигване на празен списък.
+    val awaiting = firstVisible == null || (firstVisible && state.results.isEmpty() && state.lettersQuery == null)
+    val shownEngine = if (awaiting && state.engine.data != null) ScreenState<CatalogSearcher>(loading = true) else state.engine
     val barScroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     var scrolledFor by rememberSaveable { mutableIntStateOf(state.searchId) }
     LaunchedEffect(state.searchId) {
@@ -467,14 +501,15 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                     }
                     SyncBanner(state.engine.fromCache, state.engine.syncedAt, state.engine.refreshError)
                     StateContent(
-                        state = state.engine,
+                        state = shownEngine,
+                        instant = firstVisible == true,
                         onRetry = { vm.refresh() },
                         isEmpty = { false },
                         skeleton = {
                             BookSkeletonList(
                                 stringResource(R.string.loading_pages_catalog),
-                                opening = rememberFirstOpening(container.celebrations),
-                                loading = state.engine.showSkeleton,
+                                first = if (firstVisible == true) firstBook.book else null,
+                                loading = shownEngine.showSkeleton && (firstVisible != true || settledHere),
                             )
                         },
                         empty = {},
@@ -515,11 +550,22 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                             val letters = if (state.lettersQuery == q && CatalogTitles.lettersApply(q)) state.letters else emptyList()
                             HideBottomBarOnScroll(listState)
                             Box(Modifier.fillMaxSize()) {
+                                // Книгата е в самия първи елемент (с броя резултати): местата на редовете остават същите.
+                                val withBook: @Composable () -> Unit = {
+                                    Column {
+                                        // Списъкът е по-тесен с показалеца — книгата остава в средата на екрана, както над skeleton-а.
+                                        FirstBook(
+                                            firstBook.book, playing = settledHere,
+                                            modifier = Modifier.offset(x = if (letters.isNotEmpty()) ScrubberWidth / 2 else 0.dp),
+                                        )
+                                        header()
+                                    }
+                                }
                                 CatalogResultList(
                                     page = state.page,
                                     canLoadMore = state.canLoadMore,
                                     listState = listState,
-                                    header = header,
+                                    header = if (firstVisible == true) withBook else header,
                                     staggered = staggered,
                                     returnStage = returnStage,
                                     standIn = standInOf,

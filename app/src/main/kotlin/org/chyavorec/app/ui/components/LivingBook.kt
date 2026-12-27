@@ -14,6 +14,7 @@ import androidx.compose.animation.core.withInfiniteAnimationFrameNanos
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -119,6 +120,22 @@ object LivingBookColors {
 }
 
 /**
+ * Докъде е стигнала една [LivingBook]. Общо състояние за две места (книгата над skeleton-а и същата в
+ * началото на готовия списък) — второто продължава от кадъра на първото.
+ */
+@Stable
+class LivingBookState {
+    /** Времето (ms) — чете се само в рисуването и в слоя. */
+    internal val time = mutableFloatStateOf(0f)
+
+    /** Тръгнала ли е; [done] — изиграна докрай. */
+    var begun by mutableStateOf(false)
+        internal set
+    var done by mutableStateOf(false)
+        internal set
+}
+
+/**
  * „Жива книга“: истинска книга, нарисувана от геометрията си ([LivingBookScene]) — отваря се,
  * листата се прелистват, позлатата се избродира. Без файлове и картинки; цветовете са от палитрата.
  *
@@ -143,28 +160,26 @@ fun LivingBook(
     playing: Boolean = true,
     onFinished: (() -> Unit)? = null,
     stillProgress: Float? = null,
+    state: LivingBookState = remember(variant) { LivingBookState() },
 ) {
     val reduced = rememberReducedMotion()
     val still = stillProgress != null || reduced
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     var inView by remember { mutableStateOf(InView.NONE) }
-    // Времето на анимацията (ms) — чете се само в рисуването и в слоя.
-    val time = remember(variant) { mutableFloatStateOf(0f) }
-    var begun by remember(variant) { mutableStateOf(false) }
-    var done by remember(variant) { mutableStateOf(false) }
-    // Рисува се от втория кадър (първият е за самия екран).
-    var ready by remember { mutableStateOf(false) }
+    val time = state.time
+    // Рисува се от втория кадър (първият е за самия екран); започналата другаде — веднага.
+    var ready by remember { mutableStateOf(state.begun) }
     val finished by rememberUpdatedState(onFinished)
-    val visible = if (begun) inView != InView.NONE else inView == InView.MOSTLY
-    val canPlay = !still && playing && !done && visible && lifecycle.isAtLeast(Lifecycle.State.STARTED)
+    val visible = if (state.begun) inView != InView.NONE else inView == InView.MOSTLY
+    val canPlay = !still && playing && !state.done && visible && lifecycle.isAtLeast(Lifecycle.State.STARTED)
 
     LaunchedEffect(Unit) {
         withFrameNanos { }
         ready = true
     }
-    LaunchedEffect(variant, canPlay) {
+    LaunchedEffect(state, canPlay) {
         if (!canPlay) return@LaunchedEffect
-        begun = true
+        state.begun = true
         val from = time.floatValue
         if (variant.loops) {
             var start = -1L
@@ -177,7 +192,7 @@ fun LivingBook(
         } else {
             val end = variant.durationMs.toFloat()
             animate(from, end, animationSpec = tween((end - from).toInt(), easing = LinearEasing)) { v, _ -> time.floatValue = v }
-            done = true
+            state.done = true
             finished?.invoke()
         }
     }

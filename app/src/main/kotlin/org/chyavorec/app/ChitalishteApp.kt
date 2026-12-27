@@ -194,6 +194,8 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
             launch { runCatching { container.newsRepository.cached() }.logFailure("startup.warm-news") }
             launch { runCatching { container.eventsRepository.cachedCurrent() }.logFailure("startup.warm-events") }
             launch { runCatching { container.catalogRepository.homeSummary() }.logFailure("startup.warm-catalog") }
+            // Дали голямата книга в каталога е показана — решава се в първия кадър на раздела.
+            launch { runCatching { container.celebrations.celebrated() }.logFailure("startup.warm-celebrations") }
         }
     }
 

@@ -16,6 +16,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -28,9 +29,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AnimatedSnackbar
 import org.chyavorec.app.ui.components.AnimatedSnackbarVisuals
-import org.chyavorec.app.ui.components.BookOpening
 import org.chyavorec.app.ui.components.BookSkeletonList
 import org.chyavorec.app.ui.components.LivingBook
+import org.chyavorec.app.ui.components.LivingBookState
 import org.chyavorec.app.ui.components.LivingBookSuccess
 import org.chyavorec.app.ui.components.LocalReducedMotion
 import org.chyavorec.app.ui.components.SearchInput
@@ -156,51 +157,51 @@ class W44BookScreenshotTest {
     @Test fun snackbarFont200() { screen(fontScale = 2f) { Snackbars() }; shot("w44-book-15-snekbar-font200") }
 
     @Composable
-    private fun Catalog(opening: BookOpening, still: Float?) = Column(Modifier.fillMaxSize()) {
+    private fun Catalog(first: Boolean, still: Float?) = Column(Modifier.fillMaxSize()) {
         SearchInput("", {}, "Търси книга или автор", Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp))
         Row(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(true, {}, label = { Text("Всички") }, colors = appFilterChipColors())
             FilterChip(false, {}, label = { Text("На рафта") }, colors = appFilterChipColors())
         }
-        BookSkeletonList(stringResource(R.string.loading_pages_catalog), opening = opening, stillProgress = still)
+        BookSkeletonList(stringResource(R.string.loading_pages_catalog), first = if (first) remember { LivingBookState() } else null, stillProgress = still)
     }
 
     @Test fun firstCatalogueLight() {
-        screen { Catalog(BookOpening.FIRST, 870f / 1400) }
+        screen { Catalog(first = true, 870f / 1400) }
         shot("w44-book-20-katalog-parvo-light")
     }
 
     /** Истинското изиграване до края — остава отворена. */
     @Test fun firstCatalogueNightPlayed() {
-        screen(ThemeMode.DARK, ThemePalette.NIGHT) { Catalog(BookOpening.FIRST, null) }
+        screen(ThemeMode.DARK, ThemePalette.NIGHT) { Catalog(first = true, null) }
         settle(1_600)
         shot("w44-book-21-katalog-parvo-night")
     }
 
     @Test fun firstCatalogueFont200() {
-        screen(fontScale = 2f) { Catalog(BookOpening.FIRST, 1f) }
+        screen(fontScale = 2f) { Catalog(first = true, 1f) }
         shot("w44-book-22-katalog-parvo-font200")
     }
 
     @Config(qualifiers = "bg-w800dp-h1280dp-hdpi")
     @Test fun firstCatalogueTablet() {
-        screen { Catalog(BookOpening.FIRST, 350f / 1400) }
+        screen { Catalog(first = true, 350f / 1400) }
         shot("w44-book-23-katalog-parvo-tablet")
     }
 
     @Config(qualifiers = "bg-w891dp-h411dp-land-xhdpi")
     @Test fun firstCatalogueLandscape() {
-        screen { Catalog(BookOpening.FIRST, 1f) }
+        screen { Catalog(first = true, 1f) }
         shot("w44-book-24-katalog-parvo-legnal")
     }
 
     @Test fun laterLoadingLight() {
-        screen { Catalog(BookOpening.LOADING, 430f / 1800) }
+        screen { Catalog(first = false, 430f / 1800) }
         shot("w44-book-25-katalog-zarezhdane-light")
     }
 
     @Test fun laterLoadingDark() {
-        screen(ThemeMode.DARK) { Catalog(BookOpening.LOADING, 900f / 1800) }
+        screen(ThemeMode.DARK) { Catalog(first = false, 900f / 1800) }
         shot("w44-book-26-katalog-zarezhdane-dark")
     }
 

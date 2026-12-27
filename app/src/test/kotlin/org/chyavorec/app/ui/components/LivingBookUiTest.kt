@@ -171,35 +171,24 @@ class LivingBookUiTest {
         assertTrue(children.all { it.config.none() }, "$children")
     }
 
-    @Test fun firstCatalogueOpeningIsBigOnceAndOnlyIfTheListIsNotReady() {
-        var claims = 0
-        var visible by mutableStateOf(true)
-        val seen = mutableListOf<BookOpening>()
+    /** Skeleton-ът отстъпва на списъка по средата: книгата продължава от същия кадър, не отначало. */
+    @Test fun sharedStateContinuesInTheSecondPlace() {
+        var loading by mutableStateOf(true)
+        val state = LivingBookState()
         show {
-            if (visible) {
-                val opening = rememberFirstOpening(seen = { claims > 0 }, claim = { ++claims == 1 })
-                if (seen.lastOrNull() != opening) seen += opening
-                BookLoading("Прелистваме каталога…", opening = opening)
-            }
+            if (loading) Frame("skeleton") { LivingBook(LivingBookVariant.FULL, Modifier.size(180.dp, 156.dp), state = state) }
+            else Frame("list") { LivingBook(LivingBookVariant.FULL, Modifier.size(180.dp, 156.dp), state = state) }
         }
-        // Списъкът дойде за 100 ms — голямата книга не е тръгвала и не е изхабена.
-        frames(100)
-        visible = false
-        frames(300)
-        assertEquals(0, claims)
-        assertFalse(BookOpening.FIRST in seen, "$seen")
-        // Истинско зареждане: голямата, веднъж.
-        visible = true
-        frames(500)
-        assertEquals(1, claims)
-        assertEquals(BookOpening.FIRST, seen.last())
-        visible = false
-        frames(32)
-        seen.clear()
-        visible = true
-        frames(500)
-        assertEquals(listOf(BookOpening.LOADING), seen, "следващия път — малката")
-        assertEquals(1, claims)
+        frames(800)
+        val before = state.time.floatValue
+        assertTrue(before in 500f..900f, "$before")
+        loading = false
+        frames(48)
+        assertFalse(blank(pixels("list")), "без празен кадър при смяната")
+        assertTrue(state.time.floatValue in before..before + 120f, "${state.time.floatValue} след $before")
+        frames(1_000)
+        assertTrue(state.done)
+        assertEquals(1400f, state.time.floatValue)
     }
 
     @Test fun bookOfTheDayLabelOnlyFromTheWidget() {
