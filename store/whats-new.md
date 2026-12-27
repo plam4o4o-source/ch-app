@@ -13,6 +13,20 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.64
+
+### bg
+- Нов, по-четлив шрифт с български букви и малко по-едър текст.
+- „Жива книга“: отваря се при първото разглеждане на каталога, в „Моята читателска година“ и когато добавиш книга в „Искам да прочета“.
+- Нови икони за търсене, настройки, удължаване, работно време, имени дни, „Дари спомен“ и други.
+- Книгата, отворена от уиджета „Книга на деня“, вече е отбелязана на страницата си.
+
+### en
+- A new, more readable font with Bulgarian letter shapes and slightly larger text.
+- A “living book” opens the first time you browse the catalogue, in “My reading year” and when you add a book to “Want to read”.
+- New icons for search, settings, renewals, opening hours, name days, “Donate a memory” and more.
+- A book opened from the “Book of the day” widget is now marked on its page.
+
 ## 1.2.63
 
 ### bg
