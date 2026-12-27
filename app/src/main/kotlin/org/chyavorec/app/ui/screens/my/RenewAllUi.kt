@@ -1,5 +1,7 @@
 package org.chyavorec.app.ui.screens.my
 
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.SideEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,9 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Update
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -32,6 +32,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import org.chyavorec.domain.motion.BodMotions
+import org.chyavorec.app.ui.components.FolkIcons
+import org.chyavorec.app.ui.components.rememberBodPlay
+import org.chyavorec.app.ui.components.AnimatedBod
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppOutlinedButton
@@ -50,12 +54,15 @@ import org.chyavorec.data.repository.RenewAllLoans
 @Composable
 internal fun RenewAllSection(state: RenewAllLoans.State?, eligible: Int, total: Int, onStart: () -> Unit, onSeen: () -> Unit) {
     var confirm by rememberSaveable { mutableStateOf(false) }
+    // Обобщението идва след хода на този екран — тогава стрелката в календара минава веднъж (а не при всяко връщане).
+    var watched by remember { mutableStateOf(false) }
+    if (state != null && !state.finished) SideEffect { watched = true }
     when {
         state == null -> AppOutlinedButton(onClick = { confirm = true }) {
-            ButtonIcon(Icons.Outlined.Update)
+            ButtonIcon(FolkIcons.Renew)
             Text(stringResource(R.string.renew_all))
         }
-        state.finished -> RenewAllSummary(state, onSeen)
+        state.finished -> RenewAllSummary(state, play = watched && state.requested > 0, onPlayed = { watched = false }, onSeen)
         else -> RenewAllProgress(state)
     }
     if (confirm && state == null) {
@@ -101,16 +108,16 @@ private fun RenewAllProgress(state: RenewAllLoans.State) = RenewAllPanel {
 }
 
 @Composable
-private fun RenewAllSummary(state: RenewAllLoans.State, onSeen: () -> Unit) = RenewAllPanel {
+private fun RenewAllSummary(state: RenewAllLoans.State, play: Boolean, onPlayed: () -> Unit, onSeen: () -> Unit) = RenewAllPanel {
     val accepted = state.requested + state.renewed
     val all = accepted == state.total
     // Едно изречение след друго с едно фокусиране — и се казва само, когато се появи.
     Column(Modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(
-                if (all) Icons.Outlined.CheckCircle else Icons.Outlined.Info, contentDescription = null,
-                tint = if (all) LocalExtendedColors.current.ok else LocalExtendedColors.current.gold,
-            )
+            val tint = if (all) LocalExtendedColors.current.ok else LocalExtendedColors.current.gold
+            // Има приета заявка — календарът със стрелката; няма — бележка.
+            if (accepted > 0) AnimatedBod(rememberBodPlay(BodMotions.Kind.RENEW, play, onPlayed), contentDescription = null, tint = tint)
+            else Icon(Icons.Outlined.Info, contentDescription = null, tint = tint)
             Spacer(Modifier.width(12.dp))
             Text(
                 stringResource(

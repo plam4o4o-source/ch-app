@@ -25,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Cancel
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Lock
@@ -69,6 +68,7 @@ import kotlinx.coroutines.delay
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppAlertDialog
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppCard
@@ -242,7 +242,7 @@ internal fun VerifierBody(ui: VerifierUi, onScan: () -> Unit, onLogout: () -> Un
                 }
             }
             // Изтекли ключове: проверката без интернет е спряна (онлайн — работи).
-            if (!s.keysUsable(clock.now().toEpochMilli())) InlineNotice(Icons.Outlined.CloudOff, stringResource(R.string.verify_keys_expired))
+            if (!s.keysUsable(clock.now().toEpochMilli())) InlineNotice(FolkIcons.Offline, stringResource(R.string.verify_keys_expired))
         }
         when {
             ui.checking -> Box(Modifier.fillMaxWidth().padding(vertical = 24.dp), contentAlignment = Alignment.Center) {

@@ -20,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AddHome
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -141,8 +140,8 @@ fun MoreScreen(navigate: (String) -> Unit) {
                     add(MoreEntry(FolkIcons.Computer, l.title, stringResource(R.string.more_digital_desc), route, onClick = go(route)))
                 }
                 add(MoreEntry(FolkIcons.Gallery, stringResource(R.string.gallery_title), stringResource(R.string.more_gallery_desc), Routes.GALLERY, onClick = go(Routes.GALLERY)))
-                // „Дари спомен“ — до галерията: стари снимки за фотоархива (рамкираният портрет — старата снимка).
-                add(MoreEntry(FolkIcons.Profile, stringResource(R.string.donate_title), stringResource(R.string.more_donate_desc), Routes.DONATE, onClick = go(Routes.DONATE)))
+                // „Дари спомен“ — до галерията: стари снимки за фотоархива.
+                add(MoreEntry(FolkIcons.DonateMemory, stringResource(R.string.donate_title), stringResource(R.string.more_donate_desc), Routes.DONATE, onClick = go(Routes.DONATE)))
                 add(MoreEntry(FolkIcons.Documents, stringResource(R.string.documents_title), stringResource(R.string.more_documents_desc), Routes.DOCUMENTS, onClick = go(Routes.DOCUMENTS)))
             }
             GroupLabel(stringResource(R.string.more_group_chitalishte), top = AppSpacing.Large)
@@ -158,7 +157,7 @@ fun MoreScreen(navigate: (String) -> Unit) {
             EntryGroup(pastimes, selected, firstIndex = quick.size + centre.size)
             GroupLabel(stringResource(R.string.more_group_app))
             val app = buildList {
-                add(MoreEntry(Icons.Outlined.Settings, stringResource(R.string.settings_title), null, Routes.SETTINGS, plate = false, onClick = go(Routes.SETTINGS)))
+                add(MoreEntry(FolkIcons.Settings, stringResource(R.string.settings_title), null, Routes.SETTINGS, plate = false, onClick = go(Routes.SETTINGS)))
                 add(MoreEntry(Icons.Outlined.PrivacyTip, stringResource(R.string.privacy_title), null, Routes.PRIVACY, plate = false, onClick = go(Routes.PRIVACY)))
                 if (canPin) add(MoreEntry(Icons.Outlined.AddHome, stringResource(R.string.pin_add), null, null, plate = false) { pinSheet = true })
                 add(MoreEntry(Icons.Outlined.Info, stringResource(R.string.about_title), null, Routes.ABOUT, plate = false, onClick = go(Routes.ABOUT)))

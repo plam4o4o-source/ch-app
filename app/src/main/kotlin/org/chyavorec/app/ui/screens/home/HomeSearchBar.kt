@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.home
 
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -7,13 +8,9 @@ import androidx.compose.foundation.text.input.clearText
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Clear
-import androidx.compose.material.icons.outlined.QrCodeScanner
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.ExpandedFullScreenContainedSearchBar
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
@@ -44,6 +41,10 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import org.chyavorec.domain.motion.BodMotions
+import org.chyavorec.app.ui.components.FolkIcons
+import org.chyavorec.app.ui.components.rememberBodToggle
+import org.chyavorec.app.ui.components.AnimatedBod
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.appViewModelWithState
@@ -188,13 +189,18 @@ fun HomeSearchBar(
                 },
                 placeholder = { Text(stringResource(R.string.home_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = {
+                    // Лупата става стрелка „Назад“ още с тръгването на разгъването и се връща с прибирането.
+                    // Разгънатото поле е втори екземпляр: влезе ли по време на разгъването, тръгва от лупата,
+                    // а възстановено разгънато — направо със стрелката.
+                    val lens = rememberBodToggle(
+                        BodMotions.Kind.SEARCH_BACK, on = state.targetValue == SearchBarValue.Expanded,
+                        startOn = remember { Snapshot.withoutReadObservation { state.progress > 0.5f } },
+                    )
                     if (expanded) {
-                        AppIconButton(
-                            Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.action_back),
-                            onClick = { scope.launch { state.animateToCollapsed() } },
-                        )
+                        val back = stringResource(R.string.action_back)
+                        AppIconButton(back, onClick = { scope.launch { state.animateToCollapsed() } }) { AnimatedBod(lens, back) }
                     } else {
-                        Icon(Icons.Outlined.Search, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        AnimatedBod(lens, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 trailingIcon = {
@@ -211,7 +217,7 @@ fun HomeSearchBar(
                             }
                             // Скенер на баркодове: ISBN на книга или етикет с инвентарен номер.
                             AppIconButton(
-                                Icons.Outlined.QrCodeScanner, stringResource(R.string.scan_action),
+                                FolkIcons.Scan, stringResource(R.string.scan_action),
                                 onClick = { go(Routes.SCAN) }, tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }

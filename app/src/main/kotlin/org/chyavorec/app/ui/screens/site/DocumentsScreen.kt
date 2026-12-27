@@ -1,5 +1,8 @@
 package org.chyavorec.app.ui.screens.site
 
+import org.chyavorec.domain.motion.BodMotions
+import org.chyavorec.app.ui.components.rememberBodToggle
+import org.chyavorec.app.ui.components.AnimatedBod
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.LargeTitleTopBar
 import org.chyavorec.app.ui.components.largeTitleScroll
@@ -9,7 +12,6 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.FileOpen
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
@@ -71,6 +73,7 @@ fun DocumentsScreen(onBack: () -> Unit, openLink: (String) -> Unit, navigate: (S
     val vm = appViewModel { DocumentsViewModel(it.siteRepository, it.documents, it.config.siteBaseUrl) }
     val state by vm.state.collectAsStateWithLifecycle()
     val download by vm.download.collectAsStateWithLifecycle()
+    val downloaded by vm.downloaded.collectAsStateWithLifecycle()
     // Свален PDF — с приложение за PDF; без такова или при неуспешно сваляне — в браузъра (Custom Tab).
     LaunchedEffect(vm) {
         vm.results.collect { r ->
@@ -116,7 +119,7 @@ fun DocumentsScreen(onBack: () -> Unit, openLink: (String) -> Unit, navigate: (S
                                 },
                                 leadingContent = { Icon(Icons.Outlined.PictureAsPdf, null, tint = MaterialTheme.colorScheme.secondary) },
                                 trailingContent = if (vm.canDownload(d.url)) {
-                                    { PdfAppButton(d.title, download?.takeIf { it.url == d.url }, onOpen = { vm.openInPdfApp(d.url, d.title) }, onCancel = vm::cancelDownload) }
+                                    { PdfAppButton(d.title, download?.takeIf { it.url == d.url }, done = d.url in downloaded, onOpen = { vm.openInPdfApp(d.url, d.title) }, onCancel = vm::cancelDownload) }
                                 } else null,
                                 modifier = Modifier.clickable {
                                     // Статиите от юбилейния вестник — в четеца на приложението; всичко друго — както досега.
@@ -135,14 +138,20 @@ fun DocumentsScreen(onBack: () -> Unit, openLink: (String) -> Unit, navigate: (S
 
 /**
  * „Отвори с приложение за PDF: <документ>“: сваля файла и го подава на приложение на телефона (докосване на
- * реда — в браузъра, както досега). Докато се сваля — напредъкът; докосване го отказва.
+ * реда — в браузъра, както досега). Докато се сваля — напредъкът; докосване го отказва. Успешно изтеглен
+ * ([done]) — стрелката „надолу“ става отметка и остава така, докато екранът е отворен.
  */
 @Composable
-private fun PdfAppButton(title: String, download: DocumentsViewModel.PdfDownload?, onOpen: () -> Unit, onCancel: () -> Unit) {
+internal fun PdfAppButton(title: String, download: DocumentsViewModel.PdfDownload?, done: Boolean, onOpen: () -> Unit, onCancel: () -> Unit) {
+    // Над двата вида на бутона: отметката тръгва, щом напредъкът отстъпи мястото си.
+    val mark = rememberBodToggle(BodMotions.Kind.DOWNLOAD_DONE, on = done && download == null)
     if (download == null) {
         // С името на документа — иначе TalkBack чете едно и също на всеки ред.
         val label = if (title.isBlank()) stringResource(R.string.pdf_open_with_app) else stringResource(R.string.pdf_open_with_app_named, title)
-        AppIconButton(Icons.Outlined.FileOpen, label, onClick = onOpen)
+        val downloadedState = stringResource(R.string.pdf_downloaded)
+        AppIconButton(label, onClick = onOpen) {
+            AnimatedBod(mark, label, if (done) Modifier.semantics { stateDescription = downloadedState } else Modifier)
+        }
         return
     }
     val label = stringResource(R.string.pdf_downloading)

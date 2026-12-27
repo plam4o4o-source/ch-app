@@ -57,7 +57,7 @@ import kotlin.test.assertTrue
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(application = Application::class, qualifiers = "bg-w411dp-h1250dp-xhdpi")
+@Config(application = Application::class, qualifiers = "bg-w411dp-h1500dp-xhdpi")
 class FolkIconsScreenshotTest {
     @get:Rule val compose = createComposeRule()
     private val outDir = File("build/reports/screenshots").apply { mkdirs() }
@@ -91,6 +91,11 @@ class FolkIconsScreenshotTest {
         Entry("Членство", FolkIcons.Membership, H), Entry("История", FolkIcons.History, H),
         Entry("Профил", FolkIcons.Profile, H), Entry("Известия", FolkIcons.Notifications, H),
         Entry("Размер на текста", FolkIcons.TextSize, H),
+        Entry("Книга на деня", FolkIcons.BookOfDay, H), Entry("Читателска година", FolkIcons.ReadingYear, H),
+        Entry("Дари спомен", FolkIcons.DonateMemory, R), Entry("Именни дни", FolkIcons.NameDay, R),
+        Entry("Картички", FolkIcons.GreetingCard, R), Entry("Удължаване", FolkIcons.Renew, H),
+        Entry("Работно време", FolkIcons.OpeningHours, R), Entry("Търсене", FolkIcons.Search, H),
+        Entry("Настройки", FolkIcons.Settings, R), Entry("Офлайн", FolkIcons.Offline, R),
     )
 
     @Composable

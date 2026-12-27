@@ -148,6 +148,9 @@ class DocumentsViewModel(
     val download: StateFlow<PdfDownload?> = _download.asStateFlow()
     private val _results = kotlinx.coroutines.flow.MutableSharedFlow<PdfResult>(extraBufferCapacity = 1)
     val results: kotlinx.coroutines.flow.SharedFlow<PdfResult> = _results
+    private val _downloaded = MutableStateFlow<Set<String>>(emptySet())
+    /** Адресите, изтеглени успешно, докато екранът е отворен — бутонът им е с отметка. */
+    val downloaded: StateFlow<Set<String>> = _downloaded.asStateFlow()
     private var job: kotlinx.coroutines.Job? = null
 
     /**
@@ -165,6 +168,7 @@ class DocumentsViewModel(
         job = viewModelScope.launch {
             try {
                 val r = d.download(url, title) { p -> _download.value = PdfDownload(url, p) }
+                _downloaded.update { if (r is Outcome.Success) it + url else it - url }
                 _results.emit(if (r is Outcome.Success) PdfResult.Ready(url, r.value) else PdfResult.Failed(url))
             } finally {
                 _download.value = null

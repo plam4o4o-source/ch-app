@@ -29,10 +29,8 @@ import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.foundation.text.input.rememberTextFieldState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Keyboard
-import androidx.compose.material.icons.outlined.QrCodeScanner
 import androidx.compose.material.icons.outlined.SearchOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -77,6 +75,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.appViewModel
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppBottomSheet
 import org.chyavorec.app.ui.components.AppButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
@@ -230,7 +229,7 @@ internal fun ScanIntro(
     ) {
         // Рамката с баркода: лъч, докато скенерът се отваря; „щраква“ и светва, щом книгата е намерена.
         ScanFrameAnimation(scanFrameState(unavailable, found, opening), Modifier.size(96.dp, 72.dp), fallback = {
-            Icon(Icons.Outlined.QrCodeScanner, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(56.dp))
+            Icon(FolkIcons.Scan, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(56.dp))
         })
         Spacer(Modifier.height(16.dp))
         Text(
@@ -244,7 +243,7 @@ internal fun ScanIntro(
         )
         Spacer(Modifier.height(20.dp))
         AppButton(onClick = onScan, enabled = !opening) {
-            ButtonIcon(Icons.Outlined.QrCodeScanner)
+            ButtonIcon(FolkIcons.Scan)
             Text(stringResource(if (unavailable) R.string.action_retry else R.string.scan_action))
         }
         Spacer(Modifier.height(8.dp))
@@ -284,7 +283,7 @@ private fun CatalogStatusNote(status: ScanCatalogStatus, waiting: ScanTarget?, o
         }
         ScanCatalogStatus.UNAVAILABLE -> {
             InlineNotice(
-                Icons.Outlined.CloudOff, stringResource(R.string.scan_catalog_unavailable),
+                FolkIcons.Offline, stringResource(R.string.scan_catalog_unavailable),
                 actionLabel = stringResource(R.string.action_retry), onAction = onRetry,
             )
             Spacer(Modifier.height(8.dp))

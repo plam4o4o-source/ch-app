@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowForward
-import androidx.compose.material.icons.outlined.CardGiftcard
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material.icons.outlined.KeyboardArrowUp
@@ -252,7 +251,7 @@ fun HolidayGreeting(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 FolkIconPlate(
-                    FolkIcons.Events, FolkMotif.ROSETTE, size = 40.dp,
+                    if (occasion.id == HolidayCalendar.NAMEDAY_ID) FolkIcons.NameDay else FolkIcons.Events, FolkMotif.ROSETTE, size = 40.dp,
                     container = if (decor.quiet) MaterialTheme.colorScheme.surfaceContainerHighest else MaterialTheme.colorScheme.primaryContainer,
                     content = if (decor.quiet) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -309,7 +308,7 @@ fun HolidayGreeting(
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
                                 containerColor = accent.copy(alpha = 0.16f), contentColor = if (decor.quiet) accent else MaterialTheme.colorScheme.primary,
                             ),
-                        ) { Icon(Icons.Outlined.CardGiftcard, contentDescription = send, modifier = Modifier.size(22.dp)) }
+                        ) { Icon(FolkIcons.GreetingCard, contentDescription = send, modifier = Modifier.size(22.dp)) }
                     }
                 }
                 AppIconButton(

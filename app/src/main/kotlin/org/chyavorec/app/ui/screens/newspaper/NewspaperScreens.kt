@@ -1,5 +1,6 @@
 package org.chyavorec.app.ui.screens.newspaper
 
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppIconButton
 import org.chyavorec.app.ui.components.AppOutlinedButton
 import org.chyavorec.app.ui.components.ButtonIcon
@@ -33,7 +34,6 @@ import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.outlined.BrokenImage
 import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -307,7 +307,7 @@ private val PressWidth = 144.dp
 private fun ProblemSheet(reason: ReaderProblem, onRetry: () -> Unit, onOpenExternal: () -> Unit) {
     val dark = LocalExtendedColors.current.isDark
     val (icon, message) = when (reason) {
-        ReaderProblem.NETWORK -> Icons.Outlined.CloudOff to R.string.newspaper_error_network
+        ReaderProblem.NETWORK -> FolkIcons.Offline to R.string.newspaper_error_network
         ReaderProblem.SERVER -> Icons.Outlined.ErrorOutline to R.string.newspaper_error_server
         ReaderProblem.CORRUPT -> Icons.Outlined.BrokenImage to R.string.newspaper_error_corrupt
         ReaderProblem.PASSWORD -> Icons.Outlined.BrokenImage to R.string.newspaper_error_password

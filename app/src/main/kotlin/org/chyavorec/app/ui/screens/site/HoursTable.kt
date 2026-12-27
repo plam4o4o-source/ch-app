@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.EventBusy
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -39,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.components.FolkIcons
 import org.chyavorec.app.ui.components.AppCard
 import org.chyavorec.app.ui.components.OpenNowBadge
 import org.chyavorec.app.ui.theme.LocalExtendedColors
@@ -104,7 +104,7 @@ internal fun HoursTableCard(centre: OpeningHours, library: OpeningHours, modifie
     AppCard(modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.Schedule, null, tint = gold)
+                Icon(FolkIcons.OpeningHours, null, tint = gold)
                 Spacer(Modifier.width(14.dp))
                 Text(
                     stringResource(R.string.contacts_hours), style = MaterialTheme.typography.labelLarge,

@@ -26,7 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material.icons.outlined.CollectionsBookmark
 import androidx.compose.material.icons.outlined.Construction
 import androidx.compose.material.icons.outlined.ErrorOutline
@@ -252,7 +251,7 @@ private fun StaticIllustration(illustration: Illustration) = androidx.compose.fo
 @Composable
 fun ErrorView(error: AppError, onRetry: (() -> Unit)?, modifier: Modifier = Modifier, subject: String? = null) {
     val icon = when (error) {
-        AppError.Network -> Icons.Outlined.CloudOff
+        AppError.Network -> FolkIcons.Offline
         is AppError.NotAvailable -> Icons.Outlined.Lock
         AppError.Maintenance -> Icons.Outlined.Construction
         else -> Icons.Outlined.ErrorOutline
@@ -316,7 +315,7 @@ fun SyncBanner(fromCache: Boolean, syncedAt: Instant?, refreshError: AppError?, 
                 .semantics { liveRegion = LiveRegionMode.Polite },
         ) {
             Row(Modifier.padding(horizontal = 14.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.CloudOff, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(20.dp))
+                Icon(FolkIcons.Offline, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(20.dp))
                 Spacer(Modifier.width(10.dp))
                 Column {
                     Text(
@@ -407,7 +406,7 @@ fun OfflineBar(insetNavigation: Boolean, modifier: Modifier = Modifier, overDark
             .semantics { liveRegion = LiveRegionMode.Polite },
     ) {
         Row(Modifier.padding(horizontal = 14.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.CloudOff, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(18.dp))
+            Icon(FolkIcons.Offline, contentDescription = null, tint = LocalExtendedColors.current.gold, modifier = Modifier.size(18.dp))
             Spacer(Modifier.width(10.dp))
             Text(stringResource(R.string.offline_global), style = MaterialTheme.typography.labelMedium)
         }
