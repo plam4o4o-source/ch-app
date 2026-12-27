@@ -20,7 +20,7 @@ DIR = "tools/greeting-art/texts"
 OUT = "shared/src/main/kotlin/org/chyavorec/domain/occasion/CardTextsData.kt"
 SHARED = "shared/src/main/kotlin/org/chyavorec/domain/occasion/"
 RAW = "app/src/main/res/raw/greet_%s.txt"
-FONTS = ["cormorant_garamond_semibold", "cormorant_garamond_italic", "raleway_regular"]
+FONTS = ["cormorant_garamond_semibold", "cormorant_garamond_italic", "sofia_sans_regular"]
 # Най-много знаци — картичката ги събира и с дълъг личен ред и шест имена.
 LIMITS = {"titleBg": 40, "titleEn": 40, "wishBg": 125, "wishEn": 125, "factBg": 170, "factEn": 190}
 LABELS = {"custom", "feast", "name", "season"}

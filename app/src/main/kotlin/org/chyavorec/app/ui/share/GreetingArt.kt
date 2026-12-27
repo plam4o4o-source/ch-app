@@ -116,7 +116,7 @@ internal object GreetingArtRenderer {
             canvas.translate(0f, -top)
             canvas.word(context, art.year, card.year, R.font.cormorant_garamond_semibold)
             canvas.word(context, art.initial, card.initial, R.font.cormorant_garamond_semibold)
-            canvas.word(context, art.date, card.date, R.font.raleway_semibold)
+            canvas.word(context, art.date, card.date, R.font.sofia_sans_semibold)
             canvas.restore()
             picture.front?.let { canvas.drawBitmap(it.asAndroidBitmap(), 0f, -top * scale, null) }
             out

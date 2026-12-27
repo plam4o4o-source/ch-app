@@ -52,7 +52,7 @@ import org.chyavorec.app.ui.components.sharedElementKey
 import org.chyavorec.app.ui.components.underBarPadding
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.app.ui.theme.LocalExtendedColors
-import org.chyavorec.app.ui.theme.Raleway
+import org.chyavorec.app.ui.theme.SofiaSans
 import org.chyavorec.domain.model.CatalogBook
 
 /* ---- Размери на гръбчетата: детерминирани от книгата, без допълнително състояние ---- */
@@ -273,7 +273,7 @@ private fun BookSpineFace(b: CatalogBook, base: Color, w: Dp, h: Dp, isSelected:
             Text(
                 b.title,
                 color = Color.White,
-                fontFamily = Raleway,
+                fontFamily = SofiaSans,
                 fontWeight = FontWeight.SemiBold,
                 fontSize = if (w >= 36.dp) 11.sp else 10.sp,
                 maxLines = 1,
@@ -285,7 +285,7 @@ private fun BookSpineFace(b: CatalogBook, base: Color, w: Dp, h: Dp, isSelected:
                 Text(
                     b.author.substringBefore(',').substringBefore(';'),
                     color = Color.White.copy(alpha = 0.85f),
-                    fontFamily = Raleway,
+                    fontFamily = SofiaSans,
                     fontSize = 8.sp,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

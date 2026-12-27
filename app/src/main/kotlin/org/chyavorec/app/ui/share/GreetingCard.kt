@@ -53,7 +53,7 @@ import androidx.compose.ui.unit.sp
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.components.QrCodeView
 import org.chyavorec.app.ui.theme.Cormorant
-import org.chyavorec.app.ui.theme.Raleway
+import org.chyavorec.app.ui.theme.SofiaSans
 import org.chyavorec.app.util.Formatters
 import org.chyavorec.domain.occasion.GreetingCards
 import kotlin.math.max
@@ -140,11 +140,11 @@ private fun serif600(size: Float, line: Float, color: Color) = text(Cormorant, F
 private fun serifItalic(size: Float, line: Float, color: Color) =
     text(Cormorant, FontWeight.Normal, size, line, color).copy(fontStyle = FontStyle.Italic, lineBreak = LineBreak.Heading)
 
-private fun sansText(size: Float, line: Float, color: Color) = text(Raleway, FontWeight.Normal, size, line, color)
+private fun sansText(size: Float, line: Float, color: Color) = text(SofiaSans, FontWeight.Normal, size, line, color)
 
 /** Малък разреден надпис; [spacing] — в части от размера. */
 private fun sansSemi(size: Float, color: Color, spacing: Float) =
-    text(Raleway, FontWeight.SemiBold, size, 1.174f, color).copy(letterSpacing = spacing.em)
+    text(SofiaSans, FontWeight.SemiBold, size, 1.174f, color).copy(letterSpacing = spacing.em)
 
 // ---- рисунката и живият текст в нея ----
 

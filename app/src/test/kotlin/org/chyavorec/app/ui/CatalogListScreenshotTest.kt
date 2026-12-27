@@ -323,7 +323,7 @@ class CatalogListScreenshotTest {
 
     /** Подредбата на реда: първо отпадат иконките, после „▾“, после надписът малко се скъсява, накрая — превъртане. */
     @Test fun controlsFitDropsDecorativeIconsFirst() {
-        // Ширините на надписите (Raleway Bold 14 sp): „Най-подходящи“ ~116, „Нови постъпления“ ~133,
+        // Ширините на надписите (SofiaSans Bold 14 sp): „Най-подходящи“ ~116, „Нови постъпления“ ~133,
         // „Година (стари първо)“ ~154, „Филтри“ ~55, „Полица“ ~54 dp.
         val full = ControlsFit(shelfIcon = true, filtersIcon = true, scroll = false)
         val compact = ControlsFit(shelfIcon = false, filtersIcon = false, scroll = false, gap = 6.dp)

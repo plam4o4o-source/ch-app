@@ -37,7 +37,7 @@ import org.chyavorec.app.tile.MemberCardTile
 import org.chyavorec.app.ui.navigation.AppShortcuts
 import org.chyavorec.app.ui.share.ShareFiles
 import org.chyavorec.app.ui.theme.Cormorant
-import org.chyavorec.app.ui.theme.Raleway
+import org.chyavorec.app.ui.theme.SofiaSans
 import org.chyavorec.app.widget.WidgetUpdater
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -154,7 +154,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
      * Подготовка за първия кадър извън главната нишка (паралелно със създаването на
      * Activity). Нищо не се променя — само се изпълнява по-рано и на друга нишка. Три
      * независими задачи, по реда на нуждата от тях:
-     * - шрифтовете (Cormorant, Raleway): Compose ги зарежда блокиращо при първото
+     * - шрифтовете (Cormorant, SofiaSans): Compose ги зарежда блокиращо при първото
      *   измерване на текст. Зареждат се през същия път — FontFamily.Resolver на Compose (с
      *   настройките на теглото), чийто кеш е общ за процеса, — така че първият кадър ги взема
      *   наготово. Загряването през Resources.getFont не пълни този кеш: главната нишка пак
@@ -173,7 +173,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
 
     private fun warmFonts() {
         val resolver = createFontFamilyResolver(this)
-        for (family in listOf(Cormorant, Raleway)) {
+        for (family in listOf(Cormorant, SofiaSans)) {
             (family as? FontListFontFamily)?.fonts?.forEach { font ->
                 if (font.style != FontStyle.Italic) runCatching { resolver.resolve(family, font.weight, font.style) }.logFailure("startup.warm-fonts")
             }

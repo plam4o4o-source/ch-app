@@ -234,9 +234,9 @@ jobs:
   # чакащите публикувания, а отменена задача прави цялата проверка „cancelled“ (за main —
   # без автоматично издание).
   publish-screenshots:
-    needs: checks
+    needs: tests
     if: >-
-      github.event_name == 'push' &&
+      !cancelled() && github.event_name == 'push' &&
       (github.ref_name == 'main' || startsWith(github.ref_name, 'claude/') || startsWith(github.ref_name, 'wave'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
