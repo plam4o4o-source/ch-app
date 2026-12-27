@@ -38,13 +38,13 @@ val AppTypography = Typography(
     headlineMedium = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.Normal, fontSize = 28.sp, lineHeight = 33.sp),
     headlineSmall = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = 23.sp, lineHeight = 28.sp),
     titleLarge = TextStyle(fontFamily = Cormorant, fontWeight = FontWeight.SemiBold, fontSize = 22.sp, lineHeight = 26.sp),
-    titleMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp),
+    titleMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 17.sp, lineHeight = 23.sp),
     titleSmall = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 21.sp),
-    bodyLarge = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Normal, fontSize = 16.sp, lineHeight = 25.sp),
+    bodyLarge = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Normal, fontSize = 17.sp, lineHeight = 26.sp),
     bodyMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 22.sp),
     bodySmall = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
-    labelLarge = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Bold, fontSize = 14.sp, lineHeight = 20.sp, letterSpacing = 0.02.em),
-    labelMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 16.sp, letterSpacing = 0.04.em),
+    labelLarge = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Bold, fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = 0.02.em),
+    labelMedium = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.SemiBold, fontSize = 13.sp, lineHeight = 17.sp, letterSpacing = 0.04.em),
     labelSmall = TextStyle(fontFamily = SofiaSans, fontWeight = FontWeight.Bold, fontSize = 11.sp, lineHeight = 16.sp, letterSpacing = 0.14.em),
 )
 
