@@ -1,0 +1,22 @@
+app pids seen: ['5445', '8642', '11270', '11620']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 3
+   skipped-frames events=3 max=37 total=101
+   12-27 22:57:22.255  8642  8642 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-27 23:02:25.860 11270 11270 I Choreographer: Skipped 37 frames!  The application may be doing too much work on its main thread.
+   12-27 23:02:39.637 11620 11620 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-27 22:51:56.777  4990  4990 I PERFCHECK: w30c
+   12-27 22:52:00.474  5064  5064 I PERFCHECK: section: A1. Clean install, slow network gprs: the first catalogue load — the large book once, then the list at once
+   12-27 22:57:19.996  8599  8599 I PERFCHECK: section: A2. Second start after clearing ONLY the catalogue cache, slow network: the small book, not the large one
+   12-27 22:57:20.025  1605  2339 I ActivityManager: Killing 5445:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:02:23.674 11227 11227 I PERFCHECK: section: A3. Fast network, the catalogue already on the phone a normal next start: no flash of a book
+   12-27 23:02:23.711  1605  2003 I ActivityManager: Killing 8642:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:02:37.468 11585 11585 I PERFCHECK: section: A4. Fast network, catalogue cache cleared: a book only if the load is felt > 200 ms
+   12-27 23:02:37.482  1605  2453 I ActivityManager: Killing 11270:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-27 23:03:02.651 12359 12359 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-27 23:03:08.340 12371 12371 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

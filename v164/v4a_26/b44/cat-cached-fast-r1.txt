@@ -1,0 +1,30 @@
+/home/runner/work/ch-app/ch-app/.github/perf-check/w44p.py:18: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  for r, g, b in box.getdata():
+  t=0.0s book 0.0%
+  t=0.9s book 8.5%  ← book
+  t=1.3s book 0.0%
+  t=1.8s book 0.0%
+  t=2.4s book 0.0%
+  t=2.9s book 0.0%
+  t=3.6s book 0.0%
+  t=4.1s book 0.0%
+  t=4.7s book 0.0%
+  t=5.2s book 0.0%
+  t=5.7s book 0.0%
+  t=6.4s book 0.0%
+  t=6.7s book 0.0%
+  t=7.0s book 0.0%
+  t=7.4s book 0.0%
+  t=7.7s book 0.0%
+  t=7.9s book 0.0%
+  t=8.1s book 0.0%
+  t=8.3s book 0.0%
+  t=8.6s book 0.0%
+  t=8.8s book 0.0%
+  t=9.0s book 0.0%
+  t=9.3s book 0.0%
+  t=9.5s book 0.0%
+  t=9.7s book 0.0%
+  t=9.9s book 0.0%
+BOOK: not seen in 24 frames from t=1.2s (max 0.0% in 1812.png)
+BEST 1812.png

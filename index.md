@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.64 (5bfa4c72) vs 1.2.63: the living book, Sofia Sans, micro motions — functional pass (API 26 / 36) and performance (API 28 / 36): [v164/index.md](v164/index.md)
+
 Smoothness 1.2.62 (49f433c1) vs 1.2.60 on a weak emulator (API 28 / 36, 2 cores): „Моето“, cards, catalogue, cold start, memory: [v162perf/index.md](v162perf/index.md)
 
 1.2.61 (2d576661): new-article notifications every ~2 h by day, quiet at night, site messages (fake site inside the devDebug app): [v161check/index.md](v161check/index.md)

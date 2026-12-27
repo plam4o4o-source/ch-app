@@ -1,0 +1,35 @@
+part p4f_28; APK: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 9 sdk 28; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.64 5bfa4c7 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 28
+simpleperf: simpleperf I command.cpp:131] Simpleperf version 1.74f2a594236e
+DEVICE: Android SDK built for x86_64 API 28; cpus ; MemTotal 1530900 kB;  EGL
+## F — new alone: the catalogue first load (slow network), 3 × large (pm clear) and 3 × small (catalogue cache cleared)
+INSTALL new alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+  network slow: OK / OK
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 catload-large [new r1] valid: frames 310, janky 99.3% | total P50/P90/P95/P99 150/300/350/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 176.2/206.8/282.4 ms, >16.7 100%, >32 99% | main-thread work P50/P90 0.7/2.2 (layout P90 0.1) | RenderThread P50/P90 110.4/161.1 ms | slow UI 157, slow draw 295
+  burst catload-large-r1 (24 frames): BOOK: not seen in 23 frames from t=1.2s (max 0.3% in 2856.png)
+      t=0.0s book 0.1%   t=2.9s book 0.3%   t=4.5s book 0.3%   t=6.3s book 0.3%   t=7.6s book 0.3%   t=8.8s book 0.3%   t=10.2s book 0.3%   t=11.8s book 0.3%   t=13.6s book 0.3%   t=15.2s book 0.3%   t=16.4s book 0.3%   t=17.5s book 0.3%   t=18.4s book 0.3%   t=19.3s book 0.3%   t=20.4s book 0.3%   t=21.4s book 0.3%   t=22.2s book 0.3%   t=23.3s book 0.3%   t=24.4s book 0.3%   t=25.3s book 0.3%   t=26.3s book 0.3%   t=27.3s book 0.3%   t=28.2s book 0.3%   t=29.0s book 0.3% 
+  catalogue cache cleared (index db + 4 cache keys); left: 
+G42 catload-small [new r1] valid: frames 290, janky 100.0% | total P50/P90/P95/P99 150/300/350/600 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 177.8/215.2/262.6 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.9/3.1 (layout P90 0.1) | RenderThread P50/P90 107.1/160.5 ms | slow UI 173, slow draw 283
+  burst catload-small-r1 (28 frames): BOOK: seen in 1/27 frames from t=1.2s, first t=2.1s, last t=2.1s; most in 2076.png (8.5%); last frame 0.0% at t=30.0s
+      t=0.0s book 0.0%   t=2.1s book 8.5%  ← book   t=2.8s book 0.0%   t=5.2s book 0.0%   t=6.4s book 0.0%   t=7.5s book 0.0%   t=8.5s book 0.0%   t=10.0s book 0.0%   t=11.1s book 0.0%   t=12.3s book 0.0%   t=13.4s book 0.0%   t=14.5s book 0.0%   t=15.5s book 0.0%   t=16.4s book 0.0%   t=17.5s book 0.0%   t=18.5s book 0.0%   t=19.7s book 0.0%   t=20.5s book 0.0%   t=21.3s book 0.0%   t=22.4s book 0.0%   t=23.2s book 0.0%   t=24.2s book 0.0%   t=25.2s book 0.0%   t=26.1s book 0.0%   t=26.9s book 0.0%   t=27.9s book 0.0%   t=29.0s book 0.0%   t=30.0s book 0.0% 
+  network full: OK / OK
+  network slow: OK / OK
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 catload-large [new r2] valid: frames 318, janky 100.0% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 120) P50/P90/P99 175.9/203.6/273.4 ms, >16.7 100%, >32 100% | main-thread work P50/P90 0.7/2.6 (layout P90 0.1) | RenderThread P50/P90 109.5/163.9 ms | slow UI 145, slow draw 311
+  burst catload-large-r2 (31 frames): BOOK: seen in 1/30 frames from t=1.2s, first t=1.7s, last t=1.7s; most in 1746.png (8.6%); last frame 0.3% at t=29.9s
+      t=0.0s book 0.1%   t=1.7s book 8.6%  ← book   t=2.6s book 0.3%   t=3.4s book 0.3%   t=4.3s book 0.3%   t=5.3s book 0.3%   t=6.3s book 0.3%   t=7.4s book 0.3%   t=8.3s book 0.3%   t=9.1s book 0.3%   t=10.4s book 0.3%   t=11.6s book 0.3%   t=12.8s book 0.3%   t=13.9s book 0.3%   t=14.8s book 0.3%   t=15.7s book 0.3%   t=16.7s book 0.3%   t=17.6s book 0.3%   t=18.6s book 0.3%   t=19.4s book 0.3%   t=20.3s book 0.3%   t=21.3s book 0.3%   t=22.2s book 0.3%   t=23.2s book 0.3%   t=24.2s book 0.3%   t=25.2s book 0.3%   t=25.9s book 0.3%   t=26.9s book 0.3%   t=27.9s book 0.3%   t=29.0s book 0.3%   t=29.9s book 0.3% 
+CRASHES: 0 block(s)  → crashes.txt
