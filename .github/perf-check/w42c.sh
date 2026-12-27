@@ -548,6 +548,10 @@ part_w42x() {
       back 2
     else log "CHECK „В календара“: NOT FOUND on „Моите книги“ (only for a loan with an upcoming due date): $(texts 10 | cut -c1-200)"; fi
   else log "CHECK „Удължи всички“ / „В календара“: NOT RUN — „Моите книги“ not reached or no demo data"; fi
+  sec "X2b. Tooltip while held (owner screenshot): the save button of a news row, finger down 2.5 s"
+  if su_news; then p=$(xy content-desc 'Запази|Премахни'); s1=$(grep -oE 'content-desc="(Запази|Премахни)[^"]*"' $OUT/ui.xml | head -1 | cut -c1-60)
+    mkdir -p $OUT/shots/w42; ( a input swipe $p $p 2500 >/dev/null 2>&1 & ); sleep 1.6; a screencap -p /sdcard/tt.png; timeout 30 adb pull /sdcard/tt.png $OUT/shots/w42/owner-tooltip-held.png >/dev/null 2>&1; sleep 3; dump
+    log "TOOLTIP held: screenshot taken at 1.6 s of a 2.5 s hold; the button before [$s1] after [$(grep -oE 'content-desc="(Запази|Премахни)[^"]*"' $OUT/ui.xml | head -1 | cut -c1-60)]"; fi
   sec "X3. The cover carousel of „Четене“ by screenshots (no uiautomator in the measured part), idle frames"
   su_tabs || log "HARNESS: tabs not found: $SU_WHY"
   idle5 dnes-top

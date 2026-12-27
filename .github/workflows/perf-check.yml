@@ -1,4 +1,4 @@
-name: Smoothness of 1.2.62 against 1.2.60 on a weak emulator (temporary)
+name: 1.2.64 against 1.2.63 on a weak emulator (temporary)
 # TEMPORARY (branch debug/w30-check): emulator check of ЯВОРА (wave39/integ a5e22732, the assistant with BgGPT) — not a
 # release candidate — against release 1.2.58 (v1.2.58 = 7cad1cecf) for start-up and size. No app code is changed: the
 # dev build carries test-only patches (no FLAG_SECURE, the demo reader's name, ЯВОРА's /api/javora answered inside the
@@ -10,7 +10,7 @@ name: Smoothness of 1.2.62 against 1.2.60 on a weak emulator (temporary)
 #   app.apk          — prodRelease (minified) x86_64 of NEW_REF (ЯВОРА), throwaway key, versionCode 2001900 — cold start only
 #   app-base.apk     — prodRelease (minified) x86_64 of BASE_REF (1.2.58), the same key, versionCode 2001800
 #   app-devstamp.apk — devDebug of NEW_REF with w39-devstamp.py (the ЯВОРА demo inside the app + the network guard)
-# Which parts run: .github/perf-check/w42c-parts.txt.
+# Which parts run: .github/perf-check/w44c-parts.txt.
 on:
   push:
     branches: [debug/w30-check]
@@ -19,15 +19,15 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 7a824455c25af5a7d11a99dd0b9859e9cd733cf1
+  NEW_REF: 5bfa4c727fd242d47b0e0ef7a42756f5f04bcfad
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
   # run 7 — bea13790 (ЯВОРА with Claude)
   DEV_REF: 2d57666146bc8aab1f4ffb06a900f0ba9ecefa40
-  BASE_REF: 2f9f0f0ac2ee6a7ea257001986526f73eb12dbf8
-  VN_NEW: "1.2.62"
-  VC_NEW: "2002200"
-  V: v162perf
+  BASE_REF: 7219eb2b15f128b45db89c7d7e67f29cdef38bb7
+  VN_NEW: "1.2.64"
+  VC_NEW: "2002400"
+  V: v164
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -39,9 +39,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: p
-        name: Parts of this run (from w42c-parts.txt)
+        name: Parts of this run (from w44c-parts.txt)
         run: |
-          P=$( (grep -v '^#' .github/perf-check/w42c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
+          P=$( (grep -v '^#' .github/perf-check/w44c-parts.txt || true) | tr -s ' \n\t' ' ' | sed 's/^ //; s/ $//')
           J=$(python3 -c "import json,sys; print(json.dumps(sys.argv[1].split()))" "$P")
           echo "parts=$J" >> "$GITHUB_OUTPUT"
           if [ -n "$P" ]; then echo "any=true" >> "$GITHUB_OUTPUT"; else echo "any=false" >> "$GITHUB_OUTPUT"; fi
@@ -94,8 +94,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: relnew, vname: "1.2.62", vc: "2002200", suffix: "" }
-          - { app: relbase, vname: "1.2.60", vc: "2002000", suffix: "" }
+          - { app: relnew, vname: "1.2.64", vc: "2002400", suffix: "" }
+          - { app: relbase, vname: "1.2.63", vc: "2002300", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -248,7 +248,7 @@ jobs:
           case "${{ matrix.part }}" in *28) A=28;; *26) A=26;; *35) A=35;; *36x|c36) A=36;; *) A=33;; esac
           echo "level=$A" >> "$GITHUB_OUTPUT"; echo "API $A"
           # the smoothness parts: a weak phone — 2 cores, 1.5 GB on API 28, 2 GB on API 36
-          case "${{ matrix.part }}" in w42*28) echo "ram=1536M" >> "$GITHUB_OUTPUT";; *) echo "ram=2048M" >> "$GITHUB_OUTPUT";; esac
+          case "${{ matrix.part }}" in w42*28|p4*28) echo "ram=1536M" >> "$GITHUB_OUTPUT";; *) echo "ram=2048M" >> "$GITHUB_OUTPUT";; esac
       - name: Enable KVM
         continue-on-error: true
         run: |
@@ -260,7 +260,7 @@ jobs:
             if [ -f app49.apk ]; then cp app49.apk app.apk; cp apk49-ref.txt apk-ref.txt; cp app49-mapping.txt app-mapping.txt 2>/dev/null || true; echo "1.2.49 as app.apk"; else echo "app49.apk MISSING"; fi;;
           esac
           # the smoothness parts: run.sh installs app.apk first — the devRelease of 1.2.62 (the part installs both builds itself)
-          case "${{ matrix.part }}" in w42*) cp app-rel-new.apk app.apk; cp apk-rel-ref.txt apk-ref.txt; cp app-rel-new-mapping.txt app-mapping.txt 2>/dev/null || true; echo "devRelease 1.2.62 as app.apk";; esac
+          case "${{ matrix.part }}" in w42*|v4*|p4*) cp app-rel-new.apk app.apk; cp apk-rel-ref.txt apk-ref.txt; cp app-rel-new-mapping.txt app-mapping.txt 2>/dev/null || true; echo "devRelease 1.2.62 as app.apk";; esac
           case "${{ matrix.part }}" in w30h*)
             if [ -f app-dev49.apk ]; then cp app-dev49.apk app-dev.apk; cp apk-dev49-ref.txt apk-dev-ref.txt; else rm -f app-dev.apk; fi;;
           esac
@@ -374,7 +374,7 @@ jobs:
               if [ -s "$W/apks/app.apk" ] && [ -s "$W/apks/app-base.apk" ]; then python3 "$W/.github/perf-check/w35c.py" apkdelta "$W/apks/app.apk" "$W/apks/app-base.apk" 1.2.58 1.2.61 > "$V/size/apk-delta.txt" 2>&1 || true; fi
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (1.2.62 ${NEW_REF:0:8} vs 1.2.60 ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (1.2.64 ${NEW_REF:0:8} vs 1.2.63 ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -384,9 +384,9 @@ jobs:
             done
             (
               cd "$V"
-              echo "# Smoothness of 1.2.62 ${NEW_REF:0:8} (wave42/integ) against 1.2.60 (${BASE_REF:0:8}) on a weak emulator"
+              echo "# 1.2.64 ${NEW_REF:0:8} (wave44/integ) against 1.2.63 (${BASE_REF:0:8}) on a weak emulator: functional pass and performance"
               echo
-              cat "$W/.github/perf-check/w42c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w44c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
@@ -404,7 +404,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "Smoothness 1.2.62 (${NEW_REF:0:8}) vs 1.2.60 on a weak emulator (API 28 / 36, 2 cores): „Моето“, cards, catalogue, news, cold start, memory; functional pass on API 36 / 26: [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.64 (${NEW_REF:0:8}) vs 1.2.63: the living book, Sofia Sans, micro motions — functional pass (API 26 / 36) and performance (API 28 / 36): [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" "$V/size/apk-delta.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }
