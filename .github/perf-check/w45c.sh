@@ -260,7 +260,7 @@ part_g5p() {
 }
 part_w45c_all() {
   case "$W45C_PARTS" in *" $PART "*) ;; *) return 1;; esac
-  CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null)
+  CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null); CFG=g45-$PART; DENS=420  # run 1: cap() (bell_set) needs CFG under set -u
   case $PART in g5u*) part_g5u;; g5m*) part_g5m;; g5p*) part_g5p;; esac
   grep -E '^CHECK|^CATBOOK|^FLASH45|^FIRST|^COLD|^MEMGC|^WIDGET45|^CPU45|^IDLE5|^LOGIN45|^SIGNOUT45|^BELL45|^U[0-9]|^M[0-9]|^WHATS-NEW|^HARNESS|^SAFETY|^SIGNED-IN' $SUM | cut -c1-900 > $OUT/g45-summary.txt
   return 0
