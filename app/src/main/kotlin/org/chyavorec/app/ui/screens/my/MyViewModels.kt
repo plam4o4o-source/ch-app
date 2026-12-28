@@ -6,6 +6,7 @@ import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.data.local.KeptDiary
@@ -116,14 +118,17 @@ class AccountViewModel(private val c: AppContainer) : ViewModel() {
 
     /**
      * „Изход“ от потвърждението. [keepDiary] — читателят е махнал отметката „Изтрий и бележките
-     * от читателския дневник“: дневникът остава на телефона (AppContainer.signOut).
+     * от читателския дневник“: дневникът остава на телефона (AppContainer.signOut). Започнат, изходът
+     * стига докрай, дори екранът да бъде затворен веднага след натискането.
      */
     fun logout(keepDiary: Boolean = false) = viewModelScope.launch {
-        c.signOut(keepDiary)
-        c.settings.clearPersonal()
-        // Изход — значи е имало вход: „картата се издава“ няма да се покаже при следващия.
-        runCatching { c.settings.markCardIssueSeenIfReturning(signedIn = true) }
-        _loadError.value = null
+        withContext(NonCancellable) {
+            c.signOut(keepDiary)
+            c.settings.clearPersonal()
+            // Изход — значи е имало вход: „картата се издава“ няма да се покаже при следващия.
+            runCatching { c.settings.markCardIssueSeenIfReturning(signedIn = true) }
+            _loadError.value = null
+        }
     }
 
     /** Има ли в читателския дневник оценка или бележка — тогава изходът пита дали да ги изтрие. */

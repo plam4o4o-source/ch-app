@@ -51,7 +51,10 @@ interface PayloadCache {
 /** Съхранение на сесията — в Android: шифровано с ключ от Android Keystore. */
 interface SessionStore {
     suspend fun load(): AuthSession?
-    /** [persist] = false → само в паметта („не ме помни“). */
+    /**
+     * [persist] = false → само в паметта („не ме помни“). Неуспешен запис на диска не се хвърля:
+     * сесията важи в този процес, а записът се опитва пак (вж. SecureSessionStore).
+     */
     suspend fun save(session: AuthSession, persist: Boolean)
     /**
      * Дали текущата сесия е запазена трайно (т.е. при вход е избрано „запомни ме“).

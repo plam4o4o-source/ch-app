@@ -16,6 +16,8 @@ import org.chyavorec.domain.model.SelfDeclaredCard
 import org.chyavorec.domain.repository.SelfCardStore
 import org.chyavorec.domain.repository.SessionStore
 import java.io.File
+import java.io.FileOutputStream
+import java.io.IOException
 
 private val json = Json { ignoreUnknownKeys = true }
 
@@ -29,10 +31,18 @@ class SecureSessionStore(
     private val cipher: BytesCipher,
     /** Изчакването преди втория опит при временна грешка (тестовете подават 0). */
     private val retryDelayMs: Long = 300,
+    /** Най-малко толкова между опитите за запис на сесия, която още е само в паметта ([save]). */
+    private val rewriteDelayMs: Long = 30_000,
 ) : SessionStore {
     @Volatile private var memory: AuthSession? = null
     /** Последното четене е спряло на временна грешка (файлът е запазен). */
     @Volatile private var transientFailure = false
+
+    /** Записът, повторният запис и изтриването — едно наведнъж: закъснял запис не връща сесията след изход. */
+    private val writeLock = Mutex()
+    /** Сесията трябва да е на диска („запомни ме“), но записът ѝ не е успял — само в паметта е. */
+    @Volatile private var unsaved = false
+    @Volatile private var lastWriteNanos = 0L
 
     /** Едно четене наведнъж: останалите изчакват него и вземат резултата му (вж. [load]). */
     private val loadLock = Mutex()
@@ -46,7 +56,11 @@ class SecureSessionStore(
      * Последователно извикване (след приключилото) чете наново — както преди.
      */
     override suspend fun load(): AuthSession? {
-        memory?.let { return it }
+        memory?.let {
+            if (!unsaved) return it
+            rewrite()
+            return memory
+        }
         val ticket = loadsDone
         return loadLock.withLock {
             // Докато сме чакали, друго четене е приключило — неговият резултат (save/clear го опресняват).
@@ -86,28 +100,85 @@ class SecureSessionStore(
 
     override suspend fun unreadableNow(): Boolean = transientFailure && withContext(Dispatchers.IO) { file.exists() }
 
-    override suspend fun save(session: AuthSession, persist: Boolean) {
+    /**
+     * Сесията важи веднага в този процес, дори записът на диска да не успее (пълен диск, Keystore не
+     * отговаря): сървърът вече я е издал, а старият refresh токен може да е изхарчен — отказът би
+     * оставил човека без вход заради файл. Затова грешката е само в дневника, а [load] опитва
+     * записа отново ([rewrite]), докато успее.
+     *
+     * Ако процесът спре преди това: след подновяване на диска е предишната сесия на същия читател —
+     * остава, защото може още да важи (мостът може да не сменя refresh токена), а ако не важи, сървърът
+     * я отказва и екранът казва „Сесията е изтекла“. Файл, който не е със сигурност на същия читател,
+     * се изтрива — следващото пускане не бива да отвори чужд профил.
+     */
+    override suspend fun save(session: AuthSession, persist: Boolean) = writeLock.withLock {
+        val sameReader = memory?.readerId == session.readerId
         memory = session
         lastLoad = session
         transientFailure = false
+        unsaved = persist
         withContext(Dispatchers.IO) {
-            if (persist) {
-                file.parentFile?.mkdirs()
-                file.writeBytes(cipher.encrypt(json.encodeToString(AuthSession.serializer(), session).toByteArray()))
-            } else file.delete()
+            if (persist) write(session)
+            if (!persist || (unsaved && !sameReader)) file.deleteWithTemp()
         }
     }
 
-    /** Файлът съществува само ако при вход е избрано „запомни ме“. */
-    override suspend fun isPersisted(): Boolean = withContext(Dispatchers.IO) { file.exists() }
+    private fun write(session: AuthSession) {
+        lastWriteNanos = System.nanoTime()
+        runCatching { file.writeAtomically(cipher.encrypt(json.encodeToString(AuthSession.serializer(), session).toByteArray())) }
+            .logFailure("auth.session-store")
+            .onSuccess { unsaved = false }
+    }
 
-    override suspend fun clear() {
+    /** Нов опит за запис на сесията, която е само в паметта — най-много веднъж на [rewriteDelayMs]. */
+    private suspend fun rewrite() = writeLock.withLock {
+        val session = memory
+        if (unsaved && session != null && System.nanoTime() - lastWriteNanos >= rewriteDelayMs * 1_000_000) {
+            withContext(Dispatchers.IO) { write(session) }
+        }
+    }
+
+    /** При вход е избрано „запомни ме“: файлът съществува или записът му още не е успял. */
+    override suspend fun isPersisted(): Boolean = withContext(Dispatchers.IO) { unsaved || file.exists() }
+
+    override suspend fun clear() = writeLock.withLock {
         memory = null
         lastLoad = null
         transientFailure = false
-        withContext(Dispatchers.IO) { file.delete() }
+        unsaved = false
+        withContext(Dispatchers.IO) { file.deleteWithTemp() }
     }
 }
+
+/**
+ * Атомарен запис: временен файл до целевия, после преименуване — прекъснат запис (спрян процес, пълен
+ * диск) не оставя повреден файл, а предишният остава цял. Грешката се хвърля, временният файл — не остава.
+ */
+internal fun File.writeAtomically(bytes: ByteArray) {
+    parentFile?.mkdirs()
+    val tmp = tempFile()
+    try {
+        FileOutputStream(tmp).use {
+            it.write(bytes)
+            // Без това след внезапно изключване преименуваният файл може да е празен.
+            it.fd.sync()
+        }
+        if (!tmp.renameTo(this)) {
+            delete()
+            if (!tmp.renameTo(this)) throw IOException("rename failed")
+        }
+    } finally {
+        tmp.delete()
+    }
+}
+
+/** Файлът и недовършеният му запис ([writeAtomically]). */
+internal fun File.deleteWithTemp() {
+    delete()
+    tempFile().delete()
+}
+
+private fun File.tempFile() = File(parentFile, "$name.tmp")
 
 /**
  * Поредните пускания с временно нечетима сесия — малък файл до нея: броят и моментът на първото
@@ -144,9 +215,8 @@ class SecureSelfCardStore(private val file: File, private val cipher: BytesCiphe
     }
 
     override suspend fun save(card: SelfDeclaredCard) = withContext(Dispatchers.IO) {
-        file.parentFile?.mkdirs()
-        file.writeBytes(cipher.encrypt(json.encodeToString(SelfDeclaredCard.serializer(), card).toByteArray()))
+        file.writeAtomically(cipher.encrypt(json.encodeToString(SelfDeclaredCard.serializer(), card).toByteArray()))
     }
 
-    override suspend fun clear() = withContext(Dispatchers.IO) { file.delete(); Unit }
+    override suspend fun clear() = withContext(Dispatchers.IO) { file.deleteWithTemp() }
 }

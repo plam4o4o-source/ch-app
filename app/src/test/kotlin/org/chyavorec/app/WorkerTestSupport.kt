@@ -42,6 +42,13 @@ class FlakyKeystoreCipher(@Volatile var broken: Boolean = true) : BytesCipher {
     }
 }
 
+/** Чете, но не може да запише (Keystore не отговаря), докато [failing]. */
+class FailingWriteCipher(@Volatile var failing: Boolean = true) : BytesCipher {
+    private val xor = XorTestCipher()
+    override fun encrypt(plain: ByteArray) = if (failing) throw java.security.ProviderException("keystore busy") else xor.encrypt(plain)
+    override fun decrypt(data: ByteArray) = xor.decrypt(data)
+}
+
 /**
  * Сайтът и мостът (InvLib API) на един HTTPS MockWebServer — читателският вход се включва
  * само за https:// адрес, затова сървърът е с локален сертификат, на който доверява само

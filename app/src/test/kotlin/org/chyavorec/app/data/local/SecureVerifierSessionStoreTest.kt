@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
+import org.chyavorec.app.FailingWriteCipher
 import org.chyavorec.app.FlakyKeystoreCipher
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.data.members.VerifierInfo
@@ -59,5 +60,20 @@ class SecureVerifierSessionStoreTest {
         assertTrue(file.exists(), "временна грешка — без изход")
         cipher.broken = false
         assertEquals(session, SecureVerifierSessionStore(file, cipher).load())
+    }
+
+    /** Неуспешен запис: без срив; при нови ключове за същия вход старият файл остава, при нов вход — не. */
+    @Test fun failedWriteDoesNotCrash() = runBlocking<Unit> {
+        SecureVerifierSessionStore(file, XorTestCipher()).save(session)
+        val store = SecureVerifierSessionStore(file, FailingWriteCipher())
+        assertEquals(session, store.load())
+        val newKeys = session.copy(keysValidUntil = "2027-02-18T00:00:00Z")
+        store.save(newKeys)
+        assertEquals(newKeys, store.load())
+        assertEquals(session, SecureVerifierSessionStore(file, XorTestCipher()).load())
+        val another = session.copy(accessToken = "verifier-token-2")
+        store.save(another)
+        assertEquals(another, store.load())
+        assertNull(SecureVerifierSessionStore(file, XorTestCipher()).load())
     }
 }

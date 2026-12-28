@@ -1,11 +1,16 @@
 package org.chyavorec.data.repository
 
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Diagnostics
@@ -158,6 +163,11 @@ class AuthRepository(
     throttleStore: ThrottleStore? = null,
     /** Броячът на пусканията с временно нечетима сесия; `null` — без изход по брой (само в паметта). */
     private val unreadableCounter: UnreadableSessionCounter? = null,
+    /**
+     * Обхватът на процеса за анулирането на сървъра ([revokeLater]) — по-дълъг от екрана, който го е
+     * поискал; `null` — анулирането се изчаква на място (тестовете).
+     */
+    private val revokeScope: CoroutineScope? = null,
 ) {
     private val _state = MutableStateFlow<AuthState>(AuthState.Unknown)
     val state: StateFlow<AuthState> = _state.asStateFlow()
@@ -323,7 +333,8 @@ class AuthRepository(
             is Outcome.Success -> {
                 throttle.onSuccess()
                 throttle.persist()
-                val replaced = storeLock.withLock {
+                // Сървърът вече е отворил сесията: записът ѝ не се прекъсва по средата, ако екранът се затвори.
+                val replaced = withContext(NonCancellable) { storeLock.withLock {
                     // Сесията, която се презаписва; временно нечетимата — още един опит точно преди
                     // записа: прочетена, тя се анулира на сървъра (иначе остава валидна до изтичане).
                     val old = runCatching { store.load() }.logFailure("auth.login").getOrNull()
@@ -340,9 +351,9 @@ class AuthRepository(
                     _sessionExpired.value = false
                     _state.value = AuthState.SignedIn(r.value.readerId)
                     old?.takeIf { it.accessToken != r.value.accessToken }
-                }
-                // Извън заключването (мрежата може да е бавна); неуспехът не спира входа.
-                replaced?.let { revoke(it) }
+                } }
+                // Извън заключването (мрежата може да е бавна); нито чакането, нито неуспехът спират входа.
+                replaced?.let { revokeLater(it) }
                 Outcome.Success(Unit)
             }
             is Outcome.Failure -> {
@@ -401,7 +412,8 @@ class AuthRepository(
             is Outcome.Success -> {
                 // Сървърът може да не върне нов refresh токен — тогава старият остава.
                 val renewed = r.value.copy(refreshToken = r.value.refreshToken ?: session.refreshToken)
-                val saved = storeLock.withLock {
+                // Старият refresh токен може вече да е изхарчен — новият се записва, дори заявителят да се е отказал.
+                val saved = withContext(NonCancellable) { storeLock.withLock {
                     if (store.load()?.accessToken != session.accessToken) {
                         false
                     } else {
@@ -409,7 +421,7 @@ class AuthRepository(
                         store.save(renewed, persist = store.isPersisted())
                         true
                     }
-                }
+                } }
                 if (saved) Outcome.Success(renewed) else Outcome.Failure(AppError.Unauthorized)
             }
             is Outcome.Failure -> {
@@ -420,26 +432,43 @@ class AuthRepository(
         }
 
     /**
-     * Изход с анулиране на сесията на сървъра. Временно нечетима сесия ([AuthState.Unavailable])
-     * не може да се анулира — заявката иска токена ѝ, а той е в нечетимия файл; файлът се изтрива,
-     * а refresh токенът изтича сам (срокът е на сървъра).
+     * Изход: първо локалното изчистване — без мрежа, веднага, и докрай, дори извикалият да е отменен
+     * (затворен екран); после анулиране на сесията на сървъра, без да се чака ([revokeLater]). Нов вход
+     * междувременно е безопасен: анулира се само взетата тук сесия, а [store] вече не се пипа. Спре ли
+     * процесът преди анулирането, refresh токенът изтича сам (срокът е на сървъра). Временно нечетима
+     * сесия ([AuthState.Unavailable]) не може да се анулира — заявката иска токена ѝ, а той е в
+     * нечетимия файл; файлът се изтрива и токенът пак изтича сам.
      */
-    suspend fun logout() {
-        store.load()?.let { revoke(it) }
-        signOutLocally()
+    suspend fun logout() = withContext(NonCancellable) {
+        val session = storeLock.withLock {
+            val current = runCatching { store.load() }.logFailure("auth.logout").getOrNull()
+            clearLocked()
+            current
+        }
+        if (session != null) revokeLater(session)
+    }
+
+    /** [revoke] в [revokeScope] — не бави екрана (до минута и половина при слаба мрежа) и не спира с него. */
+    private suspend fun revokeLater(session: AuthSession) {
+        val scope = revokeScope
+        if (scope == null) revoke(session) else scope.launch { revoke(session) }
     }
 
     /**
      * Анулира [session] на сървъра (`/v1/auth/logout` с Bearer токена ѝ). Изтекъл токен не се
      * приема — тогава първо подновяване (без запис), за да се анулира и новият refresh токен.
-     * Грешките — само в дневника.
+     * Грешките — само в дневника; отмяната не е грешка и продължава нагоре.
      */
     private suspend fun revoke(session: AuthSession) {
-        runCatching {
+        try {
             val live = if (session.expiresAtMillis > clock.now().toEpochMilli()) session
             else (service.refresh(session) as? Outcome.Success)?.value ?: return
             service.logout(live)
-        }.logFailure("auth.logout")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Diagnostics.record("auth.logout", e)
+        }
     }
 
     /**
@@ -458,8 +487,11 @@ class AuthRepository(
         }
     }
 
-    /** Извиква се САМО под [storeLock]. [expired] — сесията е прекратена не от читателя ([sessionExpired]). */
-    private suspend fun clearLocked(expired: Boolean = false) {
+    /**
+     * Извиква се САМО под [storeLock]. [expired] — сесията е прекратена не от читателя ([sessionExpired]).
+     * Започнато, стига докрай и при отменен извикал — иначе сесията я няма, а състоянието остава „влязъл“.
+     */
+    private suspend fun clearLocked(expired: Boolean = false) = withContext(NonCancellable) {
         _sessionExpired.value = expired
         store.clear()
         resetUnreadableLaunches()
