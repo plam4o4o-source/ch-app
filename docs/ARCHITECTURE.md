@@ -181,6 +181,7 @@ UI показва `SyncBanner` („Няма интернет връзка. По�
 | Токени, ръчна карта и читателски кеш — AES-256-GCM с ключ от Android Keystore | `KeystoreCipher`, `SecureSessionStore`, `FilePayloadCache(cipher)` |
 | Паролата никога не се пази; `CharArray` се зачиства след заявката | `LoginViewModel`, `RemoteInvLibClient.login` |
 | „Не ме помни“ → сесия само в паметта | `SecureSessionStore.save(persist = false)` |
+| „Изход“ — първо изчистване на телефона (и без връзка, и при затворен екран), после анулиране на моста във фона | `AuthRepository.logout` |
 | Изтичане на токена → refresh; отказ → изход и изтриване на личния кеш | `AuthRepository.validSession` |
 | Защита от налучкване (5 опита → 60 s, удвояване); оцелява при рестарт, не се нулира при изход | `LoginThrottle`, `DataStoreThrottleStore` |
 | „Наш ли е адресът“ — точен хост на разчетения адрес, само `https`; чуждото — във външния браузър | `TrustedLinks` (`DeepLinks.forUrl`, `SitePageScreen`, `fetchPage`, `ScanCodes`) |

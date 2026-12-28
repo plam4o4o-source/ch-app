@@ -1,11 +1,13 @@
 package org.chyavorec.app.data
 
 import kotlinx.coroutines.test.runTest
+import org.chyavorec.app.FailingWriteCipher
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.app.data.local.FilePayloadCache
 import org.chyavorec.app.data.local.FileUnreadableSessionCounter
 import org.chyavorec.app.data.local.SecureSelfCardStore
 import org.chyavorec.app.data.local.SecureSessionStore
+import org.chyavorec.app.data.security.KeyLostException
 import org.chyavorec.app.data.security.KeystoreBytesCipher
 import org.chyavorec.app.data.security.KeystoreCipher
 import org.chyavorec.app.data.security.isUnreadableForever
@@ -72,12 +74,17 @@ class SecureStorageTest {
         assertNull(store.load())
     }
 
-    /** Само грешка, след която файлът никога няма да се прочете, изтрива сесията (изход). */
+    /**
+     * Само грешка, след която файлът никога няма да се прочете, изтрива сесията (изход).
+     * UnrecoverableKeyException НЕ е такава: от Android 12 системата я хвърля и за заета или
+     * рестартираща се услуга на Keystore (вж. [isUnreadableForever]).
+     */
     @Test fun onlyPermanentDecryptErrorsDeleteTheSession() = runTest {
         val s = AuthSession("token-123", "refresh", 99, "R1")
         for ((error, deleted) in listOf<Pair<Exception, Boolean>>(
             javax.crypto.AEADBadTagException("tag") to true,
-            java.security.UnrecoverableKeyException("key") to true,
+            KeyLostException() to true,
+            java.security.UnrecoverableKeyException("Failed to obtain information about key") to false,
             IllegalArgumentException("corrupt") to true,
             kotlinx.serialization.SerializationException("json") to true,
             java.security.ProviderException("keystore busy") to false,
@@ -135,6 +142,97 @@ class SecureStorageTest {
         assertNull(store.load())
         assertFalse(file.exists())
         assertFalse(store.unreadableNow())
+    }
+
+    private fun session(access: String, reader: String = "R1") = AuthSession(access, "refresh-$access", 99, reader)
+
+    /** Вход при неработещ Keystore: без срив, влязъл в този процес; записът се наваксва при следващо четене. */
+    @Test fun failedWriteKeepsTheSessionInMemoryAndIsRetried() = runTest {
+        val file = File(tmp.root, "secure/session.bin")
+        val cipher = FailingWriteCipher()
+        val store = SecureSessionStore(file, cipher, retryDelayMs = 0, rewriteDelayMs = 0)
+        val s = session("a")
+        store.save(s, persist = true)
+        assertEquals(s, store.load())
+        assertFalse(file.exists())
+        assertTrue(store.isPersisted(), "изборът „запомни ме“ не се губи при следващото подновяване")
+        cipher.failing = false
+        assertEquals(s, store.load())
+        assertEquals(s, SecureSessionStore(file, XorTestCipher()).load(), "следващото пускане е със сесията")
+    }
+
+    /** Подновяване с неуспешен запис: на диска остава цялата предишна сесия; после — новата. */
+    @Test fun failedRefreshWriteNeverLeavesABrokenFile() = runTest {
+        val file = File(tmp.root, "secure/session.bin")
+        val cipher = FailingWriteCipher(failing = false)
+        val store = SecureSessionStore(file, cipher, retryDelayMs = 0, rewriteDelayMs = 0)
+        store.save(session("a"), persist = true)
+        cipher.failing = true
+        store.save(session("b"), persist = store.isPersisted())
+        assertEquals(session("b"), store.load())
+        assertEquals(session("a"), SecureSessionStore(file, XorTestCipher()).load())
+        cipher.failing = false
+        store.load()
+        assertEquals(session("b"), SecureSessionStore(file, XorTestCipher()).load())
+    }
+
+    /** Докато не е време за нов опит, четенето не удря Keystore; изходът отменя чакащия запис. */
+    @Test fun retryIsThrottledAndSignOutCancelsIt() = runTest {
+        val file = File(tmp.root, "secure/session.bin")
+        val cipher = FailingWriteCipher()
+        val throttled = SecureSessionStore(file, cipher, retryDelayMs = 0)
+        throttled.save(session("a"), persist = true)
+        cipher.failing = false
+        assertEquals(session("a"), throttled.load())
+        assertFalse(file.exists(), "до следващия опит има още време")
+        throttled.clear()
+        assertNull(throttled.load())
+        assertFalse(throttled.isPersisted())
+        assertFalse(file.exists())
+    }
+
+    /** Вход на друг читател, чийто запис не успява — старата (чужда) сесия не се връща при следващото пускане. */
+    @Test fun failedLoginWriteDropsAnotherReadersFile() = runTest {
+        val file = File(tmp.root, "secure/session.bin")
+        SecureSessionStore(file, XorTestCipher()).save(session("a", "R1"), persist = true)
+        val store = SecureSessionStore(file, FailingWriteCipher(), retryDelayMs = 0)
+        assertEquals("R1", store.load()?.readerId)
+        store.save(session("b", "R2"), persist = true)
+        assertEquals("R2", store.load()?.readerId)
+        assertNull(SecureSessionStore(file, XorTestCipher()).load())
+    }
+
+    /** Пълен диск: временният файл не може да се запише — предишният остава цял, без следа от опита. */
+    @Test fun diskErrorDuringTheWriteKeepsThePreviousFile() = runTest {
+        val file = File(tmp.root, "secure/session.bin")
+        val store = SecureSessionStore(file, XorTestCipher(), retryDelayMs = 0, rewriteDelayMs = 0)
+        store.save(session("a"), persist = true)
+        // Непразна папка на мястото на временния файл — записът в него се проваля с IOException.
+        val blocker = File(file.parentFile, "session.bin.tmp").apply { mkdirs() }
+        val child = File(blocker, "x").apply { writeText("x") }
+        store.save(session("b"), persist = true)
+        assertEquals(session("b"), store.load())
+        assertEquals(session("a"), SecureSessionStore(file, XorTestCipher()).load())
+        child.delete()
+        blocker.delete()
+        store.load()
+        assertEquals(session("b"), SecureSessionStore(file, XorTestCipher()).load())
+        assertEquals(listOf("session.bin"), file.parentFile!!.list()!!.toList())
+    }
+
+    /** Прекъснат запис (спрян процес) оставя само половин временен файл — сесията се чете, следващият запис го замества. */
+    @Test fun partialTempFileIsIgnored() = runTest {
+        val file = File(tmp.root, "secure/session.bin")
+        SecureSessionStore(file, XorTestCipher()).save(session("a"), persist = true)
+        val temp = File(file.parentFile, "session.bin.tmp").apply { writeBytes(file.readBytes().copyOf(7)) }
+        val store = SecureSessionStore(file, XorTestCipher())
+        assertEquals(session("a"), store.load())
+        store.save(session("b"), persist = true)
+        assertFalse(temp.exists())
+        assertEquals(session("b"), SecureSessionStore(file, XorTestCipher()).load())
+        temp.writeBytes(byteArrayOf(1))
+        store.clear()
+        assertFalse(temp.exists() || file.exists())
     }
 
     @Test fun unreadableSessionCounterPersists() = runTest {

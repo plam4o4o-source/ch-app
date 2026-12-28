@@ -1,5 +1,6 @@
 package org.chyavorec.data
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -32,6 +33,7 @@ import org.chyavorec.domain.service.ReaderService
 import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNull
@@ -391,6 +393,123 @@ class AuthRepositoryTest {
         AuthRepository(denied, store, clock, InMemoryPayloadCache()).logout()
         assertTrue(denied.revoked.isEmpty())
         assertNull(store.s)
+    }
+
+    /** Анулирането на сървъра ([logout]) и подновяването ([refresh]) висят, докато тестът не отвори [gate]. */
+    private inner class SlowServer(private val base: FakeAuth = FakeAuth()) : AuthenticationService by base {
+        val gate = CompletableDeferred<Unit>()
+        val revoked get() = base.revoked
+        override suspend fun login(cardNumber: String, password: CharArray) =
+            Outcome.Success(AuthSession("new-a", "new-r", clock.now().toEpochMilli() + 3_600_000, "R2"))
+        override suspend fun refresh(session: AuthSession): Outcome<AuthSession> { gate.await(); return base.refresh(session) }
+        override suspend fun logout(session: AuthSession): Outcome<Unit> { gate.await(); return base.logout(session) }
+    }
+
+    private fun saved(expiresIn: Long = 3_600_000) =
+        MemStore().apply { s = AuthSession("a", "r", clock.now().toEpochMilli() + expiresIn, "R1"); persisted = true }
+
+    /** Бавен мост: изходът на телефона е веднага, анулирането минава по-късно — и след затворен екран. */
+    @Test fun logoutDoesNotWaitForTheServerAndRevokeOutlivesTheScreen() = runTest {
+        val store = saved(); val server = SlowServer(); val cache = InMemoryPayloadCache()
+        val repo = AuthRepository(server, store, clock, cache, revokeScope = backgroundScope)
+        repo.restore()
+        cache.write("k", "v")
+        val screen = launch { repo.logout() }
+        runCurrent()
+        assertTrue(screen.isCompleted, "изходът не чака моста")
+        assertEquals(AuthState.SignedOut, repo.state.value)
+        assertNull(store.s)
+        assertNull(cache.read("k"))
+        assertTrue(server.revoked.isEmpty())
+        screen.cancel()
+        server.gate.complete(Unit)
+        runCurrent()
+        assertEquals(listOf("a"), server.revoked.map { it.accessToken })
+    }
+
+    /** Екранът е затворен по средата на изчистването — то стига докрай, а мостът пак научава. */
+    @Test fun cancelledLogoutStillSignsOut() = runTest {
+        val inner = saved()
+        val clearing = CompletableDeferred<Unit>()
+        val store = object : SessionStore by inner {
+            override suspend fun clear() { clearing.await(); inner.clear() }
+        }
+        val auth = FakeAuth(); val cache = InMemoryPayloadCache()
+        val repo = AuthRepository(auth, store, clock, cache, revokeScope = backgroundScope)
+        repo.restore()
+        cache.write("k", "v")
+        val screen = launch { repo.logout() }
+        runCurrent()
+        screen.cancel()
+        clearing.complete(Unit)
+        screen.join()
+        runCurrent()
+        assertNull(inner.s)
+        assertNull(cache.read("k"))
+        assertEquals(AuthState.SignedOut, repo.state.value)
+        assertEquals(listOf("a"), auth.revoked.map { it.accessToken })
+    }
+
+    @Test fun offlineLogoutSignsOutLocally() = runTest {
+        for (expiresIn in listOf(3_600_000L, -1_000L)) {
+            val store = saved(expiresIn)
+            val offline = object : AuthenticationService by FakeAuth() {
+                override suspend fun refresh(session: AuthSession) = Outcome.Failure(AppError.Network)
+                override suspend fun logout(session: AuthSession): Outcome<Unit> = throw java.io.IOException("offline")
+            }
+            val repo = AuthRepository(offline, store, clock, InMemoryPayloadCache(), revokeScope = backgroundScope)
+            repo.restore()
+            repo.logout()
+            runCurrent()
+            assertNull(store.s)
+            assertEquals(AuthState.SignedOut, repo.state.value)
+            assertFalse(repo.sessionExpired.value)
+        }
+    }
+
+    /** Закъснялото анулиране (и подновяването за него) засяга само старата сесия, не новия вход. */
+    @Test fun lateRevokeDoesNotTouchTheNextLogin() = runTest {
+        val store = saved(expiresIn = -1_000); val server = SlowServer(); val cache = InMemoryPayloadCache()
+        val repo = AuthRepository(server, store, clock, cache, revokeScope = backgroundScope)
+        repo.restore()
+        repo.logout()
+        assertIs<Outcome.Success<Unit>>(repo.login("456", "x".toCharArray(), remember = true))
+        cache.write("k", "v")
+        server.gate.complete(Unit)
+        runCurrent()
+        assertEquals(listOf("a2"), server.revoked.map { it.accessToken }, "анулирана е само старата (подновена) сесия")
+        assertEquals("new-a", store.s?.accessToken, "подновеният за анулиране токен не се записва")
+        assertEquals("v", cache.read("k")?.text)
+        assertEquals(AuthState.SignedIn("R2"), repo.state.value)
+        assertEquals("new-a", (repo.validSession() as Outcome.Success).value.accessToken)
+    }
+
+    /** Отмяната не е „грешка на моста“ — не се поглъща. */
+    @Test fun cancellationOfTheRevokeIsNotSwallowed() = runTest {
+        val cancelled = object : AuthenticationService by FakeAuth() {
+            override suspend fun logout(session: AuthSession): Outcome<Unit> = throw CancellationException("stop")
+        }
+        val store = saved()
+        val repo = AuthRepository(cancelled, store, clock, InMemoryPayloadCache())
+        assertFailsWith<CancellationException> { repo.logout() }
+        assertNull(store.s)
+        assertEquals(AuthState.SignedOut, repo.state.value)
+    }
+
+    /** Старият refresh токен е изхарчен: заявителят се е отказал, но новият се записва. */
+    @Test fun renewedTokenIsStoredEvenIfTheRequestIsCancelled() = runTest {
+        val inner = saved(expiresIn = 30_000)
+        val writing = CompletableDeferred<Unit>()
+        val store = object : SessionStore by inner {
+            override suspend fun save(session: AuthSession, persist: Boolean) { writing.await(); inner.save(session, persist) }
+        }
+        val repo = AuthRepository(FakeAuth(), store, clock, InMemoryPayloadCache())
+        val request = launch { repo.validSession() }
+        runCurrent()
+        request.cancel()
+        writing.complete(Unit)
+        request.join()
+        assertEquals("a2", inner.s?.accessToken)
     }
 
     @Test fun bruteForceIsThrottled() = runTest {

@@ -35,26 +35,22 @@ class SecureMemberSessionStore(private val file: File, private val cipher: Bytes
         }
     }
 
+    /**
+     * Неуспешен запис (Keystore не отговаря, пълен диск) не проваля входа: сесията важи до края на
+     * процеса, а старият файл (може да е на друг човек) се изтрива — после се влиза отново.
+     */
     override suspend fun save(session: MemberSession) {
         memory = session
         withContext(Dispatchers.IO) {
-            file.parentFile?.mkdirs()
             // Атомарно: прекъснат запис не оставя повреден файл (и изход от картата при следващото пускане).
-            val tmp = File(file.parentFile, file.name + ".tmp")
-            tmp.writeBytes(cipher.encrypt(json.encodeToString(MemberSession.serializer(), session).toByteArray(Charsets.UTF_8)))
-            if (!tmp.renameTo(file)) {
-                file.delete()
-                tmp.renameTo(file)
-            }
+            runCatching { file.writeAtomically(cipher.encrypt(json.encodeToString(MemberSession.serializer(), session).toByteArray(Charsets.UTF_8))) }
+                .logFailure("members.session-store")
+                .onFailure { file.deleteWithTemp() }
         }
     }
 
     override suspend fun clear() {
         memory = null
-        withContext(Dispatchers.IO) {
-            file.delete()
-            File(file.parentFile, file.name + ".tmp").delete()
-            Unit
-        }
+        withContext(Dispatchers.IO) { file.deleteWithTemp() }
     }
 }

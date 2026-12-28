@@ -36,26 +36,24 @@ class SecureVerifierSessionStore(private val file: File, private val cipher: Byt
         }
     }
 
+    /**
+     * Неуспешен запис (Keystore не отговаря, пълен диск) не проваля входа: сесията важи до края на
+     * процеса, а старият файл (може да е на друг човек) се изтрива — после се влиза отново. При нови
+     * ключове за същия вход старият файл остава: токенът в него е верен.
+     */
     override suspend fun save(session: VerifierSession) {
+        val sameLogin = memory?.accessToken == session.accessToken
         memory = session
         withContext(Dispatchers.IO) {
-            file.parentFile?.mkdirs()
             // Атомарно: прекъснат запис не оставя повреден файл.
-            val tmp = File(file.parentFile, file.name + ".tmp")
-            tmp.writeBytes(cipher.encrypt(json.encodeToString(VerifierSession.serializer(), session).toByteArray(Charsets.UTF_8)))
-            if (!tmp.renameTo(file)) {
-                file.delete()
-                tmp.renameTo(file)
-            }
+            runCatching { file.writeAtomically(cipher.encrypt(json.encodeToString(VerifierSession.serializer(), session).toByteArray(Charsets.UTF_8))) }
+                .onFailure { e -> Diagnostics.note("members.verifier-store", e.javaClass.name) }
+                .onFailure { if (!sameLogin) file.deleteWithTemp() }
         }
     }
 
     override suspend fun clear() {
         memory = null
-        withContext(Dispatchers.IO) {
-            file.delete()
-            File(file.parentFile, file.name + ".tmp").delete()
-            Unit
-        }
+        withContext(Dispatchers.IO) { file.deleteWithTemp() }
     }
 }

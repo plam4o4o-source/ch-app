@@ -323,6 +323,8 @@ class AppContainer(
             // Защитата от налучкване на ПИН-а оцелява при рестарт (не се нулира при изход).
             throttleStore = DataStoreThrottleStore(context),
             unreadableCounter = FileUnreadableSessionCounter(File(context.noBackupFilesDir, "secure/session.unreadable")),
+            // Анулирането на сесията на моста след „Изход“ не чака екрана и не спира с него.
+            revokeScope = appScope,
         ).also(::onAuthCreated)
     }
     /** „Моята читателска година“, изчислена в „Моето“ — историята се отваря от нея веднага; при смяна на читателя се забравя. */
@@ -586,6 +588,7 @@ class AppContainer(
     /**
      * Ръчният „Изход“ от „Моето“. [keepDiary] — читателят е махнал отметката „Изтрий и бележките
      * от читателския дневник“: дневникът остава за следващ вход на същия читател ([KeptDiary]).
+     * Не чака мрежата: мостът научава за изхода във фона ([AuthRepository.logout]).
      */
     suspend fun signOut(keepDiary: Boolean) {
         keepDiaryOnSignOut.set(keepDiary)

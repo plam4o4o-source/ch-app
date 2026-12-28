@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
+import org.chyavorec.app.FailingWriteCipher
 import org.chyavorec.app.FlakyKeystoreCipher
 import org.chyavorec.app.XorTestCipher
 import org.chyavorec.data.members.MemberSession
@@ -51,5 +52,14 @@ class SecureMemberSessionStoreTest {
         assertTrue(file.exists(), "временна грешка — без изход")
         cipher.broken = false
         assertEquals(session, SecureMemberSessionStore(file, cipher).load())
+    }
+
+    /** Вход при неуспешен запис: без срив, картата е до края на процеса; старата сесия не се връща. */
+    @Test fun failedWriteDoesNotCrashTheLogin() = runBlocking<Unit> {
+        SecureMemberSessionStore(file, XorTestCipher()).save(session.copy(accessToken = "old", memberNumber = "8"))
+        val store = SecureMemberSessionStore(file, FailingWriteCipher())
+        store.save(session)
+        assertEquals(session, store.load())
+        assertNull(SecureMemberSessionStore(file, XorTestCipher()).load())
     }
 }
