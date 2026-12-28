@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4517', '6277', '6463', '6881', '7070', '8254', '8408', '10801', '11328']): 874 in 120 groups
+     192  W/Codec2Client: query -- param skipped: index = #.
+     137  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      60  W/HWUI: Image decoding logging dropped!
+      48  E/MediaCodec: Media Quality Service not found.
+      48  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      48  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       9  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       9  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       9  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       9  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       9  W/HWUI: Unknown dataspace #
+       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       9  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       6  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ks#@#fa#
+       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       4  W/BasicSecureTextField: 	at nr#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at y#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at ky#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at mi#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at ly#.M#(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at ly#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at i#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at bi#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at p#.h(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at xx#.h(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at da#.h(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at jh.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at y#.h(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at d#.h(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at ah.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at hh.h(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at b#.b(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at b#.o(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at b#.k(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)

@@ -1,0 +1,25 @@
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+SIGNED-IN new: demo reader yes, demo member yes — both confirmed
+FLASH45 r1-today-to-reading [new]: 2 frames; frames 2; flattest t=12 ms busy 30.4%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-profile [new]: 2 frames; frames 2; flattest t=1576 ms busy 27.6%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-today [new]: 3 frames; frames 3; flattest t=1110 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-today-to-profile [new]: 3 frames; frames 3; flattest t=14 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-reading [new]: 3 frames; frames 3; flattest t=1471 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-today [new]: 3 frames; frames 3; flattest t=15 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-reading [new]: 3 frames; frames 3; flattest t=12 ms busy 15.2%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-profile [new]: 3 frames; frames 3; flattest t=1484 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-today [new]: 3 frames; frames 3; flattest t=1591 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-profile [new]: 3 frames; frames 3; flattest t=1144 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-reading [new]: 2 frames; frames 2; flattest t=1068 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-today [new]: 3 frames; frames 3; flattest t=14 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+M2 Днес before: []
+M2 loans after the renewal: [text="Заявено удължаване · чака библиотеката" ]
+M2 Днес after Back (same visit): [] — on „Днес“: selected
+CHECK 4 renew → Днес: CHECK SCREENS (the renewed state not found in both dumps)
+M2 Днес after a fresh visit: []
+CHECK 4 „Удължи всички“: NOT RUN — no button (all renewed already?): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 19.11.2026" tex
+M3 slide texts: open [text="Моята читателска година" text="2026" text="Сподели" ]; 2.5 s after anims 0 [text="Моята читателска година" text="2026" text="Сподели" ]; 6.5 s after [text="Моята читателска година" text="2026" text="Сподели" ]; last slide [text="Моята читателска година" text="2026" text="Сподели" ]
+CHECK 5 year with animations off: FAIL — jumped to the last slide
+CHECK 5 „Моето“ after animations back on: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+CHECK 5 living book after animations back on: 0.4 s → 3 s the middle changed by 103.9 (> 5 = it plays)
+CHECK g5m crashes: FATAL(any process)=0 of the app=0 ANR=0

@@ -1,0 +1,37 @@
+FIRST new: TotalTime ms [ 1505 1058 1148 ]; median 1148
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+SIGNED-IN new: demo reader yes, demo member yes — both confirmed
+COLD new: TotalTime ms [ 841 947 957 1003 823 ]; median 947
+MEMGC new-gc1 [new pid 9658]: Java heap 12308 KB, native 39584 KB, total PSS 103886 KB (after GC + trim)
+MEMGC new-gc2 [new pid 9658]: Java heap 12296 KB, native 38364 KB, total PSS 102981 KB (after GC + trim)
+MEMGC new-gc3 [new pid 9658]: Java heap 13572 KB, native 39104 KB, total PSS 105029 KB (after GC + trim)
+WIDGET45 new placed: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [56 105 822 402]; texts: Читателска карта. Срокът изтече на 26 декември · преди 3 дни. Отваря баркода.|Баркод|изтекъл|Членска карта на читалището. Отваря QR кода.|QR код|; error text: 
+SIGNOUT45 w-new dialog: [text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" ]
+CHECK 6 widget after the in-app sign-out [new]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [56 105 822 402]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+CHECK 6 widget after signing in again [new]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [56 105 822 402]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+IDLE5 nachalo-new: 72 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → REDRAWS — 72 frames while idle
+CPU45 nachalo [new]: 820 ms CPU in 10 s idle (82 ticks)
+IDLE5 katalog-new: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 katalog [new]: 20 ms CPU in 10 s idle (2 ticks)
+IDLE5 moeto-new: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 moeto [new]: 10 ms CPU in 10 s idle (1 ticks)
+CHECK g5p new crashes: FATAL(any process)=0 of the app=0 ANR=0
+FIRST base: TotalTime ms [ 737 883 1171 ]; median 883
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+HARNESS: the demo member is NOT signed in for base (wallet: none (no switch))
+SIGNED-IN base: demo reader yes, demo member yes — both confirmed
+COLD base: TotalTime ms [ 880 873 932 1023 916 ]; median 916
+MEMGC base-gc1 [base pid 19611]: Java heap 13692 KB, native 42012 KB, total PSS 104014 KB (after GC + trim)
+MEMGC base-gc2 [base pid 19611]: Java heap 14028 KB, native 39760 KB, total PSS 102226 KB (after GC + trim)
+MEMGC base-gc3 [base pid 19611]: Java heap 13836 KB, native 38772 KB, total PSS 101137 KB (after GC + trim)
+WIDGET45 base placed: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [56 105 822 402]; texts: Читателска карта. Срокът изтече на 26 декември · преди 3 дни. Отваря баркода.|Баркод|изтекъл|Членска карта на читалището. Отваря QR кода.|QR код|; error text: 
+SIGNOUT45 w-base dialog: [text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" ]
+CHECK 6 widget after the in-app sign-out [base]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [56 105 822 402]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+CHECK 6 widget after signing in again [base]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [56 105 822 402]; texts: Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+IDLE5 nachalo-base: 74 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → REDRAWS — 74 frames while idle
+CPU45 nachalo [base]: 1230 ms CPU in 10 s idle (123 ticks)
+IDLE5 katalog-base: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 katalog [base]: 0 ms CPU in 10 s idle (0 ticks)
+IDLE5 moeto-base: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 moeto [base]: 10 ms CPU in 10 s idle (1 ticks)
+CHECK g5p base crashes: FATAL(any process)=0 of the app=0 ANR=0

@@ -1,0 +1,30 @@
+app pids seen: ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12082', '12554']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=41 total=180
+   12-28 22:31:35.046  7269  7269 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-28 22:31:57.130  7444  7444 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-28 22:32:47.681  7774  7774 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-28 22:33:09.843  7927  7927 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-28 22:35:54.946  9184  9184 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-28 22:29:31.716  5198  5198 I PERFCHECK: w30c
+   12-28 22:29:35.587  5272  5272 I PERFCHECK: section: M0. 1.2.65 alone: install, demo reader + member
+   12-28 22:30:02.678  6489  6489 I PERFCHECK: section: W. First launch and warm-up
+   12-28 22:31:32.874  1634  3308 I ActivityManager: Killing 6048:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:31:54.943  1634  2504 I ActivityManager: Killing 7269:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:32:45.554  1634  4339 I ActivityManager: Killing 7444:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:33:07.570  1634  4845 I ActivityManager: Killing 7774:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:35:30.495  1634  3563 I ActivityManager: Killing 7927:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:35:52.736  1634  2342 I ActivityManager: Killing 9067:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:36:15.711  9337  9337 I PERFCHECK: section: M1. Днес / Четене / Профил: screenshots right after each tap an empty content area = a flash
+   12-28 22:37:18.211 10194 10194 I PERFCHECK: section: M2. Renew one book in „Моите книги“ demo, back: „Днес“ shows the same; then „Удължи всички“
+   12-28 22:40:12.075 11573 11573 I PERFCHECK: section: M3. The year story: system animations switched off by adb while it is open — no jump to the last slide
+   12-28 22:41:14.020  1634  4045 I ActivityManager: Killing 9184:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:42:14.077  1634  4357 I ActivityManager: Killing 12082:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 22:42:14.147 12520 12520 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-28 22:42:18.245 12546 12546 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

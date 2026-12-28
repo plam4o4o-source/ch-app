@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4014', '4608', '5015', '5372', '7196', '7394', '7737', '7956', '8189', '8356', '8559', '8643', '8725', '8808', '8893', '11764', '11885', '13243', '13402', '13549', '13744', '14590', '14777', '15686', '16099', '16334', '16480', '16694', '17026', '17213', '17409', '17490', '17567', '17648', '17726', '20485', '20607']): 2932 in 188 groups
+     672  W/Codec2Client: query -- param skipped: index = #.
+     485  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     207  W/HWUI: Image decoding logging dropped!
+     168  E/MediaCodec: Media Quality Service not found.
+     168  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     168  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      37  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      37  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      37  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      37  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      37  W/HWUI: Unknown dataspace #
+      37  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      37  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      27  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+      17  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      17  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      16  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      16  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      16  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       8  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       8  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       8  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       8  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       8  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)

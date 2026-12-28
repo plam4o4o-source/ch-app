@@ -1,0 +1,151 @@
+part g5p_36x; APK: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+base APK:  size  bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532292 kB; emulation EGL
+## P — new (1.2.65) alone: first start ×3, cold start ×5, memory, the widget, idle
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST new: TotalTime ms [ 6972 7783 5702 ]; median 6972
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 7908 ms
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+MEMBER42 new: wallet switch library
+MEMBER new: two-card wallet (library)
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+SIGNED-IN new: demo reader yes, demo member yes — both confirmed
+COLD new: TotalTime ms [ 4222 4120 5122 4748 5756 ]; median 4748
+PROCESS new: pid 8893 → 8893 (the same process)
+MEMGC new-gc1 [new pid 8893]: Java heap 5404 KB, native 23148 KB, total PSS 76913 KB (after GC + trim)
+MEMGC new-gc2 [new pid 8893]: Java heap 8388 KB, native 27280 KB, total PSS 88964 KB (after GC + trim)
+MEMGC new-gc3 [new pid 8893]: Java heap 9692 KB, native 28496 KB, total PSS 91421 KB (after GC + trim)
+## P-W new: the „Моята карта“ widget: placed; after a cold start (the deferred start work) a sign-out / sign-in in the app reaches it
+WIDGET Settings row: [text="Добави „Моята карта“" ]
+PIN mycard dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets (dev)" text="Touch &amp; hold the widget to move it around the home screen" content-desc="My card widget, 4 wide by 1 high Your nearest due date and your barcode or QR code — one tap away" content-desc="My card" content-desc="Читателска карта. Връщане до 15 октомври · оста
+WIDGET bound: 1 (ids id=2 ); options 
+WIDGET found on home page 2 (resource namespace org.chyavorec.app.dev)
+WIDGET45 new placed: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 26 декември · преди 3 дни. Отваря баркода.|Баркод|Просрочено · 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+SIGNOUT45 w-new dialog: [text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" ]
+CHECK 6 widget after the in-app sign-out [new]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+LOGIN w-new: no 'Вход' on Моето: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Докосни за QR кода" text="Вносът за 2026 е платен" text="Искам да прочета" text="Известия" t
+CHECK 6 widget after signing in again [new]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+## P-I new: idle (frames and CPU) on Начало, Каталог, Моето
+IDLE5 nachalo-new: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 nachalo [new]: 0 ms CPU in 10 s idle (0 ticks)
+IDLE5 katalog-new: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 katalog [new]: 10 ms CPU in 10 s idle (1 ticks)
+IDLE5 moeto-new: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 moeto [new]: 20 ms CPU in 10 s idle (2 ticks)
+CHECK g5p new crashes: FATAL(any process)=0 of the app=0 ANR=0
+## P — base (1.2.64) alone: first start ×3, cold start ×5, memory, the widget, idle
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST base: TotalTime ms [ 4314 3922 4593 ]; median 4314
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 4122 ms
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+## M-g5p_36x-base. Member sign-in in the DEMO build (dummy 1 / 000000 answered by TestMemberDemo inside the app)
+HINT g5p_36x-base: no hint for the other card at the end of the hub
+MEMBER-IN g5p_36x-base: no way to the member sign-in found: text="просрочена" text="Демо заглавие (просрочено)" text="2026" text="Моята читателска година" text="Книгите ти, любимият автор и рекордният месец — като история на цял екран." text="30 книги" text="В
+HARNESS: the demo member is NOT signed in for base (wallet: none (no switch))
+COMPILE base: Success
+STATE base: doors 0; library line []; hint []; wallet switch none (no switch); reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+MEMBER42 new: wallet switch library
+SIGNED-IN base: demo reader yes, demo member yes — both confirmed
+COLD base: TotalTime ms [ 5067 4926 4150 6460 4794 ]; median 4926
+PROCESS base: pid 17726 → 17726 (the same process)
+MEMGC base-gc1 [base pid 17726]: Java heap 7764 KB, native 26760 KB, total PSS 81005 KB (after GC + trim)
+MEMGC base-gc2 [base pid 17726]: Java heap 10432 KB, native 29404 KB, total PSS 91541 KB (after GC + trim)
+MEMGC base-gc3 [base pid 17726]: Java heap 10048 KB, native 29476 KB, total PSS 91097 KB (after GC + trim)
+## P-W base: the „Моята карта“ widget: placed; after a cold start (the deferred start work) a sign-out / sign-in in the app reaches it
+WIDGET Settings row: [text="Добави „Моята карта“" ]
+PIN mycard dialog: fg com.google.android.apps.nexuslauncher/com.android.launcher3.dragndrop.AddItemActivity; text="Chitalishte Yavorets (dev)" text="Touch &amp; hold the widget to move it around the home screen" content-desc="My card widget, 4 wide by 1 high Your nearest due date and your barcode or QR code — one tap away" content-desc="My card" text="Barcode" text="By 15 October · 3 days left" text="QR co
+WIDGET bound: 1 (ids id=3 ); options 
+WIDGET found on home page 1 (resource namespace org.chyavorec.app.dev)
+WIDGET45 base placed: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_icon widget_card_line widget_card_title ]; bounds [67 223 1013 496]; texts: Читателска карта. Срокът изтече на 26 декември · преди 3 дни. Отваря баркода.|Баркод|Просрочено · 3 дни|Членска карта на читалището. Отваря QR кода.|QR код|Членска карта|; error text: 
+SIGNOUT45 w-base dialog: []
+CHECK 6 widget after the in-app sign-out [base]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+LOGIN w-base: no 'Вход' on Моето: text="ДЕМО ДАННИ — само за разработка, не са реални" content-desc="Членска карта. НЧ „Васил Левски – 1922“. Тихомир Демо Член. Член № 1. Действителен член. Член от 2019 г. · 7 години. Активно членство" text="Докосни за QR кода" text="Вносът за 2026 е платен" text="Искам да прочета" text="Известия" t
+CHECK 6 widget after signing in again [base]: views from org.chyavorec.app.dev: 1 [ids: widget_card widget_card_line widget_card_logo widget_card_pill widget_card_pill_icon widget_card_pill_text widget_card_title ]; bounds [67 223 1013 496]; texts: Членска карта на читалището. Отваря QR кода.|Членска карта|QR код|НЧ „Васил Левски – 1922“|; error text: 
+## P-I base: idle (frames and CPU) on Начало, Каталог, Моето
+IDLE5 nachalo-base: 5 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → REDRAWS — 5 frames while idle
+CPU45 nachalo [base]: 0 ms CPU in 10 s idle (0 ticks)
+IDLE5 katalog-base: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 katalog [base]: 20 ms CPU in 10 s idle (2 ticks)
+IDLE5 moeto-base: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+CPU45 moeto [base]: 10 ms CPU in 10 s idle (1 ticks)
+CHECK g5p base crashes: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5p_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5p_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 6 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: компилиран | Студен старт · 17 | Първи кадър: медиана 3948 мс, последен 5842 мс | Пълно показване: медиана 4537 мс, последно 6292 мс | Топъл старт · 2 | Първи кадър: медиана 1350 мс, последен 1816 мс | Насечени кадри по екра
+DIAG SCREEN (scrolled): text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.64-dev (2002400)" text="Профил: компилиран" text="Студен старт · 17" text="Първи кадър: медиана 3948 мс, последен 5842 мс" text="Пълно показване: медиана 4537 мс, последно 6292 мс" text="Топъл старт · 2" text="Първи кадър: медиана 1350 мс, последен 1816 мс" text="Насечени кадри по екрани" text="my: 4,3 % от 138 кадъра · най-бавен 2767 мс" text="CPU време на кадъра (без видеокартата): средно 772 мс, най-бавен 3138 мс" text="home: 0,4 % от 255 кадъра · най-бавен 2807 мс" text="CPU време на кадъра (без видеокартата): средно 537 мс, най-бавен 3042 мс" te
+APP W/E lines (pids ['4014', '4608', '5015', '5372', '7196', '7394', '7737', '7956', '8189', '8356', '8559', '8643', '8725', '8808', '8893', '11764', '11885', '13243', '13402', '13549', '13744', '14590', '14777', '15686', '16099', '16334', '16480', '16694', '17026', '17213', '17409', '17490', '17567', '17648', '17726', '20485', '20607']): 2932 in 188 groups
+     672  W/Codec2Client: query -- param skipped: index = #.
+     485  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     207  W/HWUI: Image decoding logging dropped!
+     168  E/MediaCodec: Media Quality Service not found.
+     168  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     168  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      37  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      37  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      37  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      37  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      37  W/HWUI: Unknown dataspace #
+      37  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      37  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      27  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+      17  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      17  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+      16  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      16  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+      16  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       8  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       8  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       8  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       8  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       8  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       8  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+contact sheets: 7 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4014', '4608', '5015', '5372', '7196', '7394', '7737', '7956', '8189', '8356', '8559', '8643', '8725', '8808', '8893', '11764', '11885', '13243', '13402', '13549', '13744', '14590', '14777', '15686', '16099', '16334', '16480', '16694', '17026', '17213', '17409', '17490', '17567', '17648', '17726', '20485', '20607']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 221
+   skipped-frames events=221 max=223 total=12258
+== Davey: 1197
+   davey events=1197 max=3725ms median=856ms
+== NativeLink: 31
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

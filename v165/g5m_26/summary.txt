@@ -1,0 +1,114 @@
+part g5m_26; APK: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver sched; mapping app-mapping.txt; android 26
+simpleperf: simpleperf I 12-28 22:29:35  5258  5258 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
+DEVICE: Android SDK built for x86_64 API 26; cpus ; MemTotal 2046988 kB;  EGL
+## M0. 1.2.65 alone: install, demo reader + member
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 2486 ms
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+MEMBER42 new: wallet switch library
+MEMBER new: two-card wallet (library)
+  (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Бал на чувствата Най-доброто парти праве」)
+WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+SIGNED-IN new: demo reader yes, demo member yes — both confirmed
+## M1. Днес / Четене / Профил: screenshots right after each tap (an empty content area = a flash)
+FLASH45 r1-today-to-reading [new]: 2 frames; frames 2; flattest t=11 ms busy 26.7%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-profile [new]: 2 frames; frames 2; flattest t=1374 ms busy 23.7%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-today [new]: 5 frames; frames 5; flattest t=771 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-today-to-profile [new]: 6 frames; frames 6; flattest t=933 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-reading [new]: 5 frames; frames 5; flattest t=903 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-today [new]: 5 frames; frames 5; flattest t=14 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-reading [new]: 5 frames; frames 5; flattest t=1049 ms busy 15.5%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-profile [new]: 5 frames; frames 5; flattest t=1092 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-today [new]: 5 frames; frames 5; flattest t=937 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-profile [new]: 5 frames; frames 5; flattest t=17 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-reading [new]: 5 frames; frames 5; flattest t=938 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-today [new]: 6 frames; frames 6; flattest t=15 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+## M2. Renew one book in „Моите книги“ (demo), back: „Днес“ shows the same; then „Удължи всички“
+M2 Днес before: []
+LOANS: the quick action „Книги“ at [251 1840] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
+M2 loans after the renewal: [text="Заявено удължаване · чака библиотеката" ]
+M2 Днес after Back (same visit): [] — on „Днес“: selected
+CHECK 4 renew → Днес: CHECK SCREENS (the renewed state not found in both dumps)
+M2 Днес after a fresh visit: []
+LOANS: the quick action „Книги“ at [251 1840] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
+CHECK 4 „Удължи всички“: NOT RUN — no button (all renewed already?): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 19.11.2026" tex
+## M3. The year story: system animations switched off by adb while it is open — no jump to the last slide
+M3 slide texts: open [text="Моята читателска година" text="2026" text="Сподели" ]; 2.5 s after anims 0 [text="Моята читателска година" text="2026" text="Сподели" ]; 6.5 s after [text="Моята читателска година" text="2026" text="Сподели" ]; last slide [text="Моята читателска година" text="2026" text="Сподели" ]
+CHECK 5 year with animations off: FAIL — jumped to the last slide
+CHECK 5 „Моето“ after animations back on: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+CHECK 5 living book after animations back on: 0.4 s → 3 s the middle changed by 89.4 (> 5 = it plays)
+CHECK g5m crashes: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5m_26 (API 26, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5m_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: няма | Студен старт · 9 | Първи кадър: медиана 1010 мс, последен 904 мс | Пълно показване: медиана 1155 мс, последно 1155 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: няма" text="Студен старт · 9" text="Първи кадър: медиана 1010 мс, последен 904 мс" text="Пълно показване: медиана 1155 мс, последно 1155 мс" text="Няма записани грешки." content-desc="Наз
+APP W/E lines (pids ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12082', '12554']): 343 in 79 groups
+      10  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       9  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       9  E/ResourceType: Style contains key with bad entry: #
+       9  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       9  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       9  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       5  W/BasicSecureTextField: 	at y#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at ky#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at mi#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at ly#.M#(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at ly#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at i#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at bi#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       4  W/BasicSecureTextField: 	at h#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at nr#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at b#.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at a#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at a#.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at hp#.e(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at d#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at a#.e(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at a#.f(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at ya.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12082', '12554']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 5
+   skipped-frames events=5 max=41 total=180
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
