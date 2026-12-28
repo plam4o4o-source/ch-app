@@ -74,6 +74,20 @@ data class CatalogUiState(
     val canLoadMore: Boolean get() = shown < totalResults
 
     /**
+     * Състоянието с резултатите за [q]. Ново търсене ([searchId]) е само ако показаните досега са за
+     * друга заявка: при отваряне началната се търси и от зареждането, и от полето (по едно и също
+     * време на по-бавен телефон) — второто не е търсене на читателя.
+     */
+    fun withResults(q: CatalogQuery, found: CatalogTitleResults, letters: List<CatalogLetter>, suggestions: List<String>, limit: Int): CatalogUiState = copy(
+        results = found.titles, totalResults = found.total, totalCopies = found.copies, letters = letters, lettersQuery = q,
+        shown = limit, suggestions = suggestions, searching = false,
+        searchId = if (lettersQuery == q) searchId else searchId + 1,
+    )
+
+    /** Още няма резултати от нито едно търсене — празният списък не значи „не открихме“. */
+    val awaitingFirst: Boolean get() = results.isEmpty() && lettersQuery == null
+
+    /**
      * Състоянието след „Още“ до [next]: [reread] — списъкът е прочетен наново (индексът е
      * сменен); иначе [more] се дописва без вече показаните книги (същият инв. №).
      */
@@ -292,11 +306,7 @@ class CatalogViewModel(
             if (it.query != q) it // по-нова заявка вече е в ход
             else {
                 applied = true
-                it.copy(
-                    results = found.titles, totalResults = found.total, totalCopies = found.copies, letters = letters, lettersQuery = q,
-                    shown = limit, suggestions = suggestions, searching = false,
-                    searchId = if (sameQuery) it.searchId else it.searchId + 1,
-                )
+                it.withResults(q, found, letters, suggestions, limit)
             }
         }
         if (applied) lastSearch = engine to q

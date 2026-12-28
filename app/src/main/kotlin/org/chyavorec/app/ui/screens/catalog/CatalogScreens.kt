@@ -366,7 +366,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
         if (settledHere) container.appScope.launch { container.celebrations.claim(Celebrations::firstCatalogue) }
     }
     // Докато се решава и докато първото търсене върви, остава skeleton-ът: без мигване на празен списък.
-    val awaiting = firstVisible == null || (firstVisible && state.results.isEmpty() && state.lettersQuery == null)
+    val awaiting = firstVisible == null || (firstVisible && state.awaitingFirst)
     val shownEngine = if (awaiting && state.engine.data != null) ScreenState<CatalogSearcher>(loading = true) else state.engine
     val barScroll = TopAppBarDefaults.enterAlwaysScrollBehavior()
     var scrolledFor by rememberSaveable { mutableIntStateOf(state.searchId) }
@@ -528,6 +528,9 @@ fun CatalogScreen(navigate: (String) -> Unit) {
                         }
                         if (!rowsReady) {
                             Box(Modifier.fillMaxSize())
+                        } else if (state.awaitingFirst) {
+                            // Каталогът е тук, но първото търсене още върви — не „Не открихме книги“.
+                            SkeletonList()
                         } else if (state.results.isEmpty() && !state.searching) {
                             EmptyView(
                                 stringResource(R.string.catalog_no_results), stringResource(R.string.catalog_no_results_hint),

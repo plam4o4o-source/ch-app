@@ -9,6 +9,7 @@ import org.chyavorec.app.MainDispatcherRule
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.catalog.CatalogLetter
+import org.chyavorec.data.catalog.CatalogTitleResults
 import org.chyavorec.data.catalog.CatalogTitles
 import org.chyavorec.data.catalog.KatalogParser
 import org.chyavorec.data.repository.CatalogRepository
@@ -90,6 +91,20 @@ class CatalogTitlesViewModelTest {
         launch { outside = vm.showThrough(10_000) }
         advanceUntilIdle()
         assertEquals(false, outside)
+    }
+
+    /** На по-бавен телефон началната заявка се търси два пъти едновременно — това не е ново търсене. */
+    @Test fun theSameQueryFoundTwiceIsOneSearch() {
+        val found = CatalogTitleResults(emptyList(), 0, 0)
+        val start = CatalogUiState()
+        assertTrue(start.awaitingFirst, "още не е търсено")
+        val once = start.withResults(CatalogQuery(), found, emptyList(), emptyList(), CatalogUiState.PAGE)
+        assertEquals(1, once.searchId)
+        assertTrue(!once.awaitingFirst, "търсено и няма нищо — „Не открихме книги“")
+        assertEquals(1, once.withResults(CatalogQuery(), found, emptyList(), emptyList(), CatalogUiState.PAGE).searchId)
+        val typed = once.withResults(CatalogQuery(text = "вазов"), found, emptyList(), emptyList(), CatalogUiState.PAGE)
+        assertEquals(2, typed.searchId)
+        assertEquals(3, typed.withResults(CatalogQuery(), found, emptyList(), emptyList(), CatalogUiState.PAGE).searchId, "изчистено търсене")
     }
 
     @Test fun lettersOnlyForAlphabeticalSortsWithoutText() = runTest(dispatcher) {
