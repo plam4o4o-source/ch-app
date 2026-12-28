@@ -17,7 +17,13 @@ w33_signin() {  # $1 — label, $2 — rec | no
   local p1 p2 i v b bx by
   ready >/dev/null; tab my >/dev/null; sleep 3
   if bring_up "$L_SIGNIN" 8 || bring_any "$L_SIGNIN" 4; then a input tap $P_FOUND
-  else log "LOGIN $1: no 'Вход' on Моето: $(texts 14 | cut -c1-300)"; return 1; fi
+  else
+    # signed in as a member only: the reader card is added through the hint „Четеш и в библиотеката?“ (as member42 for the member)
+    top38 >/dev/null 2>&1; dump; p1=$(xy text '=Профил'); [ -n "$p1" ] && { a input tap $p1; sleep 2.5; }
+    if bring_any 'Четеш и в библиотеката' 25; then b=$(xy text '=Добави карта'); if [ -n "$b" ]; then a input tap $b; else a input tap $P_FOUND; fi
+      log "LOGIN $1: through the hint „Четеш и в библиотеката?“ (member-only state)"
+    else log "LOGIN $1: no 'Вход' and no reader hint on Моето: $(texts 14 | cut -c1-300)"; return 1; fi
+  fi
   sleep 3
   for i in 1 2; do
     dump; p1=$(xy --all class EditText | sed -n 1p); p2=$(xy --all class EditText | sed -n 2p)
@@ -50,8 +56,12 @@ w33_signin() {  # $1 — label, $2 — rec | no
 gshot() { shot g45/$PART/$1 >/dev/null; }
 netoff45() { a svc wifi disable >/dev/null 2>&1; a svc data disable >/dev/null 2>&1; sleep 3; log "  network OFF: $(a dumpsys connectivity 2>/dev/null | tr -d '\r' | grep -m1 -E 'Active default network' | cut -c1-80)"; }
 neton45() { a svc wifi enable >/dev/null 2>&1; a svc data enable >/dev/null 2>&1; sleep 8; log "  network ON: $(a dumpsys connectivity 2>/dev/null | tr -d '\r' | grep -m1 -E 'Active default network' | cut -c1-80)"; }
-tomorrow45() {  # MMDDhhmmYYYY.ss of the device's tomorrow at 10:00
-  local d; d=$(a date +%Y-%m-%d | tr -d '\r'); date -u -d "$d +1 day" +%m%d1000%Y.00
+tomorrow45() {  # MMDDhhmmYYYY.ss (device local time) of 10:00 on the APP's next day — the app counts days in Europe/Sofia
+  # (run 2: the device is UTC; at 22:55 UTC it was already the 29th in Sofia, so „UTC date + 1“ was the same app day)
+  local e tz d
+  e=$(a date +%s | tr -d '\r'); tz=$(a getprop persist.sys.timezone | tr -d '\r'); [ -n "$tz" ] || tz=UTC
+  d=$(TZ=Europe/Sofia date -d "@$e +1 day" +%F 2>/dev/null || TZ=Europe/Sofia date -d "@$((e + 86400))" +%F)
+  TZ=$tz date -d "TZ=\"Europe/Sofia\" $d 10:00" +%m%d%H%M%Y.00
 }
 catbook45() {  # $1 — label: a plain opening of the catalogue tab; the large book shown? (the result line pushed down by it) → CATBOOK yes|no
   local y p t0
@@ -68,10 +78,10 @@ myhub45() {  # „Моето“ state: reader, member, tabs, want carousel → o
   hub38; dump
   echo "reader $(has 'Тихомир Демо Читател' && echo SIGNED-IN || echo signed-out); card [$(grep -oE 'text="(ЧИТАТЕЛСКА КАРТА|Читателска карта|ЧЛЕНСКА КАРТА|Членска карта)"' $OUT/ui.xml | head -2 | tr '\n' ' ')]; wallet $(python3 $W37 seg $OUT/ui.xml 2>/dev/null | cut -c1-60); tabs [Днес $(python3 $W42P sel $OUT/ui.xml '^Днес$')]; guest doors $(grep -cE 'text="(Чета в библиотеката|Добави читателска карта)"' $OUT/ui.xml)"
 }
-wantcount45() {  # the „Искам да прочета“ count (tab Четене) → one line
+wantcount45() {  # the „Искам да прочета“ part of „Четене“ → its texts (compared before / after the update)
   su_hub >/dev/null 2>&1; dump; local p; p=$(xy text '=Четене'); [ -n "$p" ] && { a input tap $p; sleep 2.5; }
-  bring_any 'Искам да прочета' 10 >/dev/null; dump
-  echo "[$(grep -oE 'text="(Искам да прочета[^"]*|[0-9]+ книг[^"]*)"' $OUT/ui.xml | head -4 | tr '\n' ' ')]; covers $(grep -cE 'content-desc="[^"]*(корица|Корица)' $OUT/ui.xml)"
+  bring_up 'Искам да прочета' 10 >/dev/null; sleep 1; dump
+  python3 $W45P after $OUT/ui.xml 'Искам да прочета' 12
 }
 bell45() {  # the bell on an upcoming event of the site's calendar (events-2027.json: 06.01 Богоявление, 07.01 Ивановден, 15.01 Силивистри) → BELLT
   local t
@@ -126,7 +136,7 @@ part_g5u() {
   want42
   bell45 || log "U0: HARNESS — no bell set"
   log "U0 state 1.2.64: $(myhub45)"; gshot u0-hub-1.2.64
-  log "U0 want 1.2.64: $(wantcount45)"; gshot u0-want-1.2.64
+  WANT_U0=$(wantcount45); log "U0 want 1.2.64: [$WANT_U0]"; gshot u0-want-1.2.64
   catbook45 base-again
   a am force-stop $PKG; sleep 2
   sec "U1. adb install -r of 1.2.65 over it (the same key): still signed in, card, list and bell kept, no crash"
@@ -135,7 +145,7 @@ part_g5u() {
   launch >/dev/null; sleep 10; wn36 u1-whats-new && { tap text '=Добре|=OK|=Разбрах|=Затвори|=Продължи' >/dev/null || back 2; }
   dismiss >/dev/null; ready >/dev/null
   CHECK_U1=$(myhub45); log "CHECK 1 hub after the update: $CHECK_U1"; gshot u1-hub-1.2.65
-  log "CHECK 1 want after the update: $(wantcount45)"; gshot u1-want-1.2.65
+  s=$(wantcount45); log "CHECK 1 want after the update: [$s] → $([ -n "$WANT_U0" ] && [ "$s" = "$WANT_U0" ] && echo 'PASS (the same books)' || echo 'CHECK SCREENS (differs or empty)')"; gshot u1-want-1.2.65
   log "CHECK 1 bell after the update '$BELLT': $(bellcheck45)"; leave
   log "CHECK 1 crashes since the update: $(since_fatal upd45)"
   sec "U2. The large book after the update (1.2.64 had shown it): first opening today → shown; second → not"

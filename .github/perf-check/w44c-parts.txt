@@ -1,2 +1,2 @@
-# v165 run 3: g5m again (the year slide by its description; „Удължи всички“ after a restart — the demo keeps pending renewals in the process)
-g5m_26 g5m_36x
+# v165 run 4: g5u again (next day = the app day in Europe/Sofia; the reader sign-in from the member-only state through the hint; the want list texts)
+g5u_26 g5u_36x

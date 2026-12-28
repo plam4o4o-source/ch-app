@@ -26,6 +26,27 @@ def cmd_resy(ui):
                 return
 
 
+def cmd_after(ui, prefix, n):
+    try:
+        root = ET.parse(ui).getroot()
+    except Exception:  # noqa: BLE001
+        return
+    out, on = [], False
+    for nd in root.iter('node'):
+        v = (nd.get('text') or nd.get('content-desc') or '').strip()
+        if not v:
+            continue
+        if not on:
+            on = v.startswith(prefix)
+            continue
+        if v in ('Начало', 'Каталог', 'Моето', 'Новини', 'Още') or v.startswith('ДЕМО ДАННИ'):
+            continue
+        out.append(v[:60])
+        if len(out) >= int(n):
+            break
+    print(' | '.join(out))
+
+
 def cmd_flat(d, y0, y1):
     from PIL import Image
     y0, y1 = float(y0), float(y1)
@@ -54,4 +75,4 @@ def cmd_flat(d, y0, y1):
 
 if __name__ == '__main__':
     c, *a = sys.argv[1:]
-    {'resy': cmd_resy, 'flat': cmd_flat}[c](*a)
+    {'resy': cmd_resy, 'flat': cmd_flat, 'after': cmd_after}[c](*a)
