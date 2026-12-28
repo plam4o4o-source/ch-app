@@ -51,5 +51,8 @@ class KatalogParserTest {
 
     @Test fun rejectsGarbage() {
         assertFailsWith<Exception> { KatalogParser.parse("<html>not json</html>") }
+        // Валиден, но без книги — също грешка, не празен каталог.
+        assertFailsWith<Exception> { KatalogParser.parse("{}") }
+        assertFailsWith<Exception> { KatalogParser.parse("""{"library":"Б","items":[]}""".toByteArray()) }
     }
 }

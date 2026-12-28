@@ -3,6 +3,7 @@ package org.chyavorec.data.catalog
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonPrimitive
@@ -32,6 +33,9 @@ import java.io.ByteArrayInputStream
  * Парсерът е толерантен: непознати ключове се пренебрегват, липсващите стават празни,
  * а `inv` и `av` се приемат и като низ/булева стойност. Ключ `i` (ISBN) още не се
  * публикува от InvLib, но се чете, ако бъде добавен.
+ *
+ * Файл без нито една книга (`{}`, `"items":[]`) е грешка, не празен каталог: библиотека без
+ * книги няма, а празният файл би изтрил офлайн каталога на телефона.
  */
 object KatalogParser {
 
@@ -88,6 +92,7 @@ object KatalogParser {
     private fun build(payload: Payload): CatalogSnapshot {
         // Инвентарният номер е уникален: повторен запис (грешка в данните) би счупил ключовете в списъците.
         val books = payload.items.mapNotNull { it.toBook() }.distinctBy { it.inv }
+        if (books.isEmpty()) throw SerializationException("katalog.json: няма книги")
         return CatalogSnapshot(
             library = payload.library.cleanLibraryName(),
             place = payload.place.trim().trimEnd(',').trim(),

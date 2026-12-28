@@ -254,7 +254,7 @@ class AppContainer(
     }
 
     val newsRepository by lazy { NewsRepository(siteService, publicCache, clock) }
-    val eventsRepository by lazy { EventsRepository(siteService, publicCache, clock) }
+    val eventsRepository by lazy { EventsRepository(siteService, publicCache, clock, onFresh = { fresh, previous -> reminders.reconcile(fresh, previous) }) }
     val catalogRepository by lazy { CatalogRepository(catalogService, publicCache, clock, index = RoomCatalogIndexStore(recreate = { CatalogDatabase.recreate(context) }) { catalogDatabase }) }
     val siteRepository by lazy { SiteRepository(siteService, publicCache, clock, newsRepository) }
 

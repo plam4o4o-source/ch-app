@@ -113,6 +113,28 @@ class MemberDuesStepTest {
         run()
         assertTrue(shown().isEmpty())
         assertEquals(1, backend.count("$members/v1/me/dues"))
+
+        // Платеното за годината се помни: следващите пускания до края ѝ не питат моста (и след рестарт).
+        run()
+        container(at("2026-12-21"))
+        run()
+        assertEquals(1, backend.count("$members/v1/me/dues"))
+        // Следващият декември — отново.
+        container(at("2027-12-05"))
+        run()
+        assertEquals(2, backend.count("$members/v1/me/dues"))
+    }
+
+    /** След изход платеното не се помни — друг член на телефона получава своето напомняне. */
+    @Test fun paidIsForgottenOnSignOut() = runBlocking<Unit> {
+        bridge.duesStatus = "paid"
+        signIn()
+        run()
+        app.container.memberCardRepository.logout()
+        bridge.duesStatus = "unpaid"
+        signIn()
+        run()
+        assertEquals(1, shown().size)
     }
 
     @Test fun notSignedInOrSwitchedOffOrOutsideDecemberNoRequests() = runBlocking<Unit> {

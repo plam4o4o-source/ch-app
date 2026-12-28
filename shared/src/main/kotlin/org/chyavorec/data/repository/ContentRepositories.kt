@@ -1,11 +1,13 @@
 package org.chyavorec.data.repository
 
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
+import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Hashing
 import org.chyavorec.core.Outcome
 import org.chyavorec.core.map
@@ -31,6 +33,7 @@ import org.chyavorec.domain.model.DocumentKind
 import org.chyavorec.domain.model.SiteMaintenance
 import org.chyavorec.domain.repository.PayloadCache
 import org.chyavorec.domain.service.EventsService
+import org.chyavorec.domain.service.Fetched
 import org.chyavorec.domain.service.NewsService
 import org.chyavorec.domain.service.SiteContentService
 
@@ -78,6 +81,14 @@ class EventsRepository(
     cache: PayloadCache,
     private val clock: AppClock,
     work: CoroutineDispatcher = Dispatchers.Default,
+    /**
+     * Целият календар (и с миналите), току-що потвърден от сайта, и предишният (`null` — същият
+     * или неизвестен) — за звънчетата на преместени и отпаднали прояви. Не се вика при грешка, от
+     * кеша и при непълни данни (следващата година временно не се е изтеглила). Вика се преди
+     * записа в кеша: прекъсване по средата го повтаря при следващото опресняване. Не бива да
+     * чака [events].
+     */
+    private val onFresh: (suspend (fresh: List<Event>, previous: List<Event>?) -> Unit)? = null,
 ) {
     // Нов ключ: старият кеш („events:list“) е с „превъртени“ дати и позиционни id — не се чете като текущ.
     private val list = CachedResource(cache, "events:v2", ListSerializer(Event.serializer()), clock, FIVE_MINUTES, work)
@@ -89,10 +100,27 @@ class EventsRepository(
 
     /** Актуалните прояви (без миналите), подредени. */
     suspend fun events(force: Boolean = false): Outcome<Synced<List<Event>>> =
-        when (val r = list.loadIfChanged(force) { service.fetchEventsIfChanged(it) }) {
+        when (val r = list.loadIfChanged(force) { hash -> service.fetchEventsIfChanged(hash).also { confirmed(it) } }) {
             is Outcome.Failure -> r
             is Outcome.Success -> Outcome.Success(r.value.map { current(it) })
         }
+
+    private suspend fun confirmed(r: Outcome<Fetched<List<Event>>>) {
+        val listener = onFresh ?: return
+        val fetched = (r as? Outcome.Success)?.value ?: return
+        val cached = list.cached()?.data
+        try {
+            when (fetched) {
+                // Без хеш — непълни данни.
+                is Fetched.Changed -> if (fetched.hash != null) listener(fetched.value, cached)
+                Fetched.Unchanged -> if (cached != null) listener(cached, null)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Diagnostics.record("events.fresh", e)
+        }
+    }
 
     /** Актуалните прояви само от кеша (без мрежа) или `null`. */
     suspend fun cachedCurrent(): Synced<List<Event>>? = list.cached()?.map { current(it) }

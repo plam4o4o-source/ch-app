@@ -14,8 +14,9 @@ import org.chyavorec.domain.model.LoanReminderPlan
  * и още едно от 20 декември, ако пак не е ([DuesReminder]). Най-много две на година.
  *
  * Само за член с вход, при включена настройка и разрешени известия; не нощем (опитва се при
- * следващото пускане). Мостът се пита само ако днес изобщо може да се дължи напомняне, и само
- * свежите данни решават (кешът може да не знае, че вносът вече е платен).
+ * следващото пускане). Мостът се пита само ако днес изобщо може да се дължи напомняне и вносът за
+ * годината не е вече видян платен; напомняне идва само от свежи данни (кешът може да не знае, че
+ * вносът вече е платен).
  */
 object MemberDuesStep {
     suspend fun run(context: Context, c: AppContainer) {
@@ -27,6 +28,8 @@ object MemberDuesStep {
         if (LoanReminderPlan.isQuiet(c.clock.now(), c.clock.zone())) return
         val repo = c.memberCardRepository
         repo.ensureLoaded() ?: return
+        // Вече е видян платен за годината — мостът не се пита отново до края ѝ.
+        if (repo.duesSettled(today.year)) return
         val dues = (repo.dues() as? Outcome.Success)?.value ?: return
         val due = DuesReminder.due(dues, today, sent) ?: return
         // Първо се записва, после се показва: рестарт по средата не повтаря известието.

@@ -206,6 +206,26 @@ class LiveUpdatesTest {
         assertTrue(liveWork("ev-1").none { it.state == WorkInfo.State.ENQUEUED })
     }
 
+    /** Проявата е преместена след напомнянето — „започва скоро“ в стария час не идва. */
+    @Test fun movedEventHasNoLiveUpdateAtTheOldTime() = runBlocking<Unit> {
+        fun calendar(day: Int) = backend.json(
+            "/javora/index.json",
+            """{"generated":"2026-10-01","docs":[{"id":"event-1","type":"event","title":"Вечер на поезията","url":"/events",""" +
+                """"day":"$day","monthNum":"10","year":2026,"excerpt":"","time":"13:20"}]}""",
+        )
+        val id = "ev:2026-10-17:вечер-на-поезията"
+        calendar(17)
+        app.container.eventsRepository.events(force = true)
+        runLive(start = now + 25 * 60_000L, id = id)
+        assertTrue(shown(id) != null)
+        calendar(24)
+        app.container.eventsRepository.events(force = true)
+        runLive(start = now + 25 * 60_000L, id = id, refresh = true)
+        assertNull(shown(id), "показаното се маха")
+        runLive(start = now + 25 * 60_000L, id = id)
+        assertNull(shown(id))
+    }
+
     @Test fun startedEventIsNotShown() = runBlocking<Unit> {
         runLive(start = now - 60_000L)
         assertNull(shown("ev-1"))
@@ -255,11 +275,11 @@ class LiveUpdatesTest {
 
     private fun shown(id: String): Notification? = nm.activeNotifications.firstOrNull { it.id == NotificationIds.event(id) }?.notification
 
-    private suspend fun runLive(start: Long, refresh: Boolean = false) {
+    private suspend fun runLive(start: Long, refresh: Boolean = false, id: String = "ev-1") {
         TestListenableWorkerBuilder<EventLiveUpdateWorker>(app)
             .setInputData(
                 workDataOf(
-                    EventLiveUpdates.KEY_ID to "ev-1", EventLiveUpdates.KEY_TITLE to "Вечер на поезията",
+                    EventLiveUpdates.KEY_ID to id, EventLiveUpdates.KEY_TITLE to "Вечер на поезията",
                     EventLiveUpdates.KEY_PLACE to "Читалището", EventLiveUpdates.KEY_START to start, EventLiveUpdates.KEY_REFRESH to refresh,
                 ),
             )

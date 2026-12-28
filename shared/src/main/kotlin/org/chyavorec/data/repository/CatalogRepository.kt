@@ -30,10 +30,12 @@ import org.chyavorec.data.catalog.CatalogIndexState
 import org.chyavorec.data.catalog.CatalogIndexStore
 import org.chyavorec.data.catalog.CatalogSearchEngine
 import org.chyavorec.data.catalog.CatalogSearcher
+import org.chyavorec.data.catalog.CatalogShrinkGuard
 import org.chyavorec.data.catalog.EngineCatalogSearcher
 import org.chyavorec.data.catalog.FtsCatalogSearcher
 import org.chyavorec.data.catalog.KatalogParser
 import org.chyavorec.data.catalog.ReadingRecommender
+import org.chyavorec.data.catalog.ShrunkCatalog
 import org.chyavorec.data.catalog.katalogHash
 import org.chyavorec.domain.model.CatalogHomeSummary
 import org.chyavorec.domain.model.CatalogSnapshot
@@ -88,6 +90,9 @@ internal data class CatalogMeta(
  * ако базата е създадена наново празна (индексът е изгубен), търсачката към нея се
  * забравя и индексът се попълва отново от кеширания katalog.json.
  *
+ * Рязко по-малък от кеширания каталог (повредено публикуване) не го заменя веднага — остава
+ * старият, отбелязан като неопреснен ([CatalogShrinkGuard], [SHRUNK_KEY]).
+ *
  * Свалянето от мрежата е най-много едно наведнъж (общо за всички чакащи) и е извън
  * ключалката: четенето на кешираното никога не чака мрежата — ключалката се взима
  * само за кратко, за да се приложи свален резултат.
@@ -138,6 +143,9 @@ class CatalogRepository(
     /** Кога каталогът е потвърден от мрежата за последно (epoch ms). */
     private var lastFetchMillis: Long? = null
     private var fetchedAtLoaded = false
+    /** Последният неприет (рязко по-малък) каталог — [CatalogShrinkGuard]. */
+    private var shrunk: ShrunkCatalog? = null
+    private var shrunkLoaded = false
     /** Свежестта на каталога в този процес (последното опресняване) — за търсачките, публикувани след него. */
     private var freshness: Synced<Unit>? = null
     private var fetch: Fetch? = null
@@ -286,7 +294,7 @@ class CatalogRepository(
                 fetch = null
                 // Първо паметта: каквото и да се случи с диска по-долу, не остава стара търсачка.
                 forget()
-                (listOf(KEY, META_KEY, FETCHED_AT_KEY, SUMMARY_KEY) + OLD_SUMMARY_KEYS).forEach { runCatching { cache.remove(it) }.logFailure("catalog.clear") }
+                (listOf(KEY, META_KEY, FETCHED_AT_KEY, SUMMARY_KEY, SHRUNK_KEY) + OLD_SUMMARY_KEYS).forEach { runCatching { cache.remove(it) }.logFailure("catalog.clear") }
                 index?.let { store -> guarded { store.clear() } }
             }
         } finally {
@@ -303,6 +311,8 @@ class CatalogRepository(
         metaLoaded = false
         lastFetchMillis = null
         fetchedAtLoaded = false
+        shrunk = null
+        shrunkLoaded = false
         freshness = null
         failedHash = null
         missingRefreshAt = null
@@ -323,6 +333,12 @@ class CatalogRepository(
                 markSynced(Instant.ofEpochMilli(last))
                 return Outcome.Success(Unit)
             }
+            // Неприет каталог, видян току-що: файлът не се тегли пак при всяко отваряне (ETag-ът му не се помни).
+            val held = loadShrunk()
+            if (!force && held != null && now - held.lastMillis in 0 until CATALOG_FRESH && ensureLoaded(want)) {
+                markStale(SHRUNK_ERROR)
+                return Outcome.Success(Unit)
+            }
             validators = m?.let { CatalogValidators(it.hash, it.etag, it.etagUrl, it.generatedOn ?: knownGeneratedOn(it)) }
             startFetch(validators)
         }
@@ -340,6 +356,7 @@ class CatalogRepository(
                             val v = validators
                             if (v != null && v.hash == meta?.hash && ensureLoaded(want)) {
                                 confirmUnchanged(f.etag, f.etagUrl)
+                                saveShrunk(null)
                                 return Outcome.Success(Unit)
                             }
                             // Копието на диска липсва или е повредено — сваляме изцяло, безусловно.
@@ -350,8 +367,12 @@ class CatalogRepository(
                             if (f.hash == meta?.hash && ensureLoaded(want)) {
                                 // Същото съдържание (напр. вече приложено за друг чакащ) — пазим готовия индекс.
                                 confirmUnchanged(f.etag, f.etagUrl)
+                                saveShrunk(null)
+                            } else if (holdBack(f, want)) {
+                                markStale(SHRUNK_ERROR)
                             } else {
                                 applyChanged(f, want)
+                                saveShrunk(null)
                             }
                             return Outcome.Success(Unit)
                         }
@@ -360,6 +381,36 @@ class CatalogRepository(
             }
         }
         return Outcome.Failure(AppError.Parse("katalog.json"))
+    }
+
+    /**
+     * Под [mutex]. Рязко по-малък каталог, който още не е потвърден: остава кешираният. Хешът, ETag-ът
+     * и времето на сваляне не се пипат — телефонът продължава да пита за каталога. Ако кешираният
+     * не се чете, няма какво да се пази и новият се приема.
+     */
+    private suspend fun holdBack(f: CatalogFetch.Changed, want: Want): Boolean {
+        val cached = (summary ?: loadSummaryFromDisk())?.data?.count
+        if (!CatalogShrinkGuard.isDrastic(cached, f.snapshot.books.size) || !ensureLoaded(want)) return false
+        val held = CatalogShrinkGuard.hold(loadShrunk(), clock.now().toEpochMilli()) ?: return false
+        Diagnostics.note("catalog.download", "shrunk: $cached -> ${f.snapshot.books.size}")
+        saveShrunk(held)
+        return true
+    }
+
+    private suspend fun loadShrunk(): ShrunkCatalog? {
+        if (!shrunkLoaded) {
+            shrunkLoaded = true
+            shrunk = runCatching { cache.read(SHRUNK_KEY)?.text?.let { cacheJson.decodeFromString(ShrunkCatalog.serializer(), it) } }.getOrNull()
+        }
+        return shrunk
+    }
+
+    private suspend fun saveShrunk(value: ShrunkCatalog?) {
+        if (value == loadShrunk()) return
+        shrunk = value
+        runCatching {
+            if (value == null) cache.remove(SHRUNK_KEY) else cache.write(SHRUNK_KEY, cacheJson.encodeToString(ShrunkCatalog.serializer(), value))
+        }
     }
 
     /**
@@ -722,6 +773,9 @@ class CatalogRepository(
         const val FETCHED_AT_KEY = "catalog:fetchedAt"
         /** SHA-256 и ETag на [KEY]. */
         const val META_KEY = "catalog:meta"
+        /** От кога сайтът дава рязко по-малък каталог, който още не е приет ([CatalogShrinkGuard]). */
+        const val SHRUNK_KEY = "catalog:shrunk"
+        private val SHRUNK_ERROR = AppError.Parse("katalog.json")
         /**
          * Обобщението за началния екран ([CatalogHomeSummary]). Нов ключ при промяна на
          * съдържанието му (2 — „Нови книги“ по едно от заглавие) — старото се изгражда наново.

@@ -240,15 +240,30 @@ class MemberCardRepository(
         }
     }
 
-    suspend fun dues(): Outcome<MemberDues> = authorized { client.dues(it) }.also { r ->
-        if (r is Outcome.Success) cache?.write(DUES_KEY, json.encodeToString(MemberDues.serializer(), r.value))
+    suspend fun dues(): Outcome<MemberDues> {
+        val member = ensureLoaded()?.memberNumber
+        return authorized { client.dues(it) }.also { r ->
+            // Отговор, дошъл след изход или вход на друг член, не се пази — по него се решава [duesSettled].
+            if (r is Outcome.Success && _session.value?.memberNumber == member) {
+                cache?.write(DUES_KEY, json.encodeToString(MemberDues.serializer(), r.value))
+            }
+        }
     }
+
+    /**
+     * Последният запазен внос на влезлия член казва, че [year] е платена — тогава мостът не се пита
+     * пак само за напомнянето ([DuesReminder.settled]). Изчезва с кеша на картата (изход, друг член).
+     */
+    suspend fun duesSettled(year: Int): Boolean = cachedDues()?.let { DuesReminder.settled(it, year) } ?: false
+
+    private suspend fun cachedDues(): MemberDues? =
+        cache?.read(DUES_KEY)?.let { p -> runCatching { json.decodeFromString(MemberDues.serializer(), p.text) }.getOrNull() }
 
     /** Последните запазени данни (без живия QR, с офлайн пропуска) — за показване без връзка. */
     suspend fun cached(): MemberCardData? {
         val c = cache ?: return null
         val card = c.read(CARD_KEY)?.let { p -> runCatching { json.decodeFromString(MemberCard.serializer(), p.text) }.getOrNull() }
-        val dues = c.read(DUES_KEY)?.let { p -> runCatching { json.decodeFromString(MemberDues.serializer(), p.text) }.getOrNull() }
+        val dues = cachedDues()
         val data = if (card == null && dues == null) null else MemberCardData(card, dues, fromCache = true, pass = offlinePass())
         if (_session.value != null) memory = data
         return data
@@ -341,6 +356,9 @@ object DuesReminder {
         today.dayOfMonth >= SECOND_FROM_DAY -> 2
         else -> 1
     }
+
+    /** Вносът за [year] е платен — за тази година няма повече какво да се напомня. */
+    fun settled(dues: MemberDues, year: Int): Boolean = dues.year == year && dues.currentYearPaid
 
     /** Кое напомняне (1 или 2) се дължи днес, или `null`. [sent] — колко напомняния вече са пратени за [MemberDues.year]. */
     fun due(dues: MemberDues, today: LocalDate, sent: Int): Int? {

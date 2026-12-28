@@ -57,7 +57,7 @@ class MemberCardTest {
         "duesYear":2026,"duesStatus":"unpaid","qr":{"payload":"CHM2:live","expiresAt":"2026-12-18T10:05:00Z"},
         "pass":{"payload":"CHM2:pass","expiresAt":"2027-01-01T10:00:00Z"},
         "generated":"2026-12-18T09:00:00Z","extra":"непознато поле"}"""
-    private val dues = """{"year":2026,"amount":10,"currency":"EUR","deadline":"2026-12-31","status":"overdue","overdueYears":[2024],
+    @Volatile private var dues = """{"year":2026,"amount":10,"currency":"EUR","deadline":"2026-12-31","status":"overdue","overdueYears":[2024],
         "years":[{"year":2026,"status":"unpaid","amount":null,"paidOn":null},{"year":2025,"status":"paid","amount":10,"paidOn":"2025-03-01"},
         {"year":2024,"status":"overdue"}],"payment":{"iban":"BG80BNBG96611020345678","holder":"НЧ","bank":"Б","reason":"Членски внос 2026 – № 7"}}"""
 
@@ -254,6 +254,35 @@ class MemberCardTest {
         r.login("8", "482915")
         assertNull(r.cached(), "картата на предишния член не остава")
         assertNull(r.offlinePass(), "нито пропускът му")
+    }
+
+    @Test fun paidDuesAreRememberedForTheYearUntilSignOut() = runTest {
+        val r = repo()
+        r.login("7", "482915")
+        assertFalse(r.duesSettled(2026), "още не е питано")
+        r.dues()
+        assertFalse(r.duesSettled(2026), "неплатен — пита се отново")
+        dues = """{"year":2026,"amount":10,"deadline":"2026-12-31","status":"paid","years":[{"year":2026,"status":"paid"}]}"""
+        r.dues()
+        // И след рестарт; за следващата година — не.
+        val again = repo()
+        again.ensureLoaded()
+        assertTrue(again.duesSettled(2026))
+        assertFalse(again.duesSettled(2027))
+        // Друг член на същия телефон, после изход — платеното от предишния не важи.
+        r.login("8", "482915")
+        assertFalse(r.duesSettled(2026))
+        r.dues()
+        assertTrue(r.duesSettled(2026))
+        r.logout()
+        assertFalse(r.duesSettled(2026))
+    }
+
+    @Test fun settledNeedsTheSameYearPaid() {
+        assertTrue(DuesReminder.settled(duesOf("paid", "paid"), 2026))
+        assertTrue(DuesReminder.settled(duesOf("overdue", "paid"), 2026), "текущата е платена")
+        assertFalse(DuesReminder.settled(duesOf("paid", "paid"), 2027))
+        assertFalse(DuesReminder.settled(duesOf("unpaid", "unpaid"), 2026))
     }
 
     @Test fun reminderSteps() {

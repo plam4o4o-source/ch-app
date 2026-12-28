@@ -2,12 +2,14 @@ package org.chyavorec.data
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.test.runTest
+import org.chyavorec.core.AppError
 import org.chyavorec.core.FixedClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.data.repository.EventsRepository
 import org.chyavorec.domain.model.Event
 import org.chyavorec.domain.repository.InMemoryPayloadCache
 import org.chyavorec.domain.service.EventsService
+import org.chyavorec.domain.service.Fetched
 import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -60,5 +62,45 @@ class EventsRepositoryTest {
         repo.events(force = true)
         clock.advanceSeconds(3 * 24 * 3600L)
         assertEquals(listOf("oct"), repo.cachedCurrent()!!.data.map { it.id })
+    }
+
+    /** [next] — отговорът на сайта; хеш `null` — непълни данни. */
+    private class HashedEvents(var next: Outcome<Fetched<List<Event>>>) : EventsService {
+        override suspend fun fetchEvents(): Outcome<List<Event>> = error("не се ползва")
+        override suspend fun fetchEventsIfChanged(knownHash: String?) = next
+    }
+
+    @Test fun onlyFreshCompleteCalendarsReachTheListener() = runTest {
+        val a = listOf(ev("past", "2026-03-01"), ev("a", "2026-10-02"))
+        val b = listOf(ev("b", "2026-10-09"))
+        val site = HashedEvents(Outcome.Success(Fetched.Changed(a, "h1")))
+        val cache = InMemoryPayloadCache()
+        val seen = mutableListOf<Pair<List<Event>, List<Event>?>>()
+        val repo = EventsRepository(site, cache, clock, Dispatchers.Unconfined, onFresh = { fresh, previous -> seen += fresh to previous })
+
+        repo.events(force = true)
+        assertEquals(listOf<Pair<List<Event>, List<Event>?>>(a to null), seen, "целият календар, и с миналите")
+        // Пресен кеш, грешка и непълни данни — нищо.
+        repo.events(force = false)
+        site.next = Outcome.Failure(AppError.Network)
+        repo.events(force = true)
+        site.next = Outcome.Success(Fetched.Changed(b, null))
+        repo.events(force = true)
+        assertEquals(1, seen.size)
+        // Нов календар — с предишния; същият — потвърден.
+        site.next = Outcome.Success(Fetched.Changed(a, "h1"))
+        repo.events(force = true)
+        site.next = Outcome.Success(Fetched.Unchanged)
+        repo.events(force = true)
+        assertEquals(listOf(a to b, a to null), seen.drop(1))
+    }
+
+    @Test fun listenerErrorDoesNotStopTheEvents() = runTest {
+        val list = listOf(ev("a", "2026-10-02"))
+        val repo = EventsRepository(
+            HashedEvents(Outcome.Success(Fetched.Changed(list, "h1"))), InMemoryPayloadCache(), clock, Dispatchers.Unconfined,
+            onFresh = { _, _ -> error("база") },
+        )
+        assertEquals(list, (repo.events(force = true) as Outcome.Success).value.data)
     }
 }

@@ -111,6 +111,10 @@ object EventKeys {
         return PREFIX + datePart + ":" + normalizeTitle(title)
     }
 
+    /** Началният ден от стабилния ключ; `null` — без ден или ключ от по-стара версия. */
+    fun dayOf(id: String): LocalDate? =
+        if (id.startsWith(PREFIX)) runCatching { LocalDate.parse(id.drop(PREFIX.length).take(10)) }.getOrNull() else null
+
     /**
      * Ключ от по-стара версия — поредният номер от сайта („event-07“) или резервният ключ на
      * стария разчитач („event-1-6-…“): не сочи надеждно към проява и се преназначава или отпада.

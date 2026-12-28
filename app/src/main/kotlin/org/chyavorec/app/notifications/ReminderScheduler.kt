@@ -18,7 +18,9 @@ import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.core.AppClock
 import org.chyavorec.core.Outcome
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.EventBells
 import org.chyavorec.domain.model.EventKeys
+import org.chyavorec.domain.model.TomorrowReminder
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -30,6 +32,9 @@ import java.util.concurrent.TimeUnit
  * На Android 16+ — и живо известие от 30 минути преди началото ([EventLiveUpdates]).
  * Ключът е стабилният ключ на проявата ([EventKeys]); проява без обявен ден няма напомняне
  * ([remindAt] = null). Известие идва само с включени „Събития“ в Настройки › Известия.
+ *
+ * Записът (звънчето) отпада, щом напомнянето звънне. При всеки свеж календар от сайта звънчетата се
+ * сверяват с него ([reconcile]): преместена проява — напомнянето отива на новата дата, отпаднала — отменя се.
  */
 class ReminderScheduler(
     private val context: Context,
@@ -76,6 +81,56 @@ class ReminderScheduler(
         dbWrite { dao.delete(eventId) }
     }
 
+    /**
+     * Сверява звънчетата със свежия календар [fresh] (целия, и с миналите; [previous] — предишния,
+     * ако е известен): решава [EventBells]. Без ново известие за преместената проява. Записите
+     * на отдавна звъннали напомняния (от версии, които не ги триеха) също отпадат — само записът,
+     * за да остане живото известие преди началото.
+     */
+    suspend fun reconcile(fresh: List<Event>, previous: List<Event>?) {
+        val rows = try {
+            dao.all()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            return
+        }
+        val now = clock.now().toEpochMilli()
+        val bells = rows.mapTo(mutableSetOf()) { it.eventId }
+        for (r in rows) {
+            // Старите ключове са работа на [migrateLegacy].
+            if (EventKeys.isLegacy(r.eventId)) continue
+            if (r.remindAtMillis < now - FIRED_GRACE_MS) {
+                dbWrite { forget(r.eventId) }
+                continue
+            }
+            when (val fate = EventBells.decide(r.eventId, r.title, fresh, previous, clock.today())) {
+                EventBells.Fate.Keep -> Unit
+                EventBells.Fate.Drop -> cancel(r.eventId)
+                is EventBells.Fate.Move -> {
+                    cancel(r.eventId)
+                    if (fate.event.id !in bells && schedule(fate.event)) bells += fate.event.id
+                }
+            }
+        }
+    }
+
+    /**
+     * Последна проверка в часа на напомнянето, само по кеша [cached]: `false` — проявата вече не е
+     * на тази дата и известие не бива да идва (напомнянето се мести или отпада). Без отмяна на
+     * задачите — вика се от самата задача.
+     */
+    internal suspend fun stillOn(id: String, title: String, cached: List<Event>): Boolean {
+        val fate = EventBells.decide(id, title, cached, null, clock.today())
+        if (fate == EventBells.Fate.Keep) return true
+        dbWrite { forget(id) }
+        if (fate is EventBells.Fate.Move) {
+            val known = runCatching { dao.all().any { it.eventId == fate.event.id } }.getOrDefault(false)
+            if (!known) schedule(fate.event)
+        }
+        return false
+    }
+
     internal fun tag(id: String) = "event-reminder:" + id.hashCode()
 
     /**
@@ -112,6 +167,8 @@ class ReminderScheduler(
     companion object {
         const val KEY_TITLE = "title"
         const val KEY_ID = "id"
+        /** Напомняне с толкова минал час вече е звъннало (задачите може да закъснеят с часове, не с ден). */
+        private const val FIRED_GRACE_MS = 24 * 60 * 60 * 1000L
     }
 }
 
@@ -138,12 +195,18 @@ class EventReminderWorker(context: Context, params: WorkerParameters) : Coroutin
             } else null
             if (c != null) dbWrite { c.reminders.forget(id) }
             id = legacyMatch?.id ?: return Result.success()
+        } else if (c != null && id.isNotBlank()) {
+            // Календарът се е променил след поставянето на звънчето — без напомняне за старата дата.
+            val cached = safely { c.eventsRepository.cached()?.data }
+            if (cached != null && !c.reminders.stillOn(id, title, cached)) return Result.success()
         }
         val notificationId = NotificationIds.event(id)
         // Събитието от кеша (без мрежа) — за снимката и бутоните; без него — само текст.
         val event = if (c != null && id.isNotBlank() && Notifier.canNotify(applicationContext)) {
             legacyMatch ?: safely { c.eventsRepository.find(id) }
         } else null
+        // Звънчето изчезва след напомнянето — „Утре: …“ да не повтори същата проява тази вечер.
+        event?.date?.let { date -> safely { c?.settings?.addTomorrowReminded(listOf(TomorrowReminder.key(event, date.take(10)))) } }
         // Докосването отваря самото събитие (под него — списъкът със събития).
         Notifier.show(
             applicationContext, Channel.EVENTS, notificationId,
@@ -152,6 +215,8 @@ class EventReminderWorker(context: Context, params: WorkerParameters) : Coroutin
             actions = if (c != null && event != null) RichNotifications.eventActions(applicationContext, event, c.clock.zone(), notificationId) else emptyList(),
             image = if (c != null && event != null) RichNotifications.image(applicationContext, c, event.imageUrl) else null,
         )
+        // Напомнянето звънна — звънчето се изключва (живото известие преди началото не зависи от записа).
+        if (c != null && legacyMatch == null && id.isNotBlank()) dbWrite { c.reminders.forget(id) }
         return Result.success()
     }
 

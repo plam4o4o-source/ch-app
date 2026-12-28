@@ -27,6 +27,7 @@ import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.app.ui.navigation.LaunchIntents
 import org.chyavorec.core.BulgarianDates
 import org.chyavorec.domain.model.Event
+import org.chyavorec.domain.model.EventBells
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -242,6 +243,12 @@ class EventLiveUpdateWorker(context: Context, params: WorkerParameters) : Corout
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
         val now = c.clock.now().toEpochMilli()
         if (now >= start) return Result.success()
+        // Проявата е преместена или отпаднала след напомнянето (звънчето вече го няма) — без „започва скоро“.
+        val calendar = runCatching { c.eventsRepository.cached()?.data }.getOrNull()
+        if (calendar != null && EventBells.decide(id, title, calendar, null, c.clock.today()) != EventBells.Fate.Keep) {
+            EventLiveUpdates.cancel(applicationContext, id)
+            return Result.success()
+        }
         val notificationId = NotificationIds.event(id)
         // Опресняване на вече махнато известие — нищо (и без следващи опреснявания).
         if (inputData.getBoolean(EventLiveUpdates.KEY_REFRESH, false) && !LiveUpdates.isEventShowing(applicationContext, notificationId)) {
