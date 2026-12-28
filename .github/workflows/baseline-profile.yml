@@ -58,226 +58,49 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  generate:
-    if: ${{ !inputs.benchmark }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    # Само четене, и токенът не остава в .git/config: Gradle, тестовете и емулаторът изпълняват
-    # код от хранилището. Commit-ът и сливането са в задачата „merge“.
-    permissions:
-      contents: read
-    env:
-      FROM_MAIN: ${{ github.ref == 'refs/heads/main' }}
-    steps:
-      # Точно commit-ът на пускането (github.sha): при schedule — последният в main, при
-      # ръчно пускане — върхът на избрания клон. Профилът в него е мярката за проверката.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "25"
-
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-
-      # Сглобяване преди емулатора (по-малко време с вървящ емулатор). nonMinifiedRelease
-      # се създава от Baseline Profile плъгина; без ограничението до ARM (виж app/build.gradle.kts),
-      # така че APK-ът съдържа и x86_64 native библиотеките за емулатора.
-      - name: Build app and profile generator
-        run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:assembleProdNonMinifiedRelease :baselineprofile:assembleProdNonMinifiedRelease
-
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
-      # Компилаторът на Kotlin (демон от стъпката за сглобяване) повече не трябва — паметта
-      # на runner-а остава за емулатора.
-      - name: Free memory for the emulator
-        run: |
-          pkill -f KotlinCompileDaemon || true
-          free -m
-
-      # BaselineProfileRule: API 33+ (без root). Анимациите остават включени — кодът им
-      # също трябва да влезе в профила. Не 35: там емулаторът в CI замръзва при превъртане
-      # на „Начало“ (и при стари версии на приложението — проблем на емулатора), а генераторът
-      # превърта точно него. GPU: swangle_indirect — със swiftshader_indirect емулаторът
-      # изчезва (adb: device not found) минута-две след старта на приложението. 4 ядра,
-      # а при неуспех — още един опит с нов емулатор на API 34.
-      - name: Generate baseline + startup profile on emulator
-        id: generate
-        continue-on-error: true
-        timeout-minutes: 75
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
-        with:
-          api-level: 33
-          target: google_apis
-          arch: x86_64
-          ram-size: 4096M
-          cores: 4
-          disk-size: 6000M
-          disable-animations: false
-          emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:generateBaselineProfile
-
-      # При неуспех — причината направо в лога (виж скрипта).
-      - name: Show test failures (first attempt)
-        if: steps.generate.outcome == 'failure'
-        run: bash .github/scripts/baseline-profile-diagnostics.sh
-
-      - name: Generate baseline + startup profile on emulator (retry)
-        if: steps.generate.outcome == 'failure'
-        timeout-minutes: 75
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
-        with:
-          api-level: 34
-          target: google_apis
-          arch: x86_64
-          ram-size: 4096M
-          cores: 4
-          disk-size: 6000M
-          disable-animations: false
-          emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:generateBaselineProfile
-
-      - name: Show test failures
-        if: failure()
-        run: bash .github/scripts/baseline-profile-diagnostics.sh
-
-      # Кои пътища са минали („journey <име>: ok / incomplete / failed“) и бележките им — в лога
-      # и като таблица в обобщението; непълен път е предупреждение (виж скрипта).
-      - name: Journeys (logcat)
-        if: always()
-        run: bash .github/scripts/baseline-profile-journeys.sh
-
-      # Броят правила за ключовите екрани; профил без някой от тях (или с много по-малко
-      # правила от сегашния) се отхвърля — main остава с предишния.
-      - name: Check generated profile
-        run: |
-          ls -la app/src/main/generated/baselineProfiles
-          bash .github/scripts/baseline-profile-check.sh
-          if [ "$FROM_MAIN" = "true" ]; then
-            echo "- към клона \`baseline-profile/update\`" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "- от \`$GITHUB_REF_NAME\` — само artifact, без commit" >> "$GITHUB_STEP_SUMMARY"
-          fi
-
-      # Профилът за задачата „merge“ (и за преглед) — само ако проверката е минала.
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: baseline-profile
-          path: app/src/main/generated/baselineProfiles/
-          if-no-files-found: error
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: baseline-profile-test-outputs
-          path: |
-            baselineprofile/build/outputs/
-            baselineprofile/build/reports/
-          if-no-files-found: ignore
-
-  # Commit и сливане — само от main (профил, генериран от друг клон, никога не стига до main)
-  # и само с проверен профил. Без Gradle и без емулатор: чисто копие на commit-а на пускането,
-  # профилът — от artifact-а на „generate“, git hooks са изключени.
-  merge:
-    needs: generate
-    if: github.ref == 'refs/heads/main'
+  pair:
+    if: ${{ inputs.benchmark }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     permissions:
-      contents: write
-      actions: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          # Историята без съдържанието на файловете (то идва при нужда): иначе се теглят и
-          # всички клонове с резултати (emulator-results, screenshots) — минути вместо секунди.
-          filter: blob:none
-
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: baseline-profile
-          path: app/src/main/generated/baselineProfiles
-
-      - name: Commit to branch baseline-profile/update
-        id: commit
-        run: |
-          git config core.hooksPath /dev/null
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B baseline-profile/update
-          git add app/src/main/generated/baselineProfiles
-          # Генерираният профил заменя ръчния с wildcard правила.
-          if [ -f app/src/main/baseline-prof.txt ]; then git rm -q app/src/main/baseline-prof.txt; fi
-          if git diff --cached --quiet; then
-            echo "Profile unchanged — nothing to merge."
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          git commit -q -m "Профил за бърз старт: генериран на емулатор от ${GITHUB_SHA::7}"
-          git push -f origin baseline-profile/update
-          echo "changed=true" >> "$GITHUB_OUTPUT"
-
-      # Пълната проверка на commit-а с профила; при зелен „checks“ — main напред до него.
-      # Ако main е мръднал, докато вървят проверките — пренасяне и още един опит.
-      - name: Check and merge into main
-        if: steps.commit.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PUSH_TOKEN: ${{ secrets.PROFILE_PUSH_TOKEN }}
-        run: bash .github/scripts/baseline-profile-merge.sh
-
-  # Macrobenchmark (ръчно, „benchmark“ = true): build-ът benchmarkRelease на :app (минифициран като
-  # release) на същия емулатор като профила. Неуспешно измерване (емулаторът, мрежата) е само
-  # предупреждение — пускането остава зелено; числата не се сравняват с нищо.
-  benchmark:
-    if: ${{ inputs.benchmark }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    permissions:
       contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        order: ["A S B B S A", "B S A A S B", "S A B B A S"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-
+        with: { ref: wave45/bench-base, path: A, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: wave45/speed, path: S, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { ref: wave45/integ, path: B, persist-credentials: false }
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
           distribution: temurin
           java-version: "25"
-
       - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-
-      - name: Build app and benchmarks
-        run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon :app:assembleProdBenchmarkRelease :baselineprofile:assembleProdBenchmarkRelease
-
+      - name: Build the three versions
+        run: |
+          lscpu | grep "Model name"
+          for v in A S B; do (cd $v && bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon -PdevBenchmark=true :app:assembleDevBenchmarkRelease :baselineprofile:assembleDevBenchmarkRelease); done
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-
-      - name: Free memory for the emulator
-        run: |
           pkill -f KotlinCompileDaemon || true
-          free -m
-
-      # Само тестовете с MacrobenchmarkRule (генераторът на профила се пропуска); на емулатор
-      # Macrobenchmark иначе спира с грешка EMULATOR — тук числата са ориентир, не мярка.
-      - name: Macrobenchmark on emulator
-        id: bench
-        continue-on-error: true
+          mkdir -p out
+          cat > pair.sh <<'EOF'
+          n=0
+          for v in $1; do
+            n=$((n+1))
+            (cd $v && rm -rf baselineprofile/build/outputs/connected_android_test_additional_output && ./gradlew --no-daemon -q -PdevBenchmark=true :baselineprofile:connectedDevBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.chyavorec.baselineprofile.MyHubBenchmarks -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR) || echo "run $n $v failed"
+            find $v/baselineprofile/build/outputs -name '*benchmarkData.json' -exec cp {} out/$n-$v.json \;
+          done
+          EOF
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         timeout-minutes: 90
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 33
           target: google_apis
@@ -287,94 +110,20 @@ jobs:
           disk-size: 6000M
           disable-animations: false
           emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: ./gradlew --no-daemon :baselineprofile:connectedProdBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=Macrobenchmark -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR
-
-      - name: Benchmark results
+          script: bash pair.sh "${{ matrix.order }}"
+      - name: Report
         if: always()
         run: |
-          python3 .github/scripts/macrobenchmark-report.py baselineprofile/build/outputs
-          if [ "${{ steps.bench.outcome }}" != "success" ]; then
-            echo "::warning::Macrobenchmark did not finish on the emulator (see the log above) — results may be partial."
-            bash .github/scripts/baseline-profile-diagnostics.sh
-          fi
-
+          python3 - <<'EOF'
+          import json,glob,os
+          for f in sorted(glob.glob('out/*.json')):
+              for b in json.load(open(f))['benchmarks']:
+                  m=b['sampledMetrics']['frameDurationCpuMs']; runs=m['runs']
+                  tot=[round(sum(r)) for r in runs]; big=[round(max(r)) for r in runs]
+                  print('PAIR',os.path.basename(f)[:-5],b['name'],'P50 %.1f P90 %.1f P95 %.1f P99 %.1f'%(m['P50'],m['P90'],m['P95'],m['P99']),'frames',[len(r) for r in runs],'sum',tot,'max',big)
+          EOF
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: macrobenchmark-results
-          path: |
-            baselineprofile/build/outputs/
-            baselineprofile/build/reports/
-          if-no-files-found: ignore
-
-  # „Моето“ след вход: превъртане и Днес / Четене / Профил (MyHubBenchmarks) — на dev варианта с демо
-  # данни (в prod няма демо вход). Само ръчно, със същата отметка „benchmark“ и успоредно с горната:
-  # не бави нито нея, нито изданията. Вариантът „dev“ на :baselineprofile съществува единствено с
-  # -PdevBenchmark=true — задачите „generate“ и „merge“ не го виждат.
-  benchmark-my:
-    if: ${{ inputs.benchmark }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 120
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          ref: ${{ github.sha }}
-          persist-credentials: false
-
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
-        with:
-          distribution: temurin
-          java-version: "25"
-
-      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
-
-      - name: Build dev app (demo data) and benchmarks
-        run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon -PdevBenchmark=true :app:assembleDevBenchmarkRelease :baselineprofile:assembleDevBenchmarkRelease
-
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
-      - name: Free memory for the emulator
-        run: |
-          pkill -f KotlinCompileDaemon || true
-          free -m
-
-      # Както при „benchmark“: на емулатор числата са само ориентир.
-      - name: Macrobenchmark on emulator
-        id: bench
-        continue-on-error: true
-        timeout-minutes: 90
-        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
-        with:
-          api-level: 33
-          target: google_apis
-          arch: x86_64
-          ram-size: 4096M
-          cores: 4
-          disk-size: 6000M
-          disable-animations: false
-          emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: ./gradlew --no-daemon -PdevBenchmark=true :baselineprofile:connectedDevBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.chyavorec.baselineprofile.MyHubBenchmarks -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR
-
-      - name: Benchmark results
-        if: always()
-        run: |
-          python3 .github/scripts/macrobenchmark-report.py baselineprofile/build/outputs
-          if [ "${{ steps.bench.outcome }}" != "success" ]; then
-            echo "::warning::Macrobenchmark did not finish on the emulator (see the log above) — results may be partial."
-            bash .github/scripts/baseline-profile-diagnostics.sh
-          fi
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
-        with:
-          name: macrobenchmark-my-results
-          path: |
-            baselineprofile/build/outputs/
-            baselineprofile/build/reports/
-          if-no-files-found: ignore
+          name: pair-${{ strategy.job-index }}
+          path: out/
