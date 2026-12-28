@@ -1,6 +1,7 @@
 package org.chyavorec.app.ui
 
 import android.app.Application
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -14,6 +15,8 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import kotlinx.coroutines.runBlocking
@@ -110,13 +113,24 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         // Трети ден, а списъкът е оставен превъртян: книгата би била над видимото — остава за после.
         compose.onAllNodes(results).onFirst().performScrollToNode(hasText("Боряна"))
         settle()
+        // Леко нагоре — долната лента, отдръпната при превъртането, се връща.
+        compose.onAllNodes(results).onFirst().performTouchInput {
+            swipe(Offset(centerX, height * 0.4f), Offset(centerX, height * 0.55f), durationMillis = 400)
+        }
+        settle()
+        assertTrue(nodes(hasText("резултата", substring = true)).isEmpty(), "списъкът е превъртян")
         click(tabMatcher("Начало"))
         clock.advanceSeconds(24 * 3600L)
-        click(tabMatcher("Каталог"))
-        waitFor("Боряна")
-        settle()
+        openCatalogScrolled()
         assertEquals(0, books())
         assertFalse(claimed(), "не е показана — не се брои")
+    }
+
+    /** Каталогът, оставен превъртян: редът с броя резултати е над видимото. */
+    private fun openCatalogScrolled() {
+        click(tabMatcher("Каталог"))
+        compose.waitUntil(20_000) { nodes(scrubber).isNotEmpty() }
+        settle()
     }
 
     @Test fun nightLook() = catalogShot("w44-book-51-parvo-otvaryane-dark", ThemeMode.DARK)
