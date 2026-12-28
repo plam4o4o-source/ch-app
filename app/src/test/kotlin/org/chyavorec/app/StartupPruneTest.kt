@@ -46,7 +46,8 @@ class StartupPruneTest {
         val document = file("documents", "aabbccddeeff001122334455/pravilnik.pdf", ageDays = 1)
 
         // Изчистването тръгва след първия екран: сваляне, започнато дотогава, още тече.
-        val launch = System.currentTimeMillis() + 5_000
+        val launch = System.currentTimeMillis() - 5_000
+        for (interrupted in listOf(articlePart, documentPart)) assertTrue(interrupted.setLastModified(launch - 60_000))
         val running = file("documents", "112233445566778899aabbcc/pokana.pdf.part", ageDays = 0)
         assertTrue(running.setLastModified(launch + 2_000))
 
