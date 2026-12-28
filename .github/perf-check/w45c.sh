@@ -98,8 +98,8 @@ signout45() {  # $1 — offline | online; $2 — label: the reader signs out fro
   else a input tap $q; sleep 4; fi
   return 0
 }
-yearfirst45() {  # the year story's slide texts (after dump)
-  grep -oE 'text="[^"]{3,}"' $OUT/ui.xml | grep -vE 'Начало|Каталог|Моето|Новини|Още' | head -6 | tr '\n' ' ' | cut -c1-260
+yearfirst45() {  # the year story's current slide: its description (content-desc of the slide; run 1: the texts are the same on every slide)
+  grep -oE 'content-desc="[^"]{16,}"' $OUT/ui.xml | grep -vE 'Затвори|Сподели|Следващ|Предишен' | head -1 | cut -c1-200
 }
 cpu45() {  # $1 — label: CPU of the app over 10 s without input (utime+stime ticks of /proc/pid/stat)
   local pid s1 s2
@@ -183,7 +183,7 @@ part_g5m() {
     done
   else log "CHECK 4 tabs: NOT RUN — $SU_WHY"; fi
   sec "M2. Renew one book in „Моите книги“ (demo), back: „Днес“ shows the same; then „Удължи всички“"
-  su_hub >/dev/null; top38 >/dev/null 2>&1; dump; t1=$(grep -oE 'text="[^"]*(Заявено удължаване|чака библиотеката|срок|Срок|връщане|Върни)[^"]*"' $OUT/ui.xml | head -6 | tr '\n' ' ')
+  su_hub >/dev/null; top38 >/dev/null 2>&1; dump; t1=$(grep -oE '(text|content-desc)=\"[^\"]*(Под игото|Демо заглавие|Заявено|чака|срок|Срок|просроч|Върни|връщане)[^\"]*\"' $OUT/ui.xml | head -8 | tr '\n' ' ')
   log "M2 Днес before: [$t1]"; gshot m2-today-before
   if loansx; then gshot m2-loans-before
     if bring_any '=Удължи срока' 12 || bring_any 'Удължи срока на' 4; then
@@ -191,12 +191,13 @@ part_g5m() {
       sleep 4; dump; t2=$(grep -oE 'text="[^"]*(Заявено удължаване|чака библиотеката|Удължено|нов срок)[^"]*"' $OUT/ui.xml | head -4 | tr '\n' ' ')
       log "M2 loans after the renewal: [$t2]"; gshot m2-loans-after
       back 2; sleep 2; dump; top38 >/dev/null 2>&1; dump
-      t3=$(grep -oE 'text="[^"]*(Заявено удължаване|чака библиотеката|срок|Срок|връщане|Върни)[^"]*"' $OUT/ui.xml | head -6 | tr '\n' ' ')
+      t3=$(grep -oE '(text|content-desc)=\"[^\"]*(Под игото|Демо заглавие|Заявено|чака|срок|Срок|просроч|Върни|връщане)[^\"]*\"' $OUT/ui.xml | head -8 | tr '\n' ' ')
       log "M2 Днес after Back (same visit): [$t3] — on „Днес“: $(python3 $W42P sel $OUT/ui.xml '^Днес$')"; gshot m2-today-after
       log "CHECK 4 renew → Днес: $(echo "$t2" | grep -qE 'Заявено|чака|Удължено|нов срок' && echo "$t3" | grep -qE 'Заявено|чака|Удължено|нов срок' && echo 'PASS (the renewed state is on „Моите книги“ and on „Днес“)' || echo 'CHECK SCREENS (the renewed state not found in both dumps)')"
-      su_hub >/dev/null; top38 >/dev/null 2>&1; dump; log "M2 Днес after a fresh visit: [$(grep -oE 'text="[^"]*(Заявено удължаване|чака библиотеката|срок|Срок)[^"]*"' $OUT/ui.xml | head -6 | tr '\n' ' ')]"
+      su_hub >/dev/null; top38 >/dev/null 2>&1; dump; log "M2 Днес after a fresh visit: [$(grep -oE '(text|content-desc)=\"[^\"]*(Под игото|Демо заглавие|Заявено|чака|срок|Срок|просроч|Върни|връщане)[^\"]*\"' $OUT/ui.xml | head -8 | tr '\n' ' ')]"
     else log "CHECK 4 renew: NOT RUN — no „Удължи срока“: $(texts 10 | cut -c1-200)"; fi
   else log "CHECK 4 renew: NOT RUN — „Моите книги“ not reached"; fi
+  a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 6; dismiss >/dev/null  # the demo's pending renewals live in the process; MIN_BOOKS = 2
   if loansx; then
     if bring_any '=Удължи всички' 10; then
       a input tap $P_FOUND; sleep 2; dump; log "M2 „Удължи всички“ dialog: [$(texts 10 | cut -c1-400)]"; gshot m2-renew-all-dialog

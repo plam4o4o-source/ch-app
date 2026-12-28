@@ -1,2 +1,2 @@
-# v165 run 2: g5u again (run 1 stopped at the bell: CFG unset)
-g5u_26 g5u_36x
+# v165 run 3: g5m again (the year slide by its description; „Удължи всички“ after a restart — the demo keeps pending renewals in the process)
+g5m_26 g5m_36x
