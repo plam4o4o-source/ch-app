@@ -21,7 +21,7 @@ browser = "1.10.0"
 coil = "3.7.0"
 # Lottie (Airbnb) — анимациите в res/raw/lottie_*.json (генерирани: tools/lottie/generate_lottie.py).
 lottie = "6.7.1"
-zxing = "3.5.4"
+zxing = "3.6.0"
 # Скенерът на баркодове на Google (Google Play услуги) — без камера и разпознаване в APK-а.
 codeScanner = "16.1.0"
 palette = "1.1.0"
