@@ -66,7 +66,11 @@ class EventReminderReconcileTest {
         }.joinToString(",") + "]}",
     )
 
-    private suspend fun refresh(): List<Event> = (app.container.eventsRepository.events(force = true) as Outcome.Success).value.data
+    /** Индексът на сайта се помни в паметта 5 минути — времето минава, за да се тегли наистина. */
+    private suspend fun refresh(): List<Event> {
+        clock.advanceSeconds(6 * 60)
+        return (app.container.eventsRepository.events(force = true) as Outcome.Success).value.data
+    }
 
     private suspend fun bells() = reminders.reminderIds.first()
 

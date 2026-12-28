@@ -218,6 +218,8 @@ class LiveUpdatesTest {
         app.container.eventsRepository.events(force = true)
         runLive(start = now + 25 * 60_000L, id = id)
         assertTrue(shown(id) != null)
+        // Индексът на сайта се помни в паметта 5 минути.
+        clock.advanceSeconds(6 * 60)
         calendar(24)
         app.container.eventsRepository.events(force = true)
         runLive(start = now + 25 * 60_000L, id = id, refresh = true)
