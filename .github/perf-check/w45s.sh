@@ -1,8 +1,8 @@
 # TEMPORARY (debug/w30-check; results in emulator-results/v164/store): store screenshots of the released 1.2.64
-# (v1.2.64 = a71e561ba). Screenshots only, nothing measured. The devDebug build of the tag with w41-devstamp.py (as the
+# (v1.2.64 = a71e561ba). Screenshots only, nothing measured. The devDebug build of the tag with w39-devstamp.py (as the
 # 1.2.60 pictures: no FLAG_SECURE; ЯВОРА's /api/javora answered INSIDE the app, the network guard — nothing of ЯВОРА
-# reaches the site; the fake-site switch file is never created, so news / photos are the real public site, read-only
-# GETs). No real sign-in (only the dev flavour's demo reader DEMO-0001, for the optional year story, taken last), no
+# reaches the site; run 1 used w41-devstamp, whose TestSiteGuard always blocks /data/news.json — home and news were
+# „Няма връзка“; run 2 uses w39 only, so news / photos are the real public site, read-only GETs). No real sign-in (only the dev flavour's demo reader DEMO-0001, for the optional year story, taken last), no
 # form, no hold, nothing shared. Status bar: SystemUI demo mode, 10:00. Full-size PNGs in $OUT/store (not converted).
 W45S_PARTS=" s45_36x "
 W20_PARTS="$W20_PARTS $W45S_PARTS"
@@ -11,7 +11,7 @@ sbdemo() {  # the clean status bar: demo mode, 10:00, full battery and Wi-Fi, no
   a settings put global sysui_demo_allowed 1
   local c
   for c in "enter" "clock -e hhmm 1000" "battery -e level 100 -e plugged false -e powersave false" \
-    "network -e wifi show -e level 4 -e fully true" "network -e mobile show -e datatype none -e level 4 -e fully true" \
+    "network -e wifi show -e level 4 -e fully true" "network -e mobile hide" \
     "network -e airplane hide" "notifications -e visible false" \
     "status -e volume hide -e bluetooth hide -e location hide -e alarm hide -e sync hide -e mute hide -e speakerphone hide -e zen hide"; do
     a am broadcast -a com.android.systemui.demo -e command $c >/dev/null 2>&1
@@ -34,7 +34,7 @@ part_s45() {
   CFG39=store; CFG40=store; OWN_DIR=""
   [ -f app-devstamp.apk ] || { log "no app-devstamp.apk"; w30_end; return; }
   sbdemo
-  sec "S0. Fresh install of the devDebug 1.2.64 (v1.2.64 + w41-devstamp), Bulgarian; first start, prompts dismissed"
+  sec "S0. Fresh install of the devDebug 1.2.64 (v1.2.64 + w39-devstamp), Bulgarian; first start, prompts dismissed"
   yinst fresh || { w30_end; return; }
   a am force-stop $PKG; launch >/dev/null; sleep 7; dismiss; ready >/dev/null; dims
   sec "S1. (extra) The catalogue at its first opening — the large open book"
@@ -79,6 +79,7 @@ part_s45() {
   back 1.5; dump; has 'Честитка от Яворец' && back 1.5
   a settings put global auto_time 1; sleep 3; log "CLOCK back to network time: $(a date | tr -d '\r')"
   sec "S9. (extra) „Моята читателска година“ — first slide (the dev flavour's demo reader DEMO-0001)"
+  ready >/dev/null; tab my >/dev/null; sleep 3; dump; log "MY before sign-in: [$(texts 40 | cut -c1-900)]"
   if DEVSTAMP_PKG=$PKG reader_in38; then
     if VER=new openyear44; then sleep 2.5; sshot extra/year-first; sleep 3; sshot extra/year-first-later
     else log "STORE year: FAIL — no „Моята читателска година“ ($SU_WHY)"; fi

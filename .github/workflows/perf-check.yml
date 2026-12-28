@@ -23,7 +23,7 @@ env:
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
   # run 7 — bea13790 (ЯВОРА with Claude)
-  # store screenshots of the released 1.2.64 (s45_36x): the devDebug of the tag v1.2.64 with w41-devstamp.py
+  # store screenshots of the released 1.2.64 (s45_36x): the devDebug of the tag v1.2.64 with w39-devstamp.py
   DEV_REF: a71e561ba14999c49facae45a79a647b4d18c1c7
   BASE_REF: 7219eb2b15f128b45db89c7d7e67f29cdef38bb7
   VN_NEW: "1.2.64"
@@ -118,7 +118,8 @@ jobs:
       - name: The test patch (devstamp — no FLAG_SECURE, the demo reader Тихомир, ЯВОРА answered inside the app, the network guard)
         if: matrix.app == 'devstamp' || matrix.app == 'devns' || matrix.app == 'devbase'
         run: |
-          python3 harness/.github/perf-check/w41-devstamp.py
+          # v164 store: w39-devstamp.py only — w41's TestSiteGuard always blocks the real /data/news.json (the store needs the real news)
+          python3 harness/.github/perf-check/w39-devstamp.py
           git diff --stat
       - name: The test patch of the devRelease builds (w38-devstamp.py --member — the demo reader and member; both org.chyavorec.app.dev, measured one at a time)
         if: ${{ startsWith(matrix.app, 'rel') }}
@@ -217,7 +218,7 @@ jobs:
           case ${{ matrix.app }} in dev) O=app-dev.apk; R=apk-dev-ref.txt;; dev49) O=app-dev49.apk; R=apk-dev49-ref.txt;;
             devbase) O=app-dev-base.apk; R=apk-dev-base-ref.txt;; devstamp) O=app-devstamp.apk; R=apk-devstamp-ref.txt;; devns) O=app-dev-ns.apk; R=apk-dev-ns-ref.txt;; esac
           cp app/build/outputs/apk/dev/debug/app-dev-debug.apk dist/$O
-          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode ${{ matrix.vc }}$(case ${{ matrix.app }} in devstamp) echo ', w41-devstamp.py (fake site: news.json / app-messages.json answered inside the app + guard; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир)';; esac))" > dist/$R
+          echo "devDebug ${{ matrix.vname }} $(git rev-parse --short HEAD) (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode ${{ matrix.vc }}$(case ${{ matrix.app }} in devstamp) echo ', w39-devstamp.py (real site news; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир)';; esac))" > dist/$R
           ls -l dist
       - uses: actions/upload-artifact@v7
         with:
@@ -260,7 +261,7 @@ jobs:
             if [ -f app49.apk ]; then cp app49.apk app.apk; cp apk49-ref.txt apk-ref.txt; cp app49-mapping.txt app-mapping.txt 2>/dev/null || true; echo "1.2.49 as app.apk"; else echo "app49.apk MISSING"; fi;;
           esac
           # the smoothness parts: run.sh installs app.apk first — the devRelease of 1.2.62 (the part installs both builds itself)
-          case "${{ matrix.part }}" in s45*) cp app-devstamp.apk app.apk; cp apk-devstamp-ref.txt apk-ref.txt; echo "devDebug 1.2.64 (v1.2.64 + w41-devstamp) as app.apk";; esac
+          case "${{ matrix.part }}" in s45*) cp app-devstamp.apk app.apk; cp apk-devstamp-ref.txt apk-ref.txt; echo "devDebug 1.2.64 (v1.2.64 + w39-devstamp) as app.apk";; esac
           case "${{ matrix.part }}" in w42*|v4*|p4*) cp app-rel-new.apk app.apk; cp apk-rel-ref.txt apk-ref.txt; cp app-rel-new-mapping.txt app-mapping.txt 2>/dev/null || true; echo "devRelease 1.2.62 as app.apk";; esac
           case "${{ matrix.part }}" in w30h*)
             if [ -f app-dev49.apk ]; then cp app-dev49.apk app-dev.apk; cp apk-dev49-ref.txt apk-dev-ref.txt; else rm -f app-dev.apk; fi;;
