@@ -1540,10 +1540,11 @@ EOF
 . $H_/w41c.sh
 . $H_/w42c.sh
 . $H_/w44c.sh
+. $H_/w45s.sh
 # ================================================================= main
 NEW_VC=${VC_NEW:-1507400}
 setup
-if part_w44c_all; then :; elif part_w42c_all; then :; elif part_w41c_all; then :; elif part_w40c_all; then :; elif part_w39c_all; then :; elif part_w38c_all; then :; elif part_w37c_all; then :; elif part_w36c_all; then :; elif part_w35c_all; then :; elif part_w34c_all; then :; elif part_w33c_all; then :; elif part_w32c_all; then :; elif part_w31c; then :; elif part_w30c; then :; elif part_w29c; then :; elif part_w27c; then :; elif part_w26c; then :; elif part_ft; then :; elif part_w28; then :; elif part_w27; then :; elif part_w26; then :; elif part_w25; then :; elif part_w24; then :; elif part_a7; then :; elif part_w22; then :; elif part_a6; then :; elif part_w21; then :; elif part_final; then :; elif part_card; then :; elif part_w20; then :; elif part_w19; then :; elif part_w18; then :; elif part_w16; then :; else
+if part_w45s_all; then :; elif part_w44c_all; then :; elif part_w42c_all; then :; elif part_w41c_all; then :; elif part_w40c_all; then :; elif part_w39c_all; then :; elif part_w38c_all; then :; elif part_w37c_all; then :; elif part_w36c_all; then :; elif part_w35c_all; then :; elif part_w34c_all; then :; elif part_w33c_all; then :; elif part_w32c_all; then :; elif part_w31c; then :; elif part_w30c; then :; elif part_w29c; then :; elif part_w27c; then :; elif part_w26c; then :; elif part_ft; then :; elif part_w28; then :; elif part_w27; then :; elif part_w26; then :; elif part_w25; then :; elif part_w24; then :; elif part_a7; then :; elif part_w22; then :; elif part_a6; then :; elif part_w21; then :; elif part_final; then :; elif part_card; then :; elif part_w20; then :; elif part_w19; then :; elif part_w18; then :; elif part_w16; then :; else
 case $PART in
   abstart-*) part_abstart;;
   jank-*) part_jank;;

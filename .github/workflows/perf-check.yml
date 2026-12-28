@@ -23,7 +23,8 @@ env:
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
   # run 7 — bea13790 (ЯВОРА with Claude)
-  DEV_REF: 2d57666146bc8aab1f4ffb06a900f0ba9ecefa40
+  # store screenshots of the released 1.2.64 (s45_36x): the devDebug of the tag v1.2.64 with w41-devstamp.py
+  DEV_REF: a71e561ba14999c49facae45a79a647b4d18c1c7
   BASE_REF: 7219eb2b15f128b45db89c7d7e67f29cdef38bb7
   VN_NEW: "1.2.64"
   VC_NEW: "2002400"
@@ -94,8 +95,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: relnew, vname: "1.2.64", vc: "2002400", suffix: "" }
-          - { app: relbase, vname: "1.2.63", vc: "2002300", suffix: "" }
+          - { app: devstamp, vname: "1.2.64", vc: "2002400", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -260,6 +260,7 @@ jobs:
             if [ -f app49.apk ]; then cp app49.apk app.apk; cp apk49-ref.txt apk-ref.txt; cp app49-mapping.txt app-mapping.txt 2>/dev/null || true; echo "1.2.49 as app.apk"; else echo "app49.apk MISSING"; fi;;
           esac
           # the smoothness parts: run.sh installs app.apk first — the devRelease of 1.2.62 (the part installs both builds itself)
+          case "${{ matrix.part }}" in s45*) cp app-devstamp.apk app.apk; cp apk-devstamp-ref.txt apk-ref.txt; echo "devDebug 1.2.64 (v1.2.64 + w41-devstamp) as app.apk";; esac
           case "${{ matrix.part }}" in w42*|v4*|p4*) cp app-rel-new.apk app.apk; cp apk-rel-ref.txt apk-ref.txt; cp app-rel-new-mapping.txt app-mapping.txt 2>/dev/null || true; echo "devRelease 1.2.62 as app.apk";; esac
           case "${{ matrix.part }}" in w30h*)
             if [ -f app-dev49.apk ]; then cp app-dev49.apk app-dev.apk; cp apk-dev49-ref.txt apk-dev-ref.txt; else rm -f app-dev.apk; fi;;
@@ -406,6 +407,8 @@ jobs:
             git show FETCH_HEAD:index.md > index.md
             grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.64 (${NEW_REF:0:8}) vs 1.2.63: the living book, Sofia Sans, micro motions — functional pass (API 26 / 36) and performance (API 28 / 36): [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
+            # the store screenshots (s45*): also as $V/store/ (full-size PNGs)
+            if ls -d "$W"/results/s45*/store >/dev/null 2>&1; then git rm -r -q --cached --ignore-unmatch "$V/store"; rm -rf "$V/store"; mkdir -p "$V/store"; for d in "$W"/results/s45*/store; do cp -r "$d/." "$V/store/"; done; git add -A -- "$V/store"; fi
             git add -A -- "$V/runs.txt" "$V/index.md" "$V/size/apks.txt" "$V/size/apk-content.txt" "$V/size/apk-delta.txt" index.md
             C=$(git commit-tree "$(git write-tree)" -p "$TIP" -m "Emulator results $V for $SRC (run $RUN)") || { echo "write-tree/commit failed (promisor fetch?); retrying"; sleep $((try * 7)); continue; }
             git push origin "$C:refs/heads/emulator-results" && break

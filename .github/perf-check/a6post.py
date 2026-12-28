@@ -17,7 +17,7 @@ n = saved = 0
 if Image is not None:
     for root, _, files in os.walk(out):
         rel = os.path.relpath(root, out).replace(os.sep, '/')
-        if rel.startswith('share') or rel.startswith('sheets'):
+        if rel.startswith('share') or rel.startswith('sheets') or rel.startswith('store'):
             continue
         small = any(k in rel for k in ('tour', 'robust', 'rotation', 'procdeath', 'debug', 'a11y'))
         for f in files:
