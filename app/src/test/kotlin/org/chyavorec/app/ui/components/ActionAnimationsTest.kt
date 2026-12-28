@@ -86,6 +86,27 @@ class ActionAnimationsTest {
                 }
             }
         }
+        awaitDrawn("live")
+        awaitDrawn("rest")
+    }
+
+    /**
+     * Файлът се чете в друга нишка — по истинския часовник, не по тестовия. Без това изчакване на
+     * натоварена машина лъчът тръгва чак по средата на броенето и „покоят“ го хваща в движение.
+     */
+    private fun awaitDrawn(tag: String) {
+        val until = System.nanoTime() + 10_000_000_000L
+        while (blank(capture(tag))) {
+            assertTrue(System.nanoTime() < until, "$tag: рисунката не се появи")
+            Thread.sleep(5)
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+        }
+    }
+
+    private fun blank(b: Bitmap): Boolean {
+        for (x in 0 until b.width) for (y in 0 until b.height) if (b.getPixel(x, y) != android.graphics.Color.WHITE) return false
+        return true
     }
 
     /** До ~0,6 s след началото на второто изиграване на лъча (първото е 1,2 s, следващото — след SCAN_SWEEP_PERIOD_MS). */
