@@ -6,7 +6,7 @@
 # idle / motion verdict depends on it (screenshots and gfxinfo only, ≥ 5 s after the last dump), screenshots for motion.
 # The catalogue (katalog.json) is a public read-only GET; the slow network is the emulator's own (adb emu network speed/delay).
 # Uses the functions of w42c.sh (meas42, prep42, member42, su_*, catview42, idle5 …).
-W44C_PARTS=" v4d_26 v4d_36x v4a_26 v4a_36x v4b_26 v4b_36x v4c_26 v4c_36x p4s_28 p4s_36x p4m_28 p4m_36x p4k_28 p4k_36x p4f_28 p4f_36x "
+W44C_PARTS=" v4e_26 v4e_36x v4d_26 v4d_36x v4a_26 v4a_36x v4b_26 v4b_36x v4c_26 v4c_36x p4s_28 p4s_36x p4m_28 p4m_36x p4k_28 p4k_36x p4f_28 p4f_36x "
 W20_PARTS="$W20_PARTS $W44C_PARTS"
 W44P=$H_/w44p.py
 CATKEYS44="catalog:katalog.json catalog:fetchedAt catalog:meta catalog:home:2"
@@ -308,10 +308,32 @@ part_v4d() {
   sleep 6; idle5 d5-list-idle
   w30_end
 }
+# ---------------------------------------------------------------- v4e: the first opening by the TAB (plain) vs by the intent, fast network; the cold-start empty state
+tabopen44() {  # $1 — label, $2 — seconds: launch, onboarding away, then the catalogue TAB tapped (a plain opening) with a burst
+  launch >/dev/null; sleep 4; dismiss >/dev/null; ready >/dev/null; cattab44
+  BOOKMIN=1200 loads44 $1 $2; BOOKMIN=1200 bookline44 $1
+}
+part_v4e() {
+  local k
+  p42_common || { w30_end; return; }
+  mkdir -p $OUT/shots/w44 $OUT/b44; netfast
+  for k in 1 2; do
+    sec "E$k. Clean install, fast network, the catalogue opened by its TAB (plain): the large book as the first item?"
+    install42 new; tabopen44 e$k-tab-fresh 15; scap44 e$k-tab-fresh-end; sleep 5; idle5 e$k-after
+  done
+  sec "E3. Clean install, fast network, opened by the pinned-shortcut intent right after the onboarding (as v4d D4)"
+  install42 new; launch >/dev/null; sleep 4; dismiss >/dev/null; firstopen44 e3-intent-fresh 15; scap44 e3-intent-fresh-end
+  sec "E4. Cold start straight into the catalogue (catalogue on the phone): any empty state „Не открихме книги“ before the list?"
+  for k in 1 2; do a am force-stop $PKG; sleep 2; BOOKMIN=0 loadsi44 e4-cold-intent-$k 10; BOOKMIN=0 bookline44 e4-cold-intent-$k; done
+  a am force-stop $PKG; sleep 2; launch >/dev/null; sleep 3; dismiss >/dev/null; cattab44; BOOKMIN=0 loads44 e4-cold-tab 10; BOOKMIN=0 bookline44 e4-cold-tab
+  log "  E4: see shots/w44/b44-e4-* (the empty state „Не открихме книги по това търсене“ vs the list)"
+  w30_end
+}
 part_w44c_all() {
   case "$W44C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null)
   case $PART in
+    v4e*) part_v4e;;
     v4d*) part_v4d;;
     v4a*) part_v4a;; v4b*) part_v4b;; v4c*) part_v4c;;
     p4s*) part_p4s;; p4m*) part_p4m;; p4k*) part_p4k;; p4f*) part_p4f;;
