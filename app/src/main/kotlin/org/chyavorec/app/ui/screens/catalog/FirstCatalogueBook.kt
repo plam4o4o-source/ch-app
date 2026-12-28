@@ -12,13 +12,14 @@ import org.chyavorec.app.ui.components.LivingBookState
 import org.chyavorec.domain.model.Celebrations
 
 /**
- * Голямата „Жива книга“ при първото отваряне на каталога (веднъж на инсталация): докато се зарежда —
+ * Голямата „Жива книга“ при първото отваряне на каталога за деня (веднъж на ден): докато се зарежда —
  * над skeleton-а, а щом списъкът дойде — в началото му, на същото място и в същия кадър ([book] е
  * едно за двете). Стои до края на посещението и се превърта със списъка; излизането от екрана я
- * маха завинаги.
+ * маха до следващия ден.
  *
- * Решава се веднъж на посещение ([update]): само при обикновено отваряне на списъка. Търсене, автор от
- * друг екран, книга отдясно, „Полица“ или нисък екран — без нея, и тя остава за следващия път.
+ * Решава се веднъж на посещение ([update]): само при обикновено отваряне на списъка в началото му.
+ * Търсене, автор от друг екран, книга отдясно, „Полица“, нисък екран или списък, оставен превъртян
+ * (книгата би била над видимото) — без нея, и тя остава за следващия път.
  */
 internal class FirstCatalogueBook {
     val book = LivingBookState()
@@ -32,12 +33,13 @@ internal class FirstCatalogueBook {
 
     /**
      * [seen] и [shelf] — `null`, докато се четат; [direct] — нищо друго не е довело тук; [plain] —
-     * заявката е началната; [fits] — има място; [hasResults] и [searchId] — от CatalogUiState.
+     * заявката е началната; [fits] — има място; [atTop] — списъкът е в началото си (гледа се само при
+     * решението); [hasResults] и [searchId] — от CatalogUiState.
      */
-    fun update(seen: Boolean?, shelf: Boolean?, direct: Boolean, plain: Boolean, fits: Boolean, hasResults: Boolean, searchId: Int): Boolean? {
+    fun update(seen: Boolean?, shelf: Boolean?, direct: Boolean, plain: Boolean, fits: Boolean, atTop: Boolean, hasResults: Boolean, searchId: Int): Boolean? {
         if (visible == null) {
             visible = when {
-                !direct || !plain || !fits || seen == true || shelf == true -> false
+                !direct || !plain || !fits || !atTop || seen == true || shelf == true -> false
                 seen == null || shelf == null -> null
                 else -> true
             }
@@ -58,17 +60,19 @@ internal class FirstCatalogueBook {
     }
 }
 
-/** Показана ли е вече голямата книга; `null` — още се чете (само първия път в процеса). */
+/** Показана ли е вече голямата книга днес; `null` — още се чете (само първия път в процеса). */
 @Composable
 internal fun rememberFirstBookSeen(container: AppContainer): Boolean? {
     val store = container.celebrations
+    // Денят е този на влизането в екрана: решението е едно на посещение.
+    val day = remember { container.clock.today() }
     var seen by remember {
         // Тестовете на останалите екрани отварят каталога без нея (както молбата за известия).
-        mutableStateOf(if (container.config.environment == "test") true else store.known?.contains(Celebrations.FIRST_CATALOGUE))
+        mutableStateOf(if (container.config.environment == "test") true else store.known?.let { Celebrations.catalogueSeen(day, it) })
     }
     if (seen == null) LaunchedEffect(Unit) {
         seen = try {
-            Celebrations.FIRST_CATALOGUE in store.celebrated()
+            Celebrations.catalogueSeen(day, store.celebrated())
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {

@@ -8,6 +8,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.runBlocking
 import org.chyavorec.domain.model.Celebrations
 import org.junit.Test
+import java.time.LocalDate
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
@@ -42,11 +43,14 @@ class CelebrationStoreTest {
         if (Celebrations.FIRST_WANT !in again.celebrated()) assertEquals(1, again.claim { Celebrations.firstWant(1, it) })
         assertNull(again.claim { Celebrations.firstWant(1, it) })
         // Изход: прочетеното и годините са на читателя — следващият празнува своите; списъкът остава.
-        // Голямата книга в каталога — веднъж на инсталация, не веднъж на читател.
-        if (Celebrations.FIRST_CATALOGUE !in again.celebrated()) assertEquals(1, again.claim(Celebrations::firstCatalogue))
-        assertNull(again.claim(Celebrations::firstCatalogue))
+        // Голямата книга в каталога — веднъж на ден на телефона, не на читател; пази се само последният ден.
+        val day = LocalDate.of(2026, 12, 28)
+        again.claim { Celebrations.dailyCatalogue(day.minusDays(1), it) }
+        assertEquals(1, again.claim { Celebrations.dailyCatalogue(day, it) })
+        assertNull(again.claim { Celebrations.dailyCatalogue(day, it) })
         again.clearReader()
-        assertEquals(Celebrations.DEVICE_KEYS, again.celebrated())
+        assertEquals(setOf(Celebrations.FIRST_WANT, Celebrations.catalogueDayKey(day)), again.celebrated())
+        assertEquals(again.celebrated(), again.known)
         assertEquals(10, again.claim { Celebrations.readMilestone(10, it) })
         assertTrue(Celebrations.readKey(10) in again.celebrated())
     }

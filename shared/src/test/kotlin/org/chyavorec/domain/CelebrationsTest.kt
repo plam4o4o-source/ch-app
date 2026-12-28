@@ -2,6 +2,7 @@ package org.chyavorec.domain
 
 import org.chyavorec.domain.model.Celebrations
 import org.chyavorec.domain.model.HistoryItem
+import java.time.LocalDate
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -47,11 +48,36 @@ class CelebrationsTest {
         assertEquals(100, Celebrations.readMilestone(100, c.keys).value)
     }
 
-    @Test fun firstCatalogueOpeningOnce() {
-        val first = Celebrations.firstCatalogue(emptySet())
+    @Test fun catalogueBookOnceADay() {
+        val monday = LocalDate.of(2026, 12, 28)
+        val first = Celebrations.dailyCatalogue(monday, emptySet())
         assertTrue(first.celebrate)
-        assertFalse(Celebrations.firstCatalogue(first.keys).celebrate)
-        assertTrue(Celebrations.DEVICE_KEYS.containsAll(first.keys), "не е на читателя — остава и след изход")
+        assertTrue(first.keys.all(Celebrations::isDeviceKey), "не е на читателя — остава и след изход")
+        // Същия ден — не пак.
+        assertFalse(Celebrations.dailyCatalogue(monday, first.keys).celebrate)
+        assertTrue(Celebrations.catalogueSeen(monday, first.keys))
+        // На другия ден — пак, а вчерашната дата се маха: пази се само една.
+        val next = Celebrations.dailyCatalogue(monday.plusDays(1), first.keys + "read:10")
+        assertTrue(next.celebrate)
+        assertEquals(first.keys, next.drop)
+        assertEquals(setOf(Celebrations.catalogueDayKey(monday.plusDays(1))), next.keys)
+        // Върнат назад часовник: денят не е отбелязан — показва се, без да трупа дати.
+        val back = Celebrations.dailyCatalogue(monday, next.keys)
+        assertTrue(back.celebrate)
+        assertEquals(next.keys, back.drop)
+    }
+
+    @Test fun catalogueBookAfterTheOldOncePerInstallKey() {
+        // 1.2.64 я показваше веднъж на инсталация: след обновяването идва още същия ден, а старият ключ се маха.
+        val old = setOf(Celebrations.FIRST_CATALOGUE, Celebrations.FIRST_WANT)
+        val today = LocalDate.of(2026, 12, 28)
+        assertFalse(Celebrations.catalogueSeen(today, old))
+        val claim = Celebrations.dailyCatalogue(today, old)
+        assertTrue(claim.celebrate)
+        assertEquals(setOf(Celebrations.FIRST_CATALOGUE), claim.drop)
+        assertFalse(Celebrations.isDeviceKey(Celebrations.FIRST_CATALOGUE))
+        assertFalse(Celebrations.isDeviceKey(Celebrations.readKey(10)))
+        assertFalse(Celebrations.isDeviceKey(Celebrations.yearKey(2026)))
     }
 
     @Test fun firstWantToReadOnceEvenAfterEmptyingTheList() {

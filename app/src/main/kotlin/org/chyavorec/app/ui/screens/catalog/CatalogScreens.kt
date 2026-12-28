@@ -111,6 +111,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -343,11 +344,13 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     // Ниска височина (телефон хоризонтално, разделен екран): горната лента се скрива при
     // превъртане и се връща при обратно превъртане — иначе за резултатите остава малко място.
     val compactHeight = windowHeight() < 480.dp
-    // Голямата книга при първото отваряне (виж FirstCatalogueBook) — над skeleton-а, после в началото на списъка.
+    // Голямата книга при първото отваряне за деня (виж FirstCatalogueBook) — над skeleton-а, после в началото на списъка.
     val firstBook = remember { FirstCatalogueBook() }
     val firstVisible = firstBook.update(
         seen = rememberFirstBookSeen(container), shelf = settings?.catalogShelf,
         direct = !requested && selectedInv == null, plain = q == CatalogQuery(), fits = !compactHeight,
+        // Мястото в списъка се помни между посещенията; чете се без абонамент — превъртането не прекомпозира екрана.
+        atTop = Snapshot.withoutReadObservation { listState.firstVisibleItemIndex == 0 },
         hasResults = state.results.isNotEmpty(), searchId = state.searchId,
     )
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
@@ -363,7 +366,7 @@ fun CatalogScreen(navigate: (String) -> Unit) {
     LaunchedEffect(firstVisible == true, settledHere) {
         if (firstVisible != true) return@LaunchedEffect
         listHadBook = true
-        if (settledHere) container.appScope.launch { container.celebrations.claim(Celebrations::firstCatalogue) }
+        if (settledHere) container.appScope.launch { container.celebrations.claim { Celebrations.dailyCatalogue(container.clock.today(), it) } }
     }
     // Докато се решава и докато първото търсене върви, остава skeleton-ът: без мигване на празен списък.
     val awaiting = firstVisible == null || (firstVisible && state.awaitingFirst)

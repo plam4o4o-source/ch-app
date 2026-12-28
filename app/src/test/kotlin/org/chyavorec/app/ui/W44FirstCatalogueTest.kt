@@ -38,8 +38,9 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 /**
- * Вълна 44: голямата „Жива книга“ при първото отваряне на каталога — в началото на списъка, готов или
- * бавен; веднъж; не и при търсене. Местата в списъка (показалецът, връщането от книга) са същите.
+ * Вълна 44: голямата „Жива книга“ при първото отваряне на каталога за деня — в началото на списъка, готов
+ * или бавен; веднъж на ден; не и при търсене или в превъртян списък. Местата в списъка (показалецът,
+ * връщането от книга) са същите.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -59,7 +60,7 @@ class W44FirstCatalogueTest : W42NavTestBase() {
     private fun start(mode: ThemeMode = ThemeMode.LIGHT, fontScale: Float = 1f) = launch(mode, fontScale, environment = "first-book")
 
     private fun books() = nodes(book).size
-    private fun claimed() = runBlocking { Celebrations.FIRST_CATALOGUE in store.celebrated() }
+    private fun claimed() = runBlocking { Celebrations.catalogueSeen(clock.today(), store.celebrated()) }
     private fun awaitClaim() = compose.waitUntil(10_000) { claimed() }
     private fun top(m: SemanticsMatcher) = place(nodes(m).first()).top
 
@@ -88,6 +89,34 @@ class W44FirstCatalogueTest : W42NavTestBase() {
         click(tabMatcher("Начало"))
         openCatalog()
         assertEquals(0, books())
+    }
+
+    /** На другия ден посреща отново — веднъж; в списък, оставен превъртян, изчаква. */
+    @Test fun nextDayItComesBackOnce() {
+        start()
+        openCatalog()
+        assertEquals(1, books())
+        awaitClaim()
+        click(tabMatcher("Начало"))
+        clock.advanceSeconds(24 * 3600L)
+        assertFalse(claimed(), "новият ден още не е отбелязан")
+        openCatalog()
+        assertEquals(1, books(), "на другия ден — пак")
+        awaitClaim()
+        assertEquals(setOf(Celebrations.catalogueDayKey(clock.today())), runBlocking { store.celebrated() }, "пази се само последният ден")
+        click(tabMatcher("Начало"))
+        openCatalog()
+        assertEquals(0, books(), "втори път същия ден — без нея")
+        // Трети ден, а списъкът е оставен превъртян: книгата би била над видимото — остава за после.
+        compose.onAllNodes(results).onFirst().performScrollToNode(hasText("Боряна"))
+        settle()
+        click(tabMatcher("Начало"))
+        clock.advanceSeconds(24 * 3600L)
+        click(tabMatcher("Каталог"))
+        waitFor("Боряна")
+        settle()
+        assertEquals(0, books())
+        assertFalse(claimed(), "не е показана — не се брои")
     }
 
     @Test fun nightLook() = catalogShot("w44-book-51-parvo-otvaryane-dark", ThemeMode.DARK)

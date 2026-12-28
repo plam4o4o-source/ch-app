@@ -18,7 +18,7 @@ private val Context.celebrationsDataStore: DataStore<Preferences> by preferences
 )
 
 /**
- * Отпразнуваните постижения — всяко конфети веднъж: [claim] решава и записва в една транзакция
+ * Отпразнуваните постижения — всяко конфети веднъж (голямата книга в каталога — веднъж на ден): [claim] решава и записва в една транзакция
  * (две бързи отваряния на екрана не празнуват два пъти). Само числа и години, без заглавия.
  */
 class CelebrationStore(private val context: Context) {
@@ -40,7 +40,7 @@ class CelebrationStore(private val context: Context) {
             context.celebrationsDataStore.edit { prefs ->
                 val claim = decide(prefs[key].orEmpty())
                 result = claim.value
-                if (claim.keys.isNotEmpty()) prefs[key] = prefs[key].orEmpty() + claim.keys
+                if (claim.keys.isNotEmpty() || claim.drop.isNotEmpty()) prefs[key] = prefs[key].orEmpty() - claim.drop + claim.keys
             }.also { known = it[key].orEmpty() }
             result
         } catch (e: kotlinx.coroutines.CancellationException) {
@@ -52,11 +52,11 @@ class CelebrationStore(private val context: Context) {
 
     /**
      * При изход на читателя: прочетените книги и годините са негови (следващият празнува своите).
-     * Останалите ([Celebrations.DEVICE_KEYS]) са на телефона: списъкът „Искам да прочета“ и първото отваряне на каталога.
+     * Останалите ([Celebrations.isDeviceKey]) са на телефона: списъкът „Искам да прочета“ и книгата за деня в каталога.
      */
     suspend fun clearReader() {
         context.celebrationsDataStore.edit { prefs ->
-            val kept = prefs[key].orEmpty().filter { it in Celebrations.DEVICE_KEYS }.toSet()
+            val kept = prefs[key].orEmpty().filter(Celebrations::isDeviceKey).toSet()
             if (kept.isEmpty()) prefs.remove(key) else prefs[key] = kept
         }.also { known = it[key].orEmpty() }
     }

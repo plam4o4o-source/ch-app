@@ -136,6 +136,9 @@ abstract class W42NavTestBase {
 
     @After fun stopServer() = server.shutdown()
 
+    /** Часовникът на приложението в теста — мести се напред за „на другия ден“. */
+    protected val clock = FixedClock(Instant.parse("2026-09-26T10:00:00Z"))
+
     /** Размерът на прозореца на приложението (dp); `null` — целият екран на теста. Сгъването го сменя. */
     protected var window by mutableStateOf<DpSize?>(null)
 
@@ -155,7 +158,7 @@ abstract class W42NavTestBase {
         )
         val container = AppContainer(
             ApplicationProvider.getApplicationContext(), config,
-            FixedClock(Instant.parse("2026-09-26T10:00:00Z")), XorTestCipher(), OkHttpClient(),
+            clock, XorTestCipher(), OkHttpClient(),
         )
         // Извън „test“ приложението пита за известията — тук вече е отговорено.
         if (environment != "test") runBlocking { container.settings.setNotificationPermissionAsked() }
