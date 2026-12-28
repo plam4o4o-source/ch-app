@@ -1,9 +1,9 @@
-part s45_36x; APK: devDebug 1.2.64 a71e561 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002400, w41-devstamp.py (fake site: news.json / app-messages.json answered inside the app + guard; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир)) size 33594774 bytes
+part s45_36x; APK: devDebug 1.2.64 a71e561 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002400, w39-devstamp.py (real site news; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир)) size 33594774 bytes
 base APK:  size  bytes
-host: 4 cpu, 15982 MB RAM
+host: 4 cpu, 15983 MB RAM
 android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
-APK for this part: devDebug 1.2.64 a71e561 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002400, w41-devstamp.py (fake site: news.json / app-messages.json answered inside the app + guard; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир)) size 33594774 bytes
+APK for this part: devDebug 1.2.64 a71e561 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002400, w39-devstamp.py (real site news; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир)) size 33594774 bytes
 installed: 
 app locale: Unknown package org.chyavorec.app for userId 0
 camera permission: 
@@ -11,7 +11,7 @@ screen 1080x2400
 HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 STATUS BAR demo mode: sysui_demo_allowed 1, demo on 0
-## S0. Fresh install of the devDebug 1.2.64 (v1.2.64 + w41-devstamp), Bulgarian; first start, prompts dismissed
+## S0. Fresh install of the devDebug 1.2.64 (v1.2.64 + w39-devstamp), Bulgarian; first start, prompts dismissed
 installed the ЯВОРА demo build:  versionCode=2002400 minSdk=26 targetSdk=37  versionName=1.2.64-dev 
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## S1. (extra) The catalogue at its first opening — the large open book
@@ -21,14 +21,14 @@ STORE extra/catalog-first-3: 1080x2400; demo banner none; [text="Търси на
 STORE extra/catalog-first-4: 1080x2400; demo banner none; [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 24.12.2026" text="Джиан, Филип" text="налична  ·  2016 · книга · за възрастни" text="12 -те вятъра" text="Гарфилд, Джудит и др." ]
 STORE extra/catalog-first-5: 1080x2400; demo banner none; [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 24.12.2026" text="Джиан, Филип" text="налична  ·  2016 · книга · за възрастни" text="12 -те вятъра" text="Гарфилд, Джудит и др." ]
 STORE extra/catalog-first-6: 1080x2400; demo banner none; [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 24.12.2026" text="Джиан, Филип" text="налична  ·  2016 · книга · за възрастни" text="12 -те вятъра" text="Гарфилд, Джудит и др." ]
-CATALOG first opening: 6 shots in 36 s
+CATALOG first opening: 6 shots in 37 s
 STORE extra/catalog-first-loaded: 1080x2400; demo banner none; [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екземпляра  ·  данни от InvLib към 24.12.2026" text="Джиан, Филип" text="налична  ·  2016 · книга · за възрастни" text="12 -те вятъра" text="Гарфилд, Джудит и др." ]
 ## S2. home — „Начало“ with the real news and photos
-STORE home: 1080x2400; demo banner none; [text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина…" content-desc="Попитай ЯВОРА" content-desc="Сканирай баркод" text="28 декември 2026 г. · Св. 20 хиляди мъченици, изгорени в Никомидия" text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" ]
-STORE home-alt: 1080x2400; demo banner none; [text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина…" content-desc="Попитай ЯВОРА" content-desc="Сканирай баркод" text="28 декември 2026 г. · Св. 20 хиляди мъченици, изгорени в Никомидия" text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" ]
+STORE home: 1080x2400; demo banner none; [text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина…" content-desc="Попитай ЯВОРА" content-desc="Сканирай баркод" text="28 декември 2026 г. · Св. 20 хиляди мъченици, изгорени в Никомидия" content-desc="Последни новини" text="ПРОЕКТИ" text=" · 25 декември 2026 г." ]
+STORE home-alt: 1080x2400; demo banner none; [text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения" text="Добро утро" content-desc="Лента за търсене" text="Търси книга, новина…" content-desc="Попитай ЯВОРА" content-desc="Сканирай баркод" text="28 декември 2026 г. · Св. 20 хиляди мъченици, изгорени в Никомидия" content-desc="Последни новини" text="СЪБИТИЕ" text=" · 25 декември 2026 г." ]
 ## S3. home-en — the same in English
-STORE home-en: 1080x2400; demo banner none; [text="“Vasil Levski – 1922”" text="Yavorets village" content-desc="Messages" text="Good morning" content-desc="Search" text="Search books, news…" content-desc="Ask YAVORA" content-desc="Scan barcode" text="28 December 2026 · Св. 20 хиляди мъченици, изгорени в Никомидия" text="You’re offline" text="Check your internet connection and try again." text="Try again" ]
-STORE home-en-alt: 1080x2400; demo banner none; [text="“Vasil Levski – 1922”" text="Yavorets village" content-desc="Messages" text="Good morning" content-desc="Search" text="Search books, news…" content-desc="Ask YAVORA" content-desc="Scan barcode" text="28 December 2026 · Св. 20 хиляди мъченици, изгорени в Никомидия" text="You’re offline" text="Check your internet connection and try again." text="Try again" ]
+STORE home-en: 1080x2400; demo banner none; [text="“Vasil Levski – 1922”" text="Yavorets village" content-desc="Messages" text="Good morning" content-desc="Search" text="Search books, news…" content-desc="Ask YAVORA" content-desc="Scan barcode" text="28 December 2026 · Св. 20 хиляди мъченици, изгорени в Никомидия" content-desc="Latest news" text="PROJECTS" text=" · 25 December 2026" ]
+STORE home-en-alt: 1080x2400; demo banner none; [text="“Vasil Levski – 1922”" text="Yavorets village" content-desc="Messages" text="Good morning" content-desc="Search" text="Search books, news…" content-desc="Ask YAVORA" content-desc="Scan barcode" text="28 December 2026 · Св. 20 хиляди мъченици, изгорени в Никомидия" content-desc="Latest news" text="EVENT" text=" · 25 December 2026" ]
 app locale now: Locales for org.chyavorec.app.dev for user 0 are [en-US]
 ## S4. yavora — „Кога е роден Васил Левски?“ answered from the site (locally, no consent, nothing to BgGPT)
 YFLAGS []: 
@@ -38,14 +38,14 @@ ANSWER store [Кога е роден Васил Левски?]: Васил Ле�
 STORE yavora: 1080x2400; demo banner none; [text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — изкуствен интелект, който чете сайта, а при нужда и Уикипедия." text="Кога е роден Васил Левски?" content-desc="Вие: Кога ]
 STORE yavora-alt: 1080x2400; demo banner none; [text="ЯВОРА" text="отговаря от данните на сайта, а при нужда — с BgGPT" text="Здравейте! Аз съм ЯВОРА — помощникът на читалището. Отговарям само с истински данни от сайта и библиотечния каталог; каквото не зная, ще си призная." text="Ако отговорът ми не стига, под него натиснете „Попитай BgGPT“ — изкуствен интелект, който чете сайта, а при нужда и Уикипедия." text="Кога е роден Васил Левски?" content-desc="Вие: Кога ]
 ## S5. article — „С хоро и песен във Водица“ opened from the news
-STORE article: FAIL — „С хоро и песен във Водица“ not found in Новини: text="Новини" text="Календар" text="Търси в новините" text="Всички" text="Запазени" text="Няма връзка" text="Провери интернет връзката си и опитай отново." text="Опитай отново" 
+STORE article: 1080x2400; demo banner none; [content-desc="С хоро и песен във Водица" text="СЪБИТИЕ · 26 септември 2026 г." text="С хоро и песен във Водица" text="През почивните дни фолклорна група „Явор“ към НЧ „Васил Левски – 1922“ – с. Яворец взе участие във фестивала „С хоро и песен във Водица всяка есен“, който се проведе в с. Водица, община Попово." text="С много настроение, обич към българския фолклор и усмивки нашите изпълнители представиха традиционнит]
 ## S6. stefan-en — English editor of 27.12.2026
 CLOCK → 122710002026.00: device Sun Dec 27 10:00:03 UTC 2026
 EDITOR 2026-12-27: opened NO; kinds []; preview []
 STORE stefan-en: 1080x2400; demo banner none; [content-desc="Drag handle" text="A greeting from Yavorets" text="The card is made on your phone and leaves it only when you share it." content-desc="Card preview: Happy St Stephen’s Day!. The name Stefan comes from the Greek word for “wreath”. Wear it with health and joy!. The First Martyr and Archdeacon Stephen — the third day of Christmas. Celebrating: Stefan, Stefka, Stefania, Stoyan, Stoyanka, Stanislav and other]
 ## S7. xmas — the editor of 25.12.2026
-CLOCK → 122510002026.00: device Fri Dec 25 10:00:03 UTC 2026
-EDITOR 2026-12-25: opened yes; kinds [text="Празник" text="Имен ден" ]; preview [content-desc="Преглед на картичката: Честито Рождество Христово!. Нека коледарските благословии за здраве и берекет стигнат и до вашия дом. В нощта срещу Коледа коледарите тръгват в полунощ и обикалят къщите до сутринта — с песни и благословии за здраве и плодородие"]
+CLOCK → 122510002026.00: device Fri Dec 25 10:00:02 UTC 2026
+EDITOR 2026-12-25: opened NO; kinds []; preview []
 STORE xmas: 1080x2400; demo banner none; [content-desc="Манипулатор за преместване с плъзгане" text="Честитка от Яворец" text="Картичката се създава на телефона и излиза от него само когато я споделиш." text="Празник" text="Имен ден" content-desc="Преглед на картичката: Честито Рождество Христово!. Нека коледарските благословии за здраве и берекет стигнат и до вашия дом. В нощта срещу Коледа коледарите тръгват в полунощ и обикалят къщите до сутринта — с песн]
 ## S8. ivan — 07.01.2027: Ваня (the letter), the personal line „За баба Мария“
 CLOCK → 010710002027.00: device Thu Jan  7 10:00:03 UTC 2027
@@ -54,8 +54,9 @@ LETTER Ваня: [Ваня | all: Иван, Иванка, Ивайло, Йоан
 IME now: org.pc.helper/.Ime
 LINE: field OK; preview [content-desc="Преглед на картичката: Честит Ивановден!. За баба Мария. Името Иван означава „Бог е милостив“. Бъдете здрави и обградени с верни приятели!. Днес именниците се къпят или ги пръскат с вода за здраве. Св. Йоан Кръстител се почита като покровител на ]
 STORE ivan: 1080x2400; demo banner none; [content-desc="Манипулатор за преместване с плъзгане" text="Честитка от Яворец" text="Картичката се създава на телефона и излиза от него само когато я споделиш." content-desc="Преглед на картичката: Честит Ивановден!. За баба Мария. Името Иван означава „Бог е милостив“. Бъдете здрави и обградени с верни приятели!. Днес именниците се къпят или ги пръскат с вода за здраве. Св. Йоан Кръстител се почита като покровител на]
-CLOCK back to network time: Mon Dec 28 08:53:15 UTC 2026
+CLOCK back to network time: Mon Dec 28 09:26:50 UTC 2026
 ## S9. (extra) „Моята читателска година“ — first slide (the dev flavour's demo reader DEMO-0001)
+MY before sign-in: [text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Така ще изглежда картата ти" text="Вход" text="Читателският номер и ПИН-ът са от библиотеката." text="Добави читателска карта" text="Член съм на читалището" text="Членската карта с QR код и членският внос" text="Искам да стана член" text="Танци, песни, клубове — заявление за членство" text="Моето" content-desc="Търсене" text="Начало" text="Каталог" text="Моето" text="Новини" text="Още" ]
 LOGIN v1: fields not found: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Т
 READER-IN attempt 1: the hub does NOT show the demo reader: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Т
 LOGIN v2: fields not found: text="ДЕМО ДАННИ — само за разработка, не са реални" text="Чета в библиотеката" text="Читателската карта, сроковете и удължаване" content-desc="Примерна читателска карта с име, номер и баркод" text="Т
@@ -63,46 +64,51 @@ READER-IN attempt 2: the hub does NOT show the demo reader: text="ДЕМО ДА�
 STORE year: the demo reader did not sign in
 YAVORA SAFETY store: requests answered inside the app: 1 (POST ask 0, reports 0); BLOCKED at the network guard: 0 (must be 0); YAVORA-LEAK lines in logcat: 0
 out/s45_36x/store:
-total 3836
-drwxr-xr-x 3 runner runner   4096 Dec 28 08:53 .
-drwxr-xr-x 4 runner runner   4096 Dec 28 08:56 ..
-drwxr-xr-x 2 runner runner   4096 Dec 28 08:45 extra
--rw-r--r-- 1 runner runner 283088 Dec 28 08:46 home-alt.png
--rw-r--r-- 1 runner runner 287173 Dec 28 08:47 home-en-alt.png
--rw-r--r-- 1 runner runner 287131 Dec 28 08:47 home-en.png
--rw-r--r-- 1 runner runner 283074 Dec 28 08:45 home.png
--rw-r--r-- 1 runner runner 980794 Dec 28 08:53 ivan.png
--rw-r--r-- 1 runner runner 869304 Dec 28 08:51 stefan-en.png
--rw-r--r-- 1 runner runner 438268 Dec 28 08:52 xmas.png
--rw-r--r-- 1 runner runner 230639 Dec 28 08:48 yavora-alt.png
--rw-r--r-- 1 runner runner 230731 Dec 28 08:48 yavora.png
+total 7208
+drwxr-xr-x 3 runner runner    4096 Dec 28 09:26 .
+drwxr-xr-x 4 runner runner    4096 Dec 28 09:30 ..
+-rw-r--r-- 1 runner runner  692570 Dec 28 09:24 article.png
+drwxr-xr-x 2 runner runner    4096 Dec 28 09:20 extra
+-rw-r--r-- 1 runner runner 1002210 Dec 28 09:21 home-alt.png
+-rw-r--r-- 1 runner runner 1000351 Dec 28 09:22 home-en-alt.png
+-rw-r--r-- 1 runner runner  952539 Dec 28 09:22 home-en.png
+-rw-r--r-- 1 runner runner  966532 Dec 28 09:21 home.png
+-rw-r--r-- 1 runner runner  978852 Dec 28 09:26 ivan.png
+-rw-r--r-- 1 runner runner  867430 Dec 28 09:25 stefan-en.png
+-rw-r--r-- 1 runner runner  436033 Dec 28 09:25 xmas.png
+-rw-r--r-- 1 runner runner  228585 Dec 28 09:23 yavora-alt.png
+-rw-r--r-- 1 runner runner  228585 Dec 28 09:23 yavora.png
 
 out/s45_36x/store/extra:
 total 3060
-drwxr-xr-x 2 runner runner   4096 Dec 28 08:45 .
-drwxr-xr-x 3 runner runner   4096 Dec 28 08:53 ..
--rw-r--r-- 1 runner runner 444756 Dec 28 08:44 catalog-first-1.png
--rw-r--r-- 1 runner runner 444756 Dec 28 08:44 catalog-first-2.png
--rw-r--r-- 1 runner runner 444756 Dec 28 08:44 catalog-first-3.png
--rw-r--r-- 1 runner runner 444814 Dec 28 08:45 catalog-first-4.png
--rw-r--r-- 1 runner runner 444814 Dec 28 08:45 catalog-first-5.png
--rw-r--r-- 1 runner runner 444814 Dec 28 08:45 catalog-first-6.png
--rw-r--r-- 1 runner runner 444814 Dec 28 08:45 catalog-first-loaded.png
+drwxr-xr-x 2 runner runner   4096 Dec 28 09:20 .
+drwxr-xr-x 3 runner runner   4096 Dec 28 09:26 ..
+-rw-r--r-- 1 runner runner 443214 Dec 28 09:20 catalog-first-1.png
+-rw-r--r-- 1 runner runner 443214 Dec 28 09:20 catalog-first-2.png
+-rw-r--r-- 1 runner runner 443214 Dec 28 09:20 catalog-first-3.png
+-rw-r--r-- 1 runner runner 443214 Dec 28 09:20 catalog-first-4.png
+-rw-r--r-- 1 runner runner 443214 Dec 28 09:20 catalog-first-5.png
+-rw-r--r-- 1 runner runner 443214 Dec 28 09:20 catalog-first-6.png
+-rw-r--r-- 1 runner runner 443214 Dec 28 09:20 catalog-first-loaded.png
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C s45_36x (API 36, devDebug): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C s45_36x app FATAL blocks: 0; ANR of the app: 0
 contact sheets: 0 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 3633 мс, последен 2630 мс | Пълно показване: медиана 5090 мс, последно 4246 мс | Насечени кадри по екрани | news: 18,3 % от 667 кадъра · най-бавен 323 мс | CPU време на кадъра (
-DIAG SCREEN (scrolled): text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.64-dev (2002400)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 3633 мс, последен 2630 мс" text="Пълно показване: медиана 5090 мс, последно 4246 мс" text="Насечени кадри по екрани" text="news: 18,3 % от 667 кадъра · най-бавен 323 мс" text="CPU време на кадъра (без видеокартата): средно 158 мс, най-бавен 542 мс" text="yavora: 6,7 % от 105 кадъра · най-бавен 326 мс" text="CPU време на кадъра (без видеокартата): средно 63 мс, най-бавен 488 мс" text="home: 1,0 % от 722 кадъра · н
-APP W/E lines (pids ['4348', '6254', '6691', '8503', '8742', '9995', '10544', '10740']): 502 in 119 groups
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: чака | Студен старт · 8 | Първи кадър: медиана 3745 мс, последен 2650 мс | Пълно показване: медиана 4340 мс, последно 3309 мс | Насечени кадри по екрани | catalog: 50,0 % от 34 кадъра · най-бавен 2192 мс | CPU време на кадър
+DIAG SCREEN (scrolled): text="Версия 1.2.64-dev (2002400)" text="Профил: чака" text="Студен старт · 8" text="Първи кадър: медиана 3745 мс, последен 2650 мс" text="Пълно показване: медиана 4340 мс, последно 3309 мс" text="Насечени кадри по екрани" text="catalog: 50,0 % от 34 кадъра · най-бавен 2192 мс" text="CPU време на кадъра (без видеокартата): средно 517 мс, най-бавен 2545 мс" text="more: 40,0 % от 30 кадъра · най-бавен 1204 мс" text="CPU време на кадъра (без видеокартата): средно 342 мс, най-бавен 1490 мс" text="yavora: 5,0 % от 100 кадъра · най-бавен 370 мс" text="CPU време на кадъра (без видеокартата): средно 70 мс, най-бавен 510 мс" text="news: 3,5 % от 113 кадъра · най-бавен 430 мс" text="CPU време на кадър
+APP W/E lines (pids ['4293', '6316', '6768', '7961', '8200', '9530', '10147', '10361']): 1107 in 128 groups
+     224  W/Codec2Client: query -- param skipped: index = #.
+     157  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      65  W/HWUI: Image decoding logging dropped!
+      56  E/MediaCodec: Media Quality Service not found.
+      56  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      56  E/yavorec.app.dev: Failed to query component interface for required system resources: #
       13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
       10  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-       9  W/HWUI: Image decoding logging dropped!
-       9  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
        8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
@@ -121,22 +127,18 @@ APP W/E lines (pids ['4348', '6254', '6691', '8503', '8742', '9995', '10544', '1
        6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
        6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
        6  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
-       4  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
-       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
-       4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
-       4  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
-       4  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       5  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
 contact sheets: 1 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4348', '6254', '6691', '8503', '8742', '9995', '10544', '10740']
+app pids seen: ['4293', '6316', '6768', '7961', '8200', '9530', '10147', '10361']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 20
-   skipped-frames events=20 max=205 total=1104
-== Davey: 54
-   davey events=54 max=4042ms median=946ms
-== NativeLink: 0
+== Skipped: 42
+   skipped-frames events=42 max=164 total=2169
+== Davey: 112
+   davey events=112 max=3692ms median=944ms
+== NativeLink: 8
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt

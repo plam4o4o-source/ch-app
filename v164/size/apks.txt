@@ -1,3 +1,3 @@
-devDebug 1.2.64 a71e561 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002400, w41-devstamp.py (fake site: news.json / app-messages.json answered inside the app + guard; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
+devDebug 1.2.64 a71e561 (org.chyavorec.app.dev, demo sign-in DEMO-0001, shared debug key, versionCode 2002400, w39-devstamp.py (real site news; yavora demo: /api/javora answered inside the app, the network guard; no FLAG_SECURE, demo reader Тихомир))
 app-devstamp.apk 33594774 bytes
 helper.apk 25115 bytes

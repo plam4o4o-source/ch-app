@@ -1,10 +1,14 @@
-APP W/E lines (pids ['4348', '6254', '6691', '8503', '8742', '9995', '10544', '10740']): 502 in 119 groups
+APP W/E lines (pids ['4293', '6316', '6768', '7961', '8200', '9530', '10147', '10361']): 1107 in 128 groups
+     224  W/Codec2Client: query -- param skipped: index = #.
+     157  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      65  W/HWUI: Image decoding logging dropped!
+      56  E/MediaCodec: Media Quality Service not found.
+      56  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      56  E/yavorec.app.dev: Failed to query component interface for required system resources: #
       13  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=androidx.navigationevent.OnBackInvokedInput$createOnBackAnima
       12  W/BasicSecureTextField: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:#)
       12  W/BasicSecureTextField: 	at androidx.compose.ui.layout.LayoutNodeSubcompositionsState.subcompose(SubcomposeLayout.kt:#)
       10  W/BasicSecureTextField: 	at androidx.compose.runtime.snapshots.SnapshotStateObserver.observeReads(SnapshotStateObserver.kt:#)
-       9  W/HWUI: Image decoding logging dropped!
-       9  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
        8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
        8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
        8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
@@ -23,7 +27,7 @@ APP W/E lines (pids ['4348', '6254', '6691', '8503', '8742', '9995', '10544', '1
        6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LookaheadPassDelegate.measure-BRTryo#(LookaheadPassDelegate.kt:#)
        6  W/BasicSecureTextField: 	at androidx.compose.ui.node.LayoutModifierNodeCoordinator$LookaheadDelegateForLayoutModifierNode.measure-BRTr
        6  W/BasicSecureTextField: 	at androidx.compose.ui.graphics.BlockGraphicsLayerModifier.measure-#p#s#s(GraphicsLayerModifier.kt:#)
-       4  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object kotlin.SynchronizedLazyI
+       5  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
        4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
        4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
        4  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
@@ -35,7 +39,3 @@ APP W/E lines (pids ['4348', '6254', '6691', '8503', '8742', '9995', '10544', '1
        4  W/BasicSecureTextField: 	at androidx.compose.foundation.text.BasicSecureTextFieldKt.BasicSecureTextField-ltb#GB#(BasicSecureTextField.
        4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField_XvU#IwQ$lambda$#(SecureTextField.kt:#
        4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:#)
-       4  W/BasicSecureTextField: 	at androidx.compose.material#.SecureTextFieldKt.OutlinedSecureTextField-XvU#IwQ(SecureTextField.kt:#)
-       4  W/BasicSecureTextField: 	at org.chyavorec.app.ui.screens.my.LoginScreenKt.LoginScreen$lambda$#(LoginScreen.kt:#)
-       4  W/BasicSecureTextField: 	at org.chyavorec.app.ui.screens.my.LoginScreenKt$$ExternalSyntheticLambda#.invoke(D#$$SyntheticClass:#)
