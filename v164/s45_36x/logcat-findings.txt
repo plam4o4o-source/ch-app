@@ -1,0 +1,47 @@
+app pids seen: ['4348', '6254', '6691', '8503', '8742', '9995', '10544', '10740']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 20
+   skipped-frames events=20 max=205 total=1104
+   12-28 08:44:01.387  4348  4348 I Choreographer: Skipped 44 frames!  The application may be doing too much work on its main thread.
+   12-28 08:44:01.930  4348  4348 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-28 08:44:13.411  4348  4348 I Choreographer: Skipped 205 frames!  The application may be doing too much work on its main thread.
+   12-28 08:44:41.434  4348  4348 I Choreographer: Skipped 94 frames!  The application may be doing too much work on its main thread.
+   12-28 08:44:43.066  4348  4348 I Choreographer: Skipped 72 frames!  The application may be doing too much work on its main thread.
+   12-28 08:46:08.505  6254  6254 I Choreographer: Skipped 53 frames!  The application may be doing too much work on its main thread.
+   12-28 08:46:09.018  6254  6254 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-28 08:47:20.879  6691  6691 I Choreographer: Skipped 51 frames!  The application may be doing too much work on its main thread.
+   12-27 10:00:08.052  8503  8503 I Choreographer: Skipped 77 frames!  The application may be doing too much work on its main thread.
+   12-27 10:00:09.400  8503  8503 I Choreographer: Skipped 50 frames!  The application may be doing too much work on its main thread.
+   12-27 10:00:10.125  8503  8503 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-27 10:00:10.656  8503  8503 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 54
+   davey events=54 max=4042ms median=946ms
+   12-28 08:43:58.927  4348  4364 I HWUI    : Davey! duration=2184ms; Flags=1, FrameTimelineVsyncId=7074, IntendedVsync=104120897321, Vsync=104387563977, InputEventId=0, HandleInputStart=104393487140, AnimationStart=104393489050, PerformTraver
+   12-28 08:43:59.510  4348  4370 I HWUI    : Davey! duration=713ms; Flags=0, FrameTimelineVsyncId=7297, IntendedVsync=106170897239, Vsync=106437563895, InputEventId=0, HandleInputStart=106449891511, AnimationStart=106449893184, PerformTravers
+   12-28 08:43:59.903  4348  4370 I HWUI    : Davey! duration=810ms; Flags=0, FrameTimelineVsyncId=7328, IntendedVsync=106454230561, Vsync=106754230549, InputEventId=0, HandleInputStart=106765526869, AnimationStart=106765528904, PerformTravers
+   12-28 08:44:00.347  4348  4370 I HWUI    : Davey! duration=708ms; Flags=0, FrameTimelineVsyncId=7383, IntendedVsync=106804230547, Vsync=107237563863, InputEventId=0, HandleInputStart=107252366013, AnimationStart=107252367016, PerformTravers
+   12-28 08:44:01.392  4348  4370 I HWUI    : Davey! duration=810ms; Flags=0, FrameTimelineVsyncId=7531, IntendedVsync=107837563839, Vsync=107904230503, InputEventId=0, HandleInputStart=107920825611, AnimationStart=107920826363, PerformTravers
+   12-28 08:44:14.162  4348  4548 I HWUI    : Davey! duration=4042ms; Flags=0, FrameTimelineVsyncId=7940, IntendedVsync=117470896787, Vsync=120887563317, InputEventId=0, HandleInputStart=120903165132, AnimationStart=120903166884, PerformTraver
+   12-28 08:44:15.280  4348  4548 I HWUI    : Davey! duration=743ms; Flags=0, FrameTimelineVsyncId=8592, IntendedVsync=121954229941, Vsync=122204229931, InputEventId=0, HandleInputStart=122206893095, AnimationStart=122206894320, PerformTravers
+   12-28 08:44:41.510  4348  4361 I HWUI    : Davey! duration=1661ms; Flags=0, FrameTimelineVsyncId=11459, IntendedVsync=147287562261, Vsync=147337562259, InputEventId=0, HandleInputStart=147339283824, AnimationStart=147339284440, PerformTrave
+   12-28 08:44:42.260  4348  4361 I HWUI    : Davey! duration=2252ms; Flags=0, FrameTimelineVsyncId=11467, IntendedVsync=147354228925, Vsync=148920895529, InputEventId=0, HandleInputStart=148929390570, AnimationStart=148929391977, PerformTrave
+   12-28 08:44:43.307  4348  4361 I HWUI    : Davey! duration=1784ms; Flags=0, FrameTimelineVsyncId=11614, IntendedVsync=148937562195, Vsync=149337562179, InputEventId=0, HandleInputStart=149348118216, AnimationStart=149348119753, PerformTrave
+   12-28 08:44:43.473  4348  4364 I HWUI    : Davey! duration=1508ms; Flags=0, FrameTimelineVsyncId=11673, IntendedVsync=149354228845, Vsync=150554228797, InputEventId=0, HandleInputStart=150558542179, AnimationStart=150558543431, PerformTrave
+   12-28 08:44:44.679  4348  4370 I HWUI    : Davey! duration=726ms; Flags=0, FrameTimelineVsyncId=11832, IntendedVsync=151270895435, Vsync=151587562089, InputEventId=0, HandleInputStart=151604945170, AnimationStart=151604945853, PerformTraver
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-28 08:43:47.297  4127  4127 I PERFCHECK: w30c
+   12-28 08:43:49.157  4245  4245 I PERFCHECK: section: S0. Fresh install of the devDebug 1.2.64 v1.2.64 + w41-devstamp, Bulgarian; first start, prompts dismissed
+   12-28 08:44:35.007  4865  4865 I PERFCHECK: section: S1. extra The catalogue at its first opening — the large open book
+   12-28 08:45:23.518  5615  5615 I PERFCHECK: section: S2. home — „Начало“ with the real news and photos
+   12-28 08:46:01.919  6238  6238 I PERFCHECK: section: S3. home-en — the same in English
+   12-28 08:47:43.644  6867  6867 I PERFCHECK: section: S4. yavora — „Кога е роден Васил Левски?“ answered from the site locally, no consent, nothing to BgGPT
+   12-28 08:48:37.039  7327  7327 I PERFCHECK: section: S5. article — „С хоро и песен във Водица“ opened from the news
+   12-28 08:51:23.242  8411  8411 I PERFCHECK: section: S6. stefan-en — English editor of 27.12.2026
+   12-27 10:00:27.321  8705  8705 I PERFCHECK: section: S7. xmas — the editor of 25.12.2026
+   12-25 10:00:24.819  8912  8912 I PERFCHECK: section: S8. ivan — 07.01.2027: Ваня the letter, the personal line „За баба Мария“
+   12-28 08:53:15.281  9597  9597 I PERFCHECK: section: S9. extra „Моята читателска година“ — first slide the dev flavours demo reader DEMO-0001
+   12-28 08:56:16.768 10717 10717 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-28 08:56:20.492 10731 10731 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
