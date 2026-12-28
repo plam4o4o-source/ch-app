@@ -50,6 +50,7 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
@@ -92,7 +93,8 @@ class LoanSummaryViewModel(private val c: AppContainer) : ViewModel() {
     init {
         viewModelScope.launch {
             if (c.authRepository.state.value is AuthState.Unknown) c.authRepository.restore()
-            c.authRepository.state.collect { reload() }
+            // Наново и при всеки запис на заеманията (удължаване, опресняване) — връщането заварва верния рафт.
+            combine(c.authRepository.state, c.libraryRepository.loansVersion) { _, _ -> }.collect { reload() }
         }
     }
 

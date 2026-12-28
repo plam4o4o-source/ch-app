@@ -69,6 +69,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
@@ -88,10 +89,12 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -383,7 +386,15 @@ fun YearStory(
     val paused = held || scrolling || share.busy || !resumed.isAtLeast(Lifecycle.State.RESUMED)
     LaunchedEffect(index, restart, auto, paused) {
         if (!auto || paused) return@LaunchedEffect
+        // Изключат ли се анимациите, докато слайдът тече, animateTo свършва веднага — времето не е минало: слайдът
+        // остава (и последният, с конфетито веднъж за годината, не идва сам). Следващият тръгва, щом [auto] се върне.
+        fun stopped() = coroutineContext[MotionDurationScale]?.scaleFactor == 0f
+        if (stopped()) return@LaunchedEffect
         timer.animateTo(1f, tween(((1f - timer.value) * SLIDE_MS).toInt().coerceAtLeast(1), easing = LinearEasing))
+        if (stopped()) {
+            timer.snapTo(0f)
+            return@LaunchedEffect
+        }
         if (index < slides.lastIndex) index++
     }
     fun next() {
@@ -633,7 +644,9 @@ fun YearStoryCard(summary: ReadingYear.Summary, prominent: Boolean, onOpen: () -
             shape = shape,
             color = Brand.Ink,
             contentColor = Brand.Parchment,
-            modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).border(FolkTokens.BorderWidth, Brand.Gold.copy(alpha = FolkTokens.GOLD_BORDER_ALPHA), shape),
+            // Surface(onClick) не казва ролята — TalkBack: „бутон“ (като в AppCard).
+            modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).border(FolkTokens.BorderWidth, Brand.Gold.copy(alpha = FolkTokens.GOLD_BORDER_ALPHA), shape)
+                .semantics { role = Role.Button },
         ) {
             Box(
                 Modifier.drawWithCache {

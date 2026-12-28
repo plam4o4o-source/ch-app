@@ -152,6 +152,94 @@ class LoansViewModelTest {
         until { second.state.value.data?.all { it.renewPending } == true }
     }
 
+    // ── „Днес“ и „Моите книги“ вървят заедно ─────────────────────────────
+
+    /** Моделът на „Днес“ в „Моето“. */
+    private fun hub(): LoansViewModel {
+        val vm = LoansViewModel(c, celebrateStamps = false)
+        until { vm.state.value.data?.size == 2 }
+        return vm
+    }
+
+    private fun LoansViewModel.loan(id: String) = state.value.data!!.first { it.loanId == id }
+
+    @Test fun renewalInOneListIsSeenInTheOtherWithoutARequest() {
+        accept("L1", "Под игото")
+        val books = loaded()
+        val hub = hub()
+        books.renew(books.loan("L1"))
+        until { hub.loan("L1").renewPending }
+        assertFalse(hub.state.value.refreshing || hub.state.value.fromCache, "без индикатор и без лентата за стари данни")
+        // Съобщението е само там, където е натиснато.
+        until { books.renewResult.value != null }
+        assertEquals(null, hub.renewResult.value)
+        assertEquals(1, backend.count("$api/v1/me/loans"))
+        // И обратно: от „Днес“ към отворения списък.
+        backend.routes["$api/v1/me/loans/L2/renew"] = {
+            MockResponse().setBody("""{"loanId":"L2","inv":2,"title":"Тютюн","dateDue":"2026-11-25","canRenew":true}""")
+        }
+        hub.renew(hub.loan("L2"))
+        until { books.loan("L2").dueOn == "2026-11-25" }
+        assertEquals("2026-11-25", books.leaves.value["L2"]?.newDue, "листът се обръща и в другия панел")
+        assertEquals(1, backend.count("$api/v1/me/loans"))
+    }
+
+    /** Докато заявката тече, другият панел не праща втора за същата книга. */
+    @Test fun runningRenewalBlocksTheOtherListToo() {
+        val gate = java.util.concurrent.CountDownLatch(1)
+        backend.routes["$api/v1/me/loans/L1/renew"] = {
+            gate.await(10, java.util.concurrent.TimeUnit.SECONDS)
+            MockResponse().setResponseCode(202).setBody("""{"loanId":"L1","title":"Под игото","dateDue":"2026-10-20","canRenew":true,"renewPending":true}""")
+        }
+        val books = loaded()
+        val hub = hub()
+        books.renew(books.loan("L1"))
+        assertEquals(setOf("L1"), hub.renewing.value)
+        hub.renew(hub.loan("L1"))
+        gate.countDown()
+        until { hub.loan("L1").renewPending && hub.renewing.value.isEmpty() }
+        assertEquals(1, backend.count("$api/v1/me/loans/L1/renew"))
+    }
+
+    /** Опресняване в „Моите книги“ (върната книга) — „Днес“ показва същия списък, без своя заявка. */
+    @Test fun refreshInOneListIsSeenInTheOther() {
+        val books = loaded()
+        val hub = hub()
+        backend.loans("""{"loanId":"L2","inv":2,"title":"Тютюн","dateDue":"2026-10-25","canRenew":true}""")
+        clock.advanceSeconds(60)
+        books.refresh()
+        until { hub.state.value.data?.map { it.loanId } == listOf("L2") }
+        assertEquals(clock.now(), hub.state.value.syncedAt)
+        assertEquals(2, backend.count("$api/v1/me/loans"))
+    }
+
+    /** Двата панела стават един: обобщението продължава на цял екран; затворен оттам екран го забравя. */
+    @Test fun summaryStaysWhenThePaneBecomesFullScreen() {
+        accept("L1", "Под игото")
+        accept("L2", "Тютюн")
+        val pane = LoansViewModel(c, movedToFullScreen = { true })
+        until { pane.state.value.data?.size == 2 && pane.canRenew.value }
+        pane.renewAll()
+        renewAllDone(pane)
+        androidx.lifecycle.ViewModelStore().apply { put("loans", pane) }.clear()
+        val full = LoansViewModel(c)
+        assertEquals(2, full.renewAllState.value?.requested)
+        androidx.lifecycle.ViewModelStore().apply { put("loans", full) }.clear()
+        assertEquals(null, c.renewAll.state.value)
+    }
+
+    /** Останало непрочетено, обобщението не посреща читателя след дни. */
+    @Test fun oldSummaryIsForgottenOnTheNextOpening() {
+        accept("L1", "Под игото")
+        accept("L2", "Тютюн")
+        val vm = loaded()
+        vm.renewAll()
+        renewAllDone(vm)
+        assertEquals(2, LoansViewModel(c).renewAllState.value?.requested)
+        clock.advanceSeconds(2 * 24 * 3600)
+        assertEquals(null, LoansViewModel(c).renewAllState.value)
+    }
+
     @Test fun signOutForgetsTheSummary() {
         accept("L1", "Под игото")
         accept("L2", "Тютюн")

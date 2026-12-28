@@ -103,6 +103,7 @@ internal fun MyTodaySection(
     val serverRenews by vm.canRenew.collectAsStateWithLifecycle()
     val renewing by vm.renewing.collectAsStateWithLifecycle()
     val renew by vm.renewResult.collectAsStateWithLifecycle()
+    val renewAll by vm.renewAllState.collectAsStateWithLifecycle()
     val today = rememberToday()
     val reader = remember(state.data, today) { ReaderToday.of(state.data, today) }
 
@@ -138,7 +139,8 @@ internal fun MyTodaySection(
     TodayCard(
         reader,
         renewTarget = target,
-        renewing = target != null && target.loanId in renewing,
+        renewing = target != null && (target.loanId in renewing || renewAll?.current == target.loanId),
+        queued = target != null && renewAll?.isWaiting(target.loanId) == true,
         onRenew = vm::renew,
         onOpenLoans = onOpenLoans,
         modifier = modifier,
@@ -167,6 +169,8 @@ internal fun TodayCard(
     /** Заявката за удължаване току-що е приета (вж. [RenewPendingChip]). */
     requested: Boolean = false,
     onRequestedShown: () -> Unit = {},
+    /** Чака реда си в „Удължи всички“ — бутонът е неактивен, но без индикатор (както в „Моите книги“). */
+    queued: Boolean = false,
 ) {
     val cs = MaterialTheme.colorScheme
     val ext = LocalExtendedColors.current
@@ -238,7 +242,7 @@ internal fun TodayCard(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     when {
-                        renewTarget != null -> RenewNow(renewTarget, renewing, onRenew, Modifier.align(Alignment.CenterVertically))
+                        renewTarget != null -> RenewNow(renewTarget, renewing, queued, onRenew, Modifier.align(Alignment.CenterVertically))
                         // Заявено удължаване — същата рамчица като в „Моите книги“, вместо бутона.
                         today.urgent?.renewPending == true -> RenewPendingChip(
                             requested, onRequestedShown, Modifier.align(Alignment.CenterVertically).padding(vertical = 8.dp),
@@ -304,12 +308,12 @@ private fun todayLine(today: ReaderToday): String? {
 
 /** „Удължи“ за спешната книга — тоналният бутон от „Моите книги“; докато заявката тече — с индикатора. */
 @Composable
-private fun RenewNow(loan: Loan, renewing: Boolean, onRenew: (Loan) -> Unit, modifier: Modifier = Modifier) {
+private fun RenewNow(loan: Loan, renewing: Boolean, queued: Boolean, onRenew: (Loan) -> Unit, modifier: Modifier = Modifier) {
     val busy = stringResource(R.string.loan_renewing)
     val label = stringResource(R.string.my35_renew_cd, loan.title)
     AppTonalButton(
         onClick = { onRenew(loan) },
-        enabled = !renewing,
+        enabled = !renewing && !queued,
         contentPadding = PaddingValues(start = 16.dp, end = 20.dp),
         modifier = modifier.semantics {
             contentDescription = label

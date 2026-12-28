@@ -30,6 +30,8 @@ class RenewAllLoans(
     private val renew: suspend (String) -> Outcome<Loan>,
     /** Заеманията от кеша — междувременно книгата може да е удължена другаде (бутонът в известието). */
     private val cachedLoans: suspend () -> List<Loan>?,
+    /** Часовникът — за възрастта на обобщението ([forgetOld]). */
+    private val nowMillis: () -> Long = System::currentTimeMillis,
 ) {
     /** Как е минала заявката за една книга. */
     sealed interface Result {
@@ -80,6 +82,7 @@ class RenewAllLoans(
 
     private val lock = Any()
     private var job: Job? = null
+    private var finishedAt = 0L
 
     /** Започва с [loans] (само тези, които могат да се удължат). `false` — вече тече или няма какво. */
     fun start(loans: List<Loan>): Boolean {
@@ -97,6 +100,14 @@ class RenewAllLoans(
     /** Обобщението е прочетено; докато върви, не прави нищо. */
     fun dismiss() = synchronized(lock) {
         if (_state.value?.finished == true) _state.value = null
+    }
+
+    /**
+     * Непрочетено обобщение, останало от по-рано от [KEEP_MILLIS], се забравя — вика се при показване на
+     * „Моите книги“, за да не посрещне читателя след дни.
+     */
+    fun forgetOld() = synchronized(lock) {
+        if (_state.value?.finished == true && nowMillis() - finishedAt !in 0..KEEP_MILLIS) _state.value = null
     }
 
     /** Изход или друг читател: спира веднага и забравя заглавията. */
@@ -121,7 +132,10 @@ class RenewAllLoans(
 
     /** Записът е само на текущото изпълнение — закъснял отговор след [clear] не връща чужди заглавия. */
     private fun put(me: Job?, change: (State) -> State) = synchronized(lock) {
-        if (job === me && me?.isActive == true) _state.update { it?.let(change) }
+        if (job === me && me?.isActive == true) {
+            _state.update { it?.let(change) }
+            if (_state.value?.finished == true) finishedAt = nowMillis()
+        }
     }
 
     /** Заявката за [loan]; вторият елемент — причината следващите изобщо да не тръгват. */
@@ -158,6 +172,9 @@ class RenewAllLoans(
     companion object {
         /** При една книга стига нейният собствен бутон. */
         const val MIN_BOOKS = 2
+
+        /** Колко се пази непрочетеното обобщение. */
+        const val KEEP_MILLIS = 12 * 60 * 60_000L
 
         /** Книгите, които могат да се удължат сега — същите правила като единичния бутон „Удължи срока“. */
         fun eligible(loans: List<Loan>, serverRenews: Boolean, stale: Boolean, renewing: Set<String> = emptySet()): List<Loan> =

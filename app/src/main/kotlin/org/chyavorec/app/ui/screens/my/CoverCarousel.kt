@@ -302,6 +302,8 @@ internal fun CoverTile(
                 cover, width = slot.width - inset * 2, showStatusDot = false, decorative = true,
                 modifier = Modifier.padding(inset).then(if (mask != null) Modifier.peekingCover(mask, inset) else Modifier),
                 textModifier = if (mask != null) Modifier.peekingText(mask, inset) else Modifier,
+                // Във въртележката слоят е на [peekingCover]; една книга или ред с цели — тук, със сянката отвън.
+                cached = mask == null,
             )
         }
     }

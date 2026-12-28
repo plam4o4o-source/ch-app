@@ -345,9 +345,11 @@ class AppContainer(
     val libraryRepository by lazy { LibraryRepository(readerServices.reader, authRepository, readerCache, clock, readerDataRepository) }
     /** „Удължи всички“ — на ниво приложение: излизането от „Моите книги“ не го прекъсва; изходът на читателя — да. */
     val renewAll by lazy {
-        RenewAllLoans(appScope, libraryRepository::renew) { libraryRepository.cachedLoans()?.data }
+        RenewAllLoans(appScope, libraryRepository::renew, { libraryRepository.cachedLoans()?.data }, { clock.now().toEpochMilli() })
             .also { authRepository.addReaderResetListener(it::clear) }
     }
+    /** Заеманията, чиято заявка за удължаване тече — общо за „Днес“ и „Моите книги“ (на таблет са един до друг). */
+    val renewingLoans = MutableStateFlow<Set<String>>(emptySet())
     val membershipRepository by lazy {
         MembershipRepository(readerServices.membership, authRepository, readerCache, clock, readerDataRepository)
     }

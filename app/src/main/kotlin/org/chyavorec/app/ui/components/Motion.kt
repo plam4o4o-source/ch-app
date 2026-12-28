@@ -1,5 +1,8 @@
 package org.chyavorec.app.ui.components
 
+import android.database.ContentObserver
+import android.os.Handler
+import android.os.Looper
 import android.provider.Settings
 import android.view.accessibility.AccessibilityManager
 import androidx.compose.animation.AnimatedVisibilityScope
@@ -52,7 +55,8 @@ internal fun readReducedMotion(context: android.content.Context): Boolean =
     Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
 
 /**
- * Чете системната настройка и я опреснява при всяко връщане към приложението
+ * Чете системната настройка и я следи, докато екранът е отворен (изключването на анимациите от
+ * бързите настройки или от Достъпност не спира приложението), и при всяко връщане към приложението
  * (ON_RESUME) — за подаване в [LocalReducedMotion] веднъж близо до корена.
  */
 @Composable
@@ -60,6 +64,14 @@ fun observeReducedMotion(): Boolean {
     val context = LocalContext.current
     var reduced by remember { mutableStateOf(readReducedMotion(context)) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { reduced = readReducedMotion(context) }
+    DisposableEffect(context) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) { reduced = readReducedMotion(context) }
+        }
+        val resolver = context.contentResolver
+        resolver.registerContentObserver(Settings.Global.getUriFor(Settings.Global.ANIMATOR_DURATION_SCALE), false, observer)
+        onDispose { resolver.unregisterContentObserver(observer) }
+    }
     return reduced
 }
 
