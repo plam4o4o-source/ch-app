@@ -19,7 +19,7 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: c47e4f5844ec63ef12e01c12e5e60e73d512b927
+  NEW_REF: 386db37071023542e0b84e3c141f28266005c5ea
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
   # run 7 — bea13790 (ЯВОРА with Claude)

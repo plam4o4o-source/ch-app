@@ -6,7 +6,7 @@
 # idle / motion verdict depends on it (screenshots and gfxinfo only, ≥ 5 s after the last dump), screenshots for motion.
 # The catalogue (katalog.json) is a public read-only GET; the slow network is the emulator's own (adb emu network speed/delay).
 # Uses the functions of w42c.sh (meas42, prep42, member42, su_*, catview42, idle5 …).
-W44C_PARTS=" v4e_26 v4e_36x v4d_26 v4d_36x v4a_26 v4a_36x v4b_26 v4b_36x v4c_26 v4c_36x p4s_28 p4s_36x p4m_28 p4m_36x p4k_28 p4k_36x p4f_28 p4f_36x "
+W44C_PARTS=" v4f_26 v4f_36x v4e_26 v4e_36x v4d_26 v4d_36x v4a_26 v4a_36x v4b_26 v4b_36x v4c_26 v4c_36x p4s_28 p4s_36x p4m_28 p4m_36x p4k_28 p4k_36x p4f_28 p4f_36x "
 W20_PARTS="$W20_PARTS $W44C_PARTS"
 W44P=$H_/w44p.py
 CATKEYS44="catalog:katalog.json catalog:fetchedAt catalog:meta catalog:home:2"
@@ -34,7 +34,7 @@ bookline44() {  # $1 — label: the book timeline of a burst; the frame with the
   log "  burst $1 ($BURSTN frames): $BOOKSUM"
   echo "$r" | grep -E '^  t=' | head -40 | tr '\n' ' ' | cut -c1-900 | sed 's/^/    /' >> $SUM
   [ -n "${2:-}" ] && [ -n "$best" ] && { mkdir -p $OUT/shots/w44; cp $OUT/b44/$1-$VER/$best $OUT/shots/w44/$2.png; }
-  mkdir -p $OUT/shots/w44/b44-$1-$VER; ls $OUT/b44/$1-$VER | sort -n | awk 'NR % 2 == 1' | head -16 | while read f; do cp $OUT/b44/$1-$VER/$f $OUT/shots/w44/b44-$1-$VER/; done
+  mkdir -p $OUT/shots/w44/b44-$1-$VER; ls $OUT/b44/$1-$VER | sort -n | awk -v k=${BOOKEVERY:-2} 'NR % k == 1 || k == 1' | head -${BOOKMAX:-16} | while read f; do cp $OUT/b44/$1-$VER/$f $OUT/shots/w44/b44-$1-$VER/; done
 }
 scap44() { mkdir -p $OUT/shots/w44; a screencap -p /sdcard/s44.png; timeout 30 adb pull /sdcard/s44.png $OUT/shots/w44/$1.png >/dev/null 2>&1; }
 both44() {  # $1 — new | base: prep (alone) with the demo reader AND member asserted (a second member attempt if needed)
@@ -329,10 +329,49 @@ part_v4e() {
   log "  E4: see shots/w44/b44-e4-* (the empty state „Не открихме книги по това търсене“ vs the list)"
   w30_end
 }
+# ---------------------------------------------------------------- v4f: the final check on 386db370 (the double initial search fixed)
+fresh44() { install42 new; launch >/dev/null; sleep 4; dismiss >/dev/null; }
+part_v4f() {
+  local k q
+  p42_common || { w30_end; return; }
+  mkdir -p $OUT/shots/w44 $OUT/b44; netfast; export BOOKEVERY=1 BOOKMAX=40
+  for k in 1 2 3; do
+    sec "F$k. Clean install, fast network, first opening by the $([ $k = 3 ] && echo INTENT || echo TAB): the large book plays once and stays"
+    fresh44
+    if [ $k = 3 ]; then firstopen44 f$k-first-intent 12; else ready >/dev/null; cattab44; BOOKMIN=1200 loads44 f$k-first-tab 12; BOOKMIN=1200 bookline44 f$k-first-tab; fi
+    scap44 f$k-first-end; sleep 3; idle5 f$k-book-idle
+    if [ $k = 1 ]; then
+      sec "F4. The reader's own search while the book shows: results without the book; cleared: the list without the book; no hits: the empty state"
+      dims; dump; q=$(xy text 'Търси навсякъде'); log "  search field [$q]"
+      if [ -n "$q" ]; then
+        a input tap $q; sleep 2; a input text 66; sleep 4; hide_ime; sleep 1; scap44 f4-search-66; dump; log "CHECK F4 search „66“: $(texts 10 | cut -c1-220)"
+        for i in 1 2 3; do a input keyevent KEYCODE_DEL; done; sleep 3; hide_ime; sleep 1; scap44 f4-search-cleared; dump; log "CHECK F4 cleared: $(texts 10 | cut -c1-220)"
+        q=$(xy text 'Търси' | head -1); [ -n "$q" ] && a input tap $q; sleep 1.5; a input text zzqxw; sleep 4; hide_ime; sleep 1; scap44 f4-search-nohits; dump
+        log "CHECK F4 no hits: $(has 'Не открихме книги' && echo '„Не открихме книги по това търсене“ shown — PASS' || echo "NOT shown: $(texts 8 | cut -c1-160)")"
+        for i in 1 2 3 4 5 6; do a input keyevent KEYCODE_DEL; done; sleep 3; hide_ime; back 1.5
+      fi
+    fi
+    sec "F$k-2. Second opening (cold start straight into the catalogue) by the $([ $k = 2 ] && echo INTENT || echo TAB): no book, no „Не открихме книги“"
+    a am force-stop $PKG; sleep 2
+    if [ $k = 2 ]; then BOOKMIN=1200 loadsi44 f$k-second-intent 12; BOOKMIN=1200 bookline44 f$k-second-intent; else launch >/dev/null; sleep 3; dismiss >/dev/null; cattab44; BOOKMIN=1200 loads44 f$k-second-tab 12; BOOKMIN=1200 bookline44 f$k-second-tab; fi
+    sleep 4; dump; log "CHECK F$k-2 after the second opening: $(has 'Не открихме книги' && echo 'EMPTY STATE on screen' || echo 'no empty state now'); $(has "$RX_RESULTS" && echo 'list shown')"
+    idle5 f$k-second-idle
+  done
+  sec "F5. 1.2.63 (Bulgarian, catalogue used) → install -r the candidate: the book once at the first opening, then none"
+  v42 base; a am force-stop $PKG; timeout 60 adb uninstall $PKG >/dev/null 2>&1; log "  install 1.2.63: $(timeout 240 adb install -r $APK42 2>&1 | tail -1)"
+  a cmd locale set-app-locales $PKG --locales bg-BG >/dev/null 2>&1; a pm grant $PKG android.permission.POST_NOTIFICATIONS >/dev/null 2>&1
+  launch >/dev/null; sleep 5; dismiss >/dev/null; ready >/dev/null; tab catalog >/dev/null; waitfor "$RX_RESULTS" 120 >/dev/null; log "  1.2.63 catalogue: $(has "$RX_RESULTS" && echo loaded || echo 'not loaded')"; tab home >/dev/null; sleep 2
+  v42 new; log "  update: $(timeout 240 adb install -r $APK42 2>&1 | tail -1)"; launch >/dev/null; sleep 6; dismiss >/dev/null; ready >/dev/null; cattab44
+  BOOKMIN=1200 loads44 f5-after-update 12; BOOKMIN=1200 bookline44 f5-after-update owner-catalog-large-book-after-update; sleep 3; idle5 f5-book-idle
+  a am force-stop $PKG; sleep 2; BOOKMIN=1200 loadsi44 f5-after-update-second 10; BOOKMIN=1200 bookline44 f5-after-update-second
+  sleep 4; idle5 f5-end-idle
+  w30_end
+}
 part_w44c_all() {
   case "$W44C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null)
   case $PART in
+    v4f*) part_v4f;;
     v4e*) part_v4e;;
     v4d*) part_v4d;;
     v4a*) part_v4a;; v4b*) part_v4b;; v4c*) part_v4c;;
