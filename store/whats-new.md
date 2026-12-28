@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.65
+
+### bg
+- „Жива книга“ те посреща в каталога веднъж на ден.
+- „Моето“: разделите се отварят наведнъж, а „Днес“ показва веднага удълженото в „Моите книги“.
+- „Изход“ действа веднага — и без интернет.
+- Ако датата на събитие в сайта се смени, напомнянето ти се мести с него.
+- По-лек старт на приложението и поправки за таблети и екранни четци.
+
+### en
+- The “living book” greets you in the catalogue once a day.
+- “My library”: tabs open complete, and “Today” shows at once what you renewed in “My books”.
+- “Sign out” works at once, even without internet.
+- If the date of an event changes on the website, your reminder moves with it.
+- A lighter app start, and fixes for tablets and screen readers.
+
 ## 1.2.64
 
 ### bg
