@@ -401,6 +401,11 @@ jobs:
             echo "::error::extractNativeLibs=false with compressed .so — the APK would not install"; exit 1
           fi
           echo "Native libraries compressed; extractNativeLibs OK"
+          # Шрифтовете — некомпресирани (mmap направо от APK-а; noCompress в app/build.gradle.kts).
+          unzip -v "$APK" '*.ttf' | grep -E '\.ttf$'
+          if unzip -v "$APK" '*.ttf' | grep -E '\.ttf$' | grep -vq ' Stored '; then
+            echo "::error::Compressed fonts in the GitHub APK (androidResources.noCompress)"; exit 1
+          fi
           PERMS=$("$AAPT2" dump permissions "$APK")
           echo "$PERMS"
           if ! grep -q "USE_BIOMETRIC" <<< "$PERMS"; then

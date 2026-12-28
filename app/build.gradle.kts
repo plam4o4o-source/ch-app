@@ -180,6 +180,11 @@ android {
         // HttpUrl.topPrivateDomain() — приложението не ползва нито едното (няма CookieJar).
         @Suppress("UnstableApiUsage")
         ignoreAssetsPatterns += "!PublicSuffixDatabase.list"
+        // Шрифтовете (res/font) — некомпресирани в APK-а: системата ги ползва направо от файла (mmap),
+        // без разархивиране в паметта за всеки процес (~580 KB за шестте). На всички версии: Android 8–10 —
+        // Asset::getBuffer (AssetManager), от Android 11 — Font.Builder → openNonAssetFd + FileChannel.map;
+        // компресиран файл и двата пътя разархивират в паметта (по копие във всеки процес). APK-ът е с ~365 KB по-голям.
+        noCompress += "ttf"
     }
 
     // Езикът се сменя и в самото приложение (Android 8–12: util/AppLanguage) —
