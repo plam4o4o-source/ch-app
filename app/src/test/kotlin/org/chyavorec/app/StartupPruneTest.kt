@@ -16,8 +16,8 @@ import kotlin.test.assertTrue
 
 /**
  * Стартът на интерфейса ([ChitalishteApp.onUiStart] → [pruneDownloadsOnStart]): прекъснатите
- * сваляния (`.part`) на документите и на „Стария вестник“ се трият веднага, а готовите статии
- * на вестника (пазят се година — офлайн четене) остават.
+ * сваляния (`.part`) от предишния процес на документите и на „Стария вестник“ се трият, а готовите
+ * статии на вестника (пазят се година — офлайн четене) и започнатото след старта сваляне остават.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(application = Application::class)
@@ -45,12 +45,18 @@ class StartupPruneTest {
         val oldDocument = file("documents", "00112233445566778899aabb/otchet.pdf", ageDays = 10)
         val document = file("documents", "aabbccddeeff001122334455/pravilnik.pdf", ageDays = 1)
 
-        pruneDownloadsOnStart(container)
+        // Изчистването тръгва след първия екран: сваляне, започнато дотогава, още тече.
+        val launch = System.currentTimeMillis() + 5_000
+        val running = file("documents", "112233445566778899aabbcc/pokana.pdf.part", ageDays = 0)
+        assertTrue(running.setLastModified(launch + 2_000))
+
+        pruneDownloadsOnStart(container, launch)
 
         assertFalse(articlePart.exists(), "недосвалената статия на вестника — вън")
         assertFalse(articlePart.parentFile!!.exists(), "и празната ѝ папка")
         assertTrue(article.exists(), "готовата статия остава (вестникът се пази година)")
         assertFalse(documentPart.exists(), "недосваленият документ — вън")
+        assertTrue(running.exists(), "започнатото след старта сваляне остава")
         assertFalse(oldDocument.exists(), "документ по-стар от седмица — вън")
         assertTrue(document.exists())
     }

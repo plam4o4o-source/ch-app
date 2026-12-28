@@ -92,7 +92,7 @@ class MainActivity : ComponentActivity() {
         ).install(splash)
         val app = application as ChitalishteApp
         // Шрифтовете, мрежовият клиент и проверката на сесията — само при интерфейс, не при фонова задача.
-        app.onUiStart()
+        app.onUiStart(fullyDrawnReporter)
         val container = app.container
 
         setContent {

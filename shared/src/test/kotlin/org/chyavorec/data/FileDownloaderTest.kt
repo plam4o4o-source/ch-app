@@ -216,13 +216,24 @@ class FileDownloaderTest {
         val done = java.io.File(dir, "fedcba9876543210fedcba98/Отчет.pdf").apply { parentFile.mkdirs(); writeBytes(ByteArray(10)); setLastModified(now) }
         downloader.prune()
         assertTrue(part.exists(), "обикновено — само по възраст (може да тече сваляне)")
-        downloader.prune(dropPartial = true)
+        downloader.prune(partialBefore = now + 1_000)
         assertTrue(!part.exists() && !part.parentFile.exists(), "файлът и празната му папка")
         assertTrue(done.exists())
         // Остарелият документ — и папката му.
         done.setLastModified(now - 8 * 24 * 60 * 60 * 1000L)
         downloader.prune()
         assertTrue(!done.parentFile.exists())
+    }
+
+    /** Изчистването при старта тръгва след първия екран — сваляне, започнато дотогава, не се пипа. */
+    @Test fun startupPruneKeepsADownloadStartedAfterLaunch() = runBlocking {
+        now = System.currentTimeMillis()
+        val launch = now - 5_000
+        val interrupted = java.io.File(dir, "0123456789abcdef01234567/Устав.pdf.part").apply { parentFile.mkdirs(); writeBytes(ByteArray(10)); setLastModified(launch - 60_000) }
+        val running = java.io.File(dir, "0123456789abcdef01234567/Устав.pdf2.part").apply { writeBytes(ByteArray(10)); setLastModified(launch + 2_000) }
+        downloader.prune(partialBefore = launch)
+        assertTrue(!interrupted.exists(), "от предишния процес — вън")
+        assertTrue(running.exists(), "текущото сваляне остава")
     }
 
     /** „Старият вестник“ пази готовите статии година — недосвалените `.part` не бива да стоят толкова. */
@@ -234,7 +245,7 @@ class FileDownloaderTest {
         val done = java.io.File(dir, "fedcba9876543210fedcba98/Статия.pdf").apply { parentFile.mkdirs(); writeBytes(ByteArray(10)); setLastModified(now - 60 * 24 * 60 * 60 * 1000L) }
         longLived.prune()
         assertTrue(part.exists(), "само по възраст — още е в рамките на годината")
-        longLived.prune(dropPartial = true)
+        longLived.prune(partialBefore = now)
         assertTrue(!part.exists() && !part.parentFile.exists())
         assertTrue(done.exists(), "готовата статия остава")
     }

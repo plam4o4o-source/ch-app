@@ -158,15 +158,16 @@ class FileDownloader(
     /**
      * Изтрива файловете, по-стари от [maxAgeMillis], и после най-старите, докато общият размер
      * стане до [maxBytes] ([keep] — току-що сваленият — остава). Незавършените `.part` — само
-     * по възраст, за да не се пипне текущо сваляне, а с [dropPartial] (при стартиране, когато
-     * сваляне още няма) — всички. Блокиращо: извън главната нишка.
+     * по възраст, за да не се пипне текущо сваляне, а с [partialBefore] (стартът на приложението) —
+     * и всички, писани за последно преди този момент: те са от спрян процес, а започнатото след
+     * старта сваляне остава. Блокиращо: извън главната нишка.
      */
-    fun prune(maxAgeMillis: Long = retainMillis, keep: File? = null, dropPartial: Boolean = false) {
+    fun prune(maxAgeMillis: Long = retainMillis, keep: File? = null, partialBefore: Long = 0L) {
         val files = dir.walk().filter { it.isFile && it != keep }.toList()
         val time = now()
         fun old(f: File) = time - f.lastModified() !in 0 until maxAgeMillis
         val (partial, done) = files.partition { it.name.endsWith(PART) }
-        partial.filter { dropPartial || old(it) }.forEach(::remove)
+        partial.filter { it.lastModified() < partialBefore || old(it) }.forEach(::remove)
         val (stale, recent) = done.partition(::old)
         stale.forEach(::remove)
         var total = recent.sumOf { it.length() } + (keep?.length() ?: 0L)
