@@ -7,8 +7,8 @@ import kotlin.test.assertEquals
 class FirstCatalogueBookTest {
     private fun FirstCatalogueBook.at(
         seen: Boolean? = false, shelf: Boolean? = false, direct: Boolean = true, plain: Boolean = true, fits: Boolean = true,
-        hasResults: Boolean = false, searchId: Int = 0,
-    ) = update(seen, shelf, direct, plain, fits, hasResults, searchId)
+        atTop: Boolean = true, hasResults: Boolean = false, searchId: Int = 0,
+    ) = update(seen, shelf, direct, plain, fits, atTop, hasResults, searchId)
 
     @Test fun firstPlainOpeningKeepsItWhileTheListArrivesAndRefreshes() {
         val b = FirstCatalogueBook()
@@ -22,11 +22,18 @@ class FirstCatalogueBookTest {
 
     @Test fun readyListShowsItAtOnce() = assertEquals(true, FirstCatalogueBook().at(hasResults = true, searchId = 3))
 
-    @Test fun neverAgainOnceSeen() = assertEquals(false, FirstCatalogueBook().at(seen = true))
+    @Test fun notAgainTheSameDay() = assertEquals(false, FirstCatalogueBook().at(seen = true))
+
+    /** Списък, оставен превъртян: книгата би била над видимото — без нея; превъртане след това не я маха. */
+    @Test fun scrolledListWaitsForAnotherVisit() {
+        assertEquals(false, FirstCatalogueBook().at(atTop = false, hasResults = true, searchId = 1))
+        val shown = FirstCatalogueBook().apply { at(hasResults = true, searchId = 1) }
+        assertEquals(true, shown.at(atTop = false, hasResults = true, searchId = 1), "мястото се гледа само при решението")
+    }
 
     @Test fun notForSearchShelfPaneOrLowScreenAndNeverPopsInLater() {
         val cases = listOf<FirstCatalogueBook.() -> Boolean?>(
-            { at(plain = false) }, { at(direct = false) }, { at(shelf = true) }, { at(fits = false) },
+            { at(plain = false) }, { at(direct = false) }, { at(shelf = true) }, { at(fits = false) }, { at(atTop = false) },
             // Отговорът е ясен и преди да са прочетени постиженията — без чакане.
             { at(seen = null, plain = false) },
         )
