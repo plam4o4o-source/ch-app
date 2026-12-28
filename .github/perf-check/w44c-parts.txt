@@ -1,2 +1,2 @@
-# v164 store screenshots of the released 1.2.64 (v1.2.64 = a71e561ba): one API 36 part, screenshots only
-s45_36x
+# v165: the 1.2.65 gate (6c050a485 vs v1.2.64)
+g5u_26 g5u_36x g5m_26 g5m_36x g5p_28 g5p_36x

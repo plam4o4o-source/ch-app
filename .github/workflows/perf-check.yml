@@ -1,4 +1,4 @@
-name: 1.2.64 against 1.2.63 on a weak emulator (temporary)
+name: 1.2.65 candidate against 1.2.64 on a weak emulator (temporary)
 # TEMPORARY (branch debug/w30-check): emulator check of ЯВОРА (wave39/integ a5e22732, the assistant with BgGPT) — not a
 # release candidate — against release 1.2.58 (v1.2.58 = 7cad1cecf) for start-up and size. No app code is changed: the
 # dev build carries test-only patches (no FLAG_SECURE, the demo reader's name, ЯВОРА's /api/javora answered inside the
@@ -19,16 +19,17 @@ on:
 permissions:
   contents: read
 env:
-  NEW_REF: 386db37071023542e0b84e3c141f28266005c5ea
+  # v165: the 1.2.65 candidate wave45/integ 6c050a485 against the tag v1.2.64 (a71e561ba)
+  NEW_REF: 6c050a485d1eb963cd9a99b2e7f5747296a910db
   # the devDebug build with the ЯВОРА demo (app-devstamp.apk): run 5 — 93a15e5b (found:false + near); run 6 — c54f6d86
   # (the keyboard keeps the end, „само наличните“ wording); release builds stay a5e22732
   # run 7 — bea13790 (ЯВОРА with Claude)
   # store screenshots of the released 1.2.64 (s45_36x): the devDebug of the tag v1.2.64 with w39-devstamp.py
   DEV_REF: a71e561ba14999c49facae45a79a647b4d18c1c7
-  BASE_REF: 7219eb2b15f128b45db89c7d7e67f29cdef38bb7
-  VN_NEW: "1.2.64"
-  VC_NEW: "2002400"
-  V: v164
+  BASE_REF: a71e561ba14999c49facae45a79a647b4d18c1c7
+  VN_NEW: "1.2.65"
+  VC_NEW: "2002500"
+  V: v165
 jobs:
   plan:
     runs-on: ubuntu-latest
@@ -95,7 +96,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { app: devstamp, vname: "1.2.64", vc: "2002400", suffix: "" }
+          - { app: relnew, vname: "1.2.65", vc: "2002500", suffix: "" }
+          - { app: relbase, vname: "1.2.64", vc: "2002400", suffix: "" }
     steps:
       - uses: actions/checkout@v7
         with:
@@ -124,7 +126,7 @@ jobs:
       - name: The test patch of the devRelease builds (w38-devstamp.py --member — the demo reader and member; both org.chyavorec.app.dev, measured one at a time)
         if: ${{ startsWith(matrix.app, 'rel') }}
         run: |
-          python3 harness/.github/perf-check/w38-devstamp.py --member
+          python3 harness/.github/perf-check/w45-devstamp.py
           grep -n 'applicationIdSuffix' app/build.gradle.kts; git diff --stat
       - uses: actions/setup-java@v6
         with:
@@ -203,7 +205,7 @@ jobs:
           case ${{ matrix.app }} in relnew) O=app-rel-new; R=apk-rel-ref.txt;; relbase) O=app-rel-base; R=apk-rel-base-ref.txt;; esac
           cp app/build/outputs/apk/dev/release/app-dev-release.apk dist/$O.apk
           cp app/build/outputs/mapping/devRelease/mapping.txt dist/$O-mapping.txt || true
-          echo "devRelease ${{ matrix.vname }} $(git rev-parse --short HEAD) (R8, baseline profile merged, x86_64 added, throwaway key, versionCode ${{ matrix.vc }}; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE)" > dist/$R
+          echo "devRelease ${{ matrix.vname }} $(git rev-parse --short HEAD) (R8, baseline profile merged, x86_64 added, throwaway key, versionCode ${{ matrix.vc }}; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE)" > dist/$R
           cat dist/$R; ls -l dist
       - name: devDebug (demo data, shared debug keystore)
         if: ${{ startsWith(matrix.app, 'dev') }}
@@ -249,7 +251,7 @@ jobs:
           case "${{ matrix.part }}" in *28) A=28;; *26) A=26;; *35) A=35;; *36x|c36) A=36;; *) A=33;; esac
           echo "level=$A" >> "$GITHUB_OUTPUT"; echo "API $A"
           # the smoothness parts: a weak phone — 2 cores, 1.5 GB on API 28, 2 GB on API 36
-          case "${{ matrix.part }}" in w42*28|p4*28) echo "ram=1536M" >> "$GITHUB_OUTPUT";; *) echo "ram=2048M" >> "$GITHUB_OUTPUT";; esac
+          case "${{ matrix.part }}" in w42*28|p4*28|g5p*28) echo "ram=1536M" >> "$GITHUB_OUTPUT";; *) echo "ram=2048M" >> "$GITHUB_OUTPUT";; esac
       - name: Enable KVM
         continue-on-error: true
         run: |
@@ -262,7 +264,7 @@ jobs:
           esac
           # the smoothness parts: run.sh installs app.apk first — the devRelease of 1.2.62 (the part installs both builds itself)
           case "${{ matrix.part }}" in s45*) cp app-devstamp.apk app.apk; cp apk-devstamp-ref.txt apk-ref.txt; echo "devDebug 1.2.64 (v1.2.64 + w39-devstamp) as app.apk";; esac
-          case "${{ matrix.part }}" in w42*|v4*|p4*) cp app-rel-new.apk app.apk; cp apk-rel-ref.txt apk-ref.txt; cp app-rel-new-mapping.txt app-mapping.txt 2>/dev/null || true; echo "devRelease 1.2.62 as app.apk";; esac
+          case "${{ matrix.part }}" in w42*|v4*|p4*|g5*) cp app-rel-new.apk app.apk; cp apk-rel-ref.txt apk-ref.txt; cp app-rel-new-mapping.txt app-mapping.txt 2>/dev/null || true; echo "devRelease 1.2.62 as app.apk";; esac
           case "${{ matrix.part }}" in w30h*)
             if [ -f app-dev49.apk ]; then cp app-dev49.apk app-dev.apk; cp apk-dev49-ref.txt apk-dev-ref.txt; else rm -f app-dev.apk; fi;;
           esac
@@ -376,7 +378,7 @@ jobs:
               if [ -s "$W/apks/app.apk" ] && [ -s "$W/apks/app-base.apk" ]; then python3 "$W/.github/perf-check/w35c.py" apkdelta "$W/apks/app.apk" "$W/apks/app-base.apk" 1.2.58 1.2.61 > "$V/size/apk-delta.txt" 2>&1 || true; fi
             fi
             git show FETCH_HEAD:$V/runs.txt > "$V/runs.txt" 2>/dev/null || : > "$V/runs.txt"
-            echo "run $RUN @ $SRC (1.2.64 ${NEW_REF:0:8} vs 1.2.63 ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
+            echo "run $RUN @ $SRC (1.2.65 ${NEW_REF:0:8} vs 1.2.64 ${BASE_REF:0:8}): $(ls "$W/results" | tr '\n' ' ')" >> "$V/runs.txt"
             # Parts of earlier runs: summary.txt and job-status.txt back on disk — for the index (not added again).
             for p in $(git ls-tree --name-only "FETCH_HEAD:$V" 2>/dev/null); do
               [ -d "$W/results/$p" ] && continue
@@ -386,9 +388,9 @@ jobs:
             done
             (
               cd "$V"
-              echo "# 1.2.64 ${NEW_REF:0:8} (wave44/integ) against 1.2.63 (${BASE_REF:0:8}) on a weak emulator: functional pass and performance"
+              echo "# 1.2.65 ${NEW_REF:0:8} (wave45/integ) against 1.2.64 (${BASE_REF:0:8}) on a weak emulator: functional pass and performance"
               echo
-              cat "$W/.github/perf-check/w44c-notes.md" 2>/dev/null || true
+              cat "$W/.github/perf-check/w45c-notes.md" 2>/dev/null || true
               echo
               echo "## Runs and parts"
               echo
@@ -406,7 +408,7 @@ jobs:
             ) > "$RUNNER_TEMP/v-index.md"
             mv "$RUNNER_TEMP/v-index.md" "$V/index.md"
             git show FETCH_HEAD:index.md > index.md
-            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.64 (${NEW_REF:0:8}) vs 1.2.63: the living book, Sofia Sans, micro motions — functional pass (API 26 / 36) and performance (API 28 / 36): [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
+            grep -q "$V/index.md" index.md || { { head -1 index.md; echo; echo "1.2.65 (${NEW_REF:0:8}) vs 1.2.64: release gate — update with data, sign-out, the daily catalogue book, Моето, year story, start and memory (API 26 / 28 / 36): [$V/index.md]($V/index.md)"; tail -n +2 index.md; } > "$RUNNER_TEMP/idx" && mv "$RUNNER_TEMP/idx" index.md; }
             for p in $(ls "$W/results"); do git add -A -- "$V/$p"; done
             # the store screenshots (s45*): also as $V/store/ (full-size PNGs)
             if ls -d "$W"/results/s45*/store >/dev/null 2>&1; then git rm -r -q --cached --ignore-unmatch "$V/store"; rm -rf "$V/store"; mkdir -p "$V/store"; for d in "$W"/results/s45*/store; do cp -r "$d/." "$V/store/"; done; git add -A -- "$V/store"; fi
