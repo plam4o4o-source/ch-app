@@ -938,14 +938,22 @@ private fun MacrobenchmarkScope.signInAsDemoReader(): Boolean {
     device.waitForIdle()
     // Клавиатурата може да покрива бутона.
     if (keyboardShown()) { device.pressBack(); device.waitForIdle() }
-    // „Вход“ е и заглавието на екрана — бутонът е най-долният.
-    findScrolling(By.text(SIGN_IN).pkg(packageName), swipes = 1)
-    val submit = device.findObjects(By.text(SIGN_IN).pkg(packageName)).maxByOrNull { it.visibleBounds.top }
+    // „Вход“ е и заглавието на екрана (недокосваемо), а на малък екран бутонът е под видимото.
+    val submit = (0..3).firstNotNullOfOrNull { swipe ->
+        if (swipe > 0) swipeUp()
+        device.findObjects(By.text(SIGN_IN).pkg(packageName)).firstOrNull { val b = it.clickableAncestor(); b.isClickable && b.isEnabled }
+    }
     if (submit == null) { note("sign-in submit not found"); return false }
     submit.clickableAncestor().click()
     // Първият вход: картата „се издава“ няколко секунди, после екранът се затваря сам.
-    if (waitFor(By.text(HUB_READING).pkg(packageName), CONTENT_TIMEOUT) == null) {
-        note("signed-in „Моето“ not shown (${device.currentPackageName})")
+    val reading = By.text(HUB_READING).pkg(packageName)
+    if (waitFor(reading, CONTENT_TIMEOUT) == null) {
+        // „Запази паролата?“ на системата стои над приложението — отказ, и екранът продължава.
+        if (!inApp()) { device.pressBack(); waitFor(reading, CONTENT_TIMEOUT) }
+    }
+    if (!device.hasObject(reading)) {
+        val shown = runCatching { device.findObjects(By.pkg(packageName).text(Pattern.compile(".+"))).map { it.text } }.getOrNull()
+        note("signed-in „Моето“ not shown (${device.currentPackageName}): $shown")
         return false
     }
     dismissDialogsIfShown()
