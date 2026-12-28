@@ -10,7 +10,7 @@ Summary lines per part: <part>/g45-summary.txt.
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 52397838807 @ a64beae). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 52404012094 @ 505d1ae). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
@@ -38,7 +38,7 @@ helper.apk 25115 bytes
 ```
 part g5m_26; APK: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
 base APK:  size  bytes
-host: 4 cpu, 15983 MB RAM
+host: 4 cpu, 15982 MB RAM
 android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
 RELEASE APK: rel-133.apk missing — built x86_64 app.apk
 APK for this part: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
@@ -50,21 +50,21 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
 TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver sched; mapping app-mapping.txt; android 26
-simpleperf: simpleperf I 12-28 22:29:35  5258  5258 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
+simpleperf: simpleperf I 12-28 23:08:42  5096  5096 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
 DEVICE: Android SDK built for x86_64 API 26; cpus ; MemTotal 2046988 kB;  EGL
 ## M0. 1.2.65 alone: install, demo reader + member
 INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
 DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 2486 ms
+first-install catalogue results after 2294 ms
 LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
 MEMBER42 new: wallet switch library
 MEMBER new: two-card wallet (library)
   (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
-  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Аз обичам Париж」)
   (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
   (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Бал на чувствата Най-доброто парти праве」)
 WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
@@ -72,55 +72,50 @@ COMPILE new: Success
 STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
 SIGNED-IN new: demo reader yes, demo member yes — both confirmed
 ## M1. Днес / Четене / Профил: screenshots right after each tap (an empty content area = a flash)
-FLASH45 r1-today-to-reading [new]: 2 frames; frames 2; flattest t=11 ms busy 26.7%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-reading-to-profile [new]: 2 frames; frames 2; flattest t=1374 ms busy 23.7%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-profile-to-today [new]: 5 frames; frames 5; flattest t=771 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-today-to-profile [new]: 6 frames; frames 6; flattest t=933 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-profile-to-reading [new]: 5 frames; frames 5; flattest t=903 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-reading-to-today [new]: 5 frames; frames 5; flattest t=14 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-today-to-reading [new]: 5 frames; frames 5; flattest t=1049 ms busy 15.5%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-reading-to-profile [new]: 5 frames; frames 5; flattest t=1092 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-profile-to-today [new]: 5 frames; frames 5; flattest t=937 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-today-to-profile [new]: 5 frames; frames 5; flattest t=17 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-profile-to-reading [new]: 5 frames; frames 5; flattest t=938 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-reading-to-today [new]: 6 frames; frames 6; flattest t=15 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-today-to-reading [new]: 2 frames; frames 2; flattest t=14 ms busy 26.7%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-profile [new]: 1 frames; frames 1; flattest t=26 ms busy 60.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-today [new]: 4 frames; frames 4; flattest t=1129 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-today-to-profile [new]: 4 frames; frames 4; flattest t=774 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-reading [new]: 4 frames; frames 4; flattest t=1248 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-today [new]: 5 frames; frames 5; flattest t=1057 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-reading [new]: 5 frames; frames 5; flattest t=17 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-profile [new]: 4 frames; frames 4; flattest t=1245 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-today [new]: 4 frames; frames 4; flattest t=727 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-profile [new]: 4 frames; frames 4; flattest t=647 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-reading [new]: 4 frames; frames 4; flattest t=1194 ms busy 15.1%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-today [new]: 4 frames; frames 4; flattest t=1164 ms busy 15.3%; empty-looking frames (<1.5 %): 0 []
 ## M2. Renew one book in „Моите книги“ (demo), back: „Днес“ shows the same; then „Удължи всички“
-M2 Днес before: []
+M2 Днес before: [text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" ]
 LOANS: the quick action „Книги“ at [251 1840] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
 M2 loans after the renewal: [text="Заявено удължаване · чака библиотеката" ]
-M2 Днес after Back (same visit): [] — on „Днес“: selected
+M2 Днес after Back (same visit): [text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" ] — on „Днес“: selected
 CHECK 4 renew → Днес: CHECK SCREENS (the renewed state not found in both dumps)
-M2 Днес after a fresh visit: []
+M2 Днес after a fresh visit: [text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" ]
 LOANS: the quick action „Книги“ at [251 1840] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
-CHECK 4 „Удължи всички“: NOT RUN — no button (all renewed already?): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 19.11.2026" tex
+M2 „Удължи всички“ dialog: [text="Удължаване на 2 книги" text="За всяка книга изпращаме отделна заявка до библиотеката. Новият срок ще видиш тук, когато тя го потвърди." text="Останалите ти книги не могат да се удължат сега." text="Удължи" text="Отказ" ]
+CHECK 4 „Удължи всички“: [text="Всички заявки са приети" ] → PASS (works)
+  loans after „Удължи всички“: [1 pending chips]
 ## M3. The year story: system animations switched off by adb while it is open — no jump to the last slide
-M3 slide texts: open [text="Моята читателска година" text="2026" text="Сподели" ]; 2.5 s after anims 0 [text="Моята читателска година" text="2026" text="Сподели" ]; 6.5 s after [text="Моята читателска година" text="2026" text="Сподели" ]; last slide [text="Моята читателска година" text="2026" text="Сподели" ]
-CHECK 5 year with animations off: FAIL — jumped to the last slide
+M3 slide texts: open [content-desc="2026 — твоята година с книгите"]; 2.5 s after anims 0 [content-desc="През 2026 г. взе 30 книги от библиотеката. в 10 различни месеца"]; 6.5 s after [content-desc="През 2026 г. взе 30 книги от библиотеката. в 10 различни месеца"]; last slide [content-desc="Благодарим ти, че четеш с нас! Библиотеката на читалището те очаква и през 2027 г. Твоята шевица: лента, избродирана от 30 книги през годината."]
+CHECK 5 year with animations off: PASS (not on the last slide)
 CHECK 5 „Моето“ after animations back on: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
-CHECK 5 living book after animations back on: 0.4 s → 3 s the middle changed by 89.4 (> 5 = it plays)
+CHECK 5 living book after animations back on: 0.4 s → 3 s the middle changed by 92.0 (> 5 = it plays)
 CHECK g5m crashes: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
 W30C g5m_26 (API 26, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
 W30C g5m_26 app FATAL blocks: 0; ANR of the app: 0
-contact sheets: 2 in sheets/
+contact sheets: 3 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: няма | Студен старт · 9 | Първи кадър: медиана 1010 мс, последен 904 мс | Пълно показване: медиана 1155 мс, последно 1155 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: няма" text="Студен старт · 9" text="Първи кадър: медиана 1010 мс, последен 904 мс" text="Пълно показване: медиана 1155 мс, последно 1155 мс" text="Няма записани грешки." content-desc="Наз
-APP W/E lines (pids ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12082', '12554']): 343 in 79 groups
-      10  E/eglCodecCommon: glUtilsParamSize: unknow param #
-       9  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
-       9  E/ResourceType: Style contains key with bad entry: #
-       9  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       9  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: няма | Студен старт · 10 | Първи кадър: медиана 1109 мс, последен 1065 мс | Пълно показване: медиана 1450 мс, последно 1396 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: няма" text="Студен старт · 10" text="Първи кадър: медиана 1109 мс, последен 1065 мс" text="Пълно показване: медиана 1450 мс, последно 1396 мс" text="Няма записани грешки." content-desc="Н
+APP W/E lines (pids ['5670', '6905', '7081', '7418', '7573', '8694', '8818', '10702', '11770', '12244']): 340 in 79 groups
+      12  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      10  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+      10  E/ResourceType: Style contains key with bad entry: #
+      10  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        9  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       5  W/BasicSecureTextField: 	at y#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at ky#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at mi#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at ly#.M#(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at ly#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at i#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at bi#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       8  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        5  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
        5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
        4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
@@ -137,15 +132,22 @@ APP W/E lines (pids ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12
        4  W/BasicSecureTextField: 	at a#.e(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        4  W/BasicSecureTextField: 	at a#.f(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        4  W/BasicSecureTextField: 	at ya.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-contact sheets: 3 in sheets/
+       4  W/BasicSecureTextField: 	at o#.I(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at im#.n(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at j#.j(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at so#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at gm#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at j#.B(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at vi#.m(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+contact sheets: 4 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12082', '12554']
+app pids seen: ['5670', '6905', '7081', '7418', '7573', '8694', '8818', '10702', '11770', '12244']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 5
-   skipped-frames events=5 max=41 total=180
+== Skipped: 9
+   skipped-frames events=9 max=46 total=322
 == Davey: 0
 == NativeLink: 0
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
@@ -170,12 +172,12 @@ IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.
 trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
 TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
 simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
-DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532304 kB; emulation EGL
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
 ## M0. 1.2.65 alone: install, demo reader + member
 INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 3785 ms
+first-install catalogue results after 7356 ms
 LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
@@ -190,85 +192,94 @@ COMPILE new: Success
 STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
 SIGNED-IN new: demo reader yes, demo member yes — both confirmed
 ## M1. Днес / Четене / Профил: screenshots right after each tap (an empty content area = a flash)
-FLASH45 r1-today-to-reading [new]: 2 frames; frames 2; flattest t=12 ms busy 30.4%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-reading-to-profile [new]: 2 frames; frames 2; flattest t=1576 ms busy 27.6%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-profile-to-today [new]: 3 frames; frames 3; flattest t=1110 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-today-to-profile [new]: 3 frames; frames 3; flattest t=14 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-profile-to-reading [new]: 3 frames; frames 3; flattest t=1471 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r1-reading-to-today [new]: 3 frames; frames 3; flattest t=15 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-today-to-reading [new]: 3 frames; frames 3; flattest t=12 ms busy 15.2%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-reading-to-profile [new]: 3 frames; frames 3; flattest t=1484 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-profile-to-today [new]: 3 frames; frames 3; flattest t=1591 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-today-to-profile [new]: 3 frames; frames 3; flattest t=1144 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-profile-to-reading [new]: 2 frames; frames 2; flattest t=1068 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
-FLASH45 r2-reading-to-today [new]: 3 frames; frames 3; flattest t=14 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-today-to-reading [new]: 1 frames; frames 1; flattest t=14 ms busy 30.4%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-profile [new]: 2 frames; frames 2; flattest t=1498 ms busy 22.9%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-today [new]: 2 frames; frames 2; flattest t=1410 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-today-to-profile [new]: 3 frames; frames 3; flattest t=18 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-profile-to-reading [new]: 2 frames; frames 2; flattest t=1229 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r1-reading-to-today [new]: 2 frames; frames 2; flattest t=1401 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-reading [new]: 2 frames; frames 2; flattest t=1164 ms busy 15.2%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-profile [new]: 2 frames; frames 2; flattest t=1003 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-today [new]: 2 frames; frames 2; flattest t=1526 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-today-to-profile [new]: 2 frames; frames 2; flattest t=1419 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-profile-to-reading [new]: 2 frames; frames 2; flattest t=1477 ms busy 14.8%; empty-looking frames (<1.5 %): 0 []
+FLASH45 r2-reading-to-today [new]: 2 frames; frames 2; flattest t=18 ms busy 15.0%; empty-looking frames (<1.5 %): 0 []
 ## M2. Renew one book in „Моите книги“ (demo), back: „Днес“ shows the same; then „Удължи всички“
-M2 Днес before: []
+M2 Днес before: [text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" ]
 LOANS: the quick action „Книги“ at [250 1905] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
 M2 loans after the renewal: [text="Заявено удължаване · чака библиотеката" ]
-M2 Днес after Back (same visit): [] — on „Днес“: selected
+M2 Днес after Back (same visit): [text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" ] — on „Днес“: selected
 CHECK 4 renew → Днес: CHECK SCREENS (the renewed state not found in both dumps)
-M2 Днес after a fresh visit: []
+M2 Днес after a fresh visit: [text="1 книга е просрочена" text="Демо заглавие (просрочено)" text="просрочена с 3 дни" ]
 LOANS: the quick action „Книги“ at [250 1905] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
-CHECK 4 „Удължи всички“: NOT RUN — no button (all renewed already?): text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 19.11.2026" tex
+M2 „Удължи всички“ dialog: [text="Удължаване на 2 книги" text="За всяка книга изпращаме отделна заявка до библиотеката. Новият срок ще видиш тук, когато тя го потвърди." text="Останалите ти книги не могат да се удължат сега." text="Удължи" text="Отказ" ]
+CHECK 4 „Удължи всички“: [text="Всички заявки са приети" ] → PASS (works)
+  loans after „Удължи всички“: [1 pending chips]
 ## M3. The year story: system animations switched off by adb while it is open — no jump to the last slide
-M3 slide texts: open [text="Моята читателска година" text="2026" text="Сподели" ]; 2.5 s after anims 0 [text="Моята читателска година" text="2026" text="Сподели" ]; 6.5 s after [text="Моята читателска година" text="2026" text="Сподели" ]; last slide [text="Моята читателска година" text="2026" text="Сподели" ]
-CHECK 5 year with animations off: FAIL — jumped to the last slide
+M3 slide texts: open [content-desc="2026 — твоята година с книгите"]; 2.5 s after anims 0 [content-desc="През 2026 г. взе 30 книги от библиотеката. в 10 различни месеца"]; 6.5 s after [content-desc="През 2026 г. взе 30 книги от библиотеката. в 10 различни месеца"]; last slide [content-desc="Благодарим ти, че четеш с нас! Библиотеката на читалището те очаква и през 2027 г. Твоята шевица: лента, избродирана от 30 книги през годината."]
+CHECK 5 year with animations off: PASS (not on the last slide)
 CHECK 5 „Моето“ after animations back on: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
-CHECK 5 living book after animations back on: 0.4 s → 3 s the middle changed by 103.9 (> 5 = it plays)
+CHECK 5 living book after animations back on: 0.4 s → 3 s the middle changed by 97.8 (> 5 = it plays)
 CHECK g5m crashes: FATAL(any process)=0 of the app=0 ANR=0
 ## Z0. Crashes and ANRs of the whole part; accessibility findings
-W30C g5m_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5m_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 2, app process deaths 0
 W30C g5m_36x app FATAL blocks: 0; ANR of the app: 0
-contact sheets: 2 in sheets/
+12-28 23:08:08.577   648  2473 E ActivityManager: ANR in com.google.android.gms.persistent
+12-28 23:08:08.577   648  2473 E ActivityManager: PID: 1361
+12-28 23:08:08.577   648  2473 E ActivityManager: Reason: Broadcast of Intent { act=android.safetycenter.action.REFRESH_SAFETY_SOURCES flg=0x10000010 xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.GmsIntentOperation
+--
+12-28 23:08:35.729   648  3628 E ActivityManager: ANR in com.google.android.dialer
+12-28 23:08:35.729   648  3628 E ActivityManager: PID: 3033
+12-28 23:08:35.729   648  3628 E ActivityManager: Reason: No response to onStartJob
+contact sheets: 3 in sheets/
 ## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
 DIAGLOG: empty (no entries)
-DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: компилиран | Студен старт · 9 | Първи кадър: медиана 3013 мс, последен 2038 мс | Пълно показване: медиана 3204 мс, последно 2313 мс | Няма записани грешки. | Диагностика
-DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: компилиран" text="Студен старт · 9" text="Първи кадър: медиана 3013 мс, последен 2038 мс" text="Пълно показване: медиана 3204 мс, последно 2313 мс" text="Няма записани грешки." content-de
-APP W/E lines (pids ['4517', '6277', '6463', '6881', '7070', '8254', '8408', '10801', '11328']): 874 in 120 groups
-     192  W/Codec2Client: query -- param skipped: index = #.
-     137  W/ColorUtils: expected specified color aspects (#:#:#:#)
-      60  W/HWUI: Image decoding logging dropped!
-      48  E/MediaCodec: Media Quality Service not found.
-      48  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
-      48  E/yavorec.app.dev: Failed to query component interface for required system resources: #
-       9  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
-       9  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
-       9  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
-       9  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
-       9  W/HWUI: Unknown dataspace #
-       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: компилиран | Студен старт · 10 | Първи кадър: медиана 3557 мс, последен 2464 мс | Пълно показване: медиана 4036 мс, последно 3415 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: компилиран" text="Студен старт · 10" text="Първи кадър: медиана 3557 мс, последен 2464 мс" text="Пълно показване: медиана 4036 мс, последно 3415 мс" text="Няма записани грешки." content-d
+APP W/E lines (pids ['4414', '6514', '6712', '7123', '7333', '8501', '8656', '10116', '11165', '11700']): 1052 in 119 groups
+     212  W/Codec2Client: query -- param skipped: index = #.
+     155  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      67  W/HWUI: Image decoding logging dropped!
+      53  E/MediaCodec: Media Quality Service not found.
+      53  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      53  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      10  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      10  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      10  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      10  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      10  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      10  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      10  W/HWUI: Unknown dataspace #
+       9  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        9  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       8  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
        7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
        7  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
-       6  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
-       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ks#@#fa#
-       5  W/yavorec.app.dev: Suspending all threads took: #.#ms
-       4  W/BasicSecureTextField: 	at nr#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       3  W/BasicSecureTextField: 	at y#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       3  W/BasicSecureTextField: 	at ky#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       3  W/BasicSecureTextField: 	at mi#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       3  W/BasicSecureTextField: 	at ly#.M#(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       3  W/BasicSecureTextField: 	at ly#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       3  W/BasicSecureTextField: 	at i#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       3  W/BasicSecureTextField: 	at bi#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-contact sheets: 3 in sheets/
+       7  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ks#@#a#e
+       6  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       5  W/BasicSecureTextField: 	at y#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at ky#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at mi#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at ly#.M#(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at ly#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at i#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       5  W/BasicSecureTextField: 	at bi#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+contact sheets: 4 in sheets/
 ## COMPLETE
 ## logcat findings
-app pids seen: ['4517', '6277', '6463', '6881', '7070', '8254', '8408', '10801', '11328']
+app pids seen: ['4414', '6514', '6712', '7123', '7333', '8501', '8656', '10116', '11165', '11700']
 == FATAL: 0
 == ANR: 0
 == StrictMode: 0
-== Skipped: 25
-   skipped-frames events=25 max=129 total=1060
-== Davey: 157
-   davey events=157 max=1482ms median=783ms
-== NativeLink: 9
+== Skipped: 82
+   skipped-frames events=82 max=168 total=3837
+== Davey: 506
+   davey events=506 max=2489ms median=844ms
+== NativeLink: 10
 == timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
-CRASHES: 0 block(s)  → crashes.txt
+CRASHES: 2 block(s) {'ANR': 2} → crashes.txt
 ```
 
 ## g5p_28

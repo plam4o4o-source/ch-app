@@ -1,17 +1,10 @@
-APP W/E lines (pids ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12082', '12554']): 343 in 79 groups
-      10  E/eglCodecCommon: glUtilsParamSize: unknow param #
-       9  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
-       9  E/ResourceType: Style contains key with bad entry: #
-       9  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
-       9  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+APP W/E lines (pids ['5670', '6905', '7081', '7418', '7573', '8694', '8818', '10702', '11770', '12244']): 340 in 79 groups
+      12  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      10  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+      10  E/ResourceType: Style contains key with bad entry: #
+      10  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
        9  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
-       5  W/BasicSecureTextField: 	at y#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at ky#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at mi#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at ly#.M#(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at ly#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at i#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
-       5  W/BasicSecureTextField: 	at bi#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       8  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        5  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
        5  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
        4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
@@ -38,4 +31,11 @@ APP W/E lines (pids ['6048', '7269', '7444', '7774', '7927', '9067', '9184', '12
        4  W/BasicSecureTextField: 	at qi#.V(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        4  W/BasicSecureTextField: 	at jz#.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        4  W/BasicSecureTextField: 	at si#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at y#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at ky#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at mi#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at ly#.M#(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at ly#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at i#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
        4  W/BasicSecureTextField: 	at ni#.h(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at bi#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
