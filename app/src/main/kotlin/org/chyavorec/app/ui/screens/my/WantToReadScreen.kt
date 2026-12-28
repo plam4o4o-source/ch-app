@@ -63,7 +63,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
@@ -511,11 +510,3 @@ internal suspend fun SnackbarHostState.showUndo(message: String, resources: Reso
 internal fun stateChange(reduced: Boolean): ContentTransform =
     if (reduced) EnterTransition.None togetherWith ExitTransition.None
     else fadeIn(AppMotion.defaultEffects()) togetherWith fadeOut(AppMotion.fastEffects())
-
-/** Описанието на плочката в „Моето“: колко книги има в списъка. */
-@Composable
-fun wantToReadTileSubtitle(): String {
-    val c = LocalAppContainer.current
-    val count by remember(c) { c.database.wantToRead().observeCount().orOnDbError(0) }.collectAsStateWithLifecycle(0)
-    return if (count > 0) pluralStringResource(R.plurals.my_want_count, count, count) else stringResource(R.string.my_want_desc)
-}

@@ -63,9 +63,9 @@ class BaselineProfileGenerator {
         optional("card") { cardJourney() }
         optional("surprise") { surpriseJourney() }
         optional("share") { shareJourney() }
-        // Историята „Моята читателска година“ иска история на четене (вход в профил), а prod
-        // няма демо вход — тя, неподвижните шевици до API 32 и фолиото на картата без шейдър
-        // са с ръчни правила в app/src/main/baselineProfiles/hand-written-rules.txt.
+        // „Моето“ след вход (вкл. „Моята читателска година“, заеманията, историята и членската карта) иска
+        // профил, а prod няма демо вход — то, неподвижните шевици до API 32 и фолиото на картата без
+        // шейдър са с ръчни правила в app/src/main/baselineProfiles/hand-written-rules.txt.
     }
 
     /**

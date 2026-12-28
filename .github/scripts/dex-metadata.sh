@@ -55,6 +55,8 @@ for spec in "v0_1_0_p:28:30" "v0_1_5_s:31:"; do
   # Обратна проверка: двоичният профил се чете обратно спрямо APK-а (броят правила)…
   if "$PROFGEN" dumpProfile --profile "$d/primary.prof" --apk "$APK" --output "$d/dump.txt" > "$d/dump.log" 2>&1; then
     echo "   read back: $(wc -l < "$d/dump.txt") rules"
+    # „H“ (hot) — методите, които ART наистина компилира предварително; само „P“/„S“ не стигат.
+    echo "   ahead-of-time compiled methods: $(grep -cE '^[SP]*H[SP]*L' "$d/dump.txt")"
   else
     echo "   read back failed: $(head -c 300 "$d/dump.log")"
   fi

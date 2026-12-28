@@ -185,6 +185,10 @@ jobs:
       - name: Baseline profile generator (compile)
         run: bash .github/scripts/gradle-retry.sh ./gradlew :baselineprofile:assembleProdNonMinifiedRelease
 
+      # Измерването на „Моето“ след вход (dev, само ръчно в baseline-profile.yml) — да не остарее тихо.
+      - name: Dev benchmark (compile)
+        run: bash .github/scripts/gradle-retry.sh ./gradlew -PdevBenchmark=true :baselineprofile:compileDevBenchmarkReleaseKotlin
+
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: debug-apks
@@ -401,6 +405,11 @@ jobs:
             echo "::error::extractNativeLibs=false with compressed .so — the APK would not install"; exit 1
           fi
           echo "Native libraries compressed; extractNativeLibs OK"
+          # Шрифтовете — некомпресирани (mmap направо от APK-а; noCompress в app/build.gradle.kts).
+          unzip -v "$APK" '*.ttf' | grep -E '\.ttf$'
+          if unzip -v "$APK" '*.ttf' | grep -E '\.ttf$' | grep -vq ' Stored '; then
+            echo "::error::Compressed fonts in the GitHub APK (androidResources.noCompress)"; exit 1
+          fi
           PERMS=$("$AAPT2" dump permissions "$APK")
           echo "$PERMS"
           if ! grep -q "USE_BIOMETRIC" <<< "$PERMS"; then

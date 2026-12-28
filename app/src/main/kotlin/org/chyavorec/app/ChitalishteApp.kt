@@ -2,9 +2,11 @@ package org.chyavorec.app
 
 import android.app.Application
 import android.os.StrictMode
+import androidx.activity.FullyDrawnReporter
 import androidx.compose.ui.text.font.FontListFontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.createFontFamilyResolver
+import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.work.Configuration
 import coil3.ImageLoader
 import coil3.PlatformContext
@@ -98,25 +100,26 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
     }
 
     /**
-     * Стартира интерфейсът (MainActivity.onCreate), а не само фонова задача — веднъж за процес:
+     * Стартира интерфейсът (MainActivity.onCreate), а не само фонова задача — веднъж за процес.
+     * Веднага — само нужното на първия екран:
      * - подготовка за първия кадър ([warmUp]) — във фоновите събуждания не трябва;
-     * - наблюдението на каталога за „Искам да прочета“ ([org.chyavorec.app.notifications.WantToReadAlerts.watch]);
      * - проверка на сесията: при старт без сесия („не ме помни“ и спрян процес) следите на
      *   предишния читател се изчистват веднага (AppContainer.watchReader), а не едва при първия
      *   екран, който стигне до читателските данни; временно нечетима сесия (фоново събуждане
      *   преди това) се чете отново;
-     * - уиджетът ([WidgetUpdater.onUiStart]).
+     * - звънчетата за събития от по-стара версия ([org.chyavorec.app.notifications.EventKeyMigration]):
+     *   страница на събитие, отворена веднага, чете звънчето по новия ключ.
+     * Останалото ([startAfterFirstScreen]) — след първия екран ([FirstScreenGate]): не се състезава с
+     * първия кадър за процесора и диска (на стар телефон това са стотици ms).
+     *
+     * [drawn] — известява за пълното показване на първия екран (reportFullyDrawn).
      */
-    fun onUiStart() {
+    fun onUiStart(drawn: FullyDrawnReporter) {
         if (!uiStarted.compareAndSet(false, true)) return
+        val startedAt = System.currentTimeMillis()
         // Отключването на личните екрани изтича във фонов режим и при угаснал екран.
         container.watchPersonalUnlock()
         appScope.launch { warmUp() }
-        // Свалените PDF-и: по-старите от седмица, над 50 MB общо и прекъснатите (.part) — вън.
-        // Вестникът пази готовите статии година (офлайн четене), но недосвалените .part не бива да стоят толкова.
-        appScope.launch(Dispatchers.IO) { pruneDownloadsOnStart(container) }
-        // Картинките за споделяне (и личните слайдове от „Моята читателска година“) — по-старите от час.
-        appScope.launch(Dispatchers.IO) { runCatching { ShareFiles.prune(this@ChitalishteApp) }.logFailure("startup.share") }
         // Само тук нечетимата сесия се брои към изхода — фоновите събуждания не броят.
         appScope.launch {
             runCatching { container.authRepository.restore(countLaunch = true) }.logFailure("startup.restore")
@@ -126,16 +129,38 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
                 container.settings.markCardIssueSeenIfReturning(state is AuthState.SignedIn || state == AuthState.Unavailable)
             }.logFailure("startup.card-issue")
         }
+        // Звънчетата и преките пътища към събития от по-стара версия — към стабилните ключове (веднъж). Не се
+        // отлага: иначе страница на събитие, отворена веднага (известие), показва звънчето като изключено.
+        // След първия път е само прочетен флаг.
+        appScope.launch { org.chyavorec.app.notifications.EventKeyMigration.runOnce(this@ChitalishteApp, container) }
+        val gate = FirstScreenGate().apply { watch(drawn, ProcessLifecycleOwner.get().lifecycle) }
+        appScope.launch {
+            gate.await()
+            startAfterFirstScreen(startedAt)
+        }
+    }
+
+    /**
+     * Работата при старт, която не е нужна на първия екран (виж [onUiStart]). Нищо не се губи от
+     * изчакването: наблюденията започват от сегашното състояние (последно приетия каталог, входа,
+     * картите), а уиджетите и без това се опресняват след него.
+     */
+    private fun startAfterFirstScreen(startedAt: Long) {
         // „Кажи ми, когато е на рафта“ — при всеки нов каталог, приет на преден план (фоновият — PeriodicSyncWorker).
         appScope.launch { org.chyavorec.app.notifications.WantToReadAlerts.watch(this@ChitalishteApp, container) }
-        // Звънчетата и преките пътища към събития от по-стара версия — към стабилните ключове (веднъж).
-        appScope.launch { org.chyavorec.app.notifications.EventKeyMigration.runOnce(this@ChitalishteApp, container) }
         // „Членска карта“ при задържане на иконата — докато има вход като член (изходът я маха).
         appScope.launch(Dispatchers.IO) { watchMemberShortcut() }
         // Уиджетът „Моята карта“: входът с членската карта, въведената карта и заключването на личните екрани.
         appScope.launch(Dispatchers.IO) { runCatching { WidgetUpdater.watchCards(this@ChitalishteApp, container) }.logFailure("startup.card-widget") }
         // Уиджетът: генерираният преглед в избора (Android 15+) и опресняване на копията — във фон.
         WidgetUpdater.onUiStart(this)
+        appScope.launch(Dispatchers.IO) {
+            // Свалените PDF-и: по-старите от седмица, над 50 MB общо и прекъснатите (.part) — вън.
+            // Вестникът пази готовите статии година (офлайн четене), но недосвалените .part не бива да стоят толкова.
+            pruneDownloadsOnStart(container, startedAt)
+            // Картинките за споделяне (и личните слайдове от „Моята читателска година“) — по-старите от час.
+            runCatching { ShareFiles.prune(this@ChitalishteApp) }.logFailure("startup.share")
+        }
     }
 
     /**
@@ -292,10 +317,13 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
 }
 
 /**
- * При старт на интерфейса (сваляне още не тече): документите и вестникът — без прекъснатите
- * `.part` и без остарелите по своя срок (документите — седмица, вестникът — година). Блокиращо.
+ * След старта на интерфейса ([startedAt], ms): документите и вестникът — без прекъснатите `.part`
+ * от предишния процес и без остарелите по своя срок (документите — седмица, вестникът — година).
+ * Започнатото междувременно сваляне остава. Блокиращо.
  */
-internal fun pruneDownloadsOnStart(container: AppContainer) {
-    runCatching { container.documents.prune(dropPartial = true) }.logFailure("startup.documents")
-    runCatching { container.newspaper.prune(dropPartial = true) }.logFailure("startup.newspaper")
+internal fun pruneDownloadsOnStart(container: AppContainer, startedAt: Long) {
+    // Секунда по-рано: Android 8 дава времето на файла в цели секунди (надолу).
+    val before = startedAt - 1_000
+    runCatching { container.documents.prune(partialBefore = before) }.logFailure("startup.documents")
+    runCatching { container.newspaper.prune(partialBefore = before) }.logFailure("startup.newspaper")
 }

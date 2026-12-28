@@ -79,17 +79,11 @@ import kotlin.math.min
 
 /** Анимациите (по раздели — както са в res/raw). */
 enum class LottieSpec(@param:RawRes val res: Int) : SnackbarAnimation {
-    /** Успешно действие: заявка за членство, удължаване, заявена книга. */
-    SUCCESS_CHECK(R.raw.lottie_feedback_success_check),
-
     /** Включено известие: звънчето удря и замира. */
     NOTIFICATION_BELL(R.raw.lottie_notify_notification_bell),
 
     /** Зададено напомняне за събитие: денят в календара се отбелязва с бод. */
     CALENDAR_EVENT(R.raw.lottie_events_calendar_event),
-
-    /** Книга в „Искам да прочета“: разтваря се. */
-    OPEN_BOOK(R.raw.lottie_books_open_book),
 
     /** Търсене без резултати. */
     EMPTY_SEARCH(R.raw.lottie_states_empty_search),
