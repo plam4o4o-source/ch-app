@@ -1,3 +1,5 @@
 name,doframes,cpu16,cpu32,cpumax,worst_path,nonframe
-cat-fling-new,76,39,30,163.3, > traversal 162 > draw 145,compose:lazy:prefetch:execute:urgent 27 > compose:lazy:prefetch:compose 27 > Compose:recompose 26
-news-scroll-new,83,24,20,107.1, > traversal 104 > draw 104,compose:lazy:prefetch:idle_frame 26 > compose:lazy:prefetch:compose 25 > Compose:recompose 24
+cat-fling-new,83,47,30,94.0, > traversal 73 > draw 72,compose:lazy:prefetch:execute:urgent 15 > compose:lazy:prefetch:measure 12 > AndroidOwner:measureAndLayout 11 > TextStr
+news-scroll-new,89,29,17,87.9, > traversal 87 > draw 77,compose:lazy:prefetch:execute:urgent 9 > compose:lazy:prefetch:compose 8 > Compose:recompose 6
+cat-fling-base,107,65,44,117.6, > traversal 117 > draw 117 > Record View#draw() 23 > AndroidOwner:draw 23,compose:lazy:prefetch:idle_frame 21 > compose:lazy:prefetch:execute:urgent 21 > compose:lazy:prefetch:compose 21 > 
+news-scroll-base,125,69,41,86.8, > traversal 86 > draw 85,compose:lazy:prefetch:execute:urgent 16 > compose:lazy:prefetch:compose 14 > Compose:recompose 13

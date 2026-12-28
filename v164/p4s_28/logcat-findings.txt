@@ -1,0 +1,60 @@
+app pids seen: ['6001', '7427', '7599', '7855', '8200', '8371', '8558', '8679', '8871', '8942', '9026', '9095', '9171', '13419', '14318', '14489', '15446', '15843', '16034', '16161', '16332', '16726', '16896', '17064', '17126', '17198', '17264', '17335']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 8
+   skipped-frames events=8 max=42 total=271
+   12-28 00:17:29.562  6001  6001 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-28 00:17:38.907  6001  6001 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+   12-28 00:19:18.153  7427  7427 I Choreographer: Skipped 36 frames!  The application may be doing too much work on its main thread.
+   12-28 00:19:40.409  7599  7599 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-28 00:22:12.896  8679  8679 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-28 00:33:26.656 14318 14318 I Choreographer: Skipped 40 frames!  The application may be doing too much work on its main thread.
+   12-28 00:37:09.704 16161 16161 I Choreographer: Skipped 30 frames!  The application may be doing too much work on its main thread.
+   12-28 00:39:12.645 17064 17064 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 7
+   davey events=7 max=845ms median=705ms
+   12-28 00:17:39.092  6001  6053 I OpenGLRenderer: Davey! duration=705ms; Flags=1, IntendedVsync=156167814975, Vsync=156684481621, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=156688841010, AnimationStart=1566889
+   12-28 00:20:16.251  7855  7881 I OpenGLRenderer: Davey! duration=704ms; Flags=1, IntendedVsync=313327190361, Vsync=313643857015, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=313653859160, AnimationStart=3136538
+   12-28 00:21:05.825  8200  8225 I OpenGLRenderer: Davey! duration=845ms; Flags=1, IntendedVsync=362759101830, Vsync=363209101812, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=363222960290, AnimationStart=3632230
+   12-28 00:22:13.219  8679  8704 I OpenGLRenderer: Davey! duration=804ms; Flags=1, IntendedVsync=430161736849, Vsync=430661736829, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=430678033180, AnimationStart=4306780
+   12-28 00:35:39.771 15446 15472 I OpenGLRenderer: Davey! duration=705ms; Flags=1, IntendedVsync=1236846282643, Vsync=1237196282629, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1237207032590, AnimationStart=1237
+   12-28 00:36:26.717 15843 15873 I OpenGLRenderer: Davey! duration=701ms; Flags=0, IntendedVsync=1283770828184, Vsync=1284237494832, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1284244558360, AnimationStart=1284
+   12-28 00:39:12.881 17064 17089 I OpenGLRenderer: Davey! duration=733ms; Flags=1, IntendedVsync=1449882639860, Vsync=1450415973172, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1450426659690, AnimationStart=1450
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-28 00:17:10.363  5483  5483 I PERFCHECK: w30c
+   12-28 00:17:15.313  5539  5539 I PERFCHECK: section: S — new alone: cold start ×5; five minutes of use; 3 memory readings after a forced GC same route, same screen; before/after the living book year story
+   12-28 00:17:49.819  6638  6638 I PERFCHECK: section: W. First launch and warm-up
+   12-28 00:19:15.853  2007  3486 I ActivityManager: Killing 6001:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:19:38.603  2007  3897 I ActivityManager: Killing 7427:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:20:13.967  2007  3486 I ActivityManager: Killing 7599:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:21:03.297  2007  2884 I ActivityManager: Killing 7855:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:21:25.374  2007  3281 I ActivityManager: Killing 8200:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:21:47.012  2007  2757 I ActivityManager: Killing 8371:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:22:10.828  2007  4540 I ActivityManager: Killing 8558:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:22:34.058  2007  2284 I ActivityManager: Killing 8679:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:22:42.507  2007  4649 I ActivityManager: Killing 8871:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:22:50.802  2007  2756 I ActivityManager: Killing 8942:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:22:59.339  2007  4400 I ActivityManager: Killing 9026:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:23:07.697  2007  2780 I ActivityManager: Killing 9095:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:31:32.415 13160 13160 I PERFCHECK: section: S — base alone: cold start ×5; five minutes of use; 3 memory readings after a forced GC same route, same screen; before/after the living book year story
+   12-28 00:31:32.430  2007  4099 I ActivityManager: Killing 9171:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:31:59.988 13593 13593 I PERFCHECK: section: W. First launch and warm-up
+   12-28 00:33:24.594  2007  3281 I ActivityManager: Killing 13419:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:33:46.200 14470 14470 I PERFCHECK: section: M-p4s_28-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-28 00:33:46.216  2007  4649 I ActivityManager: Killing 14318:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:35:37.511  2007  4540 I ActivityManager: Killing 14489:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:36:23.510  2007  2798 I ActivityManager: Killing 15446:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:36:44.138  2007  4635 I ActivityManager: Killing 15843:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:37:07.849  2007  2781 I ActivityManager: Killing 16034:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:37:28.654  2007  4683 I ActivityManager: Killing 16161:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:38:25.041  2007  2756 I ActivityManager: Killing 16332:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:38:46.927  2007  3551 I ActivityManager: Killing 16726:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:39:09.456  2007  2779 I ActivityManager: Killing 16896:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:39:18.012  2007  2019 I ActivityManager: Killing 17064:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:39:26.557  2007  2996 I ActivityManager: Killing 17126:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:39:34.969  2007  4635 I ActivityManager: Killing 17198:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:39:43.318  2007  4649 I ActivityManager: Killing 17264:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 00:48:10.169 21325 21325 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-28 00:48:13.310 21337 21337 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

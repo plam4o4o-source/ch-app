@@ -1,0 +1,41 @@
+APP W/E lines (pids ['6001', '7427', '7599', '7855', '8200', '8371', '8558', '8679', '8871', '8942', '9026', '9095', '9171', '13419', '14318', '14489', '15446', '15843', '16034', '16161', '16332', '16726', '16896', '17064', '17126', '17198', '17264', '17335']): 814 in 127 groups
+      36  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      28  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      28  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      28  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+      19  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+      12  W/BasicSecureTextField: 	at lo#.d(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
+      10  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+      10  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       9  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       9  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       9  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       9  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       9  W/BasicSecureTextField: 	at android.view.View.draw(View.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateViewTreeDisplayList(ThreadedRenderer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.updateRootDisplayList(ThreadedRenderer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.draw(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer.doCallbacks(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer.doFrame(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:#)
+       9  W/BasicSecureTextField: 	at android.os.Handler.handleCallback(Handler.java:#)
+       9  W/BasicSecureTextField: 	at android.os.Handler.dispatchMessage(Handler.java:#)
+       9  W/BasicSecureTextField: 	at android.os.Looper.loop(Looper.java:#)
+       9  W/BasicSecureTextField: 	at android.app.ActivityThread.main(ActivityThread.java:#)
+       9  W/BasicSecureTextField: 	at java.lang.reflect.Method.invoke(Native Method)
+       9  W/BasicSecureTextField: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:#)
+       9  W/BasicSecureTextField: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:#)
+       9  W/BasicSecureTextField: 	at cn#.d(r#-map-id-#c#c#ebd#d#b#e#d#efbe#bfa#d#a#c#bc#d:#)
+       7  W/BasicSecureTextField: 	at m#.d(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
+       7  W/BasicSecureTextField: 	at vx#.a(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
+       7  W/BasicSecureTextField: 	at di#.c(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
+       7  W/BasicSecureTextField: 	at wx#.O#(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
+       7  W/BasicSecureTextField: 	at wx#.d(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
+       7  W/BasicSecureTextField: 	at e#.c(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
+       7  W/BasicSecureTextField: 	at sh#.d(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#e#b#:#)
