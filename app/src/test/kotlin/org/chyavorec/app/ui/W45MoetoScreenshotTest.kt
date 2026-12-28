@@ -452,8 +452,14 @@ class W45MoetoScreenshotTest {
             if (d > 3f / 255f) different += x to y
             worst = maxOf(worst, d)
         }
-        // Само заобленият ръб може да е изгладен с нюанс повече или по-малко.
-        val where = "x ${different.minOfOrNull { it.first }}..${different.maxOfOrNull { it.first }}, y ${different.minOfOrNull { it.second }}..${different.maxOfOrNull { it.second }}"
-        assertTrue(different.size <= 60 && worst < 0.35f, "различни точки: ${different.size} ($where) от ${drawn.width}x${drawn.height}, най-много с $worst")
+        // Навсякъде еднаква; само четирите заоблени ъгъла може да са изгладени с нюанс повече или по-малко (не се вижда).
+        val density = compose.onNodeWithTag("cover").fetchSemanticsNode().layoutInfo.density.density
+        val edge = 20 * density
+        val corner = 8 * density
+        val outside = different.filterNot { (x, y) ->
+            (x < edge + corner || x >= drawn.width - edge - corner) && (y < edge + corner || y >= drawn.height - edge - corner)
+        }
+        assertTrue(outside.isEmpty(), "различна извън ъглите: ${outside.size} точки, напр. ${outside.take(5)}")
+        assertTrue(worst < 0.15f, "ъглите: ${different.size} точки, най-много с $worst")
     }
 }
