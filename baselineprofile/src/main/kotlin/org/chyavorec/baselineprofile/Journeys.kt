@@ -95,6 +95,14 @@ private val EMBROIDERY_CANVAS = containing("Платно за шевица", "Em
 /** Измислен номер за собствената карта (само на емулатора; Code 39 — главни букви и цифри). */
 private const val PROFILE_CARD_NUMBER = "BP2026"
 
+/** „Моето“ след вход: разделите под картите, бутонът „Вход“ и демо читателят (само в dev варианта, DemoInvLibServices). */
+private val HUB_TODAY = exactly("Днес", "Today")
+private val HUB_READING = exactly("Четене", "Reading")
+private val HUB_PROFILE = exactly("Профил", "Profile")
+private val SIGN_IN = exactly("Вход", "Sign in")
+private const val DEMO_CARD = "DEMO-0001"
+private const val DEMO_PIN = "demo"
+
 /** Броят бележки досега — път с нови бележки е стигнал само донякъде. */
 private var notes = 0
 
@@ -905,4 +913,66 @@ fun MacrobenchmarkScope.openCatalogForBenchmark(): Boolean {
 fun MacrobenchmarkScope.scrollCatalogForBenchmark() {
     repeat(3) { flingUp() }
     repeat(3) { flingDown() }
+}
+
+/**
+ * „Моето“ на влязъл читател — само за dev варианта с демо данни (MyHubBenchmarks): първия път влиза с
+ * демо читателя, после входът се пази. false — трите раздела не са се показали.
+ */
+fun MacrobenchmarkScope.openSignedInMyForBenchmark(): Boolean {
+    if (!openTab(TAB_MY)) return false
+    if (waitFor(By.text(HUB_READING).pkg(packageName), 5_000) == null && !signInAsDemoReader()) return false
+    // Картите и рафтът „Сега чета“ идват от (демо) услугите — първото им появяване не е превъртане.
+    Thread.sleep(1_500)
+    return selectHubTab(HUB_TODAY)
+}
+
+/** Вратата „Чета в библиотеката“ → „Вход“ → номерът и ПИН-ът на демо читателя → обратно в „Моето“. */
+private fun MacrobenchmarkScope.signInAsDemoReader(): Boolean {
+    val door = findScrolling(By.text(SIGN_IN).pkg(packageName), swipes = 2)
+    if (door == null) { note("sign-in button not found"); return false }
+    if (!tapAndWait("sign-in screen", opened = { device.findObjects(EDIT_TEXT).size >= 2 }) { device.findObject(By.text(SIGN_IN).pkg(packageName)) }) return false
+    val fields = device.findObjects(EDIT_TEXT).sortedBy { it.visibleBounds.top }
+    fields[0].setText(DEMO_CARD)
+    fields[1].setText(DEMO_PIN)
+    device.waitForIdle()
+    // Клавиатурата може да покрива бутона.
+    if (keyboardShown()) { device.pressBack(); device.waitForIdle() }
+    // „Вход“ е и заглавието на екрана — бутонът е най-долният.
+    findScrolling(By.text(SIGN_IN).pkg(packageName), swipes = 1)
+    val submit = device.findObjects(By.text(SIGN_IN).pkg(packageName)).maxByOrNull { it.visibleBounds.top }
+    if (submit == null) { note("sign-in submit not found"); return false }
+    submit.clickableAncestor().click()
+    // Първият вход: картата „се издава“ няколко секунди, после екранът се затваря сам.
+    if (waitFor(By.text(HUB_READING).pkg(packageName), CONTENT_TIMEOUT) == null) {
+        note("signed-in „Моето“ not shown (${device.currentPackageName})")
+        return false
+    }
+    dismissDialogsIfShown()
+    return true
+}
+
+/** Избира раздел на „Моето“ (редът с разделите е над съдържанието — най-горното съвпадение). */
+private fun MacrobenchmarkScope.selectHubTab(label: Pattern): Boolean {
+    val tab = device.findObjects(By.text(label).pkg(packageName)).minByOrNull { it.visibleBounds.top }
+    if (tab == null) { note("hub tab not found: $label"); return false }
+    tab.clickableAncestor().click()
+    Thread.sleep(500)
+    device.waitForIdle()
+    return true
+}
+
+/** Превъртането на „Моето“ (раздел „Днес“) за FrameTimingMetric: две бързи плъзгания надолу и две нагоре. */
+fun MacrobenchmarkScope.scrollSignedInMyForBenchmark() {
+    repeat(2) { flingUp() }
+    repeat(2) { flingDown() }
+}
+
+/** Смяната на разделите за FrameTimingMetric: Днес → Четене (и до долу: графиките, рафтовете) → Профил → Днес. */
+fun MacrobenchmarkScope.switchHubTabsForBenchmark() {
+    if (!selectHubTab(HUB_READING)) return
+    flingUp()
+    flingDown()
+    selectHubTab(HUB_PROFILE)
+    selectHubTab(HUB_TODAY)
 }

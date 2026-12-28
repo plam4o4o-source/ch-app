@@ -31,7 +31,8 @@ name: Baseline profile
 #
 # Ръчно с „benchmark“ (отметката при Run workflow): вместо профила — Macrobenchmark на емулатора
 # (baselineprofile/…/AppBenchmarks.kt): студен старт без и с Baseline профила и времето на кадрите
-# при превъртане на каталога; числата — в лога и в обобщението. Без commit, без сливане и без
+# при превъртане на каталога, а на dev варианта с демо данни — и на „Моето“ след вход
+# (MyHubBenchmarks); числата — в лога и в обобщението. Без commit, без сливане и без
 # проверка на числата: пускането не става червено заради тях (на емулатор са само ориентир).
 #     gh workflow run baseline-profile.yml --ref <клон> -f benchmark=true
 
@@ -39,7 +40,7 @@ on:
   workflow_dispatch:
     inputs:
       benchmark:
-        description: "Macrobenchmark вместо профила (старт без/с профила, превъртане на каталога) — само отчет"
+        description: "Macrobenchmark вместо профила (старт без/с профила, превъртане на каталога и „Моето“) — само отчет"
         type: boolean
         default: false
   schedule:
@@ -301,6 +302,78 @@ jobs:
         if: always()
         with:
           name: macrobenchmark-results
+          path: |
+            baselineprofile/build/outputs/
+            baselineprofile/build/reports/
+          if-no-files-found: ignore
+
+  # „Моето“ след вход: превъртане и Днес / Четене / Профил (MyHubBenchmarks) — на dev варианта с демо
+  # данни (в prod няма демо вход). Само ръчно, със същата отметка „benchmark“ и успоредно с горната:
+  # не бави нито нея, нито изданията. Вариантът „dev“ на :baselineprofile съществува единствено с
+  # -PdevBenchmark=true — задачите „generate“ и „merge“ не го виждат.
+  benchmark-my:
+    if: ${{ inputs.benchmark }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
+
+      - name: Build dev app (demo data) and benchmarks
+        run: bash .github/scripts/gradle-retry.sh ./gradlew --no-daemon -PdevBenchmark=true :app:assembleDevBenchmarkRelease :baselineprofile:assembleDevBenchmarkRelease
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Free memory for the emulator
+        run: |
+          pkill -f KotlinCompileDaemon || true
+          free -m
+
+      # Както при „benchmark“: на емулатор числата са само ориентир.
+      - name: Macrobenchmark on emulator
+        id: bench
+        continue-on-error: true
+        timeout-minutes: 90
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          ram-size: 4096M
+          cores: 4
+          disk-size: 6000M
+          disable-animations: false
+          emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
+          script: ./gradlew --no-daemon -PdevBenchmark=true :baselineprofile:connectedDevBenchmarkReleaseAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=org.chyavorec.baselineprofile.MyHubBenchmarks -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.suppressErrors=EMULATOR
+
+      - name: Benchmark results
+        if: always()
+        run: |
+          python3 .github/scripts/macrobenchmark-report.py baselineprofile/build/outputs
+          if [ "${{ steps.bench.outcome }}" != "success" ]; then
+            echo "::warning::Macrobenchmark did not finish on the emulator (see the log above) — results may be partial."
+            bash .github/scripts/baseline-profile-diagnostics.sh
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: macrobenchmark-my-results
           path: |
             baselineprofile/build/outputs/
             baselineprofile/build/reports/

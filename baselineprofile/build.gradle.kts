@@ -36,6 +36,10 @@ android {
     flavorDimensions += "env"
     productFlavors {
         create("prod") { dimension = "env" }
+        // Измерване на „Моето“ след вход (src/dev, MyHubBenchmarks) — демо входът е само в dev варианта
+        // на :app. Вариантът го има единствено с -PdevBenchmark=true (задачата „benchmark-my“ в
+        // baseline-profile.yml): генерирането на профила за изданията не го вижда изобщо.
+        if (providers.gradleProperty("devBenchmark").orNull == "true") create("dev") { dimension = "env" }
     }
 
     targetProjectPath = ":app"
