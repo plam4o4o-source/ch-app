@@ -283,7 +283,8 @@ class W44IconsScreenshotTest {
         compose.mainClock.autoAdvance = false
         compose.onAllNodes(hasText("Удължи срока")).onFirst().performClick()
         val until = System.currentTimeMillis() + 15_000
-        while (count("Заявено удължаване") == 0) {
+        // Рамчицата идва от общия списък, а стрелката и съобщението — с отговора малко след нея (друга нишка).
+        while (count("Заявено удължаване") == 0 || count("Заявката е изпратена") == 0) {
             assertTrue(System.currentTimeMillis() < until, "заявката не се показа")
             compose.mainClock.advanceTimeByFrame()
             Thread.sleep(5)
