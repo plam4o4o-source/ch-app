@@ -6,7 +6,7 @@
 # Renewals are the demo services' own; no join form, no real account. The device clock is moved as root (date + TIME_SET)
 # for the „next day“ step; the network is switched off with svc (wifi + data) for the sign-out step.
 # Uses the functions of w42c.sh / w44c.sh / w40c.sh / w38c.sh … (prep42, both44, member42, su_*, catpos42, nset, idle5 …).
-W45C_PARTS=" g5u_26 g5u_36x g5m_26 g5m_36x g5p_28 g5p_36x "
+W45C_PARTS=" g5u_26 g5u_36x g5m_26 g5m_36x g5p_28 g5p_36x g5f_28 g5f_36x "
 W20_PARTS="$W20_PARTS $W45C_PARTS"
 W45P=$H_/w45p.py
 
@@ -269,10 +269,40 @@ part_g5p() {
   done
   w30_end
 }
+# ---------------------------------------------------------------- g5f: the first start again, the builds alternating (run 1 of g5p
+# measured 1.2.65 first, right after the emulator boot, and 1.2.64 ~40 min later — the order may be the difference)
+firstone45() {  # $1 — new | base: a clean install, the first launch: TotalTime and „Fully drawn“ → FT45 / FD45
+  local t
+  install42 $1; sleep 20; a logcat -c >/dev/null 2>&1
+  t=$(a am start -W -n $ACT 2>&1 | tr -d '\r' | grep -oE 'TotalTime: [0-9]+' | grep -oE '[0-9]+'); FT45=${t:-?}; sleep 12
+  FD45=$(a logcat -d 2>/dev/null | tr -d '\r' | grep -m1 -E "Fully drawn $PKG" | grep -oE '\+[0-9]+s?[0-9]*ms' | head -1); FD45=${FD45:-none}
+  a am force-stop $PKG; sleep 2
+}
+part_g5f() {
+  local k V fn="" fb="" dn="" db="" cn="" cb="" t
+  p42_common || { w30_end; return; }
+  sec "F0. 3 minutes of quiet after the boot (the system settles), then the builds alternate: base, new, base, new …"
+  sleep 180
+  for k in 1 2 3 4 5; do
+    for V in base new; do
+      firstone45 $V
+      log "FIRST45 round $k $V: TotalTime $FT45 ms, fully drawn $FD45"
+      if [ $V = new ]; then fn="$fn $FT45"; dn="$dn $FD45"; else fb="$fb $FT45"; db="$db $FD45"; fi
+      t=$(a am start -W -n $ACT 2>&1 | tr -d '\r' | grep -oE 'TotalTime: [0-9]+' | grep -oE '[0-9]+'); sleep 6; a am force-stop $PKG; sleep 2
+      t=$(a am start -W -n $ACT 2>&1 | tr -d '\r' | grep -oE 'TotalTime: [0-9]+' | grep -oE '[0-9]+'); sleep 6; a am force-stop $PKG; sleep 2
+      if [ $V = new ]; then cn="$cn ${t:-?}"; else cb="$cb ${t:-?}"; fi
+    done
+  done
+  med() { echo $* | tr ' ' '\n' | grep -E '^[0-9]+$' | sort -n | awk '{a[NR]=$1} END{print a[int((NR+1)/2)]}'; }
+  log "CHECK 6 first start (alternating, 5 each): 1.2.65 [$fn ] median $(med $fn) ms; 1.2.64 [$fb ] median $(med $fb) ms; fully drawn 1.2.65 [$dn ], 1.2.64 [$db ]"
+  log "CHECK 6 third start (no data change, not compiled): 1.2.65 [$cn ] median $(med $cn) ms; 1.2.64 [$cb ] median $(med $cb) ms"
+  log "CHECK g5f crashes: $(since_fatal w30c)"
+  w30_end
+}
 part_w45c_all() {
   case "$W45C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null); CFG=g45-$PART; DENS=420  # run 1: cap() (bell_set) needs CFG under set -u
-  case $PART in g5u*) part_g5u;; g5m*) part_g5m;; g5p*) part_g5p;; esac
-  grep -E '^CHECK|^CATBOOK|^FLASH45|^FIRST|^COLD|^MEMGC|^WIDGET45|^CPU45|^IDLE5|^LOGIN45|^SIGNOUT45|^BELL45|^U[0-9]|^M[0-9]|^WHATS-NEW|^HARNESS|^SAFETY|^SIGNED-IN' $SUM | cut -c1-900 > $OUT/g45-summary.txt
+  case $PART in g5u*) part_g5u;; g5m*) part_g5m;; g5p*) part_g5p;; g5f*) part_g5f;; esac
+  grep -E '^CHECK|^FIRST45|^CATBOOK|^FLASH45|^FIRST|^COLD|^MEMGC|^WIDGET45|^CPU45|^IDLE5|^LOGIN45|^SIGNOUT45|^BELL45|^U[0-9]|^M[0-9]|^WHATS-NEW|^HARNESS|^SAFETY|^SIGNED-IN' $SUM | cut -c1-900 > $OUT/g45-summary.txt
   return 0
 }

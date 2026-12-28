@@ -251,7 +251,7 @@ jobs:
           case "${{ matrix.part }}" in *28) A=28;; *26) A=26;; *35) A=35;; *36x|c36) A=36;; *) A=33;; esac
           echo "level=$A" >> "$GITHUB_OUTPUT"; echo "API $A"
           # the smoothness parts: a weak phone — 2 cores, 1.5 GB on API 28, 2 GB on API 36
-          case "${{ matrix.part }}" in w42*28|p4*28|g5p*28) echo "ram=1536M" >> "$GITHUB_OUTPUT";; *) echo "ram=2048M" >> "$GITHUB_OUTPUT";; esac
+          case "${{ matrix.part }}" in w42*28|p4*28|g5p*28|g5f*28) echo "ram=1536M" >> "$GITHUB_OUTPUT";; *) echo "ram=2048M" >> "$GITHUB_OUTPUT";; esac
       - name: Enable KVM
         continue-on-error: true
         run: |
