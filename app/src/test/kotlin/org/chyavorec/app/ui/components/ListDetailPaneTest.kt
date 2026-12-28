@@ -48,9 +48,11 @@ class ListDetailPaneTest {
     private var twoPane by mutableStateOf(true)
 
     /** ViewModel на детайла: кой маршрут го е създал и дали е изчистен. */
-    class Probe(val route: String) : ViewModel() {
+    class Probe(val route: String, private val pane: DetailPane? = null) : ViewModel() {
         var cleared = false
-        override fun onCleared() { cleared = true }
+        /** Изчистен, защото двата панела са станали един (а не е затворен от читателя). */
+        var collapsed = false
+        override fun onCleared() { cleared = true; collapsed = pane?.collapsing == true }
     }
 
     /** Последният ViewModel на всеки маршрут (по реда на създаване). */
@@ -63,8 +65,8 @@ class ListDetailPaneTest {
             ListDetailPane(
                 state, { navigated += it },
                 detail = { route, close ->
-                    val vm = viewModel { Probe(route).also { probes += it } }
                     val pane = LocalDetailPane.current
+                    val vm = viewModel { Probe(route, pane).also { probes += it } }
                     Column {
                         Text("DETAIL $route ${vm.route}")
                         Button(onClick = close) { Text("CLOSE") }
@@ -238,6 +240,26 @@ class ListDetailPaneTest {
         assertEquals(listOf("settings", "settings/next"), navigated)
         assertNull(state.get<String>(DETAIL_KEY))
         assertEquals(emptyList(), state.detailStack())
+    }
+
+    /** Завъртане: ViewModel-ите на панела научават, че екранът продължава на цял екран — и този под показания. */
+    @Test fun collapsingPaneIsNotAClosedScreen() {
+        start()
+        compose.runOnIdle { state.showDetail("loans") }
+        compose.waitForIdle()
+        val closed = probe("loans")
+        compose.onNodeWithText("CLOSE").performClick()
+        compose.waitForIdle()
+        assertTrue(closed.cleared && !closed.collapsed, "затворен от читателя")
+        compose.runOnIdle { state.showDetail("loans") }
+        compose.waitForIdle()
+        compose.onNodeWithText("LINK").performClick()
+        compose.waitForIdle()
+        val open = listOf(probe("loans"), probe("loans/next"))
+        assertTrue(open.none { it.cleared })
+        twoPane = false
+        compose.waitForIdle()
+        assertTrue(open.all { it.cleared && it.collapsed })
     }
 
     /** Стекът в панела не повтаря екран: връзка към екран отдолу се връща до него. */

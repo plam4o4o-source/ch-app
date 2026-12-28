@@ -31,13 +31,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
@@ -319,6 +319,12 @@ fun BookCover(
     filled: Boolean = true,
     /** Върху заглавието, лентата и автора на генерираната корица (подаващата се във въртележката ги разтваря към ръба). */
     textModifier: Modifier = Modifier,
+    /**
+     * Нарисуваната корица (без сянката) се пази като картинка: в екран, който се превърта като едно цяло, голямата
+     * корица (преливки, шарка, текст) само се мести, вместо да се рисува наново на всеки кадър. Не за списъци с
+     * много малки корици — всяка пази свой слой.
+     */
+    cached: Boolean = false,
 ) {
     val style = LocalThemeStyle.current
     val ext = LocalExtendedColors.current
@@ -372,7 +378,8 @@ fun BookCover(
         modifier
             .size(width, height)
             .shadow(6.dp, CoverShape)
-            .clip(CoverShape)
+            // Като clip(CoverShape); сянката е извън запазения слой — иначе той би я отрязал.
+            .graphicsLayer(clip = true, shape = CoverShape, compositingStrategy = if (cached) CompositingStrategy.Offscreen else CompositingStrategy.Auto)
             .background(background)
             .drawWithCache {
                 // „подвързия“: мека светлина горе вляво + ленена тъкан (платно бод, плочка 64 px от

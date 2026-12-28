@@ -233,6 +233,7 @@ fun MyHubScreen(navigate: (String) -> Unit) {
 
                         // Влязъл читател — трите раздела под картите; без вход в библиотеката съдържанието е кратко.
                         if (signedIn) {
+                            PrepareReadingTab()
                             HubTabRow(
                                 tabs.tab, mini,
                                 onSelect = { tab ->
@@ -246,14 +247,14 @@ fun MyHubScreen(navigate: (String) -> Unit) {
                                 },
                                 modifier = Modifier.hubEntrance(entrance, 1),
                             )
-                            HubTabContent(tabs.tab, mini, Arrangement.spacedBy(BlockGap)) { tab ->
+                            HubTabContent(tabs.tab, mini, Arrangement.spacedBy(BlockGap)) { tab, restReady ->
                                 when (tab) {
                                     HubTab.TODAY -> HubTodayTab(
                                         memberFront = memberFront, member = member, profile = profile.data, loans = loans,
                                         borrowed = loansState.data?.size, snackbar = snackbar, entrance = entrance, navigate = navigate,
-                                        onRenewed = { cachedLoans.reload() },
+                                        onRenewed = { cachedLoans.reload() }, restReady = restReady,
                                     )
-                                    HubTab.READING -> HubReadingTab(navigate)
+                                    HubTab.READING -> HubReadingTab(navigate, restReady)
                                     HubTab.PROFILE -> HubProfileTab(member, navigate, onLogout = { confirmLogout = true })
                                 }
                             }
@@ -372,6 +373,7 @@ private fun ColumnScope.HubTodayTab(
     entrance: HubEntrance,
     navigate: (String) -> Unit,
     onRenewed: () -> Unit,
+    restReady: Boolean,
 ) {
     if (memberFront) {
         MemberSection(member, navigate, Modifier.hubEntrance(entrance, 2), qrHint = true)
@@ -402,27 +404,29 @@ private fun ColumnScope.HubTodayTab(
         // „Сега чета“ — заетите книги като корици с пръстен на срока (списъкът е в „Книги“).
         NowReadingShelf(navigate, Modifier.hubEntrance(entrance, 4))
     }
-    YearCards(prominent = true, navigate = navigate)
+    if (restReady) YearCards(prominent = true, navigate = navigate)
 }
 
 /**
  * „Четене“ — „Искам да прочета“, „Прочетени книги“, „Моето четене“ (с тясната лента на годината),
  * целта, значките, „Преди година четеше…“ и „Следваща книга за теб“ — всяко само когато има какво да
- * покаже. Едно и също и за двете карти отпред.
+ * покаже. Едно и също и за двете карти отпред. [restReady] — `false` в първия кадър след смяна на раздела: само
+ * списъкът и редовете ([HubTabContent]).
  */
 @Composable
-private fun ColumnScope.HubReadingTab(navigate: (String) -> Unit) {
-    // Докато списъкът се чете — нищо (иначе редът „Списъкът е празен“ би мигнал).
-    val wanted = rememberWantedBooks() ?: return
-    WantToReadShelf(wanted, navigate)
+private fun ColumnScope.HubReadingTab(navigate: (String) -> Unit, restReady: Boolean) {
+    // Докато списъкът се чете (само при първото отваряне) — без рафта и без реда „Списъкът е празен“ (би мигнал).
+    val wanted = rememberWantedBooks()
+    if (wanted != null) WantToReadShelf(wanted, navigate)
     HubRowGroup(
         buildList {
-            if (wanted.isEmpty()) {
+            if (wanted?.isEmpty() == true) {
                 add(HubRow(FolkIcons.Bookmark, stringResource(R.string.want_title), stringResource(R.string.want_empty)) { navigate(Routes.WANT_TO_READ) })
             }
             add(HubRow(FolkIcons.History, stringResource(R.string.history_title), stringResource(R.string.my_history_desc)) { navigate(Routes.HISTORY) })
         },
     )
+    if (!restReady) return
     ReadingSection(onOpenHistory = { navigate(Routes.HISTORY) }, navigate = navigate)
     ReadingGoalCard()
     ReaderBadgesRow()

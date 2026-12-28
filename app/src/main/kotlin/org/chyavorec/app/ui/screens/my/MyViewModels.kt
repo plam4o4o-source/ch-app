@@ -11,6 +11,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -371,15 +372,23 @@ class LoginViewModel(private val c: AppContainer) : ViewModel() {
  * Заетите книги и удължаването. [celebrateStamps] — печатът „Върната“ ([celebrateReturns]) се решава само
  * в „Моите книги“, където се и показва; картата „Днес“ в „Моето“ ползва същия модел без него, за да
  * не „изяде“ празника, без да го покаже.
+ *
+ * Списъкът следва кеша ([syncFromCache]): удължаване или опресняване от друг екран се вижда и тук, без нова заявка.
+ * [movedToFullScreen] — двата панела са станали един и „Моите книги“ продължават на цял екран: читателят
+ * не ги е затворил ([onCleared]).
  */
-class LoansViewModel(private val c: AppContainer, private val celebrateStamps: Boolean = true) : ViewModel() {
+class LoansViewModel(
+    private val c: AppContainer,
+    private val celebrateStamps: Boolean = true,
+    private val movedToFullScreen: () -> Boolean = { false },
+) : ViewModel() {
     private val _state = MutableStateFlow(ScreenState<List<Loan>>())
     val state: StateFlow<ScreenState<List<Loan>>> = _state.asStateFlow()
     val renewResult = MutableStateFlow<Outcome<Loan>?>(null)
     val canRenew = MutableStateFlow(false)
     val isDemo = c.readerServices.isDemo
 
-    private val _renewing = MutableStateFlow<Set<String>>(emptySet())
+    private val _renewing = c.renewingLoans
     /** Заемания, за които заявката за удължаване още тече (бутонът е с индикатор и неактивен). */
     val renewing: StateFlow<Set<String>> = _renewing.asStateFlow()
 
@@ -414,8 +423,10 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
     val renewAllState: StateFlow<RenewAllLoans.State?> = c.renewAll.state
 
     init {
+        forgetOldSummary()
         viewModelScope.launch { canRenew.value = c.authRepository.capabilities().renew }
         viewModelScope.launch { c.renewAll.updates.collect { showRenewed(it.before, it.after) } }
+        viewModelScope.launch { c.libraryRepository.loansVersion.drop(1).collect { syncFromCache() } }
         // Следва входа: зарежда при вход (и при нов вход), изчиства при изход.
         viewModelScope.launch {
             if (c.authRepository.state.value is AuthState.Unknown) c.authRepository.restore()
@@ -469,6 +480,31 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
     }
 
     /**
+     * Заеманията в кеша са сменени (тук или от друг екран): показаният списък ги прочита, без мрежа и без
+     * индикатор. Първото зареждане и изходът са на [load] и на наблюдателя на входа.
+     */
+    private suspend fun syncFromCache() {
+        val cached = c.libraryRepository.cachedLoans() ?: return
+        if (c.authRepository.state.value !is AuthState.SignedIn) return
+        val shown = _state.value.data.orEmpty()
+        cached.data.forEach { now ->
+            // Удължена току-що (и от другия панел) — листът се обръща, преди новата дата да се покаже.
+            if (now.loanId in _renewing.value || c.renewAll.state.value?.isWaiting(now.loanId) == true) {
+                shown.firstOrNull { it.loanId == now.loanId }?.let { noteLeaf(it, now) }
+            }
+        }
+        _state.update { cur ->
+            val at = cur.syncedAt
+            when {
+                cur.data == null && (cur.loading || cur.error == AppError.Unauthorized) -> cur
+                at == null || cached.syncedAt > at -> cached.asQuietState().copy(refreshing = cur.refreshing)
+                else -> cur.copy(data = cached.data)
+            }
+        }
+        resolveCatalog(cached.data)
+    }
+
+    /**
      * Заявка за удължаване. Отговорът (202) вече съдържа заемането с `renewPending` —
      * то се сменя на място (и в кеша, от репозиторито), без ново теглене на целия списък.
      */
@@ -495,12 +531,15 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
 
     /** Приета заявка: [loan] се сменя на място с върнатото от сървъра [updated]. */
     private fun showRenewed(loan: Loan, updated: Loan) {
-        // Удължено веднага (не заявка) и с нов срок — листът се обръща от стария на новия.
-        val newDue = updated.dueOn
-        if (!updated.renewPending && newDue != null && newDue != loan.dueOn) {
-            _leaves.update { it + (loan.loanId to DueLeaf(loan.dueOn, newDue)) }
-        }
+        noteLeaf(loan, updated)
         _state.update { s -> s.copy(data = s.data?.map { if (it.loanId == loan.loanId) updated else it }) }
+    }
+
+    /** Удължено веднага (не заявка) и с нов срок — листът се обръща от стария на новия (веднъж за новия срок). */
+    private fun noteLeaf(loan: Loan, updated: Loan) {
+        val newDue = updated.dueOn
+        if (updated.renewPending || newDue == null || newDue == loan.dueOn) return
+        _leaves.update { m -> if (m[loan.loanId]?.newDue == newDue) m else m + (loan.loanId to DueLeaf(loan.dueOn, newDue)) }
     }
 
     /** „Удължи всички“, потвърдено: по една заявка за всяка книга, която може да се удължи в момента. */
@@ -512,10 +551,13 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
     /** Обобщението е прочетено („Добре“). */
     fun renewAllSeen() = c.renewAll.dismiss()
 
+    /** При показване: обобщение, останало отдавна непрочетено, не посреща читателя след дни. */
+    fun forgetOldSummary() = c.renewAll.forgetOld()
+
     override fun onCleared() {
         // Показано в „Моите книги“ и екранът е затворен — при следващото отваряне не се повтаря.
-        // Още вървящото остава: обобщението му чака връщането.
-        if (celebrateStamps) c.renewAll.dismiss()
+        // Още вървящото остава: обобщението му чака връщането. Остава и когато панелът само става цял екран.
+        if (celebrateStamps && !movedToFullScreen()) c.renewAll.dismiss()
     }
 
     /**
@@ -549,7 +591,7 @@ class LoansViewModel(private val c: AppContainer, private val celebrateStamps: B
         val invs = loans.mapNotNull { it.inv }.toSet()
         if (invs.isEmpty() || invs.all { it in _inCatalog.value }) return
         val searcher = runCatching { c.catalogRepository.lookupSearcher(network = false)?.data }.getOrNull() ?: return
-        val found = invs.filterTo(HashSet()) { inv -> runCatching { searcher.book(inv) }.getOrNull() != null }
+        val found = runCatching { searcher.books(invs).keys }.getOrNull().orEmpty()
         _inCatalog.update { it + found }
     }
 }

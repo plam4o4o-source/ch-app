@@ -14,7 +14,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -33,12 +32,24 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.chyavorec.app.R
 import org.chyavorec.app.di.AppContainer
-import org.chyavorec.app.ui.LocalAppContainer
+import org.chyavorec.app.ui.appViewModel
 import org.chyavorec.app.ui.components.LimitFontScale
 import org.chyavorec.app.ui.components.PersonalCovers
 import org.chyavorec.app.ui.components.STATUS_PILL_ALPHA
@@ -85,25 +96,53 @@ fun NowReadingShelf(navigate: (String) -> Unit, modifier: Modifier = Modifier) {
 }
 
 /**
- * Каталожните записи на [invs] — от каталога в базата/кеша, без мрежа (както в „Моите книги“):
- * само те водят към страницата на книгата. Без каталог — празно (кориците водят към „Моите книги“).
+ * Каталожните записи на книгите от рафтовете на „Моето“ — от каталога в базата/кеша, без мрежа. Общи са за раздела
+ * и живеят с „Моето“: рафт, показан повторно, е с кориците си още в първия кадър. Търсят се с една заявка — при нова
+ * книга ([need]) и при нов каталог.
+ */
+internal class ShelfCatalogViewModel(private val c: AppContainer) : ViewModel() {
+    /** Търсените номера; [round] — ново търсене и за същите (предишното може да е било без каталог). */
+    private data class Wanted(val invs: Set<Long>, val round: Int)
+
+    private val wanted = MutableStateFlow(Wanted(emptySet(), 0))
+    private val _books = MutableStateFlow<Map<Long, CatalogBook>>(emptyMap())
+    val books: StateFlow<Map<Long, CatalogBook>> = _books.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            combine(wanted, c.catalogRepository.searcherUpdates.map { }.onStart { emit(Unit) }) { w, _ -> w.invs }.collectLatest { invs ->
+                if (invs.isEmpty()) return@collectLatest
+                withContext(Dispatchers.Default) { lookup(invs) }?.let { _books.value = it }
+            }
+        }
+    }
+
+    /** Рафтът показва книгите [invs] — неизвестните се търсят. */
+    fun need(invs: Set<Long>) {
+        if (invs.all { it in _books.value }) return
+        wanted.update { Wanted(it.invs + invs, it.round + 1) }
+    }
+
+    /** `null` — каталогът не е прочетен: остава намереното преди. */
+    private suspend fun lookup(invs: Set<Long>): Map<Long, CatalogBook>? = try {
+        c.catalogRepository.lookupSearcher(network = false)?.data?.books(invs)
+    } catch (e: CancellationException) {
+        throw e
+    } catch (_: Exception) {
+        null
+    }
+}
+
+/**
+ * Каталожните записи, сред които и намерените от [invs] ([ShelfCatalogViewModel]): само те водят към страницата на
+ * книгата. Без каталог — празно (кориците водят към „Моите книги“).
  */
 @Composable
 internal fun rememberCatalogBooks(invs: Set<Long>): Map<Long, CatalogBook> {
-    val c = LocalAppContainer.current
-    val found by produceState(emptyMap<Long, CatalogBook>(), c, invs) {
-        if (invs.isNotEmpty()) value = withContext(Dispatchers.Default) { lookupBooks(c, invs) }
-    }
-    return found
-}
-
-private suspend fun lookupBooks(c: AppContainer, invs: Set<Long>): Map<Long, CatalogBook> = try {
-    val searcher = c.catalogRepository.lookupSearcher(network = false)?.data
-    if (searcher == null) emptyMap() else invs.mapNotNull { inv -> runCatching { searcher.book(inv) }.getOrNull()?.let { inv to it } }.toMap()
-} catch (e: CancellationException) {
-    throw e
-} catch (_: Exception) {
-    emptyMap()
+    val vm = appViewModel(key = "shelf-catalog") { ShelfCatalogViewModel(it) }
+    LaunchedEffect(vm, invs) { vm.need(invs) }
+    val books by vm.books.collectAsStateWithLifecycle()
+    return books
 }
 
 /** Колко отстои пръстенът от корицата и колко е дебел. */

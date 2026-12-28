@@ -59,6 +59,9 @@ class LibraryRepository(
 ) {
     suspend fun cachedLoans(): Synced<List<Loan>>? = data.cachedLoans()
 
+    /** Сменя се при всеки запис на заеманията в кеша (вж. [ReaderDataRepository.loansVersion]). */
+    val loansVersion: StateFlow<Long> get() = data.loansVersion
+
     /** [force] = false → без мрежа, ако списъкът е по-пресен от 3 минути. */
     suspend fun loans(force: Boolean = true): Outcome<Synced<List<Loan>>> = data.loans(force)
 

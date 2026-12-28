@@ -79,6 +79,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import org.chyavorec.app.ui.components.LeafRefreshBox
+import org.chyavorec.app.ui.components.LocalDetailPane
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
@@ -97,6 +98,8 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.chyavorec.app.R
 import org.chyavorec.app.ui.LocalAppContainer
@@ -215,7 +218,9 @@ fun LoansScreen(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((Long) -> 
 
 @Composable
 private fun LoansContent(onBack: () -> Unit, onLogin: () -> Unit, onOpenBook: ((Long) -> Unit)?, onOpenHistory: (() -> Unit)?) {
-    val vm = appViewModel(key = "loans") { LoansViewModel(it) }
+    val pane = LocalDetailPane.current
+    val vm = appViewModel(key = "loans") { LoansViewModel(it, movedToFullScreen = { pane?.collapsing == true }) }
+    LifecycleEventEffect(Lifecycle.Event.ON_START) { vm.forgetOldSummary() }
     val state by vm.state.collectAsStateWithLifecycle()
     val canRenew by vm.canRenew.collectAsStateWithLifecycle()
     val renewing by vm.renewing.collectAsStateWithLifecycle()

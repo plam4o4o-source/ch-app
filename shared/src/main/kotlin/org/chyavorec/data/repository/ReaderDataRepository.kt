@@ -84,8 +84,21 @@ class ReaderDataRepository(
         MEMBERSHIP_FRESH_MILLIS, { it.membership },
     ) { session -> membershipService?.membership(session) ?: Outcome.Failure(AppError.NotAvailable(Feature.MEMBERSHIP)) }
 
+    private val _loansVersion = MutableStateFlow(0L)
+    /**
+     * Сменя се при всеки запис на заеманията в кеша — опресняване или удължаване, от който и да е екран
+     * (и от известието): другите отворени списъци ги прочитат наново, без собствени заявки.
+     */
+    val loansVersion: StateFlow<Long> = _loansVersion.asStateFlow()
+
     private val loansPart = Part<List<Loan>>(
-        CachedResource(cache, KEY_LOANS, ListSerializer(Loan.serializer()), clock, LOANS_FRESH_MILLIS, onStored = onLoansStored),
+        CachedResource(
+            cache, KEY_LOANS, ListSerializer(Loan.serializer()), clock, LOANS_FRESH_MILLIS,
+            onStored = { loans ->
+                onLoansStored?.invoke(loans)
+                _loansVersion.update { it + 1 }
+            },
+        ),
         LOANS_FRESH_MILLIS, { it.loans },
     ) { session -> service.loans(session) }
 

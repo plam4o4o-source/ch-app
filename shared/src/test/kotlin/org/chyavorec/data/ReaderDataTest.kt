@@ -350,6 +350,27 @@ class ReaderDataTest {
         assertEquals(1, r.storedLoans.size)
     }
 
+    /** Отворените списъци следят кеша: всяко опресняване и удължаване сменя версията, без собствени заявки. */
+    @Test fun loansVersionFollowsEveryWrite() = runTest {
+        routes["/v1/me/loans"] = { MockResponse().setBody("""{"loans":[{"loanId":"L1","inv":5,"title":"Под игото","dateDue":"2026-10-20","canRenew":true}]}""") }
+        routes["/v1/me/loans/L1/renew"] = {
+            MockResponse().setResponseCode(202).setBody("""{"loanId":"L1","inv":5,"title":"Под игото","dateDue":"2026-10-20","canRenew":true,"renewPending":true}""")
+        }
+        val r = Repos(capsOld)
+        val start = r.library.loansVersion.value
+        ok(r.library.loans(force = true))
+        val loaded = r.library.loansVersion.value
+        assertTrue(loaded > start)
+        ok(r.library.renew("L1"))
+        assertTrue(r.library.loansVersion.value > loaded)
+        assertTrue(r.library.cachedLoans()!!.data.single().renewPending)
+        // Само четене от пресния кеш — без нова версия.
+        val renewed = r.library.loansVersion.value
+        ok(r.library.loans(force = false))
+        assertEquals(renewed, r.library.loansVersion.value)
+        assertEquals(1, count("/v1/me/loans"))
+    }
+
     @Test fun loansWriteReportedForSingleEndpointAndRenew() = runTest {
         routes["/v1/me/loans"] = { MockResponse().setBody("""{"loans":[{"loanId":"L1","title":"Под игото","canRenew":true}]}""") }
         routes["/v1/me/loans/L1/renew"] = {

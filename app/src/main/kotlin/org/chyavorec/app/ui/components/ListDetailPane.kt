@@ -74,7 +74,13 @@ fun isTwoPaneWindow(): Boolean = windowWidth() >= WideMinWidth && windowHeight()
  * Детайлът отдясно — за навигацията от самия него. Връзка към друг екран на същия панел,
  * извикана през [fromDetail], отива над детайла („Назад“ се връща към него), а не на мястото му.
  */
-class DetailPane internal constructor(private val state: SavedStateHandle) {
+class DetailPane internal constructor(private val state: SavedStateHandle, private val stores: DetailStores) {
+    /**
+     * Прозорецът е станал тесен и детайлите продължават на цял екран: вярно, докато ViewModel-ите им в панела се
+     * изчистват — за читателя екранът не е затворен.
+     */
+    val collapsing: Boolean get() = stores.collapsing
+
     fun fromDetail(block: () -> Unit) {
         state[FROM_DETAIL_KEY] = true
         try {
@@ -136,9 +142,10 @@ fun ListDetailPane(
     val saveable = rememberSaveableStateHolder()
     SideEffect {
         val keep = if (shown != null) (stack + shown).toSet() else emptySet()
-        stores.keep(keep).forEach(saveable::removeState)
+        // Избраното още е тук, а вторият панел го няма: продължава на цял екран (по-горе).
+        stores.keep(keep, collapse = !twoPane && selected != null).forEach(saveable::removeState)
     }
-    val pane = remember(state) { DetailPane(state) }
+    val pane = remember(state, stores) { DetailPane(state, stores) }
     // Предсказуемо „назад“: детайлът се плъзга към списъка и избледнява с жеста; пуснат —
     // затваря се, отказан — пружината го връща. При намалено движение — само избледнява.
     val reduced = rememberReducedMotion()
@@ -231,10 +238,19 @@ internal class DetailStores : ViewModel() {
 
     fun store(route: String): ViewModelStore = stores.getOrPut(route) { ViewModelStore() }
 
-    /** Нужните маршрути (показаният и тези под него); връща изчистените. */
-    fun keep(routes: Set<String>): List<String> {
+    /** Изчистването е, защото двата панела стават един ([DetailPane.collapsing]). */
+    var collapsing = false
+        private set
+
+    /** Нужните маршрути (показаният и тези под него); връща изчистените. [collapse] — панелът става цял екран. */
+    fun keep(routes: Set<String>, collapse: Boolean = false): List<String> {
         keep = routes
-        return trim()
+        collapsing = collapse
+        return try {
+            trim()
+        } finally {
+            collapsing = false
+        }
     }
 
     fun attach(route: String) {

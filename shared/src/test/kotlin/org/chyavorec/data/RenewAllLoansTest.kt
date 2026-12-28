@@ -155,6 +155,26 @@ class RenewAllLoansTest {
         assertEquals(2, all.state.value!!.requested)
     }
 
+    /** Непрочетеното обобщение остава за същия ден, не посреща читателя след дни; вървящото не се пипа. */
+    @Test fun forgottenSummaryDoesNotComeBackDaysLater() = runTest {
+        var now = 1_000_000L
+        val gate = CompletableDeferred<Unit>()
+        val all = RenewAllLoans(backgroundScope, { gate.await(); requested(it) }, { five }, { now })
+        all.start(five)
+        runCurrent()
+        now += 3 * RenewAllLoans.KEEP_MILLIS
+        all.forgetOld()
+        assertFalse(all.state.value!!.finished, "още върви — остава")
+        gate.complete(Unit)
+        runCurrent()
+        now += RenewAllLoans.KEEP_MILLIS
+        all.forgetOld()
+        assertEquals(5, all.state.value!!.requested)
+        now += 1
+        all.forgetOld()
+        assertNull(all.state.value)
+    }
+
     @Test fun nothingToRenewDoesNotStart() = runTest {
         val all = RenewAllLoans(backgroundScope, { requested(it) }, { null })
         assertFalse(all.start(emptyList()))
