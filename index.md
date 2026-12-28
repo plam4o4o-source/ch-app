@@ -1,5 +1,7 @@
 # Emulator results
 
+1.2.65 (6c050a48) vs 1.2.64: release gate — update with data, sign-out, the daily catalogue book, Моето, year story, start and memory (API 26 / 28 / 36): [v165/index.md](v165/index.md)
+
 1.2.64 (5bfa4c72) vs 1.2.63: the living book, Sofia Sans, micro motions — functional pass (API 26 / 36) and performance (API 28 / 36): [v164/index.md](v164/index.md)
 
 Smoothness 1.2.62 (49f433c1) vs 1.2.60 on a weak emulator (API 28 / 36, 2 cores): „Моето“, cards, catalogue, cold start, memory: [v162perf/index.md](v162perf/index.md)

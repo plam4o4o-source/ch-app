@@ -1,0 +1,2 @@
+A11Y g45-g5u_26/u0-bell: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+   SMALL: 'Виж публикацията' 182x16dp

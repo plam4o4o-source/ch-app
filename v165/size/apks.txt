@@ -1,0 +1,5 @@
+devRelease 1.2.64 a71e561 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE)
+devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE)
+app-rel-base.apk 6252838 bytes
+app-rel-new.apk 6631052 bytes
+helper.apk 25115 bytes
