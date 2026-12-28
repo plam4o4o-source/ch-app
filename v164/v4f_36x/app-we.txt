@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4064', '5894', '6825', '7342', '7676', '8119', '8585', '8869', '9341']): 552 in 42 groups
+     149  W/Codec2Client: query -- param skipped: index = #.
+     111  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      48  W/HWUI: Image decoding logging dropped!
+      38  E/MediaCodec: Media Quality Service not found.
+      38  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      38  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       9  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       9  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       9  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       9  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       9  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       9  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       9  W/HWUI: Unknown dataspace #
+       9  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       8  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@b#ec#
+       4  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       3  W/yavorec.app.dev: Missing inline cache for java.lang.Object ta#.t(java.lang.Object)
+       3  W/InputMethodManager: Timeout waiting for IME to handle input event after # ms: com.google.android.inputmethod.latin/com.android.inp
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       3  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@ed#
+       2  W/yavorec.app.dev: Long monitor contention with owner nr# Dispatcher (#) at void h#.flush()(r#-map-id-f#d#bfb#e#f#eabd#f#f#ca#cf#
+       2  W/yavorec.app.dev: Weak pointer dereference blocked for # milliseconds.
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=android.view.ImeBackAnimationController@b#b#b#c
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at android.content.SharedPreferences android
+       2  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#-#d#c-#c-b#-f#c#e#c#d#e, generation=#)
+       2  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=nq#@#bd#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#ec#a#-bc#-#aa-bf#d-#fab#, generation=#)
+       1  W/RemoteInputConnectionImpl: requestCursorUpdates on inactive InputConnection
+       1  W/InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=true, interval=#, missedFrameThreshold=#, frameTim
+       1  E/FrameTracker: force finish cuj, time out: J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       1  W/FrameTracker: Missed App frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       1  W/FrameTracker: Missed SF frame:UNKNOWN: #, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=a#c#-#b-#be#-#f-#c#ca#f#ef, generation=#)
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void p#.execute(java.lang.Runnable)(r#-ma
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@#bd#
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void fl#.run()(r#-map-id-f#d#bfb#e#f#eabd
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@#ad#
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=tr#@b#c#f#

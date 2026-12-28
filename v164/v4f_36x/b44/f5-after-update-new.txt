@@ -1,0 +1,25 @@
+  t=0.0s book 6.2%  ← book
+  t=1.7s book 0.1%
+  t=2.8s book 0.3%
+  t=3.9s book 0.3%
+  t=4.3s book 0.3%
+  t=4.7s book 0.3%
+  t=5.1s book 0.3%
+  t=5.5s book 0.3%
+  t=5.9s book 0.3%
+  t=6.3s book 0.3%
+  t=6.7s book 0.3%
+  t=7.2s book 0.3%
+  t=7.6s book 0.3%
+  t=8.0s book 0.3%
+  t=8.4s book 0.3%
+  t=8.9s book 0.3%
+  t=9.3s book 0.3%
+  t=9.7s book 0.3%
+  t=10.1s book 0.3%
+  t=10.5s book 0.3%
+  t=11.0s book 0.3%
+  t=11.5s book 0.3%
+  t=11.9s book 0.3%
+BOOK: not seen in 22 frames from t=1.2s (max 0.3% in 2834.png)
+BEST 2834.png

@@ -1,0 +1,107 @@
+part v4f_26; APK: devRelease 1.2.64 386db37 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 8.0.0 sdk 26; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.64 386db37 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w38-devstamp.py --member: member demo + the demo reader of the dev flavour, no FLAG_SECURE) size 6252838 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver sched; mapping app-mapping.txt; android 26
+simpleperf: simpleperf I 12-28 00:17:44  4985  4985 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
+DEVICE: Android SDK built for x86_64 API 26; cpus ; MemTotal 2046988 kB;  EGL
+  network full: OK / OK
+## F1. Clean install, fast network, first opening by the TAB: the large book plays once and stays
+INSTALL new alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 f1-first-tab [new r1] valid: frames 26, janky 100.0% | total P50/P90/P95/P99 200/350/350/450 ms | GPU P50/P90 -/- | UI thread (last 26) P50/P90/P99 198.0/328.2/411.8 ms, >16.7 100%, >32 100% | main-thread work P50/P90 2.2/34.6 (layout P90 0.1) | RenderThread P50/P90 123.0/172.0 ms | slow UI 16, slow draw 26
+  burst f1-first-tab (34 frames): BOOK: not seen in 32 frames from t=1.2s (max 0.6% in 2292.png)
+      t=0.0s book 0.8%  ← book   t=1.1s book 0.0%   t=1.8s book 0.3%   t=2.3s book 0.6%   t=2.7s book 0.5%   t=3.1s book 0.5%   t=3.4s book 0.5%   t=3.6s book 0.5%   t=4.0s book 0.5%   t=4.3s book 0.5%   t=4.7s book 0.5%   t=5.0s book 0.5%   t=5.3s book 0.5%   t=5.6s book 0.5%   t=5.9s book 0.5%   t=6.2s book 0.5%   t=6.5s book 0.5%   t=6.8s book 0.5%   t=7.1s book 0.5%   t=7.4s book 0.5%   t=7.8s book 0.5%   t=8.1s book 0.5%   t=8.4s book 0.5%   t=8.7s book 0.5%   t=9.1s book 0.5%   t=9.4s book 0.5%   t=9.7s book 0.5%   t=10.0s book 0.5%   t=10.3s book 0.5%   t=10.6s book 0.5%   t=10.9s book 0.5%   t=11.2s book 0.5%   t=11.6s book 0.5%   t=11.9s book 0.5% 
+IDLE5 f1-book-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## F4. The reader's own search while the book shows: results without the book; cleared: the list without the book; no hits: the empty state
+  search field [346 318]
+CHECK F4 search „66“: text="66" content-desc="Изчисти" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="Всичко" text="Заглавие" text="Автор" 
+CHECK F4 cleared: text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="Всичко" text="Заглавие" text="Автор" 
+CHECK F4 no hits: „Не открихме книги по това търсене“ shown — PASS
+## F1-2. Second opening (cold start straight into the catalogue) by the TAB: no book, no „Не открихме книги“
+G42 f1-second-tab [new r1] valid: frames 30, janky 100.0% | total P50/P90/P95/P99 150/300/350/400 ms | GPU P50/P90 -/- | UI thread (last 30) P50/P90/P99 143.2/241.2/322.5 ms, >16.7 97%, >32 90% | main-thread work P50/P90 1.7/19.2 (layout P90 0.1) | RenderThread P50/P90 79.5/164.0 ms | slow UI 21, slow draw 30
+  burst f1-second-tab (40 frames): BOOK: not seen in 38 frames from t=1.2s (max 0.0% in 1482.png)
+      t=0.0s book 0.8%  ← book   t=0.7s book 0.0%   t=1.5s book 0.0%   t=2.0s book 0.0%   t=2.3s book 0.0%   t=2.6s book 0.0%   t=2.9s book 0.0%   t=3.2s book 0.0%   t=3.4s book 0.0%   t=3.7s book 0.0%   t=4.0s book 0.0%   t=4.3s book 0.0%   t=4.6s book 0.0%   t=4.8s book 0.0%   t=5.1s book 0.0%   t=5.4s book 0.0%   t=5.6s book 0.0%   t=5.9s book 0.0%   t=6.2s book 0.0%   t=6.5s book 0.0%   t=6.8s book 0.0%   t=7.0s book 0.0%   t=7.3s book 0.0%   t=7.6s book 0.0%   t=7.9s book 0.0%   t=8.1s book 0.0%   t=8.4s book 0.0%   t=8.6s book 0.0%   t=8.9s book 0.0%   t=9.2s book 0.0%   t=9.4s book 0.0%   t=9.7s book 0.0%   t=10.0s book 0.0%   t=10.3s book 0.0%   t=10.5s book 0.0%   t=10.8s book 0.0%   t=11.1s book 0.0%   t=11.4s book 0.0%   t=11.6s book 0.0%   t=11.9s book 0.0% 
+CHECK F1-2 after the second opening: no empty state now; list shown
+IDLE5 f1-second-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## F2. Clean install, fast network, first opening by the TAB: the large book plays once and stays
+INSTALL new alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 f2-first-tab [new r1] valid: frames 30, janky 100.0% | total P50/P90/P95/P99 150/250/400/400 ms | GPU P50/P90 -/- | UI thread (last 30) P50/P90/P99 168.4/207.5/323.9 ms, >16.7 97%, >32 97% | main-thread work P50/P90 1.3/23.5 (layout P90 0.1) | RenderThread P50/P90 93.0/134.0 ms | slow UI 18, slow draw 30
+  burst f2-first-tab (39 frames): BOOK: not seen in 37 frames from t=1.2s (max 0.5% in 2156.png)
+      t=0.0s book 0.8%  ← book   t=0.9s book 0.0%   t=1.6s book 0.3%   t=2.2s book 0.5%   t=2.5s book 0.5%   t=2.8s book 0.5%   t=3.1s book 0.5%   t=3.4s book 0.5%   t=3.6s book 0.5%   t=3.9s book 0.5%   t=4.2s book 0.5%   t=4.5s book 0.5%   t=4.7s book 0.5%   t=5.0s book 0.5%   t=5.3s book 0.5%   t=5.6s book 0.5%   t=5.8s book 0.5%   t=6.1s book 0.5%   t=6.4s book 0.5%   t=6.7s book 0.5%   t=7.0s book 0.5%   t=7.2s book 0.5%   t=7.5s book 0.5%   t=7.8s book 0.5%   t=8.1s book 0.5%   t=8.4s book 0.5%   t=8.6s book 0.5%   t=8.9s book 0.5%   t=9.2s book 0.5%   t=9.5s book 0.5%   t=9.8s book 0.5%   t=10.0s book 0.5%   t=10.3s book 0.5%   t=10.6s book 0.5%   t=10.8s book 0.5%   t=11.1s book 0.5%   t=11.4s book 0.5%   t=11.7s book 0.5%   t=12.0s book 0.5% 
+IDLE5 f2-book-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## F2-2. Second opening (cold start straight into the catalogue) by the INTENT: no book, no „Не открихме книги“
+G42 f2-second-intent [new r1] valid: frames 22, janky 100.0% | total P50/P90/P95/P99 200/500/550/850 ms | GPU P50/P90 -/- | UI thread (last 22) P50/P90/P99 181.5/414.8/873.2 ms, >16.7 100%, >32 100% | main-thread work P50/P90 8.9/149.4 (layout P90 8.6) | RenderThread P50/P90 80.0/130.8 ms | slow UI 18, slow draw 22
+  burst f2-second-intent (36 frames): BOOK: not seen in 34 frames from t=1.2s (max 0.0% in 1531.png)
+      t=0.0s book 0.0%   t=1.1s book 12.1%  ← book   t=1.5s book 0.0%   t=2.2s book 0.0%   t=2.7s book 0.0%   t=3.4s book 0.0%   t=3.7s book 0.0%   t=3.9s book 0.0%   t=4.2s book 0.0%   t=4.5s book 0.0%   t=4.8s book 0.0%   t=5.1s book 0.0%   t=5.4s book 0.0%   t=5.7s book 0.0%   t=6.0s book 0.0%   t=6.3s book 0.0%   t=6.6s book 0.0%   t=6.9s book 0.0%   t=7.2s book 0.0%   t=7.5s book 0.0%   t=7.8s book 0.0%   t=8.0s book 0.0%   t=8.3s book 0.0%   t=8.6s book 0.0%   t=8.9s book 0.0%   t=9.1s book 0.0%   t=9.4s book 0.0%   t=9.7s book 0.0%   t=9.9s book 0.0%   t=10.2s book 0.0%   t=10.5s book 0.0%   t=10.8s book 0.0%   t=11.1s book 0.0%   t=11.3s book 0.0%   t=11.6s book 0.0%   t=11.9s book 0.0% 
+CHECK F2-2 after the second opening: no empty state now; list shown
+IDLE5 f2-second-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## F3. Clean install, fast network, first opening by the INTENT: the large book plays once and stays
+INSTALL new alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+G42 f3-first-intent [new r1] valid: frames 30, janky 96.7% | total P50/P90/P95/P99 150/200/250/300 ms | GPU P50/P90 -/- | UI thread (last 29) P50/P90/P99 157.4/219.1/309.1 ms, >16.7 97%, >32 97% | main-thread work P50/P90 3.3/21.4 (layout P90 0.1) | RenderThread P50/P90 95.4/127.2 ms | slow UI 20, slow draw 28
+  burst f3-first-intent (38 frames): BOOK: seen in 1/36 frames from t=1.2s, first t=1.4s, last t=1.4s; most in 1429.png (8.7%); last frame 0.5% at t=11.9s
+      t=0.0s book 0.7%  ← book   t=0.7s book 0.0%   t=1.4s book 8.7%  ← book   t=2.1s book 0.3%   t=2.7s book 0.5%   t=3.0s book 0.5%   t=3.2s book 0.5%   t=3.5s book 0.5%   t=3.8s book 0.5%   t=4.1s book 0.5%   t=4.4s book 0.5%   t=4.6s book 0.5%   t=4.9s book 0.5%   t=5.2s book 0.5%   t=5.4s book 0.5%   t=5.7s book 0.5%   t=6.0s book 0.5%   t=6.3s book 0.5%   t=6.6s book 0.5%   t=6.8s book 0.5%   t=7.1s book 0.5%   t=7.4s book 0.5%   t=7.7s book 0.5%   t=8.0s book 0.5%   t=8.2s book 0.5%   t=8.5s book 0.5%   t=8.8s book 0.5%   t=9.1s book 0.5%   t=9.4s book 0.5%   t=9.7s book 0.5%   t=9.9s book 0.5%   t=10.2s book 0.5%   t=10.5s book 0.5%   t=10.8s book 0.5%   t=11.1s book 0.5%   t=11.4s book 0.5%   t=11.6s book 0.5%   t=11.9s book 0.5% 
+IDLE5 f3-book-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## F3-2. Second opening (cold start straight into the catalogue) by the TAB: no book, no „Не открихме книги“
+G42 f3-second-tab [new r1] valid: frames 25, janky 100.0% | total P50/P90/P95/P99 150/300/300/350 ms | GPU P50/P90 -/- | UI thread (last 25) P50/P90/P99 146.2/227.5/303.3 ms, >16.7 100%, >32 100% | main-thread work P50/P90 3.1/55.4 (layout P90 0.3) | RenderThread P50/P90 84.0/134.5 ms | slow UI 16, slow draw 24
+  burst f3-second-tab (41 frames): BOOK: not seen in 38 frames from t=1.2s (max 0.0% in 1817.png)
+      t=0.0s book 0.8%  ← book   t=0.8s book 0.0%   t=1.1s book 0.0%   t=1.8s book 0.0%   t=2.1s book 0.0%   t=2.4s book 0.0%   t=2.6s book 0.0%   t=2.9s book 0.0%   t=3.2s book 0.0%   t=3.5s book 0.0%   t=3.8s book 0.0%   t=4.0s book 0.0%   t=4.3s book 0.0%   t=4.6s book 0.0%   t=4.9s book 0.0%   t=5.1s book 0.0%   t=5.4s book 0.0%   t=5.7s book 0.0%   t=6.0s book 0.0%   t=6.2s book 0.0%   t=6.5s book 0.0%   t=6.8s book 0.0%   t=7.1s book 0.0%   t=7.4s book 0.0%   t=7.6s book 0.0%   t=7.9s book 0.0%   t=8.2s book 0.0%   t=8.5s book 0.0%   t=8.7s book 0.0%   t=9.0s book 0.0%   t=9.3s book 0.0%   t=9.5s book 0.0%   t=9.8s book 0.0%   t=10.1s book 0.0%   t=10.3s book 0.0%   t=10.6s book 0.0%   t=10.9s book 0.0%   t=11.2s book 0.0%   t=11.4s book 0.0%   t=11.7s book 0.0% 
+CHECK F3-2 after the second opening: no empty state now; list shown
+IDLE5 f3-second-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## F5. 1.2.63 (Bulgarian, catalogue used) → install -r the candidate: the book once at the first opening, then none
+  install 1.2.63: Success
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+  1.2.63 catalogue: loaded
+  update: Success
+G42 f5-after-update [new r1] valid: frames 28, janky 96.4% | total P50/P90/P95/P99 200/250/300/350 ms | GPU P50/P90 -/- | UI thread (last 27) P50/P90/P99 181.7/224.1/281.4 ms, >16.7 96%, >32 96% | main-thread work P50/P90 1.5/26.2 (layout P90 0.1) | RenderThread P50/P90 108.8/139.8 ms | slow UI 16, slow draw 27
+  burst f5-after-update (37 frames): BOOK: not seen in 35 frames from t=1.2s (max 0.5% in 2030.png)
+      t=0.0s book 11.2%  ← book   t=0.9s book 0.0%   t=1.4s book 0.3%   t=2.0s book 0.5%   t=2.6s book 0.5%   t=2.9s book 0.5%   t=3.2s book 0.5%   t=3.5s book 0.5%   t=3.7s book 0.5%   t=4.0s book 0.5%   t=4.3s book 0.5%   t=4.6s book 0.5%   t=4.9s book 0.5%   t=5.2s book 0.5%   t=5.5s book 0.5%   t=5.8s book 0.5%   t=6.0s book 0.5%   t=6.3s book 0.5%   t=6.6s book 0.5%   t=6.9s book 0.5%   t=7.2s book 0.5%   t=7.5s book 0.5%   t=7.8s book 0.5%   t=8.1s book 0.5%   t=8.3s book 0.5%   t=8.6s book 0.5%   t=8.9s book 0.5%   t=9.2s book 0.5%   t=9.5s book 0.5%   t=9.8s book 0.5%   t=10.1s book 0.5%   t=10.4s book 0.5%   t=10.7s book 0.5%   t=11.0s book 0.5%   t=11.2s book 0.5%   t=11.6s book 0.5%   t=11.8s book 0.5% 
+IDLE5 f5-book-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+G42 f5-after-update-second [new r1] valid: frames 23, janky 100.0% | total P50/P90/P95/P99 150/550/800/950 ms | GPU P50/P90 -/- | UI thread (last 23) P50/P90/P99 168.0/502.8/969.7 ms, >16.7 100%, >32 100% | main-thread work P50/P90 6.9/152.4 (layout P90 24.5) | RenderThread P50/P90 83.7/211.1 ms | slow UI 18, slow draw 23
+  burst f5-after-update-second (29 frames): BOOK: seen in 1/27 frames from t=1.2s, first t=1.4s, last t=1.4s; most in 1428.png (12.1%); last frame 0.0% at t=9.8s
+      t=0.0s book 0.0%   t=0.9s book 12.1%  ← book   t=1.4s book 12.1%  ← book   t=1.9s book 0.0%   t=2.4s book 0.0%   t=3.1s book 0.0%   t=3.6s book 0.0%   t=3.9s book 0.0%   t=4.2s book 0.0%   t=4.4s book 0.0%   t=4.7s book 0.0%   t=5.0s book 0.0%   t=5.3s book 0.0%   t=5.6s book 0.0%   t=5.8s book 0.0%   t=6.1s book 0.0%   t=6.4s book 0.0%   t=6.7s book 0.0%   t=7.0s book 0.0%   t=7.3s book 0.0%   t=7.5s book 0.0%   t=7.8s book 0.0%   t=8.1s book 0.0%   t=8.4s book 0.0%   t=8.7s book 0.0%   t=8.9s book 0.0%   t=9.2s book 0.0%   t=9.5s book 0.0%   t=9.8s book 0.0% 
+IDLE5 f5-end-idle: 0 frames in 5 s without touch (front org.chyavorec.app.dev/org.chyavorec.app.MainActivity) → PASS (no continuous redraw)
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C v4f_26 (API 26, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C v4f_26 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 32 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.64-dev (2002400) | Профил: няма | Първи старт след обновяването | Първи кадър 1316 мс, пълно показване 1778 мс | Студен старт · 1 | Първи кадър: медиана 1154 мс, последен 1154 мс | Пълно показване: медиана 1338 мс, последно 1338 мс | Преди това · Верс
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.64-dev (2002400)" text="Профил: няма" text="Първи старт след обновяването" text="Първи кадър 1316 мс, пълно показване 1778 мс" text="Студен старт · 1" text="Първи кадър: медиана 1154 мс, последен 1154 мс" text="Пълно по
+APP W/E lines (pids ['5281', '6896', '7628', '8258', '8786', '9365', '9998', '10241', '10806']): 42 in 8 groups
+      11  E/eglCodecCommon: glUtilsParamSize: unknow param #
+       9  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+       9  E/ResourceType: Style contains key with bad entry: #
+       9  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#-#c#-#ab#-a#f-#ed#db#a, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#af#-#e#-#-#e-#cf#d#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#f#af#-#fc#-#a#b-a#ef-#c#b#e, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#ff#c#-#e#-#dbd-bacd-#c#b#a#, generation=#)
+contact sheets: 33 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5281', '6896', '7628', '8258', '8786', '9365', '9998', '10241', '10806']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=44 total=152
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

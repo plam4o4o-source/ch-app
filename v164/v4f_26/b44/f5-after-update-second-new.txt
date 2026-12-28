@@ -1,0 +1,31 @@
+  t=0.0s book 0.0%
+  t=0.9s book 12.1%  ← book
+  t=1.4s book 12.1%  ← book
+  t=1.9s book 0.0%
+  t=2.4s book 0.0%
+  t=3.1s book 0.0%
+  t=3.6s book 0.0%
+  t=3.9s book 0.0%
+  t=4.2s book 0.0%
+  t=4.4s book 0.0%
+  t=4.7s book 0.0%
+  t=5.0s book 0.0%
+  t=5.3s book 0.0%
+  t=5.6s book 0.0%
+  t=5.8s book 0.0%
+  t=6.1s book 0.0%
+  t=6.4s book 0.0%
+  t=6.7s book 0.0%
+  t=7.0s book 0.0%
+  t=7.3s book 0.0%
+  t=7.5s book 0.0%
+  t=7.8s book 0.0%
+  t=8.1s book 0.0%
+  t=8.4s book 0.0%
+  t=8.7s book 0.0%
+  t=8.9s book 0.0%
+  t=9.2s book 0.0%
+  t=9.5s book 0.0%
+  t=9.8s book 0.0%
+BOOK: seen in 1/27 frames from t=1.2s, first t=1.4s, last t=1.4s; most in 1428.png (12.1%); last frame 0.0% at t=9.8s
+BEST 1428.png
