@@ -1,5 +1,5 @@
 # 1.2.64 (wave44/integ 5bfa4c72) against 1.2.63 (v1.2.63 7219eb2b) — w44c.sh; devRelease org.chyavorec.app.dev, each build alone; 2 cores
 # functional (API 26 / 36): v4a — the catalogue's living book (slow network) · v4b — update 1.2.63 → 1.2.64 · v4c — snackbar, year, widget link, search, renew, idle, owner shots
 # performance (API 28 / 36): p4s — cold start, memory, APK size · p4m — my-open, my-scroll-1screen, search open/close · p4k — cat-fling, news-scroll · p4f — the catalogue first load with the book (1.2.63: Lottie page_flip)
-# Run 5 (wave44/integ 386db370 — one initial search): v4f on API 26/36 — three clean installs (tab, tab, intent), second openings, the reader's own search, install -r from 1.2.63, idle
-v4f_26 v4f_36x
+# Run 6 (386db370, alongside run 5): p4s_28 (memory after a forced GC, 3 readings + before/after the living book) and p4k_28, against 1.2.63
+p4s_28 p4k_28
