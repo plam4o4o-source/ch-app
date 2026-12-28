@@ -2,6 +2,8 @@ package org.chyavorec.data
 
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
@@ -361,7 +363,13 @@ class ReaderDataTest {
         ok(r.library.loans(force = true))
         val loaded = r.library.loansVersion.value
         assertTrue(loaded > start)
+        val renewals = mutableListOf<Pair<String, Long>>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            r.library.renewals.collect { renewals += it.loanId to r.library.loansVersion.value }
+        }
         ok(r.library.renew("L1"))
+        // Кое е удължено се научава преди новата версия на списъка.
+        assertEquals(listOf("L1" to loaded), renewals)
         assertTrue(r.library.loansVersion.value > loaded)
         assertTrue(r.library.cachedLoans()!!.data.single().renewPending)
         // Само четене от пресния кеш — без нова версия.

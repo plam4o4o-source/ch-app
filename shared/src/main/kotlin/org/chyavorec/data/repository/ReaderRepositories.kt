@@ -1,7 +1,10 @@
 package org.chyavorec.data.repository
 
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -62,6 +65,13 @@ class LibraryRepository(
     /** Сменя се при всеки запис на заеманията в кеша (вж. [ReaderDataRepository.loansVersion]). */
     val loansVersion: StateFlow<Long> get() = data.loansVersion
 
+    private val _renewals = MutableSharedFlow<Loan>(extraBufferCapacity = 64)
+    /**
+     * Приетите удължавания, от който и да е екран (и от известието) — преди [loansVersion]: отвореният
+     * списък знае коя книга е удължена, преди да прочете новия срок.
+     */
+    val renewals: SharedFlow<Loan> = _renewals.asSharedFlow()
+
     /** [force] = false → без мрежа, ако списъкът е по-пресен от 3 минути. */
     suspend fun loans(force: Boolean = true): Outcome<Synced<List<Loan>>> = data.loans(force)
 
@@ -72,6 +82,7 @@ class LibraryRepository(
      */
     suspend fun renew(loanId: String): Outcome<Loan> {
         val r = auth.withSession { service.renew(it, loanId) }
+        if (r is Outcome.Success) _renewals.tryEmit(r.value)
         if (r is Outcome.Success) data.updateCachedLoans { list -> list.map { if (it.loanId == loanId) r.value else it } }
         if (r is Outcome.Failure) noteUnexpected("loans.renew", r.error)
         return r

@@ -55,6 +55,14 @@ class YearStoryStoppedTest {
         }
     }
 
+    /** Приложението научава за настройката — веднага, преди часовникът на теста да продължи. */
+    private fun reduced(on: Boolean) {
+        compose.runOnUiThread { reduced = on }
+        compose.waitForIdle()
+        compose.mainClock.advanceTimeByFrame()
+        compose.waitForIdle()
+    }
+
     private fun onSlide(n: Int) =
         compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Слайд $n от $total")).fetchSemanticsNodes().isNotEmpty()
 
@@ -65,13 +73,13 @@ class YearStoryStoppedTest {
         compose.mainClock.advanceTimeBy(1_000)
         assertTrue(onSlide(total - 1), "изключените анимации не са минало време")
         // Флагът на приложението идва малко след множителя.
-        reduced = true
+        reduced(true)
         compose.mainClock.advanceTimeBy(1_000)
         assertTrue(onSlide(total - 1))
         assertEquals(0, finales, "конфетито веднъж за годината още го чака")
         // Върнати — слайдът тръгва отначало и историята продължава.
         scale.scaleFactor = 1f
-        reduced = false
+        reduced(false)
         compose.mainClock.advanceTimeBy(4_000)
         assertTrue(onSlide(total - 1))
         compose.mainClock.advanceTimeBy(2_500)

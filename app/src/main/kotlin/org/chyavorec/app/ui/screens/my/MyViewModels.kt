@@ -426,6 +426,10 @@ class LoansViewModel(
         forgetOldSummary()
         viewModelScope.launch { canRenew.value = c.authRepository.capabilities().renew }
         viewModelScope.launch { c.renewAll.updates.collect { showRenewed(it.before, it.after) } }
+        viewModelScope.launch {
+            // Удължена от другия панел (или от известието) — листът се обръща и тук.
+            c.libraryRepository.renewals.collect { now -> _state.value.data?.firstOrNull { it.loanId == now.loanId }?.let { showRenewed(it, now) } }
+        }
         viewModelScope.launch { c.libraryRepository.loansVersion.drop(1).collect { syncFromCache() } }
         // Следва входа: зарежда при вход (и при нов вход), изчиства при изход.
         viewModelScope.launch {
@@ -486,13 +490,6 @@ class LoansViewModel(
     private suspend fun syncFromCache() {
         val cached = c.libraryRepository.cachedLoans() ?: return
         if (c.authRepository.state.value !is AuthState.SignedIn) return
-        val shown = _state.value.data.orEmpty()
-        cached.data.forEach { now ->
-            // Удължена току-що (и от другия панел) — листът се обръща, преди новата дата да се покаже.
-            if (now.loanId in _renewing.value || c.renewAll.state.value?.isWaiting(now.loanId) == true) {
-                shown.firstOrNull { it.loanId == now.loanId }?.let { noteLeaf(it, now) }
-            }
-        }
         _state.update { cur ->
             val at = cur.syncedAt
             when {

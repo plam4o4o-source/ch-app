@@ -6,8 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.PixelMap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.InspectableValue
@@ -418,33 +417,43 @@ class W45MoetoScreenshotTest {
     /** Запазената корица е същата като рисуваната направо — и сянката ѝ. */
     @Test fun keptCoverLooksTheSame() {
         val book = CatalogBook(inv = 1, author = "Димитър Талев", title = "Железният светилник")
+        // На едно и също място: сянката на Android зависи от мястото на екрана.
+        var cached by mutableStateOf(false)
         compose.setContent {
             CompositionLocalProvider(LocalReducedMotion provides true, LocalAppContainer provides container) {
                 ChitalishteTheme(mode = ThemeMode.LIGHT) {
                     PersonalCovers {
-                        Row(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                            listOf(false, true).forEach { kept ->
-                                Box(Modifier.testTag("cover-$kept").padding(20.dp)) { BookCover(book, width = 140.dp, showStatusDot = false, decorative = true, cached = kept) }
-                            }
+                        Box(Modifier.testTag("cover").background(MaterialTheme.colorScheme.background).padding(20.dp)) {
+                            BookCover(book, width = 140.dp, showStatusDot = false, decorative = true, cached = cached)
                         }
                     }
                 }
             }
         }
-        val drawn = compose.onNodeWithTag("cover-false").captureToImage().toPixelMap()
-        val kept = compose.onNodeWithTag("cover-true").captureToImage().toPixelMap()
+        fun picture(name: String): PixelMap {
+            compose.waitForIdle()
+            val image = compose.onNodeWithTag("cover").captureToImage()
+            File(outDir, "$name.png").outputStream().use { image.asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
+            return image.toPixelMap()
+        }
+        assertEquals(0, cachedLayers())
+        val drawn = picture("w45-moeto-10-cover-drawn")
+        compose.runOnUiThread { cached = true }
+        compose.waitForIdle()
+        assertEquals(1, cachedLayers())
+        val kept = picture("w45-moeto-11-cover-kept")
         assertEquals(drawn.width to drawn.height, kept.width to kept.height)
         var worst = 0f
-        var different = 0
+        val different = mutableListOf<Pair<Int, Int>>()
         for (x in 0 until drawn.width) for (y in 0 until drawn.height) {
             val a = drawn[x, y]
             val b = kept[x, y]
             val d = maxOf(abs(a.red - b.red), abs(a.green - b.green), abs(a.blue - b.blue))
-            if (d > 3f / 255f) different++
+            if (d > 3f / 255f) different += x to y
             worst = maxOf(worst, d)
         }
-        shot("w45-moeto-10-cover-drawn-and-kept")
         // Само заобленият ръб може да е изгладен с нюанс повече или по-малко.
-        assertTrue(different <= 60 && worst < 0.35f, "различни точки: $different, най-много с $worst")
+        val where = "x ${different.minOfOrNull { it.first }}..${different.maxOfOrNull { it.first }}, y ${different.minOfOrNull { it.second }}..${different.maxOfOrNull { it.second }}"
+        assertTrue(different.size <= 60 && worst < 0.35f, "различни точки: ${different.size} ($where) от ${drawn.width}x${drawn.height}, най-много с $worst")
     }
 }
