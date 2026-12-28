@@ -160,10 +160,8 @@
     <string name="catalog_no_results_hint">Try another word, check the spelling or remove the filters.</string>
     <string name="catalog_pane_hint">Pick a book on the left — it opens here.</string>
     <string name="catalog_searching">Searching…</string>
-    <string name="catalog_sort">Sort</string>
     <string name="catalog_sort_cd">Sort: %1$s</string>
     <string name="catalog_title">Catalogue</string>
-    <string name="catalog_view_list">List</string>
     <string name="catalog_view_shelf">Shelf</string>
     <string name="channel_digest">Weekly digest</string>
     <string name="channel_digest_desc">A quiet once-a-week summary: events, new books and news</string>
@@ -232,7 +230,6 @@
     <string name="diary_note_label">Note (optional)</string>
     <string name="diary_private">Ratings and notes stay on your phone.</string>
     <string name="diary_question">Did you like it?</string>
-    <string name="diary_rate_cd">Rate %1$d out of 5</string>
     <string name="diary_rating_cd">Rating of the book</string>
     <string name="diary_rating_none">Not rated</string>
     <string name="diary_rating_state">%1$d out of 5</string>
@@ -659,7 +656,6 @@
     <string name="member_dues_open">Open membership dues</string>
     <string name="member_dues_overdue_years">Unpaid past years: %1$s</string>
     <string name="member_dues_paid_for">Dues for %1$d paid</string>
-    <string name="member_dues_paid_on">paid on %1$s</string>
     <string name="member_dues_reason">Payment reference</string>
     <string name="member_dues_status_overdue">Overdue</string>
     <string name="member_dues_status_paid">Paid</string>
@@ -697,7 +693,6 @@
     <string name="member_qr_offline">Connect to the internet for a new code.</string>
     <string name="member_qr_refresh_note">The code renews itself every few minutes.</string>
     <string name="member_session_ended">Your membership card sign-in has ended. Sign in again with your number and PIN.</string>
-    <string name="member_since">member since %1$s</string>
     <string name="member_since_first_year">first year</string>
     <string name="member_since_year">Member since %1$d</string>
     <string name="member_stamp_cd_due">%1$d: not paid yet, the deadline is %2$s</string>
@@ -711,8 +706,6 @@
     <string name="member_stamp_unpaid">Not paid</string>
     <string name="member_status_active">Active membership</string>
     <string name="member_status_inactive">Inactive membership</string>
-    <string name="member_tile_desc_in">QR code and membership dues</string>
-    <string name="member_tile_desc_out">Use your member number and PIN</string>
     <string name="members_corner_all_messages">All messages</string>
     <string name="members_corner_events">Upcoming events</string>
     <string name="members_corner_messages">Messages for members</string>
@@ -757,12 +750,8 @@
     <string name="my35_guest_benefit_remind">A reminder before a book is due</string>
     <string name="my35_guest_benefit_year">The books you’ve read and your reading year</string>
     <string name="my35_guest_title">Your library card — on your phone</string>
-    <string name="my35_membership_centre_in">Community centre · QR code and membership dues</string>
-    <string name="my35_membership_centre_out">Community centre · sign in with your member number and PIN</string>
-    <string name="my35_membership_library">Library · status and validity</string>
     <string name="my35_renew_cd">Renew “%1$s”</string>
     <string name="my35_renew_short">Renew</string>
-    <string name="my35_section_membership">Membership</string>
     <string name="my35_today_all_good">All good</string>
     <string name="my35_today_due_soon">Due soon</string>
     <string name="my35_today_label">Today</string>
@@ -770,29 +759,19 @@
     <string name="my35_today_overdue_oldest">Longest overdue: “%1$s”</string>
     <string name="my35_year_share">Share the year</string>
     <string name="my_books">My books</string>
-    <string name="my_books_desc">Borrowed books and due dates</string>
-    <string name="my_books_guest_desc">Due dates and renewals · after sign-in</string>
-    <string name="my_books_next_due">Next due: %1$s</string>
     <string name="my_card">Library card</string>
-    <string name="my_card_add_desc">Add the number from your card</string>
-    <string name="my_card_desc">Show your card at the desk</string>
-    <string name="my_card_self_desc">Card you entered</string>
     <string name="my_history_desc">Your reading history and similar books</string>
     <string name="my_membership">Library membership</string>
     <string name="my_membership_desc">Status and validity</string>
-    <string name="my_membership_guest_desc">Status and validity · after sign-in</string>
     <string name="my_notifications">Notifications</string>
     <string name="my_notifications_desc">Choose which: due dates, events, news</string>
     <string name="my_profile">My profile</string>
     <string name="my_profile_desc">Reader details</string>
-    <string name="my_section_centre">Community centre</string>
-    <string name="my_section_library">Library</string>
     <string name="my_shelf_all_cd">All borrowed books</string>
     <string name="my_shelf_due_today">due today</string>
     <string name="my_shelf_open_loans">Open “My books”</string>
     <string name="my_shelf_overdue">overdue</string>
     <string name="my_shelf_title">Reading now</string>
-    <string name="my_want_desc">Books you’d like to borrow</string>
     <string name="my_year_ago_borrowed">You borrowed it on %1$s</string>
     <string name="my_year_ago_open_history">Open “Books read”</string>
     <string name="my_year_ago_title">A year ago you were reading…</string>
@@ -1156,7 +1135,6 @@
     <string name="qa_card">Library card</string>
     <string name="qa_contacts">Contacts</string>
     <string name="qa_member_card">Membership card</string>
-    <string name="qa_scan">Scan</string>
     <string name="quiz_band_done">The embroidery is complete!</string>
     <string name="quiz_band_title">Embroider your answers</string>
     <string name="quiz_best">Longest streak: %1$d</string>
@@ -1203,8 +1181,6 @@
     <string name="reading_sections_cd">Books by section: %1$s</string>
     <string name="reading_sections_label">By section</string>
     <string name="reading_sections_other">Other</string>
-    <string name="reading_streak">longest streak</string>
-    <string name="reading_this_year">this year</string>
     <string name="reading_title">My reading</string>
     <string name="reading_total">in total</string>
     <string name="reading_week_streak_note">At least one book returned every week</string>
@@ -1497,8 +1473,6 @@
     <string name="verify_scanner_unavailable">The scanner comes with Google Play services — they’re missing here, or the scanner is still downloading. Try again in a moment.</string>
     <string name="verify_session_ended">Checking access has been stopped. Ask the administrator for a new code.</string>
     <string name="verify_signed_in_as">Checking as %1$s</string>
-    <string name="verify_tile_desc_in">Scan a member’s QR code</string>
-    <string name="verify_tile_desc_out">For staff — sign in with a code</string>
     <string name="verify_title">Membership card check</string>
     <string name="verify_valid">Valid card</string>
     <string name="wait_about">about %1$s</string>
@@ -1861,10 +1835,6 @@
     <plurals name="reading_stat_months">
         <item quantity="one">month in a row — your best</item>
         <item quantity="other">months in a row — your best</item>
-    </plurals>
-    <plurals name="reading_streak_months">
-        <item quantity="one">%1$d month</item>
-        <item quantity="other">%1$d months</item>
     </plurals>
     <plurals name="reading_week_streak">
         <item quantity="one">%1$d week in a row</item>

@@ -122,21 +122,6 @@ fun rememberLoanSummary(): LoanSummary? {
 }
 
 /**
- * Кратко описание за плочката „Моите книги“: следващият срок или колко книги са
- * просрочени. `null` — няма данни (тогава плочката показва общото описание).
- */
-@Composable
-fun loanSummaryLine(summary: LoanSummary?, loans: List<Loan>?): String? {
-    val context = LocalContext.current
-    return when (summary) {
-        is LoanSummary.Overdue -> pluralStringResource(R.plurals.home_loans_overdue, summary.count, summary.count)
-        is LoanSummary.NextDue -> stringResource(R.string.my_books_next_due, Formatters.dayMonth(context, summary.dueOn))
-        is LoanSummary.NoDueDate -> pluralStringResource(R.plurals.home_loans_total, summary.total, summary.total)
-        null -> if (loans != null && loans.isEmpty()) stringResource(R.string.loans_empty) else null
-    }
-}
-
-/**
  * Срок в почивен ден на библиотеката: „В събота библиотеката не работи — върни книгата до петък
  * 12:00“ (същият ред като в напомнянето, [LoanReminderWorker.closedDueNote]); последният работен
  * ден е днес — „… до днес 12:00“. [hours] — работното време на БИБЛИОТЕКАТА (не на читалището).

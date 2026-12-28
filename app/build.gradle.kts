@@ -127,7 +127,7 @@ android {
                 abiFilters += releaseAbis
                 // Символите на native библиотеките влизат в AAB-а (BUNDLE-METADATA), ако ги има —
                 // Google Play ги взема сам за отчетите за сривове и ANR. Сегашните .so от AndroidX
-                // (graphics-path, DataStore, CameraX) идват вече без символи.
+                // (graphics-path, DataStore) идват вече без символи.
                 debugSymbolLevel = "SYMBOL_TABLE"
             }
         }
@@ -174,7 +174,7 @@ android {
         @Suppress("UnstableApiUsage")
         generateLocaleConfig = false
         // Само езиците на приложението: махат се преводите на библиотеките (Material,
-        // CameraX…) за десетки други езици — по-малък APK/AAB.
+        // услугите на Google Play…) за десетки други езици — по-малък APK/AAB.
         localeFilters += listOf("bg", "en")
         // Списъкът с публични суфикси на OkHttp (~130 KB) трябва само за бисквитки и
         // HttpUrl.topPrivateDomain() — приложението не ползва нито едното (няма CookieJar).

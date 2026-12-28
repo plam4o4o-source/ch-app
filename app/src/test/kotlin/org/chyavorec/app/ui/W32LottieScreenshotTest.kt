@@ -46,6 +46,7 @@ import org.chyavorec.app.ui.components.AppLottie
 import org.chyavorec.app.ui.components.EmptyView
 import org.chyavorec.app.ui.components.ErrorView
 import org.chyavorec.app.ui.components.LocalReducedMotion
+import org.chyavorec.app.ui.components.LivingBookSuccess
 import org.chyavorec.app.ui.components.LottieSpec
 import org.chyavorec.app.ui.components.loadSync
 import org.chyavorec.app.ui.screens.membership.JoinContent
@@ -195,9 +196,9 @@ class W32LottieScreenshotTest {
     @Composable
     private fun Snackbars(still: Float?) {
         Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            AnimatedSnackbar(AnimatedSnackbarVisuals("Заявката е изпратена. Библиотеката ще отдели книгата за теб.", LottieSpec.SUCCESS_CHECK), {}, still)
-            AnimatedSnackbar(AnimatedSnackbarVisuals("Удължено до 05.01.2027.", LottieSpec.SUCCESS_CHECK), {}, still)
-            AnimatedSnackbar(AnimatedSnackbarVisuals("Добавена в „Искам да прочета“", LottieSpec.OPEN_BOOK), {}, still)
+            AnimatedSnackbar(AnimatedSnackbarVisuals("Заявката е изпратена. Библиотеката ще отдели книгата за теб.", LottieSpec.HOLD_PLACED), {}, still)
+            AnimatedSnackbar(AnimatedSnackbarVisuals("Удължено до 05.01.2027.", LottieSpec.RENEW_CLOCK), {}, still)
+            AnimatedSnackbar(AnimatedSnackbarVisuals("Добавена в „Искам да прочета“", LivingBookSuccess), {}, still)
             AnimatedSnackbar(AnimatedSnackbarVisuals("Ще ти напомним на 19 декември 2026 г., 17:00.", LottieSpec.CALENDAR_EVENT), {}, still)
             AnimatedSnackbar(AnimatedSnackbarVisuals("Ще получиш известие, когато книгата е на рафта.", LottieSpec.NOTIFICATION_BELL), {}, still)
         }

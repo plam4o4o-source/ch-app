@@ -194,10 +194,10 @@ class LottieTest {
                 ChitalishteTheme(mode = ThemeMode.LIGHT) {
                     Row {
                         Box(Modifier.testTag("live").background(Color.White)) {
-                            AppLottie(LottieSpec.SUCCESS_CHECK, Modifier.size(96.dp), onComplete = { completed++ })
+                            AppLottie(LottieSpec.RENEW_CLOCK, Modifier.size(96.dp), onComplete = { completed++ })
                         }
                         Box(Modifier.testTag("rest").background(Color.White)) {
-                            AppLottie(LottieSpec.SUCCESS_CHECK, Modifier.size(96.dp), stillProgress = 1f)
+                            AppLottie(LottieSpec.RENEW_CLOCK, Modifier.size(96.dp), stillProgress = 1f)
                         }
                     }
                 }
@@ -391,7 +391,7 @@ class LottieTest {
             ChitalishteTheme(mode = ThemeMode.LIGHT) {
                 Row {
                     AppLottie(LottieSpec.FOLK_MUSIC, Modifier.size(96.dp), stillProgress = 1f)
-                    AppLottie(LottieSpec.OPEN_BOOK, Modifier.size(96.dp), stillProgress = 1f, contentDescription = "Отворена книга")
+                    AppLottie(LottieSpec.BOOKWORM, Modifier.size(96.dp), stillProgress = 1f, contentDescription = "Отворена книга")
                 }
             }
         }

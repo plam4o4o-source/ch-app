@@ -160,10 +160,8 @@
     <string name="catalog_no_results_hint">Опитай с друга дума, провери правописа или премахни филтрите.</string>
     <string name="catalog_pane_hint">Избери книга вляво — тя ще се отвори тук.</string>
     <string name="catalog_searching">Търсим…</string>
-    <string name="catalog_sort">Подреждане</string>
     <string name="catalog_sort_cd">Подреждане: %1$s</string>
     <string name="catalog_title">Каталог</string>
-    <string name="catalog_view_list">Списък</string>
     <string name="catalog_view_shelf">Полица</string>
     <string name="channel_digest">Седмичен преглед</string>
     <string name="channel_digest_desc">Тих преглед веднъж седмично: събития, нови книги и новини</string>
@@ -232,7 +230,6 @@
     <string name="diary_note_label">Бележка (по желание)</string>
     <string name="diary_private">Оценките и бележките са само на телефона.</string>
     <string name="diary_question">Хареса ли ти?</string>
-    <string name="diary_rate_cd">Оцени с %1$d от 5</string>
     <string name="diary_rating_cd">Оценка на книгата</string>
     <string name="diary_rating_none">Без оценка</string>
     <string name="diary_rating_state">%1$d от 5</string>
@@ -659,7 +656,6 @@
     <string name="member_dues_open">Отвори членския внос</string>
     <string name="member_dues_overdue_years">Неплатени минали години: %1$s</string>
     <string name="member_dues_paid_for">Вносът за %1$d е платен</string>
-    <string name="member_dues_paid_on">платен на %1$s</string>
     <string name="member_dues_reason">Основание за плащане</string>
     <string name="member_dues_status_overdue">Просрочен</string>
     <string name="member_dues_status_paid">Платен</string>
@@ -697,7 +693,6 @@
     <string name="member_qr_offline">Свържете се с интернет за нов код.</string>
     <string name="member_qr_refresh_note">Кодът се подновява сам на няколко минути.</string>
     <string name="member_session_ended">Входът в членската карта е прекратен. Влез отново с номера и ПИН-а си.</string>
-    <string name="member_since">член от %1$s</string>
     <string name="member_since_first_year">първа година</string>
     <string name="member_since_year">Член от %1$d г.</string>
     <string name="member_stamp_cd_due">%1$d: още не е платено, срокът е до %2$s</string>
@@ -711,8 +706,6 @@
     <string name="member_stamp_unpaid">Неплатено</string>
     <string name="member_status_active">Активно членство</string>
     <string name="member_status_inactive">Неактивно членство</string>
-    <string name="member_tile_desc_in">QR код и членски внос</string>
-    <string name="member_tile_desc_out">Вход с членски номер и ПИН</string>
     <string name="members_corner_all_messages">Всички съобщения</string>
     <string name="members_corner_events">Предстоящи събития</string>
     <string name="members_corner_messages">Съобщения за членове</string>
@@ -757,12 +750,8 @@
     <string name="my35_guest_benefit_remind">Напомняне, преди да изтече срокът</string>
     <string name="my35_guest_benefit_year">Прочетените книги и твоята читателска година</string>
     <string name="my35_guest_title">Твоята читателска карта — в телефона</string>
-    <string name="my35_membership_centre_in">Читалището · QR код и членски внос</string>
-    <string name="my35_membership_centre_out">Читалището · вход с членски номер и ПИН</string>
-    <string name="my35_membership_library">Библиотеката · статус и валидност</string>
     <string name="my35_renew_cd">Удължи срока на „%1$s“</string>
     <string name="my35_renew_short">Удължи</string>
-    <string name="my35_section_membership">Членство</string>
     <string name="my35_today_all_good">Всичко е наред</string>
     <string name="my35_today_due_soon">Срокът наближава</string>
     <string name="my35_today_label">Днес</string>
@@ -770,29 +759,19 @@
     <string name="my35_today_overdue_oldest">Най-отдавна: „%1$s“</string>
     <string name="my35_year_share">Сподели годината</string>
     <string name="my_books">Моите книги</string>
-    <string name="my_books_desc">Заети книги и срокове за връщане</string>
-    <string name="my_books_guest_desc">Срокове и удължаване · след вход</string>
-    <string name="my_books_next_due">Следващ срок: %1$s</string>
     <string name="my_card">Читателска карта</string>
-    <string name="my_card_add_desc">Добави номера от своята карта</string>
-    <string name="my_card_desc">Покажи картата на гишето</string>
-    <string name="my_card_self_desc">Въведена от теб карта</string>
     <string name="my_history_desc">Историята на четенето и подобни книги</string>
     <string name="my_membership">Членство в библиотеката</string>
     <string name="my_membership_desc">Статус и валидност</string>
-    <string name="my_membership_guest_desc">Статус и валидност · след вход</string>
     <string name="my_notifications">Известия</string>
     <string name="my_notifications_desc">Кои да получаваш: срокове, събития, новини</string>
     <string name="my_profile">Моят профил</string>
     <string name="my_profile_desc">Читателски данни</string>
-    <string name="my_section_centre">Читалището</string>
-    <string name="my_section_library">Библиотека</string>
     <string name="my_shelf_all_cd">Всички заети книги</string>
     <string name="my_shelf_due_today">срокът е днес</string>
     <string name="my_shelf_open_loans">Отвори „Моите книги“</string>
     <string name="my_shelf_overdue">просрочена</string>
     <string name="my_shelf_title">Сега чета</string>
-    <string name="my_want_desc">Книги, които искаш да вземеш</string>
     <string name="my_year_ago_borrowed">Взе я на %1$s</string>
     <string name="my_year_ago_open_history">Отвори „Прочетени книги“</string>
     <string name="my_year_ago_title">Преди година четеше…</string>
@@ -1156,7 +1135,6 @@
     <string name="qa_card">Читателска карта</string>
     <string name="qa_contacts">Контакти</string>
     <string name="qa_member_card">Членска карта</string>
-    <string name="qa_scan">Сканирай</string>
     <string name="quiz_band_done">Шевицата е цяла!</string>
     <string name="quiz_band_title">Избродирай отговорите</string>
     <string name="quiz_best">Най-дълга серия: %1$d</string>
@@ -1203,8 +1181,6 @@
     <string name="reading_sections_cd">Книги по раздели: %1$s</string>
     <string name="reading_sections_label">По раздели</string>
     <string name="reading_sections_other">Други</string>
-    <string name="reading_streak">най-дълга поредица</string>
-    <string name="reading_this_year">тази година</string>
     <string name="reading_title">Моето четене</string>
     <string name="reading_total">общо</string>
     <string name="reading_week_streak_note">Всяка седмица — поне една върната книга</string>
@@ -1497,8 +1473,6 @@
     <string name="verify_scanner_unavailable">Скенерът идва с Google Play услугите — тук те липсват или скенерът още се изтегля. Опитайте отново след малко.</string>
     <string name="verify_session_ended">Достъпът за проверка е спрян. Поискайте нов код от администратора.</string>
     <string name="verify_signed_in_as">Проверяващ: %1$s</string>
-    <string name="verify_tile_desc_in">Сканиране на QR кода на член</string>
-    <string name="verify_tile_desc_out">За служители — вход с код</string>
     <string name="verify_title">Проверка на членска карта</string>
     <string name="verify_valid">Валидна карта</string>
     <string name="wait_about">около %1$s</string>
@@ -1861,10 +1835,6 @@
     <plurals name="reading_stat_months">
         <item quantity="one">месец поред — рекорд</item>
         <item quantity="other">месеца поред — рекорд</item>
-    </plurals>
-    <plurals name="reading_streak_months">
-        <item quantity="one">%1$d месец</item>
-        <item quantity="other">%1$d месеца</item>
     </plurals>
     <plurals name="reading_week_streak">
         <item quantity="one">%1$d седмица поред</item>

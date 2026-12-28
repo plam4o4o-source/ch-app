@@ -239,33 +239,6 @@ def halo(c, cx, cy, w, h):
 # Анимациите
 # =====================================================================================
 
-def success_check():
-    """Успех: венец от ромбчета и кръстати бодове (като бродирания медальон) се избродира
-    около златен кръг, а в средата се изтегля отметка. 1,0 s."""
-    c = Comp("success_check", 120, 120, 60)
-    cx = cy = 60
-    c.layer("accent", [group("disc", [ellipse(cx, cy, 68), fill("accent", 20)],
-                             tr(p=(cx, cy), a=(cx, cy),
-                                s=anim((0, [0, 0], "out"), (14, [108, 108]), (22, [100, 100], "soft"),
-                                       (46, [100, 100], "soft"), (53, [104, 104], "soft"), (60, [100, 100]))))])
-    ring = 49
-    stitches, rhombs = [], []
-    for i in range(8):
-        a = i * math.pi / 4 - math.pi / 2
-        px, py = cx + ring * math.cos(a), cy + ring * math.sin(a)
-        t0 = 4 + i * 3
-        if i % 2 == 0:
-            rhombs.append(group("r%d" % i, [rhomb(px, py, 7, 5.5), fill("ink")], pop(t0, (px, py))))
-        else:
-            stitches.append(group("x%d" % i, cross(px, py, 4.5) + [stroke("accent", 3.2)], pop(t0, (px, py))))
-    c.layer("accent", stitches)
-    c.layer("ink", rhombs)
-    check = [path([(40, 61), (54, 75), (81, 46)]),
-             trim(anim((18, 0, "out"), (38, 100))), stroke("ink", 8)]
-    c.layer("ink", [group("check", check)])
-    return c
-
-
 def notification_bell():
     """Звънче с бродирани ромбчета: удря два-три пъти и замира; звукът — две дъги. 0,9 s."""
     c = Comp("notification_bell", 96, 96, 54)
@@ -312,36 +285,6 @@ def calendar_event():
     c.layer("ink", mark, parent=rig)
     c.layer("accent", [group("frame", [rhomb(48, 66, 12.5, 12.5), stroke("accent", 3)], pop(37, (48, 66), dur=15, peak=116))],
             parent=rig)
-    return c
-
-
-def open_book():
-    """„Искам да прочета“: книгата се разтваря от гръбчето, редовете се изписват и пада
-    лентичката-разделител. Кратко и тихо. 0,9 s."""
-    c = Comp("open_book", 96, 96, 54)
-    rig = c.rig(Comp.ks(p=(48, 54), a=(48, 54), s=anim((0, [90, 90], "out"), (20, [100, 100]))))
-    cover = path([(10, 30), (10, 75), (26, 73, 40, 75, 48, 81), (56, 75, 70, 73, 86, 75), (86, 30)])
-    c.layer("accent", [group("cover", [cover, stroke("accent", 4.5, 75)])], parent=rig)
-    # Лентичката виси под гръбчето — в слоя под страниците.
-    ribbon = path([(44, 76), (44, 91), (48, 87), (52, 91), (52, 76), (44, 76)], closed=True)
-    c.layer("ink", [group("ribbon", [ribbon, fill("ink")],
-                          tr(p=(48, 76), a=(48, 76), s=anim((30, [100, 0], "out"), (42, [100, 112]), (48, [100, 100]))))],
-            parent=rig)
-    left = path([(48, 30), (40, 24, 28, 22, 15, 24), (15, 70), (28, 68, 40, 70, 48, 76), (48, 30)], closed=True)
-    right = path([(48, 30), (56, 24, 68, 22, 81, 24), (81, 70), (68, 68, 56, 70, 48, 76), (48, 30)], closed=True)
-    def page(name, shape, paint, t0):
-        return group(name, [shape, paint], tr(p=(48, 50), a=(48, 50), s=anim((t0, [0, 100], "out"), (t0 + 18, [100, 100]))))
-    # Страницата: хартията и контурът в отделни слоеве (всеки слой е една цветова роля).
-    c.layer("paper", [page("left", left, fill("paper"), 0), page("right", right, fill("paper"), 2)], parent=rig)
-    c.layer("accent", [page("left", left, stroke("accent", 4.5), 0), page("right", right, stroke("accent", 4.5), 2)], parent=rig)
-    lines = []
-    rows = [((22, 35), (40, 38)), ((22, 45), (40, 48)), ((22, 55), (36, 57.5)),
-            ((56, 38), (74, 35)), ((56, 48), (74, 45)), ((60, 57.5), (74, 55))]
-    for i, (a, b) in enumerate(rows):
-        t0 = 14 + (i % 3) * 4 + (i // 3) * 2
-        lines.append(group("l%d" % i, [path([a, b]), trim(anim((t0, 0, "out"), (t0 + 10, 100))), stroke("muted", 3)]))
-    c.layer("muted", lines, parent=rig)
-    c.layer("ink", [group("stitch", [rhomb(48, 18, 5, 4), fill("ink")], pop(38, (48, 18), dur=12))], parent=rig)
     return c
 
 
@@ -2606,10 +2549,8 @@ def reading_tree():
     return c
 
 ANIMATIONS = [
-    ("feedback", success_check),
     ("notify", notification_bell),
     ("events", calendar_event),
-    ("books", open_book),
     ("states", empty_search),
     ("states", empty_gallery),
     ("states", error_state),
