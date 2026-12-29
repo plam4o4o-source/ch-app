@@ -6,7 +6,7 @@
 # Renewals are the demo services' own; no join form, no real account. The device clock is moved as root (date + TIME_SET)
 # for the „next day“ step; the network is switched off with svc (wifi + data) for the sign-out step.
 # Uses the functions of w42c.sh / w44c.sh / w40c.sh / w38c.sh … (prep42, both44, member42, su_*, catpos42, nset, idle5 …).
-W45C_PARTS=" g5u_26 g5u_36x g5m_26 g5m_36x g5p_28 g5p_36x g5f_28 g5f_36x "
+W45C_PARTS=" g5u_26 g5u_36x g5m_26 g5m_36x g5p_28 g5p_36x g5f_28 g5f_36x g5s_26 g5s_36x "
 W20_PARTS="$W20_PARTS $W45C_PARTS"
 W45P=$H_/w45p.py
 
@@ -21,7 +21,9 @@ w33_signin() {  # $1 — label, $2 — rec | no
     # signed in as a member only: the reader card is added through the hint „Четеш и в библиотеката?“ (as member42 for the member)
     top38 >/dev/null 2>&1; dump; p1=$(xy text '=Профил'); [ -n "$p1" ] && { a input tap $p1; sleep 2.5; }
     if bring_any 'Четеш и в библиотеката' 25; then b=$(xy text '=Добави карта'); if [ -n "$b" ]; then a input tap $b; else a input tap $P_FOUND; fi
-      log "LOGIN $1: through the hint „Четеш и в библиотеката?“ (member-only state)"
+      sleep 3; dump; log "LOGIN $1: through the hint „Четеш и в библиотеката?“ (member-only state): [$(texts 8 | cut -c1-200)]"
+      # run 4: „Добави карта“ opens the digital card form (number + name, „Запази“) — its „Вход с читателски данни“ leads to the sign-in
+      b=$(xy text '=Вход с читателски данни'); [ -n "$b" ] && { a input tap $b; sleep 3; log "LOGIN $1: → „Вход с читателски данни“"; }
     else log "LOGIN $1: no 'Вход' and no reader hint on Моето: $(texts 14 | cut -c1-300)"; return 1; fi
   fi
   sleep 3
@@ -299,10 +301,25 @@ part_g5f() {
   log "CHECK g5f crashes: $(since_fatal w30c)"
   w30_end
 }
+part_g5s() {  # point 2 alone on 1.2.65 (run 6): reader + member in, the reader signs out offline, killed; start; sign in again
+  local s
+  p42_common || { w30_end; return; }
+  both44 new
+  sec "S1. Sign-out with the network off, the app killed right after the tap; start again: signed out; sign in again: „Моето“ on „Днес“"
+  if signout45 offline s1; then
+    neton45; launch >/dev/null; sleep 8; dismiss >/dev/null
+    s=$(myhub45); log "CHECK 2 after the offline sign-out + kill + start: $s → $(echo "$s" | grep -q 'reader signed-out' && echo 'PASS (signed out)' || echo 'FAIL (still signed in)')"; gshot s1-after-signout
+    if w33_signin again no; then log "CHECK 2 sign in again: tabs right after [$LOGTAB45] → $(echo "$LOGTAB45" | grep -q 'Днес selected' && echo 'PASS („Днес“)' || echo 'FAIL (not on „Днес“)')"
+    else log "CHECK 2 sign in again: HARNESS — the sign-in did not complete"; fi
+    log "CHECK 2 after a cold start: $(myhub45)"; gshot s1-hub-after-sign-in
+  else neton45; log "CHECK 2: NOT RUN — the sign-out could not be started"; fi
+  log "CHECK g5s crashes: $(since_fatal w30c)"
+  w30_end
+}
 part_w45c_all() {
   case "$W45C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null); CFG=g45-$PART; DENS=420  # run 1: cap() (bell_set) needs CFG under set -u
-  case $PART in g5u*) part_g5u;; g5m*) part_g5m;; g5p*) part_g5p;; g5f*) part_g5f;; esac
+  case $PART in g5u*) part_g5u;; g5m*) part_g5m;; g5p*) part_g5p;; g5f*) part_g5f;; g5s*) part_g5s;; esac
   grep -E '^CHECK|^FIRST45|^CATBOOK|^FLASH45|^FIRST|^COLD|^MEMGC|^WIDGET45|^CPU45|^IDLE5|^LOGIN45|^SIGNOUT45|^BELL45|^U[0-9]|^M[0-9]|^WHATS-NEW|^HARNESS|^SAFETY|^SIGNED-IN' $SUM | cut -c1-900 > $OUT/g45-summary.txt
   return 0
 }
