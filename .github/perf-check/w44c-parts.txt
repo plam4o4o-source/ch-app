@@ -1,2 +1,2 @@
-# v165 run 6: point 2 alone (the reader sign-in again through „Вход с читателски данни“)
-g5s_26 g5s_36x
+# v165 run 7: full-size owner screenshots of 1.2.65
+g5o_36x

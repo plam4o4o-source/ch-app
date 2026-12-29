@@ -6,7 +6,7 @@
 # Renewals are the demo services' own; no join form, no real account. The device clock is moved as root (date + TIME_SET)
 # for the „next day“ step; the network is switched off with svc (wifi + data) for the sign-out step.
 # Uses the functions of w42c.sh / w44c.sh / w40c.sh / w38c.sh … (prep42, both44, member42, su_*, catpos42, nset, idle5 …).
-W45C_PARTS=" g5u_26 g5u_36x g5m_26 g5m_36x g5p_28 g5p_36x g5f_28 g5f_36x g5s_26 g5s_36x "
+W45C_PARTS=" g5u_26 g5u_36x g5m_26 g5m_36x g5p_28 g5p_36x g5f_28 g5f_36x g5s_26 g5s_36x g5o_36x "
 W20_PARTS="$W20_PARTS $W45C_PARTS"
 W45P=$H_/w45p.py
 
@@ -316,10 +316,31 @@ part_g5s() {  # point 2 alone on 1.2.65 (run 6): reader + member in, the reader 
   log "CHECK g5s crashes: $(since_fatal w30c)"
   w30_end
 }
+oshot45() { shot owner/v165/$1 >/dev/null; dump; log "OWNER v165/$1: [$(texts 8 | cut -c1-200)]"; }
+part_g5o() {  # full-size screenshots of 1.2.65 for the owner (run 7)
+  local p
+  p42_common || { w30_end; return; }
+  both44 new
+  sec "O1. „Моето“: Днес, Четене, Профил"
+  if su_tabs; then oshot45 01-moeto-dnes; a input tap $T_READ; sleep 3; oshot45 02-moeto-chetene; a input tap $T_PROF; sleep 3; oshot45 03-moeto-profil; a input tap $T_TODAY; sleep 2; fi
+  sec "O2. „Моите книги“ after a demo renewal"
+  if loansx; then
+    if bring_any '=Удължи срока' 12; then a input tap $P_FOUND; sleep 1.2; dump; p=$(xy text '=Удължи' --last); has 'Удължаване на|За всяка книга' && [ -n "$p" ] && { a input tap $p; sleep 1; }; sleep 6; fi
+    top38 >/dev/null 2>&1; oshot45 04-moite-knigi-renewed
+  fi
+  sec "O3. The catalogue on the next app day: the large book"
+  nset $(tomorrow45); a am force-stop $PKG; sleep 1; launch >/dev/null; sleep 6; dismiss >/dev/null
+  ready >/dev/null; tab catalog >/dev/null; waitfor "$RX_RESULTS" 120 >/dev/null; sleep 2; oshot45 05-catalog-daily-book
+  a settings put global auto_time 1; sleep 3
+  sec "O4. The year story, first slide"
+  if openyear44; then sleep 3; oshot45 06-year-first-slide; back 2; fi
+  log "CHECK g5o crashes: $(since_fatal w30c)"
+  w30_end
+}
 part_w45c_all() {
   case "$W45C_PARTS" in *" $PART "*) ;; *) return 1;; esac
   CAND=$(cut -d' ' -f1 apk-rel-ref.txt 2>/dev/null); CFG=g45-$PART; DENS=420  # run 1: cap() (bell_set) needs CFG under set -u
-  case $PART in g5u*) part_g5u;; g5m*) part_g5m;; g5p*) part_g5p;; g5f*) part_g5f;; g5s*) part_g5s;; esac
+  case $PART in g5u*) part_g5u;; g5m*) part_g5m;; g5p*) part_g5p;; g5f*) part_g5f;; g5s*) part_g5s;; g5o*) part_g5o;; esac
   grep -E '^CHECK|^FIRST45|^CATBOOK|^FLASH45|^FIRST|^COLD|^MEMGC|^WIDGET45|^CPU45|^IDLE5|^LOGIN45|^SIGNOUT45|^BELL45|^U[0-9]|^M[0-9]|^WHATS-NEW|^HARNESS|^SAFETY|^SIGNED-IN' $SUM | cut -c1-900 > $OUT/g45-summary.txt
   return 0
 }
