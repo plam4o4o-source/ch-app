@@ -1,0 +1,17 @@
+APP W/E lines (pids ['6769', '6868', '6927', '7214', '7308', '7355', '7513', '7607', '7656', '7806', '7906', '7953', '8093', '8193', '8246', '8385', '8474', '8522', '8668', '8759', '8809', '8951', '9042', '9088', '9232', '9318', '9368', '9502', '9597', '9646', '9716']): 140 in 16 groups
+      35  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      31  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      31  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      31  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#fa#c-#-#f#-a#-daf#b#, generation=#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object gk.a()(r#-map-id-#b#de#d
+       1  W/yavorec.app.de: Long wait of #.#ms for Thread[#,tid=#,Suspended,Thread*=#,peer=#,"DefaultDispatcher-worker-#"] suspension!
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#ee#d#-#c#-#f-b#d#-fcb#c#c#d#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bebdbb-bf#-#b#c-#d-ed#ab#b#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#f#-dbb#-#-a#e#-c#acaf#a#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#cdd#f#-#-#bcc-a#-#d#ebc#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#-fb#d-#e#-#c#-#c#b, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=bf#-#-#-#-#ddd#e#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#b#-#f#-#be#-bb#-#c#cd#bb, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-d#e-#-#e#-#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#d#-#b#-#e#c-#a-eef#e#ea#, generation=#)

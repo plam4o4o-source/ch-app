@@ -1,0 +1,92 @@
+part g5f_36x; APK: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+base APK:  size  bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+## F0. 3 minutes of quiet after the boot (the system settles), then the builds alternate: base, new, base, new …
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 1 base: TotalTime 4821 ms, fully drawn +4s821ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 1 new: TotalTime 3471 ms, fully drawn +3s471ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 2 base: TotalTime 3721 ms, fully drawn +3s721ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 2 new: TotalTime 4276 ms, fully drawn +4s276ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 3 base: TotalTime 3874 ms, fully drawn +3s874ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 3 new: TotalTime 3698 ms, fully drawn +3s698ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 4 base: TotalTime 3924 ms, fully drawn +3s924ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 4 new: TotalTime 4370 ms, fully drawn +4s370ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 5 base: TotalTime 3606 ms, fully drawn +3s606ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 5 new: TotalTime 3790 ms, fully drawn +3s790ms
+CHECK 6 first start (alternating, 5 each): 1.2.65 [ 3471 4276 3698 4370 3790 ] median 3790 ms; 1.2.64 [ 4821 3721 3874 3924 3606 ] median 3874 ms; fully drawn 1.2.65 [ +3s471ms +4s276ms +3s698ms +4s370ms +3s790ms ], 1.2.64 [ +4s821ms +3s721ms +3s874ms +3s924ms +3s606ms ]
+CHECK 6 third start (no data change, not compiled): 1.2.65 [ 4685 4785 4858 4578 4386 ] median 4685 ms; 1.2.64 [ 5017 4092 3697 4162 4221 ] median 4162 ms
+CHECK g5f crashes: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5f_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5f_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 0 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+WARN: settings item =Диагностика|=Diagnostics not found
+APP W/E lines (pids ['5422', '5520', '5596', '5807', '5880', '5935', '6124', '6222', '6278', '6451', '6527', '6579', '6765', '6836', '6892', '7066', '7139', '7190', '7378', '7447', '7503', '7674', '7742', '7793', '7958', '8027', '8082', '8269', '8342', '8398', '8476']): 316 in 29 groups
+      31  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      31  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      31  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      31  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      31  W/HWUI: Unknown dataspace #
+      31  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      31  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      20  W/Codec2Client: query -- param skipped: index = #.
+      18  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      16  W/HWUI: Image decoding logging dropped!
+      13  W/ColorUtils: expected specified color aspects (#:#:#:#)
+       5  E/MediaCodec: Media Quality Service not found.
+       5  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       5  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object tx#.getValue()(r#-map-id
+       2  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#ee-#dc-#e#-bb#e-#b#f#edec, generation=#)
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void gl#.run()(r#-map-id-#b#de#d#c#efe#ee
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ll#.run()(r#-map-id-bfb#d#bc#f#ba#aa
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#c#aae#-b#d#-#bed-#c#-fa#b#e#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-#c#-#bf#-#c#-dd#c#ec#d, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-d#b-#-#-f#bd#c#c#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cc#ec#-eb#-#f#-#e-ac#d#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#fbbe-#c#f-#c#-b#-f#da#f#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#cf-e#-#d-a#b-#cd#bd#f#, generation=#)
+       1  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-c#ca-#f#d-#b#d-#ca#a#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ks#@#db#a
+       1  W/yavorec.app.dev: Missing inline cache for java.lang.Object ya#.t(java.lang.Object)
+contact sheets: 1 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5422', '5520', '5596', '5807', '5880', '5935', '6124', '6222', '6278', '6451', '6527', '6579', '6765', '6836', '6892', '7066', '7139', '7190', '7378', '7447', '7503', '7674', '7742', '7793', '7958', '8027', '8082', '8269', '8342', '8398', '8476']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 114
+   skipped-frames events=114 max=186 total=5385
+== Davey: 238
+   davey events=238 max=3726ms median=1018ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

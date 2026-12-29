@@ -10,10 +10,12 @@ Summary lines per part: <part>/g45-summary.txt.
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 52404012094 @ 505d1ae). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 52409625744 @ d24d4e3). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
+| g5f_28 | COMPLETE; part=g5f_28 target=google_apis api=28 gpu=swangle_indirect emulator-step=success |
+| g5f_36x | COMPLETE; part=g5f_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | g5m_26 | COMPLETE; part=g5m_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
 | g5m_36x | COMPLETE; part=g5m_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | g5p_28 | COMPLETE; part=g5p_28 target=google_apis api=28 gpu=swangle_indirect emulator-step=success |
@@ -32,6 +34,197 @@ helper.apk 25115 bytes
 
 ### APK size, 1.2.61 against 1.2.58 (same build setup)
 
+
+## g5f_28
+
+```
+part g5f_28; APK: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+base APK:  size  bytes
+host: 4 cpu, 15983 MB RAM
+android 9 sdk 28; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+installed: 
+app locale: 
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 28
+simpleperf: simpleperf I command.cpp:131] Simpleperf version 1.74f2a594236e
+DEVICE: Android SDK built for x86_64 API 28; cpus ; MemTotal 1530900 kB;  EGL
+## F0. 3 minutes of quiet after the boot (the system settles), then the builds alternate: base, new, base, new …
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 1 base: TotalTime 1083 ms, fully drawn +1s83ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 1 new: TotalTime 899 ms, fully drawn +899ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 2 base: TotalTime 1007 ms, fully drawn +1s7ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 2 new: TotalTime 1039 ms, fully drawn +1s39ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 3 base: TotalTime 973 ms, fully drawn +973ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 3 new: TotalTime 869 ms, fully drawn +869ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 4 base: TotalTime 852 ms, fully drawn +852ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 4 new: TotalTime 810 ms, fully drawn +810ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 5 base: TotalTime 800 ms, fully drawn +800ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-2274x1080-v28
+FIRST45 round 5 new: TotalTime 909 ms, fully drawn +909ms
+CHECK 6 first start (alternating, 5 each): 1.2.65 [ 899 1039 869 810 909 ] median 899 ms; 1.2.64 [ 1083 1007 973 852 800 ] median 973 ms; fully drawn 1.2.65 [ +899ms +1s39ms +869ms +810ms +909ms ], 1.2.64 [ +1s83ms +1s7ms +973ms +852ms +800ms ]
+CHECK 6 third start (no data change, not compiled): 1.2.65 [ 849 897 806 990 863 ] median 863 ms; 1.2.64 [ 907 742 994 977 864 ] median 907 ms
+CHECK g5f crashes: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5f_28 (API 28, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5f_28 app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 0 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: чака | Студен старт · 4 | Първи кадър: медиана 810 мс, последен 903 мс | Пълно показване: медиана 810 мс, последно 903 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: чака" text="Студен старт · 4" text="Първи кадър: медиана 810 мс, последен 903 мс" text="Пълно показване: медиана 810 мс, последно 903 мс" text="Няма записани грешки." content-desc="Назад"
+APP W/E lines (pids ['6769', '6868', '6927', '7214', '7308', '7355', '7513', '7607', '7656', '7806', '7906', '7953', '8093', '8193', '8246', '8385', '8474', '8522', '8668', '8759', '8809', '8951', '9042', '9088', '9232', '9318', '9368', '9502', '9597', '9646', '9716']): 140 in 16 groups
+      35  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      31  W/yavorec.app.de: Unexpected CPU variant for X# using defaults: x#_#
+      31  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      31  E/eglCodecCommon: GoldfishAddressSpaceHostMemoryAllocator: ioctl_ping failed for device_type=#, ret=-#
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#fa#c-#-#f#-a#-daf#b#, generation=#)
+       1  W/yavorec.app.de: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object gk.a()(r#-map-id-#b#de#d
+       1  W/yavorec.app.de: Long wait of #.#ms for Thread[#,tid=#,Suspended,Thread*=#,peer=#,"DefaultDispatcher-worker-#"] suspension!
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=b#ee#d#-#c#-#f-b#d#-fcb#c#c#d#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#bebdbb-bf#-#b#c-#d-ed#ab#b#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=c#f#-dbb#-#-a#e#-c#acaf#a#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#cdd#f#-#-#bcc-a#-#d#ebc#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#-fb#d-#e#-#c#-#c#b, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=bf#-#-#-#-#ddd#e#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=f#b#-#f#-#be#-bb#-#c#cd#bb, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-d#e-#-#e#-#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#d#d#-#b#-#e#c-#a-eef#e#ea#, generation=#)
+contact sheets: 1 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['6769', '6868', '6927', '7214', '7308', '7355', '7513', '7607', '7656', '7806', '7906', '7953', '8093', '8193', '8246', '8385', '8474', '8522', '8668', '8759', '8809', '8951', '9042', '9088', '9232', '9318', '9368', '9502', '9597', '9646', '9716']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 1
+   davey events=1 max=708ms median=708ms
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 1 block(s) {'SIGNAL': 1} → crashes.txt
+```
+
+## g5f_36x
+
+```
+part g5f_36x; APK: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+base APK:  size  bytes
+host: 4 cpu, 15982 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+## F0. 3 minutes of quiet after the boot (the system settles), then the builds alternate: base, new, base, new …
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 1 base: TotalTime 4821 ms, fully drawn +4s821ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 1 new: TotalTime 3471 ms, fully drawn +3s471ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 2 base: TotalTime 3721 ms, fully drawn +3s721ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 2 new: TotalTime 4276 ms, fully drawn +4s276ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 3 base: TotalTime 3874 ms, fully drawn +3s874ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 3 new: TotalTime 3698 ms, fully drawn +3s698ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 4 base: TotalTime 3924 ms, fully drawn +3s924ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 4 new: TotalTime 4370 ms, fully drawn +4s370ms
+INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 5 base: TotalTime 3606 ms, fully drawn +3s606ms
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+FIRST45 round 5 new: TotalTime 3790 ms, fully drawn +3s790ms
+CHECK 6 first start (alternating, 5 each): 1.2.65 [ 3471 4276 3698 4370 3790 ] median 3790 ms; 1.2.64 [ 4821 3721 3874 3924 3606 ] median 3874 ms; fully drawn 1.2.65 [ +3s471ms +4s276ms +3s698ms +4s370ms +3s790ms ], 1.2.64 [ +4s821ms +3s721ms +3s874ms +3s924ms +3s606ms ]
+CHECK 6 third start (no data change, not compiled): 1.2.65 [ 4685 4785 4858 4578 4386 ] median 4685 ms; 1.2.64 [ 5017 4092 3697 4162 4221 ] median 4162 ms
+CHECK g5f crashes: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5f_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5f_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 0 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+WARN: settings item =Диагностика|=Diagnostics not found
+APP W/E lines (pids ['5422', '5520', '5596', '5807', '5880', '5935', '6124', '6222', '6278', '6451', '6527', '6579', '6765', '6836', '6892', '7066', '7139', '7190', '7378', '7447', '7503', '7674', '7742', '7793', '7958', '8027', '8082', '8269', '8342', '8398', '8476']): 316 in 29 groups
+      31  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      31  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      31  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      31  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      31  W/HWUI: Unknown dataspace #
+      31  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      31  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      20  W/Codec2Client: query -- param skipped: index = #.
+      18  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+      16  W/HWUI: Image decoding logging dropped!
+      13  W/ColorUtils: expected specified color aspects (#:#:#:#)
+       5  E/MediaCodec: Media Quality Service not found.
+       5  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+       5  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+       2  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at java.lang.Object tx#.getValue()(r#-map-id
+       2  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#ee-#dc-#e#-bb#e-#b#f#edec, generation=#)
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void gl#.run()(r#-map-id-#b#de#d#c#efe#ee
+       1  W/yavorec.app.dev: Long monitor contention with owner DefaultDispatcher-worker-# (#) at void ll#.run()(r#-map-id-bfb#d#bc#f#ba#aa
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=d#c#aae#-b#d#-#bed-#c#-fa#b#e#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-#c#-#bf#-#c#-dd#c#ec#d, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#a#-d#b-#-#-f#bd#c#c#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=cc#ec#-eb#-#f#-#e-ac#d#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#fbbe-#c#f-#c#-b#-f#da#f#, generation=#)
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#c#cf-e#-#d-a#b-#cd#bd#f#, generation=#)
+       1  W/yavorec.app.dev: Suspending all threads took: #.#ms
+       1  W/WM-Processor: Didn't find WorkSpec for id WorkGenerationalId(workSpecId=#b#-c#ca-#f#d-#b#d-#ca#a#, generation=#)
+       1  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ks#@#db#a
+       1  W/yavorec.app.dev: Missing inline cache for java.lang.Object ya#.t(java.lang.Object)
+contact sheets: 1 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5422', '5520', '5596', '5807', '5880', '5935', '6124', '6222', '6278', '6451', '6527', '6579', '6765', '6836', '6892', '7066', '7139', '7190', '7378', '7447', '7503', '7674', '7742', '7793', '7958', '8027', '8082', '8269', '8342', '8398', '8476']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 114
+   skipped-frames events=114 max=186 total=5385
+== Davey: 238
+   davey events=238 max=3726ms median=1018ms
+== NativeLink: 1
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt
+```
 
 ## g5m_26
 

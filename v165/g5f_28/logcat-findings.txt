@@ -1,0 +1,44 @@
+app pids seen: ['6769', '6868', '6927', '7214', '7308', '7355', '7513', '7607', '7656', '7806', '7906', '7953', '8093', '8193', '8246', '8385', '8474', '8522', '8668', '8759', '8809', '8951', '9042', '9088', '9232', '9318', '9368', '9502', '9597', '9646', '9716']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 0
+== Davey: 1
+   davey events=1 max=708ms median=708ms
+   12-28 23:52:08.357  7513  7541 I OpenGLRenderer: Davey! duration=708ms; Flags=1, IntendedVsync=443552202074, Vsync=444035535388, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=444042544610, AnimationStart=4440425
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-28 23:46:41.474  5457  5457 I PERFCHECK: w30c
+   12-28 23:46:45.767  5516  5516 I PERFCHECK: section: F0. 3 minutes of quiet after the boot the system settles, then the builds alternate: base, new, base, new …
+   12-28 23:50:23.368  1893  2051 I ActivityManager: Killing 6769:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:50:32.718  1893  2054 I ActivityManager: Killing 6868:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:50:41.899  1893  1905 I ActivityManager: Killing 6927:org.chyavorec.app.dev/u0a88 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:51:21.991  1893  2583 I ActivityManager: Killing 7214:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:51:31.242  1893  2583 I ActivityManager: Killing 7308:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:51:40.391  1893  2659 I ActivityManager: Killing 7355:org.chyavorec.app.dev/u0a89 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:52:20.351  1893  3323 I ActivityManager: Killing 7513:org.chyavorec.app.dev/u0a90 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:52:29.560  1893  3429 I ActivityManager: Killing 7607:org.chyavorec.app.dev/u0a90 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:52:38.597  1893  3429 I ActivityManager: Killing 7656:org.chyavorec.app.dev/u0a90 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:53:18.611  1893  4110 I ActivityManager: Killing 7806:org.chyavorec.app.dev/u0a91 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:53:27.970  1893  4314 I ActivityManager: Killing 7906:org.chyavorec.app.dev/u0a91 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:53:37.132  1893  4110 I ActivityManager: Killing 7953:org.chyavorec.app.dev/u0a91 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:54:17.318  1893  2097 I ActivityManager: Killing 8093:org.chyavorec.app.dev/u0a92 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:54:26.659  1893  2097 I ActivityManager: Killing 8193:org.chyavorec.app.dev/u0a92 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:54:35.888  1893  3323 I ActivityManager: Killing 8246:org.chyavorec.app.dev/u0a92 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:55:15.608  1893  2180 I ActivityManager: Killing 8385:org.chyavorec.app.dev/u0a93 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:55:24.870  1893  3778 I ActivityManager: Killing 8474:org.chyavorec.app.dev/u0a93 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:55:34.022  1893  4508 I ActivityManager: Killing 8522:org.chyavorec.app.dev/u0a93 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:56:12.257  1893  2573 I ActivityManager: Killing 8668:org.chyavorec.app.dev/u0a94 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:56:21.410  1893  4132 I ActivityManager: Killing 8759:org.chyavorec.app.dev/u0a94 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:56:30.621  1893  2583 I ActivityManager: Killing 8809:org.chyavorec.app.dev/u0a94 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:57:09.804  1893  4688 I ActivityManager: Killing 8951:org.chyavorec.app.dev/u0a95 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:57:18.995  1893  4647 I ActivityManager: Killing 9042:org.chyavorec.app.dev/u0a95 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:57:28.336  1893  3960 I ActivityManager: Killing 9088:org.chyavorec.app.dev/u0a95 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:58:07.842  1893  2573 I ActivityManager: Killing 9232:org.chyavorec.app.dev/u0a96 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:58:16.952  1893  2182 I ActivityManager: Killing 9318:org.chyavorec.app.dev/u0a96 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:58:25.947  1893  2182 I ActivityManager: Killing 9368:org.chyavorec.app.dev/u0a96 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:59:04.687  1893  4110 I ActivityManager: Killing 9502:org.chyavorec.app.dev/u0a97 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:59:13.887  1893  3104 I ActivityManager: Killing 9597:org.chyavorec.app.dev/u0a97 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:59:23.005  1893  1904 I ActivityManager: Killing 9646:org.chyavorec.app.dev/u0a97 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:59:25.288  9696  9696 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-28 23:59:28.420  9708  9708 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

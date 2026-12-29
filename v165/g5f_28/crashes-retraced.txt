@@ -1,0 +1,2 @@
+12-28 23:52:45.197  7769  7772 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x130 in tid 7772 (Binder:7769_1), pid 7769 (cmd)
+
