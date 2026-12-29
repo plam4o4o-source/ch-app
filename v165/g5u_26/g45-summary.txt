@@ -1,0 +1,25 @@
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+HARNESS: the demo member is NOT signed in for base (wallet: none (no switch))
+SIGNED-IN base: demo reader yes, demo member yes — both confirmed
+BELL45 'Богоявление': SET
+U0 state 1.2.64: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+U0 want 1.2.64: []
+CATBOOK base-again [base]: the large book no (result line at y=596 of 2400, after 10 s; shots/w44/cat-base-again.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+U1 adb install -r: Success; now:  versionCode=2002500 minSdk=26 targetSdk=37  versionName=1.2.65-dev 
+WHATS-NEW u1-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" content-desc="Лента за търсене" text="Търси книга, новина…" content-desc=
+CHECK 1 hub after the update: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+CHECK 1 want after the update: [] → CHECK SCREENS (differs or empty)
+CHECK 1 bell after the update 'Богоявление': SET
+CHECK 1 crashes since the update: FATAL(any process)=0 of the app=0 ANR=0
+CATBOOK after-update-1 [new]: the large book yes (result line at y=1171 of 2400, after 10 s; shots/w44/cat-after-update-1.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CATBOOK after-update-2 [new]: the large book no (result line at y=596 of 2400, after 9 s; shots/w44/cat-after-update-2.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CHECK 3 after the update: first yes (expected yes), second no (expected no) → PASS
+CHECK 1 after kill + cold start: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+CATBOOK next-day-1 [new]: the large book yes (result line at y=1171 of 2400, after 10 s; shots/w44/cat-next-day-1.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CATBOOK next-day-2 [new]: the large book no (result line at y=596 of 2400, after 9 s; shots/w44/cat-next-day-2.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CHECK 3 next day: first yes (expected yes), second no (expected no) → PASS
+SIGNOUT45 u5 dialog: [text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" ]
+SIGNOUT45 u5: confirmed and killed at once (pid now: )
+CHECK 2 after the offline sign-out + kill + start: reader signed-out; card []; wallet none (no switch); tabs [Днес absent]; guest doors 0 → PASS (signed out)
+CHECK 2 sign in again: HARNESS — the sign-in did not complete
+CHECK g5u crashes since the update: FATAL(any process)=0 of the app=0 ANR=0

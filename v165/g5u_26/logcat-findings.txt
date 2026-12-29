@@ -1,0 +1,55 @@
+app pids seen: ['5724', '6873', '7087', '8041', '8431', '8616', '8734', '8903', '9226', '9382', '10776', '11438', '11692', '12701', '12780', '13073', '13557', '14108', '14190', '14369', '14446', '15572']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 19
+   skipped-frames events=19 max=47 total=685
+   12-28 23:34:37.080  5724  5724 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-28 23:36:28.507  6873  6873 I Choreographer: Skipped 43 frames!  The application may be doing too much work on its main thread.
+   12-28 23:36:52.534  7087  7087 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-28 23:38:50.259  8041  8041 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-28 23:39:41.924  8431  8431 I Choreographer: Skipped 42 frames!  The application may be doing too much work on its main thread.
+   12-28 23:40:11.057  8616  8616 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-28 23:42:07.622  9382  9382 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-28 23:47:12.514 11692 11692 I Choreographer: Skipped 39 frames!  The application may be doing too much work on its main thread.
+   12-28 23:49:15.727 12701 12701 I Choreographer: Skipped 41 frames!  The application may be doing too much work on its main thread.
+   12-28 23:49:28.657 12780 12780 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+   12-30 08:00:04.583 13073 13073 I Choreographer: Skipped 34 frames!  The application may be doing too much work on its main thread.
+   12-28 23:50:53.570 13557 13557 I Choreographer: Skipped 32 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-28 23:34:27.802  5028  5028 I PERFCHECK: w30c
+   12-28 23:34:30.485  5102  5102 I PERFCHECK: section: U0. 1.2.64 alone: install, demo reader + member, „Искам да прочета“, a bell the catalogue opened in the warm-up = the book seen on 1.2.64
+   12-28 23:34:55.333  6006  6006 I PERFCHECK: section: W. First launch and warm-up
+   12-28 23:36:26.242  1624  4094 I ActivityManager: Killing 5724:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:36:50.217  7067  7067 I PERFCHECK: section: M-g5u_26-base. Member sign-in in the DEMO build dummy 1 / 000000 answered by TestMemberDemo inside the app
+   12-28 23:36:50.234  1624  4853 I ActivityManager: Killing 6873:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:38:48.101  1624  1994 I ActivityManager: Killing 7087:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:39:39.586  1624  3089 I ActivityManager: Killing 8041:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:40:02.404  1624  2518 I ActivityManager: Killing 8431:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:40:25.639  1624  4109 I ActivityManager: Killing 8616:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:40:50.138  1624  1642 I ActivityManager: Killing 8734:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:41:41.557  1624  4109 I ActivityManager: Killing 8903:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:42:05.789  1624  4340 I ActivityManager: Killing 9226:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:45:13.680  1624  2403 I ActivityManager: Killing 9382:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:46:24.936  1624  3775 I ActivityManager: Killing 10776:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:46:26.994 11358 11358 I PERFCHECK: section: U1. adb install -r of 1.2.65 over it the same key: still signed in, card, list and bell kept, no crash
+   12-28 23:46:27.004 11361 11361 I PERFCHECK: upd45
+   12-28 23:47:10.298  1624  4304 I ActivityManager: Killing 11438:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:48:29.592 12324 12324 I PERFCHECK: section: U2. The large book after the update 1.2.64 had shown it: first opening today → shown; second → not
+   12-28 23:49:12.522 12676 12676 I PERFCHECK: section: U3. The process killed, cold start: still signed in
+   12-28 23:49:12.552  1624  4854 I ActivityManager: Killing 11692:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:49:26.808  1624  1780 I ActivityManager: Killing 12701:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:49:51.359 12943 12943 I PERFCHECK: section: U4. The next day the clock +1 day, 10:00: the book once again, then not
+   12-30 08:00:02.369  1624  2050 I ActivityManager: Killing 12780:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:50:51.275 13537 13537 I PERFCHECK: section: U5. Sign-out with the network off, the app killed right after the tap; start again: signed out; sign in again: „Моето“ on „Днес“
+   12-28 23:50:51.290  1624  3444 I ActivityManager: Killing 13073:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:51:29.038 13918 13918 I PERFCHECK: so-u5
+   12-28 23:51:29.728  1624  4340 I ActivityManager: Killing 13557:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:51:50.702  1624  4527 I ActivityManager: Killing 14108:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:52:14.946  1624  2497 I ActivityManager: Killing 14190:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:52:27.573  1624  4109 I ActivityManager: Killing 14369:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:54:24.111  1624  4856 I ActivityManager: Killing 14446:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-28 23:54:24.166 15536 15536 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-28 23:54:29.139 15564 15564 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat

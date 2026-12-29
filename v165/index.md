@@ -10,7 +10,7 @@ Summary lines per part: <part>/g45-summary.txt.
 
 ## Runs and parts
 
-debug/w30-check (runs in runs.txt, latest 52409625744 @ d24d4e3). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
+debug/w30-check (runs in runs.txt, latest 52407957640 @ 817aed0). google_apis x86_64, -gpu swangle_indirect (software GPU), pixel_6 1080x2400 at 420 dpi; part names ending in 26 — API 26, in 33 — API 33, in 36x — API 36. Screenshots are JPEG; shots/owner/ full size, shots/anim/ the picks of each recording at 1/3 size; sheets/ = one contact sheet per recording (~2 frames a second + the frames of the motion). Per part: summary.txt (the log), shots/, raw.tgz (uiautomator dumps), crashes*.txt (retraced with the mapping of the part's build).
 
 | part | status |
 |---|---|
@@ -20,8 +20,8 @@ debug/w30-check (runs in runs.txt, latest 52409625744 @ d24d4e3). google_apis x8
 | g5m_36x | COMPLETE; part=g5m_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 | g5p_28 | COMPLETE; part=g5p_28 target=google_apis api=28 gpu=swangle_indirect emulator-step=success |
 | g5p_36x | COMPLETE; part=g5p_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
-| g5u_26 | incomplete; part=g5u_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=failure |
-| g5u_36x | incomplete; part=g5u_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=failure |
+| g5u_26 | COMPLETE; part=g5u_26 target=google_apis api=26 gpu=swangle_indirect emulator-step=success |
+| g5u_36x | COMPLETE; part=g5u_36x target=google_apis api=36 gpu=swangle_indirect emulator-step=success |
 
 ```
 devRelease 1.2.64 a71e561 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002400; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE)
@@ -812,14 +812,14 @@ HELPER installed: package:org.pc.helper
 IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.googlequicksearchbox/com.google.android.voicesearch.ime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
 trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
 TRACE MODE atrace; atrace categories: gfx view am dalvik input wm res binder_driver sched; mapping app-mapping.txt; android 26
-simpleperf: simpleperf I 12-28 22:28:37  5003  5003 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
+simpleperf: simpleperf I 12-28 23:34:30  5088  5088 main.cpp:49] Simpleperf version 1, revision 2a52d9d531cc
 DEVICE: Android SDK built for x86_64 API 26; cpus ; MemTotal 2046988 kB;  EGL
 ## U0. 1.2.64 alone: install, demo reader + member, „Искам да прочета“, a bell (the catalogue opened in the warm-up = the book seen on 1.2.64)
 INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
 DEVICE locale -> bg-BG: data="LOCALE ok bg-BG"; config now: config: mcc310-mnc260-bg-rBG-ldltr-sw411dp-w411dp-h842dp-normal-long-notround-lowdr-nowidecg-port-notnight-420dpi-finger-keysexposed-nokeys-navhidden-nonav-v26
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 2415 ms
+first-install catalogue results after 2441 ms
 LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
@@ -832,10 +832,102 @@ STATE base: doors 0; library line []; hint []; wallet switch none (no switch); r
 MEMBER42 new: wallet switch library
 SIGNED-IN base: demo reader yes, demo member yes — both confirmed
   (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
-  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Аз обичам Париж」)
   (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
   (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
 WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
+CAP g45-g5u_26/u0-bell: targets=8 MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1 | front: app | texts=11 ellipsized=0 | Сряда, 6 януари 2027 г., Чес · Богоявление · Йордановден · НЧ „Васил Левски – 1922“, пл · Традиционен народен и религи · Добави в календара · Премахни напомнянето
+BELL 'Богоявление': now SET; snackbar []; leaf: content-desc="Сряда, 6 януари 2027 г., Честит Йордановден!, след 8 дни" text="Богоявление · Йордановден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен народен
+BELL45 'Богоявление': SET
+U0 state 1.2.64: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+U0 want 1.2.64: []
+CATBOOK base-again [base]: the large book no (result line at y=596 of 2400, after 10 s; shots/w44/cat-base-again.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+## U1. adb install -r of 1.2.65 over it (the same key): still signed in, card, list and bell kept, no crash
+U1 adb install -r: Success; now:  versionCode=2002500 minSdk=26 targetSdk=37  versionName=1.2.65-dev 
+WHATS-NEW u1-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" content-desc="Лента за търсене" text="Търси книга, новина…" content-desc=
+CHECK 1 hub after the update: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+CHECK 1 want after the update: [] → CHECK SCREENS (differs or empty)
+CHECK 1 bell after the update 'Богоявление': SET
+CHECK 1 crashes since the update: FATAL(any process)=0 of the app=0 ANR=0
+## U2. The large book after the update (1.2.64 had shown it): first opening today → shown; second → not
+CATBOOK after-update-1 [new]: the large book yes (result line at y=1171 of 2400, after 10 s; shots/w44/cat-after-update-1.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CATBOOK after-update-2 [new]: the large book no (result line at y=596 of 2400, after 9 s; shots/w44/cat-after-update-2.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CHECK 3 after the update: first yes (expected yes), second no (expected no) → PASS
+## U3. The process killed, cold start: still signed in
+CHECK 1 after kill + cold start: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+## U4. The next day (the clock +1 day, 10:00): the book once again, then not
+CLOCK → 123008002026.00: device Wed Dec 30 08:00:02 UTC 2026
+CATBOOK next-day-1 [new]: the large book yes (result line at y=1171 of 2400, after 10 s; shots/w44/cat-next-day-1.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CATBOOK next-day-2 [new]: the large book no (result line at y=596 of 2400, after 9 s; shots/w44/cat-next-day-2.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CHECK 3 next day: first yes (expected yes), second no (expected no) → PASS
+  clock back to network time: Mon Dec 28 23:50:51 UTC 2026
+## U5. Sign-out with the network off, the app killed right after the tap; start again: signed out; sign in again: „Моето“ on „Днес“
+SIGNOUT45 u5 dialog: [text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" ]
+  network OFF: Active default network: none
+SIGNOUT45 u5: confirmed and killed at once (pid now: )
+  network ON: Active default network: 103
+CHECK 2 after the offline sign-out + kill + start: reader signed-out; card []; wallet none (no switch); tabs [Днес absent]; guest doors 0 → PASS (signed out)
+  once more after a second cold start: reader signed-out; card []; wallet none (no switch); tabs [Днес absent]; guest doors 0
+LOGIN again: through the hint „Четеш и в библиотеката?“ (member-only state)
+LOGIN again: the sign-in button NOT found
+CHECK 2 sign in again: HARNESS — the sign-in did not complete
+CHECK g5u crashes since the update: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5u_26 (API 26, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5u_26 app FATAL blocks: 0; ANR of the app: 0
+A11Y AGG: 1 screens analysed, 0 dumps failed; totals MISSING=0 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=1
+== MISSING: 0 distinct
+== SMALL: 1 distinct
+   'Виж публикацията'  [1 screens: u0-bell]
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 5 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: няма | Първи старт след обновяването | Първи кадър 1262 мс, пълно показване 1623 мс | Студен старт · 10 | Първи кадър: медиана 1152 мс, последен 1335 мс | Пълно показване: медиана 1562 мс, последно 1760 мс | Преди това · Вер
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: няма" text="Първи старт след обновяването" text="Първи кадър 1262 мс, пълно показване 1623 мс" text="Студен старт · 10" text="Първи кадър: медиана 1152 мс, последен 1335 мс" text="Пълно п
+APP W/E lines (pids ['5724', '6873', '7087', '8041', '8431', '8616', '8734', '8903', '9226', '9382', '10776', '11438', '11692', '12701', '12780', '13073', '13557', '14108', '14190', '14369', '14446', '15572']): 388 in 79 groups
+      26  E/eglCodecCommon: glUtilsParamSize: unknow param #
+      22  W/zygote64: Unexpected CPU variant for X# using defaults: x#_#
+      22  E/ResourceType: Style contains key with bad entry: #
+      22  W/OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/BasicSecureTextField: 	at ko#.d(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       8  W/BasicSecureTextField: 	at t#.h(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       8  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       4  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       4  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       4  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       4  W/BasicSecureTextField: 	at n#.a(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at fq#.a(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at b#.invoke(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at t#.c(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at t#.invoke(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at ao#.e(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at d#.a(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at t#.e(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at t#.f(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at ya.invoke(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at j#.I(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at xl#.n(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at c#.j(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at xn#.a(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at vl#.a(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at c#.B(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at ii#.m(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/BasicSecureTextField: 	at di#.V(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+contact sheets: 6 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['5724', '6873', '7087', '8041', '8431', '8616', '8734', '8903', '9226', '9382', '10776', '11438', '11692', '12701', '12780', '13073', '13557', '14108', '14190', '14369', '14446', '15572']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 19
+   skipped-frames events=19 max=47 total=685
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
 CRASHES: 0 block(s)  → crashes.txt
 ```
 
@@ -862,7 +954,7 @@ DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
 INSTALL base alone: Success 6252838 bytes; 1 chyavorec package(s) on the device
 (dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
 ## W. First launch and warm-up
-first-install catalogue results after 4674 ms
+first-install catalogue results after 6708 ms
 LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
 LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
 READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
@@ -875,10 +967,110 @@ STATE base: doors 0; library line []; hint []; wallet switch none (no switch); r
 MEMBER42 new: wallet switch library
 SIGNED-IN base: demo reader yes, demo member yes — both confirmed
   (want42 1: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「налична  ·  2014 · книга · за възрастни」)
-  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Аз обичам Париж」)
-  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
-  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「налична  ·  2016 · книга · за възрастни」)
+  (want42 2: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
+  (want42 3: tapping the row under (W/2, 55 %): View[] > View[] > View[s] > View[c] > TextView[]「Потър, Александра」)
+  (want42 4: tapping the row under (W/2, 55 %): View[] > View[] > View[] > View[s] > View[c])
 WANT: 4 books added to „Искам да прочета“ (local list) for the carousel
-CRASHES: 1 block(s) {'ANR': 1} → crashes.txt
+CAP g45-g5u_36x/u0-bell: targets=8 MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0 | front: app | texts=10 ellipsized=0 | Сряда, 6 януари 2027 г., Чес · Богоявление · Йордановден · НЧ „Васил Левски – 1922“, пл · Традиционен народен и религи · Добави в календара · Премахни напомнянето
+BELL 'Богоявление': now SET; snackbar []; leaf: content-desc="Сряда, 6 януари 2027 г., Честит Йордановден!, след 8 дни" text="Богоявление · Йордановден" text="НЧ „Васил Левски – 1922“, пл. 9-ти септември 3, 5334 с. Яворец" text="Традиционен народен
+BELL45 'Богоявление': SET
+U0 state 1.2.64: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+U0 want 1.2.64: []
+CATBOOK base-again [base]: the large book no (result line at y=661 of 2400, after 12 s; shots/w44/cat-base-again.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+## U1. adb install -r of 1.2.65 over it (the same key): still signed in, card, list and bell kept, no crash
+U1 adb install -r: Success; now:  versionCode=2002500 minSdk=26 targetSdk=37  versionName=1.2.65-dev 
+WHATS-NEW u1-whats-new: not shown; screen: text="НЧ „Васил Левски – 1922“" text="с. Яворец" content-desc="Съобщения (1 непрочетено)" text="1" text="Добър вечер, Тихомир" content-desc="Лента за търсене" text="Търси книга, новина…" content-desc=
+CHECK 1 hub after the update: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+CHECK 1 want after the update: [] → CHECK SCREENS (differs or empty)
+CHECK 1 bell after the update 'Богоявление': SET
+CHECK 1 crashes since the update: FATAL(any process)=0 of the app=0 ANR=0
+## U2. The large book after the update (1.2.64 had shown it): first opening today → shown; second → not
+CATBOOK after-update-1 [new]: the large book yes (result line at y=1236 of 2400, after 12 s; shots/w44/cat-after-update-1.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CATBOOK after-update-2 [new]: the large book no (result line at y=661 of 2400, after 12 s; shots/w44/cat-after-update-2.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CHECK 3 after the update: first yes (expected yes), second no (expected no) → PASS
+## U3. The process killed, cold start: still signed in
+CHECK 1 after kill + cold start: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+## U4. The next day (the clock +1 day, 10:00): the book once again, then not
+CLOCK → 123008002026.00: device Wed Dec 30 08:00:02 UTC 2026
+CATBOOK next-day-1 [new]: the large book yes (result line at y=1236 of 2400, after 13 s; shots/w44/cat-next-day-1.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CATBOOK next-day-2 [new]: the large book no (result line at y=661 of 2400, after 15 s; shots/w44/cat-next-day-2.png); top [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+CHECK 3 next day: first yes (expected yes), second no (expected no) → PASS
+  clock back to network time: Mon Dec 28 23:58:12 UTC 2026
+## U5. Sign-out with the network off, the app killed right after the tap; start again: signed out; sign in again: „Моето“ on „Днес“
+SIGNOUT45 u5 dialog: [text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" ]
+  network OFF: Active default network: none
+SIGNOUT45 u5: confirmed and killed at once (pid now: )
+  network ON: Active default network: 103
+CHECK 2 after the offline sign-out + kill + start: reader signed-out; card []; wallet none (no switch); tabs [Днес absent]; guest doors 0 → PASS (signed out)
+  once more after a second cold start: reader signed-out; card []; wallet none (no switch); tabs [Днес absent]; guest doors 0
+LOGIN again: through the hint „Четеш и в библиотеката?“ (member-only state)
+LOGIN again: the sign-in button NOT found
+CHECK 2 sign in again: HARNESS — the sign-in did not complete
+CHECK g5u crashes since the update: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5u_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 2, app process deaths 0
+W30C g5u_36x app FATAL blocks: 0; ANR of the app: 0
+12-28 23:34:25.717   626  2834 E ActivityManager: ANR in com.google.android.gms.persistent
+12-28 23:34:25.717   626  2834 E ActivityManager: PID: 1349
+12-28 23:34:25.717   626  2834 E ActivityManager: Reason: Broadcast of Intent { act=android.intent.action.SIM_STATE_CHANGED flg=0x15000010 xflg=0x4 cmp=com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver (has
+--
+12-28 23:34:38.087   626  3333 E ActivityManager: ANR in com.google.android.as
+12-28 23:34:38.087   626  3333 E ActivityManager: PID: 1671
+12-28 23:34:38.087   626  3333 E ActivityManager: Reason: executing service com.google.android.as/com.google.android.apps.miphone.aiai.app.AiAiPredictionService, waited 20020ms
+A11Y AGG: 1 screens analysed, 0 dumps failed; totals MISSING=1 DOUBLE=0 SAME-LABEL=0 SMALL(<48dp)=0
+== MISSING: 1 distinct
+   View@[303,2297][777,2400]  [1 screens: u0-bell]
+== SMALL: 0 distinct
+== SAME-LABEL: 0 distinct
+== DOUBLE: 0 distinct
+contact sheets: 5 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN:  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: чака | Първи старт след обновяването | Първи кадър 3967 мс, пълно показване 4693 мс | Студен старт · 10 | Първи кадър: медиана 3506 мс, последен 2830 мс | Пълно показване: медиана 4208 мс, последно 4042 мс | Преди това · Вер
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: чака" text="Първи старт след обновяването" text="Първи кадър 3967 мс, пълно показване 4693 мс" text="Студен старт · 10" text="Първи кадър: медиана 3506 мс, последен 2830 мс" text="Пълно п
+APP W/E lines (pids ['4645', '6504', '6693', '7671', '8081', '8299', '8458', '8671', '9006', '9199', '10602', '11307', '11622', '12672', '12796', '13203', '13958', '14351', '14465', '14687', '14791', '15774']): 1766 in 133 groups
+     452  W/Codec2Client: query -- param skipped: index = #.
+     327  W/ColorUtils: expected specified color aspects (#:#:#:#)
+     136  W/HWUI: Image decoding logging dropped!
+     113  E/MediaCodec: Media Quality Service not found.
+     113  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+     113  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      22  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+      22  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+      22  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+      22  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+      22  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+      22  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+      22  W/HWUI: Unknown dataspace #
+      22  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+      13  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       7  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       6  W/BasicSecureTextField: 	at ko#.d(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       6  W/BasicSecureTextField: 	at t#.h(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       6  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       6  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=pr#@f#c#
+       4  W/BasicSecureTextField: 	at fq#.a(r#-map-id-#b#de#d#c#efe#eeb#c#fafd#a#fecd#a#f#:#)
+       4  W/WindowOnBackDispatcher: sendCancelIfRunning: isInProgress=false callback=ks#@f#c#
+       3  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       3  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       3  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+contact sheets: 6 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4645', '6504', '6693', '7671', '8081', '8299', '8458', '8671', '9006', '9199', '10602', '11307', '11622', '12672', '12796', '13203', '13958', '14351', '14465', '14687', '14791', '15774']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 76
+   skipped-frames events=76 max=194 total=4381
+== Davey: 387
+   davey events=387 max=3102ms median=810ms
+== NativeLink: 22
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 2 block(s) {'ANR': 2} → crashes.txt
 ```
 
