@@ -1,0 +1,93 @@
+part g5o_36x; APK: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+base APK:  size  bytes
+host: 4 cpu, 15700 MB RAM
+android 16 sdk 36; Physical size: 1080x2400; Physical density: 420; adb uid 0
+RELEASE APK: rel-133.apk missing — built x86_64 app.apk
+APK for this part: devRelease 1.2.65 6c050a4 (R8, baseline profile merged, x86_64 added, throwaway key, versionCode 2002500; w45-devstamp.py: member demo + the demo reader of the dev flavour, yavora demo + guard, no FLAG_SECURE) size 6631052 bytes
+installed: 
+app locale: Unknown package org.chyavorec.app for userId 0
+camera permission: 
+screen 1080x2400
+HELPER installed: package:org.pc.helper
+IME: default com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME; enabled: com.google.android.inputmethod.latin/com.android.inputmethod.latin.LatinIME com.google.android.tts/com.google.android.apps.speech.tts.googletts.settings.asr.voiceime.VoiceInputMethodService org.pc.helper/.Ime org.pc.helper/.ImeKb 
+trace analysis: trace_processor_shell: /home/runner/.local/share/perfetto/prebuilts/trace_processor_shell-2434129a3af4dc9e
+TRACE MODE perfetto; atrace categories: gfx view am dalvik input wm res binder_driver aidl sched; mapping app-mapping.txt; android 36
+simpleperf: simpleperf I command.cpp:262] Simpleperf version 1.build.13894323
+DEVICE: sdk_gphone64_x86_64 API 36; cpus 2; MemTotal 2532300 kB; emulation EGL
+INSTALL new alone: Success 6631052 bytes; 1 chyavorec package(s) on the device
+(dismissed '=Пропусни': text="Пропусни" text="Читалище Яворец" text="НЧ „Васил Левски – 1922“" )
+## W. First launch and warm-up
+first-install catalogue results after 5179 ms
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+LOGIN v1: SIGNED IN: text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И
+READER-IN asserted (attempt 1): the hub shows „Тихомир Демо Читател“
+MEMBER42 new: wallet switch library
+MEMBER new: two-card wallet (library)
+COMPILE new: Success
+STATE new: doors 0; library line []; hint []; wallet switch library; reader name yes; member name no; dues []; scan absent; old „Членство“ group gone
+SIGNED-IN new: demo reader yes, demo member yes — both confirmed
+## O1. „Моето“: Днес, Четене, Профил
+OWNER v165/01-moeto-dnes: [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Библиотека" text="Читалище"]
+OWNER v165/02-moeto-chetene: [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Библиотека" text="Читалище"]
+OWNER v165/03-moeto-profil: [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Библиотека" text="Читалище"]
+## O2. „Моите книги“ after a demo renewal
+LOANS: the quick action „Книги“ at [250 1905] (View[] > View[] > View[c] > TextView[]「Моите книги」 > Button[])
+OWNER v165/04-moite-knigi-renewed: [text="ДЕМО ДАННИ — само за разработка, не са реални" text="Последна синхронизация: току-що" text="Демо заглавие (просрочено)" text="Демо автор" text="просрочена с 3 дни" text="Взета на 19.11.2026" tex]
+## O3. The catalogue on the next app day: the large book
+CLOCK → 123008002026.00: device Wed Dec 30 08:00:02 UTC 2026
+OWNER v165/05-catalog-daily-book: [text="Търси навсякъде" content-desc="Сканирай баркод" content-desc="Подреждане: Най-подходящи" text="Най-подходящи" content-desc="Филтри" text="Филтри" text="Полица" text="764 резултата  ·  2446 екзем]
+## O4. The year story, first slide
+OWNER v165/06-year-first-slide: [content-desc="2026 — твоята година с книгите" text="Моята читателска година" text="2026" content-desc="Затвори" text="Сподели" ]
+CHECK g5o crashes: FATAL(any process)=0 of the app=0 ANR=0
+## Z0. Crashes and ANRs of the whole part; accessibility findings
+W30C g5o_36x (API 36, devRelease): FATAL(any process)=0 of the app=0 ANR=0; FATAL lines 0, ANR lines 0, app process deaths 0
+W30C g5o_36x app FATAL blocks: 0; ANR of the app: 0
+contact sheets: 2 in sheets/
+## Z. The app's local diagnostics log (Settings › Информация › Диагностика) and app W/E lines in logcat
+DIAGLOG: empty (no entries)
+DIAG SCREEN: text="Няма записани грешки."  Бързодействие | Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни. | Версия 1.2.65-dev (2002500) | Профил: компилиран | Студен старт · 8 | Първи кадър: медиана 2430 мс, последен 1823 мс | Пълно показване: медиана 2812 мс, последно 2374 мс | Няма записани грешки. | Диагностика
+DIAG SCREEN (scrolled): text="Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш." text="Сподели" text="Изчисти" text="Бързодействие" text="Времената на стартиране и плавността на екраните, измерени на този телефон — само имената на екраните, без лични данни." text="Версия 1.2.65-dev (2002500)" text="Профил: компилиран" text="Студен старт · 8" text="Първи кадър: медиана 2430 мс, последен 1823 мс" text="Пълно показване: медиана 2812 мс, последно 2374 мс" text="Няма записани грешки." content-de
+APP W/E lines (pids ['4400', '6255', '6497', '6899', '7084', '7328', '7478', '8479']): 832 in 114 groups
+     172  W/Codec2Client: query -- param skipped: index = #.
+     119  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      53  W/HWUI: Image decoding logging dropped!
+      43  E/MediaCodec: Media Quality Service not found.
+      43  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      43  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Unknown dataspace #
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       6  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       6  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/BasicSecureTextField: 	at nr#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       3  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       3  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+contact sheets: 3 in sheets/
+## COMPLETE
+## logcat findings
+app pids seen: ['4400', '6255', '6497', '6899', '7084', '7328', '7478', '8479']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 15
+   skipped-frames events=15 max=105 total=739
+== Davey: 47
+   davey events=47 max=1678ms median=801ms
+== NativeLink: 8
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+CRASHES: 0 block(s)  → crashes.txt

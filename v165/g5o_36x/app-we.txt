@@ -1,0 +1,41 @@
+APP W/E lines (pids ['4400', '6255', '6497', '6899', '7084', '7328', '7478', '8479']): 832 in 114 groups
+     172  W/Codec2Client: query -- param skipped: index = #.
+     119  W/ColorUtils: expected specified color aspects (#:#:#:#)
+      53  W/HWUI: Image decoding logging dropped!
+      43  E/MediaCodec: Media Quality Service not found.
+      43  W/CCodec: This behavior is subject to change. It is recommended that app developers double check whether the requested m
+      43  E/yavorec.app.dev: Failed to query component interface for required system resources: #
+      12  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_HIDE_ANIMATION::#@#@org.chyavorec.app.dev>
+       9  W/FrameTracker: Missed SF frame:JANK_COMPOSER, #, #, CUJ=J<IME_INSETS_SHOW_ANIMATION::#@#@org.chyavorec.app.dev>
+       8  W/yavorec.app.dev: Unexpected CPU variant for x#: x#_#.
+       8  W/yavorec.app.dev: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, 
+       8  E/yavorec.app.dev: Not starting debugger since process cannot load the jdwp agent.
+       8  E/ashmem: Pinning is deprecated since Android Q. Please use trim or other methods.
+       8  W/HWUI: Unknown dataspace #
+       8  W/HWUI: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+       8  W/HWUI: Failed to initialize #-# format, error = EGL_SUCCESS
+       8  W/yavorec.app.dev: Cleared Reference was only reachable from finalizer (only reported once)
+       7  W/BasicSecureTextField: 	at android.view.View.updateDisplayListIfDirty(View.java:#)
+       6  W/JobInfo: Requested important-while-foreground flag for job# is ignored and takes no effect
+       6  W/BasicSecureTextField: 	at rp#.d(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       6  W/BasicSecureTextField: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:#)
+       4  W/BasicSecureTextField: 	at nr#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.recreateChildDisplayList(ViewGroup.java:#)
+       4  W/BasicSecureTextField: 	at android.view.ViewGroup.dispatchGetDisplayList(ViewGroup.java:#)
+       3  W/AMessage: failed to deliver message as target handler # is gone.
+       3  W/BasicSecureTextField: Failed to fetch show password setting, using value: true
+       3  W/BasicSecureTextField: android.provider.Settings$SettingNotFoundException: show_password
+       3  W/BasicSecureTextField: 	at android.provider.Settings.parseIntSetting(Settings.java:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings.-$$Nest$smparseIntSetting(Unknown Source:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getIntForUser(Settings.java:#)
+       3  W/BasicSecureTextField: 	at android.provider.Settings$System.getInt(Settings.java:#)
+       3  W/BasicSecureTextField: 	at h#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at b#.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at a#.c(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at a#.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at hp#.e(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at d#.a(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at a#.e(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at a#.f(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at ya.invoke(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)
+       3  W/BasicSecureTextField: 	at o#.I(r#-map-id-bfb#d#bc#f#ba#aa#d#a#c#f#a#dfc#f#b#afe:#)

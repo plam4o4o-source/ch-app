@@ -1,0 +1,3 @@
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+SIGNED-IN new: demo reader yes, demo member yes — both confirmed
+CHECK g5o crashes: FATAL(any process)=0 of the app=0 ANR=0
