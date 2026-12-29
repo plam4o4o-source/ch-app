@@ -1,6 +1,5 @@
 package org.chyavorec.app.ui.screens.yavora
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,10 +21,9 @@ import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import org.chyavorec.app.R
+import org.chyavorec.app.ui.components.BrandImage
 import org.chyavorec.app.ui.theme.Brand
-
-/** Златото на знака „лист-балон“ — същото като на сайта (по-светло от [Brand.Gold]), еднакво във всички теми. */
-private val LeafGold = Color(0xFFD4B45C)
 
 /**
  * „Лист-балон“ — знакът на ЯВОРА от сайта: яворово листо като балонче за разговор, а трите ромба
@@ -38,18 +36,6 @@ internal object YavoraIcons {
     private const val LEFT = "M33 39.4 L38.6 45 L33 50.6 L27.4 45 Z"
     private const val MIDDLE = "M50 39.4 L55.6 45 L50 50.6 L44.4 45 Z"
     private const val RIGHT = "M67 39.4 L72.6 45 L67 50.6 L61.4 45 Z"
-
-    /** Цветният знак: златно листо, среден ромб — бордо. Стои върху тъмен кръг ([YavoraAvatar]). */
-    val Leaf: ImageVector by lazy {
-        build("YavoraLeaf") {
-            val gold = SolidColor(LeafGold)
-            addPath(nodes(LEAF), fill = gold, stroke = gold, strokeLineWidth = 5f, strokeLineJoin = StrokeJoin.Round)
-            addPath(nodes(STEM), stroke = gold, strokeLineWidth = 6f, strokeLineCap = StrokeCap.Round)
-            addPath(nodes(LEFT), fill = SolidColor(Brand.Ink))
-            addPath(nodes(MIDDLE), fill = SolidColor(Brand.Burgundy))
-            addPath(nodes(RIGHT), fill = SolidColor(Brand.Ink))
-        }
-    }
 
     /** Едноцветният знак — оцветява се като всяка икона (`tint`); ромбовете са изрязани в листото. */
     val Mono: ImageVector by lazy {
@@ -69,10 +55,14 @@ internal object YavoraIcons {
             .build()
 }
 
-/** Знакът върху тъмния кръг — „лицето“ на ЯВОРА в разговора. Декоративен: името е в текста. */
+/**
+ * „Лицето“ на ЯВОРА в разговора: яворово листо с шевица върху светъл кръг, еднакво във всички теми и
+ * същото като на сайта (източник: docs/yavora-icon).
+ * Декоративно: името е в текста.
+ */
 @Composable
 internal fun YavoraAvatar(size: Dp, modifier: Modifier = Modifier) {
-    Box(modifier.size(size).background(Brand.Ink, CircleShape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
-        Image(YavoraIcons.Leaf, contentDescription = null, modifier = Modifier.fillMaxSize().padding(size * 0.16f))
+    Box(modifier.size(size).background(Brand.Parchment, CircleShape).clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+        BrandImage(R.drawable.yavora_avatar, null, Modifier.fillMaxSize().padding(size * 0.08f))
     }
 }

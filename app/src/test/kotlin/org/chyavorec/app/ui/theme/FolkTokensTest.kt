@@ -72,8 +72,6 @@ class FolkTokensTest {
         "newspaper/PaperSheet.kt" to (0 to 10),
         // Въвеждането: винаги тъмен фон.
         "onboarding/OnboardingScreen.kt" to (0 to 1),
-        // Знакът на ЯВОРА: златото е същото като на сайта.
-        "yavora/YavoraIcons.kt" to (0 to 1),
     )
 
     private val dash = Regex("""dashPathEffect\(""")
