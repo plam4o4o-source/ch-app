@@ -1,0 +1,9 @@
+LOGIN45 v1: right after the sign-in — reader shown; tabs [Днес selected, Четене not selected, Профил not selected]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" content-desc="Читателска карта. И]
+SIGNED-IN new: demo reader yes, demo member yes — both confirmed
+SIGNOUT45 s1 dialog: [text="Изход от профила?" text="Сесията и всички запазени на телефона читателски данни ще бъдат изтрити." text="Изход" text="Отказ" ]
+SIGNOUT45 s1: confirmed and killed at once (pid now: )
+CHECK 2 after the offline sign-out + kill + start: reader signed-out; card []; wallet none (no switch); tabs [Днес absent]; guest doors 0 → PASS (signed out)
+LOGIN45 again: right after the sign-in — reader shown; tabs [Днес absent, Четене absent, Профил absent]; [text="ДЕМО ДАННИ — само за разработка, не са реални" text="ЧИТАТЕЛСКА КАРТА" text="НЧ „Васил Левски – 1922“" text="Тихомир Демо Читател" text="Читателски № DEMO-0001" text="Активно" ]
+CHECK 2 sign in again: tabs right after [Днес absent, Четене absent, Профил absent] → FAIL (not on „Днес“)
+CHECK 2 after a cold start: reader SIGNED-IN; card [text="ЧИТАТЕЛСКА КАРТА" ]; wallet library; tabs [Днес selected]; guest doors 0
+CHECK g5s crashes: FATAL(any process)=0 of the app=0 ANR=0

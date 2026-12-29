@@ -1,0 +1,29 @@
+app pids seen: ['5606', '6743', '6910', '7233', '7393', '7575', '7689', '7863', '8334', '8419', '9564']
+== FATAL: 0
+== ANR: 0
+== StrictMode: 0
+== Skipped: 4
+   skipped-frames events=4 max=35 total=132
+   12-29 00:22:24.956  6743  6743 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-29 00:22:46.548  6910  6910 I Choreographer: Skipped 35 frames!  The application may be doing too much work on its main thread.
+   12-29 00:23:56.819  7393  7393 I Choreographer: Skipped 33 frames!  The application may be doing too much work on its main thread.
+   12-29 00:27:55.017  9564  9564 I Choreographer: Skipped 31 frames!  The application may be doing too much work on its main thread.
+== Davey: 0
+== NativeLink: 0
+== timeline (PERFCHECK markers, process deaths/kills not caused by force-stop)
+   12-29 00:20:26.274  4834  4834 I PERFCHECK: w30c
+   12-29 00:20:54.521  5929  5929 I PERFCHECK: section: W. First launch and warm-up
+   12-29 00:22:22.971  1624  4526 I ActivityManager: Killing 5606:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:22:44.444  1624  2043 I ActivityManager: Killing 6743:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:23:32.713  1624  2433 I ActivityManager: Killing 6910:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:23:54.659  1624  1931 I ActivityManager: Killing 7233:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:24:14.846  1624  3059 I ActivityManager: Killing 7393:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:24:36.323  1624  4468 I ActivityManager: Killing 7575:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:24:57.258  7844  7844 I PERFCHECK: section: S1. Sign-out with the network off, the app killed right after the tap; start again: signed out; sign in again: „Моето“ on „Днес“
+   12-29 00:24:57.270  1624  2433 I ActivityManager: Killing 7689:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:25:30.001  8164  8164 I PERFCHECK: so-s1
+   12-29 00:25:30.691  1624  4251 I ActivityManager: Killing 7863:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:25:50.325  1624  1635 I ActivityManager: Killing 8334:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:27:53.050  1624  2043 I ActivityManager: Killing 8419:org.chyavorec.app.dev/u0a79 (adj 0): stop org.chyavorec.app.dev
+   12-29 00:28:14.316  9730  9730 I PERFCHECK: section: Z0. Crashes and ANRs of the whole part; accessibility findings
+   12-29 00:28:17.806  9742  9742 I PERFCHECK: section: Z. The apps local diagnostics log Settings › Информация › Диагностика and app W/E lines in logcat
