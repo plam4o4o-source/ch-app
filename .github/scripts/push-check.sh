@@ -5,12 +5,15 @@ API=$1; P=org.chyavorec.app; mkdir -p out
 say() { echo "$*" | tee -a out/results.txt; }
 adb root > /dev/null; sleep 3; adb wait-for-device
 adb shell setprop persist.sys.timezone Europe/Sofia
+adb shell "setprop persist.sys.locale bg-BG; stop; sleep 2; start"; sleep 15
+for _ in $(seq 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && adb shell pm path android > /dev/null 2>&1 && break; sleep 3; done; sleep 15
+stop_app() { local p; p=$(adb shell pidof $P | tr -d '\r'); [ -n "$p" ] && adb shell "kill -9 $p"; sleep 3; }
 clock() { adb shell "settings put global auto_time 0; date $1 > /dev/null"; }   # ММДДЧЧмм
 clock "$(date +%m%d)1200"; say "API $API · $(adb shell date)"
 adb install -r app/build/outputs/apk/prod/debug/app-prod-debug.apk > /dev/null
 curl -s https://chyavorec.org/data/news.json > out/news.json
 ID=$(jq -r '.[0].id' out/news.json); TITLE=$(jq -r '.[0].title' out/news.json)
-titles() { adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | awk '/NotificationRecord\(/{p=index($0,"pkg='$P' ")>0} p&&/android.title=/{print}' | sort | uniq -c; }
+titles() { adb shell dumpsys notification --noredact 2>/dev/null | tr -d '\r' | awk '/NotificationRecord\(/{p=index($0,"pkg='$P' ")>0} p&&/android.(title|text)=/{print}' | sort | uniq -c; }
 shot() { adb exec-out screencap -p > "out/$1.png"; }
 # вид, номер, sendId, заглавие, текст, още…
 send() {
@@ -38,12 +41,12 @@ send news "$ID" s2 "$TITLE" "Проба във фон" --es resend 1   # веч�
 ok "във фон — новина" one "$TITLE"
 send news "$ID" s2 "$TITLE" "Проба във фон"; send news "$ID" s2b "$TITLE" "Проба във фон"
 ok "повторена доставка — пак едно" one "$TITLE"
-adb shell am kill $P; sleep 3; say "процес след спирането: [$(adb shell pidof $P | tr -d '\r')]"
+stop_app; say "процес след спирането: [$(adb shell pidof $P | tr -d '\r')]"
 send event "ev:2027-01-06:богоявление-йордановден" s3 "Богоявление · Йордановден" "6 януари 2027 г."
 ok "спрян процес — събитие" one "Богоявление"
 send message prob-1 t1 "Пробно" "само за тестови" --es test 1
 ok "пробно на обикновен телефон — без известие" no "Пробно"
-clock "$(date +%m%d)2330"; adb shell am kill $P; sleep 3
+clock "$(date +%m%d)2330"; stop_app
 send message night-1 n1 "Нощно съобщение" "чака сутринта"
 ok "23:30 — отложено" no "Нощно съобщение"
 send message night-2 n2 "Спешно съобщение" "веднага" --es urgent 1 --es priority high
@@ -60,8 +63,12 @@ for m in re.finditer(r'<node[^>]*text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d
     if m.group(1).startswith(sys.argv[1]): print((int(m[2])+int(m[4]))//2,(int(m[3])+int(m[5]))//2); break
 PY
 }
+# чист списък, приложението е спряно, само новината → докосване
+clock "$(date +%m%d)1205"; adb shell cmd statusbar collapse; adb shell service call notification 1 > /dev/null; stop_app
+send news "$ID" s9 "$TITLE" "Проба" --es resend 1
+adb shell cmd statusbar expand-notifications; sleep 4; shot 2b-news
 XY=$(tap "${TITLE:0:20}" shade)
-if [ -n "$XY" ]; then adb shell input tap $XY; sleep 12; shot 3-opened; adb shell uiautomator dump /sdcard/o.xml > /dev/null 2>&1; adb pull /sdcard/o.xml out/opened.xml > /dev/null 2>&1
+if [ -n "$XY" ]; then adb shell input tap $XY; sleep 15; shot 3-opened; adb shell uiautomator dump /sdcard/o.xml > /dev/null 2>&1; adb pull /sdcard/o.xml out/opened.xml > /dev/null 2>&1
   if grep -qF "${TITLE:0:20}" out/opened.xml && grep -q "package=\"$P\"" out/opened.xml; then say "OK    докосването отваря новината"; else say "ГРЕШКА докосването"; fi
 else say "?     новината не е на видимо място в списъка (виж 2-shade.png)"; fi
 if [ "${REAL:-0}" = 1 ]; then
