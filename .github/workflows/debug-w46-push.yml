@@ -55,11 +55,12 @@ jobs:
           disk-size: 6000M
           disable-animations: true
           emulator-options: -no-window -no-snapshot -gpu swangle_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
-          script: bash .github/scripts/push-real.sh ${{ matrix.api }}; cp out/results.txt out/real.txt; adb shell pm clear org.chyavorec.app; bash .github/scripts/push-check.sh ${{ matrix.api }}; adb shell "settings put global auto_time 1; date $(date +%m%d%H%M)"; bash .github/scripts/fb2-check.sh ${{ matrix.api }}
+          script: bash .github/scripts/fb2-check.sh ${{ matrix.api }}
       - name: Results
         if: always()
-        run: rm -f out/raw.txt out/logcat.txt; cat out/real.txt out/results.txt out/fb2.txt || echo "няма резултати"
+        run: rm -f out/raw.txt out/logcat.txt; cat out/fb2.txt || echo "няма резултати"
   measure:
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:

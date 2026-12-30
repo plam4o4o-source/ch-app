@@ -26,4 +26,19 @@ class RemoteRealTest {
         c.remote.refresh()
         say("второ питане веднага: ${if (c.settings.remoteTimes().first == at) "без мрежа (12 ч)" else "НОВА ЗАЯВКА"}")
     }
+
+    /** Измерванията при принудително зареждане: само публични данни от сайта, без ЯВОРА и без вход. */
+    @Test fun timings() = runBlocking<Unit> {
+        val c = (ins.targetContext.applicationContext as AppContainerOwner).appContainer
+        c.settings.setSharePerformance(true)
+        Thread.sleep(6_000)
+        c.newsRepository.latest(force = true)
+        c.eventsRepository.events(force = true)
+        c.catalogRepository.searcher(force = true)
+        c.catalogRepository.clear()
+        c.catalogRepository.searcher(force = true)
+        Thread.sleep(3_000)
+        c.settings.setSharePerformance(false)
+        Thread.sleep(2_000)
+    }
 }
