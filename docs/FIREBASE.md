@@ -63,7 +63,9 @@ adb shell am broadcast -n org.chyavorec.app/.firebase.CrashTestReceiver --es kin
 
 ## Разходи
 
-Crashlytics, Performance Monitoring и Remote Config нямат платена част в плана Spark. Проектът е без платежен профил.
+По ценовата страница на Firebase (30 декември 2026 г.): Crashlytics, Performance Monitoring, Cloud Messaging и App Check са
+безплатни; Remote Config е безплатен до 100 000 изтегляния на ден за проект (от 1 септември 2026 г.). При 12 часа
+интервал това са около 50 000 телефона всеки ден. Проектът е без платежен профил, затова начисляване не е възможно.
 
 ## Връщане назад
 
