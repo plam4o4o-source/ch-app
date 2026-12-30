@@ -254,6 +254,12 @@ class PushTest {
         assertEquals(1, wm.getWorkInfosForUniqueWork(PushTopicWorker.NAME).get().count { !it.state.isFinished })
         TestListenableWorkerBuilder<PushTopicWorker>(app).build().doWork()
         assertEquals(listOf("register", "+news", "+events", "+announcements"), firebase.calls)
+        // Сменена и веднага изключена — и новата регистрация се маха.
+        firebase.calls.clear()
+        PushTopicSync.onNewRegistration(app, c, "three-$id")
+        with(c.settings) { setNotifyNews(false); setNotifyEvents(false); setNotifyMessages(false) }
+        PushTopicSync.sync(app, c)
+        assertEquals(listOf("unregister"), firebase.calls)
     }
 
     @Test fun withoutFirebaseNothingHappens() = runBlocking<Unit> {

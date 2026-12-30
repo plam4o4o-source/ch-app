@@ -60,7 +60,8 @@ object PushTopicSync {
         if (before == mark) return
         c.settings.setPushRegistration(mark)
         if (before == null) return
-        c.settings.setPushTopics(null, 0)
+        // Регистрация има, теми — неизвестно: ако междувременно всичко се изключи, пак ще се махне.
+        c.settings.setPushTopics(PushState(emptySet(), registered = true), 0)
         PushTopicWorker.schedule(context)
     }
 
@@ -71,7 +72,7 @@ object PushTopicSync {
         val wanted = wanted(context, c)
         val now = c.clock.now().toEpochMilli()
         val known = c.settings.pushTopics()
-        // null — никога или след нова регистрация.
+        // null — никога; 0 — след нова регистрация или недовършено.
         val stale = known == null || now - known.at !in 0..REFRESH_MILLIS
         val before = known?.topics.orEmpty()
         if (wanted.isEmpty()) {
