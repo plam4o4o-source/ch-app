@@ -1,0 +1,81 @@
+{
+  "parameters": {
+    "season": {
+      "defaultValue": {
+        "value": "auto"
+      },
+      "description": "Украса: auto, off, christmas, easter, harvest",
+      "valueType": "STRING"
+    },
+    "seasonal_animations": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Сезонни анимации",
+      "valueType": "BOOLEAN"
+    },
+    "book_animation": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Анимацията с книгата",
+      "valueType": "BOOLEAN"
+    },
+    "features": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Нови функционалности, със запетая",
+      "valueType": "STRING"
+    },
+    "banner": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Информационен банер (JSON: id, bg, en, url, until)",
+      "valueType": "STRING"
+    },
+    "maintenance": {
+      "defaultValue": {
+        "value": ""
+      },
+      "description": "Техническа профилактика (JSON: bg, en, until до 3 дни напред)",
+      "valueType": "STRING"
+    },
+    "recommended_version": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "description": "Препоръчителна минимална версия (versionCode)",
+      "valueType": "NUMBER"
+    },
+    "yavora_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Изкуственият интелект в ЯВОРА",
+      "valueType": "BOOLEAN"
+    },
+    "push_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "description": "Незабавни известия (FCM)",
+      "valueType": "BOOLEAN"
+    },
+    "poll_messages_minutes": {
+      "defaultValue": {
+        "value": "60"
+      },
+      "description": "Резервна проверка за съобщения, 30-1440 мин",
+      "valueType": "NUMBER"
+    },
+    "poll_news_minutes": {
+      "defaultValue": {
+        "value": "60"
+      },
+      "description": "Резервна проверка за новини и събития, 30-1440 мин",
+      "valueType": "NUMBER"
+    }
+  }
+}

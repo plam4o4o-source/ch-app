@@ -7,9 +7,9 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * Локалният дневник на грешките — САМО на устройството. Приложението няма анализ, отчети
- * за сривове към трети страни и проследяване; дневникът напуска телефона единствено ако
- * читателят сам го сподели (Настройки → Информация → „Диагностика“).
+ * Локалният дневник на грешките — само на устройството: напуска телефона единствено ако читателят сам
+ * го сподели (Настройки → Информация → „Диагностика“). Отделно от него, и само при включено „Отчети за
+ * сривове“, значимите грешки отиват и при [Diagnostics.reporter] — вече почистени ([SafeThrowable]).
  *
  * Пази последните [DiagnosticLog.maxEntries] записа (до [DiagnosticLog.maxBytes] байта): време,
  * етикет на мястото, вид на грешката с почистено съобщение ([DiagnosticSanitizer]) и съкратен стек.
@@ -223,9 +223,13 @@ object Diagnostics {
 
     fun install(log: DiagnosticLog?) { this.log = log }
 
+    /** Отчетите извън телефона — само при съгласие; `null` — няма такива. */
+    @Volatile var reporter: ((tag: String, error: Throwable) -> Unit)? = null
+
     /** Записът никога не хвърля — дневникът не бива да проваля това, което описва. */
     fun record(tag: String, error: Throwable) {
         runCatching { log?.record(tag, error) }
+        reporter?.let { r -> runCatching { r(tag, error) } }
     }
 
     fun note(tag: String, message: String) {

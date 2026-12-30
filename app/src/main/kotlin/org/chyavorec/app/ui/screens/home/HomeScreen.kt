@@ -301,6 +301,7 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
     // При показан поздрав празникът за деня е ред в него, а не отделен ред под търсенето.
     val greetingShown = isGreetingShown(decor, dismissedGreeting, today)
     val loanSummary = rememberLoanSummary()
+    val notices = rememberRemoteNotices()
     // „Отворено сега“ до новите книги — на читалището (от запазените контакти) с кратко за библиотеката,
     // ако е с други часове (само от кеша/вграденото — без мрежа при старт).
     val centreHours = org.chyavorec.app.ui.components.rememberCentreHours()
@@ -378,6 +379,8 @@ fun HomeScreen(navigate: (String) -> Unit, openExternal: (String) -> Unit = {}, 
                     stopWhen = { listState.isScrollInProgress || listState.firstVisibleItemIndex > 0 },
                 )
             } }
+            // Съобщенията, зададени дистанционно (профилактика, банер, препоръчана версия) — обикновено няма.
+            if (notices.isNotEmpty()) item("notices") { RemoteNoticeList(notices, openLink, Modifier.animateItem()) }
             // Ако поздравът дойде след първия кадър (местен празник от сайта), се появява плавно.
             if (decor.greeting != null) {
                 item("greeting") {

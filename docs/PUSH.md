@@ -1,6 +1,7 @@
 # Незабавни известия (FCM) и App Check
 
-Firebase проект `chitalishte-yavorec`, безплатният план Spark. Само Cloud Messaging и App Check — без
+Firebase проект `chitalishte-yavorec`, безплатният план Spark. Тук са Cloud Messaging и App Check; отчетите за
+сривове, бързодействието и дистанционните настройки са във [FIREBASE.md](FIREBASE.md). Без
 Analytics, Firestore, Authentication, Storage, Cloud Functions и реклами. Сървърната част е в хранилището на
 сайта (`api/_lib/push`, `docs/PUSH.md` там).
 

@@ -20,6 +20,7 @@ import org.chyavorec.app.notifications.NotificationIds
 import org.chyavorec.core.FixedClock
 import org.chyavorec.domain.model.MessagePollPolicy
 import org.chyavorec.domain.model.NewsPollPolicy
+import org.chyavorec.domain.model.RemoteFlags
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -72,6 +73,7 @@ class MessagePollWorkerTest {
 
     @After fun tearDown() = runBlocking<Unit> {
         app.container.settings.setNotifyNews(true)
+        app.container.settings.setRemote("{}", 0)
         backend.shutdown()
     }
 
@@ -101,6 +103,23 @@ class MessagePollWorkerTest {
         val work = next()!!
         assertEquals(MessagePollPolicy.BASE_MILLIS, work.initialDelayMillis)
         assertTrue(work.constraints.requiresBatteryNotLow())
+    }
+
+    @Test fun maintenancePausesTheSiteUntilItsEnd() = runBlocking<Unit> {
+        val s = app.container.settings
+        s.setRemote(RemoteFlags.encode(mapOf(RemoteFlags.MAINTENANCE to """{"bg":"Поддръжка","until":"${clock.now().plusSeconds(5 * 3600)}"}""")), 1)
+        assertIs<ListenableWorker.Result.Success>(run())
+        assertEquals(0, backend.count("/data/app-messages.json"))
+        assertEquals(5 * 60 * 60 * 1000L, next()!!.initialDelayMillis)
+        clock.advanceSeconds(5 * 3600)
+        run()
+        assertEquals(1, backend.count("/data/app-messages.json"))
+    }
+
+    @Test fun remoteIntervalSpacesTheChecks() = runBlocking<Unit> {
+        app.container.settings.setRemote(RemoteFlags.encode(mapOf(RemoteFlags.POLL_MESSAGES to "180")), 1)
+        run()
+        assertEquals(3 * MessagePollPolicy.BASE_MILLIS, next()!!.initialDelayMillis)
     }
 
     @Test fun unchangedFileDoublesIntervalAndEarlyWakeSkipsNetwork() = runBlocking<Unit> {

@@ -40,6 +40,8 @@ object PushTopicSync {
 
     suspend fun wanted(context: Context, c: AppContainer): Set<PushTopic> {
         val s = c.settings.current()
+        // Аварийно изключване от читалището: без регистрация; новините идват с проверката на сайта.
+        if (!s.remote.push) return emptySet()
         return PushTopics.wanted(Notifier.canNotify(context), s.notifyNews, s.notifyEvents, s.notifyMessages, c.settings.pushTest())
     }
 

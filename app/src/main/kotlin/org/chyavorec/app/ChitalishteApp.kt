@@ -21,6 +21,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import org.chyavorec.data.repository.AuthState
@@ -29,6 +30,8 @@ import okio.Path.Companion.toOkioPath
 import org.chyavorec.app.di.AppContainer
 import org.chyavorec.app.di.AppContainerOwner
 import org.chyavorec.app.diagnostics.AppDiagnostics
+import org.chyavorec.app.diagnostics.AppTelemetry
+import org.chyavorec.app.remote.RemoteSettings
 import org.chyavorec.core.logFailure
 import org.chyavorec.data.site.SiteImageAccept
 import org.chyavorec.app.notifications.LegacyWork
@@ -67,8 +70,8 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
         super.onCreate()
         if (BuildConfig.DEBUG) detectLeaks()
         // Локалният дневник на грешките (само на устройството) — и за сривовете.
-        AppDiagnostics.install(this)
         container = AppContainer(this)
+        AppDiagnostics.install(this, reports = container.config.isProduction)
         // Наблюдателите на входа/изхода тръгват едва със създаването на AuthRepository — фоново
         // събуждане, което не стига до читателските данни, не пипа Keystore-а.
         container.watchReader()
@@ -146,6 +149,8 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
      * картите), а уиджетите и без това се опресняват след него.
      */
     private fun startAfterFirstScreen(startedAt: Long) {
+        // Дистанционните настройки (най-много веднъж на 12 часа): важат от следващото отваряне.
+        appScope.launch(Dispatchers.IO) { runCatching { RemoteSettings.refreshAndApply(this@ChitalishteApp, container) }.logFailure("startup.remote") }
         // „Кажи ми, когато е на рафта“ — при всеки нов каталог, приет на преден план (фоновият — PeriodicSyncWorker).
         appScope.launch { org.chyavorec.app.notifications.WantToReadAlerts.watch(this@ChitalishteApp, container) }
         // „Членска карта“ при задържане на иконата — докато има вход като член (изходът я маха).
@@ -251,6 +256,7 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
      * отново единствено ако WorkManager ги е загубил. Notifier.show сам създава липсващ канал.
      */
     private suspend fun setUpBackground() {
+        appScope.launch { runCatching { watchTelemetry() }.logFailure("startup.telemetry") }
         val stamp = "${BuildConfig.VERSION_CODE}:${resources.configuration.locales[0].toLanguageTag()}"
         val fresh = runCatching { container.settings.backgroundSetup() != stamp }.getOrDefault(true)
         if (fresh) runCatching { Notifier.createChannels(this) }
@@ -272,6 +278,19 @@ class ChitalishteApp : Application(), SingletonImageLoader.Factory, Configuratio
             }
         }
         if (fresh && sync.isSuccess && poll.isSuccess) runCatching { container.settings.setBackgroundSetup(stamp) }
+    }
+
+    /**
+     * Отчетите извън телефона следват избора в „Настройки“. Без съгласие нищо не се зарежда, докато не е
+     * минал първият екран — тогава само се изтрива събраното за срив, ако има такъв.
+     */
+    private suspend fun watchTelemetry() {
+        val telemetry = container.telemetry
+        if (!telemetry.available) return
+        container.settings.settings.map { it.shareCrashes to it.sharePerformance }.distinctUntilChanged().collect { (crashes, performance) ->
+            if (!crashes && !performance && uiStarted.get()) delay(KEEP_POLL_DELAY_MS)
+            AppTelemetry.configure(telemetry, crashes, performance)
+        }
     }
 
     /**

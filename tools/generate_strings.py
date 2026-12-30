@@ -1205,6 +1205,14 @@ S = {
 "terms_title": ("Условия за използване", "Terms of use"),
 "legal_site_version": ("Виж и: %1$s", "See also: %1$s"),
 "about_title": ("За приложението", "About the app"),
+"settings_share_crashes": ("Отчети за сривове", "Crash reports"),
+"settings_share_crashes_desc": ("При срив, замръзване или сериозна грешка приложението изпраща технически отчет до Google Firebase — без имена, номера на карти, ПИН и въпроси към ЯВОРА", "When the app crashes, freezes or hits a serious error, it sends a technical report to Google Firebase — without names, card numbers, PINs or questions to YAVORA"),
+"settings_share_performance": ("Данни за бързодействието", "Performance data"),
+"settings_share_performance_desc": ("Колко бързо се отварят приложението, каталогът и новините — към Google Firebase, без съдържание и лични данни", "How quickly the app, the catalogue and the news open — sent to Google Firebase, without content or personal data"),
+"notice_update": ("Има по-нова версия на приложението. Обнови я, за да работи всичко както трябва.", "A newer version of the app is available. Update it so that everything works properly."),
+"notice_update_action": ("Обнови в Google Play", "Update in Google Play"),
+"notice_more": ("Научи повече", "Learn more"),
+"notice_hide": ("Скрий съобщението", "Hide the message"),
 "settings_diagnostics": ("Диагностика", "Diagnostics"),
 "settings_diagnostics_desc": ("Дневник на грешките — само на този телефон", "Error log — kept on this phone only"),
 "diagnostics_intro": ("Тук приложението записва техническите грешки (време, място в кода и вид на грешката), за да могат да се открият и поправят. Без лични данни: номерата, ПИН-овете, имената и адресите се премахват. Дневникът остава само на телефона — напуска го единствено ако решиш да го споделиш.", "The app records technical errors here (time, place in the code and type of error) so they can be found and fixed. No personal data: numbers, PINs, names and addresses are removed. The log stays on this phone only — it leaves it only if you choose to share it."),
@@ -1257,7 +1265,7 @@ PRIVACY_BG = """Последна актуализация: 30 декември 2
 
 # Принцип
 
-Приложението събира възможно най-малко данни. То няма реклами, няма анализ на поведението (analytics), няма услуги за проследяване и не изпраща отчети за сривове към трети страни.
+Приложението събира възможно най-малко данни. То няма реклами, няма анализ на поведението (analytics), няма услуги за проследяване, а отчети за сривове и данни за бързодействието изпраща само ако сам ги включиш.
 
 # Какви данни се обработват
 
@@ -1325,6 +1333,16 @@ Claude в ЯВОРА (по избор, за лица на поне 18 годин
 
 Всички останали известия се подготвят на устройството: сроковете, читателската карта, личните съобщения и наличността на книгите от „Искам да прочета“. Незадължителният седмичен преглед „Тази седмица в Яворец“ се съставя на телефона от публичните събития, новини и каталог. Известията за празници и имени дни (сутринта в 8:00) се подготвят на телефона по календара в приложението и вече свалените местни празници от сайта — без интернет и без да се изпращат данни. Имената, които добавиш в „Само за моите хора“, остават само на телефона; изходът не ги изтрива, а „Изчисти списъка“ (под самия списък) и деинсталирането — да. Когато заключеният екран е настроен да скрива чувствително съдържание, личните известия (за срокове на заети книги, за изтичаща читателска карта, лични съобщения, книги от „Искам да прочета“, върнати на рафта, и имени дни на имена от твоя списък) показват там само общ текст (напр. „Наближава срок за връщане на книга“) — без заглавия и съдържание. Тази настройка е в системните настройки на телефона (известия на заключен екран); при показване на цялото съдържание се виждат и заглавията.
 
+# Настройки, сривове и бързодействие
+
+Дистанционни настройки: най-много веднъж на 12 часа приложението изтегля от Google (Firebase Remote Config) няколко общи настройки на читалището — например празничната украса, съобщение за профилактика или временно спиране на услуга. Те са еднакви за всички. За целта Google обработва технически номер на инсталацията (Firebase Installation ID), версията на приложението, езика, държавата по настройките на телефона, версията на Android и IP адреса на връзката. Данни за теб или за ползването на приложението не се изпращат; без връзка приложението работи с настройките по подразбиране.
+
+Отчети за сривове (по избор, изключени по подразбиране): ако ги включиш от „Настройки › Данни“, при срив, замръзване или сериозна грешка приложението изпраща на Google (Firebase Crashlytics) вида на грешката и мястото ѝ в кода, състоянието на приложението, модела на телефона, версията на Android, свободната памет и технически номер на инсталацията. Номерата, адресите и имената в текста на грешката се премахват още на телефона; името, картата, ПИН-ът и разговорите с ЯВОРА не се изпращат. Google пази отчетите 90 дни, след което започва да ги изтрива.
+
+Данни за бързодействието (по избор, изключени по подразбиране): ако ги включиш от „Настройки › Данни“, приложението изпраща на Google (Firebase Performance Monitoring) колко време отнемат отварянето му, зареждането на каталога, новините и събитията, отговорът на ЯВОРА и заявките към сайта, и кои екрани се движат насечено — заедно с модела на телефона, версията на Android, вида на връзката, държавата и технически номер на инсталацията. Търсенията, въпросите, отговорите и точните адреси не се изпращат. Google пази данните до 60 дни, след което започва да ги изтрива.
+
+И двете се изключват по всяко време от същото място; неизпратените отчети тогава се изтриват от телефона. Читалището ползва данните само за да поправя и ускорява приложението.
+
 # Твоите права
 
 Можеш по всяко време да изтриеш данните на устройството: „Изход“ изтрива сесията, читателските данни, известията за заемания и лични съобщения, напомнянията за срокове и личните изображения в кеша — снимката в профила и кориците на заетите книги (без „Запомни ме на това устройство“ същото става и при следващото стартиране, ако приложението е било затворено); „Премахни“ изтрива въведената карта; „Изчисти временните данни“ изтрива публичното съдържание и свалените документи; деинсталирането премахва всичко. Изтриване на профила за приложението и данните ти от сървъра можеш да поискаш на https://chyavorec.org/app-delete, в читалището или по имейл. За данните, които библиотеката поддържа за теб като читател (по Наредба № 3 и ОРЗД), можеш да поискаш достъп, корекция или изтриване в читалището или по имейл. Имаш право на жалба до Комисията за защита на личните данни (www.cpdp.bg).
@@ -1345,7 +1363,7 @@ PRIVACY_EN = """Last updated: 30 December 2026
 
 # Principle
 
-The app collects as little data as possible. It has no ads, no behavioural analytics, no tracking services and does not send crash reports to third parties.
+The app collects as little data as possible. It has no ads, no behavioural analytics, no tracking services, and it sends crash reports and performance data only if you switch them on yourself.
 
 # What data is processed
 
@@ -1412,6 +1430,16 @@ Due date in the calendar: if you choose “To calendar” for a borrowed book, i
 New posts, new events and messages from the centre can arrive instantly through Google’s Firebase Cloud Messaging service. While notifications are allowed, the phone registers with Google under a technical installation number (Firebase Installation ID) that does not reveal who you are, and signs up for the topics switched on in “Settings › Notifications”: news, events, messages. To deliver them, Google processes this number, the chosen topics, the app version, general technical data (phone model and brand, Android version, where the app was installed from) and the IP address of the connection. The notification itself carries only the public title, a short public text and the number of the post (for a members-only message, just its number); never names, card numbers, PINs, loans or conversations with YAVORA. The centre does not receive the installation number and does not know who has signed up. If you switch off all three kinds or block notifications, the app removes the registration the next time it is opened. Without this service, and in app versions up to 1.2.66, new posts and messages are found only by a periodic check of the website.
 
 All other notifications are prepared on the device: due dates, the reader card, personal messages and the availability of “Want to read” books. The optional weekly digest “This week in Yavorets” is put together on the phone from the public events, news and catalogue. Holiday and name day notifications (at 8:00 in the morning) are prepared on the phone from the calendar in the app and the local holidays already downloaded from the website — without the internet and without sending any data. The names you add under “Only for my people” stay on the phone only; signing out does not delete them, but “Clear list” (under the list itself) and uninstalling do. When the lock screen is set to hide sensitive content, personal notifications (about due dates, an expiring reader card, personal messages, “Want to read” books back on the shelf and name days of names from your list) show only a generic text there (e.g. “A library book is due soon”) — no titles or content. This is chosen in the phone’s system settings (notifications on the lock screen); when all content is shown, titles are visible too.
+
+# Settings, crashes and performance
+
+Remote settings: at most once every 12 hours the app downloads a few general settings of the centre from Google (Firebase Remote Config) — for example the festive decorations, a maintenance notice or a temporary switch-off of a service. They are the same for everyone. For this, Google processes a technical installation number (Firebase Installation ID), the app version, the language, the country set on the phone, the Android version and the IP address of the connection. Nothing about you or your use of the app is sent; without a connection the app works with its default settings.
+
+Crash reports (optional, off by default): if you switch them on in “Settings › Data”, then when the app crashes, freezes or hits a serious error it sends Google (Firebase Crashlytics) the type of the error and its place in the code, the state of the app, the phone model, the Android version, the free memory and a technical installation number. Numbers, addresses and names in the text of the error are removed on the phone; your name, card, PIN and conversations with YAVORA are not sent. Google keeps the reports for 90 days and then starts deleting them.
+
+Performance data (optional, off by default): if you switch it on in “Settings › Data”, the app sends Google (Firebase Performance Monitoring) how long it takes to open, to load the catalogue, the news and the events, to get an answer from YAVORA and to reach the website, and which screens stutter — together with the phone model, the Android version, the type of connection, the country and a technical installation number. Your searches, questions, answers and exact addresses are not sent. Google keeps the data for up to 60 days and then starts deleting it.
+
+Both can be switched off at any time in the same place; reports not yet sent are then deleted from the phone. The centre uses the data only to fix the app and make it faster.
 
 # Your rights
 

@@ -17,6 +17,7 @@ import kotlinx.coroutines.runBlocking
 import org.chyavorec.app.TestBackend
 import org.chyavorec.app.WorkerTestApp
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.messages.MessagePollWorker
 import org.chyavorec.app.messages.MessageWorker
 import org.chyavorec.app.notifications.Channel
 import org.chyavorec.app.notifications.NewsCheck
@@ -26,6 +27,7 @@ import org.chyavorec.app.ui.navigation.DeepLinks
 import org.chyavorec.core.FixedClock
 import org.chyavorec.domain.model.PushMessage
 import org.chyavorec.domain.model.PushTopic
+import org.chyavorec.domain.model.RemoteFlags
 import org.junit.After
 import org.junit.Before
 import org.junit.Test
@@ -88,7 +90,7 @@ class PushTest {
     }
 
     @After fun tearDown() = runBlocking<Unit> {
-        with(c.settings) { setNotifyNews(true); setNotifyEvents(true); setNotifyMessages(true); setPushTest(false); setPushTopics(null, 0) }
+        with(c.settings) { setNotifyNews(true); setNotifyEvents(true); setNotifyMessages(true); setPushTest(false); setPushTopics(null, 0); setRemote("{}", 0) }
         backend.shutdown()
     }
 
@@ -100,6 +102,22 @@ class PushTest {
     private fun shown() = nm.activeNotifications.toList()
     private fun link(n: Notification) = shadowOf(n.contentIntent).savedIntent.getStringExtra(Notifier.EXTRA_DEEP_LINK)
     private fun text(n: Notification) = n.extras.getCharSequence(Notification.EXTRA_TEXT).toString()
+
+    @Test fun emergencySwitchStopsFirebaseAndKeepsThePolling() = runBlocking<Unit> {
+        assertTrue(PushTopicSync.sync(app, c))
+        assertTrue("register" in firebase.calls)
+        c.settings.setRemote(RemoteFlags.encode(mapOf(RemoteFlags.PUSH to "false")), 1)
+        assertTrue(PushTopicSync.sync(app, c))
+        assertEquals("unregister", firebase.calls.last())
+        assertEquals(PushInbox.Result.IGNORED, receive(push("news")))
+        assertTrue(shown().isEmpty())
+        MessagePollWorker.schedule(app, c)
+        assertTrue(wm.getWorkInfosForUniqueWork(MessagePollWorker.NAME).get().any { !it.state.isFinished })
+        // Включено отново — абонира се пак.
+        c.settings.setRemote("{}", 2)
+        assertTrue(PushTopicSync.sync(app, c))
+        assertTrue("+news" in firebase.calls.takeLastWhile { it != "unregister" })
+    }
 
     @Test fun everyKindGoesToItsChannelAndOpensThePublication() {
         for ((type, channel, link) in listOf(

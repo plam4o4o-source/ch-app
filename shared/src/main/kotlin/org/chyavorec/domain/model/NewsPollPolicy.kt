@@ -16,8 +16,8 @@ object NewsPollPolicy {
     const val INTERVAL_MILLIS = MessagePollPolicy.BASE_MILLIS
 
     /** Дали е време за проверка. Без предишна или с върнат назад часовник — да. */
-    fun isDue(nowMillis: Long, lastPollMillis: Long): Boolean =
-        MessagePollPolicy.isDue(nowMillis, lastPollMillis, INTERVAL_MILLIS)
+    fun isDue(nowMillis: Long, lastPollMillis: Long, interval: Long = INTERVAL_MILLIS): Boolean =
+        MessagePollPolicy.isDue(nowMillis, lastPollMillis, interval, base = interval)
 
     /** Може ли да се пита (и известява) сега: извън тихите часове по [zone]. */
     fun isAllowed(nowMillis: Long, zone: ZoneId): Boolean = !LoanReminderPlan.isQuiet(Instant.ofEpochMilli(nowMillis), zone)
@@ -34,8 +34,9 @@ object NewsPollPolicy {
         lastPollMillis: Long,
         zone: ZoneId,
         minDelayMillis: Long = 0,
+        interval: Long = INTERVAL_MILLIS,
     ): Long? {
-        val wait = MessagePollPolicy.nextRunDelay(enabled, nowMillis, lastOpenMillis, lastPollMillis, INTERVAL_MILLIS, minDelayMillis)
+        val wait = MessagePollPolicy.nextRunDelay(enabled, nowMillis, lastOpenMillis, lastPollMillis, interval, minDelayMillis, base = interval)
             ?: return null
         val at = Instant.ofEpochMilli(nowMillis + wait)
         if (!LoanReminderPlan.isQuiet(at, zone)) return wait

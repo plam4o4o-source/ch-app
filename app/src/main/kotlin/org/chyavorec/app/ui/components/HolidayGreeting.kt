@@ -61,6 +61,10 @@ import org.chyavorec.domain.occasion.HolidayCalendar
 import org.chyavorec.domain.occasion.Occasion
 import org.chyavorec.domain.occasion.OccasionLink
 import org.chyavorec.domain.occasion.SiteOccasion
+import org.chyavorec.app.remote.LocalRemoteLook
+import org.chyavorec.domain.model.RemoteFlags
+import org.chyavorec.domain.model.RemoteSeason
+import org.chyavorec.domain.occasion.OccasionEffect
 import java.time.LocalDate
 
 /**
@@ -74,7 +78,15 @@ import java.time.LocalDate
 @Composable
 fun rememberDayDecor(site: List<SiteOccasion>, today: LocalDate = rememberToday()): DayDecor {
     val enabled = rememberSeasonalEnabled()
-    return remember(enabled, today, site) { if (enabled) HolidayCalendar.decorFor(today, site) else DayDecor.NONE }
+    val look = LocalRemoteLook.current
+    return remember(enabled, today, site, look) { if (enabled) decorFor(look, HolidayCalendar.decorFor(today, site)) else DayDecor.NONE }
+}
+
+/** Дистанционните настройки върху украсата за деня: без движение или със сняг извън Коледа — никога в тих ден. */
+internal fun decorFor(look: RemoteFlags, day: DayDecor): DayDecor = when {
+    !look.seasonalAnimations -> day.copy(effect = OccasionEffect.NONE)
+    look.season == RemoteSeason.CHRISTMAS && !day.quiet && day.effect == OccasionEffect.NONE -> day.copy(effect = OccasionEffect.SNOW)
+    else -> day
 }
 
 /**

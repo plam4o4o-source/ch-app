@@ -15,6 +15,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
+import org.chyavorec.app.remote.LocalRemoteLook
 import org.chyavorec.domain.occasion.YearSeason
 import java.time.LocalDate
 
@@ -82,7 +83,7 @@ fun SeasonScene(season: YearSeason, today: LocalDate, modifier: Modifier = Modif
         if (ready) {
             AppLottie(
                 seasonSpec(season), Modifier.fillMaxSize(),
-                play = if (SeasonSession.played == key) null else key,
+                play = if (SeasonSession.played == key || !LocalRemoteLook.current.seasonalAnimations) null else key,
                 onComplete = { SeasonSession.played = key },
                 stillProgress = stillProgress,
             )

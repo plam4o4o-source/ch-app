@@ -42,6 +42,11 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
 
     override suspend fun doWork(): Result {
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
+        // Техническа профилактика: сайтът не се пита до края ѝ (най-много RemoteFlags.MAINTENANCE_MAX).
+        maintenanceLeft(c)?.let { left ->
+            runCatching { schedule(applicationContext, c, fromWorker = true, minDelayMillis = left) }.logFailure("worker.poll-schedule")
+            return Result.success()
+        }
         // Грешка при съобщенията не спира новините.
         val messagesOk = attempt("worker.poll") { poll(c) }
         val newsOk = attempt("worker.poll-news") { pollNews(c) }
@@ -69,7 +74,8 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
         val lastOpen = c.settings.messagePoll().lastOpen
         if (lastOpen == 0L) c.settings.setLastAppOpenIfMissing(now)
         if (MessagePollPolicy.isDormant(now, lastOpen) || !NewsPollPolicy.isAllowed(now, ZoneId.systemDefault())) return true
-        return NewsCheck.run(applicationContext, c, NewsPollPolicy::isDue)
+        val interval = c.settings.current().remote.pollNewsMillis
+        return NewsCheck.run(applicationContext, c) { at, last -> NewsPollPolicy.isDue(at, last, interval) }
     }
 
     /** @return false — проверката е била дължима, но не е успяла (нов опит по-късно). */
@@ -80,7 +86,8 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
         if (state.lastOpen == 0L) c.settings.setLastAppOpenIfMissing(now)
         // Дотук — само четене на настройките: без мрежа, без Keystore, без разчитане.
         if (MessagePollPolicy.isDormant(now, state.lastOpen)) return true
-        if (!MessagePollPolicy.isDue(now, state.lastPoll, state.interval)) return true
+        val base = c.settings.current().remote.pollMessagesMillis
+        if (!MessagePollPolicy.isDue(now, state.lastPoll, state.interval, base)) return true
         // Без force: ако приложението/общата задача току-що са свалили файла (до 10 мин.) — без нова заявка.
         val list = MessageWorker.refreshAndNotify(applicationContext, c, includePersonal = false, force = false)
             // Без свежи данни (грешка/офлайн) — нищо не се записва.
@@ -90,7 +97,7 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
         c.settings.recordMessagePoll(now, signature) { stored ->
             // Първата проверка (без отпечатък) не удължава интервала.
             val changed = stored.signature == null || stored.signature != signature
-            MessagePollPolicy.intervalAfterPoll(state.interval, state.lastOpen, stored.interval, stored.lastOpen, changed)
+            MessagePollPolicy.intervalAfterPoll(state.interval, state.lastOpen, stored.interval, stored.lastOpen, changed, base)
         }
         return true
     }
@@ -99,6 +106,12 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
         internal const val NAME = "message-poll-next"
         /** Предишната периодична задача (на всеки час) — отменя се веднъж за версия. */
         private const val LEGACY_NAME = "message-poll"
+
+        /** Колко остава до края на обявената профилактика (ms); `null` — няма такава. */
+        private suspend fun maintenanceLeft(c: AppContainer): Long? {
+            val now = c.clock.now()
+            return c.settings.current().remote.maintenanceAt(now)?.until?.let { it.toEpochMilli() - now.toEpochMilli() }
+        }
 
         /** Известията за съобщения са включени и разрешени. */
         private suspend fun enabled(context: Context, c: AppContainer): Boolean =
@@ -132,9 +145,11 @@ class MessagePollWorker(context: Context, params: WorkerParameters) : CoroutineW
             val on = enabled(context, c)
             val now = c.clock.now().toEpochMilli()
             val state = c.settings.messagePoll()
-            val messages = MessagePollPolicy.nextRunDelay(on, now, state.lastOpen, state.lastPoll, state.interval, minDelayMillis)
+            val remote = c.settings.current().remote
+            val messages = MessagePollPolicy.nextRunDelay(on, now, state.lastOpen, state.lastPoll, state.interval, minDelayMillis, remote.pollMessagesMillis)
             val news = NewsPollPolicy.nextRunDelay(
                 newsEnabled(context, c), now, state.lastOpen, c.settings.lastSyncStep(NewsCheck.STEP), ZoneId.systemDefault(), minDelayMillis,
+                interval = remote.pollNewsMillis,
             )
             val delay = listOfNotNull(messages, news).minOrNull()
             if (delay == null) {

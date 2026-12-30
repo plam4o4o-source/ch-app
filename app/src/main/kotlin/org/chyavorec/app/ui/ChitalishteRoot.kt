@@ -31,6 +31,8 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.navigation.NavController
 import org.chyavorec.app.ui.components.LocalSeasonalDecor
+import org.chyavorec.app.remote.LocalRemoteLook
+import org.chyavorec.domain.model.RemoteSeason
 import org.chyavorec.app.ui.components.LocalRequireUnlock
 import org.chyavorec.app.ui.components.UnlockGate
 import org.chyavorec.data.repository.AuthState
@@ -251,6 +253,8 @@ fun ChitalishteRoot(
     val density = LocalDensity.current
     val factor = settings.textScale.factor
     val scaled = remember(density, factor) { Density(density.density, fontScale = appFontScale(density.fontScale, factor)) }
+    // Дистанционните настройки за вида — тези от отварянето; променените важат от следващото.
+    val look = remember { settings.remote }
     CompositionLocalProvider(
         LocalDensity provides scaled,
         LocalAppContainer provides container,
@@ -259,7 +263,8 @@ fun ChitalishteRoot(
         LocalOnlineCovers provides settings.coversOnline,
         LocalCoverNetwork provides observeCoverNetwork(container.connectivity, settings.coversWifiOnly),
         // Украсите — от вече прочетените настройки: вярни още в първия кадър на началния екран.
-        LocalSeasonalDecor provides settings.seasonal,
+        LocalSeasonalDecor provides (settings.seasonal && look.season != RemoteSeason.OFF),
+        LocalRemoteLook provides look,
         LocalRequireUnlock provides settings.requireUnlock,
     ) {
         // Един приемник за режима за пестене на батерията — за всички шевици под корена.

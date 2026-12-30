@@ -26,6 +26,9 @@ object Intents {
     /** Публична страница за искане на изтриване на акаунта и данните (изискване на Google Play). */
     const val ACCOUNT_DELETION_URL = "https://chyavorec.org/app-delete"
 
+    /** Страницата на приложението в Google Play. */
+    const val PLAY_URL = "https://play.google.com/store/apps/details?id=org.chyavorec.app"
+
     private fun Context.safeStart(intent: Intent) {
         startOrToast(intent)
     }
