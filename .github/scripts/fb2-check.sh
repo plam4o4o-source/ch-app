@@ -26,12 +26,13 @@ kind consent; adb shell am force-stop $P; start 20
 say "изпратено след включването (трябва 0 — старите се трият): $(sent)"
 kind nonfatal 5
 L=$(files); say "записана грешка: $(echo "$L" | grep -c '/event')"
-HIT=$(for f in $L; do adb exec-out cat "$f" | (gzip -dcf 2>/dev/null || cat) | grep -a -c '1234567\|pin=0000\|chyavorec.org/api/test'; done | awk '{s+=$1} END{print s+0}'); say "следи от номера и адреса в записаното: $HIT"
+HIT=$(for f in $L; do adb exec-out cat "$f" | (gzip -dcf 2>/dev/null || cat) | grep -a -c '1234567\|pin=0000\|/api/test'; done | awk '{s+=$1} END{print s+0}'); say "следи от номера и адреса в записаното: $HIT"
 say "видът на грешката е записан: $(for f in $L; do adb exec-out cat "$f" | (gzip -dcf 2>/dev/null || cat) | grep -a -c 'IllegalState'; done | awk '{s+=$1} END{print s+0}')"
 kind crash 8; start 25; say "след срив — изпратени: $(sent), качвания: $(up)"
 HIT=$(for f in $(files); do adb exec-out cat "$f" | (gzip -dcf 2>/dev/null || cat) | grep -a -c '1234567\|pin=0000'; done | awk '{s+=$1} END{print s+0}'); say "следи след срива: $HIT"
 if [ "$API" -ge 30 ]; then
   N=$(sent); kind anr 1; for _ in 1 2 3 4; do adb shell input tap 300 900; sleep 3; done; sleep 20
+  say "ANR в дневника: $(log | grep -c "ANR in $P"), прозорец на фокус: $(adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus | grep -c $P)"
   say "ANR записан от системата: $(adb shell dumpsys activity exit-info $P | grep -c 'reason=6')"
   adb shell am force-stop $P; start 25; say "след ANR — нови отчети: $(( $(sent) - N ))"
 fi
@@ -40,8 +41,10 @@ log | grep -i 'FirebasePerformance' | grep -oE 'https?://[^ ,)?]+' | sort | uniq
 say "-- отказ"
 kind withdraw; adb logcat -c; adb shell am force-stop $P; start 15; kind nonfatal; kind crash 6; start 15
 say "след отказа — изпратени: $(sent), качвания: $(up)"
+log | grep 'FirebaseCrashlytics' | grep -iE 'collection|report|unsent|disabled|enabled' | cut -c1-170 | sed -E 's/[0-9a-f]{24,}/***/Ig' | head -14 | tee -a $R
 say "-- дистанционни настройки"
 timeout 300 adb shell am instrument -w -r -e class org.chyavorec.app.RemoteRealTest $P.test/androidx.test.runner.AndroidJUnitRunner 2>&1 | grep -oE "REAL=.*|^OK .*|^FAILURES.*" | tee -a $R
+say "измервания при принудително зареждане: $(log | grep -oE 'Logging (trace metric: [a-z_]*|network request trace: [^ ]*)' | sort | uniq -c | tr '\n' ';')"
 adb shell "svc wifi disable; svc data disable"; sleep 5; adb logcat -c; adb shell am force-stop $P; start 15
 say "без мрежа: сривове $(log | grep -c 'FATAL EXCEPTION'), процес [$(adb shell pidof $P | wc -w)]"
 adb shell "svc wifi enable; svc data enable"; sleep 15
