@@ -13,6 +13,22 @@
 (без имена на файлове и технически подробности). Новият раздел — най-отгоре.
 -->
 
+## 1.2.68
+
+### bg
+- Известие за нова новина, събитие или съобщение от читалището идва още през деня; излязлото след 21:00 идва след 8:00 сутринта.
+- Докосни известието и ще отвориш направо публикацията.
+- При профилактика или важна новина „Начало“ показва кратко съобщение.
+- По избор: отчети за сривове и данни за бързодействието в „Настройки › Данни“. Изключени са, докато не ги включиш.
+- Политиката за поверителност описва точно какво обработва Google.
+
+### en
+- A notice about a new post, event or message from the community centre arrives the same day; anything published after 21:00 arrives after 8:00 in the morning.
+- Tap the notice to open the post itself.
+- During maintenance or for important news, “Home” shows a short message.
+- Optional: crash reports and performance data in “Settings › Data”. They stay off until you turn them on.
+- The privacy policy explains exactly what Google processes.
+
 ## 1.2.67
 
 ### bg
