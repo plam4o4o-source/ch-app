@@ -31,7 +31,10 @@ say "видът на грешката е записан: $(for f in $L; do adb e
 kind crash 8; start 25; say "след срив — изпратени: $(sent), качвания: $(up)"
 HIT=$(for f in $(files); do adb exec-out cat "$f" | (gzip -dcf 2>/dev/null || cat) | grep -a -c '1234567\|pin=0000'; done | awk '{s+=$1} END{print s+0}'); say "следи след срива: $HIT"
 if [ "$API" -ge 30 ]; then
-  N=$(sent); kind anr 1; for _ in 1 2 3 4; do adb shell input tap 300 900; sleep 3; done; sleep 20
+  N=$(sent); say "множител на времето: [$(adb shell getprop ro.hw_timeout_multiplier | tr -d '\r')], процес [$(adb shell pidof $P | wc -w)]"
+  adb shell am broadcast -f 0x10000000 -n $P/.firebase.CrashTestReceiver --es kind anr > /dev/null & sleep 2
+  for _ in 1 2 3; do timeout 8 adb shell input tap 300 900; done; sleep 40
+  log | grep -iE "anr|not respond|timed? ?out|Timeout of broadcast|Killing .*$P" | grep -iE "$P|broadcast|input" | cut -c1-200 | tail -8 | tee -a $R
   say "ANR в дневника: $(log | grep -c "ANR in $P"), прозорец на фокус: $(adb shell dumpsys window | tr -d '\r' | grep -m1 mCurrentFocus | grep -c $P)"
   say "ANR записан от системата: $(adb shell dumpsys activity exit-info $P | grep -c 'reason=6')"
   adb shell am force-stop $P; start 25; say "след ANR — нови отчети: $(( $(sent) - N ))"
