@@ -148,12 +148,15 @@ object DiagnosticSanitizer {
     private val space = Regex("""\s+""")
     private val tagChars = Regex("""[^A-Za-z0-9_.:\-]""")
 
-    /** Почистено съобщение (един ред, най-много [max] знака). */
-    fun text(raw: String?, max: Int = MAX_TEXT): String {
+    /**
+     * Почистено съобщение (един ред, най-много [max] знака). [paths] — пътят на адресите остава (дневникът на
+     * самия телефон); за отчет извън него — само сайтът.
+     */
+    fun text(raw: String?, max: Int = MAX_TEXT, paths: Boolean = true): String {
         if (raw.isNullOrBlank()) return ""
         var s = raw.replace(jsonInput, "")
         // Адрес: схема, хост и път (без потребител/парола, параметри и фрагмент).
-        s = url.replace(s) { m -> m.groupValues[1] + m.groupValues[2] + m.groupValues[3] }
+        s = url.replace(s) { m -> m.groupValues[1] + m.groupValues[2] + m.groupValues[3].let { if (paths || it.length <= 1) it else "/…" } }
         s = email.replace(s, "[email]")
         s = bearer.replace(s) { m -> m.groupValues[1] + " […]" }
         s = secret.replace(s) { m -> m.groupValues[1] + "=[…]" }
