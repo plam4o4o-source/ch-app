@@ -83,7 +83,9 @@ androidx-credentials-play-services-auth = { module = "androidx.credentials:crede
 firebase-bom = { module = "com.google.firebase:firebase-bom", version.ref = "firebaseBom" }
 firebase-messaging = { module = "com.google.firebase:firebase-messaging" }
 firebase-config = { module = "com.google.firebase:firebase-config" }
-firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics" }
+# Нарочно под версията от BoM: от 21.1.0 Crashlytics качва при недостиг на памет цяла снимка на паметта (Android 17+), а
+# в нея може да има номер на карта или разговор с ЯВОРА. Изключва се само на сървъра на Google — виж docs/FIREBASE.md.
+firebase-crashlytics = { module = "com.google.firebase:firebase-crashlytics", version = { strictly = "21.0.1" } }
 firebase-perf = { module = "com.google.firebase:firebase-perf" }
 firebase-appcheck-playintegrity = { module = "com.google.firebase:firebase-appcheck-playintegrity" }
 firebase-appcheck-debug = { module = "com.google.firebase:firebase-appcheck-debug" }

@@ -1341,7 +1341,7 @@ Claude в ЯВОРА (по избор, за лица на поне 18 годин
 
 Данни за бързодействието (по избор, изключени по подразбиране): ако ги включиш от „Настройки › Данни“, приложението изпраща на Google (Firebase Performance Monitoring) колко време отнемат отварянето му, зареждането на каталога, новините и събитията, отговорът на ЯВОРА и заявките към сайта, и кои екрани се движат насечено — заедно с модела на телефона, версията на Android, вида на връзката, държавата и технически номер на инсталацията. Търсенията, въпросите, отговорите и точните адреси не се изпращат. Google пази данните до 60 дни, след което започва да ги изтрива.
 
-И двете се изключват по всяко време от същото място; неизпратените отчети тогава се изтриват от телефона. Читалището ползва данните само за да поправя и ускорява приложението.
+И двете се изключват по всяко време от същото място; неизпратените отчети за сривове тогава се изтриват от телефона. Читалището ползва данните само за да поправя и ускорява приложението.
 
 # Твоите права
 
@@ -1439,7 +1439,7 @@ Crash reports (optional, off by default): if you switch them on in “Settings �
 
 Performance data (optional, off by default): if you switch it on in “Settings › Data”, the app sends Google (Firebase Performance Monitoring) how long it takes to open, to load the catalogue, the news and the events, to get an answer from YAVORA and to reach the website, and which screens stutter — together with the phone model, the Android version, the type of connection, the country and a technical installation number. Your searches, questions, answers and exact addresses are not sent. Google keeps the data for up to 60 days and then starts deleting it.
 
-Both can be switched off at any time in the same place; reports not yet sent are then deleted from the phone. The centre uses the data only to fix the app and make it faster.
+Both can be switched off at any time in the same place; crash reports not yet sent are then deleted from the phone. The centre uses the data only to fix the app and make it faster.
 
 # Your rights
 
