@@ -1,6 +1,7 @@
 # Незабавни известия (FCM) и App Check
 
-Firebase проект `chitalishte-yavorec`, безплатният план Spark. Само Cloud Messaging и App Check — без
+Firebase проект `chitalishte-yavorec`, безплатният план Spark. Тук са Cloud Messaging и App Check; отчетите за
+сривове, бързодействието и дистанционните настройки са във [FIREBASE.md](FIREBASE.md). Без
 Analytics, Firestore, Authentication, Storage, Cloud Functions и реклами. Сървърната част е в хранилището на
 сайта (`api/_lib/push`, `docs/PUSH.md` там).
 
@@ -33,6 +34,9 @@ Google Play и ако Firebase не работи.
 
 „Настройки › Диагностика › Тестово устройство“ записва телефона за темата `test`; от админ панела — „Изпрати
 пробно“. Пробното известие е с „Проба:“ и не променя „видяното“.
+
+Първото издание с Firebase (1.2.67) излиза като чернова за „Вътрешно тестване“ (docs/RELEASE.md): публикува се за
+всички едва след успешно пробно известие на телефон с инсталация от Google Play.
 
 ## App Check
 

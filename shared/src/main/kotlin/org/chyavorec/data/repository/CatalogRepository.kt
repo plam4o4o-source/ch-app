@@ -23,6 +23,7 @@ import org.chyavorec.core.AppClock
 import org.chyavorec.core.AppError
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Outcome
+import org.chyavorec.core.Timings
 import org.chyavorec.core.Synced
 import org.chyavorec.core.logFailure
 import org.chyavorec.data.catalog.CatalogIndexRows
@@ -496,6 +497,12 @@ class CatalogRepository(
 
     /** Търсачката за екрана на каталога; първото попълване на индекса се чака извън ключалката. */
     private suspend fun resolveSearcher(): Synced<CatalogSearcher>? {
+        // Вече готовата търсачка идва веднага — мери се само истинското зареждане.
+        if (published.value?.stale == false) return findPublished()
+        return Timings.measure(Timings.Work.CATALOG, { if (it == null) null else "ok" }) { findPublished() }
+    }
+
+    private suspend fun findPublished(): Synced<CatalogSearcher>? {
         val job = mutex.withLock {
             when (val f = findSearcher(build = true)) {
                 is Found.Ready -> return f.synced

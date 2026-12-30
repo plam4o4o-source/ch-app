@@ -2,6 +2,7 @@ package org.chyavorec.app.data.local
 
 import org.chyavorec.app.push.PushState
 import org.chyavorec.domain.model.PushTopic
+import org.chyavorec.domain.model.RemoteFlags
 import android.content.Context
 import android.util.Log
 import androidx.datastore.core.DataStore
@@ -95,6 +96,14 @@ data class AppSettings(
     val dayNotice: DayNoticePrefs = DayNoticePrefs(),
     /** Приетите условия за BgGPT в ЯВОРА и дали се включва сам. Разговорът никога не се записва. */
     val yavora: YavoraConsent = YavoraConsent(),
+    /** „Отчети за сривове“ към Firebase Crashlytics — само по избор на читателя. */
+    val shareCrashes: Boolean = false,
+    /** „Данни за бързодействието“ към Firebase Performance Monitoring — само по избор на читателя. */
+    val sharePerformance: Boolean = false,
+    /** Последно изтеглените дистанционни настройки (вече проверени); без тях — обичайното поведение. */
+    val remote: RemoteFlags = RemoteFlags.DEFAULT,
+    /** Скритите с „×“ съобщения на „Начало“ ([RemoteFlags.banner], препоръчана версия). */
+    val hiddenNotices: Set<String> = emptySet(),
 )
 
 /** Размер на шрифта в режим за четене (S/M/L/XL → мащаб на шрифта). */
@@ -118,6 +127,7 @@ private const val MAX_PUSH_IDS = 100
 private const val PUSH_OFF = "off"
 private const val MAX_PENDING_READS = 100
 private const val MAX_TOMORROW_KEYS = 60
+private const val MAX_HIDDEN_NOTICES = 20
 /** Същият като [org.chyavorec.domain.model.Inbox.PERSONAL_PREFIX]. */
 private const val PERSONAL_ID_PREFIX = org.chyavorec.domain.model.Inbox.PERSONAL_PREFIX
 
@@ -211,6 +221,13 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
         val yavoraTerms = stringPreferencesKey("yavora_terms")
         val yavoraAuto = booleanPreferencesKey("yavora_auto")
         val yavoraOnlyBgGpt = booleanPreferencesKey("yavora_only_bggpt")
+        val shareCrashes = booleanPreferencesKey("share_crashes")
+        val sharePerformance = booleanPreferencesKey("share_performance")
+        val remote = stringPreferencesKey("remote_config")
+        val remoteAt = longPreferencesKey("remote_config_at")
+        val remoteTriedAt = longPreferencesKey("remote_config_tried_at")
+        /** По едно на ред, последното скрито — най-долу. */
+        val hiddenNotices = stringPreferencesKey("hidden_notices")
     }
 
     val settings: Flow<AppSettings> = context.dataStore.data.map { p ->
@@ -248,7 +265,31 @@ class SettingsStore(private val context: Context) : YavoraConsentStore {
                 people = NoticePeople.sanitize(p[Keys.noticePeople]?.split('\n').orEmpty()),
             ),
             yavora = YavoraConsent(terms = p[Keys.yavoraTerms], auto = p[Keys.yavoraAuto] ?: true, onlyBgGpt = p[Keys.yavoraOnlyBgGpt] ?: false),
+            shareCrashes = p[Keys.shareCrashes] ?: false,
+            sharePerformance = p[Keys.sharePerformance] ?: false,
+            remote = remoteFlags(p[Keys.remote]),
+            hiddenNotices = p[Keys.hiddenNotices]?.split('\n')?.toSet().orEmpty(),
         )
+    }
+
+    /** Разчетените дистанционни настройки — веднъж за всеки нов запис, а не при всяка промяна на настройка. */
+    @Volatile private var parsedRemote: Pair<String?, RemoteFlags> = null to RemoteFlags.DEFAULT
+    private fun remoteFlags(raw: String?): RemoteFlags {
+        val known = parsedRemote
+        return if (known.first == raw) known.second else RemoteFlags.decode(raw).also { parsedRemote = raw to it }
+    }
+
+    suspend fun setShareCrashes(on: Boolean) = context.dataStore.edit { it[Keys.shareCrashes] = on }
+    suspend fun setSharePerformance(on: Boolean) = context.dataStore.edit { it[Keys.sharePerformance] = on }
+
+    /** Кога дистанционните настройки са изтеглени успешно и кога последно е опитано (0 — никога). */
+    suspend fun remoteTimes(): Pair<Long, Long> = context.dataStore.data.first().let { (it[Keys.remoteAt] ?: 0L) to (it[Keys.remoteTriedAt] ?: 0L) }
+    suspend fun setRemoteTried(at: Long) = context.dataStore.edit { it[Keys.remoteTriedAt] = at }
+    suspend fun setRemote(raw: String, at: Long) = context.dataStore.edit { it[Keys.remote] = raw; it[Keys.remoteAt] = at }
+
+    suspend fun hideNotice(key: String) = context.dataStore.edit {
+        val kept = it[Keys.hiddenNotices]?.split('\n').orEmpty().filter { k -> k != key }
+        it[Keys.hiddenNotices] = (kept + key).takeLast(MAX_HIDDEN_NOTICES).joinToString("\n")
     }
 
     suspend fun current(): AppSettings = settings.first()

@@ -240,6 +240,8 @@ jobs:
           if [ "$SIGNING_KIND" = "upload-key" ]; then
             echo "$UPLOAD_KEYSTORE_BASE64" | base64 -d > "$SIGNING_STORE_FILE"
             export SIGNING_STORE_PASSWORD="$UPLOAD_STORE_PASSWORD" SIGNING_KEY_ALIAS="$UPLOAD_KEY_ALIAS" SIGNING_KEY_PASSWORD="$UPLOAD_KEY_PASSWORD"
+            # Истинско издание: четимите имена за отчетите за сривове (docs/FIREBASE.md).
+            export CRASHLYTICS_MAPPING_UPLOAD=true
           else
             PASS=$(openssl rand -hex 16)
             keytool -genkeypair -noprompt -keystore "$SIGNING_STORE_FILE" -storepass "$PASS" -keypass "$PASS" \

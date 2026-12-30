@@ -8,6 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.CancellationException
 import org.chyavorec.app.di.AppContainer
+import org.chyavorec.app.remote.LocalRemoteLook
 import org.chyavorec.app.ui.components.LivingBookState
 import org.chyavorec.domain.model.Celebrations
 
@@ -64,6 +65,8 @@ internal class FirstCatalogueBook {
 @Composable
 internal fun rememberFirstBookSeen(container: AppContainer): Boolean? {
     val store = container.celebrations
+    // Изключена дистанционно: каталогът се отваря направо, както през останалата част от деня.
+    if (!LocalRemoteLook.current.bookAnimation) return true
     // Денят е този на влизането в екрана: решението е едно на посещение.
     val day = remember { container.clock.today() }
     var seen by remember {

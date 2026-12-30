@@ -35,9 +35,11 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.delay
 import org.chyavorec.app.R
+import org.chyavorec.app.remote.LocalRemoteLook
 import org.chyavorec.app.ui.LocalAppContainer
 import org.chyavorec.app.ui.theme.Brand
 import org.chyavorec.core.AppClock
+import org.chyavorec.domain.model.RemoteSeason
 import org.chyavorec.core.OrthodoxEaster
 import java.time.Duration
 import java.time.LocalDate
@@ -103,7 +105,17 @@ fun rememberToday(): LocalDate {
 @Composable
 fun rememberSeason(today: LocalDate = rememberToday()): Season {
     val enabled = rememberSeasonalEnabled()
-    return remember(enabled, today) { if (enabled) currentSeason(today) else Season.NONE }
+    val chosen = LocalRemoteLook.current.season
+    return remember(enabled, today, chosen) { if (enabled) seasonFor(chosen, today) else Season.NONE }
+}
+
+/** Сезонът по календара или зададеният дистанционно (виж [RemoteSeason]). */
+internal fun seasonFor(chosen: RemoteSeason, today: LocalDate): Season = when (chosen) {
+    RemoteSeason.AUTO -> currentSeason(today)
+    RemoteSeason.OFF -> Season.NONE
+    RemoteSeason.CHRISTMAS -> Season.CHRISTMAS
+    RemoteSeason.EASTER -> Season.EASTER
+    RemoteSeason.HARVEST -> Season.HARVEST
 }
 
 /** Две писани яйца (великденска украса) — малък орнамент за заглавката. */

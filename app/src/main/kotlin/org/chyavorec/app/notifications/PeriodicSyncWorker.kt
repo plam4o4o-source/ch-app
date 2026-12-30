@@ -22,6 +22,7 @@ import org.chyavorec.domain.model.DueStatus
 import org.chyavorec.domain.model.LoanDueCalculator
 import org.chyavorec.domain.model.LoanNotificationLog
 import org.chyavorec.domain.model.LoanReminderPlan
+import org.chyavorec.app.remote.RemoteSettings
 import org.chyavorec.domain.model.MessagePollPolicy
 import org.chyavorec.domain.model.NewsPollPolicy
 import java.time.ZoneId
@@ -61,8 +62,17 @@ class PeriodicSyncWorker(context: Context, params: WorkerParameters) : Coroutine
 
     override suspend fun doWork(): Result {
         val c = (applicationContext as? AppContainerOwner)?.appContainer ?: return Result.success()
+        // Дистанционните настройки (най-много веднъж на 12 часа) — и без отваряне на приложението, докато то не „спи“.
+        if (!MessagePollPolicy.isDormant(c.clock.now().toEpochMilli(), c.settings.messagePoll().lastOpen)) {
+            step("sync.remote") { RemoteSettings.refreshAndApply(applicationContext, c) }
+        }
         val settings = c.settings.current()
         val now = c.clock.now().toEpochMilli()
+        // Техническа профилактика: сайтът и библиотеката не се питат до края ѝ; без мрежа вървят само местните напомняния.
+        if (settings.remote.maintenanceAt(c.clock.now()) != null) {
+            step("sync.day-notice") { DayNoticeWork.run(applicationContext, c) }
+            return Result.success()
+        }
         val canNotify = Notifier.canNotify(applicationContext)
         val widget = WidgetUpdater.hasInstances(applicationContext)
         // „Моята карта“ показва само срока — тя е повод за заемането, но не и за събитията.

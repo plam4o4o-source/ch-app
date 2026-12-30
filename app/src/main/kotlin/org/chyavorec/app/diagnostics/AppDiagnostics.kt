@@ -5,6 +5,7 @@ import android.os.Build
 import org.chyavorec.core.DiagnosticLog
 import org.chyavorec.core.DiagnosticStore
 import org.chyavorec.core.Diagnostics
+import org.chyavorec.core.SafeThrowable
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
@@ -42,7 +43,7 @@ class FileDiagnosticStore(private val file: File) : DiagnosticStore {
 
 /** Дневникът на ниво процес: създава се при старта на приложението (или при първото отваряне на „Диагностика“). */
 object AppDiagnostics {
-    private const val CRASH_TAG = "crash"
+    internal const val CRASH_TAG = "crash"
     @Volatile private var store: FileDiagnosticStore? = null
 
     /** Дневникът (създава го, ако още го няма). */
@@ -56,9 +57,10 @@ object AppDiagnostics {
 
     /**
      * Веднъж от Application: инсталира дневника и записва и неприхванатите грешки (сривове),
-     * след което предава на досегашния обработчик — системата показва срива както винаги.
+     * след което предава на досегашния обработчик — системата показва срива както винаги. [reports] — в
+     * тази версия има отчети за сривове (те са в същата верига): грешката продължава с почистени съобщения.
      */
-    fun install(context: Context) {
+    fun install(context: Context, reports: Boolean) {
         log(context)
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
@@ -66,7 +68,7 @@ object AppDiagnostics {
                 Diagnostics.record(CRASH_TAG, error)
                 store?.flush()
             }
-            previous?.uncaughtException(thread, error)
+            previous?.uncaughtException(thread, if (reports) SafeThrowable.clean(error) else error)
         }
     }
 

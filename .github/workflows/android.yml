@@ -376,18 +376,22 @@ jobs:
               echo "::error::Play AAB dex contains self-update code: $pattern"; exit 1
             fi
           done
-          # Firebase: само Cloud Messaging и App Check с Play Integrity (docs/PUSH.md). Debug Provider на App
-          # Check, Analytics и рекламният идентификатор нямат място в издание.
-          for pattern in 'Lcom/google/firebase/appcheck/debug/' 'Lcom/google/firebase/analytics/FirebaseAnalytics;' 'Lcom/google/android/gms/ads/identifier/'; do
+          # Firebase (docs/PUSH.md, docs/FIREBASE.md): Debug Provider на App Check, Analytics, рекламният
+          # идентификатор и пробите на сривовете нямат място в издание.
+          for pattern in 'Lcom/google/firebase/appcheck/debug/' 'Lcom/google/firebase/analytics/FirebaseAnalytics;' 'Lcom/google/android/gms/ads/identifier/' 'org.chyavorec.app.firebase.CrashTestReceiver' 'Lorg/chyavorec/app/firebase/CrashTestReceiver;'; do
             if grep -l -a -F "$pattern" "$DEX"/base/dex/*.dex; then
               echo "::error::Play AAB dex contains $pattern"; exit 1
             fi
           done
-          if grep -n 'com.google.android.gms.permission.AD_ID\|AppMeasurement\|DebugAppCheck' "$M"; then
-            echo "::error::Analytics, advertising ID or the App Check debug provider in the Play manifest"; exit 1
+          if grep -n 'com.google.android.gms.permission.AD_ID\|AppMeasurement\|DebugAppCheck\|CrashTestReceiver' "$M"; then
+            echo "::error::Analytics, advertising ID, the App Check debug provider or the crash test in the Play manifest"; exit 1
           fi
           grep -q 'org.chyavorec.app.push.PushService' "$M" || { echo "::error::PushService missing from the Play manifest"; exit 1; }
           grep -A1 'firebase_messaging_auto_init_enabled' "$M" | grep -q 'false' || { echo "::error::FCM auto-init must stay off"; exit 1; }
+          # Отчетите за сривове и бързодействие тръгват само по избор на читателя.
+          for flag in firebase_crashlytics_collection_enabled firebase_performance_collection_enabled; do
+            grep -A1 "$flag" "$M" | grep -q 'false' || { echo "::error::$flag must be false in the manifest"; exit 1; }
+          done
           rm -rf "$DEX"
           echo "Play AAB dex OK (no self-update code)"
           # Изискването на Play за DEX: R8 (shrinking, optimization, obfuscation) и mapping файлът в
@@ -427,6 +431,11 @@ jobs:
             echo "::error::extractNativeLibs=false with compressed .so — the APK would not install"; exit 1
           fi
           echo "Native libraries compressed; extractNativeLibs OK"
+          # Настройката на Firebase наистина е влязла (без нея известията тихо не работят). Номерът на приложението не е тайна.
+          if [ -f app/src/prod/google-services.json ]; then
+            "$AAPT2" dump resources "$APK" | grep -A1 'string/google_app_id' | grep -q '1:427054285486:android:' || { echo "::error::Firebase config missing from the GitHub APK"; exit 1; }
+            echo "Firebase config OK"
+          fi
           # Шрифтовете — некомпресирани (mmap направо от APK-а; noCompress в app/build.gradle.kts).
           unzip -v "$APK" '*.ttf' | grep -E '\.ttf$'
           if unzip -v "$APK" '*.ttf' | grep -E '\.ttf$' | grep -vq ' Stored '; then

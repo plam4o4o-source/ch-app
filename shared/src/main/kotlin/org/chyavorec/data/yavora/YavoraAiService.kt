@@ -12,6 +12,7 @@ import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 import okhttp3.OkHttpClient
 import okhttp3.Response
+import org.chyavorec.core.Timings
 import org.chyavorec.core.TrustedLinks
 import org.chyavorec.data.yavora.YavoraHttp.Companion.flag
 import org.chyavorec.data.yavora.YavoraHttp.Companion.number
@@ -59,14 +60,23 @@ class YavoraAiService(
         }
         val job = currentCoroutineContext().job
         return try {
-            asking.post(endpoint, body(q, previous, engine), "application/x-ndjson, application/json") { r ->
-                read(r) { step -> if (job.isActive) onStep(step) }
+            // Само колко е отнело и как е завършило — без въпроса и отговора.
+            Timings.measure(Timings.Work.YAVORA, ::outcome) {
+                asking.post(endpoint, body(q, previous, engine), "application/x-ndjson, application/json") { r ->
+                    read(r) { step -> if (job.isActive) onStep(step) }
+                }
             }
         } catch (_: YavoraHttp.TooLargeException) {
             failed(YavoraAiReply.Reason.SERVER)
         } catch (_: IOException) {
             failed(YavoraAiReply.Reason.OFFLINE)
         }
+    }
+
+    private fun outcome(r: YavoraAiReply): String = when (r) {
+        is YavoraAiReply.Found -> "ok"
+        is YavoraAiReply.NotFound -> "not_found"
+        is YavoraAiReply.Failed -> r.reason.name.lowercase()
     }
 
     private fun body(q: String, previous: List<String>, engine: YavoraEngine): JsonObject = buildJsonObject {

@@ -118,7 +118,11 @@ import org.chyavorec.domain.model.Loan
 import org.chyavorec.domain.model.LoanReminderPlan
 import org.chyavorec.domain.model.LoanReminderSync
 import org.chyavorec.domain.model.OpeningHours
+import org.chyavorec.app.diagnostics.Telemetry
 import org.chyavorec.app.push.PushTransport
+import org.chyavorec.app.remote.RemoteConfigSource
+import org.chyavorec.app.remote.RemoteSettings
+import org.chyavorec.app.remote.SwitchableYavora
 import org.chyavorec.data.yavora.RequestAttestation
 import org.chyavorec.domain.repository.PayloadCache
 import org.chyavorec.domain.service.AuthenticationService
@@ -161,11 +165,15 @@ class AppContainer(
     yavoraOverride: YavoraParts? = null,
     /** Само за тестове: доставката на известия без Firebase. */
     pushOverride: PushTransport? = null,
+    /** Само за тестове: дистанционни настройки без Firebase. */
+    remoteOverride: RemoteConfigSource? = null,
+    /** Само за тестове: отчети, които не напускат теста. */
+    telemetryOverride: Telemetry? = null,
 ) {
     private val cipher: BytesCipher by lazy { cipherOverride ?: KeystoreBytesCipher() }
 
     private val userAgent = "ChitalishteYavorec-Android/${config.versionName} (Android ${Build.VERSION.RELEASE})"
-    val okHttp by lazy { okHttpOverride ?: NetworkModule.okHttp(context, userAgent) }
+    val okHttp by lazy { okHttpOverride ?: NetworkModule.okHttp(context, userAgent, siteHost = java.net.URI(config.siteBaseUrl).host.orEmpty()) }
     val http by lazy { HttpFetcher(okHttp, userAgent) }
     /**
      * Читателският API (мостът към InvLib) — собствен клиент без HTTP кеш: личните отговори
@@ -190,6 +198,12 @@ class AppContainer(
     val attestation: RequestAttestation by lazy { if (config.isProduction) FlavorServices.attestation(context) else RequestAttestation.None }
 
     val settings by lazy { SettingsStore(context) }
+    /** Дистанционните настройки (само в prod; другаде — винаги обичайните стойности). */
+    val remote by lazy {
+        RemoteSettings(remoteOverride ?: if (config.isProduction) FlavorServices.remoteConfig(context) else RemoteConfigSource.None, settings, clock)
+    }
+    /** Отчетите за сривове и бързодействие — само в prod и само по избор на читателя. */
+    val telemetry: Telemetry by lazy { telemetryOverride ?: if (config.isProduction) FlavorServices.telemetry(context) else Telemetry.None }
     /** Потребителските данни (любими, напомняния) — с миграции, никога с изтриване ([AppDatabase.create]). */
     val database: AppDatabase by lazy { AppDatabase.create(context) }
     /**
@@ -411,7 +425,7 @@ class AppContainer(
      */
     private val yavoraParts by lazy {
         yavoraOverride ?: YavoraParts(
-            ai = YavoraAiService(okHttp, userAgent, config.siteBaseUrl, attestation = attestation),
+            ai = SwitchableYavora(YavoraAiService(okHttp, userAgent, config.siteBaseUrl, attestation = attestation)) { settings.current().remote.yavora },
             brain = YavoraLocalBrain(
                 quickAnswers = { siteRepository.cachedQuickAnswers() ?: siteRepository.quickAnswers() },
                 siteDocs = { siteRepository.cachedSearchIndex() ?: (siteRepository.searchIndex(false) as? Outcome.Success)?.value?.data.orEmpty() },

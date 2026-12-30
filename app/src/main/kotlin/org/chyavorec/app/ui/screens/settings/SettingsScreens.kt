@@ -32,6 +32,7 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.Wifi
 import androidx.compose.material.icons.outlined.Wallpaper
 import androidx.compose.material.icons.outlined.Vibration
@@ -324,6 +325,14 @@ fun SettingsScreen(onBack: () -> Unit, navigate: (String) -> Unit) {
                 }
                 SwitchItem(stringResource(R.string.settings_covers_wifi_only), stringResource(R.string.settings_covers_wifi_only_desc), s.coversWifiOnly, icon = Icons.Outlined.Wifi) {
                     scope.launch { c.settings.setCoversWifiOnly(it) }
+                }
+                if (c.telemetry.available) {
+                    SwitchItem(stringResource(R.string.settings_share_crashes), stringResource(R.string.settings_share_crashes_desc), s.shareCrashes, icon = Icons.Outlined.BugReport) {
+                        scope.launch { c.settings.setShareCrashes(it) }
+                    }
+                    SwitchItem(stringResource(R.string.settings_share_performance), stringResource(R.string.settings_share_performance_desc), s.sharePerformance, icon = Icons.Outlined.Speed) {
+                        scope.launch { c.settings.setSharePerformance(it) }
+                    }
                 }
                 NavItem(Icons.Outlined.DeleteSweep, stringResource(R.string.settings_clear_cache), stringResource(R.string.settings_clear_cache_desc)) { clearDialog = true }
             }

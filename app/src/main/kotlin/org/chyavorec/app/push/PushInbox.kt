@@ -60,8 +60,9 @@ object PushInbox {
 
     private suspend fun wants(context: Context, c: AppContainer, m: PushMessage): Boolean {
         if (!Notifier.canNotify(context)) return false
-        if (m.test) return c.settings.pushTest()
         val s = c.settings.current()
+        if (!s.remote.push) return false
+        if (m.test) return c.settings.pushTest()
         return when (m.kind) {
             PushMessage.Kind.NEWS -> s.notifyNews
             PushMessage.Kind.EVENT -> s.notifyEvents

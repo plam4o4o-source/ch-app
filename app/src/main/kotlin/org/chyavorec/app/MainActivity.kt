@@ -135,7 +135,8 @@ class MainActivity : ComponentActivity() {
         // настройките не бива да са в пътя на първите кадри (и да се състезават със setUpBackground).
         lifecycleScope.launch(Dispatchers.Default) {
             runCatching {
-                container.settings.markAppOpened(container.clock.now().toEpochMilli(), MessagePollPolicy.BASE_MILLIS, OPEN_RECORD_GAP_MS)
+                val base = container.settings.current().remote.pollMessagesMillis
+                container.settings.markAppOpened(container.clock.now().toEpochMilli(), base, OPEN_RECORD_GAP_MS)
             }
             runCatching { MessagePollWorker.schedule(applicationContext, container) }.logFailure("startup.schedule-poll")
             // Празници и имени дни: алармата наново (принудително спряно приложение я губи; известията може

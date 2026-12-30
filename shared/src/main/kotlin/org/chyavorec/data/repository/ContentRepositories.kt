@@ -10,6 +10,8 @@ import org.chyavorec.core.AppError
 import org.chyavorec.core.Diagnostics
 import org.chyavorec.core.Hashing
 import org.chyavorec.core.Outcome
+import org.chyavorec.core.Timings
+import org.chyavorec.core.timingResult
 import org.chyavorec.core.map
 import org.chyavorec.core.Synced
 import org.chyavorec.domain.model.ArticleDetail
@@ -59,7 +61,7 @@ class NewsRepository(
 
     /** Непромененият news.json (същият SHA-256) не се разчита — само се отбелязва времето. */
     suspend fun latest(force: Boolean = false): Outcome<Synced<List<NewsArticle>>> =
-        list.loadIfChanged(force) { service.fetchLatestIfChanged(it) }
+        list.loadIfChanged(force) { hash -> Timings.measure(Timings.Work.NEWS, { it.timingResult() }) { service.fetchLatestIfChanged(hash) } }
 
     suspend fun article(article: NewsArticle, force: Boolean = false): Outcome<Synced<ArticleDetail>> =
         CachedResource(cache, cacheKey("news:article:", article.url), ArticleDetail.serializer(), clock, ONE_HOUR, work)
@@ -100,7 +102,9 @@ class EventsRepository(
 
     /** Актуалните прояви (без миналите), подредени. */
     suspend fun events(force: Boolean = false): Outcome<Synced<List<Event>>> =
-        when (val r = list.loadIfChanged(force) { hash -> service.fetchEventsIfChanged(hash).also { confirmed(it) } }) {
+        when (val r = list.loadIfChanged(force) { hash ->
+            Timings.measure(Timings.Work.EVENTS, { it.timingResult() }) { service.fetchEventsIfChanged(hash) }.also { confirmed(it) }
+        }) {
             is Outcome.Failure -> r
             is Outcome.Success -> Outcome.Success(r.value.map { current(it) })
         }

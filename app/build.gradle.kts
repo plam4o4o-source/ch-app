@@ -11,6 +11,8 @@ plugins {
     alias(libs.plugins.baselineprofile)
     // Firebase: чете app/src/prod/google-services.json (само prod — виж googleServices по-долу).
     alias(libs.plugins.google.services)
+    // Crashlytics: номерът на билда и — само при издание — файлът за разчитане на стека (виж crashlyticsMapping).
+    alias(libs.plugins.firebase.crashlytics)
 }
 
 /*
@@ -58,6 +60,8 @@ val updateManifestUrl = config(
 )
 // ABI-та на release/play build-овете (виж buildTypes); debug пази всички — за емулаторите.
 val releaseAbis = listOf("arm64-v8a", "armeabi-v7a")
+
+val crashlyticsMapping = System.getenv("CRASHLYTICS_MAPPING_UPLOAD") == "true"
 
 android {
     namespace = "org.chyavorec.app"
@@ -119,6 +123,9 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // Файлът на R8 за четлив стек в Crashlytics се качва само при издание от CI (release.yml) — локалните и
+            // пробните build-ове не пращат нищо и минават без мрежа и без google-services.json.
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> { mappingFileUploadEnabled = crashlyticsMapping }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (config("SIGNING_STORE_FILE").isNotEmpty()) {
                 signingConfig = signingConfigs.getByName("release")
@@ -144,6 +151,7 @@ android {
                 abiFilters += releaseAbis
                 debugSymbolLevel = "SYMBOL_TABLE"
             }
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> { mappingFileUploadEnabled = crashlyticsMapping }
         }
     }
 
@@ -449,6 +457,10 @@ dependencies {
     // Firestore, Authentication, Storage и реклами — CI проверява манифеста (android.yml).
     "prodImplementation"(platform(libs.firebase.bom))
     "prodImplementation"(libs.firebase.messaging)
+    // Дистанционни настройки; сривове и бързодействие — само със съгласие (docs/FIREBASE.md). Без Analytics.
+    "prodImplementation"(libs.firebase.config)
+    "prodImplementation"(libs.firebase.crashlytics)
+    "prodImplementation"(libs.firebase.perf)
     "prodImplementation"(libs.firebase.appcheck.playintegrity)
     prodDebugImplementation(libs.firebase.appcheck.debug)
 

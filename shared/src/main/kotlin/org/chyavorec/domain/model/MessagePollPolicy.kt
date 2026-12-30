@@ -10,6 +10,7 @@ import org.chyavorec.core.Hashing
  *   ако все пак се събуди рано ([isDue] = false) — излиза без мрежа;
  * - непроменен файл със съобщения → интервалът се удвоява до [MAX] ([next]);
  * - ново/променено съобщение или отваряне на приложението → отново [BASE];
+ * - най-краткият интервал може да е зададен дистанционно ([RemoteFlags.pollMessagesMillis], ограничен там);
  * - приложението не е отваряно [DORMANT_AFTER] → проверките спират ([isDormant]),
  *   докато потребителят не го отвори отново; задачата тогава изобщо не се планира.
  */
@@ -21,15 +22,18 @@ object MessagePollPolicy {
     const val SLACK_MILLIS = 10 * 60 * 1000L
 
     /** Следващият интервал: при промяна — [BASE_MILLIS], иначе двойно (най-много [MAX_MILLIS]). */
-    fun next(intervalMillis: Long, changed: Boolean): Long =
-        if (changed) BASE_MILLIS else (normalize(intervalMillis) * 2).coerceAtMost(MAX_MILLIS)
+    fun next(intervalMillis: Long, changed: Boolean, base: Long = BASE_MILLIS): Long =
+        if (changed) base else (normalize(intervalMillis, base) * 2).coerceAtMost(max(base))
+
+    /** Най-дългият интервал: [MAX_MILLIS], но не по-кратък от зададения най-кратък. */
+    private fun max(base: Long): Long = maxOf(MAX_MILLIS, base)
 
     /** Запомненият интервал, ограничен в [BASE_MILLIS]..[MAX_MILLIS] (0/повреден → [BASE_MILLIS]). */
-    fun normalize(intervalMillis: Long): Long = intervalMillis.coerceIn(BASE_MILLIS, MAX_MILLIS)
+    fun normalize(intervalMillis: Long, base: Long = BASE_MILLIS): Long = intervalMillis.coerceIn(base, max(base))
 
     /** Дали е време за проверка. Без предишна проверка или с върнат назад часовник — да. */
-    fun isDue(nowMillis: Long, lastPollMillis: Long, intervalMillis: Long): Boolean =
-        lastPollMillis <= 0L || lastPollMillis > nowMillis || nowMillis - lastPollMillis >= normalize(intervalMillis) - SLACK_MILLIS
+    fun isDue(nowMillis: Long, lastPollMillis: Long, intervalMillis: Long, base: Long = BASE_MILLIS): Boolean =
+        lastPollMillis <= 0L || lastPollMillis > nowMillis || nowMillis - lastPollMillis >= normalize(intervalMillis, base) - SLACK_MILLIS
 
     /** Приложението не е отваряно отдавна. Неизвестно време (0) или часовник назад — не. */
     fun isDormant(nowMillis: Long, lastOpenMillis: Long): Boolean =
@@ -49,9 +53,10 @@ object MessagePollPolicy {
         lastPollMillis: Long,
         intervalMillis: Long,
         minDelayMillis: Long = 0,
+        base: Long = BASE_MILLIS,
     ): Long? {
         if (!enabled || isDormant(nowMillis, lastOpenMillis)) return null
-        val wait = if (isDue(nowMillis, lastPollMillis, intervalMillis)) 0L else lastPollMillis + normalize(intervalMillis) - nowMillis
+        val wait = if (isDue(nowMillis, lastPollMillis, intervalMillis, base)) 0L else lastPollMillis + normalize(intervalMillis, base) - nowMillis
         return wait.coerceAtLeast(minDelayMillis)
     }
 
@@ -68,9 +73,10 @@ object MessagePollPolicy {
         storedIntervalMillis: Long,
         storedOpenMillis: Long,
         changed: Boolean,
+        base: Long = BASE_MILLIS,
     ): Long {
-        val openedMeanwhile = storedOpenMillis > startOpenMillis || normalize(storedIntervalMillis) != normalize(startIntervalMillis)
-        return if (openedMeanwhile) BASE_MILLIS else next(storedIntervalMillis, changed)
+        val openedMeanwhile = storedOpenMillis > startOpenMillis || normalize(storedIntervalMillis, base) != normalize(startIntervalMillis, base)
+        return if (openedMeanwhile) base else next(storedIntervalMillis, changed, base)
     }
 
     /**

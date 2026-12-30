@@ -73,6 +73,7 @@ object AppPerf {
                 jank?.isTrackingEnabled = false
                 // Веднъж при скриване — не при всеки кадър.
                 val delta = frames.drain(versionCode)
+                runCatching { AppTelemetry.frames(delta) }
                 if (delta.isNotEmpty()) store(activity).update { PerfStats.addFrames(PerfStats.noteVersion(it, versionCode, versionName), delta) }
             }
         })
@@ -140,6 +141,7 @@ object AppPerf {
             done = true
             val first = firstFrameAt.takeIf { it != 0L } ?: fullyDrawnAt ?: return
             val sample = StartupSample(cold, first - startAt, fullyDrawnAt?.let { maxOf(it, first) - startAt }, versionCode)
+            runCatching { AppTelemetry.startup(cold, sample.firstFrameMs, sample.fullyDrawnMs) }
             store(context).update { PerfStats.addStart(PerfStats.noteVersion(it, versionCode, versionName), sample) }
         }
     }

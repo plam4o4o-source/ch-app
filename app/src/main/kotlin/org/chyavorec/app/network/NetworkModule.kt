@@ -19,13 +19,15 @@ object NetworkModule {
      * производните клиенти (изображения, изтегляне на обновления), — освен ако
      * заявката сама не е задала свой.
      */
-    fun okHttp(context: Context, userAgent: String): OkHttpClient = OkHttpClient.Builder()
+    fun okHttp(context: Context, userAgent: String, siteHost: String = ""): OkHttpClient = OkHttpClient.Builder()
         .connectionSpecs(listOf(ConnectionSpec.MODERN_TLS, ConnectionSpec.RESTRICTED_TLS))
         .connectTimeout(15, TimeUnit.SECONDS)
         .readTimeout(30, TimeUnit.SECONDS)
         .callTimeout(45, TimeUnit.SECONDS)
         .retryOnConnectionFailure(true)
         .cache(Cache(File(context.cacheDir, "http"), 30L * 1024 * 1024))
+        // Последен от собствените: мери цялата заявка, а не отделните пренасочвания (само при съгласие).
+        .addInterceptor(NetworkTimings(siteHost))
         .addNetworkInterceptor(userAgentInterceptor(userAgent))
         .build()
 

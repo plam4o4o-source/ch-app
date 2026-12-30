@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import org.chyavorec.app.remote.LocalRemoteLook
 import org.chyavorec.domain.occasion.FestiveDay
 import org.chyavorec.domain.occasion.OccasionOrnament
 import java.time.LocalDate
@@ -48,7 +49,7 @@ fun FestiveOrnament(
     AppLottie(
         festiveSpec(day),
         modifier.size(FestiveOrnamentSize),
-        play = if (FestiveSession.played == key) null else key,
+        play = if (FestiveSession.played == key || !LocalRemoteLook.current.seasonalAnimations) null else key,
         colors = LottieColors.theme(),
         onComplete = { FestiveSession.played = key },
         stillProgress = stillProgress,
